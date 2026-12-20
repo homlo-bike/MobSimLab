@@ -1,5 +1,5 @@
 import { ColourVisionPicker, colourVisionStyle, useColourVision } from "../../map/colourVision";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import type { PluginLineInput } from "../journey-planner/network";
 import type { Network, RailEngineLoader } from "../railways/types";
@@ -26,7 +26,8 @@ import { INTERCHANGE_GAPS } from "./interchanges";
 import { readLogo } from "./logo";
 import { STATION_FEATURES, type StationFeature, symbolLabel } from "../stations/features";
 import type { LonLat } from "../street-lines/types";
-import { LAYERS, schematicNetwork } from "./lines";
+import { type Layer, LAYERS, schematicNetwork, type SchematicNetwork } from "./lines";
+import { dropView, newView, onlyLayers, putView, viewsOf } from "./views";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
 import { loadWater, waterBox, type WaterLoader, type WaterShapes } from "./water";
@@ -104,22 +105,114 @@ function useWater(points: string, on: boolean, load: WaterLoader): WaterShapes |
  * (exported from Project preferences). Edits are saved with the project when `onDoc` is given; without it
  * the diagram is view only.
  */
-export function Schematic({
-  railway,
-  detailsRailway = railway,
-  streetLines,
-  pluginLines = [],
-  pluginTools,
-  prefs,
-  doc,
-  onDoc,
-  projectName,
-  onCreate,
-  notCalculated = false,
-  loadRail,
-  fetchHeights,
-  waterLoader = loadWater,
-}: {
+export function Schematic(props: SchematicProps) {
+  const { railway, streetLines, pluginLines = [], pluginTools, prefs, doc, onDoc, projectName } = props;
+  const { t } = useI18n();
+  // The plugin lines arrive as a new list on every render of the workspace: compare their content.
+  const pluginJson = JSON.stringify(pluginLines);
+  const full = useMemo(
+    () =>
+      withPluginVehicles(
+        schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
+        pluginVehicleFacts(pluginTools, prefs),
+      ),
+    [railway, streetLines, pluginJson, prefs, pluginTools],
+  );
+  const present = LAYERS.filter((l) => full.lines.some((x) => x.layer === l));
+  const views = viewsOf(doc);
+  const [viewId, setViewId] = useState<string | null>(null);
+  const view = views.find((v) => v.id === viewId) ?? null;
+  // A change made while the map's own edits are on their way (its layout, say) goes into the latest document.
+  const latestDoc = useRef(doc);
+  latestDoc.current = doc;
+  const viewSet = useMemo(
+    () =>
+      onDoc && view
+        ? (next: SchematicDoc) => onDoc(putView(latestDoc.current ?? EMPTY_SCHEMATIC, view.id, next))
+        : undefined,
+    [onDoc, view],
+  );
+  const addView = () => {
+    if (!onDoc) return;
+    const cur = latestDoc.current ?? EMPTY_SCHEMATIC;
+    // A map of the first mode that has none of its own yet, else of every mode.
+    const own = new Set(viewsOf(cur).flatMap((v) => (v.layers.length === 1 ? v.layers : [])));
+    const first = present.find((l) => !own.has(l));
+    const next = newView(
+      cur,
+      first ? [first] : present,
+      first ? t(LAYER_LABEL[first]) : t("schematic.maps.defaultName", { n: viewsOf(cur).length + 2 }),
+    );
+    onDoc({ ...cur, views: [...viewsOf(cur), next] });
+    setViewId(next.id);
+  };
+  const removeView = () => {
+    if (!onDoc || !view || !window.confirm(t("schematic.maps.deleteConfirm", { name: view.name }))) return;
+    onDoc(dropView(latestDoc.current ?? EMPTY_SCHEMATIC, view.id));
+    setViewId(null);
+  };
+  const viewBar = (views.length > 0 || (onDoc && present.length > 0)) && (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="caps mb-2">{t("schematic.maps")}</legend>
+      <span className="field">
+        <select
+          aria-label={t("schematic.maps")}
+          value={view?.id ?? ""}
+          onChange={(e) => setViewId(e.target.value || null)}
+        >
+          <option value="">{t("schematic.maps.main")}</option>
+          {views.map((v) => (
+            <option key={v.id} value={v.id}>
+              {v.name}
+            </option>
+          ))}
+        </select>
+      </span>
+      {view && (
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm text-slate-700">{t("schematic.maps.name")}</span>
+          <span className="field">
+            <input
+              type="text"
+              value={view.name}
+              maxLength={80}
+              disabled={!viewSet}
+              onChange={(e) => viewSet?.({ ...view, name: e.target.value } as SchematicDoc)}
+            />
+          </span>
+        </label>
+      )}
+      {onDoc && (
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn" onClick={addView}>
+            {t("schematic.maps.new")}
+          </button>
+          {view && (
+            <button type="button" className="btn" onClick={removeView}>
+              {t("schematic.maps.delete")}
+            </button>
+          )}
+        </div>
+      )}
+      <p className="m-0 text-xs text-slate-500">{t("schematic.maps.hint")}</p>
+    </fieldset>
+  );
+  return (
+    <SchematicPane
+      key={view?.id ?? ""}
+      {...props}
+      full={full}
+      present={present}
+      doc={view ?? doc}
+      onDoc={view ? viewSet : onDoc}
+      layers={view?.layers ?? null}
+      projectName={view ? `${projectName} · ${view.name}` : projectName}
+      viewBar={viewBar || null}
+    />
+  );
+}
+
+interface SchematicProps {
   railway: Network | null | undefined;
   /**
    * The railway the strip maps' rail details are worked out from (the railway as last calculated; null while it
@@ -146,22 +239,48 @@ export function Schematic({
   loadRail?: RailEngineLoader;
   fetchHeights?: HeightsFetcher;
   waterLoader?: WaterLoader;
+}
+
+/**
+ * Purpose: one map of the Schematic tab: the main map (`layers` null) or one of the project's other maps, which
+ * draws only the lines of its mode layers.
+ */
+function SchematicPane({
+  railway,
+  detailsRailway = railway,
+  full,
+  present: presentAll,
+  doc,
+  onDoc,
+  projectName,
+  onCreate,
+  notCalculated = false,
+  layers,
+  viewBar,
+  loadRail,
+  fetchHeights,
+  waterLoader = loadWater,
+}: SchematicProps & {
+  /** Every line of the project, with the plugin tools' vehicles. */
+  full: SchematicNetwork;
+  /** The mode layers the project has lines of. */
+  present: Layer[];
+  /** The layers this map draws; null for the main map, which draws every layer not switched off. */
+  layers: Layer[] | null;
+  /** Picks, adds and removes the project's maps. */
+  viewBar: ReactNode;
 }) {
   const { t, tn } = useI18n();
   const modeLabel = useModeLabel();
   const cvd = useColourVision();
   const d = doc ?? EMPTY_SCHEMATIC;
-  // The plugin lines arrive as a new list on every render of the workspace: compare their content.
-  const pluginJson = JSON.stringify(pluginLines);
+  const layersKey = layers?.join(",") ?? null;
   const base = useMemo(
     () =>
       withCorridors(
-        withPluginVehicles(
-          schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
-          pluginVehicleFacts(pluginTools, prefs),
-        ),
+        layersKey === null ? full : onlyLayers(full, layersKey ? (layersKey.split(",") as Layer[]) : []),
       ),
-    [railway, streetLines, pluginJson, prefs, pluginTools],
+    [full, layersKey],
   );
   // The diagram is drawn at once from the service lines; what the rail engine adds for the strip maps (driving
   // times, levels, track lengths) comes from the railway as last calculated, and the console says while it loads.
@@ -333,9 +452,13 @@ export function Schematic({
 
   const line = net.lines.find((l) => l.id === lineId) ?? net.lines[0] ?? null;
   const profile = useLineProfile(view === "line" ? line : null, fetchHeights);
-  const present = LAYERS.filter((l) => net.lines.some((x) => x.layer === l));
-  const hidden = new Set(d.hidden ?? []);
-  const set = (patch: Partial<SchematicDoc>) => onDoc?.({ ...d, ...patch });
+  const present = layers ? presentAll : LAYERS.filter((l) => net.lines.some((x) => x.layer === l));
+  const hidden = new Set(layers ? [] : (d.hidden ?? []));
+  const set = (patch: Partial<SchematicDoc>) => {
+    // The project card shows the main map: another map keeps no card picture.
+    if (layers && Object.keys(patch).every((k) => k === "thumb")) return;
+    onDoc?.({ ...d, ...patch });
+  };
   // LOOM's layout from the server replaces the quick one when it comes, and is saved with the project; the
   // console says while it is made. The save goes through the latest doc, since the planner may edit meanwhile.
   const latestSet = useRef(set);
@@ -385,6 +508,53 @@ export function Schematic({
     setAreaId(id);
   };
 
+  // The chips of the mode layers: the main map switches layers off, another map picks the layers it draws.
+  const layerChips = (layers ? present.length > 0 : present.length > 1) && (
+    <fieldset>
+      <legend className="caps mb-2">{t(layers ? "schematic.maps.layers" : "schematic.layers")}</legend>
+      <div className="flex flex-wrap gap-1.5">
+        {present.map((l) => (
+          <button
+            key={l}
+            type="button"
+            className="chip"
+            aria-pressed={layers ? layers.includes(l) : !hidden.has(l)}
+            onClick={() => {
+              if (!onDoc) return;
+              if (layers) {
+                const next = layers.includes(l) ? layers.filter((x) => x !== l) : [...layers, l];
+                set({ layers: LAYERS.filter((x) => next.includes(x)) } as Partial<SchematicDoc>);
+                return;
+              }
+              const next = new Set(hidden);
+              if (next.has(l)) next.delete(l);
+              else next.add(l);
+              set({ hidden: LAYERS.filter((x) => next.has(x)) });
+            }}
+            disabled={!onDoc}
+          >
+            {t(LAYER_LABEL[l])}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+
+  if (!net.lines.length && layers)
+    return (
+      <div className="h-full overflow-y-auto bg-slate-50">
+        <section
+          aria-label={t("schematic.title")}
+          className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-8 md:px-8"
+        >
+          {viewBar}
+          <p className="m-0 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-700">
+            {t("schematic.maps.empty")}
+          </p>
+          {layerChips}
+        </section>
+      </div>
+    );
   if (!net.lines.length && notCalculated) return null;
   if (!net.lines.length)
     return (
@@ -489,6 +659,7 @@ export function Schematic({
         aria-label={t("schematic.title")}
         className="flex max-h-[50%] shrink-0 flex-col gap-4 overflow-y-auto border-t border-slate-200 bg-white p-4 md:max-h-none md:w-80 md:border-t-0 md:border-s md:p-5"
       >
+        {viewBar}
         <div className="seg" role="tablist" aria-label={t("schematic.title")}>
           <button
             type="button"
@@ -526,30 +697,7 @@ export function Schematic({
           </label>
         )}
 
-        {view === "network" && present.length > 1 && (
-          <fieldset>
-            <legend className="caps mb-2">{t("schematic.layers")}</legend>
-            <div className="flex flex-wrap gap-1.5">
-              {present.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  className="chip"
-                  aria-pressed={!hidden.has(l)}
-                  onClick={() => {
-                    const next = new Set(hidden);
-                    if (next.has(l)) next.delete(l);
-                    else next.add(l);
-                    if (onDoc) set({ hidden: LAYERS.filter((x) => next.has(x)) });
-                  }}
-                  disabled={!onDoc}
-                >
-                  {t(LAYER_LABEL[l])}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        )}
+        {view === "network" && layerChips}
         <ColourVisionPicker />
         <fieldset className="flex flex-col gap-1">
           <legend className="caps mb-2">{t("schematic.drawing")}</legend>

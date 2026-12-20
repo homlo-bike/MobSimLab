@@ -1000,6 +1000,18 @@ export const editorsFr = {
     "Il n’y a pas encore de ligne à dessiner. Ajoutez une ligne dans l’outil ferroviaire, ou dessinez une ligne de bus, de téléphérique ou de ferry dans Créer, et elle apparaîtra ici.",
   "schematic.toCreate": "Aller à Créer",
   "schematic.layers": "Couches",
+  "schematic.maps": "Cartes",
+  "schematic.maps.main": "Carte principale",
+  "schematic.maps.name": "Nom de la carte",
+  "schematic.maps.new": "Nouvelle carte",
+  "schematic.maps.delete": "Supprimer la carte",
+  "schematic.maps.deleteConfirm":
+    "Supprimer la carte « {name} » ? Ses propres modifications seront supprimées avec elle.",
+  "schematic.maps.defaultName": "Carte {n}",
+  "schematic.maps.hint":
+    "Chaque carte ne montre que les modes choisis pour elle, avec sa propre disposition, ses modifications et ses exports.",
+  "schematic.maps.layers": "Modes sur cette carte",
+  "schematic.maps.empty": "Cette carte n’a pas encore de lignes. Choisissez les modes qu’elle montre.",
   "schematic.layer.bus": "Bus",
   "schematic.layer.brt": "BHNS",
   "schematic.layer.tram": "Tramway et métro léger",

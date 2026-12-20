@@ -11,6 +11,7 @@ import type { Pt } from "./layout";
 import type { SavedLoom } from "./loom";
 import type { Layer, SchematicLine, SectionLevel } from "./lines";
 import type { SchematicThumb } from "./thumb";
+import type { SchematicView } from "./views";
 
 /** A shape the planner drew on the network map: a tariff zone or a landmark such as the old town. */
 export interface SchematicArea {
@@ -81,6 +82,11 @@ export interface SchematicDoc {
   loom?: SavedLoom;
   /** The network as last drawn, small, for the project card (written by the network map). */
   thumb?: SchematicThumb;
+  /**
+   * The project's other maps (one per mode, say), each with its own edits (`views.ts`); the fields above are the
+   * main map's.
+   */
+  views?: SchematicView[];
 }
 
 /** City styles other than Berlin's for the station marks. */
