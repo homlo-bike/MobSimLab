@@ -41,6 +41,7 @@ export function Num({
   label,
   wrap,
   plausible,
+  blankZero,
 }: {
   value: number;
   onChange: (v: number) => void;
@@ -52,6 +53,8 @@ export function Num({
   wrap?: number;
   /** The assumption library's range for this value: outside it the field is flagged, not refused. */
   plausible?: readonly [number, number];
+  /** Shown in an empty field while the value is 0 (a straight station's curve radius). */
+  blankZero?: string;
 }) {
   const { t } = useI18n();
   const hintId = useId();
@@ -79,7 +82,8 @@ export function Num({
           aria-describedby={outside ? hintId : undefined}
           min={wrap ? undefined : min}
           step={step}
-          value={text ?? Math.round(value * 10) / 10}
+          value={text ?? (blankZero !== undefined && value === 0 ? "" : Math.round(value * 10) / 10)}
+          placeholder={blankZero}
           onChange={(e) => {
             const v = parse(e.target.value);
             const taken = v !== null && wrapOrClamp(v, min, wrap) === v;

@@ -1,12 +1,33 @@
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useMemo, useRef } from "react";
 import { autoLeads, type LeadRule, type LocalConnection, update } from "./doc";
-import { handleElement } from "./editorDom";
+import { handleElement, setGripKind, setGripLabel, stationGripElement } from "./editorDom";
 import { type DraggingRef, draftLevel, type LatestRef, type Selection } from "./editorState";
 import { showConnections } from "./mapLayers";
 import { joinAtFreeEnds, type TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
-import type { Anchor, ConnectionView, Network, RailView, Track } from "./types";
+import {
+  bendRadius,
+  endTurnDeg,
+  GRIP_OFFSET_M,
+  sagittaOf,
+  stationEnds,
+  stationLocal,
+  taperRadius,
+  withEnd,
+} from "./stationShape";
+import { tNow } from "../../i18n/i18n";
+import type { Anchor, ConnectionView, HandleView, Network, RailView, Track } from "./types";
+
+/** Purpose: the marker key of a handle (a station grip by station, kind and end). */
+function keyOf(h: HandleView) {
+  // An end grip keeps its key when its end switches shape, so a drag that tapers the end goes on.
+  if ("end" in h) return `s${h.station}:end:${h.end}`;
+  return "track" in h ? `${h.track}:${h.kind}:${h.index}` : `s${h.station}:${h.kind}`;
+}
+
+/** How far past its end an end grip sits, m (engine `view.rs`). */
+const END_GRIP_M = 10;
 
 /**
  * Purpose: edit handles for the selected track (points, leads, free ends) and station (rotation),
@@ -46,9 +67,7 @@ export function useEditHandles({
     () => (view?.handles ?? []).filter((h) => ("track" in h ? sel?.id === h.track : sel?.id === h.station)),
     [view, sel],
   );
-  const handleKey = handles
-    .map((h) => ("track" in h ? `${h.track}:${h.kind}:${h.index}` : `r${h.station}`))
-    .join("|");
+  const handleKey = handles.map(keyOf).join("|");
   const markers = useRef(new Map<string, Marker>());
   // Whether Shift is held while a handle is dragged (rotation snaps to 15°).
   const shiftHeld = useRef(false);
@@ -70,17 +89,45 @@ export function useEditHandles({
       ) ?? [];
     let frame = 0;
     for (const h of hs) {
-      const key = "track" in h ? `${h.track}:${h.kind}:${h.index}` : `r${h.station}`;
+      const key = keyOf(h);
       const picked = latest.current.sel;
-      const el = handleElement(
-        h.kind,
-        "track" in h &&
-          ((h.kind === "pi" && picked?.pi === h.index) ||
-            ((h.kind === "start" || h.kind === "end") && picked?.end === h.kind)),
-      );
+      let el: HTMLElement;
+      if ("station" in h && h.kind !== "rotate") {
+        // The end symbols point out of their end, turned with the station and the map.
+        const st = latest.current.doc?.stations.find((x) => x.id === h.station);
+        const shape = latest.current.view?.stations.find((x) => x.id === h.station)?.shape;
+        const end = "end" in h ? h.end : 1;
+        const heading = (st?.rotation_deg ?? 0) + endTurnDeg(shape, end) + (end === 0 ? 180 : 0);
+        el = stationGripElement(h.kind, h.kind === "bend" ? -(st?.rotation_deg ?? 0) - map.getBearing() : -heading - map.getBearing());
+      } else
+        el = handleElement(
+          h.kind,
+          "track" in h &&
+            ((h.kind === "pi" && picked?.pi === h.index) ||
+              ((h.kind === "start" || h.kind === "end") && picked?.end === h.kind)),
+        );
       const m = new Marker({ element: el, draggable: true }).setLngLat(h.lonlat).addTo(map);
+      // A tap on an end grip switches the end; a drag sets the taper length instead.
+      let moved = false;
+      // The bend at the platform ends when a drag of the bend grip started, m.
+      let bendFrom = 0;
+      if ("station" in h && h.kind === "bend")
+        el.addEventListener("dblclick", (ev) => {
+          ev.stopPropagation();
+          setDoc((d) => d && update(d, "stations", h.station, (x) => ({ ...x, curve_radius_m: undefined })));
+        });
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
+        if ("station" in h && "end" in h) {
+          if (moved) return;
+          const end = h.end;
+          setDoc(
+            (d) =>
+              d &&
+              update(d, "stations", h.station, (x) => withEnd(x, end, { taper: !stationEnds(x)[end].taper })),
+          );
+          return;
+        }
         if (!("track" in h)) return;
         if (h.kind === "pi" && h.index !== null) setSel({ id: h.track, pi: h.index });
         // A free end is the track's first or last point: picked like the others, for its level (Homlo).
@@ -95,6 +142,40 @@ export function useEditHandles({
         if ("station" in h) {
           const st = s.doc.stations.find((x) => x.id === h.station);
           if (!st) return;
+          const shape = s.view?.stations.find((x) => x.id === h.station)?.shape;
+          if (h.kind === "bend") {
+            if (!shape) return;
+            // Dragging the grip away from the station bows the middle out that way: the sagitta at the
+            // platform ends follows the pointer, from the curve the drag started on.
+            const n = stationLocal(st, null, at)[1];
+            const rest = -(shape.half_width_m + GRIP_OFFSET_M);
+            const r = bendRadius(bendFrom + (rest - n), st.platform_length_m, shape, shiftHeld.current);
+            const tight = r !== null && Math.abs(r) - shape.inner_offset_m < shape.platform_min_radius_m;
+            setGripLabel(
+              el,
+              final ? null : r === null ? tNow("rail.straight") : tNow("rail.grip.radius", { radius: Math.abs(r) }),
+              tight,
+            );
+            setDoc(
+              (d) => d && update(d, "stations", h.station, (x) => ({ ...x, curve_radius_m: r ?? undefined })),
+            );
+            return;
+          }
+          if ("end" in h) {
+            if (!shape?.can_taper) return;
+            const sg = h.end === 1 ? 1 : -1;
+            const a = stationLocal(st, shape.curve_radius_m, at)[0];
+            let past = Math.max(0, sg * a - END_GRIP_M - st.platform_length_m / 2);
+            past = shiftHeld.current ? Math.round(past / 5) * 5 : Math.round(past);
+            const tight = taperRadius(past, shape) < shape.recommended_radius_m - 0.5;
+            setGripLabel(el, final ? null : tNow("rail.grip.taper", { length: past }), tight);
+            const end = h.end;
+            setDoc(
+              (d) =>
+                d && update(d, "stations", h.station, (x) => withEnd(x, end, { taper: true, taper_length_m: past })),
+            );
+            return;
+          }
           const raw = (Math.atan2(at[1] - st.y, at[0] - st.x) * 180) / Math.PI - 90;
           // Shift snaps to 15° steps.
           const deg = shiftHeld.current ? Math.round(raw / 15) * 15 : Math.round(raw);
@@ -150,6 +231,11 @@ export function useEditHandles({
       };
       m.on("dragstart", () => {
         hold(true);
+        moved = true;
+        if ("station" in h) {
+          const st = latest.current.doc?.stations.find((x) => x.id === h.station);
+          bendFrom = sagittaOf(st?.curve_radius_m, st?.platform_length_m ?? 0);
+        }
         if (h.kind === "end" || h.kind === "start") {
           dragging.current = { kind: "end" };
           showConnections(map, true);
@@ -163,6 +249,8 @@ export function useEditHandles({
         cancelAnimationFrame(frame);
         apply(true);
         hold(false);
+        // The click that ends a drag is not a tap.
+        setTimeout(() => (moved = false), 0);
         if (dragging.current?.kind === "end") {
           dragging.current = null;
           showConnections(map, latest.current.tool === "track");
@@ -195,8 +283,9 @@ export function useEditHandles({
   // Keep handles on the fitted geometry while not being dragged.
   useEffect(() => {
     for (const h of handles) {
-      const key = "track" in h ? `${h.track}:${h.kind}:${h.index}` : `r${h.station}`;
+      const key = keyOf(h);
       const m = markers.current.get(key);
+      if (m && "end" in h) setGripKind(m.getElement(), h.kind);
       if (m && !m.isDraggable?.()) continue;
       if (m && !(m as unknown as { _isDragging?: boolean })._isDragging) m.setLngLat(h.lonlat);
     }

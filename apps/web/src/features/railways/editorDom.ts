@@ -37,46 +37,149 @@ export function stationAt(
 /** The fill of the track point picked for editing. */
 const SELECTED_POINT = "#f59e0b";
 
-export function handleElement(kind: string, selected: boolean): HTMLElement {
+/** Station grips: rotation, bend and the two end shapes, each with its own symbol (curved stations mockup). */
+const STATION_GRIPS = new Set(["rotate", "bend", "end_taper", "end_parallel"]);
+
+/** Purpose: the symbol inside a station grip, as SVG markup (white on the accent, or accent on white). */
+function gripSymbol(kind: string): string {
+  if (kind === "bend") return `<path d="M-6 4 Q0 -8 6 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const c = COLORS.accent;
+  if (kind === "end_parallel")
+    return `<path d="M-6 -3.5 H6 M-6 3.5 H6" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+  // Tapered: the tracks close up towards the outside of the station (+x points out of this end).
+  return `<path d="M-6 -5 L6 -1.2 M-6 5 L6 1.2" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+}
+
+/**
+ * Purpose: DOM element for a station grip: a 44 px touch target (UI standard) round a small symbol that
+ * grows under the pointer, and a label shown while it is dragged. `angle` turns the symbol with the
+ * station (degrees, screen, clockwise), so the end symbols point out of their end.
+ */
+export function stationGripElement(kind: string, angle = 0): HTMLElement {
   const el = document.createElement("div");
   el.setAttribute("role", "button");
-  el.setAttribute(
-    "aria-label",
+  el.dataset.grip = kind;
+  const label =
     kind === "rotate"
       ? tNow("rail.handle.rotate")
-      : tNow("rail.handle.track", { kind: kind.replace("_", " ") }),
-  );
-  const lead = kind === "lead_start" || kind === "lead_end";
+      : kind === "bend"
+        ? tNow("rail.handle.bend")
+        : kind === "end_taper"
+          ? tNow("rail.handle.endTaper")
+          : tNow("rail.handle.endParallel");
+  const hint =
+    kind === "rotate"
+      ? tNow("rail.handle.rotateHint")
+      : kind === "bend"
+        ? tNow("rail.handle.bendHint")
+        : kind === "end_taper"
+          ? tNow("rail.handle.endTaperHint")
+          : tNow("rail.handle.endParallelHint");
+  el.setAttribute("aria-label", label);
+  el.title = `${label}: ${hint}`;
+  Object.assign(el.style, {
+    width: "44px",
+    height: "44px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "grab",
+    touchAction: "none",
+    position: "relative",
+  });
+  const sym = document.createElement("div");
+  sym.className = "grip-symbol";
+  Object.assign(sym.style, { transition: "transform 80ms", pointerEvents: "none", display: "flex" });
   if (kind === "rotate") {
-    // The rotation grip: a 28 px target round a 14 px dot, so a near miss still grabs it instead of
-    // panning the map; the dot grows under the pointer.
-    Object.assign(el.style, {
-      width: "28px",
-      height: "28px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      cursor: "grab",
-      touchAction: "none",
-    });
-    const dot = document.createElement("div");
-    Object.assign(dot.style, {
+    Object.assign(sym.style, {
       width: "14px",
       height: "14px",
       boxSizing: "border-box",
       borderRadius: "50%",
       background: COLORS.accent,
       border: "2px solid #ffffff",
-      boxShadow: selected ? `0 0 0 3px #f59e0b` : "0 1px 3px rgba(0,0,0,.45)",
-      transition: "transform 80ms",
-      pointerEvents: "none",
+      boxShadow: "0 1px 3px rgba(0,0,0,.45)",
     });
-    el.appendChild(dot);
-    el.addEventListener("pointerenter", () => (dot.style.transform = "scale(1.35)"));
-    el.addEventListener("pointerleave", () => (dot.style.transform = ""));
-    el.title = tNow("rail.handle.rotateHint");
-    return el;
+  } else {
+    const filled = kind === "bend";
+    Object.assign(sym.style, {
+      width: "24px",
+      height: "24px",
+      boxSizing: "border-box",
+      borderRadius: "6px",
+      background: filled ? COLORS.accent : "#ffffff",
+      border: `2px solid ${filled ? "#ffffff" : COLORS.accent}`,
+      boxShadow: "0 1px 3px rgba(0,0,0,.45)",
+      alignItems: "center",
+      justifyContent: "center",
+    });
+    sym.innerHTML = `<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" style="transform:rotate(${angle}deg)">${gripSymbol(kind)}</svg>`;
   }
+  el.appendChild(sym);
+  const tag = document.createElement("div");
+  tag.className = "grip-label";
+  Object.assign(tag.style, {
+    position: "absolute",
+    top: "44px",
+    left: "50%",
+    transform: "translateX(-50%)",
+    whiteSpace: "nowrap",
+    font: "600 12px system-ui, sans-serif",
+    padding: "2px 8px",
+    borderRadius: "999px",
+    border: "1px solid #d5d9d0",
+    background: "#ffffff",
+    color: "#1b2125",
+    pointerEvents: "none",
+    display: "none",
+  });
+  el.appendChild(tag);
+  el.addEventListener("pointerenter", () => (sym.style.transform = "scale(1.25)"));
+  el.addEventListener("pointerleave", () => (sym.style.transform = ""));
+  return el;
+}
+
+/**
+ * Purpose: show or hide a station grip's drag label. A warning label is amber with a warning sign, so it is
+ * not told by colour alone. Inputs: the grip element, the text (null hides it), whether it warns.
+ */
+export function setGripLabel(el: HTMLElement, text: string | null, warn = false) {
+  const tag = el.querySelector<HTMLElement>(".grip-label");
+  const sym = el.querySelector<HTMLElement>(".grip-symbol");
+  if (!tag) return;
+  tag.style.display = text ? "block" : "none";
+  tag.textContent = text ? (warn ? `⚠ ${text}` : text) : "";
+  // Darker amber on the pale chip: 5.3:1 (the lighter warning amber is 3.3:1, below WCAG AA for text).
+  tag.style.background = warn ? "#fbeccf" : "#ffffff";
+  tag.style.color = warn ? "#8a5600" : "#1b2125";
+  tag.style.borderColor = warn ? COLORS.warn : "#d5d9d0";
+  if (sym) sym.style.outline = warn ? `3px solid ${COLORS.warn}` : "";
+}
+
+/** Purpose: switch an end grip between its parallel and tapered symbol, label and hint after a tap. */
+export function setGripKind(el: HTMLElement, kind: string) {
+  if (el.dataset.grip === kind) return;
+  const fresh = stationGripElement(kind);
+  const svg = el.querySelector("svg");
+  const angle = svg?.style.transform ?? "";
+  el.dataset.grip = kind;
+  el.setAttribute("aria-label", fresh.getAttribute("aria-label") ?? "");
+  el.title = fresh.title;
+  const sym = el.querySelector(".grip-symbol");
+  const next = fresh.querySelector(".grip-symbol");
+  if (sym && next) {
+    sym.innerHTML = next.innerHTML;
+    const s2 = sym.querySelector("svg");
+    if (s2) s2.style.transform = angle;
+  }
+}
+
+export function handleElement(kind: string, selected: boolean): HTMLElement {
+  if (STATION_GRIPS.has(kind)) return stationGripElement(kind);
+  const el = document.createElement("div");
+  el.setAttribute("role", "button");
+  el.setAttribute("aria-label", tNow("rail.handle.track", { kind: kind.replace("_", " ") }));
+  const lead = kind === "lead_start" || kind === "lead_end";
   // The point picked for editing is filled and larger, so it reads as the one the panel edits (Homlo).
   Object.assign(el.style, {
     width: selected ? "17px" : "13px",
@@ -91,12 +194,7 @@ export function handleElement(kind: string, selected: boolean): HTMLElement {
     cursor: "grab",
   });
   if (selected) el.dataset.selected = "true";
-  el.title =
-    kind === "rotate"
-      ? tNow("rail.handle.rotateHint")
-      : lead
-        ? tNow("rail.handle.leadHint")
-        : tNow("rail.handle.moveHint");
+  el.title = lead ? tNow("rail.handle.leadHint") : tNow("rail.handle.moveHint");
   return el;
 }
 
