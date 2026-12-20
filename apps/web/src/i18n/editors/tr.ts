@@ -262,6 +262,7 @@ export const editorsTr = {
   "rail.switchesNone": "Henüz makas yok. Makas veya Makas bağlantısı aracıyla bir tane yerleştirin.",
   "rail.switchItem": "{track} üzerinde {at} noktasında {kind}",
   "rail.kind.doubleJunction": "Çift hat ayrımı",
+  "rail.kind.merge": "Tek hatta birleşme",
   "rail.positionAlong": "Ray boyunca konum",
   "rail.otherSide": "Diğer taraf",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -528,6 +529,8 @@ export const editorsTr = {
     "Bir hattı orada bölmek için üzerine, iki hattı birleştirmek için uç uca buluştukları yere tıklayın.",
   "rail.edit.splitDone": "Hat {a} ikiye bölündü: bölmeden sonraki kısım hat {b}. Trenler yine geçer.",
   "rail.edit.splitMoved": "Tıklamadan {m} m ötede, en yakın düz ve eğimsiz kesimde bölündü.",
+  "rail.say.mergeNoRoom":
+    "Çift hattın burada tek hatta birleşmesi için tek hattın yanından önce yaklaşık {need} m düz hat gerekir. Daha geride bir nokta ekleyin veya daha uzakta bitirin.",
   "rail.say.sideTurnout":
     "Hat, yeni bir makasla {track} numaralı hatta biter. Değiştirmek için makası seçin.",
   "rail.edit.joinDone": "Hat {a} ve {b}, hat {a} olarak birleştirildi.",

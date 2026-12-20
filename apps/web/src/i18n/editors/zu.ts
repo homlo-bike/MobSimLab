@@ -283,6 +283,7 @@ export const editorsZu = {
   "rail.switchesNone": "Awekho amaswishi okwamanje. Faka elilodwa ngethuluzi le-Turnout noma le-Crossover.",
   "rail.switchItem": "{kind} ku-{track} ku-{at}",
   "rail.kind.doubleJunction": "Ihlanganiso eliphindwe kabili",
+  "rail.kind.merge": "Ukuhlanganisa kube ujantshi owodwa",
   "rail.positionAlong": "Indawo kujantshi",
   "rail.otherSide": "Olunye uhlangothi",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -561,6 +562,8 @@ export const editorsZu = {
     "Ujantshi {a} uhlukaniswe kabili: ingxenye engemva kokuhlukanisa ingujantshi {b}. Izitimela zisadlula.",
   "rail.edit.splitMoved":
     "Kuhlukaniswe ku-{m} m ukusuka lapho uchofoze khona, engxenyeni eqondile neyisicaba eseduze.",
+  "rail.say.mergeNoRoom":
+    "Umzila ophindiwe lapha udinga cishe u-m {need} kajantshi oqondile ngaphambi kohlangothi lukajantshi owodwa ukuze uhlangane nawo. Engeza iphuzu ngemuva kakhulu, noma uqede kude kakhulu.",
   "rail.say.sideTurnout":
     "Ujantshi uphela kujantshi {track} ngesiguquli esisha. Khetha isiguquli ukuze usishintshe.",
   "rail.edit.joinDone": "Ojantshi {a} no-{b} baxhunywe baba ujantshi {a}.",

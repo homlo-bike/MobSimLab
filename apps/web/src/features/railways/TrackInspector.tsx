@@ -4,6 +4,7 @@ import { useI18n, withNodes } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { update } from "./doc";
 import { withTrackCount } from "./trackEnds";
+import { withoutMerges } from "./merges";
 import { TurnoutSwapOffer } from "./TurnoutSwapOffer";
 import { YardControl } from "./YardControl";
 import { COLORS, fmtM, fmtTime, LEVEL_LABEL, POWER } from "./modes";
@@ -88,7 +89,14 @@ export function TrackInspector({ t: track, doc, view, actions: a }: Props & { t:
           { id: 1, label: tr("rail.single") },
           { id: 2, label: tr("rail.double") },
         ]}
-        onChange={(tracks) => set((x) => withTrackCount(x, tracks, view.connections))}
+        // A single track has nothing to merge: its merges go, and the tracks from their legs end where they were.
+        onChange={(tracks) =>
+          a.setDoc(
+            update(tracks === 1 ? withoutMerges(doc, t.id) : doc, "tracks", t.id, (x) =>
+              withTrackCount(x, tracks, view.connections),
+            ),
+          )
+        }
       />
       {t.tracks === 2 && t.use === "running" && tv && (
         <SingleStretches t={t} length={tv.length_m} set={set} />

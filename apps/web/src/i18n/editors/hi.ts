@@ -276,6 +276,7 @@ export const editorsHi = {
   "rail.switchesNone": "अभी कोई स्विच नहीं। टर्नआउट या क्रॉसओवर टूल से एक लगाएँ।",
   "rail.switchItem": "{track} पर {at} पर {kind}",
   "rail.kind.doubleJunction": "डबल जंक्शन",
+  "rail.kind.merge": "एक पटरी में विलय",
   "rail.positionAlong": "पटरी पर स्थिति",
   "rail.otherSide": "दूसरी ओर",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -541,6 +542,8 @@ export const editorsHi = {
   "rail.edit.splitDone":
     "ट्रैक {a} दो भागों में विभाजित: विभाजन के बाद का भाग ट्रैक {b} है। ट्रेनें अब भी गुज़रती हैं।",
   "rail.edit.splitMoved": "क्लिक से {m} मी दूर, निकटतम सीधे और समतल हिस्से पर विभाजित किया गया।",
+  "rail.say.mergeNoRoom":
+    "यहाँ सिंगल ट्रैक में विलय के लिए डबल ट्रैक को उसके किनारे से पहले लगभग {need} मी सीधा ट्रैक चाहिए। कोई बिंदु और पीछे जोड़ें या और दूर समाप्त करें।",
   "rail.say.sideTurnout": "ट्रैक एक नए कांटे से ट्रैक {track} पर समाप्त होता है। बदलने के लिए कांटा चुनें।",
   "rail.edit.joinDone": "ट्रैक {a} और {b} जोड़कर ट्रैक {a} बनाया गया।",
   "rail.edit.singlesDone": "ट्रैक {a} अब दो एकल ट्रैक {a} और {b} है, जिन्हें अलग किया जा सकता है।",

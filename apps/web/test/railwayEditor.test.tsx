@@ -2699,6 +2699,8 @@ describe("Railway editor", () => {
     // leaves to the right (east) of the track drawn northwards and faces back south, towards where it comes from.
     const mid = centre[Math.floor(centre.length / 2)]!;
     fireEvent.keyDown(window, { key: "t" });
+    // A single track: a double track there would merge into a short single track to the turnout (Homlo, 20 Dec 2026).
+    fireEvent.click((await screen.findAllByRole("radio", { name: "Single" }))[0]!);
     click([mid[0] + 300 / 70_000, mid[1] - 200 / 111_000]);
     expect(await screen.findByText("Drawing track")).toBeTruthy();
     click(mid);

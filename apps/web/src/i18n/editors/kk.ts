@@ -275,6 +275,7 @@ export const editorsKk = {
   "rail.switchesNone": "Әзірге бағыттама жоқ. Бағыттама не айқастыру құралымен орнатыңыз.",
   "rail.switchItem": "{track} бойында {at} жерде {kind}",
   "rail.kind.doubleJunction": "Қос тармақталу",
+  "rail.kind.merge": "Бір жолға қосылу",
   "rail.positionAlong": "Жолдағы орны",
   "rail.otherSide": "Екінші жақ",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -542,6 +543,8 @@ export const editorsKk = {
   "rail.edit.splitDone":
     "{a} жолы екіге бөлінді: бөлінуден кейінгі бөлігі — {b} жолы. Пойыздар әлі де өтеді.",
   "rail.edit.splitMoved": "Шертуден {m} м жерде, ең жақын түзу әрі тегіс бөлікте бөлінді.",
+  "rail.say.mergeNoRoom":
+    "Мұнда бір жолға қосылу үшін қос жолға оның бүйірінен бұрын шамамен {need} м түзу жол керек. Нүктені арырақ артқа қосыңыз немесе алысырақ аяқтаңыз.",
   "rail.say.sideTurnout": "Жол {track} жолына жаңа бағыттамамен қосылады. Өзгерту үшін бағыттаманы таңдаңыз.",
   "rail.edit.joinDone": "{a} және {b} жолдары {a} жолына қосылды.",
   "rail.edit.singlesDone":

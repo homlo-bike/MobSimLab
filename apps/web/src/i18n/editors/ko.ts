@@ -256,6 +256,7 @@ export const editorsKo = {
   "rail.switchesNone": "아직 분기기가 없습니다. 분기기 또는 건넘선 도구로 배치하세요.",
   "rail.switchItem": "{track}의 {at} 지점 {kind}",
   "rail.kind.doubleJunction": "복선 분기",
+  "rail.kind.merge": "단선 합류",
   "rail.positionAlong": "선로상 위치",
   "rail.otherSide": "반대쪽",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -512,6 +513,8 @@ export const editorsKo = {
   "rail.edit.splitDone":
     "선로 {a}를 둘로 분할했습니다. 분할 지점 뒤 부분은 선로 {b}입니다. 열차는 계속 통과합니다.",
   "rail.edit.splitMoved": "클릭한 곳에서 {m} m 떨어진 가장 가까운 직선 평탄 구간에서 나눴습니다.",
+  "rail.say.mergeNoRoom":
+    "여기서 단선으로 합류하려면 단선 옆까지 약 {need} m의 직선 복선이 필요합니다. 더 뒤에 점을 추가하거나 더 멀리서 끝내세요.",
   "rail.say.sideTurnout": "선로가 새 분기기로 선로 {track}에 연결됩니다. 바꾸려면 분기기를 선택하세요.",
   "rail.edit.joinDone": "선로 {a}와 {b}를 선로 {a}로 연결했습니다.",
   "rail.edit.singlesDone": "선로 {a}는 이제 서로 떨어뜨릴 수 있는 두 단선 {a}와 {b}입니다.",

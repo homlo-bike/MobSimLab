@@ -259,6 +259,7 @@ export const editorsYo = {
   "rail.switchesNone": "Kò sí ìyípadà ọ̀nà síbẹ̀. Fi ọ̀kan sí pẹ̀lú irinṣẹ́ Turnout tàbí Crossover.",
   "rail.switchItem": "{kind} lórí {track} ní {at}",
   "rail.kind.doubleJunction": "Ìsopọ̀ méjì",
+  "rail.kind.merge": "Ìdàpọ̀ sí ọ̀nà kan",
   "rail.positionAlong": "Ipò lórí ojú irin",
   "rail.otherSide": "Ẹ̀gbẹ́ kejì",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -519,6 +520,8 @@ export const editorsYo = {
     "Tẹ ọ̀nà kan láti pín in níbẹ̀, tàbí tẹ ibi tí ọ̀nà méjì ti pàdé ní òpin sí òpin láti so wọ́n pọ̀.",
   "rail.edit.splitDone": "A ti pín ọ̀nà {a} sí méjì: apá tó wà lẹ́yìn ìpín ni ọ̀nà {b}. Ọkọ̀ ojú irin ṣì ń kọjá.",
   "rail.edit.splitMoved": "A pín in ní mítà {m} sí ibi tí o tẹ̀, ní apá tó tọ́ tó sì tẹ́jú tó súnmọ́ jùlọ.",
+  "rail.say.mergeNoRoom":
+    "Ojú irin oníméjì nílò nǹkan bí m {need} ti ọ̀nà títọ́ ṣáájú ẹ̀gbẹ́ ọ̀nà kan láti dàpọ̀ mọ́ ọn níbí. Fi ààmì kan kún sẹ́yìn síi, tàbí parí rẹ̀ jìnnà síi.",
   "rail.say.sideTurnout": "Ọ̀nà náà parí sí ọ̀nà {track} pẹ̀lú ìyípadà ọ̀nà tuntun. Yan án láti yí i padà.",
   "rail.edit.joinDone": "A ti so ọ̀nà {a} àti {b} pọ̀ di ọ̀nà {a}.",
   "rail.edit.singlesDone": "Ọ̀nà {a} ti di ọ̀nà ẹyọkan méjì báyìí, {a} àti {b}, tí a lè yà sọ́tọ̀.",

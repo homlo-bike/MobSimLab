@@ -275,6 +275,7 @@ export const editorsUr = {
   "rail.switchesNone": "ابھی کوئی سوئچ نہیں۔ ٹرن آؤٹ یا کراس اوور ٹول سے ایک لگائیں۔",
   "rail.switchItem": "{track} پر {at} پر {kind}",
   "rail.kind.doubleJunction": "ڈبل جنکشن",
+  "rail.kind.merge": "ایک پٹڑی میں انضمام",
   "rail.positionAlong": "پٹری پر مقام",
   "rail.otherSide": "دوسری طرف",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -538,6 +539,8 @@ export const editorsUr = {
   "rail.edit.splitDone":
     "پٹری {a} دو حصوں میں تقسیم ہو گئی: تقسیم کے بعد والا حصہ پٹری {b} ہے۔ ٹرینیں اب بھی گزرتی ہیں۔",
   "rail.edit.splitMoved": "کلک سے {m} میٹر پر، قریب ترین سیدھے اور ہموار حصے پر تقسیم کیا گیا۔",
+  "rail.say.mergeNoRoom":
+    "یہاں سنگل ٹریک میں ضم ہونے کے لیے ڈبل ٹریک کو اس کے پہلو سے پہلے تقریباً {need} میٹر سیدھا ٹریک درکار ہے۔ کوئی نقطہ مزید پیچھے لگائیں یا مزید دور ختم کریں۔",
   "rail.say.sideTurnout":
     "ٹریک ایک نئے کانٹے کے ذریعے ٹریک {track} پر ختم ہوتا ہے۔ اسے بدلنے کے لیے کانٹا منتخب کریں۔",
   "rail.edit.joinDone": "پٹریاں {a} اور {b} جڑ کر پٹری {a} بن گئیں۔",

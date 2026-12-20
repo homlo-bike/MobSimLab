@@ -278,6 +278,7 @@ export const editorsNl = {
   "rail.switchesNone": "Nog geen wissels. Plaats er een met het gereedschap Wissel of Overloopwissel.",
   "rail.switchItem": "{kind} op {track} bij {at}",
   "rail.kind.doubleJunction": "Dubbele aftakking",
+  "rail.kind.merge": "Samenvoeging naar enkelspoor",
   "rail.positionAlong": "Positie langs het spoor",
   "rail.otherSide": "Andere kant",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -553,6 +554,8 @@ export const editorsNl = {
   "rail.edit.splitDone":
     "Spoor {a} in tweeën gesplitst: het deel na de splitsing is spoor {b}. Treinen rijden nog steeds door.",
   "rail.edit.splitMoved": "Gesplitst {m} m van de klik, op het dichtstbijzijnde rechte, vlakke stuk.",
+  "rail.say.mergeNoRoom":
+    "Een dubbelspoor heeft hier ongeveer {need} m recht spoor nodig voor de zijkant van het enkelspoor om erin samen te voegen. Zet een punt verder terug of eindig verder weg.",
   "rail.say.sideTurnout":
     "Het spoor eindigt op spoor {track} met een nieuwe wissel. Selecteer de wissel om hem te wijzigen.",
   "rail.edit.joinDone": "Sporen {a} en {b} gekoppeld tot spoor {a}.",

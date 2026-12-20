@@ -311,6 +311,7 @@ export const editorsRu = {
   "rail.switchesNone": "Стрелок пока нет. Поставьте стрелку инструментом «Стрелка» или «Съезд».",
   "rail.switchItem": "{kind} на {track}, {at}",
   "rail.kind.doubleJunction": "Двухпутное ответвление",
+  "rail.kind.merge": "Слияние в один путь",
   "rail.positionAlong": "Положение на пути",
   "rail.otherSide": "Другая сторона",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -588,6 +589,8 @@ export const editorsRu = {
   "rail.edit.splitDone":
     "Путь {a} разделён на два: часть после разделения — путь {b}. Поезда по-прежнему проходят.",
   "rail.edit.splitMoved": "Разделено в {m} м от щелчка, на ближайшем прямом ровном участке.",
+  "rail.say.mergeNoRoom":
+    "Двухпутному участку здесь нужно около {need} м прямого пути до однопутного, чтобы слиться с ним. Добавьте точку дальше назад или закончите дальше.",
   "rail.say.sideTurnout":
     "Путь заканчивается на пути {track} новой стрелкой. Выберите стрелку, чтобы изменить её.",
   "rail.edit.joinDone": "Пути {a} и {b} соединены в путь {a}.",
