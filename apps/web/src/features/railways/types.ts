@@ -83,6 +83,17 @@ export interface Station {
   separate?: boolean;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
+  /** Radius of the station's one constant curve, m: positive turns left looking along the rotation; absent = straight. */
+  curve_radius_m?: number | null;
+  /** The ends behind and ahead of the rotation: parallel (absent) or tapered. */
+  ends?: [StationEnd, StationEnd];
+}
+
+/** One end of a station: the tracks round an island close up to the normal spacing when tapered. */
+export interface StationEnd {
+  taper?: boolean;
+  /** How far past the platform end the tracks are back at the normal spacing, m; absent = automatic. */
+  taper_length_m?: number | null;
 }
 
 export type Anchor =
@@ -563,7 +574,35 @@ export type HandleView =
       lonlat: LonLat;
       level: Level;
     }
-  | { station: number; kind: "rotate"; lonlat: LonLat };
+  | { station: number; kind: "rotate" | "bend"; lonlat: LonLat }
+  | { station: number; kind: "end_taper" | "end_parallel"; end: 0 | 1; lonlat: LonLat };
+
+/** A station's curve and ends as built, and the limits its grips keep to (engine `station_shape`). */
+export interface StationShapeView {
+  /** Built radius of the centre line, m (signed like the document's); null = straight. */
+  curve_radius_m: number | null;
+  /** Smallest radius of a platform track, m; null = straight. */
+  platform_radius_m: number | null;
+  /** Extra gap at the doors from the curve, mm. */
+  door_gap_mm: number;
+  /** Platform length at full width, between the tapers, m. */
+  usable_platform_m: number;
+  platform_length_m: number;
+  /** Whether an end can taper (tracks round an island to bring together). */
+  can_taper: boolean;
+  ends: { taper: boolean; past_platform_m: number; radius_m: number | null; into_platform_m: number }[];
+  /** Shortest taper past the platform end before the curves reach into it, and the automatic one, m. */
+  taper_min_m: number;
+  taper_auto_m: number;
+  /** How far the outermost track moves at a tapered end, m. */
+  max_delta_m: number;
+  min_radius_m: number;
+  recommended_radius_m: number;
+  platform_min_radius_m: number;
+  /** Half the station box width and the largest track offset, m: where the grips sit and the tightest curve. */
+  half_width_m: number;
+  inner_offset_m: number;
+}
 
 export interface CurveView {
   pi: number | null;
@@ -631,6 +670,8 @@ export interface StationView {
   mode: RailMode;
   /** The station's level rail top and the ground along it, m above sea level; absent or null without terrain. */
   height?: { rail_m: number; ground_min_m: number; ground_max_m: number } | null;
+  /** Curve and ends as built. */
+  shape?: StationShapeView;
 }
 
 export interface SwitchView {

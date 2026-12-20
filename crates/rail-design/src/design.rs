@@ -2252,7 +2252,7 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
     // near the station are looked along (every station against every point of every track took a fifth of a
     // large railway's build: Syria, 17 Dec).
     for st in &dz.stations {
-        let reach = st.half_len.hypot(st.half_w);
+        let reach = st.ends[0].reach.max(st.ends[1].reach).hypot(st.half_w);
         let near = BBox {
             min: P2::new(st.centre.x - reach, st.centre.y - reach),
             max: P2::new(st.centre.x + reach, st.centre.y + reach),
@@ -2268,9 +2268,10 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 continue;
             }
             let hit = g.centre.iter().find(|q| {
-                let r = q.p.sub(st.centre);
-                r.dot(st.u).abs() < st.half_len - 1.0
-                    && r.dot(st.v).abs() < st.half_w
+                let (a, n) = st.local(q.p);
+                a > st.end_a(0) + 1.0
+                    && a < st.end_a(1) - 1.0
+                    && n.abs() < st.half_w
                     && g.order_at(q.s) == st.level.order()
             });
             if let Some(q) = hit {
@@ -2304,12 +2305,14 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 .unwrap_or((p.platform_length_m - p.stopping_tolerance_m).max(1.0))
         };
         let tolerance = p.stopping_tolerance_m;
-        if doc.platform_length_m < train + tolerance {
+        // Tapered tips are too narrow to board from: only the full-width platform counts.
+        let usable = st.usable_platform_m();
+        if usable < train + tolerance {
             iss.push(Issue::error(
                 msg!(
                     "rail.station.platform_short",
                     station = doc.name.clone(),
-                    platform = fmt_m(doc.platform_length_m),
+                    platform = fmt_m(usable),
                     train = fmt_m(train),
                     tolerance = fmt_m(tolerance)
                 ),
@@ -2330,6 +2333,28 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 Some(st.centre),
                 st.id,
             ));
+        }
+        // Tracks closing up on reverse curves tighter than the mode recommends.
+        for e in [0u8, 1] {
+            let end = &st.ends[e as usize];
+            if end.taper && end.radius < p.recommended_radius_m - 0.5 {
+                let out = st.dir_at(st.end_a(e)).mul(if e == 1 { 1.0 } else { -1.0 });
+                let bearing = (90.0 - out.heading().to_degrees())
+                    .rem_euclid(360.0)
+                    .round()
+                    % 360.0;
+                iss.push(Issue::warning(
+                    msg!(
+                        "rail.station.taper_tight",
+                        station = doc.name.clone(),
+                        bearing = format!("{bearing:.0}°"),
+                        radius = fmt_m(end.radius),
+                        min = fmt_m(p.recommended_radius_m)
+                    ),
+                    Some(st.point(st.end_a(e), 0.0)),
+                    st.id,
+                ));
+            }
         }
         let at_end = |e: u8| {
             net.tracks
@@ -2355,7 +2380,7 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             let double = other
                 .iter()
                 .any(|id| dz.track(*id).is_some_and(|g| g.ntracks == 2));
-            let pos = st.point(if e == 1 { st.half_len } else { -st.half_len }, 0.0);
+            let pos = st.point(st.end_a(e), 0.0);
             if double && !has_crossover {
                 iss.push(Issue::error(
                     if e == 1 {
@@ -3696,6 +3721,8 @@ mod tests {
             island_platforms: 0,
             platform_length_m: 120.0,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
         let mut t = straight(2, (0.0, 0.0), (500.0, 0.0), Some(RailMode::Tram));
         t.start = Anchor::Station {
@@ -3918,6 +3945,8 @@ mod tests {
             island_platforms: 1,
             platform_length_m: 120.0,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
         let mut t = straight(2, (0.0, 0.0), (600.0, 0.0), Some(RailMode::Tram));
         t.start = Anchor::Station {
@@ -3947,6 +3976,8 @@ mod tests {
             island_platforms: 0,
             platform_length_m: 45.0,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
         let d = build(&net, None);
         assert!(d.stations[0].platform_radius_m().is_infinite());
@@ -3955,6 +3986,64 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.msg.key == "rail.station.platform_curved"));
+        // Curved tighter than the platform minimum: warned, with the real radius.
+        net.stations[0].curve_radius_m = Some(100.0);
+        let d = build(&net, None);
+        assert!(
+            d.stations[0].platform_radius_m() < d.params_for(RailMode::Tram).platform_min_radius_m
+        );
+        assert!(d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.station.platform_curved"));
+        // Gently curved: no warning.
+        net.stations[0].curve_radius_m = Some(-2000.0);
+        let d = build(&net, None);
+        assert!(!d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.station.platform_curved"));
+    }
+
+    #[test]
+    fn a_short_taper_warns_and_shortens_the_usable_platform() {
+        let mut net = Network::new(RailMode::Metro, [36.3, 33.5]);
+        net.stations.push(Station {
+            id: 1,
+            name: "Hijaz".into(),
+            x: 0.0,
+            y: 0.0,
+            rotation_deg: 0.0,
+            level: Level::Underground,
+            side_platforms: 0,
+            island_platforms: 1,
+            platform_length_m: 120.0,
+            mode: None,
+            curve_radius_m: None,
+            ends: [
+                Default::default(),
+                crate::model::StationEnd {
+                    taper: true,
+                    taper_length_m: Some(10.0),
+                },
+            ],
+        });
+        let d = build(&net, None);
+        assert!(d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.station.taper_tight"));
+        assert!(d.stations[0].usable_platform_m() < 120.0);
+        // The automatic taper keeps to the recommended radius: no warning.
+        net.stations[0].ends[1].taper_length_m = None;
+        let d = build(&net, None);
+        assert!(!d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.station.taper_tight"));
+        // The station tracks in the track graph follow the taper.
+        let topo = crate::topology::topology(&d);
+        assert!(!topo.sections.is_empty());
     }
 
     #[test]
@@ -3972,6 +4061,8 @@ mod tests {
                 island_platforms: 1,
                 platform_length_m: 170.0,
                 mode: None,
+                curve_radius_m: None,
+                ends: Default::default(),
             });
         }
         let short = |net: &Network| -> Vec<u32> {
@@ -4004,6 +4095,8 @@ mod tests {
             island_platforms: 1,
             platform_length_m: 120.0,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
         let at = |end: u8, track: usize| Anchor::Station {
             station: 1,
@@ -4047,6 +4140,8 @@ mod tests {
             island_platforms: 1,
             platform_length_m: 170.0,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
         let mut w = straight(2, (-3000.0, 0.0), (0.0, 0.0), None);
         w.tracks = 2;
@@ -4114,6 +4209,8 @@ mod tests {
             island_platforms: 1,
             platform_length_m: 120.0,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
         let at = |end: u8, track: usize| Anchor::Station {
             station: 1,

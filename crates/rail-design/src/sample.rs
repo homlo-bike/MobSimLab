@@ -75,6 +75,8 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
         island_platforms: if mode == RailMode::Tram { 0 } else { 1 },
         platform_length_m: p.platform_length_m,
         mode: None,
+        curve_radius_m: None,
+        ends: Default::default(),
     };
     let start_x = -0.5 * big;
     net.stations.push(station(1, "Riverside", start_x, 0.0, la));

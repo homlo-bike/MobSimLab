@@ -487,12 +487,11 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         let z = st.level.order();
         let sm = dz.station_mode(doc);
         let sp = dz.params_for(sm);
-        let box_ring = vec![
-            st.point(-st.half_len, -st.half_w),
-            st.point(st.half_len, -st.half_w),
-            st.point(st.half_len, st.half_w),
-            st.point(-st.half_len, st.half_w),
-        ];
+        // The box follows the station's curve: its right side, then its left side back.
+        let right_side = st.offset_points(-st.half_w);
+        let left_side = st.offset_points(st.half_w);
+        let mut box_ring = right_side.clone();
+        box_ring.extend(left_side.iter().rev());
         let kind = if st.level.underground() {
             "station_box"
         } else if st.level.elevated() {
@@ -516,11 +515,11 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 "deck_edge"
             };
             let props = json!({"kind": wall, "z": z, "ref": st.id, "deep": st.level == Level::Underground2});
-            ly.line("edges", &[box_ring[0], box_ring[1]], props.clone());
-            ly.line("edges", &[box_ring[3], box_ring[2]], props.clone());
+            ly.line("edges", &right_side, props.clone());
+            ly.line("edges", &left_side, props.clone());
             // End walls with openings where tracks leave.
             for end in [0u8, 1] {
-                let a = if end == 1 { st.half_len } else { -st.half_len };
+                let a = st.end_a(end);
                 let mut open: Vec<(f64, f64)> = Vec::new();
                 for t in &net.tracks {
                     for anc in [Some(&t.start), t.end.as_ref()].into_iter().flatten() {
@@ -533,7 +532,8 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                             if *station == st.id && *e == end {
                                 let ns: Vec<f64> = tracks
                                     .iter()
-                                    .filter_map(|i| st.tracks.get(*i).map(|t| t.n))
+                                    .filter(|i| **i < st.tracks.len())
+                                    .map(|i| st.track_n(*i, a))
                                     .collect();
                                 if let (Some(lo), Some(hi)) = (
                                     ns.iter().copied().reduce(f64::min),
@@ -562,26 +562,50 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 }
             }
         }
-        for pl in &st.platforms {
-            let ring = vec![
-                st.point(-st.platform_half, pl.n0),
-                st.point(st.platform_half, pl.n0),
-                st.point(st.platform_half, pl.n1),
-                st.point(-st.platform_half, pl.n1),
-            ];
+        for j in 0..st.platforms.len() {
             ly.polygon(
                 "platforms",
-                &ring,
+                &st.platform_ring(j),
                 json!({"kind": "platform", "z": z, "ref": st.id, "name": doc.name}),
             );
-            for n in [pl.n0, pl.n1] {
+            for left in [false, true] {
                 ly.line(
                     "platforms",
-                    &[
-                        st.point(-st.platform_half, n),
-                        st.point(st.platform_half, n),
-                    ],
+                    &st.platform_edge_points(j, left),
                     json!({"kind": "platform_edge", "z": z, "ref": st.id}),
+                );
+            }
+            // Tapered tips are too narrow to board from: drawn hatched, outside the usable length.
+            for e in [0u8, 1] {
+                let end = &st.ends[e as usize];
+                if !end.taper || end.start >= st.platform_half {
+                    continue;
+                }
+                let sg = if e == 1 { 1.0 } else { -1.0 };
+                let xs = st.stations_between(sg * end.start, sg * st.platform_half);
+                let wide: Vec<f64> = xs
+                    .into_iter()
+                    .filter(|a| {
+                        let (n0, n1) = st.platform_edges(j, *a);
+                        n1 - n0 >= 0.6
+                    })
+                    .collect();
+                if wide.len() < 2 {
+                    continue;
+                }
+                let mut tip: Vec<P2> = wide
+                    .iter()
+                    .map(|a| st.point(*a, st.platform_edges(j, *a).0))
+                    .collect();
+                tip.extend(
+                    wide.iter()
+                        .rev()
+                        .map(|a| st.point(*a, st.platform_edges(j, *a).1)),
+                );
+                ly.polygon(
+                    "platforms",
+                    &tip,
+                    json!({"kind": "platform_tip", "z": z, "ref": st.id}),
                 );
             }
         }
@@ -592,7 +616,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         );
         let embedded = sm.street_running() && st.level == Level::Street;
         for (i, t) in st.tracks.iter().enumerate() {
-            let pts = with_headings(&[st.point(-st.half_len, t.n), st.point(st.half_len, t.n)]);
+            let pts = with_headings(&st.track_points(i));
             let third_side = if t.platform_left { -1.0 } else { 1.0 };
             pieces.push((
                 pts,
@@ -604,7 +628,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         }
         ly.line(
             "corridors",
-            &[st.point(-st.half_len, 0.0), st.point(st.half_len, 0.0)],
+            &st.offset_points(0.0),
             json!({"kind": "station", "z": z, "ref": st.id, "underground": st.level.underground()}),
         );
     }
@@ -1255,6 +1279,23 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     for (st, doc) in dz.stations.iter().zip(&net.stations) {
         let rot = st.point(0.0, st.half_w + 14.0);
         handles.push(json!({"station": doc.id, "kind": "rotate", "lonlat": ly.ll(rot)}));
+        // The bend grip faces the rotation grip across the station; the end grips sit past each end,
+        // only where an end can taper (tracks round an island to bring together).
+        let bend = st.point(0.0, -(st.half_w + 14.0));
+        handles.push(json!({"station": doc.id, "kind": "bend", "lonlat": ly.ll(bend)}));
+        if st.max_delta > 0.0 {
+            for e in [0u8, 1] {
+                let sg = if e == 1 { 1.0 } else { -1.0 };
+                let at = st.point(st.end_a(e) + sg * 10.0, 0.0);
+                let kind = if st.ends[e as usize].taper {
+                    "end_taper"
+                } else {
+                    "end_parallel"
+                };
+                handles
+                    .push(json!({"station": doc.id, "kind": kind, "end": e, "lonlat": ly.ll(at)}));
+            }
+        }
     }
 
     let stations: Vec<Value> = dz
@@ -1289,9 +1330,10 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             json!({
                 "id": doc.id, "name": doc.name, "tracks": st.tracks.len(),
                 "platform_edges": st.tracks.iter().filter(|t| t.platform_left || t.platform_right).count(),
-                "layout": layout.join(" "), "box_length_m": st.half_len * 2.0, "box_width_m": st.half_w * 2.0,
+                "layout": layout.join(" "), "box_length_m": st.end_a(1) - st.end_a(0), "box_width_m": st.half_w * 2.0,
                 "platform_height_mm": dz.params_for(dz.station_mode(doc)).platform_height_mm, "lonlat": ly.ll(st.centre),
                 "mode": dz.station_mode(doc),
+                "shape": station_shape(st, dz.params_for(dz.station_mode(doc))),
                 "height": dz.heights.stations.get(&st.id).map(|h| json!({
                     "rail_m": h.rail_m, "ground_min_m": h.ground_min_m, "ground_max_m": h.ground_max_m})),
             })
@@ -1397,11 +1439,11 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         .tracks
         .iter()
         .flat_map(|g| g.centre.iter().map(|q| q.p))
-        .chain(dz.stations.iter().flat_map(|s| {
-            [-1.0, 1.0]
-                .into_iter()
-                .map(move |k| s.centre.add(s.u.mul(k * s.half_len)))
-        }))
+        .chain(
+            dz.stations
+                .iter()
+                .flat_map(|s| [0u8, 1].into_iter().map(move |e| s.point(s.end_a(e), 0.0))),
+        )
         .collect();
     let bbox = if all.is_empty() {
         Value::Null
@@ -1638,6 +1680,49 @@ fn built_parts(s0: f64, s1: f64, dropped: &[[f64; 2]]) -> Vec<[f64; 2]> {
             .collect();
     }
     out
+}
+
+/// Purpose: what the station panel shows about a station's curve and ends, with the limits its grips
+/// keep to. Output: JSON (radii in m, the door gap in mm; infinite radii as null).
+fn station_shape(st: &crate::station::StationGeo, p: &crate::params::ModeParams) -> Value {
+    let fin = |r: f64| {
+        if r.is_finite() {
+            json!(rd1(r))
+        } else {
+            Value::Null
+        }
+    };
+    let (taper_min, taper_auto) = crate::station::taper_bounds(p, st.max_delta);
+    let ends: Vec<Value> = st
+        .ends
+        .iter()
+        .map(|e| {
+            json!({"taper": e.taper, "past_platform_m": rd1(e.reach - st.platform_half),
+                   "radius_m": fin(e.radius), "into_platform_m": rd1((st.platform_half - e.start).max(0.0))})
+        })
+        .collect();
+    json!({
+        "curve_radius_m": if st.k == 0.0 { Value::Null } else { json!(rd1(1.0 / st.k)) },
+        "platform_radius_m": fin(st.platform_radius_m()),
+        "door_gap_mm": st.curve_gap_mm().round(),
+        "usable_platform_m": rd1(st.usable_platform_m()),
+        "platform_length_m": rd1(2.0 * st.platform_half),
+        "can_taper": st.max_delta > 0.0,
+        "max_delta_m": st.max_delta,
+        "ends": ends,
+        "taper_min_m": rd1(taper_min),
+        "taper_auto_m": rd1(taper_auto),
+        "min_radius_m": p.min_radius_m,
+        "recommended_radius_m": p.recommended_radius_m,
+        "platform_min_radius_m": p.platform_min_radius_m,
+        "half_width_m": rd1(st.half_w),
+        "inner_offset_m": rd1(st.tracks.iter().map(|t| t.n.abs()).fold(0.0, f64::max)),
+    })
+}
+
+/// Purpose: a number rounded to 0.1.
+fn rd1(x: f64) -> f64 {
+    (x * 10.0).round() / 10.0
 }
 
 #[cfg(test)]

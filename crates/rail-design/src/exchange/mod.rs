@@ -129,9 +129,8 @@ pub struct StationOut {
     pub heading: f64,
     /// Rail top at the station, m above the geoid; None without terrain.
     pub rail_m: Option<f64>,
-    /// Platforms: (offset of the right edge, offset of the left edge) across the station, m, and their
-    /// half length along it.
-    pub platforms: Vec<(f64, f64, f64)>,
+    /// Platform outlines in the station's frame (x along the heading, y to the left), m.
+    pub platforms: Vec<Vec<P2>>,
     /// Platform height above the rail, m.
     pub platform_height_m: f64,
 }
@@ -403,26 +402,34 @@ pub fn collect(dz: &Design) -> Exchange {
             doc.name.trim().to_string()
         };
         let rail = dz.heights.stations.get(&st.id).map(|h| h.rail_m);
-        for (i, t) in st.tracks.iter().enumerate() {
-            let (a, b) = (st.point(-st.half_len, t.n), st.point(st.half_len, t.n));
-            let h = st.u.heading();
-            let len = a.dist(b);
+        for i in 0..st.tracks.len() {
+            // A straight station track is one line; a curved or tapered one is a chain of short lines.
+            let pts = st.track_points(i);
+            let mut horizontal = Vec::new();
+            let mut len = 0.0;
+            for w in pts.windows(2) {
+                let (a, b) = (w[0], w[1]);
+                let h = b.sub(a).heading();
+                let l = a.dist(b);
+                horizontal.push(HElement {
+                    kind: HKind::Line,
+                    start: a,
+                    end: b,
+                    h0: h,
+                    h1: h,
+                    length: l,
+                    s0: len,
+                    left: false,
+                });
+                len += l;
+            }
             alignments.push(Alignment {
                 name: unique(format!("{name} track {}", i + 1)),
                 id: st.id,
                 station_track: true,
                 tracks: 1,
                 spacing: 0.0,
-                horizontal: vec![HElement {
-                    kind: HKind::Line,
-                    start: a,
-                    end: b,
-                    h0: h,
-                    h1: h,
-                    length: len,
-                    s0: 0.0,
-                    left: false,
-                }],
+                horizontal,
                 vertical: rail
                     .map(|z| {
                         vec![
@@ -447,10 +454,17 @@ pub fn collect(dz: &Design) -> Exchange {
             centre: st.centre,
             heading: st.u.heading(),
             rail_m: rail,
-            platforms: st
-                .platforms
-                .iter()
-                .map(|p| (p.n0, p.n1, st.platform_half))
+            platforms: (0..st.platforms.len())
+                .map(|j| {
+                    // In the station's own frame: x along the heading, y to the left.
+                    st.platform_ring(j)
+                        .into_iter()
+                        .map(|q| {
+                            let d = q.sub(st.centre);
+                            P2::new(d.dot(st.u), d.dot(st.v))
+                        })
+                        .collect()
+                })
                 .collect(),
             platform_height_m: dz.params_for(dz.station_mode(doc)).platform_height_mm / 1000.0,
         });
