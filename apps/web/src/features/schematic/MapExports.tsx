@@ -9,18 +9,23 @@ import { EMPTY_SCHEMATIC, LABEL_SIZE, labelSizeOf, type SchematicDoc, useModeLab
 import { pluginVehicleFacts, useLineProfile, withPluginVehicles, withRailDetails } from "./details";
 import type { SavedPluginLine } from "../../kits/saved";
 import { download, fileName, MIN_NAME_PT, MIN_NAME_PX, pngImage, printSvg, svgText } from "./export";
-import { schematicNetwork } from "./lines";
+import { type Layer, schematicNetwork } from "./lines";
 import { NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
+import { onlyLayers, viewsOf } from "./views";
 import { loadWater, waterBox, type WaterLoader, type WaterShapes } from "./water";
 import { ConsoleLine } from "../../shell/messageConsole";
 import { AlignmentExports } from "../railways/AlignmentExports";
 
 type Kind = "svg" | "png" | "print";
 
-/** One export asked for: the network map (`line` null) or a line's strip map, and the file kind. */
+/**
+ * One export asked for: a network map (`line` null; the main map, or the project's other map `view`) or a line's
+ * strip map, and the file kind.
+ */
 interface Job {
   line: string | null;
+  view?: string;
   kind: Kind;
 }
 
@@ -73,13 +78,22 @@ export function MapExports({
   const [job, setJob] = useState<Job | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const start = (line: string | null, kind: Kind) => {
+  const start = (line: string | null, view: string | undefined, kind: Kind) => {
     setError(null);
     setNote(null);
-    setJob({ line, kind });
+    setJob({ line, view, kind });
   };
-  const rows: { line: string | null; label: string }[] = [
+  const views = viewsOf(doc);
+  const view = job?.view === undefined ? null : (views.find((v) => v.id === job.view) ?? null);
+  const viewLayers = view?.layers.join(",") ?? null;
+  // Kept between renders: the export waits on the map's water and details, which follow its network.
+  const jobNet = useMemo(
+    () => (viewLayers === null ? net : onlyLayers(net, viewLayers ? (viewLayers.split(",") as Layer[]) : [])),
+    [net, viewLayers],
+  );
+  const rows: { line: string | null; view?: string; label: string }[] = [
     { line: null, label: t("schematic.view.network") },
+    ...views.map((v) => ({ line: null, view: v.id, label: `${t("schematic.view.network")}: ${v.name}` })),
     ...net.lines.map((l) => ({
       line: l.id,
       label: `${t("schematic.view.line")}: ${l.name} · ${modeLabel(l.mode)}`,
@@ -101,7 +115,7 @@ export function MapExports({
         <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
           {rows.map((r) => (
             <li
-              key={r.line ?? ""}
+              key={r.view ?? r.line ?? ""}
               className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2 first:border-0 first:pt-0"
             >
               <span className="min-w-0 flex-1 basis-48 text-sm text-slate-800">{r.label}</span>
@@ -112,7 +126,7 @@ export function MapExports({
                     type="button"
                     className="btn"
                     disabled={job !== null}
-                    onClick={() => start(r.line, kind)}
+                    onClick={() => start(r.line, r.view, kind)}
                   >
                     {t(`schematic.${kind}`)}
                   </button>
@@ -127,12 +141,12 @@ export function MapExports({
       <ConsoleLine kind="system" source={t("tab.schematic")} text={note && !job ? note : null} />
       {job && (
         <ExportRun
-          key={`${job.line ?? ""}:${job.kind}`}
+          key={`${job.line ?? ""}:${job.view ?? ""}:${job.kind}`}
           job={job}
-          net={net}
+          net={jobNet}
           railway={railway}
-          doc={doc ?? EMPTY_SCHEMATIC}
-          projectName={projectName}
+          doc={view ?? doc ?? EMPTY_SCHEMATIC}
+          projectName={view ? `${projectName} · ${view.name}` : projectName}
           modeLabel={modeLabel}
           loadRail={loadRail}
           fetchHeights={fetchHeights}
@@ -266,7 +280,8 @@ function ExportRun({
     })();
   }, [ready, job, line, doc, projectName, t]);
 
-  const hidden = new Set(doc.hidden ?? []);
+  // Another map draws all of its own layers.
+  const hidden = new Set(job.view === undefined ? (doc.hidden ?? []) : []);
   return (
     // Drawn at full size but out of sight: the export reads the SVG's own width and height.
     <div aria-hidden="true" className="pointer-events-none fixed top-0 -left-[100000px] opacity-0">
