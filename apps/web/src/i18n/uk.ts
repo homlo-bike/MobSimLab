@@ -9,6 +9,7 @@ import { cargoBikeUk } from "./cargo-bike/uk";
 import { commentsUk } from "./comments/uk";
 import { apiTokensUk } from "./api-tokens/uk";
 import { liveUk } from "./live/uk";
+import { saveStatusUk } from "./save-status/uk";
 import { agentExtrasUk } from "./agent-extras/uk";
 import { agentSessionsUk } from "./agent-sessions/uk";
 import { versionHistoryUk } from "./version-history/uk";
@@ -653,6 +654,7 @@ export const uk: Messages = {
   ...commentsUk,
   ...apiTokensUk,
   ...liveUk,
+  ...saveStatusUk,
   ...agentExtrasUk,
   ...agentSessionsUk,
   ...versionHistoryUk,

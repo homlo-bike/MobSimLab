@@ -77,9 +77,7 @@ import { can, type ClashItem, type Project, type ProjectsApi } from "../projects
 import {
   BackIcon,
   CargoBikeIcon,
-  CheckCircleIcon,
   CloseIcon,
-  ErrorIcon,
   GearIcon,
   HistoryIcon,
   LayersIcon,
@@ -88,11 +86,9 @@ import {
   RedoIcon,
   SchematicIcon,
   StoryIcon,
-  SyncIcon,
   TableIcon,
   UndoIcon,
   MenuIcon,
-  WarningIcon,
 } from "../shell/icons";
 import { ProjectName } from "./ProjectName";
 import { VersionHistory } from "./VersionHistory";
@@ -165,7 +161,8 @@ import { setOwnVehicles } from "../features/fleet/registry";
 import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
-import { type Drawings, useDrawings } from "./useDrawings";
+import { useDrawings } from "./useDrawings";
+import { SaveStatus } from "./SaveStatus";
 import { TablesTab } from "./TablesTab";
 import { ScenariosContext, useScenarios } from "../features/scenarios/useScenarios";
 import { CreateTools } from "./CreateTools";
@@ -182,6 +179,7 @@ import {
   peerColor,
   type Selected,
   shapeBounds,
+  useDeviceOnline,
   useLive,
 } from "../collab/live";
 import { PeerOutlines } from "../collab/PeerOutlines";
@@ -588,6 +586,14 @@ export function Workspace({
       : (x.by?.displayName ?? null);
     drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
   });
+  // The device's network, which the save symbol shows at once; once it and the server are back, saves waiting to
+  // try again go at once.
+  const online = useDeviceOnline();
+  const resume = useRef(allDrawings.resume);
+  resume.current = allDrawings.resume;
+  useEffect(() => {
+    if (online && live.link === "up") resume.current();
+  }, [online, live.link]);
   // New comments and replies on all the person's projects; read again when this project's comments change.
   const notices = useCommentNotices(noticesApi, live.commentsPing);
   // The object selected in the tool in use, which the others see outlined on the map.
@@ -1447,6 +1453,8 @@ export function Workspace({
       {project && editable && drawings.loaded && (
         <SaveStatus
           drawings={drawings}
+          link={live.link}
+          online={online}
           pulse={changedNote}
           onRetry={() => {
             onRefreshSession?.();
@@ -2404,97 +2412,6 @@ export function Workspace({
         </WeekendContext.Provider>
       </PlannedModesProvider>
     </ScenariosContext.Provider>
-  );
-}
-
-/** Purpose: how the project's drawings stand against the server, beside the project name. */
-function SaveStatus({
-  drawings,
-  onRetry,
-  pulse,
-}: {
-  drawings: Drawings;
-  onRetry: () => void;
-  /** Someone else's save just loaded here: the check mark pulses in their colour, with what they saved. */
-  pulse: { text: string; colour: string } | null;
-}) {
-  const { t } = useI18n();
-  const s = drawings.status;
-  // Changes kept on this device came back on opening: say so for a while.
-  const [restoredNote, setRestoredNote] = useState(false);
-  useEffect(() => {
-    if (!drawings.restored) return;
-    setRestoredNote(true);
-    const timer = setTimeout(() => setRestoredNote(false), 10_000);
-    return () => clearTimeout(timer);
-  }, [drawings.restored]);
-  if (s === "conflict") return null;
-  // A symbol only (green check, grey arrows, yellow warning, red error) to leave the top bar to the project and
-  // its tabs; the words are its tooltip and are read out.
-  const failed = s === "failed";
-  const text = failed
-    ? t("save.failed", { error: drawings.error ?? "" })
-    : restoredNote && (s === "saved" || s === "saving")
-      ? t("save.restored")
-      : s === "saved"
-        ? t("save.saved")
-        : s === "saving"
-          ? t("save.saving")
-          : t("save.offline");
-  const icon = failed ? (
-    <ErrorIcon />
-  ) : s === "offline" ? (
-    <WarningIcon />
-  ) : s === "saving" ? (
-    <SyncIcon />
-  ) : (
-    <CheckCircleIcon />
-  );
-  const colour = failed
-    ? "text-red-600"
-    : s === "offline"
-      ? "text-amber-500"
-      : s === "saving"
-        ? "text-slate-400"
-        : "text-green-600";
-  // A refused save never reads as saved: its symbol is a button that tries again.
-  if (failed)
-    return (
-      <button
-        type="button"
-        className={`icon-btn shrink-0 ${colour}`}
-        aria-label={`${text} · ${t("save.retry")}`}
-        data-tour="save"
-        onClick={onRetry}
-      >
-        {icon}
-        <span role="status" className="sr-only">
-          {text}
-        </span>
-      </button>
-    );
-  const pulsing = pulse && s === "saved" && !restoredNote;
-  return (
-    <span
-      title={pulsing ? pulse.text : text}
-      data-tour="save"
-      data-save-status={s}
-      data-testid={pulsing ? "live-changed" : undefined}
-      className={`relative inline-flex h-8 w-7 shrink-0 items-center justify-center ${pulsing ? "" : colour}`}
-      style={pulsing ? { color: pulse.colour } : undefined}
-    >
-      {pulsing && (
-        <span
-          aria-hidden="true"
-          className="absolute inset-1 rounded-full opacity-40 motion-safe:animate-ping"
-          style={{ backgroundColor: pulse.colour }}
-        />
-      )}
-      <span className="relative inline-flex">{icon}</span>
-      <span role="status" className="sr-only">
-        {pulsing ? pulse.text : text}
-      </span>
-    </span>
   );
 }
 

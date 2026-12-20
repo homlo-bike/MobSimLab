@@ -9,6 +9,7 @@ import { cargoBikeAr } from "./cargo-bike/ar";
 import { commentsAr } from "./comments/ar";
 import { apiTokensAr } from "./api-tokens/ar";
 import { liveAr } from "./live/ar";
+import { saveStatusAr } from "./save-status/ar";
 import { agentExtrasAr } from "./agent-extras/ar";
 import { agentSessionsAr } from "./agent-sessions/ar";
 import { versionHistoryAr } from "./version-history/ar";
@@ -636,6 +637,7 @@ export const ar: Messages = {
   ...commentsAr,
   ...apiTokensAr,
   ...liveAr,
+  ...saveStatusAr,
   ...agentExtrasAr,
   ...agentSessionsAr,
   ...versionHistoryAr,

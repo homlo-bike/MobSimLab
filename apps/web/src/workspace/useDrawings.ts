@@ -26,6 +26,8 @@ interface Entry {
   /** The JSON the person confirmed saving although it removes most of the railway. */
   allowed: string | null;
   version: number | null;
+  /** When the server's version was saved (by anyone), ISO; null when the server has none. */
+  savedAt: string | null;
   dirty: boolean;
   inFlight: boolean;
   /** Bumped when the document is replaced from the server, so editors start again from it. */
@@ -155,6 +157,7 @@ const empty = (): Entry => ({
   removal: null,
   allowed: null,
   version: null,
+  savedAt: null,
   dirty: false,
   inFlight: false,
   generation: 0,
@@ -273,6 +276,7 @@ export function useDrawings(
           e.inFlight = false;
           e.sending = null;
           e.version = d.version;
+          e.savedAt = d.updatedAt ?? null;
           e.json = json;
           e.saved = doc;
           e.allowed = null;
@@ -407,6 +411,7 @@ export function useDrawings(
         now.saved = d.doc;
         now.removal = null;
         now.version = d.version;
+        now.savedAt = d.updatedAt ?? null;
         now.error = null;
         // The tool showing it opens again from the new drawing; undo no longer goes back over someone else's work.
         now.generation++;
@@ -465,6 +470,7 @@ export function useDrawings(
           e.json = JSON.stringify(d.doc);
           e.saved = d.doc;
           e.version = d.version;
+          e.savedAt = d.updatedAt ?? null;
         }
         // Changes left on this device by a reload, a closed tab or a crash.
         let back = 0;
@@ -526,6 +532,11 @@ export function useDrawings(
 
   const all = [...entries.current.entries()];
   const clashAt = all.find(([, e]) => e.clash !== undefined);
+  const pending = all.filter(([, e]) => e.dirty || e.inFlight).length;
+  const savedAt = all.reduce<string | null>(
+    (latest, [, e]) => (e.savedAt && (!latest || e.savedAt > latest) ? e.savedAt : latest),
+    null,
+  );
   const status: SaveStatus = clashAt
     ? "conflict"
     : all.some(([, e]) => e.error)
@@ -544,6 +555,10 @@ export function useDrawings(
     /** How many drawings came back from this device's unsaved changes when the project opened. */
     restored,
     status,
+    /** How many drawings have changes the server does not have yet (they are also kept on this device). */
+    pending,
+    /** When the newest drawing the server has was saved, by anyone, ISO; null before anything was saved. */
+    savedAt,
     /** The first save error the server gave, when it will not help to try again. */
     error: all.find(([, e]) => e.error)?.[1].error ?? null,
     clash: clashAt
@@ -613,6 +628,18 @@ export function useDrawings(
       }
       tick();
     },
+    /**
+     * Purpose: send at once the drawings waiting to try again after a failed save (the device or the server is
+     * back), instead of when their wait ends.
+     */
+    resume: () => {
+      for (const [k, e] of entries.current) {
+        if (e.failures === 0 || e.inFlight || !e.dirty || e.error) continue;
+        clearTimeout(e.timer);
+        e.timer = undefined;
+        push(k);
+      }
+    },
     /** Purpose: after a clash, save this person's drawing over the other one. */
     keepMine: () => {
       if (!clashAt) return;
@@ -632,6 +659,7 @@ export function useDrawings(
       e.saved = e.doc;
       e.removal = null;
       e.version = e.clash?.version ?? null;
+      e.savedAt = e.clash?.updatedAt ?? null;
       e.clash = undefined;
       e.dirty = false;
       e.generation++;

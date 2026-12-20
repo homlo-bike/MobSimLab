@@ -6,6 +6,7 @@ import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
 import { apiTokensEn } from "./api-tokens/en";
 import { liveEn } from "./live/en";
+import { saveStatusEn } from "./save-status/en";
 import { agentExtrasEn } from "./agent-extras/en";
 import { agentSessionsEn } from "./agent-sessions/en";
 import { versionHistoryEn } from "./version-history/en";
@@ -641,6 +642,7 @@ export const en = {
   ...commentsEn,
   ...apiTokensEn,
   ...liveEn,
+  ...saveStatusEn,
   ...agentExtrasEn,
   ...agentSessionsEn,
   ...versionHistoryEn,

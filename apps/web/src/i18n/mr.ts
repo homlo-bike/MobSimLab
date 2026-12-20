@@ -9,6 +9,7 @@ import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
 import { apiTokensMr } from "./api-tokens/mr";
 import { liveMr } from "./live/mr";
+import { saveStatusMr } from "./save-status/mr";
 import { agentExtrasMr } from "./agent-extras/mr";
 import { agentSessionsMr } from "./agent-sessions/mr";
 import { versionHistoryMr } from "./version-history/mr";
@@ -645,6 +646,7 @@ export const mr: Messages = {
   ...commentsMr,
   ...apiTokensMr,
   ...liveMr,
+  ...saveStatusMr,
   ...agentExtrasMr,
   ...agentSessionsMr,
   ...versionHistoryMr,

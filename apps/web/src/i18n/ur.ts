@@ -9,6 +9,7 @@ import { cargoBikeUr } from "./cargo-bike/ur";
 import { commentsUr } from "./comments/ur";
 import { apiTokensUr } from "./api-tokens/ur";
 import { liveUr } from "./live/ur";
+import { saveStatusUr } from "./save-status/ur";
 import { agentExtrasUr } from "./agent-extras/ur";
 import { agentSessionsUr } from "./agent-sessions/ur";
 import { versionHistoryUr } from "./version-history/ur";
@@ -651,6 +652,7 @@ export const ur: Messages = {
   ...commentsUr,
   ...apiTokensUr,
   ...liveUr,
+  ...saveStatusUr,
   ...agentExtrasUr,
   ...agentSessionsUr,
   ...versionHistoryUr,

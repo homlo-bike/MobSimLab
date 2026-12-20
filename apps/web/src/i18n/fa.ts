@@ -9,6 +9,7 @@ import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
 import { apiTokensFa } from "./api-tokens/fa";
 import { liveFa } from "./live/fa";
+import { saveStatusFa } from "./save-status/fa";
 import { agentExtrasFa } from "./agent-extras/fa";
 import { agentSessionsFa } from "./agent-sessions/fa";
 import { versionHistoryFa } from "./version-history/fa";
@@ -645,6 +646,7 @@ export const fa: Messages = {
   ...commentsFa,
   ...apiTokensFa,
   ...liveFa,
+  ...saveStatusFa,
   ...agentExtrasFa,
   ...agentSessionsFa,
   ...versionHistoryFa,

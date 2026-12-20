@@ -9,6 +9,7 @@ import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
 import { apiTokensAm } from "./api-tokens/am";
 import { liveAm } from "./live/am";
+import { saveStatusAm } from "./save-status/am";
 import { agentExtrasAm } from "./agent-extras/am";
 import { agentSessionsAm } from "./agent-sessions/am";
 import { versionHistoryAm } from "./version-history/am";
@@ -632,6 +633,7 @@ export const am: Messages = {
   ...commentsAm,
   ...apiTokensAm,
   ...liveAm,
+  ...saveStatusAm,
   ...agentExtrasAm,
   ...agentSessionsAm,
   ...versionHistoryAm,

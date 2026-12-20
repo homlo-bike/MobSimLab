@@ -9,6 +9,7 @@ import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
 import { apiTokensHa } from "./api-tokens/ha";
 import { liveHa } from "./live/ha";
+import { saveStatusHa } from "./save-status/ha";
 import { agentExtrasHa } from "./agent-extras/ha";
 import { agentSessionsHa } from "./agent-sessions/ha";
 import { versionHistoryHa } from "./version-history/ha";
@@ -651,6 +652,7 @@ export const ha: Messages = {
   ...commentsHa,
   ...apiTokensHa,
   ...liveHa,
+  ...saveStatusHa,
   ...agentExtrasHa,
   ...agentSessionsHa,
   ...versionHistoryHa,

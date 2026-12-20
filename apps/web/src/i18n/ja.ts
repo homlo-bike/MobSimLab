@@ -9,6 +9,7 @@ import { cargoBikeJa } from "./cargo-bike/ja";
 import { commentsJa } from "./comments/ja";
 import { apiTokensJa } from "./api-tokens/ja";
 import { liveJa } from "./live/ja";
+import { saveStatusJa } from "./save-status/ja";
 import { agentExtrasJa } from "./agent-extras/ja";
 import { agentSessionsJa } from "./agent-sessions/ja";
 import { versionHistoryJa } from "./version-history/ja";
@@ -643,6 +644,7 @@ export const ja: Messages = {
   ...commentsJa,
   ...apiTokensJa,
   ...liveJa,
+  ...saveStatusJa,
   ...agentExtrasJa,
   ...agentSessionsJa,
   ...versionHistoryJa,
