@@ -9,6 +9,7 @@ import { cargoBikeZh } from "./cargo-bike/zh";
 import { commentsZh } from "./comments/zh";
 import { apiTokensZh } from "./api-tokens/zh";
 import { liveZh } from "./live/zh";
+import { saveStatusZh } from "./save-status/zh";
 import { agentExtrasZh } from "./agent-extras/zh";
 import { agentSessionsZh } from "./agent-sessions/zh";
 import { versionHistoryZh } from "./version-history/zh";
@@ -624,6 +625,7 @@ export const zh: Messages = {
   ...commentsZh,
   ...apiTokensZh,
   ...liveZh,
+  ...saveStatusZh,
   ...agentExtrasZh,
   ...agentSessionsZh,
   ...versionHistoryZh,

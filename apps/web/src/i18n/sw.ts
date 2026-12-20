@@ -9,6 +9,7 @@ import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
 import { apiTokensSw } from "./api-tokens/sw";
 import { liveSw } from "./live/sw";
+import { saveStatusSw } from "./save-status/sw";
 import { agentExtrasSw } from "./agent-extras/sw";
 import { agentSessionsSw } from "./agent-sessions/sw";
 import { versionHistorySw } from "./version-history/sw";
@@ -650,6 +651,7 @@ export const sw: Messages = {
   ...commentsSw,
   ...apiTokensSw,
   ...liveSw,
+  ...saveStatusSw,
   ...agentExtrasSw,
   ...agentSessionsSw,
   ...versionHistorySw,

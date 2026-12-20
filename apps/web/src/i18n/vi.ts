@@ -9,6 +9,7 @@ import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
 import { apiTokensVi } from "./api-tokens/vi";
 import { liveVi } from "./live/vi";
+import { saveStatusVi } from "./save-status/vi";
 import { agentExtrasVi } from "./agent-extras/vi";
 import { agentSessionsVi } from "./agent-sessions/vi";
 import { versionHistoryVi } from "./version-history/vi";
@@ -645,6 +646,7 @@ export const vi: Messages = {
   ...commentsVi,
   ...apiTokensVi,
   ...liveVi,
+  ...saveStatusVi,
   ...agentExtrasVi,
   ...agentSessionsVi,
   ...versionHistoryVi,

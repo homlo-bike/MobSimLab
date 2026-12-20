@@ -9,6 +9,7 @@ import { cargoBikeKo } from "./cargo-bike/ko";
 import { commentsKo } from "./comments/ko";
 import { apiTokensKo } from "./api-tokens/ko";
 import { liveKo } from "./live/ko";
+import { saveStatusKo } from "./save-status/ko";
 import { agentExtrasKo } from "./agent-extras/ko";
 import { agentSessionsKo } from "./agent-sessions/ko";
 import { versionHistoryKo } from "./version-history/ko";
@@ -639,6 +640,7 @@ export const ko: Messages = {
   ...commentsKo,
   ...apiTokensKo,
   ...liveKo,
+  ...saveStatusKo,
   ...agentExtrasKo,
   ...agentSessionsKo,
   ...versionHistoryKo,

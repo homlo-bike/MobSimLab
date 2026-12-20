@@ -9,6 +9,7 @@ import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
 import { apiTokensRu } from "./api-tokens/ru";
 import { liveRu } from "./live/ru";
+import { saveStatusRu } from "./save-status/ru";
 import { agentExtrasRu } from "./agent-extras/ru";
 import { agentSessionsRu } from "./agent-sessions/ru";
 import { versionHistoryRu } from "./version-history/ru";
@@ -653,6 +654,7 @@ export const ru: Messages = {
   ...commentsRu,
   ...apiTokensRu,
   ...liveRu,
+  ...saveStatusRu,
   ...agentExtrasRu,
   ...agentSessionsRu,
   ...versionHistoryRu,

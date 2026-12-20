@@ -9,6 +9,7 @@ import { cargoBikeTr } from "./cargo-bike/tr";
 import { commentsTr } from "./comments/tr";
 import { apiTokensTr } from "./api-tokens/tr";
 import { liveTr } from "./live/tr";
+import { saveStatusTr } from "./save-status/tr";
 import { agentExtrasTr } from "./agent-extras/tr";
 import { agentSessionsTr } from "./agent-sessions/tr";
 import { versionHistoryTr } from "./version-history/tr";
@@ -650,6 +651,7 @@ export const tr: Messages = {
   ...commentsTr,
   ...apiTokensTr,
   ...liveTr,
+  ...saveStatusTr,
   ...agentExtrasTr,
   ...agentSessionsTr,
   ...versionHistoryTr,

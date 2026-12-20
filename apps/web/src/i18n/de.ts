@@ -9,6 +9,7 @@ import { cargoBikeDe } from "./cargo-bike/de";
 import { commentsDe } from "./comments/de";
 import { apiTokensDe } from "./api-tokens/de";
 import { liveDe } from "./live/de";
+import { saveStatusDe } from "./save-status/de";
 import { agentExtrasDe } from "./agent-extras/de";
 import { agentSessionsDe } from "./agent-sessions/de";
 import { versionHistoryDe } from "./version-history/de";
@@ -661,6 +662,7 @@ export const de: Messages = {
   ...commentsDe,
   ...apiTokensDe,
   ...liveDe,
+  ...saveStatusDe,
   ...agentExtrasDe,
   ...agentSessionsDe,
   ...versionHistoryDe,

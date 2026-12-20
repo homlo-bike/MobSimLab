@@ -9,6 +9,7 @@ import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
 import { apiTokensBn } from "./api-tokens/bn";
 import { liveBn } from "./live/bn";
+import { saveStatusBn } from "./save-status/bn";
 import { agentExtrasBn } from "./agent-extras/bn";
 import { agentSessionsBn } from "./agent-sessions/bn";
 import { versionHistoryBn } from "./version-history/bn";
@@ -644,6 +645,7 @@ export const bn: Messages = {
   ...commentsBn,
   ...apiTokensBn,
   ...liveBn,
+  ...saveStatusBn,
   ...agentExtrasBn,
   ...agentSessionsBn,
   ...versionHistoryBn,

@@ -9,6 +9,7 @@ import { cargoBikeIg } from "./cargo-bike/ig";
 import { commentsIg } from "./comments/ig";
 import { apiTokensIg } from "./api-tokens/ig";
 import { liveIg } from "./live/ig";
+import { saveStatusIg } from "./save-status/ig";
 import { agentExtrasIg } from "./agent-extras/ig";
 import { agentSessionsIg } from "./agent-sessions/ig";
 import { versionHistoryIg } from "./version-history/ig";
@@ -651,6 +652,7 @@ export const ig: Messages = {
   ...commentsIg,
   ...apiTokensIg,
   ...liveIg,
+  ...saveStatusIg,
   ...agentExtrasIg,
   ...agentSessionsIg,
   ...versionHistoryIg,

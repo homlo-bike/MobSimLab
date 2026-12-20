@@ -9,6 +9,7 @@ import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
 import { apiTokensNl } from "./api-tokens/nl";
 import { liveNl } from "./live/nl";
+import { saveStatusNl } from "./save-status/nl";
 import { agentExtrasNl } from "./agent-extras/nl";
 import { agentSessionsNl } from "./agent-sessions/nl";
 import { versionHistoryNl } from "./version-history/nl";
@@ -655,6 +656,7 @@ export const nl: Messages = {
   ...commentsNl,
   ...apiTokensNl,
   ...liveNl,
+  ...saveStatusNl,
   ...agentExtrasNl,
   ...agentSessionsNl,
   ...versionHistoryNl,
