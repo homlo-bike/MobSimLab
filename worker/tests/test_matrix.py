@@ -64,6 +64,24 @@ def test_the_matrix_gives_its_cars_in_the_run_window_only() -> None:
     assert {(o, d) for _, o, d in cars} == {("a", "b")}
 
 
+def test_a_run_past_midnight_takes_the_next_days_cars() -> None:
+    m = Matrix.of(
+        {
+            "zones": ZONES,
+            "periods": [
+                {"from_s": 22 * H, "to_s": 24 * H, "trips": [[0, 1, 36]]},
+                {"from_s": 0, "to_s": 6 * H, "trips": [[0, 1, 72]]},
+            ],
+        }
+    )
+    conn = [["a"], ["b"], ["c"], ["d"]]
+    cars, _ = matrix_trips(m, conn, 23 * H, 25 * H, random.Random(2))  # noqa: S311
+    # 36 an hour from 23:00 to 24:00, then the night's 72 an hour from 24:00 to 25:00.
+    assert len(cars) == 108
+    assert len([t for t, _, _ in cars if t >= 24 * H]) == 72
+    assert all(23 * H <= t < 25 * H for t, _, _ in cars)
+
+
 def test_a_count_report_gives_hourly_flows_their_geh_and_the_share_under_five() -> None:
     counts = [
         Count.of({"id": "a", "kind": "street", "lonlat": [0, 0], "from_s": 0, "to_s": 1800, "cars": 200}),
