@@ -1,7 +1,9 @@
 //! Paths through the network for trips and depot runs, with the answers kept between searches,
 //! and the train runs built along them.
 
-use std::collections::HashSet;
+use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
+use std::hash::Hash;
 
 use engine_msg::Msg;
 use rail_dynamics::Stop;
@@ -64,12 +66,9 @@ impl<'a> Planner<'a> {
         banned: &[Place],
     ) -> Option<FoundPath> {
         let key = (line, dir, origin, depart_dir, banned.to_vec());
-        if let Some(found) = self.paths.borrow().get(&key) {
-            return found.clone();
-        }
-        let found = self.find_trip_path(line, dir, origin, depart_dir, banned);
-        self.paths.borrow_mut().insert(key, found.clone());
-        found
+        kept_path(&self.paths, key, || {
+            self.find_trip_path(line, dir, origin, depart_dir, banned)
+        })
     }
 
     /// Purpose: remember the platform a line direction uses at a call (`None`: its last call, the
@@ -218,12 +217,9 @@ impl<'a> Planner<'a> {
     ) -> Option<FoundPath> {
         let ends: Vec<(Place, u64)> = end.iter().map(|&(p, c)| (p, c.to_bits())).collect();
         let key = (line, e, start.to_vec(), ends, to_terminal);
-        if let Some(found) = self.depot_paths.borrow().get(&key) {
-            return found.clone();
-        }
-        let found = self.find_depot_path(line, e, start, end, to_terminal);
-        self.depot_paths.borrow_mut().insert(key, found.clone());
-        found
+        kept_path(&self.depot_paths, key, || {
+            self.find_depot_path(line, e, start, end, to_terminal)
+        })
     }
 
     /// Purpose: [`Planner::depot_path`] without the kept answers.
@@ -292,4 +288,19 @@ impl<'a> Planner<'a> {
             .map(|c| c.stop.then(|| c.dwell_s.unwrap_or(l.dwell_s)))
             .collect()
     }
+}
+
+/// Purpose: the path kept for `key`, or the one `find` works out, kept for next time.
+/// Inputs: the kept paths, the key and the search. Output: the path (None: there is none).
+fn kept_path<K: Eq + Hash>(
+    kept: &RefCell<HashMap<K, Option<FoundPath>>>,
+    key: K,
+    find: impl FnOnce() -> Option<FoundPath>,
+) -> Option<FoundPath> {
+    if let Some(found) = kept.borrow().get(&key) {
+        return found.clone();
+    }
+    let found = find();
+    kept.borrow_mut().insert(key, found.clone());
+    found
 }
