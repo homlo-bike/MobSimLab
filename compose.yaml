@@ -62,7 +62,7 @@ services:
     # makes the upload fail instead (code review S3).
     tmpfs:
       - "/run:uid=10001,gid=10001,mode=0755,exec"
-      - "/tmp:uid=10001,gid=10001,mode=1777,size=${MOBSIMLAB_TMP_SIZE:-2g}"
+      - "/tmp:uid=10001,gid=10001,mode=1777,size=${MOBSIMLAB_TMP_SIZE:-4g}"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped

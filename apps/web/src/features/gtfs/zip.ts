@@ -26,8 +26,12 @@ export function crc32(bytes: Uint8Array): number {
 /** A zip unpacks to more than the bytes allowed. */
 export class ZipTooLargeError extends Error {}
 
-/** Purpose: unpack deflated bytes, refusing once more than `max` bytes come out (the sizes a zip states may lie). */
-async function inflate(data: Uint8Array, max: number): Promise<Uint8Array> {
+/**
+ * Purpose: unpack deflated text, refusing once more than `max` bytes come out (the sizes a zip states may lie).
+ * The text is decoded as it unpacks, so the unpacked bytes are never all held at once beside the text.
+ * Output: the text and how many bytes it unpacked to.
+ */
+async function inflateText(data: Uint8Array, max: number): Promise<{ text: string; bytes: number }> {
   const source = new ReadableStream<BufferSource>({
     start(c) {
       c.enqueue(data as Uint8Array<ArrayBuffer>);
@@ -35,25 +39,21 @@ async function inflate(data: Uint8Array, max: number): Promise<Uint8Array> {
     },
   });
   const reader = source.pipeThrough(new DecompressionStream("deflate-raw")).getReader();
-  const parts: Uint8Array[] = [];
-  let total = 0;
+  const text = new TextDecoder();
+  const parts: string[] = [];
+  let bytes = 0;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    total += value.length;
-    if (total > max) {
+    bytes += value.length;
+    if (bytes > max) {
       await reader.cancel();
       throw new ZipTooLargeError(`the zip unpacks to more than ${Math.round(max / 1024 / 1024)} MB`);
     }
-    parts.push(value);
+    parts.push(text.decode(value, { stream: true }));
   }
-  const out = new Uint8Array(total);
-  let at = 0;
-  for (const p of parts) {
-    out.set(p, at);
-    at += p.length;
-  }
-  return out;
+  parts.push(text.decode());
+  return { text: parts.join(""), bytes };
 }
 
 /**
@@ -98,14 +98,14 @@ export async function readZip(
       throw new Error(`broken zip entry ${name}`);
     const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
     const data = bytes.subarray(start, start + size);
-    let raw: Uint8Array;
-    if (method === 0) raw = data;
-    else if (method === 8) raw = await inflate(data, left);
+    let got: { text: string; bytes: number };
+    if (method === 0) got = { text: "", bytes: data.length };
+    else if (method === 8) got = await inflateText(data, left);
     else throw new Error(`${name} uses a zip compression the app does not read (${method})`);
-    left -= raw.length;
+    left -= got.bytes;
     if (left < 0)
       throw new ZipTooLargeError(`the zip unpacks to more than ${Math.round(maxUnpacked / 1024 / 1024)} MB`);
-    out[name] = decoder.decode(raw);
+    out[name] = method === 0 ? decoder.decode(data) : got.text;
   }
   return out;
 }

@@ -12,7 +12,6 @@ import {
   type PopulationLayersService,
 } from "../population/layers.service";
 import { AgentRefusal } from "./raw";
-import { agentToolSlots } from "./tool-slots";
 import { agentAccess } from "./agent-call";
 import { agentFile, type FileFetchOptions, readAgentFile, streamAgentFile } from "./agent-file";
 import type { RunToolHost } from "./run.tools";
@@ -82,12 +81,12 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
     await d.projects?.access(actor, project, "edit");
   };
   /**
-   * Purpose: hand a downloaded stream to an import, and close the download when the import refuses it. The import
-   * mostly waits for the download, so the call gives its tool slot to other agents meanwhile (M8).
+   * Purpose: hand a downloaded stream to an import, and close the download when the import refuses it. The
+   * import gives up its tool slot only while it copies the download (GeodataService.saveUpload, M8).
    */
   const consume = async <T>(body: NodeJS.ReadableStream & { destroy(): void }, use: () => Promise<T>) => {
     try {
-      return await agentToolSlots.outside(use);
+      return await use();
     } finally {
       // Read to the end by a successful import; a refused one leaves the download open otherwise (M7).
       body.destroy();

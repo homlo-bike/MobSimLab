@@ -77,8 +77,11 @@ export interface ImportDocs {
 }
 
 const text = (f: ImportedFile) => new TextDecoder().decode(f.bytes).replace(/^\uFEFF/, "");
-/** Most bytes a GTFS feed an agent imports may unpack to (its .txt files together). */
-export const MAX_GTFS_UNPACKED_BYTES = 512 * 1024 * 1024;
+/**
+ * Most bytes a GTFS feed an agent imports may unpack to (its .txt files together): well below the longest string
+ * the engine holds (about 512 million characters) and the memory of the thread that reads it.
+ */
+export const MAX_GTFS_UNPACKED_BYTES = 256 * 1024 * 1024;
 
 const mb = (n: number) => Math.round(n / 1e5) / 10;
 
