@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("maplibre-gl", () => {
@@ -1030,6 +1030,204 @@ describe("project workspace", () => {
   });
 });
 
+// What the workspace page does as a whole, kept while Workspace.tsx is split into smaller files (#357).
+describe("project workspace, as a whole", () => {
+  /** Purpose: answer each drawing save as saved, with the next version, after `stubApi`. */
+  function echoDrawingSaves() {
+    const plain = vi.mocked(fetch).getMockImplementation()!;
+    let version = 0;
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      const save = /\/drawings\/([a-z-]+)$/.exec(String(url));
+      if (save && init?.method === "PUT") {
+        const body = JSON.parse(String(init.body)) as { doc: unknown };
+        void plain(url, init);
+        return new Response(
+          JSON.stringify({
+            drawing: {
+              kind: save[1],
+              schemaVersion: 1,
+              doc: body.doc,
+              version: ++version,
+              updatedAt: "2026-11-03T10:00:00Z",
+              updatedBy: { id: "u1", displayName: "Alice Smith" },
+            },
+          }),
+        );
+      }
+      return plain(url, init);
+    });
+  }
+
+  it("names the browser tab after the project, and gives it back when the project closes", async () => {
+    stubApi(owner);
+    window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+    const { unmount } = render(<App />);
+    await waitFor(() => expect(document.title).toBe("Lakeside network · MobSimLab"), { timeout: 5000 });
+    unmount();
+    expect(document.title).toBe("MobSimLab");
+  });
+
+  it("undoes and redoes a drawing change with the keys, but not while typing in a field", async () => {
+    window.localStorage.setItem(
+      `mobsimlab.streetSetups.${P1}`,
+      JSON.stringify([{ way: 42, bus_lane: true }]),
+    );
+    stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: {} } });
+    echoDrawingSaves();
+    window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+    render(<App />);
+    const undo = () => screen.getByRole("button", { name: "Undo" }) as HTMLButtonElement;
+    const redo = () => screen.getByRole("button", { name: "Redo" }) as HTMLButtonElement;
+    await waitFor(() => expect(undo().disabled).toBe(false), { timeout: 5000 });
+    expect(redo().disabled).toBe(true);
+    // In a text field the field's own undo applies.
+    const field = screen.getByRole("button", { name: /^Rename project:/ });
+    fireEvent.click(field);
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Rename project" }), { key: "z", ctrlKey: true });
+    expect(redo().disabled).toBe(true);
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Rename project" }), { key: "Escape" });
+    fireEvent.keyDown(document.body, { key: "z", ctrlKey: true });
+    await waitFor(() => expect(redo().disabled).toBe(false));
+    fireEvent.keyDown(document.body, { key: "z", ctrlKey: true, shiftKey: true });
+    await waitFor(() => expect(redo().disabled).toBe(true));
+    fireEvent.keyDown(document.body, { key: "z", metaKey: true });
+    await waitFor(() => expect(redo().disabled).toBe(false));
+    fireEvent.keyDown(document.body, { key: "y", ctrlKey: true });
+    await waitFor(() => expect(redo().disabled).toBe(true));
+    // Alt with the keys is something else.
+    fireEvent.keyDown(document.body, { key: "z", ctrlKey: true, altKey: true });
+    expect(redo().disabled).toBe(true);
+  });
+
+  it("opens the side panel from the menu button on a phone and closes it with Escape", async () => {
+    stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: {} } });
+    window.history.replaceState(null, "", `/projects/${P1}/create`);
+    render(<App />);
+    await screen.findByRole("complementary", { name: "Rail route" }, { timeout: 5000 });
+    const menu = document.querySelector<HTMLButtonElement>('button[aria-controls="side-panel"]')!;
+    expect(menu.getAttribute("aria-label")).toBe("Create");
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(menu);
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("starts a new project's Create tab on the chooser", async () => {
+    stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
+    window.history.replaceState(null, "", `/projects/${NEW}/create?new=1`);
+    render(<App />);
+    expect(
+      await screen.findByText("Choose a street route or a rail route to start.", {}, { timeout: 5000 }),
+    ).toBeTruthy();
+  });
+
+  it("reopens the Create tool last used in this browser, when the project plans its mode", async () => {
+    window.localStorage.setItem(`msl.create.tool.${NEW}`, "depots");
+    stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
+    window.history.replaceState(null, "", `/projects/${NEW}/create`);
+    render(<App />);
+    expect(await screen.findByRole("complementary", { name: "Depots" }, { timeout: 5000 })).toBeTruthy();
+  });
+
+  it("opens the rail tool instead of a remembered street tool when the project plans no street mode", async () => {
+    window.localStorage.setItem(`msl.create.tool.${P1}`, "street");
+    stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: {} } });
+    window.history.replaceState(null, "", `/projects/${P1}/create`);
+    render(<App />);
+    expect(await screen.findByRole("complementary", { name: "Rail route" }, { timeout: 5000 })).toBeTruthy();
+    expect(screen.queryByRole("complementary", { name: "Street route" })).toBeNull();
+  });
+
+  it("opens a comment's object in its Create tool from the console's Comments tab", async () => {
+    const thread = {
+      id: "c1",
+      objectType: "depot",
+      objectId: "d1",
+      parentId: null,
+      body: "Too small for the fleet",
+      author: { id: "u2", displayName: "Ana Kovač" },
+      createdAt: "2026-11-03T10:00:00Z",
+      editedAt: null,
+      status: "open",
+      resolvedAt: null,
+      resolvedBy: null,
+    };
+    stubApi(owner, {
+      [`GET /api/projects/${NEW}/drawings`]: { drawings: {} },
+      [`GET /api/projects/${NEW}/comments`]: { comments: [thread] },
+      "GET /api/comments/new": { total: 0, comments: [] },
+    });
+    window.history.replaceState(null, "", `/projects/${NEW}/schematic`);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("tab", { name: /^Comments/ }, { timeout: 5000 }));
+    fireEvent.click(await screen.findByTitle("Show it on the map in its tool"));
+    await waitFor(() => expect(window.location.pathname).toBe(`/projects/${NEW}/create`));
+    expect(await screen.findByRole("complementary", { name: "Depots" })).toBeTruthy();
+  });
+
+  it("starts presenting the story full screen and stops when the Story tab is left", async () => {
+    const story = {
+      kind: "story",
+      schemaVersion: 1,
+      doc: { chapters: [{ id: "ch1", title: "The new tram", text: "Line 1 opens in 2030.", layers: [] }] },
+      version: 1,
+      updatedAt: "2026-11-03T10:00:00Z",
+      updatedBy: { id: "u1", displayName: "Alice Smith" },
+    };
+    stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: { story } } });
+    window.history.replaceState(null, "", `/projects/${P1}/story`);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: "Present" }, { timeout: 5000 }));
+    expect(await screen.findByRole("region", { name: "The new tram" })).toBeTruthy();
+    const nav = screen.getAllByRole("navigation", { name: "Project" })[0]!;
+    fireEvent.click(within(nav).getByRole("link", { name: "Schematic" }));
+    await waitFor(() => expect(screen.queryByRole("region", { name: "The new tram" })).toBeNull());
+    // Back on the Story tab, the presentation does not start again by itself.
+    act(() => {
+      window.history.pushState(null, "", `/projects/${P1}/story`);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(await screen.findByRole("button", { name: "Present" })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "The new tram" })).toBeNull();
+  });
+
+  it("gives a new project the driving side of its country once it is known", async () => {
+    const rail = {
+      kind: "railway",
+      schemaVersion: 1,
+      doc: {
+        mode: "tram",
+        origin: [-1.9, 52.48],
+        stations: [{ id: 1 }],
+        tracks: [],
+        switches: [],
+        signals: [],
+      },
+      version: 2,
+      updatedAt: "2026-11-03T10:00:00Z",
+      updatedBy: { id: "u1", displayName: "Alice Smith" },
+    };
+    const calls = stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: { railway: rail } } });
+    const plain = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (url, init) =>
+      String(url).startsWith("/api/economy/country-at")
+        ? new Response(JSON.stringify({ iso2: "GB" }))
+        : plain(url, init),
+    );
+    echoDrawingSaves();
+    window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+    render(<App />);
+    await waitFor(
+      () =>
+        expect(calls.find((c) => c.method === "PUT" && c.url.endsWith("/drawings/preferences"))).toBeTruthy(),
+      { timeout: 5000 },
+    );
+    const put = calls.filter((c) => c.method === "PUT" && c.url.endsWith("/drawings/preferences"));
+    expect(put).toHaveLength(1);
+    expect(JSON.stringify(put[0]!.body)).toContain('"left"');
+  });
+});
 describe("user menu and settings", () => {
   it("holds the guide and About, and no separate App settings", async () => {
     stubApi(owner);
