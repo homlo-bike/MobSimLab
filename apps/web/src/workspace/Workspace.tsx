@@ -6,6 +6,7 @@ import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
+import { useCalculatedResults } from "./useCalculatedResults";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -22,11 +23,8 @@ import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
-import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, CalcJob } from "../projects/CalcProgress";
-import { cancelCalculations } from "../projects/calcProgress";
-import { calculateInBackground } from "../features/timetables/railPublish";
+import { CalcProgressBar, NotCalculatedNotice, CalcJob } from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
@@ -210,27 +208,9 @@ const NO_SETUPS: StreetSetup[] = [];
 const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
 
-/** What the tabs that calculate read besides the railway, as they were at the last calculation. */
-interface CalculatedOthers {
-  streetLines: StreetLinesDoc | null;
-  pluginLines: Record<string, SavedPluginLine>;
-  preferences: PreferencesDoc | null;
-}
-const noOthers = (d: CalculatedOthers | null) => d === null;
-/** Purpose: whether no street line and no plugin line is drawn, so nothing was worked out from them. */
-const noLines = (d: CalculatedOthers) => !d.streetLines?.lines.length && !Object.keys(d.pluginLines).length;
-/** The preferences without how the map looks, which no result depends on. */
-function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
-  if (!p || p.visuals === undefined) return p;
-  const rest = { ...p };
-  delete rest.visuals;
-  return rest;
-}
 const NO_REGIONS: Region[] = [];
 const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
 const NO_DEPOTS: SavedDepot[] = [];
-/** Purpose: whether a railway has no track, so nothing was calculated from it. */
-const noTrack = (r: Network | null) => !r || !r.tracks.length;
 const NO_MODES: string[] = [];
 /** The modifier key of shortcuts as the keyboard shows it. */
 const MOD_KEY =
@@ -523,15 +503,6 @@ export function Workspace({
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
-  // Something the results are worked out from was changed since the project opened (set further down): they may
-  // be out of date now, which the bar at the bottom says on every tab (the project's saved answers are read for
-  // that, as when a tab that calculates shows).
-  const [inputsChanged, setInputsChanged] = useState<string | null>(null);
-  // Tables, Costs, Timetables and Schematic calculate from the railway as last calculated: after a change they
-  // show the last results, marked out of date, until the planner recalculates.
-  const wantsResults =
-    tab === "schematic" || tab === "tables" || tab === "preferences" || inputsChanged === projectId;
-  const calculated = useCalculatedDoc(projectId, "railway", railway, drawings.loaded, noTrack, wantsResults);
   // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
   // planner rides and the shape the noise map needs.
   // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
@@ -628,89 +599,31 @@ export function Workspace({
       ),
     [railway, streetLines, pluginLinesKey, preferences?.values],
   );
-  // What the same tabs read besides the railway: the street lines, the cable car and ferry lines and the
-  // preferences (not how the map looks). They too stay as last calculated after a change made elsewhere, until
-  // the planner recalculates; a project that kept none yet takes them as they are.
-  const liveOthers = useMemo<CalculatedOthers>(
-    () => ({ streetLines, pluginLines: pluginSaved, preferences: withoutVisuals(preferences) }),
-    [streetLines, pluginSaved, preferences],
-  );
-  const others = useCalculatedDoc(projectId, "others", liveOthers, drawings.loaded, noOthers, wantsResults);
-  useEffect(() => {
-    if (others.ready && others.pending) others.adopt(liveOthers);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- adopted once, when the kept answers are ready and none are kept yet
-  }, [others.ready, others.pending]);
-  // While nothing is drawn, nothing was worked out: a preference changed then makes no result out of date, so a
-  // new, empty project does not open with "out of date". Results that were already out of date stay so.
-  const nothingDrawn =
-    noTrack(railway) &&
-    noLines(liveOthers) &&
-    (others.doc === null || noLines(others.doc)) &&
-    !calculated.stale;
-  const othersFresh = useRef(false);
-  useEffect(() => {
-    if (others.ready && others.stale && nothingDrawn && othersFresh.current) others.adopt(liveOthers);
-    else othersFresh.current = others.ready && !others.stale && !others.pending;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `adopt` is stable per project
-  }, [others.ready, others.stale, others.pending, nothingDrawn, liveOthers]);
-  const keptOthers = others.stale ? others.doc : null;
-  const calcStreetLines = keptOthers ? keptOthers.streetLines : streetLines;
-  const calcPluginSaved = keptOthers ? keptOthers.pluginLines : pluginSaved;
-  const calcPreferences = useMemo(
-    () =>
-      keptOthers
-        ? keptOthers.preferences
-          ? ({ ...keptOthers.preferences, visuals: preferences?.visuals } as PreferencesDoc)
-          : null
-        : preferences,
-    [keptOthers, preferences],
-  );
-  const calcPluginLineList = useMemo(
-    () =>
-      Object.values(calcPluginSaved)
-        .map((x) => x.line)
-        .filter((l): l is PluginLineInput => l !== null),
-    [calcPluginSaved],
-  );
-  // A preference changed in a tab that shows the results applies at once, there and in the project. While the
-  // preferences changed elsewhere wait for Recalculate, the tabs do not change them.
-  const prefsAsCalculated =
-    !keptOthers || JSON.stringify(keptOthers.preferences) === JSON.stringify(liveOthers.preferences);
-  const setPreferencesInTab =
-    editable && prefsAsCalculated
-      ? (d: PreferencesDoc) => {
-          drawings.set("preferences", d);
-          others.adopt({ ...(keptOthers ?? liveOthers), preferences: withoutVisuals(d) });
-        }
-      : undefined;
-  const resultsStale = calculated.stale || others.stale;
-  // The render before the effect above adopts the change made while nothing is drawn: no warning in the console.
-  const othersAdopting = others.ready && others.stale && nothingDrawn && othersFresh.current;
-  const inputsAtOpen = useRef<{ project: string; railway: Network | null; others: CalculatedOthers } | null>(
-    null,
-  );
-  useEffect(() => {
-    if (!drawings.loaded) return;
-    const at = inputsAtOpen.current;
-    if (at?.project !== projectId) inputsAtOpen.current = { project: projectId, railway, others: liveOthers };
-    else if (at.railway !== railway || at.others !== liveOthers) setInputsChanged(projectId);
-  }, [drawings.loaded, projectId, railway, liveOthers]);
-  // While they calculate, one progress bar counts their steps; a railway nothing was worked out from yet waits
-  // for the planner's Calculate.
-  const calcBusy = useCalcBusy();
-  // Calculate and Recalculate start the railway's build and timetables in the background at once, so they go
-  // on when the planner leaves the tab; the tabs read the answers kept with the project.
-  const startCalculation = () => {
-    calculated.recalculate();
-    others.recalculate();
-    const prefs = drawings.doc<PreferencesDoc>("preferences");
-    if (railway) calculateInBackground(railway, calendarFrom(prefs), prefs?.values);
-  };
-  const cancelCalculation = () => {
-    cancelCalculations();
-    calculated.cancel();
-    others.cancel();
-  };
+  // The results as last calculated, whether they are out of date, and Calculate, Recalculate and Cancel
+  // (useCalculatedResults.ts).
+  const {
+    calculated,
+    others,
+    calcStreetLines,
+    calcPluginSaved,
+    calcPreferences,
+    calcPluginLineList,
+    setPreferencesInTab,
+    resultsStale,
+    othersAdopting,
+    calcBusy,
+    startCalculation,
+    cancelCalculation,
+  } = useCalculatedResults({
+    projectId,
+    tab,
+    editable,
+    drawings,
+    railway,
+    streetLines,
+    pluginSaved,
+    preferences,
+  });
   const railwayNotice =
     calculated.pending || resultsStale || calcBusy ? (
       <div className="flex flex-col gap-2">
@@ -723,13 +636,6 @@ export function Workspace({
         )}
       </div>
     ) : null;
-  // A calculation that ended leaves nothing for Cancel to go back to.
-  useEffect(() => {
-    if (calcBusy) return;
-    calculated.settle();
-    others.settle();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the calculation ends
-  }, [calcBusy]);
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
   const parkValues = useByValue((p) => parkValuesFrom(p?.values), preferences);
