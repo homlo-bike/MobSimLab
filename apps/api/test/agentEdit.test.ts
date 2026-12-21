@@ -326,6 +326,37 @@ describe("JSON Patch", () => {
     expect(doc).toEqual({ a: [1, 2, 3], b: { "c/d": 1, "e~f": 2 } });
   });
 
+  it("stops a patch that copies the document into itself before it fills the memory (H1)", () => {
+    const big = { x: "a".repeat(1000) };
+    // Each copy doubles the document: 40 of them would be a terabyte.
+    const ops = Array.from({ length: 40 }, (_, i) => ({
+      op: "copy" as const,
+      from: "",
+      path: `/c${i}`,
+    }));
+    const started = Date.now();
+    expect(() => applyPatch(big, ops, 100_000)).toThrow(
+      /operation \d+ \(copy\): the document would grow past 100000 bytes/,
+    );
+    expect(Date.now() - started).toBeLessThan(1000);
+    // Adding and replacing count too; removing makes room again.
+    expect(() => applyPatch(big, [{ op: "add", path: "/y", value: "b".repeat(2000) }], 2500)).toThrow(
+      /grow past/,
+    );
+    expect(
+      applyPatch(
+        big,
+        [
+          { op: "remove", path: "/x" },
+          { op: "add", path: "/y", value: "b".repeat(2000) },
+          { op: "replace", path: "/y", value: "c".repeat(2000) },
+          { op: "add", path: "/y", value: "d".repeat(2000) },
+        ],
+        2500,
+      ),
+    ).toEqual({ y: "d".repeat(2000) });
+  });
+
   it("names the operation that fails and changes nothing", () => {
     expect(() =>
       applyPatch(doc, [
