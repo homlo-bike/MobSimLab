@@ -5,13 +5,14 @@ import { DESTINATION_CATEGORIES, DESTINATION_LIST_VERSION, type DestinationPoint
 import { solveMaxCover } from "./mclp";
 import {
   boxOfTiles,
+  MAX_PIECE_TILES,
   MAX_TILES,
   nearStopsNote,
   NetworkError,
   NetworkService,
   walkPieces,
 } from "./network.service";
-import { tilesFor } from "../street-network/street-network.service";
+import { tileCount, tilesFor } from "../street-network/street-network.service";
 import { type Mode, type ScenarioDoc } from "./scenario";
 import { newJourneyPlanner } from "./wasm";
 
@@ -227,12 +228,19 @@ export class AccessService {
     const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
     // Too many street tiles to load at once (#M005): measure the area in pieces, each loading the streets within
     // walking reach of its own part, and merge.
-    const areaTiles = tilesFor(area);
+    // Counted from the tile ranges: a study area may be as large as the world, and listing its tiles ran the
+    // API out of memory (code review 2026-12-21, H2).
+    const areaTiles = tileCount(area);
+    if (!demandIn && areaTiles > MAX_PIECE_TILES)
+      throw new NetworkError(
+        `The analysis needs ${areaTiles} street tiles measured; at most ${MAX_PIECE_TILES} (about 50 km × 50 km) ` +
+          "are measured in pieces. Set a smaller study area (set_study_area), or give demand points.",
+      );
     const pieces =
-      areaTiles.length > MAX_TILES
+      areaTiles > MAX_TILES
         ? walkPieces(
             area,
-            demandIn ? demandTiles(area, demandIn) : areaTiles,
+            demandIn ? demandTiles(area, demandIn) : tilesFor(area),
             reachM,
             demandIn ? "" : ", or give demand points",
           )
@@ -358,7 +366,7 @@ export class AccessService {
       transitNote = r.note;
     }
     const piecesNote = pieces
-      ? `The area spans ${areaTiles.length} street tiles, more than the ${MAX_TILES} loaded at once, so it was ` +
+      ? `The area spans ${areaTiles} street tiles, more than the ${MAX_TILES} loaded at once, so it was ` +
         `measured in ${pieces.length} pieces: each counts the origins in its own part and walks into the next part, ` +
         "so no origin or destination is counted twice."
       : null;

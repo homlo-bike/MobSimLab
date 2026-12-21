@@ -4,7 +4,7 @@
  * an agent scenario's stops and lines, and points the agent asks to mark, drawn as SVG in Web Mercator (north
  * up) with a coordinate grid and a scale bar. The API draws it as a PNG, over aerial imagery when asked.
  */
-import { tileX, tileY } from "../features/street-lines/tiles";
+import { tileSpan } from "../features/street-lines/tiles";
 import type { StreetInfo } from "../features/street-setup/types";
 import type { Layer, LonLat } from "../features/gis-export/layers";
 
@@ -77,10 +77,16 @@ export function metresPerPixel(ask: Pick<MapViewAsk, "bbox" | "width">): number 
 }
 
 /** Purpose: the zoom-14 street tiles round a box, or null past `MAX_VIEW_TILES`. */
-export function viewTiles([w, s, e, n]: [number, number, number, number]): [number, number][] | null {
+export function viewTiles(bbox: [number, number, number, number]): [number, number][] | null {
+  // Counted before listing: a world-sized box is 268 million tiles (code review 2026-12-21, H2).
+  const {
+    range: [x0, x1, y0, y1],
+    count,
+  } = tileSpan(bbox);
+  if (count > MAX_VIEW_TILES) return null;
   const out: [number, number][] = [];
-  for (let x = tileX(w); x <= tileX(e); x++) for (let y = tileY(n); y <= tileY(s); y++) out.push([x, y]);
-  return out.length > MAX_VIEW_TILES ? null : out;
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push([x, y]);
+  return out;
 }
 
 /** How wide each kind of street is drawn, by OSM `highway`. */

@@ -23,25 +23,51 @@ export function crc32(bytes: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-async function inflate(data: Uint8Array): Promise<Uint8Array> {
+/** A zip unpacks to more than the bytes allowed. */
+export class ZipTooLargeError extends Error {}
+
+/** Purpose: unpack deflated bytes, refusing once more than `max` bytes come out (the sizes a zip states may lie). */
+async function inflate(data: Uint8Array, max: number): Promise<Uint8Array> {
   const source = new ReadableStream<BufferSource>({
     start(c) {
       c.enqueue(data as Uint8Array<ArrayBuffer>);
       c.close();
     },
   });
-  const stream = source.pipeThrough(new DecompressionStream("deflate-raw"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const reader = source.pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  const parts: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > max) {
+      await reader.cancel();
+      throw new ZipTooLargeError(`the zip unpacks to more than ${Math.round(max / 1024 / 1024)} MB`);
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.length;
+  }
+  return out;
 }
 
 /**
  * Purpose: the text files of a zip, by name (folders kept in the name).
- * Input: the zip's bytes; `keep` picks the entries to read (all `.txt` files by default).
- * Output: name → text. Throws when the file is not a zip or uses a compression other than deflate.
+ * Input: the zip's bytes; `keep` picks the entries to read (all `.txt` files by default); `maxUnpacked`, the most
+ * bytes the kept entries may unpack to together, counted as they unpack, so a small zip that unpacks to
+ * gigabytes (a zip bomb) is stopped (code review 2026-12-21, M6).
+ * Output: name → text. Throws when the file is not a zip or uses a compression other than deflate, and
+ * ZipTooLargeError past `maxUnpacked`.
  */
 export async function readZip(
   bytes: Uint8Array,
   keep: (name: string) => boolean = (n) => n.toLowerCase().endsWith(".txt"),
+  maxUnpacked = Infinity,
 ): Promise<Record<string, string>> {
   const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // End of central directory: the last record, within the 64 KiB comment.
@@ -56,6 +82,7 @@ export async function readZip(
   const count = v.getUint16(eocd + 10, true);
   let p = v.getUint32(eocd + 16, true);
   const out: Record<string, string> = {};
+  let left = maxUnpacked;
   for (let n = 0; n < count; n++) {
     if (p + 46 > bytes.length || v.getUint32(p, true) !== 0x02014b50) throw new Error("broken zip directory");
     const method = v.getUint16(p + 10, true);
@@ -67,12 +94,18 @@ export async function readZip(
     const name = decoder.decode(bytes.subarray(p + 46, p + 46 + nameLen));
     p += 46 + nameLen + extraLen + commentLen;
     if (name.endsWith("/") || !keep(name)) continue;
-    if (v.getUint32(local, true) !== 0x04034b50) throw new Error(`broken zip entry ${name}`);
+    if (local + 30 > bytes.length || v.getUint32(local, true) !== 0x04034b50)
+      throw new Error(`broken zip entry ${name}`);
     const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
     const data = bytes.subarray(start, start + size);
-    if (method === 0) out[name] = decoder.decode(data);
-    else if (method === 8) out[name] = decoder.decode(await inflate(data));
+    let raw: Uint8Array;
+    if (method === 0) raw = data;
+    else if (method === 8) raw = await inflate(data, left);
     else throw new Error(`${name} uses a zip compression the app does not read (${method})`);
+    left -= raw.length;
+    if (left < 0)
+      throw new ZipTooLargeError(`the zip unpacks to more than ${Math.round(maxUnpacked / 1024 / 1024)} MB`);
+    out[name] = decoder.decode(raw);
   }
   return out;
 }

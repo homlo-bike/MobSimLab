@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
-import { tilesFor } from "../street-network/street-network.service";
+import { tileCount, tileRange, tilesFor } from "../street-network/street-network.service";
 import {
   chainages,
   distanceM,
@@ -87,6 +87,25 @@ export function boxOfTiles(tiles: [number, number][]): [number, number, number, 
   ];
 }
 
+/** Purpose: a test of whether a tile lies in a range `[x0, x1, y0, y1]` (`tileRange`). */
+export function inRange([x0, x1, y0, y1]: [number, number, number, number]) {
+  return (x: number, y: number) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+}
+
+/** Purpose: the tiles of an area within walking reach (with the snap distance) of the points, by "x/y". */
+function tilesNear(
+  bbox: [number, number, number, number],
+  points: { lon: number; lat: number }[],
+  reachM: number,
+): Map<string, [number, number]> {
+  const inArea = inRange(tileRange(bbox));
+  const near = new Map<string, [number, number]>();
+  for (const p of points)
+    for (const [x, y] of tilesFor(stopsBbox([p], reachM + SNAP_MARGIN_M)))
+      if (inArea(x, y)) near.set(`${x}/${y}`, [x, y]);
+  return near;
+}
+
 /**
  * Purpose: split an analysis over more street tiles than are loaded at once into pieces that each load at most
  * MAX_TILES (#M005: suggest_stop_locations and accessibility_to_destinations on Damascus and Syria). The tiles
@@ -117,7 +136,8 @@ export function walkPieces(
       `The analysis needs ${wanted.length} street tiles measured; at most ${MAX_PIECE_TILES} (about 50 km × 50 km) ` +
         `are measured in pieces. Set a smaller study area (set_study_area)${hint}.`,
     );
-  const inArea = new Set(tilesFor(area).map(([x, y]) => `${x}/${y}`));
+  // The area's tiles are a range: test against it instead of listing a large area's tiles (H2).
+  const inArea = inRange(tileRange(area));
   const blocks = new Map<string, [number, number][]>();
   for (const [x, y] of wanted) {
     const key = `${Math.floor(x / side)}/${Math.floor(y / side)}`;
@@ -137,8 +157,7 @@ export function walkPieces(
         for (let dy = -ring; dy <= ring; dy++) {
           const tx = x + dx;
           const ty = y + dy;
-          if (tx >= 0 && ty >= 0 && tx < n && ty < n && inArea.has(`${tx}/${ty}`))
-            loaded.set(`${tx}/${ty}`, [tx, ty]);
+          if (tx >= 0 && ty >= 0 && tx < n && ty < n && inArea(tx, ty)) loaded.set(`${tx}/${ty}`, [tx, ty]);
         }
     const nw = tileBox(bx * side, by * side);
     const se = tileBox(bx * side + side - 1, by * side + side - 1);
@@ -194,13 +213,13 @@ export class NetworkService {
   constructor(@Inject(TILE_SOURCE) private readonly tiles: TileSource) {}
 
   private tileList(bbox: [number, number, number, number]): [number, number][] {
-    const t = tilesFor(bbox);
-    if (t.length > MAX_TILES)
+    const count = tileCount(bbox);
+    if (count > MAX_TILES)
       throw new NetworkError(
-        `The area needs ${t.length} street tiles; at most ${MAX_TILES} (about 12 km × 12 km) are loaded at once. ` +
+        `The area needs ${count} street tiles; at most ${MAX_TILES} (about 12 km × 12 km) are loaded at once. ` +
           "Use a smaller study area (set_study_area) or split the scenario.",
       );
-    return t;
+    return tilesFor(bbox);
   }
 
   /**
@@ -234,17 +253,13 @@ export class NetworkService {
     profile: "walk" | "cycle" = "walk",
     projectId?: string,
   ): Promise<{ graph: Remote<WalkAnalysisWasm>; nearStops: { loaded: number; of: number } | null }> {
-    const all = tilesFor(bbox);
-    if (all.length <= MAX_TILES)
-      return { graph: await this.graphOf(all, profile, projectId), nearStops: null };
-    const inArea = new Set(all.map(([x, y]) => `${x}/${y}`));
-    const near = new Map<string, [number, number]>();
-    for (const p of points)
-      for (const [x, y] of tilesFor(stopsBbox([p], reachM + SNAP_MARGIN_M)))
-        if (inArea.has(`${x}/${y}`)) near.set(`${x}/${y}`, [x, y]);
+    const all = tileCount(bbox);
+    if (all <= MAX_TILES)
+      return { graph: await this.graphOf(tilesFor(bbox), profile, projectId), nearStops: null };
+    const near = tilesNear(bbox, points, reachM);
     if (near.size > MAX_TILES)
       throw new NetworkError(
-        `The area needs ${all.length} street tiles, and ${near.size} of them lie within walking reach of a stop; ` +
+        `The area needs ${all} street tiles, and ${near.size} of them lie within walking reach of a stop; ` +
           `at most ${MAX_TILES} (about 12 km × 12 km) are loaded at once. ` +
           "Use a smaller study area (set_study_area) or split the scenario.",
       );
@@ -252,7 +267,7 @@ export class NetworkService {
     const tiles = [...near.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     return {
       graph: await this.graphOf(tiles, profile, projectId),
-      nearStops: { loaded: tiles.length, of: all.length },
+      nearStops: { loaded: tiles.length, of: all },
     };
   }
 
@@ -265,14 +280,8 @@ export class NetworkService {
     points: { lon: number; lat: number }[],
     reachM: number,
   ): [number, number][] {
-    const all = tilesFor(bbox);
-    if (all.length <= MAX_TILES) return all;
-    const inArea = new Set(all.map(([x, y]) => `${x}/${y}`));
-    const near = new Map<string, [number, number]>();
-    for (const p of points)
-      for (const [x, y] of tilesFor(stopsBbox([p], reachM + SNAP_MARGIN_M)))
-        if (inArea.has(`${x}/${y}`)) near.set(`${x}/${y}`, [x, y]);
-    return [...near.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (tileCount(bbox) <= MAX_TILES) return tilesFor(bbox);
+    return [...tilesNear(bbox, points, reachM).values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   }
 
   /** Purpose: the walk (or cycle) graph of one piece of a large area (`walkPieces`). */

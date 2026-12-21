@@ -12,6 +12,7 @@ import {
   type PopulationLayersService,
 } from "../population/layers.service";
 import { AgentRefusal } from "./raw";
+import { agentToolSlots } from "./tool-slots";
 import { agentAccess } from "./agent-call";
 import { agentFile, type FileFetchOptions, readAgentFile, streamAgentFile } from "./agent-file";
 import type { RunToolHost } from "./run.tools";
@@ -53,6 +54,8 @@ export interface ImportToolDeps {
   regions?: { benefits: BenefitsService; projects: ProjectsService; kept?: ProjectDataCache };
   /** Downloads of links (tests give their own fetch). */
   files?: FileFetchOptions;
+  /** Who may import into a project, checked before a link is downloaded. */
+  projects?: Pick<ProjectsService, "access">;
 }
 
 /** Purpose: register the import tools. */
@@ -71,6 +74,25 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
   } as const;
   const remove = { ...write, destructiveHint: true, openWorldHint: false } as const;
   const files = d.files ?? {};
+  /**
+   * Purpose: refuse an import into a project the caller may not change before its file is downloaded: the
+   * services check again, but only after a link of up to gigabytes was read (code review 2026-12-21, M7).
+   */
+  const mayImport = async (project: string): Promise<void> => {
+    await d.projects?.access(actor, project, "edit");
+  };
+  /**
+   * Purpose: hand a downloaded stream to an import, and close the download when the import refuses it. The import
+   * mostly waits for the download, so the call gives its tool slot to other agents meanwhile (M8).
+   */
+  const consume = async <T>(body: NodeJS.ReadableStream & { destroy(): void }, use: () => Promise<T>) => {
+    try {
+      return await agentToolSlots.outside(use);
+    } finally {
+      // Read to the end by a successful import; a refused one leaves the download open otherwise (M7).
+      body.destroy();
+    }
+  };
 
   if (d.geodata) {
     const geodata = d.geodata;
@@ -124,12 +146,12 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
             };
           }
           if (!a.file) throw new ImportToolError("source file needs the .osm.pbf file");
+          await mayImport(a.project_id);
           const f = await streamAgentFile(a.file, "upload.osm.pbf", files);
           return {
-            import: await geodata.uploadPbf(as("import_osm"), a.project_id, f.body, {
-              fileName: f.name,
-              planned,
-            }),
+            import: await consume(f.body, () =>
+              geodata.uploadPbf(as("import_osm"), a.project_id, f.body, { fileName: f.name, planned }),
+            ),
           };
         },
       ),
@@ -181,15 +203,18 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
             return { import: await geodata.startDem(as("import_elevation"), a.project_id) };
           }
           if (!a.file) throw new ImportToolError("source file needs the GeoTIFF");
+          await mayImport(a.project_id);
           const f = await streamAgentFile(a.file, "elevation.tif", files);
           return {
-            import: await geodata.uploadDem(as("import_elevation"), a.project_id, f.body, {
-              fileName: f.name,
-              crs: a.crs ?? null,
-              sourceName: a.source_name ?? null,
-              licence: a.licence ?? null,
-              accuracyM: a.accuracy_m ?? null,
-            }),
+            import: await consume(f.body, () =>
+              geodata.uploadDem(as("import_elevation"), a.project_id, f.body, {
+                fileName: f.name,
+                crs: a.crs ?? null,
+                sourceName: a.source_name ?? null,
+                licence: a.licence ?? null,
+                accuracyM: a.accuracy_m ?? null,
+              }),
+            ),
           };
         },
       ),
@@ -290,6 +315,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
           details: z.infer<typeof layerDetails>;
           format: z.infer<typeof uploadMeta>;
         }) => {
+          await mayImport(a.project_id);
           const f = await readAgentFile(a.file, populationSettings().maxUploadBytes, "population", files);
           if (agentAccess(a.project_id) === "propose") {
             const p = await layers.proposeUpload(
@@ -410,6 +436,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
           annotations: write,
         },
         run("project:write", async (a: { project_id: string; file: F } & Record<string, unknown>) => {
+          await mayImport(a.project_id);
           const f = await readAgentFile(a.file, max, fallback, files);
           const rest = Object.fromEntries(
             Object.entries(a).filter(([k]) => k !== "project_id" && k !== "file"),
@@ -545,6 +572,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
         annotations: write,
       },
       run("project:write", async (a: { project_id: string; files: F[] }) => {
+        await mayImport(a.project_id);
         const read = [];
         for (const f of a.files) {
           const r = await readAgentFile(f, 2 * 1024 * 1024, "vehicle.json", files);

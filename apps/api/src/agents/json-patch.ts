@@ -108,24 +108,55 @@ function remove(doc: unknown, p: string): unknown {
   return doc;
 }
 
+/** Purpose: the size of a value written as JSON, in bytes (0 for a value JSON leaves out). */
+export function jsonBytes(v: unknown): number {
+  const s = JSON.stringify(v);
+  return s === undefined ? 0 : Buffer.byteLength(s);
+}
+
 /**
  * Purpose: apply a JSON Patch to a copy of `doc`.
+ * Input: `maxBytes`, when given, the largest the document may grow to. Its size is followed after every
+ * operation, so a patch that copies the document into itself over and over is stopped before it fills the
+ * memory, not after (code review 2026-12-21, H1). The count leaves out key names and so may be a little low;
+ * the caller still measures the finished document.
  * Output: the changed copy; `doc` is left as it was.
- * Errors: PatchError naming the operation (counted from 0) that could not be applied.
+ * Errors: PatchError naming the operation (counted from 0) that could not be applied, or that made the
+ * document larger than `maxBytes`.
  */
-export function applyPatch(doc: unknown, ops: readonly PatchOp[]): unknown {
+export function applyPatch(doc: unknown, ops: readonly PatchOp[], maxBytes = Infinity): unknown {
   let out: unknown = structuredClone(doc);
+  let size = Number.isFinite(maxBytes) ? jsonBytes(out) : 0;
+  /** Counts a value about to be added; refuses it when the document would grow past maxBytes. */
+  const grow = (v: unknown): void => {
+    if (!Number.isFinite(maxBytes)) return;
+    size += jsonBytes(v);
+    if (size > maxBytes)
+      throw new PatchError(`the document would grow past ${maxBytes} bytes, more than a part may hold`);
+  };
+  const shrink = (v: unknown): void => {
+    if (Number.isFinite(maxBytes)) size -= jsonBytes(v);
+  };
   for (const [i, op] of ops.entries()) {
     try {
       switch (op.op) {
         case "add":
+          if (op.path === "") shrink(out);
+          else {
+            // Adding to an object over a key it has replaces that key's value.
+            const [c, k] = parent(out, op.path);
+            if (!Array.isArray(c) && Object.hasOwn(c, k)) shrink(c[k]);
+          }
+          grow(op.value);
           out = add(out, op.path, structuredClone(op.value));
           break;
         case "remove":
+          shrink(get(out, op.path));
           out = remove(out, op.path);
           break;
         case "replace":
-          get(out, op.path);
+          shrink(get(out, op.path));
+          grow(op.value);
           out =
             op.path === ""
               ? structuredClone(op.value)
@@ -137,9 +168,12 @@ export function applyPatch(doc: unknown, ops: readonly PatchOp[]): unknown {
           out = add(remove(out, op.from), op.path, v);
           break;
         }
-        case "copy":
-          out = add(out, op.path, structuredClone(get(out, op.from)));
+        case "copy": {
+          const v = get(out, op.from);
+          grow(v);
+          out = add(out, op.path, structuredClone(v));
           break;
+        }
         case "test":
           if (!equal(get(out, op.path), op.value))
             throw new PatchError(`${op.path} does not hold the tested value`);

@@ -57,7 +57,12 @@ services:
     volumes: ["mobsimlab-data:/data"]
     depends_on: { postgres: { condition: service_healthy } }
     read_only: true
-    tmpfs: ["/run:uid=10001,gid=10001,mode=0755,exec", "/tmp:uid=10001,gid=10001,mode=1777"]
+    # /tmp is held in memory and counts toward the memory limit below: without a size, uploads written there
+    # (.mslab files of up to 1 GB, agents' downloads) could fill the memory until the API was killed. A full /tmp
+    # makes the upload fail instead (code review S3).
+    tmpfs:
+      - "/run:uid=10001,gid=10001,mode=0755,exec"
+      - "/tmp:uid=10001,gid=10001,mode=1777,size=${MOBSIMLAB_TMP_SIZE:-2g}"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped

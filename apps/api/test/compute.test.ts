@@ -5,7 +5,13 @@ import { join } from "node:path";
 import { Server } from "socket.io";
 import { io as connect, type Socket as ClientSocket } from "socket.io-client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { COMPUTE_PATH, ComputeGateway, MAX_ENGINES } from "../src/compute/compute.gateway";
+import {
+  COMPUTE_PATH,
+  ComputeGateway,
+  MAX_ENGINES,
+  MAX_QUEUED_PER_USER,
+  MAX_WAITING_MESSAGES,
+} from "../src/compute/compute.gateway";
 import { computeDir } from "../src/compute/compute.threads";
 import { createLogger } from "../src/logging/logger";
 
@@ -62,10 +68,51 @@ const next = <T>(c: ClientSocket, event: string) => new Promise<T>((r) => c.once
 
 describe("calculations on the server", () => {
   it("refuses a page without a session or from another site", async () => {
-    const e1 = await next<Error>(page(null), "connect_error");
-    expect(e1.message).toBe("not signed in");
-    const e2 = await next<Error>(page("ana", "https://evil.example"), "connect_error");
-    expect(e2.message).toBe("not signed in");
+    // Refused at the first HTTP request, before any message is read (code review 2026-12-21, M3).
+    const c1 = page(null);
+    await next<Error>(c1, "connect_error");
+    expect(c1.connected).toBe(false);
+    const c2 = page("ana", "https://evil.example");
+    await next<Error>(c2, "connect_error");
+    expect(c2.connected).toBe(false);
+  });
+
+  it("refuses the HTTP handshake of a caller who is not signed in", async () => {
+    const res = await fetch(`${url}${COMPUTE_PATH}/?EIO=4&transport=polling`, {
+      headers: { origin: ORIGIN },
+    });
+    expect(res.status).toBe(403);
+    const ok = await fetch(`${url}${COMPUTE_PATH}/?EIO=4&transport=polling`, {
+      headers: { origin: ORIGIN, cookie: "msl_session=ana" },
+    });
+    expect(ok.status).toBe(200);
+  });
+
+  it("stops an engine that is sent too many messages while it waits for a slot", async () => {
+    gateway.limits = { ...gateway.limits, slots: 0 };
+    const c = page("ana");
+    await next(c, "connect");
+    c.emit("open", { id: "a", worker: "walk" });
+    for (let i = 0; i <= MAX_WAITING_MESSAGES; i++) c.emit("msg", { id: "a", data: { i } });
+    const f = await next<{ id: string; message: string }>(c, "fail");
+    expect(f.id).toBe("a");
+    expect(f.message).toMatch(/too many messages/);
+  });
+
+  it("limits how many engines one person may have waiting", async () => {
+    gateway.limits = { ...gateway.limits, slots: 0 };
+    const pages = [page("ana"), page("ana"), page("ana")];
+    await Promise.all(pages.map((c) => next(c, "connect")));
+    let opened = 0;
+    for (const c of pages)
+      for (let i = 0; i < MAX_ENGINES && opened < MAX_QUEUED_PER_USER; i++, opened++)
+        c.emit("open", { id: `e${opened}`, worker: "walk" });
+    const last = pages[2]!;
+    // Make sure every open above has been handled before the one too many.
+    await new Promise((r) => setTimeout(r, 100));
+    last.emit("open", { id: "over", worker: "walk" });
+    const f = await next<{ id: string; message: string }>(last, "fail");
+    expect(f).toEqual({ id: "over", message: expect.stringMatching(/already wait/) });
   });
 
   it("refuses an engine that is not in the list", async () => {

@@ -1,3 +1,4 @@
+import { MAX_TILE_LIST, tileCount } from "../street-network/tiles";
 import { z } from "zod";
 import type DEFAULTS from "./defaults.json";
 import { values } from "./values";
@@ -282,6 +283,12 @@ export function applyChanges(doc: ScenarioDoc, changes: Change[]): ScenarioDoc {
           const [w, s, e, n] = c.bbox;
           if (e <= w || n <= s)
             throw new ChangeError(i, "study area must have west < east and south < north");
+          // A world-sized area made the analyses list hundreds of millions of tiles (code review 2026-12-21, H2).
+          if (tileCount(c.bbox) > MAX_TILE_LIST)
+            throw new ChangeError(
+              i,
+              `the study area covers ${tileCount(c.bbox)} street tiles, more than the ${MAX_TILE_LIST} an analysis can use; set a smaller area`,
+            );
           d.study_area = c.bbox;
         }
         break;
