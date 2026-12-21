@@ -567,9 +567,7 @@ impl<'a> Planner<'a> {
             Some(Place::Storage(t)) => t,
             _ => return,
         };
-        self.runs[run].blocking.clear();
-        self.runs[run].calls.clear();
-        self.runs[run].name = format!("{} (cancelled)", self.runs[run].name);
+        self.mark_cancelled(run);
         if let Some(s) = self.stacks.iter_mut().find(|s| s.track == track) {
             s.now.push(vehicle);
         }
@@ -583,6 +581,15 @@ impl<'a> Planner<'a> {
             self.vehicles[vehicle] = was;
         }
         self.hold_again(vehicle);
+    }
+
+    /// Purpose: mark a placed run cancelled: it keeps its place among the runs, with no blocking
+    /// and no calls, and " (cancelled)" after its name.
+    fn mark_cancelled(&mut self, run: usize) {
+        let r = &mut self.runs[run];
+        r.blocking.clear();
+        r.calls.clear();
+        r.name = format!("{} (cancelled)", r.name);
     }
 
     /// Purpose: whether other trains run over a track (a running track or a platform's).

@@ -140,9 +140,7 @@ impl<'a> Planner<'a> {
                 section: None,
             });
             self.stood.remove(&i);
-            self.runs[i].blocking.clear();
-            self.runs[i].calls.clear();
-            self.runs[i].name = format!("{name} (cancelled)");
+            self.mark_cancelled(i);
         }
         self.unreserve(w);
         // It is sent to stabling again, and says so again if it cannot go.
@@ -214,9 +212,7 @@ impl<'a> Planner<'a> {
         let w = self.runs[run].vehicle;
         let dep = self.runs[run].run.depart_s;
         self.remove_index(run);
-        self.runs[run].blocking.clear();
-        self.runs[run].calls.clear();
-        self.runs[run].name = format!("{} (cancelled)", self.runs[run].name);
+        self.mark_cancelled(run);
         let st = &mut self.stacks[si];
         if let Some(x) = st.stays.iter_mut().find(|x| x.0 == w && x.2 == dep) {
             x.2 = f64::INFINITY;
@@ -241,9 +237,7 @@ impl<'a> Planner<'a> {
         let w = self.runs[run].vehicle;
         let arrive = self.runs[run].arrive_s();
         self.remove_index(run);
-        self.runs[run].blocking.clear();
-        self.runs[run].calls.clear();
-        self.runs[run].name = format!("{} (cancelled)", self.runs[run].name);
+        self.mark_cancelled(run);
         let st = &mut self.stacks[si];
         st.now.retain(|&x| x != w);
         st.stays
