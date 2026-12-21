@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "غير مصنف",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "سكة التخزين",
+  "rail.alignment.no_room_to_ease": "{track}: لا مجال للخروج التدريجي من المحطة المنحنية قبل أول انعطاف. أبعِد نقطة الانعطاف أكثر.",
   "rail.alignment.radius_below_minimum": "نصف قطر المنحنى {radius} أقل من الحد الأدنى {minimum} المطلوب عند {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "نصف قطر المنحنى {radius} أقل من الحد الأدنى {minimum} المطلوب عند {what} (لا توجد مسافة كافية بين النقاط).",
   "rail.alignment.radius_below_recommended": "نصف قطر المنحنى {radius} أقل من القيمة الموصى بها {recommended}؛ تُبطئ القطارات هنا إلى {speed}.",

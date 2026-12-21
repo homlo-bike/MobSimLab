@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "వర్గీకరించని",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "నిలిపే పట్టా",
+  "rail.alignment.no_room_to_ease": "{track}: మొదటి వంపుకు ముందు వంపు స్టేషన్ నుండి నెమ్మదిగా బయటకు రావడానికి స్థలం లేదు. వంపు బిందువును ఇంకా దూరం జరపండి.",
   "rail.alignment.radius_below_minimum": "వంపు వ్యాసార్ధం {radius}, {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ.",
   "rail.alignment.radius_below_minimum_squeezed": "వంపు వ్యాసార్ధం {radius}, {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ (బిందువుల మధ్య తగినంత స్థలం లేదు).",
   "rail.alignment.radius_below_recommended": "వంపు వ్యాసార్ధం {radius}, సిఫార్సు చేసిన {recommended} కంటే తక్కువ; ఇక్కడ రైళ్లు {speed}కు నెమ్మదిస్తాయి.",

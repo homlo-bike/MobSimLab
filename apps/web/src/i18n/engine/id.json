@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "jalan tak berklasifikasi",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "jalur simpan",
+  "rail.alignment.no_room_to_ease": "{track}: tidak ada ruang untuk keluar perlahan dari stasiun lengkung sebelum belokan pertama. Pindahkan titik belok lebih jauh.",
   "rail.alignment.radius_below_minimum": "Jari-jari lengkung {radius} di bawah minimum {minimum} untuk {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Jari-jari lengkung {radius} di bawah minimum {minimum} untuk {what} (ruang di antara titik-titik tidak cukup).",
   "rail.alignment.radius_below_recommended": "Jari-jari lengkung {radius} di bawah nilai yang disarankan {recommended}; kereta melambat hingga {speed} di sini.",

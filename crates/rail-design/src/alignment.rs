@@ -493,6 +493,32 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     };
     let ease_start_len = ease_start.last().map_or(0.0, |q| q.s);
     let ease_end_len = ease_end.last().map_or(0.0, |q| q.s);
+    // An easing cut short by its lead leaves the track turning where the station's curve meets the lead's
+    // straight or the first bend: say so at that station end.
+    let ease_needed = |r: &ResolvedAnchor| {
+        if storage || r.dir.is_none() || r.k.abs() < 1e-6 {
+            0.0
+        } else {
+            transition_length(1.0 / r.k.abs(), p, inp.embedded)
+        }
+    };
+    let ends_short = [
+        (ease_needed(&a) > ease_start_len + 0.5).then_some(a.p),
+        e_anchor.and_then(|e| (ease_needed(&e) > ease_end_len + 0.5).then_some(e.p)),
+    ];
+    for at in ends_short.into_iter().flatten() {
+        let name = t.name.trim();
+        let track: engine_msg::Arg = if name.is_empty() {
+            msg!("rail.what.track_n", id = t.id.to_string()).into()
+        } else {
+            name.into()
+        };
+        issues.push(Issue::warning(
+            msg!("rail.alignment.no_room_to_ease", track = track),
+            Some(at),
+            t.id,
+        ));
+    }
     let a = match ease_start.last() {
         Some(q) => ResolvedAnchor {
             p: q.p,

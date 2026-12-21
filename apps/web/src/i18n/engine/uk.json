@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "некласифікована дорога",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "відстійна колія",
+  "rail.alignment.no_room_to_ease": "{track}: немає місця для плавного виходу зі станції на кривій до першого повороту. Відсуньте точку повороту далі.",
   "rail.alignment.radius_below_minimum": "Радіус кривої {radius} менший за мінімум {minimum} для: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Радіус кривої {radius} менший за мінімум {minimum} для: {what} (між точками недостатньо місця).",
   "rail.alignment.radius_below_recommended": "Радіус кривої {radius} менший за рекомендований {recommended}; поїзди тут сповільнюються до {speed}.",

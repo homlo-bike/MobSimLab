@@ -4224,6 +4224,58 @@ mod tests {
     }
 
     #[test]
+    fn a_lead_too_short_to_ease_out_of_a_curved_station_warns() {
+        let mut net = crate::sample::sample(RailMode::Metro, 36.3, 33.5);
+        let key = "rail.alignment.no_room_to_ease";
+        let warned = |net: &Network| {
+            build(net, None)
+                .issues
+                .iter()
+                .filter(|i| i.msg.key == key)
+                .count()
+        };
+        // Straight stations, or long leads out of curved ones: nothing to say.
+        assert_eq!(warned(&net), 0);
+        for s in net.stations.iter_mut() {
+            s.curve_radius_m = Some(400.0);
+        }
+        assert_eq!(warned(&net), 0);
+        // A metro curve of 400 m needs about 45 m to ease off; a 20 m lead at either end cuts it short.
+        let t = net
+            .tracks
+            .iter_mut()
+            .find(|t| matches!(t.start, Anchor::Station { .. }))
+            .unwrap();
+        t.lead_start_m = 20.0;
+        assert_eq!(warned(&net), 1);
+        let t = net
+            .tracks
+            .iter_mut()
+            .find(|t| matches!(t.start, Anchor::Station { .. }))
+            .unwrap();
+        t.lead_end_m = 20.0;
+        let d = build(&net, None);
+        let found: Vec<_> = d.issues.iter().filter(|i| i.msg.key == key).collect();
+        assert_eq!(found.len(), 2);
+        assert!(found
+            .iter()
+            .all(|i| matches!(i.severity, Severity::Warning)));
+        assert!(
+            found[0].text.contains("no room to ease"),
+            "{}",
+            found[0].text
+        );
+        // Storage tracks have no transitions to cut short.
+        let t = net
+            .tracks
+            .iter_mut()
+            .find(|t| matches!(t.start, Anchor::Station { .. }))
+            .unwrap();
+        t.usage = crate::model::TrackUse::Storage;
+        assert_eq!(warned(&net), 0);
+    }
+
+    #[test]
     fn a_short_taper_warns_and_shortens_the_usable_platform() {
         let mut net = Network::new(RailMode::Metro, [36.3, 33.5]);
         net.stations.push(Station {

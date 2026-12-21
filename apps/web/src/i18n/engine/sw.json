@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "barabara isiyoainishwa",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "reli ya maegesho",
+  "rail.alignment.no_room_to_ease": "{track}: hakuna nafasi ya kutoka taratibu kwenye kituo kilichopinda kabla ya mkunjo wa kwanza. Sogeza sehemu ya mkunjo mbali zaidi.",
   "rail.alignment.radius_below_minimum": "Nusu kipenyo cha kona {radius} kiko chini ya kiwango cha chini cha {minimum} kwa {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Nusu kipenyo cha kona {radius} kiko chini ya kiwango cha chini cha {minimum} kwa {what} (hakuna nafasi ya kutosha kati ya nukta).",
   "rail.alignment.radius_below_recommended": "Nusu kipenyo cha kona {radius} kiko chini ya kinachopendekezwa cha {recommended}; treni hupunguza kasi hadi {speed} hapa.",
