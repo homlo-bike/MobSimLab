@@ -33,16 +33,22 @@ pub fn check(name: &str, plan: &Plan) {
             path.display()
         )
     });
+    // A checkout with Windows line endings keeps the same snapshot.
+    let kept = kept.replace("\r\n", "\n");
     if kept == text {
         return;
     }
-    let (n, (old, new)) = kept
+    let rows = kept.lines().count().max(text.lines().count());
+    let Some((n, (old, new))) = kept
         .lines()
         .chain(std::iter::repeat(""))
         .zip(text.lines().chain(std::iter::repeat("")))
+        .take(rows)
         .enumerate()
         .find(|(_, (a, b))| a != b)
-        .unwrap();
+    else {
+        panic!("the plan differs from snapshot {name} only in blank lines at the end");
+    };
     panic!(
         "the plan differs from snapshot {name} at line {}:\n  kept: {old}\n  now:  {new}\n\
          If the change is meant, write the snapshots again with UPDATE_SNAPSHOTS=1.",
