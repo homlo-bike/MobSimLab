@@ -1,11 +1,11 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import type { AccessResult } from "../features/accessibility/AccessibilityAnalysis";
-import { railValues, setProjectRailRules } from "../features/railways/projectRules";
 import { useByValue } from "../shell/useByValue";
 import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
+import { useProjectSettings } from "./useProjectSettings";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -30,16 +30,9 @@ import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
-import { economyApi } from "../features/costs/economy";
-import { useProjectCurrency } from "../features/costs/currency";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { FaresDoc } from "../features/fares/model";
-import {
-  type PluginLineInput,
-  type ServiceDay,
-  setProjectServiceDay,
-  type StreetLineInput,
-} from "../features/journey-planner/network";
+import type { PluginLineInput, StreetLineInput } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
@@ -100,7 +93,6 @@ import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { BrtChecks } from "../features/street-lines/BrtChecks";
 import { EmptyLineChecks } from "../features/street-lines/EmptyLineChecks";
 import { CustomRuleChecks } from "./CustomRuleChecks";
-import { customRulesFrom } from "./customRules";
 import { JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -133,29 +125,10 @@ import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { TopBar } from "../shell/TopBar";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
-import { calendarFrom, serviceDayFor, simulationYearsFrom, weekendOf } from "./calendar";
+import { calendarFrom, simulationYearsFrom } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
-import {
-  delaysFrom,
-  designTextsFrom,
-  designValuesFrom,
-  type PreferencesDoc,
-  sameNameStationM,
-  streetRulesFrom,
-  choiceValue,
-  countryDrivingSide,
-  DRIVING_SIDE_PREF,
-  withCountryDrivingSide,
-  switchChoiceFrom,
-  vehiclesOffFrom,
-  helperColorsFrom,
-} from "./preferences";
+import { type PreferencesDoc, sameNameStationM, streetRulesFrom, helperColorsFrom } from "./preferences";
 import { VehiclesOffContext } from "./projectVehicles";
-import { EMPTY_FLEET, fleetFrom, type FleetDoc } from "../features/fleet/model";
-import { pickLineDepot } from "../features/depots/fleetHomes";
-import { loadDepotEngine } from "../features/depots/engine";
-import { setOwnVehicles } from "../features/fleet/registry";
-import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { useDrawings } from "./useDrawings";
@@ -200,9 +173,7 @@ import {
 } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
-import { climatePlace } from "./climate";
 import { ClimateKeeper } from "./ClimateKeeper";
-import { networkPolylines } from "./climateZones";
 
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
 const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
@@ -266,8 +237,6 @@ const MOD_KEY =
   typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘" : "Ctrl+";
 /** "street", "rail", "depots", or the id of a plugin tool (cable car, ferry…). */
 type Build = string;
-/** The economy API for the project's currency rate. */
-const ECONOMY = economyApi();
 
 /**
  * One open project (mockups "Project app"): the project name and the six tabs in the top bar (a bottom tab bar on
@@ -851,79 +820,34 @@ export function Workspace({
       .map((n) => n.id);
     if (ids.length) markRead({ ids });
   }, [commentsOf, noticeList, markRead, projectId]);
-  // The currency all money is shown in, and its exchange rate (Project preferences).
-  const currencyState = useProjectCurrency(preferences, ECONOMY);
-  // The country at the project's location, for the calendar's public holidays (Project preferences).
-  const place = railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null;
-  // The project's country: the main one of its area, looked up once (#140 step 3); else at the drawing.
-  const drawnCountry = usePlaceCountry(areaView?.countries?.main ? null : place);
-  const placeCountry = areaView?.countries?.main?.iso2 ?? drawnCountry;
-  // A new project keeps to the driving side of its country (Project preferences → Parameters), set once the
-  // country is known and before any street line or street setup is drawn, so existing street work keeps its side.
-  const sideToSet =
-    editable &&
-    drawings.loaded &&
-    !streetLines?.lines.length &&
-    !setups.length &&
-    choiceValue(preferences, DRIVING_SIDE_PREF) === undefined
-      ? countryDrivingSide(placeCountry)
-      : null;
-  useEffect(() => {
-    if (sideToSet) drawings.set("preferences", withCountryDrivingSide(preferences, placeCountry)!);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- set once per project, when the country's side becomes known
-  }, [sideToSet, projectId]);
-  // Where the project's climate is asked for (Project preferences → Climate; kept by ClimateKeeper).
-  const climateAt = climatePlace(areaView?.bbox, place);
-  const climateLines = useMemo(() => networkPolylines(railway, streetLines?.lines), [railway, streetLines]);
-  const currency = currencyState.currency;
-  const delays: DelayShares = useByValue(delaysFrom, preferences);
-  const designValues: Record<string, number> = useByValue(designValuesFrom, preferences);
-  const customRules = useByValue(customRulesFrom, preferences);
-  // The project's weekday service day (Calendar and years): the tools' peak windows, and the first and last
-  // departure of lines without their own. Set before the tools render; back to the default when the project closes.
-  const weekday: ServiceDay = useByValue((p) => serviceDayFor(calendarFrom(p), "weekday"), preferences);
-  // The project's weekend names the Saturday and Sunday day types in every tool (Friday and Saturday in Syria).
-  const weekend = useByValue((p) => weekendOf(calendarFrom(p)), preferences);
-  useMemo(() => setProjectServiceDay(weekday), [weekday]);
-  useEffect(() => () => setProjectServiceDay(null), []);
-  const designTexts: Record<string, string> = useByValue(designTextsFrom, preferences);
-  const switchChoice = useByValue(switchChoiceFrom, preferences);
-  // Every rail engine of the page builds with the project's rules, not only the editor's: set before the tools
-  // render, and back to the library's when the project closes.
-  useMemo(
-    () => setProjectRailRules({ values: railValues(designValues, designTexts, delays), switchChoice }),
-    [designValues, designTexts, delays, switchChoice],
-  );
-  useEffect(() => () => setProjectRailRules(null), []);
-  // The project's own vehicles and its fleet (Project preferences). Own vehicles join the catalogue's for
-  // every tool: set them before the tools render, and leave the catalogue alone when the project closes.
-  const fleetRaw = drawings.doc<FleetDoc>("fleet");
-  const fleet = useMemo(() => (fleetRaw ? fleetFrom(fleetRaw) : EMPTY_FLEET), [fleetRaw]);
-  // The depot step for a street line with "Auto": every other line and the Fleet as saved.
-  const pickDepot = useCallback(
-    async (line: SavedStreetLine, index: number) =>
-      pickLineDepot(
-        { ...line, routedWith: "" } as SavedStreetLine,
-        index,
-        streetLines?.lines ?? [],
-        depotsDoc?.depots ?? NO_DEPOTS,
-        fleetRaw ? fleet : null,
-        preferences?.values,
-        (await loadDepotEngine()).assignFleet,
-      ),
-    [streetLines, depotsDoc, fleetRaw, fleet, preferences],
-  );
-  setOwnVehicles(fleet.vehicles);
-  useEffect(() => () => setOwnVehicles([]), []);
-  const offList = useByValue((p) => [...vehiclesOffFrom(p)], preferences);
-  const vehiclesOff = useMemo(
-    // A new set when the own vehicles change too, so the line tools' vehicle lists render again.
-    () => {
-      void fleet.vehicles;
-      return new Set(offList) as ReadonlySet<string>;
-    },
-    [offList, fleet.vehicles],
-  );
+  // What the project's preferences, country and fleet set for every tool (useProjectSettings.ts).
+  const {
+    currencyState,
+    currency,
+    placeCountry,
+    climateAt,
+    climateLines,
+    delays,
+    designValues,
+    customRules,
+    weekend,
+    designTexts,
+    switchChoice,
+    fleetRaw,
+    fleet,
+    pickDepot,
+    vehiclesOff,
+  } = useProjectSettings({
+    projectId,
+    editable,
+    drawings,
+    preferences,
+    railway,
+    streetLines,
+    setups,
+    depotsDoc,
+    areaView,
+  });
   // Street setups made before projects saved drawings were kept in this browser: move them to the project once.
   useEffect(() => {
     if (!drawings.loaded || !editable) return;
@@ -2335,27 +2259,4 @@ export function Workspace({
       </PlannedModesProvider>
     </ScenariosContext.Provider>
   );
-}
-
-/**
- * Purpose: the ISO alpha-2 code of the country at a place (rounded to about a kilometre, asked once per place),
- * or null while unknown or at sea.
- */
-function usePlaceCountry(place: readonly [number, number] | null): string | null {
-  const [code, setCode] = useState<{ key: string; iso2: string | null } | null>(null);
-  const key = place ? `${place[0].toFixed(2)},${place[1].toFixed(2)}` : null;
-  useEffect(() => {
-    if (!place || !key || code?.key === key) return;
-    let stop = false;
-    ECONOMY.countryAt([place[0], place[1]])
-      .then((c) => {
-        if (!stop) setCode({ key, iso2: c.iso2 });
-      })
-      .catch(() => {});
-    return () => {
-      stop = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` stands for the place; `code` is what this effect sets
-  }, [key]);
-  return code && code.key === key ? code.iso2 : null;
 }
