@@ -26,6 +26,9 @@ pub struct ResolvedAnchor {
     pub spacing: f64,
     /// Level at the anchor.
     pub level: Option<Level>,
+    /// Curvature the track starts with, going along `dir` (1/m, left positive): a curved station's own. The
+    /// track eases out of it on a transition curve before its straight lead. 0 for a straight anchor.
+    pub k: f64,
 }
 
 /// What a vertex of the fitted polygon is.
@@ -317,6 +320,50 @@ pub fn transition_length(radius: f64, p: &ModeParams, embedded: bool) -> f64 {
     l.ceil()
 }
 
+/// Purpose: the transition curve a track eases out of a curved station on: curvature from `k` (1/m, left
+/// positive) down to 0 over the transition length its radius needs, at most `max_len` (the lead it takes the
+/// place of), starting at `p` heading along `dir`.
+/// Output: samples from `p` (s from 0), or none when the anchor is straight or needs no transition.
+fn easing(
+    p: P2,
+    dir: P2,
+    k: f64,
+    params: &ModeParams,
+    embedded: bool,
+    max_len: f64,
+) -> Vec<Sample> {
+    if k.abs() < 1e-6 {
+        return Vec::new();
+    }
+    let len = transition_length(1.0 / k.abs(), params, embedded).min(max_len);
+    if len < 1.0 {
+        return Vec::new();
+    }
+    let steps = (len / 0.5).ceil() as usize;
+    let ds = len / steps as f64;
+    let h0 = dir.heading();
+    let heading = |s: f64| h0 + k * s - k * s * s / (2.0 * len);
+    let mut out = vec![Sample {
+        p,
+        h: h0,
+        k,
+        s: 0.0,
+    }];
+    let mut at = p;
+    for i in 1..=steps {
+        let (s0, s1) = ((i - 1) as f64 * ds, i as f64 * ds);
+        // Midpoint rule: the chord of each half-metre step follows the heading at its middle.
+        at = at.add(P2::dir(heading((s0 + s1) / 2.0)).mul(ds));
+        out.push(Sample {
+            p: at,
+            h: heading(s1),
+            k: k * (1.0 - s1 / len),
+            s: s1,
+        });
+    }
+    out
+}
+
 struct Template {
     pts: Vec<(f64, f64, f64, f64)>, // x, y, heading, curvature (turning left, unit sign)
     tangent: f64,
@@ -431,6 +478,37 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         level_of_pi(t.points.len() - 1)
     };
 
+    // Out of a curved station the track first eases onto a straight (a transition curve from the station's
+    // curvature), and the straight lead starts where it ends; the same, reversed, into a curved station.
+    // The easing is part of the lead, which is still measured from the station: the planner's leads and
+    // the chainages along the track stay where they were. Storage tracks have no transitions, so none here.
+    let storage = t.usage == TrackUse::Storage;
+    let ease_start = match a.dir {
+        Some(d) if !storage => easing(a.p, d, a.k, p, inp.embedded, t.lead_start_m - 1.0),
+        _ => Vec::new(),
+    };
+    let ease_end = match e_anchor.and_then(|e| e.dir.map(|d| (e, d))) {
+        Some((e, d)) if !storage => easing(e.p, d, e.k, p, inp.embedded, t.lead_end_m - 1.0),
+        _ => Vec::new(),
+    };
+    let ease_start_len = ease_start.last().map_or(0.0, |q| q.s);
+    let ease_end_len = ease_end.last().map_or(0.0, |q| q.s);
+    let a = match ease_start.last() {
+        Some(q) => ResolvedAnchor {
+            p: q.p,
+            dir: Some(P2::dir(q.h)),
+            ..a
+        },
+        None => a,
+    };
+    let e_anchor = match (e_anchor, ease_end.last()) {
+        (Some(e), Some(q)) => Some(ResolvedAnchor {
+            p: q.p,
+            dir: Some(P2::dir(q.h)),
+            ..e
+        }),
+        (e, _) => e,
+    };
     let mut verts = Vec::new();
     let mut radii: Vec<Option<f64>> = Vec::new();
     let mut kinds = Vec::new();
@@ -452,7 +530,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     );
     if let Some(d) = a.dir {
         push(
-            a.p.add(d.mul(t.lead_start_m.max(1.0))),
+            a.p.add(d.mul((t.lead_start_m - ease_start_len).max(1.0))),
             t.radius_start_m,
             VertexKind::LeadStart,
             first_level,
@@ -471,7 +549,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     if let Some(e) = e_anchor {
         if let Some(d) = e.dir {
             push(
-                e.p.add(d.mul(t.lead_end_m.max(1.0))),
+                e.p.add(d.mul((t.lead_end_m - ease_end_len).max(1.0))),
                 t.radius_end_m,
                 VertexKind::LeadEnd,
                 last_level,
@@ -499,7 +577,6 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         }
     }
     let n = verts.len();
-    let storage = t.usage == TrackUse::Storage;
     let kept_speed = t.kept_speed_kmh();
     let mut info: Vec<Option<VertexInfo>> = (0..n).map(|_| None).collect();
     for i in 1..n.saturating_sub(1) {
@@ -609,13 +686,17 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     } else {
         0.0
     };
-    centre.push(Sample {
-        p: verts[0],
-        h: h0,
-        k: 0.0,
-        s: 0.0,
-    });
-    let mut s = 0.0;
+    // The easing out of a curved station comes first; the polygon starts where it ends.
+    centre.extend(ease_start.iter().copied());
+    let mut s = ease_start.last().map_or(0.0, |q| q.s);
+    if centre.is_empty() {
+        centre.push(Sample {
+            p: verts[0],
+            h: h0,
+            k: 0.0,
+            s: 0.0,
+        });
+    }
     let mut cur = verts[0];
     let straight = |to: P2, centre: &mut Vec<Sample>, s: &mut f64, cur: &mut P2| {
         let len = to.dist(*cur);
@@ -638,6 +719,33 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     };
     let mut curves = Vec::new();
     let mut vert_s = vec![0.0; n];
+    // An easing is a curve of the track too: the speed profile and the switch checks see it.
+    let ease_curve = |ease: &[Sample], s0: f64, vertex: usize, kind: VertexKind, into: bool| {
+        let (first, last) = (ease.first()?, ease.last()?);
+        let radius = 1.0 / first.k.abs();
+        let cs = curve_speed(radius, p, inp.embedded);
+        let turn = first.k * last.s / 2.0;
+        Some(Curve {
+            vertex,
+            kind,
+            pi: None,
+            radius,
+            nominal_radius: radius,
+            transition: last.s,
+            s0,
+            s1: s0 + last.s,
+            start: if into { last.p } else { first.p },
+            heading: if into { last.h + PI } else { first.h },
+            deflection: if into { -turn } else { turn },
+            speed_kmh: cs.speed_kmh,
+            cant_mm: cs.cant_mm,
+            cant_deficiency_mm: cs.deficiency_mm,
+        })
+    };
+    if n > 0 {
+        vert_s[0] = ease_start_len;
+    }
+    curves.extend(ease_curve(&ease_start, 0.0, 0, VertexKind::Start, false));
     for i in 1..n.saturating_sub(1) {
         let Some(v) = info[i].as_ref() else {
             straight(verts[i], &mut centre, &mut s, &mut cur);
@@ -737,9 +845,30 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     if n > 1 {
         straight(verts[n - 1], &mut centre, &mut s, &mut cur);
     }
+    // Into a curved station: its easing run backwards, from the end of the straight lead to the station.
+    let end_s = s;
+    curves.extend(ease_curve(
+        &ease_end,
+        s,
+        n.saturating_sub(1),
+        VertexKind::End,
+        true,
+    ));
+    if let Some(last) = ease_end.last() {
+        let s_end = s + last.s;
+        for q in ease_end.iter().rev().skip(1) {
+            centre.push(Sample {
+                p: q.p,
+                h: q.h + PI,
+                k: -q.k,
+                s: s_end - q.s,
+            });
+        }
+        s = s_end;
+    }
     let length = s;
     if n > 0 {
-        vert_s[n - 1] = length;
+        vert_s[n - 1] = end_s;
     }
 
     // Double track: line spacing, spreading to the wider spacing of station tracks.
@@ -1025,6 +1154,7 @@ mod tests {
             dir: None,
             spacing: 0.0,
             level: None,
+            k: 0.0,
         }
     }
 

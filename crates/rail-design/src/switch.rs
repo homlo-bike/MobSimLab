@@ -353,6 +353,7 @@ pub fn place(
                 dir: Some(world_dir(pt, dir).unit()),
                 spacing,
                 level,
+                k: 0.0,
             })
             .collect(),
         s0: s_at + lo,
