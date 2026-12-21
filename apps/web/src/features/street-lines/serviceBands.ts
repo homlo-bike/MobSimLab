@@ -13,6 +13,8 @@
 import { servicePeriods, type ServiceDay } from "../journey-planner/network";
 import type { Period } from "../journey-planner/types";
 import type { EngineMsg } from "../../i18n/engine";
+import { distanceM } from "../../map/geo";
+import type { LonLat } from "./types";
 
 const DAY_S = 24 * 3600;
 
@@ -261,4 +263,45 @@ export function shortCycleMin(
   });
   const stops = points.filter((p, k) => p.kind !== "via" && (k <= turn.turnAt || k >= turn.backFrom)).length;
   return (runS + (turn.route?.time_s ?? 0)) / 60 + (stops * dwellS) / 60 + 2 * layoverMin;
+}
+
+/** Farthest a stop may have moved and still be the same stop for a short turn when a line's points change, m. */
+const SAME_STOP_M = 25;
+
+/**
+ * Purpose: a line's short turns after its points were replaced. A short turn names its two stops by their place in
+ * the points, which may now be other stops: each turn is moved to where its two stops are now, found by place (the
+ * turn stop at the position nearest its old one when the line passes it twice, the other stop after it, as far on
+ * as before) and dropped when either stop is gone or the two no longer come in the same order.
+ * Inputs: the old and new points and the turns. Output: the turns that still fit, by their new positions.
+ */
+export function turnsOnNewPoints(
+  before: readonly { lonlat: LonLat; kind: string }[],
+  after: readonly { lonlat: LonLat; kind: string }[],
+  turns: readonly ShortTurn[] | undefined,
+): ShortTurn[] {
+  const isStop = after.map((p) => p.kind !== "via");
+  /** The new positions of the old point k's stop. */
+  const places = (k: number): number[] => {
+    const old = before[k];
+    if (!old || old.kind === "via") return [];
+    return after.flatMap((p, i) =>
+      p.kind !== "via" && distanceM(p.lonlat, old.lonlat) <= SAME_STOP_M ? [i] : [],
+    );
+  };
+  const nearest = (xs: number[], to: number): number | null =>
+    xs.reduce<number | null>((b, i) => (b === null || Math.abs(i - to) < Math.abs(b - to) ? i : b), null);
+  return (turns ?? []).flatMap((s) => {
+    const turnAt = nearest(places(s.turnAt), s.turnAt);
+    if (turnAt === null) return [];
+    const gap = s.backFrom - s.turnAt;
+    // The other stop keeps its side of the turn stop: after it, before it, or the same stop.
+    const backFrom = nearest(
+      places(s.backFrom).filter((i) => Math.sign(i - turnAt) === Math.sign(gap)),
+      turnAt + gap,
+    );
+    if (backFrom === null) return [];
+    const next = { ...s, turnAt, backFrom };
+    return validShortTurn(next, isStop) ? [next] : [];
+  });
 }

@@ -7,6 +7,7 @@ import type { Network } from "../features/railways/types";
 import type { StreetLinesDoc } from "../features/street-lines/saved";
 import { stopPairs } from "../features/walk/spacingChecks";
 import { libraryMode } from "./checkRules";
+import type { MessageKey } from "../i18n/messages";
 
 /** What a custom rule measures. */
 export type CustomMeasure =
@@ -155,4 +156,32 @@ export function customFindings(
     }
   }
   return out;
+}
+
+/** Purpose: a value in a measure's unit, as "450 m", "12.4 km" or "180 mm". */
+export function formatMeasure(value: number, unit: "m" | "mm" | "km"): string {
+  return `${Number(value.toFixed(unit === "km" ? 1 : 0))} ${unit}`;
+}
+
+/** Purpose: what a finding is about, as "B1, Main St – Market" or "B1, Market" or "Central". */
+function describe(w: CustomFinding["what"]): string {
+  const parts = [w.line, w.from && w.to ? `${w.from} – ${w.to}` : (w.stop ?? w.station)].filter(Boolean);
+  return parts.join(", ");
+}
+
+/**
+ * Purpose: a custom rule finding as Checks words it, for the panel and for the agents' design checks alike.
+ * Inputs: the finding and the translation function.
+ */
+export function customFindingText(
+  f: CustomFinding,
+  t: (key: MessageKey, vars?: Record<string, string | number>) => string,
+): string {
+  const unit = CUSTOM_MEASURES.find((m) => m.id === f.rule.measure)!.unit;
+  return t(f.rule.bound === "min" ? "checks.customMin" : "checks.customMax", {
+    rule: f.rule.name || t(`prefs.customMeasure.${f.rule.measure}` as MessageKey),
+    what: describe(f.what),
+    value: formatMeasure(f.value, unit),
+    limit: formatMeasure(f.rule.limit, unit),
+  });
 }

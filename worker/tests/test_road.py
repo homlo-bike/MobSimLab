@@ -849,6 +849,25 @@ def test_a_stop_sign_before_a_junction_stops_its_street_and_the_others_are_the_m
     assert c.main == [([node_id(1, 3)], [113, 114, _col_ways(1, 3)[0]])]
 
 
+def test_a_stop_sign_before_a_footway_crossing_stops_the_street_junction_beyond_it() -> None:
+    from road_fixture import lonlat, node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import junction_controls  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    # A stop sign 10 m south of junction (1, 3) on Col 1, and a footway crossing Col 1 5 m south of it.
+    lon, lat = lonlat(1, 3)
+    data.nodes[1] = (lon, lat - 10 / 111_320.0, {"highway": "stop"})
+    data.nodes[2] = (lon, lat - 5 / 111_320.0, {"highway": "crossing"})
+    data.nodes[3] = (lon + 0.0001, lat - 5 / 111_320.0, {})
+    way = data.ways[_col_ways(1, 2)[0]]
+    way.nodes[1:1] = [1, 2]
+    data.ways[9001] = Way(9001, [3, 2], {"highway": "footway"})
+    c = junction_controls(data, [])
+    assert c.types == {node_id(1, 3): "priority_stop"}
+    assert c.main == [([node_id(1, 3)], [113, 114, _col_ways(1, 3)[0]])]
+
+
 def test_stop_controls_reach_the_network_and_the_planners_main_road_has_priority(tmp_path: Path) -> None:
     pytest.importorskip("libsumo")
     from road_fixture import node_id  # noqa: PLC0415
@@ -1339,3 +1358,33 @@ def test_a_line_with_short_trips_runs_them_in_traffic(tmp_path: Path) -> None:
     r = result["lines"][0]
     assert r["problem"] is None and r["trips_run"] == r["trips"] == 6
     assert result["run"]["teleports"] == 0
+
+
+def test_rebuilding_the_network_keeps_its_street_names(tmp_path: Path) -> None:
+    """set_main_roads and add_priority_crossings rebuild the network; the streets keep their names."""
+    pytest.importorskip("libsumo")
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import (  # noqa: PLC0415
+        RoadNet,
+        add_priority_crossings,
+        netconvert,
+        set_main_roads,
+    )
+
+    data = merge_tiles(tiles())
+    setups = [
+        {"nodes": [node_id(1, 1)], "signals": False, "control": "two_way_stop", "main": _col_ways(1, 0, 1)}
+    ]
+    c = osm.junction_controls(data, setups)
+    osm.apply_junction_setup(data, setups)
+    osm.write(data, str(tmp_path / "town.osm"))
+    net_file = str(tmp_path / "town.net.xml")
+    netconvert(str(tmp_path / "town.osm"), net_file, str(tmp_path), False, node_types=c.types)
+    names = {e.getID(): e.getName() for e in RoadNet(net_file).net.getEdges()}
+    assert any(names.values())
+    assert set_main_roads(net_file, str(tmp_path), False, c.main) == 1
+    assert add_priority_crossings(net_file, str(tmp_path), False, [([node_id(3, 3)], 60.0)]).junctions == 1
+    after = {e.getID(): e.getName() for e in RoadNet(net_file).net.getEdges()}
+    assert {k: after[k] for k in names if k in after} == names

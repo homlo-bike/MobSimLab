@@ -250,3 +250,36 @@ def test_without_rail_only_the_road_runs() -> None:
     assert outcome == "done"
     assert result["steps_done"] == ["road:am"]
     assert result["verdict"] is None
+
+
+def test_full_simulation_runs_heat_days_on_the_capped_network() -> None:
+    """The calendar's heat variants must get a kernel of the capped network, not the project's one."""
+    network = json.dumps(
+        {
+            "sections": [
+                {
+                    "id": "a",
+                    "use": "running",
+                    "power": {"kind": "overhead", "system": None},
+                    "speed_kmh": [{"from_m": 0, "to_m": 500, "value": 120}],
+                }
+            ]
+        }
+    )
+    built: list[str] = []
+
+    class Recording(Factory):
+        def __call__(self, net: str, own: str | None = None) -> FakeKernel:
+            built.append(net)
+            return super().__call__(net, own)
+
+    s = settings(max_capacity=False, street_peaks=False)
+    s["plan"]["periods"] = [{"label": "2027", "counts": {"weekday": 250, "weekday.hot": 10}}]
+    s["plan"]["weather"] = {
+        "hot": {"from_s": 12 * 3600, "to_s": 20 * 3600, "speed_cap_kmh": 60, "overhead_cap_kmh": 50}
+    }
+    outcome, _ = run_simulation(Recording(), network, s, Reporter(), lambda name, data: None, None, None, [])
+    assert outcome == "done"
+    capped = [json.loads(n) for n in built if n != network]
+    assert len(capped) == 1
+    assert capped[0]["sections"][0]["speed_kmh"][0]["value"] == 50

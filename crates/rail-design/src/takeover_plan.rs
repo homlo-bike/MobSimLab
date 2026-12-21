@@ -133,13 +133,21 @@ impl OsmFeatures {
                     .is_some_and(|v| v == "platform")
                     && (yes("train") || yes("subway") || yes("light_rail") || yes("tram"))))
         {
-            self.platforms.insert(
-                id,
-                OsmPlatform {
-                    way: id,
-                    coords: coords.to_vec(),
-                },
-            );
+            // A platform across a tile edge comes once per tile, each time with the nodes of that
+            // tile only: keep the longer shape, as the railways do.
+            if self
+                .platforms
+                .get(&id)
+                .is_none_or(|old| old.coords.len() < coords.len())
+            {
+                self.platforms.insert(
+                    id,
+                    OsmPlatform {
+                        way: id,
+                        coords: coords.to_vec(),
+                    },
+                );
+            }
         }
     }
 
@@ -1383,5 +1391,22 @@ mod tests {
         assert_eq!(f.stations[&1].name, "Mill Lane");
         assert_eq!(f.switches[&2], "double_slip");
         assert!(f.platforms.contains_key(&3) && !f.platforms.contains_key(&4));
+    }
+
+    #[test]
+    fn a_platform_across_a_tile_edge_keeps_its_longer_shape() {
+        let tags: BTreeMap<String, String> =
+            [("railway".to_string(), "platform".to_string())].into();
+        let whole = [[36.0, 33.0], [36.001, 33.0], [36.002, 33.0]];
+        // The first tile has the whole platform, the next only the part inside it.
+        let mut f = OsmFeatures::default();
+        f.add(7, false, &tags, &whole);
+        f.add(7, false, &tags, &whole[1..]);
+        assert_eq!(f.platforms[&7].coords.len(), 3);
+        // The other way round, the longer shape replaces the shorter.
+        let mut g = OsmFeatures::default();
+        g.add(7, false, &tags, &whole[1..]);
+        g.add(7, false, &tags, &whole);
+        assert_eq!(g.platforms[&7].coords.len(), 3);
     }
 }

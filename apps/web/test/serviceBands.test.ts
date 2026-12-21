@@ -6,6 +6,7 @@ import {
   periodsWithNight,
   plannedTrips,
   validNight,
+  turnsOnNewPoints,
   validShortTurn,
   type ShortTurn,
 } from "../src/features/street-lines/serviceBands";
@@ -302,5 +303,46 @@ describe("the routed move between the two turn stops", () => {
     expect(
       shortCycleMin(pts, legs, { turnAt: 1, backFrom: 3, trips: { every: 2 }, route }, 30, 5),
     ).toBeCloseTo(33.5);
+  });
+});
+
+describe("short turns when a line's points change", () => {
+  const stop = (lon: number, kind = "stop") => ({ lonlat: [lon, 33.5] as [number, number], kind });
+  const before = [stop(36.0, "end_stop"), stop(36.01), stop(36.02), stop(36.03), stop(36.04, "end_stop")];
+  const turn: ShortTurn = { turnAt: 2, backFrom: 3, trips: { every: 2 } };
+
+  it("follow their stops to their new positions", () => {
+    // A stop and a via point added before the turn's stops move them two places on.
+    const after = [before[0]!, stop(36.005), stop(36.007, "via"), ...before.slice(1)];
+    expect(turnsOnNewPoints(before, after, [turn])).toEqual([{ ...turn, turnAt: 4, backFrom: 5 }]);
+  });
+
+  it("are dropped when one of their stops is gone", () => {
+    const after = [before[0]!, before[1]!, before[3]!, before[4]!];
+    expect(turnsOnNewPoints(before, after, [turn])).toEqual([]);
+  });
+
+  it("are dropped when a stop became a via point", () => {
+    const after = [before[0]!, before[1]!, { ...before[2]!, kind: "via" }, before[3]!, before[4]!];
+    expect(turnsOnNewPoints(before, after, [turn])).toEqual([]);
+  });
+
+  it("keep their two stops apart on a line that passes a stop twice", () => {
+    const b = stop(36.02);
+    const loop = [stop(36.0, "end_stop"), stop(36.01), b, stop(36.03), b, stop(36.04, "end_stop")];
+    const t: ShortTurn = { turnAt: 2, backFrom: 4, trips: { every: 2 } };
+    const after = [stop(35.97), stop(35.98), stop(35.99), ...loop];
+    expect(turnsOnNewPoints(loop, after, [t])).toEqual([{ ...t, turnAt: 5, backFrom: 7 }]);
+  });
+
+  it("are dropped when the points come in the other order", () => {
+    expect(turnsOnNewPoints(before, [...before].reverse(), [turn])).toEqual([]);
+  });
+
+  it("follow a stop moved a few metres", () => {
+    const after = before.map((p, i) =>
+      i === 2 ? { ...p, lonlat: [36.02003, 33.5] as [number, number] } : p,
+    );
+    expect(turnsOnNewPoints(before, after, [turn])).toEqual([turn]);
   });
 });
