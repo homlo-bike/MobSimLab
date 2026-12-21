@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  checkEnvDataLimits,
   currentDataLimitOverrides,
   dataLimitOverrides,
   dataLimits,
@@ -33,6 +34,17 @@ describe("data limits", () => {
     expect(d.osmMaxAreaKm2).toBe(50_000);
     expect(d.areaMaxMb).toBe(5_000);
     expect(d.populationUploadMb).toBe(200);
+    expect(envDataLimits({ MOBSIMLAB_AREA_MAX_MB: "1.5" }).areaMaxMb).toBe(5_000);
+  });
+
+  it("refuses to start with a variable that is not a whole number in range, naming it", () => {
+    expect(() =>
+      checkEnvDataLimits({ MOBSIMLAB_OSM_MAX_AREA_KM2: "50000", MOBSIMLAB_AREA_MAX_MB: "" }),
+    ).not.toThrow();
+    expect(() => checkEnvDataLimits({ MOBSIMLAB_POPULATION_UPLOAD_MB: "5000" })).toThrow(
+      "MOBSIMLAB_POPULATION_UPLOAD_MB must be a whole number from 1 to 2000",
+    );
+    expect(() => checkEnvDataLimits({ MOBSIMLAB_AREA_MAX_MB: "1.5" })).toThrow(/MOBSIMLAB_AREA_MAX_MB/);
   });
 
   it("puts an Admin's values over the environment's, and every reader sees them at once", () => {

@@ -59,39 +59,52 @@ export const dataLimitOverrides = z.strictObject(
 );
 export type DataLimitOverrides = Partial<DataLimitValues>;
 
-/**
- * Purpose: the server defaults: each limit's environment variable when it holds a whole number in range, else
- * the built-in default. (geodataSettings and populationSettings refuse an out-of-range variable at start.)
- */
+/** Purpose: an environment variable's value when it is a whole number in the limit's range, else null. */
+function envValue(raw: string | undefined, d: DataLimitDef): number | null {
+  const v = raw?.trim() ? Number(raw.trim()) : NaN;
+  return Number.isInteger(v) && v >= d.min && v <= d.max ? v : null;
+}
+
+/** Purpose: the server defaults: each limit's environment variable when it is valid, else the built-in default. */
 export function envDataLimits(env: NodeJS.ProcessEnv = process.env): DataLimitValues {
   const out = {} as DataLimitValues;
-  for (const k of DATA_LIMIT_KEYS) {
-    const d = DATA_LIMITS[k];
-    const raw = env[d.env]?.trim();
-    const v = raw ? Number(raw) : NaN;
-    out[k] = Number.isFinite(v) && v >= d.min && v <= d.max ? Math.floor(v) : d.default;
-  }
+  for (const k of DATA_LIMIT_KEYS)
+    out[k] = envValue(env[DATA_LIMITS[k].env], DATA_LIMITS[k]) ?? DATA_LIMITS[k].default;
   return out;
 }
 
-/** The Admin's values the server holds now (DataLimitsService loads them from the database and keeps them fresh). */
-let overrides: DataLimitOverrides = {};
+/**
+ * Purpose: refuse to start with a data limit's environment variable set to something that is not a whole number in
+ * its range, as the server did before the limits could be changed in Administration. Throws naming each one.
+ */
+export function checkEnvDataLimits(env: NodeJS.ProcessEnv = process.env): void {
+  const bad = DATA_LIMIT_KEYS.filter(
+    (k) => env[DATA_LIMITS[k].env]?.trim() && envValue(env[DATA_LIMITS[k].env], DATA_LIMITS[k]) === null,
+  ).map(
+    (k) => `${DATA_LIMITS[k].env} must be a whole number from ${DATA_LIMITS[k].min} to ${DATA_LIMITS[k].max}`,
+  );
+  if (bad.length) throw new Error(bad.join("; "));
+}
 
-/** Purpose: keep the Admin's values; anything that is not a valid value is dropped. */
-export function setDataLimitOverrides(v: unknown): void {
+/** Purpose: an Admin's stored values, each kept only when valid (a range narrowed since drops that one alone). */
+export function parseDataLimitOverrides(v: unknown): DataLimitOverrides {
   const r = dataLimitOverrides.safeParse(v);
-  if (r.success) {
-    overrides = Object.fromEntries(Object.entries(r.data).filter(([, x]) => x !== undefined));
-    return;
-  }
-  // A stored value out of range (a range narrowed since) is dropped alone; the others still hold.
+  if (r.success) return Object.fromEntries(Object.entries(r.data).filter(([, x]) => x !== undefined));
   const kept: DataLimitOverrides = {};
   if (v && typeof v === "object")
     for (const k of DATA_LIMIT_KEYS) {
       const one = dataLimitOverrides.shape[k].safeParse((v as Record<string, unknown>)[k]);
       if (one.success && one.data !== undefined) kept[k] = one.data;
     }
-  overrides = kept;
+  return kept;
+}
+
+/** The Admin's values the server holds now (DataLimitsService loads them from the database and keeps them fresh). */
+let overrides: DataLimitOverrides = {};
+
+/** Purpose: put the Admin's values in force; anything that is not a valid value is dropped. */
+export function setDataLimitOverrides(v: unknown): void {
+  overrides = parseDataLimitOverrides(v);
 }
 
 /** Purpose: the Admin's values in force. */

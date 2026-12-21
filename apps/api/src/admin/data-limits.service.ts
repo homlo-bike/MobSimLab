@@ -5,9 +5,11 @@ import {
   DATA_LIMITS,
   type DataLimitKey,
   type DataLimitOverrides,
+  checkEnvDataLimits,
   currentDataLimitOverrides,
   dataLimits,
   envDataLimits,
+  parseDataLimitOverrides,
   setDataLimitOverrides,
 } from "../config/data-limits";
 import { DATABASE, type Database } from "../db/database";
@@ -47,12 +49,8 @@ export class DataLimitsService implements OnModuleInit, OnModuleDestroy {
   ) {}
 
   async onModuleInit(): Promise<void> {
-    for (const k of DATA_LIMIT_KEYS) {
-      const d = DATA_LIMITS[k];
-      const raw = process.env[d.env]?.trim();
-      if (raw && envDataLimits({ [d.env]: raw })[k] !== Number(raw))
-        this.log.warn(`${d.env}=${raw} is not a whole number from ${d.min} to ${d.max}; using ${d.default}`);
-    }
+    // A data limit's environment variable out of range stops the server, as before the limits moved here.
+    checkEnvDataLimits();
     await this.load().catch((e: unknown) => this.log.warn(`data limits not loaded: ${(e as Error).message}`));
     this.timer = setInterval(() => void this.load().catch(() => undefined), REFRESH_MS);
     this.timer.unref?.();
@@ -93,14 +91,13 @@ export class DataLimitsService implements OnModuleInit, OnModuleDestroy {
    * Side effects: the new values hold at once; an audit record names who changed what, from what to what.
    */
   async set(actor: AdminActor, change: Partial<Record<DataLimitKey, number | null>>) {
-    await this.db.transaction().execute(async (tx) => {
+    const saved = await this.db.transaction().execute(async (tx) => {
       const row = await tx
         .selectFrom("iam.instance")
         .select("data_limits")
         .forUpdate()
         .executeTakeFirstOrThrow();
-      setDataLimitOverrides(row.data_limits);
-      const before = currentDataLimitOverrides();
+      const before = parseDataLimitOverrides(row.data_limits);
       const after: DataLimitOverrides = { ...before };
       for (const k of DATA_LIMIT_KEYS) {
         const v = change[k];
@@ -123,8 +120,10 @@ export class DataLimitsService implements OnModuleInit, OnModuleDestroy {
         },
         tx,
       );
-      setDataLimitOverrides(after);
+      return after;
     });
+    // Only once the change is stored: a save that fails leaves the limits in force as they were.
+    setDataLimitOverrides(saved);
     return this.status();
   }
 }
