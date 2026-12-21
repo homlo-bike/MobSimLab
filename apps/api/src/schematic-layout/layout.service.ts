@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import { Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger, ServiceUnavailableException } from "@nestjs/common";
 import { z } from "zod";
 import { runTool } from "../geodata/osm-tools";
 
@@ -49,6 +49,11 @@ export interface LayoutView {
 
 /** Layouts kept, least recently asked for first. */
 const KEEP = 64;
+/**
+ * Most layouts waiting their turn. Each may run up to the timeout (10 minutes by default) per program, and the
+ * queue had no end, so a few calls could keep the server busy for hours (code review 2026-12-21, M9).
+ */
+export const MAX_WAITING_LAYOUTS = 8;
 
 /** Purpose: the line graph LOOM reads (GeoJSON), from the Schematic tab's network. */
 export function lineGraph(input: LayoutInput): object {
@@ -124,6 +129,12 @@ export class SchematicLayoutService {
     const key = SchematicLayoutService.keyOf(input);
     const kept = this.touch(key);
     if (kept && kept.view.status !== "failed") return kept.view;
+    let waiting = 0;
+    for (const j of this.jobs.values()) if (j.view.status === "queued") waiting++;
+    if (waiting >= MAX_WAITING_LAYOUTS)
+      throw new ServiceUnavailableException(
+        `${waiting} network maps are waiting to be laid out; try again in a few minutes`,
+      );
     const job: Job = { view: { key, status: "queued" } };
     this.jobs.set(key, job);
     while (this.jobs.size > KEEP) this.jobs.delete(this.jobs.keys().next().value!);
@@ -146,6 +157,9 @@ export class SchematicLayoutService {
   }
 
   private async run(job: Job, input: LayoutInput): Promise<void> {
+    // A layout no longer kept (dropped for newer ones, or started again after it failed) has nobody to ask for
+    // it: it is not run (M9).
+    if (this.jobs.get(job.view.key) !== job) return;
     job.view = { key: job.view.key, status: "running" };
     const started = Date.now();
     try {

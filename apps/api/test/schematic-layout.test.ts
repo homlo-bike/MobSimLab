@@ -5,6 +5,7 @@ import {
   layoutBody,
   lineGraph,
   SchematicLayoutService,
+  MAX_WAITING_LAYOUTS,
   stationPositions,
   type LayoutInput,
 } from "../src/schematic-layout/layout.service";
@@ -118,6 +119,24 @@ describe("schematic layout with LOOM", () => {
     await new Promise((r) => setTimeout(r, 200));
     expect(s.status(started.key)).toMatchObject({ status: "failed" });
     expect(s.status("0".repeat(32))).toBeNull();
+  });
+
+  it("refuses more layouts than may wait, and skips one no longer kept (M9)", async () => {
+    const s = new SchematicLayoutService(60_000, "/nonexistent");
+    const variant = (k: number) => ({
+      ...net,
+      stations: net.stations.map((st) => ({
+        ...st,
+        lonLat: [st.lonLat[0] + k * 1e-6, st.lonLat[1]] as [number, number],
+      })),
+    });
+    const keys = [];
+    for (let k = 0; k < MAX_WAITING_LAYOUTS; k++) keys.push(s.start(variant(k)).key);
+    expect(() => s.start(variant(MAX_WAITING_LAYOUTS))).toThrow(/waiting to be laid out/);
+    await new Promise((r) => setTimeout(r, 300));
+    for (const key of keys) expect(s.status(key)).toMatchObject({ status: "failed" });
+    // Once they are done, new layouts are taken again.
+    expect(s.start(variant(MAX_WAITING_LAYOUTS)).status).toBe("queued");
   });
 
   it.skipIf(!hasLoom)(

@@ -48,6 +48,9 @@ DIRECTION_DEG = 60.0
 #: Farthest a counted street may be from the count's place, m.
 COUNT_REACH_M = 60.0
 
+#: Seconds in a day: the matrix's periods repeat every day of a run.
+DAY_S = 86_400.0
+
 #: The background car type (``traffic.write_background`` uses the same id).
 CAR_TYPE = "car"
 
@@ -247,14 +250,22 @@ def matrix_trips(
 ) -> tuple[list[tuple[float, str, str]], float]:
     """The matrix's cars in ``[begin, end)``.
 
+    The matrix's periods are one day's; a run past midnight (24:00 and later) takes the next day's.
+
     Returns:
         (departure, from edge, to edge), sorted; and the share kept (1 unless the matrix gave more than
         ``MAX_CARS``).
     """
     wanted: list[tuple[float, float, int, int, float]] = []
     total = 0.0
-    for p in matrix.periods:
-        a, b = max(begin, p.from_s), min(end, p.to_s)
+    first_day = math.floor(begin / DAY_S)
+    last_day = math.ceil(end / DAY_S)
+    windows = [
+        (p, max(begin, p.from_s + k * DAY_S), min(end, p.to_s + k * DAY_S))
+        for k in range(first_day, last_day)
+        for p in matrix.periods
+    ]
+    for p, a, b in windows:
         if b <= a:
             continue
         for i, j, rate in p.trips:

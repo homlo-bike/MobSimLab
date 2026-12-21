@@ -6,7 +6,7 @@
  * priority). The streets come from the street-routing engine's `street_infos` and the junctions and lanes from the
  * street geometry engine (osm2streets), as in the editor.
  */
-import { tileX, tileY } from "../features/street-lines/tiles";
+import { tileSpan, tileX, tileY } from "../features/street-lines/tiles";
 import { loadStreetInfos } from "../features/street-lines/engine";
 import type { LonLat } from "../features/street-lines/types";
 import type { JunctionGeometry, LaneGeometry, LaneProfile } from "../features/street-setup/lanes";
@@ -154,12 +154,16 @@ function metres(a: LonLat, b: LonLat): number {
 export function tilesOf([w, s, e, n]: [number, number, number, number]): [number, number][] {
   if (!(w < e && s < n))
     throw new Error("bbox must be [west, south, east, north] with west < east and south < north");
-  const out: [number, number][] = [];
-  for (let x = tileX(w); x <= tileX(e); x++) for (let y = tileY(n); y <= tileY(s); y++) out.push([x, y]);
-  if (out.length > MAX_LAYOUT_TILES)
+  const {
+    range: [x0, x1, y0, y1],
+    count,
+  } = tileSpan([w, s, e, n]);
+  if (count > MAX_LAYOUT_TILES)
     throw new Error(
-      `the area covers ${out.length} street tiles, more than the ${MAX_LAYOUT_TILES} one read loads (about 4 × 4 km at mid latitudes); read it in smaller boxes`,
+      `the area covers ${count} street tiles, more than the ${MAX_LAYOUT_TILES} one read loads (about 4 × 4 km at mid latitudes); read it in smaller boxes`,
     );
+  const out: [number, number][] = [];
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push([x, y]);
   return out;
 }
 

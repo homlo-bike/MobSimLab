@@ -354,6 +354,26 @@ describe("vehicle visuals", () => {
     });
   });
 
+  it("keeps the railway level colours and other visual settings when a vehicle colour changes (D5)", async () => {
+    const { withVehicleVisuals } = await import("../src/workspace/preferences");
+    const doc = {
+      values: {},
+      visuals: {
+        level_colors: { underground: "#333333" },
+        map_colors: { building_near: "#112233" },
+        track_hint: false,
+        late_min: 6,
+      },
+    } as Parameters<typeof withVehicleVisuals>[0];
+    expect(withVehicleVisuals(doc, { colors: { late: "#ff8800" } }).visuals).toEqual({
+      level_colors: { underground: "#333333" },
+      map_colors: { building_near: "#112233" },
+      track_hint: false,
+      late_min: 6,
+      colors: { late: "#ff8800" },
+    });
+  });
+
   it("takes a new project's driving side from its country and keeps one the project set", () => {
     expect(countryDrivingSide("GB")).toBe("left");
     expect(countryDrivingSide("jp")).toBe("left");

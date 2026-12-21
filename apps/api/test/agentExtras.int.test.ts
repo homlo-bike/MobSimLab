@@ -5,6 +5,9 @@ import { NOT_PROPOSABLE, OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-ca
 import { waitPoll } from "../src/agents/extras.tools";
 import type { AppConfig } from "../src/config/env";
 import { type AppLogger, LOGGER } from "../src/logging/logger";
+import { ProjectsService } from "../src/projects/projects.service";
+import { PopulationLayersService } from "../src/population/layers.service";
+import { BadRequestException } from "@nestjs/common";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -392,6 +395,94 @@ describe("agent connection settings", () => {
     expect(audit.rows[0].after).toMatchObject({ session: session.sessionId, forced: true });
   });
 
+  /** Runs `meanwhile` right after the next read of a project's parts, as if someone saved in between. */
+  function saveAfterNextRead(meanwhile: () => Promise<unknown>) {
+    const projects = app.get(ProjectsService);
+    const read = projects.drawings.bind(projects);
+    return vi.spyOn(projects, "drawings").mockImplementationOnce(async (...args) => {
+      const r = await read(...args);
+      await meanwhile();
+      return r;
+    });
+  }
+
+  it("undoes a session all or nothing when a part is saved during the undo (D2)", async () => {
+    const pid = await project("Undo race");
+    const put = (kind: string, doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/${kind}`, { doc, baseVersion });
+    expect((await put("preferences", { values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const a = await agent([pid]);
+    expect((await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } })).error).toBe(
+      false,
+    );
+    expect((await agentEdit(a.token, pid, "benefits", null, { formulas: { riders: "1" } })).error).toBe(
+      false,
+    );
+    const session = (await as("alice").get(`/api/agents/connections/${a.id}/changes`)).body.sessions[0];
+    // The person saves benefits after the undo checked the parts and before it reached benefits.
+    const spy = saveAfterNextRead(() => put("benefits", { formulas: { riders: "2" } }, 1));
+    const r = await as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, {});
+    spy.mockRestore();
+    expect(r.status).toBe(409);
+    // Nothing was undone: preferences keep the agent's change, and the session can still be undone.
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 2,
+      doc: { values: { "mode.dwell_s": 30 } },
+    });
+    expect(await saved(pid, "benefits")).toMatchObject({ version: 2 });
+    const after = await as("alice").get(`/api/agents/connections/${a.id}/changes`);
+    expect(after.body.sessions[0].undone).toBe(false);
+    // A double click undoes once: the other answer finds the session undone and changes nothing.
+    const clicks = await Promise.all([
+      as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, { force: true }),
+      as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, { force: true }),
+    ]);
+    expect(clicks.map((c) => c.status)).toEqual([200, 200]);
+    expect(clicks.map((c) => c.body.undone.length).sort()).toEqual([0, 2]);
+    expect(await saved(pid, "preferences")).toMatchObject({ doc: { values: { "mode.dwell_s": 20 } } });
+    expect(await saved(pid, "benefits")).toBeUndefined();
+    const su = await db.superuser();
+    const undos = await su.query(
+      "SELECT count(*)::int AS n FROM audit.record WHERE action = 'agent.session_undone' AND project_id = $1",
+      [pid],
+    );
+    await su.end();
+    expect(undos.rows[0].n).toBe(1);
+  });
+
+  it("accepts a proposal all or nothing when a part is saved during the accept (D3)", async () => {
+    const pid = await project("Accept race");
+    const put = (kind: string, doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/${kind}`, { doc, baseVersion });
+    expect((await put("preferences", { values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    expect((await agentEdit(a.token, pid, "benefits", null, { formulas: { riders: "1" } })).error).toBe(
+      false,
+    );
+    expect((await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } })).error).toBe(
+      false,
+    );
+    const p = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    // Benefits are saved first; the person saves preferences before the accept reaches them.
+    const spy = saveAfterNextRead(() => put("preferences", { values: { "mode.dwell_s": 25 } }, 1));
+    const r = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    spy.mockRestore();
+    expect(r.status).toBe(409);
+    // Neither part was saved, and the proposal is still open.
+    expect(await saved(pid, "benefits")).toBeUndefined();
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 2,
+      doc: { values: { "mode.dwell_s": 25 } },
+    });
+    expect(
+      (await as("alice").get("/api/agents/proposals")).body.proposals.map((x: { id: string }) => x.id),
+    ).toContain(p.id);
+    expect((await as("alice").post(`/api/agents/proposals/${p.id}/reject`)).status).toBe(200);
+  });
+
   it("saves an agent's changes as a proposal the person accepts or rejects", async () => {
     const pid = await project("Proposals");
     const put = (doc: object, baseVersion: number | null) =>
@@ -708,8 +799,25 @@ describe("agent connection settings", () => {
     expect(p.parts).toEqual([
       expect.objectContaining({ kind: "population_import", conflict: false, tools: ["import_population"] }),
     ]);
-    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
-    expect(accepted.body).toEqual({ saved: ["population_import"], conflicts: [] });
+    // An import refused when accepted leaves the proposal open, to accept again.
+    const refuse = vi
+      .spyOn(app.get(PopulationLayersService), "startImport")
+      .mockRejectedValueOnce(new BadRequestException("Draw the project area first"));
+    expect((await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {})).status).toBe(400);
+    refuse.mockRestore();
+    expect(
+      (await as("alice").get("/api/agents/proposals")).body.proposals.map((x: { id: string }) => x.id),
+    ).toContain(p.id);
+    // A double click accepts once: one answer saves, the other finds no open proposal, and one import starts (D3).
+    const clicks = await Promise.all([
+      as("alice").post(`/api/agents/proposals/${p.id}/accept`, {}),
+      as("alice").post(`/api/agents/proposals/${p.id}/accept`, {}),
+    ]);
+    expect(clicks.map((c) => c.status).sort()).toEqual([200, 404]);
+    expect(clicks.find((c) => c.status === 200)!.body).toEqual({
+      saved: ["population_import"],
+      conflicts: [],
+    });
     const layers = (await as("alice").get(`/api/projects/${pid}/population`)).body.layers;
     expect(layers).toHaveLength(1);
 

@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MESSAGES_EN } from "../src/i18n/messages";
+import { designChecks } from "../src/server/designChecks";
 import { applyCheckSettings, type CheckGroup } from "../src/shell/checks";
 import { RAIL_MODES } from "../src/features/railways/modes";
 import {
@@ -500,6 +501,26 @@ describe("custom rules", () => {
     expect(long.map((f) => [f.what.line, f.value])).toEqual([["T1", 1.5]]);
     const short = customFindings([rule({ measure: "platform_length", limit: 40 })], null, railway);
     expect(short.map((f) => f.what.station)).toEqual(["S1"]);
+  });
+
+  it("gives agents' check_design_rules the project's own rules, as the Checks panel lists them", async () => {
+    const prefs = withCustomRules({ values: {} }, [rule({ name: "Short hops" })]) as PreferencesDoc;
+    const fns = {
+      railwayDoc: railway,
+      railway: async () => null,
+      depots: async () => [],
+      swept: async () => {
+        throw new Error("not asked");
+      },
+    };
+    const done = await designChecks([], prefs, { modes: ["tram"], parts: ["custom_rules"] }, fns);
+    expect(done.findings).toHaveLength(1);
+    expect(done.findings[0]).toMatchObject({ part: "custom_rules", severity: "error", about: "T1" });
+    expect(done.findings[0]!.text).toContain("Short hops");
+    expect(done.counts.error).toBe(1);
+    // Asked for every part, the custom rules come too.
+    const all = await designChecks([], prefs, { modes: ["tram"], parts: undefined }, fns);
+    expect(all.findings.some((f) => f.part === "custom_rules")).toBe(true);
   });
 
   it("lets the planner add a rule in Custom rules", () => {

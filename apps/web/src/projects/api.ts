@@ -4,7 +4,7 @@ import { areaEstimator, projectAreaApi } from "../features/area/api";
 import { setPluginRuntime } from "../plugins/code/context";
 import type { PluginLimits } from "../plugins/code/runtime";
 import type { ProjectPlugin } from "../plugins/registry";
-import { get, send } from "../session/api";
+import { backgroundHeaders, get, send } from "../session/api";
 import { projectRuns } from "../features/capacity/server";
 import { projectComments } from "../features/comments/api";
 import { commentNoticesApi } from "../features/comments/notices";
@@ -343,6 +343,7 @@ async function importJob(job: string): Promise<{
     await new Promise((r) => setTimeout(r, IMPORT_POLL_MS));
     const r = await fetch(`${base}/import/jobs/${encodeURIComponent(job)}`, {
       credentials: "same-origin",
+      ...backgroundHeaders(),
     }).catch(() => null);
     if (!r || r.status >= 500) {
       // About ten minutes without an answer: the server is gone.

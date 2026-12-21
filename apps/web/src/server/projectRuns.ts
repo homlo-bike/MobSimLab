@@ -280,6 +280,7 @@ import {
   type ShortTurn,
   timingBands,
   validNight,
+  turnsOnNewPoints,
   validShortTurn,
 } from "../features/street-lines/serviceBands";
 import { lineChecks, lineStats } from "../features/street-lines/summary";
@@ -2391,6 +2392,8 @@ async function streetLineChangeIn(
   // Only a line whose points or vehicle changed is routed again: a new name, colour or timetable keeps the
   // route the street line tool worked out with everything round it.
   let reroute = true;
+  // Short turns dropped because their stops are no longer on the line, told to the agent with the checks.
+  let droppedTurns = 0;
   if (ask.action === "add") {
     if (!points) throw new Error("a new street line needs its points");
     const mode = ask.mode ?? "bus";
@@ -2442,6 +2445,14 @@ async function streetLineChangeIn(
       },
       ...(points ? { points, depotStops: {} } : {}),
     };
+    // Short turns name their stops by position: with new points and no new short turns, each keeps its own two
+    // stops, or is dropped when one of them is gone.
+    if (points && ask.shortTurns === undefined && line.timing.shortTurns?.length) {
+      const kept = turnsOnNewPoints(old.points, points, line.timing.shortTurns);
+      droppedTurns = line.timing.shortTurns.length - kept.length;
+      line.timing = { ...line.timing, shortTurns: kept };
+      if (!kept.length) delete line.timing.shortTurns;
+    }
     line.timing = withBands(line.timing, ask, line.points);
     if (ask.note !== undefined) {
       if (ask.note.trim()) line.note = ask.note.trim();
@@ -2496,7 +2507,17 @@ async function streetLineChangeIn(
       ...(t.shortTurns?.length ? { short_turns: t.shortTurns.map(turnOut) } : {}),
       vehicles_in_peak: s.vehicles,
     },
-    checks: lineChecks(line.view).map((c) => ({ severity: c.sev, text: c.text })),
+    checks: [
+      ...(droppedTurns
+        ? [
+            {
+              severity: "warning",
+              text: `${droppedTurns} short turn(s) removed: a stop they turned at is no longer on the line, or the two stops changed order; set short_turns again`,
+            },
+          ]
+        : []),
+      ...lineChecks(line.view).map((c) => ({ severity: c.sev, text: c.text })),
+    ],
     unrouted: unroutedParts(line.view),
   };
 }

@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { agentToolSlots } from "../agents/tool-slots";
 import { availableParallelism } from "node:os";
 import { refuseWhenProposing } from "../agents/agent-call";
 import { createWriteStream } from "node:fs";
@@ -1235,7 +1236,9 @@ export class GeodataService implements OnApplicationBootstrap {
       },
     });
     try {
-      await pipeline(body, count, createWriteStream(file));
+      // An agent's import of a link waits here on the download: its tool slot goes to other agents meanwhile
+      // (code review 2026-12-21, M8). Outside an agent's call this just runs.
+      await agentToolSlots.outside(() => pipeline(body, count, createWriteStream(file)));
     } catch (e) {
       await rm(file, { force: true });
       throw e;

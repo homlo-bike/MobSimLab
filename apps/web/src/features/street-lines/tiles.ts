@@ -17,6 +17,32 @@ export function tileY(lat: number, z = TILE_ZOOM): number {
   return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z);
 }
 
+/** The latitude where web-mercator tiles end. */
+const MAX_LAT = 85.0511;
+
+/**
+ * Purpose: the tile columns and rows `[x0, x1, y0, y1]` covering a box `[west, south, east, north]`, kept on the
+ * map (a latitude of 90° has no tile row), and how many tiles that is, worked out without listing them. A box the
+ * size of the world is 268 million zoom-14 tiles: measure before listing (code review 2026-12-21, H2).
+ */
+export function tileSpan(
+  [w, s, e, n]: readonly [number, number, number, number],
+  z = TILE_ZOOM,
+): { range: [number, number, number, number]; count: number } {
+  const last = 2 ** z - 1;
+  const clampX = (v: number) => Math.min(last, Math.max(0, v));
+  const lat = (v: number) => Math.min(MAX_LAT, Math.max(-MAX_LAT, v));
+  const range: [number, number, number, number] = [
+    clampX(tileX(w, z)),
+    clampX(tileX(e, z)),
+    clampX(tileY(lat(n), z)),
+    clampX(tileY(lat(s), z)),
+  ];
+  const [x0, x1, y0, y1] = range;
+  const count = range.every(Number.isFinite) && x1 >= x0 && y1 >= y0 ? (x1 - x0 + 1) * (y1 - y0 + 1) : 0;
+  return { range, count };
+}
+
 /**
  * Purpose: tiles covering a view, nearest to the centre first.
  * Inputs: bounds `[west, south, east, north]`. Output: `[x, y]` pairs, at most MAX_TILES_PER_VIEW.
