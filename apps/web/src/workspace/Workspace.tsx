@@ -30,7 +30,6 @@ import { SavedResultNotice } from "../projects/SavedResultNotice";
 import { CalcProgressBar, NotCalculatedNotice, CalcJob } from "../projects/CalcProgress";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
-import { AreaChecks } from "../features/area/AreaChecks";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { FaresDoc } from "../features/fares/model";
 import type { PluginLineInput } from "../features/journey-planner/network";
@@ -58,34 +57,23 @@ import { MapToolButton, MapToolGroup } from "../map/MapTools";
 import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
-  BackIcon,
   CargoBikeIcon,
   CloseIcon,
   GearIcon,
-  HistoryIcon,
   LayersIcon,
   PenIcon,
   PlayIcon,
-  RedoIcon,
   SchematicIcon,
   StoryIcon,
   TableIcon,
-  UndoIcon,
-  MenuIcon,
 } from "../shell/icons";
-import { ProjectName } from "./ProjectName";
+import { usePeerNavigation, WorkspaceTopBar } from "./WorkspaceTopBar";
+import { WorkspaceChecks } from "./WorkspaceChecks";
 import { VersionHistory } from "./VersionHistory";
 import { clearVersionPreview, showVersionPreview } from "./versionPreview";
 import type { DrawingVersion } from "../projects/versions";
 import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
-import { StopSpacingChecks } from "../features/walk/StopSpacingChecks";
-import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
-import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
-import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
-import { BrtChecks } from "../features/street-lines/BrtChecks";
-import { EmptyLineChecks } from "../features/street-lines/EmptyLineChecks";
-import { CustomRuleChecks } from "./CustomRuleChecks";
 import { JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { isOn, type LayerStack } from "../map/layerStack";
@@ -94,7 +82,6 @@ import { PinnedLayers, PINNABLE, projectElements, type ProjectContent } from "./
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
 import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
-import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
 import { OtherProjectLayers } from "./OtherProjectLayers";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
@@ -103,9 +90,7 @@ import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
-import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
-import { TopBar } from "../shell/TopBar";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
 import { calendarFrom, simulationYearsFrom } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
@@ -114,7 +99,6 @@ import { VehiclesOffContext } from "./projectVehicles";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { useDrawings } from "./useDrawings";
-import { SaveStatus } from "./SaveStatus";
 import { TablesTab } from "./TablesTab";
 import { ScenariosContext, useScenarios } from "../features/scenarios/useScenarios";
 import { CreateTools } from "./CreateTools";
@@ -130,12 +114,11 @@ import {
   type Peer,
   peerColor,
   type Selected,
-  shapeBounds,
   useDeviceOnline,
   useLive,
 } from "../collab/live";
 import { PeerOutlines } from "../collab/PeerOutlines";
-import { PeopleBar, peopleOf } from "../collab/PeopleBar";
+import { peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
@@ -188,9 +171,6 @@ const NO_STREET_LINES: SavedStreetLine[] = [];
 const NO_REGIONS: Region[] = [];
 const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
 const NO_DEPOTS: SavedDepot[] = [];
-/** The modifier key of shortcuts as the keyboard shows it. */
-const MOD_KEY =
-  typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘" : "Ctrl+";
 
 /**
  * One open project (mockups "Project app"): the project name and the six tabs in the top bar (a bottom tab bar on
@@ -794,165 +774,55 @@ export function Workspace({
     />
   );
 
-  // Go to where another person or an agent works: their tab and tool or view, and the map to their selection or to
-  // the place the agent's tool works on.
-  const goToPeer = (p: Peer) => {
-    const w = p.where;
-    if (!w) return;
-    if ((projectTabs as readonly string[]).includes(w.tab)) onTab(w.tab as Tab);
-    if (w.view) {
-      if (
-        w.tab === "create" &&
-        (["street", "rail", "depots"].includes(w.view) || PLUGIN_TOOLS.some((x) => x.id === w.view))
-      )
-        setBuild(w.view);
-      else if (w.tab === "simulator" && ["test", "journey"].includes(w.view)) setSim(w.view as SimView);
-      else if (w.tab === "gis" && ["streets", "regions", "zones"].includes(w.view)) setGis(w.view as GisView);
-    }
-    const b = shapeBounds(w.shape);
-    if (map && b)
-      map.fitBounds(
-        [
-          [b[0], b[1]],
-          [b[2], b[3]],
-        ],
-        { padding: 80, maxZoom: 16 },
-      );
-  };
-
-  // Where another person is, in words: the tab and the tool or view in it, and the name of what they selected.
-  const peerPlace = useCallback(
-    (p: Peer) => {
-      const w = p.where;
-      if (!w) return { where: "…", selected: null };
-      const views: Record<string, string> = {
-        street: t("create.street"),
-        rail: t("create.rail"),
-        depots: t("create.depots"),
-        test: t("sim.test"),
-        journey: t("sim.journey"),
-        road: t("sim.road"),
-        calendar: t("calrun.tab"),
-        streets: t("gis.streetsView"),
-        regions: t("gis.regionsView"),
-        zones: t("gis.zonesView"),
-      };
-      const tabName = projectTabs.includes(w.tab) ? tabLabel(w.tab) : w.tab;
-      const viewName = w.view
-        ? (views[w.view] ?? PLUGIN_TOOLS.find((x) => x.id === w.view)?.label ?? null)
-        : null;
-      const o = w.object;
-      const selectedName = o
-        ? (commentLabels.get(objectKey(o.type as CommentObjectType, o.id)) ??
-          (o.type in COMMENT_KIND ? t(COMMENT_KIND[o.type as keyof typeof COMMENT_KIND]) : null))
-        : null;
-      return { where: viewName ? `${tabName} · ${viewName}` : tabName, selected: selectedName };
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `tabLabel` follows the language and the tabs
-    [t, projectTabs, commentLabels],
-  );
+  // Where the others in the project are, in words, and going there (WorkspaceTopBar.tsx).
+  const { goToPeer, peerPlace } = usePeerNavigation({
+    t,
+    projectTabs,
+    tabLabel,
+    commentLabels,
+    pluginTools: PLUGIN_TOOLS,
+    map,
+    onTab,
+    setBuild,
+    setSim,
+    setGis,
+  });
   const peerName = useCallback((p: Peer) => p.name || t("save.someone"), [t]);
 
   const top = (
-    <TopBar
+    <WorkspaceTopBar
       brand={brand}
-      short
+      account={account}
       onHome={onHome}
       onAbout={onAbout}
-      account={account}
-      actions={
-        project && (
-          <>
-            {editable && drawings.loaded && (
-              <>
-                <button
-                  type="button"
-                  className="icon-btn hidden sm:inline-flex"
-                  aria-label={t("undo.undo")}
-                  data-hover-label={`${t("undo.undo")} (${MOD_KEY}Z)`}
-                  disabled={!drawings.canUndo}
-                  onClick={drawings.undo}
-                >
-                  <UndoIcon />
-                </button>
-                <button
-                  type="button"
-                  className="icon-btn hidden sm:inline-flex"
-                  aria-label={t("undo.redo")}
-                  data-hover-label={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
-                  disabled={!drawings.canRedo}
-                  onClick={drawings.redo}
-                >
-                  <RedoIcon />
-                </button>
-              </>
-            )}
-            {drawings.loaded && typeof api.versions === "function" && (
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label={t("history.title")}
-                data-hover-label={t("history.title")}
-                onClick={() => setHistoryOpen(true)}
-              >
-                <HistoryIcon />
-              </button>
-            )}
-            <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
-            {/* Help is in the account menu; the static viewer has none. */}
-            {!account && <HelpMenu onTour={() => setTouring(true)} />}
-            {hasPanel && (
-              <button
-                type="button"
-                className="icon-btn md:hidden"
-                aria-label={tabLabel(pluginTab ? pluginTab.id : tab)}
-                aria-expanded={panelShown}
-                aria-controls="side-panel"
-                onClick={() => setPanelShown((v) => !v)}
-              >
-                <MenuIcon />
-              </button>
-            )}
-          </>
-        )
+      api={api}
+      project={project}
+      onRenamed={setProject}
+      editable={editable}
+      commenter={commenter}
+      drawings={drawings}
+      link={live.link}
+      downSince={live.downSince}
+      online={online}
+      changedNote={changedNote}
+      onRefreshSession={onRefreshSession}
+      onHistory={typeof api.versions === "function" ? () => setHistoryOpen(true) : null}
+      people={people}
+      projectId={projectId}
+      peerPlace={peerPlace}
+      onGoToPeer={goToPeer}
+      onTour={() => setTouring(true)}
+      menu={
+        hasPanel
+          ? {
+              label: tabLabel(pluginTab ? pluginTab.id : tab),
+              shown: panelShown,
+              onToggle: () => setPanelShown((v) => !v),
+            }
+          : null
       }
-    >
-      <button type="button" className="icon-btn md:hidden" aria-label={t("project.back")} onClick={onHome}>
-        <BackIcon />
-      </button>
-      <span className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-700">
-        {project && editable ? (
-          <ProjectName api={api} project={project} onRenamed={setProject} />
-        ) : (
-          <span className="bidi-name truncate font-medium">{project?.name ?? "…"}</span>
-        )}
-        {project && !editable && (
-          <span className="tag bg-slate-100 text-slate-700">
-            {commenter ? t("comments.canComment") : t("project.viewOnly")}
-          </span>
-        )}
-        {project?.visibility === "public" && (
-          <span className="tag bg-blue-50 text-blue-800" title={t("project.publicNote")}>
-            {t("project.public")}
-            <span className="sr-only"> · {t("project.publicNote")}</span>
-          </span>
-        )}
-      </span>
-      {project && editable && drawings.loaded && (
-        <SaveStatus
-          drawings={drawings}
-          link={live.link}
-          downSince={live.downSince}
-          online={online}
-          pulse={changedNote}
-          onRetry={() => {
-            onRefreshSession?.();
-            drawings.retry();
-          }}
-        />
-      )}
-      {tabs}
-    </TopBar>
+      tabs={tabs}
+    />
   );
 
   const bottomTabs = (
@@ -1773,51 +1643,22 @@ export function Workspace({
                         }
                       />
                     )}
-                    {project && (
-                      <StopSpacingChecks
-                        streetLines={streetLines}
-                        railway={railway}
-                        values={preferences?.values}
-                      />
-                    )}
-                    {project && (
-                      <TransferWalkChecks
-                        streetLines={streetLines}
-                        railway={railway}
-                        values={preferences?.values}
-                      />
-                    )}
-                    {project && <PlatformWidthChecks railway={railway} values={designValues} />}
-                    {project && (
-                      <StopBuildChecks
-                        streetLines={streetLines}
-                        values={preferences?.values}
-                        onSetStop={editable && drawings.loaded ? setStopBuild : undefined}
-                        openLine={editedStreet}
-                      />
-                    )}
-                    {project && <BrtChecks streetLines={streetLines} />}
-                    {project && (
-                      <EmptyLineChecks
-                        streetLines={streetLines}
-                        editing={tab === "create" ? streetIndex : null}
-                      />
-                    )}
-                    {project && (
-                      <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
-                    )}
-                    {areaView && (
-                      <AreaChecks
-                        polygons={areaView.polygons}
-                        docs={{
-                          streetLines,
-                          railway,
-                          depots: depotsDoc,
-                          cargoBike: drawings.doc<CargoBikeDoc>("cargo-bike"),
-                          pluginLines: drawings.doc<PluginLinesDoc>("plugin-lines"),
-                        }}
-                      />
-                    )}
+                    {/* The design checks that run on every tab, listed in the message console. */}
+                    <WorkspaceChecks
+                      open={project !== null}
+                      area={areaView}
+                      railway={railway}
+                      streetLines={streetLines}
+                      depots={depotsDoc}
+                      cargoBike={drawings.doc<CargoBikeDoc>("cargo-bike")}
+                      pluginLines={drawings.doc<PluginLinesDoc>("plugin-lines")}
+                      values={preferences?.values}
+                      designValues={designValues}
+                      customRules={customRules}
+                      onSetStop={editable && drawings.loaded ? setStopBuild : undefined}
+                      openLine={editedStreet}
+                      editing={tab === "create" ? streetIndex : null}
+                    />
                   </SimulationFindingsProvider>
                 </JobsProvider>
               </ChecksProvider>
