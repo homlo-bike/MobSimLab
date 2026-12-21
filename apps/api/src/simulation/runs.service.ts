@@ -379,6 +379,12 @@ export const RESTARTED_WHILE_LOADING =
 @Injectable()
 export class RunsService implements OnApplicationBootstrap {
   private readonly log = new Logger("RunsService");
+  /**
+   * The street tile loading of each run that loads its streets in this process: the newest one alone goes on.
+   * Pausing and resuming (or stopping and running again) while the tiles loaded started a second loading next to
+   * the first, and both queued the run (code review 21 Dec, D4).
+   */
+  private readonly loading = new Map<string, object>();
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -1168,14 +1174,20 @@ export class RunsService implements OnApplicationBootstrap {
     tiles: [number, number][],
     gbfsUrl?: string,
   ): Promise<void> {
+    // This loading goes on while it is the run's newest and the run is still queued.
+    const me = {};
+    this.loading.set(id, me);
+    const mine = () => this.loading.get(id) === me;
     const open = async () =>
+      mine() &&
       (
         await this.db
           .selectFrom("simulation.run")
           .select(["status", "cancel_requested"])
           .where("id", "=", id)
           .executeTakeFirst()
-      )?.status === "queued";
+      )?.status === "queued" &&
+      mine();
     let failedTile: string | undefined;
     const started = Date.now();
     this.log.log(`${kind} run ${id}: loading ${tiles.length} street tiles`);
@@ -1273,12 +1285,20 @@ export class RunsService implements OnApplicationBootstrap {
         );
         return;
       }
-      // Loaded: the run waits for the worker ("Waiting") until it takes it.
-      await this.db
+      // Loaded: the run waits for the worker ("Waiting") until it takes it. Only a queued run whose streets are not
+      // in yet takes them, so of two loadings only the first to finish queues the run.
+      if (!mine()) return;
+      const stored = await this.db
         .updateTable("simulation.run")
         .set({ network, ...(kind === "demand" ? {} : { progress: null }) })
         .where("id", "=", id)
-        .execute();
+        .where("status", "=", "queued")
+        .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
+        .executeTakeFirst();
+      if (!Number(stored.numUpdatedRows)) {
+        this.log.log(`${kind} run ${id}: stopped while its street tiles loaded`);
+        return;
+      }
       await this.enqueue(id);
     } catch (e) {
       const reason =
@@ -1288,7 +1308,10 @@ export class RunsService implements OnApplicationBootstrap {
             ? "the run could not be queued; try again in a moment"
             : `the streets of the model area could not be loaded: ${e instanceof Error ? e.message : String(e)}`;
       this.log.warn(`${kind} run ${id}: ${reason}${failedTile ? ` (${failedTile})` : ""}`);
-      await this.settle(id, "failed", reason).catch(() => undefined);
+      // A loading replaced by a newer one leaves the run to it.
+      if (mine()) await this.settle(id, "failed", reason).catch(() => undefined);
+    } finally {
+      if (mine()) this.loading.delete(id);
     }
   }
 

@@ -228,12 +228,29 @@ export async function importFile(
       const o: ObservedDoc = doc.observed ?? {};
       const { counts, errors } = parseObservedCsv(text(ask.file));
       if (!counts.length) throw new Error(errors[0] ?? "the file has no counts");
-      doc.observed = { ...o, counts: [...(o.counts ?? []), ...counts].slice(0, MAX_OBSERVED) };
+      // Only the counts the project has room for are kept, and the answer says how many: past the limit it said
+      // "500 counts read" and kept none (code review 21 Dec, D7).
+      const have = o.counts ?? [];
+      const taken = counts.slice(0, Math.max(0, MAX_OBSERVED - have.length));
+      if (!taken.length)
+        throw new Error(
+          `the project already has ${have.length} observed counts, the most it can keep (${MAX_OBSERVED}); remove some first`,
+        );
+      doc.observed = { ...o, counts: [...have, ...taken] };
       return {
         target: "demand",
         doc,
-        notes: [tNow("dem.countsRead", { count: counts.length, file: ask.file.name }), ...errors],
-        read: { counts: counts.length },
+        notes: [
+          ...new Set([
+            tNow("dem.countsRead", { count: taken.length, file: ask.file.name }),
+            ...(taken.length < counts.length ? [tNow("dem.csv.capped", { max: MAX_OBSERVED })] : []),
+            ...errors,
+          ]),
+        ],
+        read: {
+          counts: taken.length,
+          ...(taken.length < counts.length ? { not_kept: counts.length - taken.length } : {}),
+        },
       };
     }
     case "traffic_counts":

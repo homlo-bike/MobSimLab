@@ -235,7 +235,11 @@ export function withVehicleVisuals(
   },
 ): PreferencesDoc {
   const cur = doc?.visuals ?? {};
-  const out: VisualsDoc = {};
+  // Every other visual setting (track hint, map and level colours, and any added later) stays as it is.
+  const out: VisualsDoc = { ...cur };
+  delete out.on_time_min;
+  delete out.late_min;
+  delete out.colors;
   const delay = (key: "on_time_min" | "late_min") => {
     const v = key in change ? change[key] : cur[key];
     if (typeof v === "number" && Number.isFinite(v) && v !== DEFAULT_VEHICLE_VISUALS[key])
@@ -250,8 +254,6 @@ export function withVehicleVisuals(
       colors[k] = c.toLowerCase();
   }
   if (Object.keys(colors).length) out.colors = colors;
-  if (cur.track_hint === false) out.track_hint = false;
-  if (cur.map_colors) out.map_colors = cur.map_colors;
   const next: PreferencesDoc = { ...(doc ?? {}), values: { ...(doc?.values ?? {}) } };
   if (Object.keys(out).length) next.visuals = out;
   else delete next.visuals;

@@ -108,10 +108,29 @@ export function fleetChange(saved: unknown, depotIds: readonly string[], ask: Fl
     if (s !== undefined && !(UNIT_STATUSES as readonly string[]).includes(s))
       throw new Error(`status is one of ${UNIT_STATUSES.join(", ")}`);
   };
-  const findUnits = (ids: readonly string[]) => {
-    const missing = ids.filter((id) => !doc.units.some((u) => u.id === id || u.number === id));
+  // Each key names one vehicle: its id, or a fleet number no other vehicle has. A number several vehicles share
+  // is refused with their ids (removing by it removed all of them, code review 21 Dec, D6).
+  const findUnits = (keys: readonly string[]) => {
+    const missing: string[] = [];
+    const shared: string[] = [];
+    const out = new Set<string>();
+    for (const key of keys) {
+      const byId = doc.units.find((u) => u.id === key);
+      if (byId) {
+        out.add(byId.id);
+        continue;
+      }
+      const byNumber = doc.units.filter((u) => u.number === key);
+      if (!byNumber.length) missing.push(key);
+      else if (byNumber.length > 1) shared.push(`${key} (ids ${byNumber.map((u) => u.id).join(", ")})`);
+      else out.add(byNumber[0]!.id);
+    }
     if (missing.length) throw new Error(`no fleet vehicle ${missing.join(", ")}; give ids or fleet numbers`);
-    return doc.units.filter((u) => ids.includes(u.id) || ids.includes(u.number)).map((u) => u.id);
+    if (shared.length)
+      throw new Error(
+        `more than one fleet vehicle has the number ${shared.join("; ")}; give the id of the one meant`,
+      );
+    return [...out];
   };
   let added: number | undefined;
   if (ask.action === "add_units") {

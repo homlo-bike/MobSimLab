@@ -225,9 +225,13 @@ describe("drawing versions", () => {
         WHERE project_id = $1`,
       [own],
     );
-    // The clean-up keeps version 3, the current one, though it is older than 90 days.
-    expect(await deleteExpiredVersions(app.get<Database>(DATABASE))).toBeGreaterThanOrEqual(2);
-    expect(await list()).toEqual([3]);
+    // The clean-up keeps version 3, the current one, though it is older than 90 days, and version 2 before it, so
+    // the save that made version 3 can still be undone.
+    expect(await deleteExpiredVersions(app.get<Database>(DATABASE))).toBeGreaterThanOrEqual(1);
+    expect(await list()).toEqual([3, 2]);
+    // Running it again keeps them both.
+    expect(await deleteExpiredVersions(app.get<Database>(DATABASE))).toBe(0);
+    expect(await list()).toEqual([3, 2]);
     // A save keeps the version it replaced, however old, so it can be undone; the next save thins it away.
     base = (await as("alice").put(path, { doc: { lines: [] }, baseVersion: base })).body.drawing.version;
     expect(await list()).toEqual([4, 3]);
