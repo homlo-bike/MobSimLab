@@ -25,7 +25,7 @@ import {
   withEnd,
 } from "./stationShape";
 import { tNow } from "../../i18n/i18n";
-import type { Anchor, ConnectionView, HandleView, Network, RailView, Track } from "./types";
+import type { Anchor, ConnectionView, HandleView, LonLat, Network, RailView, Track } from "./types";
 
 /** Purpose: the marker key of a handle (a station grip by station, kind and end). */
 function keyOf(h: HandleView) {
@@ -208,9 +208,12 @@ export function useEditHandles({
         if (h.kind === "pi" && h.index !== null)
           next = { ...t, points: t.points.map((p, i) => (i === h.index ? { ...p, x: at[0], y: at[1] } : p)) };
         else if (h.kind === "lead_start" || h.kind === "lead_end") {
-          const c = connLocal(h.kind === "lead_start" ? t.start : (t.end ?? t.start));
+          // Measured from the station: along the lead's straight, plus the easing out of a curved station.
+          const c =
+            leadFrom(h, e, s.doc.origin) ?? connLocal(h.kind === "lead_start" ? t.start : (t.end ?? t.start));
           if (c) {
-            const v = Math.max(5, (at[0] - c.p[0]) * c.dir[0] + (at[1] - c.p[1]) * c.dir[1]);
+            const eased = "lead_from_m" in h ? (h.lead_from_m ?? 0) : 0;
+            const v = Math.max(5, eased + (at[0] - c.p[0]) * c.dir[0] + (at[1] - c.p[1]) * c.dir[1]);
             next = h.kind === "lead_start" ? { ...t, lead_start_m: v } : { ...t, lead_end_m: v };
           }
         } else if (h.kind === "end" || h.kind === "start") {
@@ -339,4 +342,21 @@ function gripAngle(
   if (h.kind === "bend") return -(st?.rotation_deg ?? 0) - bearing;
   const end = "end" in h ? h.end : 1;
   return -((st?.rotation_deg ?? 0) + endTurnDeg(shape, end) + (end === 0 ? 180 : 0)) - bearing;
+}
+
+/**
+ * Purpose: where a lead handle's lead starts and its direction, in local metres, from the engine's lead start
+ * and the handle's position. Output: null when the view gives no lead start (older engine).
+ */
+function leadFrom(
+  h: HandleView,
+  e: { toLocal: (origin: LonLat, ll: LonLat) => [number, number] },
+  origin: LonLat,
+): { p: [number, number]; dir: [number, number] } | null {
+  if (!("track" in h) || !h.lead_from) return null;
+  const p = e.toLocal(origin, h.lead_from);
+  const q = e.toLocal(origin, h.lonlat);
+  const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  if (len < 1e-6) return null;
+  return { p, dir: [(q[0] - p[0]) / len, (q[1] - p[1]) / len] };
 }
