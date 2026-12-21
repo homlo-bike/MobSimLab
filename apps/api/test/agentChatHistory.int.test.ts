@@ -228,12 +228,18 @@ describe("agents chat history", () => {
     expect((await as("alice").put(chat("/shared"), { shared: false })).status).toBe(200);
     expect((await as("alice").post(chat(), { text: "alice to her agents, privately" })).status).toBe(201);
     expect(await bodies("alice")).toEqual(["alice to her agents, privately"]);
+    // Bob's message to his own agents (written straight to the database: his writes this minute are spent).
+    await message("bob", "bob to his agents, privately");
+    expect(await bodies("alice")).not.toContain("bob to his agents, privately");
 
     expect((await as("alice").put(chat("/shared"), { shared: true })).status).toBe(200);
     expect((await as("alice").post(chat(), { text: "alice to everyone" })).status).toBe(201);
     // Bob sees what was written while the tab was open (and his own); Alice still sees her earlier message.
     expect(await bodies("bob")).not.toContain("alice to her agents, privately");
     expect(await bodies("bob")).toContain("alice to everyone");
+    expect(await bodies("bob")).toContain("bob to his agents, privately");
+    // Not even an Owner reads what a member wrote while the tab was private.
+    expect(await bodies("alice")).not.toContain("bob to his agents, privately");
     expect(await bodies("alice")).toEqual(
       expect.arrayContaining(["alice to her agents, privately", "alice to everyone"]),
     );
