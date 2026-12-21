@@ -204,6 +204,7 @@ fn resolve(a: &Anchor, stations: &[StationGeo], switches: &[SwitchGeo]) -> Optio
             dir: None,
             spacing: 0.0,
             level: *level,
+            k: 0.0,
         }),
         Anchor::Station {
             station,
@@ -217,6 +218,7 @@ fn resolve(a: &Anchor, stations: &[StationGeo], switches: &[SwitchGeo]) -> Optio
                 dir: Some(c.dir),
                 spacing: c.spacing,
                 level: Some(g.level),
+                k: c.k,
             })
         }
         Anchor::Switch { switch, leg } => switches
@@ -4087,6 +4089,138 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.msg.key == "rail.station.platform_curved"));
+    }
+
+    #[test]
+    fn a_short_track_between_curved_stations_still_fits() {
+        use crate::alignment::VertexKind;
+        let mut net = Network::new(RailMode::Metro, [36.3, 33.5]);
+        for (id, x) in [(1u32, 0.0), (2, 260.0)] {
+            net.stations.push(Station {
+                id,
+                name: format!("S{id}"),
+                x,
+                y: 0.0,
+                rotation_deg: 0.0,
+                level: Level::Street,
+                side_platforms: 2,
+                island_platforms: 0,
+                platform_length_m: 120.0,
+                mode: None,
+                curve_radius_m: Some(400.0),
+                ends: Default::default(),
+            });
+        }
+        let at = |station: u32, end: u8| Anchor::Station {
+            station,
+            end,
+            tracks: vec![0, 1],
+        };
+        let t: crate::model::Track = serde_json::from_value(serde_json::json!({
+            "id": 10, "start": at(1, 1), "end": at(2, 0), "tracks": 2, "level": Level::Street,
+        }))
+        .unwrap();
+        let (lead0, lead1) = (t.lead_start_m, t.lead_end_m);
+        net.tracks.push(t);
+        let d = build(&net, None);
+        assert!(!d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.alignment.turn_too_sharp"));
+        let g = d.track(10).unwrap();
+        // Both easings are there, as curves the speed profile sees, and the leads keep their length
+        // from the stations.
+        assert_eq!(g.curves.first().unwrap().kind, VertexKind::Start);
+        assert_eq!(g.curves.last().unwrap().kind, VertexKind::End);
+        let lead_at = |k: VertexKind| g.kinds.iter().position(|x| *x == k).map(|i| g.vert_s[i]);
+        if let Some(s) = lead_at(VertexKind::LeadStart) {
+            assert!((s - lead0).abs() < 1.0, "lead start at {s}, wanted {lead0}");
+        }
+        if let Some(s) = lead_at(VertexKind::LeadEnd) {
+            assert!(
+                (g.length - s - lead1).abs() < 1.0,
+                "lead end at {}, wanted {lead1}",
+                g.length - s
+            );
+        }
+    }
+
+    #[test]
+    fn attached_tracks_follow_a_reshaped_station() {
+        for mode in [RailMode::Metro, RailMode::Tram] {
+            let mut net = crate::sample::sample(mode, 36.3, 33.5);
+            let before = build(&net, None);
+            for st in net.stations.iter_mut() {
+                st.curve_radius_m = Some(400.0);
+                if st.island_platforms > 0 {
+                    st.ends = [crate::model::StationEnd {
+                        taper: true,
+                        taper_length_m: None,
+                    }; 2];
+                }
+            }
+            let d = build(&net, None);
+            for t in &net.tracks {
+                let g = d.track(t.id).unwrap();
+                for (a, q) in [
+                    (Some(&t.start), g.centre.first()),
+                    (t.end.as_ref(), g.centre.last()),
+                ] {
+                    let (Some(a @ Anchor::Station { .. }), Some(q)) = (a, q) else {
+                        continue;
+                    };
+                    let r = resolve(a, &d.stations, &d.switches).unwrap();
+                    assert!(
+                        q.p.dist(r.p) < 0.05,
+                        "track {} misses its station by {} m",
+                        t.id,
+                        q.p.dist(r.p)
+                    );
+                }
+            }
+            let keys = |d: &Design| {
+                let mut v: Vec<String> = d.issues.iter().map(|i| i.msg.key.to_string()).collect();
+                v.sort();
+                v
+            };
+            println!("{mode:?} before {:?}\n after {:?}", keys(&before), keys(&d));
+        }
+    }
+
+    #[test]
+    fn a_line_track_eases_out_of_a_curved_station() {
+        let mut net = crate::sample::sample(RailMode::Metro, 36.3, 33.5);
+        let st = net.stations[0].id;
+        net.stations[0].curve_radius_m = Some(500.0);
+        let d = build(&net, None);
+        let attached = |a: &Anchor| matches!(a, Anchor::Station { station, .. } if *station == st);
+        let mut seen = 0;
+        for t in net.tracks.iter().filter(|t| attached(&t.start)) {
+            let g = d.track(t.id).unwrap();
+            // It starts on the station's curve (about 1/500 m, the station track being a little off the
+            // centre line) and eases off: the curvature never jumps, and the easing ends straight.
+            let k0 = g.centre[0].k.abs();
+            assert!(k0 > 1.0 / 520.0 && k0 < 1.0 / 480.0, "starts at k {k0}");
+            for w in g.centre.windows(2) {
+                let pi = std::f64::consts::PI;
+                let dh = (w[1].h - w[0].h + pi).rem_euclid(2.0 * pi) - pi;
+                assert!(dh.abs() < 0.02, "heading jumps by {dh} at {} m", w[0].s);
+                assert!(
+                    (w[1].k - w[0].k).abs() < 1e-3,
+                    "curvature jumps at {} m",
+                    w[0].s
+                );
+            }
+            assert!(g.centre.iter().any(|q| q.s > 5.0 && q.k.abs() < 1e-9));
+            seen += 1;
+        }
+        assert!(seen > 0);
+        // A straight station's tracks start straight, as before.
+        net.stations[0].curve_radius_m = None;
+        let d = build(&net, None);
+        for t in net.tracks.iter().filter(|t| attached(&t.start)) {
+            assert_eq!(d.track(t.id).unwrap().centre[0].k, 0.0);
+        }
     }
 
     #[test]

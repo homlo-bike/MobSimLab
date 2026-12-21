@@ -2,7 +2,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { Client } from "pg";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { deleteExpiredChat } from "../src/agents/chat.service";
+import { CHAT_PER_MINUTE, deleteExpiredChat } from "../src/agents/chat.service";
 import type { AppConfig } from "../src/config/env";
 import { DATABASE, type Database } from "../src/db/database";
 import { createApp, testConfig } from "./support/app";
@@ -42,6 +42,7 @@ describe("agents chat history", () => {
       get: (path: string) => request(server).get(path).set("Cookie", b.cookie),
       post: (path: string, body: object = {}) => write(request(server).post(path)).send(body),
       put: (path: string, body: object) => write(request(server).put(path)).send(body),
+      patch: (path: string, body: object) => write(request(server).patch(path)).send(body),
     };
   };
   const chat = (rest = "") => `/api/projects/${project}/agent-chat${rest}`;
@@ -205,25 +206,43 @@ describe("agents chat history", () => {
       "bob private",
     ]);
   });
+
+  it("counts edits of one message and summary writes towards the limit of writes a minute", async () => {
+    const id = await message("bob", "draft");
+    const bob = as("bob");
+    // A row written straight to the database is not counted; each edit is, even of the same message.
+    for (let i = 0; i < CHAT_PER_MINUTE; i++)
+      expect((await bob.patch(chat(`/${id}`), { text: `draft ${i}` })).status).toBe(200);
+    expect((await bob.patch(chat(`/${id}`), { text: "one too many" })).status).toBe(429);
+    expect((await bob.put(chat("/summary"), { text: "so far" })).status).toBe(429);
+    // Alice writes on her own count.
+    expect((await as("alice").put(chat("/summary"), { text: "so far" })).status).toBe(200);
+  });
+
   it("opening the All tab shows only what was written while it was open (code review 2026-12-21, H8)", async () => {
+    // Written by Alice: Bob's writes this minute were spent by the test above.
     const bodies = async (who: string) =>
       (await as(who).get(chat())).body.messages
         .filter((m: { channel: string | null }) => m.channel === null)
         .map((m: { body: string }) => m.body);
     expect((await as("alice").put(chat("/shared"), { shared: false })).status).toBe(200);
-    expect((await as("bob").post(chat(), { text: "bob to his agents, privately" })).status).toBe(201);
-    expect(await bodies("bob")).toEqual(["bob to his agents, privately"]);
-    expect(await bodies("alice")).toEqual([]);
+    expect((await as("alice").post(chat(), { text: "alice to her agents, privately" })).status).toBe(201);
+    expect(await bodies("alice")).toEqual(["alice to her agents, privately"]);
 
     expect((await as("alice").put(chat("/shared"), { shared: true })).status).toBe(200);
-    expect((await as("bob").post(chat(), { text: "bob to everyone" })).status).toBe(201);
-    expect(await bodies("alice")).toEqual(["bob to everyone"]);
-    // Bob still sees what he wrote before; nobody else does.
-    expect(await bodies("bob")).toEqual(["bob to his agents, privately", "bob to everyone"]);
-    // An Owner deleting the shared history leaves what Bob wrote while the tab was his alone.
-    expect((await as("alice").post(chat("/clear"), { chat: "shared" })).body).toEqual({ deleted: 1 });
+    expect((await as("alice").post(chat(), { text: "alice to everyone" })).status).toBe(201);
+    // Bob sees what was written while the tab was open (and his own); Alice still sees her earlier message.
+    expect(await bodies("bob")).not.toContain("alice to her agents, privately");
+    expect(await bodies("bob")).toContain("alice to everyone");
+    expect(await bodies("alice")).toEqual(
+      expect.arrayContaining(["alice to her agents, privately", "alice to everyone"]),
+    );
+    // An Owner deleting the shared history leaves what was written while the tab was private.
+    expect((await as("alice").post(chat("/clear"), { chat: "shared" })).status).toBe(201);
+    expect(await stored()).toContain("alice to her agents, privately");
+    expect(await stored()).not.toContain("alice to everyone");
 
     expect((await as("alice").put(chat("/shared"), { shared: false })).status).toBe(200);
-    expect(await bodies("bob")).toEqual(["bob to his agents, privately"]);
+    expect(await bodies("alice")).toEqual(["alice to her agents, privately"]);
   });
 });

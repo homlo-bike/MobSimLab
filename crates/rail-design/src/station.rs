@@ -53,6 +53,9 @@ pub struct Connection {
     pub dir: P2,
     /// Track centre distance of a pair (0 for one track).
     pub spacing: f64,
+    /// Curvature of the track here, going out of the station (1/m, left positive; 0 when straight), so a
+    /// line track can ease out of a curved station instead of leaving it with a kink in curvature.
+    pub k: f64,
 }
 
 /// One end of the station as built.
@@ -532,6 +535,15 @@ pub fn layout(st: &Station, p: &ModeParams) -> StationGeo {
         let a = g.end_a(end);
         let dir = g.dir_at(a).mul(sg);
         let ns: Vec<f64> = (0..g.tracks.len()).map(|i| g.track_n(i, a)).collect();
+        // A track `n` to the left of the centre line runs on radius R − n; going out at the end behind,
+        // a left curve turns right.
+        let k_at = |n: f64| {
+            if g.k == 0.0 {
+                0.0
+            } else {
+                sg * g.k / (1.0 - g.k * n)
+            }
+        };
         for (i, n) in ns.iter().enumerate() {
             g.connections.push(Connection {
                 end,
@@ -539,6 +551,7 @@ pub fn layout(st: &Station, p: &ModeParams) -> StationGeo {
                 p: g.point(a, *n),
                 dir,
                 spacing: 0.0,
+                k: k_at(*n),
             });
         }
         for i in 0..ns.len().saturating_sub(1) {
@@ -549,6 +562,7 @@ pub fn layout(st: &Station, p: &ModeParams) -> StationGeo {
                 p: g.point(a, (n0 + n1) / 2.0),
                 dir,
                 spacing: n1 - n0,
+                k: k_at((n0 + n1) / 2.0),
             });
         }
     }

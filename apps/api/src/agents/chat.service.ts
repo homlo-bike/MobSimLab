@@ -11,6 +11,7 @@ import { agentLabel } from "./agent-label";
 import { sql } from "kysely";
 import { LiveHub } from "../collab/live.hub";
 import { DATABASE, type Database } from "../db/database";
+import { checkTokenProject } from "../iam/api-tokens";
 import { type Participants, projectParticipants } from "../projects/participants";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { CHAT_GROUPS, MAX_GROUP_MENTIONS, groupsReach } from "./chat-groups";
@@ -173,11 +174,26 @@ export interface ChatState {
  */
 @Injectable()
 export class AgentChatService {
+  /**
+   * When each writer (person, or agent session) last wrote in each project, newest last: messages, edits and summary
+   * writes alike. Edits of one message and summary writes leave no new rows to count, so the limit keeps its own.
+   */
+  private readonly writes = new Map<string, number[]>();
+
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly projects: ProjectsService,
     @Optional() private readonly live?: LiveHub,
   ) {}
+
+  /**
+   * Purpose: refuse a chat write by an API token that may only read projects (a script with `projects:read`), so it
+   * cannot post, edit, delete, summarise or clear, and cannot write into its person's private agent tabs, where an
+   * agent takes messages as its person's own instructions. Nothing for a person's browser or an agent session.
+   */
+  private tokenMayWrite(projectId: string): void {
+    checkTokenProject(projectId, "comment");
+  }
 
   /** Purpose: refuse non-members and give the project's shared setting and the reader's role. */
   private async gate(actor: ProjectActor, projectId: string, reader: ChatReader) {
@@ -612,6 +628,7 @@ export class AgentChatService {
     of: string | null = null,
   ): Promise<ChatSummary> {
     const { shared, canUseAgents, scope, agent } = await this.summaryScope(actor, projectId, reader, of);
+    this.tokenMayWrite(projectId);
     if (agent === null) {
       if (shared) await this.projects.authorize(actor, projectId, "comment");
       else if (!canUseAgents) throw new ForbiddenException(NO_CHAT);
@@ -661,9 +678,24 @@ export class AgentChatService {
     return (await this.summary(actor, projectId, reader, of))!;
   }
 
-  /** Purpose: refuse a writer past CHAT_PER_MINUTE messages and edits in the last minute (429). */
+  /**
+   * Purpose: refuse a writer past CHAT_PER_MINUTE writes in the last minute (429): new messages, edits (also of the
+   * same message again) and summary writes. Counted here as they happen, and against the stored messages too, so
+   * the limit holds across a restart. Side effects: the write is counted as soon as this count lets it through.
+   */
   private async rateLimit(projectId: string, userId: string, agentId: string | undefined): Promise<void> {
-    const since = new Date(Date.now() - 60_000);
+    const now = Date.now();
+    const key = `${projectId}/${userId}/${agentId ?? ""}`;
+    // Forget writers quiet for a minute, so the map stays as small as the people writing now.
+    if (this.writes.size > 10_000)
+      for (const [k, ts] of this.writes) if (!ts.some((t) => t > now - 60_000)) this.writes.delete(k);
+    const recent = (this.writes.get(key) ?? []).filter((t) => t > now - 60_000);
+    // Counted before anything is awaited, so writes sent at the same moment cannot all pass on the same count.
+    const over = recent.length >= CHAT_PER_MINUTE;
+    if (!over) recent.push(now);
+    this.writes.set(key, recent);
+    if (over) throw new HttpException(TOO_FAST, 429);
+    const since = new Date(now - 60_000);
     const r = await this.db
       .selectFrom("agent.chat_message")
       .select((eb) => eb.fn.countAll<string>().as("n"))
@@ -697,6 +729,7 @@ export class AgentChatService {
     reader: ChatReader,
   ): Promise<ChatMessage> {
     const { shared, teams } = await this.gate(actor, projectId, reader);
+    this.tokenMayWrite(projectId);
     const msg = await this.one(projectId, shared, actor.userId, reader, messageId);
     if (!this.shape(msg, actor.userId, reader, false).canEdit) throw new ForbiddenException(NOT_YOURS);
     await this.rateLimit(projectId, actor.userId, reader.agentConnectionId);
@@ -723,6 +756,7 @@ export class AgentChatService {
    */
   async remove(actor: ProjectActor, projectId: string, messageId: string, reader: ChatReader): Promise<void> {
     const { shared, role } = await this.gate(actor, projectId, reader);
+    this.tokenMayWrite(projectId);
     const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
     const msg = await this.one(projectId, shared, actor.userId, reader, messageId);
     const seen = this.shape(msg, actor.userId, reader, moderator);
@@ -810,6 +844,7 @@ export class AgentChatService {
     mentions: Mentions = { people: [], agents: [] },
   ): Promise<ChatMessage> {
     const { shared, canUseAgents, teams } = await this.gate(actor, projectId, reader);
+    this.tokenMayWrite(projectId);
     const agentId = reader.agentConnectionId;
     if (channel === null && shared) await this.projects.authorize(actor, projectId, "comment");
     if (channel === null && !shared && !canUseAgents) throw new ForbiddenException(NO_CHAT);
@@ -910,6 +945,7 @@ export class AgentChatService {
     reader: ChatReader,
   ): Promise<number> {
     const state = await this.state(actor, projectId, reader);
+    this.tokenMayWrite(projectId);
     if (which === "own" && !state.canClearOwn) throw new ForbiddenException(NO_OWN_CHAT);
     if (which === "shared") {
       if (!state.canClearShared) throw new ForbiddenException(NOT_SHARED_OWNER);
