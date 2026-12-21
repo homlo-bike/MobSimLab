@@ -3,6 +3,8 @@
 //! platform only. Regional trains every 20 min take that platform most of the time; the high-speed
 //! trains, ranked higher, get it first and the regional trains give way.
 
+mod snapshot;
+
 use rail_model::topology::{import_json, ImportOptions};
 use rail_model::Model;
 use rail_plan::{line_spec, plan, Issue, LineSpec, PlanParams, RunKind, ServiceLine};
@@ -78,6 +80,7 @@ fn high_speed_trains_get_the_one_terminal_platform_first() {
     let specs: Vec<LineSpec> = [&r1, &hs].iter().map(|l| line_spec(l, &m)).collect();
     assert!(specs[1].priority > specs[0].priority);
     let p = plan(&m, &specs, &PlanParams::default()).unwrap();
+    snapshot::check("one-platform-terminals-ranked", &p);
     // Every high-speed trip runs; regional trips give way.
     assert_eq!(unplaced(&p, "hs1"), 0, "{:?}", p.issues);
     assert!(trips(&p, 1) >= 8, "high-speed trips {}", trips(&p, 1));
@@ -92,6 +95,7 @@ fn high_speed_trains_get_the_one_terminal_platform_first() {
         .map(|s| LineSpec { priority: 2, ..s })
         .collect();
     let same = plan(&m, &alike, &PlanParams::default()).unwrap();
+    snapshot::check("one-platform-terminals-alike", &same);
     assert!(
         trips(&same, 0) > 0 && trips(&same, 1) > 0,
         "{} {}",
@@ -123,6 +127,7 @@ fn with_room_for_both_the_trains_keep_the_plan_in_order_of_departure() {
     );
     let specs: Vec<LineSpec> = [&r1, &hs].iter().map(|l| line_spec(l, &m)).collect();
     let p = plan(&m, &specs, &PlanParams::default()).unwrap();
+    snapshot::check("two-platform-terminals", &p);
     assert_eq!(unplaced(&p, "hs1"), 0, "{:?}", p.issues);
     assert_eq!(unplaced(&p, "r1"), 0, "{:?}", p.issues);
 }
@@ -150,6 +155,7 @@ fn regional_trains_wait_in_the_loops_for_the_high_speed_trains() {
     );
     let specs: Vec<LineSpec> = [&r1, &hs].iter().map(|l| line_spec(l, &m)).collect();
     let p = plan(&m, &specs, &PlanParams::default()).unwrap();
+    snapshot::check("loops-high-speed-first", &p);
     assert_eq!(unplaced(&p, "hs1"), 0, "{:?}", p.issues);
     let wanted = trips(&p, 0) + unplaced(&p, "r1");
     assert!(

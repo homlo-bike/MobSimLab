@@ -1,0 +1,105 @@
+hash 50cdb398d10b5d62
+vehicles 8
+runs 34
+
+r1-0-000-po PullOut dir 0 train 0 slot 5:01:30.8 blocks 2
+  t92.0.0 -5:01:30.8, p5.1.l 5:02:20.0-5:03:50.0
+r1-0-000 Service dir 0 train 0 slot 5:03:50.0 blocks 244
+  p5.1.l -5:03:50.0, p4.0.r 5:19:06.2-5:20:06.2, p3.0.r 5:38:16.1-5:39:16.1, p2.0.r 5:55:24.9-5:56:24.9, p1.1.l 6:11:45.9-6:14:57.7
+hs1-0-000-po PullOut dir 0 train 1 slot 5:27:24.0 blocks 2
+  t90.0.0 -5:27:24.0, p1.1.l 5:28:30.0-5:30:00.0
+hs1-0-000 Service dir 0 train 1 slot 5:30:00.0 blocks 245
+  p1.1.l -5:30:00.0, p5.2.r 6:17:56.3-6:31:26.0
+hs1-1-000-po PullOut dir 1 train 2 slot 5:27:26.2 blocks 2
+  t92.0.0 -5:27:26.2, p5.1.l 5:28:30.0-5:31:56.9
+hs1-1-000 Service dir 1 train 2 slot 5:30:00.0 blocks 244
+  p5.1.l -5:31:56.9, p1.1.l 6:19:19.3-6:30:00.0
+r1-1-000-po PullOut dir 1 train 3 slot 5:33:29.1 blocks 2
+  t90.0.0 -5:33:29.1, p1.1.l 5:34:20.0-5:35:50.0
+r1-1-000 Service dir 1 train 3 slot 5:35:50.0 blocks 245
+  p1.1.l -5:35:50.0, p2.2.r 5:50:53.1-5:51:53.1, p3.2.r 6:06:37.4-6:07:37.4, p4.2.r 6:24:22.2-6:25:22.2, p5.2.r 6:39:55.6-6:43:36.6
+hs1-0-001-po PullOut dir 0 train 4 slot 5:57:24.0 blocks 2
+  t90.0.0 -5:57:24.0, p1.1.l 5:58:30.0-6:00:00.0
+hs1-0-001 Service dir 0 train 4 slot 6:00:00.0 blocks 245
+  p1.1.l -6:00:00.0, p5.2.r 6:47:56.3-7:00:00.0
+hs1-1-001-po PullOut dir 1 train 5 slot 5:57:26.2 blocks 2
+  t92.0.0 -5:57:26.2, p5.1.l 5:58:30.0-6:00:00.0
+hs1-1-001 Service dir 1 train 5 slot 6:00:00.0 blocks 244
+  p5.1.l -6:00:00.0, p1.1.l 6:47:22.4-7:00:00.0
+r1-0-001-po PullOut dir 0 train 6 slot 6:01:30.8 blocks 2
+  t93.0.0 -6:01:30.8, p5.2.r 6:02:20.0-6:03:50.0
+r1-0-001 Service dir 0 train 6 slot 6:03:50.0 blocks 245
+  p5.2.r -6:03:50.0, p4.0.r 6:19:29.0-6:20:29.0, p3.0.r 6:38:38.8-6:39:38.8, p2.0.r 6:55:47.6-6:56:47.6, p1.1.l 7:12:08.7-7:14:57.7
+r1-0-000-pi PullIn dir 0 train 0 slot 6:16:45.9 blocks 1
+  p1.1.l -6:14:57.7, t90.0.0 6:16:45.9-
+hs1-0-002 Service dir 0 train 2 slot 6:30:00.0 blocks 245
+  p1.1.l -6:30:00.0, p5.2.r 7:17:56.3-7:27:56.3
+hs1-1-002 Service dir 1 train 1 slot 6:30:00.0 blocks 245
+  p5.2.r -6:31:26.0, p1.1.l 7:19:19.3-7:29:19.3
+r1-1-001-po PullOut dir 1 train 0 slot 6:33:29.1 blocks 2
+  t90.0.0 -6:33:29.1, p1.1.l 6:34:20.0-6:35:50.0
+r1-1-001 Service dir 1 train 0 slot 6:35:50.0 blocks 245
+  p1.1.l -6:35:50.0, p2.2.r 6:50:53.1-6:51:53.1, p3.2.r 7:06:37.4-7:07:37.4, p4.2.r 7:24:22.2-7:25:22.2, p5.2.r 7:39:55.6-7:43:36.6
+r1-1-000-pi PullIn dir 1 train 3 slot 6:44:55.6 blocks 1
+  p5.2.r -6:43:36.6, t93.0.0 6:45:29.4-
+hs1-0-003 Service dir 0 train 5 slot 7:00:00.0 blocks 245
+  p1.1.l -7:00:00.0, p5.2.r 7:47:56.3-7:57:56.3
+hs1-1-003 Service dir 1 train 4 slot 7:00:00.0 blocks 245
+  p5.2.r -7:00:00.0, p1.1.l 7:47:53.3-7:57:53.3
+r1-0-002-po PullOut dir 0 train 7 slot 7:01:30.8 blocks 2
+  t92.0.0 -7:01:30.8, p5.1.l 7:02:20.0-7:04:18.9
+r1-0-002 Service dir 0 train 7 slot 7:03:50.0 blocks 244
+  p5.1.l -7:04:18.9, p4.0.r 7:19:35.1-7:20:35.1, p3.0.r 7:38:44.9-7:39:44.9, p2.0.r 7:55:53.7-7:56:53.7, p1.1.l 8:12:14.8-8:17:14.8
+r1-0-001-pi PullIn dir 0 train 6 slot 7:17:08.7 blocks 1
+  p1.1.l -7:14:57.7, t90.0.0 7:16:45.9-
+hs1-0-002-pi PullIn dir 0 train 2 slot 7:27:56.3 blocks 1
+  p5.2.r -7:27:56.3, t93.0.0 7:29:55.4-
+hs1-1-002-pi PullIn dir 1 train 1 slot 7:29:19.3 blocks 1
+  p1.1.l -7:29:19.3, t90.0.0 7:31:13.8-
+r1-1-002-po PullOut dir 1 train 6 slot 7:33:29.1 blocks 2
+  t90.0.0 -7:33:29.1, p1.1.l 7:34:20.0-7:35:50.0
+r1-1-002 Service dir 1 train 6 slot 7:35:50.0 blocks 245
+  p1.1.l -7:35:50.0, p2.2.r 7:50:53.1-7:51:53.1, p3.2.r 8:06:37.4-8:07:37.4, p4.2.r 8:24:22.2-8:25:22.2, p5.2.r 8:39:55.6-8:44:55.6
+r1-1-001-pi PullIn dir 1 train 0 slot 7:44:55.6 blocks 1
+  p5.2.r -7:43:36.6, t93.0.0 7:45:29.4-
+hs1-1-003-pi PullIn dir 1 train 4 slot 7:57:53.3 blocks 1
+  p1.1.l -7:57:53.3, t90.0.0 7:59:47.8-
+hs1-0-003-pi PullIn dir 0 train 5 slot 7:57:56.3 blocks 1
+  p5.2.r -7:57:56.3, t93.0.0 7:59:55.4-
+r1-0-002-pi PullIn dir 0 train 7 slot 8:17:14.8 blocks 1
+  p1.1.l -8:17:14.8, t90.0.0 8:19:03.0-
+r1-1-002-pi PullIn dir 1 train 6 slot 8:44:55.6 blocks 1
+  p5.2.r -8:44:55.6, t93.0.0 8:46:48.4-
+
+issues
+  {"Shifted":{"by_s":116.909,"run":"hs1-1-000"}}
+  {"Shifted":{"by_s":86.039,"run":"hs1-1-002"}}
+  {"Shifted":{"by_s":28.862,"run":"r1-0-002"}}
+
+stabling at the start
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+  t90.0.0: [1, 3, 4]
+  t91.0.0: []
+  t92.0.0: [0, 2, 5, 7]
+  t93.0.0: [6]
+
+stabling at the end
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+  t90.0.0: [7, 4, 1]
+  t91.0.0: []
+  t92.0.0: []
+  t93.0.0: [6, 5, 0, 2, 3]

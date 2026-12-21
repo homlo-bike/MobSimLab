@@ -2,6 +2,7 @@
 
 #[path = "common/mod.rs"]
 mod common;
+mod snapshot;
 
 use rail_dynamics::TrainParams;
 use rail_model::topology::{import_json, ImportOptions};
@@ -189,6 +190,7 @@ fn a_planned_day_closes_a_metro_crossing_for_every_train() {
     let m = Model::compile(&spec).unwrap();
     let day =
         rail_plan::plan(&m, &[common::metro_m1()], &rail_plan::PlanParams::default()).unwrap();
+    snapshot::check("metro-crossing-closures", &day);
     let out = level_crossing_closures(&m, &day, &BlockingParams::default(), 10.0).unwrap();
     let x = &out.level_crossings[0];
     assert_eq!(

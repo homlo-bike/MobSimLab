@@ -6046,4 +6046,142 @@ mod tests {
         assert!(layover(far(p)) <= 420.0 - 90.0 + 1e-6, "{p:?}");
         assert!(layover(home(p)) <= 420.0 - 90.0 + 1e-6, "{p:?}");
     }
+
+    // Safety tests for the small helpers, written before plan.rs is split into parts: they pin
+    // down what each does today.
+
+    #[test]
+    fn a_run_name_gives_its_trip() {
+        assert_eq!(trip_of_run("M1-0-003"), "M1-0-003");
+        assert_eq!(trip_of_run("M1-0-003-po"), "M1-0-003");
+        assert_eq!(trip_of_run("M1-1-007-pi"), "M1-1-007");
+        assert_eq!(trip_of_run("M1-1-007-pi (cancelled)"), "M1-1-007");
+        assert_eq!(trip_of_run("M1-0-003-po-pi"), "M1-0-003");
+        // Only endings count; a run cancelled twice is still its trip.
+        assert_eq!(trip_of_run("po-M1"), "po-M1");
+        assert_eq!(trip_of_run("X (cancelled) (cancelled)"), "X");
+    }
+
+    fn call(stop: bool) -> CallTime {
+        CallTime {
+            place: Place::Platform(0),
+            id: "p".into(),
+            stop,
+            arrive_s: None,
+            depart_s: None,
+        }
+    }
+
+    #[test]
+    fn call_times_come_from_the_profile_stops_in_order() {
+        let profile = SpeedProfile {
+            position_m: vec![0.0, 500.0, 1000.0],
+            speed_mps: vec![0.0, 0.0, 0.0],
+            arrive_s: vec![0.0, 60.0, 150.0],
+            depart_s: vec![0.0, 90.0, 150.0],
+            stops: vec![(60.0, 90.0)],
+            supplement_share: 0.0,
+        };
+        let timing = RunTiming {
+            profile: Arc::new(profile),
+            depart_s: 1000.0,
+            blocking: Vec::new(),
+        };
+        // Origin, a station passed, a stop, the destination.
+        let mut calls = vec![call(true), call(false), call(true), call(true)];
+        set_call_times(&mut calls, 1000.0, &timing);
+        let times: Vec<_> = calls.iter().map(|c| (c.arrive_s, c.depart_s)).collect();
+        assert_eq!(
+            times,
+            vec![
+                (None, Some(1000.0)),
+                (None, None),
+                (Some(1060.0), Some(1090.0)),
+                (Some(1150.0), None),
+            ]
+        );
+    }
+
+    fn block(tds: TdsId, start_s: f64, end_s: f64) -> Blocking {
+        Blocking {
+            train: 0,
+            route: 0,
+            tds,
+            start_s,
+            end_s,
+            overlap: false,
+            follow: None,
+        }
+    }
+
+    #[test]
+    fn runs_meet_only_on_the_same_section_within_the_buffer() {
+        let a = [block(1, 100.0, 200.0)];
+        // Another section at the same time.
+        assert!(!blocks_meet(&a, &[block(2, 100.0, 200.0)], 30.0));
+        // The same section, overlapping.
+        assert!(blocks_meet(&a, &[block(1, 150.0, 250.0)], 0.0));
+        // Just apart without a buffer; within a 30 s buffer.
+        assert!(!blocks_meet(&a, &[block(1, 200.0, 300.0)], 0.0));
+        assert!(blocks_meet(&a, &[block(1, 220.0, 300.0)], 30.0));
+        assert!(!blocks_meet(&a, &[block(1, 230.0, 300.0)], 30.0));
+        // Before it, the same way round.
+        assert!(blocks_meet(&a, &[block(1, 0.0, 80.0)], 30.0));
+        assert!(!blocks_meet(&a, &[block(1, 0.0, 70.0)], 30.0));
+        assert!(!blocks_meet(&[], &a, 30.0));
+    }
+
+    #[test]
+    fn stabling_farther_than_the_longest_empty_run_comes_last() {
+        let mut opts = vec![
+            (1_000.0, 5.0),
+            (MAX_EMPTY_RUN_M, 6.0),
+            (MAX_EMPTY_RUN_M + 1.0, 1.0),
+        ];
+        near_options(&mut opts, |o| o.0, |o| &mut o.1);
+        assert_eq!(opts[0].1, 5.0);
+        assert_eq!(opts[1].1, 6.0);
+        assert_eq!(opts[2].1, 1.0 + 1.0e9);
+    }
+
+    #[test]
+    fn the_task_queue_gives_the_earliest_task_first_then_the_first_queued() {
+        let mut q = BinaryHeap::new();
+        q.push(Queued(300.0, 0, Task::Trip(0)));
+        q.push(Queued(100.0, 2, Task::PullOut(1)));
+        q.push(Queued(100.0, 1, Task::Trip(2)));
+        q.push(Queued(200.0, 3, Task::PullIn(3, 4)));
+        let order: Vec<(f64, u64)> = std::iter::from_fn(|| q.pop().map(|x| (x.0, x.1))).collect();
+        assert_eq!(order, vec![(100.0, 1), (100.0, 2), (200.0, 3), (300.0, 0)]);
+    }
+
+    #[test]
+    fn trips_are_counted_by_rank_from_the_highest() {
+        let line = |priority: u8| LineSpec {
+            priority,
+            ..crate::examples::metro_m1()
+        };
+        let lines = [line(1), line(3), line(1), line(2)];
+        assert_eq!(
+            ranked_counts(&lines, [0, 1, 1, 2, 3].into_iter()),
+            vec![(3, 2), (2, 1), (1, 2)]
+        );
+        assert_eq!(
+            ranked_counts(&lines, std::iter::empty()),
+            vec![(3, 0), (2, 0), (1, 0)]
+        );
+    }
+
+    #[test]
+    fn better_service_is_decided_by_the_highest_rank_that_differs() {
+        assert!(better_service(&[(3, 1.0), (1, 0.0)], &[(3, 0.5), (1, 2.0)]));
+        assert!(!better_service(
+            &[(3, 0.5), (1, 2.0)],
+            &[(3, 1.0), (1, 0.0)]
+        ));
+        assert!(better_service(&[(3, 1.0), (1, 2.0)], &[(3, 1.0), (1, 1.0)]));
+        // A near tie is no gain.
+        assert!(!better_service(&[(3, 1.0 + 1e-12)], &[(3, 1.0)]));
+        assert!(!better_service(&[(3, 1.0)], &[(3, 1.0)]));
+    }
 }

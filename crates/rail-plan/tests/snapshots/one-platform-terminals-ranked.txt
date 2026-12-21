@@ -1,0 +1,109 @@
+hash fbfc79fa2e1712ff
+vehicles 10
+runs 32
+
+hs1-0-000-po PullOut dir 0 train 0 slot 5:27:24.0 blocks 2
+  t90.0.0 -5:27:24.0, p1.1.l 5:28:30.0-5:30:00.0
+hs1-0-000 Service dir 0 train 0 slot 5:30:00.0 blocks 245
+  p1.1.l -5:30:00.0, p5.2.r 6:17:56.3-6:30:00.0
+hs1-1-000-po PullOut dir 1 train 1 slot 5:27:26.2 blocks 2
+  t92.0.0 -5:27:26.2, p5.1.l 5:28:30.0-5:30:00.0
+hs1-1-000 Service dir 1 train 1 slot 5:30:00.0 blocks 244
+  p5.1.l -5:30:00.0, p1.1.l 6:17:22.4-6:30:00.0
+hs1-0-001-po PullOut dir 0 train 2 slot 5:57:24.0 blocks 2
+  t90.0.0 -5:57:24.0, p1.1.l 5:58:30.0-6:00:00.0
+hs1-0-001 Service dir 0 train 2 slot 6:00:00.0 blocks 245
+  p1.1.l -6:00:00.0, p5.2.r 6:47:56.3-7:00:00.0
+hs1-1-001-po PullOut dir 1 train 3 slot 5:57:26.2 blocks 2
+  t92.0.0 -5:57:26.2, p5.1.l 5:58:30.0-6:00:00.0
+hs1-1-001 Service dir 1 train 3 slot 6:00:00.0 blocks 244
+  p5.1.l -6:00:00.0, p1.1.l 6:47:22.4-7:00:00.0
+hs1-0-002 Service dir 0 train 1 slot 6:30:00.0 blocks 245
+  p1.1.l -6:30:00.0, p5.2.r 7:17:56.3-7:27:56.3
+hs1-1-002 Service dir 1 train 0 slot 6:30:00.0 blocks 245
+  p5.2.r -6:30:00.0, p1.1.l 7:17:53.3-7:27:53.3
+hs1-0-003 Service dir 0 train 3 slot 7:00:00.0 blocks 245
+  p1.1.l -7:00:00.0, p5.2.r 7:47:56.3-7:57:56.3
+hs1-1-003 Service dir 1 train 2 slot 7:00:00.0 blocks 245
+  p5.2.r -7:00:00.0, p1.1.l 7:47:53.3-7:57:53.3
+hs1-1-002-pi PullIn dir 1 train 0 slot 7:27:53.3 blocks 1
+  p1.1.l -7:27:53.3, t90.0.0 7:29:47.8-
+hs1-0-002-pi PullIn dir 0 train 1 slot 7:27:56.3 blocks 1
+  p5.2.r -7:27:56.3, t93.0.0 7:29:55.4-
+hs1-1-003-pi PullIn dir 1 train 2 slot 7:57:53.3 blocks 1
+  p1.1.l -7:57:53.3, t90.0.0 7:59:47.8-
+hs1-0-003-pi PullIn dir 0 train 3 slot 7:57:56.3 blocks 1
+  p5.2.r -7:57:56.3, t93.0.0 7:59:55.4-
+r1-1-002-po PullOut dir 1 train 6 slot 5:44:34.1 blocks 2
+  t90.0.0 -5:44:34.1, p1.1.l 5:45:25.0-5:46:55.0
+r1-1-002 Service dir 1 train 6 slot 5:46:55.0 blocks 245
+  p1.1.l -5:46:55.0, p2.2.r 6:01:58.1-6:02:58.1, p3.3.l 6:18:24.2-6:28:24.2, p4.2.r 6:45:48.6-6:50:53.6, p5.2.r 7:05:27.1-7:10:27.1
+r1-0-005-po PullOut dir 0 train 4 slot 6:42:30.8 blocks 2
+  t92.0.0 -6:42:30.8, p5.1.l 6:43:20.0-6:44:50.0
+r1-0-005 Service dir 0 train 4 slot 6:44:50.0 blocks 244
+  p5.1.l -6:44:50.0, p4.0.r 7:00:06.2-7:01:06.2, p3.0.r 7:19:16.1-7:27:46.1, p2.0.r 7:43:54.9-7:48:59.9, p1.1.l 8:04:20.9-8:09:20.9
+r1-1-005-po PullOut dir 1 train 7 slot 6:44:34.1 blocks 2
+  t91.0.0 -6:44:34.1, p1.2.r 6:45:25.0-6:46:55.0
+r1-1-005 Service dir 1 train 7 slot 6:46:55.0 blocks 244
+  p1.2.r -6:46:55.0, p2.2.r 7:01:33.5-7:02:33.5, p3.3.l 7:17:59.5-7:25:59.5, p4.2.r 7:43:24.0-7:48:29.0, p5.2.r 8:03:02.5-8:08:02.5
+r1-0-006 Service dir 0 train 6 slot 7:04:50.0 blocks 245
+  p5.2.r -7:10:27.1, p4.0.r 7:26:06.1-7:27:06.1, p3.0.r 7:45:15.9-7:46:15.9, p2.0.r 8:02:24.7-8:07:29.7, p1.1.l 8:22:50.7-8:27:50.7
+r1-1-006-po PullOut dir 1 train 8 slot 7:04:34.1 blocks 2
+  t91.0.0 -7:04:34.1, p1.2.r 7:05:25.0-7:06:55.0
+r1-1-006 Service dir 1 train 8 slot 7:06:55.0 blocks 244
+  p1.2.r -7:06:55.0, p2.2.r 7:21:33.5-7:22:33.5, p3.2.r 7:37:17.7-7:38:17.7, p4.2.r 7:55:02.5-8:00:07.5, p5.2.r 8:14:41.0-8:19:41.0
+r1-1-007-po PullOut dir 1 train 9 slot 7:24:34.1 blocks 2
+  t91.0.0 -7:24:34.1, p1.2.r 7:25:25.0-7:26:55.0
+r1-1-007 Service dir 1 train 9 slot 7:26:55.0 blocks 244
+  p1.2.r -7:26:55.0, p2.2.r 7:41:33.5-7:42:33.5, p3.2.r 7:57:17.7-7:58:17.7, p4.2.r 8:15:02.5-8:20:07.5, p5.2.r 8:34:41.0-8:39:41.0
+r1-1-005-pi PullIn dir 1 train 7 slot 8:08:02.5 blocks 1
+  p5.2.r -8:08:02.5, t93.0.0 8:09:55.2-
+r1-0-005-pi PullIn dir 0 train 4 slot 8:09:20.9 blocks 1
+  p1.1.l -8:09:20.9, t90.0.0 8:11:09.2-
+r1-1-006-pi PullIn dir 1 train 8 slot 8:19:41.0 blocks 1
+  p5.2.r -8:19:41.0, t93.0.0 8:21:33.7-
+r1-0-006-pi PullIn dir 0 train 6 slot 8:27:50.7 blocks 1
+  p1.1.l -8:27:50.7, t90.0.0 8:29:39.0-
+r1-1-007-pi PullIn dir 1 train 9 slot 8:39:41.0 blocks 245
+  p5.2.r -8:39:41.0, t91.0.0 9:38:51.4-
+
+issues
+  {"Unplaced":{"blocked_by":"hs1-1-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-000"}}
+  {"Unplaced":{"blocked_by":"hs1-0-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s5.2","trip":"r1-1-000"}}
+  {"Unplaced":{"blocked_by":"hs1-1-001","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-001"}}
+  {"Unplaced":{"blocked_by":"hs1-0-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t6.0.1/1#20","trip":"r1-1-001"}}
+  {"Unplaced":{"blocked_by":"hs1-1-001","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-002"}}
+  {"Unplaced":{"blocked_by":"hs1-1-002","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-003"}}
+  {"Unplaced":{"blocked_by":"hs1-0-002","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s5.2","trip":"r1-1-003"}}
+  {"Unplaced":{"blocked_by":"hs1-1-003","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-004"}}
+  {"Unplaced":{"blocked_by":"hs1-0-002","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t6.0.1/1#20","trip":"r1-1-004"}}
+  {"Shifted":{"by_s":337.071,"run":"r1-0-006"}}
+  {"Unplaced":{"blocked_by":"hs1-0-002","reason":{"args":{"reason":{"args":{"reason":{"args":{"shift":"900 s"},"key":"rail.plan.no_slot"}},"key":"rail.plan.pull_out"}},"key":"rail.plan.no_train"},"section":"s5.2","trip":"r1-0-007"}}
+
+stabling at the start
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+  t90.0.0: [0, 6, 2]
+  t91.0.0: [7, 8, 9]
+  t92.0.0: [1, 3, 4]
+  t93.0.0: [5]
+
+stabling at the end
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+  t90.0.0: [6, 4, 2, 0]
+  t91.0.0: [9]
+  t92.0.0: []
+  t93.0.0: [8, 7, 5, 3, 1]
