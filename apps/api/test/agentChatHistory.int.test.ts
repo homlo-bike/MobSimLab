@@ -2,7 +2,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { Client } from "pg";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { deleteExpiredChat } from "../src/agents/chat.service";
+import { CHAT_PER_MINUTE, deleteExpiredChat } from "../src/agents/chat.service";
 import type { AppConfig } from "../src/config/env";
 import { DATABASE, type Database } from "../src/db/database";
 import { createApp, testConfig } from "./support/app";
@@ -42,6 +42,7 @@ describe("agents chat history", () => {
       get: (path: string) => request(server).get(path).set("Cookie", b.cookie),
       post: (path: string, body: object = {}) => write(request(server).post(path)).send(body),
       put: (path: string, body: object) => write(request(server).put(path)).send(body),
+      patch: (path: string, body: object) => write(request(server).patch(path)).send(body),
     };
   };
   const chat = (rest = "") => `/api/projects/${project}/agent-chat${rest}`;
@@ -201,5 +202,17 @@ describe("agents chat history", () => {
     expect((await as("bob").get(chat())).body.messages.map((m: { body: string }) => m.body)).toEqual([
       "bob private",
     ]);
+  });
+
+  it("counts edits of one message and summary writes towards the limit of writes a minute", async () => {
+    const id = await message("bob", "draft");
+    const bob = as("bob");
+    // A row written straight to the database is not counted; each edit is, even of the same message.
+    for (let i = 0; i < CHAT_PER_MINUTE; i++)
+      expect((await bob.patch(chat(`/${id}`), { text: `draft ${i}` })).status).toBe(200);
+    expect((await bob.patch(chat(`/${id}`), { text: "one too many" })).status).toBe(429);
+    expect((await bob.put(chat("/summary"), { text: "so far" })).status).toBe(429);
+    // Alice writes on her own count.
+    expect((await as("alice").put(chat("/summary"), { text: "so far" })).status).toBe(200);
   });
 });

@@ -1,6 +1,7 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { CommentsService } from "../src/comments/comments.service";
 import type { AppConfig } from "../src/config/env";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
@@ -407,5 +408,50 @@ describe("comments", () => {
     expect(list.find((c) => c.id === pin.body.comment.id)?.at).toEqual([36.29, 33.51]);
     // Other comments have no point.
     expect(list.find((c) => c.objectType === "depot")).toMatchObject({ at: null, label: null });
+  });
+
+  it("lets an agent delete only the comments it wrote itself", async () => {
+    const comments = app.get(CommentsService);
+    const su = await db.superuser();
+    const conn = async (name: string) =>
+      (
+        await su.query<{ id: string }>(
+          "INSERT INTO agent.connection (user_id, kind, name, scopes) VALUES ($1, 'pat', $2, '{}') RETURNING id",
+          [browsers.alice!.id, name],
+        )
+      ).rows[0]!.id;
+    const [mine, other] = [await conn("Claude"), await conn("Other")];
+    await su.end();
+    const person = { userId: browsers.alice!.id, role: "owner" as const, ipHash: null, requestId: null };
+    const agent = (connectionId: string) => ({
+      ...person,
+      agent: { connectionId, client: "Claude", tool: "test" },
+    });
+    const by = async (actor: typeof person, body: string) =>
+      (await comments.add(actor, project, { objectType: "track", objectId: "9", body })).id;
+    const own = await by(person, "Alice wrote this by hand");
+    const bobs = (await as("bob").post(url(), { objectType: "track", objectId: "9", body: "Bob's" })).body
+      .comment.id as string;
+    const its = await by(agent(mine), "The agent wrote this");
+    const others = await by(agent(other), "Another session wrote this");
+    // Alice is the Owner, but her agent may not delete her own comments, others', or another session's.
+    for (const id of [own, bobs, others])
+      await expect(comments.remove(agent(mine), project, id)).rejects.toThrow(/your own comments/);
+    // Nor a thread of its own that others replied to: their replies would go with it.
+    const replied = await by(agent(mine), "Shall I move station 9?");
+    await comments.add(person, project, {
+      objectType: "track",
+      objectId: "9",
+      body: "No",
+      parentId: replied,
+    });
+    await expect(comments.remove(agent(mine), project, replied)).rejects.toThrow(/others replied/);
+    await comments.remove(agent(mine), project, its);
+    // Alice herself still deletes the comments her agents wrote for her.
+    await comments.remove(person, project, others);
+    const left = (await as("alice").get(url())).body.comments.map((c: { id: string }) => c.id);
+    expect(left).toEqual(expect.arrayContaining([own, bobs, replied]));
+    expect(left).not.toContain(its);
+    expect(left).not.toContain(others);
   });
 });

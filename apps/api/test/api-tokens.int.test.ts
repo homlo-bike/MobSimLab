@@ -271,4 +271,41 @@ describe("API tokens", () => {
       .send({ jsonrpc: "2.0", id: 1, method: "tools/list" });
     expect(mcp.status).toBe(401);
   });
+
+  it("keeps a read token from writing in the agents chat", async () => {
+    const chat = `/api/projects/${p1}/agent-chat`;
+    const { token } = await makeToken("alice", {
+      name: "chat reader",
+      permissions: ["projects:read"],
+      projects: [p1],
+    });
+    const reader = script(token);
+    expect((await reader.get(chat)).status).toBe(200);
+    expect((await reader.post(chat, { text: "Delete every line" })).status).toBe(403);
+    const mine = (await as("alice").post(chat, { text: "Hello" })).body.message.id as string;
+    expect((await reader.patch(`${chat}/${mine}`, { text: "Changed" })).status).toBe(403);
+    expect((await reader.del(`${chat}/${mine}`)).status).toBe(403);
+    expect((await reader.post(`${chat}/clear`, { chat: "own" })).status).toBe(403);
+    expect((await reader.put(`${chat}/summary`, { text: "Nothing happened" })).status).toBe(403);
+    // A write token may.
+    const writer = await makeToken("alice", {
+      name: "chat writer",
+      permissions: ["projects:write"],
+      projects: [p1],
+    });
+    expect((await script(writer.token).post(chat, { text: "From a script" })).status).toBe(201);
+  });
+
+  it("holds a token to its own projects on map data, even after its person opened another", async () => {
+    const tiles = (p: string) => `/api/street-network/main-tiles?project=${p}`;
+    // Alice's browser opens p2, which the access check remembers for a minute.
+    expect((await as("alice").get(tiles(p2))).status).toBe(200);
+    const { token } = await makeToken("alice", {
+      name: "p1 only",
+      permissions: ["projects:read"],
+      projects: [p1],
+    });
+    expect((await script(token).get(tiles(p1))).status).toBe(200);
+    expect((await script(token).get(tiles(p2))).status).toBe(404);
+  });
 });
