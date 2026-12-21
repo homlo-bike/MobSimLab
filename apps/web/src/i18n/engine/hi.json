@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "अवर्गीकृत",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "खड़ी करने की पटरी",
+  "rail.alignment.no_room_to_ease": "{track}: पहले मोड़ से पहले घुमावदार स्टेशन से धीरे-धीरे बाहर निकलने की जगह नहीं है। मोड़ बिंदु को और दूर ले जाएँ।",
   "rail.alignment.radius_below_minimum": "वक्र त्रिज्या {radius}, {what} के लिए न्यूनतम {minimum} से कम है।",
   "rail.alignment.radius_below_minimum_squeezed": "वक्र त्रिज्या {radius}, {what} के लिए न्यूनतम {minimum} से कम है (बिंदुओं के बीच पर्याप्त जगह नहीं)।",
   "rail.alignment.radius_below_recommended": "वक्र त्रिज्या {radius} अनुशंसित {recommended} से कम है; यहाँ ट्रेनें {speed} तक धीमी होती हैं।",

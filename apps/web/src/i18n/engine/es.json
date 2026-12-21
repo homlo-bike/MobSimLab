@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "sin clasificar",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "vía de estacionamiento",
+  "rail.alignment.no_room_to_ease": "{track}: no hay espacio para salir de forma suave de la estación curva antes de la primera curva. Aleja más el punto de curva.",
   "rail.alignment.radius_below_minimum": "El radio de curva {radius} está por debajo del mínimo de {minimum} para {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "El radio de curva {radius} está por debajo del mínimo de {minimum} para {what} (no hay espacio suficiente entre los puntos).",
   "rail.alignment.radius_below_recommended": "El radio de curva {radius} está por debajo del recomendado de {recommended}; aquí los trenes reducen a {speed}.",

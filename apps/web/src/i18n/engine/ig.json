@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "okporo ụzọ a na-ekewaghị",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "ụzọ ígwè nchekwa",
+  "rail.alignment.no_room_to_ease": "{track}: ọ dịghị ohere iji nwayọọ pụọ n'ọdụ ụgbọ oloko gbagọrọ agbagọ tupu ntụgharị mbụ. Bugharịa ebe ntụgharị ahụ gaa n'ihu.",
   "rail.alignment.radius_below_minimum": "Radius ngbanwe {radius} dị n'okpuru nke kacha nta {minimum} maka {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Radius ngbanwe {radius} dị n'okpuru nke kacha nta {minimum} maka {what} (ohere ezughị n'etiti ntụpọ ndị ahụ).",
   "rail.alignment.radius_below_recommended": "Radius ngbanwe {radius} dị n'okpuru nke a tụrụ aro {recommended}; ụgbọ oloko na-ebelata ọsọ ruo {speed} ebe a.",
