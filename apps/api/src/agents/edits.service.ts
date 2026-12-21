@@ -2,7 +2,7 @@ import { Inject, Injectable, Optional } from "@nestjs/common";
 import { AuditService, projectChain } from "../audit/audit.service";
 import { DATABASE, type Database, type InstanceRole } from "../db/database";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
-import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import { type DrawingChange, type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { type DiffEntry, jsonDiff, KEEP_EDITS_DAYS } from "./edits";
 import { mergeJson } from "./merge";
 import {
@@ -190,23 +190,22 @@ export class AgentEditsService {
           ];
     });
     if (conflicts.length && !force) return { undone: [], conflicts };
-    const undone: string[] = [];
-    for (const { kind, first, last } of plan) {
-      const cur = saved[kind];
-      if (first.before_version === null) {
-        if (await this.projects.removeDrawing(actor, projectId, kind, force ? null : last.after_version))
-          undone.push(kind);
-      } else {
-        await this.projects.saveDrawing(actor, projectId, kind, first.before_doc, cur?.version ?? null);
-        undone.push(kind);
-      }
-    }
-    await this.db
-      .updateTable("agent.edit")
-      .set({ undone_at: new Date() })
-      .where("session_id", "=", sessionId)
-      .where("undone_at", "is", null)
-      .execute();
+    // Every part and the session's mark are one transaction: a part saved meanwhile (409) undoes nothing, so a
+    // session is never left half undone with no record of it.
+    const changes: DrawingChange[] = plan.map(({ kind, first, last }) =>
+      first.before_version === null
+        ? { kind, remove: true, expectedVersion: force ? null : last.after_version }
+        : { kind, doc: first.before_doc, baseVersion: saved[kind]?.version ?? null },
+    );
+    const undone = plan.map((x) => x.kind as string);
+    await this.projects.changeDrawings(actor, projectId, changes, (tx) =>
+      tx
+        .updateTable("agent.edit")
+        .set({ undone_at: new Date() })
+        .where("session_id", "=", sessionId)
+        .where("undone_at", "is", null)
+        .execute(),
+    );
     await this.audit.append({
       chain: projectChain(projectId),
       action: "agent.session_undone",
@@ -353,38 +352,69 @@ export class AgentEditsService {
     if (conflicts.length) return { saved: [], conflicts };
     // Every part is checked by the role first, so a person who may not change the project saves nothing.
     await this.projects.authorize(actor, p.project_id, "edit");
-    const done: string[] = [];
-    for (const x of docs) {
+    // The proposal is taken (locked, still open) and every part saved in one transaction: a part saved meanwhile
+    // (409) saves none of them and leaves the proposal open, and a second click waits for the first and then
+    // finds the proposal accepted, so it neither saves again nor starts the population import twice.
+    const { first: taken } = await this.projects.changeDrawings(
+      actor,
+      p.project_id,
       // Saved on the version read above: a save meanwhile is refused (409), not overwritten.
-      await this.projects.saveDrawing(actor, p.project_id, x.kind, x.doc, cur[x.kind]?.version ?? null);
-      done.push(x.kind);
-    }
-    // A population import the agent proposed starts now, as the person's own (O89).
-    const imp = (await this.parts(p.id)).find((x) => x.kind === POPULATION_IMPORT_PART);
-    if (imp && this.layers) {
-      const req = (imp.doc as { request: Parameters<PopulationLayersService["startImport"]>[2] }).request;
-      await this.layers.startImport(actor, p.project_id, req);
-      done.push(POPULATION_IMPORT_PART);
-    }
-    // A population file the agent proposed is uploaded now, as the person's own (O89).
-    const upload = (await this.parts(p.id)).find((x) => x.kind === POPULATION_UPLOAD_PART);
-    if (upload && this.layers) {
-      const f = await this.db
-        .selectFrom("agent.proposal_part")
-        .select("file")
-        .where("proposal_id", "=", p.id)
-        .where("kind", "=", POPULATION_UPLOAD_PART)
-        .executeTakeFirst();
-      const doc = upload.doc as {
-        details: Parameters<PopulationLayersService["upload"]>[2];
-        format: Parameters<PopulationLayersService["upload"]>[3];
-      };
-      if (f?.file) {
-        await this.layers.upload(actor, p.project_id, doc.details, doc.format, f.file);
-        done.push(POPULATION_UPLOAD_PART);
+      docs.map((x) => ({ kind: x.kind, doc: x.doc, baseVersion: cur[x.kind]?.version ?? null })),
+      async (tx) => {
+        const row = await tx
+          .selectFrom("agent.proposal")
+          .select("id")
+          .where("id", "=", p.id)
+          .where("status", "=", "open")
+          .forUpdate()
+          .executeTakeFirst();
+        if (!row) return false;
+        await tx
+          .updateTable("agent.proposal")
+          .set({ status: "accepted", decided_at: new Date(), decided_by: a.userId })
+          .where("id", "=", p.id)
+          .execute();
+        return true;
+      },
+    );
+    if (!taken) return null;
+    const done: string[] = docs.map((x) => x.kind);
+    // The population import or upload the agent proposed starts now, as the person's own (O89), once: after the
+    // proposal is taken, so only the click that took it starts them. The decision is in the trail even when one
+    // of them is refused, with what was done.
+    let failed: string | null = null;
+    try {
+      const all = await this.parts(p.id);
+      const importPart = all.find((x) => x.kind === POPULATION_IMPORT_PART);
+      if (importPart && this.layers) {
+        const req = (importPart.doc as { request: Parameters<PopulationLayersService["startImport"]>[2] })
+          .request;
+        failed = POPULATION_IMPORT_PART;
+        await this.layers.startImport(actor, p.project_id, req);
+        done.push(POPULATION_IMPORT_PART);
       }
+      const upload = all.find((x) => x.kind === POPULATION_UPLOAD_PART);
+      if (upload && this.layers) {
+        const f = await this.db
+          .selectFrom("agent.proposal_part")
+          .select("file")
+          .where("proposal_id", "=", p.id)
+          .where("kind", "=", POPULATION_UPLOAD_PART)
+          .executeTakeFirst();
+        const doc = upload.doc as {
+          details: Parameters<PopulationLayersService["upload"]>[2];
+          format: Parameters<PopulationLayersService["upload"]>[3];
+        };
+        if (f?.file) {
+          failed = POPULATION_UPLOAD_PART;
+          await this.layers.upload(actor, p.project_id, doc.details, doc.format, f.file);
+          done.push(POPULATION_UPLOAD_PART);
+        }
+      }
+      failed = null;
+    } finally {
+      await this.decided(a, p, "accepted", { parts: done, merged, ...(failed ? { failed } : {}) });
     }
-    await this.decide(a, p, "accepted", { parts: done, merged });
     return { saved: done, conflicts: [] };
   }
 
@@ -407,6 +437,16 @@ export class AgentEditsService {
       .set({ status, decided_at: new Date(), decided_by: a.userId })
       .where("id", "=", p.id)
       .execute();
+    await this.decided(a, p, status, after);
+  }
+
+  /** Purpose: the decision on a proposal in the project's trail, `agent.proposal_accepted` or `_rejected`. */
+  private async decided(
+    a: EditsActor,
+    p: { id: string; project_id: string; connection_id: string; client_name: string },
+    status: "accepted" | "rejected",
+    after: object,
+  ) {
     await this.audit.append({
       chain: projectChain(p.project_id),
       action: `agent.proposal_${status}`,

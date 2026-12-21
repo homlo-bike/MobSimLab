@@ -192,8 +192,8 @@ const EXPIRE_BATCH = 1000;
 
 /**
  * Purpose: delete the versions older than KEEP_DAYS of every project's parts, a batch at a time, keeping each
- * part's current version and its newest one (a part taken away keeps its last state, and its version numbers go on
- * from it). thinVersions does the same for one part when it is saved; this reaches parts nobody saves any more.
+ * part's current version, the version before it (so the save that replaced it can still be undone, as thinVersions
+ * keeps it) and its newest one (a part taken away keeps its last state, and its version numbers go on from it). thinVersions does the same for one part when it is saved; this reaches parts nobody saves any more.
  * Output: how many were deleted.
  */
 export async function deleteExpiredVersions(db: Database, days = KEEP_DAYS): Promise<number> {
@@ -210,6 +210,7 @@ export async function deleteExpiredVersions(db: Database, days = KEEP_DAYS): Pro
             AND EXISTS (
               SELECT 1 FROM project.drawing_version x
               WHERE x.project_id = v.project_id AND x.kind = v.kind AND x.version > v.version
+                AND (d.version IS NULL OR x.version <> d.version)
             )
           LIMIT ${EXPIRE_BATCH}
         )
