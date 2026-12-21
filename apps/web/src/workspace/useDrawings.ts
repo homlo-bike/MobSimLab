@@ -430,6 +430,9 @@ export function useDrawings(
   loadRemoteRef.current = loadRemote;
 
   // A drag on the map or a panel is never cut short by someone else's change: it loads once the button is up.
+  // A button let go outside the window sends no pointerup here, which left the window loading nobody's saves
+  // until the next click, and its next save clashed (code review 21 Dec, D8): the pointer moving with no button
+  // down, or the window hidden, counts as let go too.
   useEffect(() => {
     const down = () => {
       pressed.current = true;
@@ -439,13 +442,23 @@ export function useDrawings(
       pressed.current = false;
       for (const k of newer.current.keys()) loadRemoteRef.current(k);
     };
+    const move = (e: PointerEvent) => {
+      if (pressed.current && e.buttons === 0) up();
+    };
+    const hidden = () => {
+      if (document.visibilityState === "hidden") up();
+    };
     window.addEventListener("pointerdown", down, true);
     window.addEventListener("pointerup", up, true);
     window.addEventListener("pointercancel", up, true);
+    window.addEventListener("pointermove", move, true);
+    document.addEventListener("visibilitychange", hidden);
     return () => {
       window.removeEventListener("pointerdown", down, true);
       window.removeEventListener("pointerup", up, true);
       window.removeEventListener("pointercancel", up, true);
+      window.removeEventListener("pointermove", move, true);
+      document.removeEventListener("visibilitychange", hidden);
     };
   }, []);
 

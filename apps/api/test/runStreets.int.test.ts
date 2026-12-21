@@ -1,0 +1,103 @@
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import request from "supertest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import type { AppConfig } from "../src/config/env";
+import { RunQueue } from "../src/simulation/queue";
+import { RunsService } from "../src/simulation/runs.service";
+import { StreetNetworkService } from "../src/street-network/street-network.service";
+import { createApp, testConfig } from "./support/app";
+import { startDatabase, type TestDatabase } from "./support/database";
+import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
+
+/**
+ * Integration: a simulation that runs the street peaks loads its street tiles in the API before it is queued.
+ * Pausing and resuming it while they load must not load them twice and queue it twice (code review 21 Dec, D4).
+ */
+describe("simulation street tiles loading", () => {
+  let db: TestDatabase;
+  let idp: TestIdp;
+  let app: NestExpressApplication;
+  let config: AppConfig;
+  let alice = { cookie: "", csrf: "", id: "" };
+
+  const post = (path: string) =>
+    request(app.getHttpServer())
+      .post(path)
+      .set("Cookie", alice.cookie)
+      .set("Origin", config.publicUrl.origin)
+      .set("X-CSRF-Token", alice.csrf)
+      .send({});
+
+  beforeAll(async () => {
+    db = await startDatabase();
+    idp = await startIdp();
+    config = testConfig({
+      db: { host: db.host, port: db.port, name: "mobsimlab" },
+      secrets: { ...testConfig().secrets, db_app_password: db.appPassword },
+      oidc: { issuer: idp.issuer, clientId: "mobsimlab", allowInsecureHttp: true },
+    });
+    app = await createApp(config);
+    const res = await signIn(app, idp, "alice");
+    const cookie = `msl_session=${cookieValue(res, "msl_session")}`;
+    const me = (await request(app.getHttpServer()).get("/api/auth/me").set("Cookie", cookie)).body;
+    alice = { cookie, csrf: me.csrfToken, id: me.user.id };
+    await post("/api/setup/finish");
+  }, 180_000);
+
+  afterAll(async () => {
+    vi.restoreAllMocks();
+    await app?.close();
+    await idp?.server.stop();
+    await db?.container.stop();
+  });
+
+  it("loads the tiles once and queues the run once when it is paused and resumed meanwhile", async () => {
+    const project = (
+      await request(app.getHttpServer())
+        .post("/api/projects")
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ name: "Streets", modes: ["bus"] })
+    ).body.project.id as string;
+    // A simulation with one street line, saved before its tiles are loaded.
+    const road = { lines: [{ legs: [{ coords: [[8.54, 47.37]] }] }], depots: [] };
+    const su = await db.superuser();
+    const { rows } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, input, network, lines, created_by)
+       VALUES ($1, 'simulation', '{}', '{"rail":null}', $2, $3) RETURNING id`,
+      [project, JSON.stringify({ road }), alice.id],
+    );
+    const id = rows[0].id as string;
+
+    // The tiles load only when the test lets them.
+    let release!: () => void;
+    const gate = new Promise<void>((ok) => (release = ok));
+    const tile = vi.spyOn(app.get(StreetNetworkService), "tile").mockImplementation(async () => {
+      await gate;
+      return '<?xml version="1.0"?><osm version="0.6"></osm>';
+    });
+    const send = vi
+      .spyOn(app.get(RunQueue), "send")
+      .mockResolvedValue("00000000-0000-4000-8000-000000000001");
+    const runs = app.get(RunsService) as unknown as {
+      requeue(projectId: string, runId: string): Promise<void>;
+    };
+    await runs.requeue(project, id);
+
+    expect((await post(`/api/projects/${project}/simulation-runs/${id}/pause`)).status).toBe(200);
+    expect((await post(`/api/projects/${project}/simulation-runs/${id}/resume`)).status).toBe(200);
+    release();
+    // Wait for the first queueing, then long enough for a second one to show.
+    for (let i = 0; i < 100 && !send.mock.calls.length; i++) await new Promise((ok) => setTimeout(ok, 50));
+    await new Promise((ok) => setTimeout(ok, 1000));
+
+    // Queued once, with its tiles.
+    expect(send).toHaveBeenCalledTimes(1);
+    const run = await su.query(`SELECT status, network FROM simulation.run WHERE id = $1`, [id]);
+    expect(run.rows[0].status).toBe("queued");
+    expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null, tiles_gz: expect.any(String) });
+    expect(tile).toHaveBeenCalled();
+    await su.end();
+  });
+});

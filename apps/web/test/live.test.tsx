@@ -338,6 +338,34 @@ describe("drawings someone else saved", () => {
     await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1, 2] }));
   });
 
+  it("load once the pointer moves with no button down, after a button let go outside the window (D8)", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    fireEvent.pointerDown(window);
+    store.railway = drawing("railway", { stations: [1] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Ana Kovač"));
+    await act(async () => {});
+    // The button is let go outside the window: no pointerup comes. Moving with the button still down waits.
+    fireEvent.pointerMove(window, { buttons: 1 });
+    await act(async () => {});
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    fireEvent.pointerMove(window, { buttons: 0 });
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1] }));
+  });
+
+  it("load once the window is hidden, after a button let go outside it (D8)", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    fireEvent.pointerDown(window);
+    store.railway = drawing("railway", { stations: [1] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Ana Kovač"));
+    await act(async () => {});
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    fireEvent(document, new Event("visibilitychange"));
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1] }));
+    state.mockRestore();
+  });
+
   it("drop undo steps of that drawing, so undo never takes back someone else's work", async () => {
     const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
     const h = await open(api);

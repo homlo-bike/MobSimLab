@@ -168,6 +168,22 @@ export function savedSince(cur: ProjectDrawing | undefined): ConflictException {
   });
 }
 
+/** A saved part as the projects service reads it from `project.drawing`. */
+type DrawingRow = {
+  kind: string;
+  schema_version: number;
+  doc: unknown;
+  version: number;
+  updated_at: Date;
+  updated_by: string | null;
+  updated_by_name: string | null;
+};
+
+/** One change of ProjectsService.changeDrawings: a part saved on its base version, or taken away at a version. */
+export type DrawingChange =
+  | { kind: DrawingKind; doc: unknown; baseVersion: number | null }
+  | { kind: DrawingKind; remove: true; expectedVersion: number | null };
+
 /** One entry of a project value's change history, newest first. */
 export interface ValueHistoryEntry {
   /** Position in the project's audit chain; pass as `before` for the next page. */
@@ -988,143 +1004,65 @@ export class ProjectsService {
     baseVersion: number | null,
     opts: { restoredFrom?: number } = {},
   ): Promise<ProjectDrawing> {
-    const json = JSON.stringify(doc);
     // An agent that proposes its changes to this project saves into its proposal (ADR-0035, agent extras).
     if (actor.agent && agentAccess(id) === "propose")
       return this.proposeDrawing(actor, id, kind, doc, baseVersion);
-    const result = await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "edit", tx, true);
-      const cur = await this.drawingQuery(tx)
-        .where("d.project_id", "=", id)
-        .where("d.kind", "=", kind)
-        .executeTakeFirst();
-      if ((cur?.version ?? null) !== baseVersion)
-        throw new ConflictException({
-          message: "someone else saved this drawing since you opened it",
-          current: cur ? this.drawing(cur) : null,
+    const result = await this.db
+      .transaction()
+      .execute((tx) => this.saveDrawingIn(tx, actor, id, kind, doc, baseVersion, opts));
+    return this.announceSaved(actor, id, kind, result);
+  }
+
+  /**
+   * Purpose: save several parts of a project, and take away others, all or none: one transaction, so a refused
+   * part (409: saved since; a part to take away at another version) leaves every part as it was. For the person's
+   * own multi-part changes (undoing an agent's session, accepting a proposal), not for an agent's saves.
+   * Inputs: the changes, in order; `first`, more writes of the caller's to make in the same transaction before the
+   * parts (marking the session undone, taking the proposal); when it returns false, no part is changed.
+   * Output: the saved parts, and what `first` returned. Side effects: as saveDrawing and removeDrawing for each
+   * part; the change feed and project lists only once the whole transaction is in.
+   */
+  async changeDrawings<T>(
+    actor: ProjectActor,
+    id: string,
+    changes: readonly DrawingChange[],
+    first: (tx: Database) => Promise<T>,
+  ): Promise<{ saved: ProjectDrawing[]; first: T }> {
+    if (actor.agent) throw new Error("changeDrawings is for the person's own changes, not an agent's");
+    const done = await this.db.transaction().execute(async (tx) => {
+      const results: { kind: DrawingKind; result: { row: DrawingRow; changed: boolean } }[] = [];
+      const before = await first(tx);
+      if (before === false) return { results, first: before };
+      for (const c of changes) {
+        if ("remove" in c) {
+          if (!(await this.removeDrawingIn(tx, actor, id, c.kind, c.expectedVersion)))
+            throw new ConflictException({
+              message: "someone else saved this drawing since you opened it",
+              kind: c.kind,
+            });
+          continue;
+        }
+        results.push({
+          kind: c.kind,
+          result: await this.saveDrawingIn(tx, actor, id, c.kind, c.doc, c.baseVersion, {}),
         });
-      // The same document again is no change: no new version, audit or change feed (opening the Schematic tab made
-      // a new version, O32).
-      if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
-      // The schematic's card picture follows the network by itself: a new picture alone is kept without a new
-      // version, so opening the Schematic tab on another device or after a recalculation is not a change (O32).
-      if (cur && kind === "schematic" && sameDocument(withoutThumb(cur.doc), withoutThumb(doc))) {
-        await tx
-          .updateTable("project.drawing")
-          .set({ doc: json })
-          .where("project_id", "=", id)
-          .where("kind", "=", kind)
-          .where("version", "=", cur.version)
-          .execute();
-        return { row: { ...cur, doc: JSON.parse(json) as unknown }, changed: false };
       }
-      const schemaVersion = DRAWING_KINDS[kind].schemaVersion;
-      const now = new Date();
-      // A part saved before version history began, or copied or imported, keeps the version it replaces too.
-      if (cur && !(await hasVersion(tx, id, kind, cur.version)))
-        await keepVersion(tx, {
-          projectId: id,
-          kind,
-          version: cur.version,
-          schemaVersion: cur.schema_version,
-          json: JSON.stringify(cur.doc),
-          doc: cur.doc,
-          savedBy: cur.updated_by,
-          savedAt: cur.updated_at,
-        });
-      // A part taken away and saved again goes on counting from its history, so its versions stay apart.
-      const next = cur ? cur.version + 1 : (await lastKeptVersion(tx, id, kind)) + 1;
-      if (cur)
-        await tx
-          .updateTable("project.drawing")
-          .set({
-            doc: json,
-            schema_version: schemaVersion,
-            version: cur.version + 1,
-            updated_by: actor.userId,
-            updated_at: now,
-          })
-          .where("project_id", "=", id)
-          .where("kind", "=", kind)
-          .where("version", "=", cur.version)
-          .execute();
-      else
-        await tx
-          .insertInto("project.drawing")
-          .values({
-            project_id: id,
-            kind,
-            schema_version: schemaVersion,
-            doc: json,
-            version: next,
-            updated_by: actor.userId,
-            updated_at: now,
-          })
-          .execute();
-      await keepVersion(tx, {
-        projectId: id,
-        kind,
-        version: next,
-        schemaVersion,
-        json,
-        doc,
-        savedBy: actor.userId,
-        savedAt: now,
-        agent: actor.agent ? { client: actor.agent.client, tool: actor.agent.tool } : null,
-        restoredFrom: opts.restoredFrom ?? null,
-      });
-      await tx.updateTable("project.project").set({ updated_at: now }).where("id", "=", id).execute();
-      // What an agent changes is kept with what it replaced, so its person can undo it.
-      if (actor.agent)
-        await recordEdit(tx, {
-          connectionId: actor.agent.connectionId,
-          userId: actor.userId,
-          projectId: id,
-          kind,
-          tool: actor.agent.tool,
-          before: cur ? { version: cur.version, doc: cur.doc } : null,
-          afterVersion: next,
-        });
-      await this.log(
-        actor,
-        id,
-        "project.drawing_saved",
-        cur ? { kind, version: cur.version } : null,
-        {
-          kind,
-          version: next,
-          bytes: Buffer.byteLength(json),
-          ...(opts.restoredFrom !== undefined ? { restoredFrom: opts.restoredFrom } : {}),
-          ...(actor.agent ? { agent: actor.agent } : {}),
-        },
-        tx,
-      );
-      if (kind === "preferences")
-        for (const c of valueChanges(cur?.doc ?? null, doc))
-          await this.audit.append(
-            {
-              chain: projectChain(id),
-              action: c.action,
-              objectType: VALUE_OBJECT,
-              objectId: c.id,
-              projectId: id,
-              actorId: actor.userId,
-              actorIpHash: actor.ipHash,
-              requestId: actor.requestId,
-              before: c.before,
-              after: c.after,
-              reason: c.after.reason,
-            },
-            tx,
-          );
-      // Read in the same transaction: read after it, a save by someone else in between gave this caller their
-      // version, and its next save then replaced their change without a clash (two saves both v21 from v20).
-      const row = await this.drawingQuery(tx)
-        .where("d.project_id", "=", id)
-        .where("d.kind", "=", kind)
-        .executeTakeFirstOrThrow();
-      return { row, changed: true };
+      return { results, first: before };
     });
+    const saved: ProjectDrawing[] = [];
+    for (const r of done.results) saved.push(await this.announceSaved(actor, id, r.kind, r.result, false));
+    if (done.results.length || (done.first !== false && changes.length)) await this.listsChanged(id);
+    return { saved, first: done.first };
+  }
+
+  /** Purpose: the change feed and project lists after a saved part's transaction is in. Output: the part. */
+  private async announceSaved(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    result: { row: DrawingRow; changed: boolean },
+    lists = true,
+  ): Promise<ProjectDrawing> {
     const saved = this.drawing(result.row);
     if (!result.changed) return saved;
     // Everyone with the project open loads the new version (10 §1.2 change feed).
@@ -1135,8 +1073,152 @@ export class ProjectsService {
       at: saved.updatedAt,
       ...(actor.agent ? { agent: { client: actor.agent.client, tool: actor.agent.tool } } : {}),
     });
-    await this.listsChanged(id);
+    if (lists) await this.listsChanged(id);
     return saved;
+  }
+
+  /** Purpose: saveDrawing's checks and writes, inside the caller's transaction. Output: the row, and whether it changed. */
+  private async saveDrawingIn(
+    tx: Database,
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    doc: unknown,
+    baseVersion: number | null,
+    opts: { restoredFrom?: number },
+  ): Promise<{ row: DrawingRow; changed: boolean }> {
+    const json = JSON.stringify(doc);
+    await this.load(actor, id, "edit", tx, true);
+    const cur = await this.drawingQuery(tx)
+      .where("d.project_id", "=", id)
+      .where("d.kind", "=", kind)
+      .executeTakeFirst();
+    if ((cur?.version ?? null) !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: cur ? this.drawing(cur) : null,
+      });
+    // The same document again is no change: no new version, audit or change feed (opening the Schematic tab made
+    // a new version, O32).
+    if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
+    // The schematic's card picture follows the network by itself: a new picture alone is kept without a new
+    // version, so opening the Schematic tab on another device or after a recalculation is not a change (O32).
+    if (cur && kind === "schematic" && sameDocument(withoutThumb(cur.doc), withoutThumb(doc))) {
+      await tx
+        .updateTable("project.drawing")
+        .set({ doc: json })
+        .where("project_id", "=", id)
+        .where("kind", "=", kind)
+        .where("version", "=", cur.version)
+        .execute();
+      return { row: { ...cur, doc: JSON.parse(json) as unknown }, changed: false };
+    }
+    const schemaVersion = DRAWING_KINDS[kind].schemaVersion;
+    const now = new Date();
+    // A part saved before version history began, or copied or imported, keeps the version it replaces too.
+    if (cur && !(await hasVersion(tx, id, kind, cur.version)))
+      await keepVersion(tx, {
+        projectId: id,
+        kind,
+        version: cur.version,
+        schemaVersion: cur.schema_version,
+        json: JSON.stringify(cur.doc),
+        doc: cur.doc,
+        savedBy: cur.updated_by,
+        savedAt: cur.updated_at,
+      });
+    // A part taken away and saved again goes on counting from its history, so its versions stay apart.
+    const next = cur ? cur.version + 1 : (await lastKeptVersion(tx, id, kind)) + 1;
+    if (cur)
+      await tx
+        .updateTable("project.drawing")
+        .set({
+          doc: json,
+          schema_version: schemaVersion,
+          version: cur.version + 1,
+          updated_by: actor.userId,
+          updated_at: now,
+        })
+        .where("project_id", "=", id)
+        .where("kind", "=", kind)
+        .where("version", "=", cur.version)
+        .execute();
+    else
+      await tx
+        .insertInto("project.drawing")
+        .values({
+          project_id: id,
+          kind,
+          schema_version: schemaVersion,
+          doc: json,
+          version: next,
+          updated_by: actor.userId,
+          updated_at: now,
+        })
+        .execute();
+    await keepVersion(tx, {
+      projectId: id,
+      kind,
+      version: next,
+      schemaVersion,
+      json,
+      doc,
+      savedBy: actor.userId,
+      savedAt: now,
+      agent: actor.agent ? { client: actor.agent.client, tool: actor.agent.tool } : null,
+      restoredFrom: opts.restoredFrom ?? null,
+    });
+    await tx.updateTable("project.project").set({ updated_at: now }).where("id", "=", id).execute();
+    // What an agent changes is kept with what it replaced, so its person can undo it.
+    if (actor.agent)
+      await recordEdit(tx, {
+        connectionId: actor.agent.connectionId,
+        userId: actor.userId,
+        projectId: id,
+        kind,
+        tool: actor.agent.tool,
+        before: cur ? { version: cur.version, doc: cur.doc } : null,
+        afterVersion: next,
+      });
+    await this.log(
+      actor,
+      id,
+      "project.drawing_saved",
+      cur ? { kind, version: cur.version } : null,
+      {
+        kind,
+        version: next,
+        bytes: Buffer.byteLength(json),
+        ...(opts.restoredFrom !== undefined ? { restoredFrom: opts.restoredFrom } : {}),
+        ...(actor.agent ? { agent: actor.agent } : {}),
+      },
+      tx,
+    );
+    if (kind === "preferences")
+      for (const c of valueChanges(cur?.doc ?? null, doc))
+        await this.audit.append(
+          {
+            chain: projectChain(id),
+            action: c.action,
+            objectType: VALUE_OBJECT,
+            objectId: c.id,
+            projectId: id,
+            actorId: actor.userId,
+            actorIpHash: actor.ipHash,
+            requestId: actor.requestId,
+            before: c.before,
+            after: c.after,
+            reason: c.after.reason,
+          },
+          tx,
+        );
+    // Read in the same transaction: read after it, a save by someone else in between gave this caller their
+    // version, and its next save then replaced their change without a clash (two saves both v21 from v20).
+    const row = await this.drawingQuery(tx)
+      .where("d.project_id", "=", id)
+      .where("d.kind", "=", kind)
+      .executeTakeFirstOrThrow();
+    return { row, changed: true };
   }
 
   /**
@@ -1410,22 +1492,30 @@ export class ProjectsService {
     kind: DrawingKind,
     expectedVersion: number | null,
   ): Promise<boolean> {
-    const removed = await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "edit", tx, true);
-      const cur = await tx
-        .selectFrom("project.drawing")
-        .select("version")
-        .where("project_id", "=", id)
-        .where("kind", "=", kind)
-        .executeTakeFirst();
-      if (!cur) return true;
-      if (expectedVersion !== null && cur.version !== expectedVersion) return false;
-      await tx.deleteFrom("project.drawing").where("project_id", "=", id).where("kind", "=", kind).execute();
-      await tx.updateTable("project.project").set({ updated_at: new Date() }).where("id", "=", id).execute();
-      await this.log(actor, id, "project.drawing_removed", { kind, version: cur.version }, null, tx);
-      return true;
-    });
-    return removed;
+    return this.db.transaction().execute((tx) => this.removeDrawingIn(tx, actor, id, kind, expectedVersion));
+  }
+
+  /** Purpose: removeDrawing inside the caller's transaction. */
+  private async removeDrawingIn(
+    tx: Database,
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    expectedVersion: number | null,
+  ): Promise<boolean> {
+    await this.load(actor, id, "edit", tx, true);
+    const cur = await tx
+      .selectFrom("project.drawing")
+      .select("version")
+      .where("project_id", "=", id)
+      .where("kind", "=", kind)
+      .executeTakeFirst();
+    if (!cur) return true;
+    if (expectedVersion !== null && cur.version !== expectedVersion) return false;
+    await tx.deleteFrom("project.drawing").where("project_id", "=", id).where("kind", "=", kind).execute();
+    await tx.updateTable("project.project").set({ updated_at: new Date() }).where("id", "=", id).execute();
+    await this.log(actor, id, "project.drawing_removed", { kind, version: cur.version }, null, tx);
+    return true;
   }
 
   /**
