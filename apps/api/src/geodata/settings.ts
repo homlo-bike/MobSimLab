@@ -26,21 +26,17 @@ export interface GeodataSettings {
     /** How long cached answers are reused, days (06-gis §2.3: 7). */
     cacheDays: number;
   };
-  /** Largest project area an OpenStreetMap import accepts, km². */
-  maxAreaKm2: number;
-  /** Largest `.osm.pbf` file, uploaded or downloaded from Geofabrik, MB. */
-  maxPbfMb: number;
   /** Geofabrik download server (https). */
   geofabrikUrl: string;
   /** Servers asked in order for a region's file when Geofabrik cannot give it (https; `none` for no other). */
   extractMirrors: string[];
   /** How long a downloaded Geofabrik extract is reused before it is fetched again, days. */
   geofabrikCacheDays: number;
+  /**
+   * The project area and file size limits of OSM and elevation imports are in config/data-limits.ts: an Admin may
+   * change them while the server runs.
+   */
   dem: {
-    /** Largest project area an elevation import accepts, km². */
-    maxAreaKm2: number;
-    /** Largest uploaded elevation GeoTIFF, MB. */
-    maxUploadMb: number;
     /** Most grid cells an uploaded elevation GeoTIFF is read or resampled into (memory bound). */
     maxUploadCells: number;
   };
@@ -69,8 +65,6 @@ const schema = z.object({
   MOBSIMLAB_OSM_OVERPASS_TIMEOUT_S: num(10, 3_600, 180),
   MOBSIMLAB_OSM_OVERPASS_MAX_MB: num(1, 4_096, 256),
   MOBSIMLAB_OSM_CACHE_DAYS: num(0, 365, 7),
-  MOBSIMLAB_OSM_MAX_AREA_KM2: num(1, 1_000_000, 50_000),
-  MOBSIMLAB_OSM_PBF_MAX_MB: num(1, 200_000, 4_000),
   MOBSIMLAB_GEOFABRIK_URL: z.preprocess(
     (v) => (v === "" ? undefined : v),
     z.url({ protocol: /^https$/ }).default("https://download.geofabrik.de"),
@@ -95,8 +89,6 @@ const schema = z.object({
       return out;
     }),
   ),
-  MOBSIMLAB_DEM_MAX_AREA_KM2: num(1, 1_000_000, 50_000),
-  MOBSIMLAB_DEM_UPLOAD_MAX_MB: num(1, 50_000, 500),
   MOBSIMLAB_DEM_UPLOAD_MAX_CELLS: num(10_000, 500_000_000, 25_000_000),
   MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN: num(1, 24 * 60, 120),
 });
@@ -115,14 +107,10 @@ export function geodataSettings(env: NodeJS.ProcessEnv = process.env): GeodataSe
       maxResponseMb: e.MOBSIMLAB_OSM_OVERPASS_MAX_MB,
       cacheDays: e.MOBSIMLAB_OSM_CACHE_DAYS,
     },
-    maxAreaKm2: e.MOBSIMLAB_OSM_MAX_AREA_KM2,
-    maxPbfMb: e.MOBSIMLAB_OSM_PBF_MAX_MB,
     geofabrikUrl: e.MOBSIMLAB_GEOFABRIK_URL.replace(/\/+$/, ""),
     extractMirrors: e.MOBSIMLAB_OSM_EXTRACT_MIRRORS,
     geofabrikCacheDays: e.MOBSIMLAB_GEOFABRIK_CACHE_DAYS,
     dem: {
-      maxAreaKm2: e.MOBSIMLAB_DEM_MAX_AREA_KM2,
-      maxUploadMb: e.MOBSIMLAB_DEM_UPLOAD_MAX_MB,
       maxUploadCells: e.MOBSIMLAB_DEM_UPLOAD_MAX_CELLS,
     },
     toolTimeoutMin: e.MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN,

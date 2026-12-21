@@ -80,6 +80,7 @@ describe(".mslab uploads", () => {
   it("opens files up to 1 GB, or less where the instance says so", () => {
     expect(mslabMaxBytes({})).toBe(1024 * 1024 * 1024);
     expect(mslabMaxBytes({ MOBSIMLAB_MSLAB_MAX_MB: "300" })).toBe(300 * 1024 * 1024);
-    expect(() => mslabMaxBytes({ MOBSIMLAB_MSLAB_MAX_MB: "4096" })).toThrow();
+    // More than the format allows: the default, as for every data limit out of range.
+    expect(mslabMaxBytes({ MOBSIMLAB_MSLAB_MAX_MB: "4096" })).toBe(1024 * 1024 * 1024);
   });
 });

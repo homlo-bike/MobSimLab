@@ -15,6 +15,7 @@ import { agentSessionsZu } from "./agent-sessions/zu";
 import { versionHistoryZu } from "./version-history/zu";
 import { agentChatZu } from "./agent-chat/zu";
 import { agentAdminZu } from "./agent-admin/zu";
+import { dataLimitsZu } from "./data-limits/zu";
 import { depotsZu } from "./depots/zu";
 import { lineDesignZu } from "./line-design/zu";
 import { geodataZu } from "./geodata/zu";
@@ -665,6 +666,7 @@ export const zu: Messages = {
   ...versionHistoryZu,
   ...agentChatZu,
   ...agentAdminZu,
+  ...dataLimitsZu,
   ...mslabZu,
   ...areaZu,
   ...workspaceUiZu,

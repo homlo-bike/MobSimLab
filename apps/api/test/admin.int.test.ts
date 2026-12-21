@@ -237,6 +237,66 @@ describe("administration", () => {
     expect((await as("gina").get("/api/admin/audit")).status).toBe(403);
   });
 
+  it("lets admins change the data limits at once, within their ranges, and audits each change", async () => {
+    const get = await as("alice").get("/api/admin/data-limits");
+    expect(get.status).toBe(200);
+    type Limit = { key: string; value: number; serverDefault: number; overridden: boolean; max: number };
+    const of = (body: { limits: Limit[] }, key: string) => body.limits.find((l) => l.key === key)!;
+    expect(get.body.limits).toHaveLength(8);
+    expect(of(get.body, "osmMaxAreaKm2")).toMatchObject({
+      value: 250_000,
+      overridden: false,
+      max: 1_000_000,
+    });
+
+    const put = await as("alice").put("/api/admin/data-limits", {
+      osmMaxAreaKm2: 500_000,
+      areaMaxMb: 20_000,
+    });
+    expect(put.status).toBe(200);
+    expect(of(put.body, "osmMaxAreaKm2")).toMatchObject({
+      value: 500_000,
+      serverDefault: 250_000,
+      overridden: true,
+    });
+    expect(of(put.body, "areaMaxMb").value).toBe(20_000);
+    // The area window's estimate holds the new limit at once.
+    const est = await as("alice").post("/api/area/estimate", {
+      polygons: [
+        {
+          id: "a1",
+          name: "Box",
+          detail: "main",
+          ring: [
+            [36, 33],
+            [36.1, 33],
+            [36.1, 33.1],
+            [36, 33],
+          ],
+        },
+      ],
+    });
+    expect(est.status).toBe(200);
+    expect(est.body.limitBytes).toBe(20_000 * 1024 * 1024);
+
+    expect((await as("alice").put("/api/admin/data-limits", { mslabMaxMb: 2048 })).status).toBe(400);
+    expect((await as("alice").put("/api/admin/data-limits", { areaMaxMb: 1.5 })).status).toBe(400);
+    expect((await as("alice").put("/api/admin/data-limits", { unknown: 1 })).status).toBe(400);
+    expect((await as("alice").put("/api/admin/data-limits", {})).status).toBe(400);
+
+    const back = await as("alice").put("/api/admin/data-limits", { osmMaxAreaKm2: null, areaMaxMb: null });
+    expect(of(back.body, "osmMaxAreaKm2")).toMatchObject({ value: 250_000, overridden: false });
+    expect(of(back.body, "areaMaxMb")).toMatchObject({ value: 5_000, overridden: false });
+
+    expect((await as("gina").get("/api/admin/data-limits")).status).toBe(403);
+    expect((await as("gina").put("/api/admin/data-limits", { areaMaxMb: 9 })).status).toBe(403);
+    const audit = await as("alice").get("/api/admin/audit");
+    const changes = (audit.body.records as { action: string }[]).filter(
+      (r) => r.action === "instance.data_limits_updated",
+    );
+    expect(changes).toHaveLength(2);
+  });
+
   it("rate-limits sign-in per client address and writes per user", async () => {
     const strict = await createApp({ ...config, rateLimits: { authPerMinute: 2, writesPerMinute: 2 } });
     try {

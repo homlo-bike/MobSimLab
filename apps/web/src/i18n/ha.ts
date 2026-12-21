@@ -15,6 +15,7 @@ import { agentSessionsHa } from "./agent-sessions/ha";
 import { versionHistoryHa } from "./version-history/ha";
 import { agentChatHa } from "./agent-chat/ha";
 import { agentAdminHa } from "./agent-admin/ha";
+import { dataLimitsHa } from "./data-limits/ha";
 import { depotsHa } from "./depots/ha";
 import { lineDesignHa } from "./line-design/ha";
 import { geodataHa } from "./geodata/ha";
@@ -658,6 +659,7 @@ export const ha: Messages = {
   ...versionHistoryHa,
   ...agentChatHa,
   ...agentAdminHa,
+  ...dataLimitsHa,
   ...mslabHa,
   ...areaHa,
   ...workspaceUiHa,

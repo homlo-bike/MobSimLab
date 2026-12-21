@@ -12,6 +12,7 @@ import { agentSessionsEn } from "./agent-sessions/en";
 import { versionHistoryEn } from "./version-history/en";
 import { agentChatEn } from "./agent-chat/en";
 import { agentAdminEn } from "./agent-admin/en";
+import { dataLimitsEn } from "./data-limits/en";
 import { depotsEn } from "./depots/en";
 import { lineDesignEn } from "./line-design/en";
 import { geodataEn } from "./geodata/en";
@@ -648,6 +649,7 @@ export const en = {
   ...versionHistoryEn,
   ...agentChatEn,
   ...agentAdminEn,
+  ...dataLimitsEn,
   ...mslabEn,
   ...areaEn,
   ...workspaceUiEn,

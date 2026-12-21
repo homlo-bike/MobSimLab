@@ -15,6 +15,7 @@ import { agentSessionsRu } from "./agent-sessions/ru";
 import { versionHistoryRu } from "./version-history/ru";
 import { agentChatRu } from "./agent-chat/ru";
 import { agentAdminRu } from "./agent-admin/ru";
+import { dataLimitsRu } from "./data-limits/ru";
 import { depotsRu } from "./depots/ru";
 import { lineDesignRu } from "./line-design/ru";
 import { geodataRu } from "./geodata/ru";
@@ -660,6 +661,7 @@ export const ru: Messages = {
   ...versionHistoryRu,
   ...agentChatRu,
   ...agentAdminRu,
+  ...dataLimitsRu,
   ...mslabRu,
   ...areaRu,
   ...workspaceUiRu,

@@ -15,6 +15,7 @@ import { agentSessionsVi } from "./agent-sessions/vi";
 import { versionHistoryVi } from "./version-history/vi";
 import { agentChatVi } from "./agent-chat/vi";
 import { agentAdminVi } from "./agent-admin/vi";
+import { dataLimitsVi } from "./data-limits/vi";
 import { depotsVi } from "./depots/vi";
 import { lineDesignVi } from "./line-design/vi";
 import { geodataVi } from "./geodata/vi";
@@ -652,6 +653,7 @@ export const vi: Messages = {
   ...versionHistoryVi,
   ...agentChatVi,
   ...agentAdminVi,
+  ...dataLimitsVi,
   ...mslabVi,
   ...areaVi,
   ...workspaceUiVi,

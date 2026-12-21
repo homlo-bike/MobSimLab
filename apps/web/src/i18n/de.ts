@@ -15,6 +15,7 @@ import { agentSessionsDe } from "./agent-sessions/de";
 import { versionHistoryDe } from "./version-history/de";
 import { agentChatDe } from "./agent-chat/de";
 import { agentAdminDe } from "./agent-admin/de";
+import { dataLimitsDe } from "./data-limits/de";
 import { depotsDe } from "./depots/de";
 import { lineDesignDe } from "./line-design/de";
 import { geodataDe } from "./geodata/de";
@@ -668,6 +669,7 @@ export const de: Messages = {
   ...versionHistoryDe,
   ...agentChatDe,
   ...agentAdminDe,
+  ...dataLimitsDe,
   ...mslabDe,
   ...areaDe,
   ...workspaceUiDe,

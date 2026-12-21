@@ -15,6 +15,7 @@ import { agentSessionsYo } from "./agent-sessions/yo";
 import { versionHistoryYo } from "./version-history/yo";
 import { agentChatYo } from "./agent-chat/yo";
 import { agentAdminYo } from "./agent-admin/yo";
+import { dataLimitsYo } from "./data-limits/yo";
 import { depotsYo } from "./depots/yo";
 import { lineDesignYo } from "./line-design/yo";
 import { geodataYo } from "./geodata/yo";
@@ -655,6 +656,7 @@ export const yo: Messages = {
   ...versionHistoryYo,
   ...agentChatYo,
   ...agentAdminYo,
+  ...dataLimitsYo,
   ...mslabYo,
   ...areaYo,
   ...workspaceUiYo,

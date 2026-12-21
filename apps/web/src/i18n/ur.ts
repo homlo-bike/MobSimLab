@@ -15,6 +15,7 @@ import { agentSessionsUr } from "./agent-sessions/ur";
 import { versionHistoryUr } from "./version-history/ur";
 import { agentChatUr } from "./agent-chat/ur";
 import { agentAdminUr } from "./agent-admin/ur";
+import { dataLimitsUr } from "./data-limits/ur";
 import { depotsUr } from "./depots/ur";
 import { lineDesignUr } from "./line-design/ur";
 import { geodataUr } from "./geodata/ur";
@@ -658,6 +659,7 @@ export const ur: Messages = {
   ...versionHistoryUr,
   ...agentChatUr,
   ...agentAdminUr,
+  ...dataLimitsUr,
   ...mslabUr,
   ...areaUr,
   ...workspaceUiUr,
