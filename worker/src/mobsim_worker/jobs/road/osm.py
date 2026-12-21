@@ -393,18 +393,21 @@ def junction_controls(data: OsmData, setups: Sequence[dict[str, Any]]) -> Juncti
     Returns:
         The node types and main roads to give netconvert, and how many junctions got stop signs.
     """
+    # Footways and other paths crossing a street do not make a junction: a stop sign before one belongs
+    # to the next street junction.
+    streets = [w for w in data.ways.values() if w.tags.get("highway") not in PATH_HIGHWAYS]
     uses: dict[int, int] = {}
-    for w in data.ways.values():
+    for w in streets:
         for n in set(w.nodes):
             uses[n] = uses.get(n, 0) + 1
     ways_at: dict[int, set[int]] = {}
-    for w in data.ways.values():
+    for w in streets:
         for n in w.nodes:
             if uses.get(n, 0) > 1:
                 ways_at.setdefault(n, set()).add(w.id)
     # OSM's stop signs: junction node -> (ways stopped, all-way).
     mapped: dict[int, tuple[set[int], bool]] = {}
-    for w in data.ways.values():
+    for w in streets:
         for i, n in enumerate(w.nodes):
             tags = data.nodes[n][2] if n in data.nodes else {}
             if tags.get("highway") != "stop":
