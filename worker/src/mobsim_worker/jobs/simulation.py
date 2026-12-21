@@ -192,6 +192,16 @@ def run_simulation(
             kernels[own] = factory(network, own) if own is not None else factory(network)  # type: ignore[misc]
         return kernels[own]
 
+    def calendar_kernel(net: str, own: str | None = None) -> CapacityKernel:
+        """The calendar's kernel of a network.
+
+        The shared one for the project's network; a new one for a heat variant's capped network (the calendar
+        keeps those itself), so its speed and overhead line caps apply.
+        """
+        if net == network:
+            return kernel(own)
+        return factory(net, own) if own is not None else factory(net)  # type: ignore[misc]
+
     total = len(steps)
     for n, step in enumerate(steps, start=1):
         if step["key"] in result["steps_done"]:
@@ -204,7 +214,7 @@ def run_simulation(
         kind = step["kind"]
         if kind == "calendar":
             outcome, cal = run_calendar(
-                (lambda net, own=None: kernel(own)) if has_rail else None,
+                calendar_kernel if has_rail else None,
                 {"params": params, "plan": settings["plan"]},
                 inner,
                 network if has_rail else None,
