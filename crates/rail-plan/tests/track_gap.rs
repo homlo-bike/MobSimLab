@@ -3,6 +3,8 @@
 //! track at each station and runs out of track two stations on (Syria intercity test, bugs 10 and
 //! 11). The stop picker and the planner say where.
 
+mod snapshot;
+
 use rail_model::topology::{import_json, ImportOptions};
 use rail_model::Model;
 use rail_plan::service::issue_message;
@@ -105,6 +107,7 @@ fn the_planner_says_which_stop_trains_cannot_carry_on_from() {
     let m = Model::compile(&imp.spec).unwrap();
     let spec = line_spec(&all_stops(), &m);
     let p = plan(&m, &[spec], &PlanParams::default()).unwrap();
+    snapshot::check("track-gap", &p);
     let texts: Vec<String> = p
         .issues
         .iter()
@@ -126,6 +129,7 @@ fn the_planner_says_which_stop_trains_cannot_carry_on_from() {
     let imp = import_json(&topology(false), &ImportOptions::default()).unwrap();
     let m = Model::compile(&imp.spec).unwrap();
     let p = plan(&m, &[line_spec(&all_stops(), &m)], &PlanParams::default()).unwrap();
+    snapshot::check("track-gap-all-stops", &p);
     assert!(
         !p.issues.iter().any(|i| matches!(i, Issue::NoPath { .. })),
         "{:?}",

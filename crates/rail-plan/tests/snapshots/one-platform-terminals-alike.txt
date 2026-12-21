@@ -1,0 +1,97 @@
+hash f9ccb25e12e2b4a9
+vehicles 9
+runs 25
+
+hs1-0-000-po PullOut dir 0 train 0 slot 5:32:34.0 blocks 2
+  t90.0.0 -5:32:34.0, p1.1.l 5:33:40.0-5:35:10.0
+hs1-0-000 Service dir 0 train 0 slot 5:35:10.0 blocks 245
+  p1.1.l -5:35:10.0, p5.2.r 6:23:06.3-6:35:10.0
+hs1-1-000-po PullOut dir 1 train 1 slot 5:32:36.2 blocks 2
+  t92.0.0 -5:32:36.2, p5.1.l 5:33:40.0-5:35:10.0
+hs1-1-000 Service dir 1 train 1 slot 5:35:10.0 blocks 244
+  p5.1.l -5:35:10.0, p1.1.l 6:22:32.4-6:35:10.0
+hs1-0-001-po PullOut dir 0 train 2 slot 6:02:34.0 blocks 2
+  t90.0.0 -6:02:34.0, p1.1.l 6:03:40.0-6:05:10.0
+hs1-0-001 Service dir 0 train 2 slot 6:05:10.0 blocks 245
+  p1.1.l -6:05:10.0, p5.2.r 6:53:06.3-7:05:10.0
+hs1-1-001-po PullOut dir 1 train 3 slot 6:02:36.2 blocks 2
+  t92.0.0 -6:02:36.2, p5.1.l 6:03:40.0-6:05:10.0
+hs1-1-001 Service dir 1 train 3 slot 6:05:10.0 blocks 244
+  p5.1.l -6:05:10.0, p1.1.l 6:52:32.4-7:05:10.0
+hs1-0-002 Service dir 0 train 1 slot 6:35:10.0 blocks 245
+  p1.1.l -6:35:10.0, p5.2.r 7:23:06.3-7:33:06.3
+hs1-1-002 Service dir 1 train 0 slot 6:35:10.0 blocks 245
+  p5.2.r -6:35:10.0, p1.1.l 7:23:03.3-7:33:03.3
+hs1-0-003 Service dir 0 train 3 slot 7:05:10.0 blocks 245
+  p1.1.l -7:05:10.0, p5.2.r 7:53:06.3-8:03:06.3
+hs1-1-003 Service dir 1 train 2 slot 7:05:10.0 blocks 245
+  p5.2.r -7:05:10.0, p1.1.l 7:53:03.3-8:03:03.3
+hs1-1-002-pi PullIn dir 1 train 0 slot 7:33:03.3 blocks 1
+  p1.1.l -7:33:03.3, t90.0.0 7:34:57.8-
+hs1-0-002-pi PullIn dir 0 train 1 slot 7:33:06.3 blocks 1
+  p5.2.r -7:33:06.3, t93.0.0 7:35:05.4-
+hs1-1-003-pi PullIn dir 1 train 2 slot 8:03:03.3 blocks 1
+  p1.1.l -8:03:03.3, t90.0.0 8:04:57.8-
+hs1-0-003-pi PullIn dir 0 train 3 slot 8:03:06.3 blocks 1
+  p5.2.r -8:03:06.3, t93.0.0 8:05:05.4-
+r1-1-000-po PullOut dir 1 train 6 slot 4:59:44.1 blocks 2
+  t90.0.0 -4:59:44.1, p1.1.l 5:00:35.0-5:02:05.0
+r1-1-000 Service dir 1 train 6 slot 5:02:05.0 blocks 245
+  p1.1.l -5:02:05.0, p2.2.r 5:17:08.1-5:18:08.1, p3.2.r 5:32:52.4-5:33:52.4, p4.2.r 5:50:37.2-5:55:42.2, p5.2.r 6:10:15.6-6:15:15.6
+r1-1-000-pi PullIn dir 1 train 6 slot 6:15:15.6 blocks 1
+  p5.2.r -6:15:15.6, t93.0.0 6:17:08.4-
+r1-0-007-po PullOut dir 0 train 4 slot 7:17:40.8 blocks 2
+  t92.0.0 -7:17:40.8, p5.1.l 7:18:30.0-7:20:00.0
+r1-0-007 Service dir 0 train 4 slot 7:20:00.0 blocks 244
+  p5.1.l -7:20:00.0, p4.0.r 7:35:16.2-7:36:16.2, p3.0.r 7:54:26.1-7:55:26.1, p2.0.r 8:11:34.9-8:16:39.9, p1.1.l 8:32:00.9-8:37:00.9
+r1-1-007-po PullOut dir 1 train 8 slot 7:19:44.1 blocks 2
+  t91.0.0 -7:19:44.1, p1.2.r 7:20:35.0-7:22:05.0
+r1-1-007 Service dir 1 train 8 slot 7:22:05.0 blocks 244
+  p1.2.r -7:22:05.0, p2.2.r 7:36:43.5-7:37:43.5, p3.2.r 7:52:27.7-7:53:27.7, p4.2.r 8:10:12.5-8:15:17.5, p5.2.r 8:29:51.0-8:34:51.0
+r1-1-007-pi PullIn dir 1 train 8 slot 8:34:51.0 blocks 1
+  p5.2.r -8:34:51.0, t93.0.0 8:36:43.7-
+r1-0-007-pi PullIn dir 0 train 4 slot 8:37:00.9 blocks 1
+  p1.1.l -8:37:00.9, t90.0.0 8:38:49.2-
+
+issues
+  {"Unplaced":{"blocked_by":"hs1-1-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-000"}}
+  {"Unplaced":{"blocked_by":"hs1-1-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-001"}}
+  {"Unplaced":{"blocked_by":"hs1-0-000","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s5.2","trip":"r1-1-001"}}
+  {"Unplaced":{"blocked_by":"hs1-1-001","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-002"}}
+  {"Unplaced":{"blocked_by":"hs1-0-001","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s5.2","trip":"r1-1-002"}}
+  {"Unplaced":{"blocked_by":"hs1-1-002","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-003"}}
+  {"Unplaced":{"blocked_by":"hs1-0-001","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t6.0.1/1#20","trip":"r1-1-003"}}
+  {"Unplaced":{"blocked_by":"hs1-1-002-pi","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t90.0.0","trip":"r1-0-004"}}
+  {"Unplaced":{"blocked_by":"hs1-0-002-pi","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t93.0.0","trip":"r1-1-004"}}
+  {"Unplaced":{"blocked_by":"hs1-1-003","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s1.1","trip":"r1-0-005"}}
+  {"Unplaced":{"blocked_by":"hs1-0-003","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"s5.2","trip":"r1-1-005"}}
+  {"Unplaced":{"blocked_by":"hs1-1-003","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t9.1.1/1#24","trip":"r1-0-006"}}
+  {"Unplaced":{"blocked_by":"hs1-0-003","reason":{"args":{"shift":"240 s"},"key":"rail.plan.no_slot"},"section":"t6.0.1/1#20","trip":"r1-1-006"}}
+
+stabling at the start
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+  t90.0.0: [6, 0, 2, 7]
+  t91.0.0: [8]
+  t92.0.0: [1, 3, 4]
+  t93.0.0: [5]
+
+stabling at the end
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+  t90.0.0: [4, 7, 2, 0]
+  t91.0.0: []
+  t92.0.0: []
+  t93.0.0: [8, 6, 5, 3, 1]

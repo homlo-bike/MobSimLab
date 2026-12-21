@@ -1,0 +1,118 @@
+hash 9d1771a5f4b702d7
+vehicles 1
+runs 50
+
+M7-0-000-po PullOut dir 0 train 0 slot 5:57:01.1 blocks 11
+  s2.0 -5:57:01.1, p1.0.l 5:58:30.0-6:00:00.0
+M7-0-000 Service dir 0 train 0 slot 6:00:00.0 blocks 10
+  p1.0.l -6:00:00.0, p2.0.l 6:01:30.7-6:04:55.0
+M7-1-000 Service dir 1 train 0 slot 6:04:55.0 blocks 10
+  p2.0.l -6:04:55.0, p1.0.l 6:06:23.9-6:10:00.0
+M7-0-001 Service dir 0 train 0 slot 6:10:00.0 blocks 10
+  p1.0.l -6:10:00.0, p2.0.l 6:11:30.7-6:14:55.0
+M7-1-001 Service dir 1 train 0 slot 6:14:55.0 blocks 10
+  p2.0.l -6:14:55.0, p1.0.l 6:16:23.9-6:20:00.0
+M7-0-002 Service dir 0 train 0 slot 6:20:00.0 blocks 10
+  p1.0.l -6:20:00.0, p2.0.l 6:21:30.7-6:24:55.0
+M7-1-002 Service dir 1 train 0 slot 6:24:55.0 blocks 10
+  p2.0.l -6:24:55.0, p1.0.l 6:26:23.9-6:30:00.0
+M7-0-003 Service dir 0 train 0 slot 6:30:00.0 blocks 10
+  p1.0.l -6:30:00.0, p2.0.l 6:31:30.7-6:34:55.0
+M7-1-003 Service dir 1 train 0 slot 6:34:55.0 blocks 10
+  p2.0.l -6:34:55.0, p1.0.l 6:36:23.9-6:40:00.0
+M7-0-004 Service dir 0 train 0 slot 6:40:00.0 blocks 10
+  p1.0.l -6:40:00.0, p2.0.l 6:41:30.7-6:44:55.0
+M7-1-004 Service dir 1 train 0 slot 6:44:55.0 blocks 10
+  p2.0.l -6:44:55.0, p1.0.l 6:46:23.9-6:50:00.0
+M7-0-005 Service dir 0 train 0 slot 6:50:00.0 blocks 10
+  p1.0.l -6:50:00.0, p2.0.l 6:51:30.7-6:54:55.0
+M7-1-005 Service dir 1 train 0 slot 6:54:55.0 blocks 10
+  p2.0.l -6:54:55.0, p1.0.l 6:56:23.9-7:00:00.0
+M7-0-006 Service dir 0 train 0 slot 7:00:00.0 blocks 10
+  p1.0.l -7:00:00.0, p2.0.l 7:01:30.7-7:04:55.0
+M7-1-006 Service dir 1 train 0 slot 7:04:55.0 blocks 10
+  p2.0.l -7:04:55.0, p1.0.l 7:06:23.9-7:10:00.0
+M7-0-007 Service dir 0 train 0 slot 7:10:00.0 blocks 10
+  p1.0.l -7:10:00.0, p2.0.l 7:11:30.7-7:14:55.0
+M7-1-007 Service dir 1 train 0 slot 7:14:55.0 blocks 10
+  p2.0.l -7:14:55.0, p1.0.l 7:16:23.9-7:20:00.0
+M7-0-008 Service dir 0 train 0 slot 7:20:00.0 blocks 10
+  p1.0.l -7:20:00.0, p2.0.l 7:21:30.7-7:24:55.0
+M7-1-008 Service dir 1 train 0 slot 7:24:55.0 blocks 10
+  p2.0.l -7:24:55.0, p1.0.l 7:26:23.9-7:30:00.0
+M7-0-009 Service dir 0 train 0 slot 7:30:00.0 blocks 10
+  p1.0.l -7:30:00.0, p2.0.l 7:31:30.7-7:34:55.0
+M7-1-009 Service dir 1 train 0 slot 7:34:55.0 blocks 10
+  p2.0.l -7:34:55.0, p1.0.l 7:36:23.9-7:40:00.0
+M7-0-010 Service dir 0 train 0 slot 7:40:00.0 blocks 10
+  p1.0.l -7:40:00.0, p2.0.l 7:41:30.7-7:44:55.0
+M7-1-010 Service dir 1 train 0 slot 7:44:55.0 blocks 10
+  p2.0.l -7:44:55.0, p1.0.l 7:46:23.9-7:50:00.0
+M7-0-011 Service dir 0 train 0 slot 7:50:00.0 blocks 10
+  p1.0.l -7:50:00.0, p2.0.l 7:51:30.7-7:54:55.0
+M7-1-011 Service dir 1 train 0 slot 7:54:55.0 blocks 10
+  p2.0.l -7:54:55.0, p1.0.l 7:56:23.9-8:00:00.0
+M7-0-012 Service dir 0 train 0 slot 8:00:00.0 blocks 10
+  p1.0.l -8:00:00.0, p2.0.l 8:01:30.7-8:04:55.0
+M7-1-012 Service dir 1 train 0 slot 8:04:55.0 blocks 10
+  p2.0.l -8:04:55.0, p1.0.l 8:06:23.9-8:10:00.0
+M7-0-013 Service dir 0 train 0 slot 8:10:00.0 blocks 10
+  p1.0.l -8:10:00.0, p2.0.l 8:11:30.7-8:14:55.0
+M7-1-013 Service dir 1 train 0 slot 8:14:55.0 blocks 10
+  p2.0.l -8:14:55.0, p1.0.l 8:16:23.9-8:20:00.0
+M7-0-014 Service dir 0 train 0 slot 8:20:00.0 blocks 10
+  p1.0.l -8:20:00.0, p2.0.l 8:21:30.7-8:24:55.0
+M7-1-014 Service dir 1 train 0 slot 8:24:55.0 blocks 10
+  p2.0.l -8:24:55.0, p1.0.l 8:26:23.9-8:30:00.0
+M7-0-015 Service dir 0 train 0 slot 8:30:00.0 blocks 10
+  p1.0.l -8:30:00.0, p2.0.l 8:31:30.7-8:34:55.0
+M7-1-015 Service dir 1 train 0 slot 8:34:55.0 blocks 10
+  p2.0.l -8:34:55.0, p1.0.l 8:36:23.9-8:40:00.0
+M7-0-016 Service dir 0 train 0 slot 8:40:00.0 blocks 10
+  p1.0.l -8:40:00.0, p2.0.l 8:41:30.7-8:44:55.0
+M7-1-016 Service dir 1 train 0 slot 8:44:55.0 blocks 10
+  p2.0.l -8:44:55.0, p1.0.l 8:46:23.9-8:50:00.0
+M7-0-017 Service dir 0 train 0 slot 8:50:00.0 blocks 10
+  p1.0.l -8:50:00.0, p2.0.l 8:51:30.7-8:54:55.0
+M7-1-017 Service dir 1 train 0 slot 8:54:55.0 blocks 10
+  p2.0.l -8:54:55.0, p1.0.l 8:56:23.9-9:00:00.0
+M7-0-018 Service dir 0 train 0 slot 9:00:00.0 blocks 10
+  p1.0.l -9:00:00.0, p2.0.l 9:01:30.7-9:04:55.0
+M7-1-018 Service dir 1 train 0 slot 9:04:55.0 blocks 10
+  p2.0.l -9:04:55.0, p1.0.l 9:06:23.9-9:10:00.0
+M7-0-019 Service dir 0 train 0 slot 9:10:00.0 blocks 10
+  p1.0.l -9:10:00.0, p2.0.l 9:11:30.7-9:14:55.0
+M7-1-019 Service dir 1 train 0 slot 9:14:55.0 blocks 10
+  p2.0.l -9:14:55.0, p1.0.l 9:16:23.9-9:20:00.0
+M7-0-020 Service dir 0 train 0 slot 9:20:00.0 blocks 10
+  p1.0.l -9:20:00.0, p2.0.l 9:21:30.7-9:24:55.0
+M7-1-020 Service dir 1 train 0 slot 9:24:55.0 blocks 10
+  p2.0.l -9:24:55.0, p1.0.l 9:26:23.9-9:30:00.0
+M7-0-021 Service dir 0 train 0 slot 9:30:00.0 blocks 10
+  p1.0.l -9:30:00.0, p2.0.l 9:31:30.7-9:34:55.0
+M7-1-021 Service dir 1 train 0 slot 9:34:55.0 blocks 10
+  p2.0.l -9:34:55.0, p1.0.l 9:36:23.9-9:40:00.0
+M7-0-022 Service dir 0 train 0 slot 9:40:00.0 blocks 10
+  p1.0.l -9:40:00.0, p2.0.l 9:41:30.7-9:44:55.0
+M7-1-022 Service dir 1 train 0 slot 9:44:55.0 blocks 10
+  p2.0.l -9:44:55.0, p1.0.l 9:46:23.9-9:50:00.0
+M7-0-023 Service dir 0 train 0 slot 9:50:00.0 blocks 10
+  p1.0.l -9:50:00.0, p2.0.l 9:51:30.7-9:54:55.0
+M7-1-023 Service dir 1 train 0 slot 9:54:55.0 blocks 10
+  p2.0.l -9:54:55.0, p1.0.l 9:56:23.9-9:59:23.9
+M7-1-023-pi PullIn dir 1 train 0 slot 9:59:23.9 blocks 10
+  p1.0.l -9:59:23.9, s2.0 10:00:55.8-
+
+issues
+
+stabling at the start
+  s1.0: []
+  s1.1: []
+  s2.0: [0]
+  s2.1: []
+
+stabling at the end
+  s1.0: []
+  s1.1: []
+  s2.0: [0]
+  s2.1: []

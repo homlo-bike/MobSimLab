@@ -2,6 +2,8 @@
 //! bugs 8 and 9): no generated signal may stand inside the junction's legs, which would make the
 //! whole layout unusable for service lines, and the depot's trains must have a signal to leave by.
 
+mod snapshot;
+
 use rail_design::design::build;
 use rail_design::model::SwitchKind;
 use rail_design::sample::sample;
@@ -289,6 +291,7 @@ fn a_train_ending_at_a_terminal_puts_away_straight_on_into_the_siding_beyond_it(
     };
     let spec = rail_plan::line_spec_with_roles(&line, &m, &imp.storage_roles);
     let p = rail_plan::plan(&m, &[spec], &rail_plan::PlanParams::default()).unwrap();
+    snapshot::check("terminal-straight-into-siding", &p);
     let st1: Vec<_> = m
         .stations
         .iter()
@@ -388,6 +391,7 @@ fn a_tram_leaving_a_terminal_takes_the_crossover_in_front_of_it() {
     });
     let (m, spec) = sample_line(&net, 1800.0);
     let p = rail_plan::plan(&m, &[spec], &rail_plan::PlanParams::default()).unwrap();
+    snapshot::check("tram-crossover-in-front", &p);
     let st2: Vec<_> = m
         .stations
         .iter()
