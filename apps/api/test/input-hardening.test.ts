@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { jsonHasNul, valueHasNul } from "../src/http/nul";
+import { jsonHasNul, valueHasNul } from "../src/http/nul-guard";
 import { DRAWING_KINDS } from "../src/projects/drawings";
 import { svgToPng, withoutOutsideImages } from "../src/simulation/project-runs";
 

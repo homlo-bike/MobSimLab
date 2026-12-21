@@ -16,7 +16,7 @@ import { ApiTokenService } from "./iam/api-token.service";
 import { LOGGER } from "./logging/logger";
 import { requestLog } from "./logging/request-log";
 import { ApiMessageFilter } from "./i18n/api-message.filter";
-import { refuseNulInBody, refuseNulInJson, refuseNulInUrl } from "./http/nul";
+import { refuseNulInBody, refuseNulInJson, refuseNulInUrl } from "./http/nul-guard";
 import { signedInFirst } from "./http/signed-in-first";
 
 /**
@@ -87,7 +87,7 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
     next();
   });
   // Text cannot hold a NUL character in the database: an address or JSON body with one is refused with 400 rather
-  // than failing with 500 at the database (http/nul.ts).
+  // than failing with 500 at the database (http/nul-guard.ts).
   app.use(["/api", "/oauth", "/mcp"], refuseNulInUrl);
   // AI agents switched off (the desktop app's local mode until the person turns them on): the MCP and OAuth
   // endpoints do not exist.
