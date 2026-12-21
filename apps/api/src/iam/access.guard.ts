@@ -12,7 +12,7 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import type { Request } from "express";
-import { type MslRequest, SessionService } from "../auth/session.service";
+import { BACKGROUND_HEADER, type MslRequest, SessionService } from "../auth/session.service";
 import { addToLogContext, currentLogContext } from "../logging/context";
 import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
@@ -74,7 +74,10 @@ export class AccessGuard implements CanActivate {
     const apiToken = bearerApiToken(req.header("authorization"));
     if (apiToken) return this.withApiToken(ctx, req, apiToken, targets);
     const token = (req.cookies as Record<string, string> | undefined)?.[this.sessions.cookieName];
-    req.session = token ? ((await this.sessions.resolve(token)) ?? undefined) : undefined;
+    // A page asking on its own (polls while the person is away) does not count as the person using the app, so it
+    // must not keep an unattended tab signed in past the idle timeout (code review 2026-12-21, M1).
+    const touch = req.header(BACKGROUND_HEADER) !== "1";
+    req.session = token ? ((await this.sessions.resolve(token, new Date(), touch)) ?? undefined) : undefined;
     addToLogContext({ userId: req.session?.actor.userId });
 
     const unsafe = !SAFE_METHODS.has(req.method);

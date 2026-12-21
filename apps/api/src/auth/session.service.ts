@@ -12,6 +12,12 @@ export const ABSOLUTE_MS = 7 * 24 * 3600 * 1000;
 /** Idle expiry is pushed forward at most this often, to avoid a write on every request. */
 const TOUCH_MS = 60 * 1000;
 
+/**
+ * Request header the web app sets (value `1`) on requests it makes on its own while the person has not used the
+ * page for a while: the session is checked as usual, but its idle expiry does not move forward.
+ */
+export const BACKGROUND_HEADER = "x-msl-background";
+
 /** A resolved session attached to the request. */
 export interface SessionContext {
   tokenHash: Buffer;

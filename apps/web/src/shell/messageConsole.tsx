@@ -14,6 +14,7 @@ import {
 } from "react";
 import { JobLines, useRunningJobs } from "./jobs";
 import { tNow, useI18n } from "../i18n/i18n";
+import { backgroundHeaders } from "../session/api";
 import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
 import type { MessageKey } from "../i18n/messages";
 import { type CheckFilter, CheckList, useCheckCounts } from "./CheckList";
@@ -370,6 +371,7 @@ function AgentActivity({ post }: { post: Store["post"] }) {
       try {
         const res = await fetch(`/api/agents/activity${after ? `?after=${after}` : ""}`, {
           credentials: "same-origin",
+          ...backgroundHeaders(),
         });
         // Agents are off here, or this person may not use them: stop asking.
         if (res.status === 401 || res.status === 403 || res.status === 404) return;
@@ -440,6 +442,7 @@ function LogFeed({ post }: { post: Store["post"] }) {
         try {
           const res = await fetch(`/api/logs/recent${after !== null ? `?after=${after}` : ""}`, {
             credentials: "same-origin",
+            ...backgroundHeaders(),
           });
           // Signed out, not allowed, or a server without the endpoint (the static viewer): stop asking.
           if (res.status === 401 || res.status === 403 || res.status === 404) return;
