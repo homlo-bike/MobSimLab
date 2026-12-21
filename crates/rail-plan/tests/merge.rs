@@ -31,6 +31,8 @@ fn network() -> String {
             island_platforms: 0,
             platform_length_m: p.platform_length_m,
             mode: None,
+            curve_radius_m: None,
+            ends: Default::default(),
         });
     }
     let merge = |id: u32, on: u32, direction: i8| Switch {
