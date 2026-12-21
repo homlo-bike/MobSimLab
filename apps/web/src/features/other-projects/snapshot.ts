@@ -55,6 +55,8 @@ export interface OtherProjectLayer {
   /** When the snapshot was taken (ISO 8601). */
   takenAt: string;
   snapshot: Snapshot;
+  /** The reader may not open the project: the server left its snapshot out (empty). */
+  unavailable?: boolean;
 }
 
 /** The project's `other-projects` drawing. */

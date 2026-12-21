@@ -42,7 +42,8 @@ import {
   type ProjectVisibility,
 } from "../db/database";
 import { projectParticipants } from "./participants";
-import { DRAWING_KINDS, type DrawingKind, sameDocument, withoutThumb } from "./drawings";
+import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES, sameDocument, withoutThumb } from "./drawings";
+import { keepHiddenSnapshots, OTHER_PROJECTS_KIND, otherProjectsAsSeen } from "./other-projects-access";
 import {
   hasVersion,
   keepVersion,
@@ -449,6 +450,23 @@ export class ProjectsService {
         INSERT INTO project.drawing (project_id, kind, schema_version, doc, version, updated_by, updated_at)
         SELECT ${p.id}::uuid, kind, schema_version, doc, 1, ${actor.userId}::uuid, now()
         FROM project.drawing WHERE project_id = ${id}::uuid`.execute(tx);
+      // The copy is the caller's own: it keeps only the snapshots of other projects they may open.
+      const other = await tx
+        .selectFrom("project.drawing")
+        .select("doc")
+        .where("project_id", "=", p.id)
+        .where("kind", "=", OTHER_PROJECTS_KIND)
+        .executeTakeFirst();
+      if (other) {
+        const seen = await this.otherProjectsAsSeenBy(actor, OTHER_PROJECTS_KIND, other.doc, true);
+        if (seen !== other.doc)
+          await tx
+            .updateTable("project.drawing")
+            .set({ doc: JSON.stringify(seen) })
+            .where("project_id", "=", p.id)
+            .where("kind", "=", OTHER_PROJECTS_KIND)
+            .execute();
+      }
       await sql`
         INSERT INTO project.plugin (project_id, plugin_id, enabled, version, updated_by, updated_at)
         SELECT ${p.id}::uuid, plugin_id, enabled, version, ${actor.userId}::uuid, now()
@@ -586,7 +604,9 @@ export class ProjectsService {
   /**
    * Purpose: people the Owner may want to add, while typing in the share dialog: active users of this instance with
    * a verified e-mail (the only ones `addMember` takes) whose name or e-mail contains `query`, not restricted and not
-   * yet in the project. Owners only (they are the ones who add people). Output: at most 8, by name.
+   * yet in the project, and who already share another project with the Owner: any project's Owner could otherwise
+   * list every e-mail address on the instance (code review 2026-12-21, H6; product owner chose this). Anyone else is
+   * added by typing their whole e-mail. Owners only (they are the ones who add people). Output: at most 8, by name.
    */
   async memberSuggestions(actor: ProjectActor, id: string, query: string): Promise<MemberSuggestion[]> {
     await this.load(actor, id, "manage");
@@ -609,6 +629,17 @@ export class ProjectsService {
               .whereRef("m.user_id", "=", "u.id")
               .where("m.project_id", "=", id),
           ),
+        ),
+      )
+      .where(({ exists, selectFrom }) =>
+        exists(
+          selectFrom("project.member as theirs")
+            .innerJoin("project.member as mine", "mine.project_id", "theirs.project_id")
+            .innerJoin("project.project as together", "together.id", "theirs.project_id")
+            .select("theirs.user_id")
+            .where("together.deleted_at", "is", null)
+            .whereRef("theirs.user_id", "=", "u.id")
+            .where("mine.user_id", "=", actor.userId),
         ),
       )
       .orderBy(sql`lower(coalesce(u.display_name, u.email))`)
@@ -913,7 +944,52 @@ export class ProjectsService {
           proposal: { id: d.proposalId, liveVersion: live },
         };
     }
+    const other = out[OTHER_PROJECTS_KIND];
+    if (other) out[OTHER_PROJECTS_KIND] = await this.asSeenBy(actor, other);
     return out;
+  }
+
+  /**
+   * Purpose: whether a person (or their token) may open a project, without refusing: for the other projects shown as
+   * layers. Output: a function asked once per project.
+   */
+  private canOpen(actor: ProjectActor): (projectId: string) => Promise<boolean> {
+    const known = new Map<string, Promise<boolean>>();
+    return (projectId) => {
+      let r = known.get(projectId);
+      if (!r) {
+        r = this.load(actor, projectId, "read").then(
+          () => true,
+          () => false,
+        );
+        known.set(projectId, r);
+      }
+      return r;
+    };
+  }
+
+  /**
+   * Purpose: an `other-projects` document as a person may see it: the snapshots of projects they may not open are
+   * left out (other-projects-access.ts), or with `drop` the whole layers (a copy or file of their own, where nobody
+   * could refresh them). Other documents come back as they are.
+   */
+  async otherProjectsAsSeenBy(
+    actor: ProjectActor,
+    kind: string,
+    doc: unknown,
+    drop = false,
+  ): Promise<unknown> {
+    if (kind !== OTHER_PROJECTS_KIND) return doc;
+    return otherProjectsAsSeen(doc, this.canOpen(actor), drop);
+  }
+
+  /** Purpose: a drawing as the caller may see it (`otherProjectsAsSeenBy`). */
+  private async asSeenBy<T extends { kind: string; doc: unknown } | null>(
+    actor: ProjectActor,
+    d: T,
+  ): Promise<T> {
+    if (!d || d.kind !== OTHER_PROJECTS_KIND) return d;
+    return { ...d, doc: await this.otherProjectsAsSeenBy(actor, d.kind, d.doc) };
   }
 
   /**
@@ -988,7 +1064,6 @@ export class ProjectsService {
     baseVersion: number | null,
     opts: { restoredFrom?: number } = {},
   ): Promise<ProjectDrawing> {
-    const json = JSON.stringify(doc);
     // An agent that proposes its changes to this project saves into its proposal (ADR-0035, agent extras).
     if (actor.agent && agentAccess(id) === "propose")
       return this.proposeDrawing(actor, id, kind, doc, baseVersion);
@@ -1001,8 +1076,16 @@ export class ProjectsService {
       if ((cur?.version ?? null) !== baseVersion)
         throw new ConflictException({
           message: "someone else saved this drawing since you opened it",
-          current: cur ? this.drawing(cur) : null,
+          current: cur ? await this.asSeenBy(actor, this.drawing(cur)) : null,
         });
+      // Other projects the saver was not shown keep their stored snapshots.
+      if (kind === OTHER_PROJECTS_KIND) doc = keepHiddenSnapshots(doc, cur?.doc ?? null);
+      const json = JSON.stringify(doc);
+      // Measured again: the snapshots kept above were not in what the saver sent.
+      if (Buffer.byteLength(json) > MAX_DRAWING_BYTES)
+        throw new BadRequestException(
+          "the other projects' layers would be too large to save; remove one of them or show fewer of its elements",
+        );
       // The same document again is no change: no new version, audit or change feed (opening the Schematic tab made
       // a new version, O32).
       if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
@@ -1125,7 +1208,7 @@ export class ProjectsService {
         .executeTakeFirstOrThrow();
       return { row, changed: true };
     });
-    const saved = this.drawing(result.row);
+    const saved = await this.asSeenBy(actor, this.drawing(result.row));
     if (!result.changed) return saved;
     // Everyone with the project open loads the new version (10 §1.2 change feed).
     this.live?.saved(id, {
@@ -1185,7 +1268,7 @@ export class ProjectsService {
                 updatedBy: null,
                 proposal: { id: part.proposalId, liveVersion: cur?.version ?? null },
               }
-            : cur && this.drawing(cur),
+            : cur && (await this.asSeenBy(actor, this.drawing(cur))),
         );
       }
       await this.log(
@@ -1334,7 +1417,7 @@ export class ProjectsService {
     version: number,
   ): Promise<DrawingVersionDoc> {
     await this.load(actor, id, "read");
-    return this.keptVersion(this.db, id, kind, version);
+    return this.asSeenBy(actor, await this.keptVersion(this.db, id, kind, version));
   }
 
   /**

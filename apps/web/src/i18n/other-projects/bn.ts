@@ -41,4 +41,7 @@ export const otherProjectsBn: OtherProjectsMessages = {
   "otherProjects.kind.track": "রেলপথ",
   "otherProjects.click.lines": "লাইন: {lines}",
   "otherProjects.click.note": "অন্য প্রকল্প, শুধু পড়ার জন্য ({date} তারিখের স্ন্যাপশট)",
+  "otherProjects.pickPrivate":
+    "কেবল যাঁরা সেই প্রকল্প খুলতে পারেন তাঁরাই এটি দেখেন; অন্যরা শুধু এর নাম দেখেন।",
+  "otherProjects.unavailable": "আপনি এই প্রকল্পটি খুলতে পারেন না, তাই এর স্তর আপনাকে দেখানো হয় না।",
 };

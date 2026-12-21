@@ -232,7 +232,7 @@ export class AgentsController {
   @ApiDoc({ summary: "The user's open proposals from agents, with what each changes" })
   @Requires("agents.connect")
   async proposals(@Req() req: MslRequest) {
-    return { proposals: await this.edits.proposals(req.session!.actor.userId) };
+    return { proposals: await this.edits.proposals(this.person(req)) };
   }
 
   /**

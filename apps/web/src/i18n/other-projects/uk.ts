@@ -41,4 +41,6 @@ export const otherProjectsUk: OtherProjectsMessages = {
   "otherProjects.kind.track": "Колія",
   "otherProjects.click.lines": "Лінії: {lines}",
   "otherProjects.click.note": "Інший проєкт, лише для читання (знімок від {date})",
+  "otherProjects.pickPrivate": "Його бачать лише ті, хто може відкрити цей проєкт; інші бачать лише назву.",
+  "otherProjects.unavailable": "Ви не можете відкрити цей проєкт, тому його шар вам не показується.",
 };

@@ -40,4 +40,6 @@ export const otherProjectsZh: OtherProjectsMessages = {
   "otherProjects.kind.track": "轨道",
   "otherProjects.click.lines": "线路：{lines}",
   "otherProjects.click.note": "其他项目，只读（{date} 的快照）",
+  "otherProjects.pickPrivate": "只有能打开该项目的人才能看到它；其他人只能看到它的名称。",
+  "otherProjects.unavailable": "你无法打开此项目，因此不会向你显示它的图层。",
 };

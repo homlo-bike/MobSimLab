@@ -41,4 +41,6 @@ export const otherProjectsNl: OtherProjectsMessages = {
   "otherProjects.kind.track": "Spoor",
   "otherProjects.click.lines": "Lijnen: {lines}",
   "otherProjects.click.note": "Ander project, alleen-lezen (momentopname van {date})",
+  "otherProjects.pickPrivate": "Alleen wie dat project kan openen ziet het; anderen zien alleen de naam.",
+  "otherProjects.unavailable": "Je kunt dit project niet openen, dus de laag ervan wordt niet getoond.",
 };

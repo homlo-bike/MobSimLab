@@ -41,4 +41,7 @@ export const otherProjectsIt: OtherProjectsMessages = {
   "otherProjects.kind.track": "Binario",
   "otherProjects.click.lines": "Linee: {lines}",
   "otherProjects.click.note": "Altro progetto, sola lettura (istantanea del {date})",
+  "otherProjects.pickPrivate": "Lo vede solo chi può aprire quel progetto; gli altri ne vedono solo il nome.",
+  "otherProjects.unavailable":
+    "Non puoi aprire questo progetto, quindi il suo livello non ti viene mostrato.",
 };

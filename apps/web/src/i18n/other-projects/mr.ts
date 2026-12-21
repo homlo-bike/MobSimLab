@@ -40,4 +40,7 @@ export const otherProjectsMr: OtherProjectsMessages = {
   "otherProjects.kind.track": "रूळ",
   "otherProjects.click.lines": "मार्ग: {lines}",
   "otherProjects.click.note": "दुसरा प्रकल्प, फक्त वाचनासाठी ({date} चा स्नॅपशॉट)",
+  "otherProjects.pickPrivate": "ते फक्त तो प्रकल्प उघडू शकणाऱ्यांना दिसते; इतरांना फक्त त्याचे नाव दिसते.",
+  "otherProjects.unavailable":
+    "तुम्ही हा प्रकल्प उघडू शकत नाही, म्हणून त्याचा स्तर तुम्हाला दाखवला जात नाही.",
 };

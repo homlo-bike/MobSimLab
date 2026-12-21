@@ -476,6 +476,20 @@ describe("agent connection settings", () => {
     expect((await put({ values: { "mode.dwell_s": 25 } }, 2)).status).toBe(200);
     const second = (await as("alice").get("/api/agents/proposals")).body.proposals[0];
     expect(second.parts[0].conflict).toBe(true);
+    // Someone no longer in the project does not see its saved data through their open proposals (code review
+    // 2026-12-21, M12).
+    const sql = await db.superuser();
+    const member = await sql.query("DELETE FROM project.member WHERE project_id = $1 RETURNING *", [pid]);
+    try {
+      expect((await as("alice").get("/api/agents/proposals")).body.proposals).toEqual([]);
+    } finally {
+      await sql.query(
+        "INSERT INTO project.member SELECT * FROM json_populate_record(null::project.member, $1)",
+        [JSON.stringify(member.rows[0])],
+      );
+      await sql.end();
+    }
+    expect((await as("alice").get("/api/agents/proposals")).body.proposals).toHaveLength(1);
     const asks = await as("alice").post(`/api/agents/proposals/${second.id}/accept`, {});
     expect(asks.body.saved).toEqual([]);
     expect(asks.body.conflicts[0]).toMatchObject({

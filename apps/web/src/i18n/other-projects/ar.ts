@@ -40,4 +40,6 @@ export const otherProjectsAr: OtherProjectsMessages = {
   "otherProjects.kind.track": "سكة",
   "otherProjects.click.lines": "الخطوط: {lines}",
   "otherProjects.click.note": "مشروع آخر، للقراءة فقط (لقطة بتاريخ {date})",
+  "otherProjects.pickPrivate": "لا يراه إلا من يستطيع فتح ذلك المشروع؛ ويرى الآخرون اسمه فقط.",
+  "otherProjects.unavailable": "لا يمكنك فتح هذا المشروع، لذلك لا تُعرض طبقته لك.",
 };

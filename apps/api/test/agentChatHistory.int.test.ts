@@ -48,9 +48,11 @@ describe("agents chat history", () => {
 
   /** Purpose: a chat message written straight to the database, `daysAgo` old. Output: its id. */
   async function message(who: string, body: string, priv = false, daysAgo = 0): Promise<string> {
+    // `shared` as the API sets it: written in the All tab while the project has it open to everyone.
     const { rows } = await su.query<{ id: string }>(
-      `INSERT INTO agent.chat_message (project_id, user_id, channel_id, author, body, created_at)
-       VALUES ($1, $2, $3, 'person', $4, now() - make_interval(days => $5)) RETURNING id`,
+      `INSERT INTO agent.chat_message (project_id, user_id, channel_id, author, body, created_at, shared)
+       VALUES ($1, $2, $3, 'person', $4, now() - make_interval(days => $5),
+         $3::uuid IS NULL AND (SELECT agent_chat_shared FROM project.project WHERE id = $1)) RETURNING id`,
       [project, browsers[who]!.id, priv ? conn[who] : null, body, daysAgo],
     );
     return String(rows[0]!.id);
@@ -173,7 +175,7 @@ describe("agents chat history", () => {
     expect(after).toBeTruthy();
   });
 
-  it("while the All tab is open to everyone: own history is the private tabs; Owners delete the All tab", async () => {
+  it("while the All tab is open to everyone: own history is the person's alone; Owners delete the shared messages", async () => {
     expect((await as("alice").put(chat("/shared"), { shared: true })).status).toBe(200);
     await message("alice", "alice private", true);
     await message("bob", "bob shared");
@@ -183,10 +185,11 @@ describe("agents chat history", () => {
     expect((await as("alice").get(chat())).body).toMatchObject({ canClearShared: true });
     expect((await as("bob").post(chat("/clear"), { chat: "shared" })).status).toBe(403);
 
-    expect((await as("alice").post(chat("/clear"), { chat: "own" })).body).toEqual({ deleted: 1 });
-    expect(await stored()).toEqual(["alice new", "bob shared", "bob private"]);
+    // Alice's own history: her private tab, and what she wrote in the All tab while it was hers alone.
+    expect((await as("alice").post(chat("/clear"), { chat: "own" })).body).toEqual({ deleted: 2 });
+    expect(await stored()).toEqual(["bob shared", "bob private"]);
 
-    expect((await as("alice").post(chat("/clear"), { chat: "shared" })).body).toEqual({ deleted: 2 });
+    expect((await as("alice").post(chat("/clear"), { chat: "shared" })).body).toEqual({ deleted: 1 });
     // Bob's private tab stays: nobody else reads or deletes it.
     expect(await stored()).toEqual(["bob private"]);
     expect(await summaries()).not.toContain("project");
@@ -195,11 +198,32 @@ describe("agents chat history", () => {
     );
     expect(rows.map((r) => r.after)).toEqual([
       { chat: "own", messages: 2 },
-      { chat: "own", messages: 1 },
-      { chat: "shared", messages: 2 },
+      { chat: "own", messages: 2 },
+      { chat: "shared", messages: 1 },
     ]);
     expect((await as("bob").get(chat())).body.messages.map((m: { body: string }) => m.body)).toEqual([
       "bob private",
     ]);
+  });
+  it("opening the All tab shows only what was written while it was open (code review 2026-12-21, H8)", async () => {
+    const bodies = async (who: string) =>
+      (await as(who).get(chat())).body.messages
+        .filter((m: { channel: string | null }) => m.channel === null)
+        .map((m: { body: string }) => m.body);
+    expect((await as("alice").put(chat("/shared"), { shared: false })).status).toBe(200);
+    expect((await as("bob").post(chat(), { text: "bob to his agents, privately" })).status).toBe(201);
+    expect(await bodies("bob")).toEqual(["bob to his agents, privately"]);
+    expect(await bodies("alice")).toEqual([]);
+
+    expect((await as("alice").put(chat("/shared"), { shared: true })).status).toBe(200);
+    expect((await as("bob").post(chat(), { text: "bob to everyone" })).status).toBe(201);
+    expect(await bodies("alice")).toEqual(["bob to everyone"]);
+    // Bob still sees what he wrote before; nobody else does.
+    expect(await bodies("bob")).toEqual(["bob to his agents, privately", "bob to everyone"]);
+    // An Owner deleting the shared history leaves what Bob wrote while the tab was his alone.
+    expect((await as("alice").post(chat("/clear"), { chat: "shared" })).body).toEqual({ deleted: 1 });
+
+    expect((await as("alice").put(chat("/shared"), { shared: false })).status).toBe(200);
+    expect(await bodies("bob")).toEqual(["bob to his agents, privately"]);
   });
 });

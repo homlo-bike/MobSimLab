@@ -597,6 +597,9 @@ export class GeodataService implements OnApplicationBootstrap {
    * missing pieces are downloaded. Throws 404 without an import, 409 for an uploaded file (upload it again).
    */
   async fetchMissing(actor: ProjectActor, projectId: string, kind: "osm" | "dem"): Promise<ImportRun> {
+    // Checked first: someone who may not change the project learns nothing about it or its imports (code review
+    // 2026-12-21, M13).
+    await this.projects.access(actor, projectId, "edit");
     const run = await this.current(projectId, kind);
     if (!run) throw new NotFoundException("The project has no such import");
     if (run.method !== "overpass" && run.method !== "geofabrik" && run.method !== "copernicus")

@@ -40,4 +40,6 @@ export const otherProjectsIg: OtherProjectsMessages = {
   "otherProjects.kind.track": "Okporo ígwè",
   "otherProjects.click.lines": "Ụzọ: {lines}",
   "otherProjects.click.note": "Ọrụ ọzọ, naanị-ọgụgụ (foto nke {date})",
+  "otherProjects.pickPrivate": "Naanị ndị nwere ike imeghe ọrụ ahụ na-ahụ ya; ndị ọzọ na-ahụ naanị aha ya.",
+  "otherProjects.unavailable": "Ị nweghị ike imeghe ọrụ a, ya mere egosighị gị oyi akwa ya.",
 };
