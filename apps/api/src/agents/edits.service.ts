@@ -198,14 +198,24 @@ export class AgentEditsService {
         : { kind, doc: first.before_doc, baseVersion: saved[kind]?.version ?? null },
     );
     const undone = plan.map((x) => x.kind as string);
-    await this.projects.changeDrawings(actor, projectId, changes, (tx) =>
-      tx
-        .updateTable("agent.edit")
-        .set({ undone_at: new Date() })
-        .where("session_id", "=", sessionId)
-        .where("undone_at", "is", null)
-        .execute(),
+    // The session is marked first: an undo that finds it already undone (a double click) changes nothing.
+    const { first: marked } = await this.projects.changeDrawings(
+      actor,
+      projectId,
+      changes,
+      async (tx) =>
+        Number(
+          (
+            await tx
+              .updateTable("agent.edit")
+              .set({ undone_at: new Date() })
+              .where("session_id", "=", sessionId)
+              .where("undone_at", "is", null)
+              .executeTakeFirst()
+          ).numUpdatedRows,
+        ) > 0,
     );
+    if (!marked) return { undone: [], conflicts: [] };
     await this.audit.append({
       chain: projectChain(projectId),
       action: "agent.session_undone",
@@ -380,17 +390,17 @@ export class AgentEditsService {
     if (!taken) return null;
     const done: string[] = docs.map((x) => x.kind);
     // The population import or upload the agent proposed starts now, as the person's own (O89), once: after the
-    // proposal is taken, so only the click that took it starts them. The decision is in the trail even when one
-    // of them is refused, with what was done.
-    let failed: string | null = null;
+    // proposal is taken, so only the click that took it starts them. When the first of them is refused, the
+    // proposal is open again, so accepting it again tries once more (its saved parts are then no change).
+    const all = await this.parts(p.id);
+    let started = false;
     try {
-      const all = await this.parts(p.id);
       const importPart = all.find((x) => x.kind === POPULATION_IMPORT_PART);
       if (importPart && this.layers) {
         const req = (importPart.doc as { request: Parameters<PopulationLayersService["startImport"]>[2] })
           .request;
-        failed = POPULATION_IMPORT_PART;
         await this.layers.startImport(actor, p.project_id, req);
+        started = true;
         done.push(POPULATION_IMPORT_PART);
       }
       const upload = all.find((x) => x.kind === POPULATION_UPLOAD_PART);
@@ -406,15 +416,26 @@ export class AgentEditsService {
           format: Parameters<PopulationLayersService["upload"]>[3];
         };
         if (f?.file) {
-          failed = POPULATION_UPLOAD_PART;
           await this.layers.upload(actor, p.project_id, doc.details, doc.format, f.file);
           done.push(POPULATION_UPLOAD_PART);
         }
       }
-      failed = null;
-    } finally {
-      await this.decided(a, p, "accepted", { parts: done, merged, ...(failed ? { failed } : {}) });
+    } catch (e) {
+      if (!started)
+        await this.db
+          .updateTable("agent.proposal")
+          .set({ status: "open", decided_at: null, decided_by: null })
+          .where("id", "=", p.id)
+          .execute()
+          .catch(() => undefined);
+      // With the import started and the upload refused, the proposal stays accepted, and the trail says so.
+      else
+        await this.decided(a, p, "accepted", { parts: done, merged, failed: POPULATION_UPLOAD_PART }).catch(
+          () => undefined,
+        );
+      throw e;
     }
+    await this.decided(a, p, "accepted", { parts: done, merged });
     return { saved: done, conflicts: [] };
   }
 

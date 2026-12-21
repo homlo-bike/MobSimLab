@@ -6,6 +6,8 @@ import { waitPoll } from "../src/agents/extras.tools";
 import type { AppConfig } from "../src/config/env";
 import { type AppLogger, LOGGER } from "../src/logging/logger";
 import { ProjectsService } from "../src/projects/projects.service";
+import { PopulationLayersService } from "../src/population/layers.service";
+import { BadRequestException } from "@nestjs/common";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -430,6 +432,22 @@ describe("agent connection settings", () => {
     expect(await saved(pid, "benefits")).toMatchObject({ version: 2 });
     const after = await as("alice").get(`/api/agents/connections/${a.id}/changes`);
     expect(after.body.sessions[0].undone).toBe(false);
+    // A double click undoes once: the other answer finds the session undone and changes nothing.
+    const clicks = await Promise.all([
+      as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, { force: true }),
+      as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, { force: true }),
+    ]);
+    expect(clicks.map((c) => c.status)).toEqual([200, 200]);
+    expect(clicks.map((c) => c.body.undone.length).sort()).toEqual([0, 2]);
+    expect(await saved(pid, "preferences")).toMatchObject({ doc: { values: { "mode.dwell_s": 20 } } });
+    expect(await saved(pid, "benefits")).toBeUndefined();
+    const su = await db.superuser();
+    const undos = await su.query(
+      "SELECT count(*)::int AS n FROM audit.record WHERE action = 'agent.session_undone' AND project_id = $1",
+      [pid],
+    );
+    await su.end();
+    expect(undos.rows[0].n).toBe(1);
   });
 
   it("accepts a proposal all or nothing when a part is saved during the accept (D3)", async () => {
@@ -767,6 +785,15 @@ describe("agent connection settings", () => {
     expect(p.parts).toEqual([
       expect.objectContaining({ kind: "population_import", conflict: false, tools: ["import_population"] }),
     ]);
+    // An import refused when accepted leaves the proposal open, to accept again.
+    const refuse = vi
+      .spyOn(app.get(PopulationLayersService), "startImport")
+      .mockRejectedValueOnce(new BadRequestException("Draw the project area first"));
+    expect((await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {})).status).toBe(400);
+    refuse.mockRestore();
+    expect(
+      (await as("alice").get("/api/agents/proposals")).body.proposals.map((x: { id: string }) => x.id),
+    ).toContain(p.id);
     // A double click accepts once: one answer saves, the other finds no open proposal, and one import starts (D3).
     const clicks = await Promise.all([
       as("alice").post(`/api/agents/proposals/${p.id}/accept`, {}),
