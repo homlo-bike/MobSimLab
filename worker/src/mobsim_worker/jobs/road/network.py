@@ -226,6 +226,11 @@ def netconvert(
     return [ln for ln in out.splitlines() if ln.startswith("Warning")][:20]
 
 
+#: Options of every rebuild of the network from itself (``netconvert -s``): keep the streets' names and OSM
+#: ids, which the road results show.
+REBUILD_KEEPS = ("--output.street-names", "--output.original-names")
+
+
 def set_main_roads(
     net_file: str,
     cwd: str,
@@ -285,7 +290,7 @@ def set_main_roads(
             f.write(f"    <edge id={quoteattr(eid)} priority={quoteattr(str(pr))}/>\n")
         f.write("</edges>\n")
     out_file = os.path.join(cwd, "main-roads.net.xml")
-    args = [sumo_binary("netconvert"), "-s", net_file, "-e", edg_file, "-o", out_file]
+    args = [sumo_binary("netconvert"), "-s", net_file, "-e", edg_file, "-o", out_file, *REBUILD_KEEPS]
     if left_hand:
         args.append("--lefthand")
     run_tool(args, cwd, should_stop=should_stop)
@@ -422,7 +427,18 @@ def add_priority_crossings(
             f.write(f'    <crossing node={quoteattr(nid)} edges={crossed} priority="true"/>\n')
         f.write("</connections>\n")
     out_file = os.path.join(cwd, "crossings.net.xml")
-    args = [sumo_binary("netconvert"), "-s", net_file, "-e", edg_file, "-x", con_file, "-o", out_file]
+    args = [
+        sumo_binary("netconvert"),
+        "-s",
+        net_file,
+        "-e",
+        edg_file,
+        "-x",
+        con_file,
+        "-o",
+        out_file,
+        *REBUILD_KEEPS,
+    ]
     if left_hand:
         args.append("--lefthand")
     run_tool(args, cwd, should_stop=should_stop)

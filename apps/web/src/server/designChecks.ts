@@ -25,9 +25,10 @@ import {
   type CheckSetting,
 } from "../workspace/checkRules";
 import type { PreferencesDoc } from "../workspace/preferences";
+import { customFindings, customFindingText, customRulesFrom } from "../workspace/customRules";
 
 /** The tools whose checks an agent can ask for. */
-export const CHECK_PARTS = ["street_lines", "railway", "depots", "stop_spacing"] as const;
+export const CHECK_PARTS = ["street_lines", "railway", "depots", "stop_spacing", "custom_rules"] as const;
 export type CheckPart = (typeof CHECK_PARTS)[number];
 
 /** Most street tiles the swept path check of one call loads. */
@@ -219,7 +220,9 @@ export async function designChecks(
   ask: DesignChecksAsk,
   fns: DesignCheckFns,
 ): Promise<DesignChecksDone> {
-  const parts = new Set<CheckPart>(ask.line ? ["street_lines", "stop_spacing"] : (ask.parts ?? CHECK_PARTS));
+  const parts = new Set<CheckPart>(
+    ask.line ? ["street_lines", "stop_spacing", "custom_rules"] : (ask.parts ?? CHECK_PARTS),
+  );
   const raw: RawFinding[] = [];
   const notes: string[] = [];
   if (parts.has("street_lines")) {
@@ -255,6 +258,22 @@ export async function designChecks(
           limit: formatLength(f.limitM),
         }),
         rule: "stop_spacing",
+      });
+  }
+  if (parts.has("custom_rules")) {
+    // The project's own design rules (Project preferences → Design rules), as the Checks panel lists them, each
+    // with the severity its rule chose.
+    const only = ask.line ? pickLine(lines, ask.line) : null;
+    for (const f of customFindings(
+      customRulesFrom(prefs),
+      { lines: only ? [only] : [...lines] } as StreetLinesDoc,
+      only ? null : fns.railwayDoc,
+    ))
+      raw.push({
+        part: "custom_rules",
+        about: f.what.line ?? f.what.station ?? "",
+        severity: f.rule.severity,
+        text: customFindingText(f, tNow),
       });
   }
   if (parts.has("depots")) {
