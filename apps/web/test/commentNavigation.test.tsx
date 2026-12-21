@@ -1,0 +1,56 @@
+// @vitest-environment jsdom
+import { renderHook } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import type { ProjectComment } from "../src/features/comments/api";
+import { useCommentNavigation } from "../src/workspace/useCommentNavigation";
+
+/** Purpose: the hook as a tab without a map (Results) shows it, with what it changes recorded. */
+function setup(editable: boolean) {
+  const onTab = vi.fn();
+  const notices = { comments: [], markRead: vi.fn() } as never;
+  const { result } = renderHook(() =>
+    useCommentNavigation({
+      projectId: "p1",
+      t: ((k: string) => k) as never,
+      railway: null,
+      streetLines: null,
+      depotsDoc: null,
+      noticesApi: {} as never,
+      notices,
+      map: null,
+      onMap: false,
+      tab: "results",
+      onTab,
+      editable,
+      savedStreet: [],
+      setBuild: vi.fn(),
+      switchStreet: vi.fn(),
+      editedStreet: null,
+      lastStreetLine: { current: null },
+      pluginTools: [],
+    }),
+  );
+  return { result, onTab };
+}
+
+const placed = {
+  id: "c1",
+  objectType: "street-line",
+  objectId: "s1",
+  at: [36.3, 33.5],
+} as unknown as ProjectComment;
+
+describe("links to a place on the map, from a tab without a map", () => {
+  it.each([
+    [true, "create"],
+    [false, "gis"],
+  ])("open the same tab for a comment and a #stop (may edit: %s, tab: %s)", (editable, tab) => {
+    const { result, onTab } = setup(editable);
+    result.current.consoleComments!.onOpenObject(placed);
+    expect(onTab).toHaveBeenLastCalledWith(tab);
+    onTab.mockClear();
+    result.current.openStopRef.current!({ name: "Marjeh", at: [36.3, 33.51] });
+    expect(onTab).toHaveBeenLastCalledWith(tab);
+    expect(onTab).toHaveBeenCalledTimes(1);
+  });
+});
