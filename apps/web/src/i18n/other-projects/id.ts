@@ -41,4 +41,8 @@ export const otherProjectsId: OtherProjectsMessages = {
   "otherProjects.kind.track": "Rel",
   "otherProjects.click.lines": "Jalur: {lines}",
   "otherProjects.click.note": "Proyek lain, baca-saja (cuplikan tanggal {date})",
+  "otherProjects.pickPrivate":
+    "Hanya orang yang dapat membuka proyek itu yang melihatnya; yang lain hanya melihat namanya.",
+  "otherProjects.unavailable":
+    "Anda tidak dapat membuka proyek ini, jadi lapisannya tidak ditampilkan untuk Anda.",
 };

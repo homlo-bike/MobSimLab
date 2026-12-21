@@ -3,6 +3,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { MAX_OPEN_RUNS_PER_USER } from "../src/simulation/runs.service";
+import { readZip } from "../src/tool-runner/zip.mts";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -194,6 +195,37 @@ describe("projects", () => {
     expect((await suggest("alice", "b")).status).toBe(400);
     // Leave Bob's project list as the later tests expect it.
     expect((await as("alice").del(`/api/projects/${id}/members/${browsers.bob?.id}`)).status).toBe(200);
+  });
+
+  it("suggests only people the owner already shares a project with (code review 2026-12-21, H6)", async () => {
+    // Anyone may create a project and own it: suggestions must not list everyone on the instance.
+    await login("erin");
+    const created = await as("erin").post("/api/projects", { name: "Erin's own", modes: ["bus"] });
+    const id = created.body.project.id as string;
+    const emails = async (who: string, project: string, q: string) =>
+      (
+        (await as(who).get(`/api/projects/${project}/member-suggestions?q=${encodeURIComponent(q)}`)).body
+          .people as { email: string }[]
+      ).map((p) => p.email);
+    expect(await emails("erin", id, "example.org")).toEqual([]);
+    const mine = (await as("alice").post("/api/projects", { name: "Alice and Erin", modes: ["bus"] })).body
+      .project.id as string;
+    expect(await emails("alice", mine, "erin")).toEqual([]);
+    // Typing the whole address still adds her.
+    expect(
+      (await as("alice").post(`/api/projects/${mine}/members`, { email: "erin@example.org", role: "viewer" }))
+        .status,
+    ).toBe(201);
+    // Now they work together: Erin is offered Alice, but nobody else.
+    expect(await emails("erin", id, "example.org")).toEqual(["alice@example.org"]);
+    expect(
+      (await as("alice").del(`/api/projects/${mine}`, { confirmName: "Alice and Erin" })).status,
+    ).toBeLessThan(300);
+    // A deleted project no longer counts as working together.
+    expect(await emails("erin", id, "example.org")).toEqual([]);
+    expect((await as("erin").del(`/api/projects/${id}`, { confirmName: "Erin's own" })).status).toBeLessThan(
+      300,
+    );
   });
 
   it("lets a member leave and the owner remove members", async () => {
@@ -667,5 +699,99 @@ describe("projects", () => {
     expect(res.body.message).toContain(`the limit is ${MAX_OPEN_RUNS_PER_USER}`);
     await sql.query("DELETE FROM simulation.run WHERE project_id = $1", [id]);
     await sql.end();
+  });
+  it("shows another project's layer only to people who may open that project (code review 2026-12-21, H5)", async () => {
+    const make = async (name: string) =>
+      (await as("alice").post("/api/projects", { name, modes: ["bus"] })).body.project.id as string;
+    const here = await make("Shown here");
+    const secret = await make("Secret network");
+    expect(
+      (await as("alice").post(`/api/projects/${here}/members`, { email: "bob@example.org", role: "editor" }))
+        .status,
+    ).toBe(201);
+    const stop = {
+      type: "Feature",
+      properties: { kind: "stop", name: "Hidden Square" },
+      geometry: { type: "Point", coordinates: [8.5, 47.4] },
+    };
+    const layer = {
+      projectId: secret,
+      name: "Secret network",
+      show: { lines: true, stops: true, depots: true, tracks: true },
+      takenAt: "2026-12-21T00:00:00.000Z",
+      snapshot: { lines: [], stops: [stop], depots: [], tracks: [] },
+    };
+    const path = `/api/projects/${here}/drawings`;
+    expect(
+      (await as("alice").put(`${path}/other-projects`, { doc: { layers: [layer] }, baseVersion: null }))
+        .status,
+    ).toBe(200);
+    const read = async (who: string) => (await as(who).get(path)).body.drawings["other-projects"];
+
+    // Bob may not open the secret project: he gets its name and settings, not its network.
+    const bobs = await read("bob");
+    expect(bobs.doc.layers[0]).toMatchObject({
+      projectId: secret,
+      name: "Secret network",
+      unavailable: true,
+      snapshot: { lines: [], stops: [], depots: [], tracks: [] },
+    });
+    expect(JSON.stringify(bobs)).not.toContain("Hidden Square");
+    expect(JSON.stringify((await as("bob").get(`${path}/other-projects/versions/1`)).body)).not.toContain(
+      "Hidden Square",
+    );
+    expect((await read("alice")).doc.layers[0].snapshot.stops).toEqual([stop]);
+
+    // Bob's save of what he was shown keeps the snapshot for those who may open it.
+    const toggled = { ...bobs.doc.layers[0], show: { ...bobs.doc.layers[0].show, stops: false } };
+    const saved = await as("bob").put(`${path}/other-projects`, {
+      doc: { layers: [toggled] },
+      baseVersion: 1,
+    });
+    expect(saved.status).toBe(200);
+    expect(JSON.stringify(saved.body)).not.toContain("Hidden Square");
+    const alices = (await read("alice")).doc.layers[0];
+    expect(alices.snapshot.stops).toEqual([stop]);
+    expect(alices.show.stops).toBe(false);
+    expect(alices).not.toHaveProperty("unavailable");
+
+    // Neither the project file Bob saves nor his own copy holds it.
+    const file = await request(app.getHttpServer())
+      .get(`/api/projects/${here}/mslab`)
+      .set("Cookie", browsers.bob!.cookie)
+      .buffer(true)
+      .parse((res, cb) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (c: Buffer) => chunks.push(c));
+        res.on("end", () => cb(null, Buffer.concat(chunks)));
+      });
+    expect(file.status).toBe(200);
+    const files = readZip(file.body as Buffer, {
+      zipBytes: 1e9,
+      entries: 1000,
+      fileBytes: 1e9,
+      totalBytes: 1e9,
+      maxRatio: 1e9,
+    });
+    const inFile = files.get("data/other-projects.json")!.toString("utf8");
+    // His file and his copy leave the layer out: nobody could refresh it there.
+    expect(JSON.parse(inFile).doc.layers).toEqual([]);
+    expect(inFile).not.toContain("Hidden Square");
+    const copy = (await as("bob").post(`/api/projects/${here}/duplicate`)).body.project.id as string;
+    // Even once Bob is let into the secret project, his copy never held its network.
+    expect(
+      (
+        await as("alice").post(`/api/projects/${secret}/members`, {
+          email: "bob@example.org",
+          role: "viewer",
+        })
+      ).status,
+    ).toBe(201);
+    expect(
+      (await as("bob").get(`/api/projects/${copy}/drawings`)).body.drawings["other-projects"].doc,
+    ).toEqual({
+      layers: [],
+    });
+    expect((await read("bob")).doc.layers[0].snapshot.stops).toEqual([stop]);
   });
 });

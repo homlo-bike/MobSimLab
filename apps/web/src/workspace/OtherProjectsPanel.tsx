@@ -126,6 +126,24 @@ export function useOtherProjectRows({
     const settings = (pid: string) => {
       const layer = layers.find((l) => l.projectId === pid);
       if (!layer) return null;
+      if (layer.unavailable)
+        return (
+          <div className="flex flex-col gap-1.5 text-xs">
+            <p className="m-0 text-slate-600">{t("otherProjects.unavailable")}</p>
+            {editable && (
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn btn-ghost min-h-9"
+                  disabled={busy === pid}
+                  onClick={() => remove(pid)}
+                >
+                  {t("otherProjects.remove")}
+                </button>
+              </div>
+            )}
+          </div>
+        );
       const c = countsOf(layer.snapshot);
       const date = new Date(layer.takenAt).toLocaleString(language, {
         dateStyle: "medium",
@@ -291,7 +309,9 @@ function AddOtherProject({
               ))}
             </select>
           </label>
-          <p className="m-0 text-xs text-slate-500">{t("otherProjects.pickHint")}</p>
+          <p className="m-0 text-xs text-slate-500">
+            {t("otherProjects.pickHint")} {t("otherProjects.pickPrivate")}
+          </p>
           <div className="flex flex-wrap gap-2">
             <button type="submit" className="btn btn-pri min-h-9" disabled={!pick || adding || full}>
               {adding ? t("otherProjects.adding") : t("otherProjects.addThis")}

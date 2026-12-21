@@ -189,6 +189,8 @@ export interface DB {
     connection_id: string | null;
     /** Null: the shared chat; a connection id: the private chat with that agent session. */
     channel_id: string | null;
+    /** Written in the shared tab while it was open to everyone (migration 0052); false in private chats. */
+    shared: Generated<boolean>;
     mention_users: ColumnType<string[], string[] | undefined, string[]>;
     mention_agents: ColumnType<string[], string[] | undefined, string[]>;
     /** `all`, `users`, `agents` or `team:<name>` (migration 0041). */

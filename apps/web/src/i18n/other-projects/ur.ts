@@ -41,4 +41,7 @@ export const otherProjectsUr: OtherProjectsMessages = {
   "otherProjects.kind.track": "پٹری",
   "otherProjects.click.lines": "لائنیں: {lines}",
   "otherProjects.click.note": "دوسرا منصوبہ، صرف پڑھنے کے لیے ({date} کا اسنیپ شاٹ)",
+  "otherProjects.pickPrivate":
+    "اسے صرف وہی دیکھتے ہیں جو وہ پروجیکٹ کھول سکتے ہیں؛ باقی صرف اس کا نام دیکھتے ہیں۔",
+  "otherProjects.unavailable": "آپ یہ پروجیکٹ نہیں کھول سکتے، اس لیے اس کی پرت آپ کو نہیں دکھائی جاتی۔",
 };

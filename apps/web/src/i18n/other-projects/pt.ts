@@ -41,4 +41,7 @@ export const otherProjectsPt: OtherProjectsMessages = {
   "otherProjects.kind.track": "Via",
   "otherProjects.click.lines": "Linhas: {lines}",
   "otherProjects.click.note": "Outro projeto, só de leitura (instantâneo de {date})",
+  "otherProjects.pickPrivate": "Só quem pode abrir esse projeto o vê; os outros veem apenas o nome.",
+  "otherProjects.unavailable":
+    "Você não pode abrir este projeto, por isso a camada dele não é mostrada para você.",
 };

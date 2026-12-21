@@ -318,7 +318,17 @@ export class AgentChatService {
       .where("m.project_id", "=", projectId)
       .where((eb) =>
         eb.or([
-          eb.and([eb("m.channel_id", "is", null), ...(shared ? [] : [eb("m.user_id", "=", me)])]),
+          // The shared tab open to everyone holds what was written while it was open; what a person wrote to
+          // their own agents while it was private stays theirs, shown to them but not to others or to agent
+          // sessions, which could carry it into the shared summary (migration 0052).
+          eb.and([
+            eb("m.channel_id", "is", null),
+            !shared
+              ? eb("m.user_id", "=", me)
+              : reader.agentConnectionId !== undefined
+                ? eb("m.shared", "=", true)
+                : eb.or([eb("m.shared", "=", true), eb("m.user_id", "=", me)]),
+          ]),
           eb.and([
             eb("m.user_id", "=", me),
             reader.agentConnectionId !== undefined
@@ -573,7 +583,8 @@ export class AgentChatService {
         .where("project_id", "=", projectId)
         .where("channel_id", "is", null)
         .where("id", ">", String(r.through_id));
-      if (!shared) newer = newer.where("user_id", "=", actor.userId);
+      // The summary of a tab open to everyone covers only what was written while it was open.
+      newer = shared ? newer.where("shared", "=", true) : newer.where("user_id", "=", actor.userId);
       newerMessages = Number((await newer.executeTakeFirst())?.n ?? 0);
     }
     return {
@@ -875,6 +886,11 @@ export class AgentChatService {
         user_id: actor.userId,
         connection_id: agentId ?? null,
         channel_id: channel,
+        // Read with the insert, so a message written as an Owner closes the tab is not shown to everyone.
+        shared:
+          channel === null
+            ? sql<boolean>`(SELECT agent_chat_shared FROM project.project WHERE id = ${projectId})`
+            : false,
         mention_users: people,
         mention_agents: agents,
         mention_groups: groups,
@@ -882,11 +898,13 @@ export class AgentChatService {
         agent_name: agentId !== undefined ? (agentName ?? "").slice(0, 200) || "agent" : null,
         body: text,
       })
-      .returning("id")
+      .returning(["id", "shared"])
       .executeTakeFirstOrThrow();
-    this.ping(projectId, actor.userId, channel, shared);
+    // Pinged and read back as it was stored: the tab may have opened or closed since `gate` read it.
+    const stored = channel === null ? r.shared : shared;
+    this.ping(projectId, actor.userId, channel, stored);
     return this.shape(
-      await this.one(projectId, shared, actor.userId, reader, String(r.id)),
+      await this.one(projectId, stored, actor.userId, reader, String(r.id)),
       actor.userId,
       reader,
       false,
@@ -938,11 +956,15 @@ export class AgentChatService {
     const at = new Date();
     const deleted = await this.db.transaction().execute(async (tx) => {
       let q = tx.deleteFrom("agent.chat_message").where("project_id", "=", projectId);
-      if (which === "shared") q = q.where("channel_id", "is", null);
+      // Only the messages written while the tab was open to everyone; what people wrote while it was private
+      // stays theirs (migration 0052).
+      if (which === "shared") q = q.where("channel_id", "is", null).where("shared", "=", true);
       else {
-        // The person's own rows: private tabs, and the All tab too while it is their own.
+        // The person's own rows: private tabs, and the All tab too while it is their own. While it is open to
+        // everyone, also what they wrote in it while it was private, which only they see.
         q = q.where("user_id", "=", me);
-        if (state.shared) q = q.where("channel_id", "is not", null);
+        if (state.shared)
+          q = q.where((eb) => eb.or([eb("channel_id", "is not", null), eb("shared", "=", false)]));
       }
       const r = await q.executeTakeFirst();
       const n = Number(r.numDeletedRows ?? 0);

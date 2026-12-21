@@ -41,4 +41,7 @@ export const otherProjectsFa: OtherProjectsMessages = {
   "otherProjects.kind.track": "ریل",
   "otherProjects.click.lines": "خطوط: {lines}",
   "otherProjects.click.note": "پروژهٔ دیگر، فقط‌خواندنی (عکس لحظه‌ای {date})",
+  "otherProjects.pickPrivate":
+    "فقط کسانی که می‌توانند آن پروژه را باز کنند آن را می‌بینند؛ دیگران فقط نامش را می‌بینند.",
+  "otherProjects.unavailable": "شما نمی‌توانید این پروژه را باز کنید، پس لایهٔ آن به شما نشان داده نمی‌شود.",
 };

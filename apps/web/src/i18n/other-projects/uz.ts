@@ -41,4 +41,8 @@ export const otherProjectsUz: OtherProjectsMessages = {
   "otherProjects.kind.track": "Rels",
   "otherProjects.click.lines": "Yo‘nalishlar: {lines}",
   "otherProjects.click.note": "Boshqa loyiha, faqat o‘qish uchun ({date} dagi surat)",
+  "otherProjects.pickPrivate":
+    "Uni faqat o‘sha loyihani ocha oladiganlar ko‘radi; boshqalar faqat nomini ko‘radi.",
+  "otherProjects.unavailable":
+    "Siz bu loyihani ocha olmaysiz, shuning uchun uning qatlami sizga ko‘rsatilmaydi.",
 };

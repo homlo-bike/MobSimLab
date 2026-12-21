@@ -41,4 +41,7 @@ export const otherProjectsKo: OtherProjectsMessages = {
   "otherProjects.kind.track": "선로",
   "otherProjects.click.lines": "노선: {lines}",
   "otherProjects.click.note": "다른 프로젝트, 읽기 전용 ({date} 스냅샷)",
+  "otherProjects.pickPrivate":
+    "그 프로젝트를 열 수 있는 사람만 볼 수 있으며, 다른 사람에게는 이름만 보입니다.",
+  "otherProjects.unavailable": "이 프로젝트를 열 수 없으므로 해당 레이어가 표시되지 않습니다.",
 };

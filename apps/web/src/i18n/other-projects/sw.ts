@@ -40,4 +40,7 @@ export const otherProjectsSw: OtherProjectsMessages = {
   "otherProjects.kind.track": "Reli",
   "otherProjects.click.lines": "Njia: {lines}",
   "otherProjects.click.note": "Mradi mwingine, kusoma tu (picha ya {date})",
+  "otherProjects.pickPrivate":
+    "Ni wale tu wanaoweza kufungua mradi huo wanaouona; wengine wanaona jina lake tu.",
+  "otherProjects.unavailable": "Huwezi kufungua mradi huu, kwa hiyo safu yake haionyeshwi kwako.",
 };

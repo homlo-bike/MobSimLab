@@ -41,4 +41,7 @@ export const otherProjectsTe: OtherProjectsMessages = {
   "otherProjects.kind.track": "ట్రాక్",
   "otherProjects.click.lines": "లైన్లు: {lines}",
   "otherProjects.click.note": "మరో ప్రాజెక్ట్, చదవడానికి మాత్రమే ({date} స్నాప్‌షాట్)",
+  "otherProjects.pickPrivate":
+    "ఆ ప్రాజెక్ట్‌ను తెరవగలిగేవారు మాత్రమే దీన్ని చూస్తారు; ఇతరులు దాని పేరు మాత్రమే చూస్తారు.",
+  "otherProjects.unavailable": "మీరు ఈ ప్రాజెక్ట్‌ను తెరవలేరు, కాబట్టి దాని పొర మీకు చూపబడదు.",
 };

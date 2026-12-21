@@ -534,6 +534,8 @@ const otherProjects = z.looseObject({
           depots: snapshotFeatures,
           tracks: snapshotFeatures,
         }),
+        // The reader may not open that project: its snapshot was left out (projects/other-projects-access.ts).
+        unavailable: z.boolean().optional(),
       }),
     )
     .max(10),

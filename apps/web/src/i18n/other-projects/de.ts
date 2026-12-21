@@ -41,4 +41,7 @@ export const otherProjectsDe: OtherProjectsMessages = {
   "otherProjects.kind.track": "Gleis",
   "otherProjects.click.lines": "Linien: {lines}",
   "otherProjects.click.note": "Anderes Projekt, schreibgeschützt (Momentaufnahme vom {date})",
+  "otherProjects.pickPrivate": "Nur wer dieses Projekt öffnen kann, sieht es; andere sehen nur seinen Namen.",
+  "otherProjects.unavailable":
+    "Sie können dieses Projekt nicht öffnen, daher wird Ihnen seine Ebene nicht gezeigt.",
 };
