@@ -5,6 +5,7 @@ import { railValues, setProjectRailRules } from "../features/railways/projectRul
 import { useByValue } from "../shell/useByValue";
 import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
+import { useProjectServices } from "./useProjectServices";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -19,11 +20,8 @@ import {
 import { paramValue as benefitParam } from "../features/benefits/params";
 import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
-import { benefitsApi } from "../features/benefits/data";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import { terrainVersion } from "../features/geodata/api";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
-import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
 import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, CalcJob } from "../projects/CalcProgress";
@@ -53,7 +51,6 @@ import {
   type SavedStreetLine,
   type StreetLinesDoc,
 } from "../features/street-lines/saved";
-import { preloadRailEngine } from "../features/railways/engine";
 import { forgetSetups, loadSetups } from "../features/street-setup/model";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { formatDateTime, useI18n } from "../i18n/i18n";
@@ -329,9 +326,6 @@ export function Workspace({
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
   const [simChosen, setSim] = useState<SimView>("test");
-  // The Journey view needs a full simulation: until one has finished, it cannot be chosen.
-  const [fullSim, setFullSim] = useState(false);
-  const sim: SimView = simChosen === "journey" && !fullSim ? "test" : simChosen;
   // The story map (#290): the chapter open on the Story tab, whether it is being presented full screen, and the
   // layer list changed while presenting or by someone who cannot edit (until another chapter opens).
   const [storyPick, setStoryPickState] = useState<string | null>(null);
@@ -434,27 +428,6 @@ export function Workspace({
     typeof api.drawings === "function" ? (id: string) => api.drawings(id).then(drawnBox) : null,
   );
 
-  // The map tools read this project's imported OpenStreetMap and elevation data where it has some (ADR-0046).
-  const geodata = useMemo(() => api.geodata(projectId), [api, projectId]);
-  useEffect(() => {
-    let open = true;
-    setDataProject(projectId);
-    // An answer that arrives after the project closed, or without import state, changes nothing.
-    geodata.status().then(
-      (s) => {
-        if (!open) return;
-        setDataProject(projectId, s?.osm?.current?.id ?? null);
-        // Without import state (an older API) the heights are not kept.
-        setTerrainImports(s ? terrainVersion(s) : null);
-      },
-      () => open && setTerrainImports(null),
-    );
-    return () => {
-      open = false;
-      setDataProject(null);
-    };
-  }, [geodata, projectId]);
-
   // The plugins this project uses, their tools and the tabs the project has (useProjectPlugins.ts).
   const { activePlugins, PLUGIN_TOOLS, activeTabs, projectTabs } = useProjectPlugins(
     api,
@@ -497,77 +470,25 @@ export function Workspace({
   useEffect(() => setPreviewed(null), [projectId]);
   // A Commenter cannot change the network but can comment: the badge and the Create tab say so.
   const commenter = !editable && project?.myRole === "commenter" && !project.viaPublic;
-  const projectKey = project?.id ?? null;
-  // Comments on the project's objects: everyone who can read the project reads them; Commenters and up write.
-  const commentsApi = useMemo(
-    () => (projectKey && typeof api.comments === "function" ? api.comments(projectKey) : null),
-    [api, projectKey],
-  );
-  // New comments and replies on all the person's projects, for the bell.
-  const noticesApi = useMemo(
-    () => (typeof api.commentNotices === "function" ? api.commentNotices() : null),
-    [api],
-  );
-  const results = useMemo(
-    () => (projectKey && typeof api.results === "function" ? api.results(projectKey) : null),
-    [api, projectKey],
-  );
-  // The long calculations' answers (railway built, timetables planned, schematic laid out) are read back from the
-  // project instead of worked out on every visit (bug 14). Set while rendering, before the tabs' effects ask.
-  const answersApi = useMemo(
-    () => (typeof api.results === "function" ? api.results(projectId) : null),
-    [api, projectId],
-  );
-  keepAnswersFor(answersApi ? projectId : null, answersApi, editable);
-  useEffect(() => {
-    keepAnswersFor(answersApi ? projectId : null, answersApi, editable);
-    // The engine and the saved answers load ahead of the map data the tabs ask for.
-    preloadRailEngine();
-    return () => closeAnswers(projectId);
-    // The right to save follows `editable` from the call above while rendering.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the right to save follows `editable` from the call above while rendering
-  }, [answersApi, projectId]);
-  const simulations = useMemo(
-    () => (projectKey && typeof api.simulations === "function" ? api.simulations(projectKey) : null),
-    [api, projectKey],
-  );
-  useEffect(() => {
-    setFullSim(false);
-    if (!simulations) return;
-    let live = true;
-    void simulations.list().then(
-      (l) => live && setFullSim(hasFullSimulation(l)),
-      () => undefined,
-    );
-    return () => {
-      live = false;
-    };
-  }, [simulations]);
-  const demandRuns = useMemo(
-    () => (projectKey && typeof api.demandRuns === "function" ? api.demandRuns(projectKey) : null),
-    [api, projectKey],
-  );
-  const lineDesigns = useMemo(
-    () => (projectKey && typeof api.lineDesigns === "function" ? api.lineDesigns(projectKey) : null),
-    [api, projectKey],
-  );
-  // The project's population layers (GIS tab). `populationVersion` changes when the layer the project uses
-  // changes, so the noise map, the walk analysis and the benefit tables fetch their people again.
-  const population = useMemo(
-    () => (projectKey && typeof api.population === "function" ? api.population(projectKey) : null),
-    [api, projectKey],
-  );
-  const [populationVersion, setPopulationVersion] = useState(0);
-  const fetchPeople = useMemo(
-    () => (population ? (bbox: [number, number, number, number]) => population.grid(bbox) : undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new function when the population data changes
-    [population, populationVersion],
-  );
-  const benefitsApiOfProject = useMemo(
-    () => (population ? benefitsApi(undefined, population.catchments) : undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new API when the population data changes
-    [population, populationVersion],
-  );
+  // The project's server connections (comments, results, simulations, demand, population, map data) and what
+  // loads with them (useProjectServices.ts).
+  const {
+    geodata,
+    commentsApi,
+    noticesApi,
+    results,
+    simulations,
+    fullSim,
+    setFullSim,
+    demandRuns,
+    lineDesigns,
+    population,
+    setPopulationVersion,
+    fetchPeople,
+    benefitsApiOfProject,
+  } = useProjectServices(api, projectId, project, editable);
+  // The Journey view needs a full simulation: until one has finished, it cannot be chosen.
+  const sim: SimView = simChosen === "journey" && !fullSim ? "test" : simChosen;
 
   // What is drawn in the project, saved with it a moment after each change.
   const allDrawings = useDrawings(api, projectId, editable);
