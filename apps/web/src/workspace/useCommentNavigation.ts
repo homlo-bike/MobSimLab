@@ -165,6 +165,9 @@ export function useCommentNavigation({
     flyLater.current = null;
     flyClose(map, at);
   }, [map, onMap, tab]);
+  // The map tab a link to a place (a comment's place, a #stop) opens when no map shows: Create for people who may
+  // edit, GIS for the others.
+  const placeTab: Tab = editable ? "create" : "gis";
   /**
    * Purpose: show the object of a comment chosen in the console's Comments tab: the Create tab with the object's
    * edit tool, the object selected and the map on it. A comment with a place of its own (`at`) flies the map
@@ -179,7 +182,7 @@ export function useCommentNavigation({
       if (onMap && map) {
         flyLater.current = null;
         flyClose(map, at);
-      } else onTab("gis");
+      } else if (!onMap) onTab(placeTab);
       focusCommentObject(type, id);
       return;
     }
@@ -202,11 +205,12 @@ export function useCommentNavigation({
   openStopRef.current = (st: CommentStop) => {
     if (st.at) {
       setCommentsOf(null);
-      if (onMap && map) flyClose(map, st.at);
-      else {
-        flyLater.current = st.at;
-        onTab("create");
-      }
+      // A map tab whose map is still loading flies once it is ready, without changing the tab.
+      flyLater.current = st.at;
+      if (onMap && map) {
+        flyLater.current = null;
+        flyClose(map, st.at);
+      } else if (!onMap) onTab(placeTab);
       return;
     }
     if (st.station === undefined || !editable) return;
