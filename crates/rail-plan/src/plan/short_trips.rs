@@ -12,7 +12,7 @@ use crate::path::{arrival_dir, Place};
 
 impl<'a> Planner<'a> {
     /// Purpose: the short turns of a line that its trains can make: the line made for each
-    /// ([`LineSpec::short`]) with usable trips, a path each way, and a platform at its station
+    /// ([`crate::line::LineSpec::short`]) with usable trips, a path each way, and a platform at its station
     /// where trains can come in and leave back the way they came. A short turn whose station has
     /// none is reported ([`Issue::NoTurnTrack`]), and its trips run the whole line.
     /// Inputs: the line. Output: per usable short turn, its line and running time each way, s.
