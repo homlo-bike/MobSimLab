@@ -573,6 +573,10 @@ export type HandleView =
       index: number | null;
       lonlat: LonLat;
       level: Level;
+      /** Where a lead's straight starts: the connection, or where the easing out of a curved station ends. */
+      lead_from?: LonLat;
+      /** The lead's length up to `lead_from` (the easing out of a curved station), m. */
+      lead_from_m?: number;
     }
   | { station: number; kind: "rotate" | "bend"; lonlat: LonLat }
   | { station: number; kind: "end_taper" | "end_parallel"; end: 0 | 1; lonlat: LonLat };

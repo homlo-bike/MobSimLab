@@ -1282,7 +1282,19 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 VertexKind::Start if matches!(t.start, Anchor::Free { .. }) => "start",
                 _ => continue,
             };
-            handles.push(json!({"track": g.id, "kind": kind, "index": g.pi_of[i], "lonlat": ly.ll(*v), "level": g.vert_levels[i]}));
+            let mut h = json!({"track": g.id, "kind": kind, "index": g.pi_of[i], "lonlat": ly.ll(*v), "level": g.vert_levels[i]});
+            // Past a curved station the lead's straight starts where the easing out of it ends; the lead's
+            // length still counts from the station, so the easing's length comes with it.
+            let from = match g.kinds[i] {
+                VertexKind::LeadStart => g.verts.first().zip(g.vert_s.first().copied()),
+                VertexKind::LeadEnd => g.verts.last().zip(g.vert_s.last().map(|s| g.length - s)),
+                _ => None,
+            };
+            if let Some((f, eased)) = from {
+                h["lead_from"] = json!(ly.ll(*f));
+                h["lead_from_m"] = json!((eased * 10.0).round() / 10.0);
+            }
+            handles.push(h);
         }
     }
     for (st, doc) in dz.stations.iter().zip(&net.stations) {
