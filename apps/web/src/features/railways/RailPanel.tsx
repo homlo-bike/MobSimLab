@@ -106,6 +106,7 @@ export function RailPanel(props: Props) {
         local,
         remove: a.remove,
         signals: view.signals,
+        stations: view.stations,
       },
       {
         setRadius: (radius) => t("fix.setRadius", { radius }),

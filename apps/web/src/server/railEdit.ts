@@ -86,6 +86,7 @@ import type {
   ServiceLine,
   SignalKind,
   Station,
+  StationEnd,
   StorageRole,
   Structure,
   StructureSpan,
@@ -153,6 +154,8 @@ export interface StationProps {
   features?: string[];
   existing?: boolean;
   note?: string;
+  curve_radius_m?: number | null;
+  ends?: [StationEnd, StationEnd];
 }
 
 /** The properties of a service line an agent may set. */
@@ -576,6 +579,8 @@ const STATION_KEYS = [
   "features",
   "existing",
   "note",
+  "curve_radius_m",
+  "ends",
 ] as const satisfies readonly (keyof StationProps)[];
 const LINE_KEYS = [
   "name",

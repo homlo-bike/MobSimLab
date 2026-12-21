@@ -41,6 +41,7 @@ export function Num({
   label,
   wrap,
   plausible,
+  blankZero,
 }: {
   value: number;
   onChange: (v: number) => void;
@@ -52,19 +53,24 @@ export function Num({
   wrap?: number;
   /** The assumption library's range for this value: outside it the field is flagged, not refused. */
   plausible?: readonly [number, number];
+  /** Shown in an empty field while the value is 0 (a straight station's curve radius). */
+  blankZero?: string;
 }) {
   const { t } = useI18n();
   const hintId = useId();
   const [typed, setTyped] = useState<{ text: string; taken: boolean } | null>(null);
   const parse = (text: string) => {
-    // A field left empty or half typed (a lone "-") keeps its value.
+    // A field left empty or half typed (a lone "-") keeps its value, unless empty has a meaning (`blankZero`).
+    if (text.trim() === "" && blankZero !== undefined) return 0;
     const v = Number(text.replace(",", "."));
     return text.trim() === "" || !Number.isFinite(v) ? null : v;
   };
+  // With `blankZero`, 0 is a value of its own (such as straight) below the minimum.
+  const fit = (v: number) => (blankZero !== undefined && v === 0 ? 0 : wrapOrClamp(v, min, wrap));
   const commit = () => {
     setTyped(null);
     const v = typed && !typed.taken ? parse(typed.text) : null;
-    if (v !== null) onChange(wrapOrClamp(v, min, wrap));
+    if (v !== null) onChange(fit(v));
   };
   // Text that was taken shows only while it still is the value: another control may have changed it since.
   const text = typed && (!typed.taken || parse(typed.text) === value) ? typed.text : null;
@@ -79,10 +85,11 @@ export function Num({
           aria-describedby={outside ? hintId : undefined}
           min={wrap ? undefined : min}
           step={step}
-          value={text ?? Math.round(value * 10) / 10}
+          value={text ?? (blankZero !== undefined && value === 0 ? "" : Math.round(value * 10) / 10)}
+          placeholder={blankZero}
           onChange={(e) => {
             const v = parse(e.target.value);
-            const taken = v !== null && wrapOrClamp(v, min, wrap) === v;
+            const taken = v !== null && fit(v) === v;
             setTyped({ text: e.target.value, taken });
             if (taken && v !== value) onChange(v);
           }}

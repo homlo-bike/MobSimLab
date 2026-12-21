@@ -244,6 +244,33 @@ pub struct Station {
     /// are separate infrastructure in one drawing (a tram stop next to a metro station).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mode: Option<RailMode>,
+    /// Radius of the station's one constant curve, m: positive turns left looking along the rotation,
+    /// negative right; `None` is straight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub curve_radius_m: Option<f64>,
+    /// The two ends, behind and ahead of the rotation: parallel or tapered.
+    #[serde(default, skip_serializing_if = "StationEnd::both_parallel")]
+    pub ends: [StationEnd; 2],
+}
+
+/// One end of a station. A tapered end brings the tracks round the islands together to the normal
+/// track spacing on reverse curves, so the narrowed platform tips are not for boarding.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+pub struct StationEnd {
+    /// The tracks close up at this end.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub taper: bool,
+    /// How far past the platform end the tracks are back at the normal spacing, m; `None` is the
+    /// automatic length (reverse curves at the mode's recommended radius).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub taper_length_m: Option<f64>,
+}
+
+impl StationEnd {
+    /// Purpose: whether both ends are parallel with no length set (nothing to save).
+    pub fn both_parallel(ends: &[StationEnd; 2]) -> bool {
+        ends.iter().all(|e| *e == StationEnd::default())
+    }
 }
 
 /// Where a track begins or ends.

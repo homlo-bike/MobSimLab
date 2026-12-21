@@ -806,8 +806,8 @@ pub fn topology(dz: &Design) -> Topology {
     // Station tracks.
     for (st, doc) in dz.stations.iter().zip(&net.stations) {
         let mode = dz.station_mode(doc);
-        for (i, t) in st.tracks.iter().enumerate() {
-            let pts = with_headings(&[st.point(-st.half_len, t.n), st.point(st.half_len, t.n)]);
+        for i in 0..st.tracks.len() {
+            let pts = with_headings(&st.track_points(i));
             segs.push(Seg {
                 id: format!("s{}.{i}", st.id),
                 source: Source {
@@ -996,6 +996,8 @@ pub fn topology(dz: &Design) -> Topology {
         for (i, t) in st.tracks.iter().enumerate() {
             for (on, side) in [(t.platform_left, "left"), (t.platform_right, "right")] {
                 if on {
+                    // Trains stop along the usable part; tapered tips are too narrow to board from.
+                    let (a0, a1) = st.usable_span();
                     platforms.push(PlatformEdge {
                         id: format!("p{}.{i}.{}", st.id, &side[..1]),
                         station: st.id,
@@ -1003,9 +1005,9 @@ pub fn topology(dz: &Design) -> Topology {
                         track: i,
                         side,
                         section: format!("s{}.{i}", st.id),
-                        from_m: rd(st.half_len - st.platform_half),
-                        to_m: rd(st.half_len + st.platform_half),
-                        length_m: rd(2.0 * st.platform_half),
+                        from_m: rd(st.track_s(i, a0)),
+                        to_m: rd(st.track_s(i, a1)),
+                        length_m: rd(st.track_s(i, a1) - st.track_s(i, a0)),
                         height_mm: p.platform_height_mm,
                         mode: dz.station_mode(doc),
                     });
@@ -1978,7 +1980,7 @@ fn to_section(dz: &Design, segs: &[Seg], at: &crate::signal::SignalAt) -> Option
             let i = segs
                 .iter()
                 .position(|g| g.id == format!("s{station}.{track}"))?;
-            Some((i, x + st.half_len))
+            Some((i, st.track_s(track, x)))
         }
         SignalAt::Leg { switch, leg, x } => {
             let i = segs
@@ -2006,7 +2008,7 @@ fn to_anchor(dz: &Design, g: &Seg, x: f64) -> Option<crate::signal::SignalAt> {
             Some(SignalAt::Station {
                 station: g.source.id,
                 track: g.source.index,
-                x: x - st.half_len,
+                x: st.track_a(g.source.index, x),
             })
         }
         _ => Some(SignalAt::Leg {

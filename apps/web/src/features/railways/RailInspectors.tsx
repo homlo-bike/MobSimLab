@@ -19,6 +19,7 @@ import {
   Segmented,
 } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
+import { StationShapeInspector } from "./StationShapeInspector";
 import { ALIGN_NEAR_M, bearingOf, rotationAlongTrack, rotationOf } from "./stationAlign";
 import type { Network, Signal, SignalKind, Station, Switch } from "./types";
 
@@ -266,6 +267,7 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
           }}
         />
       )}
+      {sv?.shape && <StationShapeInspector st={st} shape={sv.shape} set={set} />}
       <span className="text-slate-700">{t("station.features")}</span>
       <SymbolPicker
         options={STATION_FEATURES}

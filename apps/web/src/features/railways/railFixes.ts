@@ -2,7 +2,7 @@ import type { EngineMsg } from "../../i18n/engine";
 import type { CheckFix } from "../../shell/checks";
 import type { Selection } from "./editorState";
 import { addChangeover, kindOf, updateSignal } from "./doc";
-import type { IssueView, Level, LonLat, Network, Pi, SignalView, Track } from "./types";
+import type { IssueView, Level, LonLat, Network, Pi, SignalView, StationView, Track } from "./types";
 
 /** How far from a finding's place a track's corner point may be and still be the one it is about, m. */
 const AT_POINT_M = 2;
@@ -48,6 +48,8 @@ export interface FixActions {
   remove: (id: number) => void;
   /** The plan's signals, generated ones too, so a finding on one can select it. */
   signals?: SignalView[];
+  /** The built stations, so a fix can allow for their shape (tapered tips are not usable platform). */
+  stations?: StationView[];
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals?: () => void;
 }
@@ -364,7 +366,10 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
       const train = metresArg(i.msg, "train");
       const tol = metresArg(i.msg, "tolerance");
       if (!st || train === null || tol === null) return selectRef();
-      const need = Math.ceil(train + tol);
+      // Tapered tips are too narrow to board from, so the platform grows by what they take.
+      const shape = a.stations?.find((x) => x.id === st.id)?.shape;
+      const tips = shape ? Math.max(0, shape.platform_length_m - shape.usable_platform_m) : 0;
+      const need = Math.ceil(train + tol + tips);
       return {
         fixes: [
           {

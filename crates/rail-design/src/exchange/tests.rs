@@ -66,6 +66,8 @@ fn network() -> Network {
         island_platforms: 0,
         platform_length_m: 160.0,
         mode: None,
+        curve_radius_m: None,
+        ends: Default::default(),
     });
     n.tracks.push(track(
         2,

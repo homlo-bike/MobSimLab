@@ -31,6 +31,8 @@ fn branch_topology() -> String {
         island_platforms: 0,
         platform_length_m: len,
         mode: None,
+        curve_radius_m: None,
+        ends: Default::default(),
     });
     let t = net.tracks.iter_mut().find(|t| t.id == 6).unwrap();
     t.usage = TrackUse::Running;
