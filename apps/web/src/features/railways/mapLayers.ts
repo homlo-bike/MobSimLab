@@ -285,7 +285,11 @@ export function ensureRailLayers(
         source: `${P}platforms`,
         minzoom: 14,
         filter: atZ(z, ["==", ["geometry-type"], "Polygon"] as FilterSpecification),
-        paint: { "fill-color": COLORS.platform, "fill-outline-color": "#bfb38f" },
+        // Tapered tips are too narrow to board from: drawn darker, outside the usable platform.
+        paint: {
+          "fill-color": ["match", ["get", "kind"], "platform_tip", "#c4b68c", COLORS.platform],
+          "fill-outline-color": "#bfb38f",
+        },
       },
       {
         id: `${P}z${z}-platform-edges`,

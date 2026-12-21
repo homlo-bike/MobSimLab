@@ -108,6 +108,7 @@
   modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
   messages:
     - rail.station.platform_curved
+    - rail.station.taper_tight
     - rail.terrain.station_street_falls
   fields: [platform_min_radius_m]
   cite: EU TSI INF

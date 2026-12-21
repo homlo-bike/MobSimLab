@@ -157,8 +157,8 @@ pub fn missing_tiles(dz: &Design, terrain: &Terrain) -> Vec<(i32, i32)> {
         }
     }
     for st in &dz.stations {
-        add(st.point(-st.half_len, 0.0));
-        add(st.point(st.half_len, 0.0));
+        add(st.point(st.end_a(0), 0.0));
+        add(st.point(st.end_a(1), 0.0));
     }
     want.into_iter()
         .filter(|(x, y)| !terrain.has_tile(*x, *y))
@@ -396,10 +396,10 @@ pub fn profiles(dz: &mut Design, terrain: &Terrain) {
             continue;
         };
         let p = dz.params_for(dz.station_mode(doc)).clone();
-        let s = stations_along(2.0 * st.half_len);
+        let s = stations_along(st.end_a(1) - st.end_a(0));
         let raw: Vec<Option<f64>> = s
             .iter()
-            .map(|a| ground(st.point(a - st.half_len, 0.0)))
+            .map(|a| ground(st.point(a + st.end_a(0), 0.0)))
             .collect();
         let Some(filled) = fill(&s, &raw) else {
             continue;

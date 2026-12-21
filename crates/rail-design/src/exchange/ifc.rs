@@ -440,13 +440,22 @@ fn station(w: &mut W, c: &Ctx, s: &StationOut, railway_place: u32) -> (u32, u32,
         st(&s.name)
     ));
     let mut platforms = Vec::new();
-    for (i, (n0, n1, half)) in s.platforms.iter().enumerate() {
-        let centre = w.place2(P2::new(0.0, (n0 + n1) / 2.0), 0.0);
-        let prof = w.add(format!(
-            "IFCRECTANGLEPROFILEDEF(.AREA.,$,#{centre},{},{})",
-            r(2.0 * half),
-            r((n1 - n0).abs())
-        ));
+    for (i, ring) in s.platforms.iter().enumerate() {
+        // The outline follows a curved or tapered platform; a closed polyline repeats its first point.
+        let mut ids: Vec<String> = ring
+            .iter()
+            .map(|q| {
+                format!(
+                    "#{}",
+                    w.add(format!("IFCCARTESIANPOINT(({},{}))", r(q.x), r(q.y)))
+                )
+            })
+            .collect();
+        if let Some(first) = ids.first().cloned() {
+            ids.push(first);
+        }
+        let poly = w.add(format!("IFCPOLYLINE(({}))", ids.join(",")));
+        let prof = w.add(format!("IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,#{poly})"));
         let pos = w.place3(P2::new(0.0, 0.0), 0.0, 0.0);
         let up = w.add("IFCDIRECTION((0.,0.,1.))");
         let solid = w.add(format!(

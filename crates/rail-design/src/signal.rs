@@ -229,11 +229,11 @@ pub fn locate(dz: &Design, at: &SignalAt) -> Option<(P2, f64)> {
         }
         SignalAt::Station { station, track, x } => {
             let st = dz.station(station)?;
-            let t = st.tracks.get(track)?;
-            if x.abs() > st.half_len + 0.5 {
+            st.tracks.get(track)?;
+            if x < st.end_a(0) - 0.5 || x > st.end_a(1) + 0.5 {
                 return None;
             }
-            Some((st.point(x, t.n), st.u.heading()))
+            Some((st.point(x, st.track_n(track, x)), st.dir_at(x).heading()))
         }
         SignalAt::Leg { switch, leg, x } => {
             let sw = dz.switch(switch)?;
@@ -318,9 +318,9 @@ pub fn nearest_anchor(dz: &Design, q: P2, max_m: f64) -> Option<(SignalAt, f64)>
         }
     }
     for st in &dz.stations {
-        let x = q.sub(st.centre).dot(st.u).clamp(-st.half_len, st.half_len);
-        for (track, t) in st.tracks.iter().enumerate() {
-            let d = st.point(x, t.n).sub(q).len();
+        let x = st.local(q).0.clamp(st.end_a(0), st.end_a(1));
+        for track in 0..st.tracks.len() {
+            let d = st.point(x, st.track_n(track, x)).sub(q).len();
             take(
                 SignalAt::Station {
                     station: st.id,

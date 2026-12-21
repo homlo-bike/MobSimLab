@@ -44,6 +44,12 @@ vi.mock("maplibre-gl", () => ({
     getLngLat() {
       return this.m.at;
     }
+    setOffset() {
+      return this;
+    }
+    getElement() {
+      return this.m.el ?? document.createElement("div");
+    }
     remove() {
       this.m.removed = true;
     }
@@ -887,6 +893,7 @@ function fakeMap(center: { lng: number; lat: number } = { lng: ORIGIN[0], lat: O
       refresh(t);
     },
     getZoom: () => 16,
+    getBearing: () => 0,
     getCenter: () => center,
     getBounds: () => ({
       getWest: () => ORIGIN[0] - 0.01,

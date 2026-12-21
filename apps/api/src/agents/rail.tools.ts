@@ -135,6 +135,21 @@ const madeMembers = members.describe(
     "with scenario, only that one and those after it",
 );
 
+/** One end of a station: parallel (taper false or absent) or tapered. */
+const stationEnd = z.strictObject({
+  taper: z.boolean().optional(),
+  taper_length_m: z
+    .number()
+    .min(0)
+    .max(500)
+    .nullable()
+    .optional()
+    .describe(
+      "how far past the platform end the tracks are back at the normal spacing, m; null or absent: automatic " +
+        "(curves at the mode's recommended radius). Shorter than the mode's tightest curves allow, the taper reaches into the platform",
+    ),
+});
+
 const stationFields = {
   name: z.string().trim().min(1).max(120).optional(),
   rotation_deg: z
@@ -149,6 +164,24 @@ const stationFields = {
   side_platforms: z.number().int().min(0).max(4).optional(),
   island_platforms: z.number().int().min(0).max(6).optional(),
   platform_length_m: z.number().min(10).max(800).optional(),
+  curve_radius_m: z
+    .number()
+    .finite()
+    .refine((r) => Math.abs(r) >= 10, "a curve radius is at least 10 m")
+    .nullable()
+    .optional()
+    .describe(
+      "the station's one constant curve, m: positive turns left looking along rotation_deg, negative right; null: " +
+        "straight. Never tighter than the mode allows; platforms tighter than the mode's platform minimum are warned",
+    ),
+  ends: z
+    .tuple([stationEnd, stationEnd])
+    .optional()
+    .describe(
+      "the ends behind and ahead of rotation_deg. A tapered end brings the tracks round an island platform together " +
+        "to the normal track spacing, so a double track joins without spreading; the narrowed platform tip is not " +
+        "for boarding. Only stations with an island platform can taper",
+    ),
   mode: mode.nullable().optional().describe("the station's railway system; null: the network's"),
   features: z
     .array(
@@ -453,6 +486,8 @@ const docStation = z.strictObject({
   side_platforms: z.number().int().min(0).max(4),
   island_platforms: z.number().int().min(0).max(6),
   platform_length_m: z.number().min(10).max(800),
+  curve_radius_m: stationFields.curve_radius_m,
+  ends: stationFields.ends,
   mode: stationFields.mode,
   features: stationFields.features,
   existing: z.boolean().optional(),

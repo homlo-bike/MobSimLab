@@ -18,6 +18,8 @@ fn station(id: u32, x: f64, side: u8, island: u8) -> Station {
         island_platforms: island,
         platform_length_m: 170.0,
         mode: None,
+        curve_radius_m: None,
+        ends: Default::default(),
     }
 }
 
