@@ -96,9 +96,37 @@ export async function send<T>(
   return (await res.json()) as T;
 }
 
-/** Purpose: GET a JSON resource with the session cookie. */
+/**
+ * How long after the person last used the page (a key, click, touch or scroll) the page's own reads count as
+ * background: they no longer push the session's 12-hour idle timeout forward, so a tab left open does not stay
+ * signed in for good (the server reads the BACKGROUND_HEADER).
+ */
+export const IDLE_AFTER_MS = 5 * 60_000;
+const BACKGROUND_HEADER = "X-MSL-Background";
+let lastInput = Date.now();
+if (typeof window !== "undefined")
+  for (const e of ["pointerdown", "keydown", "wheel", "touchstart"])
+    window.addEventListener(e, () => (lastInput = Date.now()), { capture: true, passive: true });
+
+/** Purpose: whether the person has used the page in the last IDLE_AFTER_MS (`now` for tests). */
+export function personActive(now = Date.now()): boolean {
+  return now - lastInput < IDLE_AFTER_MS;
+}
+
+/**
+ * Purpose: the `headers` a read the page makes on its own (a poll) spreads into its fetch options: the background
+ * header while the person is away from the page, else nothing.
+ */
+export function backgroundHeaders(): { headers?: Record<string, string> } {
+  return personActive() ? {} : { headers: { [BACKGROUND_HEADER]: "1" } };
+}
+
+/**
+ * Purpose: GET a JSON resource with the session cookie. While the person is away from the page (`personActive`),
+ * the request is marked as the page's own, so polls do not keep the session alive.
+ */
 export async function get<T>(path: string): Promise<T> {
-  const res = await fetch(path, { credentials: "same-origin" });
+  const res = await fetch(path, { credentials: "same-origin", ...backgroundHeaders() });
   if (!res.ok) throw await apiError(res, `GET ${path}`);
   return (await res.json()) as T;
 }

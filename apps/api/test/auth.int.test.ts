@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { Kysely, PostgresDialect } from "kysely";
 import { OAuth2Server } from "oauth2-mock-server";
@@ -316,5 +317,38 @@ describe("sign-in, setup mode and audit", () => {
     const again = session(await signIn("alice"));
     expect((await me(again)).user.picture).toBeNull();
     expect((await request(server()).get("/api/auth/picture").set("Cookie", again)).status).toBe(404);
+  });
+
+  it("leaves the idle timeout alone for the page's background reads", async () => {
+    const res = await signIn("alice");
+    const cookie = session(res);
+    const token = cookieValue(res, "msl_session")!;
+    const sql = await db.superuser();
+    try {
+      const hash = createHash("sha256").update(token).digest();
+      const idle = async () =>
+        (
+          await sql.query<{ idle: Date }>(
+            "SELECT idle_expires_at AS idle FROM iam.session WHERE token_hash = $1",
+            [hash],
+          )
+        ).rows[0]!.idle.getTime();
+      // As if the person last used the app ten minutes ago.
+      await sql.query(
+        "UPDATE iam.session SET last_seen_at = now() - interval '10 minutes', idle_expires_at = idle_expires_at - interval '10 minutes' WHERE token_hash = $1",
+        [hash],
+      );
+      const before = await idle();
+      const background = await request(server())
+        .get("/api/auth/me")
+        .set("Cookie", cookie)
+        .set("X-MSL-Background", "1");
+      expect(background.body.user).toBeDefined();
+      expect(await idle()).toBe(before);
+      await request(server()).get("/api/auth/me").set("Cookie", cookie);
+      expect(await idle()).toBeGreaterThan(before);
+    } finally {
+      await sql.end();
+    }
   });
 });
