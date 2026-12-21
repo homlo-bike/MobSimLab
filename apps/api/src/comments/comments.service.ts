@@ -24,6 +24,10 @@ const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
  * Placed on the map (migration 0039): a map pin (its id made by the server), an OpenStreetMap street (the way's
  * id) and a junction (its OSM node ids, smallest first, joined by commas). These keep a point, so they show where they were whatever the map data says now.
  */
+/** Refusal to an agent deleting a thread that others replied to (the replies would go with it). */
+export const OTHERS_REPLIED =
+  "others replied to this thread, and deleting its first comment deletes their replies; only people may do that";
+
 export const COMMENT_OBJECT_TYPES = [
   "station",
   "track",
@@ -357,20 +361,43 @@ export class CommentsService {
   }
 
   /**
-   * Purpose: delete a comment. Its author (while they may comment) or the project's Owners and Editors. Deleting a
-   * thread's first comment deletes its replies. Audit `comment.deleted` with the number of replies removed.
+   * Purpose: delete a comment. Its author (while they may comment) or the project's Owners and Editors. An agent
+   * deletes only the comments it wrote itself: not its person's own, nor others' as their Owner or Editor, nor a
+   * thread whose replies are not all its own. Deleting a thread's first comment deletes its replies. Audit `comment.deleted` with the number of
+   * replies removed.
    */
   async remove(actor: ProjectActor, projectId: string, id: string): Promise<void> {
     await this.db.transaction().execute(async (tx) => {
       const role = await this.projects.commentAccess(actor, projectId, tx, true);
       const c = await this.row(tx, projectId, id);
-      if (c.author_id !== actor.userId && role !== "owner" && role !== "editor")
-        throw new ForbiddenException("you can only delete your own comments");
+      // A person's own include those their agents wrote for them; an agent's own are only those it wrote.
+      const mine =
+        c.author_id === actor.userId && (!actor.agent || c.connection_id === actor.agent.connectionId);
+      const moderator = !actor.agent && (role === "owner" || role === "editor");
+      if (!mine && !moderator) throw new ForbiddenException("you can only delete your own comments");
       const replies = await tx
         .selectFrom("collab.comment")
         .select((eb) => eb.fn.countAll<number>().as("n"))
         .where("parent_id", "=", id)
         .executeTakeFirstOrThrow();
+      // Deleting a thread's first comment deletes its replies, so an agent may do it only when they are all its own.
+      if (actor.agent) {
+        const others = await tx
+          .selectFrom("collab.comment")
+          .select("id")
+          .where("parent_id", "=", id)
+          .where((eb) =>
+            eb.or([
+              eb("author_id", "is", null),
+              eb("author_id", "!=", actor.userId),
+              eb("connection_id", "is", null),
+              eb("connection_id", "!=", actor.agent!.connectionId),
+            ]),
+          )
+          .limit(1)
+          .executeTakeFirst();
+        if (others) throw new ForbiddenException(OTHERS_REPLIED);
+      }
       await tx.deleteFrom("collab.comment").where("id", "=", id).execute();
       await this.projects.logProject(
         actor,

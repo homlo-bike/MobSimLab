@@ -4,10 +4,10 @@ import { NotFoundException } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import { Server } from "socket.io";
 import { io as connect, type Socket as ClientSocket } from "socket.io-client";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cookieValue, LIVE_PATH, LiveGateway } from "../src/collab/live.gateway";
 import { LiveHub } from "../src/collab/live.hub";
-import { argsShape, placeOf, toolWhere } from "../src/agents/live";
+import { argsShape, placeOf, showAgentAt, toolWhere } from "../src/agents/live";
 import { registerLiveTools } from "../src/agents/live.tools";
 import { SessionService } from "../src/auth/session.service";
 import { APP_CONFIG } from "../src/config/config.module";
@@ -483,5 +483,43 @@ describe("the gateway in a Nest app", () => {
     } finally {
       await app.close();
     }
+  });
+});
+
+describe("an agent shown in a project's live view", () => {
+  const calling = (project: string) => ({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: { name: "read_project_data", arguments: { project_id: project } },
+  });
+  const show = async (principal: Record<string, unknown>, project: string) => {
+    const agentActive = vi.fn();
+    const userDb = {
+      selectFrom: () => ({
+        select: () => ({ where: () => ({ executeTakeFirst: async () => ({ display_name: "Ana" }) }) }),
+      }),
+    };
+    const authorize = vi.fn(async () => "editor");
+    await showAgentAt(
+      { agentActive } as never,
+      userDb as never,
+      { authorize } as never,
+      { userId: "u1", role: "user", connectionId: "c1", clientName: "Claude", ...principal } as never,
+      calling(project),
+    );
+    return agentActive;
+  };
+
+  it("shows a connection that may use the project", async () => {
+    expect(await show({}, P1)).toHaveBeenCalledWith(P1, expect.objectContaining({ connectionId: "c1" }));
+    expect(await show({ projectAccess: { [P1]: "read" } }, P1)).toHaveBeenCalled();
+  });
+
+  it("does not show a connection its person blocked from the project", async () => {
+    expect(await show({ projectAccess: { [P1]: "none" } }, P1)).not.toHaveBeenCalled();
+    expect(await show({ defaultAccess: "none" }, P1)).not.toHaveBeenCalled();
+    // Blocked by default, but allowed in this one project.
+    expect(await show({ defaultAccess: "none", projectAccess: { [P1]: "propose" } }, P1)).toHaveBeenCalled();
   });
 });

@@ -223,7 +223,7 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   private async recheck(socket: Socket): Promise<void> {
     const data = socket.data as LiveData;
     try {
-      const session = await this.sessions.resolve(data.token);
+      const session = await this.sessions.resolve(data.token, new Date(), false);
       if (!session || session.actor.userId !== data.userId || !can(session.actor, "projects.read"))
         throw new Error("session ended");
       data.actor = { ...data.actor, role: session.actor.role };
