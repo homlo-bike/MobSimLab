@@ -9,6 +9,7 @@ import { useProjectSettings } from "./useProjectSettings";
 import { useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
 import { type Build, SUGGEST_LINES, useCreateTools } from "./useCreateTools";
+import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -142,16 +143,9 @@ import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { MapComments } from "../features/comments/MapComments";
-import { type CommentStop, ObjectComments, objectKey } from "../features/comments/Comments";
-import type { ProjectComment } from "../features/comments/api";
-import { focusCommentObject } from "../features/comments/focus";
-import { commentableObjects, CommentsPanel } from "../features/comments/CommentsPanel";
-import {
-  type CommentNotice,
-  openCommentsLater,
-  takePendingComments,
-  useCommentNotices,
-} from "../features/comments/notices";
+import { ObjectComments, objectKey } from "../features/comments/Comments";
+import { CommentsPanel } from "../features/comments/CommentsPanel";
+import { useCommentNotices } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
 import { ClimateKeeper } from "./ClimateKeeper";
@@ -293,11 +287,6 @@ export function Workspace({
     onTourReady?.(() => setTouring(true));
     return () => onTourReady?.(null);
   }, [onTourReady]);
-  // The object whose comments show in a dialog: a notice in the bell was chosen.
-  const [commentsOf, setCommentsOf] = useState<{ type: CommentNotice["objectType"]; id: string } | null>(
-    null,
-  );
-  useEffect(() => setCommentsOf(takePendingComments(projectId)), [projectId]);
   useEffect(() => {
     setRailTopology(null);
   }, [projectId]);
@@ -572,30 +561,6 @@ export function Workspace({
   const streetRules = useByValue(streetRulesFrom, preferences);
   // Road depots shared by the street lines (depot tool).
   const depotsDoc = drawings.doc<DepotsDoc>("depots");
-  // The names of the objects that can carry comments, for the bell's notices and the comments dialog.
-  const commentLabels = useMemo(
-    () =>
-      new Map(
-        commentableObjects(t, railway, streetLines, depotsDoc).map((o) => [objectKey(o.type, o.id), o.label]),
-      ),
-    [t, railway, streetLines, depotsDoc],
-  );
-  const noticeLabel = useCallback(
-    (n: CommentNotice) =>
-      n.projectId === projectId ? (commentLabels.get(objectKey(n.objectType, n.objectId)) ?? null) : null,
-    [commentLabels, projectId],
-  );
-  // A chosen notice opens its object's comments, here or in its own project, and is then read.
-  const openNotice = useCallback(
-    (n: CommentNotice) => {
-      if (n.projectId === projectId) setCommentsOf({ type: n.objectType, id: n.objectId });
-      else {
-        openCommentsLater(n.projectId, n.objectType, n.objectId);
-        onOpenProject?.(n.projectId);
-      }
-    },
-    [projectId, onOpenProject],
-  );
   // The person's chat with their AI agents in this project, for the console's Agents tab.
   const chatApi = useMemo(
     () => (!STATIC_VIEWER && typeof api.agentChat === "function" ? api.agentChat(projectId) : null),
@@ -606,55 +571,6 @@ export function Workspace({
     [live.chatPing, live.connected],
   );
   const agentChat = useAgentChat(chatApi, projectId, chatLive);
-  // The new comments for the console's Comments tab (App settings), where comments can be followed.
-  // The stops a rail or street service line's comments can name with "#": the line's stations, or its stops.
-  const lineStops = useCallback(
-    (type: CommentNotice["objectType"], id: string): CommentStop[] | null => {
-      if (type === "service-line") {
-        const line = railway?.lines?.find((l) => l.id === id);
-        if (!line) return null;
-        return [...new Set(line.stations)].flatMap((sid) => {
-          const st = railway?.stations.find((x) => x.id === sid);
-          return st ? [{ name: st.name?.trim() || t("rail.stationN", { id: sid }), station: sid }] : [];
-        });
-      }
-      if (type === "street-line") {
-        const line = streetLines?.lines.find((l) => l.id === id);
-        if (!line) return null;
-        let n = 0;
-        return line.points.flatMap((p) =>
-          p.kind === "via" ? [] : [{ name: p.name?.trim() || t("comments.stopN", { n: ++n }), at: p.lonlat }],
-        );
-      }
-      return null;
-    },
-    [railway, streetLines, t],
-  );
-  const openStopRef = useRef<((st: CommentStop) => void) | null>(null);
-  // Choosing a thread there shows its object (openComment, set further down once the tools' state is known).
-  const openCommentRef = useRef<((c: ProjectComment) => void) | null>(null);
-  const consoleComments = noticesApi
-    ? {
-        notices,
-        onOpenNotice: openNotice,
-        objectLabel: noticeLabel,
-        projectId,
-        labelOf: (type: CommentNotice["objectType"], id: string) =>
-          commentLabels.get(objectKey(type, id)) ?? null,
-        onOpenObject: (c: ProjectComment) => openCommentRef.current?.(c),
-      }
-    : undefined;
-  // While an object's comments are open, its new comments count as read.
-  const { comments: noticeList, markRead } = notices;
-  useEffect(() => {
-    if (!commentsOf) return;
-    const ids = noticeList
-      .filter(
-        (n) => n.projectId === projectId && n.objectType === commentsOf.type && n.objectId === commentsOf.id,
-      )
-      .map((n) => n.id);
-    if (ids.length) markRead({ ids });
-  }, [commentsOf, noticeList, markRead, projectId]);
   // What the project's preferences, country and fleet set for every tool (useProjectSettings.ts).
   const {
     currencyState,
@@ -796,79 +712,38 @@ export function Workspace({
     pluginTools: PLUGIN_TOOLS,
     t,
   });
-  // Where the map flies once a map tab is open, for a comment with a place of its own (a map pin, a street).
-  const flyLater = useRef<[number, number] | null>(null);
-  useEffect(() => {
-    const at = flyLater.current;
-    if (!at || !map || !onMap) return;
-    flyLater.current = null;
-    map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 17) });
-  }, [map, onMap, tab]);
-  /**
-   * Purpose: show the object of a comment chosen in the console's Comments tab: the Create tab with the object's
-   * edit tool, the object selected and the map on it. A comment with a place of its own (`at`) flies the map
-   * there. People who cannot edit get the object's comments in a window instead.
-   */
-  openCommentRef.current = (c: ProjectComment) => {
-    const type = c.objectType;
-    const id = c.objectId;
-    const at = c.at;
-    if (at) {
-      flyLater.current = at;
-      if (onMap && map) {
-        flyLater.current = null;
-        map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 17) });
-      } else onTab("gis");
-      focusCommentObject(type, id);
-      return;
-    }
-    if (!editable) return setCommentsOf({ type, id });
-    if (tab !== "create") onTab("create");
-    if (type === "street-line") {
-      const i = savedStreet.findIndex((l) => l.id === id);
-      setBuild("street");
-      // Opening the line brings the map onto it.
-      if (i >= 0) switchStreet(i);
-      return;
-    }
-    setBuild(type === "depot" ? "depots" : "rail");
-    focusCommentObject(type, id);
-  };
-  /**
-   * Purpose: show a stop a service line's comment names with "#": a street stop on the map, a station selected in
-   * the railway tool (for people who may open it).
-   */
-  openStopRef.current = (st: CommentStop) => {
-    if (st.at) {
-      setCommentsOf(null);
-      if (onMap && map) map.flyTo({ center: st.at, zoom: Math.max(map.getZoom(), 17) });
-      else {
-        flyLater.current = st.at;
-        onTab("create");
-      }
-      return;
-    }
-    if (st.station === undefined || !editable) return;
-    setCommentsOf(null);
-    if (tab !== "create") onTab("create");
-    setBuild("rail");
-    focusCommentObject("station", st.station);
-  };
-  /** Purpose: open the tool a check in the bell belongs to (Create tab), so the check can show its element. */
-  const reopenCheck = (source: string) => {
-    if (source === "project-area") return onTab("preferences");
-    // Stop spacing is measured in the GIS tab's walk analysis, which shows every pair of stops.
-    if (source === "stop-spacing" || source === "transfer-walk") return onTab("gis");
-    if (source === "platform-width" || source === "custom-rules") return onTab("preferences");
-    if (source === "stop-length" || source === "stop-step" || source === "brt-corridor") return onTab("gis");
-    if (tab !== "create") onTab("create");
-    if (source === "street") {
-      const i = savedStreet.findIndex((l) => l.id === lastStreetLine.current);
-      setBuild("street");
-      if (i >= 0 && i !== editedStreet) switchStreet(i);
-    } else if (source === "rail" || source === "depots" || PLUGIN_TOOLS.some((x) => x.id === source))
-      setBuild(source);
-  };
+  // Comments and checks chosen in the bell or the console: the labels of the objects they are on, and opening
+  // each in its tab and tool (useCommentNavigation.ts).
+  const {
+    commentsOf,
+    setCommentsOf,
+    commentLabels,
+    commentObjects,
+    lineStops,
+    openStopRef,
+    consoleComments,
+    reopenCheck,
+  } = useCommentNavigation({
+    projectId,
+    t,
+    railway,
+    streetLines,
+    depotsDoc,
+    noticesApi,
+    notices,
+    onOpenProject,
+    map,
+    onMap,
+    tab,
+    onTab,
+    editable,
+    savedStreet,
+    setBuild,
+    switchStreet,
+    editedStreet,
+    lastStreetLine,
+    pluginTools: PLUGIN_TOOLS,
+  });
   // Cmd+Z (Ctrl+Z) undoes the last change to a drawing; Cmd+Shift+Z or Ctrl+Y makes it again. In a text field
   // the field's own undo applies.
   const undoRef = useRef(drawings);
@@ -1755,7 +1630,7 @@ export function Workspace({
                   </p>
                   {drawings.loaded && (
                     <div className="mt-5 border-t border-slate-200 pt-5">
-                      <CommentsPanel objects={commentableObjects(t, railway, streetLines, depotsDoc)} />
+                      <CommentsPanel objects={commentObjects} />
                     </div>
                   )}
                 </div>
