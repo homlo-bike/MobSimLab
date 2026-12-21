@@ -14,6 +14,7 @@ import {
   USER_AGENT,
 } from "../gateway/public-fetch";
 import { AgentRefusal } from "./raw";
+import { agentToolSlots } from "./tool-slots";
 
 /**
  * A file an agent hands to an import (batch 6): sent in the call (text, or base64 for binary files such as a GTFS
@@ -141,15 +142,19 @@ export async function readAgentFile(
   o: FileFetchOptions = {},
 ): Promise<{ name: string; bytes: Buffer }> {
   if ("content" in f) return { name: f.name, bytes: inline(f, max) };
-  const { res, url } = await openLink(f.url, o);
-  let bytes: Buffer | null;
-  try {
-    bytes = await readLimited(res, max);
-  } catch {
-    throw new AgentFileError("the download stopped before the end");
-  }
-  if (!bytes) throw new AgentFileError(`the file is larger than ${Math.round(max / 1e6)} MB`);
-  return { name: f.name ?? nameOf(url, fallbackName), bytes };
+  const link = f.url;
+  // The download waits on the other server, so the call gives its tool slot to other agents meanwhile (M8).
+  return agentToolSlots.outside(async () => {
+    const { res, url } = await openLink(link, o);
+    let bytes: Buffer | null;
+    try {
+      bytes = await readLimited(res, max);
+    } catch {
+      throw new AgentFileError("the download stopped before the end");
+    }
+    if (!bytes) throw new AgentFileError(`the file is larger than ${Math.round(max / 1e6)} MB`);
+    return { name: f.name ?? nameOf(url, fallbackName), bytes };
+  });
 }
 
 /**
@@ -193,7 +198,8 @@ export async function saveAgentFile(
     },
   });
   try {
-    await pipeline(body, limit, createWriteStream(file));
+    // A download: the call gives its tool slot to other agents meanwhile (M8).
+    await agentToolSlots.outside(() => pipeline(body, limit, createWriteStream(file)));
   } catch (e) {
     await remove();
     if (e instanceof AgentFileError) throw e;

@@ -35,6 +35,13 @@ export const ACTIVE_MS = 3_000;
 const QUEUE_CHECK_MS = 1_000;
 /** Largest message, bytes: a large city's railway or a batch of street tiles. */
 const MAX_MESSAGE = 200 * 1024 * 1024;
+/**
+ * Most messages an engine keeps while it waits for a slot, and most engines one person may have waiting. Without
+ * them a page could queue messages of up to MAX_MESSAGE each until the API ran out of memory (code review
+ * 2026-12-21, M3).
+ */
+export const MAX_WAITING_MESSAGES = 16;
+export const MAX_QUEUED_PER_USER = 16;
 /** How long the server waits for a page to answer its heartbeat before it closes the connection, ms. */
 export const PING_TIMEOUT_MS = 90_000;
 
@@ -131,6 +138,15 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
   ) {}
 
   afterInit(server: Server): void {
+    // Check the page at the first HTTP request, before Socket.IO reads any message: a message may be up to
+    // MAX_MESSAGE, and without this a caller who is not signed in could send them before `admit` refused the
+    // connection (code review 2026-12-21, M3).
+    server.engine.opts.allowRequest = (req, done) => {
+      void this.signedIn(req.headers.origin, req.headers.cookie).then(
+        (ok) => done(ok ? null : "not signed in", ok !== null),
+        () => done("not signed in", false),
+      );
+    };
     server.use((socket, next) => {
       void this.admit(socket).then(
         (ok) => next(ok ? undefined : new Error("not signed in")),
@@ -141,15 +157,25 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
 
   /** Purpose: let a connection in only from the instance's own page, with a valid session. */
   private async admit(socket: Socket): Promise<boolean> {
-    if (socket.handshake.headers.origin !== this.config.publicUrl.origin) {
-      this.log.warn("compute connection refused: cross-origin", { module: "compute" });
-      return false;
-    }
-    const token = cookieValue(socket.handshake.headers.cookie, this.sessions.cookieName);
-    const session = token ? await this.sessions.resolve(token) : null;
-    if (!token || !session || !can(session.actor, "projects.read")) return false;
-    socket.data = { token, userId: session.actor.userId, engines: new Map() } satisfies ComputeData;
+    const signed = await this.signedIn(socket.handshake.headers.origin, socket.handshake.headers.cookie);
+    if (!signed) return false;
+    socket.data = { ...signed, engines: new Map() } satisfies ComputeData;
     return true;
+  }
+
+  /** Purpose: the session of a request from the instance's own page, or null. */
+  private async signedIn(
+    origin: string | undefined,
+    cookie: string | undefined,
+  ): Promise<{ token: string; userId: string } | null> {
+    if (origin !== this.config.publicUrl.origin) {
+      this.log.warn("compute connection refused: cross-origin", { module: "compute" });
+      return null;
+    }
+    const token = cookieValue(cookie, this.sessions.cookieName);
+    const session = token ? await this.sessions.resolve(token) : null;
+    if (!token || !session || !can(session.actor, "projects.read")) return null;
+    return { token, userId: session.actor.userId };
   }
 
   handleConnection(socket: Socket): void {
@@ -195,7 +221,16 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     });
     const busy = this.working();
     if (busy < this.limits.slots && !this.queue.length) this.start(socket, id);
-    else {
+    else if (
+      this.queue.filter((q) => (q.socket.data as ComputeData).userId === data.userId).length >=
+      MAX_QUEUED_PER_USER
+    ) {
+      data.engines.delete(id);
+      socket.emit("fail", {
+        id,
+        message: `the server is busy and ${MAX_QUEUED_PER_USER} of your calculations already wait; try again later`,
+      });
+    } else {
       this.queue.push({ socket, id });
       this.watchQueue();
       this.log.info(`engine ${worker} waits for a free slot (${busy} of ${this.limits.slots} busy)`, {
@@ -281,6 +316,14 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       return;
     }
     if (!e.thread) {
+      if (e.waiting.length >= MAX_WAITING_MESSAGES) {
+        this.end(
+          socket,
+          b.data.id,
+          "too many messages were sent while the calculation waited for the server",
+        );
+        return;
+      }
       e.waiting.push(b.data.data);
       return;
     }

@@ -578,7 +578,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
                   : ""),
             );
           try {
-            next = applyPatch(got.doc, a.patch);
+            next = applyPatch(got.doc, a.patch, MAX_DRAWING_BYTES);
           } catch (e) {
             if (e instanceof PatchError)
               throw new ProjectToolError(`the patch was not applied: ${e.message}`);

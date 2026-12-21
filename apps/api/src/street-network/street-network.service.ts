@@ -8,8 +8,9 @@ import { type Bbox, waterQuery, waterShapes } from "./water";
 import { crossingsQuery, waterCrossings } from "./water-crossings";
 import { ClashRuns } from "./clash-runs";
 
-/** Street tiles use this web-mercator zoom: about 2.4 km × 2.4 km at the equator, 1.5 km at 50° N. */
-export const TILE_ZOOM = 14;
+import { TILE_ZOOM } from "./tiles";
+
+export { MAX_TILE_LIST, TILE_ZOOM, TooManyTilesError, tileCount, tileRange, tilesFor } from "./tiles";
 const CACHE_TILES = 256;
 
 /** Road classes the street line router can use (see crates/street-routing `way_info`). */
@@ -466,20 +467,6 @@ export function destinations(json: string): DestinationPoint[] {
 
 function clean<T extends object>(o: T): Partial<T> {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
-}
-
-/** Purpose: the zoom-14 tiles `[x, y]` covering a bounding box `[west, south, east, north]`. */
-export function tilesFor(bbox: [number, number, number, number], z = TILE_ZOOM): [number, number][] {
-  const n = 2 ** z;
-  const tx = (lon: number) => Math.min(n - 1, Math.max(0, Math.floor(((lon + 180) / 360) * n)));
-  const ty = (lat: number) => {
-    const r = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
-    return Math.min(n - 1, Math.max(0, Math.floor(((1 - Math.asinh(Math.tan(r)) / Math.PI) / 2) * n)));
-  };
-  const out: [number, number][] = [];
-  for (let x = tx(bbox[0]); x <= tx(bbox[2]); x++)
-    for (let y = ty(bbox[3]); y <= ty(bbox[1]); y++) out.push([x, y]);
-  return out;
 }
 
 /** Purpose: a tile's box as `[west, south, east, north]`. */

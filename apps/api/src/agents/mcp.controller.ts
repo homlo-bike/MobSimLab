@@ -148,6 +148,7 @@ export class McpController {
         ...(this.mslab ? { mslab: this.mslab } : {}),
       },
       imports: {
+        projects: this.projects,
         ...(this.geodata ? { geodata: this.geodata } : {}),
         ...(this.layers ? { layers: this.layers } : {}),
         projectRuns: this.projectRuns,

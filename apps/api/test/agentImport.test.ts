@@ -196,6 +196,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
       projectRuns,
       regions: { benefits, projects: projectsSvc },
       files: { fetchImpl },
+      projects: projectsSvc,
     },
     instanceName: "Test",
     listing: over.listing ?? false,
@@ -210,7 +211,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     const t = r.content[0]?.text ?? "";
     return { isError: r.isError ?? false, text: t, json: r.isError ? null : (JSON.parse(t) as Loose) };
   };
-  return { client, call, geodata, layers, projectRuns, projectsSvc, benefits };
+  return { client, call, geodata, layers, projectRuns, projectsSvc, benefits, fetchImpl };
 }
 
 describe("import tools", () => {
@@ -261,6 +262,25 @@ describe("import tools", () => {
     });
     expect(local.isError).toBe(true);
     expect(local.text).toContain("public https address");
+  });
+
+  it("check the project before a link is downloaded (M7)", async () => {
+    const { call, fetchImpl, geodata, projectRuns } = await connect(["project:write"]);
+    const other = "33333333-3333-4333-8333-333333333333";
+    const osm = await call("import_osm", {
+      project_id: other,
+      source: "file",
+      file: { url: "https://download.example.org/city.osm.pbf" },
+    });
+    expect(osm.isError).toBe(true);
+    const feed = await call("import_gtfs_feed", {
+      project_id: other,
+      file: { url: "https://feeds.example.org/city-gtfs.zip" },
+    });
+    expect(feed.isError).toBe(true);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(geodata.uploadPbf).not.toHaveBeenCalled();
+    expect(projectRuns.fileImport).not.toHaveBeenCalled();
   });
 
   it("import elevation and population, and manage the layers", async () => {

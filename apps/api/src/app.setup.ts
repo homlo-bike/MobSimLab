@@ -17,6 +17,7 @@ import { LOGGER } from "./logging/logger";
 import { requestLog } from "./logging/request-log";
 import { ApiMessageFilter } from "./i18n/api-message.filter";
 import { refuseNulInBody, refuseNulInJson, refuseNulInUrl } from "./http/nul";
+import { signedInFirst } from "./http/signed-in-first";
 
 /**
  * The only other sites the browser loads from: the basemap tile servers, including NASA GIBS for the bundled
@@ -100,6 +101,34 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // Before the routes and the app's files (main.ts), so both go out compressed.
   app.use(compressResponses());
   app.use(cookieParser());
+  const sessions = app.get(SessionService);
+  const apiTokens = app.get(ApiTokenService);
+  /** Whether a request comes from a signed-in person: an API token, or a session from the instance's page. */
+  const signedIn = async (req: Request): Promise<boolean> => {
+    const apiToken = bearerApiToken(req.header("authorization"));
+    if (apiToken) return (await apiTokens.resolve(apiToken)) !== null;
+    const token = (req.cookies as Record<string, string> | undefined)?.[sessions.cookieName];
+    if (!token || !sameOrigin(req, config.publicUrl.origin)) return false;
+    return (await sessions.resolve(token)) !== null;
+  };
+  // Large bodies are read only for a signed-in caller (code review 2026-12-21, M4): before every parser below.
+  app.use(
+    [
+      "/api/projects/:id/drawings",
+      "/api/terrain",
+      "/api/projects/:id/area",
+      "/api/area/estimate",
+      "/api/street-network/building-clashes",
+      "/api/projects/:id/population/catchments",
+      "/api/benefits/population",
+      "/api/projects/:id/simulation-runs",
+      "/api/projects/:id/plugins/:pluginId/run",
+      "/api/projects/:id/results",
+      "/api/admin/plugins",
+      "/api/projects/:id/population/uploads",
+    ],
+    signedInFirst(signedIn),
+  );
   // Drawings are whole documents (a railway design can be a few MB), terrain requests carry every track
   // of a design, a simulation run carries the topology and lines it runs; every other route keeps the
   // 100 kB default.
@@ -125,8 +154,6 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   app.use("/api/admin/plugins", raw({ type: "application/octet-stream", limit: "10mb" }));
   // A .mslab project file (ADR-0021) is uploaded as the raw file, up to MOBSIMLAB_MSLAB_MAX_MB (at most 1 GB),
   // written to a temporary file rather than memory; the sandboxed reader checks it.
-  const sessions = app.get(SessionService);
-  const apiTokens = app.get(ApiTokenService);
   app.use(
     "/api/projects/import",
     // The route's own checks (AccessGuard), made before a byte is written (code review S3).

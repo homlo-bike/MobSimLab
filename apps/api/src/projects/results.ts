@@ -158,6 +158,9 @@ export class ProjectResultsService {
       throw new BadRequestException("The result must be gzip-compressed JSON");
     if (body.length > MAX_RESULT_BYTES) throw new BadRequestException("The result is too large");
     if (!INPUTS_PATTERN.test(inputs)) throw new BadRequestException("Bad input fingerprint");
+    // Checked before the body is unpacked (up to MAX_RESULT_UNPACKED_BYTES of work), so only someone who may
+    // save it makes the server do that (code review 2026-12-21, M5); checked again below, under the lock.
+    await this.projects.access(actor, projectId, "edit");
     const unpacked = await unpackedSize(body, MAX_RESULT_UNPACKED_BYTES);
     if (unpacked === "damaged") throw new BadRequestException("The result must be gzip-compressed JSON");
     if (unpacked === "too-large") throw new BadRequestException("The result is too large");

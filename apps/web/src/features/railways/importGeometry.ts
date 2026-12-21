@@ -150,7 +150,9 @@ export async function readGeometryFile(name: string, bytes: Uint8Array): Promise
   try {
     if (ending === "kmz") {
       // A KMZ is a zip with one main KML (doc.kml by convention) and perhaps more beside it.
-      const files = await readZip(bytes, (n) => n.toLowerCase().endsWith(".kml"));
+      // Unpacked at most 4 times the largest file read: a small zip bomb would fill the memory (code review
+      // 2026-12-21, M6; agents import KMZ files on the server).
+      const files = await readZip(bytes, (n) => n.toLowerCase().endsWith(".kml"), 4 * MAX_IMPORT_BYTES);
       lines = Object.values(files).flatMap(linesFromKml);
     } else if (ending === "kml") lines = linesFromKml(text());
     else lines = linesFromGeoJson(JSON.parse(text()));

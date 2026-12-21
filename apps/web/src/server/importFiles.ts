@@ -20,7 +20,7 @@ import { fleetFrom, readVehicleFile, withOwnVehicles, type UploadResult } from "
 import { loadWasmGtfs } from "../features/gtfs/engine";
 import { gtfsAvailable, MAX_DOC_BYTES, MAX_FEEDS } from "../features/gtfs/GtfsSection";
 import type { GtfsFeed, GtfsNetworkDoc } from "../features/gtfs/types";
-import { readZip } from "../features/gtfs/zip";
+import { readZip, ZipTooLargeError } from "../features/gtfs/zip";
 import { emptyNetwork, isEmptyDrawing } from "../features/railways/doc";
 import {
   addImportedLines,
@@ -77,6 +77,12 @@ export interface ImportDocs {
 }
 
 const text = (f: ImportedFile) => new TextDecoder().decode(f.bytes).replace(/^\uFEFF/, "");
+/**
+ * Most bytes a GTFS feed an agent imports may unpack to (its .txt files together): well below the longest string
+ * the engine holds (about 512 million characters) and the memory of the thread that reads it.
+ */
+export const MAX_GTFS_UNPACKED_BYTES = 256 * 1024 * 1024;
+
 const mb = (n: number) => Math.round(n / 1e5) / 10;
 
 /**
@@ -98,7 +104,19 @@ export async function importFile(
         throw new Error(
           tNow("jp.gtfs.tooLarge", { mb: mb(ask.file.bytes.length), max: mb(importer.maxBytes) }),
         );
-      const files = await readZip(ask.file.bytes);
+      // The unpacked text is capped too: only the packed size was checked, so a small zip bomb could fill the
+      // server's memory (code review 2026-12-21, M6).
+      let files: Record<string, string>;
+      try {
+        files = await readZip(ask.file.bytes, undefined, MAX_GTFS_UNPACKED_BYTES);
+      } catch (e) {
+        if (e instanceof ZipTooLargeError)
+          throw new Error(
+            `the GTFS feed unpacks to more than ${mb(MAX_GTFS_UNPACKED_BYTES)} MB, more than an agent's import reads; import it on the page instead`,
+            { cause: e },
+          );
+        throw e;
+      }
       const engine = await loadWasmGtfs();
       let got;
       try {
