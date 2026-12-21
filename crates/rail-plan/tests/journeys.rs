@@ -3,6 +3,7 @@
 //! the trains at a stop named like the station.
 
 mod common;
+mod snapshot;
 
 use journey_planner::timetable::{
     FrequencyPattern, PatternStop, Period, PeriodKind, Route, Stop, Timetable,
@@ -60,6 +61,7 @@ fn rail_timetable() -> (Timetable, LocalTm, Imported) {
     let (imp, m) = design();
     let line = shuttle(&m);
     let p = plan(&m, &[line], &PlanParams::default()).unwrap();
+    snapshot::check("journeys-rail-timetable", &p);
     assert!(p.issues.is_empty(), "{:?}", p.issues);
     let origin = imp.origin.expect("export has an origin");
     let routes = [RouteInfo {

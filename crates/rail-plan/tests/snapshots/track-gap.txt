@@ -1,0 +1,28 @@
+hash a4dfad3353e01c54
+vehicles 0
+runs 0
+
+
+issues
+  {"NoPath":{"direction":0,"gap":{"args":{"at":"C","from":"A","next":"D"},"key":"rail.plan.gap_does_not_lead_on"},"line":"r1"}}
+  {"NoPath":{"direction":1,"gap":{"args":{"at":"C","from":"E","next":"B"},"key":"rail.plan.gap_does_not_lead_on"},"line":"r1"}}
+
+stabling at the start
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []
+
+stabling at the end
+  s1.0: []
+  s1.1: []
+  s1.2: []
+  s1.3: []
+  s5.0: []
+  s5.1: []
+  s5.2: []
+  s5.3: []

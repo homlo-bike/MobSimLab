@@ -1,4 +1,5 @@
 mod common;
+mod snapshot;
 
 use std::collections::BTreeMap;
 use std::sync::OnceLock;
@@ -15,7 +16,11 @@ fn model() -> &'static Model {
 
 fn day() -> &'static Plan {
     static P: OnceLock<Plan> = OnceLock::new();
-    P.get_or_init(|| plan(model(), &[common::metro_m1()], &PlanParams::default()).unwrap())
+    P.get_or_init(|| {
+        let p = plan(model(), &[common::metro_m1()], &PlanParams::default()).unwrap();
+        snapshot::check("metro-m1-day", &p);
+        p
+    })
 }
 
 fn ids() -> Vec<String> {
@@ -208,6 +213,7 @@ fn trains_come_to_an_end_station_siding_from_an_overnight_track() {
     let mut line = common::metro_m1();
     line.layover = vec!["es1".into(), "es2".into()];
     let p = plan(m, &[line], &PlanParams::default()).unwrap();
+    snapshot::check("m1-end-station-siding", &p);
     for t in ["es1", "es2"] {
         assert!(
             p.stabling_start.get(t).is_none_or(|v| v.is_empty()),
@@ -276,6 +282,7 @@ fn a_headway_step_keeps_the_trains_apart() {
         band(6.0, 8.0, 600.0),
     ];
     let p = plan(model(), &[l.clone()], &PlanParams::default()).unwrap();
+    snapshot::check("m1-headway-step", &p);
     let mut deps: Vec<f64> = p
         .runs
         .iter()
@@ -313,6 +320,7 @@ fn trains_are_put_away_on_sidings_rather_than_in_a_terminal_platform() {
         }
     }
     let p = plan(m, &[line], &PlanParams::default()).unwrap();
+    snapshot::check("m1-sidings-not-platforms", &p);
     let pull_ins: Vec<_> = p
         .runs
         .iter()
@@ -347,6 +355,7 @@ fn a_train_only_serves_lines_that_run_its_kind_of_train() {
         b.from_s += 150.0;
     }
     let p = plan(m, &[m1, short], &PlanParams::default()).unwrap();
+    snapshot::check("m1-with-short-line-by-train-kind", &p);
     let mut len: BTreeMap<usize, f64> = BTreeMap::new();
     for r in &p.runs {
         let was = *len.entry(r.vehicle).or_insert(r.run.train.length_m);

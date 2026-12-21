@@ -2,6 +2,8 @@
 //! either side of the two through tracks. The ICE keeps its times; regional trains wait in a
 //! station for it to pass.
 
+mod snapshot;
+
 use rail_model::topology::{import_json, ImportOptions};
 use rail_model::Model;
 use rail_plan::{
@@ -105,6 +107,7 @@ fn regional_trains_wait_in_a_station_for_the_ice_to_pass() {
     let specs: Vec<LineSpec> = lines().iter().map(|l| line_spec(l, &m)).collect();
     assert!(specs[1].priority > specs[0].priority);
     let ranked = run(&specs, &m);
+    snapshot::check("overtaking-ranked", &ranked);
     // Ranked alike, the trains do not give way to each other.
     let alike: Vec<LineSpec> = specs
         .iter()
@@ -112,6 +115,7 @@ fn regional_trains_wait_in_a_station_for_the_ice_to_pass() {
         .map(|s| LineSpec { priority: 2, ..s })
         .collect();
     let same = run(&alike, &m);
+    snapshot::check("overtaking-ranked-alike", &same);
     assert!(
         trips(&ranked, 1) > trips(&same, 1),
         "ICE trips {} ranked, {} alike",
@@ -158,5 +162,7 @@ fn regional_trains_wait_in_a_station_for_the_ice_to_pass() {
         max_overtake_wait_s: 0.0,
         ..PlanParams::default()
     };
-    assert_eq!(waits(&plan(&m, &specs, &no_wait).unwrap()), 0);
+    let p = plan(&m, &specs, &no_wait).unwrap();
+    snapshot::check("overtaking-no-wait", &p);
+    assert_eq!(waits(&p), 0);
 }
