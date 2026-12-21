@@ -943,10 +943,21 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       },
       annotations: write,
     },
+    // It saves the project's scenarios, so it needs leave to change the project, and it acts as the agent: an
+    // agent that proposes its changes puts the scenarios into its proposal, and its session can undo them.
     run(
-      "simulation:run",
+      "project:write",
       async (a: { project_id: string; run_id: string; options: number[]; names?: string[] }) =>
-        d.designs.saveOptions(actor, a.project_id, a.run_id, a.options, a.names),
+        d.designs.saveOptions(
+          {
+            ...actor,
+            agent: { connectionId: h.connectionId, client: h.clientName, tool: "save_line_design_options" },
+          },
+          a.project_id,
+          a.run_id,
+          a.options,
+          a.names,
+        ),
     ),
   );
 

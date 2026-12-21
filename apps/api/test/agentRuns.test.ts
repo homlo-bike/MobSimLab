@@ -257,6 +257,28 @@ describe("run tools", () => {
     );
   });
 
+  it("save line design options only with leave to change the project, as the agent", async () => {
+    const saveOptions = vi.fn(async () => ({ scenarios: [], version: 2 }));
+    const args = { project_id: PROJECT, run_id: RUN, options: [1] };
+    // Running simulations does not include saving the project's scenarios.
+    const runner = await connect(["simulation:run"], {}, {}, { designs: { saveOptions } });
+    expect((await runner.call("save_line_design_options", args)).text).toContain("project:write");
+    expect(saveOptions).not.toHaveBeenCalled();
+    const writer = await connect(["project:write"], {}, {}, { designs: { saveOptions } });
+    expect((await writer.call("save_line_design_options", args)).isError).toBe(false);
+    // The agent is named, so a proposing agent's save goes into its proposal and its session can undo it.
+    expect(saveOptions).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: "u1",
+        agent: { connectionId: "c1", client: "Claude", tool: "save_line_design_options" },
+      }),
+      PROJECT,
+      RUN,
+      [1],
+      undefined,
+    );
+  });
+
   it("start a run as the agent's connection, under its limit of runs at once", async () => {
     const start = vi.fn(async () => detail());
     const { call, projects } = await connect(["simulation:run"], { start });

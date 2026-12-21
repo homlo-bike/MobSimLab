@@ -72,9 +72,11 @@ export class SessionService {
   /**
    * Purpose: look up a session from its cookie value.
    * Output: the session context, or null when unknown, revoked, expired, or the user is deleted.
-   * Side effects: slides the idle expiry forward.
+   * Side effects: slides the idle expiry forward, unless `touch` is false: a background recheck (an open live
+   * connection checking that its session still holds) is not the person using the app, so it must not keep an
+   * unattended tab signed in past the idle timeout.
    */
-  async resolve(token: string, now = new Date()): Promise<SessionContext | null> {
+  async resolve(token: string, now = new Date(), touch = true): Promise<SessionContext | null> {
     const tokenHash = hashToken(token);
     const row = await this.db
       .selectFrom("iam.session as s")
@@ -85,7 +87,7 @@ export class SessionService {
       .executeTakeFirst();
     if (!row || row.revoked_at || row.status === "deleted") return null;
     if (row.idle_expires_at <= now || row.absolute_expires_at <= now) return null;
-    if (now.getTime() - row.last_seen_at.getTime() > TOUCH_MS) {
+    if (touch && now.getTime() - row.last_seen_at.getTime() > TOUCH_MS) {
       await this.db
         .updateTable("iam.session")
         .set({ last_seen_at: now, idle_expires_at: new Date(now.getTime() + IDLE_MS) })

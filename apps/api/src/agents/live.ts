@@ -158,6 +158,8 @@ export async function showAgentAt(
       const projectId = c.arguments.project_id;
       // A session works in its own projects only; a call naming another is refused and shows nowhere.
       if (p.sessionProjects !== undefined && !(p.sessionProjects ?? []).includes(projectId)) continue;
+      // Nor does a connection its person blocked from the project (Connected agents: no access).
+      if ((p.projectAccess?.[projectId] ?? p.defaultAccess ?? "write") === "none") continue;
       try {
         await projects.authorize(
           { userId: p.userId, role: p.role, ipHash: null, requestId: null },
