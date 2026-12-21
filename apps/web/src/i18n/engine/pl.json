@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "nieklasyfikowana",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "tor odstawczy",
+  "rail.alignment.no_room_to_ease": "{track}: brak miejsca na łagodne wyjście ze stacji na łuku przed pierwszym zakrętem. Odsuń punkt zakrętu dalej.",
   "rail.alignment.radius_below_minimum": "Promień łuku {radius} jest mniejszy od minimum {minimum} dla: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Promień łuku {radius} jest mniejszy od minimum {minimum} dla: {what} (za mało miejsca między punktami).",
   "rail.alignment.radius_below_recommended": "Promień łuku {radius} jest mniejszy od zalecanego {recommended}; pociągi zwalniają tu do {speed}.",

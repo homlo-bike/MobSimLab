@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "غیر درجہ بند سڑک",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "کھڑا کرنے کی پٹری",
+  "rail.alignment.no_room_to_ease": "{track}: پہلے موڑ سے پہلے خمیدہ اسٹیشن سے آہستہ نکلنے کی جگہ نہیں۔ موڑ کا نقطہ مزید دور لے جائیں۔",
   "rail.alignment.radius_below_minimum": "موڑ کا رداس {radius}، {what} کے لیے کم از کم {minimum} سے کم ہے۔",
   "rail.alignment.radius_below_minimum_squeezed": "موڑ کا رداس {radius}، {what} کے لیے کم از کم {minimum} سے کم ہے (نقاط کے درمیان کافی جگہ نہیں)۔",
   "rail.alignment.radius_below_recommended": "موڑ کا رداس {radius} تجویز کردہ {recommended} سے کم ہے؛ یہاں ٹرینیں {speed} تک سست ہو جاتی ہیں۔",

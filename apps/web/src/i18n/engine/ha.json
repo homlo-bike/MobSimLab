@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "titi mara rukuni",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "dogon ajiya",
+  "rail.alignment.no_room_to_ease": "{track}: babu wurin fita a hankali daga tashar mai lanƙwasa kafin lanƙwasa ta farko. Matsar da wurin lanƙwasa nesa.",
   "rail.alignment.radius_below_minimum": "Rabin diamita na lanƙwasa {radius} ya gaza mafi ƙanƙanta {minimum} ga {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Rabin diamita na lanƙwasa {radius} ya gaza mafi ƙanƙanta {minimum} ga {what} (babu isasshen sarari tsakanin wuraren).",
   "rail.alignment.radius_below_recommended": "Rabin diamita na lanƙwasa {radius} ya gaza wanda ake ba da shawara {recommended}; jiragen ƙasa suna rage gudu zuwa {speed} a nan.",

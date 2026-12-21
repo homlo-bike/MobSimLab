@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "toifasiz",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "turish yoʻli",
+  "rail.alignment.no_room_to_ease": "{track}: birinchi burilishdan oldin egri bekatdan silliq chiqishga joy yo‘q. Burilish nuqtasini uzoqroqqa suring.",
   "rail.alignment.radius_below_minimum": "Egrilik radiusi {radius} eng kichik qiymat {minimum} dan kam (qayerda: {what}).",
   "rail.alignment.radius_below_minimum_squeezed": "Egrilik radiusi {radius} eng kichik qiymat {minimum} dan kam (qayerda: {what}; nuqtalar orasida joy yetarli emas).",
   "rail.alignment.radius_below_recommended": "Egrilik radiusi {radius} tavsiya etilgan {recommended} dan kam; bu yerda poyezdlar {speed} gacha sekinlashadi.",

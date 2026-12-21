@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "국지 도로",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "유치선",
+  "rail.alignment.no_room_to_ease": "{track}: 첫 굽은 지점 전에 곡선 역에서 완만하게 빠져나갈 여유가 없습니다. 굽은 지점을 더 멀리 옮기세요.",
   "rail.alignment.radius_below_minimum": "곡선 반경 {radius}이(가) {what}의 최소값 {minimum}보다 작습니다.",
   "rail.alignment.radius_below_minimum_squeezed": "곡선 반경 {radius}이(가) {what}의 최소값 {minimum}보다 작습니다(점 사이에 공간이 부족합니다).",
   "rail.alignment.radius_below_recommended": "곡선 반경 {radius}이(가) 권장값 {recommended}보다 작습니다. 이 구간에서 열차는 {speed}까지 감속합니다.",

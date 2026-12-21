@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "títì tí a kò pín sí ẹ̀ka",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "ojú irin ìpaǹkọ̀",
+  "rail.alignment.no_room_to_ease": "{track}: kò sí àyè láti jáde díẹ̀díẹ̀ kúrò ní ibùdó tí ó tẹ̀ kí títẹ̀ àkọ́kọ́ tó dé. Sún ojú títẹ̀ náà síwájú sí i.",
   "rail.alignment.radius_below_minimum": "Rédíọ̀sì ìtẹ̀ {radius} kéré sí èyí tó kéré jù, {minimum}, fún {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Rédíọ̀sì ìtẹ̀ {radius} kéré sí èyí tó kéré jù, {minimum}, fún {what} (ààyè kò tó láàrin àwọn ojú àmì).",
   "rail.alignment.radius_below_recommended": "Rédíọ̀sì ìtẹ̀ {radius} kéré sí èyí tí a gbà nímọ̀ràn, {recommended}; àwọn ọkọ̀ ojú irin ń dín ìyára kù sí {speed} níbí.",

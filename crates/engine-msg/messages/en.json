@@ -124,6 +124,7 @@
   "osm.highway.unclassified": "unclassified",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "storage track",
+  "rail.alignment.no_room_to_ease": "{track}: no room to ease out of the curved station before the first bend. Move the bend point further out.",
   "rail.alignment.radius_below_minimum": "Curve radius {radius} is below the {minimum} minimum for {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Curve radius {radius} is below the {minimum} minimum for {what} (not enough room between the points).",
   "rail.alignment.radius_below_recommended": "Curve radius {radius} is below the recommended {recommended}; trains slow to {speed} here.",

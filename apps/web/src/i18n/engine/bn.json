@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "অশ্রেণিবদ্ধ রাস্তা",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "রাখার ট্র্যাক",
+  "rail.alignment.no_room_to_ease": "{track}: প্রথম বাঁকের আগে বাঁকা স্টেশন থেকে ধীরে বের হওয়ার জায়গা নেই। বাঁকের বিন্দু আরও দূরে সরান।",
   "rail.alignment.radius_below_minimum": "বাঁকের ব্যাসার্ধ {radius}, যা {what}-এর জন্য ন্যূনতম {minimum}-এর কম।",
   "rail.alignment.radius_below_minimum_squeezed": "বাঁকের ব্যাসার্ধ {radius}, যা {what}-এর জন্য ন্যূনতম {minimum}-এর কম (বিন্দুগুলোর মধ্যে যথেষ্ট জায়গা নেই)।",
   "rail.alignment.radius_below_recommended": "বাঁকের ব্যাসার্ধ {radius}, যা প্রস্তাবিত {recommended}-এর কম; এখানে ট্রেন {speed}-এ ধীর হয়।",

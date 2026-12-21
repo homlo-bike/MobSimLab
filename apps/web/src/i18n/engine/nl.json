@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "ongeclassificeerde weg",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "een opstelspoor",
+  "rail.alignment.no_room_to_ease": "{track}: geen ruimte om vóór de eerste bocht geleidelijk uit het gebogen station te komen. Verplaats het bochtpunt verder naar buiten.",
   "rail.alignment.radius_below_minimum": "Boogstraal {radius} ligt onder het minimum van {minimum} voor {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Boogstraal {radius} ligt onder het minimum van {minimum} voor {what} (niet genoeg ruimte tussen de punten).",
   "rail.alignment.radius_below_recommended": "Boogstraal {radius} ligt onder de aanbevolen {recommended}; treinen remmen hier af tot {speed}.",

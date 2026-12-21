@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "ያልተመደበ መንገድ",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "የማቆያ ሐዲድ",
+  "rail.alignment.no_room_to_ease": "{track}፦ ከመጀመሪያው መታጠፊያ በፊት ከተጠማዘዘው ጣቢያ ቀስ ብሎ ለመውጣት ቦታ የለም። የመታጠፊያውን ነጥብ ወደ ውጭ ያርቁ።",
   "rail.alignment.radius_below_minimum": "የኩርባ ራዲየስ {radius} ለ{what} ከሚያስፈልገው ዝቅተኛ {minimum} በታች ነው።",
   "rail.alignment.radius_below_minimum_squeezed": "የኩርባ ራዲየስ {radius} ለ{what} ከሚያስፈልገው ዝቅተኛ {minimum} በታች ነው (በነጥቦቹ መካከል በቂ ቦታ የለም)።",
   "rail.alignment.radius_below_recommended": "የኩርባ ራዲየስ {radius} ከሚመከረው {recommended} በታች ነው፤ ባቡሮች እዚህ ወደ {speed} ይቀንሳሉ።",

@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "未分级道路",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "停车线",
+  "rail.alignment.no_room_to_ease": "{track}：在第一个弯道之前没有空间从弯曲车站平缓驶出。请把弯道点移得更远。",
   "rail.alignment.radius_below_minimum": "曲线半径 {radius} 低于{what}的最小值 {minimum}。",
   "rail.alignment.radius_below_minimum_squeezed": "曲线半径 {radius} 低于{what}的最小值 {minimum}（点之间空间不足）。",
   "rail.alignment.radius_below_recommended": "曲线半径 {radius} 低于推荐值 {recommended}；列车在此处降速至 {speed}。",

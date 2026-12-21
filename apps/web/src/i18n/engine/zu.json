@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "umgwaqo ongahlukanisiwe",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "ujantshi wokugcina izitimela",
+  "rail.alignment.no_room_to_ease": "{track}: asikho isikhala sokuphuma kancane esiteshini esigobile ngaphambi kwejika lokuqala. Hambisa iphuzu lejika liye kude.",
   "rail.alignment.radius_below_minimum": "I-radius yejika engu-{radius} ingaphansi kokuncane kakhulu okungu-{minimum} kwe-{what}.",
   "rail.alignment.radius_below_minimum_squeezed": "I-radius yejika engu-{radius} ingaphansi kokuncane kakhulu okungu-{minimum} kwe-{what} (asikho isikhala esanele phakathi kwamaphuzu).",
   "rail.alignment.radius_below_recommended": "I-radius yejika engu-{radius} ingaphansi kwenconyiwe engu-{recommended}; izitimela zehlela ku-{speed} lapha.",

@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "жіктелмеген жол",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "тұрақ жолы",
+  "rail.alignment.no_room_to_ease": "{track}: бірінші бұрылысқа дейін қисық бекеттен біртіндеп шығуға орын жоқ. Бұрылыс нүктесін әріге жылжытыңыз.",
   "rail.alignment.radius_below_minimum": "Қисық радиусы {radius} ең кіші мәннен ({minimum}) төмен, қолданылуы: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Қисық радиусы {radius} ең кіші мәннен ({minimum}) төмен, қолданылуы: {what} (нүктелер арасында орын жеткіліксіз).",
   "rail.alignment.radius_below_recommended": "Қисық радиусы {radius} ұсынылатын мәннен ({recommended}) төмен; пойыздар мұнда жылдамдықты {speed} дейін азайтады.",

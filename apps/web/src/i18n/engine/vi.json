@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "đường chưa phân cấp",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "đường ray đỗ tàu",
+  "rail.alignment.no_room_to_ease": "{track}: không đủ chỗ để ra dần khỏi ga cong trước khúc cua đầu tiên. Hãy dời điểm cua ra xa hơn.",
   "rail.alignment.radius_below_minimum": "Bán kính đường cong {radius} nhỏ hơn mức tối thiểu {minimum} cho {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Bán kính đường cong {radius} nhỏ hơn mức tối thiểu {minimum} cho {what} (không đủ chỗ giữa các điểm).",
   "rail.alignment.radius_below_recommended": "Bán kính đường cong {radius} nhỏ hơn mức khuyến nghị {recommended}; tàu phải giảm tốc xuống {speed} tại đây.",

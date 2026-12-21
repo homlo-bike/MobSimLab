@@ -270,6 +270,7 @@
   "osm.highway.unclassified": "வகைப்படுத்தப்படாத",
   "rail.alignment.for_speed": "{speed}",
   "rail.alignment.for_storage_track": "நிறுத்தி வைக்கும் தண்டவாளம்",
+  "rail.alignment.no_room_to_ease": "{track}: முதல் வளைவுக்கு முன் வளைந்த நிலையத்திலிருந்து மெதுவாக வெளியேற இடமில்லை. வளைவுப் புள்ளியை இன்னும் தள்ளி நகர்த்தவும்.",
   "rail.alignment.radius_below_minimum": "வளைவு ஆரம் {radius}, {what} க்கான குறைந்தபட்சம் {minimum} ஐவிடக் குறைவு.",
   "rail.alignment.radius_below_minimum_squeezed": "வளைவு ஆரம் {radius}, {what} க்கான குறைந்தபட்சம் {minimum} ஐவிடக் குறைவு (புள்ளிகளுக்கு இடையே போதிய இடம் இல்லை).",
   "rail.alignment.radius_below_recommended": "வளைவு ஆரம் {radius}, பரிந்துரைக்கப்பட்ட {recommended} ஐவிடக் குறைவு; இங்கு ரயில்கள் {speed} க்கு வேகம் குறைக்கின்றன.",
