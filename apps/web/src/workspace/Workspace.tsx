@@ -7,6 +7,7 @@ import { useProjectPlugins } from "./useProjectPlugins";
 import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { useCalculatedResults } from "./useCalculatedResults";
+import { useStoryMap } from "./useStoryMap";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -93,7 +94,7 @@ import { EmptyLineChecks } from "../features/street-lines/EmptyLineChecks";
 import { CustomRuleChecks } from "./CustomRuleChecks";
 import { JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
-import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
+import { isOn, type LayerStack } from "../map/layerStack";
 import { LayerStackContext } from "../map/layerStackContext";
 import { PinnedLayers, PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
@@ -104,18 +105,7 @@ import { OtherModesLayer } from "./OtherModesLayer";
 import { OtherProjectLayers } from "./OtherProjectLayers";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
 import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
-import {
-  type Chapter,
-  chapterFrom,
-  chaptersOf,
-  type ChapterDraft,
-  splitDraft,
-  withDraft,
-  showView,
-  type StoryDoc,
-  viewOf,
-  withoutView,
-} from "../features/story/story";
+import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
@@ -275,15 +265,6 @@ export function Workspace({
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
   const [simChosen, setSim] = useState<SimView>("test");
-  // The story map (#290): the chapter open on the Story tab, whether it is being presented full screen, and the
-  // layer list changed while presenting or by someone who cannot edit (until another chapter opens).
-  const [storyPick, setStoryPickState] = useState<string | null>(null);
-  const [presenting, setPresenting] = useState(false);
-  const [storyLocal, setStoryLocal] = useState<LayerStack | null>(null);
-  const setStoryPick = useCallback((id: string | null) => {
-    setStoryPickState(id);
-    setStoryLocal(null);
-  }, []);
   // The group of tables shown in the Tables tab, and its scrolling area (back to the top on a change).
   const [tablesView, setTablesView] = useState("network");
   // The section chosen in each group of the Tables tab; a group opens on its first section.
@@ -778,45 +759,21 @@ export function Workspace({
     }),
     [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc, commentsApi],
   );
-  const ownStack = useMemo(() => asLayerStack(layerStack), [layerStack]);
-  // The story map (#290): on the Story tab the chapter open shows its own layer list. Owners and Editors change
-  // that chapter's layers in Map layers; others (and anyone while presenting) change them until another chapter.
-  const storyDoc = drawings.doc<StoryDoc>("story");
-  // A chapter just added is saved only once its title or text is written.
-  const [storyDraft, setStoryDraft] = useState<ChapterDraft | null>(null);
-  const madeChapter = useRef<Chapter | null>(null);
-  useEffect(() => setStoryDraft(null), [projectId]);
-  const savedChapters = useMemo(() => chaptersOf(storyDoc), [storyDoc]);
-  const chapters = useMemo(() => withDraft(savedChapters, storyDraft), [savedChapters, storyDraft]);
-  const storyChapter = tab === "story" ? (chapters.find((c) => c.id === storyPick) ?? null) : null;
-  const chapterStack = useMemo(
-    () => (storyChapter ? asLayerStack(storyChapter.layers) : null),
-    [storyChapter],
-  );
-  const stack = (storyChapter && storyLocal) ?? chapterStack ?? ownStack;
-  const saveChapters =
-    editable && drawings.loaded
-      ? (next: Chapter[]) => {
-          // The chapter "Add chapter" just made is unwritten too.
-          const made = madeChapter.current;
-          madeChapter.current = null;
-          const at = made ? next.findIndex((c) => c.id === made.id) : -1;
-          const before = storyDraft ?? (made && at >= 0 ? { chapter: made, at } : null);
-          const { save, draft } = splitDraft(next, before);
-          setStoryDraft(draft);
-          if (JSON.stringify(save) !== JSON.stringify(savedChapters))
-            drawings.set("story", { chapters: save } satisfies StoryDoc);
-        }
-      : undefined;
-  const stackSink = useRef<((next: LayerStack) => void) | undefined>(undefined);
-  stackSink.current = storyChapter
-    ? saveChapters && !presenting
-      ? (next) => saveChapters(chapters.map((c) => (c.id === storyChapter.id ? { ...c, layers: next } : c)))
-      : setStoryLocal
-    : onLayerStack;
-  const canStack = Boolean(stackSink.current);
-  // The same function on every render, so the map does not lay out its layers again for nothing.
-  const onStack = useCallback((next: LayerStack) => stackSink.current?.(next), []);
+  // The story map (#290): its chapters, the one open, presenting it, and the layer list the map shows
+  // (useStoryMap.ts).
+  const {
+    setStoryPick,
+    setPresenting,
+    chapters,
+    storyChapter,
+    stack,
+    saveChapters,
+    madeChapter,
+    canStack,
+    onStack,
+    storyShown,
+    startStory,
+  } = useStoryMap({ projectId, tab, editable, drawings, map, layerStack, onLayerStack });
   const elements = useMemo(() => projectElements(pinContent), [pinContent]);
   const pinned = useMemo(
     () => new Set(PINNABLE.filter((e) => elements.includes(e) && isOn(stack, `element:${e}`))),
@@ -843,42 +800,6 @@ export function Workspace({
     () => (project && canStack ? { stack, onStack, elements, projects: otherRows } : null),
     [project, canStack, onStack, stack, elements, otherRows],
   );
-  // The map flies to the chapter opened, and again when its view is changed.
-  const chapterView = storyChapter?.view ? JSON.stringify(storyChapter.view) : null;
-  useEffect(() => {
-    // A chapter without a map view of its own leaves the map where it is.
-    if (map && storyChapter?.view) showView(map, storyChapter.view);
-    // The chapter's id and view say when to move; its title and text do not.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the chapter's id and view say when to move
-  }, [map, storyChapter?.id, chapterView]);
-  // The presenter view: the map fills the screen (the browser's full screen where it can) with the chapter over it.
-  const storyShown = presenting && storyChapter !== null;
-  const startStory = () => {
-    if (!storyChapter && chapters[0]) setStoryPick(chapters[0].id);
-    setPresenting(true);
-  };
-  useEffect(() => {
-    if (tab !== "story" || !chapters.length) setPresenting(false);
-  }, [tab, chapters.length]);
-  useEffect(() => {
-    if (!storyShown) return;
-    let full = false;
-    // Leaving the browser's full screen (Escape, or its own button) ends the presentation too.
-    const onChange = () => {
-      if (document.fullscreenElement) full = true;
-      else if (full) setPresenting(false);
-    };
-    document.addEventListener("fullscreenchange", onChange);
-    if (document.fullscreenEnabled && !document.fullscreenElement)
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    const resize = requestAnimationFrame(() => map?.resize());
-    return () => {
-      cancelAnimationFrame(resize);
-      document.removeEventListener("fullscreenchange", onChange);
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-      requestAnimationFrame(() => map?.resize());
-    };
-  }, [storyShown, map]);
   // Street lines saved before lines had ids get one, so their comments stay with them, and before lines had
   // colours a colour of their own, so lines of one mode can be told apart (Owners and Editors save).
   useEffect(() => {
