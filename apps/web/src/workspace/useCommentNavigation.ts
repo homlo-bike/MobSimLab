@@ -182,7 +182,7 @@ export function useCommentNavigation({
       if (onMap && map) {
         flyLater.current = null;
         flyClose(map, at);
-      } else onTab(placeTab);
+      } else if (!onMap) onTab(placeTab);
       focusCommentObject(type, id);
       return;
     }
@@ -205,11 +205,12 @@ export function useCommentNavigation({
   openStopRef.current = (st: CommentStop) => {
     if (st.at) {
       setCommentsOf(null);
-      if (onMap && map) flyClose(map, st.at);
-      else {
-        flyLater.current = st.at;
-        onTab(placeTab);
-      }
+      // A map tab whose map is still loading flies once it is ready, without changing the tab.
+      flyLater.current = st.at;
+      if (onMap && map) {
+        flyLater.current = null;
+        flyClose(map, st.at);
+      } else if (!onMap) onTab(placeTab);
       return;
     }
     if (st.station === undefined || !editable) return;

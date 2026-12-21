@@ -5,7 +5,7 @@ import type { ProjectComment } from "../src/features/comments/api";
 import { useCommentNavigation } from "../src/workspace/useCommentNavigation";
 
 /** Purpose: the hook as a tab without a map (Results) shows it, with what it changes recorded. */
-function setup(editable: boolean) {
+function setup(editable: boolean, onMap = false, tab: "results" | "gis" | "create" = "results") {
   const onTab = vi.fn();
   const notices = { comments: [], markRead: vi.fn() } as never;
   const { result } = renderHook(() =>
@@ -18,8 +18,8 @@ function setup(editable: boolean) {
       noticesApi: {} as never,
       notices,
       map: null,
-      onMap: false,
-      tab: "results",
+      onMap,
+      tab,
       onTab,
       editable,
       savedStreet: [],
@@ -52,5 +52,15 @@ describe("links to a place on the map, from a tab without a map", () => {
     result.current.openStopRef.current!({ name: "Marjeh", at: [36.3, 33.51] });
     expect(onTab).toHaveBeenLastCalledWith(tab);
     expect(onTab).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [true, "gis"],
+    [false, "create"],
+  ] as const)("stay on a map tab whose map is still loading (may edit: %s, on: %s)", (editable, tab) => {
+    const { result, onTab } = setup(editable, true, tab);
+    result.current.consoleComments!.onOpenObject(placed);
+    result.current.openStopRef.current!({ name: "Marjeh", at: [36.3, 33.51] });
+    expect(onTab).not.toHaveBeenCalled();
   });
 });
