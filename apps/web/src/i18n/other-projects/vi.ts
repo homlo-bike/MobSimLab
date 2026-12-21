@@ -40,4 +40,6 @@ export const otherProjectsVi: OtherProjectsMessages = {
   "otherProjects.kind.track": "Đường ray",
   "otherProjects.click.lines": "Tuyến: {lines}",
   "otherProjects.click.note": "Dự án khác, chỉ đọc (ảnh chụp ngày {date})",
+  "otherProjects.pickPrivate": "Chỉ những người mở được dự án đó mới thấy nó; người khác chỉ thấy tên.",
+  "otherProjects.unavailable": "Bạn không mở được dự án này nên lớp của nó không được hiển thị cho bạn.",
 };

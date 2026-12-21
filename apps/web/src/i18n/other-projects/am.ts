@@ -40,4 +40,6 @@ export const otherProjectsAm: OtherProjectsMessages = {
   "otherProjects.kind.track": "ሐዲድ",
   "otherProjects.click.lines": "መስመሮች፦ {lines}",
   "otherProjects.click.note": "ሌላ ፕሮጀክት፣ ለንባብ ብቻ (የ{date} ቅጽበታዊ ምስል)",
+  "otherProjects.pickPrivate": "ያንን ፕሮጀክት መክፈት የሚችሉ ብቻ ያዩታል፤ ሌሎች ስሙን ብቻ ያያሉ።",
+  "otherProjects.unavailable": "ይህን ፕሮጀክት መክፈት ስለማይችሉ ንብርብሩ አይታይዎትም።",
 };

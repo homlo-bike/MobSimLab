@@ -5,6 +5,7 @@ import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { type DrawingChange, type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { type DiffEntry, jsonDiff, KEEP_EDITS_DAYS } from "./edits";
 import { mergeJson } from "./merge";
+import { OTHER_PROJECTS_KIND } from "../projects/other-projects-access";
 import {
   POPULATION_IMPORT_PART,
   POPULATION_UPLOAD_PART,
@@ -230,8 +231,14 @@ export class AgentEditsService {
     return { undone, conflicts: force ? conflicts : [] };
   }
 
-  /** Purpose: the user's open proposals, newest change first, with what each part changes. */
-  async proposals(userId: string): Promise<ProposalView[]> {
+  /**
+   * Purpose: the user's open proposals, newest change first, with what each part changes. Only in projects the user
+   * may still read: the changes are shown against the project's saved parts, which a person removed from it must no
+   * longer see (code review 2026-12-21, M12).
+   */
+  async proposals(a: EditsActor): Promise<ProposalView[]> {
+    const userId = a.userId;
+    const actor = this.actor(a);
     const rows = await this.db
       .selectFrom("agent.proposal as p")
       .innerJoin("project.project as j", "j.id", "p.project_id")
@@ -253,9 +260,32 @@ export class AgentEditsService {
       .limit(50)
       .execute();
     const out: ProposalView[] = [];
+    const readable = new Map<string, boolean>();
     for (const p of rows) {
+      if (!readable.has(p.project_id))
+        readable.set(
+          p.project_id,
+          await this.projects.authorize(actor, p.project_id, "read").then(
+            () => true,
+            () => false,
+          ),
+        );
+      if (!readable.get(p.project_id)) continue;
       const parts = await this.parts(p.id);
       const saved = await this.saved(p.project_id);
+      // Snapshots of other projects the person may not open are left out of the comparison too.
+      for (const [kind, r] of saved) r.doc = await this.projects.otherProjectsAsSeenBy(actor, kind, r.doc);
+      // ...on both sides: the part the agent started from was kept with every snapshot.
+      const seen = new Map<string, { from: unknown; to: unknown }>();
+      for (const x of parts)
+        if (x.kind === OTHER_PROJECTS_KIND) {
+          const base =
+            x.base_doc !== null || x.base_version === null ? x.base_doc : (saved.get(x.kind)?.doc ?? null);
+          seen.set(x.kind, {
+            from: await this.projects.otherProjectsAsSeenBy(actor, x.kind, base),
+            to: await this.projects.otherProjectsAsSeenBy(actor, x.kind, x.doc),
+          });
+        }
       out.push({
         id: p.id,
         connectionId: p.connection_id,
@@ -268,7 +298,7 @@ export class AgentEditsService {
           const cur = saved.get(x.kind);
           // What the agent changed: from the part it started from when it is kept (0045), else from the saved part.
           const from = x.base_doc !== null || x.base_version === null ? x.base_doc : (cur?.doc ?? null);
-          const d = jsonDiff(from, x.doc);
+          const d = jsonDiff(seen.get(x.kind)?.from ?? from, seen.get(x.kind)?.to ?? x.doc);
           return {
             kind: x.kind,
             tools: x.tools,

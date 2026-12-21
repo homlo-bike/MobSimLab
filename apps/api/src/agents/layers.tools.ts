@@ -40,6 +40,7 @@ interface Layer {
   show: Show;
   takenAt: string;
   snapshot: unknown;
+  unavailable?: boolean;
 }
 
 /** What the layers tools need. */
@@ -56,7 +57,14 @@ export function registerLayersTools(h: RunToolHost, d: LayersToolDeps): void {
     new LayersToolError(
       "someone saved the other projects layers since base_version, so nothing was saved; read them again and redo it",
     );
-  const brief = (l: Layer) => ({ project_id: l.projectId, name: l.name, show: l.show, taken_at: l.takenAt });
+  // `unavailable`: the person may not open that project, so its snapshot is not shown to them or their agent.
+  const brief = (l: Layer) => ({
+    project_id: l.projectId,
+    name: l.name,
+    show: l.show,
+    taken_at: l.takenAt,
+    ...(l.unavailable === true ? { unavailable: true } : {}),
+  });
 
   /** Purpose: change the layers from the version read and save them. */
   const save = async (

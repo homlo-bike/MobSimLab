@@ -40,4 +40,7 @@ export const otherProjectsPl: OtherProjectsMessages = {
   "otherProjects.kind.track": "Tor",
   "otherProjects.click.lines": "Linie: {lines}",
   "otherProjects.click.note": "Inny projekt, tylko do odczytu (migawka z {date})",
+  "otherProjects.pickPrivate":
+    "Widzą go tylko osoby, które mogą otworzyć ten projekt; inni widzą tylko jego nazwę.",
+  "otherProjects.unavailable": "Nie możesz otworzyć tego projektu, więc jego warstwa nie jest ci pokazywana.",
 };

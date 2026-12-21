@@ -40,4 +40,7 @@ export const otherProjectsHa: OtherProjectsMessages = {
   "otherProjects.kind.track": "Dogo",
   "otherProjects.click.lines": "Layuka: {lines}",
   "otherProjects.click.note": "Wani aiki, karatu kawai (hoton {date})",
+  "otherProjects.pickPrivate":
+    "Waɗanda za su iya buɗe wannan aikin ne kawai ke ganinsa; sauran suna ganin sunansa kawai.",
+  "otherProjects.unavailable": "Ba za ka iya buɗe wannan aikin ba, don haka ba a nuna maka layinsa ba.",
 };

@@ -28,6 +28,8 @@ export const otherProjectsEn = {
   "otherProjects.count.depots.other": "{count} depots",
   "otherProjects.readOnly":
     "Read-only. Click a line, stop, station, depot or track to see what it is. New stops and stations snap to its stops and stations.",
+  "otherProjects.pickPrivate": "Only people who can open that project see it; others see only its name.",
+  "otherProjects.unavailable": "You can't open this project, so its layer isn't shown to you.",
   "otherProjects.show": "Show",
   "otherProjects.element.lines": "Lines",
   "otherProjects.element.stops": "Stops and stations",

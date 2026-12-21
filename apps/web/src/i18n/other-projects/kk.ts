@@ -40,4 +40,6 @@ export const otherProjectsKk: OtherProjectsMessages = {
   "otherProjects.kind.track": "Жол",
   "otherProjects.click.lines": "Бағыттар: {lines}",
   "otherProjects.click.note": "Басқа жоба, тек оқуға арналған ({date} күнгі сурет)",
+  "otherProjects.pickPrivate": "Оны тек сол жобаны аша алатындар көреді; басқалар тек атауын көреді.",
+  "otherProjects.unavailable": "Сіз бұл жобаны аша алмайсыз, сондықтан оның қабаты сізге көрсетілмейді.",
 };

@@ -41,4 +41,8 @@ export const otherProjectsFr: OtherProjectsMessages = {
   "otherProjects.kind.track": "Voie",
   "otherProjects.click.lines": "Lignes : {lines}",
   "otherProjects.click.note": "Autre projet, lecture seule (instantané du {date})",
+  "otherProjects.pickPrivate":
+    "Seules les personnes qui peuvent ouvrir ce projet le voient ; les autres ne voient que son nom.",
+  "otherProjects.unavailable":
+    "Vous ne pouvez pas ouvrir ce projet, sa couche ne vous est donc pas affichée.",
 };

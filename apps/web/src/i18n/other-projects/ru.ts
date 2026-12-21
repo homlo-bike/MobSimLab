@@ -41,4 +41,7 @@ export const otherProjectsRu: OtherProjectsMessages = {
   "otherProjects.kind.track": "Путь",
   "otherProjects.click.lines": "Линии: {lines}",
   "otherProjects.click.note": "Другой проект, только для чтения (снимок от {date})",
+  "otherProjects.pickPrivate":
+    "Его видят только те, кто может открыть этот проект; остальные видят только название.",
+  "otherProjects.unavailable": "Вы не можете открыть этот проект, поэтому его слой вам не показывается.",
 };

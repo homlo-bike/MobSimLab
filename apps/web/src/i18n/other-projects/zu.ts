@@ -41,4 +41,7 @@ export const otherProjectsZu: OtherProjectsMessages = {
   "otherProjects.kind.track": "Ujantshi",
   "otherProjects.click.lines": "Imizila: {lines}",
   "otherProjects.click.note": "Enye iphrojekthi, ukufunda kuphela (isithombe sika-{date})",
+  "otherProjects.pickPrivate":
+    "Abangavula leyo phrojekthi kuphela abayibonayo; abanye babona igama layo kuphela.",
+  "otherProjects.unavailable": "Awukwazi ukuvula le phrojekthi, ngakho isendlalelo sayo asikhonjiswa kuwe.",
 };

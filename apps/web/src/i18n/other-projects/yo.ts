@@ -41,4 +41,6 @@ export const otherProjectsYo: OtherProjectsMessages = {
   "otherProjects.kind.track": "Ojú irin",
   "otherProjects.click.lines": "Àwọn ìlà: {lines}",
   "otherProjects.click.note": "Iṣẹ́ àkànṣe mìíràn, kíkà-nìkan (àwòrán ti {date})",
+  "otherProjects.pickPrivate": "Àwọn tí ó lè ṣí iṣẹ́ náà nìkan ló ń rí i; àwọn mìíràn ń rí orúkọ rẹ̀ nìkan.",
+  "otherProjects.unavailable": "O kò lè ṣí iṣẹ́ yìí, nítorí náà a kò fi ìpele rẹ̀ hàn ọ́.",
 };

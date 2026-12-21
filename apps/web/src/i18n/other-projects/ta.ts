@@ -41,4 +41,8 @@ export const otherProjectsTa: OtherProjectsMessages = {
   "otherProjects.kind.track": "தண்டவாளம்",
   "otherProjects.click.lines": "வழித்தடங்கள்: {lines}",
   "otherProjects.click.note": "மற்றொரு திட்டம், படிக்க மட்டும் ({date} ஸ்னாப்ஷாட்)",
+  "otherProjects.pickPrivate":
+    "அந்தத் திட்டத்தைத் திறக்கக்கூடியவர்கள் மட்டுமே இதைப் பார்ப்பார்கள்; மற்றவர்கள் அதன் பெயரை மட்டும் பார்ப்பார்கள்.",
+  "otherProjects.unavailable":
+    "இந்தத் திட்டத்தை உங்களால் திறக்க முடியாது, எனவே அதன் அடுக்கு உங்களுக்குக் காட்டப்படாது.",
 };

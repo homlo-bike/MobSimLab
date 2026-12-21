@@ -41,4 +41,7 @@ export const otherProjectsHi: OtherProjectsMessages = {
   "otherProjects.kind.track": "पटरी",
   "otherProjects.click.lines": "लाइनें: {lines}",
   "otherProjects.click.note": "अन्य परियोजना, केवल पढ़ने के लिए ({date} का स्नैपशॉट)",
+  "otherProjects.pickPrivate":
+    "इसे केवल वे लोग देखते हैं जो वह परियोजना खोल सकते हैं; बाकी केवल उसका नाम देखते हैं।",
+  "otherProjects.unavailable": "आप यह परियोजना नहीं खोल सकते, इसलिए इसकी परत आपको नहीं दिखाई जाती।",
 };

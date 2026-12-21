@@ -9,6 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   fetchWith,
   NotPublicError,
+  publicAddress,
   publicFetch,
   PublicHosts,
   publicLookup,
@@ -152,5 +153,34 @@ describe.skipIf(!canMakeCertificate())("answers of a server", () => {
     await expect(get("/slow", { signal: AbortSignal.timeout(100) })).rejects.toMatchObject({
       name: "TimeoutError",
     });
+  });
+});
+
+describe("addresses that lead back inside (code review 2026-12-21, M14)", () => {
+  it("refuses IPv6 ranges that carry an IPv4 address or are not routed in public", () => {
+    for (const ip of [
+      "::127.0.0.1", // IPv4-compatible
+      "::ffff:0:a00:1", // SIIT (10.0.0.1)
+      "64:ff9b::a00:1", // NAT64 (10.0.0.1)
+      "64:ff9b:1::a00:1", // local-use NAT64
+      "2002:7f00:1::1", // 6to4 (127.0.0.1)
+      "2001:0:4136:e378:8000:63bf:3fff:fdd2", // Teredo
+      "2001:db8::1", // documentation
+      "100::1", // discard-only
+      "fec0::1", // site-local
+      "192.0.2.1",
+      "198.51.100.7",
+      "203.0.113.9",
+    ])
+      expect(publicAddress(ip), ip).toBe(false);
+  });
+
+  it("still lets public addresses through", () => {
+    for (const ip of [
+      "2606:2800:21f:cb07:6820:80da:af6b:8b2c",
+      "2a00:1450:4001:82a::200e",
+      "::ffff:93.184.215.14",
+    ])
+      expect(publicAddress(ip), ip).toBe(true);
   });
 });

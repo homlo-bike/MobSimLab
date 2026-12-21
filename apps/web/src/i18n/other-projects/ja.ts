@@ -41,4 +41,7 @@ export const otherProjectsJa: OtherProjectsMessages = {
   "otherProjects.kind.track": "線路",
   "otherProjects.click.lines": "路線：{lines}",
   "otherProjects.click.note": "他のプロジェクト、読み取り専用（{date} のスナップショット）",
+  "otherProjects.pickPrivate":
+    "そのプロジェクトを開ける人だけが表示できます。ほかの人には名前だけが表示されます。",
+  "otherProjects.unavailable": "このプロジェクトを開けないため、そのレイヤーは表示されません。",
 };

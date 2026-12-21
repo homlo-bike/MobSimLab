@@ -2338,6 +2338,9 @@
                   "tracks"
                 ],
                 "additionalProperties": {}
+              },
+              "unavailable": {
+                "type": "boolean"
               }
             },
             "required": [

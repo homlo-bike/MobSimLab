@@ -761,9 +761,16 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     // Only Owners open it.
     expect((await as("bea").put(`${url}/shared`, { shared: true })).status).toBe(403);
     expect((await as("alice").put(`${url}/shared`, { shared: true })).status).toBe(200);
+    // What Alice wrote to her agents while the tab was hers alone stays hers (code review 2026-12-21, H8); what
+    // she writes now, everyone reads.
+    const before = await as("bea").get(url);
+    expect(before.body.messages.some((m: { body: string }) => m.body === "Check the bus stops")).toBe(false);
+    expect((await as("alice").post(url, { text: "Check the bus stops, everyone" })).status).toBe(201);
     const open = await as("bea").get(url);
     expect(open.body).toMatchObject({ shared: true, canShare: false, canWriteShared: true });
-    expect(open.body.messages.some((m: { body: string }) => m.body === "Check the bus stops")).toBe(true);
+    expect(open.body.messages.map((m: { body: string }) => m.body)).toEqual([
+      "Check the bus stops, everyone",
+    ]);
     const alice = open.body.participants.people.find((p: { name: string }) => p.name !== "") as {
       id: string;
     };
@@ -838,7 +845,9 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect(edited.status).toBe(200);
     expect(edited.body.message).toMatchObject({ body: "@Claude please look at stop 5", canEdit: true });
     expect(edited.body.message.editedAt).not.toBeNull();
-    const aliceFirst = open.body.messages.find((m: { body: string }) => m.body === "Check the bus stops").id;
+    const aliceFirst = open.body.messages.find(
+      (m: { body: string }) => m.body === "Check the bus stops, everyone",
+    ).id;
     expect((await as("bea").patch(`${url}/${aliceFirst}`, { text: "changed" })).status).toBe(403);
     expect((await as("bea").del(`${url}/${aliceFirst}`)).status).toBe(403);
     expect((await as("alice").del(`${url}/${beaMsg}`)).status).toBe(200);

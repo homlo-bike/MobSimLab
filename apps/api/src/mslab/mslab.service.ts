@@ -400,6 +400,8 @@ export class MslabService {
         .orderBy("kind")
         .execute()
     ).filter((d) => includeVehicles || d.kind !== "fleet");
+    // Other projects shown as layers go into the file only for someone who may open those projects.
+    for (const d of drawings) d.doc = await this.projects.otherProjectsAsSeenBy(actor, d.kind, d.doc, true);
     const plugins = await this.db
       .selectFrom("project.plugin")
       .select(["plugin_id", "enabled", "version"])

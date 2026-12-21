@@ -763,6 +763,12 @@ describe("geodata import", () => {
     expect(
       (await as("alice").post(`/api/projects/${other}/geodata/fetch-missing`, { kind: "dem" })).status,
     ).toBe(404);
+    // Someone outside the project learns nothing: not that it exists, nor how its data was imported (code review
+    // 2026-12-21, M13).
+    for (const kind of ["osm", "dem"])
+      expect((await as("bob").post(`/api/projects/${other}/geodata/fetch-missing`, { kind })).status).toBe(
+        404,
+      );
     overpassQueries.length = 0;
     const again = await as("alice").post(`/api/projects/${other}/geodata/fetch-missing`, { kind: "osm" });
     expect(again.status).toBe(201);

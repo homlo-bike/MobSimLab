@@ -41,4 +41,6 @@ export const otherProjectsTr: OtherProjectsMessages = {
   "otherProjects.kind.track": "Ray",
   "otherProjects.click.lines": "Hatlar: {lines}",
   "otherProjects.click.note": "Başka proje, salt okunur ({date} tarihli anlık görüntü)",
+  "otherProjects.pickPrivate": "Yalnızca o projeyi açabilenler görür; diğerleri yalnızca adını görür.",
+  "otherProjects.unavailable": "Bu projeyi açamıyorsunuz, bu yüzden katmanı size gösterilmiyor.",
 };
