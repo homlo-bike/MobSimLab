@@ -8,6 +8,7 @@ import { useProjectServices } from "./useProjectServices";
 import { useProjectSettings } from "./useProjectSettings";
 import { useCalculatedResults } from "./useCalculatedResults";
 import { useStoryMap } from "./useStoryMap";
+import { type Build, SUGGEST_LINES, useCreateTools } from "./useCreateTools";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -31,12 +32,12 @@ import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { FaresDoc } from "../features/fares/model";
-import type { PluginLineInput, StreetLineInput } from "../features/journey-planner/network";
+import type { PluginLineInput } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
 import type { LinePaths } from "../features/railways/linePaths";
-import { PlannedModesProvider, plansRail, plansStreet } from "../projects/plannedModes";
+import { PlannedModesProvider } from "../projects/plannedModes";
 import {
   newLineId,
   withLineColors,
@@ -48,20 +49,12 @@ import type { JunctionSetup, StreetSetup } from "../features/street-setup/types"
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
-import {
-  lineToolId,
-  newToolLineKey,
-  type PluginLinesDoc,
-  type SavedPluginLine,
-  toolLineKeys,
-} from "../kits/saved";
-import type { LineList as KitLineList } from "../kits/LinePicker";
-import type { LonLat, Pier } from "../kits/types";
+import { lineToolId, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import { MapToolButton, MapToolGroup } from "../map/MapTools";
-import { pluginTabs, type PluginTool } from "../plugins/registry";
+import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
@@ -201,12 +194,9 @@ const NO_STREET_LINES: SavedStreetLine[] = [];
 const NO_REGIONS: Region[] = [];
 const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
 const NO_DEPOTS: SavedDepot[] = [];
-const NO_MODES: string[] = [];
 /** The modifier key of shortcuts as the keyboard shows it. */
 const MOD_KEY =
   typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform) ? "⌘" : "Ctrl+";
-/** "street", "rail", "depots", or the id of a plugin tool (cable car, ferry…). */
-type Build = string;
 
 /**
  * One open project (mockups "Project app"): the project name and the six tabs in the top bar (a bottom tab bar on
@@ -215,8 +205,6 @@ type Build = string;
  * Tables holds the network and cost tables; the other tabs are placeholders
  * until their tools exist.
  */
-/** The street line tool's list of lines, opened with "Suggest lines" (also in a project without lines). */
-const SUGGEST_LINES = -1;
 
 export function Workspace({
   api,
@@ -296,33 +284,6 @@ export function Workspace({
     tableFigures,
     farePrices,
   } = useTableEstimates();
-  // The Create tool last used in this project, remembered in this browser so a reload reopens it.
-  const [build, setBuildState] = useState<Build | null>(() => {
-    try {
-      return localStorage.getItem(`msl.create.tool.${projectId}`);
-    } catch {
-      return null;
-    }
-  });
-  const setBuild = useCallback(
-    (b: Build | null) => {
-      setBuildState(b);
-      try {
-        if (b) localStorage.setItem(`msl.create.tool.${projectId}`, b);
-      } catch {
-        // Storage blocked: the tool is simply not remembered.
-      }
-    },
-    [projectId],
-  );
-  // The street line being edited, as the tool last routed it, so the journey planner can ride it.
-  const [line, setLine] = useState<StreetLineInput | null>(null);
-  // Which street line the tool edits (the number of saved lines for a new one; null while none is picked), and
-  // a count of switches so the tool opens afresh on the right line after a switch or a delete.
-  const [streetIndex, setStreetIndex] = useState<number | null>(null);
-  const [streetSwitch, setStreetSwitch] = useState(0);
-  // The switch whose line still has to bring the map onto it (-1: none).
-  const [framePick, setFramePick] = useState(-1);
   // On-demand zones from the service zone kit, for the journey planner.
   const [demandZones, setDemandZones] = useState<Record<string, DemandZone | null>>({});
   // The track topology last built in the railway tool, so street lines wait at its level crossings.
@@ -338,8 +299,6 @@ export function Workspace({
   );
   useEffect(() => setCommentsOf(takePendingComments(projectId)), [projectId]);
   useEffect(() => {
-    setLine(null);
-    setStreetIndex(null);
     setRailTopology(null);
   }, [projectId]);
   if (import.meta.env.DEV) Object.assign(window, { mobsimMap: map });
@@ -500,17 +459,6 @@ export function Workspace({
   const pluginLines: Record<string, PluginLineInput | null> = Object.fromEntries(
     Object.entries(pluginSaved).map(([id, x]) => [id, x.line]),
   );
-  const savePluginLine = (id: string, saved: SavedPluginLine) =>
-    drawings.set("plugin-lines", {
-      tools: { ...(drawings.doc<PluginLinesDoc>("plugin-lines")?.tools ?? {}), [id]: saved },
-    } satisfies PluginLinesDoc);
-  const deletePluginLine = (id: string) => {
-    const tools = { ...(drawings.doc<PluginLinesDoc>("plugin-lines")?.tools ?? {}) };
-    delete tools[id];
-    drawings.set("plugin-lines", { tools } satisfies PluginLinesDoc);
-  };
-  // The line of each water route tool open in the editor (ferry: several lines per project), by tool id.
-  const [pluginLinePick, setPluginLinePick] = useState<Record<string, string>>({});
   // The trains of the rail service lines as last published in the railway tool, for the journey planner.
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
@@ -810,40 +758,44 @@ export function Workspace({
     } satisfies StreetLinesDoc);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `drawings.set` is read when the lines need ids or colours
   }, [drawings.loaded, editable, streetLines]);
-  // No line is open until one is picked or Create line is pressed, so its settings only show for it.
-  const editedStreet: number | null =
-    streetIndex === SUGGEST_LINES || streetIndex === null ? null : Math.min(streetIndex, savedStreet.length);
-  const switchStreet = (i: number | null) => {
-    setStreetIndex(i);
-    setStreetSwitch((n) => n + 1);
-    // A line the planner opens brings the map onto it once; opened again on a tab or tool switch, it keeps
-    // the map where it is.
-    setFramePick(i === null ? -1 : streetSwitch + 1);
-    setLine(null);
-  };
-  const saveStreet = (l: SavedStreetLine) => {
-    if (editedStreet === null) return;
-    const next = [...savedStreet];
-    next[editedStreet] = { ...l, id: savedStreet[editedStreet]?.id ?? l.id ?? newLineId() };
-    drawings.set("street-lines", { lines: next } satisfies StreetLinesDoc);
-  };
-  // The fix under a stop length or kerb check: sets the stop's value in the saved lines. A line open in the editor
-  // keeps its own copy of the stops, so it is set there (the stop's panel) and not from here.
-  const setStopBuild = (line: number, point: number, field: "length_m" | "kerb_height_mm", value: number) => {
-    if (line === editedStreet || !savedStreet[line]?.points[point]) return false;
-    drawings.set("street-lines", {
-      lines: savedStreet.map((l, i) =>
-        i === line
-          ? { ...l, points: l.points.map((p, k) => (k === point ? { ...p, [field]: value } : p)) }
-          : l,
-      ),
-    } satisfies StreetLinesDoc);
-    return true;
-  };
-  // The street line whose checks were last listed, so a check of it chosen in the bell opens that line again.
-  const lastStreetLine = useRef<string | null>(null);
-  if (editedStreet !== null && savedStreet[editedStreet]?.id)
-    lastStreetLine.current = savedStreet[editedStreet]!.id!;
+  // The Create tab's tools: the tool chosen, the street line open and its changes, and the cable car and ferry
+  // line lists (useCreateTools.ts).
+  const {
+    setBuild,
+    line,
+    setLine,
+    streetIndex,
+    streetSwitch,
+    framePick,
+    setFramePick,
+    editedStreet,
+    switchStreet,
+    saveStreet,
+    setStopBuild,
+    lastStreetLine,
+    addStreetLines,
+    deleteStreet,
+    otherStreet,
+    savePluginLine,
+    planned,
+    showStreet,
+    showRail,
+    chosen,
+    chosenPlugin,
+    lineKey,
+    toolKeys,
+    lineList,
+  } = useCreateTools({
+    projectId,
+    project,
+    fresh,
+    drawings,
+    savedStreet,
+    railway,
+    pluginSaved,
+    pluginTools: PLUGIN_TOOLS,
+    t,
+  });
   // Where the map flies once a map tab is open, for a comment with a place of its own (a map pin, a street).
   const flyLater = useRef<[number, number] | null>(null);
   useEffect(() => {
@@ -917,17 +869,6 @@ export function Workspace({
     } else if (source === "rail" || source === "depots" || PLUGIN_TOOLS.some((x) => x.id === source))
       setBuild(source);
   };
-  // Lines accepted from "Suggest lines" join the project's lines; the list stays open on the suggestions.
-  const addStreetLines = (added: SavedStreetLine[]) =>
-    drawings.set("street-lines", { lines: [...savedStreet, ...added] } satisfies StreetLinesDoc);
-  const deleteStreet = (i: number) => {
-    drawings.set("street-lines", { lines: savedStreet.filter((_, k) => k !== i) } satisfies StreetLinesDoc);
-    switchStreet(null);
-  };
-  const otherStreet = useMemo(
-    () => savedStreet.filter((_, i) => i !== editedStreet),
-    [savedStreet, editedStreet],
-  );
   // Cmd+Z (Ctrl+Z) undoes the last change to a drawing; Cmd+Shift+Z or Ctrl+Y makes it again. In a text field
   // the field's own undo applies.
   const undoRef = useRef(drawings);
@@ -1181,81 +1122,6 @@ export function Workspace({
       </div>
     );
 
-  // The modes the project plans to use (Project preferences) decide which tools Create offers: no street mode
-  // planned hides the street lines, no rail mode the railway; a tool with something drawn in it stays.
-  const planned = project?.modes ?? NO_MODES;
-  const showStreet = plansStreet(planned) || savedStreet.length > 0;
-  const hasRail = Boolean(railway?.tracks.length || railway?.stations.length);
-  const showRail = plansRail(planned) || hasRail;
-  // Create: a new project starts with the chooser (never one with drawings, even when the address still says
-  // it is new after a reload); an existing one with the tool last used, else the one that has something drawn.
-  const remembered =
-    build === "street" || build === "depots"
-      ? showStreet
-        ? build
-        : null
-      : build === "rail"
-        ? showRail
-          ? build
-          : null
-        : build;
-  const drawn = savedStreet.length > 0 || hasRail;
-  const chosen: Build | null =
-    remembered ??
-    (fresh && !drawn
-      ? null
-      : hasRail && savedStreet.length === 0
-        ? "rail"
-        : showStreet
-          ? "street"
-          : showRail
-            ? "rail"
-            : null);
-  const chosenPlugin = PLUGIN_TOOLS.find((x) => x.id === chosen) ?? null;
-  // Line tools (ferry, cable car) have a line list: the keys of the tool's lines, and the one open
-  // (the first by default, or a new one not saved yet).
-  const lineTool = chosenPlugin && chosenPlugin.kit !== "service-zone" ? chosenPlugin : null;
-  const toolKeys = lineTool ? toolLineKeys(pluginSaved, lineTool.id) : [];
-  const picked = lineTool ? pluginLinePick[lineTool.id] : undefined;
-  const lineKey = lineTool
-    ? picked && (toolKeys.includes(picked) || !(picked in pluginSaved))
-      ? picked
-      : (toolKeys[0] ?? lineTool.id)
-    : null;
-  const lineList = (tool: PluginTool, key: string): KitLineList => ({
-    lineId: key,
-    lines: [
-      ...toolKeys.map((k) => ({
-        id: k,
-        name: (pluginSaved[k]?.doc as { name?: string } | undefined)?.name || k,
-      })),
-      ...(toolKeys.includes(key)
-        ? []
-        : [
-            {
-              id: key,
-              name: t(tool.kit === "straight-spans" ? "cable.lineN" : "ferry.lineN", {
-                n: toolKeys.length + 1,
-              }),
-            },
-          ]),
-    ],
-    onPickLine: (k) => setPluginLinePick((p) => ({ ...p, [tool.id]: k })),
-    onNewLine: () => setPluginLinePick((p) => ({ ...p, [tool.id]: newToolLineKey(pluginSaved, tool.id) })),
-    onDeleteLine: toolKeys.includes(key)
-      ? () => {
-          deletePluginLine(key);
-          setPluginLinePick((p) => ({ ...p, [tool.id]: "" }));
-        }
-      : undefined,
-    otherStops: toolKeys
-      .filter((k) => k !== key)
-      .flatMap((k) => {
-        const d = pluginSaved[k]?.doc as
-          { piers?: Pier[]; stations?: { name: string; lonlat: LonLat }[] } | undefined;
-        return [...(d?.piers ?? []), ...(d?.stations ?? [])];
-      }),
-  });
   const panelLabel =
     tab === "simulator" || tab === "story"
       ? tabLabel(tab)
