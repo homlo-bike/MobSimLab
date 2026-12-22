@@ -32,4 +32,6 @@ export const layoutJa: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "買い物",
   "layout.acc.cat.leisure": "余暇",
   "layout.acc.cat.other": "その他",
+  "layout.sheet.grow": "パネルを広げる",
+  "layout.sheet.shrink": "地図を広げる",
 };

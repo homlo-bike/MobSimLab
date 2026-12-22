@@ -32,4 +32,6 @@ export const layoutId: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Belanja",
   "layout.acc.cat.leisure": "Rekreasi",
   "layout.acc.cat.other": "Lainnya",
+  "layout.sheet.grow": "Tampilkan lebih banyak panel",
+  "layout.sheet.shrink": "Tampilkan lebih banyak peta",
 };

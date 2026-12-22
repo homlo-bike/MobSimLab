@@ -32,4 +32,6 @@ export const layoutSw: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Ununuzi",
   "layout.acc.cat.leisure": "Burudani",
   "layout.acc.cat.other": "Nyingine",
+  "layout.sheet.grow": "Onyesha zaidi ya paneli",
+  "layout.sheet.shrink": "Onyesha zaidi ya ramani",
 };

@@ -32,4 +32,6 @@ export const layoutKk: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Сауда",
   "layout.acc.cat.leisure": "Демалыс",
   "layout.acc.cat.other": "Басқа",
+  "layout.sheet.grow": "Панельді көбірек көрсету",
+  "layout.sheet.shrink": "Картаны көбірек көрсету",
 };

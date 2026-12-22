@@ -32,4 +32,6 @@ export const layoutAm: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "ግብይት",
   "layout.acc.cat.leisure": "መዝናኛ",
   "layout.acc.cat.other": "ሌላ",
+  "layout.sheet.grow": "ፓነሉን የበለጠ አሳይ",
+  "layout.sheet.shrink": "ካርታውን የበለጠ አሳይ",
 };

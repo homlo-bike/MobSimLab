@@ -32,4 +32,6 @@ export const layoutIg: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Ịzụ ahịa",
   "layout.acc.cat.leisure": "Ntụrụndụ",
   "layout.acc.cat.other": "Ndị ọzọ",
+  "layout.sheet.grow": "Gosi ọtụtụ panel",
+  "layout.sheet.shrink": "Gosi ọtụtụ maapụ",
 };

@@ -32,4 +32,6 @@ export const layoutHa: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Siyayya",
   "layout.acc.cat.leisure": "Nishaɗi",
   "layout.acc.cat.other": "Wani",
+  "layout.sheet.grow": "Nuna ƙarin allon",
+  "layout.sheet.shrink": "Nuna ƙarin taswira",
 };

@@ -32,4 +32,6 @@ export const layoutYo: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Ọjà rírà",
   "layout.acc.cat.leisure": "Ìgbádùn",
   "layout.acc.cat.other": "Òmíràn",
+  "layout.sheet.grow": "Fi púpọ̀ sí i nínú pánẹ́lì hàn",
+  "layout.sheet.shrink": "Fi púpọ̀ sí i nínú máàpù hàn",
 };

@@ -32,4 +32,6 @@ export const layoutUr: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "خریداری",
   "layout.acc.cat.leisure": "تفریح",
   "layout.acc.cat.other": "دیگر",
+  "layout.sheet.grow": "پینل کا زیادہ حصہ دکھائیں",
+  "layout.sheet.shrink": "نقشے کا زیادہ حصہ دکھائیں",
 };

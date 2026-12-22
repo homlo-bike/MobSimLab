@@ -32,4 +32,6 @@ export const layoutPl: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Zakupy",
   "layout.acc.cat.leisure": "Wypoczynek",
   "layout.acc.cat.other": "Inne",
+  "layout.sheet.grow": "Pokaż więcej panelu",
+  "layout.sheet.shrink": "Pokaż więcej mapy",
 };

@@ -32,4 +32,6 @@ export const layoutAr: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "التسوق",
   "layout.acc.cat.leisure": "الترفيه",
   "layout.acc.cat.other": "أخرى",
+  "layout.sheet.grow": "إظهار المزيد من اللوحة",
+  "layout.sheet.shrink": "إظهار المزيد من الخريطة",
 };

@@ -33,4 +33,6 @@ export const layoutNl: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Winkelen",
   "layout.acc.cat.leisure": "Vrije tijd",
   "layout.acc.cat.other": "Overig",
+  "layout.sheet.grow": "Meer van het paneel tonen",
+  "layout.sheet.shrink": "Meer van de kaart tonen",
 };
