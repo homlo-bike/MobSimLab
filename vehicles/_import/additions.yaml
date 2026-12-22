@@ -499,3 +499,18 @@ siemens-mireo-plus-h-2-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+siemens-s70-ultra-short-salt-lake-city:
+- field: height
+  value: 3.75
+  unit: m
+  basis: cited
+  rationale: Height with pantograph locked down 12.3 ft (the metric column misprints 43771 mm; 12.3 ft is 3 750 mm, and
+    the side elevation's folded pantograph top scales to the same).
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+    title: S70 Ultra Short Light Rail Vehicle – Salt Lake City, Utah (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the technical data table and the side elevation, 2026-12-22.
