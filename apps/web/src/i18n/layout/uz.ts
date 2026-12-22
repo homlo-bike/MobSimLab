@@ -32,4 +32,6 @@ export const layoutUz: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Xarid",
   "layout.acc.cat.leisure": "Dam olish",
   "layout.acc.cat.other": "Boshqa",
+  "layout.sheet.grow": "Panelni ko‘proq ko‘rsatish",
+  "layout.sheet.shrink": "Xaritani ko‘proq ko‘rsatish",
 };

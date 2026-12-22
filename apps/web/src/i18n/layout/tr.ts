@@ -32,4 +32,6 @@ export const layoutTr: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Alışveriş",
   "layout.acc.cat.leisure": "Boş zaman",
   "layout.acc.cat.other": "Diğer",
+  "layout.sheet.grow": "Panelin daha fazlasını göster",
+  "layout.sheet.shrink": "Haritanın daha fazlasını göster",
 };

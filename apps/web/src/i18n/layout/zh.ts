@@ -32,4 +32,6 @@ export const layoutZh: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "购物",
   "layout.acc.cat.leisure": "休闲",
   "layout.acc.cat.other": "其他",
+  "layout.sheet.grow": "显示更多面板",
+  "layout.sheet.shrink": "显示更多地图",
 };

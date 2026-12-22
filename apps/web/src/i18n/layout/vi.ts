@@ -32,4 +32,6 @@ export const layoutVi: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Mua sắm",
   "layout.acc.cat.leisure": "Giải trí",
   "layout.acc.cat.other": "Khác",
+  "layout.sheet.grow": "Hiện thêm bảng",
+  "layout.sheet.shrink": "Hiện thêm bản đồ",
 };

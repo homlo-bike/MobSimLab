@@ -33,4 +33,6 @@ export const layoutBn: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "কেনাকাটা",
   "layout.acc.cat.leisure": "অবসর",
   "layout.acc.cat.other": "অন্যান্য",
+  "layout.sheet.grow": "প্যানেলের আরও অংশ দেখান",
+  "layout.sheet.shrink": "মানচিত্রের আরও অংশ দেখান",
 };

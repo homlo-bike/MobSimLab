@@ -32,4 +32,6 @@ export const layoutTe: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "షాపింగ్",
   "layout.acc.cat.leisure": "వినోదం",
   "layout.acc.cat.other": "ఇతర",
+  "layout.sheet.grow": "ప్యానెల్‌ను మరింత చూపించు",
+  "layout.sheet.shrink": "మ్యాప్‌ను మరింత చూపించు",
 };

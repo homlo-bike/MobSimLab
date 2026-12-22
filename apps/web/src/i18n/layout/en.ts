@@ -34,4 +34,6 @@ export const layoutEn = {
   "layout.acc.cat.shopping": "Shopping",
   "layout.acc.cat.leisure": "Leisure",
   "layout.acc.cat.other": "Other",
+  "layout.sheet.grow": "Expand panel",
+  "layout.sheet.shrink": "Shrink panel",
 } as const;

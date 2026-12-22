@@ -32,4 +32,6 @@ export const layoutFa: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "خرید",
   "layout.acc.cat.leisure": "تفریح",
   "layout.acc.cat.other": "سایر",
+  "layout.sheet.grow": "نمایش بیشتر پنل",
+  "layout.sheet.shrink": "نمایش بیشتر نقشه",
 };

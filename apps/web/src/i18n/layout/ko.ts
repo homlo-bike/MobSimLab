@@ -32,4 +32,6 @@ export const layoutKo: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "쇼핑",
   "layout.acc.cat.leisure": "여가",
   "layout.acc.cat.other": "기타",
+  "layout.sheet.grow": "패널 더 보기",
+  "layout.sheet.shrink": "지도 더 보기",
 };
