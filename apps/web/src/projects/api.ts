@@ -247,6 +247,8 @@ export function projectsApi(csrf: string) {
           fromFile: true,
         })),
       ),
+    /** Have the server make the `.mslab` file at `url` (from `mslabUrl`) and wait until it is ready. */
+    prepareMslab: (url: string, signal?: AbortSignal) => prepareMslab(url, signal),
     /**
      * Where to download the project as a `.mslab` file (ADR-0021), with or without its simulation runs, and with
      * or without the map data of its area for the static viewer, and without the results or own vehicles when the

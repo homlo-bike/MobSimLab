@@ -48,10 +48,12 @@ interface ImportJob {
   error?: { statusCode: number; message: string; msg?: unknown };
 }
 /**
- * How long a file made for a save started with `Prefer: respond-async` waits for the app to download it, ms. A
- * new save by the same person replaces it sooner, so each person keeps at most one such file on disk.
+ * How long a file made for a save started with `Prefer: respond-async` waits for the app to download it, ms. It
+ * is removed sooner once downloaded, or when the person saves the same project again.
  */
 const EXPORT_JOB_KEEP_MS = 15 * 60 * 1000;
+/** Most files made for one person at the same time (a replaced save still runs until its file is made). */
+const EXPORTS_PER_USER = 2;
 
 /** A save as a `.mslab` file made after its request was answered: whose, which project, and how it ended. */
 interface ExportJob {
@@ -61,8 +63,8 @@ interface ExportJob {
   state: "running" | "done" | "failed";
   saved?: SavedMslab;
   error?: { statusCode: number; message: string; msg?: unknown };
-  /** Removes the job and its file; set once it ended. */
-  drop?: () => void;
+  /** Removes the job, and its file once it is made. */
+  drop: () => void;
 }
 
 /** Purpose: the error answer a request would have had, for a job that ended with `e`. */
@@ -117,6 +119,8 @@ export class MslabController implements OnModuleDestroy {
   private readonly jobs = new Map<string, ImportJob>();
   /** Saves that answered before the file was made, by job ID (this process only). */
   private readonly exportJobs = new Map<string, ExportJob>();
+  /** Files being made for saves of each person, replaced ones included. */
+  private readonly making = new Map<string, number>();
 
   constructor(
     private readonly mslab: MslabService,
@@ -196,8 +200,9 @@ export class MslabController implements OnModuleDestroy {
   /**
    * Purpose: make the file after the request is answered (202 `{ job }`). With map data a file takes minutes,
    * longer than a reverse proxy waits (504), and a failure must reach the app as a message, not as a broken
-   * download (Beirut test, bug 3). One save at a time per person (429), and a new save drops the person's
-   * earlier file.
+   * download (Beirut test, bug 3). A new save of a project replaces the person's earlier save of it (a cancelled
+   * one goes on in the background, but its file is removed). At most EXPORTS_PER_USER files are made for one
+   * person at a time (429).
    */
   private startExport(
     userId: string,
@@ -205,51 +210,60 @@ export class MslabController implements OnModuleDestroy {
     make: () => Promise<SavedMslab>,
     res: Response,
   ): { job: string } {
-    const mine = [...this.exportJobs.values()].filter((j) => j.userId === userId);
-    if (mine.some((j) => j.state === "running")) {
+    if ((this.making.get(userId) ?? 0) >= EXPORTS_PER_USER) {
       res.setHeader("Retry-After", "10");
       throw new HttpException(
         {
           statusCode: 429,
-          message: "Another project file of yours is still being saved: wait until it is done",
+          message: "Other project files of yours are still being saved: wait until they are done",
         },
         429,
       );
     }
-    for (const j of mine) j.drop?.();
+    for (const j of [...this.exportJobs.values()])
+      if (j.userId === userId && j.projectId === projectId) j.drop();
     const id = randomUUID();
-    const job: ExportJob = { userId, projectId, startedAt: Date.now(), state: "running" };
+    let dropped = false;
+    let timer: NodeJS.Timeout | undefined;
+    const job: ExportJob = {
+      userId,
+      projectId,
+      startedAt: Date.now(),
+      state: "running",
+      drop: () => {
+        if (dropped) return;
+        dropped = true;
+        if (timer) clearTimeout(timer);
+        this.exportJobs.delete(id);
+        void job.saved?.done();
+      },
+    };
     this.exportJobs.set(id, job);
+    this.making.set(userId, (this.making.get(userId) ?? 0) + 1);
+    const took = () => Math.round((Date.now() - job.startedAt) / 1000);
     void make()
       .then(
         (saved) => {
+          // Replaced, or the API is stopping: nobody will download it.
+          if (dropped) return void saved.done();
           job.state = "done";
           job.saved = saved;
-          this.log.log(
-            `save ${id}: ${Math.round(saved.bytes / 1024 / 1024)} MB made in ${Math.round((Date.now() - job.startedAt) / 1000)} s`,
-          );
+          this.log.log(`save ${id}: ${Math.round(saved.bytes / 1024 / 1024)} MB made in ${took()} s`);
         },
         (e: unknown) => {
           job.state = "failed";
           job.error = jobError(e, "The project file could not be made");
           if (e instanceof HttpException)
-            this.log.warn(
-              `save ${id}: refused after ${Math.round((Date.now() - job.startedAt) / 1000)} s: ${job.error.message}`,
-            );
+            this.log.warn(`save ${id}: refused after ${took()} s: ${job.error.message}`);
           else
             this.log.error(`save ${id}: failed: ${e instanceof Error ? (e.stack ?? e.message) : String(e)}`);
         },
       )
       .finally(() => {
-        let dropped = false;
-        const timer = setTimeout(() => job.drop?.(), EXPORT_JOB_KEEP_MS).unref();
-        job.drop = () => {
-          if (dropped) return;
-          dropped = true;
-          clearTimeout(timer);
-          this.exportJobs.delete(id);
-          void job.saved?.done();
-        };
+        const left = (this.making.get(userId) ?? 1) - 1;
+        if (left > 0) this.making.set(userId, left);
+        else this.making.delete(userId);
+        if (!dropped) timer = setTimeout(job.drop, EXPORT_JOB_KEEP_MS).unref();
       });
     res.status(202);
     return { job: id };
@@ -306,12 +320,18 @@ export class MslabController implements OnModuleDestroy {
     const job = this.exportJob(id, jobId, req);
     if (job.state !== "done" || !job.saved) throw new NotFoundException("save not found");
     await this.mslab.assertMaySave(this.actor(req), id);
+    // Downloaded in full: the file has done its work. A download that broke off may be tried again.
+    res.on("finish", () => job.drop());
     return new StreamableFile(sendSaved(job.saved, res));
   }
 
-  /** Purpose: remove the files of saves nobody downloaded when the API stops. */
+  /**
+   * Purpose: remove the files of saves nobody downloaded when the API stops. A file still being made is removed
+   * when it is done if the process lives that long; otherwise it stays in the temporary folder, which the container
+   * clears on restart (compose.yaml mounts /tmp as tmpfs).
+   */
   onModuleDestroy(): void {
-    for (const j of [...this.exportJobs.values()]) j.drop?.();
+    for (const j of [...this.exportJobs.values()]) j.drop();
   }
 
   /**

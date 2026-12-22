@@ -9,7 +9,6 @@ import { LinkIcon } from "../shell/icons";
 import { initials } from "../shell/UserMenu";
 import { download } from "../features/schematic/export";
 import {
-  prepareMslab,
   type Member,
   type MemberSuggestion,
   type Mode,
@@ -750,7 +749,7 @@ export function SaveMslabDialog({
   }, [api, project.id]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // The save under way: stopped when the dialog closes (Cancel, Escape), so the server is not asked for nothing.
+  // The save under way: the app stops waiting for it when the dialog closes (Cancel); a new save replaces it.
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
   // The server makes the file first and the app waits for it, so a failure (OpenStreetMap unavailable while the
@@ -774,7 +773,7 @@ export function SaveMslabDialog({
             ? kinds
             : {},
       });
-      const ready = await prepareMslab(url, abort.signal);
+      const ready = await api.prepareMslab(url, abort.signal);
       if ("blob" in ready) download(ready.blob, ready.name);
       else {
         const a = document.createElement("a");

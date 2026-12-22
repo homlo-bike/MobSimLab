@@ -903,11 +903,15 @@ describe("mslab project files", () => {
     const failed = await outcome("bob", refused.body.job as string);
     expect(failed).toMatchObject({ state: "failed", statusCode: 404 });
 
-    // A new save drops the person's earlier file.
-    const again = await start("alice");
-    expect(again.status).toBe(202);
-    await outcome("alice", again.body.job as string);
+    // Downloaded in full, the file is removed.
     expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${job}`)).status).toBe(404);
+
+    // A new save of the project replaces the person's earlier one.
+    const first = (await start("alice")).body.job as string;
+    const second = await start("alice");
+    expect(second.status).toBe(202);
+    expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${first}`)).status).toBe(404);
+    await outcome("alice", second.body.job as string);
   });
 
   it("says how large a file it opens", async () => {
