@@ -96,7 +96,7 @@ export function useMapEditing({
   pxToM,
   showIssues,
   branchOf,
-  dropBranch,
+  pendingTurnout,
   editTracks,
   local,
 }: {
@@ -136,8 +136,8 @@ export function useMapEditing({
   showIssues: (ns: number[], at: { x: number; y: number }) => void;
   /** The turnout the Turnout tool placed last, whose branch is being drawn (see `branching`). */
   branchOf: MutableRefObject<Branch | null>;
-  /** Removes the turnout just placed when the track being drawn is its branch (see `useRailTools`). */
-  dropBranch: () => Network | null;
+  /** The turnout placed for the track being drawn as its branch, removed again when that is dropped. */
+  pendingTurnout: MutableRefObject<{ draft: number; switch: number } | null>;
   /** Applies a split, a join or two single tracks, or says why it could not be made. */
   editTracks: (r: TrackEditResult, done: (ids: number[]) => string) => void;
   /** Degrees to the drawing's local metres. */
@@ -331,6 +331,9 @@ export function useMapEditing({
           setTool("track");
           startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
           branchOf.current = { switch: id, track: hit.track };
+          // Removed again if its branch is not drawn after all (Syria test, turnout 12 on track 9).
+          const drawn = latest.current.draft;
+          if (drawn) pendingTurnout.current = { draft: drawn.id, switch: id };
         },
         // Never a click that does nothing and says nothing.
         (err: unknown) => say(engineErrorText(err), "error"),
@@ -610,14 +613,13 @@ export function useMapEditing({
           const layers = HIT_LAYERS.filter((l) => map.getLayer(l));
           const refs = map.queryRenderedFeatures(box, { layers }).map((h) => Number(h.properties?.ref));
           if (refs.includes(br.track)) {
-            // The turnout just placed, its branch left undrawn, goes (Syria test, turnout 12 on track 9).
-            const d = dropBranch() ?? s.doc;
+            // The turnout just placed goes with its branch, so the click puts it there instead.
             setDraft(null);
             setCursor(null);
             setTool("turnout");
             // The last build holds the branch up to the cursor, right under the click: build the
             // drawing without it first, or the turnout lands on the branch (Syria retest, B099).
-            void e.build(d, null, true).then(
+            void e.build(latest.current.doc ?? s.doc, null, true).then(
               () => placeSwitch(e, ll, false),
               (err: unknown) => say(engineErrorText(err), "error"),
             );
@@ -1028,7 +1030,7 @@ export function useMapEditing({
     map,
     hold,
     branchOf,
-    dropBranch,
+    pendingTurnout,
     pendingStub,
     connectionAt,
     showHint,

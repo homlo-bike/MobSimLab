@@ -53,8 +53,6 @@ interface Inputs {
   setSwitchOpts: Dispatch<SetStateAction<NewSwitchOpts>>;
   /** Ends the track being drawn there (null: at its last point). */
   finishDraft: (end: Anchor | null) => number | null;
-  /** Removes the turnout just placed when the track being drawn is its branch (see `useRailTools`). */
-  dropBranch: () => void;
   /** Applies a track edit and says what it did. */
   editTracks: (r: TrackEditResult, done: (ids: number[]) => string) => void;
   /** Posts what the tool says to the message console. */
@@ -86,7 +84,6 @@ export function useRailPanelActions({
   setStationOpts,
   setSwitchOpts,
   finishDraft,
-  dropBranch,
   editTracks,
   setNote,
 }: Inputs) {
@@ -138,8 +135,6 @@ export function useRailPanelActions({
     setSwitchOpts,
     finishDraft: () => finishDraft(null),
     cancelDraft: () => {
-      // A new turnout's branch cancelled: the turnout goes too (Syria test, turnout 12 on track 9).
-      dropBranch();
       setDraft(null);
       setCursor(null);
     },

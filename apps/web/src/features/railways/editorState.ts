@@ -43,16 +43,7 @@ export type Branch = { switch: number; track: number };
  * Inputs: the track being drawn and the last turnout the tool placed. Output: that turnout, or null.
  */
 export function branching(draft: Track | null, branch: Branch | null): Branch | null {
-  return draft && !draft.points.length ? branchDraft(draft, branch) : null;
-}
-
-/**
- * Purpose: whether the track being drawn leaves the turnout the Turnout tool just placed, with or without points
- * yet: dropping it leaves that turnout without a branch.
- * Inputs: the track being drawn and the last turnout the tool placed. Output: that turnout, or null.
- */
-export function branchDraft(draft: Track | null, branch: Branch | null): Branch | null {
-  if (!draft || !branch) return null;
+  if (!draft || !branch || draft.points.length > 0) return null;
   return draft.start.type === "switch" && draft.start.switch === branch.switch ? branch : null;
 }
 

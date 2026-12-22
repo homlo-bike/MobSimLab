@@ -2714,11 +2714,21 @@ describe("Railway editor", () => {
     await waitFor(() => expect(doc().switches).toHaveLength(0));
     expect(doc().tracks).toHaveLength(1);
     await waitFor(() => expect(consoleText()).toMatch(/new turnout was removed/));
-    // A turnout whose branch is drawn stays.
+    // Escape after a point of the branch: the turnout goes too, and the Turnout tool comes back. Its id is not
+    // given again.
     fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
     click(north(500));
     await waitFor(() => expect(doc().switches).toHaveLength(1));
+    const removed = doc().switches[0]!.id;
+    click([ORIGIN[0] + 100 / 70_000, ORIGIN[1] + 700 / 111_000]);
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(doc().switches).toHaveLength(0));
+    expect(screen.getByRole("button", { name: /^Turnout/ }).getAttribute("aria-pressed")).toBe("true");
+    // A turnout whose branch is drawn stays.
+    click(north(500));
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
     const sw = doc().switches[0]!.id;
+    expect(sw).toBeGreaterThan(removed);
     click([ORIGIN[0] + 200 / 70_000, ORIGIN[1] + 900 / 111_000]);
     fireEvent.keyDown(window, { key: "Enter" });
     await waitFor(() => expect(doc().tracks).toHaveLength(2));

@@ -2,7 +2,7 @@ import { outsideDrawings } from "../area/outside";
 import { type Map as MapLibreMap } from "maplibre-gl";
 import { type MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useI18n } from "../../i18n/i18n";
+import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { fetchStreetTile } from "../street-lines/engine";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
@@ -182,10 +182,21 @@ export function RailwayEditor({
   onBusy,
 }: Props) {
   const { t } = useI18n();
-  const { doc, setDoc, draft, setDraft, latestRef, pendingStub, planned, plannedRail, newMode } =
-    useRailDrawing({
-      initial,
-    });
+  const {
+    doc,
+    setDoc,
+    draft,
+    setDraft,
+    latestRef,
+    pendingStub,
+    pendingTurnout,
+    turnoutsDropped,
+    planned,
+    plannedRail,
+    newMode,
+  } = useRailDrawing({
+    initial,
+  });
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const { tool, setTool, resumed } = useToolInHand(optsKey);
   const [sel, setSel] = useState<Selection | null>(null);
@@ -215,6 +226,10 @@ export function RailwayEditor({
   useEffect(() => {
     if (afterHint) setNote(afterHint.text);
   }, [afterHint, setNote]);
+  // A new turnout removed because its branch was not drawn says so, after the hint of the tool that comes next.
+  useEffect(() => {
+    if (turnoutsDropped) setAfterHint({ text: tNow("rail.say.turnoutRemoved") });
+  }, [turnoutsDropped]);
   const [picking, setPicking] = useState<string | null>(null);
 
   const { engine, ready, loadedTiles } = useRailEngine({ loadEngine, optsKey, setError });
@@ -407,7 +422,6 @@ export function RailwayEditor({
   const {
     editTracks,
     branchOf,
-    dropBranch,
     startDraft,
     finishDraft,
     showIssues,
@@ -468,7 +482,7 @@ export function RailwayEditor({
     pxToM,
     showIssues,
     branchOf,
-    dropBranch,
+    pendingTurnout,
     editTracks,
     local,
   });
@@ -504,7 +518,7 @@ export function RailwayEditor({
     anchorAt,
     toolChange,
     branchOf,
-    dropBranch,
+    pendingTurnout,
   });
 
   const panelActions = useRailPanelActions({
@@ -527,7 +541,6 @@ export function RailwayEditor({
     setStationOpts,
     setSwitchOpts,
     finishDraft,
-    dropBranch,
     editTracks,
     setNote,
   });
