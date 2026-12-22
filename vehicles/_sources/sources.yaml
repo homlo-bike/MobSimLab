@@ -1601,6 +1601,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: transphoto-org-reference-for-the-siemens-combino-d1-cla
+  title: Reference for the Siemens Combino (D1 class) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/974095/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: transphoto-org-reference-for-the-siemens-combino-d2-cla
+  title: Reference for the Siemens Combino (D2 class) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/448917/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: transport-for-london-s-stock-information-sheet-july-2010
   title: S Stock information sheet (July 2010)
   publisher: Transport for London
