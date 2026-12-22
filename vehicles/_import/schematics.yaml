@@ -90,9 +90,14 @@ alstom-regiolis-b85000-6-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, floor height, door and window positions, the cab shape, the roof diesel packs, the pantograph car and
-    the neutral colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
-    against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: short, bulbous rounded nose: the roof rolls down into a large dark front mask that
+    holds the windscreen and wraps back along the cab side to a point; white lower nose with a teardrop headlight and a recessed
+    coupler underneath; tall cab door directly behind the cab; full low-floor body: low windows in a band with pillars, one
+    1300 mm double door per car at low-floor height; two articulated 3-car halves: motor bogies under the cabs, Jacobs bogies
+    at joints 1/2, 2/3, 4/5 and 5/6, plain bogies either side of the 3/4 coupling; roof equipment along the whole roof: diesel
+    power packs with exhausts on the end cars, pantograph on car 3. Car lengths, floor height, door and window positions,
+    the cab shape, the roof diesel packs, the pantograph car and the neutral colours are assumed; the catalogue has no livery
+    for it.'
   references:
   - https://fr.wikipedia.org/wiki/Coradia_Polyvalent
   review:
@@ -225,9 +230,13 @@ caf-class-195-0:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are
-    assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side photo
-    could be opened.
+  note: 'Distinguishing features drawn: Civity UK cab: an almost upright, slightly raked flat front with a rounded roof edge,
+    a big windscreen, a statutory warning-yellow front panel, and a grey lower front with skirt and exposed coupler; crew
+    door with a drop window right behind the cab; two pairs of sliding-plug double doors per car side, at the thirds of each
+    car; individual rectangular windows with rounded corners, a row of them between the doors; underfloor diesel power packs
+    (raft) on every car, exhaust boxes on the roof, no pantograph; inside-frame style bogies set close to the car ends. Car
+    lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are assumed;
+    the catalogue has no livery for it.'
   references:
   - https://en.wikipedia.org/wiki/British_Rail_Class_195
   - https://en.wikipedia.org/wiki/British_Rail_Class_331
@@ -240,9 +249,13 @@ caf-class-195-1:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are
-    assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side photo
-    could be opened.
+  note: 'Distinguishing features drawn: Civity UK cab: an almost upright, slightly raked flat front with a rounded roof edge,
+    a big windscreen, a statutory warning-yellow front panel, and a grey lower front with skirt and exposed coupler; crew
+    door with a drop window right behind the cab; two pairs of sliding-plug double doors per car side, at the thirds of each
+    car; individual rectangular windows with rounded corners, a row of them between the doors; underfloor diesel power packs
+    (raft) on every car, exhaust boxes on the roof, no pantograph; inside-frame style bogies set close to the car ends. Car
+    lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are assumed;
+    the catalogue has no livery for it.'
   references:
   - https://en.wikipedia.org/wiki/British_Rail_Class_195
   - https://en.wikipedia.org/wiki/British_Rail_Class_331
@@ -255,9 +268,12 @@ caf-class-331-1:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, floor height, door, bogie and window positions, the cab shape, the pantograph car and the neutral colours
-    are assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side
-    photo could be opened.
+  note: 'Distinguishing features drawn: Civity UK cab: almost upright, slightly raked flat front with a rounded roof edge,
+    big windscreen, statutory warning-yellow front panel, grey lower front with skirt and coupler; crew door with a drop window
+    behind each cab; two pairs of sliding-plug double doors per car side, at the thirds of each car; individual rectangular
+    windows with rounded corners; electric: pantograph with its roof well on car 2, flat roof elsewhere, compact underframe
+    equipment cases instead of diesel power packs. Car lengths, floor height, door, bogie and window positions, the cab shape,
+    the pantograph car and the neutral colours are assumed; the catalogue has no livery for it.'
   references:
   - https://en.wikipedia.org/wiki/British_Rail_Class_331
   - https://en.wikipedia.org/wiki/British_Rail_Class_195
@@ -270,9 +286,13 @@ crrc-cr400af-8-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Floor height, door count and positions, bogie and window positions, the nose length, the pantograph cars and the neutral
-    colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text
-    only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: long wedge nose ending in a rounded, protruding lower chin ("bumper") with a lens;
+    large windscreen set forward on the upper slope, outlined by the waist stripe that rises from the body side, broadens
+    into a swoosh under the cab side window and wraps the windscreen; small dark triangular cab side window between windscreen
+    and window band; continuous dark window band along every car with the stripe directly beneath it; one single plug door
+    at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts; leading bogie set well back
+    from the nose; low pantograph fairings on the pantograph cars. Floor height, door count and positions, bogie and window
+    positions, the nose length, the pantograph cars and the neutral colours are assumed; the catalogue has no livery for it.'
   references:
   - https://en.wikipedia.org/wiki/China_Railway_CR400AF
   - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
@@ -285,9 +305,13 @@ crrc-cr400af-a-16-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: End and middle car lengths are taken from the 8-car CR400AF. Floor height, door count and positions, bogie and window
-    positions, the nose length and the neutral colours are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against
-    text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: long wedge nose ending in a rounded, protruding lower chin ("bumper") with a lens;
+    large windscreen set forward on the upper slope, outlined by the waist stripe that rises from the body side, broadens
+    into a swoosh under the cab side window and wraps the windscreen; small dark triangular cab side window between windscreen
+    and window band; continuous dark window band along every car with the stripe directly beneath it; one single plug door
+    at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts; leading bogie set well back
+    from the nose; low pantograph fairings on the pantograph cars. End and middle car lengths are taken from the 8-car CR400AF.
+    Floor height, door count and positions, bogie and window positions, the nose length and the neutral colours are assumed.'
   references:
   - https://en.wikipedia.org/wiki/China_Railway_CR400AF
   - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
@@ -300,9 +324,14 @@ crrc-cr400bf-8-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths are the end and middle car lengths from the vehicle notes. Floor height, door count and positions, bogie
-    and window positions, the nose length, the pantograph cars and the neutral colours are assumed. Review items 1, 2, 3,
-    4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: shorter, blunt nose with a rounded convex top and a full, rounded snout at buffer
+    height (no protruding chin, unlike the CR400AF); very large dark windscreen covering most of the upper nose, reaching
+    far forward and low; stripe that runs under the window band, rises along the windscreen''s lower edge and frames a separate
+    triangular cab side window ("eye") behind the windscreen; window band on the cab car starting behind the first door, separated
+    from the cab window by plain body; one single plug door at each end of the middle cars; on the cab cars one door behind
+    the cab; deep plain skirts, leading bogie well back from the nose; low pantograph fairings on cars 3 and 6. Car lengths
+    are the end and middle car lengths from the vehicle notes. Floor height, door count and positions, bogie and window positions,
+    the nose length, the pantograph cars and the neutral colours are assumed.'
   references:
   - https://en.wikipedia.org/wiki/China_Railway_CR400BF
   - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
@@ -315,8 +344,13 @@ crrc-crh380a-8-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, floor height, door count and positions, bogie and window positions, the nose length and the neutral colours
-    are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: very long, slender nose (about 12 m) with a low, rounded "duck-bill" tip at buffer
+    height and a long concave rise to the cockpit; windscreen set far back and high on a raised canopy, almost on the roof
+    line; dark tapered cab side window below and behind the canopy; thin twin stripes below the windows that run forward and
+    sweep down along the nose; individual small passenger windows at seat pitch (no continuous band); one single plug door
+    behind the cab on the cab cars and one at each end of the middle cars; lower body skirt set in, low pantograph fairings
+    on cars 4 and 6. Car lengths, floor height, door count and positions, bogie and window positions, the nose length and
+    the neutral colours are assumed.'
   references:
   - https://en.wikipedia.org/wiki/China_Railway_CRH380A
   review:
@@ -328,9 +362,13 @@ crrc-crh6a-8-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths are scaled to the catalogue length. Floor height, door count and positions, bogie and window positions,
-    the nose shape and the neutral colours are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only,
-    as no side photo could be opened.
+  note: 'Distinguishing features drawn: short nose: a raked windscreen in a dark surround set on the upper slope, and below
+    it a rounded, bullet-shaped lower nose cone that protrudes furthest forward at about buffer height; slanted parallelogram
+    cab side window behind the windscreen, with a chevron stripe in front of the window band; continuous dark window band
+    along every car with a thin stripe below it; two double doors per car side (commuter layout), set in from the car ends
+    (positions estimated from photos); conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths are
+    scaled to the catalogue length. Floor height, door count and positions, bogie and window positions, the nose shape and
+    the neutral colours are assumed.'
   references:
   - https://en.wikipedia.org/wiki/China_Railway_CRH6
   review:
@@ -356,9 +394,15 @@ hitachi-class-800-0:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Height is the 4,000 mm default, as the catalogue has none. Car lengths, floor height, door, bogie and window positions,
-    the nose shape and the equipment boxes are assumed; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6,
-    7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: long, sharply pointed wedge nose: a straight raked upper face with the windscreen
+    set high, a pointed lower tip and a deep cut-in under the nose with the coupler cover; statutory UK warning-yellow front
+    panel round the nose tip; eye-shaped cab side window, crew door just behind it, then the first passenger door; single-leaf
+    passenger doors near both ends of every car (10 per side); individual square-cornered windows at seat-bay pitch; skirt-less
+    underframe: outside-frame bogies, diesel generator units under cars 2, 3 and 4 with roof exhausts there, pantograph on
+    the inner half of each driving car. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox,
+    body drawn to its published 3.7 m height. Height is the 4,000 mm default, as the catalogue has none. Car lengths, floor
+    height, door, bogie and window positions, the nose shape and the equipment boxes are assumed; colours from the catalogue
+    livery.'
   references:
   - https://en.wikipedia.org/wiki/British_Rail_Class_800
   - https://www.wikipedia.com/wiki/BR_Class_800
@@ -372,8 +416,14 @@ hitachi-frecciarossa-1000:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, door count and positions, bogie and window positions and the nose length are assumed; colours from the
-    catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: short, blunt nose: the roof drops in a smooth convex curve to a large, steep windscreen,
+    below it a near-vertical face ending in a rounded silver bumper cap that wraps the nose tip; swept headlight cluster on
+    the nose side under the windscreen; narrow upright cab side window behind the windscreen; grey stripe along the top of
+    the window band that sweeps down the cab side to the headlights; dark window band with individual windows; silver lower
+    body (skirt band) along every car; single plug doors at the car ends (pairs across each gangway); cab cars only at the
+    inner end; 14 per side; low roof fairings with pantographs on cars 2, 4, 5 and 7. Livery from the catalogue: red body
+    (#D2001E), silver/grey secondary (#B1B3B6). Car lengths, door count and positions, bogie and window positions and the
+    nose length are assumed; colours from the catalogue livery.'
   references:
   - https://en.wikipedia.org/wiki/Frecciarossa_1000
   - https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html
@@ -506,9 +556,13 @@ jr-central-n700s:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs on
-    cars 5 and 12 as on the N700; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against
-    text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: 10.7 m "dual supreme wing" nose: long low snout rising in a concave sweep to a raised
+    cockpit canopy with a small curved windscreen, then down to the roof; headlight on the side of the snout; blue waist line
+    below the windows that tapers up the nose towards the canopy; small individual windows, one per seat row (~1 m pitch),
+    the Shinkansen look; one narrow plug door at each end of the middle cars, one door at the inner end of the end cars; long
+    body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Floor height, door
+    count and positions, bogie and window positions and the nose length are assumed; pantographs on cars 5 and 12 as on the
+    N700; colours from the catalogue livery.'
   references:
   - https://en.wikipedia.org/wiki/N700S_Series_Shinkansen
   - https://en.wikipedia.org/wiki/N700_Series_Shinkansen
@@ -521,8 +575,13 @@ jr-east-e657-series:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Floor height, door, bogie and window positions and the nose shape are assumed; colours from the catalogue livery.
-    Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: short, domed "bonnet" front: the roof rolls down over about 3 m into a near-vertical
+    face, with a large dark mask that holds the windscreen and the headlights; separate lower front skirt (coupler housing)
+    that juts forward below the white body; crew door and passenger door close behind the cab; one large ribbon window per
+    car with slim mullions and the stripe right below it; one single door per car, at the end away from car 1 (car 1 also
+    at its inner end; from photos); bulky roof equipment boxes on every car, pantographs on cars 2, 6 and 8; lower body skirt
+    band, bolsterless bogies. Livery from the catalogue: white body (#F6EEF0), stripe (#B03A5B). Floor height, door, bogie
+    and window positions and the nose shape are assumed; colours from the catalogue livery.'
   references:
   - https://en.wikipedia.org/wiki/E657_series
   - https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A
@@ -686,9 +745,14 @@ obb-railjet:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Coach lengths, bogie and window positions, the cab shapes and the locomotive details are assumed; the restaurant coach
-    is drawn without its loading door; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
-    against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: Taurus locomotive: rounded roof edge falling to a raked windscreen, short near-vertical
+    front with a separate buffer beam, side buffers and coupler; cab side window and cab door at each end; small ventilation
+    grilles high on the side; two pantographs at the roof ends around a central roof box; the livery split of the set: body
+    colour above, grey lower body sweeping up on the locomotive, dark window band on the coaches with a body-colour line under
+    the windows; coaches with individual windows, single doors at both ends (coach next to the loco only at the loco end,
+    restaurant coach at one end only); driving trailer with a cab front modelled on the Taurus nose. Livery from the catalogue:
+    burgundy (#7A1F2B) body, grey (#6E6E6E) secondary. Coach lengths, bogie and window positions, the cab shapes and the locomotive
+    details are assumed; the restaurant coach is drawn without its loading door; colours from the catalogue livery.'
   references:
   - https://de.wikipedia.org/wiki/Railjet_1._Generation
   - https://en.wikipedia.org/wiki/Railjet
@@ -788,8 +852,13 @@ siemens-class-185:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Door, bogie and window positions, the cab shape and the exhaust positions are assumed; colours from the catalogue
-    livery. Review items 4, 6, 7, 8 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: Desiro UK cab: an upright front with a strongly rounded roof edge, a deep wrap-round
+    windscreen, statutory warning-yellow front panel, a lower front with coupler and skirt; narrow crew door with a tall window
+    right behind the cab; two pairs of sliding-plug double doors per car side at about 0.30 and 0.70 of the car; large individual
+    windows with rounded corners, wider between the doors; one diesel power pack raft under every car and a roof exhaust/cooler
+    housing on each car, no pantograph; secondary-colour band along the lower body. Livery from the catalogue: blue (#1F3C88)
+    body, purple (#5B2C83) secondary. Door, bogie and window positions, the cab shape and the exhaust positions are assumed;
+    colours from the catalogue livery.'
   references:
   - https://en.wikipedia.org/wiki/British_Rail_Class_185
   - https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines
@@ -862,10 +931,15 @@ siemens-desiro-hc-rrx-4-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Height is the 4,000 mm default, as the catalogue has none. End car floor 800 mm from the vehicle notes. Door count
-    from the Siemens data sheet and door widths from German Wikipedia; door count and positions, bogie and window positions,
-    the deck heights, the cab shape and the neutral colours are assumed. Review items 4, 9 were checked against text only,
-    as no side photo could be opened.
+  note: 'Distinguishing features drawn: the Desiro HC mix: two single-deck powered end cars with a full-height body, two double-deck
+    middle cars with the lower deck dropped between the bogies; upright cab front with a rounded roof edge and a large windscreen
+    in a dark surround, a lower front with coupler and boxes either side; cab side window behind the windscreen; large single-deck
+    windows on the end cars; double doors: 1400 mm on the end cars (0.32/0.82 of car 1, mirrored on car 4) at 800 mm floor,
+    1800 mm on the middle cars at the ends of the lower deck (0.2/0.8); middle cars: two rows of windows over the lower deck,
+    one row over the bogie ends; pantograph and a long roof equipment box on each end car. Height is the 4,000 mm default,
+    as the catalogue has none. End car floor 800 mm from the vehicle notes. Door count from the Siemens data sheet and door
+    widths from German Wikipedia; door count and positions, bogie and window positions, the deck heights, the cab shape and
+    the neutral colours are assumed.'
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf
   - https://de.wikipedia.org/wiki/DB-Baureihe_462
@@ -880,9 +954,13 @@ siemens-ice-4-13-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, door count and positions, bogie and window positions, which car is the dining car, the nose shape and
-    the neutral colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
-    against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: blunt, short nose with a low protruding bumper lip and a large raked windscreen; the
+    dark "eye" cab side window behind the windscreen, then a single entrance door; the waist stripe that starts low at the
+    nose tip, sweeps up along the cab car and runs on below the windows of every car; long dark window ribbon split into big
+    panes, broken only at the doors; one single-leaf plug door with a small window at each end of every passenger car, beside
+    the gangway; doorless dining car (car 10); deep smooth body sides, short skirts, bogies well inside the car ends; two
+    pantographs with roof fairings on cars 5 and 9. Car lengths, door count and positions, bogie and window positions, which
+    car is the dining car, the nose shape and the neutral colours are assumed; the catalogue has no livery for it.'
   references:
   - https://en.wikipedia.org/wiki/ICE_4
   - https://de.wikipedia.org/wiki/ICE_4
@@ -1005,9 +1083,14 @@ siemens-velaro-e-renfe-s103:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs placed
-    on the transformer cars 2 and 7; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
-    against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: rounded "duck" nose in the ICE 3 family style: the roof falls in one smooth convex
+    curve to a low, rounded snout at buffer height, without a chin or bumper; wrap-round windscreen on the upper nose and,
+    behind it, the long lounge window of the cab car; long window panes in a band along each car (no continuous black band),
+    white body; purple stripe low on the body side, running along every car and round the nose snout; one single plug door
+    per car side: behind the lounge window on the cab cars, at the end next to car 1 on the middle cars (assumed from photos
+    of car 2); underfloor equipment and plain skirts; pantographs with roof fairings on cars 2 and 7. Livery from the catalogue:
+    white body (#FFFFFF), purple stripe (#6C2C8C). Floor height, door count and positions, bogie and window positions and
+    the nose length are assumed; pantographs placed on the transformer cars 2 and 7; colours from the catalogue livery.'
   references:
   - https://en.wikipedia.org/wiki/Renfe_Class_103
   - https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf
@@ -1021,9 +1104,13 @@ siemens-venture-via-rail:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Height is the coach height. Door, bogie and window positions, the cab shapes and the locomotive details are assumed;
-    colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo
-    could be opened.
+  note: 'Distinguishing features drawn: Charger locomotive: tall boxy body with a short raked cab front (windscreen on the
+    slope), a vertical pilot with coupler below, cab door behind the cab, dark lower body side, large fuel tank between the
+    two bogies, roof radiator/exhaust housing towards the rear; yellow band framing the cab front and running along the top
+    of every coach; coaches: dark window band with individual windows, grey lower body, single doors near both ends; cab car
+    at the rear with the same raked nose as the Charger (its cab is identical). Livery from the catalogue: grey (#8A8D8F)
+    body, yellow (#FFD100) secondary. Height is the coach height. Door, bogie and window positions, the cab shapes and the
+    locomotive details are assumed; colours from the catalogue livery.'
   references:
   - https://en.wikipedia.org/wiki/Siemens_Venture
   - https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html
@@ -1354,8 +1441,14 @@ stadler-flirt-akku-nah-sh:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, door and window positions, the cab shape, the roof battery boxes and the neutral colours are assumed;
-    the catalogue has no livery for it.
+  note: 'Distinguishing features drawn: short two-car articulated unit (45.7 m) on three bogies: one Jacobs bogie under the
+    joint and one bogie under each cab end; FLIRT cab: almost upright front with a rounded roof edge, large raked windscreen,
+    upright lower face and a protruding coupler/anti-climber, tall cab side window; one 1300 mm double door per car, at about
+    12.5 m and 33.2 m from cab A, at the 780 mm low floor; body underframe lowered between the bogies (low-floor section),
+    raised over the bogies; traction battery boxes along the roof of both cars and a single pantograph at the inner end of
+    car 1 (battery unit for partly electrified lines); large windows with narrow pillars and a low side stripe. Car lengths,
+    door and window positions, the cab shape, the roof battery boxes and the neutral colours are assumed; the catalogue has
+    no livery for it.'
   references:
   - https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf
   - https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh
@@ -1383,8 +1476,13 @@ stadler-flirt-pkp-intercity-ed160:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, door and bogie positions read from the Stadler side diagram; window positions, the cab shape and the
-    neutral colours are assumed; the catalogue has no livery for it.
+  note: 'Distinguishing features drawn: FLIRT 3 cab: short, nearly upright front with a rounded roof edge, a large slightly
+    raked windscreen, a vertical lower face and a protruding bumper/anti-climber with the coupler; tall square cab side window
+    behind the windscreen; articulated set of two 4-car halves: Jacobs bogies at joints 1/2, 2/3, 3/4, 5/6, 6/7 and 7/8, a
+    plain coupling between cars 4 and 5 with a bogie either side, cab bogies 4.3 m from the ends; large windows with narrow
+    pillars, one single 940 mm door per car at the positions of the ED160 layout (no door pairs); low stripe along the side;
+    pantographs at the outer ends of cars 2 and 7. Car lengths, door and bogie positions read from the Stadler side diagram;
+    window positions, the cab shape and the neutral colours are assumed; the catalogue has no livery for it.'
   references:
   - https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf
   - https://en.wikipedia.org/wiki/Stadler_FLIRT
@@ -1414,9 +1512,14 @@ stadler-kiss-sbb-rabe-512:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Car lengths, door count and positions, bogie and window positions, the deck heights, the cab shape, the pantograph
-    cars and the neutral colours are assumed; the catalogue has no livery for it. Review items 4, 8 were checked against text
-    only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: six double-deck cars (151.88 m) on conventional bogies, two per car (Bo''Bo''+2''2''x4+Bo''Bo''),
+    full 4.6 m double-deck height along the whole train; underframe dropped between the bogies for the 443 mm lower deck,
+    raised over the bogies; two 1300 mm double doors per car at the ends of the lowered section, at the 495 mm entrance floor;
+    two rows of windows between the doors (lower and upper deck), a single mid-level window in each end section over the bogies;
+    KISS cab: roof falling forward to a strongly raked windscreen, upright lower face with a protruding coupler, large cab
+    side window high up and a small window below the roof slope; a recessed roof section with the pantograph behind each cab.
+    Car lengths, door count and positions, bogie and window positions, the deck heights, the cab shape, the pantograph cars
+    and the neutral colours are assumed; the catalogue has no livery for it.'
   references:
   - https://stadlerrail.com/solutions/references/kiss-sbb-ir
   - https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf
@@ -1431,8 +1534,13 @@ stadler-smile-giruno-sbb:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Door, bogie and window positions, the nose shape and the neutral colours are assumed; the catalogue has no livery
-    for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: short, upright rounded nose: a steeply raked windscreen over a near-vertical front
+    and a rounded lower nose with a separate light bumper cap; front cap (the stripe colour here; the catalogue has no livery)
+    that wraps over the windscreen and runs back along the roof edge as a dark roof band; small square cab side window and
+    a crew door right behind the cab; dark window band with individual windows set low, following the low-floor body; articulated
+    train: Jacobs bogies under all ten joints and one bogie under each cab; one mid-car single door per car at low-floor height
+    (two on cars 6 and 8, none on dining car 7); pantographs on cars 2, 4, 6 and 8. Door, bogie and window positions, the
+    nose shape and the neutral colours are assumed; the catalogue has no livery for it.'
   references:
   - https://en.wikipedia.org/wiki/SBB_RABe_501
   - https://de.wikipedia.org/wiki/SBB_RABe_501
@@ -1474,9 +1582,13 @@ talgo-avril-renfe-106:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Height is the 4,000 mm default, as the catalogue has none. Power car lengths are derived from the 13 m passenger cars.
-    Floor height, door count and positions, axle and window positions, the nose length and the neutral colours are assumed.
-    Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  note: 'Distinguishing features drawn: 22.9 m power cars with a short, blunt rounded nose: a large dark windscreen that wraps
+    down the nose side to a pointed lower tip, and a rounded light snout with headlight below it; power car sides without
+    passenger windows: a crew door behind the cab, a small window and ventilation grilles, two bogies; twelve short (13 m)
+    passenger cars on Talgo single axles shared at each joint (plus one at the outer end of each end car), roof a little lower
+    than the power cars; one long window and one single door at one end of each passenger car; thin stripe low along the whole
+    train. Height is the 4,000 mm default, as the catalogue has none. Power car lengths are derived from the 13 m passenger
+    cars. Floor height, door count and positions, axle and window positions, the nose length and the neutral colours are assumed.'
   references:
   - https://en.wikipedia.org/wiki/Talgo_AVRIL
   - https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf

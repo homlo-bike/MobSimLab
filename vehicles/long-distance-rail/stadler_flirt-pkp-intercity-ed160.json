@@ -246,7 +246,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Car lengths, door and bogie positions read from the Stadler side diagram; window positions, the cab shape and the neutral colours are assumed; the catalogue has no livery for it.",
+    "note": "Distinguishing features drawn: FLIRT 3 cab: short, nearly upright front with a rounded roof edge, a large slightly raked windscreen, a vertical lower face and a protruding bumper/anti-climber with the coupler; tall square cab side window behind the windscreen; articulated set of two 4-car halves: Jacobs bogies at joints 1/2, 2/3, 3/4, 5/6, 6/7 and 7/8, a plain coupling between cars 4 and 5 with a bogie either side, cab bogies 4.3 m from the ends; large windows with narrow pillars, one single 940 mm door per car at the positions of the ED160 layout (no door pairs); low stripe along the side; pantographs at the outer ends of cars 2 and 7. Car lengths, door and bogie positions read from the Stadler side diagram; window positions, the cab shape and the neutral colours are assumed; the catalogue has no livery for it.",
     "references": [
       "https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf",
       "https://en.wikipedia.org/wiki/Stadler_FLIRT",

@@ -34,6 +34,16 @@
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ]
   },
+  "height": {
+    "value": 4.64,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-desiro-hc-double-deck-electrical-multipl"
+    ],
+    "rationale": "Car body height of the Desiro HC platform from Siemens data sheets for other Desiro HC fleets; the RRX sheet gives no height and its side elevation scales to the same height."
+  },
   "weightEmpty": {
     "value": 200,
     "unit": "t",
@@ -226,7 +236,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Height is the 4,000 mm default, as the catalogue has none. End car floor 800 mm from the vehicle notes. Door count from the Siemens data sheet and door widths from German Wikipedia; door count and positions, bogie and window positions, the deck heights, the cab shape and the neutral colours are assumed. Review items 4, 9 were checked against text only, as no side photo could be opened.",
+    "note": "Distinguishing features drawn: the Desiro HC mix: two single-deck powered end cars with a full-height body, two double-deck middle cars with the lower deck dropped between the bogies; upright cab front with a rounded roof edge and a large windscreen in a dark surround, a lower front with coupler and boxes either side; cab side window behind the windscreen; large single-deck windows on the end cars; double doors: 1400 mm on the end cars (0.32/0.82 of car 1, mirrored on car 4) at 800 mm floor, 1800 mm on the middle cars at the ends of the lower deck (0.2/0.8); middle cars: two rows of windows over the lower deck, one row over the bogie ends; pantograph and a long roof equipment box on each end car. Height is the 4,000 mm default, as the catalogue has none. End car floor 800 mm from the vehicle notes. Door count from the Siemens data sheet and door widths from German Wikipedia; door count and positions, bogie and window positions, the deck heights, the cab shape and the neutral colours are assumed.",
     "references": [
       "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf",
       "https://de.wikipedia.org/wiki/DB-Baureihe_462",
