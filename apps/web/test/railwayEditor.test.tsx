@@ -68,6 +68,7 @@ import {
   addStation,
   addSwitch,
   autoLeads,
+  leadRoom,
   turnoutFacingBranch,
   deleteElement,
   repairAnchors,
@@ -450,6 +451,35 @@ describe("railway document edits", () => {
     expect(both.lead_end_m).toBeCloseTo(0.3 * Math.hypot(165, 35));
     // Far apart, the design's shortest lead still holds.
     expect(autoLeads(t, start, { ...end, p: [2000, 35] }, null, 80).lead_start_m).toBeGreaterThanOrEqual(80);
+    // The design's shortest lead never reaches past a point drawn closer: it stops a metre short of it, or the
+    // track ran out beyond the point and back (Homlo, 22 Dec 2026).
+    const close = { ...t, points: [{ x: 50, y: 200 }] };
+    expect(autoLeads(close, start, null, null, 80).lead_start_m).toBeCloseTo(49);
+  });
+
+  it("keeps a dragged lead grip short of the next point (Homlo, 22 Dec 2026)", () => {
+    const from = { p: [0, 0] as [number, number], dir: [1, 0] as [number, number] };
+    const base = newTrack(
+      emptyNetwork("metro", ORIGIN),
+      { type: "station", station: 1, end: 1, tracks: [0] },
+      {
+        tracks: 1,
+        level: "street",
+        power: "auto",
+        use: "running",
+      },
+    );
+    // A point 60 m ahead: the lead may run to 59 m.
+    expect(leadRoom({ ...base, points: [{ x: 60, y: 300 }] }, "start", from, () => null)).toBeCloseTo(59);
+    // No point between two anchors 100 m apart: less the other end's 30 m lead.
+    const between = {
+      ...base,
+      end: { type: "switch" as const, switch: 3, leg: 0 },
+      lead_end_m: 30,
+    };
+    expect(leadRoom(between, "start", from, () => [100, 5])).toBeCloseTo(69);
+    // A point behind the lead says nothing about its length.
+    expect(leadRoom({ ...base, points: [{ x: -40, y: 10 }] }, "start", from, () => null)).toBeNull();
   });
 
   it("gives a storage track out of a turnout the turnout's short straight, not the line's (B088)", () => {
