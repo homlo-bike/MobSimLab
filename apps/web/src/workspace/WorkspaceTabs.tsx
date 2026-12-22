@@ -22,7 +22,8 @@ export function TopTabs({ projectId, tabs, tab, onTab, label, icon }: TabsProps)
     <nav
       aria-label={t("tab.label")}
       data-tour="tabs"
-      className="hidden h-full items-stretch gap-0.5 self-stretch md:ms-2 md:flex"
+      // On a tablet held upright the tabs scroll sideways rather than push the buttons after them off screen.
+      className="hidden h-full min-w-0 items-stretch gap-0.5 self-stretch overflow-x-auto overscroll-x-contain md:ms-2 md:flex"
     >
       {tabs.map((x) => (
         <a
