@@ -184,6 +184,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/solaris_urbino-18-gen4.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features:  Door, axle and joint positions from the official Solaris dimensioned side view (overhangs 2.7 and 3.4 m, wheelbases 5.9 and 6.0 m).",
+    "references": [
+      "https://www.solarisbus.com/public/assets/content/pojazdy/2024/Solaris_Urbiono_18_electric_omnibusspiegel.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/948/Solaris-New-Urbino-18"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "4th-generation Urbino presented 2014 (facelift 2019); figures for Bratislava vehicles built 2020. Maximum speed 72 km/h as set on fleet 3221-3231 (81 km/h on the driving-school vehicle). Engine DAF Paccar MX-11, 270 kW (tractionPowerKw = rated engine power). Wheelbases 5900 mm and 6000 mm. Capacity excludes the driver.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

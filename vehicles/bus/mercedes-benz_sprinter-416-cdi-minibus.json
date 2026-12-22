@@ -161,6 +161,21 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/mercedes-benz_sprinter-416-cdi-minibus.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: first-generation (T1N) Sprinter van profile with a short sloping bonnet, steeply raked windscreen and a high roof that rises above the cab; cab door with its own window over the front wheel; outward-opening double passenger door directly behind the cab; band of square side windows; small van wheels; upright rear with a short rear overhang behind the rear axle; dark front bumper wrapping round to the front wheel. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://imhd.sk/ba/popis-typu-vozidla/219/Mercedes-Benz-Sprinter"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Figures for the two 2005-built Bratislava vehicles (fleet 1900-1901, withdrawn 2016-2019). Capacity excludes the driver. Wheelbase 4025 mm. tractionPowerKw is the rated engine power (OM 612, 115 kW). One passenger door plus driver and rear service doors.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -180,6 +180,25 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/van-hool_exquicity-24-hybrid.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: three-section 23.8 m tram-look bus; tall rounded nose with the windscreen sweeping into the roof and a dark lower front; all four wheels hidden behind body-colour semicircular wheel spats; deep black band from just under the roof down to about 0.65 m on all sections; body-colour lower body; full-length smooth roof fairing hiding the hybrid gear; door 1 right behind the front wheel, door 2 mid front section, one door in the middle and one in the rear section. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites (the Van Hool folder sits on a blocked host). Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://www.urban-transport-magazine.com/en/?p=5709",
+      "https://www.vanhool.be/sites/default/files/inline-files/folder_Exquicity2022_screen.pdf",
+      "https://www.vanhool.com/en/vehicles/public-transport/trolley/exquicity24-trolley",
+      "https://commons.wikimedia.org/wiki/Category:Van_Hool_ExquiCity_24",
+      "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Range launched 2011; production ended with Van Hool in 2024. Capacity 150 is the Metz Mettis figure (23.8 m hybrid, MAN 184 kW diesel + Siemens generator). Axle positions derived from the published 1.9 m front overhang and 6.6/6.71/6.71 m wheelbases. Turning circle 24.3 m is twice the published 12.15 m turning radius (11.4 m between kerbs). Maximum speed 67.5 km/h is the family-wide value in the French Wikipedia infobox (unsourced there), so confidence is low. Floor height is the published boarding height.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

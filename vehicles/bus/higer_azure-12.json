@@ -168,6 +168,24 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/higer_azure-12.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: upright front with a large windscreen under a black destination band and a protruding lower bumper; long, low A/C and battery pod from behind the windscreen to the middle of the roof and a smaller box over the rear; black glazing band from the roof edge down to about 1.45 m; one door, in the front overhang (catalogue); plain body-colour lower side with a service hatch in the rear overhang. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://britbrief.co.uk/business/tech/chinas-300k-electric-bus-set-to-hit-uk-roads-soon.html",
+      "https://www.environdec.com/library/epd25966",
+      "https://higer.ie/higer-range/azure-12/",
+      "https://commons.wikimedia.org/wiki/Category:Higer_KLQ6125GEV"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Max speed derived: reported cap of 52 mph = 83.7 km/h. Distributor page: 'up to 70 seated and standing', '39 + 3 seats' (split not used). The EPD (Belgian configuration) lists 78 passengers (34 seats + 3 folding + 1 wheelchair + 44 standing), dimensions 12090 x 2550 x 3350 mm, 422.9 kWh max battery, 22.2 m turning circle and 19.5 t gross weight; turning circle and gross weight are taken from it. Range 'over 400 km', recharge under three hours (CCS2).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
