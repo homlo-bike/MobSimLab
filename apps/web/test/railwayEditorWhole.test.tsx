@@ -52,7 +52,8 @@ vi.mock("../src/features/railways/linePaths", async (orig) => ({
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { addStation, emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { loadRailEngine } from "../src/features/railways/engine";
-import { RailwayEditor, withChecksOf } from "../src/features/railways/RailwayEditor";
+import { RailwayEditor } from "../src/features/railways/RailwayEditor";
+import { withChecksOf } from "../src/features/railways/railEditorDefaults";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { focusCommentObject } from "../src/features/comments/focus";
 import { LiveSelectionContext, type Selected } from "../src/collab/live";
