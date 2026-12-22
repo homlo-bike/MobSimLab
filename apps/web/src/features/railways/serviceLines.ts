@@ -40,58 +40,12 @@ export function trainsFor(mode: RailMode, all: readonly CatalogueTrain[] = railV
   return own.length ? own : [...all];
 }
 
-/**
- * Catalogue entries that were whole coupled trains until 2026-12-22 and are now one vehicle each, by old id:
- * the vehicle's id and how many of them the old entry coupled. A line sets the number coupled itself (`units`).
- */
-export const RETIRED_CONSISTS: Readonly<Record<string, readonly [unit: string, units: number]>> = {
-  "siemens_s70-twin-cities-3car": ["siemens_s70-twin-cities", 3],
-  "siemens_s700-minneapolis-4car": ["siemens_s700-minneapolis", 4],
-  "siemens_s700-san-diego-3car": ["siemens_s700-san-diego", 3],
-  "siemens_s70-ultra-short-salt-lake-city-2car": ["siemens_s70-ultra-short-salt-lake-city", 2],
-};
-
-/**
- * Purpose: a catalogue train by id. An old coupled-train id (`RETIRED_CONSISTS`) still finds the whole train,
- * built from its vehicle, so a line saved before the change runs as before until it is next opened.
- */
+/** Purpose: a catalogue train by id. */
 export function trainById(
   id: string,
   all: readonly CatalogueTrain[] = railVehicles(),
 ): CatalogueTrain | null {
-  const own = all.find((t) => t.id === id);
-  if (own) return own;
-  const retired = RETIRED_CONSISTS[id];
-  const unit = retired ? all.find((t) => t.id === retired[0]) : undefined;
-  if (!retired || !unit) return null;
-  const n = retired[1];
-  const times = (v: number | null) => (v === null ? null : Math.round(v * n * 100) / 100);
-  return {
-    ...unit,
-    id,
-    name: `${unit.name} ×${n}`,
-    length_m: times(unit.length_m) ?? unit.length_m,
-    power_kw: times(unit.power_kw),
-    empty_mass_t: times(unit.empty_mass_t),
-    capacity: unit.capacity * n,
-  };
-}
-
-/**
- * Purpose: a line that names an old coupled-train id (`RETIRED_CONSISTS`), moved to its vehicle with the units
- * multiplied (a line of two 3-car S70 trains becomes six S70 units); any other line unchanged.
- */
-export function upgradeLine(l: ServiceLine): ServiceLine {
-  const retired = RETIRED_CONSISTS[l.vehicle];
-  if (!retired) return l;
-  return { ...l, vehicle: retired[0], units: Math.max(1, Math.round(l.units)) * retired[1] };
-}
-
-/** Purpose: the drawing with every line moved off old coupled-train ids (`upgradeLine`); unchanged if none. */
-export function upgradeLines(doc: Network): Network {
-  const lines = doc.lines;
-  if (!lines?.some((l) => RETIRED_CONSISTS[l.vehicle])) return doc;
-  return { ...doc, lines: lines.map(upgradeLine) };
+  return all.find((t) => t.id === id) ?? null;
 }
 
 /**

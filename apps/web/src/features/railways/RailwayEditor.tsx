@@ -92,7 +92,7 @@ import {
   type RailTool,
 } from "./RailPanel";
 import { RailToolPalette } from "./RailToolPalette";
-import { addLine, removeLine, savable, upgradeLines, withLineTrains } from "./serviceLines";
+import { addLine, removeLine, savable, withLineTrains } from "./serviceLines";
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type {
   Anchor,
@@ -289,11 +289,8 @@ export function RailwayEditor({
   const [ready, setReady] = useState(false);
   // The OSM rail tool found no OSM import, so its hint says that instead of "the railways are shown" (O25).
   const [takeoverNoImport, setTakeoverNoImport] = useState(false);
-  // A drawing saved with tracks that point at a deleted station is repaired as it opens, and its lines move off
-  // catalogue entries that were whole coupled trains (serviceLines.ts, RETIRED_CONSISTS).
-  const [doc, setDocState] = useState<Network | null>(() =>
-    initial ? upgradeLines(repairAnchors(initial)) : initial,
-  );
+  // A drawing saved with tracks that point at a deleted station is repaired as it opens.
+  const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
   const planned = usePlannedModes();
   const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);
