@@ -217,15 +217,17 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; doors are drawn as half of the published total (1 single and 3 double per side). Where the livery colours go is assumed. Items 3 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "note": "No maker elevation could be reached (the Transit Australia drawings and the Siemens pamphlet held by the Melbourne Tram Museum are not online), so this is drawn from a near side-on photo of D2 5004, rectified along its length with a one-dimensional perspective fit (end tips, symmetric bellows, equal door widths), and checked against photos of 5006 and 5019; Siemens' Combino reference brochure gives 29.85 m, Bo 2 Bo, five sections. Positions are good to about 0.2 m. Distinguishing features drawn: the five-section Combino, two cab modules and a short centre module each on one bogie, with two suspended sections between them; the Melbourne Combino cab with a near-upright windscreen, a black bumper strip low on the nose, the destination display under a roof cap and a large cab side window; at one cab a single door right behind the cab, at the other a short window in its place; two double doors on the first suspended section, one in the middle of the second; one big window on the short centre module; low roof covers and one pantograph, drawn folded. No operator livery: the body takes the service line colour.",
     "references": [
-      "https://en.wikipedia.org/wiki/D-class_Melbourne_tram",
-      "https://en.wikipedia.org/wiki/Siemens_Combino"
+      "https://transphoto.org/photo/448917/",
+      "https://transphoto.org/photo/2250246/",
+      "https://transphoto.org/photo/361393/",
+      "https://victoriancollections.net.au/media/collectors/61c11435820f25839e392b96/items/6611e2aa08632213361fed5f/item-media/6611e31408632213361fefe7/original.pdf"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Melbourne D2 class: 5-section multi-articulated 100% low-floor Combino. Capacity total = seated + standing (56/130) as listed by the source; standing density not stated. Maximum speed, acceleration (1.3 m/s2), traction power (400 kW), 600 V DC and gauge are listed for the D-class fleet as a whole. Deceleration is the maximum operational rate (average operational 1.25 m/s2, maximum emergency 3.3 m/s2). Floor height 300 mm is the figure the Combino article gives for all versions. consist.suspendedModules (2) is derived from the Combino article's description of the original design as alternating wheeled and suspended sections over 5 sections; no official module plan was found, so car lengths and bogie positions are left empty. Doors: source lists '2 single, 4 (D1) or 6 (D2) double' without a per-side split, so doorsPerSide is null. 21 built. Minimum curve radius and cost not found.",
