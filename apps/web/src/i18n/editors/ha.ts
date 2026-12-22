@@ -521,7 +521,7 @@ export const editorsHa = {
   "rail.takeover.title": "Layin dogo na OSM",
   "rail.takeover.loading": "Ana karanta layukan dogo…",
   "rail.takeover.noImport":
-    "Aikin bai shigo da bayanan OpenStreetMap ba tukuna. Fara shigo da bayanan taswirar yankin aikin.",
+    "Ba a iya karanta wani layin dogo ba. Aikin ba shi da shigo da OpenStreetMap, kuma yankinsa babu ko ya yi girma sosai (fiye da km² 20,000) don karantawa kai tsaye. Zana yankin aikin, ko shigo da bayanan taswirarsa a Bayanan taswira.",
   "rail.takeover.status": "Matsayi",
   "rail.takeover.kind": "Iri",
   "rail.takeover.kind.rail": "Layin dogo",

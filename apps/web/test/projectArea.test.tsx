@@ -71,6 +71,8 @@ import { AREA_LINE, AREA_SOURCE, notifyAreaChanged } from "../src/features/area/
 import { drawnBox } from "../src/features/area/drawnBox";
 import { useAreaZoom } from "../src/features/area/useAreaZoom";
 import { consoleText, withConsole } from "./console";
+import { NewProjectDialog } from "../src/projects/ProjectDialogs";
+import type { ProjectsApi } from "../src/projects/api";
 
 afterEach(() => {
   cleanup();
@@ -175,7 +177,7 @@ describe("area window", () => {
     expect(stat("Estimated download").textContent).toContain("60 MB");
   });
 
-  it("closes a polygon by clicking its first corner, and searching only moves the map", async () => {
+  it("closes a polygon by clicking its first corner, and a searched place lists its OSM regions", async () => {
     const search = vi.fn(async () => [
       {
         name: "Homs",
@@ -185,6 +187,9 @@ describe("area window", () => {
         bbox: null,
       },
     ]);
+    const osmAreas = vi.fn(async () => [
+      { id: "r9", name: "Homs Governorate", kind: "state", adminLevel: 4, ring: [], areaKm2: 42000 },
+    ]);
     render(
       <AreaWindow
         initial={[]}
@@ -192,13 +197,19 @@ describe("area window", () => {
         onSave={() => {}}
         onClose={() => {}}
         search={search}
+        osmAreas={osmAreas}
       />,
     );
     await waitFor(() => expect(maps[0]?.handlers.has("click")).toBe(true));
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Homs" } });
     fireEvent.click(await screen.findByRole("button", { name: /Homs/ }));
     expect(maps[0]!.easeTo).toHaveBeenCalledWith({ center: [36.72, 34.73], zoom: 11 });
+    // The place's regions are listed to add, as the OSM region tool lists them.
+    expect(osmAreas).toHaveBeenCalledWith([36.72, 34.73]);
+    expect(await screen.findByRole("button", { name: /Homs Governorate/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /OSM region/ }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.queryByRole("button", { name: /Area 1/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Draw polygon/ }));
     // Once the results close, clicks beside the tools, where the results were, reach the map (local test L2):
     // the column over the map lets them through and only the search and the tools take them.
     expect(screen.queryByRole("button", { name: /Homs/ })).toBeNull();
@@ -276,7 +287,7 @@ describe("area window", () => {
     fireEvent.click(screen.getByRole("button", { name: "Delete polygon" }));
     await waitFor(() => expect(estimate.mock.calls.at(-1)![0]).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Save area" }));
-    await waitFor(() => expect(saved).toHaveBeenCalledWith([damascus]));
+    await waitFor(() => expect(saved).toHaveBeenCalledWith([damascus], true));
   });
 
   it("refuses to save an area over the limit and says why", async () => {
@@ -323,10 +334,64 @@ describe("area window", () => {
     expect(screen.getByRole("button", { name: /OSM region/ }).getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(screen.getByRole("button", { name: "Save area" }));
     await waitFor(() =>
-      expect(onSave).toHaveBeenCalledWith([
-        { id: expect.any(String), name: "Old City", detail: "full", ring: [...ring, ring[0]] },
-      ]),
+      expect(onSave).toHaveBeenCalledWith(
+        [{ id: expect.any(String), name: "Old City", detail: "full", ring: [...ring, ring[0]] }],
+        true,
+      ),
     );
+  });
+
+  it("keeps a polygon being drawn when a place is searched: the map only moves", async () => {
+    const search = vi.fn(async () => [
+      {
+        name: "Homs",
+        context: "Syria",
+        kind: "city",
+        lonLat: [36.72, 34.73] as [number, number],
+        bbox: null,
+      },
+    ]);
+    const osmAreas = vi.fn(async () => []);
+    render(
+      <AreaWindow
+        initial={[]}
+        estimate={async (ps) => estimateOf(ps)}
+        onSave={() => {}}
+        onClose={() => {}}
+        search={search}
+        osmAreas={osmAreas}
+      />,
+    );
+    await waitFor(() => expect(maps[0]?.handlers.has("click")).toBe(true));
+    await clickMap(36.7, 34.7);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Homs" } });
+    fireEvent.click(await screen.findByRole("button", { name: /Homs/ }));
+    expect(maps[0]!.easeTo).toHaveBeenCalled();
+    expect(osmAreas).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /Draw polygon/ }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("saves without downloading when the planner reads map data live, without asking", async () => {
+    const estimate = vi.fn(async (ps: AreaPolygon[]) => estimateOf(ps, 31));
+    const onSave = vi.fn();
+    const other = { ...damascus, id: "a2", name: "Homs" };
+    render(
+      <AreaWindow
+        initial={[damascus, other]}
+        saved={[damascus]}
+        estimate={estimate}
+        onSave={onSave}
+        onClose={() => {}}
+      />,
+    );
+    const box = screen.getByRole("checkbox", { name: /Download the map data now/ }) as HTMLInputElement;
+    expect(box.checked).toBe(true);
+    fireEvent.click(box);
+    expect(screen.getByText(/read OpenStreetMap live instead/)).toBeTruthy();
+    await waitFor(() => expect(estimate).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole("button", { name: "Save area" }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledWith([damascus, other], false));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
   it("closes on Escape, but first drops a polygon being drawn", async () => {
@@ -613,5 +678,90 @@ describe("the box round a project's drawing", () => {
   it("is null when nothing is drawn", () => {
     expect(drawnBox({})).toBeNull();
     expect(drawnBox({ railway: { doc: { origin: [10, 50], stations: [], tracks: [] } } })).toBeNull();
+  });
+});
+
+describe("new project", () => {
+  /** Purpose: a projects API that creates a project and refuses its area the first time it is saved. */
+  const fakeProjects = () => {
+    const project = { id: "p-new", name: "Homs buses" };
+    const set = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("the server is busy"))
+      .mockResolvedValue({ polygons: [], imports: [] });
+    const api = {
+      create: vi.fn(async () => project),
+      duplicate: vi.fn(),
+      update: vi.fn(),
+      area: vi.fn(() => ({ set })),
+      estimateArea: async (ps: AreaPolygon[]) => estimateOf(ps),
+    };
+    return { api, set, project };
+  };
+
+  /** Purpose: draw one polygon in the open area window and save it, live only when `live`. */
+  async function drawArea(live = false) {
+    await waitFor(() => expect(maps[0]?.handlers.has("click")).toBe(true));
+    await clickMap(36.2, 33.45);
+    await clickMap(36.35, 33.45);
+    await clickMap(36.35, 33.6);
+    fireEvent.keyDown(document.body, { key: "Enter" });
+    await screen.findByRole("button", { name: /Area 1/ });
+    if (live) fireEvent.click(screen.getByRole("checkbox", { name: /Download the map data now/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save area" }));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Save area" })).toBeNull());
+  }
+
+  it("needs an area before it is created, and saves the area again after it was refused", async () => {
+    const { api, set, project } = fakeProjects();
+    const onCreated = vi.fn();
+    render(
+      <NewProjectDialog
+        api={api as unknown as ProjectsApi}
+        projects={[]}
+        onCreated={onCreated}
+        onClose={() => {}}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
+    const create = screen.getByRole("button", { name: "Create and open" }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    expect(screen.getByText(/A project needs an area before it is created/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
+    await drawArea();
+    await waitFor(() => expect(create.disabled).toBe(false));
+    fireEvent.click(create);
+    expect(await screen.findByText(/its area could not be saved: the server is busy/)).toBeTruthy();
+    expect(onCreated).not.toHaveBeenCalled();
+    // Trying again saves the area of the project made already; no second project.
+    fireEvent.click(create);
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith(project));
+    expect(api.create).toHaveBeenCalledTimes(1);
+    expect(set).toHaveBeenCalledTimes(2);
+    expect(set.mock.calls[1]![1]).toBe(true);
+  });
+
+  it("opens the project made when the dialog is closed after its area was refused, and can skip the download", async () => {
+    const { api, set, project } = fakeProjects();
+    const onCreated = vi.fn();
+    const onClose = vi.fn();
+    render(
+      <NewProjectDialog
+        api={api as unknown as ProjectsApi}
+        projects={[]}
+        onCreated={onCreated}
+        onClose={onClose}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
+    fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
+    await drawArea(true);
+    expect(await screen.findByText(/map data read live/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Create and open" }));
+    await screen.findByText(/its area could not be saved/);
+    expect(set.mock.calls[0]![1]).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onCreated).toHaveBeenCalledWith(project);
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

@@ -179,8 +179,9 @@ function Stat({ value, label, busy }: { value: ReactNode; label: string; busy?: 
 /**
  * The area window (large-area projects): a floating window over the app where the planner draws one or more
  * polygons round the expected edges of the project, each with a detail setting, while the totals and the
- * estimated download update. Search only moves the map. Used from New project (Select area) and from Project
- * preferences (Edit area); when editing a saved area, saving asks before downloading what the new area adds.
+ * estimated download update. Search moves the map and lists the OpenStreetMap regions the place lies in. Used from
+ * New project (Select area) and from Project preferences (Edit area); when editing a saved area, saving asks before
+ * downloading what the new area adds. The planner may save without downloading: the tools then read map data live.
  */
 export function AreaWindow({
   initial,
@@ -199,8 +200,11 @@ export function AreaWindow({
   /** The project's name, while editing its area. */
   projectName?: string;
   estimate: EstimateArea;
-  /** Called with the new polygons; a thrown error is shown and the window stays open. */
-  onSave: (polygons: AreaPolygon[]) => Promise<void> | void;
+  /**
+   * Called with the new polygons and whether to download the area's map data now; a thrown error is shown and the
+   * window stays open.
+   */
+  onSave: (polygons: AreaPolygon[], download: boolean) => Promise<void> | void;
   onClose: () => void;
   /** Place search (tests pass their own). */
   search?: typeof searchPlaces;
@@ -226,6 +230,8 @@ export function AreaWindow({
   const [estError, setEstError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Download the area's map data on saving; off, the tools read OpenStreetMap live.
+  const [download, setDownload] = useState(true);
   const [error, setError] = useState<string | null>(null);
   /** The map could not be made (no WebGL2): a notice shows in its place. */
   const [noMap, setNoMap] = useState(false);
@@ -541,7 +547,7 @@ export function AreaWindow({
     };
   }, []);
 
-  // Search only moves the map.
+  // Searching lists places; choosing one moves the map there and lists its OpenStreetMap regions.
   useEffect(() => {
     if (query.trim().length < 2) {
       setPlaces(null);
@@ -570,7 +576,10 @@ export function AreaWindow({
     if (!map) return;
     if (p.bbox) map.fitBounds([p.bbox[0], p.bbox[1], p.bbox[2], p.bbox[3]], { padding: 40, maxZoom: 13 });
     else map.easeTo({ center: p.lonLat, zoom: Math.max(map.getZoom(), 11) });
-    if (tool === "osm") lookUp(p.lonLat);
+    // A polygon being drawn is kept: the map only moves. Else the place's regions are listed to add.
+    if (tool === "draw" && draft.length) return;
+    if (tool !== "osm") choose("osm");
+    lookUp(p.lonLat);
   };
 
   const update = (pid: string, patch: Partial<AreaPolygon>) =>
@@ -604,14 +613,17 @@ export function AreaWindow({
       else setDraft([]);
       if (draft.length >= 3) return;
     }
-    if (saved && !confirm && (est?.added?.bytes ?? (changed.length ? 1 : 0)) > 0) {
+    if (download && saved && !confirm && (est?.added?.bytes ?? (changed.length ? 1 : 0)) > 0) {
       setConfirm(true);
       return;
     }
     setSaving(true);
     setError(null);
     try {
-      await onSave(polygons.map((p) => ({ ...p, name: p.name.trim() })));
+      await onSave(
+        polygons.map((p) => ({ ...p, name: p.name.trim() })),
+        download,
+      );
     } catch (e) {
       setError(engineErrorText(e));
       setSaving(false);
@@ -933,6 +945,21 @@ export function AreaWindow({
               </div>
             ) : (
               <div className="border-t border-slate-200 p-4">
+                <label className="mb-3 flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-5 w-5 shrink-0"
+                    checked={download}
+                    onChange={(e) => setDownload(e.target.checked)}
+                    aria-describedby={`${id}-download-help`}
+                  />
+                  <span>
+                    <span className="font-medium">{t("aw.downloadNow")}</span>
+                    <span id={`${id}-download-help`} className="block text-xs text-slate-600">
+                      {t(download ? "aw.downloadNowHelp" : "aw.liveOnlyHelp")}
+                    </span>
+                  </span>
+                </label>
                 {error && (
                   <p role="alert" className="mb-2 text-sm text-red-800">
                     {error}

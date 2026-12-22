@@ -501,7 +501,7 @@ export const editorsYo = {
   "rail.takeover.title": "Ojú irin OSM",
   "rail.takeover.loading": "Ń ka àwọn ojú irin…",
   "rail.takeover.noImport":
-    "Iṣẹ́ náà kò tíì kó dátà OpenStreetMap wọlé. Kọ́kọ́ kó dátà máàpù agbègbè iṣẹ́ náà wọlé.",
+    "A kò lè ka ọ̀nà ojú irin kankan. Iṣẹ́ náà kò ní ìkówọlé OpenStreetMap, agbègbè rẹ̀ kò sì sí tàbí ó tóbi jù (ju km² 20,000 lọ) láti kà tààrà. Ya agbègbè iṣẹ́ náà, tàbí kó dátà máàpù rẹ̀ wọlé nínú Dátà máàpù.",
   "rail.takeover.status": "Ipò",
   "rail.takeover.kind": "Irú",
   "rail.takeover.kind.rail": "Ọ̀nà ojú irin",

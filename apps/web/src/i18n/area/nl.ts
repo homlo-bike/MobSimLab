@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaNl = {
   "aw.title": "Projectgebied",
   "aw.editing": "Gebied van {name} bewerken",
-  "aw.search": "Zoek een plaats om de kaart te verplaatsen, zoals Homs",
+  "aw.search": "Zoek een plaats, zoals Homs, om erheen te gaan en de OSM-gebieden ervan te tonen",
   "aw.tools": "Tekengereedschap",
   "aw.draw": "Polygoon tekenen",
   "aw.osm": "OSM-gebied",
@@ -45,6 +45,12 @@ export const areaNl = {
     "Teken de grenzen van het project op een kaart. Kaartgegevens worden alleen daarbinnen gedownload.",
   "aw.change": "Gebied wijzigen",
   "aw.download": "ongeveer {mb} MB kaartgegevens",
+  "aw.downloadNow": "Kaartgegevens nu downloaden",
+  "aw.downloadNowHelp":
+    "De hulpmiddelen lezen straten, spoorlijnen en gebouwen dan uit de eigen kopie van het project.",
+  "aw.liveOnlyHelp":
+    "De hulpmiddelen lezen OpenStreetMap dan live: trager, en het kan mislukken als de dienst druk is. U kunt ze later downloaden bij Kaartgegevens.",
+  "aw.liveOnly": "kaartgegevens live gelezen",
   "aw.outline": "Omtrek van het projectgebied",
   "aw.prefsIntro":
     "De polygonen rond het project. Kaartgegevens worden alleen daarbinnen gedownload, met het detail van elke polygoon.",

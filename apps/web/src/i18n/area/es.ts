@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaEs = {
   "aw.title": "Área del proyecto",
   "aw.editing": "Editando el área de {name}",
-  "aw.search": "Busque un lugar para mover el mapa, como Homs",
+  "aw.search": "Busca un lugar, como Homs, para ir allí y ver sus regiones de OSM",
   "aw.tools": "Herramientas de dibujo",
   "aw.draw": "Dibujar polígono",
   "aw.osm": "Región OSM",
@@ -45,6 +45,12 @@ export const areaEs = {
     "Dibuje los límites del proyecto en un mapa. Los datos de mapa solo se descargan dentro de ellos.",
   "aw.change": "Cambiar área",
   "aw.download": "unos {mb} MB de datos de mapa",
+  "aw.downloadNow": "Descargar los datos del mapa ahora",
+  "aw.downloadNowHelp":
+    "Las herramientas leen entonces calles, vías férreas y edificios de la copia propia del proyecto.",
+  "aw.liveOnlyHelp":
+    "Las herramientas leen OpenStreetMap en directo: es más lento y puede fallar cuando el servicio está saturado. Puedes descargarlos más tarde en Datos del mapa.",
+  "aw.liveOnly": "datos del mapa leídos en directo",
   "aw.outline": "Contorno del área del proyecto",
   "aw.prefsIntro":
     "Los polígonos dibujados alrededor del proyecto. Los datos de mapa solo se descargan dentro de ellos, con el detalle de cada polígono.",

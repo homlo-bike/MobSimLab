@@ -1,5 +1,5 @@
 import { type DataSource, ProjectDataCache } from "../projects/data-cache";
-import { Injectable, Optional } from "@nestjs/common";
+import { Inject, Injectable, Optional } from "@nestjs/common";
 import { DESTINATION_FILTERS, type DestinationPoint, destinationCategories } from "../agents/destinations";
 import { OverpassClient, OverpassError } from "../gateway/overpass.client";
 import { Waiting } from "../gateway/waiting";
@@ -7,6 +7,9 @@ import { GeodataReader } from "../geodata/geodata-reader";
 import { type Bbox, waterQuery, waterShapes } from "./water";
 import { crossingsQuery, waterCrossings } from "./water-crossings";
 import { ClashRuns } from "./clash-runs";
+import { DATABASE, type Database } from "../db/database";
+import { polygonsBox, polygonsKm2 } from "../projects/area-polygons";
+import { projectArea } from "../projects/project-area";
 
 import { TILE_ZOOM } from "./tiles";
 
@@ -95,6 +98,31 @@ export function railQuery(z: number, x: number, y: number): string {
     `node(w.w)->.n;` +
     `(.n;.w;);out body;`
   );
+}
+
+/**
+ * Largest project area, km², whose existing railways are read live from Overpass when the project has no
+ * OpenStreetMap import (taking existing railways over). Railways are sparse, so this is far more than a full
+ * import may ask Overpass for; a larger area is imported (Map data).
+ */
+export const LIVE_RAIL_AREA_MAX_KM2 = 20_000;
+
+/**
+ * Purpose: Overpass QL for every railway inside some boxes with their nodes (switches carry tags), and the
+ * stations, halts and platforms there: what `GeodataReader.railAreaXml` reads from an import, for a project
+ * without one. Inputs: boxes `[west, south, east, north]`, one per polygon of the project area.
+ */
+export function railAreaQuery(boxes: readonly Bbox[]): string {
+  const parts = boxes
+    .map((b) => `${b[1].toFixed(5)},${b[0].toFixed(5)},${b[3].toFixed(5)},${b[2].toFixed(5)}`)
+    .map(
+      (b) =>
+        `way["railway"~"^(${RAIL_KINDS})$"](${b});` +
+        `way["railway"="platform"](${b});way["public_transport"="platform"](${b});` +
+        `node["railway"~"^(station|halt)$"](${b});`,
+    )
+    .join("");
+  return `[out:xml][timeout:180][maxsize:268435456];(${parts})->.a;way.a->.w;node(w.w)->.n;(.a;.n;);out body;`;
 }
 
 /**
@@ -496,6 +524,7 @@ export class StreetNetworkService {
     private readonly overpass: OverpassClient,
     @Optional() private readonly imported?: GeodataReader,
     @Optional() private readonly kept?: ProjectDataCache,
+    @Optional() @Inject(DATABASE) private readonly db?: Database,
   ) {
     imported?.onChange((projectId) => this.forgetProject(projectId));
   }
@@ -544,16 +573,40 @@ export class StreetNetworkService {
   }
 
   /**
-   * Purpose: OSM XML of every railway in the project's import, to take existing railways over; null without an
-   * import (the live OpenStreetMap service is not asked: only the project area is taken over).
+   * Purpose: OSM XML of every railway in the project's import, to take existing railways over. Without an import,
+   * the railways of the project area are read live from Overpass (and kept for the project) when the area is at
+   * most `LIVE_RAIL_AREA_MAX_KM2`. Null without an import and without an area, or with a larger area.
+   * Side effects: may call Overpass.
    */
-  railArea(projectId: string): Promise<string | null> {
-    return this.imported ? this.imported.railAreaXml(projectId) : Promise.resolve(null);
+  async railArea(projectId: string): Promise<string | null> {
+    return (await this.railAreaWithImport(projectId))?.xml ?? null;
   }
 
-  /** Purpose: `railArea` with the ID of the import it comes from; null without an import. */
-  railAreaWithImport(projectId: string): Promise<{ xml: string; importId: string } | null> {
-    return this.imported ? this.imported.railArea(projectId) : Promise.resolve(null);
+  /** Purpose: `railArea` with the ID of the import it comes from (null when it was read live). */
+  async railAreaWithImport(projectId: string): Promise<{ xml: string; importId: string | null } | null> {
+    const got = this.imported ? await this.imported.railArea(projectId) : null;
+    if (got) return got;
+    const xml = await this.railAreaLive(projectId);
+    return xml == null ? null : { xml, importId: null };
+  }
+
+  /** Purpose: the railways of the project area read live, as `railArea` without an import. */
+  private async railAreaLive(projectId: string): Promise<string | null> {
+    const area = this.db ? await projectArea(this.db, projectId) : null;
+    if (!area || polygonsKm2(area.polygons) > LIVE_RAIL_AREA_MAX_KM2) return null;
+    const boxes = area.polygons.flatMap((p) => {
+      const b = polygonsBox([p]);
+      return b ? [b] : [];
+    });
+    const key = boxes.map((b) => b.map((v) => v.toFixed(5)).join(",")).join(";");
+    // Asked through the project's import reader first, so what was read live before is kept with the project.
+    return this.cached(
+      `rail-area/${key}`,
+      () => railAreaQuery(boxes),
+      undefined,
+      () => Promise.resolve(null),
+      projectId,
+    );
   }
 
   /** Purpose: OSM XML for the walkable ways of tile x/y at TILE_ZOOM. Side effects: may call Overpass. */

@@ -502,7 +502,7 @@ export const editorsFa = {
   "rail.takeover.title": "راه‌آهن OSM",
   "rail.takeover.loading": "در حال خواندن راه‌آهن‌ها…",
   "rail.takeover.noImport":
-    "پروژه هنوز داده‌ای از OpenStreetMap وارد نکرده است. ابتدا داده‌های نقشهٔ محدودهٔ پروژه را وارد کنید.",
+    "هیچ راه‌آهنی خوانده نشد. پروژه واردات OpenStreetMap ندارد و محدوده‌اش وجود ندارد یا برای خواندن زنده بیش از حد بزرگ است (بیش از ۲۰٬۰۰۰ کیلومتر مربع). محدودهٔ پروژه را رسم کنید یا داده‌های نقشهٔ آن را در داده‌های نقشه وارد کنید.",
   "rail.takeover.status": "وضعیت",
   "rail.takeover.kind": "نوع",
   "rail.takeover.kind.rail": "راه‌آهن",
