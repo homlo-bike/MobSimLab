@@ -136,6 +136,22 @@
       "yutong-yutong-t15e-technical-parameters"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_t15e.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed; wheelbases are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.yutong.com/products/T15E-param.shtml",
+      "https://www.yutong.co.nl/products/T15E-param.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Seats 'up to 63 (61+1+1)': 61 passengers plus driver and guide. Battery 'up to 621.33 kWh'. Rated power 250 kW or 430 kW depending on configuration, so left empty. Wheelbase 7100+1515 mm (tri-axle).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

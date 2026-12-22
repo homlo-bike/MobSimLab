@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5845 2800">
+<title>Karsan e-JEST (88 kWh, Class A (M2), layout 1)</title>
+<g transform="translate(5845 2800) scale(-1 1)">
+<defs>
+<clipPath id="karsan_e-jest-c0"><path d="M120,-280 L0,-530 L0,-1500 Q20,-1650 300,-1710 L900,-1900 Q1150,-2600 1550,-2800 L5495,-2800 Q5845,-2800 5845,-2400 L5845,-480 L5785,-280 Z"/></clipPath>
+</defs>
+<g clip-path="url(#karsan_e-jest-c0)">
+<rect x="-100" y="-2800" width="6045" height="2800" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-970" width="6045" height="160" fill="#5b6670"/>
+<rect x="-100" y="-480" width="6045" height="200" fill="#3a3a3a"/>
+<rect x="1250" y="-2500" width="4145" height="1510" rx="80" fill="#1f2a36"/>
+<line x1="2632" x2="2632" y1="-2500" y2="-990" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4013" x2="4013" y1="-2500" y2="-990" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<path d="M700,-1950 L1300,-2650 L1650,-2650 L1650,-1950 Z" fill="#1f2a36"/>
+</g>
+<path d="M120,-280 L0,-530 L0,-1500 Q20,-1650 300,-1710 L900,-1900 Q1150,-2600 1550,-2800 L5495,-2800 Q5845,-2800 5845,-2400 L5845,-480 L5785,-280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M790,0 L790,-340 A410,410 0 0 1 1610,-340 L1610,0 Z" fill="#3a3a3a"/>
+<circle cx="1200" cy="-340" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1200" cy="-340" r="126" fill="#8a8a8a"/>
+<path d="M4540,0 L4540,-340 A410,410 0 0 1 5360,-340 L5360,0 Z" fill="#3a3a3a"/>
+<circle cx="4950" cy="-340" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4950" cy="-340" r="126" fill="#8a8a8a"/>
+<rect x="1800" y="-2450" width="1000" height="2110" fill="#3a4656"/>
+<rect x="1840" y="-2410" width="920" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1740" y="-340" width="1120" height="40" fill="#e8b400"/>
+</g>
+</svg>

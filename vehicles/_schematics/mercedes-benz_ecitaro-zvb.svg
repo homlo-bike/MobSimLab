@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12135 3450">
+<title>Mercedes-Benz eCitaro (12 m, NMC battery (Zugerland Verkehrsbetriebe))</title>
+<g transform="translate(12135 3450) scale(-1 1)">
+<defs>
+<clipPath id="mercedes-benz_ecitaro-zvb-c0"><path d="M60,-250 L0,-550 L0,-2770 Q0,-3220 350,-3220 L11785,-3220 Q12135,-3220 12135,-2820 L12135,-450 L12075,-250 Z"/></clipPath>
+</defs>
+<rect x="3200" y="-3450" width="2400" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="6100" y="-3450" width="4400" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#mercedes-benz_ecitaro-zvb-c0)">
+<rect x="-100" y="-3450" width="12335" height="3450" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1120" width="12335" height="160" fill="#5b6670"/>
+<rect x="-100" y="-450" width="12335" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-2890" width="10535" height="1750" rx="80" fill="#1f2a36"/>
+<line x1="2655" x2="2655" y1="-2890" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4160" x2="4160" y1="-2890" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5665" x2="5665" y1="-2890" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="7170" x2="7170" y1="-2890" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8675" x2="8675" y1="-2890" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="10180" x2="10180" y1="-2890" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="-100" y="-3100" width="430" height="2200" fill="#1f2a36"/>
+<rect x="11935" y="-2890" width="300" height="1750" fill="#1f2a36"/>
+</g>
+<path d="M60,-250 L0,-550 L0,-2770 Q0,-3220 350,-3220 L11785,-3220 Q12135,-3220 12135,-2820 L12135,-450 L12075,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M2255,0 L2255,-480 A550,550 0 0 1 3355,-480 L3355,0 Z" fill="#3a3a3a"/>
+<circle cx="2805" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2805" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M8155,0 L8155,-480 A550,550 0 0 1 9255,-480 L9255,0 Z" fill="#3a3a3a"/>
+<circle cx="8705" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8705" cy="-480" r="178" fill="#8a8a8a"/>
+<rect x="400" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="440" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1040" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="1000" x2="1000" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="340" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="5100" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="5140" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5740" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5700" x2="5700" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="5040" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="9400" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="9440" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10040" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10000" x2="10000" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="9340" y="-320" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

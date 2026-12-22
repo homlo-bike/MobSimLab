@@ -174,6 +174,21 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/byd_k9-gemilang-singapore.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Axle and door positions, floor height and the window layout are assumed; the green is an approximation of the Singapore livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/BYD_K_series"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Singapore configuration: 28 seated + 52 standing = 80, two wheelchair bays, two doors (front entrance, middle exit). Max speed 96 km/h is BYD's general K9 figure (Wikipedia), not stated for this Singapore batch. 300 kW = 2 x 150 kW motors. Range 'over 250 km' (Singapore operation limited to 200 km). 20 units, in service from 29 July 2020.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

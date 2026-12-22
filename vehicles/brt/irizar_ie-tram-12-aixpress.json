@@ -182,6 +182,23 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/irizar_ie-tram-12-aixpress.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Door and window positions, the nose shape, the roof fairing over the batteries and the neutral colours are assumed; axle positions and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://www.railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article",
+      "https://irizar-emobility.com/en/events-and-latest-news/news/irizar-e-mobility-carries-on-reaping-success-in-france-they-have-just-signed-a-contract-for-15-irizar-ie-tram-zero-emissions-buses-for-the-city-of-aix-en-provence-lang-en",
+      "https://en.wikipedia.org/wiki/Irizar_ie_tram"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "15 buses ordered in 2018 by RDT 13 for the 7.2 km L'Aixpress route (19 stops, every 5 min), deliveries due April-September 2019; charged at opportunity charging stations and overnight at the Pont de l'Arc depot (charging power/time not given). Standing at 4 per m². Dimensions, floor height, turning circle and nominal motor power (185 kW synchronous) are from the current Irizar ie tram 12 m data sheet (battery options 90/470/510 kWh; pantograph up to 300-450 kW, Combo2 150 kW; max. 105 passengers), which may differ from the 2019 Aix vehicles; their battery size is not published. Axle positions derived from the sheet: front overhang 2,805 mm, wheelbase 5,955 mm. Total capacity not published; seated + standing = 100.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

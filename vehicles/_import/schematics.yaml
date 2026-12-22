@@ -1,11 +1,31 @@
 # Side views (vehicles/_schematics/README.md) for vehicles made by tools/vehicles/convert.py, by legacyId.
 # convert.py copies each record into the vehicle's `schematic` field. Keep the keys sorted.
+alexander-dennis-enviro500ev-hong-kong:
+  file: vehicles/_schematics/alexander-dennis_enviro500ev-hong-kong.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door positions, floor height, window layout and the neutral colours are assumed; two doors (front entrance, exit behind
+    the front axle) as on Hong Kong three-axle double-deckers. Items 1 and 4 to 9 checked against text only (no photo could
+    be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 alstom-metropolis-amsterdam-m5-6-car:
   file: vehicles/_schematics/alstom_metropolis-amsterdam-m5-6-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery. No dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents and Railway Gazette. Alstom confirms eight doors per car (four per side) and open gangways."
+  created: '2026-12-22'
+  note: 'Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in
+    each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels;
+    a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and
+    a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door
+    spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue''s approximate
+    livery. No dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents
+    and Railway Gazette. Alstom confirms eight doors per car (four per side) and open gangways.'
   references:
   - https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam
   - https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg
@@ -15,199 +35,755 @@ alstom-metropolis-amsterdam-m5-6-car:
   - https://en.wikipedia.org/wiki/M5_(Amsterdam_Metro)
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 1
 alstom-metropolis-sydney-6-car:
   file: vehicles/_schematics/alstom_metropolis-sydney-6-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: "Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record. No dimensioned drawing found; searched Alstom, Sydney Metro and Transport for NSW standards. The Sydney Metro train fact sheet confirms the double doors and the walk-through train."
+  created: '2026-12-22'
+  note: 'Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with
+    the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with
+    paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line
+    along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height
+    not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated
+    from the photo; the body is the neutral fallback as the catalogue has no livery record. No dimensioned drawing found;
+    searched Alstom, Sydney Metro and Transport for NSW standards. The Sydney Metro train fact sheet confirms the double doors
+    and the walk-through train.'
   references:
   - https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf
   - https://commons.wikimedia.org/wiki/File:0402_Chatswood,_2019_(01).jpg
   - https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 1
 bombardier-london-2009-stock-8-car:
   file: vehicles/_schematics/bombardier_london-2009-stock-8-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: "Drawn individually from photos used as reference. Distinguishing features drawn: small deep-tube profile with a rounded roof corner at the cab ends only and a light grey roof band; red cab ends with the dark window mask; red doors, a single door at each end of every car and two double doors in the middle; small windows between the doors; blue skirt along the bottom; closed bellows connections between the eight cars with square inner car ends; two bogies per car with shoes for the fourth rail. Roundel decals are left out because logos are not allowed. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record."
+  created: '2026-12-22'
+  note: 'Drawn individually from photos used as reference. Distinguishing features drawn: small deep-tube profile with a rounded
+    roof corner at the cab ends only and a light grey roof band; red cab ends with the dark window mask; red doors, a single
+    door at each end of every car and two double doors in the middle; small windows between the doors; blue skirt along the
+    bottom; closed bellows connections between the eight cars with square inner car ends; two bogies per car with shoes for
+    the fourth rail. Roundel decals are left out because logos are not allowed. Door and window spacing and bogie positions
+    are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record.'
   references:
   - https://commons.wikimedia.org/wiki/File:Bombardier_2009_Stock_EMU_-_Victoria_Line.jpg
   - https://en.wikipedia.org/wiki/London_Underground_2009_Stock
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 1
 bombardier-london-s8-stock-8-car:
   file: vehicles/_schematics/bombardier_london-s8-stock-8-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: "Drawn individually from the dimensioned DM, M1/M2 and MS side elevations in the TfL S Stock information sheet (July 2010), with photos for the livery. From the drawings: formation DM-M1-M2-MS-MS-M2-M1-DM; body lengths 17,439 and 15,434 mm with 800 mm bellows between body ends; cab nose profile and cab door with drop window; three double doors per car at 1,968 mm from the tube ends and at the car centre, the DM's first door with narrower leaf windows; 1,300 mm saloon windows (one 1,001 mm on the MS car) and 500 mm end windows, 874 to 1,700 mm above the floor; bogie centres; shoes on the DM and MS cars only; roof equipment housings, side destination displays and underframe boxes. From photos: red cab and doors, white body, blue band, grey roof. The 3,686 mm roof height is drawn within the 3,700 mm metro default frame as the catalogue has no height."
+  created: '2026-12-22'
+  note: 'Drawn individually from the dimensioned DM, M1/M2 and MS side elevations in the TfL S Stock information sheet (July
+    2010), with photos for the livery. From the drawings: formation DM-M1-M2-MS-MS-M2-M1-DM; body lengths 17,439 and 15,434
+    mm with 800 mm bellows between body ends; cab nose profile and cab door with drop window; three double doors per car at
+    1,968 mm from the tube ends and at the car centre, the DM''s first door with narrower leaf windows; 1,300 mm saloon windows
+    (one 1,001 mm on the MS car) and 500 mm end windows, 874 to 1,700 mm above the floor; bogie centres; shoes on the DM and
+    MS cars only; roof equipment housings, side destination displays and underframe boxes. From photos: red cab and doors,
+    white body, blue band, grey roof. The 3,686 mm roof height is drawn within the 3,700 mm metro default frame as the catalogue
+    has no height.'
   references:
   - https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
   - https://commons.wikimedia.org/wiki/File:Amersham_Bombardier_S8_Surface_Stock_Metropolitan_line_1.jpg
   - https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 1
 bombardier-toronto-rocket-4-car:
   file: vehicles/_schematics/bombardier_toronto-rocket-4-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's
+    approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Toronto_Rocket
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
 bombardier-toronto-rocket-6-car:
   file: vehicles/_schematics/bombardier_toronto-rocket-6-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's
+    approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Toronto_Rocket
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
+byd-k8-japan:
+  file: vehicles/_schematics/byd_k8-japan.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, two doors and their positions, floor height and the neutral colours are assumed; the 5.3 m wheelbase
+    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/BYD_K_series
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+byd-k9-gemilang-singapore:
+  file: vehicles/_schematics/byd_k9-gemilang-singapore.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Axle and door positions, floor height and the window layout are assumed; the green is an approximation of the Singapore
+    livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/BYD_K_series
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+higer-azure-12:
+  file: vehicles/_schematics/higer_azure-12.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: One passenger door (front) as listed by the distributor; axle positions, floor height, roof battery packs and the
+    neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://higer.ie/higer-range/azure-12/
+  - https://harrisgroup.ie/higer-azure-12m-electric-bus
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 hitachi-honolulu-skyline-4-car:
   file: vehicles/_schematics/hitachi_honolulu-skyline-4-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; three doors per side per car are from Hitachi Rail's Honolulu page; car lengths are equal shares. Review items 4, 5, 6, 7, 8, 9 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's
+    approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed;
+    three doors per side per car are from Hitachi Rail's Honolulu page; car lengths are equal shares. Review items 4, 5, 6,
+    7, 8, 9 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro
   - https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/
   - https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 3
 hyundai-rotem-canada-line-2-car:
   file: vehicles/_schematics/hyundai-rotem_canada-line-2-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; two doors per side per car are from the Wikipedia article. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the
+    catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100
+    mm) is assumed; two doors per side per car are from the Wikipedia article. Review items 4, 5, 6, 7, 8 checked against
+    text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
+irizar-ie-tram-12-aixpress:
+  file: vehicles/_schematics/irizar_ie-tram-12-aixpress.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door and window positions, the nose shape, the roof fairing over the batteries and the neutral colours are assumed;
+    axle positions and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article
+  - https://irizar-emobility.com/en/events-and-latest-news/news/irizar-e-mobility-carries-on-reaping-success-in-france-they-have-just-signed-a-contract-for-15-irizar-ie-tram-zero-emissions-buses-for-the-city-of-aix-en-provence-lang-en
+  - https://en.wikipedia.org/wiki/Irizar_ie_tram
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+iveco-crossway-le-line-12m-arriva-bratislava:
+  file: vehicles/_schematics/iveco_crossway-le-line-12m-arriva-bratislava.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published.
+    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Irisbus_Crossway
+  - https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+iveco-daily-rosero-p-city:
+  file: vehicles/_schematics/iveco_daily-rosero-p-city.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door positions, entry step height, body shape and the neutral colours are assumed; the 3.95 m wheelbase
+    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Iveco_Daily
+  - https://imhd.sk/ba/vehicle-type-description/1011/Ro%C5%A1ero-First-FCLEI
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+iveco-evadys-12m:
+  file: vehicles/_schematics/iveco_evadys-12m.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door positions, entry step height, window layout and the neutral colours are assumed; wheelbase and
+    door widths are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf
+  - https://www.iveco.com/Documents/Irisbus/Technical-sheets/Tourism/EVADYS_HD.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+iveco-urbanway-12m-bratislava:
+  file: vehicles/_schematics/iveco_urbanway-12m-bratislava.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published.
+    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://fr.wikipedia.org/wiki/Iveco_Bus_Urbanway
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+iveco-urbanway-18m-banska-bystrica:
+  file: vehicles/_schematics/iveco_urbanway-18m-banska-bystrica.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, articulation place, door and window positions are assumed; red and white are approximations of the
+    delivery livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://fr.wikipedia.org/wiki/Iveco_Bus_Urbanway
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+karsan-atak-poprad:
+  file: vehicles/_schematics/karsan_atak-poprad.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published.
+    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://imhd.sk/tatry/vehicle-type-description/866/Karsan-Atak
+  - https://cdn.karsan.com/Delivery/Public/File/Atak_Diesel_Brochure_EN.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+karsan-e-jest:
+  file: vehicles/_schematics/karsan_e-jest.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: One side door, its position, the entry height, body shape and the neutral colours are assumed; axle positions are
+    published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Karsan_Jest
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+king-long-xmq6127:
+  file: vehicles/_schematics/king-long_xmq6127.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed;
+    the 6 m wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.chinabuses.com/english/spotlight/kinglong005.htm
+  - https://www.busandcoachbuyer.com/?p=9168
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 kinki-sharyo-tokyo-metro-17000-8-car:
   file: vehicles/_schematics/kinki-sharyo_tokyo-metro-17000-8-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Pantographs on the four M cars (2, 4, 5 and 7) as the Wikipedia formation table shows. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's
+    approximate livery. Pantographs on the four M cars (2, 4, 5 and 7) as the Wikipedia formation table shows. Review items
+    4, 5, 6, 7, 8 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
+man-lions-city-12c-presov:
+  file: vehicles/_schematics/man_lions-city-12c-presov.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, floor height, door and window positions and the neutral colours are assumed; the wheelbase is published.
+    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://imhd.sk/po/vehicle-type-description/1142/MAN-Lion-s-City-12C
+  - https://man.eu/ntg_media/media/si/content_medien/doc/bw_master/bus_1/datenblaetter/man_lions_city_12.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+man-lions-city-18-magdeburg:
+  file: vehicles/_schematics/man_lions-city-18-magdeburg.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Axle positions, articulation place, floor height, door and window positions and the neutral colours are assumed. Items
+    1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://mvbnet.de//files/2024/06/2024_mvb_typenblaetter-Glenkbusse_A4_2024.pdf
+  - https://www.man.eu/ntg_media/media/nl/content_medien/doc/bw_master/bus_1/datenblaetter/20201110_Bus_Datenblatt_18E.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+mercedes-benz-capacity:
+  file: vehicles/_schematics/mercedes-benz_capacity.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and
+    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://de.wikipedia.org/wiki/Mercedes-Benz_CapaCity
+  - https://www.mercedes-benz-bus.com/int/en/models/capacity.html
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+mercedes-benz-citaro-c2-k-poprad:
+  file: vehicles/_schematics/mercedes-benz_citaro-c2-k-poprad.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door and window positions and the neutral colours are assumed; front overhang, wheelbase and floor height are published.
+    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf
+  - https://tplitalia.it/produttori/Mercedes-Benz/MB_Citaro_Facelift_K_scheda_tecnica_eng.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+mercedes-benz-citaro-c2-poprad:
+  file: vehicles/_schematics/mercedes-benz_citaro-c2-poprad.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions are assumed; white and blue are approximations of the delivery livery. Items
+    1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+mercedes-benz-ecitaro-zvb:
+  file: vehicles/_schematics/mercedes-benz_ecitaro-zvb.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Three doors, their positions, the roof battery packs and the neutral colours are assumed; axle positions and entry
+    height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.zvb.ch/fileadmin/Files/ZVB/Bilder_nach_Seitenstruktur/Ueber-uns/Presse-PR/Medienmitteilungen/Technische_Daten_eCitaro.pdf
+  - https://www.mercedes-benz-bus.com/int/en/models/ecitaro/facts-ecitaro.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+mercedes-benz-sprinter-416-cdi-minibus:
+  file: vehicles/_schematics/mercedes-benz_sprinter-416-cdi-minibus.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door position, entry step height, body shape and the neutral colours are assumed; the 4.025 m wheelbase
+    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://imhd.sk/ba/popis-typu-vozidla/219/Mercedes-Benz-Sprinter
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+otokar-e-kent-c-12:
+  file: vehicles/_schematics/otokar_e-kent-c-12.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions, roof battery packs and the neutral colours are assumed; wheelbase and floor
+    height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://imhd.sk/ba/popis-typu-vozidla/1134/Otokar-e-Kent-C-12
+  - https://www.otokar.si/uploads/media/Datasheet_Kent_C_0126.pdf
+  - https://www.otokarbulauto.com/assets/docs/Otokar-KENT-C-Bulauto-2021-EN.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+otokar-kent-c-18-75:
+  file: vehicles/_schematics/otokar_kent-c-18-75.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and
+    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://imhd.sk/ba/popis-typu-vozidla/997/Otokar-Kent-C-18-75
+  - https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+scania-citywide-lf-12-cng-zvolen:
+  file: vehicles/_schematics/scania_citywide-lf-12-cng-zvolen.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Axle positions, door and window positions, the roof gas tank housing and the neutral colours are assumed; floor height
+    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Scania_Citywide
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+setra-s-531-dt:
+  file: vehicles/_schematics/setra_s-531-dt.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Two doors and their positions, entry step height, window layout and the neutral colours are assumed; axle positions
+    are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://www.setra-bus.com/en_DE/models/tc-dt-models/models/facts-TopClass-500-S-531-DT-Modell.html
+  - https://www.daimlertruck.com/en/newsroom/pressrelease/a-treat-for-passengers-modern-interior-design-safe-and-convenient-stairs-innovative-and-comfortable-washroom-34323699
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 siemens-class-717:
   file: vehicles/_schematics/siemens_class-717.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 4,000 mm train default is used. Pantograph on the PTOS car as the formation names it; collector shoes for the 750 V DC section. Review items 4, 5, 6, 7 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the
+    catalogue has no livery for it. Height not in the catalogue, so the 4,000 mm train default is used. Pantograph on the
+    PTOS car as the formation names it; collector shoes for the 750 V DC section. Review items 4, 5, 6, 7 checked against
+    text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/British_Rail_Class_717
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
 siemens-inspiro-warsaw-6-car:
   file: vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Car lengths are equal shares of the train length. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the
+    catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Car lengths are equal
+    shares of the train length. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Siemens_Inspiro
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
 siemens-mireo-rhine-neckar-3-car:
   file: vehicles/_schematics/siemens_mireo-rhine-neckar-3-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Two doors per side per car are assumed from the six entrance areas per train; car lengths from the family's 26 m end and 19 m middle cars scaled to the train length; pantograph car assumed. Review items 4, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the
+    catalogue has no livery for it. Two doors per side per car are assumed from the six entrance areas per train; car lengths
+    from the family's 26 m end and 19 m middle cars scaled to the train length; pantograph car assumed. Review items 4, 6,
+    7, 8 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Siemens_Mireo
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
 skoda-15t-forcity-prague:
   file: vehicles/_schematics/skoda_15t-forcity-prague.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: >-
-    Single-ended, doors on the right, so drawn facing right. Section lengths, door, bogie and window
-    positions, the cab shape, the driver's door place and the pantograph's place are assumed; neutral
-    colours, as the catalogue has no livery for it. Items 3 and 5 to 8 checked against text only (no photo
-    could be opened).
+  created: '2026-12-22'
+  note: Single-ended, doors on the right, so drawn facing right. Section lengths, door, bogie and window positions, the cab
+    shape, the driver's door place and the pantograph's place are assumed; neutral colours, as the catalogue has no livery
+    for it. Items 3 and 5 to 8 checked against text only (no photo could be opened).
   references:
-    - https://en.wikipedia.org/wiki/%C5%A0koda_15_T
-    - https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795
+  - https://en.wikipedia.org/wiki/%C5%A0koda_15_T
+  - https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
+    rounds: 2
+skoda-26-tr-solaris-zilina:
+  file: vehicles/_schematics/skoda_26-tr-solaris-zilina.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions and the pole base place are assumed; white and green are approximations
+    of the DPMŽ colours. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://sk.wikipedia.org/wiki/%C5%A0koda_26Tr_Solaris
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+skoda-27-tra-solaris:
+  file: vehicles/_schematics/skoda_27-tra-solaris.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, articulation place, door and window positions, the pole base and battery housing places and the neutral
+    colours are assumed; wheelbases and floor height are published. Items 1 and 4 to 9 checked against text only (no photo
+    could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/%C5%A0koda_27Tr_Solaris
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+skoda-30-tr-sor:
+  file: vehicles/_schematics/skoda_30-tr-sor.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions, the pole base place and the neutral colours are assumed; wheelbase and
+    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/%C5%A0koda_30Tr_SOR
+  - https://en.wikipedia.org/wiki/SOR_NB_12
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+skoda-solaris-trollino-24:
+  file: vehicles/_schematics/solaris_skoda-solaris-trollino-24.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, articulation places, door and window positions, the pole base and battery housing places and the neutral
+    colours are assumed; wheelbases and floor height are published. Items 1 and 4 to 9 checked against text only (no photo
+    could be opened).
+  references:
+  - https://www.skodagroup.com/reference/skoda-solaris-24m
+  - https://vision-mobility.de/en/news/bratislava-orders-16-solaris-trollino-24-99234.html
+  - https://en.wikipedia.org/wiki/Solaris_Trollino
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+solaris-urbino-12-electric-stoag:
+  file: vehicles/_schematics/solaris_urbino-12-electric-stoag.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Axle positions, three doors and their positions, floor height, the roof pantograph's place, roof battery packs and
+    the neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Solaris_Urbino_12_electric
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+solaris-urbino-12-hydrogen:
+  file: vehicles/_schematics/solaris_urbino-12-hydrogen.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions, the roof tank and fuel-cell housings and the neutral colours are assumed;
+    wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Solaris_Urbino_12_hydrogen
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+solaris-urbino-18-gen4:
+  file: vehicles/_schematics/solaris_urbino-18-gen4.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and
+    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Solaris_Urbino_18
+  - https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_03_27_Elekbu2023/Technical_details_Solaris_Urbino_18_electric.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+sor-ns-12-electric:
+  file: vehicles/_schematics/sor_ns-12-electric.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, floor height, door and window positions, roof battery packs and the neutral colours are assumed; the
+    wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://imhd.sk/ba/vehicle-type-description/861/SOR-NS-12-Electric
+  - https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+sor-tns-12:
+  file: vehicles/_schematics/sor_tns-12.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, door and window positions, the pole base and battery housing places and the neutral colours are assumed;
+    wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://bratislava.sk/en/blog/bratislava-transport-company-dpb-improves-passenger-comfort-with-new-short-trolleybuses-entering-service-from-29-march
+  - https://imhd.sk/po/vehicle-type-description/1066/SOR-TNS-12
+  - https://smlouvy.gov.cz/smlouva/soubor/32266787/RD_P%C5%99%C3%ADloha%20%C4%8D.%204_Specifikace%20elektrobus%C5%AF.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
     rounds: 2
 stadler-bvg-j-4-car:
   file: vehicles/_schematics/stadler_bvg-j-4-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Review items 4, 6, 7 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the
+    catalogue has no livery for it. Review items 4, 6, 7 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/BVG_Class_J
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
 stadler-flirt-ns-4-car:
   file: vehicles/_schematics/stadler_flirt-ns-4-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Car lengths are estimated; the pantograph car is assumed. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's
+    approximate livery. Car lengths are estimated; the pantograph car is assumed. Review items 4, 5, 6, 7, 8 checked against
+    text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Stadler_FLIRT
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
     rounds: 2
 stadler-glasgow-subway-4-car:
   file: vehicles/_schematics/stadler_glasgow-subway-4-car.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Car lengths are estimated; the middle cars' single bogies are drawn at mid-car from the Bo'Bo'+2'+2'+Bo'Bo' axle arrangement. Review items 5, 6, 7 checked against text only (no photo could be opened).
+  created: '2026-12-22'
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the
+    catalogue has no livery for it. Car lengths are estimated; the middle cars' single bogies are drawn at mid-car from the
+    Bo'Bo'+2'+2'+Bo'Bo' axle arrangement. Review items 5, 6, 7 checked against text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock
   - https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article
   - https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf
   review:
     result: approved
-    date: "2026-12-22"
+    date: '2026-12-22'
+    rounds: 2
+van-hool-exquicity-24-hybrid:
+  file: vehicles/_schematics/van-hool_exquicity-24-hybrid.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Articulation places, door and window positions, the nose shape, the roof fairing, the exhaust place and the neutral
+    colours are assumed; axle positions and boarding height are published. Items 1 and 4 to 9 checked against text only (no
+    photo could be opened).
+  references:
+  - https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity
+  - https://www.vanhool.com/en/vehicles/public-transport/batteryelectric/exquicity24-electric
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
+yutong-e12:
+  file: vehicles/_schematics/yutong_e12.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, two doors and their positions, floor height, roof battery packs and the neutral colours are assumed;
+    the wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://landtransportguru.net/yutong-e12
+  - https://en.wikipedia.org/wiki/Yutong_E10
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+yutong-ic12e:
+  file: vehicles/_schematics/yutong_ic12e.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Two doors and their positions, entry step height, window layout and the neutral colours are assumed; wheelbase and
+    overhangs are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.yutong.com/products/IC12E_2026-param.shtml
+  - https://en.yutong.com/products/IC12E_2026.shtml
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+yutong-t15e:
+  file: vehicles/_schematics/yutong_t15e.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed;
+    wheelbases are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.yutong.com/products/T15E-param.shtml
+  - https://www.yutong.co.nl/products/T15E-param.shtml
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+yutong-u12dd:
+  file: vehicles/_schematics/yutong_u12dd.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Three doors as in Singapore's current double-deck layout; axle count and positions, door positions, floor height and
+    the window layout are assumed; the green is an approximation of the Singapore livery. Items 1 and 4 to 9 checked against
+    text only (no photo could be opened).
+  references:
+  - https://landtransportguru.net/first-glimpses-yutong-u12dd-singapore/
+  - https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/12/news-releases/more-electric-buses-to-be-deployed-from-end-2026.html
+  - https://en.wikipedia.org/wiki/Yutong_U11DD
+  - https://en.yutong.com/products/U12DD.shtml
+  review:
+    result: approved
+    date: '2026-12-22'
     rounds: 2

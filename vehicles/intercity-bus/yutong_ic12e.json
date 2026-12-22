@@ -159,6 +159,22 @@
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_ic12e.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Two doors and their positions, entry step height, window layout and the neutral colours are assumed; wheelbase and overhangs are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.yutong.com/products/IC12E_2026-param.shtml",
+      "https://en.yutong.com/products/IC12E_2026.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Brochure: maximum number of passengers 61; the parameter page says 'up to 59+1+1' seats, so seated is left empty. Battery 399.92 kWh standard, 465.99 kWh optional; range up to 675 km (SORT2) with the larger battery. Rated power 215/250/430 kW by configuration.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

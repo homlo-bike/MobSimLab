@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14950 3900">
+<title>Yutong T15E (Battery-electric coach)</title>
+<g transform="translate(14950 3900) scale(-1 1)">
+<defs>
+<clipPath id="yutong_t15e-c0"><path d="M60,-250 L0,-550 L0,-2600 Q20,-3750 550,-3900 L14600,-3900 Q14950,-3900 14950,-3500 L14950,-450 L14890,-250 Z"/></clipPath>
+</defs>
+<g clip-path="url(#yutong_t15e-c0)">
+<rect x="-100" y="-3900" width="15150" height="3900" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-2030" width="15150" height="160" fill="#5b6670"/>
+<rect x="-100" y="-450" width="15150" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-3650" width="13350" height="1600" rx="80" fill="#1f2a36"/>
+<line x1="2633" x2="2633" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4117" x2="4117" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5600" x2="5600" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="7083" x2="7083" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8567" x2="8567" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="10050" x2="10050" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="11533" x2="11533" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="13017" x2="13017" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="-100" y="-3780" width="400" height="2030" fill="#1f2a36"/>
+<rect x="14750" y="-3650" width="300" height="1600" fill="#1f2a36"/>
+</g>
+<path d="M60,-250 L0,-550 L0,-2600 Q20,-3750 550,-3900 L14600,-3900 Q14950,-3900 14950,-3500 L14950,-450 L14890,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M2180,0 L2180,-500 A570,570 0 0 1 3320,-500 L3320,0 Z" fill="#3a3a3a"/>
+<circle cx="2750" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2750" cy="-500" r="185" fill="#8a8a8a"/>
+<path d="M9280,0 L9280,-500 A570,570 0 0 1 10420,-500 L10420,0 Z" fill="#3a3a3a"/>
+<circle cx="9850" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="9850" cy="-500" r="185" fill="#8a8a8a"/>
+<path d="M10795,0 L10795,-500 A570,570 0 0 1 11935,-500 L11935,0 Z" fill="#3a3a3a"/>
+<circle cx="11365" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="11365" cy="-500" r="185" fill="#8a8a8a"/>
+<rect x="300" y="-3570" width="1000" height="3190" fill="#3a4656"/>
+<rect x="340" y="-3530" width="920" height="3110" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="240" y="-380" width="1120" height="40" fill="#e8b400"/>
+<rect x="5500" y="-3570" width="1000" height="3190" fill="#3a4656"/>
+<rect x="5540" y="-3530" width="920" height="3110" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5440" y="-380" width="1120" height="40" fill="#e8b400"/>
+</g>
+</svg>

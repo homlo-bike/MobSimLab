@@ -180,6 +180,23 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/otokar_e-kent-c-12.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Front overhang, door and window positions, roof battery packs and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://imhd.sk/ba/popis-typu-vozidla/1134/Otokar-e-Kent-C-12",
+      "https://www.otokar.si/uploads/media/Datasheet_Kent_C_0126.pdf",
+      "https://www.otokarbulauto.com/assets/docs/Otokar-KENT-C-Bulauto-2021-EN.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "First e-Kent prototype 2019; the second generation with CATL batteries was presented in 2024 (figures here are for the Bratislava vehicles with 449.3 kWh CATL LFP). Voith motor 310 kW continuous / 410 kW peak. Wheelbase 5900 mm. Capacity excludes the driver. Range not published by the source. The 550,000 EUR value reported for Bratislava was compensation in kind, not a purchase price, so it is not listed as a cost.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
