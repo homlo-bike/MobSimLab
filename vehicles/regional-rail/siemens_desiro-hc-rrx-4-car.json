@@ -87,38 +87,32 @@
     ]
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 89,
     "unit": "count",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ],
-    "rationale": "Total 400 minus 400 seats."
+    "rationale": "Not published. 489 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 105.252 m, minus 400 seats. The two middle cars are double-deck, so the single-deck reference is likely low.",
+    "low": 73,
+    "central": 89,
+    "high": 169,
+    "distribution": "triangular"
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 22.2,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "89 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 14.8,
+    "central": 22.2,
+    "high": 29.7,
     "distribution": "triangular"
-  },
-  "totalCapacityQuoted": {
-    "value": 400,
-    "unit": "count",
-    "assumed": false,
-    "basis": "documented",
-    "sources": [
-      "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
-    ],
-    "rationale": "Not attributed to one source in the import; see notes."
   },
   "topSpeed": {
     "value": 160,

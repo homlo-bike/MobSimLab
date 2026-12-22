@@ -13,7 +13,7 @@ export const layoutEs: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "Las vías se han unido en la vía {a}.",
   "layout.rail.changeoverOnEnd":
     "Un cambio de sistema va en un extremo de vía: haz clic en el extremo de una vía.",
-  "layout.setup.latchHint": "Haz clic para seleccionar, otra vez para quitar la selección.",
+  "layout.setup.latchHint": "Toca para seleccionar y vuelve a tocar para quitar la selección.",
   "layout.reg.searchButton": "Buscar",
   "layout.reg.searching": "Buscando «{query}»…",
   "layout.acc.osmTitle": "Lugares de OpenStreetMap",
@@ -21,7 +21,7 @@ export const layoutEs: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "Tus puntos",
   "layout.acc.pointsHint": "Añade lugares que faltan en el mapa, con lo que son.",
   "layout.acc.addPoint": "Añadir punto",
-  "layout.acc.placing": "Haz clic en el lugar del mapa.",
+  "layout.acc.placing": "Toca el lugar en el mapa.",
   "layout.acc.newPoint": "Punto nuevo",
   "layout.acc.category": "Qué es",
   "layout.acc.description": "Descripción",
@@ -33,4 +33,6 @@ export const layoutEs: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Compras",
   "layout.acc.cat.leisure": "Ocio",
   "layout.acc.cat.other": "Otro",
+  "layout.sheet.grow": "Mostrar más del panel",
+  "layout.sheet.shrink": "Mostrar más del mapa",
 };

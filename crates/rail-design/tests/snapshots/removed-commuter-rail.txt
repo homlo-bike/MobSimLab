@@ -1,0 +1,1805 @@
+hash 7b9a735ab6f5682b
+{
+  "export": {
+    "crossings": [
+      {
+        "angle_deg": 90.0,
+        "conflict": true,
+        "id": "x3-7-0",
+        "kind": "diamond",
+        "modes": [
+          "commuter_rail",
+          "tram"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 1250.233,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [
+              "t3.0.2",
+              "t3.1.1"
+            ],
+            "track": 3
+          },
+          {
+            "chainage_m": 550.0,
+            "fouling_after_m": 5.5,
+            "fouling_before_m": 5.5,
+            "sections": [
+              "t7.0.0",
+              "t7.1.0"
+            ],
+            "track": 7
+          }
+        ],
+        "x": 32.023,
+        "y": 383.251
+      },
+      {
+        "angle_deg": 90.0,
+        "conflict": true,
+        "id": "x7-6-0",
+        "kind": "diamond",
+        "modes": [
+          "tram",
+          "commuter_rail"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 557.5,
+            "fouling_after_m": 3.5,
+            "fouling_before_m": 3.5,
+            "sections": [
+              "t7.0.0",
+              "t7.1.0"
+            ],
+            "track": 7
+          },
+          {
+            "chainage_m": 235.713,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [
+              "t6.0.0"
+            ],
+            "track": 6
+          }
+        ],
+        "x": 27.529,
+        "y": 389.255
+      }
+    ],
+    "depot_groups": [
+      {
+        "id": "d6",
+        "kind": "siding",
+        "length_m": 274.655,
+        "sections": [
+          "t6.0.0"
+        ],
+        "tracks": [
+          6
+        ]
+      }
+    ],
+    "errors": [],
+    "existing_joins": [],
+    "level_crossings": [],
+    "links": [
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.1"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "w4.0"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "w4.0"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.2"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "w5.0"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.0"
+        },
+        "node": "s1.0.b"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.0"
+        },
+        "node": "s1.1.b"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.1.1"
+        },
+        "node": "s2.0.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.0.2"
+        },
+        "node": "s2.1.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t6.0.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "w5.0"
+        },
+        "node": "t6.0.a"
+      }
+    ],
+    "mode": "commuter_rail",
+    "modes": [
+      "tram",
+      "commuter_rail"
+    ],
+    "nodes": [
+      {
+        "id": "w4.0",
+        "kind": "switch",
+        "switch": 4,
+        "x": -263.903,
+        "y": 159.251
+      },
+      {
+        "id": "w4.1",
+        "kind": "switch",
+        "switch": 4,
+        "x": -210.874,
+        "y": 203.94
+      },
+      {
+        "id": "w5.0",
+        "kind": "switch",
+        "switch": 5,
+        "x": -184.269,
+        "y": 223.853
+      },
+      {
+        "id": "s1.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": -1395.0,
+        "y": -5.15
+      },
+      {
+        "id": "s1.0.b",
+        "kind": "join",
+        "switch": null,
+        "x": -1105.0,
+        "y": -5.15
+      },
+      {
+        "id": "s1.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": -1395.0,
+        "y": 5.15
+      },
+      {
+        "id": "s1.1.b",
+        "kind": "join",
+        "switch": null,
+        "x": -1105.0,
+        "y": 5.15
+      },
+      {
+        "id": "s2.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": 1105.0,
+        "y": 619.85
+      },
+      {
+        "id": "s2.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 1395.0,
+        "y": 619.85
+      },
+      {
+        "id": "s2.1.a",
+        "kind": "join",
+        "switch": null,
+        "x": 1105.0,
+        "y": 630.15
+      },
+      {
+        "id": "s2.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": 1395.0,
+        "y": 630.15
+      },
+      {
+        "id": "t6.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": -158.846,
+        "y": 245.175
+      },
+      {
+        "id": "t6.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 58.705,
+        "y": 412.59
+      },
+      {
+        "id": "t7.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": 360.401,
+        "y": -57.964
+      },
+      {
+        "id": "t7.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": -298.755,
+        "y": 822.668
+      },
+      {
+        "id": "t7.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": 362.802,
+        "y": -56.166
+      },
+      {
+        "id": "t7.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": -296.354,
+        "y": 824.466
+      }
+    ],
+    "origin": [
+      7.0,
+      50.9
+    ],
+    "platform_edges": [
+      {
+        "from_m": 40.0,
+        "height_mm": 960.0,
+        "id": "p1.0.l",
+        "length_m": 210.0,
+        "mode": "commuter_rail",
+        "section": "s1.0",
+        "side": "left",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 250.0,
+        "track": 0
+      },
+      {
+        "from_m": 40.0,
+        "height_mm": 960.0,
+        "id": "p1.1.r",
+        "length_m": 210.0,
+        "mode": "commuter_rail",
+        "section": "s1.1",
+        "side": "right",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 250.0,
+        "track": 1
+      },
+      {
+        "from_m": 40.0,
+        "height_mm": 960.0,
+        "id": "p2.0.l",
+        "length_m": 210.0,
+        "mode": "commuter_rail",
+        "section": "s2.0",
+        "side": "left",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 250.0,
+        "track": 0
+      },
+      {
+        "from_m": 40.0,
+        "height_mm": 960.0,
+        "id": "p2.1.r",
+        "length_m": 210.0,
+        "mode": "commuter_rail",
+        "section": "s2.1",
+        "side": "right",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 250.0,
+        "track": 1
+      }
+    ],
+    "schema": "mobsimlab.rail-topology/1",
+    "sections": [
+      {
+        "from": "s1.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.0",
+        "length_m": 290.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [
+          "p1.0.l"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": 120.0
+          }
+        ],
+        "to": "s1.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.1",
+        "length_m": 290.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [
+          "p1.1.r"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": 120.0
+          }
+        ],
+        "to": "s1.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s2.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.0",
+        "length_m": 290.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [
+          "p2.0.l"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": 120.0
+          }
+        ],
+        "to": "s2.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s2.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.1",
+        "length_m": 290.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [
+          "p2.1.r"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 290.0,
+            "value": 120.0
+          }
+        ],
+        "to": "s2.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 55,
+        "gradient_permille": [],
+        "id": "t3.0.0",
+        "length_m": 947.141,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 947.141,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 371.104,
+            "to_m": 863.015,
+            "value": 600.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            948.327
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 947.141,
+            "value": 120.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w4.1",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t3.0.1",
+        "length_m": 33.232,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.232,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            948.327,
+            981.559
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.232,
+            "value": 120.0
+          }
+        ],
+        "to": "w5.0",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 56,
+        "gradient_permille": [],
+        "id": "t3.0.2",
+        "length_m": 1409.154,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1409.153,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 419.087,
+            "to_m": 912.096,
+            "value": 600.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            981.559,
+            2389.328
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1409.153,
+            "value": 120.0
+          }
+        ],
+        "to": "s2.1.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.0.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 55,
+        "gradient_permille": [],
+        "id": "t3.1.0",
+        "length_m": 880.479,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 880.479,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 372.154,
+            "to_m": 865.456,
+            "value": 600.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            879.095
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 880.479,
+            "value": 120.0
+          }
+        ],
+        "to": "w4.0",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 56,
+        "gradient_permille": [],
+        "id": "t3.1.1",
+        "length_m": 1509.048,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1509.047,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 520.73,
+            "to_m": 1012.868,
+            "value": 600.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            879.095,
+            2389.328
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1509.047,
+            "value": 120.0
+          }
+        ],
+        "to": "s2.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "t7.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.0.0",
+        "length_m": 1100.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1100.0,
+            "value": "street"
+          }
+        ],
+        "mode": "tram",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-750v-dc"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            1100.0
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1100.0,
+            "value": 60.0
+          }
+        ],
+        "to": "t7.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "line_of_sight",
+        "use": "running"
+      },
+      {
+        "from": "t7.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.1.0",
+        "length_m": 1100.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1100.0,
+            "value": "street"
+          }
+        ],
+        "mode": "tram",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-750v-dc"
+        },
+        "radius_m": [],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            1100.0
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1100.0,
+            "value": 60.0
+          }
+        ],
+        "to": "t7.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "line_of_sight",
+        "use": "running"
+      },
+      {
+        "from": "t6.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 8,
+        "gradient_permille": [],
+        "id": "t6.0.0",
+        "length_m": 274.655,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 274.655,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 16.573,
+            "to_m": 49.771,
+            "value": 300.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": [
+            0.0,
+            274.655
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 6
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 274.655,
+            "value": 25.0
+          }
+        ],
+        "to": "t6.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "storage"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 12,
+        "gradient_permille": [],
+        "id": "w4.0",
+        "length_m": 69.386,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 69.386,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 69.386,
+            "value": 300.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 4
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 69.386,
+            "value": 50.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 5,
+        "gradient_permille": [],
+        "id": "w5.0",
+        "length_m": 33.198,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.198,
+            "value": "street"
+          }
+        ],
+        "mode": "commuter_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.198,
+            "value": 300.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 5
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.198,
+            "value": 50.0
+          }
+        ],
+        "to": "t6.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      }
+    ],
+    "signals": [],
+    "signals_generated": false,
+    "street_running": [],
+    "switches": [
+      {
+        "chainage_m": [
+          879.095,
+          948.327
+        ],
+        "conflict_sections": [
+          "w4.0",
+          "t3.0.0",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 9.0,
+        "diverging_speed_kmh": 50.0,
+        "element": "db-ew-300-1-9",
+        "fouling_points": [
+          {
+            "at_offset_m": 880.479,
+            "at_section": "t3.1.0",
+            "distance_m": 0.0,
+            "node": "w4.0",
+            "section": "t3.1.0"
+          },
+          {
+            "at_offset_m": 52.0,
+            "at_section": "t3.1.1",
+            "distance_m": 52.0,
+            "node": "w4.0",
+            "section": "t3.1.1"
+          },
+          {
+            "at_offset_m": 52.0,
+            "at_section": "w4.0",
+            "distance_m": 52.0,
+            "node": "w4.0",
+            "section": "w4.0"
+          },
+          {
+            "at_offset_m": 895.141,
+            "at_section": "t3.0.0",
+            "distance_m": 52.0,
+            "node": "w4.1",
+            "section": "t3.0.0"
+          },
+          {
+            "at_offset_m": 0.0,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w4.1",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 17.386,
+            "at_section": "w4.0",
+            "distance_m": 52.0,
+            "node": "w4.1",
+            "section": "w4.0"
+          }
+        ],
+        "id": 4,
+        "kind": "crossover",
+        "label": "Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres",
+        "legs": [
+          "w4.0"
+        ],
+        "nodes": [
+          "w4.0",
+          "w4.1"
+        ],
+        "radius_m": 300.0,
+        "track": 3
+      },
+      {
+        "chainage_m": [
+          981.559,
+          1014.689
+        ],
+        "conflict_sections": [
+          "w5.0",
+          "t3.0.2",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 9.0,
+        "diverging_speed_kmh": 50.0,
+        "element": "db-ew-300-1-9",
+        "fouling_points": [
+          {
+            "at_offset_m": 33.232,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w5.0",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 48.0,
+            "at_section": "t3.0.2",
+            "distance_m": 48.0,
+            "node": "w5.0",
+            "section": "t3.0.2"
+          },
+          {
+            "at_offset_m": 14.802,
+            "at_section": "t6.0.0",
+            "distance_m": 48.0,
+            "node": "w5.0",
+            "section": "w5.0"
+          }
+        ],
+        "id": 5,
+        "kind": "turnout",
+        "label": "DB EW 54/60-300-1:9, curved crossing",
+        "legs": [
+          "w5.0"
+        ],
+        "nodes": [
+          "w5.0"
+        ],
+        "radius_m": 300.0,
+        "track": 3
+      }
+    ],
+    "valid": true
+  },
+  "generated": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 145.0
+      },
+      "facing": 1,
+      "id": 8,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 145.0
+      },
+      "facing": 1,
+      "id": 9,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -145.0
+      },
+      "facing": -1,
+      "id": 10,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -145.0
+      },
+      "facing": -1,
+      "id": 11,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 128.017,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 12,
+      "kind": "distant",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 896.262,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 13,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1029.511,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 14,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1245.233,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 15,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1255.233,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 16,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1822.281,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 17,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1822.281,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 18,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 103.033,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 19,
+      "kind": "distant",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 869.11,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 20,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 931.135,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 21,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1245.233,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 22,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1255.233,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 23,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1822.281,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 24,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1822.281,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 25,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 14.802,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 26,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 230.713,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 27,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 240.713,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 28,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 544.5,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 29,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 561.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 30,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 544.5,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 31,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 561.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 32,
+      "kind": "main",
+      "name": ""
+    }
+  ],
+  "plan": [],
+  "signal_issues": [
+    {
+      "msg": {
+        "key": "rail.signal.removed_starter"
+      },
+      "ref_id": 8,
+      "severity": "warning",
+      "text": "No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end."
+    },
+    {
+      "msg": {
+        "key": "rail.signal.removed_starter"
+      },
+      "ref_id": 9,
+      "severity": "warning",
+      "text": "No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end."
+    },
+    {
+      "msg": {
+        "key": "rail.signal.removed_starter"
+      },
+      "ref_id": 10,
+      "severity": "warning",
+      "text": "No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end."
+    },
+    {
+      "msg": {
+        "key": "rail.signal.removed_starter"
+      },
+      "ref_id": 11,
+      "severity": "warning",
+      "text": "No starter signal at the end of a platform track: the generated one was removed. Trains cannot be held at the platform, so the line ahead is not protected. Reset the signals, or place a main signal at the platform end."
+    },
+    {
+      "msg": {
+        "key": "rail.signal.removed_distant"
+      },
+      "ref_id": 12,
+      "severity": "warning",
+      "text": "A distant signal was removed: trains get no warning that the main signal ahead may show stop, so they must approach it slowly enough to stop on sight. Reset the signals, or place a distant signal at braking distance before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 13,
+      "severity": "warning",
+      "text": "No signal in front of switch 4: the generated signal there was removed. Trains are not stopped before switch 4, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 4."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "5"
+            },
+            "key": "rail.area.switch"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 14,
+      "severity": "warning",
+      "text": "No signal in front of switch 5: the generated signal there was removed. Trains are not stopped before switch 5, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 5."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 15,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 16,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "block": "568 m",
+          "enough": "967 m",
+          "speed": "120 km/h"
+        },
+        "key": "rail.signal.removed_block"
+      },
+      "ref_id": 17,
+      "severity": "warning",
+      "text": "A block signal was removed: the block grows to 568 m where 967 m is enough at 120 km/h. Trains must keep further apart, so fewer fit per hour. Reset the signals, or place a block signal there."
+    },
+    {
+      "msg": {
+        "args": {
+          "block": "568 m",
+          "enough": "967 m",
+          "speed": "120 km/h"
+        },
+        "key": "rail.signal.removed_block"
+      },
+      "ref_id": 18,
+      "severity": "warning",
+      "text": "A block signal was removed: the block grows to 568 m where 967 m is enough at 120 km/h. Trains must keep further apart, so fewer fit per hour. Reset the signals, or place a block signal there."
+    },
+    {
+      "msg": {
+        "key": "rail.signal.removed_distant"
+      },
+      "ref_id": 19,
+      "severity": "warning",
+      "text": "A distant signal was removed: trains get no warning that the main signal ahead may show stop, so they must approach it slowly enough to stop on sight. Reset the signals, or place a distant signal at braking distance before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 20,
+      "severity": "warning",
+      "text": "No signal in front of switch 4: the generated signal there was removed. Trains are not stopped before switch 4, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 4."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 21,
+      "severity": "warning",
+      "text": "No signal in front of switch 4: the generated signal there was removed. Trains are not stopped before switch 4, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 4."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 22,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 23,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "block": "567 m",
+          "enough": "967 m",
+          "speed": "120 km/h"
+        },
+        "key": "rail.signal.removed_block"
+      },
+      "ref_id": 24,
+      "severity": "warning",
+      "text": "A block signal was removed: the block grows to 567 m where 967 m is enough at 120 km/h. Trains must keep further apart, so fewer fit per hour. Reset the signals, or place a block signal there."
+    },
+    {
+      "msg": {
+        "args": {
+          "block": "567 m",
+          "enough": "967 m",
+          "speed": "120 km/h"
+        },
+        "key": "rail.signal.removed_block"
+      },
+      "ref_id": 25,
+      "severity": "warning",
+      "text": "A block signal was removed: the block grows to 567 m where 967 m is enough at 120 km/h. Trains must keep further apart, so fewer fit per hour. Reset the signals, or place a block signal there."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "5"
+            },
+            "key": "rail.area.switch"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 26,
+      "severity": "warning",
+      "text": "No signal in front of switch 5: the generated signal there was removed. Trains are not stopped before switch 5, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of switch 5."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 27,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x7-6-0: the generated signal there was removed. Trains are not stopped before the crossing x7-6-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x7-6-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 28,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x7-6-0: the generated signal there was removed. Trains are not stopped before the crossing x7-6-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x7-6-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 29,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 30,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x7-6-0: the generated signal there was removed. Trains are not stopped before the crossing x7-6-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x7-6-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 31,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x3-7-0: the generated signal there was removed. Trains are not stopped before the crossing x3-7-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x3-7-0."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          }
+        },
+        "key": "rail.signal.removed_area"
+      },
+      "ref_id": 32,
+      "severity": "warning",
+      "text": "No signal in front of the crossing x7-6-0: the generated signal there was removed. Trains are not stopped before the crossing x7-6-0, so one can run into a train crossing it. Reset the signals, or place a signal at the edge of the crossing x7-6-0."
+    }
+  ]
+}

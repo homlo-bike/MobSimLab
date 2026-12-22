@@ -9,9 +9,11 @@ export const areaIt = {
   "aw.draw": "Disegna poligono",
   "aw.osm": "Regione OSM",
   "aw.hint.draw":
-    "Fai clic per aggiungere vertici. Fai clic sul primo vertice o premi Invio per chiudere il poligono. Backspace rimuove l’ultimo vertice.",
+    "Tocca per aggiungere vertici. Tocca il primo vertice o premi Invio per chiudere il poligono. «Rimuovi l’ultimo vertice» o Backspace toglie l’ultimo vertice.",
   "aw.hint.edit":
-    "Fai clic su un poligono per selezionarlo. Trascina un vertice per spostarlo, trascina un punto medio per aggiungere un vertice, fai doppio clic su un vertice per rimuoverlo.",
+    "Tocca un poligono per selezionarlo. Trascina un vertice per spostarlo, trascina un punto medio per aggiungere un vertice, tocca un vertice e scegli «Rimuovi vertice» per rimuoverlo.",
+  "aw.removeCorner": "Rimuovi vertice",
+  "aw.removeLast": "Rimuovi l’ultimo vertice",
   "aw.statArea": "Superficie",
   "aw.statDownload": "Download stimato",
   "aw.mb": "{mb} MB",

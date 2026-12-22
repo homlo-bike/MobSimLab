@@ -13,7 +13,7 @@ export const layoutIt: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "I binari sono uniti nel binario {a}.",
   "layout.rail.changeoverOnEnd":
     "Un cambio di sistema va su un’estremità di binario: fai clic sull’estremità di un binario.",
-  "layout.setup.latchHint": "Clic per selezionare, ancora clic per deselezionare.",
+  "layout.setup.latchHint": "Tocca per selezionare, tocca di nuovo per deselezionare.",
   "layout.reg.searchButton": "Cerca",
   "layout.reg.searching": "Ricerca di «{query}»…",
   "layout.acc.osmTitle": "Luoghi da OpenStreetMap",
@@ -21,7 +21,7 @@ export const layoutIt: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "I tuoi punti",
   "layout.acc.pointsHint": "Aggiungi luoghi che mancano nella mappa, con cosa sono.",
   "layout.acc.addPoint": "Aggiungi punto",
-  "layout.acc.placing": "Fai clic sul luogo sulla mappa.",
+  "layout.acc.placing": "Tocca il punto sulla mappa.",
   "layout.acc.newPoint": "Nuovo punto",
   "layout.acc.category": "Che cos’è",
   "layout.acc.description": "Descrizione",
@@ -33,4 +33,6 @@ export const layoutIt: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Acquisti",
   "layout.acc.cat.leisure": "Tempo libero",
   "layout.acc.cat.other": "Altro",
+  "layout.sheet.grow": "Mostra più pannello",
+  "layout.sheet.shrink": "Mostra più mappa",
 };

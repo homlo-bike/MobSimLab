@@ -13,7 +13,7 @@ export const layoutFr: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "Les voies sont jointes en voie {a}.",
   "layout.rail.changeoverOnEnd":
     "Un changement de système se place sur une extrémité de voie : cliquez sur l’extrémité d’une voie.",
-  "layout.setup.latchHint": "Cliquez pour sélectionner, cliquez à nouveau pour désélectionner.",
+  "layout.setup.latchHint": "Touchez pour sélectionner, touchez à nouveau pour désélectionner.",
   "layout.reg.searchButton": "Rechercher",
   "layout.reg.searching": "Recherche de « {query} »…",
   "layout.acc.osmTitle": "Lieux d’OpenStreetMap",
@@ -21,7 +21,7 @@ export const layoutFr: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "Vos points",
   "layout.acc.pointsHint": "Ajoutez les lieux absents de la carte, avec leur nature.",
   "layout.acc.addPoint": "Ajouter un point",
-  "layout.acc.placing": "Cliquez sur le lieu, sur la carte.",
+  "layout.acc.placing": "Touchez l’endroit sur la carte.",
   "layout.acc.newPoint": "Nouveau point",
   "layout.acc.category": "Ce que c’est",
   "layout.acc.description": "Description",
@@ -33,4 +33,6 @@ export const layoutFr: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Commerces",
   "layout.acc.cat.leisure": "Loisirs",
   "layout.acc.cat.other": "Autre",
+  "layout.sheet.grow": "Afficher plus du panneau",
+  "layout.sheet.shrink": "Afficher plus de la carte",
 };

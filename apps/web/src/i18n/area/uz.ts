@@ -9,9 +9,11 @@ export const areaUz = {
   "aw.draw": "Ko‘pburchak chizish",
   "aw.osm": "OSM hududi",
   "aw.hint.draw":
-    "Uchlarni qo‘shish uchun bosing. Ko‘pburchakni yopish uchun birinchi uchni bosing yoki Enter tugmasini bosing. Backspace oxirgi uchni o‘chiradi.",
+    "Uchlarni qo‘shish uchun bosing. Ko‘pburchakni yopish uchun birinchi uchni bosing yoki Enter tugmasini bosing. «Oxirgi uchni o‘chirish» yoki Backspace oxirgi uchni o‘chiradi.",
   "aw.hint.edit":
-    "Tanlash uchun ko‘pburchakni bosing. Uchni siljitish uchun torting, uch qo‘shish uchun o‘rta nuqtani torting, uchni o‘chirish uchun ikki marta bosing.",
+    "Tanlash uchun ko‘pburchakni bosing. Uchni siljitish uchun torting, uch qo‘shish uchun o‘rta nuqtani torting, uchni o‘chirish uchun uni bosib, «Uchni o‘chirish»ni tanlang.",
+  "aw.removeCorner": "Uchni o‘chirish",
+  "aw.removeLast": "Oxirgi uchni o‘chirish",
   "aw.statArea": "Maydon",
   "aw.statDownload": "Taxminiy yuklab olish",
   "aw.mb": "{mb} MB",

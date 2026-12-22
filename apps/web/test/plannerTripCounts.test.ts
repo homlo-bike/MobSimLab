@@ -67,7 +67,9 @@ const PINNED: Record<string, Record<string, number>> = {
   "Damascus example": { T1: 130, T2: 1, T3: 2, T4: 14, T5: 30 },
   // Syria N1: 19 intercity trips, not 27, since a train is reused only for a line with the same train: the 8 more
   // were run by 71 m units taken out as 179 m intercity trains (Webtop retest 2026-12-10).
-  "Syria N1": { IC1a: 8, R1: 17, R3: 22, S1: 57, IC1b: 6, IC1c: 5 },
+  // IC1c 5 → 10 (Dec 2026): the CAF Class 195/1 that runs R1, R3 and S1 got its standing places (capacity 204 → 268),
+  // so its planned load and mass grew, and the planner now publishes 10 IC1c trips with no change to the drawing.
+  "Syria N1": { IC1a: 8, R1: 17, R3: 22, S1: 57, IC1b: 6, IC1c: 10 },
 };
 
 /** A small edit: what it is, and the railway it gives. */

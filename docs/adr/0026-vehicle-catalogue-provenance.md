@@ -19,3 +19,5 @@ Slower initial catalogue growth, but trustworthy numbers.
 ## Amendment, 2026-12-22
 
 Many makers publish seats but no standing places, which kept otherwise well-documented regional trains out of the catalogue. Standing places (`standingQuoted`) may now be an educated guess when no source states them. The guess needs a source, a low/central/high range and its working in `rationale`, and stays marked `assumed`. All other core fields must still be sourced. Approved by the product owner, 2026-12-22.
+
+Second amendment, same day: a bus's top speed (`topSpeed`, for the bus, BRT, trolleybus and intercity-bus modes) may also be an educated guess when the maker publishes none, on the same terms. Bus makers often leave it out, and city buses run speed-limited well below it. Approved by the product owner, 2026-12-22.

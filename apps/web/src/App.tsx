@@ -26,6 +26,7 @@ import { setTheme, storedTheme } from "./shell/theme";
 import { TopBar } from "./shell/TopBar";
 import { type SettingsSection, UserMenu } from "./shell/UserMenu";
 import { serverName } from "./shell/serverNames";
+import { largerTargetsOn } from "./shell/coarsePointer";
 
 // Screens downloaded when first opened, so the sign-in page and the projects list load quickly.
 const AdminPanel = lazyNamed(() => import("./admin/AdminPanel"), "AdminPanel");
@@ -92,7 +93,7 @@ export function App() {
 
   useEffect(() => {
     const html = document.documentElement.classList;
-    html.toggle("larger-targets", Boolean(prefs.largerTargets));
+    html.toggle("larger-targets", largerTargetsOn(prefs.largerTargets));
     html.toggle("reduce-motion", Boolean(prefs.reduceMotion));
   }, [prefs.largerTargets, prefs.reduceMotion]);
   // Light, dark, or the device's setting: the account's choice once loaded, else the one last used here.
