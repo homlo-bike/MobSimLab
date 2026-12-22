@@ -9,9 +9,11 @@ export const areaTr = {
   "aw.draw": "Çokgen çiz",
   "aw.osm": "OSM bölgesi",
   "aw.hint.draw":
-    "Köşe eklemek için tıklayın. Çokgeni kapatmak için ilk köşeye tıklayın veya Enter'a basın. Geri tuşu son köşeyi kaldırır.",
+    "Köşe eklemek için dokunun. Çokgeni kapatmak için ilk köşeye dokunun veya Enter'a basın. “Son köşeyi kaldır” ya da Geri tuşu son köşeyi kaldırır.",
   "aw.hint.edit":
-    "Seçmek için bir çokgene tıklayın. Taşımak için bir köşeyi sürükleyin, köşe eklemek için bir orta noktayı sürükleyin, kaldırmak için bir köşeye çift tıklayın.",
+    "Seçmek için bir çokgene dokunun. Taşımak için bir köşeyi sürükleyin, köşe eklemek için bir orta noktayı sürükleyin, kaldırmak için bir köşeye dokunup “Köşeyi kaldır”ı seçin.",
+  "aw.removeCorner": "Köşeyi kaldır",
+  "aw.removeLast": "Son köşeyi kaldır",
   "aw.statArea": "Alan",
   "aw.statDownload": "Tahmini indirme",
   "aw.mb": "{mb} MB",

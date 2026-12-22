@@ -9,9 +9,11 @@ export const areaDe = {
   "aw.draw": "Polygon zeichnen",
   "aw.osm": "OSM-Gebiet",
   "aw.hint.draw":
-    "Klicken Sie, um Ecken zu setzen. Klicken Sie auf die erste Ecke oder drücken Sie die Eingabetaste, um das Polygon zu schließen. Die Rücktaste entfernt die letzte Ecke.",
+    "Tippen Sie, um Ecken zu setzen. Tippen Sie auf die erste Ecke oder drücken Sie die Eingabetaste, um das Polygon zu schließen. „Letzte Ecke entfernen“ oder die Rücktaste nimmt die letzte Ecke zurück.",
   "aw.hint.edit":
-    "Klicken Sie auf ein Polygon, um es auszuwählen. Ziehen Sie eine Ecke, um sie zu verschieben, ziehen Sie einen Mittelpunkt, um eine Ecke hinzuzufügen, doppelklicken Sie auf eine Ecke, um sie zu entfernen.",
+    "Tippen Sie auf ein Polygon, um es auszuwählen. Ziehen Sie eine Ecke, um sie zu verschieben, ziehen Sie einen Mittelpunkt, um eine Ecke hinzuzufügen, tippen Sie auf eine Ecke und wählen Sie „Ecke entfernen“, um sie zu entfernen.",
+  "aw.removeCorner": "Ecke entfernen",
+  "aw.removeLast": "Letzte Ecke entfernen",
   "aw.statArea": "Fläche",
   "aw.statDownload": "Geschätzter Download",
   "aw.mb": "{mb} MB",

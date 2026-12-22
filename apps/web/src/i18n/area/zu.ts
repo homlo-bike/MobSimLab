@@ -9,9 +9,11 @@ export const areaZu = {
   "aw.draw": "Dweba i-polygon",
   "aw.osm": "Isifunda se-OSM",
   "aw.hint.draw":
-    "Chofoza ukuze wengeze amakhona. Chofoza ikhona lokuqala noma ucindezele u-Enter ukuze uvale i-polygon. U-Backspace ususa ikhona lokugcina.",
+    'Thepha ukuze wengeze amakhona. Thepha ikhona lokuqala noma ucindezele u-Enter ukuze uvale i-polygon. Ithi "Susa ikhona lokugcina" noma u-Backspace ususa ikhona lokugcina.',
   "aw.hint.edit":
-    "Chofoza i-polygon ukuze uyikhethe. Hudula ikhona ukuze ulihambise, hudula iphoyinti eliphakathi ukuze wengeze ikhona, chofoza kabili ikhona ukuze ulisuse.",
+    'Thepha i-polygon ukuze uyikhethe. Hudula ikhona ukuze ulihambise, hudula iphoyinti eliphakathi ukuze wengeze ikhona, thepha ikhona bese ukhetha "Susa ikhona" ukuze ulisuse.',
+  "aw.removeCorner": "Susa ikhona",
+  "aw.removeLast": "Susa ikhona lokugcina",
   "aw.statArea": "Ubukhulu",
   "aw.statDownload": "Ukulanda okulinganisiwe",
   "aw.mb": "{mb} MB",

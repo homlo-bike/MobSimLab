@@ -9,9 +9,11 @@ export const areaEs = {
   "aw.draw": "Dibujar polígono",
   "aw.osm": "Región OSM",
   "aw.hint.draw":
-    "Haga clic para añadir vértices. Haga clic en el primer vértice o pulse Intro para cerrar el polígono. Retroceso quita el último vértice.",
+    "Toque para añadir vértices. Toque el primer vértice o pulse Intro para cerrar el polígono. «Quitar el último vértice» o Retroceso quita el último vértice.",
   "aw.hint.edit":
-    "Haga clic en un polígono para seleccionarlo. Arrastre un vértice para moverlo, arrastre un punto medio para añadir un vértice y haga doble clic en un vértice para quitarlo.",
+    "Toque un polígono para seleccionarlo. Arrastre un vértice para moverlo, arrastre un punto medio para añadir un vértice y toque un vértice y elija «Quitar vértice» para quitarlo.",
+  "aw.removeCorner": "Quitar vértice",
+  "aw.removeLast": "Quitar el último vértice",
   "aw.statArea": "Superficie",
   "aw.statDownload": "Descarga estimada",
   "aw.mb": "{mb} MB",

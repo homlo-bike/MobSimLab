@@ -9,9 +9,11 @@ export const areaFr = {
   "aw.draw": "Dessiner un polygone",
   "aw.osm": "Région OSM",
   "aw.hint.draw":
-    "Cliquez pour ajouter des sommets. Cliquez sur le premier sommet ou appuyez sur Entrée pour fermer le polygone. Retour arrière supprime le dernier sommet.",
+    "Touchez pour ajouter des sommets. Touchez le premier sommet ou appuyez sur Entrée pour fermer le polygone. « Supprimer le dernier sommet » ou Retour arrière retire le dernier sommet.",
   "aw.hint.edit":
-    "Cliquez sur un polygone pour le sélectionner. Faites glisser un sommet pour le déplacer, un point milieu pour ajouter un sommet, double-cliquez sur un sommet pour le supprimer.",
+    "Touchez un polygone pour le sélectionner. Faites glisser un sommet pour le déplacer, un point milieu pour ajouter un sommet, touchez un sommet puis « Supprimer le sommet » pour le supprimer.",
+  "aw.removeCorner": "Supprimer le sommet",
+  "aw.removeLast": "Supprimer le dernier sommet",
   "aw.statArea": "Superficie",
   "aw.statDownload": "Téléchargement estimé",
   "aw.mb": "{mb} Mo",

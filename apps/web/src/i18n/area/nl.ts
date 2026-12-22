@@ -9,9 +9,11 @@ export const areaNl = {
   "aw.draw": "Polygoon tekenen",
   "aw.osm": "OSM-gebied",
   "aw.hint.draw":
-    "Klik om hoekpunten toe te voegen. Klik op het eerste hoekpunt of druk op Enter om de polygoon te sluiten. Backspace verwijdert het laatste hoekpunt.",
+    "Tik om hoekpunten toe te voegen. Tik op het eerste hoekpunt of druk op Enter om de polygoon te sluiten. ‘Laatste hoekpunt verwijderen’ of Backspace haalt het laatste hoekpunt weg.",
   "aw.hint.edit":
-    "Klik op een polygoon om hem te selecteren. Sleep een hoekpunt om het te verplaatsen, sleep een middenpunt om een hoekpunt toe te voegen, dubbelklik op een hoekpunt om het te verwijderen.",
+    "Tik op een polygoon om hem te selecteren. Sleep een hoekpunt om het te verplaatsen, sleep een middenpunt om een hoekpunt toe te voegen, tik op een hoekpunt en kies ‘Hoekpunt verwijderen’ om het te verwijderen.",
+  "aw.removeCorner": "Hoekpunt verwijderen",
+  "aw.removeLast": "Laatste hoekpunt verwijderen",
   "aw.statArea": "Oppervlakte",
   "aw.statDownload": "Geschatte download",
   "aw.mb": "{mb} MB",

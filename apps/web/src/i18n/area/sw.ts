@@ -9,9 +9,11 @@ export const areaSw = {
   "aw.draw": "Chora poligoni",
   "aw.osm": "Eneo la OSM",
   "aw.hint.draw":
-    "Bofya kuongeza kona. Bofya kona ya kwanza au bonyeza Enter kufunga poligoni. Backspace huondoa kona ya mwisho.",
+    'Gusa kuongeza kona. Gusa kona ya kwanza au bonyeza Enter kufunga poligoni. "Ondoa kona ya mwisho" au Backspace huondoa kona ya mwisho.',
   "aw.hint.edit":
-    "Bofya poligoni kuichagua. Buruta kona kuisogeza, buruta pointi ya kati kuongeza kona, bofya mara mbili kona kuiondoa.",
+    'Gusa poligoni kuichagua. Buruta kona kuisogeza, buruta pointi ya kati kuongeza kona, gusa kona kisha uchague "Ondoa kona" kuiondoa.',
+  "aw.removeCorner": "Ondoa kona",
+  "aw.removeLast": "Ondoa kona ya mwisho",
   "aw.statArea": "Eneo",
   "aw.statDownload": "Upakuaji unaokadiriwa",
   "aw.mb": "MB {mb}",

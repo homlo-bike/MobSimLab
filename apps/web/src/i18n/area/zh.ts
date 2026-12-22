@@ -8,8 +8,12 @@ export const areaZh = {
   "aw.tools": "绘图工具",
   "aw.draw": "绘制多边形",
   "aw.osm": "OSM 区域",
-  "aw.hint.draw": "单击添加顶点。单击第一个顶点或按 Enter 键闭合多边形。按 Backspace 键删除最后一个顶点。",
-  "aw.hint.edit": "单击多边形以选中它。拖动顶点以移动，拖动中点以添加顶点，双击顶点以删除。",
+  "aw.hint.draw":
+    "点按添加顶点。点按第一个顶点或按 Enter 键闭合多边形。“删除最后一个顶点”或 Backspace 键可删除最后一个顶点。",
+  "aw.hint.edit":
+    "点按多边形以选中它。拖动顶点以移动，拖动中点以添加顶点，点按顶点后选择“删除顶点”即可删除。",
+  "aw.removeCorner": "删除顶点",
+  "aw.removeLast": "删除最后一个顶点",
   "aw.statArea": "面积",
   "aw.statDownload": "预计下载量",
   "aw.mb": "{mb} MB",
