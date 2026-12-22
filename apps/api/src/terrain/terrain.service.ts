@@ -133,6 +133,12 @@ const heightKey = (p: LonLat) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`;
 
 /** Size of the tiles live heights are kept in, in units of 1e-5 degree: 0.01° (about 1 km). */
 const HEIGHT_TILE_UNITS = 1000;
+/**
+ * Most heights a kept tile holds; heights beyond are read live each time. A rail engine terrain tile, the densest
+ * use, is 1,089 points of the same 0.01°, so a tile normally holds one or two thousand; the cap keeps a tile that
+ * points were asked for without end from making every later write of it slow.
+ */
+export const MAX_TILE_HEIGHTS = 20_000;
 
 /**
  * Purpose: the cache key of the tile a point's height is kept in ("t:" and its south-west corner counted in
@@ -181,8 +187,6 @@ export class TerrainService {
   private readonly turns = new Turns(HEIGHTS_AT_ONCE);
   /** Heights of rail engine terrain tiles by project and tile, least recently used first (NaN: no data). */
   private readonly keptTiles = new Map<string, Float64Array>();
-  /** The tile writes under way, by project: one at a time, so none overwrites heights another just added. */
-  private readonly tileWrites = new Map<string, Promise<void>>();
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -246,52 +250,46 @@ export class TerrainService {
 
   /**
    * Purpose: heights at the given points, in order; null where no source has data. At most `HEIGHTS_AT_ONCE`
-   * requests are worked on at once; the others wait their turn.
+   * requests are worked on at once; the others wait their turn. The heights read live are kept once the turn is
+   * given back, so a project's writes waiting on each other never hold up another project's heights.
    */
-  heights(points: LonLat[], projectId?: string): Promise<Heights> {
-    return this.turns.run(() => this.heightsNow(points, projectId));
+  async heights(points: LonLat[], projectId?: string): Promise<Heights> {
+    const { heights, keep } = await this.turns.run(() => this.heightsNow(points, projectId));
+    // Keeping never fails the request: heights not kept are read live again next time.
+    if (keep) await keep().catch(() => {});
+    return heights;
   }
 
   /**
    * Purpose: add heights to the project's kept tiles: one row a tile, not one a point (a row a point made 18 million
-   * rows on the Webtop, and keeping one request's heights took 15 to 44 s, 22 Dec). Each tile is read again and
-   * kept whole with the new heights added, one project at a time, so two requests adding to the same tile at once
-   * both keep theirs. Tiles are the project's own (`ProjectDataCache.putOwn`): never handed to another project,
-   * which would show it the points this one asked for and could carry heights from an imported file, and replaced
-   * in place rather than copied. Points kept one by one before (`moved`) are forgotten once their tile is kept.
-   * Side effects: writes the tiles; throws when the tiles could not be read, and then keeps nothing.
+   * rows on the Webtop, and keeping one request's heights took 15 to 44 s, 22 Dec). Each tile is read and kept
+   * whole with the new heights added in one transaction, one write of the project at a time, so two requests
+   * adding to the same tile at once both keep theirs. The tiles are the project's own
+   * (`ProjectDataCache.changeOwn`): never handed to another project, which would show it the points this one asked
+   * for and could carry heights from an imported file, and replaced in place rather than copied. A tile holding
+   * `MAX_TILE_HEIGHTS` takes no more. Points kept one by one before (`moved`) are forgotten once their tile is kept.
    */
-  private keepTiles(
+  private async keepTiles(
     projectId: string,
     added: Map<string, Map<string, number | null>>,
     moved: string[],
   ): Promise<void> {
     const kept = this.kept!;
-    const run = async () => {
-      // A tile that cannot be read is not written: it would replace the heights it holds with these alone.
-      const now = await kept.getOwn(projectId, "height", [...added.keys()], true);
-      const ok = await kept.putOwn(
-        projectId,
-        "height",
-        [...added].map(([t, heights]) => {
-          const tile = now.has(t) ? parseHeightTile(now.get(t)!) : new Map<string, number | null>();
-          for (const [k, h] of heights) tile.set(k, h);
-          return [t, JSON.stringify(Object.fromEntries(tile))];
-        }),
-      );
-      if (ok && moved.length) await kept.forget(projectId, "height", moved);
-    };
-    const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(run, run);
-    const done = next.catch(() => {});
-    this.tileWrites.set(projectId, done);
-    void done.then(() => {
-      if (this.tileWrites.get(projectId) === done) this.tileWrites.delete(projectId);
-    });
-    return next;
+    const ok = await kept.changeOwn(projectId, "height", [...added.keys()], (now) =>
+      [...added].map(([t, heights]) => {
+        const tile = now.has(t) ? parseHeightTile(now.get(t)!) : new Map<string, number | null>();
+        for (const [k, h] of heights) if (tile.size < MAX_TILE_HEIGHTS || tile.has(k)) tile.set(k, h);
+        return [t, JSON.stringify(Object.fromEntries(tile))];
+      }),
+    );
+    if (ok && moved.length) await kept.forget(projectId, "height", moved);
   }
 
-  /** Purpose: `heights` once it is this request's turn. */
-  private async heightsNow(points: LonLat[], projectId?: string): Promise<Heights> {
+  /** Purpose: `heights` once it is this request's turn, and what keeps the heights it read live, if any. */
+  private async heightsNow(
+    points: LonLat[],
+    projectId?: string,
+  ): Promise<{ heights: Heights; keep?: () => Promise<void> }> {
     const values: Array<number | null | undefined> = new Array(points.length).fill(undefined);
     const sources: HeightSource[] = [];
     if (projectId && this.imported) {
@@ -355,10 +353,8 @@ export class TerrainService {
       if (projectId && this.kept && source === TERRAIN_SOURCE)
         for (const i of rest) add(points[i]!, values[i] ?? null);
     }
-    // Keeping never fails the request: heights not kept are read live again next time.
-    if (projectId && added.size) await this.keepTiles(projectId, added, moved).catch(() => {});
     const seen = new Set<string>();
-    return {
+    const heights: Heights = {
       live: rest.length,
       values: values.map((v) => v ?? null),
       sources: sources.filter((s) => {
@@ -368,6 +364,9 @@ export class TerrainService {
         return true;
       }),
     };
+    return projectId && added.size
+      ? { heights, keep: () => this.keepTiles(projectId, added, moved) }
+      : { heights };
   }
 
   /**

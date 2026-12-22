@@ -45,15 +45,11 @@ export class SharedDataStore {
     this.osmDays = days;
   }
 
-  /**
-   * Purpose: the copies a project points at among `keys`, by key. With `strict`, a store that cannot be read
-   * throws instead of answering nothing, for a caller that writes back what it read (`keepOwn`).
-   */
+  /** Purpose: the copies a project points at among `keys`, by key. */
   async used(
     projectId: string,
     kind: ProjectSharedKind,
     keys: readonly string[],
-    strict = false,
   ): Promise<Map<string, string>> {
     const out = new Map<string, string>();
     if (!this.db || keys.length === 0) return out;
@@ -69,8 +65,7 @@ export class SharedDataStore {
           .execute();
         for (const r of rows) out.set(r.key, r.body.toString("utf8"));
       }
-    } catch (e) {
-      if (strict) throw e;
+    } catch {
       // A store that cannot be read is a miss.
     }
     return out;
@@ -142,35 +137,42 @@ export class SharedDataStore {
   }
 
   /**
-   * Purpose: keep answers for this project alone, replacing the copies it pointed at for the same keys. They are
-   * stored under keys no tool asks for (`project/<id>/<key>`, as an imported file's are `file/<id>/<key>`), so
-   * `adopt` never hands them to another project, and a copy one replaces is removed once nothing points at it, so
-   * keeping a growing answer again and again leaves one copy, not one a time. Output: whether they were kept (a
-   * failing store keeps nothing and changes nothing).
+   * Purpose: change answers kept for this project alone: `update` gets the project's copies for `keys` (absent where
+   * it has none) and returns what to keep. Each is stored under a key no tool asks for (`project/<id>/<key>`, as an
+   * imported file's are `file/<id>/<key>`), so `adopt` never hands it to another project, and the copy it replaces
+   * is removed once nothing points at it, so an answer kept again and again leaves one copy, not one a time. The
+   * read and the write are one transaction under a lock on the project and kind, so two changes at once (in this
+   * process or another) both keep theirs. Output: whether they were kept; a failing store changes nothing.
    */
   async keepOwn(
     projectId: string,
     kind: ProjectSharedKind,
-    entries: readonly [string, string][],
+    keys: readonly string[],
+    update: (now: Map<string, string>) => [string, string][],
   ): Promise<boolean> {
-    if (!this.db || entries.length === 0) return false;
-    const unique = [...new Map(entries).entries()];
+    if (!this.db || keys.length === 0) return false;
     const own = `project/${projectId}/`;
     const file = `file/${projectId}/`;
+    const all = [...new Set(keys)];
     try {
       await this.db.transaction().execute(async (tx) => {
-        for (let i = 0; i < unique.length; i += ARRAY_BATCH) {
-          const part = unique.slice(i, i + ARRAY_BATCH);
-          const keys = part.map(([k]) => k);
-          const before = await sql<{ id: string }>`
-            SELECT shared_id AS id FROM project.data_use
-            WHERE project_id = ${projectId}::uuid AND kind = ${kind} AND key = any(${keys}::text[])`.execute(
+        await sql`SELECT pg_advisory_xact_lock(hashtext(${`keep-own:${kind}:${projectId}`}))`.execute(tx);
+        for (let i = 0; i < all.length; i += ARRAY_BATCH) {
+          const part = all.slice(i, i + ARRAY_BATCH);
+          const before = await sql<{ id: string; key: string; body: Buffer }>`
+            SELECT u.shared_id AS id, u.key, s.body
+            FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+            WHERE u.project_id = ${projectId}::uuid AND u.kind = ${kind} AND u.key = any(${part}::text[])`.execute(
             tx,
           );
+          const entries = [
+            ...new Map(update(new Map(before.rows.map((r) => [r.key, r.body.toString("utf8")])))).entries(),
+          ];
+          if (!entries.length) continue;
           const rows = await sql<{ id: string; key: string }>`
             INSERT INTO geo.shared_data (kind, key, body)
             SELECT ${kind}, ${own} || e.key, convert_to(e.body, 'UTF8')
-            FROM unnest(${keys}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
+            FROM unnest(${entries.map(([k]) => k)}::text[], ${entries.map(([, b]) => b)}::text[]) AS e (key, body)
             RETURNING id, key`.execute(tx);
           await this.point(
             projectId,

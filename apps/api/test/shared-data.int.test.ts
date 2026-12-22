@@ -229,6 +229,21 @@ describe("shared map data", () => {
     ]);
     expect(copies.rows[0].n).toBe(1);
 
+    // Two requests adding to the same tile at once both keep theirs, still in one copy.
+    const p3 = [p1[0]! + 0.00004, p1[1]!];
+    const p4 = [p1[0]! + 0.00006, p1[1]!];
+    await Promise.all([
+      post("/api/terrain/points", { points: [p3], projectId: a }),
+      post("/api/terrain/points", { points: [p4], projectId: a }),
+    ]);
+    const both = await rowsOf(a);
+    expect(both).toHaveLength(1);
+    expect(Object.keys(JSON.parse(both[0]!.body.toString("utf8")))).toHaveLength(4);
+    const copiesAfter = await su.query(`SELECT count(*)::int AS n FROM geo.shared_data WHERE key LIKE $1`, [
+      `project/${a}/%`,
+    ]);
+    expect(copiesAfter.rows[0].n).toBe(1);
+
     // Another project in the same area reads its own heights (from the GLO-30 ranges already held) and is never
     // pointed at the first project's tile.
     const ranges = bucketRanges.length;

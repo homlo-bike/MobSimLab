@@ -70,29 +70,26 @@ export class ProjectDataCache {
     return out;
   }
 
-  /**
-   * Purpose: the answers among `keys` kept for this project alone by `putOwn` (or brought in with its file),
-   * never another project's copies. With `strict`, a store that cannot be read throws instead of missing.
-   */
+  /** Purpose: the answers among `keys` kept for this project alone by `changeOwn` (or brought in with its file). */
   async getOwn(
     projectId: string,
     kind: ProjectSharedKind,
     keys: readonly string[],
-    strict = false,
   ): Promise<Map<string, string>> {
-    return this.shared.used(projectId, kind, keys, strict);
+    return this.shared.used(projectId, kind, keys);
   }
 
   /**
-   * Purpose: keep answers for this project alone, replacing its copies for the same keys (`SharedDataStore.keepOwn`).
-   * Output: whether they were kept.
+   * Purpose: change answers kept for this project alone, never handed to another project: `update` gets its
+   * answers for `keys` and returns what to keep (`SharedDataStore.keepOwn`). Output: whether they were kept.
    */
-  async putOwn(
+  async changeOwn(
     projectId: string,
     kind: ProjectSharedKind,
-    entries: readonly [string, string][],
+    keys: readonly string[],
+    update: (now: Map<string, string>) => [string, string][],
   ): Promise<boolean> {
-    return this.shared.keepOwn(projectId, kind, entries);
+    return this.shared.keepOwn(projectId, kind, keys, update);
   }
 
   /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */
