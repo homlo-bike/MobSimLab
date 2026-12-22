@@ -70,6 +70,20 @@ def test_estimated_standing_without_range_fails(repo: Path) -> None:
     assert any("core fields not sourced: standingQuoted" in p for p in check.check(repo))
 
 
+def estimate_top_speed(r) -> None:
+    r["topSpeed"].update(assumed=True, basis="educated-guess", rationale="x", low=70, central=80, high=95)
+
+
+def test_estimated_top_speed_passes_for_a_bus(repo: Path) -> None:
+    edit(sorted((repo / "vehicles/bus").glob("*.json"))[0], estimate_top_speed)
+    assert not any("core fields not sourced" in p for p in check.check(repo))
+
+
+def test_estimated_top_speed_fails_for_a_tram(repo: Path) -> None:
+    edit(first(repo), estimate_top_speed)
+    assert any("core fields not sourced: topSpeed" in p for p in check.check(repo))
+
+
 def test_wrong_folder_fails(repo: Path) -> None:
     edit(first(repo), lambda r: r.update(mode="metro"))
     assert any("does not match folder" in p for p in check.check(repo))
@@ -146,6 +160,18 @@ def test_assumed_seats_make_standing_assumed() -> None:
     convert.derive_capacity(rec)
     standing = rec["standingQuoted"]
     assert standing["assumed"] and (standing["low"], standing["high"]) == (140, 160)
+
+
+def test_addition_can_remove_an_imported_field() -> None:
+    rec = {"totalCapacityQuoted": {"value": 100}, "consist": {"cars": {"value": 2}}}
+    adds = [{"field": "totalCapacityQuoted", "remove": True}, {"field": "consist.cars", "remove": True}]
+    convert.apply_additions(rec, adds, convert.Register())
+    assert rec == {"consist": {}}
+
+
+def test_duplicate_yaml_key_fails() -> None:
+    with pytest.raises(ValueError, match="duplicate key 'a'"):
+        convert.load_yaml("a:\n- 1\nb: 2\na:\n- 3\n")
 
 
 def test_every_generated_file_comes_from_an_import() -> None:

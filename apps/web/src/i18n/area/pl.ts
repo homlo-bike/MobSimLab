@@ -9,9 +9,11 @@ export const areaPl = {
   "aw.draw": "Rysuj wielokąt",
   "aw.osm": "Obszar OSM",
   "aw.hint.draw":
-    "Kliknij, aby dodać wierzchołki. Kliknij pierwszy wierzchołek lub naciśnij Enter, aby zamknąć wielokąt. Backspace usuwa ostatni wierzchołek.",
+    "Dotknij, aby dodać wierzchołki. Dotknij pierwszego wierzchołka lub naciśnij Enter, aby zamknąć wielokąt. „Usuń ostatni wierzchołek” lub Backspace usuwa ostatni wierzchołek.",
   "aw.hint.edit":
-    "Kliknij wielokąt, aby go zaznaczyć. Przeciągnij wierzchołek, aby go przesunąć, przeciągnij punkt środkowy, aby dodać wierzchołek, kliknij dwukrotnie wierzchołek, aby go usunąć.",
+    "Dotknij wielokąta, aby go zaznaczyć. Przeciągnij wierzchołek, aby go przesunąć, przeciągnij punkt środkowy, aby dodać wierzchołek, dotknij wierzchołka i wybierz „Usuń wierzchołek”, aby go usunąć.",
+  "aw.removeCorner": "Usuń wierzchołek",
+  "aw.removeLast": "Usuń ostatni wierzchołek",
   "aw.statArea": "Powierzchnia",
   "aw.statDownload": "Szacowane pobieranie",
   "aw.mb": "{mb} MB",

@@ -9,9 +9,11 @@ export const areaIg = {
   "aw.draw": "See ọtụtụ akụkụ",
   "aw.osm": "Mpaghara OSM",
   "aw.hint.draw":
-    "Pịa iji tinye nkuku. Pịa nkuku mbụ ma ọ bụ pịa Enter iji mechie ọdịdị ahụ. Backspace na-ewepụ nkuku ikpeazụ.",
+    'Pịa iji tinye nkuku. Pịa nkuku mbụ ma ọ bụ pịa Enter iji mechie ọdịdị ahụ. "Wepụ nkuku ikpeazụ" ma ọ bụ Backspace na-ewepụ nkuku ikpeazụ.',
   "aw.hint.edit":
-    "Pịa ọdịdị iji họrọ ya. Dọkpụ nkuku iji bugharịa ya, dọkpụ etiti akụkụ iji tinye nkuku, pịa nkuku ugboro abụọ iji wepụ ya.",
+    'Pịa ọdịdị iji họrọ ya. Dọkpụ nkuku iji bugharịa ya, dọkpụ etiti akụkụ iji tinye nkuku, pịa nkuku wee họrọ "Wepụ nkuku" iji wepụ ya.',
+  "aw.removeCorner": "Wepụ nkuku",
+  "aw.removeLast": "Wepụ nkuku ikpeazụ",
   "aw.statArea": "Obosara",
   "aw.statDownload": "Nbudata a tụrụ anya",
   "aw.mb": "MB {mb}",

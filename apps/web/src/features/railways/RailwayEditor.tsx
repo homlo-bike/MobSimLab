@@ -1,21 +1,11 @@
 import { outsideDrawings } from "../area/outside";
-import { Marker, type Map as MapLibreMap } from "maplibre-gl";
+import { type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import {
-  type Dispatch,
-  type SetStateAction,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { fetchStreetTile } from "../street-lines/engine";
-import { DEFAULT_LEVEL_COLORS } from "../../workspace/preferences";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import {
@@ -27,21 +17,11 @@ import {
   isEmptyDrawing,
   newTrack,
   stationPlaces,
-  kindOf,
   type LeadRule,
   type LocalConnection,
 } from "./doc";
-import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { useKeptOpts } from "./keptOpts";
-import { labelElement } from "./editorDom";
-import { shapeZooms, stationMarks } from "./stationMarks";
-import {
-  drawServiceLines,
-  type LinePaths,
-  removeServiceLines,
-  serviceLinePaths,
-  serviceLineStops,
-} from "./linePaths";
+import { type LinePaths } from "./linePaths";
 import {
   type Cursor,
   type Dragging,
@@ -49,12 +29,10 @@ import {
   type EditorState,
   sameAnchor,
   type Selection,
-  sigs,
   type Branch,
   branching,
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
-import { straightNeeds } from "./straightNeeds";
 import {
   editorEngineInPage,
   keepEngine,
@@ -65,22 +43,7 @@ import {
 } from "./editorEngine";
 import { STATION_GROUPING_M } from "../naming/names";
 import { publishPlaces } from "../naming/registry";
-import {
-  drawRail,
-  drawStorageLabels,
-  drawTrackEnds,
-  drawStationMarks,
-  drawNeeds,
-  NEEDS_LAYER,
-  ensureRailLayers,
-  setLevelColors,
-  zoomNeedsRedraw,
-  STATION_MARKS,
-  removeRailLayers,
-  showConnections,
-} from "./mapLayers";
-import { storageLabels } from "./storage";
-import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
+import { joinAtFreeEnds } from "./trackEnds";
 import { mergeAtFreeEnds, mergeTurnout } from "./merges";
 import { RAIL_MODES } from "./modes";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
@@ -96,52 +59,33 @@ import { addLine, removeLine, savable, withLineTrains } from "./serviceLines";
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type {
   Anchor,
-  ConnectionView,
   CrossingView,
   FeatureCollection,
   IssueView,
   LonLat,
   Network,
-  OsmChange,
   RailEngineLoader,
   RailMode,
   RailView,
   SwitchChoice,
-  TakeoverPlan,
-  TakenTrack,
   Track,
   Level,
 } from "./types";
 import { editViewOf, joinSelected, remapSlips, type TrackEditResult } from "./trackEdit";
-import {
-  importRefreshed,
-  markChecked,
-  railAreaXml,
-  slipsAt,
-  takenTracks,
-  takenWays,
-  takeOver,
-  takeOverWithPlan,
-} from "./takeover";
+import { markChecked } from "./takeover";
 import { OsmChangesSection } from "./OsmChangesSection";
-import { osmImportNow, watchLiveData } from "../../geodata/projectData";
 import { TakeoverPanel } from "./TakeoverPanel";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
-import { hintKey, trackHint, type TrackHint } from "./connectionHint";
 import { parallelCorners } from "./parallelBranch";
-import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { drawingTiles } from "./drawingTiles";
-import { joinEnds } from "./joinEnds";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText } from "../../i18n/engine";
 import { type ConsoleKind, useConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
-import { RAIL_TOOL_CURSOR } from "./railCursor";
-import { useMapCursor } from "../../map/mapCursor";
 import {
   HINTS,
   inHand,
@@ -156,6 +100,9 @@ import {
 } from "./railEditorDefaults";
 import { RailConsoleMessages } from "./RailConsoleMessages";
 import { useRailPanelActions } from "./useRailPanelActions";
+import { useRailTakeover } from "./useRailTakeover";
+import { useRailMapLayers } from "./useRailMapLayers";
+import { useRailPicking } from "./useRailPicking";
 import { fitBox } from "./railMapMoves";
 import { useRailPublish } from "./useRailPublish";
 
@@ -246,8 +193,6 @@ export type { Selection } from "./editorState";
  */
 /** How long the edits must pause before the whole network's checks are built, ms. */
 const CHECKS_PAUSE_MS = 350;
-/** How much nearer (px) one line of a double track's end must be than the whole end to be picked instead. */
-const LINE_END_PX = 4;
 
 export function RailwayEditor({
   map,
@@ -282,13 +227,9 @@ export function RailwayEditor({
 }: Props) {
   const { t } = useI18n();
   const engine = useRef<RailEditorEngine | null>(null);
-  /** Slips OSM tags at the diamonds of the tracks just taken over: put in once a build shows the crossings. */
-  const pendingSlips = useRef<{ track: number; slips: TakeoverPlan["slips"] } | null>(null);
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
-  // The OSM rail tool found no OSM import, so its hint says that instead of "the railways are shown" (O25).
-  const [takeoverNoImport, setTakeoverNoImport] = useState(false);
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
   const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
@@ -309,8 +250,6 @@ export function RailwayEditor({
     if (latestRef.current) latestRef.current.doc = value;
     setDocState(value);
   }, []);
-  // The project's current OpenStreetMap import: once it is refreshed, what changed under taken-over tracks is listed.
-  const osmImport = useSyncExternalStore((f) => watchLiveData(() => f()), osmImportNow, osmImportNow);
   // A station stub drawn for the track being drawn from a station's two-track point (Homlo, 18 Dec 2026): it goes
   // again when the track is not drawn after all.
   const pendingStub = useRef<{ draft: number; track: number } | null>(null);
@@ -717,61 +656,24 @@ export function RailwayEditor({
     [leadMin],
   );
 
-  // Layers.
   const lat = doc?.origin[1] ?? 50;
-  useEffect(() => {
-    if (!map) return;
-    ensureRailLayers(map, lat);
-    return () => removeRailLayers(map);
-  }, [map, lat]);
-  // The level colours, on the layers just made (the effect above runs first) and when the project changes them.
-  useEffect(() => {
-    if (map) setLevelColors(map, levelColors ?? DEFAULT_LEVEL_COLORS);
-  }, [map, levelColors]);
-  const selection: FeatureCollection = useMemo(() => {
-    const features = [
-      ...(view?.layers.tracks.features ?? []),
-      ...(view?.layers.signals.features ?? []).filter((f) => f.geometry.type === "LineString"),
-      ...(view?.layers.markers.features ?? []).filter((f) => f.properties.kind === "changeover"),
-    ].filter((f) => sel && (f.properties.ref === sel.id || !!sel.more?.includes(f.properties.ref as number)));
-    return { type: "FeatureCollection", features };
-  }, [view, sel]);
-  useEffect(() => {
-    if (map && view && engine.current && map.getSource("rd-tracks"))
-      drawRail(map, engine.current.layers, view, selection);
-  }, [map, view, selection]);
-  // Rails, masts and wires are handed to the map only once it is zoomed in far enough to show them: zooming in
-  // that far draws them.
-  const drawnWith = useRef({ view, selection });
-  drawnWith.current = { view, selection };
-  useEffect(() => {
-    if (!map) return;
-    let before = map.getZoom();
-    const onZoom = () => {
-      const now = map.getZoom();
-      const { view: v, selection: s } = drawnWith.current;
-      if (zoomNeedsRedraw(before, now) && v && engine.current && map.getSource("rd-tracks"))
-        drawRail(map, engine.current.layers, v, s);
-      before = now;
-    };
-    map.on("zoomend", onZoom);
-    return () => void map.off("zoomend", onZoom);
-  }, [map]);
-  // The selected element is shown to the others in the project, outlined on their maps (10 §1.2 presence).
-  const shared = useMemo(() => {
-    if (!sel || !doc || !view) return null;
-    const kind = kindOf(doc, sel.id, sigs(view));
-    // Changeover points are not among the objects others see or comment on.
-    if (!kind || kind === "changeover") return null;
-    const ids = new Set([sel.id, ...(sel.more ?? [])]);
-    const features = (["tracks", "platforms", "signals"] as const).flatMap((l) =>
-      view.layers[l].features.filter((f) => ids.has(f.properties.ref as number)),
-    );
-    const shape = features.length ? fitShape({ type: "FeatureCollection", features } as Shape) : null;
-    const object = { type: kind, id: String(sel.id) };
-    return { selected: { object, shape }, key: `${kind}:${sel.id}:${JSON.stringify(shape)}` };
-  }, [sel, doc, view]);
-  useShareSelection(shared?.selected ?? null, shared?.key ?? "");
+  const dragging = useRef<Dragging>(null);
+  useRailMapLayers({
+    map,
+    engine,
+    doc,
+    view,
+    sel,
+    shown,
+    tool,
+    dragging,
+    lat,
+    levelColors,
+    published,
+    linesStale,
+    otherStops,
+    stationGroupingM,
+  });
   // Someone else's railway waits while a track is half drawn.
   const busyTold = useRef(onBusy);
   busyTold.current = onBusy;
@@ -779,78 +681,6 @@ export function RailwayEditor({
     busyTold.current?.(draft !== null);
   }, [draft]);
   useEffect(() => () => busyTold.current?.(false), []);
-  useEffect(() => {
-    if (!map || !view || !doc || !map.getSource("rd-tracks")) return;
-    drawStorageLabels(
-      map,
-      storageLabels(doc, view, (role, n) =>
-        t("rail.storageLabel", { role: t(role ? `rail.storageRole.${role}` : "rail.storage"), n }),
-      ),
-    );
-  }, [map, view, doc, t]);
-  // What the track drawn or selected needs room for, with the lengths: the straight out of a station or turnout,
-  // the turnouts and the ramps (Homlo asked why turnouts and station exits need such long straights).
-  useEffect(() => {
-    if (!map || !view || !shown || !map.getSource(NEEDS_LAYER)) return;
-    const ids =
-      shown.draftId !== null
-        ? [shown.draftId]
-        : sel && kindOf(shown.doc, sel.id) === "track"
-          ? [sel.id, ...(sel.more ?? [])]
-          : [];
-    drawNeeds(
-      map,
-      straightNeeds(shown.doc, view, ids, (kind, m) => t(`rail.need.${kind}`, { m })),
-    );
-  }, [map, view, shown, sel, t]);
-  useEffect(() => {
-    if (map) showConnections(map, tool === "track" || dragging.current?.kind === "end");
-  }, [map, tool, view]);
-  // The service lines on the map, like street lines: the tracks each line's trains use (from the last
-  // publication, faded once the drawing changed) and its stops numbered in calling order.
-  const linePaths = useMemo(
-    () =>
-      doc && view && published?.result
-        ? serviceLinePaths(doc, view, published.result.section_trains ?? [], published.topology ?? null)
-        : null,
-    [doc, view, published],
-  );
-  const marks = useMemo(
-    () =>
-      view && doc
-        ? stationMarks(
-            view.stations,
-            doc.lines ?? [],
-            otherStops,
-            stationGroupingM,
-            sel?.id ?? null,
-            doc.stations,
-          )
-        : null,
-    [view, doc, otherStops, stationGroupingM, sel],
-  );
-  const lineStops = useMemo(
-    () =>
-      doc && view
-        ? serviceLineStops(doc, view, shapeZooms(marks))
-        : { type: "FeatureCollection" as const, features: [] },
-    [doc, view, marks],
-  );
-  useEffect(() => {
-    if (map && map.getSource("rd-tracks")) drawServiceLines(map, linePaths, lineStops, linesStale);
-  }, [map, linePaths, lineStops, linesStale]);
-  useEffect(() => {
-    if (!map) return;
-    return () => {
-      if (map.getStyle?.()) removeServiceLines(map);
-    };
-  }, [map]);
-  useEffect(() => {
-    if (!map) return;
-    map.doubleClickZoom.disable();
-    return () => map.doubleClickZoom.enable();
-  }, [map]);
-  useMapCursor(map, "tool", RAIL_TOOL_CURSOR[tool]);
 
   // Other tools see these stations, so a bus stop placed next to one takes its name.
   useEffect(() => {
@@ -865,146 +695,17 @@ export function RailwayEditor({
     [post, source],
   );
 
-  const pxToM = useCallback(
-    (px: number) => {
-      if (!map) return px;
-      const z = map.getZoom();
-      return (px * 78271.517 * Math.cos((lat * Math.PI) / 180)) / 2 ** z;
-    },
-    [map, lat],
-  );
-
-  // How many connection points the last `connectionAt` found under the pointer.
-  const underPointer = useRef(0);
-  const connectionAt = useCallback(
-    (
-      pt: { x: number; y: number },
-      wantTracks: number | null,
-      from: [number, number] | null = null,
-      not: Anchor | null = null,
-    ): ConnectionView | null => {
-      if (!map) return null;
-      // Found by where the points are, not by what the map has drawn: a click right after a station was
-      // placed or the tool was chosen comes before the map has drawn its points, and landed on the bare map.
-      // The reach is the drawn point (radius 5 px, 7 for a double track, 2 of outline) plus 9 px.
-      const conns = lastView.current?.connections ?? [];
-      const found = conns.filter((c) => {
-        if (wantTracks !== null && c.tracks !== wantTracks) return false;
-        // The point a track being drawn starts from is no place for it to end.
-        if (not && sameAnchor(c.anchor, not)) return false;
-        const p = map.project(c.lonlat);
-        const reach = 9 + (c.tracks === 2 ? 7 : 5) + 2;
-        return Math.abs(p.x - pt.x) <= reach && Math.abs(p.y - pt.y) <= reach;
-      });
-      const unique = found;
-      underPointer.current = found.length;
-      return pickConnection(
-        unique.map((c) => {
-          const p = map.project(c.lonlat);
-          return { c, px: Math.hypot(p.x - pt.x, p.y - pt.y), at: local(c.lonlat) };
-        }),
-        conns,
-        from,
-      );
-    },
-    [map, local],
-  );
-
-  // The station tracks the next click joins, named beside the pointer where connection points overlap.
-  const [hint, setHint] = useState<TrackHint | null>(null);
-  const showHint = useCallback(
-    (taken: ConnectionView | null) => {
-      const next = trackHintOn
-        ? trackHint(
-            taken,
-            underPointer.current,
-            (id) => lastView.current?.stations.find((s) => s.id === id)?.name ?? "",
-          )
-        : null;
-      setHint((cur) => (hintKey(cur) === hintKey(next) ? cur : next));
-    },
-    [trackHintOn],
-  );
-  const hintMarker = useRef<Marker | null>(null);
-  const hintText = hint
-    ? t(hint.tracks.length > 1 ? "rail.under.tracks" : "rail.under.track", {
-        station: hint.station || t("rail.under.station"),
-        a: hint.tracks[0] ?? 0,
-        b: hint.tracks[hint.tracks.length - 1] ?? 0,
-      })
-    : null;
-  useEffect(() => {
-    hintMarker.current?.remove();
-    hintMarker.current = null;
-    if (!map || !hint || !hintText) return;
-    const el = labelElement(hintText);
-    el.dataset.trackHint = "";
-    hintMarker.current = new Marker({ element: el, anchor: "top-left", offset: [14, 10] })
-      .setLngLat(hint.lonlat)
-      .addTo(map);
-    return () => {
-      hintMarker.current?.remove();
-      hintMarker.current = null;
-    };
-  }, [map, hint, hintText]);
-  // The hint belongs to the track tool and to the pointer over the map.
-  useEffect(() => {
-    setHint(null);
-  }, [tool, draft?.id]);
-  useEffect(() => {
-    if (!map) return;
-    const off = () => setHint(null);
-    map.on("mouseout", off);
-    return () => {
-      map.off("mouseout", off);
-    };
-  }, [map]);
-
-  // Whether a station end with connections for `wantTracks` tracks is within `px` of a click that hit
-  // none, to warn instead of starting or ending a track that joins nothing there.
-  const stationEndNear = useCallback(
-    (pt: { x: number; y: number }, px: number, wantTracks: number): boolean => {
-      if (!map) return false;
-      return (lastView.current?.connections ?? []).some((c) => {
-        if (c.anchor.type !== "station" || c.tracks !== wantTracks) return false;
-        const p = map.project(c.lonlat);
-        return Math.hypot(p.x - pt.x, p.y - pt.y) <= px;
-      });
-    },
-    [map],
-  );
-
-  // Free ends of the drawn tracks: snap points for new tracks, like the stations' connection points.
-  const trackEnds = useMemo(
-    () => (doc && view ? freeTrackEnds(doc, view, draft?.id ?? null) : []),
-    [doc, view, draft?.id],
-  );
-  const trackEndsRef = useRef<TrackEnd[]>(trackEnds);
-  trackEndsRef.current = trackEnds;
-  useEffect(() => {
-    if (map && map.getSource("rd-track-ends")) drawTrackEnds(map, trackEnds);
-  }, [map, trackEnds]);
-  const trackEndAt = useCallback(
-    (pt: { x: number; y: number }, wantTracks: number | null): TrackEnd | null => {
-      if (!map) return null;
-      let best: { e: TrackEnd; d: number } | null = null;
-      for (const e of trackEndsRef.current) {
-        // A whole end of the other number of tracks too: a single track drawn to a double track's middle snap point,
-        // or a double track to a single track's end, merges into it (Homlo, 18 Dec 2026). One line of a double
-        // track's end only for a single track.
-        if (wantTracks !== null && e.line !== undefined && wantTracks !== 1) continue;
-        const p = map.project(e.lonlat);
-        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
-        // One line of a double track's end only when the click is clearly on it: zoomed out, the lines are a
-        // pixel apart, and a click on the end took one of them, so a double track drawn on from there became a
-        // single track 2 m beside the end that joined nothing (Syria test, 17 Dec).
-        const rank = d + (e.line === undefined ? 0 : LINE_END_PX);
-        if (d <= 10 && (!best || rank < best.d)) best = { e, d: rank };
-      }
-      return best?.e ?? null;
-    },
-    [map],
-  );
+  const { pxToM, connectionAt, showHint, stationEndNear, trackEndAt } = useRailPicking({
+    map,
+    lat,
+    local,
+    lastView,
+    doc,
+    view,
+    draft,
+    tool,
+    trackHintOn,
+  });
 
   const latest = useRef<EditorState>({
     tool,
@@ -1055,7 +756,6 @@ export function RailwayEditor({
     const next = remapSlips(d, before, view.crossings, local);
     if (next !== d) setDoc(next);
   }, [view, local, setDoc]);
-  const dragging = useRef<Dragging>(null);
   // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
   const branchOf = useRef<Branch | null>(null);
 
@@ -1175,12 +875,6 @@ export function RailwayEditor({
     minLead,
   });
 
-  // Stations as dots, symbols and markers with their names, by class (map/stopRules): names are map labels
-  // that appear by zoom and never overlap.
-  useEffect(() => {
-    if (map && marks && map.getSource(STATION_MARKS)) drawStationMarks(map, marks);
-  }, [map, marks]);
-
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
   // The tracks selected, for Split and Join.
@@ -1218,6 +912,7 @@ export function RailwayEditor({
       empty: true,
       vehiclesOff,
       electrification: view?.params.electrification,
+      view,
     });
     setDoc(d);
     setDraft(null);
@@ -1269,15 +964,6 @@ export function RailwayEditor({
     branchOf,
   });
 
-  // After a take-over, the slips OSM tags go into the diamonds the first build with the new tracks finds.
-  useEffect(() => {
-    const p = pendingSlips.current;
-    if (!p || !view || !view.tracks.some((x) => x.id === p.track)) return;
-    pendingSlips.current = null;
-    const add = slipsAt(view, p.slips);
-    if (add.length) setDoc((d) => (d ? { ...d, slips: [...(d.slips ?? []), ...add] } : d));
-  }, [view, setDoc]);
-
   const panelActions = useRailPanelActions({
     map,
     doc,
@@ -1302,33 +988,20 @@ export function RailwayEditor({
     setNote,
   });
 
-  // What changed in OSM under taken-over tracks since they were taken over or last checked (nothing is changed).
-  const [osmChanges, setOsmChanges] = useState<OsmChange[]>([]);
-  const refreshed = !!doc && importRefreshed(doc, osmImport);
-  const taken = useMemo(
-    () => (doc && refreshed ? JSON.stringify([takenTracks(doc), [...takenWays(doc)]]) : null),
-    [doc, refreshed],
-  );
-  // Without an import the railways are read live for the project area, so a changed area reads them again.
-  const areaKey = `${optsKey ?? "railway"}|${osmImport ?? JSON.stringify(areaRings)}`;
-  useEffect(() => {
-    const e = ready ? engine.current : null;
-    if (!taken || !e) {
-      setOsmChanges([]);
-      return;
-    }
-    let alive = true;
-    const [tracks, ways] = JSON.parse(taken) as [TakenTrack[], number[]];
-    railAreaXml(areaKey, fetchArea)
-      .then((xml) => (xml == null ? [] : e.takeoverChanges(xml, tracks, ways)))
-      .then(
-        (c) => alive && setOsmChanges(c),
-        () => alive && setOsmChanges([]),
-      );
-    return () => {
-      alive = false;
-    };
-  }, [taken, ready, areaKey, fetchArea]);
+  const { osmImport, osmChanges, areaKey, takeoverNoImport, setTakeoverNoImport, takeOverFor } =
+    useRailTakeover({
+      engine,
+      ready,
+      doc,
+      view,
+      optsKey,
+      areaRings,
+      fetchArea,
+      setDoc,
+      setSel,
+      setTool,
+      setNote,
+    });
 
   const sidePanel = doc && view && (
     <RailPanel
@@ -1342,50 +1015,7 @@ export function RailwayEditor({
             areaKey={areaKey}
             fetchArea={fetchArea}
             onNoImport={setTakeoverNoImport}
-            onTakeOver={async (lines, mode, plan) => {
-              const today = new Date().toISOString().slice(0, 10);
-              const turnoutFor = (m: RailMode) => view.modes[m]?.params.default_turnout || null;
-              const r = plan
-                ? takeOverWithPlan(
-                    doc,
-                    lines,
-                    plan,
-                    mode,
-                    today,
-                    osmImport,
-                    turnoutFor,
-                    (m) => view.modes[m]?.turnouts ?? view.turnouts,
-                  )
-                : { ...takeOver(doc, lines, mode, today, osmImport), made: null };
-              // Ends that meet become one track, and lines that end on another leave it by a turnout.
-              const e = engine.current;
-              let joined: Awaited<ReturnType<typeof joinEnds>> | null = null;
-              if (e)
-                try {
-                  joined = await joinEnds(r.doc, e, r.ids);
-                } catch {
-                  joined = null;
-                }
-              const ids = joined ? joined.ids : r.ids;
-              setDoc(joined ? joined.doc : r.doc);
-              setSel(ids.length ? { id: ids[0]!, more: ids.slice(1) } : null);
-              setTool("select");
-              if (plan?.slips.length && ids.length)
-                pendingSlips.current = { track: ids[0]!, slips: plan.slips };
-              const km = lines.reduce((s, l) => s + l.length_m, 0) / 1000;
-              const done = t("rail.takeover.done", { count: lines.length, km: km.toFixed(1) });
-              const places = r.made
-                ? ` ${t("rail.takeover.donePlaces", { stations: r.made.stations, switches: r.made.switches })}` +
-                  (r.made.leftOut.length
-                    ? ` ${t("rail.takeover.noRoom", { names: r.made.leftOut.join(", ") })}`
-                    : "")
-                : "";
-              const joins =
-                joined && joined.made.joined + joined.made.switches > 0
-                  ? ` ${t("rail.joinEnds.done", { joined: joined.made.joined, switches: joined.made.switches })}`
-                  : "";
-              setNote(done + places + joins, "tool");
-            }}
+            onTakeOver={takeOverFor(doc, view)}
           />
         )
       }

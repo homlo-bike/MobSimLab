@@ -11,9 +11,11 @@ export const areaEn = {
   "aw.draw": "Draw polygon",
   "aw.osm": "OSM region",
   "aw.hint.draw":
-    "Click to add corners. Click the first corner or press Enter to close the polygon. Backspace removes the last corner.",
+    "Tap to add corners. Tap the first corner or press Enter to close the polygon. Remove last corner, or Backspace, takes the last corner back.",
   "aw.hint.edit":
-    "Click a polygon to select it. Drag a corner to move it, drag a midpoint to add a corner, double-click a corner to remove it.",
+    "Tap a polygon to select it. Drag a corner to move it, drag a midpoint to add a corner, tap a corner and choose Remove corner to remove it.",
+  "aw.removeCorner": "Remove corner",
+  "aw.removeLast": "Remove last corner",
   "aw.statArea": "Area",
   "aw.statDownload": "Estimated download",
   "aw.mb": "{mb} MB",

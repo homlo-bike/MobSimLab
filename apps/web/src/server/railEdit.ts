@@ -1338,6 +1338,7 @@ export async function railwayChange(
           empty: true,
           vehiclesOff: vehiclesOffFrom(prefs),
           electrification: view.params.electrification,
+          view,
         });
         const l = tidy(
           setProps(

@@ -247,7 +247,8 @@ export function WorkspaceTopBar({
       <button type="button" className="icon-btn md:hidden" aria-label={t("project.back")} onClick={onHome}>
         <BackIcon />
       </button>
-      <span className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-700">
+      {/* The name keeps at least a few letters; the tabs give way first. */}
+      <span className="flex min-w-24 shrink items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-700">
         {project && editable ? (
           <ProjectName api={api} project={project} onRenamed={onRenamed} />
         ) : (
