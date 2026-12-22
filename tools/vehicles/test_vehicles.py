@@ -70,6 +70,20 @@ def test_estimated_standing_without_range_fails(repo: Path) -> None:
     assert any("core fields not sourced: standingQuoted" in p for p in check.check(repo))
 
 
+def estimate_top_speed(r) -> None:
+    r["topSpeed"].update(assumed=True, basis="educated-guess", rationale="x", low=70, central=80, high=95)
+
+
+def test_estimated_top_speed_passes_for_a_bus(repo: Path) -> None:
+    edit(sorted((repo / "vehicles/bus").glob("*.json"))[0], estimate_top_speed)
+    assert not any("core fields not sourced" in p for p in check.check(repo))
+
+
+def test_estimated_top_speed_fails_for_a_tram(repo: Path) -> None:
+    edit(first(repo), estimate_top_speed)
+    assert any("core fields not sourced: topSpeed" in p for p in check.check(repo))
+
+
 def test_wrong_folder_fails(repo: Path) -> None:
     edit(first(repo), lambda r: r.update(mode="metro"))
     assert any("does not match folder" in p for p in check.check(repo))

@@ -635,3 +635,58 @@ siemens-desiro-hc-rrx-4-car:
     accessed: '2026-10-26'
     kind: primary
     checked_via: none
+yutong-v6-14-seat:
+- field: standingQuoted
+  value: 0
+  low: 0
+  high: 5
+  unit: count
+  basis: educated-guess
+  rationale: Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area,
+    so 0 is taken; up to 5 allows for informal crush loading in the aisle.
+  source:
+    url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
+    title: Yutong V6 Brochure 2025 (en)
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the brochure, 2026-12-22.
+# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
+# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
+yutong-zk6126hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
+yutong-zk6890hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
