@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7fe6-b1b5-ba07fe7c93aa",
+  "legacyId": "siemens-mireo-plus-h-2-car",
+  "name": "Siemens Mireo Plus H (2-car)",
+  "manufacturer": "Siemens",
+  "builder": "Siemens",
+  "model": "Mireo Plus H",
+  "variant": "2-car",
+  "family": "Mireo",
+  "manufacturerCountry": "Germany",
+  "type": "hmu",
+  "mode": "regional_rail",
+  "length": {
+    "value": 47,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "width": {
+    "value": 2.808,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-siemens-mireo"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-siemens-mireo"
+      ]
+    }
+  },
+  "seats": {
+    "value": 120,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "standingQuoted": {
+    "value": 99,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ],
+    "rationale": "Not published. 4.65 passenger places per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 47 m = 219, minus 120 seats.",
+    "low": 91,
+    "central": 99,
+    "high": 134,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 24.8,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ],
+    "rationale": "99 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 16.5,
+    "central": 24.8,
+    "high": 33.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 160,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "power": {
+    "value": 1700,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.1,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "energySource": {
+    "value": "hydrogen",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "range": {
+    "value": 600,
+    "unit": "km",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Hydrogen fuel-cell two-car EMU with LTO buffer battery. Length and seats are approximate on the Siemens sheet (approx. 47 m, approx. 120 seats); 3-car version approx. 63 m, 160 seats, up to 1000 km. Entrance height 600 or 800 mm. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

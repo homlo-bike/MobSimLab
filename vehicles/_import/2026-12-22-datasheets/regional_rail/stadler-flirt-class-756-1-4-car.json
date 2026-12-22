@@ -1,0 +1,78 @@
+{
+  "id": "stadler-flirt-class-756-1-4-car",
+  "mode": "regional_rail",
+  "category": "bmu",
+  "name": "FLIRT",
+  "variant": "Class 756/1 tri-mode (Transport for Wales 4-car)",
+  "family": "FLIRT",
+  "producer": "Stadler",
+  "manufacturerCountry": "Switzerland",
+  "yearIntroduced": 2024,
+  "dimensions": {
+    "lengthM": 80.7,
+    "widthM": 2.72,
+    "heightM": 3.915,
+    "floorHeightMm": 960
+  },
+  "consist": {
+    "cars": 4
+  },
+  "doors": {
+    "doorsPerSide": 7,
+    "doorWidthMm": 1300
+  },
+  "capacity": {
+    "seated": 158,
+    "standing": 204
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 2600,
+    "accelerationMs2": 1.1
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "ac_25k_50"
+    ],
+    "onboard": "diesel"
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Transport for Wales Rail"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+      "title": "British Rail Class 756",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.floorHeightMm",
+        "consist.cars",
+        "doors.doorsPerSide",
+        "doors.doorWidthMm",
+        "capacity.seated",
+        "capacity.standing",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "performance.accelerationMs2",
+        "energy.supply",
+        "energy.supplySystems",
+        "energy.onboard",
+        "infrastructure.gaugeMm"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Tri-mode FLIRT: 25 kV AC overhead, traction batteries and diesel engines in a central power pack (not counted as a passenger car). Seats 158 plus 32 tip-up and 204 standing; density not stated. Power at the wheel 2600 kW on AC, 1300 kW on battery, 480 kW on diesel. Passenger cars 2.720 m wide, power pack 2.822 m. Top speed 75 mph (120 km/h).",
+  "livery": null
+}
