@@ -478,6 +478,8 @@ describe("railway document edits", () => {
       lead_end_m: 30,
     };
     expect(leadRoom(between, "start", from, () => [100, 5])).toBeCloseTo(69);
+    // The other lead already reaching past this end counts as half the room, not all of it.
+    expect(leadRoom({ ...between, lead_end_m: 150 }, "start", from, () => [100, 5])).toBeCloseTo(49.5);
     // A point behind the lead says nothing about its length.
     expect(leadRoom({ ...base, points: [{ x: -40, y: 10 }] }, "start", from, () => null)).toBeNull();
   });

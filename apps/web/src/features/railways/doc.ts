@@ -382,7 +382,9 @@ export function leadRoom(
   if (room <= 2) return null;
   // Two leads facing each other share the room: this one ends a metre before the other's.
   const facing = !pt && other !== null && other.type !== "free";
-  const otherLead = facing ? (which === "start" ? t.lead_end_m : t.lead_start_m) : 0;
+  // A saved other lead that already reaches past this end (the engine shortens both) counts as at most half the
+  // room, so this grip still follows the pointer instead of settling at its shortest.
+  const otherLead = facing ? Math.min(which === "start" ? t.lead_end_m : t.lead_start_m, (room - 1) / 2) : 0;
   return Math.max(1, room - 1 - otherLead);
 }
 
