@@ -359,7 +359,8 @@
     "1a185e53": "aktarma yürüyüşü kontrolü",
     "b6150b53": "kurpta veya eğimde peron kontrolü",
     "cc693d4f": "durak uzunluğu kontrolü",
-    "e0851404": "basamaksız biniş kontrolü"
+    "e0851404": "basamaksız biniş kontrolü",
+    "76d82bd6": "yol simülasyonunda hızlanma"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1317,6 +1318,7 @@
     "3453908d": "Diz çöken alçak tabanlı otobüs kapısını yaklaşık 70 mm indirir; yaklaşık 160–180 mm yükseltilmiş bordürle kalan basamağı kısa bir rampa aşar.",
     "742ffc18": "BRT Standard peron seviyesinde biniş bekler: peron otobüs tabanı yüksekliğinde, yalnızca küçük bir boşlukla.",
     "6797b117": "Aynı standartta yenilenen mevcut demiryolu: mevcut altyapı üzerinde yeni ray, travers ve balast; altyapı, enerji ve sinyalizasyon kalır. Network Rail ana hat yolunu yol-km başına yaklaşık £0,91 milyona yeniledi (2013/14), Trafikverket yol-km başına yaklaşık SEK 7,6 milyon veriyor (1999–2016): 2023 SAGP ile çift hatlı güzergâh-km başına yaklaşık US$ 2–3,5 milyon.",
-    "1f47842e": "Zemin seviyesinde iyileştirilen mevcut demiryolu: altyapı güçlendirilir, drenaj yenilenir, kurplar genişletilir ve hemzemin geçitler kapatılır. Yeni yol, enerji ve sinyalizasyon demiryolu sistemleri olarak maliyetlendirilir. Bunlarla birlikte güzergâh-km başına yaklaşık US$ 11 milyon; Varşova–Gdynia iyileştirmesiyle (E65, 2008'de güzergâh-km başına yaklaşık €7,7 milyon) aynı düzeyde."
+    "1f47842e": "Zemin seviyesinde iyileştirilen mevcut demiryolu: altyapı güçlendirilir, drenaj yenilenir, kurplar genişletilir ve hemzemin geçitler kapatılır. Yeni yol, enerji ve sinyalizasyon demiryolu sistemleri olarak maliyetlendirilir. Bunlarla birlikte güzergâh-km başına yaklaşık US$ 11 milyon; Varşova–Gdynia iyileştirmesiyle (E65, 2008'de güzergâh-km başına yaklaşık €7,7 milyon) aynı düzeyde.",
+    "5ae13ef2": "Şanzıman ya da invertör ve motor, aks ve yardımcı donanımdaki kayıplar bir şehir otobüsü hızlanırken anma gücünün yaklaşık %10 ila %20'sini alır. İşletme kütlesiyle birlikte yürüme hızının üzerindeki ivmeyi sınırlar: a = min(kalkış ivmesi, pay × güç / (kütle × hız))."
   }
 }
