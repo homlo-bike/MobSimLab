@@ -63,22 +63,22 @@
 <line x1="17745" x2="17745" y1="-2880" y2="-380" stroke="#222222" stroke-width="18"/>
 <line x1="17870" x2="17870" y1="-2880" y2="-380" stroke="#222222" stroke-width="18"/>
 <rect x="60" y="-780" width="140" height="80" rx="30" fill="#cfd4d9"/>
-<path d="M1990,-480 A560,560 0 0 1 3110,-480 Z" fill="#1b1b1b"/>
-<circle cx="2550" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2550" cy="-480" r="264" fill="#8a8a8a"/>
-<circle cx="2550" cy="-480" r="96" fill="#3a3a3a"/>
-<path d="M7960,-480 A560,560 0 0 1 9080,-480 Z" fill="#1b1b1b"/>
-<circle cx="8520" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="8520" cy="-480" r="264" fill="#8a8a8a"/>
-<circle cx="8520" cy="-480" r="96" fill="#3a3a3a"/>
-<path d="M13970,-480 A560,560 0 0 1 15090,-480 Z" fill="#1b1b1b"/>
-<circle cx="14530" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="14530" cy="-480" r="264" fill="#8a8a8a"/>
-<circle cx="14530" cy="-480" r="96" fill="#3a3a3a"/>
-<path d="M21370,-480 A560,560 0 0 1 22490,-480 Z" fill="#1b1b1b"/>
-<circle cx="21930" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21930" cy="-480" r="264" fill="#8a8a8a"/>
-<circle cx="21930" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M2140,-480 A560,560 0 0 1 3260,-480 Z" fill="#1b1b1b"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2700" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8040,-480 A560,560 0 0 1 9160,-480 Z" fill="#1b1b1b"/>
+<circle cx="8600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8600" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M14040,-480 A560,560 0 0 1 15160,-480 Z" fill="#1b1b1b"/>
+<circle cx="14600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="14600" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="14600" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M21390,-480 A560,560 0 0 1 22510,-480 Z" fill="#1b1b1b"/>
+<circle cx="21950" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="21950" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="21950" cy="-480" r="96" fill="#3a3a3a"/>
 <rect x="240" y="-2560" width="1380" height="2240" fill="#3a4656"/>
 <rect x="280" y="-2520" width="630" height="2160" fill="none" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="340" y="-2460" width="510" height="1265" fill="#1f2a36"/>
