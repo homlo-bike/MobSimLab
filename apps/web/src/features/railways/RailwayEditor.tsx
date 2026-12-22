@@ -1,16 +1,7 @@
 import { outsideDrawings } from "../area/outside";
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import {
-  type Dispatch,
-  type SetStateAction,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -102,29 +93,16 @@ import type {
   IssueView,
   LonLat,
   Network,
-  OsmChange,
   RailEngineLoader,
   RailMode,
   RailView,
   SwitchChoice,
-  TakeoverPlan,
-  TakenTrack,
   Track,
   Level,
 } from "./types";
 import { editViewOf, joinSelected, remapSlips, type TrackEditResult } from "./trackEdit";
-import {
-  importRefreshed,
-  markChecked,
-  railAreaXml,
-  slipsAt,
-  takenTracks,
-  takenWays,
-  takeOver,
-  takeOverWithPlan,
-} from "./takeover";
+import { markChecked } from "./takeover";
 import { OsmChangesSection } from "./OsmChangesSection";
-import { osmImportNow, watchLiveData } from "../../geodata/projectData";
 import { TakeoverPanel } from "./TakeoverPanel";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
@@ -135,7 +113,6 @@ import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { drawingTiles } from "./drawingTiles";
-import { joinEnds } from "./joinEnds";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText } from "../../i18n/engine";
@@ -156,6 +133,7 @@ import {
 } from "./railEditorDefaults";
 import { RailConsoleMessages } from "./RailConsoleMessages";
 import { useRailPanelActions } from "./useRailPanelActions";
+import { useRailTakeover } from "./useRailTakeover";
 import { fitBox } from "./railMapMoves";
 import { useRailPublish } from "./useRailPublish";
 
@@ -282,13 +260,9 @@ export function RailwayEditor({
 }: Props) {
   const { t } = useI18n();
   const engine = useRef<RailEditorEngine | null>(null);
-  /** Slips OSM tags at the diamonds of the tracks just taken over: put in once a build shows the crossings. */
-  const pendingSlips = useRef<{ track: number; slips: TakeoverPlan["slips"] } | null>(null);
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
-  // The OSM rail tool found no OSM import, so its hint says that instead of "the railways are shown" (O25).
-  const [takeoverNoImport, setTakeoverNoImport] = useState(false);
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
   const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
@@ -309,8 +283,6 @@ export function RailwayEditor({
     if (latestRef.current) latestRef.current.doc = value;
     setDocState(value);
   }, []);
-  // The project's current OpenStreetMap import: once it is refreshed, what changed under taken-over tracks is listed.
-  const osmImport = useSyncExternalStore((f) => watchLiveData(() => f()), osmImportNow, osmImportNow);
   // A station stub drawn for the track being drawn from a station's two-track point (Homlo, 18 Dec 2026): it goes
   // again when the track is not drawn after all.
   const pendingStub = useRef<{ draft: number; track: number } | null>(null);
@@ -1269,15 +1241,6 @@ export function RailwayEditor({
     branchOf,
   });
 
-  // After a take-over, the slips OSM tags go into the diamonds the first build with the new tracks finds.
-  useEffect(() => {
-    const p = pendingSlips.current;
-    if (!p || !view || !view.tracks.some((x) => x.id === p.track)) return;
-    pendingSlips.current = null;
-    const add = slipsAt(view, p.slips);
-    if (add.length) setDoc((d) => (d ? { ...d, slips: [...(d.slips ?? []), ...add] } : d));
-  }, [view, setDoc]);
-
   const panelActions = useRailPanelActions({
     map,
     doc,
@@ -1302,33 +1265,20 @@ export function RailwayEditor({
     setNote,
   });
 
-  // What changed in OSM under taken-over tracks since they were taken over or last checked (nothing is changed).
-  const [osmChanges, setOsmChanges] = useState<OsmChange[]>([]);
-  const refreshed = !!doc && importRefreshed(doc, osmImport);
-  const taken = useMemo(
-    () => (doc && refreshed ? JSON.stringify([takenTracks(doc), [...takenWays(doc)]]) : null),
-    [doc, refreshed],
-  );
-  // Without an import the railways are read live for the project area, so a changed area reads them again.
-  const areaKey = `${optsKey ?? "railway"}|${osmImport ?? JSON.stringify(areaRings)}`;
-  useEffect(() => {
-    const e = ready ? engine.current : null;
-    if (!taken || !e) {
-      setOsmChanges([]);
-      return;
-    }
-    let alive = true;
-    const [tracks, ways] = JSON.parse(taken) as [TakenTrack[], number[]];
-    railAreaXml(areaKey, fetchArea)
-      .then((xml) => (xml == null ? [] : e.takeoverChanges(xml, tracks, ways)))
-      .then(
-        (c) => alive && setOsmChanges(c),
-        () => alive && setOsmChanges([]),
-      );
-    return () => {
-      alive = false;
-    };
-  }, [taken, ready, areaKey, fetchArea]);
+  const { osmImport, osmChanges, areaKey, takeoverNoImport, setTakeoverNoImport, takeOverFor } =
+    useRailTakeover({
+      engine,
+      ready,
+      doc,
+      view,
+      optsKey,
+      areaRings,
+      fetchArea,
+      setDoc,
+      setSel,
+      setTool,
+      setNote,
+    });
 
   const sidePanel = doc && view && (
     <RailPanel
@@ -1342,50 +1292,7 @@ export function RailwayEditor({
             areaKey={areaKey}
             fetchArea={fetchArea}
             onNoImport={setTakeoverNoImport}
-            onTakeOver={async (lines, mode, plan) => {
-              const today = new Date().toISOString().slice(0, 10);
-              const turnoutFor = (m: RailMode) => view.modes[m]?.params.default_turnout || null;
-              const r = plan
-                ? takeOverWithPlan(
-                    doc,
-                    lines,
-                    plan,
-                    mode,
-                    today,
-                    osmImport,
-                    turnoutFor,
-                    (m) => view.modes[m]?.turnouts ?? view.turnouts,
-                  )
-                : { ...takeOver(doc, lines, mode, today, osmImport), made: null };
-              // Ends that meet become one track, and lines that end on another leave it by a turnout.
-              const e = engine.current;
-              let joined: Awaited<ReturnType<typeof joinEnds>> | null = null;
-              if (e)
-                try {
-                  joined = await joinEnds(r.doc, e, r.ids);
-                } catch {
-                  joined = null;
-                }
-              const ids = joined ? joined.ids : r.ids;
-              setDoc(joined ? joined.doc : r.doc);
-              setSel(ids.length ? { id: ids[0]!, more: ids.slice(1) } : null);
-              setTool("select");
-              if (plan?.slips.length && ids.length)
-                pendingSlips.current = { track: ids[0]!, slips: plan.slips };
-              const km = lines.reduce((s, l) => s + l.length_m, 0) / 1000;
-              const done = t("rail.takeover.done", { count: lines.length, km: km.toFixed(1) });
-              const places = r.made
-                ? ` ${t("rail.takeover.donePlaces", { stations: r.made.stations, switches: r.made.switches })}` +
-                  (r.made.leftOut.length
-                    ? ` ${t("rail.takeover.noRoom", { names: r.made.leftOut.join(", ") })}`
-                    : "")
-                : "";
-              const joins =
-                joined && joined.made.joined + joined.made.switches > 0
-                  ? ` ${t("rail.joinEnds.done", { joined: joined.made.joined, switches: joined.made.switches })}`
-                  : "";
-              setNote(done + places + joins, "tool");
-            }}
+            onTakeOver={takeOverFor(doc, view)}
           />
         )
       }
