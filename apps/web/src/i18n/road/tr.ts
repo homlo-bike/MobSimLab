@@ -280,6 +280,6 @@ export const roadTr = {
     "Hemzemin geçitler: trenlerin sokağı kapattığı {n} yer, {skipped} dışarıda bırakıldı (çalıştırmanın bir sokağında değil).",
   "road.note.trams":
     "Tramvaylar: {stretches} cadde kesiminden {matched} tanesi trafikte sürüldü ({edges} cadde kenarına tramvay şeridi verildi); başka yerlerde tramvaylar yalnızca demiryolu simülasyonunu izler.",
-  "road.note.tramsLeftOut": "Tramvaylar bu çalıştırmada yok: {why}",
+  "road.note.tramsLeftOut": "Tramvaylar bu çalıştırmada yok: {why}.",
   "road.note.tramsStopped": "Tramvaylar: demiryolu devam edemedi ({why}); çalıştırma onlarsız sürdü.",
 } satisfies RoadMessages;

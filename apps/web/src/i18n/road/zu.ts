@@ -286,7 +286,7 @@ export const roadZu = {
     "Iziphambano zesitimela: izindawo ezingu-{n} lapho izitimela zivala khona umgwaqo, ezingu-{skipped} zishiyiwe (azikho emgwaqweni wokugijima).",
   "road.note.trams":
     "Amathilamu: izingxenye ezingu-{matched} kwezingu-{stretches} zasemgwaqweni zihanjwe phakathi kwethrafikhi (imiphetho yomgwaqo engu-{edges} inikezwe umzila wethilamu); kwezinye izindawo amathilamu alandela ukulingisa kwesitimela kuphela.",
-  "road.note.tramsLeftOut": "Amathilamu awekho kulokhu kusebenza: {why}",
+  "road.note.tramsLeftOut": "Amathilamu awekho kulokhu kusebenza: {why}.",
   "road.note.tramsStopped":
     "Amathilamu: isitimela asikwazanga ukuqhubeka ({why}); ukusebenza kuqhubekile ngaphandle kwawo.",
 } satisfies RoadMessages;

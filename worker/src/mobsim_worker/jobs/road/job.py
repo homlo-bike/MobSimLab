@@ -548,13 +548,13 @@ def _tram_streets(
         except ValueError as e:
             why = str(e)
     if why:
-        result["notes"].append(note(f"Trams are not in this run: {why}", "road.note.tramsLeftOut", why=why))
+        result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
         return None
     try:
         streets = trams.streets_of(topology, json.loads(first.stretches()))
     except (KeyError, TypeError, ValueError, IndexError) as e:
         why = f"the railway's street stretches cannot be read ({e!r})"
-        result["notes"].append(note(f"Trams are not in this run: {why}", "road.note.tramsLeftOut", why=why))
+        result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
         return None
     if not streets:
         return None
@@ -565,7 +565,7 @@ def _tram_streets(
         changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop)
     except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
         why = str(e)
-        result["notes"].append(note(f"Trams are not in this run: {why}", "road.note.tramsLeftOut", why=why))
+        result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
         return None
     if should_stop():
         raise Stopped

@@ -279,7 +279,7 @@ export const roadEn = {
     "Level crossings: {n} places where trains close the street, {skipped} left out (not on a street of the run).",
   "road.note.trams":
     "Trams: {matched} of {stretches} street-running stretches driven in the traffic ({edges} street edges given tram lanes); trams elsewhere follow the railway alone.",
-  "road.note.tramsLeftOut": "Trams are not in this run: {why}",
+  "road.note.tramsLeftOut": "Trams are not in this run: {why}.",
   "road.note.tramsStopped": "Trams: the railway could not go on ({why}); the run went on without them.",
 };
 

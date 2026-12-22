@@ -284,7 +284,7 @@ export const roadFr = {
     "Passages à niveau : {n} endroits où les trains ferment la rue, {skipped} écartés (pas sur une rue de la simulation).",
   "road.note.trams":
     "Tramways : {matched} des {stretches} tronçons sur rue circulent dans le trafic ({edges} tronçons de rue dotés d'une voie de tram) ; ailleurs, les trams suivent seuls la simulation ferroviaire.",
-  "road.note.tramsLeftOut": "Les tramways ne sont pas dans cette simulation : {why}",
+  "road.note.tramsLeftOut": "Les tramways ne sont pas dans cette simulation : {why}.",
   "road.note.tramsStopped":
     "Tramways : le réseau ferré n'a pas pu continuer ({why}) ; la simulation a continué sans eux.",
 } satisfies RoadMessages;

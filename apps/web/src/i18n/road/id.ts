@@ -279,6 +279,6 @@ export const roadId = {
     "Perlintasan sebidang: {n} tempat kereta menutup jalan, {skipped} tidak dimasukkan (tidak di jalan simulasi).",
   "road.note.trams":
     "Trem: {matched} dari {stretches} ruas jalan dijalankan dalam lalu lintas ({edges} ruas jalan diberi lajur trem); di tempat lain trem hanya mengikuti simulasi rel.",
-  "road.note.tramsLeftOut": "Trem tidak ada dalam simulasi ini: {why}",
+  "road.note.tramsLeftOut": "Trem tidak ada dalam simulasi ini: {why}.",
   "road.note.tramsStopped": "Trem: rel tidak dapat melanjutkan ({why}); simulasi berlanjut tanpa trem.",
 } satisfies RoadMessages;

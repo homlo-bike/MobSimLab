@@ -281,7 +281,7 @@ export const roadPt = {
     "Passagens de nível: {n} locais onde os trens fecham a rua, {skipped} deixadas de fora (não estão numa rua da simulação).",
   "road.note.trams":
     "Elétricos: {matched} de {stretches} troços em rua circulam no trânsito ({edges} troços de rua com faixa de elétrico); noutros locais os elétricos seguem só a simulação ferroviária.",
-  "road.note.tramsLeftOut": "Os elétricos não estão nesta simulação: {why}",
+  "road.note.tramsLeftOut": "Os elétricos não estão nesta simulação: {why}.",
   "road.note.tramsStopped":
     "Elétricos: a ferrovia não pôde continuar ({why}); a simulação continuou sem eles.",
 } satisfies RoadMessages;
