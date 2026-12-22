@@ -82,41 +82,32 @@
     ]
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 125,
     "unit": "count",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
-      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a",
-      "wp-siemens-mireo"
+      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
     ],
-    "rationale": "Total 200 minus 200 seats."
+    "rationale": "Not published. 325 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 69.86 m, minus 200 seats. Commuter trains usually take more standees than this regional reference.",
+    "low": 114,
+    "central": 125,
+    "high": 178,
+    "distribution": "triangular"
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 31.2,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a",
-      "wp-siemens-mireo"
+      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "125 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 20.8,
+    "central": 31.2,
+    "high": 41.7,
     "distribution": "triangular"
-  },
-  "totalCapacityQuoted": {
-    "value": 200,
-    "unit": "count",
-    "assumed": false,
-    "basis": "documented",
-    "sources": [
-      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a",
-      "wp-siemens-mireo"
-    ],
-    "rationale": "Not attributed to one source in the import; see notes."
   },
   "bicycleSpaces": {
     "value": 26,

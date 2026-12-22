@@ -1,0 +1,51 @@
+{
+  "id": "yutong-zk6890hg",
+  "mode": "bus",
+  "category": "standard_bus",
+  "simulatorCategory": "8 m Midibus",
+  "name": "ZK6890HG",
+  "variant": "9 m diesel city midibus (export)",
+  "family": "ZK6890HG",
+  "producer": "Yutong",
+  "manufacturerCountry": "China",
+  "dimensions": {
+    "lengthM": 8.94,
+    "widthM": 2.42,
+    "heightM": 3.34
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "capacity": {
+    "seated": 22,
+    "total": 60
+  },
+  "performance": {},
+  "energy": {
+    "supply": "diesel"
+  },
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://en.yutong.com/products/ZK6890HG.shtml",
+      "title": "ZK6890HG – 9m city bus",
+      "publisher": "Yutong",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the product page, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "capacity.seated",
+        "capacity.total",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Diesel city midibus, Euro V. 22+1 seats, 60 passengers; standing 38 is total minus seats. Maximum speed not published. Yutong's brochure for this model describes the CNG version (ZK6890HGQ, 9350 kg kerb, 600 l of roof gas cylinders), so it is not used for the diesel figures."
+}

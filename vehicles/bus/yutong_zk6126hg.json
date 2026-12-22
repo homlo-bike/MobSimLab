@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7b32-9157-3a254b7a78e7",
+  "legacyId": "yutong-zk6126hg",
+  "name": "Yutong ZK6126HG (12 m diesel city bus (export))",
+  "manufacturer": "Yutong",
+  "builder": "Yutong",
+  "model": "ZK6126HG",
+  "variant": "12 m diesel city bus (export)",
+  "family": "ZK6126HG",
+  "manufacturerCountry": "China",
+  "type": "standard-bus",
+  "mode": "bus",
+  "length": {
+    "value": 12.17,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6126hg"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6126hg"
+    ]
+  },
+  "height": {
+    "value": 3.18,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6126hg"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-zk6126hg"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-zk6126hg"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    }
+  },
+  "seats": {
+    "value": 36,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6126hg"
+    ]
+  },
+  "standingQuoted": {
+    "value": 54,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-zk6126hg"
+    ],
+    "rationale": "Total 90 minus 36 seats."
+  },
+  "standingArea": {
+    "value": 13.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-zk6126hg"
+    ],
+    "rationale": "54 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 9.0,
+    "central": 13.5,
+    "high": 18.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 90,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6126hg"
+    ]
+  },
+  "topSpeed": {
+    "value": 80,
+    "unit": "km/h",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ],
+    "rationale": "Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85). 80 km/h is taken, range 69-95.",
+    "low": 69,
+    "central": 80,
+    "high": 95,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6126hg"
+    ]
+  },
+  "notes": "Diesel city bus, Euro V. 36+1 seats; 90 or 95 passengers depending on layout, 90 taken. Maximum speed not published for the export version (the Chinese type-approval entries for ZK6126HG are a different 11.65 m body and are not used).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}
