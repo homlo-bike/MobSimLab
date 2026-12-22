@@ -192,7 +192,8 @@ class FakeKernel:
             "speed_mps": self.v,
             "max_speed_mps": 14.0,
             "length_train_m": 30.0,
-            "stops": [[STOP_M, 20.0, 0.0], [STRETCH_M, 0.0, 0.0]],
+            # A stop right at the portal, already behind the tram when it is handed out.
+            "stops": [[0.0, 20.0, 0.0], [STOP_M, 20.0, 0.0], [STRETCH_M, 0.0, 0.0]],
         }
         return json.dumps([view])
 
@@ -259,3 +260,18 @@ def test_without_a_rail_kernel_the_run_goes_on_without_trams(
     (n,) = [n for n in result["notes"] if n["msg"]["key"] == "road.note.tramsLeftOut"]
     assert "rail kernel" in n["msg"]["args"]["why"]
     assert "trams" not in result
+
+
+def test_the_kernel_keeps_the_road_run_s_time() -> None:
+    """The hook runs after SUMO's step to ``t``: the kernel steps to ``t`` too, not a step ahead."""
+
+    class Libsumo:
+        TraCIException = RuntimeError
+
+    k = FakeKernel("", "", "")
+    t = trams.Trams(kernel=k, streets=[], begin=7 * H)
+    t.start()
+    assert k.time() == 7 * H
+    for n in range(1, 5):
+        t.step(Libsumo(), 7 * H + 0.5 * n, 0.5)
+        assert k.time() == 7 * H + 0.5 * n

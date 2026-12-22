@@ -249,7 +249,11 @@ def match(net: Any, streets: Sequence[Street]) -> None:
 
 
 def patch_network(
-    net_file: str, workdir: str, streets: Sequence[Street], should_stop: Callable[[], bool] | None = None
+    net_file: str,
+    workdir: str,
+    streets: Sequence[Street],
+    left_hand: bool = False,
+    should_stop: Callable[[], bool] | None = None,
 ) -> int:
     """Give trams their lanes on the matched streets: change the network file in place with ``netconvert``.
 
@@ -311,6 +315,9 @@ def patch_network(
         f.write("</connections>\n")
     out = os.path.join(workdir, "net.trams.net.xml")
     args = [network.sumo_binary("netconvert"), "-s", net_file, "-e", edges_file, "-x", cons_file, "-o", out]
+    args.extend(network.REBUILD_KEEPS)
+    if left_hand:
+        args.append("--lefthand")
     proc = subprocess.run(  # noqa: S603 (fixed arguments)
         args, env=network.tool_env(), capture_output=True, text=True, timeout=900, check=False
     )
@@ -371,7 +378,8 @@ class Trams:
             self.kernel.drive_on_street(train, (d - o.last_m) / o.ratio, v / o.ratio, at_stop)
             o.last_m = d
         try:
-            while self.kernel.time() < t + 1e-6:
+            # The hook runs after SUMO's step to ``t``: step the kernel to the same time, not past it.
+            while self.kernel.time() < t - 1e-6:
                 self.kernel.step()
         except RuntimeError as e:
             self.error = str(e)
@@ -454,7 +462,10 @@ class Trams:
                 departSpeed=f"{max(0.0, float(view['speed_mps']) * ratio):.2f}",
                 arrivalPos=f"{path.to_pos:.2f}",
             )
+            head = float(view["head_m"])
             for d, dwell, until in view.get("stops", []):
+                if float(d) <= head:
+                    continue  # Behind the portal or where it was handed out (SUMO would refuse it).
                 # A stop at the street's end (a run ending there) is just inside it in SUMO.
                 ek, ep = path.at(min(float(d) * ratio, path.length_m - 0.5))
                 if ek < k:

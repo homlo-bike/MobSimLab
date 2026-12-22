@@ -406,7 +406,9 @@ def run_road(
             )
         )
     try:
-        make_trams = _tram_streets(scenario.get("trams"), net_file, workdir, p, result, reporter.should_stop)
+        make_trams = _tram_streets(
+            scenario.get("trams"), net_file, workdir, p, left, result, reporter.should_stop
+        )
     except Stopped:
         return "stopped", result, None
     net = RoadNet(net_file)
@@ -511,6 +513,7 @@ def _tram_streets(
     net_file: str,
     workdir: str,
     p: Mapping[str, Any],
+    left_hand: bool,
     result: dict[str, Any],
     should_stop: Callable[[], bool],
 ) -> Callable[[float], trams.Trams] | None:
@@ -547,14 +550,19 @@ def _tram_streets(
     if why:
         result["notes"].append(note(f"Trams are not in this run: {why}", "road.note.tramsLeftOut", why=why))
         return None
-    streets = trams.streets_of(topology, json.loads(first.stretches()))
+    try:
+        streets = trams.streets_of(topology, json.loads(first.stretches()))
+    except (KeyError, TypeError, ValueError, IndexError) as e:
+        why = f"the railway's street stretches cannot be read ({e!r})"
+        result["notes"].append(note(f"Trams are not in this run: {why}", "road.note.tramsLeftOut", why=why))
+        return None
     if not streets:
         return None
     import sumolib  # noqa: PLC0415
 
     trams.match(sumolib.net.readNet(net_file, withInternal=False), streets)
     try:
-        changed = trams.patch_network(net_file, workdir, streets, should_stop)
+        changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop)
     except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
         why = str(e)
         result["notes"].append(note(f"Trams are not in this run: {why}", "road.note.tramsLeftOut", why=why))
