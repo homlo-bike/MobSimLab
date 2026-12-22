@@ -377,6 +377,7 @@ export const editorsEs = {
   "rail.fit.none": "Ningún tren del catálogo encaja en esta línea.",
   "rail.fit.current": "{name} no encaja en esta línea.",
   "rail.fit.length": "Más largo que el andén de {name} ({platform}, necesita {needed}).",
+  "rail.fit.mode": "Construido para servicio de {train}, la línea es {line}.",
   "rail.fit.gauge": "Construido para ancho de {gauge} mm, la línea es de {line} mm.",
   "rail.fit.unpowered": "Necesita catenaria o tercer carril, y parte de la línea no tiene.",
   "rail.fit.supply": "Funciona con {train}, la línea tiene {line}.",

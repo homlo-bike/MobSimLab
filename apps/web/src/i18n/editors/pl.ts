@@ -409,6 +409,7 @@ export const editorsPl = {
   "rail.fit.none": "Żaden pociąg z katalogu nie pasuje do tej linii.",
   "rail.fit.current": "{name} nie pasuje do tej linii.",
   "rail.fit.length": "Dłuższy niż peron w {name} ({platform}, potrzeba {needed}).",
+  "rail.fit.mode": "Zbudowany dla trybu {train}, linia to {line}.",
   "rail.fit.gauge": "Zbudowany na rozstaw {gauge} mm, linia ma {line} mm.",
   "rail.fit.unpowered": "Wymaga sieci trakcyjnej lub trzeciej szyny, a część linii ich nie ma.",
   "rail.fit.supply": "Zasilanie {train}, linia ma {line}.",

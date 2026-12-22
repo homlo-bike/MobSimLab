@@ -378,6 +378,7 @@ export const editorsZu = {
   "rail.fit.none": "Asikho isitimela sekhathalogi esihambisana nalo layini.",
   "rail.fit.current": "{name} asihambisani nalo layini.",
   "rail.fit.length": "Side kunesiteji e-{name} ({platform}, sidinga {needed}).",
+  "rail.fit.mode": "Sakhelwe insizakalo ye-{train}, ulayini ungu-{line}.",
   "rail.fit.gauge": "Sakhelwe ububanzi obungu-{gauge} mm, ulayini ungu-{line} mm.",
   "rail.fit.unpowered":
     "Sidinga izintambo ezingaphezulu noma ujantshi wesithathu, futhi ingxenye kalayini ayinakho.",

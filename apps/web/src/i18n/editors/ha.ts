@@ -369,6 +369,7 @@ export const editorsHa = {
   "rail.fit.none": "Babu jirgin kataloji da ya dace da wannan layi.",
   "rail.fit.current": "{name} bai dace da wannan layi ba.",
   "rail.fit.length": "Ya fi dandalin {name} tsawo ({platform}, yana buƙatar {needed}).",
+  "rail.fit.mode": "An gina shi don sabis na {train}, layin {line} ne.",
   "rail.fit.gauge": "An gina shi don faɗin dogo {gauge} mm, layin {line} mm ne.",
   "rail.fit.unpowered":
     "Yana buƙatar wayar sama ko dogo na uku, kuma wani ɓangare na layin ba shi da ko ɗaya.",

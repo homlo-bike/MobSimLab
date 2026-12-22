@@ -347,6 +347,7 @@ export const editorsIg = {
   "rail.fit.none": "Ọ dịghị ụgbọ oloko dị na katalọgụ dabara ahịrị a.",
   "rail.fit.current": "{name} adabaghị ahịrị a.",
   "rail.fit.length": "Ogologo karịa ikpo okwu na {name} ({platform}, ọ chọrọ {needed}).",
+  "rail.fit.mode": "E mere ya maka ọrụ {train}, ahịrị ahụ bụ {line}.",
   "rail.fit.gauge": "E mere ya maka obosara {gauge} mm, ahịrị ahụ bụ {line} mm.",
   "rail.fit.unpowered": "Ọ chọrọ waya elu ma ọ bụ ígwè nke atọ, akụkụ ahịrị enweghị nke ọ bụla.",
   "rail.fit.supply": "Ọ na-eji {train}, ahịrị nwere {line}.",

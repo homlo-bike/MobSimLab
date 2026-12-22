@@ -369,6 +369,7 @@ export const editorsKk = {
   "rail.fit.none": "Каталогтағы бірде-бір пойыз бұл желіге сәйкес келмейді.",
   "rail.fit.current": "{name} бұл желіге сәйкес келмейді.",
   "rail.fit.length": "{name} платформасынан ұзын ({platform}, қажет {needed}).",
+  "rail.fit.mode": "{train} қызметіне жасалған, желі — {line}.",
   "rail.fit.gauge": "{gauge} мм жол еніне жасалған, желі {line} мм.",
   "rail.fit.unpowered": "Түйіспелі желі немесе үшінші рельс керек, желінің бір бөлігінде екеуі де жоқ.",
   "rail.fit.supply": "{train} жүйесімен жүреді, желіде {line}.",

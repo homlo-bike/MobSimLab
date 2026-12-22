@@ -20,6 +20,8 @@ import type {
 export type FitReason =
   /** Longer than the shortest platform of the line's stops (with the line's units coupled). */
   | { kind: "length"; station: string; platform_m: number; needed_m: number }
+  /** Of another mode than the line's (only for a train already chosen; the list offers the line's mode). */
+  | { kind: "mode"; train: RailMode; line: RailMode }
   /** Built for another track gauge. */
   | { kind: "gauge"; train_mm: number; line_mm: number[] }
   /** Runs only under a wire or on a conductor rail, and some of the line's track has neither. */

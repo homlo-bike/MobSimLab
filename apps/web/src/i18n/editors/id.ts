@@ -369,6 +369,7 @@ export const editorsId = {
   "rail.fit.none": "Tidak ada kereta di katalog yang cocok untuk jalur ini.",
   "rail.fit.current": "{name} tidak cocok untuk jalur ini.",
   "rail.fit.length": "Lebih panjang dari peron di {name} ({platform}, perlu {needed}).",
+  "rail.fit.mode": "Dibuat untuk layanan {train}, jalurnya {line}.",
   "rail.fit.gauge": "Dibuat untuk lebar sepur {gauge} mm, jalurnya {line} mm.",
   "rail.fit.unpowered": "Perlu kabel atas atau rel ketiga, dan sebagian jalur tidak punya keduanya.",
   "rail.fit.supply": "Memakai {train}, jalur punya {line}.",

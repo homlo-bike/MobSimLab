@@ -371,6 +371,7 @@ export const editorsTe = {
   "rail.fit.none": "కేటలాగ్‌లోని ఏ రైలూ ఈ లైన్‌కు సరిపోదు.",
   "rail.fit.current": "{name} ఈ లైన్‌కు సరిపోదు.",
   "rail.fit.length": "{name} ప్లాట్‌ఫారమ్ కంటే పొడవు ({platform}, కావాలి {needed}).",
+  "rail.fit.mode": "{train} సేవ కోసం నిర్మించారు, లైన్ {line}.",
   "rail.fit.gauge": "{gauge} మి.మీ. గేజ్ కోసం నిర్మించారు, లైన్ {line} మి.మీ.",
   "rail.fit.unpowered": "ఓవర్‌హెడ్ తీగ లేదా మూడో పట్టా కావాలి, లైన్‌లో కొంత భాగంలో రెండూ లేవు.",
   "rail.fit.supply": "{train} పై నడుస్తుంది, లైన్‌లో {line}.",

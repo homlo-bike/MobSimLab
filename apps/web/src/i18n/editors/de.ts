@@ -378,6 +378,7 @@ export const editorsDe = {
   "rail.fit.none": "Kein Zug des Katalogs passt zu dieser Linie.",
   "rail.fit.current": "{name} passt nicht zu dieser Linie.",
   "rail.fit.length": "Länger als der Bahnsteig in {name} ({platform}, benötigt {needed}).",
+  "rail.fit.mode": "Für {train} gebaut, die Linie ist {line}.",
   "rail.fit.gauge": "Für {gauge} mm Spurweite gebaut, die Linie hat {line} mm.",
   "rail.fit.unpowered": "Braucht Oberleitung oder Stromschiene, aber ein Teil der Strecke hat keine.",
   "rail.fit.supply": "Fährt mit {train}, die Linie hat {line}.",

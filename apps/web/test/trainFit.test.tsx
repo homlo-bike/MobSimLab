@@ -314,3 +314,25 @@ describe("addLine", () => {
     expect(chosen.electric_only === false || takesSupply("ocl-15kv-16-7hz", chosen.supply ?? [])).toBe(true);
   });
 });
+
+describe("TrainPicker with a train of another mode", () => {
+  afterEach(cleanup);
+  it("warns that the chosen train is of another mode", () => {
+    const params = { gauge_mm: 1435, electrification: "ocl-25kv-50hz" } as ModeParams;
+    const doc = { ...net(), mode: "regional_rail" } as Network;
+    const view = { modes: {}, params, stations: [], tracks: [] } as unknown as RailView;
+    const metro = TRAINS.find((x) => x.mode === "metro")!;
+    render(
+      <TrainPicker
+        doc={doc}
+        view={view}
+        line={line({ vehicle: metro.id })}
+        designValues={null}
+        onChoose={() => {}}
+      />,
+    );
+    expect(screen.getByTestId("train-misfit").textContent).toMatch(
+      /Built for Metro service; the line is Regional rail\./,
+    );
+  });
+});

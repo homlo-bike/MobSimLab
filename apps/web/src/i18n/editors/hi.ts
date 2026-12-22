@@ -369,6 +369,7 @@ export const editorsHi = {
   "rail.fit.none": "कैटलॉग की कोई ट्रेन इस लाइन के अनुकूल नहीं।",
   "rail.fit.current": "{name} इस लाइन के अनुकूल नहीं।",
   "rail.fit.length": "{name} के प्लेटफ़ॉर्म से लंबी ({platform}, चाहिए {needed})।",
+  "rail.fit.mode": "{train} सेवा के लिए बनी, लाइन {line} है।",
   "rail.fit.gauge": "{gauge} मिमी गेज के लिए बनी, लाइन {line} मिमी है।",
   "rail.fit.unpowered": "ओवरहेड तार या तीसरी रेल चाहिए, और लाइन के कुछ हिस्से पर दोनों नहीं हैं।",
   "rail.fit.supply": "{train} पर चलती है, लाइन पर {line} है।",

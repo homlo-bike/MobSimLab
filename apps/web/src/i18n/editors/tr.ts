@@ -353,6 +353,7 @@ export const editorsTr = {
   "rail.fit.none": "Katalogdaki hiçbir tren bu hatta uymuyor.",
   "rail.fit.current": "{name} bu hatta uymuyor.",
   "rail.fit.length": "{name} peronundan uzun ({platform}, gereken {needed}).",
+  "rail.fit.mode": "{train} hizmeti için yapılmış, hat {line}.",
   "rail.fit.gauge": "{gauge} mm ray açıklığı için yapılmış, hat {line} mm.",
   "rail.fit.unpowered": "Katener veya üçüncü ray gerekiyor, hattın bir kısmında ikisi de yok.",
   "rail.fit.supply": "{train} ile çalışıyor, hatta {line} var.",

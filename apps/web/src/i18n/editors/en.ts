@@ -387,6 +387,7 @@ export const editorsEn = {
   "rail.fit.none": "No train of the catalogue fits this line.",
   "rail.fit.current": "{name} does not fit this line.",
   "rail.fit.length": "Longer than the platform at {name} ({platform}, needs {needed}).",
+  "rail.fit.mode": "Built for {train} service; the line is {line}.",
   "rail.fit.gauge": "Built for {gauge} mm gauge; the line is {line} mm.",
   "rail.fit.unpowered": "Needs overhead wires or a third rail, and some of the line's track has neither.",
   "rail.fit.supply": "Takes {train}; the line has {line}.",

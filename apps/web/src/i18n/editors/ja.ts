@@ -350,6 +350,7 @@ export const editorsJa = {
   "rail.fit.none": "この路線に合う列車はカタログにありません。",
   "rail.fit.current": "{name} はこの路線に合いません。",
   "rail.fit.length": "{name} のホームより長い({platform}、必要 {needed})。",
+  "rail.fit.mode": "{train} 用の車両で、路線は {line} です。",
   "rail.fit.gauge": "軌間 {gauge} mm 用、路線は {line} mm。",
   "rail.fit.unpowered": "架線または第三軌条が必要ですが、路線の一部にどちらもありません。",
   "rail.fit.supply": "{train} で走行、路線は {line}。",

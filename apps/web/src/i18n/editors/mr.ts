@@ -367,6 +367,7 @@ export const editorsMr = {
   "rail.fit.none": "कॅटलॉगमधील कोणतीही गाडी या मार्गाशी जुळत नाही.",
   "rail.fit.current": "{name} या मार्गाशी जुळत नाही।",
   "rail.fit.length": "{name} येथील फलाटापेक्षा लांब ({platform}, हवे {needed})।",
+  "rail.fit.mode": "{train} सेवेसाठी बनवलेली, मार्ग {line} आहे।",
   "rail.fit.gauge": "{gauge} मिमी गेजसाठी बनवलेली, मार्ग {line} मिमी आहे।",
   "rail.fit.unpowered": "ओव्हरहेड तार किंवा तिसरी रूळ हवी, आणि मार्गाच्या काही भागावर दोन्ही नाहीत।",
   "rail.fit.supply": "{train} वर चालते, मार्गावर {line} आहे।",

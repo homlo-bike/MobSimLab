@@ -373,6 +373,7 @@ export const editorsPt = {
   "rail.fit.none": "Nenhum comboio do catálogo serve para esta linha.",
   "rail.fit.current": "{name} não serve para esta linha.",
   "rail.fit.length": "Mais comprido que a plataforma em {name} ({platform}, precisa de {needed}).",
+  "rail.fit.mode": "Feito para serviço de {train}, a linha é {line}.",
   "rail.fit.gauge": "Feito para bitola de {gauge} mm, a linha tem {line} mm.",
   "rail.fit.unpowered": "Precisa de catenária ou terceiro carril, e parte da linha não tem.",
   "rail.fit.supply": "Funciona com {train}, a linha tem {line}.",

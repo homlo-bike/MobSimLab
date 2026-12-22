@@ -409,6 +409,7 @@ export const editorsUk = {
   "rail.fit.none": "Жоден поїзд каталогу не підходить для цієї лінії.",
   "rail.fit.current": "{name} не підходить для цієї лінії.",
   "rail.fit.length": "Довший за платформу на {name} ({platform}, потрібно {needed}).",
+  "rail.fit.mode": "Збудований для режиму «{train}», лінія — «{line}».",
   "rail.fit.gauge": "Збудований для колії {gauge} мм, на лінії {line} мм.",
   "rail.fit.unpowered": "Потрібна контактна мережа або третя рейка, а на частині лінії їх немає.",
   "rail.fit.supply": "Живлення {train}, на лінії {line}.",

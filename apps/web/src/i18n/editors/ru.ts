@@ -412,6 +412,7 @@ export const editorsRu = {
   "rail.fit.none": "Ни один поезд каталога не подходит для этой линии.",
   "rail.fit.current": "{name} не подходит для этой линии.",
   "rail.fit.length": "Длиннее платформы на станции {name} ({platform}, нужно {needed}).",
+  "rail.fit.mode": "Построен для режима «{train}», линия — «{line}».",
   "rail.fit.gauge": "Построен для колеи {gauge} мм, на линии {line} мм.",
   "rail.fit.unpowered": "Нужна контактная сеть или третий рельс, а на части линии их нет.",
   "rail.fit.supply": "Питание {train}, на линии {line}.",

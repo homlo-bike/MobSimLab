@@ -368,6 +368,7 @@ export const editorsBn = {
   "rail.fit.none": "ক্যাটালগের কোনো ট্রেন এই লাইনের সাথে মেলে না।",
   "rail.fit.current": "{name} এই লাইনের সাথে মেলে না।",
   "rail.fit.length": "{name}-এর প্ল্যাটফর্মের চেয়ে লম্বা ({platform}, দরকার {needed})।",
+  "rail.fit.mode": "{train} পরিষেবার জন্য তৈরি, লাইনটি {line}।",
   "rail.fit.gauge": "{gauge} মিমি গেজের জন্য তৈরি, লাইনটি {line} মিমি।",
   "rail.fit.unpowered": "ওভারহেড তার বা তৃতীয় রেল দরকার, আর লাইনের কিছু অংশে কোনোটিই নেই।",
   "rail.fit.supply": "{train}-এ চলে, লাইনে {line}।",

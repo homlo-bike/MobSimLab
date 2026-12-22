@@ -343,6 +343,7 @@ export const editorsKo = {
   "rail.fit.none": "이 노선에 맞는 열차가 카탈로그에 없습니다.",
   "rail.fit.current": "{name}은(는) 이 노선에 맞지 않습니다.",
   "rail.fit.length": "{name} 승강장보다 김 ({platform}, 필요 {needed}).",
+  "rail.fit.mode": "{train}용 차량이며, 노선은 {line}입니다.",
   "rail.fit.gauge": "{gauge} mm 궤간용, 노선은 {line} mm.",
   "rail.fit.unpowered": "가공 전차선이나 제3궤조가 필요하지만 노선 일부에 둘 다 없습니다.",
   "rail.fit.supply": "{train} 사용, 노선은 {line}.",

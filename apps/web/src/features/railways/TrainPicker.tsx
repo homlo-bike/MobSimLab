@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { type Translate, useI18n } from "../../i18n/i18n";
+import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
+import type { MessageKey } from "../../i18n/messages";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { fmtM } from "./modes";
@@ -7,7 +8,7 @@ import { Row } from "./panelControls";
 import { accessRules } from "./platformAccess";
 import { lineMode, trainById, trainsFor } from "./serviceLines";
 import { type FitReason, parseSupply, railInfra, trainFits } from "./trainFit";
-import type { Network, RailView, ServiceLine } from "./types";
+import type { Network, RailMode, RailView, ServiceLine } from "./types";
 
 const field = "rounded border border-slate-300 bg-slate-50 px-2 py-1";
 
@@ -58,11 +59,15 @@ export function TrainPicker({
   // The chosen train, judged too when it is of another mode than the line's.
   const current = useMemo(() => {
     if (!train) return null;
-    return (
-      fits.all.find((f) => f.train.id === train.id) ??
-      trainFits(doc, l, [train], infra, (m) => accessRules(designValues, m), view.stations)[0]!
-    );
-  }, [fits, train, doc, l, infra, designValues, view.stations]);
+    const own = fits.all.find((f) => f.train.id === train.id);
+    if (own) return own;
+    const f = trainFits(doc, l, [train], infra, (m) => accessRules(designValues, m), view.stations)[0]!;
+    // A train of another mode, where the catalogue has trains of the line's own.
+    const other = train.mode !== mode && trainsFor(mode).some((x) => x.mode === mode);
+    return other
+      ? { ...f, reasons: [{ kind: "mode", train: train.mode, line: mode } as const, ...f.reasons] }
+      : f;
+  }, [fits, train, doc, l, mode, infra, designValues, view.stations]);
   const currentMisfit = current && current.reasons.length ? current : null;
   const listed = current && !fitting.includes(current) ? [current, ...fitting] : fitting;
 
@@ -142,9 +147,17 @@ export function supplyText(t: Translate, id: string): string {
   return t("rail.fit.system", { voltage: `${volts} ${current}`, kind });
 }
 
+/** Purpose: a rail mode's name ("Regional rail", "Intercity"). */
+function modeName(t: Translate, m: RailMode): string {
+  const own = `rail.mode.${m}`;
+  return t((hasMessage(own) ? own : `mode.${m}`) as MessageKey);
+}
+
 /** Purpose: why a train does not fit, in words. */
 export function reasonText(t: Translate, r: FitReason): string {
   switch (r.kind) {
+    case "mode":
+      return t("rail.fit.mode", { train: modeName(t, r.train), line: modeName(t, r.line) });
     case "length":
       return t("rail.fit.length", {
         name: r.station,

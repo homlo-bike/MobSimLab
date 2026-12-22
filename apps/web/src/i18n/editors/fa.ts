@@ -351,6 +351,7 @@ export const editorsFa = {
   "rail.fit.none": "هیچ قطاری از کاتالوگ با این خط سازگار نیست.",
   "rail.fit.current": "{name} با این خط سازگار نیست.",
   "rail.fit.length": "بلندتر از سکوی {name} ({platform}، نیاز {needed}).",
+  "rail.fit.mode": "برای خدمت {train} ساخته شده، خط {line} است.",
   "rail.fit.gauge": "برای عرض خط {gauge} میلی‌متر ساخته شده، خط {line} میلی‌متر است.",
   "rail.fit.unpowered": "به سیم بالاسری یا ریل سوم نیاز دارد و بخشی از خط هیچ‌کدام را ندارد.",
   "rail.fit.supply": "با {train} کار می‌کند، خط {line} دارد.",

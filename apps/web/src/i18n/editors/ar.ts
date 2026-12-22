@@ -401,6 +401,7 @@ export const editorsAr = {
   "rail.fit.none": "لا يناسب أي قطار في الكتالوج هذا الخط.",
   "rail.fit.current": "{name} لا يناسب هذا الخط.",
   "rail.fit.length": "أطول من الرصيف في {name} ({platform}، يحتاج {needed}).",
+  "rail.fit.mode": "مصنوع لخدمة {train}، والخط {line}.",
   "rail.fit.gauge": "مصنوع لعرض سكة {gauge} مم، والخط {line} مم.",
   "rail.fit.unpowered": "يحتاج إلى أسلاك علوية أو قضيب ثالث، وجزء من الخط بلا أيٍّ منهما.",
   "rail.fit.supply": "يعمل على {train}، والخط فيه {line}.",
