@@ -96,4 +96,5 @@ export const fleetId = {
   "fleet.deleteTypeConfirm": "Hapus semua {count} kendaraan armada {name}?",
   "fleet.deleteUnit": "Hapus kendaraan armada {number}",
   "fleet.unknownVehicle": "Kendaraan tidak tersedia lagi",
+  "fleet.sideViewAlt": "Tampak samping {name}",
 } satisfies FleetMessages;

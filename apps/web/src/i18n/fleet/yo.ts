@@ -97,4 +97,5 @@ export const fleetYo = {
   "fleet.deleteTypeConfirm": "Pa gbogbo ọkọ̀ àkójọ {count} ti {name} rẹ́?",
   "fleet.deleteUnit": "Pa ọkọ̀ àkójọ {number} rẹ́",
   "fleet.unknownVehicle": "Ọkọ̀ náà kò sí mọ́",
+  "fleet.sideViewAlt": "Ìwò ẹ̀gbẹ́ {name}",
 } satisfies FleetMessages;

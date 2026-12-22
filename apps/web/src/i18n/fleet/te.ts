@@ -97,4 +97,5 @@ export const fleetTe = {
   "fleet.deleteTypeConfirm": "{name} యొక్క మొత్తం {count} సముదాయ వాహనాలను తొలగించాలా?",
   "fleet.deleteUnit": "సముదాయ వాహనం {number}ని తొలగించు",
   "fleet.unknownVehicle": "వాహనం ఇక అందుబాటులో లేదు",
+  "fleet.sideViewAlt": "{name} పక్క దృశ్యం",
 } satisfies FleetMessages;

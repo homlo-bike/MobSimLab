@@ -97,4 +97,5 @@ export const fleetUz = {
   "fleet.deleteTypeConfirm": "{name} turidagi barcha {count} ta park vositasi oʻchirilsinmi?",
   "fleet.deleteUnit": "{number} park vositasini oʻchirish",
   "fleet.unknownVehicle": "Transport vositasi endi mavjud emas",
+  "fleet.sideViewAlt": "{name} yon koʻrinishi",
 } satisfies FleetMessages;

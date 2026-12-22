@@ -197,11 +197,98 @@ def test_non_wikipedia_link_fails(repo: Path) -> None:
     assert any("wikipedia" in p for p in check.check(repo))
 
 
+SCHEMATIC = {
+    "author": "Homlo",
+    "licence": "CC-BY-4.0",
+    "references": ["https://example.org/photo"],
+    "review": {"result": "approved", "date": "2026-12-22", "rounds": 1},
+}
+
+
 def test_schematic_must_exist_and_match(repo: Path) -> None:
     f = first(repo)
     svg = f"vehicles/_schematics/{f.stem}.svg"
-    edit(f, lambda r: r.update(schematic={"file": svg, "author": "Homlo", "licence": "CC-BY-4.0"}))
+    edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg}))
     assert any("does not exist" in p for p in check.check(repo))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)
-    (repo / svg).write_text("<svg xmlns='http://www.w3.org/2000/svg'/>", encoding="utf-8")
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    length = rec["length"]["value"] * 1000
+    height = (
+        rec["height"]["value"] * 1000 if rec.get("height") else check.DEFAULT_HEIGHT_MM.get(rec["mode"], 4000)
+    )
+    good = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {length:.0f} {height:.0f}'>"
+        "<rect class='line-colour' width='1' height='1'/></svg>"
+    )
+    (repo / svg).write_text(good, encoding="utf-8")
     assert not any("schematic" in p for p in check.check(repo))
+
+
+def test_schematic_needs_a_source_beyond_wikipedia(repo: Path) -> None:
+    f = first(repo)
+    only_wiki = ["https://en.wikipedia.org/wiki/Tram", "https://commons.wikimedia.org/wiki/File:Tram.jpg"]
+    svg = f"vehicles/_schematics/{f.stem}.svg"
+    edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg, "references": only_wiki}))
+    assert any("only Wikipedia or Wikimedia" in p for p in check.check(repo))
+    edit(f, lambda r: r["schematic"].update(references=[*only_wiki, "https://maker.example/datasheet.pdf"]))
+    assert not any("only Wikipedia" in p for p in check.check(repo))
+
+
+def test_schematic_needs_an_approved_review(repo: Path) -> None:
+    f = first(repo)
+    unreviewed = {k: v for k, v in SCHEMATIC.items() if k != "review"}
+    edit(f, lambda r: r.update(schematic=unreviewed | {"file": f"vehicles/_schematics/{f.stem}.svg"}))
+    assert any("review" in p for p in check.check(repo))
+
+
+def test_schematic_svg_follows_the_spec(repo: Path) -> None:
+    f = first(repo)
+    svg = f"vehicles/_schematics/{f.stem}.svg"
+    edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg}))
+    (repo / "vehicles/_schematics").mkdir(exist_ok=True)
+    bad = (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'>"
+        "<text>x</text><rect id='c0' onclick='x()'/><use href='other.svg#a'/></svg>"
+    )
+    (repo / svg).write_text(bad, encoding="utf-8")
+    problems = " ".join(check.check(repo))
+    for expected in ("<text>", "onclick", "other.svg", "id c0", "line-colour", "viewBox"):
+        assert expected in problems
+
+
+def test_schematic_on_a_vehicle_without_length_is_reported_not_crashed(repo: Path) -> None:
+    f = first(repo)
+    svg = f"vehicles/_schematics/{f.stem}.svg"
+    (repo / "vehicles/_schematics").mkdir(exist_ok=True)
+    (repo / svg).write_text(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'><rect class='line-colour'/></svg>",
+        encoding="utf-8",
+    )
+    edit(f, lambda r: (r.update(schematic=SCHEMATIC | {"file": svg}), r.pop("length")))
+    assert any("no valid length" in p for p in check.check(repo))
+
+
+def test_sections_must_add_up_and_keep_wheels_inside(repo: Path) -> None:
+    f = first(repo)
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    length, sources = rec["length"]["value"], rec["length"]["sources"]
+    front, rear = round(length * 0.6, 3), round(length * 0.4 - 0.8, 3)
+    good = [
+        {"length": front, "wheels": [1.0, front - 1.0], "joint": "articulation"},
+        {"length": rear, "wheels": [rear - 1.0]},
+    ]
+
+    def put(value: list) -> None:
+        q = {"value": value, "unit": "m", "assumed": False, "basis": "cited", "sources": sources}
+        edit(f, lambda r: r.setdefault("consist", {}).update(sections=q))
+
+    put(good)
+    assert not any("consist.sections" in p for p in check.check(repo))
+    put([good[0] | {"wheels": [front + 1]}, good[1]])
+    assert any("outside" in p for p in check.check(repo))
+    put([{"length": front, "wheels": []}, good[1]])
+    assert any("no joint" in p for p in check.check(repo))
+    put([good[0], {"length": rear + 5, "wheels": []}])
+    assert any("add up to" in p for p in check.check(repo))
+    put([{"length": front}, "not a section"])
+    assert any("consist" in p for p in check.check(repo))  # reported by the schema, no crash

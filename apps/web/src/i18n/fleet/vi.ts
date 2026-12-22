@@ -98,4 +98,5 @@ export const fleetVi = {
   "fleet.deleteTypeConfirm": "Xóa toàn bộ {count} phương tiện loại {name}?",
   "fleet.deleteUnit": "Xóa phương tiện {number}",
   "fleet.unknownVehicle": "Phương tiện không còn khả dụng",
+  "fleet.sideViewAlt": "Hình chiếu cạnh của {name}",
 } satisfies FleetMessages;

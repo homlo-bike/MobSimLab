@@ -97,4 +97,5 @@ export const fleetBn = {
   "fleet.deleteTypeConfirm": "{name}-এর সব {count}টি বহরের যানবাহন মুছবেন?",
   "fleet.deleteUnit": "বহরের যানবাহন {number} মুছুন",
   "fleet.unknownVehicle": "যানবাহনটি আর পাওয়া যায় না",
+  "fleet.sideViewAlt": "{name}-এর পার্শ্বদৃশ্য",
 } satisfies FleetMessages;

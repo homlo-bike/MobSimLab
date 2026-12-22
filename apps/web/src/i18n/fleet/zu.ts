@@ -98,4 +98,5 @@ export const fleetZu = {
   "fleet.deleteTypeConfirm": "Susa zonke izimoto zeqembu ezingu-{count} zika-{name}?",
   "fleet.deleteUnit": "Susa imoto yeqembu {number}",
   "fleet.unknownVehicle": "Imoto ayisatholakali",
+  "fleet.sideViewAlt": "Ukubuka uhlangothi kwe-{name}",
 } satisfies FleetMessages;

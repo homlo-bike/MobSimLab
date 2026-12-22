@@ -97,4 +97,5 @@ export const fleetFr = {
   "fleet.deleteTypeConfirm": "Supprimer les {count} véhicules de flotte de type {name} ?",
   "fleet.deleteUnit": "Supprimer le véhicule de flotte {number}",
   "fleet.unknownVehicle": "Véhicule plus disponible",
+  "fleet.sideViewAlt": "Vue latérale de {name}",
 } satisfies FleetMessages;

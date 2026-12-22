@@ -97,4 +97,5 @@ export const fleetIg = {
   "fleet.deleteTypeConfirm": "Hichapụ ụgbọ otu {count} niile nke {name}?",
   "fleet.deleteUnit": "Hichapụ ụgbọ otu {number}",
   "fleet.unknownVehicle": "Ụgbọ adịghịzi",
+  "fleet.sideViewAlt": "Ọdịdị n'akụkụ nke {name}",
 } satisfies FleetMessages;

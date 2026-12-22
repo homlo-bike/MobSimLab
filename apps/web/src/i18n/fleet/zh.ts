@@ -94,4 +94,5 @@ export const fleetZh = {
   "fleet.deleteTypeConfirm": "删除 {name} 的全部 {count} 辆车队车辆？",
   "fleet.deleteUnit": "删除车辆 {number}",
   "fleet.unknownVehicle": "车辆已不可用",
+  "fleet.sideViewAlt": "{name} 侧视图",
 } satisfies FleetMessages;

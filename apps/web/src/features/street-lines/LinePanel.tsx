@@ -29,6 +29,7 @@ import {
   type Timing,
 } from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
+import { VehicleSideView } from "../fleet/VehicleSideView";
 import type { NightBand, ShortTurn, ShortTurnTrips } from "./serviceBands";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
@@ -663,6 +664,14 @@ export function LinePanel(props: Props) {
               })
             : t(mode.profile)}
         </p>
+        {vehicle && (
+          <VehicleSideView
+            vehicleId={vehicle.id}
+            name={vehicle.name}
+            lengthM={vehicle.length_m}
+            colour={props.lineColor}
+          />
+        )}
         {profile.mode === "trolleybus" && (
           <NumberField
             label={t("street.battery")}

@@ -97,4 +97,5 @@ export const fleetTr = {
   "fleet.deleteTypeConfirm": "{name} tipindeki {count} filo aracının tümü silinsin mi?",
   "fleet.deleteUnit": "{number} numaralı filo aracını sil",
   "fleet.unknownVehicle": "Araç artık mevcut değil",
+  "fleet.sideViewAlt": "{name} yandan görünüş",
 } satisfies FleetMessages;
