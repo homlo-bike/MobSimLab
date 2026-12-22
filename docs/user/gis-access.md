@@ -39,7 +39,7 @@ When the lines, the zones, the uploaded destinations or the walking settings cha
 
 ## Where the benefits land
 
-Under Access to opportunities, **Where the benefits land** maps the appraisal by demand zone. Unfold it as you would the others. It follows the appraisal: the demand run picked for ridership, and the low, medium and high cases of the appraisal's draws. Open the appraisal in the Tables tab once after a run, and the map keeps what it last showed until it runs again.
+Under Access to opportunities, **Where the benefits land** maps the appraisal by demand zone. Unfold it as you would the others. It follows the appraisal: the latest full simulation's riders, and the low, medium and high cases of the appraisal's draws. Open the appraisal in the Tables tab once after a run, and the map keeps what it last showed until it runs again.
 
 - **Show** picks what the zones are coloured by:
   - **Users' benefit a year**: the run's weekday benefit counted at the zone where the trips start (the home, for trips from home), times the days a year of the lines that carry it.

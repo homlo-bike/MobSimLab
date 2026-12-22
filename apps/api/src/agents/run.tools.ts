@@ -453,7 +453,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           "street lines with their depots, among the background traffic of the GIS tab's street and junction setups, " +
           "in SUMO, for one period or both peaks. The run is built from the project as saved, exactly as the " +
           "simulator tab's Run button builds it: depot layouts checked, the cars' emission class, and each line's " +
-          "dwells from passengers (the Tables tab's ridership estimate, the demand run picked for ridership, and the " +
+          "dwells from passengers (the Tables tab's ridership estimate, the latest full simulation's riders, and the " +
           "planner's own boardings). Returns at once with the lines left out and why; follow it with get_run_status " +
           "(its result has each line's measures, the junction capacity report and, with count_conflicts, conflicts).",
         inputSchema: {
@@ -631,14 +631,15 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       {
         title: "Start a demand run",
         description:
-          "Start a run of the project's four-step demand model (Tables tab, Demand section; Owners and Editors), " +
-          "built as the page builds it from the project's saved data: the model area's zones (automatic hexagons " +
+          "Start a run of the project's four-step demand model on its own (Owners and Editors), built as the " +
+          "Ridership step of Run simulation builds it from the project's saved data: the model area's zones (automatic hexagons " +
           "round the lines, or the project's own zones) with their people, jobs and students from WorldPop and " +
           "OpenStreetMap buildings and places and the GIS tab's regions, the network's lines with their capacities " +
           "and step-free stops, the country's figures in the project's currency, the street setups, the shared-bike " +
           "feed and the observed figures to calibrate to. Refused as the page refuses it (no lines, no zones, zones " +
           "where nobody lives, no country figures, too large an area). Returns the run id; follow it with " +
-          "get_run_status. A finished run is what the project can pick for ridership.",
+          "get_run_status. A finished run is for reference, readable under Saved runs in the Demand section: the " +
+          "project's ridership comes from the latest full simulation's Ridership step.",
         inputSchema: { project_id: projectId },
         annotations: write,
       },

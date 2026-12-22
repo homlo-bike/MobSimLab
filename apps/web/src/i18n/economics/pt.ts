@@ -319,8 +319,6 @@ export const economicsPt = {
   "dem.title": "Modelo de demanda",
   "dem.zones": "Zonas",
   "dem.loading": "A carregar dados das zonas… {pct}%",
-  "dem.run": "Execução",
-  "dem.starting": "Iniciando…",
   "dem.stop": "Parar",
   "dem.data.failed": "{count} mosaicos de edifícios não foram carregados.",
   "dem.status.streets": "A carregar ruas: {done}/{of}…",
@@ -350,14 +348,15 @@ export const economicsPt = {
   "dem.col.peak": "Carga horária de pico",
   "dem.col.busiest": "Carga diária máxima",
   "dem.busiestStops": "Paradas mais movimentadas",
-  "dem.rid.label": "Passageiros do projeto",
-  "dem.rid.title": "Passageiros do projeto",
-  "dem.rid.used": "Os embarques desta execução são os passageiros do projeto em todas as tabelas.",
-  "dem.rid.other": "Outra execução define os passageiros do projeto.",
-  "dem.rid.formula": "Os passageiros vêm da estimativa por fórmula. Usar esta execução em vez disso?",
   "dem.rid.typedFirst": "Os embarques escritos no teste do sistema continuam a prevalecer.",
-  "dem.rid.back": "Usar estimativa por fórmula",
-  "dem.rid.use": "Usar esta execução",
+  "dem.status.simulation": "Simulação de {when}.",
+  "dem.rid.simulation":
+    "Estes passageiros vêm da última simulação completa e são os passageiros do projeto em todas as tabelas.",
+  "dem.rid.none":
+    "Os passageiros vêm da estimativa por fórmula até que uma simulação completa seja executada com «Passageiros».",
+  "dem.rid.latest": "Voltar à simulação",
+  "dem.rid.earlier":
+    "Uma execução de procura anterior, só para referência: não define os passageiros do projeto.",
   "dem.csv.bad": "Linhas {rows} ignoradas: cada uma precisa de linha ou paragem, id ou nome, e embarques.",
   "dem.csv.badMore":
     "Linhas {rows} e mais {more} ignoradas: cada uma precisa de linha ou paragem, id ou nome, e embarques.",

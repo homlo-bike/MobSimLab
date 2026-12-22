@@ -315,8 +315,6 @@ export const economicsVi = {
   "dem.title": "Mô hình nhu cầu",
   "dem.zones": "Vùng",
   "dem.loading": "Đang tải dữ liệu vùng… {pct}%",
-  "dem.run": "Lần chạy",
-  "dem.starting": "Đang bắt đầu…",
   "dem.stop": "Dừng",
   "dem.data.failed": "{count} ô công trình không tải được.",
   "dem.status.streets": "Đang tải đường phố: {done}/{of}…",
@@ -346,14 +344,15 @@ export const economicsVi = {
   "dem.col.peak": "Tải theo giờ cao điểm",
   "dem.col.busiest": "Tải theo ngày đông nhất",
   "dem.busiestStops": "Điểm dừng đông nhất",
-  "dem.rid.label": "Hành khách của dự án",
-  "dem.rid.title": "Hành khách của dự án",
-  "dem.rid.used": "Lượt lên của lần chạy này là hành khách của dự án trong mọi bảng.",
-  "dem.rid.other": "Một lần chạy khác đặt hành khách của dự án.",
-  "dem.rid.formula": "Hành khách lấy từ ước tính theo công thức. Dùng lần chạy này thay thế?",
   "dem.rid.typedFirst": "Lượt lên nhập trong kiểm thử hệ thống vẫn được ưu tiên.",
-  "dem.rid.back": "Dùng ước tính theo công thức",
-  "dem.rid.use": "Dùng lần chạy này",
+  "dem.status.simulation": "Mô phỏng lúc {when}.",
+  "dem.rid.simulation":
+    "Lượng hành khách này lấy từ lần mô phỏng đầy đủ gần nhất và là lượng hành khách của dự án trong mọi bảng.",
+  "dem.rid.none":
+    "Lượng hành khách lấy từ ước tính theo công thức cho đến khi chạy một mô phỏng đầy đủ có bật “Lượng hành khách”.",
+  "dem.rid.latest": "Quay lại mô phỏng",
+  "dem.rid.earlier":
+    "Một lần chạy nhu cầu trước đây, chỉ để tham khảo: nó không quyết định lượng hành khách của dự án.",
   "dem.csv.bad": "Đã bỏ qua các hàng {rows}: mỗi hàng cần tuyến hoặc điểm dừng, id hoặc tên, và lượt lên.",
   "dem.csv.badMore":
     "Đã bỏ qua các hàng {rows} và {more} hàng nữa: mỗi hàng cần tuyến hoặc điểm dừng, id hoặc tên, và lượt lên.",

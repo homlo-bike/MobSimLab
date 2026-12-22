@@ -321,8 +321,6 @@ export const economicsDe = {
   "dem.title": "Nachfragemodell",
   "dem.zones": "Zonen",
   "dem.loading": "Zonendaten werden geladen… {pct} %",
-  "dem.run": "Lauf",
-  "dem.starting": "Wird gestartet…",
   "dem.stop": "Stopp",
   "dem.data.failed": "{count} Gebäudekacheln konnten nicht geladen werden.",
   "dem.status.streets": "Straßen werden geladen: {done}/{of}…",
@@ -352,14 +350,15 @@ export const economicsDe = {
   "dem.col.peak": "Spitzenstundenlast",
   "dem.col.busiest": "Höchste Tageslast",
   "dem.busiestStops": "Stärkste Haltestellen",
-  "dem.rid.label": "Fahrgastzahl des Projekts",
-  "dem.rid.title": "Fahrgastzahl des Projekts",
-  "dem.rid.used": "Die Einstiege dieses Laufs sind in allen Tabellen die Fahrgastzahl des Projekts.",
-  "dem.rid.other": "Ein anderer Lauf bestimmt die Fahrgastzahl des Projekts.",
-  "dem.rid.formula": "Die Fahrgastzahl stammt aus der Formelschätzung. Stattdessen diesen Lauf verwenden?",
   "dem.rid.typedFirst": "Im Systemtest eingetippte Einstiege haben weiterhin Vorrang.",
-  "dem.rid.back": "Formelschätzung verwenden",
-  "dem.rid.use": "Diesen Lauf verwenden",
+  "dem.status.simulation": "Simulation vom {when}.",
+  "dem.rid.simulation":
+    "Diese Fahrgäste stammen aus der letzten vollständigen Simulation und sind in allen Tabellen die Fahrgastzahl des Projekts.",
+  "dem.rid.none":
+    "Bis eine vollständige Simulation mit „Fahrgastzahlen“ läuft, stammt die Fahrgastzahl aus der Formelschätzung.",
+  "dem.rid.latest": "Zurück zur Simulation",
+  "dem.rid.earlier":
+    "Ein früherer Nachfragelauf, nur zur Ansicht: Er bestimmt nicht die Fahrgastzahl des Projekts.",
   "dem.csv.bad":
     "Zeilen {rows} übersprungen: Jede braucht Linie oder Haltestelle, ID oder Name und Einstiege.",
   "dem.csv.badMore":

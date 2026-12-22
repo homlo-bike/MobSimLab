@@ -320,8 +320,6 @@ export const economicsIt = {
   "dem.title": "Modello di domanda",
   "dem.zones": "Zone",
   "dem.loading": "Caricamento dei dati delle zone… {pct} %",
-  "dem.run": "Esecuzione",
-  "dem.starting": "Avvio…",
   "dem.stop": "Ferma",
   "dem.data.failed": "{count} tessere di edifici non sono state caricate.",
   "dem.status.streets": "Caricamento delle strade: {done}/{of}…",
@@ -351,14 +349,15 @@ export const economicsIt = {
   "dem.col.peak": "Carico orario di punta",
   "dem.col.busiest": "Carico giornaliero massimo",
   "dem.busiestStops": "Fermate più frequentate",
-  "dem.rid.label": "Passeggeri del progetto",
-  "dem.rid.title": "Passeggeri del progetto",
-  "dem.rid.used": "Le salite di questa esecuzione sono i passeggeri del progetto in tutte le tabelle.",
-  "dem.rid.other": "Un’altra esecuzione stabilisce i passeggeri del progetto.",
-  "dem.rid.formula": "I passeggeri derivano dalla stima con formula. Usare invece questa esecuzione?",
   "dem.rid.typedFirst": "Le salite digitate nel test di sistema hanno ancora la precedenza.",
-  "dem.rid.back": "Usa la stima con formula",
-  "dem.rid.use": "Usa questa esecuzione",
+  "dem.status.simulation": "Simulazione del {when}.",
+  "dem.rid.simulation":
+    "Questi passeggeri vengono dall’ultima simulazione completa e sono i passeggeri del progetto in tutte le tabelle.",
+  "dem.rid.none":
+    "I passeggeri derivano dalla stima con formula finché non si esegue una simulazione completa con «Passeggeri».",
+  "dem.rid.latest": "Torna alla simulazione",
+  "dem.rid.earlier":
+    "Un’esecuzione della domanda precedente, solo come riferimento: non fissa i passeggeri del progetto.",
   "dem.csv.bad": "Righe {rows} saltate: ognuna richiede linea o fermata, id o nome, e salite.",
   "dem.csv.badMore":
     "Righe {rows} e altre {more} saltate: ognuna richiede linea o fermata, id o nome, e salite.",

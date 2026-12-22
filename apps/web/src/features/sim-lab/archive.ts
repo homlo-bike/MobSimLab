@@ -43,7 +43,7 @@ export interface ArchiveInputs {
   prefs: Record<string, number> | undefined;
   /** What the Tables tab's ridership estimate needs; without it (and without the others) there are no loads. */
   ridership: RidershipInput | null;
-  /** The demand model run picked for ridership: its boardings by stop replace the estimate. */
+  /** The latest full simulation's demand model riders: their boardings by stop replace the estimate. */
   demandRidership: DemandRidership | null;
   /** The planner's own weekday boardings per station or stop. */
   ownBoardings: Boardings | undefined;
@@ -111,7 +111,7 @@ function loadShares(prefs: Record<string, number> | undefined): LoadShares {
 
 /**
  * Purpose: the riders of each line, and the stops the drawn trains stand longer at, from the Tables tab's
- * estimate, the demand run picked for ridership and the planner's own boardings, as the system test worked them
+ * estimate, the latest full simulation's riders and the planner's own boardings, as the system test worked them
  * out. Output: per drawn rail line its boardings and the dwell at each of its stations in the period.
  */
 async function ridersOf(input: ArchiveInputs, infos: readonly LineInfo[]) {

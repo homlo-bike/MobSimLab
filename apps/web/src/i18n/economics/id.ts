@@ -314,8 +314,6 @@ export const economicsId = {
   "dem.title": "Model permintaan",
   "dem.zones": "Zona",
   "dem.loading": "Memuat data zona… {pct}%",
-  "dem.run": "Jalankan",
-  "dem.starting": "Memulai…",
   "dem.stop": "Hentikan",
   "dem.data.failed": "{count} ubin bangunan gagal dimuat.",
   "dem.status.streets": "Memuat jalan: {done}/{of}…",
@@ -345,14 +343,15 @@ export const economicsId = {
   "dem.col.peak": "Beban puncak per jam",
   "dem.col.busiest": "Beban harian tersibuk",
   "dem.busiestStops": "Halte tersibuk",
-  "dem.rid.label": "Penumpang proyek",
-  "dem.rid.title": "Penumpang proyek",
-  "dem.rid.used": "Naik pada proses ini adalah penumpang proyek di semua tabel.",
-  "dem.rid.other": "Proses lain menetapkan penumpang proyek.",
-  "dem.rid.formula": "Penumpang berasal dari perkiraan rumus. Pakai proses ini sebagai gantinya?",
   "dem.rid.typedFirst": "Naik yang diketik di uji sistem tetap diutamakan.",
-  "dem.rid.back": "Pakai perkiraan rumus",
-  "dem.rid.use": "Pakai proses ini",
+  "dem.status.simulation": "Simulasi pada {when}.",
+  "dem.rid.simulation":
+    "Penumpang ini berasal dari simulasi penuh terakhir dan menjadi jumlah penumpang proyek di semua tabel.",
+  "dem.rid.none":
+    "Jumlah penumpang berasal dari perkiraan rumus sampai simulasi penuh dijalankan dengan «Jumlah penumpang».",
+  "dem.rid.latest": "Kembali ke simulasi",
+  "dem.rid.earlier":
+    "Proses permintaan sebelumnya, hanya sebagai rujukan: tidak menentukan jumlah penumpang proyek.",
   "dem.csv.bad": "Baris {rows} dilewati: tiap baris perlu lini atau perhentian, id atau nama, dan naik.",
   "dem.csv.badMore":
     "Baris {rows} dan {more} lainnya dilewati: tiap baris perlu lini atau perhentian, id atau nama, dan naik.",

@@ -118,7 +118,7 @@ interface Props {
   benefits: BenefitEstimate | null;
   /** The fare revenue table's input (null until it has priced the lines). */
   fares: FareInput | null;
-  /** The demand run picked for ridership, with its users' benefit and car-km saved. */
+  /** The latest full simulation's demand model riders, with their users' benefit and car-km saved. */
   demand: DemandRidership | null;
   /** The planner's regions (GIS tab), for each zone's GDP per person in who gains (#306). */
   regions?: Region[];

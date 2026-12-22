@@ -320,8 +320,6 @@ export const economicsZu = {
   "dem.title": "Imodeli yesidingo",
   "dem.zones": "Izindawo",
   "dem.loading": "Iyalayisha idatha yendawo… {pct}%",
-  "dem.run": "Ukusebenza",
-  "dem.starting": "Kuyaqalwa…",
   "dem.stop": "Misa",
   "dem.data.failed": "Amathayela ezakhiwo angu-{count} ehlulekile ukulayisha.",
   "dem.status.streets": "Iyalayisha imigwaqo: {done}/{of}…",
@@ -351,14 +349,15 @@ export const economicsZu = {
   "dem.col.peak": "Umthwalo wehora eliphezulu",
   "dem.col.busiest": "Umthwalo wansuku zonke ovelele",
   "dem.busiestStops": "Iziteshi eziminyene kakhulu",
-  "dem.rid.label": "Abagibeli bephrojekthi",
-  "dem.rid.title": "Abagibeli bephrojekthi",
-  "dem.rid.used": "Ukugibela kwalokhu kuqhuba kungabagibeli bephrojekthi kumathebula wonke.",
-  "dem.rid.other": "Okunye ukuqhuba kuyabeka abagibeli bephrojekthi.",
-  "dem.rid.formula": "Abagibeli bavela esilinganisweni sefomula. Sebenzisa lokhu kuqhuba esikhundleni?",
   "dem.rid.typedFirst": "Ukugibela okuthayiphiwe ekuhlolweni kwesistimu kusahamba phambili.",
-  "dem.rid.back": "Sebenzisa isilinganiso sefomula",
-  "dem.rid.use": "Sebenzisa lokhu kuqhuba",
+  "dem.status.simulation": "Ukulingisa kwango-{when}.",
+  "dem.rid.simulation":
+    "Laba bagibeli bavela ekulingiseni okugcwele kwakamuva futhi bayinani labagibeli bephrojekthi kuwo wonke amathebula.",
+  "dem.rid.none":
+    'Inani labagibeli livela ekulinganiseni ngefomula kuze kusebenze ukulingisa okugcwele ne-"Inani yabagibeli" ivuliwe.',
+  "dem.rid.latest": "Buyela ekulingiseni",
+  "dem.rid.earlier":
+    "Ukusebenza kwesidingo kwangaphambili, okokubheka kuphela: akunqumi inani labagibeli bephrojekthi.",
   "dem.csv.bad": "Imigqa {rows} iweqiwe: ngamunye udinga umzila noma isiteshi, i-id noma igama, nokugibela.",
   "dem.csv.badMore":
     "Imigqa {rows} nemigqa eyengeziwe engu-{more} iweqiwe: ngamunye udinga umzila noma isiteshi, i-id noma igama, nokugibela.",

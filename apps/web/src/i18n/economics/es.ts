@@ -319,8 +319,6 @@ export const economicsEs = {
   "dem.title": "Modelo de demanda",
   "dem.zones": "Zonas",
   "dem.loading": "Cargando datos de zonas… {pct} %",
-  "dem.run": "Ejecución",
-  "dem.starting": "Iniciando…",
   "dem.stop": "Detener",
   "dem.data.failed": "No se pudieron cargar {count} teselas de edificios.",
   "dem.status.streets": "Cargando calles: {done}/{of}…",
@@ -350,14 +348,15 @@ export const economicsEs = {
   "dem.col.peak": "Carga máxima por hora",
   "dem.col.busiest": "Carga diaria máxima",
   "dem.busiestStops": "Paradas con más movimiento",
-  "dem.rid.label": "Viajeros del proyecto",
-  "dem.rid.title": "Viajeros del proyecto",
-  "dem.rid.used": "Las subidas de esta ejecución son los viajeros del proyecto en todas las tablas.",
-  "dem.rid.other": "Otra ejecución fija los viajeros del proyecto.",
-  "dem.rid.formula": "Los viajeros provienen de la estimación por fórmula. ¿Usar esta ejecución en su lugar?",
   "dem.rid.typedFirst": "Las subidas escritas en la prueba del sistema siguen prevaleciendo.",
-  "dem.rid.back": "Usar estimación por fórmula",
-  "dem.rid.use": "Usar esta ejecución",
+  "dem.status.simulation": "Simulación del {when}.",
+  "dem.rid.simulation":
+    "Estos viajeros vienen de la última simulación completa y son la demanda del proyecto en todas las tablas.",
+  "dem.rid.none":
+    "Los viajeros vienen de la estimación por fórmula hasta que se ejecute una simulación completa con «Demanda de viajeros».",
+  "dem.rid.latest": "Volver a la simulación",
+  "dem.rid.earlier":
+    "Una ejecución de demanda anterior, solo como referencia: no fija la demanda del proyecto.",
   "dem.csv.bad": "Filas {rows} omitidas: cada una necesita línea o parada, id o nombre, y subidas.",
   "dem.csv.badMore":
     "Filas {rows} y {more} más omitidas: cada una necesita línea o parada, id o nombre, y subidas.",
