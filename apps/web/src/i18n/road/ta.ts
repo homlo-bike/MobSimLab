@@ -61,6 +61,10 @@ export const roadTa = {
   "road.kpi.energy": "ஆற்றல்",
   "road.kpi.lowest": "குறைந்த பேட்டரி மின்னூட்டம்",
   "road.kpi.ranOut": "மின்னூட்டம் தீர்ந்தது",
+  "road.kpi.depotOut": "பணிமனை புறப்பாடு",
+  "road.kpi.depotIn": "பணிமனை திரும்புதல்",
+  "road.kpi.drawn": "{km} கிமீ · வரைந்தது {drawn} கிமீ",
+  "road.kpi.rerouted": "நெரிசலில் வழி மாற்றம்",
   "road.kpi.dwell": "நிறுத்தம், வழித்தடம் / சராசரி",
   "road.kpi.longestDwell": "மிக நீண்ட நிற்கும் நேரம்",
   "road.events": "நிகழ்வுகள்",
@@ -271,4 +275,13 @@ export const roadTa = {
   "road.note.matrixCut":
     "அணி {max}-க்கு மேல் கார்களைக் கேட்கிறது, எனவே அதன் பயணங்களில் {share}% வைக்கப்பட்டன.",
   "road.note.countsNotFound": "கணக்கெடுப்புகள் கிடைக்கவில்லை: {n}",
+  "road.levelCrossings": "லெவல் கிராசிங்குகள்",
+  "road.levelCrossings.row":
+    "{closures} முறை மூடல், {min} நிமிடம் மூடப்பட்டது, {queue} வரை வாகனங்கள் காத்திருப்பு.",
+  "road.levelCrossings.lost": "வழித்தடங்கள் {min} காத்திருந்தன",
+  "road.levelCrossings.note":
+    "ஒவ்வொரு தெருவும் ரயில் கருவி கிராசிங்கிற்கு கருதும் அளவு மூடப்படுகிறது (உச்ச நேரத்திலும் வெளியிலும் மணிக்கு ரயில்கள்), ரயில்கள் சம இடைவெளியில்.",
+  "road.levelCrossings.unnamed": "லெவல் கிராசிங்",
+  "road.note.levelCrossings":
+    "லெவல் கிராசிங்குகள்: ரயில்கள் தெருவை மூடும் {n} இடங்கள், {skipped} விடப்பட்டன (ஓட்டத்தின் தெருவில் இல்லை).",
 } satisfies RoadMessages;

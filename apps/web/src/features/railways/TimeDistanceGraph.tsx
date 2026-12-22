@@ -3,7 +3,16 @@ import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { Dialog } from "../../shell/Dialog";
 import { hhmm } from "./serviceLines";
-import { inWindow, type TdGraph, timeDistance, WINDOWS, type WindowKey, windowRange } from "./timeDistance";
+import { useEngineText } from "../../i18n/engine";
+import {
+  inWindow,
+  type TdGraph,
+  timeDistance,
+  tripName,
+  WINDOWS,
+  type WindowKey,
+  windowRange,
+} from "./timeDistance";
 import type { ServicePublication } from "./types";
 import { withUnit } from "../../i18n/units";
 
@@ -196,6 +205,7 @@ function Key({ color, label, dashed }: { color: string; label: string; dashed?: 
 
 function Conflicts({ graph }: { graph: TdGraph }) {
   const { t } = useI18n();
+  const engineText = useEngineText();
   const n = graph.shifted.length + graph.unplaced.length;
   return (
     <section className="mt-4" aria-label={t("rail.tdg.conflicts")}>
@@ -212,14 +222,21 @@ function Conflicts({ graph }: { graph: TdGraph }) {
           {graph.unplaced.map((u) => (
             <li key={u.trip} className="text-red-800">
               {u.blocked_by
-                ? t("rail.tdg.unplacedBy", { trip: u.trip, reason: u.reason, other: u.blocked_by })
-                : t("rail.tdg.unplaced", { trip: u.trip, reason: u.reason })}
+                ? t("rail.tdg.unplacedBy", {
+                    trip: tripName(engineText, u.trip, u.name, u.name_msg),
+                    reason: engineText({ text: u.reason, msg: u.reason_msg }),
+                    other: tripName(engineText, u.blocked_by, u.blocked_by_name, u.blocked_by_msg),
+                  })
+                : t("rail.tdg.unplaced", {
+                    trip: tripName(engineText, u.trip, u.name, u.name_msg),
+                    reason: engineText({ text: u.reason, msg: u.reason_msg }),
+                  })}
             </li>
           ))}
           {graph.shifted.map((s) => (
             <li key={s.trip} className="text-amber-900">
               {t("rail.tdg.shiftedRow", {
-                trip: s.trip,
+                trip: tripName(engineText, s.trip, s.name, s.name_msg),
                 time: s.depart_s === null ? "—" : hhmm(s.depart_s / 60),
                 by: shiftText(s.by_s),
               })}

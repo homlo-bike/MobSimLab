@@ -424,7 +424,7 @@ export const editorsSw = {
   "rail.hint.turnout":
     "Bofya kwenye reli kuweka swichi (makutano mawili kwenye reli mbili), kisha chora tawi.",
   "rail.hint.branch":
-    "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha kingine; Esc huacha kibadilisha bila tawi.",
+    "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha hapo badala yake; Esc hukiondoa.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -485,6 +485,7 @@ export const editorsSw = {
   "rail.say.missedStationEnd":
     "Bofya hasa kwenye mwisho wa stesheni ili kuunganisha reli hapo. Kuza ramani ikiwa ni vigumu kugusa ncha.",
   "rail.say.trackFinished": "Njia iliyochorwa hadi sasa imehifadhiwa, kwa sababu zana nyingine imechaguliwa.",
+  "rail.say.turnoutRemoved": "Kibadilisha njia kipya kimeondolewa, kwa sababu tawi lake halikuchorwa.",
   "rail.say.clickTrackSignal": "Bofya kwenye reli, reli ya stesheni au tawi la swichi kuweka ishara.",
   "rail.signalsReset": "Ishara zimerudishwa kwa zile zilizotengenezwa kutoka kwenye usanifu.",
   "rail.noiseFlows": "Treni kwa saa kwenye kila reli (huduma ya mfano hadi njia za reli zichorwe)",
@@ -497,9 +498,9 @@ export const editorsSw = {
   "rail.handle.bend": "Pinda",
   "rail.handle.bendHint": "Buruta pembeni. Gusa mara mbili kunyoosha.",
   "rail.handle.endParallel": "Mwisho: sambamba",
-  "rail.handle.endParallelHint": "Gusa kupunguza upana",
+  "rail.handle.endParallelHint": "Buruta kupunguza upana",
   "rail.handle.endTaper": "Mwisho: umepunguzwa",
-  "rail.handle.endTaperHint": "Gusa kwa sambamba. Buruta kwa urefu.",
+  "rail.handle.endTaperHint": "Buruta kwa urefu",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Upunguzaji {length} m",
   "rail.shape": "Umbo",
@@ -2099,8 +2100,10 @@ export const editorsSw = {
   "suggest.computing": "Inachora rasimu za njia…",
   "suggest.fromDemand":
     "Kutoka uendeshaji wa mahitaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
+  "suggest.fromSimulation":
+    "Kutoka uigaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
   "suggest.fromEstimate":
-    "Makadirio, hayajasawazishwa: hakuna uendeshaji wa mahitaji uliokamilika wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uendeshaji wa mahitaji (sehemu ya Mahitaji) hutoa rasimu bora zaidi.",
+    'Makadirio, hayajasawazishwa: hakuna uigaji kamili wala uendeshaji wa mahitaji wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uigaji kamili na "Idadi ya abiria" hutoa rasimu bora zaidi.',
   "suggest.areaProject": "eneo la mradi",
   "suggest.areaView": "mwonekano wa ramani",
   "suggest.noArea": "Hakuna eneo la kuangalia: chora eneo la mradi au sogeza ramani.",

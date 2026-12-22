@@ -6,11 +6,11 @@ export const lineDesignFr = {
   "console.run.lineDesign": "Conception de lignes",
   "ld.title": "Concevoir les lignes et les intervalles",
   "ld.intro":
-    "Propose des lignes de type bus sur les rues et leurs intervalles à partir des déplacements d'un calcul de demande terminé, dans une limite de flotte ou de coût d'exploitation. Chaque option est notée sur le temps de trajet, les correspondances, la desserte et le coût d'exploitation avec les poids ci-dessous ; les meilleures peuvent être enregistrées comme scénarios.",
+    "Propose des lignes de type bus sur les rues et leurs intervalles à partir des déplacements du modèle de demande de la dernière simulation complète, dans une limite de flotte ou de coût d'exploitation. Chaque option est notée sur le temps de trajet, les correspondances, la desserte et le coût d'exploitation avec les poids ci-dessous ; les meilleures peuvent être enregistrées comme scénarios.",
   "ld.needDemand":
-    "Lancez d'abord le modèle de demande : la conception utilise les déplacements d'un calcul de demande terminé.",
-  "ld.demandRun": "Calcul de demande",
-  "ld.runOption": "{date} · {zones} zones",
+    "Lancez d'abord une simulation complète avec « Fréquentation » : la conception utilise les déplacements de son modèle de demande.",
+  "ld.fromSimulation": "Déplacements de la simulation du {date}.",
+  "ld.fromDemandRun": "Déplacements du calcul de demande du {date}.",
   "ld.mode": "Mode des nouvelles lignes",
   "ld.existing": "Lignes routières déjà dessinées",
   "ld.keep": "Les garder et ajouter de nouvelles lignes",

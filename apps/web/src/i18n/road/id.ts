@@ -59,6 +59,10 @@ export const roadId = {
   "road.kpi.energy": "Energi",
   "road.kpi.lowest": "Muatan baterai terendah",
   "road.kpi.ranOut": "Kehabisan daya",
+  "road.kpi.depotOut": "Keluar depo",
+  "road.kpi.depotIn": "Kembali ke depo",
+  "road.kpi.drawn": "{km} km · digambar {drawn} km",
+  "road.kpi.rerouted": "Ganti rute di lalu lintas",
   "road.kpi.dwell": "Henti, jalur / rata-rata",
   "road.kpi.longestDwell": "Waktu berhenti terlama",
   "road.events": "Peristiwa",
@@ -265,4 +269,12 @@ export const roadId = {
     "GEH membandingkan mobil terhitung dan tersimulasi per jam sehingga arus kecil dan besar dinilai sama. TAG M3.1 meminta GEH di bawah 5 pada lebih dari 85% hitungan.",
   "road.note.matrixCut": "Matriks meminta lebih dari {max} mobil, jadi {share}% perjalanannya disimpan.",
   "road.note.countsNotFound": "Hitungan tidak ditemukan: {n}",
+  "road.levelCrossings": "Perlintasan sebidang",
+  "road.levelCrossings.row": "{closures} penutupan, tertutup {min} menit, hingga {queue} kendaraan menunggu.",
+  "road.levelCrossings.lost": "jalur menunggu {min}",
+  "road.levelCrossings.note":
+    "Setiap jalan ditutup sesering yang diasumsikan alat perkeretaapian untuk perlintasan (kereta per jam pada jam sibuk dan di luarnya), dengan kereta berjarak merata.",
+  "road.levelCrossings.unnamed": "Perlintasan sebidang",
+  "road.note.levelCrossings":
+    "Perlintasan sebidang: {n} tempat kereta menutup jalan, {skipped} tidak dimasukkan (tidak di jalan simulasi).",
 } satisfies RoadMessages;

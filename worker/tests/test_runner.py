@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from typing import Any
@@ -223,6 +224,57 @@ def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypa
     settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
     assert settled["result"].obj["steps_done"][0] == "ridership"
     assert settled["result"].obj["ridership"] == {"totals": {"trips": 10}}
+    # Without an od.omx there are no car trips: the street peaks keep the streets' peak values.
+    assert "ridership-cars" not in settled["result"].obj["parts"]
+    # A quick model's trips are between larger zones: nothing is kept for line design.
+    assert not any(sql == runner.SAVE_FILE_ONCE for sql, _ in conn.statements)
+
+
+def test_the_ridership_steps_car_trips_go_to_the_street_peaks(monkeypatch: Any) -> None:
+    from mobsim_worker.jobs.demand import RunFile
+    from mobsim_worker.jobs.road import demand_matrix
+
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["road 1"])
+    zones = [{"id": "a", "lonlat": [8.5, 47.3]}, {"id": "b", "lonlat": [8.6, 47.4]}]
+    monkeypatch.setattr(
+        runner,
+        "run_demand_job",
+        lambda *a: ("done", {"zones": zones}, [RunFile("od.omx", "application/x-hdf5", b"omx")]),
+    )
+    read: list[Any] = []
+
+    def car_matrix(run: Any) -> Any:
+        read.append(run)
+        return {"zones": zones, "periods": [{"from_s": 0, "to_s": 86400, "trips": [[0, 1, 5.0]]}]}
+
+    monkeypatch.setattr(demand_matrix, "car_matrix", car_matrix)
+    scenarios: list[Any] = []
+
+    def road(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        scenarios.append(scenario)
+        return "done", {}, None
+
+    conn = SimulationConn()
+    conn.pause = False
+    take = SimulationConn.execute
+
+    def with_demand(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            row = take(conn, sql, params).row
+            settings = {**row[1], "demand": {"values": {"demand.car_occupancy": 1.2}, "quick": False}}
+            lines = '{"rail": null, "road": {"lines": []}, "demand": "{\\"version\\": 1}"}'
+            return Rows((row[0], settings, '{"rail": null, "road_tiles": 1}', lines, row[4], row[5]))
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = with_demand  # type: ignore[method-assign]
+    job = Job(id="00000000-0000-0000-0000-000000000006", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, FakeQueue(), job, threading.Event(), road=road) == "done"  # type: ignore[arg-type]
+    assert read[0].od == b"omx" and read[0].values == {"demand.car_occupancy": 1.2} and read[0].zones == zones
+    assert all(s["traffic"]["matrix"]["periods"][0]["trips"] == [[0, 1, 5.0]] for s in scenarios)
+    # The full model's trips stay with the simulation, for a line design based on it.
+    saved = [p for sql, p in conn.statements if sql == runner.SAVE_FILE_ONCE]
+    assert [(p["name"], p["content"]) for p in saved] == [("od.omx", b"omx")]
 
 
 def test_a_taken_job_says_how_long_it_waited_in_the_queue() -> None:
@@ -245,3 +297,49 @@ def test_a_taken_job_says_how_long_it_waited_in_the_queue() -> None:
     assert job is not None and job.queued_s == 12.3
     old = Queue(Conn(("j2", {}, 1))).fetch()
     assert old is not None and old.queued_s == 0.0
+
+
+def test_the_ridership_steps_riders_set_the_stops_dwells_of_the_rail_lines(monkeypatch: Any) -> None:
+    from test_dwells import PLAN
+
+    monkeypatch.setattr(runner, "street_tiles", lambda network: [])
+    riders = {"transit": {"stops": {"s1": {"name": "A", "boardings": 90000}}}, "zones": []}
+    monkeypatch.setattr(runner, "run_demand_job", lambda *a: ("done", riders, []))
+    built: list[Any] = []
+
+    def loader(network: Any, lines: Any) -> Any:
+        built.append(json.loads(lines))
+        raise RuntimeError("enough")  # the test only looks at the lines the kernel is built from
+
+    conn = SimulationConn()
+    take = SimulationConn.execute
+
+    def with_rail(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            row = take(conn, sql, params).row
+            settings = {
+                **row[1],
+                "simulation": {
+                    "scope": {"kind": "period", "from_s": 7 * 3600, "to_s": 8 * 3600},
+                    "checks": {},
+                },
+                "demand": {"values": {}, "quick": True},
+            }
+            lines = json.dumps(
+                {
+                    "rail": json.dumps({"service_lines": [{"id": "M1"}]}),
+                    "road": None,
+                    "demand": '{"version": 1}',
+                    "dwell_plan": PLAN,
+                }
+            )
+            return Rows((row[0], settings, '{"rail": "topology"}', lines, row[4], row[5]))
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = with_rail  # type: ignore[method-assign]
+    job = Job(id="00000000-0000-0000-0000-000000000007", data={"runId": "r"}, attempt=0)
+    runner.process(conn, FakeQueue(), job, threading.Event(), loader=loader)  # type: ignore[arg-type]
+    # 90,000 riders a weekday at A: trains stand there far longer than the usual 20 s.
+    dwells = built[0]["service_lines"][0]["stop_dwells_s"]
+    assert dwells[0] > 100

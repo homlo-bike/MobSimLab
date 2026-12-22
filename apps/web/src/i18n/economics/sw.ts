@@ -319,8 +319,6 @@ export const economicsSw = {
   "dem.title": "Modeli ya mahitaji",
   "dem.zones": "Kanda",
   "dem.loading": "Inapakia data ya kanda… {pct}%",
-  "dem.run": "Endesha",
-  "dem.starting": "Inaanza…",
   "dem.stop": "Simamisha",
   "dem.data.failed": "Vigae vya majengo {count} vimeshindwa kupakia.",
   "dem.status.streets": "Inapakia barabara: {done}/{of}…",
@@ -350,14 +348,14 @@ export const economicsSw = {
   "dem.col.peak": "Mzigo wa kilele kwa saa",
   "dem.col.busiest": "Mzigo wa kila siku wenye shughuli nyingi",
   "dem.busiestStops": "Vituo vyenye shughuli nyingi zaidi",
-  "dem.rid.label": "Abiria wa mradi",
-  "dem.rid.title": "Abiria wa mradi",
-  "dem.rid.used": "Upandaji wa uendeshaji huu ndio abiria wa mradi katika majedwali yote.",
-  "dem.rid.other": "Uendeshaji mwingine huweka abiria wa mradi.",
-  "dem.rid.formula": "Abiria wametoka kwenye makadirio ya fomula. Tumia uendeshaji huu badala yake?",
   "dem.rid.typedFirst": "Upandaji ulioandikwa katika jaribio la mfumo bado unatangulia.",
-  "dem.rid.back": "Tumia makadirio ya fomula",
-  "dem.rid.use": "Tumia uendeshaji huu",
+  "dem.status.simulation": "Uigaji wa {when}.",
+  "dem.rid.simulation":
+    "Abiria hawa wanatoka kwenye uigaji kamili wa hivi karibuni na ndio idadi ya abiria ya mradi katika majedwali yote.",
+  "dem.rid.none":
+    'Idadi ya abiria inatoka kwenye makadirio ya fomula hadi uigaji kamili uendeshwe na "Idadi ya abiria".',
+  "dem.rid.latest": "Rudi kwenye uigaji",
+  "dem.rid.earlier": "Uendeshaji wa mahitaji wa awali, kwa marejeo tu: hauweki idadi ya abiria ya mradi.",
   "dem.csv.bad":
     "Safu {rows} zimerukwa: kila moja inahitaji njia au kituo, kitambulisho au jina, na upandaji.",
   "dem.csv.badMore":

@@ -432,7 +432,7 @@ export const editorsEs = {
   "rail.hint.turnout":
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
   "rail.hint.branch":
-    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
+    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para poner el desvío allí en su lugar; Esc lo quita.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -496,6 +496,7 @@ export const editorsEs = {
   "rail.say.missedStationEnd":
     "Haz clic justo en un extremo de la estación para unir la vía a él. Acércate si cuesta acertar en los extremos.",
   "rail.say.trackFinished": "La vía dibujada hasta aquí se ha guardado, porque se eligió otra herramienta.",
+  "rail.say.turnoutRemoved": "Se quitó el nuevo desvío, porque no se dibujó su ramal.",
   "rail.say.clickTrackSignal":
     "Haz clic en una vía, una vía de estación o un ramal de desvío para colocar una señal.",
   "rail.signalsReset": "Señales restablecidas a las generadas a partir del diseño.",
@@ -509,9 +510,9 @@ export const editorsEs = {
   "rail.handle.bend": "Curvar",
   "rail.handle.bendHint": "Arrastra de lado. Doble toque endereza.",
   "rail.handle.endParallel": "Extremo: paralelo",
-  "rail.handle.endParallelHint": "Toca para estrechar",
+  "rail.handle.endParallelHint": "Arrastra para estrechar",
   "rail.handle.endTaper": "Extremo: estrechado",
-  "rail.handle.endTaperHint": "Toca para paralelo. Arrastra para longitud.",
+  "rail.handle.endTaperHint": "Arrastra para longitud",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Estrechamiento {length} m",
   "rail.shape": "Forma",
@@ -2114,8 +2115,10 @@ export const editorsEs = {
   "suggest.computing": "Esbozando líneas…",
   "suggest.fromDemand":
     "De la ejecución de demanda del {date}: viajes entre zonas que el transporte público atiende mal.",
+  "suggest.fromSimulation":
+    "De la simulación del {date}: viajes entre zonas que el transporte público atiende mal.",
   "suggest.fromEstimate":
-    "Estimación sin calibrar: no hay ninguna ejecución de demanda terminada con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una ejecución de demanda (sección Demanda) da mejores esbozos.",
+    "Estimación sin calibrar: no hay ninguna simulación completa ni ejecución de demanda con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una simulación completa con «Demanda de viajeros» da mejores esbozos.",
   "suggest.areaProject": "el área del proyecto",
   "suggest.areaView": "la vista del mapa",
   "suggest.noArea": "No hay área que mirar: dibuje el área del proyecto o mueva el mapa.",

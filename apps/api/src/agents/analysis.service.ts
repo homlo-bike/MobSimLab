@@ -1,4 +1,5 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Optional } from "@nestjs/common";
+import { PopulationLayersService } from "../population/layers.service";
 import { ruleSettings, values } from "./values";
 import type { CoverageResult } from "../shared/walk-types";
 import {
@@ -37,6 +38,17 @@ export interface DemandPoint {
   lon: number;
   lat: number;
   weight?: number;
+}
+
+/** The demand an analysis weighs: the points given, the project's population layer, or none (street length). */
+export interface Demand {
+  /** Weighted points; null to weigh by walkable street length. */
+  points: { lon: number; lat: number; weight: number }[] | null;
+  source: "given" | "population_layer" | "streets";
+  /** What the points are, for the result's `demand` sentence (null for streets: each analysis says its grid). */
+  label: string | null;
+  /** Why street length is used (no layer, or nobody in the area). */
+  note?: string;
 }
 
 export interface CoverageOptions {
@@ -78,7 +90,65 @@ const pct = (v: number) => round(v * 100, 1);
 
 @Injectable()
 export class AnalysisService {
-  constructor(private readonly network: NetworkService) {}
+  constructor(
+    private readonly network: NetworkService,
+    @Optional() private readonly layers?: PopulationLayersService,
+  ) {}
+
+  /** Layer points read in the last minute, by project and area: a call that runs several analyses reads once. */
+  private readonly recent = new Map<
+    string,
+    { at: number; points: ReturnType<PopulationLayersService["primaryPoints"]> }
+  >();
+
+  /**
+   * Purpose: the demand an analysis over `area` weighs: the points the agent gave; else the residents of the
+   * linked project's primary population layer (as the app's own analyses use); else none, so the analysis weighs
+   * by walkable street length. The caller has already checked that the person may read the linked project.
+   * Side effects: reads the population layer's features in the area (kept for a minute for the same area).
+   */
+  async demandFor(
+    doc: ScenarioDoc,
+    area: [number, number, number, number],
+    given?: DemandPoint[],
+  ): Promise<Demand> {
+    if (given)
+      return {
+        points: given.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })),
+        source: "given",
+        label: "the demand points given (weights summed)",
+      };
+    const none = (note: string): Demand => ({ points: null, source: "streets", label: null, note });
+    if (!doc.project_id || !this.layers)
+      return none("the scenario is not linked to a project with a population layer");
+    const layer = await this.layerPoints(doc.project_id, area);
+    if (!layer) return none("the linked project has no ready population layer (import_population adds one)");
+    if (layer.points.length === 0)
+      return none(`the project's population layer "${layer.name}" has nobody in the study area`);
+    return {
+      points: layer.points,
+      source: "population_layer",
+      label:
+        `residents from the project's population layer "${layer.name}", in ${layer.cellM} m cells` +
+        (layer.partial
+          ? "; the study area reaches past the area the layer covers, where nobody is counted"
+          : ""),
+    };
+  }
+
+  /** Purpose: the linked project's layer points over an area, read once a minute for the same area. */
+  private layerPoints(projectId: string, area: [number, number, number, number]) {
+    const now = Date.now();
+    for (const [k, v] of this.recent) if (now - v.at > 60_000) this.recent.delete(k);
+    const key = `${projectId}:${area.join(",")}`;
+    let hit = this.recent.get(key);
+    if (!hit) {
+      hit = { at: now, points: this.layers!.primaryPoints(projectId, area) };
+      hit.points.catch(() => this.recent.delete(key));
+      this.recent.set(key, hit);
+    }
+    return hit.points;
+  }
 
   /** Purpose: the area an analysis covers: the scenario's study area, else the stops plus a margin. */
   studyArea(doc: ScenarioDoc, marginM: number): [number, number, number, number] {
@@ -199,23 +269,24 @@ export class AnalysisService {
       "walk",
       doc.project_id,
     );
+    const dem = await this.demandFor(doc, area, o.demand);
     const raw = JSON.parse(
       await w.coverage(
         JSON.stringify({
           stops: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
           groups,
-          demand: o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null,
+          demand: dem.points,
           study_area: area,
           settings,
           list_uncovered: extra.listUncovered ?? 0,
-          street_cells_m: o.demand ? null : (extra.cellsM ?? null),
+          street_cells_m: dem.points ? null : (extra.cellsM ?? null),
         }),
       ),
     ) as CoverageResult;
     const demand =
       raw.demand_kind === "points"
-        ? "the demand points given (weights summed)"
-        : "walkable street length in the study area, a stand-in until the population layer exists";
+        ? dem.label!
+        : `walkable street length in the study area, as ${dem.note ?? "no demand was given"}`;
     const streets = nearStopsNote(nearStops, reach);
     return {
       preset: o.preset,
@@ -224,6 +295,7 @@ export class AnalysisService {
       crow_flies_share_pct: pct(raw.buffer_share),
       basis,
       demand,
+      demand_source: dem.source,
       demand_total: round(raw.total, 0),
       demand_covered: round(raw.covered, 0),
       groups: raw.groups.map((g) => ({ label: g.label, share_pct: pct(g.share) })),
@@ -255,7 +327,12 @@ export class AnalysisService {
           geometry: { type: "Point", coordinates: [round(u.lon, 6), round(u.lat, 6)] },
           properties: {
             demand: round(u.weight, 0),
-            demand_unit: raw.demand_kind === "points" ? "weight" : "street metres in a 200 m cell",
+            demand_unit:
+              rest.demand_source === "population_layer"
+                ? "residents"
+                : raw.demand_kind === "points"
+                  ? "weight"
+                  : "street metres in a 200 m cell",
             nearest_stop:
               u.nearest === null
                 ? "unreachable on foot"
@@ -381,7 +458,8 @@ export class AnalysisService {
     const reach = (minutes / 60) * settings.walk_speed_kmh * 1000;
     const area = this.studyArea(doc, reach);
     const cands = thin(candidates, 400);
-    const demand = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
+    const dem = await this.demandFor(doc, area, o.demand);
+    const demand = dem.points;
     const ask = (
       existing: { id: string; lon: number; lat: number }[],
       cs: { id: string; lon: number; lat: number }[],
@@ -405,7 +483,7 @@ export class AnalysisService {
     if (near.length > MAX_TILES) {
       const r = await this.suggestInPieces(doc, area, near, reach, existing, cands, minSpacing, k, ask);
       return {
-        ...this.suggestionReport(r.raw, minutes, minSpacing, cands, doc),
+        ...this.suggestionReport(r.raw, minutes, minSpacing, cands, doc, dem),
         pieces: r.pieces,
         streets_loaded:
           `The streets within walking reach of the stops and candidates span ${near.length} tiles, more than the ` +
@@ -426,7 +504,7 @@ export class AnalysisService {
     ) as SuggestRaw;
     const streets = nearStopsNote(nearStops, reach);
     return {
-      ...this.suggestionReport(r, minutes, minSpacing, cands, doc),
+      ...this.suggestionReport(r, minutes, minSpacing, cands, doc, dem),
       ...(streets ? { streets_loaded: streets } : {}),
     };
   }
@@ -493,6 +571,7 @@ export class AnalysisService {
     minSpacing: number,
     cands: { id: string; lon: number; lat: number }[],
     doc: ScenarioDoc,
+    dem: Demand,
   ) {
     const share = (v: number) => (r.total > 0 ? pct(v / r.total) : 0);
     return {
@@ -502,8 +581,9 @@ export class AnalysisService {
       rule: `${minutes}-minute walk on the street network`,
       demand:
         r.demand_kind === "points"
-          ? "the demand points given"
-          : "walkable street length in 150 m cells (population stand-in)",
+          ? dem.label!
+          : `walkable street length in 150 m cells, as ${dem.note ?? "no demand was given"}`,
+      demand_source: dem.source,
       min_spacing_m: minSpacing,
       covered_before_pct: share(r.covered_before),
       covered_after_pct: share(r.covered_after),
@@ -525,7 +605,7 @@ export class AnalysisService {
         "Add a stop with add_stop and insert its id into the line's stop_ids with update_line, then run coverage_report again.",
       instance: r.instance,
       suggestions_raw: r.suggestions,
-      context: { raw: r, minutes, minSpacing, cands, doc },
+      context: { raw: r, minutes, minSpacing, cands, doc, dem },
     };
   }
 
@@ -534,7 +614,7 @@ export class AnalysisService {
    * exact solver picks them: gains are the demand each adds in the order given, from the covering problem.
    */
   applyChoice(greedy: ReturnType<AnalysisService["suggestionReport"]>, chosen: number[]) {
-    const { raw, minutes, minSpacing, cands, doc } = greedy.context;
+    const { raw, minutes, minSpacing, cands, doc, dem } = greedy.context;
     const inst = raw.instance!;
     const covered = new Set<number>();
     const suggestions = chosen.map((ci) => {
@@ -556,6 +636,7 @@ export class AnalysisService {
       minSpacing,
       cands,
       doc,
+      dem,
     );
     const { instance, suggestions_raw, context, ...out } = rep;
     void instance;

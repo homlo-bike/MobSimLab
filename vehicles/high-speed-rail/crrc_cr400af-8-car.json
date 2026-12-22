@@ -175,6 +175,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_cr400af-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: long wedge nose ending in a rounded, protruding lower chin (\"bumper\") with a lens; large windscreen set forward on the upper slope, outlined by the waist stripe that rises from the body side in front of the window band and runs along the windscreen's lower edge; separate small dark triangular cab side window behind the windscreen, with a long narrow headlamp under it at the windscreen's lower rear corner; window band beginning behind the cab window with its front lower edge sweeping down, about 3 m of business-class windows ahead of the head-car door; continuous dark window band along every car with the stripe directly beneath it; one single plug door at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts; leading bogie set well back from the nose; low pantograph fairings on the pantograph cars. Car lengths over couplers, bogie centres (17.8 m), wheelbase and the pantograph cars from the china-emu.cn data table; no manufacturer drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://china-emu.cn/Trains/Model/CR400AF-0/",
+      "https://china-emu.cn/Trains/Model/CR400AF-A/",
+      "https://en.wikipedia.org/wiki/China_Railway_CR400AF",
+      "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seated layout 576 = 10 business + 28 first + 538 standard; the article also lists 556- and 392-seat layouts. Max speed is the service speed (350 km/h); design speed 400 km/h, record 420 km/h. Traction power 10.4 MW under 25 kV. Axle load given only as <17 t, so left empty. Car lengths are the listed end (27.91 m) and intermediate (25.65 m) car lengths; their sum (209.72 m) differs slightly from the published train length of 209 m. Livery not described in the source.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -7,6 +7,7 @@ before the job, so the API never shows a finished job with an open run.
 
 from __future__ import annotations
 
+import gzip
 import json
 import threading
 import time
@@ -20,6 +21,7 @@ from psycopg.types.json import Jsonb
 from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles
+from mobsim_worker.jobs.dwells import plan_dwells, with_stop_dwells
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
 
@@ -78,6 +80,10 @@ SELECT id, %(name)s, %(media_type)s, %(content)s FROM simulation.run
 WHERE id = %(id)s::uuid AND status = 'running'
 """
 
+# The Ridership step's trips (``od.omx``), saved with the simulation for line design; a step run again after a
+# pause keeps the first.
+SAVE_FILE_ONCE = SAVE_FILE + " ON CONFLICT (run_id, name) DO NOTHING"
+
 REPLAY = "INSERT INTO simulation.run_replay (run_id, data) VALUES (%(id)s::uuid, %(data)s)"
 
 CANCELLED = """
@@ -85,6 +91,10 @@ SELECT cancel_requested OR status <> 'running', pause_requested FROM simulation.
 """
 
 # A part of a simulation's replay; a step run again after a pause replaces its part.
+LOAD_PART = """
+SELECT data FROM simulation.run_replay_part WHERE run_id = %(id)s::uuid AND part = %(part)s
+"""
+
 PART = """
 INSERT INTO simulation.run_replay_part (run_id, part, data)
 SELECT id, %(part)s, %(data)s FROM simulation.run WHERE id = %(id)s::uuid AND status = 'running'
@@ -210,7 +220,7 @@ def _simulation(
     them, all when it is missing), then those only the demand model's zones need; the road simulator takes the
     first, the demand model all.
     """
-    from mobsim_worker.jobs.simulation import run_simulation  # noqa: PLC0415
+    from mobsim_worker.jobs.simulation import RIDERSHIP_PART, run_simulation  # noqa: PLC0415
 
     net = json.loads(network or "{}")
     own = json.loads(lines or "{}")
@@ -231,29 +241,90 @@ def _simulation(
     def save_part(name: str, data: bytes) -> None:
         conn.execute(PART, {"id": run_id, "part": name, "data": data})
 
+    def load_part(name: str) -> bytes | None:
+        row = conn.execute(LOAD_PART, {"id": run_id, "part": name}).fetchone()
+        return bytes(row[0]) if row is not None else None
+
     demand = settings.get("demand") or {}
+    # The rail lines the kernels are built from: with the stops' dwells from the Ridership step's riders once
+    # it has run (``jobs/dwells.py``), in place of those the page worked out before.
+    dwell_plan = own.get("dwell_plan")
+    lines_now = {"rail": rail_lines}
+
+    def apply_dwells(found: dict[str, Any]) -> None:
+        if not isinstance(dwell_plan, dict) or not rail_lines:
+            return
+        try:
+            lines_now["rail"] = with_stop_dwells(rail_lines, plan_dwells(dwell_plan, found))
+        except Exception as e:  # noqa: BLE001 - the dwells are extra: the page's stay without them
+            log.warning("simulation_ridership_dwells_failed", run_id=run_id, error=str(e))
+
+    done_before = list((before or {}).get("steps_done") or []) if isinstance(before, dict) else []
+    if "ridership" in done_before and isinstance(dwell_plan, dict):
+        # A run paused after its Ridership step: its riders are in the saved part.
+        try:
+            saved = load_part(RIDERSHIP_PART)
+            if saved:
+                apply_dwells(json.loads(gzip.decompress(saved)))
+        except Exception as e:  # noqa: BLE001 - the dwells are extra: the page's stay without them
+            log.warning("simulation_ridership_dwells_failed", run_id=run_id, error=str(e))
     ridership = None
     if isinstance(bundle, str) and bundle:
 
-        def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
-            """The Ridership step: the demand model, quick in a test of one period (``demand/quick.py``)."""
-            outcome, found, _files = run_demand_job(
+        def ridership(rep: Any) -> tuple[str, dict[str, Any], dict[str, Any] | None]:
+            """The Ridership step: the demand model, quick in a test of one period (``demand/quick.py``).
+
+            Its car trips (``od.omx``) come back as the road simulator's matrix, for the street peaks.
+            """
+            values = demand.get("values") or {}
+            outcome, found, files = run_demand_job(
                 network,
                 bundle,
                 {
-                    "values": demand.get("values") or {},
+                    "values": values,
                     **({"quick": True} if demand.get("quick") else {}),
                     **({"observed": demand["observed"]} if demand.get("observed") else {}),
                 },
                 rep,
             )
-            return outcome, found
+            if outcome == "done":
+                apply_dwells(found)
+            od_file = next((f for f in files if f.name == "od.omx"), None)
+            od = od_file.content if od_file is not None else None
+            if outcome == "done" and od_file is not None and not demand.get("quick"):
+                # The full model's trips, for a line design based on this simulation (``line_design.py``).
+                try:
+                    conn.execute(
+                        SAVE_FILE_ONCE,
+                        {
+                            "id": run_id,
+                            "name": od_file.name,
+                            "media_type": od_file.media_type,
+                            "content": od_file.content,
+                        },
+                    )
+                except Exception as e:  # noqa: BLE001 - the trips are extra: the simulation stands without them
+                    log.warning("simulation_ridership_trips_failed", run_id=run_id, error=str(e))
+            cars = None
+            if outcome == "done" and od is not None:
+                from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415
+
+                try:
+                    cars = demand_matrix.car_matrix(
+                        demand_matrix.DemandRun("done", dict(values), list(found.get("zones") or []), od)
+                    )
+                except Exception as e:  # noqa: BLE001 - the matrix is extra: the riders stand without it
+                    # No zone centres, or an od.omx that cannot be read: the street peaks keep the streets'
+                    # peak values.
+                    log.warning("simulation_ridership_cars_failed", run_id=run_id, error=str(e))
+                    cars = None
+            return outcome, found, cars
 
     sim = dict(settings.get("simulation") or {})
     if settings.get("ridershipNote"):
         sim["ridership_note"] = settings["ridershipNote"]
     return run_simulation(
-        (lambda n, own_lines=None: loader(n, own_lines or rail_lines)) if rail else None,
+        (lambda n, own_lines=None: loader(n, own_lines or lines_now["rail"])) if rail else None,
         rail,
         {**sim, "plan": settings.get("plan"), "params": settings.get("params") or {}},
         reporter,
@@ -263,6 +334,7 @@ def _simulation(
         tiles,
         before if isinstance(before, dict) else None,
         ridership,
+        load_part,
     )
 
 

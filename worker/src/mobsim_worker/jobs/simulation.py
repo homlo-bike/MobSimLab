@@ -61,8 +61,15 @@ RIDERSHIP_PART = "ridership-result"
 #: Saves a part of the run (its name and gzipped JSON) as soon as its step is done.
 SavePart = Callable[[str, bytes], None]
 
-#: Runs the demand model for the Ridership step: reporter → outcome, result.
-RidershipRunner = Callable[[Any], tuple[str, dict[str, Any]]]
+#: Runs the demand model for the Ridership step: reporter → outcome, result, and its car trips as the road
+#: simulator's matrix (``demand_matrix.car_matrix``), or None when it gave none.
+RidershipRunner = Callable[[Any], tuple[str, dict[str, Any], dict[str, Any] | None]]
+
+#: Reads a part the run saved (gzipped JSON), or None when it has none of that name.
+LoadPart = Callable[[str], bytes | None]
+
+#: The part that keeps the Ridership step's car trips for the street peaks, so a resumed run still has them.
+CARS_PART = "ridership-cars"
 
 
 class _StepReporter:
@@ -169,6 +176,7 @@ def run_simulation(
     tiles: list[str] | None = None,
     before: Mapping[str, Any] | None = None,
     ridership: RidershipRunner | None = None,
+    load_part: LoadPart | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run a simulation, or go on with a paused one.
 
@@ -186,7 +194,9 @@ def run_simulation(
         scenario: The road simulator's scenario (street lines, depots, street setup, traffic), or None.
         tiles: The street tiles the scenario needs.
         before: The result saved when the run was paused: its finished steps are not run again.
-        ridership: Runs the demand model for the Ridership step; None without a demand model input.
+        ridership: Runs the demand model for the Ridership step; None without a demand model input. Its car
+            trips are the street peaks' background traffic when the scenario has no car matrix of its own.
+        load_part: Reads a saved part, for the car trips of a Ridership step done before the run was paused.
 
     Returns:
         ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
@@ -236,6 +246,15 @@ def run_simulation(
             return kernel(own)
         return factory(net, own) if own is not None else factory(net)  # type: ignore[misc]
 
+    # Each street peak's run starts its warm-up before the peak (the road job's ``warmup_s``, 30 min by
+    # default), and its background cars drive from then on.
+    warmup = float(dict(settings.get("road") or {}).get("warmup_s", 1800.0))
+    road_windows = [(float(s["from_s"]) - warmup, float(s["to_s"])) for s in steps if s["kind"] == "road"]
+    cars: dict[str, Any] | None = None
+    if CARS_PART in result["parts"] and load_part is not None:
+        saved = load_part(CARS_PART)
+        cars = json.loads(gzip.decompress(saved)) if saved else None
+
     total = len(steps)
     for n, step in enumerate(steps, start=1):
         if step["key"] in result["steps_done"]:
@@ -250,7 +269,7 @@ def run_simulation(
             if ridership is None:  # steps_of leaves the step out without a demand model input
                 continue
             try:
-                outcome, found = ridership(inner)
+                outcome, found, matrix = ridership(inner)
             except (ValueError, RuntimeError) as e:
                 # The demand model refused its input, or this worker has none: the rest of the simulation runs
                 # without it, and the note says why.
@@ -264,6 +283,11 @@ def run_simulation(
                 if RIDERSHIP_PART not in result["parts"]:
                     result["parts"].append(RIDERSHIP_PART)
                 result["ridership"] = {k: found[k] for k in RIDERSHIP_SUMMARY if k in found}
+                cars = _peak_cars(matrix, road_windows)
+                if cars is not None:
+                    save_part(CARS_PART, gzip.compress(json.dumps(cars).encode()))
+                    if CARS_PART not in result["parts"]:
+                        result["parts"].append(CARS_PART)
         elif kind == "calendar":
             outcome, cal = run_calendar(
                 calendar_kernel if has_rail else None,
@@ -294,6 +318,10 @@ def run_simulation(
             result["capacity"][step["period"]] = cap
         elif kind == "road":
             wanted = _peak_scenario(scenario or {}, settings, step["peak"])
+            traffic = dict(wanted.get("traffic") or {})
+            if cars is not None and not traffic.get("matrix"):
+                # The street peaks drive the Ridership step's car trips (cars an hour between its zones).
+                wanted["traffic"] = {**traffic, "matrix": cars}
             if checks.get("conflicts"):
                 wanted["conflicts"] = wanted.get("conflicts") or {}
             else:
@@ -315,6 +343,20 @@ def run_simulation(
         result["verdict"] = _verdict(result)
         reporter.report({**shown, "done": True}, result)
     return "done", result
+
+
+def _peak_cars(matrix: Mapping[str, Any] | None, windows: list[tuple[float, float]]) -> dict[str, Any] | None:
+    """The car matrix's periods that overlap a street peak; None without a matrix, peak or car trip in it."""
+    if not matrix or not windows:
+        return None
+    periods = [
+        p
+        for p in matrix.get("periods") or []
+        if any(float(p["from_s"]) < b and a < float(p["to_s"]) for a, b in windows) and p.get("trips")
+    ]
+    if not periods:
+        return None
+    return {"zones": list(matrix.get("zones") or []), "periods": periods}
 
 
 def _peak_scenario(scenario: Mapping[str, Any], settings: Mapping[str, Any], peak: str) -> dict[str, Any]:

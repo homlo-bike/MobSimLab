@@ -81,4 +81,7 @@ export const adviceNl = {
   "advice.road.spot.junction": "Stilstaan op {place}: {min} min verloren in totaal ({lines})",
   "advice.road.spot.junctionFix":
     "Voertuigen staan stil op dit kruispunt, wachtend om af te slaan of tot de uitgang vrij is. Een eigen rijstrook tot daar, of een aparte afslagfase bij de verkeerslichten, helpt.",
+  "advice.road.spot.level_crossing": "Wachten op treinen bij {place}: in totaal {min} min verloren ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "De lijnen wachten hier terwijl de bomen voor treinen dicht zijn. Een brug of onderdoorgang voor de straat of het spoor, of een route over een andere straat, voorkomt het wachten.",
 } satisfies AdviceMessages;

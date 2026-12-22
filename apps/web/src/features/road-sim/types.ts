@@ -150,8 +150,42 @@ export interface RoadScenario {
   signal_plan?: SignalPlan;
   /** The junction report's HCM values (`road.junction_*`). */
   junction_report?: JunctionValues;
+  /** Where the planned railway crosses a street, with when its trains close it (`crossings.ts`). */
+  level_crossings?: RoadLevelCrossing[];
   /** The second peak of a run of both peaks: its lines with their departures in that peak. */
   second?: { lines: RoadLine[] };
+}
+
+/** A level crossing of a road run: where the railway crosses a street, and when its trains close it. */
+export interface RoadLevelCrossing {
+  /** The track topology's id (`lc{track}-{way}-{n}`). */
+  id: string;
+  /** The street's OSM way. */
+  way: number;
+  street: string;
+  lonlat: LonLat;
+  protection: "barriers" | "traffic_signals";
+  /** When the street is closed, `[start, end]` s after midnight, in time order. */
+  closures: [number, number][];
+}
+
+/** What a level crossing did in a run. */
+export interface RoadCrossingResult {
+  /** The topology ids of the crossings at this place (two railway lines side by side are one place). */
+  ids: string[];
+  street: string;
+  lonlat: LonLat;
+  protection: string;
+  /** Times the street was closed in the run. */
+  closures: number;
+  /** Seconds closed in the run. */
+  closed_s: number;
+  /** Most vehicles waiting at it at once. */
+  max_queue: number;
+  /** Seconds the street line vehicles lost waiting there, all together. */
+  lines_lost_s: number;
+  /** The lines (their index) that waited there. */
+  lines: number[];
 }
 
 /** The corridors' signal plans a road run uses (#282). */
@@ -350,6 +384,18 @@ export interface RoadLineResult {
     min_charge_share: number | null;
     ran_out: number;
   };
+  /**
+   * The depot runs as driven, found in traffic, next to the drawn ones (worker `depot_routes`): mean metres
+   * per vehicle from the slot to the first stop and back (null: not driven or not drawn), and how many times
+   * a vehicle took another way than planned. Absent without a depot, and in runs saved before.
+   */
+  depot_runs?: {
+    out_m: number | null;
+    out_drawn_m: number | null;
+    in_m: number | null;
+    in_drawn_m: number | null;
+    rerouted: number;
+  };
 }
 
 export interface RoadEvent {
@@ -472,12 +518,16 @@ export interface PeakResult {
   junctions?: JunctionReport[];
   priority?: PriorityResult;
   corridors?: CorridorResult[];
+  level_crossings?: RoadCrossingResult[];
   run: RoadResult["run"];
 }
 
 export interface RoadHotspot {
-  /** `signal`: waiting at a red light; `street`: standing in traffic; `junction`: standing inside a junction. */
-  kind: "signal" | "street" | "junction";
+  /**
+   * `signal`: waiting at a red light; `street`: standing in traffic; `junction`: standing inside a junction;
+   * `level_crossing`: waiting for a train.
+   */
+  kind: "signal" | "street" | "junction" | "level_crossing";
   /** The street's name, empty when OSM gives none. */
   name: string;
   lonlat: LonLat;
@@ -514,6 +564,8 @@ export interface RoadResult {
   priority?: PriorityResult;
   /** The corridors' signal plans with and without (only runs with a corridor plan). */
   corridors?: CorridorResult[];
+  /** The level crossings where trains closed the street (only runs with level crossings). */
+  level_crossings?: RoadCrossingResult[];
   /** The second peak of a run of both peaks. */
   second?: PeakResult;
   run: {

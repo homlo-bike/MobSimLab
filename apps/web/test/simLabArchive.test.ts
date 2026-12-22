@@ -37,7 +37,7 @@ vi.mock("../src/features/railways/serviceLines", async (orig) => ({
   ],
 }));
 
-const { archiveSimulation, simulationDwells, simulationLoads, simulationTest } =
+const { archiveSimulation, simulationDwellPlan, simulationDwells, simulationLoads, simulationTest } =
   await import("../src/features/sim-lab/archive");
 const { networkKey } = await import("../src/features/capacity/testSummary");
 
@@ -113,5 +113,25 @@ describe("passenger loads of a simulation with the ridership estimates", () => {
     const quiet = await simulationDwells({ ...inputs, ownBoardings: {} }, w);
     expect(quiet.m1!.every((d) => d === null)).toBe(true);
     expect(await simulationDwells({ ...inputs, railway: null }, w)).toEqual({});
+  });
+
+  it("sends the server what it works the dwells out from with the simulation's own riders", async () => {
+    const plan = await simulationDwellPlan(busy, w);
+    expect(plan).toMatchObject({ window: w, shares: { peak_hour: expect.any(Number) } });
+    expect(plan!.lines[0]).toMatchObject({
+      id: "m1",
+      sequences: [
+        ["A", "B", "C"],
+        ["C", "B", "A"],
+      ],
+      boardings: { A: 60000, B: 30000, C: 60000 },
+      // The planner's own numbers stay; the demand model's riders replace the rest.
+      own: ["A", "B", "C"],
+      lines_at: { A: 1, B: 1, C: 1 },
+      train_length_m: 100,
+      usual_s: 30,
+      peak_headway_s: 600,
+    });
+    expect(await simulationDwellPlan({ ...inputs, railway: null }, w)).toBeNull();
   });
 });

@@ -69,6 +69,13 @@ export interface SavedStreetLine {
   view: LineView;
   /** Fingerprint of what `view` was routed from (`routeKey`); absent on lines saved before it was kept. */
   routedWith?: string;
+  /**
+   * The dead run on the streets from each depot the line's vehicle fits, as the tool last routed it: the shortest
+   * pull-out from the depot's exit gates (`exits`, as they were) to one of the line's terminals, m. The depot step
+   * chooses the line's depot by it (features/depots/fleetHomes.ts); an entry whose depot's gates have moved since
+   * is not used. Absent on lines saved before, and for depots off the streets the tool had loaded.
+   */
+  deadRuns?: { depot: string; exits: LonLat[]; m: number }[];
 }
 
 /** What a street line's route depends on besides the line itself, as the tool applies it (JSON texts). */

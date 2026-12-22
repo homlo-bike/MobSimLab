@@ -27,6 +27,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.network import sumo_binary
 from mobsim_worker.jobs.road.service import LinePlan, TransitVehicle
 
@@ -78,6 +79,13 @@ class Watch:
     distance_m: float = 0.0
     arrived: bool = False
     last_lonlat: tuple[float, float] | None = None
+    #: For a vehicle parked in its depot slot from the start (``depot_parking``): when it left the slot, and
+    #: when it stood in its slot again (or was taken out of the run on its depot lane), s.
+    left_slot_s: float | None = None
+    back_s: float | None = None
+    #: Battery energy used and given back before it left its slot, Wh (not counted).
+    consumed_before_wh: float = 0.0
+    regenerated_before_wh: float = 0.0
 
 
 @dataclass
@@ -96,6 +104,10 @@ class Hotspot:
     """Seconds lost there by all street line vehicles together."""
     lines: set[int] = field(default_factory=set)
     """The lines whose vehicles lost time there."""
+    period_lost_s: float = 0.0
+    """The part of ``lost_s`` in the reported period (``run_sumo``'s ``period``)."""
+    period_lines: set[int] = field(default_factory=set)
+    """The lines whose vehicles lost time there in the reported period."""
 
 
 @dataclass
@@ -149,6 +161,7 @@ def run_sumo(
     should_stop: Callable[[], bool],
     conflicts: ConflictLimits | None = None,
     each_step: Callable[[Any, float, float], None] | None = None,
+    period: tuple[float, float] | None = None,
 ) -> SimOutcome:
     """Run SUMO from ``begin`` until every street line vehicle has arrived, or ``end``.
 
@@ -164,6 +177,8 @@ def run_sumo(
         conflicts: The limits below which an encounter of two vehicles is a conflict; with ``files["ssm"]``
             SUMO's SSM device writes them there. None: conflicts are not looked for.
         each_step: Called after each step with libsumo, the time and the step length (the junction report).
+        period: The period the results report (from, to), s; the hotspots also add up the time lost in it.
+            None: the whole run.
 
     Returns:
         What happened.
@@ -240,20 +255,43 @@ def run_sumo(
         next_check = begin + CAR_CHECK_EVERY_S
         last_wall = -PROGRESS_MIN_WALL_S
         active: set[str] = set()
+        parked: set[str] = set()
         left = set(watches)
         while t < end:
             libsumo.simulationStep()
             t = float(libsumo.simulation.getTime())
             for vid in libsumo.simulation.getDepartedIDList():
                 if vid in watches:
-                    active.add(vid)
+                    # A vehicle parked in its depot slot is watched once it leaves it (depot_parking).
+                    (parked if watches[vid].vehicle.parks else active).add(vid)
                 else:
                     inserted_bg += 1
+            for vid in list(parked):
+                if t >= watches[vid].vehicle.depart and not libsumo.vehicle.getStopState(vid) & 1:
+                    parked.discard(vid)
+                    active.add(vid)
+                    watches[vid].left_slot_s = t
+                    if vid in energy_ids:
+                        _leave_slot_charged(libsumo, vid, watches[vid])
             for vid in libsumo.simulation.getArrivedIDList():
                 if vid in watches:
                     active.discard(vid)
                     left.discard(vid)
                     watches[vid].arrived = True
+            for vid in [v for v in active if watches[v].vehicle.parks and watches[v].vehicle.parks_back]:
+                w = watches[vid]
+                back = _parked_back(libsumo, vid, w.vehicle)
+                if not back and _held_up_at_slot(libsumo, vid, w, t):
+                    # Held up on its depot lane by a vehicle standing short of its slot (the vehicles came
+                    # back in another order than planned): it is back, and leaves the run so it does not
+                    # block the lane for the ones behind it.
+                    libsumo.vehicle.remove(vid)
+                    back = True
+                if back:
+                    active.discard(vid)
+                    left.discard(vid)
+                    w.arrived = True
+                    w.back_s = t
             teleports += int(libsumo.simulation.getStartingTeleportNumber())
             collisions += int(libsumo.simulation.getCollidingVehiclesNumber())
             frame = t >= next_frame
@@ -263,12 +301,13 @@ def run_sumo(
                 at_stop = bool(libsumo.vehicle.getStopState(vid) & 1)
                 if speed < STANDING_MPS and not at_stop:
                     tls = libsumo.vehicle.getNextTLS(vid)
-                    red = bool(tls) and tls[0][2] <= SIGNAL_NEAR_M and tls[0][3] not in ("G", "g")
+                    red = _held_by_light(libsumo, vid, tls)
                     if red:
                         w.lost_signals_s += step_s
                     else:
                         w.lost_traffic_s += step_s
-                    _lose(libsumo, hotspots, vid, w, step_s, str(tls[0][0]) if red else None)
+                    in_period = period is None or period[0] <= t < period[1]
+                    _lose(libsumo, hotspots, vid, w, step_s, str(tls[0][0]) if red else None, in_period)
                     if w.stood_since is None:
                         w.stood_since = t
                     elif not w.gridlocked and not red and t - w.stood_since >= GRIDLOCK_S:
@@ -362,14 +401,22 @@ def run_sumo(
 
 
 def _lose(
-    libsumo: Any, hotspots: dict[str, Hotspot], vid: str, w: Watch, step_s: float, signal: str | None
+    libsumo: Any,
+    hotspots: dict[str, Hotspot],
+    vid: str,
+    w: Watch,
+    step_s: float,
+    signal: str | None,
+    in_period: bool = True,
 ) -> None:
     """Add a step that a street line vehicle stood outside its stops to the place where it stood.
 
-    ``signal`` is the red traffic light it waits at, None when it stands in traffic.
+    ``signal`` is the red traffic light it waits at, None when it stands in traffic; ``in_period`` whether the
+    step is in the reported period.
     """
     if signal is not None:
-        key, kind, ref = f"signal:{signal}", "signal", signal
+        kind = "level_crossing" if is_crossing_light(signal) else "signal"
+        key, ref = f"signal:{signal}", signal
     else:
         ref = str(libsumo.vehicle.getRoadID(vid))
         kind = "junction" if ref.startswith(":") else "street"
@@ -383,6 +430,9 @@ def _lose(
         h = hotspots[key] = Hotspot(kind=kind, ref=ref, name=name, lonlat=(round(lon, 6), round(lat, 6)))
     h.lost_s += step_s
     h.lines.add(w.vehicle.line)
+    if in_period:
+        h.period_lost_s += step_s
+        h.period_lines.add(w.vehicle.line)
 
 
 def hotspot_list(hotspots: Mapping[str, Hotspot]) -> list[dict[str, Any]]:
@@ -401,13 +451,68 @@ def hotspot_list(hotspots: Mapping[str, Hotspot]) -> list[dict[str, Any]]:
     ]
 
 
+#: How far back from a closed level crossing a queue still waits for the train, m (beyond ``SIGNAL_NEAR_M``).
+CROSSING_QUEUE_M = 1000.0
+
+#: Largest gap to the vehicle ahead for two standing vehicles to be in one queue, m.
+QUEUE_GAP_M = 10.0
+
+#: A background car queued at a closed level crossing is taken out after standing this long, s: it waits for
+#: the train, but closures run together (trains close behind one another) must not pile cars up without end.
+CROSSING_STUCK_S = 900.0
+
+
+def _held_by_light(libsumo: Any, vid: str, tls: Sequence[Any]) -> bool:
+    """Whether a standing vehicle waits for the light ahead (``tls`` is its ``getNextTLS``).
+
+    That is a red light close by, or a closed level crossing whose queue reaches back to the vehicle: each
+    vehicle ahead of it up to the crossing stands, bumper to bumper, and waits for the same light.
+    """
+    if not tls:
+        return False
+    tl, dist, state = str(tls[0][0]), float(tls[0][2]), str(tls[0][3])
+    if state in ("G", "g"):
+        return False
+    if dist <= SIGNAL_NEAR_M:
+        return True
+    if not is_crossing_light(tl) or dist > CROSSING_QUEUE_M:
+        return False
+    cur = vid
+    for _ in range(int(CROSSING_QUEUE_M / 5)):
+        lead = libsumo.vehicle.getLeader(cur, dist)
+        if not lead or not lead[0] or float(lead[1]) > QUEUE_GAP_M:
+            return False
+        cur = str(lead[0])
+        if float(libsumo.vehicle.getSpeed(cur)) >= STANDING_MPS:
+            return False
+        ahead = libsumo.vehicle.getNextTLS(cur)
+        if not ahead or str(ahead[0][0]) != tl:
+            return False
+        dist = float(ahead[0][2])
+        if dist <= SIGNAL_NEAR_M:
+            return True
+    return False
+
+
 def _clear_stuck_cars(libsumo: Any, watches: Mapping[str, Watch]) -> int:
-    """Take out the background cars that have stood for ``CAR_STUCK_S``; return how many."""
+    """Take out the background cars that have stood for ``CAR_STUCK_S``; return how many.
+
+    Cars queued at a closed level crossing are waiting for the train, not stuck: they stay up to
+    ``CROSSING_STUCK_S``.
+    """
     n = 0
     for vid in libsumo.vehicle.getIDList():
-        if vid not in watches and float(libsumo.vehicle.getWaitingTime(vid)) >= CAR_STUCK_S:
-            libsumo.vehicle.remove(vid)
-            n += 1
+        if vid in watches:
+            continue
+        waited = float(libsumo.vehicle.getWaitingTime(vid))
+        if waited < CAR_STUCK_S:
+            continue
+        if waited < CROSSING_STUCK_S:
+            nxt = libsumo.vehicle.getNextTLS(vid)
+            if nxt and is_crossing_light(str(nxt[0][0])) and _held_by_light(libsumo, vid, nxt):
+                continue
+        libsumo.vehicle.remove(vid)
+        n += 1
     return n
 
 
@@ -421,8 +526,10 @@ def _energy(libsumo: Any, vid: str, w: Watch, t: float, events: list[dict[str, A
     if w.capacity_wh <= 0:
         w.capacity_wh = float(get(vid, "device.battery.capacity") or 0.0)
     charge = _charge(libsumo, vid)
-    w.consumed_wh = float(get(vid, "device.battery.totalEnergyConsumed") or 0.0)
-    w.regenerated_wh = float(get(vid, "device.battery.totalEnergyRegenerated") or 0.0)
+    w.consumed_wh = float(get(vid, "device.battery.totalEnergyConsumed") or 0.0) - w.consumed_before_wh
+    w.regenerated_wh = (
+        float(get(vid, "device.battery.totalEnergyRegenerated") or 0.0) - w.regenerated_before_wh
+    )
     w.min_charge_wh = charge if w.min_charge_wh is None else min(w.min_charge_wh, charge)
     if charge <= 0.0 and not w.energy_out:
         w.energy_out = True
@@ -558,6 +665,7 @@ def read_conflicts(
     limits: ConflictLimits,
     locate: Callable[[float, float], ConflictPlace | None],
     line_of: Mapping[str, int],
+    parked: Callable[[str, float], bool] | None = None,
 ) -> dict[str, Any] | None:
     """Count the conflicts SUMO's SSM device wrote: for the run, by kind and by place.
 
@@ -571,6 +679,8 @@ def read_conflicts(
         limits: The limits the run was made with.
         locate: The place of a longitude and latitude, or None when it is off the network.
         line_of: Street line vehicles by id, with their line's index.
+        parked: Whether a vehicle stood in its depot slot at a time (``in_slot``); encounters with a vehicle
+            standing there are not conflicts.
 
     Returns:
         ``limits``, ``total``, ``by_kind``, ``with_lines`` (conflicts a street line vehicle was in) and
@@ -606,6 +716,13 @@ def read_conflicts(
         pair = (min(ego, foe), max(ego, foe), c.get("begin", ""))
         if pair in seen:
             continue
+        if parked is not None:
+            try:
+                at_s = float(c.get("begin", "nan"))
+            except ValueError:
+                at_s = math.nan
+            if math.isfinite(at_s) and (parked(ego, at_s) or parked(foe, at_s)):
+                continue
         hit = (
             passed(c.find("minTTC"), True, limits.ttc_s)
             or passed(c.find("maxDRAC"), False, limits.drac_mps2)
@@ -647,6 +764,55 @@ def read_conflicts(
         "with_lines": with_lines,
         "places": [{**p, "lines": sorted(p["lines"])} for _, p in top],
     }
+
+
+def _leave_slot_charged(libsumo: Any, vid: str, w: Watch) -> None:
+    """Start a battery vehicle's service full, as planned, when it leaves its depot slot.
+
+    Standing in its slot from the start of the run it drew its auxiliary power the whole time; in the depot
+    it would have been on the charger. What it used there is not counted.
+    """
+    get = libsumo.vehicle.getParameter
+    capacity = float(get(vid, "device.battery.capacity") or 0.0)
+    if capacity > 0:
+        libsumo.vehicle.setParameter(vid, "device.battery.chargeLevel", f"{capacity:.0f}")
+    w.consumed_before_wh = float(get(vid, "device.battery.totalEnergyConsumed") or 0.0)
+    w.regenerated_before_wh = float(get(vid, "device.battery.totalEnergyRegenerated") or 0.0)
+
+
+#: How long a vehicle coming back may stand on its depot lane short of its slot before it counts as back, s.
+HELD_UP_AT_SLOT_S = 120.0
+
+
+def _held_up_at_slot(libsumo: Any, vid: str, w: Watch, t: float) -> bool:
+    """Whether a vehicle coming back has stood on its depot lane, off a stop, for ``HELD_UP_AT_SLOT_S``."""
+    v = w.vehicle
+    if not v.route or libsumo.vehicle.getRoadID(vid) != v.route[-1]:
+        return False
+    if libsumo.vehicle.getStopState(vid) & 1 or float(libsumo.vehicle.getSpeed(vid)) >= STANDING_MPS:
+        return False
+    # Only after its service, with the depot stop all it has left (it leaves on the same lane).
+    if len(libsumo.vehicle.getStops(vid)) > 1:
+        return False
+    return w.stood_since is not None and t - w.stood_since >= HELD_UP_AT_SLOT_S
+
+
+def in_slot(w: Watch, t: float) -> bool:
+    """Whether a vehicle parked in its depot slot from the start of the run stands there at ``t``."""
+    if not w.vehicle.parks:
+        return False
+    if w.left_slot_s is None or t < w.left_slot_s:
+        return True
+    return w.back_s is not None and t >= w.back_s
+
+
+def _parked_back(libsumo: Any, vid: str, v: TransitVehicle) -> bool:
+    """Whether a vehicle that parks back in its depot slot (``depot_parking``) stands there now."""
+    if not libsumo.vehicle.getStopState(vid) & 1 or not v.route:
+        return False
+    if libsumo.vehicle.getRoadID(vid) != v.route[-1]:
+        return False
+    return len(libsumo.vehicle.getStops(vid)) <= 1
 
 
 def read_stops(path: str) -> list[dict[str, str]]:

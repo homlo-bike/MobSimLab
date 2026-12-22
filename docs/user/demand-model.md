@@ -19,11 +19,15 @@ The **Summary** shows the people, jobs and trips a weekday of the zones (the tri
 
 ## Running
 
-Before a run, **Riders** shows the Tables tab's quick estimate: riders a weekday per line and the busiest stops. **Run** sends the zones, the published lines (their stopping patterns, running times and headways in each period) and the country's GDP per person and price level to the server, which adds the OpenStreetMap streets around the zones. A run of a few hundred zones takes about a minute.
+The model runs as part of **Run simulation** in the Simulator; the Demand model section has no run button of its own. Until a full simulation has run, **Riders** shows the Tables tab's quick estimate: riders a weekday per line and the busiest stops. Demand runs made before, or started by the [AI agents](ai-agents.md), stay readable under **Saved runs**; **Back to simulation** shows the simulation's riders again.
 
 ### In a simulation
 
-With **Ridership estimates** checked, **Run simulation** in the Simulator runs the demand model first, on the server, as the step **Ridership**: the same zones, published lines and settings as a run here. A full simulation runs the full model. A one-period test runs a quick estimate: the zones are grouped into at most 200 squares (each keeps the people and jobs of its zones), the road assignment stops at a relative gap of 1 %, and the appraisal's users' benefit is left out; it takes seconds instead of a minute. The simulation's result says the day's trips and how many of them go by public transport. A full run is calibrated to the observed figures, as here; a quick estimate is not. When the model cannot run (no zones, zones over too large an area for one run, or their streets cannot load), the rest of the simulation still runs and its result says why. For now the passenger loads still come from the run picked under **Use this run for ridership**, or the estimate.
+With **Ridership estimates** checked, **Run simulation** in the Simulator runs the demand model first, on the server, as the step **Ridership**. It sends the zones, the published lines (their stopping patterns, running times and headways in each period) and the country's GDP per person and price level, and the server adds the OpenStreetMap streets around the zones. A full simulation runs the full model. A one-period test runs a quick estimate: the zones are grouped into at most 200 squares (each keeps the people and jobs of its zones), the road assignment stops at a relative gap of 1 %, and the appraisal's users' benefit is left out; it takes seconds instead of a minute. The simulation's result says the day's trips and how many of them go by public transport. A full run is calibrated to the observed figures; a quick estimate is not. When the model cannot run (no zones, zones over too large an area for one run, or their streets cannot load), the rest of the simulation still runs and its result says why. The street peaks of the simulation drive the model's car trips as their background traffic (the periods that overlap each peak and its warm-up), unless the street lines' traffic has a car matrix of its own.
+
+The riders of the latest finished full simulation with a Ridership step are the project's ridership: everything listed under [Using the results as the project's ridership](#using-the-results-as-the-projects-ridership) takes them. A one-period test's quick estimate never counts.
+
+The trains of the simulation stand at each station as long as the simulation's own riders need: once the Ridership step has run, its boardings at each station (shared among the lines that call there) replace the estimate the page worked the dwells out from, as in the [Simulator](simulator.md#passenger-loads) (boardings you typed for a station still come first). The dwell of each station is the longest of the period's hours, or of the morning peak in a full simulation.
 
 ## Cycling, walking and getting to the stops
 
@@ -42,17 +46,17 @@ Riders avoid full vehicles. When a line's places per vehicle are known (a train'
 
 ## Results
 
-After a run, **Riders** shows for each line the boardings a weekday, the peak load an hour and the busiest stretch of the day, and the busiest stops. The run also keeps each section's load factor by period (riders over places) for the system test, and the pairs of zones public transport serves badly for [Suggest lines](street-line-tool.md#suggest-lines) in the street line tool.
+After a full simulation, **Riders** shows for each line the boardings a weekday, the peak load an hour and the busiest stretch of the day, and the busiest stops. The Ridership step also keeps each section's load factor by period (riders over places) for the system test, and the pairs of zones public transport serves badly for [Suggest lines](street-line-tool.md#suggest-lines) in the street line tool.
 
 ## Using the results as the project's ridership
 
-Under a finished run, **Use this run for ridership** makes its boardings the project's ridership instead of the Tables tab's formula estimate:
+The riders of the latest full simulation with a Ridership step (see [In a simulation](#in-a-simulation)) are the project's ridership instead of the Tables tab's formula estimate:
 
 - the benefit tables' **Riders a weekday** and **Boardings a year**, per line, per mode and in total (the model's number is the medium value; low and high keep the formula's spread);
 - the service table's **Riders a day** column;
 - the fare revenue table, which spreads each line's trips over its stations with the model's boardings;
-- the system test's passenger loads: each line the run has takes its riders on each section from the run, with changes between lines and crowding ([Simulator](simulator.md#passenger-loads)).
+- the system test's passenger loads: each line the simulation has takes its riders on each section from it, with changes between lines and crowding ([Simulator](simulator.md#passenger-loads)).
 
-If you change the timetable after the run, a line that now runs more or fewer departures a weekday keeps the run's ridership moved by the **frequency elasticity** (+0.5 by default, from Levinson and colleagues' Fundamentals of Transportation; Project preferences → All parameters → Benefits): twice the departures gives about 1.41 times the boardings (2 ^ 0.5). The benefit tables then say the ridership is adjusted for frequency, not a full demand run, and the appraisal moves the line's users' benefit and vehicle-km saved with it. Run the demand model again for its full result. Runs made before this was added are not adjusted.
+If you change the timetable after the simulation, a line that now runs more or fewer departures a weekday keeps the simulation's ridership moved by the **frequency elasticity** (+0.5 by default, from Levinson and colleagues' Fundamentals of Transportation; Project preferences → All parameters → Benefits): twice the departures gives about 1.41 times the boardings (2 ^ 0.5). The benefit tables then say the ridership is adjusted for frequency, not a full demand run, and the appraisal moves the line's users' benefit and vehicle-km saved with it. Run the simulation again for the model's full result. Runs made before this was added are not adjusted.
 
-Boardings you typed for a stop in the system test still come first. **Go back to the formula estimate** undoes the choice.
+Boardings you typed for a stop in the system test still come first.

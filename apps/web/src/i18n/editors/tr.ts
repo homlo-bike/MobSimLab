@@ -409,7 +409,7 @@ export const editorsTr = {
   "rail.hint.turnout":
     "Ayrılma (veya çift hat ayrılması) yerleştirmek ve kolunu çizmek için bir raya tıklayın.",
   "rail.hint.branch":
-    "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Başka bir makas koymak için aynı hatta yeniden tıklayın; Esc makası kolsuz bırakır.",
+    "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Makası bunun yerine oraya koymak için aynı hatta yeniden tıklayın; Esc makası kaldırır.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -472,6 +472,7 @@ export const editorsTr = {
   "rail.say.missedStationEnd":
     "Yolu bağlamak için tam olarak bir istasyon ucuna tıklayın. Uçlara denk getirmek zorsa yakınlaştırın.",
   "rail.say.trackFinished": "Başka bir araç seçildiği için buraya kadar çizilen hat kaydedildi.",
+  "rail.say.turnoutRemoved": "Yeni makas kaldırıldı, çünkü kolu çizilmedi.",
   "rail.say.clickTrackSignal":
     "Sinyal yerleştirmek için bir raya, istasyon rayına veya makasın sapan koluna tıklayın.",
   "rail.signalsReset": "Sinyaller tasarımdan üretilen hallerine döndürüldü.",
@@ -485,9 +486,9 @@ export const editorsTr = {
   "rail.handle.bend": "Bük",
   "rail.handle.bendHint": "Yana sürükle. Çift dokunuş düzeltir.",
   "rail.handle.endParallel": "Uç: paralel",
-  "rail.handle.endParallelHint": "Daraltmak için dokun",
+  "rail.handle.endParallelHint": "Daraltmak için sürükle",
   "rail.handle.endTaper": "Uç: daraltılmış",
-  "rail.handle.endTaperHint": "Paralel için dokun. Uzunluk için sürükle.",
+  "rail.handle.endTaperHint": "Uzunluk için sürükle",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Daralma {length} m",
   "rail.shape": "Biçim",
@@ -2063,8 +2064,10 @@ export const editorsTr = {
   "suggest.computing": "Hatlar çiziliyor…",
   "suggest.fromDemand":
     "{date} tarihli talep çalıştırmasından: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
+  "suggest.fromSimulation":
+    "{date} tarihli simülasyondan: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
   "suggest.fromEstimate":
-    "Tahmin, kalibre edilmemiş: bölge merkezli tamamlanmış bir talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. Bir talep çalıştırması (Talep bölümü) daha iyi taslaklar verir.",
+    "Tahmin, kalibre edilmemiş: bölge merkezli bir tam simülasyon ya da talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. «Yolcu sayısı» açık bir tam simülasyon daha iyi taslaklar verir.",
   "suggest.areaProject": "proje alanı",
   "suggest.areaView": "harita görünümü",
   "suggest.noArea": "Bakılacak alan yok: proje alanını çizin ya da haritayı kaydırın.",

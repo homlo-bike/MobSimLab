@@ -8,9 +8,11 @@ planned departures from that stop in the run's window, its dwell and layover, an
 - **Short turns.** A departure may make one of the line's short turns (``departure_turns``, ``short_turns``):
   it runs the circuit as far as the turn stop, waits there for its planned departure (the turn counts as an
   end), takes the turn's route to the stop it starts back from and runs the rest of the circuit from there.
-- **Routes.** A vehicle's route is: its depot slot, out of the depot (gate), the pull-out run, its circuits,
-  the rest of the circuit to the pull-in stop, the pull-in run, in through the depot gate, to a slot. Drawn
-  routes are matched to the SUMO edges; gaps are closed with the shortest bus path.
+- **Routes.** A vehicle's route is: its depot slot, out of the depot (gate) to the first stop, its circuits,
+  and from the last stop back in through the depot gate to a slot. The depot runs are the shortest bus path
+  here, and are found again in traffic during the run (``depot_routes``); the drawn pull-out and pull-in runs
+  are only measured. A line without a depot starts and ends where its drawn runs do. Drawn routes are matched
+  to the SUMO edges; gaps are closed with the shortest bus path.
 - **Stops.** Every stop of every trip is a SUMO stop. It lasts the line's dwell or, when the app sends
   ``stop_dwells``, the dwell of that stop in the hour of its planned departure, worked out from the people
   boarding and alighting there (never less than the line's dwell; the timetable keeps the line's dwell, so
@@ -31,6 +33,7 @@ from typing import Any
 
 import structlog
 
+from mobsim_worker.jobs.road.depot_parking import arrange_slots, depot_stop, lane_edge, through_edges
 from mobsim_worker.jobs.road.messages import Msg, Note, msg, note
 from mobsim_worker.jobs.road.network import NoBusLink, RoadNet
 from mobsim_worker.jobs.road.osm import DepotWays
@@ -87,6 +90,22 @@ class TransitVehicle:
     depot: str | None
     #: The short turn each trip makes (an index into the line's ``short_turns``); None: the whole circuit.
     turns: list[int | None] = field(default_factory=list)
+    #: Starts and ends the run parked in a depot slot (``depot_parking``): in the run from its start, standing
+    #: in its slot until it leaves, and back in a slot until the end.
+    parks: bool = False
+    #: The lane of the slot it parks in at the end (with ``arrival_pos``).
+    arrival_lane: str | None = None
+    #: With ``parks``: stands in its slot after its service until the end of the run; False when no slot can
+    #: be reached then, and it leaves the run where its depot lane starts.
+    parks_back: bool = True
+    #: Route edges from its first stop's edge, and from its last stop's edge, to the end of its route (0: no
+    #: depot runs): the depot runs before and after them are routed in traffic (``depot_routes``).
+    first_from_end: int = 0
+    last_from_end: int = 0
+    #: Length of the line's drawn pull-out run to the first stop, and pull-in run from it, m (None: not drawn,
+    #: or not on the run's streets).
+    out_drawn_m: float | None = None
+    in_drawn_m: float | None = None
 
 
 @dataclass
@@ -274,6 +293,14 @@ class Depots:
         #: Each depot's gate edges driven out of the depot (inside to the fence), first edge of a vehicle
         #: that has no slot.
         self.gate_out: dict[str, list[str]] = {}
+        #: The SUMO edges of the depots' yards (gates, aisles and lanes), both ways.
+        self.yard: frozenset[str] = frozenset(
+            s
+            for w in ways.values()
+            for wid in w.edge_way.values()
+            for s in (str(wid), f"{wid}#0", f"-{wid}", f"-{wid}#0")
+            if net.has_edge(s)
+        )
         for d in depots:
             did = str(d["id"])
             w = ways.get(did)
@@ -534,9 +561,11 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
     pull_in = line.get("pull_in") or None
     out_at = int(pull_out["at"]) if pull_out else 0
     in_at = int(pull_in["at"]) if pull_in else 0
-    out_edges = _pull_run(net, pull_out, "pull-out", points, plan.notes)
-    in_edges = _pull_run(net, pull_in, "pull-in", points, plan.notes)
     depot_id = str(line["depot"]) if line.get("depot") else None
+    # With a depot the depot runs are found in traffic (depot_routes): the drawn ones are only measured.
+    drawn_notes: list[Note] = [] if depot_id else plan.notes
+    out_edges = _pull_run(net, pull_out, "pull-out", points, drawn_notes)
+    in_edges = _pull_run(net, pull_in, "pull-in", points, drawn_notes)
     if depot_id is None:
         plan.notes.append(note("no depot: its vehicles start and end on the street", "road.note.noDepot"))
     stops_order = [i for i in range(len(points)) if points[i]["kind"] != "via"]
@@ -549,6 +578,14 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
         s_offs, s_cycle = short_offsets(line, offs, cycle, st_k)
         short[k] = (s_offs, s_cycle, _turn_run(net, st_k, points, plan.notes))
     cycle_of = [cycle if k is None else short[k][1] for k in dep_turns]
+    out_drawn_m = in_drawn_m = None
+    drawn_start: list[str] = []
+    if depot_id:
+        out_drawn_m, in_drawn_m = drawn_lengths(
+            net, circuit, m, (out_edges, out_at), (in_edges, in_at), depots.yard
+        )
+        drawn_start = out_edges[:1]
+        out_edges, in_edges, out_at, in_at = [], [], 0, 0
     for number, block in enumerate(trip_blocks(list(zip(deps, cycle_of, strict=True)))):
         trips = [deps[i] for i in block]
         trip_turns = [dep_turns[i] for i in block]
@@ -571,7 +608,8 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
         rb = RouteBuilder(net)
         if place_out is not None:
             rb.add([place_out.edge])
-            if out_edges and rb.add(out_edges) is None:
+            stuck = rb.add(out_edges) is None if out_edges else net.path(place_out.edge, circuit[0]) is None
+            if stuck:
                 plan.notes.append(
                     note(
                         f"vehicle {number + 1} cannot leave its depot: it starts on the street",
@@ -587,10 +625,14 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
             for gate in depots.gate_out.get(depot_id, []):
                 rb = RouteBuilder(net)
                 rb.add([gate])
-                if not out_edges or rb.add(out_edges) is not None:
+                if out_edges and rb.add(out_edges) is not None:
+                    break
+                if not out_edges and net.path(gate, circuit[0]) is not None:
                     break
             else:
+                # No gate to leave by: where the drawn pull-out run starts (inside the gate), else the street.
                 rb = RouteBuilder(net)
+                rb.add(drawn_start)
         if out_edges and (not rb.edges or rb.edges[-1] != out_edges[-1]):
             rb.add(out_edges)
         # To the point it pulls out to, then out of service round to the first stop.
@@ -612,12 +654,15 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                     short[k][2] if k is not None else [],
                     circuit[m.at[turn.back_from][0] :],
                 ]
-            if any(rb.add(piece) is None for piece in pieces):
+            at = [rb.add(piece) for piece in pieces]
+            if any(a is None for a in at):
                 return plan.fail(
                     note("its circuit is not closed on the streets", "road.problem.notClosed")
                     if t_i
                     else note("it cannot be reached", "road.problem.unreachable")
                 )
+            if t_i == 0:
+                first_at = (at[0] or 0) + m.at[0][0]
             t_offs = short[k][0] if k is not None and turn is not None else dict(enumerate(offs))
             for p_i in stops_order:
                 if p_i not in t_offs:
@@ -631,6 +676,9 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 st.dwell = stop_dwell(line, p_i, st.planned_dep)
                 stops.append(st)
         # Back at the first stop for the last time: passengers get off.
+        last_at = len(rb.edges) - len(circuit) + m.end_at[0]
+        if depot_id:
+            ready_index = first_at - 1  # The depot run: up to the first stop's street.
         _, lane, pos = m.end_at
         k_last = trip_turns[-1]
         last_cycle = short[k_last][1] if k_last is not None else cycle
@@ -653,6 +701,12 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 )
             )
             place_in = None
+        if place_in is None and depot_id:
+            # Without a slot to go back to: in through a gate, where it leaves the run.
+            for gate in depots.gate_edges.get(depot_id, []):
+                if net.path(rb.edges[-1], gate) is not None:
+                    rb.add([gate])
+                    break
         # Leave the slot early enough to be at the first stop a few minutes before the first departure.
         dist = sum(float(net.edge(e).getLength()) for e in rb.edges[: ready_index + 1])
         drive = dist / 8.0 + (60.0 if place_out else 0.0)
@@ -680,9 +734,63 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 slot_in=place_in.center if ends_in_slot and place_in is not None else None,
                 depot=place_out.depot if place_out else depot_id,
                 turns=trip_turns,
+                parks=place_out is not None and ends_in_slot,
+                arrival_lane=place_in.lane if ends_in_slot and place_in is not None else None,
+                first_from_end=len(rb.edges) - first_at if depot_id else 0,
+                last_from_end=len(rb.edges) - last_at if depot_id else 0,
+                out_drawn_m=out_drawn_m,
+                in_drawn_m=in_drawn_m,
             )
         )
     return plan
+
+
+def drawn_lengths(
+    net: RoadNet,
+    circuit: Sequence[str],
+    m: Matched,
+    pull_out: tuple[Sequence[str], int],
+    pull_in: tuple[Sequence[str], int],
+    yard: frozenset[str] = frozenset(),
+) -> tuple[float | None, float | None]:
+    """Lengths of the drawn pull-out and pull-in runs on the streets, m (None: not drawn or not matched).
+
+    Measured as ``depot_routes`` measures the runs driven: the pull-out run from where it leaves the depot
+    yard (``yard``) to the first stop's street, going on out of service along the circuit from the point
+    where it joins it (``pull_out``: its edges and that point); the pull-in run from the last stop's street,
+    along the circuit to the point where it leaves it (``pull_in``), to the yard.
+    """
+    out_edges, out_at = pull_out
+    in_edges, in_at = pull_in
+
+    def length(edges: Sequence[str]) -> float:
+        return round(sum(float(net.edge(e).getLength()) for e in edges), 1)
+
+    def joined(*pieces: Sequence[str]) -> list[str]:
+        out: list[str] = []
+        for e in (e for p in pieces for e in p):
+            if not out or out[-1] != e:
+                out.append(e)
+        return out
+
+    out_m = in_m = None
+    if out_edges:
+        # Out of service along the circuit to its end, short of the first stop's street.
+        on = circuit[m.at[out_at][0] : m.end_at[0]] if out_at and out_at in m.at else []
+        way = [e for e in joined(out_edges, on) if e not in yard]
+        first = circuit[m.at[0][0]]
+        if way and way[-1] == first:
+            way.pop()
+        out_m = length(way)
+    if in_edges:
+        on = circuit[: m.at[in_at][0] + 1] if in_at and in_at in m.at else []
+        way = joined(on, in_edges)
+        last = circuit[m.end_at[0]]
+        if way and way[0] == last:
+            way.pop(0)
+        cut = next((i for i, e in enumerate(way) if e in yard), len(way))
+        in_m = length(way[:cut])
+    return out_m, in_m
 
 
 #: Physical values of SUMO's ``Energy`` model for a battery or trolleybus: SUMO's documented example
@@ -742,18 +850,44 @@ def vtype(root: ET.Element, line: Mapping[str, Any]) -> str:
 
 
 def write_transit(
-    plans: Sequence[LinePlan], lines: Sequence[Mapping[str, Any]], net: RoadNet, path: str
+    plans: Sequence[LinePlan],
+    lines: Sequence[Mapping[str, Any]],
+    net: RoadNet,
+    path: str,
+    begin: float | None = None,
+    end: float | None = None,
 ) -> None:
-    """Write the vehicle types and vehicles of all lines, with their routes and stops, to a routes file."""
+    """Write the vehicle types and vehicles of all lines, with their routes and stops, to a routes file.
+
+    With ``begin`` and ``end``, vehicles that park in a depot slot stand there from ``begin`` until they
+    leave, and again after their service until ``end`` (``depot_parking``); without, they come into the run
+    when they leave and go when they are back.
+    """
     root = ET.Element("routes")
     types = {int(ln["index"]): vtype(root, ln) for ln in lines}
     lengths = {int(ln["index"]): float(ln["vehicle"].get("length_m", 12.0)) for ln in lines}
-    vehicles = sorted((v for p in plans for v in p.vehicles), key=lambda v: (v.depart, v.id))
+    vehicles = [v for p in plans for v in p.vehicles]
+    parking = begin is not None and end is not None
     for v in vehicles:
+        # Parked from the start only when it leaves after the start; otherwise as without parking.
+        v.parks = parking and v.parks and begin is not None and v.depart > float(f"{begin:.0f}")
+    if parking:
+        arrange_slots(vehicles, lengths)
+    through = through_edges(vehicles)
+
+    def written_depart(v: TransitVehicle) -> float:
+        # The run starts at ``begin`` in whole seconds (``sim.run_sumo``); SUMO drops a vehicle that departs
+        # before that, so the parked ones come in exactly then.
+        return float(f"{begin:.0f}") if v.parks and begin is not None else float(v.depart)
+
+    # SUMO reads the routes file in order and needs the vehicles sorted by when they come into the run.
+    vehicles.sort(key=lambda v: (written_depart(v), v.id))
+    for v in vehicles:
+        parks = v.parks
         attrs = {
             "id": v.id,
             "type": types[v.line],
-            "depart": f"{v.depart:.1f}",
+            "depart": f"{written_depart(v):.1f}",
             "departLane": v.depart_lane.rsplit("_", 1)[-1],
             "departPos": f"{v.depart_pos:.2f}",
             "departSpeed": "0",
@@ -762,6 +896,9 @@ def write_transit(
             attrs["arrivalPos"] = f"{v.arrival_pos:.2f}"
         el = ET.SubElement(root, "vehicle", attrs)
         ET.SubElement(el, "route", edges=" ".join(v.route))
+        if parks:
+            off = lane_edge(v.depart_lane) in through
+            ET.SubElement(el, "stop", depot_stop(v.depart_lane, v.depart_pos, v.depart, lengths[v.line], off))
         for s in v.stops:
             lane_len = float(net.net.getLane(s.lane).getLength())
             a, b = stop_range(s.pos, lane_len, lengths[v.line])
@@ -779,6 +916,17 @@ def write_transit(
                 # Off the lane while it stands, so the traffic behind passes the bay.
                 st["parking"] = "true"
             ET.SubElement(el, "stop", st)
+        if (
+            parks
+            and v.parks_back
+            and v.arrival_lane is not None
+            and v.arrival_pos is not None
+            and end is not None
+        ):
+            off = lane_edge(v.arrival_lane) in through
+            ET.SubElement(
+                el, "stop", depot_stop(v.arrival_lane, v.arrival_pos, end + 60.0, lengths[v.line], off)
+            )
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 

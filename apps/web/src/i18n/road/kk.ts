@@ -59,6 +59,10 @@ export const roadKk = {
   "road.kpi.energy": "Энергия",
   "road.kpi.lowest": "Батареяның ең төмен заряды",
   "road.kpi.ranOut": "Заряды таусылды",
+  "road.kpi.depotOut": "Деподан шығу",
+  "road.kpi.depotIn": "Деподан қайту",
+  "road.kpi.drawn": "{km} км · сызылған {drawn} км",
+  "road.kpi.rerouted": "Кептелісте бағыт өзгерді",
   "road.kpi.dwell": "Тұру, желі / орташа",
   "road.kpi.longestDwell": "Ең ұзақ тұрақ",
   "road.events": "Оқиғалар",
@@ -266,4 +270,12 @@ export const roadKk = {
   "road.note.matrixCut":
     "Матрица {max}-ден астам көлік талап етеді, сондықтан оның сапарларының {share}% сақталды.",
   "road.note.countsNotFound": "Санақтар табылмады: {n}",
+  "road.levelCrossings": "Теміржол өткелдері",
+  "road.levelCrossings.row": "{closures} рет жабылды, {min} мин жабық, {queue} көлікке дейін күтуде.",
+  "road.levelCrossings.lost": "желілер {min} күтті",
+  "road.levelCrossings.note":
+    "Әр көше теміржол құралы өткел үшін болжайтындай жиі жабылады (шың кезінде және одан тыс сағатына пойыздар), пойыздар бірдей аралықпен.",
+  "road.levelCrossings.unnamed": "Теміржол өткелі",
+  "road.note.levelCrossings":
+    "Теміржол өткелдері: пойыздар көшені жабатын {n} орын, {skipped} алынып тасталды (жүгіртудің көшесінде емес).",
 } satisfies RoadMessages;

@@ -424,7 +424,7 @@ export const editorsId = {
   "rail.hint.turnout":
     "Klik rel untuk menempatkan percabangan (atau percabangan jalur ganda) dan gambar cabangnya.",
   "rail.hint.branch":
-    "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memasang wesel berikutnya; Esc mempertahankan wesel tanpa cabang.",
+    "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memindahkan wesel ke sana; Esc menghapus wesel itu.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -488,6 +488,7 @@ export const editorsId = {
   "rail.say.missedStationEnd":
     "Klik tepat di ujung stasiun untuk menyambungkan rel ke sana. Perbesar peta jika ujungnya sulit dikenai.",
   "rail.say.trackFinished": "Jalur yang sudah digambar disimpan, karena alat lain dipilih.",
+  "rail.say.turnoutRemoved": "Wesel baru dihapus, karena cabangnya tidak digambar.",
   "rail.say.clickTrackSignal": "Klik rel, rel stasiun, atau sisi belok wesel untuk menempatkan sinyal.",
   "rail.signalsReset": "Sinyal dikembalikan ke yang dibuat dari desain.",
   "rail.noiseFlows": "Kereta per jam di setiap rel (layanan asumsi sampai layanan kereta digambar)",
@@ -500,9 +501,9 @@ export const editorsId = {
   "rail.handle.bend": "Lengkung",
   "rail.handle.bendHint": "Seret ke samping. Ketuk dua kali meluruskan.",
   "rail.handle.endParallel": "Ujung: sejajar",
-  "rail.handle.endParallelHint": "Ketuk untuk meruncing",
+  "rail.handle.endParallelHint": "Seret untuk meruncing",
   "rail.handle.endTaper": "Ujung: meruncing",
-  "rail.handle.endTaperHint": "Ketuk untuk sejajar. Seret untuk panjang.",
+  "rail.handle.endTaperHint": "Seret untuk panjang",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Peruncingan {length} m",
   "rail.shape": "Bentuk",
@@ -2093,8 +2094,10 @@ export const editorsId = {
   "suggest.computing": "Membuat draf trayek…",
   "suggest.fromDemand":
     "Dari simulasi permintaan {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
+  "suggest.fromSimulation":
+    "Dari simulasi {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
   "suggest.fromEstimate":
-    "Perkiraan, belum dikalibrasi: tidak ada simulasi permintaan selesai yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi permintaan (bagian Permintaan) memberi draf yang lebih baik.",
+    "Perkiraan, belum dikalibrasi: tidak ada simulasi penuh atau simulasi permintaan yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi penuh dengan «Jumlah penumpang» memberi draf yang lebih baik.",
   "suggest.areaProject": "area proyek",
   "suggest.areaView": "tampilan peta",
   "suggest.noArea": "Tidak ada area untuk dilihat: gambar area proyek atau geser peta.",

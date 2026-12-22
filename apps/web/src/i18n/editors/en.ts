@@ -441,7 +441,7 @@ export const editorsEn = {
   "rail.hint.turnout":
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
   "rail.hint.branch":
-    "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
+    "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to put the turnout there instead; Esc removes it.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -504,6 +504,7 @@ export const editorsEn = {
   "rail.say.missedStationEnd":
     "Click right on a station end to join the track to it. Zoom in if the ends are hard to hit.",
   "rail.say.trackFinished": "The track drawn so far was saved, because another tool was chosen.",
+  "rail.say.turnoutRemoved": "The new turnout was removed, because its branch was not drawn.",
   "rail.say.clickTrackSignal": "Click on a track, station track or switch leg to place a signal.",
   "rail.signalsReset": "Signals reset to the ones generated from the design.",
   "rail.noiseFlows": "Trains per hour on each track (sample service until rail lines are drawn)",
@@ -516,9 +517,9 @@ export const editorsEn = {
   "rail.handle.bend": "Bend",
   "rail.handle.bendHint": "Drag sideways. Double-tap straightens.",
   "rail.handle.endParallel": "End: parallel",
-  "rail.handle.endParallelHint": "Tap to taper",
+  "rail.handle.endParallelHint": "Drag to taper",
   "rail.handle.endTaper": "End: tapered",
-  "rail.handle.endTaperHint": "Tap for parallel. Drag for length.",
+  "rail.handle.endTaperHint": "Drag for length",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Taper {length} m",
   "rail.shape": "Shape",
@@ -2119,8 +2120,10 @@ export const editorsEn = {
   "suggest.computing": "Drafting lines…",
   "suggest.fromDemand":
     "From the demand run of {date}: trips between zones that public transport serves badly.",
+  "suggest.fromSimulation":
+    "From the simulation of {date}: trips between zones that public transport serves badly.",
   "suggest.fromEstimate":
-    "Estimate, uncalibrated: there is no finished demand run with zone centres, so trips are spread from where people live in {area}. A demand run (Demand section) gives better drafts.",
+    "Estimate, uncalibrated: there is no full simulation or demand run with zone centres, so trips are spread from where people live in {area}. A full simulation with Ridership on gives better drafts.",
   "suggest.areaProject": "the project area",
   "suggest.areaView": "the map view",
   "suggest.noArea": "There is no area to look at: draw the project area or move the map.",

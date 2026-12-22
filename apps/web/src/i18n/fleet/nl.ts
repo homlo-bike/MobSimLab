@@ -98,4 +98,9 @@ export const fleetNl = {
   "fleet.deleteUnit": "Vlootvoertuig {number} verwijderen",
   "fleet.unknownVehicle": "Voertuig niet meer beschikbaar",
   "fleet.sideViewAlt": "Zijaanzicht van {name}",
+  "fleet.sideViewOpen": "{name} vergroten",
+  "fleet.sideViewSize": "Lengte {length} · hoogte {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · hoogte {height}",
+  "fleet.sideViewLength": "Lengte {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

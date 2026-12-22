@@ -423,7 +423,7 @@ export const editorsHa = {
     "Danna wurin haɗi ko taswira don farawa, danna don ƙara wurare, danna wurin haɗi ko danna sau biyu don gamawa. + / − yana canza mataki.",
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
   "rail.hint.branch":
-    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
+    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka mai sauya hanyar a can maimakon nan; Esc yana cire shi.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -485,6 +485,7 @@ export const editorsHa = {
   "rail.say.missedStationEnd":
     "Danna daidai a ƙarshen tasha don haɗa dogo da shi. Ka zuƙo idan yana da wuya a taɓa ƙarshen.",
   "rail.say.trackFinished": "An adana layin da aka zana zuwa yanzu, saboda an zaɓi wani kayan aiki.",
+  "rail.say.turnoutRemoved": "An cire sabon mai sauya hanya, saboda ba a zana reshensa ba.",
   "rail.say.clickTrackSignal": "Danna dogo, dogon tasha ko reshen makunni don sanya alama.",
   "rail.signalsReset": "An mayar da alamomi zuwa waɗanda aka samar daga tsarin.",
   "rail.noiseFlows":
@@ -498,9 +499,9 @@ export const editorsHa = {
   "rail.handle.bend": "Lanƙwasa",
   "rail.handle.bendHint": "Ja gefe. Taɓa sau biyu don miƙewa.",
   "rail.handle.endParallel": "Ƙarshe: a layi ɗaya",
-  "rail.handle.endParallelHint": "Taɓa don taƙaitawa",
+  "rail.handle.endParallelHint": "Ja don taƙaitawa",
   "rail.handle.endTaper": "Ƙarshe: an taƙaita",
-  "rail.handle.endTaperHint": "Taɓa don layi ɗaya. Ja don tsawo.",
+  "rail.handle.endTaperHint": "Ja don tsawo",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Taƙaitawa {length} m",
   "rail.shape": "Sifa",
@@ -2092,8 +2093,10 @@ export const editorsHa = {
   "suggest.computing": "Ana zana zanen hanyoyi…",
   "suggest.fromDemand":
     "Daga aikin buƙata na {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
+  "suggest.fromSimulation":
+    "Daga kwaikwayon {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
   "suggest.fromEstimate":
-    "Kiyasi, ba a daidaita ba: babu kammalallen aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Aikin buƙata (sashen Buƙata) yana ba da kyawawan zane.",
+    'Kiyasi, ba a daidaita ba: babu cikakken kwaikwayo ko aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Cikakken kwaikwayo tare da "Yawan fasinjoji" yana ba da kyawawan zane.',
   "suggest.areaProject": "yankin aikin",
   "suggest.areaView": "kallon taswira",
   "suggest.noArea": "Babu yankin da za a duba: zana yankin aikin ko matsar da taswira.",

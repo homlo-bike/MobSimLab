@@ -324,8 +324,6 @@ export const economicsFr = {
   "dem.title": "Modèle de demande",
   "dem.zones": "Zones",
   "dem.loading": "Chargement des données de zones… {pct} %",
-  "dem.run": "Exécution",
-  "dem.starting": "Démarrage…",
   "dem.stop": "Arrêter",
   "dem.data.failed": "{count} tuiles de bâtiments n’ont pas pu être chargées.",
   "dem.status.streets": "Chargement des rues : {done}/{of}…",
@@ -355,14 +353,15 @@ export const economicsFr = {
   "dem.col.peak": "Charge horaire de pointe",
   "dem.col.busiest": "Charge quotidienne maximale",
   "dem.busiestStops": "Arrêts les plus fréquentés",
-  "dem.rid.label": "Fréquentation du projet",
-  "dem.rid.title": "Fréquentation du projet",
-  "dem.rid.used": "Les montées de cette exécution sont la fréquentation du projet dans tous les tableaux.",
-  "dem.rid.other": "Une autre exécution fixe la fréquentation du projet.",
-  "dem.rid.formula": "La fréquentation vient de l’estimation par formule. Utiliser plutôt cette exécution ?",
   "dem.rid.typedFirst": "Les montées saisies dans le test système restent prioritaires.",
-  "dem.rid.back": "Utiliser l’estimation par formule",
-  "dem.rid.use": "Utiliser cette exécution",
+  "dem.status.simulation": "Simulation du {when}.",
+  "dem.rid.simulation":
+    "Ces voyageurs viennent de la dernière simulation complète et sont la fréquentation du projet dans tous les tableaux.",
+  "dem.rid.none":
+    "La fréquentation vient de l’estimation par formule jusqu’à ce qu’une simulation complète tourne avec « Fréquentation ».",
+  "dem.rid.latest": "Revenir à la simulation",
+  "dem.rid.earlier":
+    "Une exécution de demande antérieure, pour référence : elle ne fixe pas la fréquentation du projet.",
   "dem.csv.bad": "Lignes {rows} ignorées : chacune exige ligne ou arrêt, id ou nom, et montées.",
   "dem.csv.badMore":
     "Lignes {rows} et {more} autres ignorées : chacune exige ligne ou arrêt, id ou nom, et montées.",

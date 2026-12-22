@@ -7,7 +7,7 @@ import { type CheckItem, usePublishChecks } from "../../shell/checks";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import { paramValue } from "../costs/params";
-import type { DemandRunsApi } from "../demand/api";
+import type { DemandResult, DemandRunsApi } from "../demand/api";
 import { fetchPopulation, fetchPopulationOver, type PopulationFetcher } from "../noise/population";
 import { MODE_ORDER, MODES } from "../street-lines/modes";
 import { fetchStreetTile, loadWasmEngine } from "../street-lines/engine";
@@ -41,6 +41,12 @@ interface Props {
   map: MapLibreMap | null;
   lines: readonly SavedStreetLine[];
   preferences: PreferencesDoc | null;
+  /**
+   * The Ridership step's riders of the latest full simulation (Workspace `simRiders`): their trips come first;
+   * else the latest finished demand run's, else an estimate.
+   */
+  simulated?: { finishedAt: string | null; result: DemandResult } | null;
+  /** Earlier demand runs, read when no simulation has riders. */
   demandRuns: DemandRunsApi | null;
   /** The project area's polygons, for an estimate; the map view without them. */
   area: readonly { ring: readonly LonLat[] }[] | undefined;
@@ -117,13 +123,14 @@ function removeDrafts(map: MapLibreMap): void {
 /**
  * Purpose: the street line tool's "Suggest lines": a short form (mode, buses, most lines, headway, walk to a
  * stop), then two or three options of draft lines to compare, drawn dashed on the map, each line or a whole
- * option added to the project as ordinary street lines. The drafts start from the latest finished demand run,
- * or from where people live when there is none.
+ * option added to the project as ordinary street lines. The drafts start from the latest full simulation's
+ * demand model trips, else the latest finished demand run, else from where people live.
  */
 export function SuggestLines({
   map,
   lines,
   preferences,
+  simulated = null,
   demandRuns,
   area,
   onAdd,
@@ -186,7 +193,14 @@ export function SuggestLines({
     try {
       let input: SuggestInput | null = null;
       let basis = "";
-      if (demandRuns) {
+      if (simulated) {
+        input = demandInput(simulated.result);
+        if (input)
+          basis = t("suggest.fromSimulation", {
+            date: simulated.finishedAt ? formatDateTime(simulated.finishedAt) : "",
+          });
+      }
+      if (!input && demandRuns) {
         setState({ kind: "busy", text: t("suggest.loadingDemand") });
         const runs = (await demandRuns.list()).filter((r) => r.status === "done");
         const latest = runs.sort((a, b) => (b.finishedAt ?? "").localeCompare(a.finishedAt ?? ""))[0];

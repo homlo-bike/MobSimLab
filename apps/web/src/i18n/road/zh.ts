@@ -58,6 +58,10 @@ export const roadZh = {
   "road.kpi.energy": "能耗",
   "road.kpi.lowest": "最低电池电量",
   "road.kpi.ranOut": "电量耗尽",
+  "road.kpi.depotOut": "出场线路",
+  "road.kpi.depotIn": "回场线路",
+  "road.kpi.drawn": "{km} 公里 · 绘制 {drawn} 公里",
+  "road.kpi.rerouted": "因拥堵改道",
   "road.kpi.dwell": "停站，线路 / 平均",
   "road.kpi.longestDwell": "最长停靠时间",
   "road.events": "事件",
@@ -250,4 +254,11 @@ export const roadZh = {
     "GEH 比较观测与仿真的每小时车辆数，使小流量和大流量得到同样的评判。TAG M3.1 要求超过 85% 的观测 GEH 低于 5。",
   "road.note.matrixCut": "矩阵需要超过 {max} 辆汽车，因此保留了其 {share}% 的出行。",
   "road.note.countsNotFound": "未找到计数：{n}",
+  "road.levelCrossings": "平交道口",
+  "road.levelCrossings.row": "关闭 {closures} 次，共 {min} 分钟，最多 {queue} 辆车排队。",
+  "road.levelCrossings.lost": "线路等候 {min}",
+  "road.levelCrossings.note":
+    "每条街道按铁路工具为该道口假定的频率关闭（高峰和非高峰每小时列车数），列车均匀间隔。",
+  "road.levelCrossings.unnamed": "平交道口",
+  "road.note.levelCrossings": "平交道口：{n} 处列车会封闭街道，{skipped} 处未纳入（不在本次运行的街道上）。",
 } satisfies RoadMessages;
