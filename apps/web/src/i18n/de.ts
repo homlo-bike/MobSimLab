@@ -221,6 +221,9 @@ export const de: Messages = {
   "new.modes": "Geplante Verkehrsmittel",
   "new.modesNote":
     "Legt nur fest, welche Entwurfsregeln und Fahrzeuge geladen werden. Weitere können Sie jederzeit hinzufügen.",
+  "new.areaNeeded": "Ein Projekt braucht ein Gebiet, bevor es erstellt wird.",
+  "new.areaFailed":
+    "Das Projekt wurde erstellt, aber sein Gebiet konnte nicht gespeichert werden: {reason}. Versuchen Sie es erneut.",
   "new.create": "Anlegen und öffnen",
 
   "mode.street": "Auf der Straße",

@@ -504,7 +504,7 @@ export const editorsVi = {
   "rail.takeover.title": "Đường sắt OSM",
   "rail.takeover.loading": "Đang đọc đường sắt…",
   "rail.takeover.noImport":
-    "Dự án chưa nhập dữ liệu OpenStreetMap. Hãy nhập dữ liệu bản đồ của khu vực dự án trước.",
+    "Không đọc được đường sắt nào. Dự án chưa nhập OpenStreetMap, và khu vực của nó chưa có hoặc quá lớn (trên 10.000 km²) để đọc trực tiếp. Hãy vẽ khu vực dự án, hoặc nhập dữ liệu bản đồ của nó trong Dữ liệu bản đồ.",
   "rail.takeover.status": "Trạng thái",
   "rail.takeover.kind": "Loại",
   "rail.takeover.kind.rail": "Đường sắt",

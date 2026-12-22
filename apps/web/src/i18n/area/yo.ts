@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaYo = {
   "aw.title": "Agbègbè iṣẹ́ akanṣe",
   "aw.editing": "Ń ṣàtúnṣe agbègbè {name}",
-  "aw.search": "Wá ibì kan láti gbé máàpù, bíi Homs",
+  "aw.search": "Wá ibì kan, bíi Homs, láti lọ síbẹ̀ kí o sì to àwọn agbègbè OSM rẹ̀",
   "aw.tools": "Àwọn irinṣẹ́ yíyà",
   "aw.draw": "Ya àwòrán onígun púpọ̀",
   "aw.osm": "Agbègbè OSM",
@@ -44,6 +44,12 @@ export const areaYo = {
   "aw.selectHint": "Ya ààlà iṣẹ́ akanṣe lórí máàpù. Inú wọn nìkan ni a ti ń gba dátà máàpù sílẹ̀.",
   "aw.change": "Yí agbègbè padà",
   "aw.download": "nǹkan bí MB {mb} dátà máàpù",
+  "aw.downloadNow": "Ṣe ìgbàsílẹ̀ dátà máàpù báyìí",
+  "aw.downloadNowHelp":
+    "Nígbà náà àwọn irinṣẹ́ máa ka àwọn òpópónà, ọ̀nà ojú irin àti ilé láti inú ẹ̀dà iṣẹ́ náà fúnra rẹ̀.",
+  "aw.liveOnlyHelp":
+    "Dípò bẹ́ẹ̀ àwọn irinṣẹ́ máa ka OpenStreetMap tààrà: ó lọ́ra, ó sì lè kùnà nígbà tí iṣẹ́ náà bá kún. O lè ṣe ìgbàsílẹ̀ rẹ̀ lẹ́yìn náà nínú Dátà máàpù.",
+  "aw.liveOnly": "a ń ka dátà máàpù tààrà",
   "aw.outline": "Ìlà ìta agbègbè iṣẹ́ akanṣe",
   "aw.prefsIntro":
     "Àwọn àwòrán onígun tí a yà yí iṣẹ́ náà ká. Inú wọn nìkan ni a ti ń gba dátà máàpù sílẹ̀, ní ìpele àlàyé àwòrán kọ̀ọ̀kan.",

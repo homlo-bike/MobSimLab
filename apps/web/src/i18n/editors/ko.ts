@@ -493,7 +493,7 @@ export const editorsKo = {
   "rail.takeover.title": "OSM 철도",
   "rail.takeover.loading": "철도 읽는 중…",
   "rail.takeover.noImport":
-    "프로젝트에 아직 OpenStreetMap 가져오기가 없습니다. 먼저 프로젝트 구역의 지도 데이터를 가져오세요.",
+    "철도를 읽을 수 없습니다. 프로젝트에 OpenStreetMap 가져오기가 없고, 영역이 없거나 실시간으로 읽기에는 너무 큽니다(10,000km² 초과). 프로젝트 영역을 그리거나 지도 데이터에서 지도 데이터를 가져오세요.",
   "rail.takeover.status": "상태",
   "rail.takeover.kind": "종류",
   "rail.takeover.kind.rail": "철도",

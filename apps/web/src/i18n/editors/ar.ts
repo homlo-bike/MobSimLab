@@ -551,7 +551,7 @@ export const editorsAr = {
   "rail.takeover.title": "سكة OSM",
   "rail.takeover.loading": "جارٍ قراءة السكك…",
   "rail.takeover.noImport":
-    "لا يوجد للمشروع استيراد من OpenStreetMap بعد. استورد بيانات خريطة منطقة المشروع أولًا.",
+    "تعذّرت قراءة أي سكك حديدية. ليس للمشروع استيراد من OpenStreetMap، ومنطقته غير موجودة أو كبيرة جدًا (أكثر من 10,000 كم²) لقراءتها مباشرةً. ارسم منطقة المشروع، أو استورد بيانات خريطتها من بيانات الخريطة.",
   "rail.takeover.status": "الحالة",
   "rail.takeover.kind": "النوع",
   "rail.takeover.kind.rail": "سكة حديد",

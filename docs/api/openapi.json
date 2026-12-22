@@ -19092,7 +19092,7 @@
         "tags": [
           "Map data"
         ],
-        "summary": "OSM XML with every railway of the project's OpenStreetMap import",
+        "summary": "OSM XML with every railway of the project's OpenStreetMap import, or read live for its area",
         "description": "Who may call it: Owners, Admins, Users and Viewers.",
         "x-mobsimlab-action": "instance.read",
         "parameters": [
@@ -19107,7 +19107,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OSM XML; 204 when the project has no import.",
+            "description": "OSM XML; 204 when the project has no import and no area small enough to read live; 502 or 504 when OpenStreetMap is unavailable.",
             "content": {
               "application/xml": {
                 "schema": {

@@ -256,7 +256,8 @@ export interface TakeoverAsk {
 /** Every railway of the project's OSM import, the import's ID and the project area's rings. */
 export interface RailArea {
   xml: string;
-  importId: string;
+  /** The OSM import the railways come from; null when they were read live (the project has no import). */
+  importId: string | null;
   area: LonLat[][];
 }
 
@@ -361,7 +362,8 @@ export interface RailExistingLine {
 
 /** What the take-over tool offers on the project, for an agent. */
 export interface RailExisting {
-  osm_import: string;
+  /** Null when the railways were read live from OpenStreetMap (the project has no import). */
+  osm_import: string | null;
   /** The lines the filters keep, at most `limit`, longest first. */
   lines: RailExistingLine[];
   /** How many lines the filters keep, and their length. */
@@ -630,7 +632,7 @@ export async function railwayChange(
       osm = railArea ? await railArea() : null;
       if (!osm)
         throw new Error(
-          "the project has no OpenStreetMap import to take existing railways over from; import it first (import_osm or set_project_area)",
+          "the project has no OpenStreetMap import to take existing railways over from, and its area is missing or too large to read them live; set the area (set_project_area) or import it (import_osm)",
         );
       e.addRailTile(osm.xml);
     }

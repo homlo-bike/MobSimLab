@@ -1606,7 +1606,7 @@ Answer `200` (application/json): `{ places: [{ id, kind, lonlat, name? }] }`; 50
 
 ### `GET /api/street-network/rail-area`
 
-OSM XML with every railway of the project's OpenStreetMap import
+OSM XML with every railway of the project's OpenStreetMap import, or read live for its area
 
 Who may call it: Owners, Admins, Users and Viewers.
 
@@ -1614,7 +1614,7 @@ Who may call it: Owners, Admins, Users and Viewers.
 | --- | --- | --- | --- | --- |
 | `project` | query | string | no |  |
 
-Answer `200` (application/xml): OSM XML; 204 when the project has no import.
+Answer `200` (application/xml): OSM XML; 204 when the project has no import and no area small enough to read live; 502 or 504 when OpenStreetMap is unavailable.
 
 ### `GET /api/street-network/rail-overview`
 

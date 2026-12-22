@@ -216,6 +216,8 @@ export const vi: Messages = {
   "new.modes": "Các phương thức bạn sẽ dùng",
   "new.modesNote":
     "Chỉ quyết định quy tắc thiết kế và phương tiện được tải. Bạn có thể thêm phương thức bất cứ lúc nào.",
+  "new.areaNeeded": "Dự án cần có một khu vực trước khi được tạo.",
+  "new.areaFailed": "Dự án đã được tạo, nhưng không lưu được khu vực của nó: {reason}. Hãy thử lại.",
   "new.create": "Tạo và mở",
 
   "mode.street": "Trên đường phố",

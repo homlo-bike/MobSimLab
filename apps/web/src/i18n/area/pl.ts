@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaPl = {
   "aw.title": "Obszar projektu",
   "aw.editing": "Edycja obszaru projektu {name}",
-  "aw.search": "Wyszukaj miejsce, aby przesunąć mapę, np. Homs",
+  "aw.search": "Wyszukaj miejsce, np. Homs, aby tam przejść i wyświetlić jego regiony OSM",
   "aw.tools": "Narzędzia rysowania",
   "aw.draw": "Rysuj wielokąt",
   "aw.osm": "Obszar OSM",
@@ -44,6 +44,11 @@ export const areaPl = {
   "aw.selectHint": "Narysuj granice projektu na mapie. Dane mapy są pobierane tylko wewnątrz nich.",
   "aw.change": "Zmień obszar",
   "aw.download": "około {mb} MB danych mapy",
+  "aw.downloadNow": "Pobierz dane mapy teraz",
+  "aw.downloadNowHelp": "Narzędzia czytają wtedy ulice, linie kolejowe i budynki z własnej kopii projektu.",
+  "aw.liveOnlyHelp":
+    "Narzędzia czytają zamiast tego OpenStreetMap na żywo: wolniej, a przy przeciążeniu usługi może się to nie udać. Możesz pobrać dane później w Danych mapy.",
+  "aw.liveOnly": "dane mapy czytane na żywo",
   "aw.outline": "Zarys obszaru projektu",
   "aw.prefsIntro":
     "Wielokąty narysowane wokół projektu. Dane mapy są pobierane tylko wewnątrz nich, ze szczegółowością każdego wielokąta.",

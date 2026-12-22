@@ -217,6 +217,9 @@ export const nl: Messages = {
   "new.modes": "Vervoerswijzen die je wilt gebruiken",
   "new.modesNote":
     "Bepaalt alleen welke ontwerpregels en voertuigen worden geladen. Je kunt er altijd meer toevoegen.",
+  "new.areaNeeded": "Een project heeft een gebied nodig voordat het wordt gemaakt.",
+  "new.areaFailed":
+    "Het project is gemaakt, maar het gebied kon niet worden opgeslagen: {reason}. Probeer het opnieuw.",
   "new.create": "Maken en openen",
 
   "mode.street": "Over de weg",

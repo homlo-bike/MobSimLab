@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaKo = {
   "aw.title": "프로젝트 구역",
   "aw.editing": "{name} 구역 편집 중",
-  "aw.search": "지도를 옮길 장소 검색(예: 홈스)",
+  "aw.search": "홈스 같은 장소를 검색해 그곳으로 이동하고 OSM 지역을 나열합니다",
   "aw.tools": "그리기 도구",
   "aw.draw": "다각형 그리기",
   "aw.osm": "OSM 지역",
@@ -44,6 +44,11 @@ export const areaKo = {
   "aw.selectHint": "지도에 프로젝트 경계를 그립니다. 지도 데이터는 그 안에서만 다운로드합니다.",
   "aw.change": "구역 변경",
   "aw.download": "지도 데이터 약 {mb} MB",
+  "aw.downloadNow": "지금 지도 데이터 다운로드",
+  "aw.downloadNowHelp": "그러면 도구가 도로, 철도, 건물을 프로젝트 자체 사본에서 읽습니다.",
+  "aw.liveOnlyHelp":
+    "대신 도구가 OpenStreetMap을 실시간으로 읽습니다. 더 느리고 서비스가 붐비면 실패할 수 있습니다. 나중에 지도 데이터에서 다운로드할 수 있습니다.",
+  "aw.liveOnly": "지도 데이터를 실시간으로 읽음",
   "aw.outline": "프로젝트 구역 윤곽",
   "aw.prefsIntro":
     "프로젝트 주변에 그린 다각형입니다. 지도 데이터는 그 안에서만, 다각형마다의 상세 수준으로 다운로드합니다.",

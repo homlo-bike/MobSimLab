@@ -217,6 +217,8 @@ export const zu: Messages = {
   "new.modes": "Izinhlobo zokuthutha ohlela ukuzisebenzisa",
   "new.modesNote":
     "Lokhu kukhetha kuphela imithetho yokuklama nezimoto ezizolayishwa. Engeza ezinye izinhlobo noma nini.",
+  "new.areaNeeded": "Iphrojekthi idinga indawo ngaphambi kokuba idalwe.",
+  "new.areaFailed": "Iphrojekthi idaliwe, kodwa indawo yayo ayikwazanga ukulondolozwa: {reason}. Zama futhi.",
   "new.create": "Dala futhi uvule",
 
   "mode.street": "Emigwaqweni",

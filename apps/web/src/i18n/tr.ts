@@ -217,6 +217,8 @@ export const tr: Messages = {
   "new.modes": "Kullanacağınız ulaşım türleri",
   "new.modesNote":
     "Yalnızca hangi tasarım kurallarının ve araçların yükleneceğini belirler. Tür eklemek her zaman mümkündür.",
+  "new.areaNeeded": "Bir proje oluşturulmadan önce bir alana ihtiyaç duyar.",
+  "new.areaFailed": "Proje oluşturuldu ancak alanı kaydedilemedi: {reason}. Yeniden deneyin.",
   "new.create": "Oluştur ve aç",
 
   "mode.street": "Karayolunda",

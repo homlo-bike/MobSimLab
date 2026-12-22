@@ -182,12 +182,15 @@ export class StreetNetworkController {
 
   /**
    * Purpose: OSM XML with every railway of the project's OpenStreetMap import, for taking existing railways over as
-   * project tracks. Inputs: `?project=` (read access checked). Output: `application/xml`; 204 without an import.
+   * project tracks; read live for a project area without an import, up to `LIVE_RAIL_AREA_MAX_KM2`.
+   * Inputs: `?project=` (read access checked). Output: `application/xml`; 204 without an import and without an
+   * area small enough to read live; 502/504 when OpenStreetMap is unavailable.
    */
   @Get("rail-area")
   @ApiDoc({
-    summary: "OSM XML with every railway of the project's OpenStreetMap import",
-    returns: "OSM XML; 204 when the project has no import.",
+    summary: "OSM XML with every railway of the project's OpenStreetMap import, or read live for its area",
+    returns:
+      "OSM XML; 204 when the project has no import and no area small enough to read live; 502 or 504 when OpenStreetMap is unavailable.",
     response: "xml",
   })
   @Requires("instance.read")
@@ -196,15 +199,21 @@ export class StreetNetworkController {
   async railArea(
     @Query("project") project: string | undefined,
     @Req() req: MslRequest,
-    @Res({ passthrough: true }) res: { status(code: number): unknown },
+    @Res({ passthrough: true })
+    res: { status(code: number): unknown; setHeader(name: string, value: string): unknown },
   ): Promise<string> {
     const projectId = await this.gate?.readable(req, project);
     if (!projectId) throw new HttpException("A project is needed", 400);
     try {
-      const xml = await this.streets.railArea(projectId);
-      if (xml == null) res.status(204);
-      return xml ?? "";
+      const got = await this.streets.railAreaWithImport(projectId);
+      // Read live (or none): not kept by the browser, since a changed area or a new import answers at the same
+      // address. The server keeps what it read live for the project.
+      if (!got?.importId) res.setHeader("Cache-Control", "no-store");
+      if (!got) res.status(204);
+      return got?.xml ?? "";
     } catch (e) {
+      if (e instanceof OverpassError)
+        throw new HttpException("OpenStreetMap railways are unavailable right now", e.status);
       if (e instanceof ToolError)
         throw new HttpException("The project's OpenStreetMap import could not be read", 502);
       throw e;

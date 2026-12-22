@@ -217,6 +217,8 @@ export const pt: Messages = {
   "new.modes": "Modos que você pretende usar",
   "new.modesNote":
     "Isso só define quais regras de projeto e veículos são carregados. Adicione mais modos a qualquer momento.",
+  "new.areaNeeded": "Um projeto precisa de uma área antes de ser criado.",
+  "new.areaFailed": "O projeto foi criado, mas a sua área não pôde ser guardada: {reason}. Tente novamente.",
   "new.create": "Criar e abrir",
 
   "mode.street": "Nas ruas",

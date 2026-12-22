@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaZu = {
   "aw.title": "Indawo yephrojekthi",
   "aw.editing": "Ihlela indawo ka-{name}",
-  "aw.search": "Sesha indawo ukuze uhambise imephu, njenge-Homs",
+  "aw.search": "Sesha indawo, njenge-Homs, ukuze uye khona futhi ubhale izifunda zayo ze-OSM",
   "aw.tools": "Amathuluzi okudweba",
   "aw.draw": "Dweba i-polygon",
   "aw.osm": "Isifunda se-OSM",
@@ -45,6 +45,11 @@ export const areaZu = {
   "aw.selectHint": "Dweba imingcele yephrojekthi emephini. Idatha yemephu ilandwa ngaphakathi kwayo kuphela.",
   "aw.change": "Shintsha indawo",
   "aw.download": "cishe u-{mb} MB wedatha yemephu",
+  "aw.downloadNow": "Landa idatha yemephu manje",
+  "aw.downloadNowHelp": "Bese amathuluzi efunda imigwaqo, izitimela nezakhiwo ekhophini yephrojekthi uqobo.",
+  "aw.liveOnlyHelp":
+    "Esikhundleni salokho amathuluzi afunda i-OpenStreetMap ngqo: kuhamba kancane, futhi kungahluleka uma isevisi imatasa. Ungayilanda kamuva kokuthi Idatha yemephu.",
+  "aw.liveOnly": "idatha yemephu ifundwa ngqo",
   "aw.outline": "Uhlaka lwendawo yephrojekthi",
   "aw.prefsIntro":
     "Ama-polygon adwetshwe azungeze iphrojekthi. Idatha yemephu ilandwa ngaphakathi kwawo kuphela, ngezinga lemininingwane le-polygon ngayinye.",

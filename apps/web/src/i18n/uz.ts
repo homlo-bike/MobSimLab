@@ -218,6 +218,8 @@ export const uz: Messages = {
   "new.modes": "Foydalanmoqchi boʻlgan transport turlari",
   "new.modesNote":
     "Bu faqat qaysi loyihalash qoidalari va transport vositalari yuklanishini belgilaydi. Istalgan vaqtda turlar qoʻshing.",
+  "new.areaNeeded": "Loyiha yaratilishidan oldin unga hudud kerak.",
+  "new.areaFailed": "Loyiha yaratildi, lekin uning hududini saqlab bo‘lmadi: {reason}. Qayta urinib ko‘ring.",
   "new.create": "Yaratish va ochish",
 
   "mode.street": "Koʻchalarda",

@@ -213,6 +213,8 @@ export const en = {
   "new.copyWhich": "Project to copy",
   "new.modes": "Modes you plan to use",
   "new.modesNote": "This only sets which design rules and vehicles are loaded. Add more modes any time.",
+  "new.areaNeeded": "A project needs an area before it is created.",
+  "new.areaFailed": "The project was created, but its area could not be saved: {reason}. Try again.",
   "new.create": "Create and open",
 
   "mode.street": "On streets",

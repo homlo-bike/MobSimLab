@@ -215,6 +215,8 @@ export const yo: Messages = {
   "new.modes": "Àwọn irú ìrìnnà tí o fẹ́ lò",
   "new.modesNote":
     "Èyí ń yan àwọn òfin àpẹrẹ àti ọkọ̀ tí a ó gbé wọlé nìkan. Fi àwọn irú míì kún un nígbàkúgbà.",
+  "new.areaNeeded": "Iṣẹ́ kan nílò agbègbè kí a tó ṣẹ̀dá rẹ̀.",
+  "new.areaFailed": "A ti ṣẹ̀dá iṣẹ́ náà, ṣùgbọ́n a kò lè fi agbègbè rẹ̀ pamọ́: {reason}. Gbìyànjú lẹ́ẹ̀kan sí i.",
   "new.create": "Ṣẹ̀dá kí o sì ṣí i",
 
   "mode.street": "Lórí òpópónà",

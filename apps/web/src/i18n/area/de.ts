@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaDe = {
   "aw.title": "Projektgebiet",
   "aw.editing": "Gebiet von {name} bearbeiten",
-  "aw.search": "Ort suchen, um die Karte zu verschieben, z. B. Homs",
+  "aw.search": "Ort suchen, z. B. Homs, um dorthin zu gehen und seine OSM-Gebiete aufzulisten",
   "aw.tools": "Zeichenwerkzeuge",
   "aw.draw": "Polygon zeichnen",
   "aw.osm": "OSM-Gebiet",
@@ -45,6 +45,12 @@ export const areaDe = {
     "Zeichnen Sie die Grenzen des Projekts auf einer Karte. Kartendaten werden nur innerhalb davon heruntergeladen.",
   "aw.change": "Gebiet ändern",
   "aw.download": "etwa {mb} MB Kartendaten",
+  "aw.downloadNow": "Kartendaten jetzt herunterladen",
+  "aw.downloadNowHelp":
+    "Die Werkzeuge lesen Straßen, Bahnstrecken und Gebäude dann aus der eigenen Kopie des Projekts.",
+  "aw.liveOnlyHelp":
+    "Die Werkzeuge lesen OpenStreetMap stattdessen live: langsamer, und es kann fehlschlagen, wenn der Dienst ausgelastet ist. Sie können die Daten später unter Kartendaten herunterladen.",
+  "aw.liveOnly": "Kartendaten live gelesen",
   "aw.outline": "Umriss des Projektgebiets",
   "aw.prefsIntro":
     "Die um das Projekt gezeichneten Polygone. Kartendaten werden nur innerhalb davon heruntergeladen, im Detailgrad des jeweiligen Polygons.",

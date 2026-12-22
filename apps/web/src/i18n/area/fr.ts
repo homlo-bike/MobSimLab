@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaFr = {
   "aw.title": "Zone du projet",
   "aw.editing": "Modification de la zone de {name}",
-  "aw.search": "Rechercher un lieu pour déplacer la carte, par exemple Homs",
+  "aw.search": "Rechercher un lieu, par exemple Homs, pour y aller et lister ses régions OSM",
   "aw.tools": "Outils de dessin",
   "aw.draw": "Dessiner un polygone",
   "aw.osm": "Région OSM",
@@ -45,6 +45,12 @@ export const areaFr = {
     "Dessinez les limites du projet sur une carte. Les données cartographiques ne sont téléchargées qu’à l’intérieur.",
   "aw.change": "Modifier la zone",
   "aw.download": "environ {mb} Mo de données cartographiques",
+  "aw.downloadNow": "Télécharger les données cartographiques maintenant",
+  "aw.downloadNowHelp":
+    "Les outils lisent alors les rues, les voies ferrées et les bâtiments depuis la copie propre au projet.",
+  "aw.liveOnlyHelp":
+    "Les outils lisent plutôt OpenStreetMap en direct : c'est plus lent et cela peut échouer quand le service est saturé. Vous pourrez les télécharger plus tard dans Données cartographiques.",
+  "aw.liveOnly": "données cartographiques lues en direct",
   "aw.outline": "Contour de la zone du projet",
   "aw.prefsIntro":
     "Les polygones dessinés autour du projet. Les données cartographiques ne sont téléchargées qu’à l’intérieur, au niveau de détail de chaque polygone.",

@@ -519,7 +519,7 @@ export const editorsUr = {
   "rail.takeover.title": "OSM ریلوے",
   "rail.takeover.loading": "ریلوے پڑھی جا رہی ہیں…",
   "rail.takeover.noImport":
-    "پروجیکٹ میں ابھی OpenStreetMap درآمد نہیں ہے۔ پہلے پروجیکٹ علاقے کا نقشہ ڈیٹا درآمد کریں۔",
+    "کوئی ریلوے نہیں پڑھی جا سکی۔ پروجیکٹ کا کوئی OpenStreetMap امپورٹ نہیں، اور اس کا علاقہ موجود نہیں یا براہِ راست پڑھنے کے لیے بہت بڑا ہے (10,000 مربع کلومیٹر سے زیادہ)۔ پروجیکٹ کا علاقہ بنائیں، یا نقشے کے ڈیٹا میں اس کا ڈیٹا امپورٹ کریں۔",
   "rail.takeover.status": "حالت",
   "rail.takeover.kind": "قسم",
   "rail.takeover.kind.rail": "ریلوے",

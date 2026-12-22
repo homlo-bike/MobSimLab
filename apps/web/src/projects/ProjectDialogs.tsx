@@ -92,6 +92,10 @@ export function NewProjectDialog({
   const [source, setSource] = useState(projects[0]?.id ?? "");
   const [modes, setModes] = useState<string[]>(["bus", "tram"]);
   const [polygons, setPolygons] = useState<AreaPolygon[]>([]);
+  // Whether to download the area's map data (else the tools read OpenStreetMap live), as chosen in the area window.
+  const [download, setDownload] = useState(true);
+  // A project created whose area could not be saved: pressing Create again saves the area only.
+  const [created, setCreated] = useState<Project | null>(null);
   const [areaOpen, setAreaOpen] = useState(false);
   const [areaEst, setAreaEst] = useState<AreaEstimate | null>(null);
   const estimate = useMemo(() => api.estimateArea ?? areaEstimator(""), [api]);
@@ -99,6 +103,8 @@ export function NewProjectDialog({
   const [error, setError] = useState<string | null>(null);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    // A project needs its area: the project information (country, climate, holidays) comes from it.
+    if (!polygons.length) return;
     setBusy(true);
     setError(null);
     // The polygons name the area.
@@ -106,27 +112,34 @@ export function NewProjectDialog({
       .map((r) => r.name)
       .join(", ")
       .slice(0, 200);
+    let p = created;
     try {
-      let p: Project;
-      if (from === "copy" && source) {
-        p = await api.duplicate(source, name.trim());
-        if (areaName) p = await api.update(p.id, { areaName });
-      } else {
-        p = await api.create({ name: name.trim(), areaName: areaName || null, modes });
+      if (!p) {
+        if (from === "copy" && source) {
+          p = await api.duplicate(source, name.trim());
+          if (areaName) p = await api.update(p.id, { areaName });
+        } else {
+          p = await api.create({ name: name.trim(), areaName: areaName || null, modes });
+        }
       }
-      // The polygons become the project area and its map data is downloaded in the background. The project
-      // exists already, so a refused area is drawn again in Preferences rather than stopping here.
-      if (polygons.length)
-        await api
-          .area(p.id)
-          .set(polygons, true)
-          .catch(() => undefined);
-      onCreated(p);
     } catch (err) {
       setError(message(err));
       setBusy(false);
+      return;
+    }
+    // The polygons become the project area and its map data is downloaded in the background (unless the planner
+    // chose to read it live). The project exists already, so a refused area is said here and Create tries again.
+    try {
+      await api.area(p.id).set(polygons, download);
+      onCreated(p);
+    } catch (err) {
+      setCreated(p);
+      setError(t("new.areaFailed", { reason: message(err) }));
+      setBusy(false);
     }
   };
+  // Closed after the project was made but its area was refused: it is opened anyway, as it exists.
+  const close = () => (created ? onCreated(created) : onClose());
   const opt = (on: boolean) =>
     `flex min-h-11 w-full items-start gap-3 rounded-xl border-[1.5px] px-3.5 py-3 text-start ${on ? "border-blue-700 bg-blue-50" : "border-slate-200 bg-white hover:bg-slate-50"}`;
   const dot = (on: boolean) =>
@@ -134,13 +147,19 @@ export function NewProjectDialog({
   return (
     <Dialog
       title={t("new.title")}
-      onClose={onClose}
+      onClose={close}
       footer={
         <>
-          <button type="button" className="btn" onClick={onClose}>
+          <button type="button" className="btn" onClick={close}>
             {t("common.cancel")}
           </button>
-          <button type="submit" form="new-project" className="btn btn-pri" disabled={busy || !name.trim()}>
+          <button
+            type="submit"
+            form="new-project"
+            className="btn btn-pri"
+            disabled={busy || !name.trim() || !polygons.length}
+            aria-describedby={polygons.length ? undefined : "np-area-needed"}
+          >
             {t("new.create")}
           </button>
         </>
@@ -157,6 +176,7 @@ export function NewProjectDialog({
             required
             maxLength={200}
             value={name}
+            disabled={!!created}
             onChange={(e) => setName(e.target.value)}
           />
         </div>
@@ -172,7 +192,9 @@ export function NewProjectDialog({
               <span aria-hidden="true">▱ </span>
               {t("aw.select")}
             </button>
-            <p className="mt-1.5 text-xs text-slate-500">{t("aw.selectHint")}</p>
+            <p id="np-area-needed" className="mt-1.5 text-xs text-slate-500">
+              {t("aw.selectHint")} {t("new.areaNeeded")}
+            </p>
           </>
         ) : (
           <div className="flex gap-3 rounded-xl border border-slate-200 p-3">
@@ -184,7 +206,9 @@ export function NewProjectDialog({
                   <>
                     {" "}
                     · {formatInt(areaEst.areaKm2)} km² ·{" "}
-                    {t("aw.download", { mb: formatInt(megabytes(areaEst.bytes)) })}
+                    {download
+                      ? t("aw.download", { mb: formatInt(megabytes(areaEst.bytes)) })
+                      : t("aw.liveOnly")}
                   </>
                 )}
               </p>
@@ -261,9 +285,11 @@ export function NewProjectDialog({
       {areaOpen && (
         <AreaWindow
           initial={polygons}
+          initialDownload={download}
           estimate={estimate}
-          onSave={async (next) => {
+          onSave={async (next, dl) => {
             setPolygons(next);
+            setDownload(dl);
             setAreaOpen(false);
             setAreaEst(await estimate(next).catch(() => null));
           }}

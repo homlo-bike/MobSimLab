@@ -217,6 +217,9 @@ export const pl: Messages = {
   "new.modes": "Środki transportu, których użyjesz",
   "new.modesNote":
     "Określa tylko, które zasady projektowe i pojazdy zostaną wczytane. Środki transportu można dodać w każdej chwili.",
+  "new.areaNeeded": "Projekt musi mieć obszar, zanim zostanie utworzony.",
+  "new.areaFailed":
+    "Projekt został utworzony, ale nie udało się zapisać jego obszaru: {reason}. Spróbuj ponownie.",
   "new.create": "Utwórz i otwórz",
 
   "mode.street": "Drogowe",

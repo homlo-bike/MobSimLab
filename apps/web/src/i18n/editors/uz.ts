@@ -529,7 +529,7 @@ export const editorsUz = {
   "rail.takeover.title": "OSM temir yoʻli",
   "rail.takeover.loading": "Temir yo‘llar o‘qilmoqda…",
   "rail.takeover.noImport":
-    "Loyihada hali OpenStreetMap importi yo'q. Avval loyiha hududining xarita ma'lumotlarini import qiling.",
+    "Hech qanday temir yo‘l o‘qilmadi. Loyihada OpenStreetMap importi yo‘q, hududi esa yo‘q yoki jonli o‘qish uchun juda katta (10 000 km² dan ortiq). Loyiha hududini chizing yoki uning xarita ma’lumotlarini Xarita ma’lumotlari bo‘limida import qiling.",
   "rail.takeover.status": "Holati",
   "rail.takeover.kind": "Turi",
   "rail.takeover.kind.rail": "Temir yo'l",

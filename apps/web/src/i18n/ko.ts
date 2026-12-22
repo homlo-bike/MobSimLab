@@ -214,6 +214,8 @@ export const ko: Messages = {
   "new.copyWhich": "복사할 프로젝트",
   "new.modes": "사용할 교통수단",
   "new.modesNote": "불러올 설계 규칙과 차량만 결정합니다. 교통수단은 언제든 추가할 수 있습니다.",
+  "new.areaNeeded": "프로젝트를 만들기 전에 영역이 필요합니다.",
+  "new.areaFailed": "프로젝트는 만들어졌지만 영역을 저장하지 못했습니다: {reason}. 다시 시도하세요.",
   "new.create": "만들고 열기",
 
   "mode.street": "도로 기반",

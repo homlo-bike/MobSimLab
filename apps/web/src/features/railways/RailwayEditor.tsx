@@ -1607,7 +1607,8 @@ export function RailwayEditor({
     () => (doc && refreshed ? JSON.stringify([takenTracks(doc), [...takenWays(doc)]]) : null),
     [doc, refreshed],
   );
-  const areaKey = `${optsKey ?? "railway"}|${osmImport ?? ""}`;
+  // Without an import the railways are read live for the project area, so a changed area reads them again.
+  const areaKey = `${optsKey ?? "railway"}|${osmImport ?? JSON.stringify(areaRings)}`;
   useEffect(() => {
     const e = ready ? engine.current : null;
     if (!taken || !e) {

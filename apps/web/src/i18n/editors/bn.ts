@@ -520,7 +520,7 @@ export const editorsBn = {
   "rail.takeover.title": "OSM রেলপথ",
   "rail.takeover.loading": "রেলপথ পড়া হচ্ছে…",
   "rail.takeover.noImport":
-    "প্রকল্পে এখনও OpenStreetMap আমদানি নেই। আগে প্রকল্প এলাকার মানচিত্র ডেটা আমদানি করুন।",
+    "কোনো রেলপথ পড়া যায়নি। প্রকল্পের কোনো OpenStreetMap ইমপোর্ট নেই, আর এর এলাকা নেই বা সরাসরি পড়ার জন্য খুব বড় (১০,০০০ বর্গকিমির বেশি)। প্রকল্পের এলাকা আঁকুন, অথবা মানচিত্রের ডেটায় এর ডেটা ইমপোর্ট করুন।",
   "rail.takeover.status": "অবস্থা",
   "rail.takeover.kind": "ধরন",
   "rail.takeover.kind.rail": "রেলপথ",

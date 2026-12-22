@@ -96,8 +96,8 @@ export function AreaSection({
       live = false;
     };
   }, [api]);
-  const save = async (polygons: AreaPolygon[]) => {
-    const r = await api.set(polygons, true);
+  const save = async (polygons: AreaPolygon[], download: boolean) => {
+    const r = await api.set(polygons, download);
     setView(r);
     notifyAreaChanged();
     setImports(r.imports);

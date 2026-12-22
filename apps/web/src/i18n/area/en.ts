@@ -6,7 +6,7 @@
 export const areaEn = {
   "aw.title": "Project area",
   "aw.editing": "Editing the area of {name}",
-  "aw.search": "Search a place to move the map, such as Homs",
+  "aw.search": "Search a place, such as Homs, to go there and list its OSM regions",
   "aw.tools": "Drawing tools",
   "aw.draw": "Draw polygon",
   "aw.osm": "OSM region",
@@ -50,6 +50,11 @@ export const areaEn = {
   "aw.count.one": "{count} polygon",
   "aw.count.other": "{count} polygons",
   "aw.download": "about {mb} MB of map data",
+  "aw.downloadNow": "Download map data",
+  "aw.downloadNowHelp": "The tools then read streets, railways and buildings from the project's own copy.",
+  "aw.liveOnlyHelp":
+    "The tools read OpenStreetMap live instead: slower, and it can fail when the service is busy. You can download it later in Map data.",
+  "aw.liveOnly": "live map data",
   "aw.outline": "Outline of the project area",
   "aw.prefsIntro":
     "The polygons drawn round the project. Map data is downloaded only inside them, at each polygon’s detail.",

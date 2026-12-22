@@ -509,7 +509,7 @@ export const editorsTr = {
   "rail.takeover.title": "OSM demiryolu",
   "rail.takeover.loading": "Demiryolları okunuyor…",
   "rail.takeover.noImport":
-    "Projede henüz OpenStreetMap içe aktarımı yok. Önce proje alanının harita verilerini içe aktarın.",
+    "Hiç demiryolu okunamadı. Projenin OpenStreetMap içe aktarımı yok ve alanı eksik ya da canlı okumak için çok büyük (10.000 km² üzeri). Proje alanını çizin veya harita verilerini Harita verileri bölümünden içe aktarın.",
   "rail.takeover.status": "Durum",
   "rail.takeover.kind": "Tür",
   "rail.takeover.kind.rail": "Demiryolu",
