@@ -65,8 +65,23 @@ const FERRY: SavedPluginLine = {
     vessel: "catamaran",
     headway_s: 1800,
     legs: [
-      { path: [[35.4948, 33.9011], [35.55, 33.95], [35.6156, 33.9787]], length_m: 14000, time_s: 1500 },
-      { path: [[35.6156, 33.9787], [35.6422, 34.1211]], length_m: 16000, time_s: 1800 },
+      {
+        path: [
+          [35.4948, 33.9011],
+          [35.55, 33.95],
+          [35.6156, 33.9787],
+        ],
+        length_m: 14000,
+        time_s: 1500,
+      },
+      {
+        path: [
+          [35.6156, 33.9787],
+          [35.6422, 34.1211],
+        ],
+        length_m: 16000,
+        time_s: 1800,
+      },
     ],
     berths: [
       { lonlat: [35.4948, 33.9011], name: "Beirut – Zaitunay Bay", docked_s: 400 },
@@ -121,7 +136,10 @@ function fakeApi(list: SimulationDetail[] = []): SimulationsApi & { sent: NewSim
 
 describe("ferry lines in the simulation", () => {
   it("are sent as the journey planner rides them, with their piers' berths and layover", () => {
-    const [f, ...rest] = ferryRunLines({ ferry: FERRY, "cable-car": { ...FERRY, kit: "straight-spans" } }, {});
+    const [f, ...rest] = ferryRunLines(
+      { ferry: FERRY, "cable-car": { ...FERRY, kit: "straight-spans" } },
+      {},
+    );
     expect(rest).toEqual([]);
     expect(f!.name).toBe("F1 Beirut – Byblos");
     expect(f!.headway_s).toBe(1800);
