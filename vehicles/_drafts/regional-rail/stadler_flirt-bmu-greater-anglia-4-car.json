@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7052-8ea0-957cf845fdea",
+  "legacyId": "stadler-flirt-bmu-greater-anglia-4-car",
+  "name": "Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car))",
+  "manufacturer": "Stadler",
+  "builder": "Stadler",
+  "model": "FLIRT",
+  "variant": "Class 755/4 bi-mode (Greater Anglia 4-car)",
+  "family": "FLIRT",
+  "manufacturerCountry": "Switzerland",
+  "type": "bmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2019,
+  "operators": [
+    "Greater Anglia"
+  ],
+  "length": {
+    "value": 80.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "width": {
+    "value": 2.72,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "floorHeight": {
+    "value": 960,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 4,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-british-rail-class-755"
+      ]
+    }
+  },
+  "doorClearWidth": {
+    "value": 1300,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "seats": {
+    "value": 202,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "topSpeed": {
+    "value": 160,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "power": {
+    "value": 2600,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.1,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "energySource": {
+    "value": "dual",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-50hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-triebzug-flirt-mit-bimodale"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/British_Rail_Class_755",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "notes": "Bi-mode FLIRT: 25 kV AC overhead plus four diesel generator sets (1920 kW in total) in a central power pack, not counted as a passenger car. Seats 202 plus 27 folding seats. The data sheet gives no standing places, so the vehicle stays a draft. Top speed 100 mph (160 km/h). Mean acceleration 0-40 mph 1.1 m/s2 electric, 0.9 m/s2 diesel. Passenger cars 2720 mm wide, power pack 2822 mm.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
+  "draftReason": "Core fields not sourced: standingQuoted"
+}

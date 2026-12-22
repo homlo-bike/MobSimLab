@@ -121,6 +121,12 @@ siemens-desiro-hc-rrx-4-car: {url: "https://de.wikipedia.org/wiki/Siemens_Desiro
 stadler-flirt-akku-nah-sh: {url: "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku", scope: family, checked_via: search}
 stadler-gtw-2-6-akiem: {url: "https://en.wikipedia.org/wiki/Stadler_GTW", scope: family, checked_via: search}
 stadler-kiss-sbb-rabe-512: {url: "https://en.wikipedia.org/wiki/Stadler_KISS", scope: family, checked_via: search}
+alstom-coradia-lint-41-erixx: {url: "https://de.wikipedia.org/wiki/Alstom_Coradia_LINT", scope: family, checked_via: source}
+siemens-mireo-plus-b-ortenau: {url: "https://de.wikipedia.org/wiki/Siemens_Mireo", scope: family, checked_via: source}
+siemens-mireo-plus-h-2-car: {url: "https://de.wikipedia.org/wiki/Siemens_Mireo", scope: family, checked_via: source}
+stadler-flirt-bmu-greater-anglia-4-car: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_755", scope: model, checked_via: source}
+stadler-flirt-class-756-1-4-car: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_756", scope: model, checked_via: source}
+stadler-flirt-h2-sbcta: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
 
 # long-distance rail
 alstom-icng-8-car: {url: "https://en.wikipedia.org/wiki/NS_Intercity_Nieuwe_Generatie", scope: model, checked_via: source}

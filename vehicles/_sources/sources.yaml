@@ -778,6 +778,26 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt
+  title: Mireo Plus B Ortenau – for SFBW, Baden-Württemberg, Germany
+  publisher: Siemens Mobility
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:dcf4cd2c-bf4e-4f19-a351-63d2ab76d7cc/siemens-mobility-mireo-plus-b-ortenau-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the data sheet, 2026-12-22.
+- id: siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir
+  title: Mireo Plus platform (Mireo Plus B and Mireo Plus H) technical data
+  publisher: Siemens Mobility
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the data sheet, 2026-12-22.
 - id: siemens-mobility-s70-low-floor-light-rail-vehicle-minneap
   title: S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)
   publisher: Siemens Mobility
@@ -885,6 +905,16 @@
   kind: primary
   date: '2019'
   note: Read from the data sheet the project owner downloaded, 2026-10-27.
+- id: stadler-elektrischer-triebzug-flirt-mit-bimodale
+  title: Elektrischer Triebzug FLIRT mit bimodalem Antrieb – Greater Anglia, UK
+  publisher: Stadler
+  url: https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the data sheet, 2026-12-22.
 - id: stadler-flirt-akku-2-car-unit-nahverkehrsverbund
   title: FLIRT Akku 2-car unit, Nahverkehrsverbund Schleswig-Holstein – vehicle data
   publisher: Stadler
@@ -918,6 +948,17 @@
   kind: primary
   date: '2014'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: stadler-flirt-h2-san-bernardino-county-transport
+  title: FLIRT H2 – San Bernardino County Transportation Authority, California, USA
+  publisher: Stadler
+  url: https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  date: '2024'
+  note: Read from the data sheet, 2026-12-22.
 - id: stadler-metro-glasgow-emu-strathclyde-partnershi
   title: Metro Glasgow EMU – Strathclyde Partnership for Transport (SPT), UK
   publisher: Stadler
@@ -1235,6 +1276,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-british-rail-class-755
+  title: British Rail Class 755
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/British_Rail_Class_755
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Infobox read directly, 2026-12-22.
+- id: wp-british-rail-class-756
+  title: British Rail Class 756
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/British_Rail_Class_756
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Infobox read directly, 2026-12-22.
 - id: wp-british-rail-class-800
   title: British Rail Class 800
   publisher: Wikipedia
@@ -1315,6 +1376,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-de-alstom-coradia-lint
+  title: Alstom Coradia LINT
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/Alstom_Coradia_LINT
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: LINT 41 infobox read directly, 2026-12-22.
 - id: wp-de-ice-4
   title: ICE 4
   publisher: Wikipedia (German)
@@ -1325,6 +1396,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-de-siemens-mireo
+  title: Siemens Mireo
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/Siemens_Mireo
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and Mireo Plus B/H sections read directly, 2026-12-22.
 - id: wp-de-ssb-dt-8
   title: SSB DT 8
   publisher: Wikipedia (German)
