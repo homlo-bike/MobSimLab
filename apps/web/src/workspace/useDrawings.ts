@@ -791,30 +791,27 @@ export function useDrawings(
 
 export type Drawings = ReturnType<typeof useDrawings>;
 
-/** Without Web Locks, another tab's draft counts as left only once it is this old, ms (10 minutes). */
-const LEFT_WITHOUT_LOCKS_MS = 10 * 60 * 1000;
 /** At most this many dropped changes of one kind are kept. */
 const MAX_DISCARDED_PER_KIND = 3;
 
 /**
  * Purpose: the drafts of a project this tab brings back: its own, and those of tabs that are closed (or crashed),
  * which it takes over (kept under this tab, then removed from the closed one) while no other tab does the same.
- * Drafts of another open tab are left to it. When closed tabs left more than one draft of a kind, the newest comes
- * back and the others are kept as dropped changes, to bring back by hand. Without Web Locks, another tab's draft
- * counts as left once it is 10 minutes old.
+ * Drafts of another open tab are left to it, and so are every other tab's when the browser has no Web Locks to tell
+ * which tabs are open. When there is more than one draft of a kind, the newest comes back and the others are kept as
+ * dropped changes, to bring back by hand (those past the 30 days a draft is kept are dropped).
  */
 async function leftDrafts(store: DraftStore, projectId: string): Promise<LocalDraft[]> {
   return store.exclusive(projectId, async () => {
     const [all, open] = await Promise.all([store.list(projectId), store.openTabs()]);
     const now = Date.now();
-    const left = all.filter(
-      (d) => d.tab === store.tab || !d.tab || (open ? !open.has(d.tab) : now - d.at > LEFT_WITHOUT_LOCKS_MS),
-    );
+    const left = all.filter((d) => d.tab === store.tab || !d.tab || (open !== null && !open.has(d.tab)));
     const newest = new Map<DrawingKind, LocalDraft>();
     // A draft is removed only once its copy is kept: a device that refuses the copy keeps the draft as it was.
     let shift = 0;
     for (const d of [...left].sort((a, b) => b.at - a.at)) {
-      if (!newest.has(d.kind)) {
+      const top = newest.get(d.kind);
+      if (!top) {
         const mine = { ...d, tab: store.tab };
         const taken =
           d.tab === store.tab ||
@@ -825,10 +822,17 @@ async function leftDrafts(store: DraftStore, projectId: string): Promise<LocalDr
         newest.set(d.kind, taken ? mine : d);
         continue;
       }
+      // This tab's own older draft sits under the key the newer one was just copied to: that key stays.
+      const keyHoldsNewer = d.tab === store.tab && top.tab === store.tab;
+      const drop = () => (keyHoldsNewer ? Promise.resolve() : store.remove(projectId, d.kind, d.tab));
+      if (now - d.at > DRAFT_MAX_AGE_MS) {
+        await drop().catch(() => undefined);
+        continue;
+      }
       // Kept as of now (with a different ms each, as the key needs), for the 7 days dropped changes are kept.
       await store
         .putDiscarded(projectId, { kind: d.kind, doc: d.doc, at: now - shift++ })
-        .then(() => store.remove(projectId, d.kind, d.tab))
+        .then(drop)
         .catch(() => undefined);
     }
     return [...newest.values()];
