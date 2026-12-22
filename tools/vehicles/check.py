@@ -7,7 +7,8 @@ Fails if any catalogue file:
 - cites a source id that is in no source register;
 - lists a supply system that ``assumptions/supply-systems.yaml`` does not define (once it exists);
 - has a derived capacity value that does not match its inputs;
-- points at a schematic that does not exist or is not named after the catalogue file;
+- points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
+  ``vehicles/_schematics/README.md`` (size, allowed elements, viewBox = length × height);
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026).
 
 Also checks that every source register entry has the shared shape.
@@ -27,6 +28,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import xml.etree.ElementTree as ET
+
 import yaml
 from jsonschema import Draft202012Validator
 
@@ -37,6 +40,55 @@ SUPPLY_SYSTEMS = "assumptions/supply-systems.yaml"
 REGISTERS = ("vehicles/_sources/sources.yaml", "assumptions/sources.yaml")
 SOURCE_KEYS = {"id", "title", "publisher", "url", "licence", "access", "retrieved", "checked_via"}
 FILE_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*_[a-z0-9]+(-[a-z0-9]+)*\.json$")
+
+SVG_NS = "{http://www.w3.org/2000/svg}"
+SVG_MAX_BYTES = 60_000
+SVG_ELEMENTS = {
+    "svg", "title", "g", "path", "rect", "circle", "ellipse", "line",
+    "polyline", "polygon", "defs", "clipPath", "use",
+}
+# Heights the README tells drawers to use when the vehicle has none, by mode.
+DEFAULT_HEIGHT_MM = {
+    "bus": 3400, "trolleybus": 3400, "brt": 3400, "intercity_bus": 3700,
+    "tram": 3600, "light_rail": 3600, "metro": 3700,
+}
+
+
+def check_svg(svg: Path, rec: dict[str, Any]) -> list[str]:
+    """Problems with a side-view SVG against vehicles/_schematics/README.md."""
+    out: list[str] = []
+    raw = svg.read_bytes()
+    if len(raw) > SVG_MAX_BYTES:
+        out.append(f"schematic is {len(raw)} bytes (at most {SVG_MAX_BYTES})")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        return out + [f"schematic is not well-formed XML: {e}"]
+    if root.tag != f"{SVG_NS}svg":
+        return out + ["schematic root is not an SVG element in the SVG namespace"]
+    for el in root.iter():
+        name = el.tag.removeprefix(SVG_NS)
+        if name not in SVG_ELEMENTS:
+            out.append(f"schematic uses <{name}>, which is not allowed")
+        for attr, value in el.attrib.items():
+            key = attr.rsplit("}", 1)[-1]
+            if key.startswith("on") or key == "style":
+                out.append(f"schematic <{name}> has a {key} attribute, which is not allowed")
+            if key == "href" and not value.startswith("#"):
+                out.append(f"schematic <{name}> links to {value}; only #ids in the same file are allowed")
+    box = root.get("viewBox", "").replace(",", " ").split()
+    try:
+        x, y, w, h = (float(v) for v in box)
+    except ValueError:
+        return out + ["schematic has no viewBox of four numbers"]
+    length = rec["length"]["value"] * 1000
+    height = rec["height"]["value"] * 1000 if rec.get("height") else DEFAULT_HEIGHT_MM.get(rec["mode"], 4000)
+    if (x, y) != (0, 0) or abs(w - length) > 1 or abs(h - height) > 1:
+        out.append(
+            f"schematic viewBox is {root.get('viewBox')}; expected 0 0 {length:.0f} {height:.0f} "
+            "(length and height in mm)"
+        )
+    return out
 
 
 def load_sources(root: Path) -> tuple[set[str], list[str]]:
@@ -137,6 +189,8 @@ def check(root: Path) -> list[str]:
                     out.append(f"schematic {svg} does not exist")
                 elif Path(svg).stem != path.stem:
                     out.append(f"schematic {svg} is not named {path.stem}.svg")
+                else:
+                    out += check_svg(root / svg, rec)
             gaps = core_gaps(rec)
             if draft and "draftReason" not in rec:
                 out.append("draft without draftReason")

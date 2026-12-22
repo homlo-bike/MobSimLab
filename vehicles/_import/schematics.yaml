@@ -1,0 +1,8 @@
+# Side views (vehicles/_schematics/README.md) for vehicles made by tools/vehicles/convert.py, by legacyId.
+# convert.py copies each record into the vehicle's `schematic` field. Keep the keys sorted.
+skoda-15t-forcity-prague:
+  file: vehicles/_schematics/skoda_15t-forcity-prague.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery for it.
