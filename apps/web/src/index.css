@@ -105,6 +105,33 @@ html.larger-targets .icon-btn {
   width: 3.25rem;
   height: 3.25rem;
 }
+/* The tools' own small buttons, menus and fields in the side panel. */
+html.larger-targets
+  #side-panel
+  :is(button, select, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  min-height: 2.75rem;
+}
+html.larger-targets input[type="checkbox"],
+html.larger-targets input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+/*
+ * Fingers: a handle drawn on the map (a point, a corner, a track end) takes a tap or a drag within 44 px of its
+ * middle, however small it is drawn. The ring is invisible and belongs to the marker, so the editors see a press on
+ * the marker itself.
+ */
+@media (pointer: coarse) {
+  .maplibregl-marker::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
 html.reduce-motion *,
 html.reduce-motion *::before,
 html.reduce-motion *::after {
