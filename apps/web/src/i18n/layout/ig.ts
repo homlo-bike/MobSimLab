@@ -12,7 +12,7 @@ export const layoutIg: Record<keyof typeof layoutEn, string> = {
   "layout.rail.hint.split": "Pịa ụzọ ígwè ebe a ga-ekewa ya.",
   "layout.rail.joined": "Ejikọọla ụzọ ndị ahụ ka ọ bụrụ ụzọ {a}.",
   "layout.rail.changeoverOnEnd": "Mgbanwe sistemụ na-adị na njedebe ụzọ: pịa njedebe otu ụzọ.",
-  "layout.setup.latchHint": "Pịa iji họrọ, pịa ọzọ iji wepụ nhọrọ.",
+  "layout.setup.latchHint": "Pịa ka ịhọrọ, pịa ọzọ ka ịwepụ nhọrọ.",
   "layout.reg.searchButton": "Chọọ",
   "layout.reg.searching": "Na-achọ “{query}”…",
   "layout.acc.osmTitle": "Ebe sitere na OpenStreetMap",

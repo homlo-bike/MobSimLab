@@ -653,7 +653,7 @@ export const editorsEs = {
   "street.points": "Puntos de la ruta",
   "street.waitingForStreets":
     "La línea guardada se muestra tal como se guardó. Se podrá cambiar cuando se hayan cargado las calles de su entorno.",
-  "street.noPoints": "Aún no hay puntos. Elige Añadir punto y haz clic en una calle.",
+  "street.noPoints": "Aún no hay puntos. Elige Añadir punto y toca una calle.",
   "street.viaN": "Punto de paso {n}",
   "street.end": "cabecera",
   "street.pointName": "Nombre del punto {n}",
@@ -757,10 +757,10 @@ export const editorsEs = {
   "street.tool.add": "Añadir punto",
   "street.tool.depot": "Cochera de autobuses",
   "street.hint.select":
-    "Arrastra un punto para moverlo; el recorrido se recalcula. Haz clic en un punto para editarlo en el panel.",
+    "Arrastra un punto para moverlo; la ruta se recalcula. Toca un punto para editarlo en el panel.",
   "street.hint.add":
-    "Haz clic en una calle para añadir el siguiente punto. Haz clic en la línea para insertar un punto entre otros dos.",
-  "street.hint.depot": "Haz clic en la calle donde está la puerta de la cochera.",
+    "Toca una calle para añadir el siguiente punto. Toca la línea para insertar un punto entre otros dos.",
+  "street.hint.depot": "Toca la calle en la entrada de la cochera.",
   "street.defaultName": "Línea 1",
   "street.vehicle": "Vehículo",
   "street.vehicleTypical": "{mode} típico (supuesto)",
@@ -959,7 +959,7 @@ export const editorsEs = {
   "setup.junction.differ": "Ahora difieren, así que no hay opción marcada. Su elección se aplica a todos.",
   "setup.junction.unselect": "Quitar {name}",
   "setup.junction.clear": "Vaciar la selección",
-  "setup.junction.more": "Mayús-clic en más cruces para configurar varios a la vez.",
+  "setup.junction.more": "Toca más cruces para configurar varios a la vez.",
   "setup.junction.listTitle": "Cruces configurados · {count}",
   "setup.junction.listEmpty":
     "Ninguno todavía. Desde el zoom {zoom}, toca un cruce para fijar sus semáforos, señales de pare o pasos peatonales.",
