@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { withUnit } from "../../i18n/units";
+import { ownVehicleById } from "./registry";
 import { sideViewImage, sideViewUrl } from "./sideViews";
 
 /** Pixels per metre: the same scale for every vehicle, so a bus and a train can be compared. */
@@ -11,8 +12,8 @@ const RULER_M = 10;
 /**
  * Purpose: show a catalogue vehicle's side view to scale under the vehicle a line runs, in the line's
  * colour, with a 10 m ruler at the bottom left and no other text. Long trains scroll sideways. The panel
- * follows the light or dark theme, with a ground line under the wheels. Shows nothing for a vehicle without
- * a drawing.
+ * follows the light or dark theme, with a ground line under the wheels. A vehicle without a drawing gets the
+ * fallback drawn from its numbers; nothing shows while it is being made, or for an unknown vehicle.
  */
 export function VehicleSideView(props: {
   vehicleId: string | null | undefined;
@@ -24,21 +25,41 @@ export function VehicleSideView(props: {
   const { t } = useI18n();
   const { vehicleId, colour } = props;
   const url = sideViewUrl(vehicleId);
-  const [shown, setShown] = useState<{ key: string; src: string } | null>(null);
-  const key = `${vehicleId}|${colour}`;
+  const [shown, setShown] = useState<{ key: string; vehicleId: string; src: string | null } | null>(null);
+  // An own vehicle's numbers too: one edited in place keeps its id, and its fallback is drawn from them.
+  const own = ownVehicleById(vehicleId);
+  const ownKey = own
+    ? JSON.stringify([
+        own.mode,
+        own.length_m,
+        own.height_m,
+        own.floor_height_mm,
+        own.cars,
+        own.articulations,
+        own.axles_m,
+        own.energy,
+      ])
+    : "";
+  const key = `${vehicleId}|${colour}|${props.lengthM}|${ownKey}`;
   useEffect(() => {
-    if (!vehicleId || !url) return;
+    if (!vehicleId) return;
     let live = true;
     sideViewImage(vehicleId, colour).then(
-      (src) => live && src && setShown({ key: `${vehicleId}|${colour}`, src }),
+      (src) => live && setShown({ key, vehicleId, src }),
       // Unreachable file: the plain drawing stays.
       () => {},
     );
     return () => {
       live = false;
     };
-  }, [vehicleId, colour, url]);
-  if (!url || !(props.lengthM > 0)) return null;
+  }, [vehicleId, colour, key]);
+  // While a new image is made, the plain drawing shows, or else the same vehicle's last image, so the panel
+  // does not drop out and back in on every colour or edit.
+  const src =
+    shown?.key === key
+      ? (shown.src ?? url)
+      : (url ?? (shown && shown.vehicleId === vehicleId ? shown.src : null));
+  if (!src || !(props.lengthM > 0)) return null;
   const width = Math.round(props.lengthM * SIDE_VIEW_PX_PER_M);
   const label = t("fleet.sideViewAlt", { name: props.name });
   return (
@@ -50,13 +71,7 @@ export function VehicleSideView(props: {
       role="group"
       aria-label={label}
     >
-      <img
-        src={shown?.key === key ? shown.src : url}
-        alt={label}
-        width={width}
-        className="block h-auto max-w-none"
-        style={{ width }}
-      />
+      <img src={src} alt={label} width={width} className="block h-auto max-w-none" style={{ width }} />
       <div aria-hidden="true" className="h-px bg-slate-400" style={{ width }} />
       <div
         aria-hidden="true"
