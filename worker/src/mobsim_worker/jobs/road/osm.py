@@ -298,24 +298,22 @@ def mapped_signals(data: OsmData) -> int:
     return sum(1 for n in used if signal_tagged(data.nodes[n][2]))
 
 
-def lit_junctions(data: OsmData, setups: Sequence[dict[str, Any]]) -> list[tuple[float, float]]:
-    """Where the junctions the planner gave traffic lights lie: ``[lon, lat]`` of each, the mean of its nodes.
+def lit_junctions(data: OsmData, setups: Sequence[dict[str, Any]]) -> list[list[int]]:
+    """The junctions the planner gave traffic lights: the OSM nodes of each that are in ``data``.
 
-    Only junctions with at least one node in ``data`` count, as in ``apply_junction_setup``.
+    A junction set up more than once counts once, as its last setup says (``apply_junction_setup`` applies
+    them in order, so the last one stands).
     """
-    out: list[tuple[float, float]] = []
+    last: dict[frozenset[int], tuple[bool, list[int]]] = {}
     for s in setups:
         control = s.get("control")
         signals = control == "signals" if control in CONTROLS else s.get("signals")
-        nodes = [int(n) for n in s.get("nodes", []) if int(n) in data.nodes]
-        if signals is True and nodes:
-            out.append(
-                (
-                    sum(data.nodes[n][0] for n in nodes) / len(nodes),
-                    sum(data.nodes[n][1] for n in nodes) / len(nodes),
-                )
-            )
-    return out
+        nodes = sorted({int(n) for n in s.get("nodes", []) if int(n) in data.nodes})
+        if isinstance(signals, bool) and nodes:
+            key = frozenset(nodes)
+            last.pop(key, None)
+            last[key] = (signals, nodes)
+    return [nodes for on, nodes in last.values() if on]
 
 
 def apply_junction_setup(data: OsmData, setups: Sequence[dict[str, Any]]) -> tuple[int, int]:

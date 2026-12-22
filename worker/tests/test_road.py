@@ -238,28 +238,47 @@ def test_lights_closer_than_20_m_count_as_junctions_not_controllers(tmp_path: Pa
 
 def test_junctions_given_lights_are_matched_to_the_junctions_of_the_network(tmp_path: Path) -> None:
     # Damascus: 20 junctions given lights, 19 in the network (two a few metres apart were joined into one).
-    from road_fixture import node_id  # noqa: PLC0415
-
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
     from mobsim_worker.jobs.road.osm import lit_junctions  # noqa: PLC0415
 
+    # A main road with side streets at nodes 2 and 3 (about 6 m apart) and at node 5 (about 110 m further on).
+    d = OsmData()
+    pts = {
+        1: (0.0, 0.0),
+        2: (0.0005, 0.0),
+        3: (0.00055, 0.0),
+        4: (0.001, 0.0),
+        5: (0.0015, 0.0),
+        6: (0.002, 0.0),
+    }
+    pts |= {21: (0.0005, 0.0005), 31: (0.00055, -0.0005), 51: (0.0015, 0.0005), 52: (0.0015, -0.0005)}
+    for n, (lon, lat) in pts.items():
+        d.nodes[n] = (lon, lat, {})
+    d.ways[100] = Way(100, [1, 2, 3, 4, 5, 6], {"highway": "primary"})
+    d.ways[200] = Way(200, [21, 2], {"highway": "residential"})
+    d.ways[300] = Way(300, [3, 31], {"highway": "residential"})
+    d.ways[500] = Way(500, [51, 5, 52], {"highway": "residential"})
     sets = [
-        {"nodes": [node_id(1, 2)], "signals": True},
-        {"nodes": [node_id(3, 2)], "control": "signals"},
-        {"nodes": [node_id(1, 1)], "signals": False},
+        {"nodes": [2], "signals": True},
+        {"nodes": [3], "control": "signals"},
+        {"nodes": [5], "signals": True},
+        # Set up twice: the last setup stands.
+        {"nodes": [4], "signals": True},
+        {"nodes": [4], "signals": False},
         {"nodes": [999_999], "signals": True},
     ]
-    data, net = _town_with_setup(tmp_path, sets)
-    here = lit_junctions(data, sets)
-    assert [(round(x, 6), round(y, 6)) for x, y in here] == [
-        (round(x, 6), round(y, 6)) for x, y in (lonlat(1, 2), lonlat(3, 2))
-    ]
-    a, b = net.light_junctions_at(here)
-    assert a and b and a != b
-    # A point a few metres from a junction is served by it (as netconvert's joined junctions are); far away, none.
-    lon, lat = lonlat(1, 2)
-    near, far = net.light_junctions_at([(lon + 0.00004, lat), lonlat(0, 0)])
-    assert near == a
-    assert far is None
+    assert lit_junctions(d, sets) == [[2], [3], [5]]
+    apply_junction_setup(d, sets)
+    osm.write(d, str(tmp_path / "x.osm"))
+    netconvert(str(tmp_path / "x.osm"), str(tmp_path / "x.net.xml"), str(tmp_path), False)
+    net = RoadNet(str(tmp_path / "x.net.xml"))
+    a, b, c = net.light_junctions_of([[2], [3], [5]])
+    assert a is not None and a == b
+    assert c is not None and c != a
+    # A junction whose nodes are not in a junction with lights is not matched.
+    assert net.light_junctions_of([[1], [12345]]) == [None, None]
 
 
 def test_planned_times_add_the_line_dwell_at_each_stop() -> None:

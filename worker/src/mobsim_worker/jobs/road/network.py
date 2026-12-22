@@ -607,27 +607,24 @@ class RoadNet:
         x, y = self.net.convertLonLat2XY(p[0], p[1])
         return float(x), float(y)
 
-    def light_junctions_at(self, points: Sequence[LonLat], within_m: float = 30.0) -> list[str | None]:
-        """Return the junction with lights that serves each point: the nearest within ``within_m``, else None.
+    def light_junctions_of(self, junctions: Sequence[Sequence[int]]) -> list[str | None]:
+        """Return the junction with lights of the network that holds each junction's OSM nodes, else None.
 
-        netconvert joins junctions a few metres apart into one (``--junctions.join``), so two points can
-        get the same junction.
+        A junction of the network keeps its OSM node's id; junctions netconvert joined into one
+        (``--junctions.join``) are ``cluster_<id>_<id>…``, so two junctions given lights can get the same one.
+        A junction whose nodes are not in a junction with lights (dropped, or in a long cluster whose id
+        netconvert shortened) gets None.
         """
-        lit = [
-            (n.getID(), *n.getCoord()[:2])
-            for n in self.net.getNodes()
-            if n.getType().startswith("traffic_light")
-        ]
-        out: list[str | None] = []
-        for p in points:
-            x, y = self.xy(p)
-            best, dist = None, within_m
-            for nid, nx, ny in lit:
-                d = math.hypot(nx - x, ny - y)
-                if d <= dist:
-                    best, dist = nid, d
-            out.append(best)
-        return out
+        holder: dict[int, str] = {}
+        for n in self.net.getNodes():
+            if not n.getType().startswith("traffic_light"):
+                continue
+            nid = n.getID()
+            parts = nid[len("cluster_") :].split("_") if nid.startswith("cluster_") else [nid]
+            for part in parts:
+                if part.isdigit():
+                    holder[int(part)] = nid
+        return [next((holder[n] for n in nodes if n in holder), None) for nodes in junctions]
 
     def lonlat(self, x: float, y: float) -> LonLat:
         """Return ``[lon, lat]`` of network coordinates."""

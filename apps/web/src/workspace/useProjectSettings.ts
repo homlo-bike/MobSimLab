@@ -71,13 +71,14 @@ export function useProjectSettings({
   const currencyState = useProjectCurrency(preferences, ECONOMY);
   // The country at the project's location, for the calendar's public holidays (Project preferences).
   const place = railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null;
-  // The project's country: the main one of its area, looked up once (#140 step 3); else the one Calendar and
-  // years names; else at the drawing. A project that names its country is not looked up live: opened from a
-  // .mslab file without its area's facts, it waited on OpenStreetMap's Overpass for nothing (MSL-1).
+  // The project's country: the main one of its area, looked up once (#140 step 3); else at the drawing. The
+  // drawing is not looked up live when Calendar and years names a country, which the tools that need one read
+  // first (Tables): opened from a .mslab file without its area's facts, the project waited on OpenStreetMap's
+  // Overpass for nothing (MSL-1). The Calendar's country stays the holidays' country, not the location's.
   const statedCountry = useByValue((p) => calendarFrom(p).country ?? null, preferences);
   const lookUp = drawings.loaded && !areaView?.countries?.main && !statedCountry;
   const drawnCountry = usePlaceCountry(lookUp ? place : null);
-  const placeCountry = areaView?.countries?.main?.iso2 ?? statedCountry ?? drawnCountry;
+  const placeCountry = areaView?.countries?.main?.iso2 ?? drawnCountry;
   // A new project keeps to the driving side of its country (Project preferences → Parameters), set once the
   // country is known and before any street line or street setup is drawn, so existing street work keeps its side.
   const sideToSet =

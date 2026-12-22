@@ -170,25 +170,33 @@ export async function keptFact<T>(
 }
 
 /**
- * Purpose: the other ISO code of a country (alpha-3 for alpha-2 and back), from the World Bank's country list kept
- * with the project; null when the list is not kept or does not name the code. Reads nothing live.
+ * Purpose: the other ISO code of a country (alpha-3 for alpha-2 and back), from what the project keeps: the World
+ * Bank's country list, else the countries of its area; null when neither names the code. Reads nothing live.
  */
 async function otherCountryCode(
   kept: ProjectDataCache,
   projectId: string,
   code: string,
 ): Promise<string | null> {
-  const body = await kept.get(projectId, "facts", factKey.economyCountries);
-  if (!body) return null;
-  try {
-    const c = code.toUpperCase();
-    const list = JSON.parse(body) as { iso3?: string; iso2?: string }[];
-    const hit = Array.isArray(list) ? list.find((x) => x?.iso3 === c || x?.iso2 === c) : undefined;
+  const c = code.toUpperCase();
+  const lists = await kept.getMany(projectId, "facts", [factKey.economyCountries, factKey.areaCountries]);
+  const named = (body: string | undefined): { iso3?: string | null; iso2?: string | null }[] => {
+    if (!body) return [];
+    try {
+      const v = JSON.parse(body) as unknown;
+      if (Array.isArray(v)) return v as { iso3?: string; iso2?: string }[];
+      const area = v as { main?: { iso3?: string; iso2?: string } | null; countries?: unknown };
+      return [...(area.main ? [area.main] : []), ...(Array.isArray(area.countries) ? area.countries : [])];
+    } catch {
+      return [];
+    }
+  };
+  for (const body of [lists.get(factKey.economyCountries), lists.get(factKey.areaCountries)]) {
+    const hit = named(body).find((x) => x?.iso3 === c || x?.iso2 === c);
     const other = hit ? (hit.iso3 === c ? hit.iso2 : hit.iso3) : null;
-    return other && other !== c ? other : null;
-  } catch {
-    return null;
+    if (other && other !== c) return other;
   }
+  return null;
 }
 
 /**

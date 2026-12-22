@@ -140,6 +140,24 @@ describe("a country's figures kept under either of its codes (MSL-1)", () => {
     expect(await keptCountryFact(c, P, "syr", factKey.benefitIndicators, live)).toEqual({ gdp: 1 });
   });
 
+  it("finds the other code in the area's countries when the World Bank list is not kept", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(
+      `${P}|facts|${factKey.areaCountries}`,
+      JSON.stringify({
+        bbox: [36, 33, 37, 34],
+        main: { iso3: "SYR", iso2: "SY", name: "Syria", share: 1 },
+        countries: [],
+      }),
+    );
+    rows.set(`${P}|facts|${factKey.economy("SYR", 2023)}`, SYRIA);
+    const live = vi.fn(async () => ({}));
+    expect(await keptCountryFact(c, P, "SY", (x) => factKey.economy(x, 2023), live)).toEqual(
+      JSON.parse(SYRIA),
+    );
+    expect(live).not.toHaveBeenCalled();
+  });
+
   it("asks live and keeps the answer under the code asked with when neither is kept", async () => {
     const { c, rows } = memoryCache();
     const live = vi.fn(async () => ({ ok: true }));

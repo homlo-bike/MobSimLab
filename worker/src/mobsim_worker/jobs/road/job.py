@@ -419,9 +419,11 @@ def run_road(
     }
     # Junctions only a few metres apart become one junction in the network (``--junctions.join``), so the
     # network can hold fewer junctions with lights than were given lights (Damascus: 20 set, 19 in it).
-    served = [j for j in (net.light_junctions_at(lit_here) if lit_here else []) if j is not None]
-    lit_in_net = len(lit_here) - (len(served) - len(set(served)))
-    if lit_in_net < len(lit_here):
+    # Junctions not found among the network's lights are left out of the count, not taken as joined.
+    served = [j for j in (net.light_junctions_of(lit_here) if lit_here else []) if j is not None]
+    joined = len(served) - len(set(served))
+    lit_in_net = len(lit_here) - joined
+    if joined > 0:
         result["notes"].append(
             note(
                 f"Traffic lights: the {len(lit_here):,} junctions you gave lights are {lit_in_net:,} "
