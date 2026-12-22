@@ -189,6 +189,8 @@ export class TerrainService {
   private readonly keptTiles = new Map<string, Float64Array>();
   /** The tile writes under way, by project: one at a time (`keepTiles`). */
   private readonly tileWrites = new Map<string, Promise<void>>();
+  /** Tile writes run at once for the whole server: each holds a database connection. */
+  private readonly writeTurns = new Turns(HEIGHTS_AT_ONCE);
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -298,7 +300,8 @@ export class TerrainService {
       if (ok && gone.length) await kept.forget(projectId, "height", gone);
     };
     // One write of a project at a time from this process, so its waiting writes hold no database connections.
-    const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(run, run);
+    const turn = () => this.writeTurns.run(run);
+    const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(turn, turn);
     const done = next.catch(() => {});
     this.tileWrites.set(projectId, done);
     void done.then(() => {
