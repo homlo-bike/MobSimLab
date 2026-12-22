@@ -10,4 +10,9 @@ export const demandSimpleFa: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.quick": "برآورد سریع",
   "dem2.fromRegions": "{count} ناحیه از اعداد مناطق شما استفاده می‌کند.",
   "dzone2.none": "هنوز ناحیه‌ای نیست: یک خط منتشر کنید.",
+  "dem2.quickRun": "اجرای سریع",
+  "dem2.quickDone": "اجرای سریع {when}.",
+  "dem2.quickNote":
+    "اجرای سریع روی {zones} منطقهٔ بزرگ‌تر، بدون منافع ارزیابی: راهنمایی تقریبی برای مسافران. برای مسافران پروژه از اجرای کامل استفاده کنید.",
+  "dem2.quickTag": "، اجرای سریع",
 };

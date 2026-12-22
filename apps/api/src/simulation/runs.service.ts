@@ -99,6 +99,8 @@ export interface DemandSummary {
   zones: number;
   stops: number;
   lines: number;
+  /** A quick run: fewer, larger zones and no appraisal (worker `demand/quick.py`); only a full run is ridership. */
+  quick?: true;
 }
 
 /**
@@ -233,6 +235,8 @@ interface StoredInput {
   gbfsUrl?: string;
   /** Demand runs: the observed data the worker calibrates to. */
   observed?: ObservedDemand;
+  /** Demand runs: a quick run (worker `demand/quick.py`). */
+  quick?: true;
   /** Line designs: what was asked for, and the worker's settings made from it (`workerSettings`). */
   lineDesignParams?: LineDesignParams;
   lineDesign?: Record<string, unknown>;
@@ -486,6 +490,8 @@ export class RunsService implements OnApplicationBootstrap {
               values: input.values,
               ...(input.gbfsUrl ? { gbfsUrl: input.gbfsUrl } : {}),
               ...(input.observed ? { observed: input.observed } : {}),
+              // The worker reads it from the settings (worker `demand/model.py` `run_demand`).
+              ...(input.summary.quick ? { quick: true as const } : {}),
             }
           : {
               network: net.stored,
@@ -535,6 +541,7 @@ export class RunsService implements OnApplicationBootstrap {
             // A demand run's values are many; the audit trail notes how many the project changed.
             ...(stored.values ? { values: Object.keys(stored.values).length } : {}),
             ...(stored.observed ? { observed: true } : {}),
+            ...(stored.quick ? { quick: true } : {}),
             ...(stored.lineDesignParams ? { lineDesign: stored.lineDesignParams } : {}),
             ...(via ? { agent: agentNote(via) } : {}),
           },

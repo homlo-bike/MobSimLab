@@ -134,9 +134,21 @@ def _day(res: dict[str, PeriodResult], mode: str) -> Floats:
 class DemandModel:
     """One run of the model over a bundle."""
 
-    def __init__(self, bundle: Bundle, reporter: Reporter, clock: Callable[[], float] | None = None) -> None:
-        """Prepare the networks and the period settings."""
+    def __init__(
+        self,
+        bundle: Bundle,
+        reporter: Reporter,
+        clock: Callable[[], float] | None = None,
+        *,
+        quick: dict[str, int] | None = None,
+    ) -> None:
+        """Prepare the networks and the period settings.
+
+        ``quick``: a quick run (``quick.py``), with the zone counts before and after gathering: the result
+        says so and leaves out the users' benefit the appraisal needs.
+        """
         self.b = bundle
+        self.quick = quick
         self.r = reporter
         self.notes = list(bundle.notes)
         self.hours = period_hours(bundle)
@@ -320,7 +332,8 @@ class DemandModel:
             def home_of(share: Floats, pa: Floats = pa) -> Floats:
                 return (pa * share).sum(axis=1)
 
-            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of, home_of)
+            if self.quick is None:
+                gains[p] = steps.gain(p, sk, money, b.values, ch, od_of, home_of)
             by_purpose[p] = {}
             for m in MODES:
                 trips = to_od(b, p, per, pa * ch.shares[m])
@@ -441,7 +454,7 @@ class DemandModel:
             ok = (m < network.UNREACHABLE) & (w > 0)
             return round(float((m[ok] * w[ok]).sum() / w[ok].sum()), 2) if w[ok].sum() > 0 else None
 
-        return {
+        out = {
             "version": 1,
             "uncalibrated": True,
             "attribution": ATTRIBUTION,
@@ -465,9 +478,13 @@ class DemandModel:
             "road": self._road(res, car_net),
             "transit": self._transit(res),
             "catchment": self._catchment(res),
-            "appraisal": self._appraisal(res),
             "files": ["od.omx"],
         }
+        if self.quick is None:
+            out["appraisal"] = self._appraisal(res)
+        else:
+            out["quick"] = self.quick
+        return out
 
     def _unserved(self, day: dict[str, Floats], car_min: Floats) -> list[dict[str, Any]]:
         """Pairs of zones with many motorised trips that public transport serves badly, most trips first.
@@ -703,7 +720,8 @@ def run_demand(
     Args:
         network_text: The bundle (contracts/demand-input.schema.json) as JSON text.
         settings: The run's settings: ``{"values": {key: number}}`` (the project's demand values), and the
-            observed data to calibrate to (``observed``, ``calibrate.parse_observed``).
+            observed data to calibrate to (``observed``, ``calibrate.parse_observed``); ``"quick": true``
+            for a quick run on gathered zones, without calibration or the appraisal (``quick.py``).
         reporter: Where progress goes.
         tiles: OpenStreetMap street tiles of the model area, for a bundle without ``streets``.
         bikes: Bike parkings and shared-bike stations the API found, for a bundle without ``bikes``.
@@ -713,8 +731,13 @@ def run_demand(
     """
     from mobsim_worker.demand.calibrate import calibrate, parse_observed  # noqa: PLC0415
     from mobsim_worker.demand.inputs import parse_bundle  # noqa: PLC0415
+    from mobsim_worker.demand.quick import quick_bundle  # noqa: PLC0415
 
     bundle = parse_bundle(network_text, settings.get("values"), tiles, bikes)
+    if settings.get("quick") is True:
+        # A quick run gathers the zones and is never calibrated (quick.py).
+        small, quick = quick_bundle(bundle)
+        return DemandModel(small, reporter, quick=quick).run()
     observed = parse_observed(settings.get("observed"))
     if observed is not None:
         return calibrate(bundle, reporter, observed)

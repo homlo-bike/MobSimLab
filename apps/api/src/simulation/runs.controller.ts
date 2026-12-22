@@ -98,7 +98,8 @@ export const demandBody = z.strictObject({
   values: z
     .record(z.string().regex(/^[a-z][a-z0-9_.]{0,99}$/), z.number().finite())
     .refine((v) => Object.keys(v).length <= 1000, "too many demand values"),
-  summary: z.strictObject({ zones: count, stops: count, lines: count }),
+  /** The bundle's size for the list; `quick` asks for a quick run (worker `demand/quick.py`). */
+  summary: z.strictObject({ zones: count, stops: count, lines: count, quick: z.literal(true).optional() }),
   gbfsUrl: z
     .url({ protocol: /^https$/ })
     .max(2000)

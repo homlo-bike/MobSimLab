@@ -2,6 +2,7 @@ import { gunzipSync } from "node:zlib";
 import { BadRequestException } from "@nestjs/common";
 import { describe, expect, it } from "vitest";
 import { tileOf } from "../src/simulation/road";
+import { demandBody } from "../src/simulation/runs.controller";
 import {
   demandTiles,
   gzipList,
@@ -84,5 +85,21 @@ describe("runs left loading their streets when the server stopped", () => {
     const set = calls.find((c) => c[0] === "set")![1] as { status: string; error: string };
     expect(set.status).toBe("failed");
     expect(set.error).toBe(RESTARTED_WHILE_LOADING);
+  });
+});
+
+describe("a quick demand run", () => {
+  const body = (summary: Record<string, unknown>) => ({
+    kind: "demand",
+    bundle: bundle([[8.54, 47.37]]),
+    values: {},
+    summary: { zones: 1, stops: 0, lines: 0, ...summary },
+  });
+
+  it("is asked for in the summary, with true or not at all", () => {
+    expect(demandBody.safeParse(body({ quick: true })).success).toBe(true);
+    expect(demandBody.safeParse(body({})).success).toBe(true);
+    expect(demandBody.safeParse(body({ quick: false })).success).toBe(false);
+    expect(demandBody.safeParse(body({ quick: "yes" })).success).toBe(false);
   });
 });

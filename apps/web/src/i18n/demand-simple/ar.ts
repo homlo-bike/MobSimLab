@@ -10,4 +10,9 @@ export const demandSimpleAr: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.quick": "تقدير سريع",
   "dem2.fromRegions": "{count} منطقة تستخدم أرقام مناطقك.",
   "dzone2.none": "لا مناطق بعد: انشر خطًا.",
+  "dem2.quickRun": "تشغيل سريع",
+  "dem2.quickDone": "تشغيل سريع {when}.",
+  "dem2.quickNote":
+    "تشغيل سريع على {zones} منطقة أكبر، دون منافع التقييم: دليل تقريبي لعدد الركاب. استخدم تشغيلًا كاملًا لعدد ركاب المشروع.",
+  "dem2.quickTag": "، تشغيل سريع",
 };

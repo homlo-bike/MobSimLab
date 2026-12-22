@@ -325,7 +325,8 @@ export function DemandSection({
           : t("dem.block.waiting")
         : null;
 
-  const start = async () => {
+  /** Start a run; a quick one gathers the zones and leaves out the appraisal (worker `demand/quick.py`). */
+  const start = async (quickRun = false) => {
     if (!runs || blocker || !economy || !estimated) return;
     setSending(true);
     setRunError(null);
@@ -337,7 +338,11 @@ export function DemandSection({
         setRunError(t("dem.tooLarge", { tiles: tiles.length, max: MAX_DEMAND_TILES }));
         return;
       }
-      const r = await runs.start(bundle, demandValues(preferences), summary);
+      const r = await runs.start(
+        bundle,
+        demandValues(preferences),
+        quickRun ? { ...summary, quick: true } : summary,
+      );
       setViewing(r);
       setSaved((l) => [r, ...l.filter((x) => x.id !== r.id)]);
     } catch (e) {
@@ -448,7 +453,7 @@ export function DemandSection({
             {riders && (
               <span className="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-700">
                 {viewing && result
-                  ? t("dem.status.done", {
+                  ? t(result.quick ? "dem2.quickDone" : "dem.status.done", {
                       when: new Date(viewing.finishedAt ?? viewing.createdAt).toLocaleString("en"),
                     })
                   : t("dem2.quick")}
@@ -465,6 +470,16 @@ export function DemandSection({
                 {sending ? t("dem.starting") : t("dem.run")}
               </button>
             )}
+            {canRun && runs && (
+              <button
+                type="button"
+                className="btn min-h-10"
+                disabled={!!blocker || sending || loading !== null || !estimated}
+                onClick={() => void start(true)}
+              >
+                {t("dem2.quickRun")}
+              </button>
+            )}
             {viewing && isOpen(viewing) && canRun && (
               <button type="button" className="btn min-h-10" onClick={() => void cancel()}>
                 {t("dem.stop")}
@@ -474,6 +489,11 @@ export function DemandSection({
           {blocker && transit.lines.length > 0 && <p className="mt-2 text-sm text-slate-600">{blocker}</p>}
           <ConsoleLine kind="error" source={t("tab.tables")} text={runError} />
           {viewing && (viewing.status !== "done" || !result) && <RunStatusLine run={viewing} />}
+          {result?.quick && (
+            <p className="mt-2 text-sm text-slate-600">
+              {t("dem2.quickNote", { zones: fmt(result.quick.zones) })}
+            </p>
+          )}
           {riders && riders.lines.length > 0 && <RidersTables riders={riders} withRun={!!result} />}
           {result && <p className="mt-3 text-xs text-slate-500">{result.attribution}</p>}
           {saved.length > 0 && (
@@ -485,7 +505,7 @@ export function DemandSection({
             />
           )}
         </div>
-        {result && viewing && <RidershipChoice runId={viewing.id} doc={doc} onDoc={onDoc} />}
+        {result && viewing && !result.quick && <RidershipChoice runId={viewing.id} doc={doc} onDoc={onDoc} />}
       </TablePart>
     </section>
   );
@@ -618,6 +638,7 @@ function SavedRuns({
                 zones: fmt(r.network.zones),
                 lines: fmt(r.network.lines),
               })}
+              {r.network.quick ? t("dem2.quickTag") : ""}
               {r.createdBy?.displayName ? t("dem.by", { name: r.createdBy.displayName }) : ""}
             </span>
             {onRemove && !isOpen(r) && (

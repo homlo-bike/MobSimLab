@@ -676,3 +676,54 @@ def test_gives_the_load_factor_of_each_section() -> None:
     # Without places the line has no load factor and crowding leaves it alone.
     plain = run_demand(json.dumps(town()), {"values": {}}, Recorder())[1]
     assert plain["transit"]["lines"][0]["patterns"][0]["load_factor"] == {}
+
+
+def test_gathering_zones_keeps_the_people_and_jobs() -> None:
+    from mobsim_worker.demand.quick import gather_zones  # noqa: PLC0415
+
+    z = parse_bundle(json.dumps(town()), None).zones
+    z.cbd[4] = True
+    z.parking[0] = 2.0
+    out = gather_zones(z, 4)
+    assert 2 <= len(out) <= 4
+    for k in (
+        "area_km2",
+        "population",
+        "workers",
+        "children",
+        "retail_jobs",
+        "other_jobs",
+        "pupils",
+        "visits",
+    ):
+        assert getattr(out, k).sum() == pytest.approx(getattr(z, k).sum())
+    # Every zone centre stays inside the town, the marked centre carries over and a given parking cost stays.
+    assert (out.lonlat[:, 0] >= z.lonlat[:, 0].min()).all() and (
+        out.lonlat[:, 0] <= z.lonlat[:, 0].max()
+    ).all()
+    assert out.cbd.count(True) == 1
+    assert np.count_nonzero(~np.isnan(out.parking)) == 1
+    # Few enough zones are left as they are.
+    assert gather_zones(z, 9) is z
+
+
+def test_a_quick_run_gathers_the_zones_and_leaves_out_the_appraisal(monkeypatch: pytest.MonkeyPatch) -> None:
+    from mobsim_worker.demand import quick  # noqa: PLC0415
+
+    monkeypatch.setattr(quick, "QUICK_ZONES", 4)
+    observed = {"mode_shares": {"car": 40, "transit": 20, "walk": 30, "cycle": 10}}
+    outcome, result, files = run_demand(
+        json.dumps(town()), {"values": {}, "quick": True, "observed": observed}, Recorder()
+    )
+    assert outcome == "done"
+    assert result["quick"]["zones_given"] == 9
+    assert 2 <= result["quick"]["zones"] <= 4
+    assert len(result["zones"]) == result["quick"]["zones"]
+    assert "appraisal" not in result
+    # Not calibrated, and the trips are the same as in a full run: the zones' people and jobs are all there.
+    assert "calibration" not in result
+    full = run_demand(json.dumps(town()), {"values": {}}, Recorder())[1]
+    assert result["totals"]["trips"] == pytest.approx(full["totals"]["trips"], rel=1e-6)
+    assert result["totals"]["by_mode"]["transit"] > 0
+    assert sum(s["boardings"] for s in result["transit"]["stops"].values()) > 0
+    assert files

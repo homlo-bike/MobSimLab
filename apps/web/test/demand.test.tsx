@@ -503,6 +503,33 @@ describe("Demand model section", () => {
     expect(screen.queryByRole("link", { name: /Download trip tables/ })).toBeNull();
   });
 
+  it("starts a quick run that says so and is not offered as the project's ridership", async () => {
+    const runs = fakeRuns();
+    const quickDone: DemandRunDetail = {
+      ...(await runs.get("r1")),
+      network: { kind: "demand", zones: 2, stops: 5, lines: 2, quick: true },
+      result: { ...result(), quick: { zones_given: 40, zones: 12 } },
+    };
+    runs.start = async (bundle, values, summary) => {
+      runs.started.push({ bundle, values, summary });
+      return quickDone;
+    };
+    render(<DemandSection {...props({ runs })} />);
+    const quick = screen.getByRole("button", { name: "Quick run" });
+    await waitFor(() => expect((quick as HTMLButtonElement).disabled).toBe(false));
+    await act(async () => {
+      fireEvent.click(quick);
+    });
+    const sent = runs.started[0] as { summary: { zones: number; quick?: true } };
+    expect(sent.summary.quick).toBe(true);
+    expect(sent.summary.zones).toBeGreaterThan(0);
+    expect(await screen.findByText(/A quick run on 12 larger zones/)).toBeTruthy();
+    expect(screen.getByText(/^Quick run of /)).toBeTruthy();
+    expect(screen.getByText("T1")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Use this run" })).toBeNull();
+    expect(screen.getByText(/, quick run/)).toBeTruthy();
+  });
+
   it("shows the quick estimate's riders before a run", () => {
     const quick = {
       rows: [
