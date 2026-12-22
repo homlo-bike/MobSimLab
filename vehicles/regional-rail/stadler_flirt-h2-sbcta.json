@@ -172,8 +172,16 @@
     "note": "Distinguishing features drawn: FLIRT cab: a short nose that leans back in one curve from a bumper at the coupler to a raised cab roof, the windscreen wrapping round into a forward side window, a separate cab side window; plain equipment section (traction converter) behind each cab over the motor bogie; one 1,300 mm double sliding door per car, 10.1 m behind the coupler face, low floor (610 mm); large rounded windows: two over the motor bogie, five in the low-floor area, a smaller one near the PowerPack, set higher over the raised floor; a short, tall PowerPack in the middle (fuel cells, hydrogen tanks, cooling) on the two Jacobs bogies it shares with the passenger cars, gangway bellows on either side; on its side two framed groups of four tall panels with louvres (the last panel of the first group dark-topped) and a narrow end panel with a dark louvred top; four roof lids between darker end blocks, as high as the train; batteries and air-conditioning units on the passenger car roofs; no pantograph. Measured from the side elevation in Stadler's FLIRT H2 SBCTA data sheet against its 51,500 mm length over couplers: Jacobs and motor bogie positions, PowerPack length, door, window and roof equipment positions, the nose. Wheelbases, floor heights, door width and height from the sheet's data table. The catalogue has no livery for it, so the colours are neutral.",
     "references": [
       "https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf",
-      "https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta"
-    ]
+      "https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta",
+      "https://en.wikipedia.org/wiki/Arrow_(rail_service)",
+      "https://www.flickr.com/search/?text=ZEMU%20Arrow%20Redlands%20hydrogen%20train",
+      "https://en.wikipedia.org/wiki/Stadler_FLIRT"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
   },
   "notes": "Hydrogen fuel-cell FLIRT with LTO batteries for recuperation; hydrogen stored in the central power pack. Two passenger cars plus power pack (Bo'2'2'Bo'). Seats 116 plus 12 folding seats; standing 120 at 4 pers/m2. Max. dynamic brake 1450 kW, tractive effort 160 kN. Low floor 610 mm, high floor 1210 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

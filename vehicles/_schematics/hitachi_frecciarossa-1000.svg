@@ -77,8 +77,9 @@
 <rect x="2800" y="60" width="19650" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="18813" y="60" width="3400" height="330" fill="#3a3a3a"/>
 <rect x="18963" y="260" width="800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<polyline points="19363,260 21863,150 20313,45" fill="none" stroke="#c4c8cc" stroke-width="70" stroke-linejoin="round"/>
-<rect x="19813" y="5" width="1200" height="35" fill="#c4c8cc" stroke="#222222" stroke-width="10"/>
+<polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
+<polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
+<rect x="19813" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
 <rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
@@ -161,8 +162,9 @@
 <rect x="2800" y="60" width="19650" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="18813" y="60" width="3400" height="330" fill="#3a3a3a"/>
 <rect x="18963" y="260" width="800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<polyline points="19363,260 21863,150 20313,45" fill="none" stroke="#c4c8cc" stroke-width="70" stroke-linejoin="round"/>
-<rect x="19813" y="5" width="1200" height="35" fill="#c4c8cc" stroke="#222222" stroke-width="10"/>
+<polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
+<polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
+<rect x="19813" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
 <rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
@@ -205,8 +207,9 @@
 <rect x="2800" y="60" width="19650" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="2930" y="60" width="3400" height="330" fill="#3a3a3a"/>
 <rect x="3080" y="260" width="800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<polyline points="3480,260 5980,150 4430,45" fill="none" stroke="#c4c8cc" stroke-width="70" stroke-linejoin="round"/>
-<rect x="3930" y="5" width="1200" height="35" fill="#c4c8cc" stroke="#222222" stroke-width="10"/>
+<polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
+<polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
+<rect x="3930" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
 <rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
@@ -289,8 +292,9 @@
 <rect x="2800" y="60" width="19650" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="2930" y="60" width="3400" height="330" fill="#3a3a3a"/>
 <rect x="3080" y="260" width="800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<polyline points="3480,260 5980,150 4430,45" fill="none" stroke="#c4c8cc" stroke-width="70" stroke-linejoin="round"/>
-<rect x="3930" y="5" width="1200" height="35" fill="#c4c8cc" stroke="#222222" stroke-width="10"/>
+<polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
+<polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
+<rect x="3930" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
 <rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>

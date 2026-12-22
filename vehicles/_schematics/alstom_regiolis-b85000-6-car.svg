@@ -194,5 +194,5 @@
 <circle cx="58840" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="58840" cy="3905" r="130" fill="#8a8a8a"/>
 <rect x="45294" y="105" width="2600" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="45594,85 47394,50 46194,20" fill="none" stroke="#222222" stroke-width="50"/>
+<polyline points="45594,85 47394,50 46194,30" fill="none" stroke="#222222" stroke-width="50"/>
 </svg>

@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71276 3710">
 <title>Siemens Class 185 (3-car)</title>
-<rect x="23495" y="310" width="530" height="2220" fill="#444444"/>
-<rect x="47251" y="310" width="530" height="2220" fill="#444444"/>
+<rect x="23495" y="480" width="530" height="2050" fill="#444444"/>
+<rect x="47251" y="480" width="530" height="2050" fill="#444444"/>
 <g transform="matrix(-1 0 0 1 23760 0)">
-<clipPath id="siemens_class-185-c1"><path d="M675,10 L22460,10 C23060,10 23340,260 23430,710 L23580,2210 L23580,2730 L225,2730 L225,460 Q225,10 675,10 Z"/></clipPath>
+<clipPath id="siemens_class-185-c1"><path d="M675,180 L22460,180 C23060,180 23340,430 23430,880 L23580,2210 L23580,2730 L225,2730 L225,630 Q225,180 675,180 Z"/></clipPath>
 <g clip-path="url(#siemens_class-185-c1)">
-<rect x="175" y="-50" width="23635" height="3760" fill="#1F3C88" class="line-colour"/>
+<rect x="175" y="120" width="23635" height="3590" fill="#1F3C88" class="line-colour"/>
 <rect x="175" y="2260" width="23635" height="1450" fill="#5B2C83"/>
-<rect x="175" y="-40" width="23635" height="400" fill="#9aa0a6"/>
-<path d="M22560,2410 L22760,510 L23860,510 L23860,2410 Z" fill="#f2c500"/>
-<path d="M23430,1660 C23160,1660 22960,1610 22910,1410 L22910,660 L23380,660 Z" fill="#1f2a36"/>
+<rect x="175" y="130" width="23635" height="400" fill="#5b6670"/>
+<path d="M22560,2410 L22760,680 L23860,680 L23860,2410 Z" fill="#f2c500"/>
+<path d="M23430,1660 C23160,1660 22960,1610 22910,1410 L22910,830 L23380,830 Z" fill="#1f2a36"/>
 </g>
-<path d="M675,10 L22460,10 C23060,10 23340,260 23430,710 L23580,2210 L23580,2730 L225,2730 L225,460 Q225,10 675,10 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M675,180 L22460,180 C23060,180 23340,430 23430,880 L23580,2210 L23580,2730 L225,2730 L225,630 Q225,180 675,180 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <path d="M23580,2410 L23760,2410 L23760,3310 L22360,3310 L22360,2730 L23580,2730 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="19875" y="410" width="600" height="2050" fill="#1F3C88" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
 <rect x="19975" y="610" width="400" height="1100" fill="#1f2a36" rx="50"/>
@@ -42,7 +42,18 @@
 <line x1="12982" y1="3210" x2="12982" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
 <line x1="14274" y1="3210" x2="14274" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
 <line x1="15567" y1="3210" x2="15567" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
-<rect x="9325" y="0" width="4400" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<path d="M9525,180 L9925,30 L13525,30 L13925,180 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<line x1="10225" y1="160" x2="10225" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="10525" y1="160" x2="10525" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="10825" y1="160" x2="10825" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11125" y1="160" x2="11125" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11425" y1="160" x2="11425" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11725" y1="160" x2="11725" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12025" y1="160" x2="12025" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12325" y1="160" x2="12325" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12625" y1="160" x2="12625" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12925" y1="160" x2="12925" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="13225" y1="160" x2="13225" y2="50" stroke="#222222" stroke-width="25"/>
 <rect x="1875" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2225" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2225" cy="3290" r="140" fill="#8a8a8a"/>
@@ -55,13 +66,13 @@
 <circle cx="19860" cy="3290" r="140" fill="#8a8a8a"/>
 </g>
 <g transform="translate(23760 0)">
-<clipPath id="siemens_class-185-c2"><path d="M675,10 L23081,10 Q23531,10 23531,460 L23531,2730 L225,2730 L225,460 Q225,10 675,10 Z"/></clipPath>
+<clipPath id="siemens_class-185-c2"><path d="M675,180 L23081,180 Q23531,180 23531,630 L23531,2730 L225,2730 L225,630 Q225,180 675,180 Z"/></clipPath>
 <g clip-path="url(#siemens_class-185-c2)">
-<rect x="175" y="-50" width="23406" height="3760" fill="#1F3C88" class="line-colour"/>
+<rect x="175" y="120" width="23406" height="3590" fill="#1F3C88" class="line-colour"/>
 <rect x="175" y="2260" width="23406" height="1450" fill="#5B2C83"/>
-<rect x="175" y="-40" width="23406" height="400" fill="#9aa0a6"/>
+<rect x="175" y="130" width="23406" height="400" fill="#5b6670"/>
 </g>
-<path d="M675,10 L23081,10 Q23531,10 23531,460 L23531,2730 L225,2730 L225,460 Q225,10 675,10 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M675,180 L23081,180 Q23531,180 23531,630 L23531,2730 L225,2730 L225,630 Q225,180 675,180 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <rect x="4965" y="430" width="1400" height="2050" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="5665" y1="2480" x2="5665" y2="430" stroke="#111111" stroke-width="30"/>
 <rect x="5155" y="630" width="320" height="950" fill="#1f2a36" rx="50"/>
@@ -90,7 +101,18 @@
 <line x1="14096" y1="3210" x2="14096" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
 <line x1="15574" y1="3210" x2="15574" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
 <line x1="17053" y1="3210" x2="17053" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
-<rect x="9325" y="0" width="4400" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<path d="M9525,180 L9925,30 L13525,30 L13925,180 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<line x1="10225" y1="160" x2="10225" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="10525" y1="160" x2="10525" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="10825" y1="160" x2="10825" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11125" y1="160" x2="11125" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11425" y1="160" x2="11425" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11725" y1="160" x2="11725" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12025" y1="160" x2="12025" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12325" y1="160" x2="12325" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12625" y1="160" x2="12625" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12925" y1="160" x2="12925" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="13225" y1="160" x2="13225" y2="50" stroke="#222222" stroke-width="25"/>
 <rect x="1875" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2225" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2225" cy="3290" r="140" fill="#8a8a8a"/>
@@ -103,15 +125,15 @@
 <circle cx="21531" cy="3290" r="140" fill="#8a8a8a"/>
 </g>
 <g transform="translate(47516 0)">
-<clipPath id="siemens_class-185-c3"><path d="M675,10 L22460,10 C23060,10 23340,260 23430,710 L23580,2210 L23580,2730 L225,2730 L225,460 Q225,10 675,10 Z"/></clipPath>
+<clipPath id="siemens_class-185-c3"><path d="M675,180 L22460,180 C23060,180 23340,430 23430,880 L23580,2210 L23580,2730 L225,2730 L225,630 Q225,180 675,180 Z"/></clipPath>
 <g clip-path="url(#siemens_class-185-c3)">
-<rect x="175" y="-50" width="23635" height="3760" fill="#1F3C88" class="line-colour"/>
+<rect x="175" y="120" width="23635" height="3590" fill="#1F3C88" class="line-colour"/>
 <rect x="175" y="2260" width="23635" height="1450" fill="#5B2C83"/>
-<rect x="175" y="-40" width="23635" height="400" fill="#9aa0a6"/>
-<path d="M22560,2410 L22760,510 L23860,510 L23860,2410 Z" fill="#f2c500"/>
-<path d="M23430,1660 C23160,1660 22960,1610 22910,1410 L22910,660 L23380,660 Z" fill="#1f2a36"/>
+<rect x="175" y="130" width="23635" height="400" fill="#5b6670"/>
+<path d="M22560,2410 L22760,680 L23860,680 L23860,2410 Z" fill="#f2c500"/>
+<path d="M23430,1660 C23160,1660 22960,1610 22910,1410 L22910,830 L23380,830 Z" fill="#1f2a36"/>
 </g>
-<path d="M675,10 L22460,10 C23060,10 23340,260 23430,710 L23580,2210 L23580,2730 L225,2730 L225,460 Q225,10 675,10 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M675,180 L22460,180 C23060,180 23340,430 23430,880 L23580,2210 L23580,2730 L225,2730 L225,630 Q225,180 675,180 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <path d="M23580,2410 L23760,2410 L23760,3310 L22360,3310 L22360,2730 L23580,2730 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="19875" y="410" width="600" height="2050" fill="#1F3C88" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
 <rect x="19975" y="610" width="400" height="1100" fill="#1f2a36" rx="50"/>
@@ -143,7 +165,18 @@
 <line x1="12982" y1="3210" x2="12982" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
 <line x1="14274" y1="3210" x2="14274" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
 <line x1="15567" y1="3210" x2="15567" y2="2730" stroke="#8a8a8a" stroke-width="20"/>
-<rect x="9325" y="0" width="4400" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<path d="M9525,180 L9925,30 L13525,30 L13925,180 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<line x1="10225" y1="160" x2="10225" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="10525" y1="160" x2="10525" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="10825" y1="160" x2="10825" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11125" y1="160" x2="11125" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11425" y1="160" x2="11425" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="11725" y1="160" x2="11725" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12025" y1="160" x2="12025" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12325" y1="160" x2="12325" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12625" y1="160" x2="12625" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="12925" y1="160" x2="12925" y2="50" stroke="#222222" stroke-width="25"/>
+<line x1="13225" y1="160" x2="13225" y2="50" stroke="#222222" stroke-width="25"/>
 <rect x="1875" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2225" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2225" cy="3290" r="140" fill="#8a8a8a"/>

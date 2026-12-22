@@ -169,7 +169,7 @@
 <rect x="125600" y="2300" width="1000" height="40" fill="#e8b400"/>
 <path d="M112650.0,220 L113150.0,110 L116550.0,110 L117050.0,220 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <rect x="113950" y="30" width="1800" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
-<polyline points="114150.0,30 115450.0,20 114550.0,15" fill="none" stroke="#222222" stroke-width="45"/>
+<polyline points="114150.0,50 115450.0,40 114550.0,35" fill="none" stroke="#222222" stroke-width="45"/>
 <g clip-path="url(#hitachi_jr-central-n700s-c6)">
 <rect x="127550" y="160" width="24600" height="3440" fill="#FFFFFF" class="line-colour"/>
 <rect x="127550" y="2920" width="24600" height="170" fill="#c9ccd1"/>
@@ -396,7 +396,7 @@
 <rect x="300600" y="2300" width="1000" height="40" fill="#e8b400"/>
 <path d="M287650.0,220 L288150.0,110 L291550.0,110 L292050.0,220 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <rect x="288950" y="30" width="1800" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
-<polyline points="289150.0,30 290450.0,20 289550.0,15" fill="none" stroke="#222222" stroke-width="45"/>
+<polyline points="289150.0,50 290450.0,40 289550.0,35" fill="none" stroke="#222222" stroke-width="45"/>
 <g clip-path="url(#hitachi_jr-central-n700s-c13)">
 <rect x="302550" y="160" width="24600" height="3440" fill="#FFFFFF" class="line-colour"/>
 <rect x="302550" y="2920" width="24600" height="170" fill="#c9ccd1"/>
