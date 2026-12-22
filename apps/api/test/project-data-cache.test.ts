@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { countryShares, samplePoints } from "../src/projects/area-facts";
-import { type CacheKind, ProjectDataCache } from "../src/projects/data-cache";
+import { type CacheKind, factKey, keptCountryFact, ProjectDataCache } from "../src/projects/data-cache";
 import { StreetNetworkService } from "../src/street-network/street-network.service";
 import { TerrainService } from "../src/terrain/terrain.service";
 
@@ -116,5 +116,39 @@ describe("area facts (#140 step 3)", () => {
       { ...tr, share: 0.25 },
     ]);
     expect(countryShares([sea])).toEqual([]);
+  });
+});
+
+describe("a country's figures kept under either of its codes (MSL-1)", () => {
+  const SYRIA = JSON.stringify({ country: { iso3: "SYR", iso2: "SY" }, fx: { year: 2022, value: 2505.7 } });
+
+  it("reads figures kept under the alpha-3 code when asked with the alpha-2 one, without asking live", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(
+      `${P}|facts|${factKey.economyCountries}`,
+      JSON.stringify([{ iso3: "SYR", iso2: "SY", name: "Syria" }]),
+    );
+    rows.set(`${P}|facts|${factKey.economy("SYR", 2023)}`, SYRIA);
+    const live = vi.fn(async () => {
+      throw new Error("World Bank data is unavailable right now");
+    });
+    const got = await keptCountryFact(c, P, "SY", (x) => factKey.economy(x, 2023), live);
+    expect(got).toEqual(JSON.parse(SYRIA));
+    expect(live).not.toHaveBeenCalled();
+    // And the other way round.
+    rows.set(`${P}|facts|${factKey.benefitIndicators("SY")}`, '{"gdp":1}');
+    expect(await keptCountryFact(c, P, "syr", factKey.benefitIndicators, live)).toEqual({ gdp: 1 });
+  });
+
+  it("asks live and keeps the answer under the code asked with when neither is kept", async () => {
+    const { c, rows } = memoryCache();
+    const live = vi.fn(async () => ({ ok: true }));
+    expect(await keptCountryFact(c, P, "SY", factKey.appraisalFacts, live)).toEqual({ ok: true });
+    expect(rows.get(`${P}|facts|${factKey.appraisalFacts("SY")}`)).toBe('{"ok":true}');
+    expect(await keptCountryFact(c, P, "SY", factKey.appraisalFacts, live)).toEqual({ ok: true });
+    expect(live).toHaveBeenCalledTimes(1);
+    // Without a project, always live.
+    await keptCountryFact(c, null, "SY", factKey.appraisalFacts, live);
+    expect(live).toHaveBeenCalledTimes(2);
   });
 });

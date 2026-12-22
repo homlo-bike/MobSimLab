@@ -168,3 +168,49 @@ export async function keptFact<T>(
   const r = await kept.through(projectId, "facts", key, async () => JSON.stringify(await live()));
   return JSON.parse(r.body) as T;
 }
+
+/**
+ * Purpose: the other ISO code of a country (alpha-3 for alpha-2 and back), from the World Bank's country list kept
+ * with the project; null when the list is not kept or does not name the code. Reads nothing live.
+ */
+async function otherCountryCode(
+  kept: ProjectDataCache,
+  projectId: string,
+  code: string,
+): Promise<string | null> {
+  const body = await kept.get(projectId, "facts", factKey.economyCountries);
+  if (!body) return null;
+  try {
+    const c = code.toUpperCase();
+    const list = JSON.parse(body) as { iso3?: string; iso2?: string }[];
+    const hit = Array.isArray(list) ? list.find((x) => x?.iso3 === c || x?.iso2 === c) : undefined;
+    const other = hit ? (hit.iso3 === c ? hit.iso2 : hit.iso3) : null;
+    return other && other !== c ? other : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Purpose: a country's figure kept for the project under either of its ISO codes, else read live and kept under
+ * the code asked with. The project's area look-up keeps a country's figures under its alpha-3 code while a tool
+ * may ask with the alpha-2 one (Calendar and years), and the other way round: without this, a project opened
+ * from a `.mslab` file asked the provider again for figures it already held, and showed US$ when the World Bank
+ * could not be reached (MSL-1). Inputs: the project (null: read live), the code, the key of a code, the live read.
+ */
+export async function keptCountryFact<T>(
+  kept: ProjectDataCache | undefined,
+  projectId: string | null | undefined,
+  code: string,
+  keyOf: (code: string) => string,
+  live: () => Promise<T>,
+): Promise<T> {
+  if (!projectId || !kept) return live();
+  const own = await kept.get(projectId, "facts", keyOf(code));
+  if (own !== null) return JSON.parse(own) as T;
+  const other = await otherCountryCode(kept, projectId, code);
+  const theirs = other ? await kept.get(projectId, "facts", keyOf(other)) : null;
+  if (theirs !== null) return JSON.parse(theirs) as T;
+  const r = await kept.through(projectId, "facts", keyOf(code), async () => JSON.stringify(await live()));
+  return JSON.parse(r.body) as T;
+}

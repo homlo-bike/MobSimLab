@@ -22,7 +22,7 @@ import { TerrainService } from "../terrain/terrain.service";
 import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
 import { mainRoadsOnlyIn } from "../geodata/main-roads";
-import { factKey, ProjectDataCache } from "../projects/data-cache";
+import { factKey, keptCountryFact, ProjectDataCache } from "../projects/data-cache";
 import { type ProjectActor, ProjectsService, savedSince } from "../projects/projects.service";
 import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
@@ -795,7 +795,7 @@ export class ProjectRunsService {
       switch (name) {
         case "indicators": {
           const code = String(args[0]);
-          return this.keptFact(projectId, factKey.benefitIndicators(code), () =>
+          return keptCountryFact(this.kept, projectId, code, factKey.benefitIndicators, () =>
             this.benefits.indicators(code),
           );
         }
@@ -814,13 +814,21 @@ export class ProjectRunsService {
           const economy = this.economy;
           if (!economy) throw new Error("country figures are not available");
           const [code, base] = [String(args[0]), Number(args[1])];
-          return this.keptFact(projectId, factKey.economy(code, base), () => economy.economy(code, base));
+          return keptCountryFact(
+            this.kept,
+            projectId,
+            code,
+            (c) => factKey.economy(c, base),
+            () => economy.economy(code, base),
+          );
         }
         case "appraisal": {
           const economy = this.economy;
           if (!economy) throw new Error("country figures are not available");
           const code = String(args[0]);
-          return this.keptFact(projectId, factKey.appraisalFacts(code), () => economy.appraisalFacts(code));
+          return keptCountryFact(this.kept, projectId, code, factKey.appraisalFacts, () =>
+            economy.appraisalFacts(code),
+          );
         }
         case "heights": {
           const terrain = this.terrain;
