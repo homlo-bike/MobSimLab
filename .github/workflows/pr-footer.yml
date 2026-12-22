@@ -3,7 +3,7 @@ name: Pull request text
 # Some tools add an attribution footer to pull request descriptions and an attribution line to
 # commit messages. This project keeps neither. The first step removes the footer from the
 # description every time the pull request is opened or edited; the second fails when a commit on
-# the branch has an attribution trailer, so it can be reworded before merging.
+# the branch has an attribution trailer or a Claude author, so it can be fixed before merging.
 # An edit made with the workflow's own token starts no new run, so the clean-up cannot loop.
 
 on:
@@ -54,9 +54,9 @@ jobs:
       - name: Commits have no attribution trailer
         run: |
           found=$(gh api "repos/$REPO/pulls/$PR/commits?per_page=100" --paginate \
-            --jq '.[] | select(.commit.message | test("(?im)^(co-authored-by:.*(claude|noreply@anthropic\\.com)|claude-session:)")) | .sha[0:8] + " " + (.commit.message | split("\n")[0])')
+            --jq '.[] | select((.commit.message | test("(?im)^(co-authored-by:.*(claude|noreply@anthropic\\.com)|claude-session:)")) or ((.commit.author.email + " " + .commit.committer.email) | test("noreply@anthropic\\.com"; "i"))) | .sha[0:8] + " " + (.commit.message | split("\n")[0])')
           if [ -n "$found" ]; then
-            echo "::error::These commits have an attribution trailer (Co-authored-by: Claude or Claude-Session). Reword them before merging:"
+            echo "::error::These commits have an attribution trailer (Co-authored-by: Claude or Claude-Session) or a Claude author. Reword them or reset their author before merging:"
             echo "$found"
             exit 1
           fi
