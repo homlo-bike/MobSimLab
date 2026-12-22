@@ -13,3 +13,7 @@ skoda-15t-forcity-prague:
   references:
     - https://en.wikipedia.org/wiki/%C5%A0koda_15_T
     - https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2

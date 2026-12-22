@@ -52,6 +52,7 @@ import type {
 import { JobProgress } from "../../shell/JobProgress";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import { withUnit } from "../../i18n/units";
+import { VehicleSideView } from "../fleet/VehicleSideView";
 
 /** The last publication, and whether the drawing changed since. */
 export interface Publication {
@@ -640,6 +641,9 @@ function LineEditor({
             places: Math.round(train.capacity * l.units),
           })}
         </p>
+      )}
+      {train && (
+        <VehicleSideView vehicleId={train.id} name={train.name} lengthM={train.length_m} colour={l.color} />
       )}
 
       {train && l.stations.length > 0 && (
