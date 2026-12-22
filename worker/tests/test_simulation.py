@@ -283,3 +283,56 @@ def test_full_simulation_runs_heat_days_on_the_capped_network() -> None:
     capped = [json.loads(n) for n in built if n != network]
     assert len(capped) == 1
     assert capped[0]["sections"][0]["speed_kmh"][0]["value"] == 50
+
+
+def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
+    calls: list[Any] = []
+
+    def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
+        calls.append(rep)
+        rep.report({"step": "skims"}, {})
+        return "done", {"totals": {"by_mode": {"transit": 1234.0}}}
+
+    reporter = Reporter()
+    outcome, result = run_simulation(
+        Factory(), "{}", settings(), reporter, lambda n, d: None, ridership=ridership
+    )
+    assert outcome == "done"
+    assert result["steps"][0]["key"] == "ridership"
+    assert result["steps_done"][0] == "ridership"
+    assert result["ridership"] == {"totals": {"by_mode": {"transit": 1234.0}}}
+    assert len(calls) == 1
+    # The demand model's own progress shows inside the simulation's first step.
+    assert any(s.get("key") == "ridership" and s.get("detail") == {"step": "skims"} for s in reporter.steps)
+    # A test of one period has it first too.
+    period = settings() | {"scope": {"kind": "period", "from_s": 3600, "to_s": 7200}}
+    keys = [x["key"] for x in steps_of(period, has_rail=True, has_road=False, has_ridership=True)]
+    assert keys == ["ridership", "capacity:test", "movement:test"]
+
+
+def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
+    def stopped(rep: Any) -> tuple[str, dict[str, Any]]:
+        return "stopped", {}
+
+    outcome, paused = run_simulation(
+        Factory(), "{}", settings(), Reporter(), lambda n, d: None, ridership=stopped
+    )
+    assert outcome == "stopped"
+    assert paused["steps_done"] == []
+    assert paused["ridership"] is None
+
+    def done(rep: Any) -> tuple[str, dict[str, Any]]:
+        return "done", {"zones_count": 9}
+
+    outcome, result = run_simulation(
+        Factory(), "{}", settings(), Reporter(), lambda n, d: None, before=paused, ridership=done
+    )
+    assert outcome == "done"
+    assert result["ridership"] == {"zones_count": 9}
+    # Without a demand model input there is no Ridership step, and a note from the API is kept.
+    outcome, plain = run_simulation(
+        Factory(), "{}", settings() | {"ridership_note": "no zones"}, Reporter(), lambda n, d: None
+    )
+    assert not any(s["kind"] == "ridership" for s in plain["steps"])
+    assert plain["ridership"] is None
+    assert plain["ridership_note"] == "no zones"

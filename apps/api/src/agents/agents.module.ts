@@ -88,5 +88,7 @@ import { ScenariosService } from "./scenarios.service";
     { provide: EsriImageryClient, useFactory: () => new EsriImageryClient() },
     { provide: TILE_SOURCE, useExisting: StreetNetworkService },
   ],
+  // The simulation runs' controller builds a simulation's Ridership step input with it.
+  exports: [ProjectRunsService],
 })
 export class AgentsModule {}

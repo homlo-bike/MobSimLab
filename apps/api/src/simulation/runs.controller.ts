@@ -20,7 +20,8 @@ import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
 import { replayPart, simulationSettings } from "./sim-lab";
-import { RunsService } from "./runs.service";
+import { ProjectRunsService } from "./project-runs";
+import { type NewSimulationRun, RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
 import { LineDesignService } from "./line-design.service";
 import { parse } from "../http/parse";
@@ -152,6 +153,36 @@ const saveOptionsBody = z.strictObject({
 const fileName = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
 
 /**
+ * Purpose: the Ridership step's input of a simulation with Ridership on: the demand model's input as the Tables
+ * tab's Demand section builds it (`ProjectRunsService.demandRun`), in quick mode for a test of one period
+ * (worker `demand/quick.py`), or why it could not be built. Never throws: a simulation without it runs with the
+ * ridership estimate.
+ */
+export async function ridershipInput(
+  projectRuns: Pick<ProjectRunsService, "demandRun">,
+  actor: ProjectActor,
+  projectId: string,
+  scope: "full" | "period",
+): Promise<Pick<NewSimulationRun, "demand" | "ridershipNote">> {
+  try {
+    const built = await projectRuns.demandRun(actor, projectId);
+    if (built.problem) return { ridershipNote: built.problem };
+    return {
+      demand: {
+        bundle: built.bundle,
+        values: built.values,
+        quick: scope === "period",
+        ...(built.gbfsUrl ? { gbfsUrl: built.gbfsUrl } : {}),
+      },
+    };
+  } catch (e) {
+    return {
+      ridershipNote: `the demand model's input could not be built: ${e instanceof Error ? e.message : String(e)}`,
+    };
+  }
+}
+
+/**
  * Simulation runs of a project, run by the background worker and saved with the project. Project roles are
  * checked in RunsService (Owners and Editors start and stop runs, every member reads them).
  */
@@ -162,6 +193,7 @@ export class RunsController {
     private readonly runs: RunsService,
     private readonly sessions: SessionService,
     private readonly designs: LineDesignService,
+    private readonly projectRuns: ProjectRunsService,
   ) {}
 
   private actor(req: MslRequest): ProjectActor {
@@ -202,7 +234,13 @@ export class RunsController {
   @Requires("projects.read")
   async start(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(startBody, body);
-    return { run: await this.runs.start(this.actor(req), parse(uuid, id), b) };
+    const actor = this.actor(req);
+    const projectId = parse(uuid, id);
+    if (b.kind === "simulation" && b.simulation.checks.ridership) {
+      const ridership = await ridershipInput(this.projectRuns, actor, projectId, b.simulation.scope.kind);
+      return { run: await this.runs.start(actor, projectId, { ...b, ...ridership }) };
+    }
+    return { run: await this.runs.start(actor, projectId, b) };
   }
 
   /** Purpose: one run with its progress and result. */
