@@ -24,8 +24,11 @@ use std::collections::HashMap;
 /// Longest source element, m.
 const ELEMENT_M: f64 = 10.0;
 /// Ferry vessel types (`ferry/<vessel_type>`) whose sound power under way is still a placeholder: the Livorno
-/// value is for large seagoing ferries (plugins/noise/assumptions/parameters.yaml).
-const SMALL_FERRIES: [&str; 3] = ["ferry/monohull", "ferry/catamaran", "ferry/hydrofoil"];
+/// measurements cover large seagoing ferries and small vessels below about 10 kn
+/// (plugins/noise/assumptions/parameters.yaml).
+const FAST_FERRIES: [&str; 2] = ["ferry/catamaran", "ferry/hydrofoil"];
+/// The water bus vessel type: its sound power under way comes from the Livorno small-vessel study.
+const WATER_BUS: &str = "ferry/monohull";
 /// Height of a tunnel portal's substitute point source over the opening height: ISO 12354-4:2017
 /// 4.2 puts the point source of a vertical segment at half its width and 2/3 of its height.
 const PORTAL_SOURCE_HEIGHT: f64 = 2.0 / 3.0;
@@ -1891,12 +1894,15 @@ fn checks(
         });
     }
     // The point sources' sound powers rest on one study each (the berth value on none yet): name it.
-    // Small ferries keep a placeholder under way (product owner, 2026-11-16): Livorno measured large ones.
-    let small = |p: &PointSourceInput| {
+    // Fast ferries keep a placeholder under way (product owner, 2026-11-16); water buses take the Livorno
+    // small-vessel study and other ferries the Livorno large-ferry one.
+    let is = |p: &PointSourceInput, types: &[&str]| {
         p.context
             .first()
-            .is_some_and(|c| SMALL_FERRIES.contains(&c.as_str()))
+            .is_some_and(|c| types.contains(&c.as_str()))
     };
+    let fast = |p: &PointSourceInput| is(p, &FAST_FERRIES);
+    let water_bus = |p: &PointSourceInput| is(p, &[WATER_BUS]);
     let uses_if = |key: &str, keep: &dyn Fn(&PointSourceInput) -> bool| {
         input
             .point_sources
@@ -1908,11 +1914,15 @@ fn checks(
     for (used, text) in [
         (cable, msg!("noise.check.source_cable_car")),
         (
-            uses_if("noise.ferry_cruise_lw_db", &|p| !small(p)),
+            uses_if("noise.ferry_cruise_lw_db", &|p| !fast(p) && !water_bus(p)),
             msg!("noise.check.source_ferry"),
         ),
         (
-            uses_if("noise.ferry_cruise_lw_db", &small),
+            uses_if("noise.ferry_cruise_lw_db", &water_bus),
+            msg!("noise.check.source_water_bus"),
+        ),
+        (
+            uses_if("noise.ferry_cruise_lw_db", &fast),
             msg!("noise.check.source_small_vessel"),
         ),
         (

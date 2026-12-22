@@ -126,6 +126,15 @@
   retrieved: 2026-11-16
   checked_via: direct
 
+- id: livorno-small-vessels-2019
+  title: "Bernardini, M.; Fredianelli, L.; Fidecaro, F.; Gagliardi, P.; Nastasi, M.; Licitra, G. (2019). Noise Assessment of Small Vessels for Action Planning in Canal Cities. Environments 6(3), 31"
+  publisher: MDPI
+  url: https://doi.org/10.3390/environments6030031
+  licence: CC BY 4.0
+  access: free
+  retrieved: 2026-12-22
+  checked_via: direct
+
 - id: livorno-ship-parameters-2020
   title: "Nastasi, M.; Fredianelli, L.; Bernardini, M.; Teti, L.; Fidecaro, F.; Licitra, G. (2020). Parameters Affecting Noise Emitted by Ships Moving in Port Areas. Sustainability 12(20), 8742"
   publisher: MDPI
