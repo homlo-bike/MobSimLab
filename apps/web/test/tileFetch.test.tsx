@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { MAX_MAP_REQUESTS } from "../src/geodata/mapRequests";
 import { fetchTileWithRetry } from "../src/geodata/tileFetch";
 
+// The railway engine's WebAssembly is not needed to fetch its tiles.
+vi.mock("../src/wasm/rail-design/rail_design_wasm.js", () => ({ default: async () => undefined }));
+
 const answer = (status: number) => new Response("<osm/>", { status });
 
 describe("fetching a tile from a busy OpenStreetMap", () => {
@@ -67,5 +70,38 @@ describe("fetching a tile from a busy OpenStreetMap", () => {
     expect(all.every((r) => r.status === 200)).toBe(true);
     expect(slow).toHaveBeenCalledTimes(30);
     expect(most).toBe(MAX_MAP_REQUESTS);
+  });
+});
+
+describe("railway tiles", () => {
+  it("take their turn with the other map data and are tried again when busy (Syria, 22 Dec)", async () => {
+    const { fetchRailTile } = await import("../src/features/railways/engine");
+    let under = 0;
+    let most = 0;
+    const tries = new Map<string, number>();
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        under++;
+        most = Math.max(most, under);
+        await Promise.resolve();
+        under--;
+        const n = (tries.get(url) ?? 0) + 1;
+        tries.set(url, n);
+        // Each tile is refused once (the person has many requests waiting), then answered.
+        return answer(n === 1 ? 429 : 200);
+      }),
+    );
+    try {
+      const all = Promise.all(Array.from({ length: 20 }, (_, i) => fetchRailTile(i, 0)));
+      await vi.runAllTimersAsync();
+      expect(await all).toEqual(Array.from({ length: 20 }, () => "<osm/>"));
+      expect(most).toBeLessThanOrEqual(MAX_MAP_REQUESTS);
+      expect([...tries.values()].every((n) => n === 2)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 });

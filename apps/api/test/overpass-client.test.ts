@@ -336,6 +336,19 @@ describe("Overpass servers (B093)", () => {
     expect(asked).toEqual([A]);
   });
 
+  it("asks the next server when one refuses this server (403) or has moved (404)", async () => {
+    for (const status of [403, 404]) {
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string) => {
+        asked.push(url);
+        return url === A ? new Response("forbidden", { status }) : new Response("<osm/>", { status: 200 });
+      }) as unknown as typeof fetch;
+      const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0 });
+      await expect(c.run("Q")).resolves.toBe("<osm/>");
+      expect(asked).toEqual([A, B]);
+    }
+  });
+
   it("reads several servers from MOBSIMLAB_OVERPASS_URL, and asks public servers by default", () => {
     expect(overpassEndpoints({ MOBSIMLAB_OVERPASS_URL: `${A}, ${B}` })).toEqual([A, B]);
     expect(overpassEndpoints({}).length).toBeGreaterThan(1);
