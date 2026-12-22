@@ -13,6 +13,7 @@
  * at the first stop) the rest of the time. No vehicle appears or disappears on the map: a train stands where the rail replay
  * first places it until then, and where it last places it afterwards.
  */
+import { type LayoutSection, layoutForVehicle } from "../fleet/vehicleLayout";
 import type { Replay } from "../road-sim/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
@@ -67,6 +68,12 @@ export function lineMotionSpec(line: SavedStreetLine): MotionSpec {
 export function lineSize(line: SavedStreetLine): [number, number] {
   const v = vehicleById(line.vehicle);
   return [v?.length_m ?? line.profile.length_m, v?.width_m ?? 2.55];
+}
+
+/** Purpose: a street line's vehicle sections, front to back, at its length and width (`lineSize`). */
+export function lineSections(line: SavedStreetLine): LayoutSection[] {
+  const [length_m, width_m] = lineSize(line);
+  return layoutForVehicle(line.vehicle, 1, { mode: line.profile.mode, length_m, width_m }).sections;
 }
 
 /**
@@ -756,6 +763,8 @@ export function systemReplay(
     colors: Record<string, string>;
     /** Each rail line's train length and width, m, by the line's id. */
     sizes?: Record<string, [number, number]>;
+    /** Each rail line's train sections, front to back, all its units (by line id). */
+    sections?: Record<string, LayoutSection[]>;
   } | null,
   streets: readonly { line: SavedStreetLine; index: number; color: string; motion?: StreetMotion }[],
   p: StreetRunParams,
@@ -781,12 +790,14 @@ export function systemReplay(
     const r = rail;
     r.replay.lines.forEach(([id, name], i) => {
       const size = r.sizes?.[id];
+      const sections = r.sections?.[id];
       lines.push({
         index: i,
         name,
         color: r.colors[id] ?? "#64748b",
         mode: "rail",
         ...(size ? { length_m: size[0], width_m: size[1] } : {}),
+        ...(sections?.length ? { sections } : {}),
       });
     });
     vehicles.push(...railVehicles(r.replay, r.locate, begin, 0));
@@ -801,7 +812,15 @@ export function systemReplay(
     });
     if (!own.length) continue;
     const [length_m, width_m] = lineSize(line);
-    lines.push({ index: li, name: line.name, color, mode: line.profile.mode, length_m, width_m });
+    lines.push({
+      index: li,
+      name: line.name,
+      color,
+      mode: line.profile.mode,
+      length_m,
+      width_m,
+      sections: lineSections(line),
+    });
     vehicles.push(...own);
   }
   if (!vehicles.length) return null;

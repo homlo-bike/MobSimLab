@@ -35,6 +35,11 @@ export function railVehicles(): readonly CatalogueTrain[] {
   return trains;
 }
 
+/** Purpose: the open project's own vehicles, as last set. */
+export function ownVehicles(): readonly OwnVehicle[] {
+  return own;
+}
+
 /** Purpose: the open project's own vehicle with this id, or undefined. */
 export function ownVehicleById(id: string | null | undefined): OwnVehicle | undefined {
   return id ? own.find((v) => v.id === id) : undefined;

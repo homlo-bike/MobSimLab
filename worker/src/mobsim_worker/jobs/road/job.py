@@ -911,5 +911,7 @@ def _run_period(
             cmp.report,
             approach_edges,
         )
-    replay = sim.pack_replay(runnable, out, stops, sizes=sim.vehicle_sizes(lines))
+    replay = sim.pack_replay(
+        runnable, out, stops, sizes=sim.vehicle_sizes(lines), sections=sim.vehicle_sections(lines)
+    )
     return ("stopped" if out.stopped else "done"), replay

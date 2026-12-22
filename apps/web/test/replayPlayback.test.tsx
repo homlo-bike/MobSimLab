@@ -94,6 +94,13 @@ function fakeMap(zoom = 14) {
     removeLayer: (id: string) => layers.delete(id),
     addControl: vi.fn(),
     removeControl: vi.fn(),
+    getBounds: () => ({
+      getWest: () => 8.5,
+      getEast: () => 8.6,
+      getSouth: () => 47.35,
+      getNorth: () => 47.4,
+    }),
+    getCenter: () => ({ toArray: () => [8.55, 47.37] }),
     on: (e: string, f: () => void) => handlers.set(e, f),
     off: (e: string) => handlers.delete(e),
     flyTo: vi.fn(),
@@ -156,25 +163,26 @@ describe("the replay overlay", () => {
     expect(layer("replay-trails").props.trailLength).toBe(TRAIL_S);
     // Zoomed in past the to-scale zoom: the overlay draws again on its own.
     map.zoom = 16;
-    map.handlers.get("zoomend")!();
+    map.handlers.get("moveend")!();
     expect(layer("replay-dots").props.visible).toBe(false);
     expect(layer("replay-shapes").props.visible).toBe(true);
     expect((layer("replay-labels").props.data as unknown[]).length).toBe(2);
-    // The bus's shape is its 18 m length.
+    // The bus is its 18 m length, in its two bodies.
     const drawn = layer("replay-shapes").props.data as { id: string; ring: [number, number][] }[];
-    const ring = drawn.find((d) => d.id === "street:0:0")!.ring;
-    const xs = ring.map((p) => p[0]);
+    const bus = drawn.filter((d) => d.id === "street:0:0");
+    expect(bus).toHaveLength(2);
+    const xs = bus.flatMap((d) => d.ring.map((p) => p[0]));
     const lengthM = (Math.max(...xs) - Math.min(...xs)) * 111_320 * Math.cos((47.37 * Math.PI) / 180);
     expect(lengthM).toBeCloseTo(18, 0);
     // The layer not shown gets no vehicles, so deck.gl does not rebuild it every frame.
     expect((layer("replay-dots").props.data as unknown[]).length).toBe(0);
     map.zoom = 14;
-    map.handlers.get("zoomend")!();
+    map.handlers.get("moveend")!();
     expect((layer("replay-shapes").props.data as unknown[]).length).toBe(0);
     expect((layer("replay-dots").props.data as unknown[]).length).toBeGreaterThan(0);
     deck.remove();
     expect(map.removeControl).toHaveBeenCalled();
-    expect(map.handlers.has("zoomend")).toBe(false);
+    expect(map.handlers.has("moveend")).toBe(false);
   });
 });
 

@@ -699,11 +699,26 @@ def vehicle_sizes(lines: Sequence[Mapping[str, Any]]) -> dict[int, tuple[float, 
     return out
 
 
+def vehicle_sections(lines: Sequence[Mapping[str, Any]]) -> dict[int, list[Any]]:
+    """Each line's vehicle sections as the scenario gives them (web ``fleet/vehicleLayout.ts``), by index.
+
+    The worker does not read them: they go into the replay as given, so the map draws the vehicle bending at
+    its joints. Lines without them are left out.
+    """
+    out: dict[int, list[Any]] = {}
+    for ln in lines:
+        s = (ln.get("vehicle") or {}).get("sections")
+        if isinstance(s, list) and s:
+            out[int(ln["index"])] = list(s)
+    return out
+
+
 def pack_replay(
     plans: Sequence[LinePlan],
     outcome: SimOutcome,
     stops: Sequence[Mapping[str, str]] = (),
     sizes: Mapping[int, tuple[float, float]] | None = None,
+    sections: Mapping[int, list[Any]] | None = None,
 ) -> bytes:
     """The replay as gzipped JSON: lines, vehicles with their slots, and a track of samples per vehicle.
 
@@ -723,6 +738,8 @@ def pack_replay(
                 if sizes and p.index in sizes
                 else {}
             ),
+            # Its sections, so the map draws it bending at its joints.
+            **({"sections": sections[p.index]} if sections and p.index in sections else {}),
         }
         for p in plans
     ]

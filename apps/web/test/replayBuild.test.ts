@@ -14,6 +14,8 @@ import {
   resampleRail,
 } from "../src/features/capacity/systemReplay";
 import type { RailReplay } from "../src/features/capacity/types";
+import type { OwnVehicle } from "../src/features/fleet/model";
+import { setOwnVehicles } from "../src/features/fleet/registry";
 import { vehiclesAt } from "../src/features/road-sim/replay";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
@@ -183,7 +185,28 @@ describe("rail line facts", () => {
     const f = railLineFacts(
       JSON.stringify([{ id: "M1", units: 2, vehicle: { id: "nope", length_m: 60, top_speed_kmh: 80 } }]),
     );
-    expect(f.M1).toEqual({ size: [120, 2.65], topKmh: 80 });
+    expect(f.M1).toMatchObject({ size: [120, 2.65], topKmh: 80 });
+    // Its cars, both units: a 60 m train of no known vehicle is three cars of the usual length.
+    expect(f.M1!.sections).toHaveLength(6);
+    expect(f.M1!.sections.reduce((a, s) => a + s.lengthM + s.gapToNextM, 0)).toBeCloseTo(120, 6);
+  });
+
+  it("draws a line running one of the project's own trains with its cars, given with the replay", () => {
+    const own = {
+      id: "own-x",
+      name: "Own metro",
+      width_m: 3,
+      articulations: 0,
+      axles_m: null,
+      mode: "metro",
+      length_m: 100,
+      cars: 4,
+    } as unknown as OwnVehicle;
+    const lines = JSON.stringify([{ id: "M1", units: 1, vehicle: { id: "own-x", length_m: 100 } }]);
+    setOwnVehicles([own]);
+    expect(railLineFacts(lines).M1!.sections).toHaveLength(4);
+    setOwnVehicles([]);
+    expect(railLineFacts(lines).M1!.sections).not.toHaveLength(4);
   });
 
   it("reads lines in an object, and gives nothing for unreadable text", () => {

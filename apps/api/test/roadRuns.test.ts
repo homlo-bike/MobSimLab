@@ -94,6 +94,34 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse(scenario()).success).toBe(true);
   });
 
+  it("keeps the vehicle's sections for the replay, and refuses ones out of range", () => {
+    const base = scenario();
+    const line = base.lines[0]!;
+    const sec = {
+      lengthM: 9.7,
+      widthM: 2.55,
+      pivotsM: [1.9, 8.5],
+      hung: false,
+      cabFront: true,
+      cabRear: false,
+      jointToNext: "articulation" as const,
+      gapToNextM: 0.6,
+    };
+    const ok = {
+      ...base,
+      lines: [{ ...line, vehicle: { ...line.vehicle, sections: [sec, { ...sec, jointToNext: null }] } }],
+    };
+    const parsed = roadScenario.safeParse(ok);
+    expect(parsed.success && parsed.data.lines[0]!.vehicle.sections).toHaveLength(2);
+    const bad = (s: object) => ({
+      ...base,
+      lines: [{ ...line, vehicle: { ...line.vehicle, sections: [s] } }],
+    });
+    expect(roadScenario.safeParse(bad({ ...sec, lengthM: 500 })).success).toBe(false);
+    expect(roadScenario.safeParse(bad({ ...sec, jointToNext: "glue" })).success).toBe(false);
+    expect(roadScenario.safeParse(bad({ ...sec, extra: 1 })).success).toBe(false);
+  });
+
   it("takes the cars' emission class and the conflict limits, and refuses others", () => {
     const ok = { ...scenario(), car_emission_class: "HBEFA4/PC_diesel_Euro-6d" };
     expect(roadScenario.safeParse(ok).success).toBe(true);
