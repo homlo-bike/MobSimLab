@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 
 /** The element under the zoom and north buttons that holds the tools' buttons, per map (MapView makes it). */
@@ -51,6 +59,25 @@ export function MapToolGroup({
   return host ? createPortal(group, host) : group;
 }
 
+/** Phones: the tools' buttons sit in rows along the top of the map, and a button's name shows under it. */
+const ROWS = "(max-width: 767px)";
+
+/**
+ * Purpose: where a tool button's name shows on the page: beside the button to the left, or under it on phones.
+ * The name is placed on the page (index.css, .map-tool-label) so the tools' column can scroll without cutting
+ * it off. Inputs: the button's box on the page. Outputs: the name's position.
+ */
+export function labelPlace(box: {
+  top: number;
+  bottom: number;
+  left: number;
+  height: number;
+  width: number;
+}) {
+  if (window.matchMedia?.(ROWS).matches) return { top: box.bottom + 6, left: box.left + box.width / 2 };
+  return { top: box.top + box.height / 2, right: document.documentElement.clientWidth - box.left + 8 };
+}
+
 /** How long the pointer rests on a button before its name shows, ms. */
 export const HOVER_LABEL_MS = 2000;
 /** How long a finger holds a button to show its name instead of pressing it, ms. */
@@ -86,7 +113,10 @@ export function MapToolButton({
   testId?: string;
 }) {
   const name = disabled && disabledLabel ? disabledLabel : shortcut ? `${label} (${shortcut})` : label;
-  const [shown, setShown] = useState(false);
+  // Where the name shows, on the page: null while it is hidden.
+  const [shownAt, setShownAt] = useState<CSSProperties | null>(null);
+  const shown = shownAt !== null;
+  const item = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const held = useRef(false);
   const tipId = useId();
@@ -94,18 +124,33 @@ export function MapToolButton({
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(f, ms);
   };
+  const show = () => {
+    if (item.current) setShownAt(labelPlace(item.current.getBoundingClientRect()));
+  };
   const hide = () => {
     window.clearTimeout(timer.current);
-    setShown(false);
+    setShownAt(null);
   };
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // The name is placed on the page, not in the scrolling column, so it goes when anything scrolls.
+  useEffect(() => {
+    if (!shown) return;
+    const gone = () => setShownAt(null);
+    window.addEventListener("scroll", gone, true);
+    window.addEventListener("resize", gone);
+    return () => {
+      window.removeEventListener("scroll", gone, true);
+      window.removeEventListener("resize", gone);
+    };
+  }, [shown]);
   const touch = (e: PointerEvent) => e.pointerType !== "mouse";
   return (
     // The wrapper hears the pointer over a disabled button too, so its name shows there as well.
     <span
+      ref={item}
       className="map-tool-item"
       onPointerEnter={(e) => {
-        if (!touch(e)) later(HOVER_LABEL_MS, () => setShown(true));
+        if (!touch(e)) later(HOVER_LABEL_MS, show);
       }}
       onPointerLeave={(e) => {
         if (!touch(e)) hide();
@@ -115,12 +160,12 @@ export function MapToolButton({
         held.current = false;
         later(HOLD_LABEL_MS, () => {
           held.current = true;
-          setShown(true);
+          show();
         });
       }}
       onPointerUp={(e) => {
         if (!touch(e)) return;
-        if (held.current) later(HOLD_SHOWN_MS, () => setShown(false));
+        if (held.current) later(HOLD_SHOWN_MS, () => setShownAt(null));
         else hide();
       }}
       onPointerCancel={hide}
@@ -136,7 +181,7 @@ export function MapToolButton({
         data-testid={testId}
         // The keyboard shows the name at once.
         onFocus={(e) => {
-          if (e.currentTarget.matches(":focus-visible")) setShown(true);
+          if (e.currentTarget.matches(":focus-visible")) show();
         }}
         onBlur={hide}
         onClick={() => {
@@ -164,11 +209,15 @@ export function MapToolButton({
           icon
         )}
       </button>
-      {shown && (
-        <span id={tipId} role="tooltip" className="map-tool-label">
-          {name}
-        </span>
-      )}
+      {/* On the page itself: MapLibre gives each map control a transform, which would place the name against
+          the button's cluster, and the scrolling column would cut it off. */}
+      {shown &&
+        createPortal(
+          <span id={tipId} role="tooltip" className="map-tool-label" style={shownAt}>
+            {name}
+          </span>,
+          document.body,
+        )}
     </span>
   );
 }
