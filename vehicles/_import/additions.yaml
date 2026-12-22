@@ -1343,6 +1343,25 @@ alstom-metropolis-amsterdam-m5-6-car:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+bombardier-flexity-outlook-toronto:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/830860/, https://transphoto.org/photo/1158639/, https://transphoto.org/model/4360/."
+  value:
+  - {length: 7.31, wheels: [4.55], joint: articulation}
+  - {length: 4.49, wheels: [], joint: articulation}
+  - {length: 4.72, wheels: [2.3], joint: articulation}
+  - {length: 4.79, wheels: [], joint: articulation}
+  - {length: 6.89, wheels: [2.49]}
+  source:
+    url: "https://transphoto.org/photo/830861/"
+    title: "Reference for the Bombardier Flexity Outlook (Toronto (TTC LFLRV)) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 bombardier-london-s8-stock-8-car:
 - field: consist.sections
   unit: m
