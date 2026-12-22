@@ -185,15 +185,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Items 6 and 7 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Drawn to the side elevation in Vossloh Kiepe's data sheet Tram Train Citylink Mallorca, Spain (716/01-09/12), scaled to the catalogue's 37.0 m over couplers. Distinguishing features drawn: the three-section metre-gauge Citylink with four trucks, the centre section raised over its two trucks behind a deep skirt (50 % low floor); the original Vossloh cab with its curved nose, large raked cab side window and small upper window, couplers at both ends; on each end section two low double doors at the 360 mm boarding height with the deep window between them (narrow top light), two windows over the motor truck, the first with a drop light, and a short window by the bellows, plus the crew door window at cab B; seven panes on the centre section with a destination display above; a 1500 V DC roof with covers and equipment boxes on every section and a single-arm pantograph folded on the centre section, its head over the A-end bellows. No operator livery: the body takes the line colour.",
     "references": [
-      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf",
-      "https://en.wikipedia.org/wiki/Stadler_Citylink"
+      "https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Six bidirectional metre-gauge tram-trains ordered in 2009 for the Manacor–Artà line, whose reopening was cancelled in 2012; largely the Alicante 4100 design for 1,500 V DC. Seats 88 plus folding seats (not counted). Traction 6 x 140 kW. Top speed 100 km/h on regional sections, 70 km/h on urban sections. Standing places are quoted without a density. Boarding height 360 mm, low-floor share 50 %.",
