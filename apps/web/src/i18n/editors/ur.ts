@@ -610,7 +610,9 @@ export const editorsUr = {
   "rail.edit.splitInSwitch": "کانٹے یا کراس اوور سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "کلک کی جگہ کے قریب اسٹیشن کے لیے کافی لمبا سیدھا حصہ یا یکساں موڑ نہیں ہے۔",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "اسٹیشن کلک سے {m} میٹر دور رکھا گیا، جہاں یہ سما جاتا ہے۔",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "اکہری پٹری والے حصے سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.joinNoEnds": "یہ پٹریاں سرے سے سرا نہیں ملتیں۔",
