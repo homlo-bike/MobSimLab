@@ -35,13 +35,14 @@
   },
   "consist": {
     "cars": {
-      "value": 5,
+      "value": 7,
       "unit": "count",
       "assumed": false,
-      "basis": "cited",
+      "basis": "documented",
       "sources": [
-        "wp-alstom-citadis"
-      ]
+        "alstom-irish-transport-minister-applauds-succes"
+      ],
+      "rationale": "Seven body modules (cab, suspended, bogie, suspended, bogie, suspended, cab), counted on side photos of cars 4003, 4006 and 4008; the 30 m Citadis 301 had five, and the 2007 extension added one 10 m pair of modules. Replaces the five from the Citadis type list."
     }
   },
   "seats": {
@@ -154,17 +155,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; the door count (6 per side) is not published, nor are floor height (350 mm assumed) and height (3 600 mm default). Where the livery colours go is assumed. Items 3 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: seven body modules in the Citadis pattern (cab module on a motor bogie, suspended module, short bogie module, suspended, bogie, suspended, cab module) with narrow dark joints; a rounded, bulbous lower nose with a big raked windscreen under a roof visor, and a large cab side window raked to match; a single door just behind each cab; two windows over each motor bogie, above the Citadis skirt with its stepped cut-out outline; on each suspended module a double door, two windows and a double door; two windows on each short bogie module; a dark band under the roof edge with a thin yellow line, and the yellow waist stripe that runs round the nose. Module order, the door and window pattern and the stripes are read from side photos of cars 4003, 4006 and 4008; module lengths are estimated from those photos and the 10 m module pair added in 2007. Assumed: the height (3 600 mm, none published), the 350 mm door thresholds (none published; the cars are 70 % low floor), the wheel positions, and the place of the single folded pantograph on the first bogie module.",
     "references": [
-      "https://en.wikipedia.org/wiki/Alstom_Citadis",
-      "https://en.wikipedia.org/wiki/Luas"
-    ],
-    "review": {
-      "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 1
-    }
+      "https://commons.wikimedia.org/wiki/File:Luas_tram_4008_at_The_Point.jpg",
+      "https://commons.wikimedia.org/wiki/File:Citadis_401_LUAS_red_line_n%C2%B04003.jpg",
+      "https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605",
+      "https://www.tii.ie/public-transport/luas/trams-and-depots/"
+    ]
   },
-  "notes": "Original Citadis 301 trams extended to the 401 specification by 2007 (TII): 40.8 m, 2.4 m wide, 70% low floor. Capacity 358 including two wheelchairs (Wikipedia; seated/standing split and standing density not given). Top speed 70 km/h is stated for the Luas Citadis trams on off-street sections. Five sections per the Citadis type list (401). Module plan, bogie positions, doors per side, power, acceleration and cost not found.",
+  "notes": "Original Citadis 301 trams extended to the 401 specification by 2007 (TII): 40.8 m, 2.4 m wide, 70% low floor. Capacity 358 including two wheelchairs (Wikipedia; seated/standing split and standing density not given). Top speed 70 km/h is stated for the Luas Citadis trams on off-street sections. Seven modules (five bodies between bellows) as counted on photos; the Citadis type list gives five. Module plan, bogie positions, doors per side, power, acceleration and cost not found.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
