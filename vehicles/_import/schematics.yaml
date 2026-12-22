@@ -1615,16 +1615,23 @@ stadler-citylink-rsb-neckar-alb:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door thresholds at 550
-    mm, the platform height in Stadler's VDV TramTrain table.
+  note: 'Drawn to the TT-2S (Citylink Universal) side view in AVG and VBK''s VDV-TramTrain brochure and checked against the
+    high-resolution Citylink Universal elevation in Stadler''s "TramTrain - Das Projekt" brochure, scaled to the 37.2 m length
+    over couplers. Stadler''s project table gives the Regional-Stadtbahn Neckar-Alb car the same body as AVG''s: two-way,
+    Bo''Bo''2''Bo'', 750 V DC and 15 kV AC, 550 mm platforms, four doors per side; Stadler''s render of the Regional-Stadtbahn
+    Neckar-Alb car shows the same door and window layout, so the drawing shares AVG''s geometry. Distinguishing features drawn:
+    the three-section VDV TramTrain body with a long doorless centre section; the new Stadler cab, a raked windscreen wrapping
+    into a large cab side window at cab A and the crew door with handrails and steps at cab B; on each end section two double
+    doors at the 550 mm floor with sliding steps and a destination display behind each cab; seven windows on the centre section,
+    four with top hoppers; the dual-system roof with its equipment covers and one pantograph on the centre section, drawn
+    folded to stay inside the height. No operator livery: the body takes the service line colour.'
   references:
   - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 3
+    rounds: 1
 stadler-citylink-saarbahn:
   file: vehicles/_schematics/stadler_citylink-saarbahn.svg
   author: MobSimLab contributors
@@ -1654,12 +1661,19 @@ stadler-citylink-salzburg:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Floor height not published,
-    380 mm assumed.
+  note: 'Drawn to the TT-2S (Citylink Universal) side view in AVG and VBK''s VDV-TramTrain brochure, checked against the high-resolution
+    Citylink Universal elevation and Stadler''s render of the Salzburger Lokalbahn car in Stadler''s "TramTrain - Das Projekt"
+    brochure, scaled to the 37.2 m length over couplers. Stadler''s project table gives the Salzburg car two-way, Bo''Bo''2''Bo'',
+    750 V and 1000 V DC, 380 mm platforms and four doors per side; no Salzburg side elevation was found. Distinguishing features
+    drawn: the three-section VDV TramTrain body with a long doorless centre section; the new Stadler cab, a raked windscreen
+    wrapping into a large cab side window at cab A and the crew door with handrails and steps at cab B; on each end section
+    two double doors reaching down to the 380 mm floor with no sliding step under them, as in the Salzburg render (the 550
+    mm cars of AVG, Neckar-Alb and Schiene OÖ have shorter doors over a step); a destination display behind each cab; seven
+    windows on the centre section, four with top hoppers; roof covers as on the Universal view and one pantograph on the centre
+    section, drawn folded to stay inside the height. No operator livery: the body takes the service line colour.'
   references:
   - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
   review:
     result: approved
     date: '2026-12-22'
@@ -1669,16 +1683,23 @@ stadler-citylink-schiene-ooe:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door thresholds at 550
-    mm, the platform height in Stadler's VDV TramTrain table.
+  note: 'Drawn to the TT-2S (Citylink Universal) side view in AVG and VBK''s VDV-TramTrain brochure and checked against the
+    high-resolution Citylink Universal elevation in Stadler''s "TramTrain - Das Projekt" brochure, scaled to the 37.2 m length
+    over couplers. Stadler''s project table gives the Schiene OÖ car the same body as AVG''s: two-way, Bo''Bo''2''Bo'', 750
+    V DC and 15 kV AC, 550 mm platforms, four doors per side; Stadler''s render of the Schiene OÖ car shows the same door
+    and window layout, so the drawing shares AVG''s geometry. Distinguishing features drawn: the three-section VDV TramTrain
+    body with a long doorless centre section; the new Stadler cab, a raked windscreen wrapping into a large cab side window
+    at cab A and the crew door with handrails and steps at cab B; on each end section two double doors at the 550 mm floor
+    with sliding steps and a destination display behind each cab; seven windows on the centre section, four with top hoppers;
+    the dual-system roof with its equipment covers and one pantograph on the centre section, drawn folded to stay inside the
+    height. No operator livery: the body takes the service line colour.'
   references:
   - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 3
+    rounds: 1
 stadler-citylink-vbk:
   file: vehicles/_schematics/stadler_citylink-vbk.svg
   author: MobSimLab contributors
