@@ -220,14 +220,16 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).",
+    "note": "Drawn individually from the dimensioned DM, M1/M2 and MS side elevations in the TfL S Stock information sheet (July 2010), with photos for the livery. From the drawings: formation DM-M1-M2-MS-MS-M2-M1-DM; body lengths 17,439 and 15,434 mm with 800 mm bellows between body ends; cab nose profile and cab door with drop window; three double doors per car at 1,968 mm from the tube ends and at the car centre, the DM's first door with narrower leaf windows; 1,300 mm saloon windows (one 1,001 mm on the MS car) and 500 mm end windows, 874 to 1,700 mm above the floor; bogie centres; shoes on the DM and MS cars only; roof equipment housings, side destination displays and underframe boxes. From photos: red cab and doors, white body, blue band, grey roof. The 3,686 mm roof height is drawn within the 3,700 mm metro default frame as the catalogue has no height.",
     "references": [
+      "https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf",
+      "https://commons.wikimedia.org/wiki/File:Amersham_Bombardier_S8_Surface_Stock_Metropolitan_line_1.jpg",
       "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Driving motor cars 18.139 m, non-driving cars 16.234 m; open gangways throughout. doorsPerSide = 3 per side per car x 8 cars (derived); 4 wheelchair spaces per train. Capacity 1,350 with 306 seats; no density basis stated. Deceleration is the service rate (1.4 m/s2 emergency). Supply is 630-750 V DC fourth rail (shoe collection); recorded as third_rail with no supply-system id because the nominal voltage is a range. Figures from Wikipedia (secondary).",
