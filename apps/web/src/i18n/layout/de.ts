@@ -33,4 +33,6 @@ export const layoutDe: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Einkaufen",
   "layout.acc.cat.leisure": "Freizeit",
   "layout.acc.cat.other": "Sonstiges",
+  "layout.sheet.grow": "Mehr vom Bereich zeigen",
+  "layout.sheet.shrink": "Mehr von der Karte zeigen",
 };

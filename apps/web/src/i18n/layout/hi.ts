@@ -32,4 +32,6 @@ export const layoutHi: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "खरीदारी",
   "layout.acc.cat.leisure": "मनोरंजन",
   "layout.acc.cat.other": "अन्य",
+  "layout.sheet.grow": "पैनल का अधिक भाग दिखाएँ",
+  "layout.sheet.shrink": "मानचित्र का अधिक भाग दिखाएँ",
 };
