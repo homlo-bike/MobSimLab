@@ -18,6 +18,12 @@ export const simlabIg: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Ngagharị, {day}",
   "simlab.step.capacity": "Ike ijide, {period}",
   "simlab.step.road": "Oge ọnụ ụzọ okporo ụzọ, {peak}",
+  "simlab.step.ridership": "Ọnụ ọgụgụ ndị njem",
+  "simlab.ridership.full":
+    "Njem {trips} kwa ụbọchị, {transit} n'ime ha site na ụgbọ njem ọha (mpaghara {zones}).",
+  "simlab.ridership.quick":
+    "Atụmatụ ngwa ngwa: njem {trips} kwa ụbọchị, {transit} n'ime ha site na ụgbọ njem ọha (mpaghara {zones}, agbakọtara maka ọsọ).",
+  "simlab.ridership.note": "E meghị ụdị ọnụ ọgụgụ ndị njem: {note}.",
   "simlab.done": "Ịme ka ọ dị ka agwụla.",
   "simlab.paused": "Akwụsịtụrụ ịme ka ọ dị ka.",
   "simlab.stopped": "Akwụsịrị ịme ka ọ dị ka.",

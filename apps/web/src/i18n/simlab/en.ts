@@ -20,6 +20,11 @@ export const simlabEn = {
   "simlab.step.movement": "Movement, {day}",
   "simlab.step.capacity": "Capacity, {period}",
   "simlab.step.road": "Street peak, {peak}",
+  "simlab.step.ridership": "Ridership",
+  "simlab.ridership.full": "{trips} trips a day, {transit} of them by public transport ({zones} zones).",
+  "simlab.ridership.quick":
+    "Quick estimate: {trips} trips a day, {transit} of them by public transport ({zones} zones, grouped to run faster).",
+  "simlab.ridership.note": "Ridership was not modelled: {note}.",
   "simlab.done": "Simulation complete.",
   "simlab.paused": "Simulation paused.",
   "simlab.stopped": "Simulation stopped.",

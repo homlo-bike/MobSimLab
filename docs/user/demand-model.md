@@ -21,6 +21,10 @@ The **Summary** shows the people, jobs and trips a weekday of the zones (the tri
 
 Before a run, **Riders** shows the Tables tab's quick estimate: riders a weekday per line and the busiest stops. **Run** sends the zones, the published lines (their stopping patterns, running times and headways in each period) and the country's GDP per person and price level to the server, which adds the OpenStreetMap streets around the zones. A run of a few hundred zones takes about a minute.
 
+### In a simulation
+
+With **Ridership estimates** checked, **Run simulation** in the Simulator runs the demand model first, on the server, as the step **Ridership**: the same zones, published lines and settings as a run here. A full simulation runs the full model. A one-period test runs a quick estimate: the zones are grouped into at most 200 squares (each keeps the people and jobs of its zones), the road assignment stops at a relative gap of 1 %, and the appraisal's users' benefit is left out; it takes seconds instead of a minute. The simulation's result says the day's trips and how many of them go by public transport. When the model cannot run (no zones, or zones over too large an area for one run), the simulation goes on without it and says why. For now the passenger loads still come from the run picked under **Use this run for ridership**, or the estimate.
+
 ## Cycling, walking and getting to the stops
 
 The model counts what makes walking, cycling and reaching a stop easier or harder. Every value below is in **Project preferences → Demand model → Catchment**.

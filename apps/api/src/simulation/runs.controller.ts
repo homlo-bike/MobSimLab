@@ -2,13 +2,16 @@ import {
   Body,
   Controller,
   Delete,
+  BadRequestException,
   ForbiddenException,
   Get,
   HttpCode,
+  Logger,
   Param,
   Post,
   Req,
   Res,
+  ServiceUnavailableException,
   StreamableFile,
 } from "@nestjs/common";
 import type { Response } from "express";
@@ -176,9 +179,13 @@ export async function ridershipInput(
       },
     };
   } catch (e) {
-    return {
-      ridershipNote: `the demand model's input could not be built: ${e instanceof Error ? e.message : String(e)}`,
-    };
+    // The project's own mistakes come back as 400s, with a message meant for its members; anything else is
+    // logged and named only in general, so no inner detail reaches the run's result.
+    // A busy server is said as such, so the simulation is started again later rather than without riders.
+    if (e instanceof ServiceUnavailableException) throw e;
+    if (e instanceof BadRequestException) return { ridershipNote: e.message };
+    new Logger("RunsController").warn(`ridership input of project ${projectId}: ${String(e)}`);
+    return { ridershipNote: "the demand model's input could not be built" };
   }
 }
 
@@ -237,6 +244,8 @@ export class RunsController {
     const actor = this.actor(req);
     const projectId = parse(uuid, id);
     if (b.kind === "simulation" && b.simulation.checks.ridership) {
+      // Only those who may start a run have the demand model's input built for it.
+      await this.runs.authorizeStart(actor, projectId);
       const ridership = await ridershipInput(this.projectRuns, actor, projectId, b.simulation.scope.kind);
       return { run: await this.runs.start(actor, projectId, { ...b, ...ridership }) };
     }

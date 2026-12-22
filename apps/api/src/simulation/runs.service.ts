@@ -467,6 +467,11 @@ export class RunsService implements OnApplicationBootstrap {
    * `simulation.run_started` (settings and file names, not the files). 503 when the queue cannot be reached:
    * the run is then saved as failed, so the list says what happened.
    */
+  /** Purpose: refuse, before any work, someone who may not start a run of the project (Owners and Editors may). */
+  async authorizeStart(actor: ProjectActor, projectId: string): Promise<void> {
+    await this.projects.authorize(actor, projectId, "edit");
+  }
+
   async start(actor: ProjectActor, projectId: string, input: NewRun, via?: AgentVia): Promise<RunDetail> {
     await this.projects.authorize(actor, projectId, "edit");
     if (input.kind === "simulation") return this.startSimulation(actor, projectId, input, via);

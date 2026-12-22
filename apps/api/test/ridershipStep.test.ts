@@ -1,0 +1,78 @@
+import { BadRequestException, ServiceUnavailableException } from "@nestjs/common";
+import { describe, expect, it } from "vitest";
+import { ridershipInput } from "../src/simulation/runs.controller";
+import { simulationTiles } from "../src/simulation/runs.service";
+
+const actor = { userId: "u1" } as never;
+const built = (over: Record<string, unknown> = {}) => ({
+  bundle: '{"version":1}',
+  values: { a: 1 },
+  summary: {},
+  problem: null,
+  notes: [],
+  ...over,
+});
+
+describe("the Ridership step of a simulation", () => {
+  it("puts the street lines' tiles first and adds each zone tile not already there", () => {
+    const road: [number, number][] = [
+      [1, 1],
+      [1, 2],
+    ];
+    const zones: [number, number][] = [
+      [1, 2],
+      [3, 3],
+    ];
+    expect(simulationTiles(road, zones)).toEqual([
+      [1, 1],
+      [1, 2],
+      [3, 3],
+    ]);
+    expect(simulationTiles([], zones)).toEqual(zones);
+  });
+
+  it("runs the quick model for one period and the full model for a full simulation", async () => {
+    const runs = { demandRun: async () => built({ gbfsUrl: "https://x/gbfs.json" }) as never };
+    const period = await ridershipInput(runs, actor, "p", "period");
+    expect(period.demand).toEqual({
+      bundle: '{"version":1}',
+      values: { a: 1 },
+      quick: true,
+      gbfsUrl: "https://x/gbfs.json",
+    });
+    const full = await ridershipInput(runs, actor, "p", "full");
+    expect(full.demand?.quick).toBe(false);
+    expect(full.ridershipNote).toBeUndefined();
+  });
+
+  it("gives a note instead of the demand input when the project cannot be modelled", async () => {
+    const missing = { demandRun: async () => built({ problem: "no zones" }) as never };
+    expect(await ridershipInput(missing, actor, "p", "full")).toEqual({ ridershipNote: "no zones" });
+    const bad = {
+      demandRun: async () => {
+        throw new BadRequestException("the demand run could not be built: no stations");
+      },
+    };
+    expect(await ridershipInput(bad, actor, "p", "full")).toEqual({
+      ridershipNote: "the demand run could not be built: no stations",
+    });
+  });
+
+  it("keeps inner errors out of the note and lets a busy server refuse the start", async () => {
+    const broken = {
+      demandRun: async () => {
+        throw new Error("connection to 10.0.0.5 refused");
+      },
+    };
+    const out = await ridershipInput(broken, actor, "p", "full");
+    expect(out.ridershipNote).toBe("the demand model's input could not be built");
+    const busy = {
+      demandRun: async () => {
+        throw new ServiceUnavailableException("busy");
+      },
+    };
+    await expect(ridershipInput(busy, actor, "p", "full")).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
+  });
+});

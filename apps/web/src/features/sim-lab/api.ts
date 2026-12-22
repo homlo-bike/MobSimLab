@@ -31,7 +31,7 @@ export interface SimulationSettings {
 /** One step of a simulation (worker/src/mobsim_worker/jobs/simulation.py `steps_of`). */
 export interface SimStep {
   key: string;
-  kind: "calendar" | "movement" | "capacity" | "road";
+  kind: "ridership" | "calendar" | "movement" | "capacity" | "road";
   day_type?: string;
   period?: string;
   peak?: string;
@@ -58,6 +58,17 @@ export interface SimResult {
   parts: string[];
   checks: SimulationSettings["checks"];
   verdict: string | null;
+  /** The demand model's run of the Ridership step (worker/src/mobsim_worker/demand/model.py), when it ran. */
+  ridership?: SimRidership | null;
+  /** Why the Ridership step did not run, when the check was on but the demand model could not be set up. */
+  ridership_note?: string;
+}
+
+/** What the Ridership step found: the day's trips, all and by mode. */
+export interface SimRidership {
+  zones_count: number;
+  totals: { trips: number; by_mode: Record<"car" | "transit" | "walk" | "cycle", number> };
+  quick?: { zones_given: number; zones: number };
 }
 
 /** One saved simulation in the project's list. */

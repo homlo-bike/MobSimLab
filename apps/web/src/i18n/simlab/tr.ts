@@ -18,6 +18,12 @@ export const simlabTr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Hareket, {day}",
   "simlab.step.capacity": "Kapasite, {period}",
   "simlab.step.road": "Sokak yoğunluğu, {peak}",
+  "simlab.step.ridership": "Yolcu sayısı",
+  "simlab.ridership.full":
+    "Günde {trips} yolculuk, bunların {transit} tanesi toplu taşımayla ({zones} bölge).",
+  "simlab.ridership.quick":
+    "Hızlı tahmin: Günde {trips} yolculuk, bunların {transit} tanesi toplu taşımayla ({zones} bölge, hız için birleştirildi).",
+  "simlab.ridership.note": "Yolcu sayısı modellenmedi: {note}.",
   "simlab.done": "Simülasyon tamamlandı.",
   "simlab.paused": "Simülasyon duraklatıldı.",
   "simlab.stopped": "Simülasyon durduruldu.",
