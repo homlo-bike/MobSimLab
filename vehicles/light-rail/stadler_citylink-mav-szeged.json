@@ -51,6 +51,38 @@
       "sources": [
         "stadler-citylink-tram-train-mav-start-zrt-hungar"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.634,
+          "wheels": [
+            4.044
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.231,
+          "wheels": [
+            2.097,
+            8.134
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 12.634,
+          "wheels": [
+            8.559
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-citylink-tram-train-mav-start-zrt-hungar"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

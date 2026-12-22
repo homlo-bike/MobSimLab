@@ -81,6 +81,144 @@
       "sources": [
         "wp-n700s-series-shinkansen"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 27.1,
+          "wheels": [
+            3.7,
+            24.2
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            2.9,
+            21.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 27.1,
+          "wheels": [
+            2.9,
+            23.4
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-n700s-series-shinkansen"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/N700_Series_Shinkansen."
     }
   },
   "seats": {

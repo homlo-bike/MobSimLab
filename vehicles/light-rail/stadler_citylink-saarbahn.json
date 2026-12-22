@@ -70,6 +70,38 @@
       "sources": [
         "stadler-citylink-tram-train-das-projekt-vehicle"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.549,
+          "wheels": [
+            4.37
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.815,
+          "wheels": [
+            1.957,
+            8.879
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 12.081,
+          "wheels": [
+            8.175
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-citylink-tram-train-das-projekt-vehicle"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

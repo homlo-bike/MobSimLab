@@ -75,6 +75,24 @@
       "sources": [
         "imhd-sk-iveco-evadys-vehicle-type-description"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.097,
+          "wheels": [
+            2.605,
+            8.805
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "iveco-bus-evadys-euro-vi-step-e-technical-sheet-fe"
+      ],
+      "rationale": "Front overhang 2 605 mm, wheelbase 6 200 mm, rear overhang 3 292 mm (12 097 mm)."
     }
   },
   "doorsPerSide": {

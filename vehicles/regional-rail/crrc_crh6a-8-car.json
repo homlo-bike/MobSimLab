@@ -73,6 +73,80 @@
       "sources": [
         "wp-zh-crh6"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 24.95,
+          "wheels": [
+            4.8,
+            20.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.725,
+          "wheels": [
+            3.613,
+            21.113
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.725,
+          "wheels": [
+            3.613,
+            21.113
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.725,
+          "wheels": [
+            3.613,
+            21.113
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.725,
+          "wheels": [
+            3.613,
+            21.113
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.725,
+          "wheels": [
+            3.613,
+            21.113
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.725,
+          "wheels": [
+            3.613,
+            21.113
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.95,
+          "wheels": [
+            4.65,
+            20.15
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "en-wikipedia-org-reference-for-the-crrc-crh6a-8-car-4m4t"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "seats": {

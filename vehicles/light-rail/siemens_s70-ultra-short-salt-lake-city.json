@@ -91,6 +91,37 @@
       "sources": [
         "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 10.028,
+          "wheels": [
+            3.45
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.456,
+          "wheels": [
+            1.728
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.028,
+          "wheels": [
+            6.578
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

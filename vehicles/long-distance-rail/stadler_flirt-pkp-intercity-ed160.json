@@ -61,6 +61,64 @@
       "sources": [
         "stadler-flirt-for-pkp-intercity-vehicle-data"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.7,
+          "wheels": [
+            5.4
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 16.7,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.2,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.45,
+          "wheels": [
+            15.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 18.4,
+          "wheels": [
+            3.2
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.0,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 16.8,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 22.85,
+          "wheels": [
+            17.45
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-flirt-for-pkp-intercity-vehicle-data"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html."
     }
   },
   "doorsPerSide": {

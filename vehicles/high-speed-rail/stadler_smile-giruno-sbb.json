@@ -71,6 +71,75 @@
       "sources": [
         "wp-sbb-rabe-501"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.025,
+          "wheels": [
+            5.5
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.05,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 22.025,
+          "wheels": [
+            16.525
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-sbb-rabe-501"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://de.wikipedia.org/wiki/SBB_RABe_501."
     }
   },
   "doorClearWidth": {

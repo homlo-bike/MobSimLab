@@ -15,6 +15,27 @@ siemens-velaro-e-renfe-s103:
     kind: secondary
     checked_via: search-snippet
     note: Seat count read from a search-result extract of the page, 2026-10-27.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 25.425, wheels: [5.4, 22.775], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
+  - {length: 25.425, wheels: [2.65, 20.025]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf"
+    title: "Reference for the Siemens Velaro E (AVE S-103) (8-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 van-hool-exquicity-24-hybrid:
 - field: seats
   value: 51
@@ -30,6 +51,22 @@ van-hool-exquicity-24-hybrid:
     kind: primary
     checked_via: search-snippet
     note: Seat count read from a search-result extract of the page, 2026-10-27.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 1 900 mm, wheelbases 6 600 / 6 710 / 6 710 mm, rear overhang 1 900 mm (23 820 mm); the same axle positions are already in the catalogue import. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.9, wheels: [1.9, 8.5], joint: articulation}
+  - {length: 6.2, wheels: [4.81], joint: articulation}
+  - {length: 6.72, wheels: [4.82]}
+  source:
+    url: "https://www.vanhool.be/en/vehicles/public-transport/batteryelectric/exquicity24-electric"
+    title: "Exqui.City24 Electric"
+    publisher: "Van Hool"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Product page read through a search-result extract, 2026-12-22; the host is not reachable from this environment."
 higer-azure-12:
 - field: seats
   value: 42
@@ -72,6 +109,19 @@ yutong-ic12e:
     kind: primary
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 380 mm on a 12 660 mm body from the data sheet; the 2.84 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 12.66, wheels: [2.84, 9.22]}
+  source:
+    url: "https://en.yutong.com/z/2026NME/images/pdf/IC12E.pdf"
+    title: "IC12E (data sheet)"
+    publisher: "Yutong"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 alstom-citadis-401-luas:
 - field: floorHeight
   value: 350
@@ -128,6 +178,24 @@ alstom-citadis-401-luas:
     kind: secondary
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "From the dimensioned side diagram: end bodies 1 920 + 10 129 mm, 830 mm joints, 3 898 mm bogie modules, bogie centres 4 935.5 / 9 883 / 11 148 mm apart; the middle module hangs between the bogie modules."
+  value:
+  - {length: 12.049, wheels: [4.935], joint: articulation}
+  - {length: 3.898, wheels: [1.939], joint: articulation}
+  - {length: 5.586, wheels: [], joint: articulation}
+  - {length: 3.898, wheels: [1.943], joint: articulation}
+  - {length: 12.049, wheels: [7.114]}
+  source:
+    url: "https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf"
+    title: "CITADIS in Dublin"
+    publisher: "Alstom Transport (2003 product sheet)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Dimensioned side diagram of the 40 m version, read 2026-12-22."
 caf-urbos-3-budapest-9-module:
 - field: seats
   value: 81
@@ -339,6 +407,27 @@ hitachi-frecciarossa-1000:
     kind: secondary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the page, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf, https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.ferrovie.it/portale/articoli/782/pdf."
+  value:
+  - {length: 26.537, wheels: [5.6, 23.1], joint: coupler}
+  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
+  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
+  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
+  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
+  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
+  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
+  - {length: 26.537, wheels: [3.437, 20.937]}
+  source:
+    url: "https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html"
+    title: "Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view"
+    publisher: "fsitaliane.it"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 obb-railjet:
 - field: floorHeight
   value: 1250
@@ -354,6 +443,27 @@ obb-railjet:
     kind: primary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the document, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/Railjet."
+  value:
+  - {length: 18.68, wheels: [3.675, 6.325, 12.955, 15.605], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
+  - {length: 26.5, wheels: [3.0, 22.0]}
+  source:
+    url: "https://de.wikipedia.org/wiki/Railjet_1._Generation"
+    title: "Reference for the Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) side view"
+    publisher: "de.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-class-185:
 - field: floorHeight
   value: 1247
@@ -367,6 +477,22 @@ siemens-class-185:
     kind: secondary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the page, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 23.534, wheels: [3.5, 20.034], joint: coupler}
+  - {length: 23.309, wheels: [3.5, 19.809], joint: coupler}
+  - {length: 23.534, wheels: [3.5, 20.034]}
+  source:
+    url: "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
+    title: "Reference for the Siemens Class 185 (3-car) side view"
+    publisher: "railmagazine.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -380,6 +506,25 @@ alstom-metropolis-sydney-6-car:
     kind: primary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the document, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.03, wheels: [4.2, 17.65], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 19.81, wheels: [2.38, 17.43], joint: coupler}
+  - {length: 20.03, wheels: [2.38, 15.83]}
+  source:
+    url: "https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf"
+    title: "Reference for the Alstom Metropolis Stock (Sydney Metro 6-car set) side view"
+    publisher: "sydneymetro.info"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-saarbahn:
 - field: floorHeight
   value: 380
@@ -394,6 +539,22 @@ stadler-citylink-saarbahn:
     kind: primary
     checked_via: search-snippet
     note: Access height read from a search-result extract of the document, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.549, wheels: [4.37], joint: articulation}
+  - {length: 10.815, wheels: [1.957, 8.879], joint: articulation}
+  - {length: 12.081, wheels: [8.175]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf"
+    title: "Reference for the Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-citylink-avg:
 - field: floorHeight
   value: 550
@@ -512,6 +673,23 @@ siemens-desiro-hc-rrx-4-car:
     accessed: '2026-12-22'
     kind: primary
     note: "Car body width / height 2,820 mm / 4,640 mm; the Egypt Desiro HC sheet gives the same."
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
+  value:
+  - {length: 26.3, wheels: [4.56, 23.2], joint: coupler}
+  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
+  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
+  - {length: 26.3, wheels: [3.1, 21.74]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf"
+    title: "Reference for the Siemens Desiro HC (Rhein-Ruhr-Express 4-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-s70-ultra-short-salt-lake-city:
 - field: height
   value: 3.75
@@ -527,3 +705,931 @@ siemens-s70-ultra-short-salt-lake-city:
     kind: primary
     checked_via: direct
     note: Read from the technical data table and the side elevation, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 10.028, wheels: [3.45], joint: articulation}
+  - {length: 3.456, wheels: [1.728], joint: articulation}
+  - {length: 10.028, wheels: [6.578]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf"
+    title: "Reference for the Siemens S70 Ultra Short (UTA TRAX) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+alexander-dennis-enviro500ev-hong-kong:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Wheelbases 5.6 m + 1.5 m, overhangs 2.5 m front / 2.4 m rear on the product page; an older Alexander Dennis Hong Kong sheet swaps the two overhangs, and the 2.5 m front overhang matches the side view."
+  value:
+  - {length: 12.0, wheels: [2.5, 8.1, 9.6]}
+  source:
+    url: "https://www.alexander-dennis.com/buses-coaches/enviro500ev/"
+    title: "Enviro500EV"
+    publisher: "Alexander Dennis"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Product page read through a search-result extract, 2026-12-22."
+alstom-metropolis-amsterdam-m5-6-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 20.096, wheels: [2.9, 17.746], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 18.49, wheels: [2.35, 16.14], joint: coupler}
+  - {length: 20.144, wheels: [2.35, 17.244]}
+  source:
+    url: "https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam"
+    title: "Reference for the Alstom Metropolis (Amsterdam M5 6-car) side view"
+    publisher: "alstom.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+alstom-regiolis-b85000-6-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 21.179, wheels: [3.0], joint: jacobs}
+  - {length: 16.343, wheels: [], joint: jacobs}
+  - {length: 16.343, wheels: [13.868], joint: coupler}
+  - {length: 16.343, wheels: [2.475], joint: jacobs}
+  - {length: 16.343, wheels: [], joint: jacobs}
+  - {length: 21.179, wheels: [18.179]}
+  source:
+    url: "https://fr.wikipedia.org/wiki/Coradia_Polyvalent"
+    title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
+    publisher: "fr.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+bombardier-london-s8-stock-8-car:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Body lengths and bogie centres from the DM, M1/M2 and MS side elevations (DM 17 439 mm, others 15 434 mm over body ends); DM-M1-M2-MS-MS-M2-M1-DM, each car on two bogies, joined by semi-permanent couplers with a gangway. The 0.3 m coupler at each end of the train is counted in the end cars."
+  value:
+  - {length: 17.739, wheels: [3.862, 14.682], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: coupler}
+  - {length: 17.739, wheels: [3.057, 13.877]}
+  source:
+    url: "https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf"
+    title: "S Stock information sheet (July 2010)"
+    publisher: "Transport for London"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+caf-class-195-0:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/British_Rail_Class_331."
+  value:
+  - {length: 23.8, wheels: [3.6, 20.2], joint: coupler}
+  - {length: 23.8, wheels: [3.6, 20.2]}
+  source:
+    url: "https://en.wikipedia.org/wiki/British_Rail_Class_195"
+    title: "Reference for the CAF Class 195/0 (2-car) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-195-1:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/British_Rail_Class_331."
+  value:
+  - {length: 23.575, wheels: [3.6, 19.975], joint: coupler}
+  - {length: 23.35, wheels: [3.6, 19.75], joint: coupler}
+  - {length: 23.575, wheels: [3.6, 19.975]}
+  source:
+    url: "https://en.wikipedia.org/wiki/British_Rail_Class_195"
+    title: "Reference for the CAF Class 195/1 (3-car) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-331-1:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/British_Rail_Class_195."
+  value:
+  - {length: 23.805, wheels: [3.6, 20.205], joint: coupler}
+  - {length: 22.895, wheels: [3.6, 19.295], joint: coupler}
+  - {length: 22.895, wheels: [3.6, 19.295], joint: coupler}
+  - {length: 23.805, wheels: [3.6, 20.205]}
+  source:
+    url: "https://en.wikipedia.org/wiki/British_Rail_Class_331"
+    title: "Reference for the CAF Class 331/1 (4-car) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+crrc-cr400af-8-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 27.564, wheels: [6.9, 24.4], joint: coupler}
+  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
+  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
+  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
+  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
+  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
+  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
+  - {length: 27.564, wheels: [3.164, 20.664]}
+  source:
+    url: "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    title: "Reference for the CRRC CR400AF (8-car (4M4T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+crrc-cr400af-a-16-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 27.664, wheels: [6.9, 24.4], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
+  - {length: 27.664, wheels: [3.264, 20.764]}
+  source:
+    url: "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    title: "Reference for the CRRC CR400AF-A (16-car (8M8T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+crrc-cr400bf-8-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 27.413, wheels: [6.4, 23.9], joint: coupler}
+  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
+  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
+  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
+  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
+  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
+  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
+  - {length: 27.413, wheels: [3.513, 21.013]}
+  source:
+    url: "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    title: "Reference for the CRRC CR400BF (8-car (4M4T)) side view"
+    publisher: "china-emu.cn"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+crrc-crh380a-8-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 26.065, wheels: [8.0, 25.5], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
+  - {length: 26.065, wheels: [0.565, 18.065]}
+  source:
+    url: "https://en.wikipedia.org/wiki/China_Railway_CRH380A"
+    title: "Reference for the CRRC CRH380A (8-car (6M2T)) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+crrc-crh6a-8-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 24.95, wheels: [4.8, 20.3], joint: coupler}
+  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
+  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
+  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
+  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
+  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
+  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
+  - {length: 24.95, wheels: [4.65, 20.15]}
+  source:
+    url: "https://en.wikipedia.org/wiki/China_Railway_CRH6"
+    title: "Reference for the CRRC CRH6A (8-car (4M4T)) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+hitachi-class-800-0:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://dawlishtrains.com/class-800.html."
+  value:
+  - {length: 25.6, wheels: [6.2, 22.2], joint: coupler}
+  - {length: 25.5, wheels: [4.0, 21.5], joint: coupler}
+  - {length: 25.5, wheels: [4.0, 21.5], joint: coupler}
+  - {length: 25.5, wheels: [4.0, 21.5], joint: coupler}
+  - {length: 25.6, wheels: [3.4, 19.4]}
+  source:
+    url: "https://www.wikipedia.com/wiki/BR_Class_800"
+    title: "Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view"
+    publisher: "wikipedia.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+irizar-ie-tram-12-aixpress:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Wheelbase 5 955 mm, overhangs 2 805 / 3 400 mm."
+  value:
+  - {length: 12.16, wheels: [2.805, 8.76]}
+  source:
+    url: "https://irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_EN.pdf"
+    title: "ie tram 12 m (technical data sheet)"
+    publisher: "Irizar e-mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+iveco-crossway-le-line-12m-arriva-bratislava:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 725 mm, wheelbase 6 030 mm, rear overhang 3 295 mm (12 050 mm)."
+  value:
+  - {length: 12.05, wheels: [2.725, 8.755]}
+  source:
+    url: "https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf"
+    title: "Crossway LE Line diesel C9/T7 10.8/12/13 m (technical sheet)"
+    publisher: "Iveco Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment."
+iveco-evadys-12m:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 605 mm, wheelbase 6 200 mm, rear overhang 3 292 mm (12 097 mm)."
+  value:
+  - {length: 12.097, wheels: [2.605, 8.805]}
+  source:
+    url: "https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf"
+    title: "Evadys Euro VI step E (technical sheet, February 2021)"
+    publisher: "Iveco Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment."
+iveco-urbanway-12m-bratislava:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 120 mm (imhd.sk); front overhang 2 723 mm from the Iveco Urbanway 12 m Euro VI sheet (ivecocr.cz, read through a search-result extract, host not reachable here)."
+  value:
+  - {length: 12.0, wheels: [2.723, 8.843]}
+  source:
+    url: "https://imhd.sk/ba/vehicle-type-description/790/Iveco-Urbanway-12M"
+    title: "Iveco Urbanway 12M (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+iveco-urbanway-18m-banska-bystrica:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 355 and 6 675 mm (17 910 mm long); the Iveco sheets are not reachable from this environment. The front overhang (2.7 m, leaving a 3.18 m rear overhang) is read off the reviewed side view. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.45, wheels: [2.7, 8.055], joint: articulation}
+  - {length: 7.96, wheels: [4.78]}
+  source:
+    url: "https://imhd.sk/po/vehicle-type-description/1123/Iveco-Urbanway-18M"
+    title: "Iveco Urbanway 18M (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+jr-central-n700s:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/N700_Series_Shinkansen."
+  value:
+  - {length: 27.1, wheels: [3.7, 24.2], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
+  - {length: 27.1, wheels: [2.9, 23.4]}
+  source:
+    url: "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+    title: "Reference for the Hitachi N700S Shinkansen (16-car) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+jr-east-e657-series:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A."
+  value:
+  - {length: 20.875, wheels: [3.7, 17.5], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
+  - {length: 20.875, wheels: [3.375, 17.175]}
+  source:
+    url: "https://en.wikipedia.org/wiki/E657_series"
+    title: "Reference for the Hitachi E657 series (10-car limited express) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+karsan-atak-poprad:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 4 580 mm on an 8 154 mm body (imhd.sk); front overhang 1 955 mm from the transbus.org sheet for the 8.15 m Atak (rear 1 615 mm). The newer 8 315 mm Atak has a 2 040 mm front overhang."
+  value:
+  - {length: 8.154, wheels: [1.955, 6.535]}
+  source:
+    url: "https://imhd.sk/tatry/vehicle-type-description/866/Karsan-Atak"
+    title: "Karsan Atak (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+karsan-e-jest:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 1 200 mm, wheelbase 3 750 mm, rear overhang 895 mm."
+  value:
+  - {length: 5.845, wheels: [1.2, 4.95]}
+  source:
+    url: "https://cdn.karsan.com/Delivery/Public/File/e-jest-catalog-01-20-26-en_hnwl54e66a.pdf"
+    title: "e-JEST catalogue (2026)"
+    publisher: "Karsan"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+man-lions-city-12c-presov:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 775 mm, wheelbase 6 005 mm, rear overhang 3 405 mm (12 185 mm)."
+  value:
+  - {length: 12.185, wheels: [2.775, 8.78]}
+  source:
+    url: "https://man.eu/ntg_media/media/si/content_medien/doc/bw_master/bus_1/datenblaetter/man_lions_city_12.pdf"
+    title: "MAN Lion's City 12 (data sheet)"
+    publisher: "MAN Truck & Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment. imhd.sk gives the same 6 005 mm wheelbase for the Prešov buses."
+mercedes-benz-citaro-c2-k-poprad:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Citaro K: front overhang 2 805 mm, wheelbase 4 398 mm, rear overhang 3 430 mm."
+  value:
+  - {length: 10.633, wheels: [2.805, 7.203]}
+  source:
+    url: "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf"
+    title: "Citaro: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Mercedes-Benz)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+mercedes-benz-citaro-c2-poprad:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 805 mm, wheelbase 5 900 mm, rear overhang 3 430 mm."
+  value:
+  - {length: 12.135, wheels: [2.805, 8.705]}
+  source:
+    url: "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf"
+    title: "Citaro: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Mercedes-Benz)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+mercedes-benz-ecitaro-zvb:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 805 mm, wheelbase 5 900 mm, rear overhang 3 430 mm."
+  value:
+  - {length: 12.135, wheels: [2.805, 8.705]}
+  source:
+    url: "https://www.mercedes-benz-bus.com/int/en/models/ecitaro/facts-ecitaro.pdf"
+    title: "eCitaro: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Mercedes-Benz)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+setra-s-531-dt:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 705 mm, front to drive axle 6 700 mm, drive to trailing axle 1 350 mm, rear overhang 3 245 mm."
+  value:
+  - {length: 14.0, wheels: [2.705, 9.405, 10.755]}
+  source:
+    url: "https://www.setra-bus.com/int/en/models/tc-dt-models/facts-tc-dt-models.pdf"
+    title: "TopClass S 531 DT: facts and figures (data sheet)"
+    publisher: "Daimler Buses (Setra)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+siemens-ice-4-13-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 28.575, wheels: [5.2, 24.275], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
+  - {length: 28.575, wheels: [4.3, 23.375]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf"
+    title: "Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+siemens-s70-twin-cities:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation to the 28 742 mm length over couplers: two end sections, each on a motor bogie, and a short centre section on a trailer bogie; the end sections include the coupler overhang."
+  value:
+  - {length: 11.984, wheels: [4.262], joint: articulation}
+  - {length: 3.396, wheels: [1.698], joint: articulation}
+  - {length: 11.984, wheels: [7.722]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf"
+    title: "S70 Light Rail Vehicle, Minneapolis/St. Paul (data sheet)"
+    publisher: "Siemens Mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
+siemens-s700-minneapolis:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation to the 28 742 mm length over couplers; the end sections include the coupler overhang."
+  value:
+  - {length: 11.996, wheels: [4.3], joint: articulation}
+  - {length: 3.564, wheels: [1.782], joint: articulation}
+  - {length: 11.996, wheels: [7.696]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf"
+    title: "S700 Light Rail Vehicle, Minneapolis/St. Paul (data sheet)"
+    publisher: "Siemens Mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
+siemens-s700-san-diego:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation to the 24 800 mm length over couplers; the end sections include the coupler overhang."
+  value:
+  - {length: 10.02, wheels: [3.407], joint: articulation}
+  - {length: 3.478, wheels: [1.739], joint: articulation}
+  - {length: 10.02, wheels: [6.613]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf"
+    title: "S700 Light Rail Vehicle, San Diego (data sheet)"
+    publisher: "Siemens Mobility"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Side elevation scaled to the length over couplers; read by the trams and light rail drawing work, 2026-12-22."
+siemens-venture-via-rail:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 21.493, wheels: [5.2, 17.693], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
+  - {length: 25.608, wheels: [3.172, 21.308]}
+  source:
+    url: "https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html"
+    title: "Reference for the Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) side view"
+    publisher: "mobility.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+skoda-10t-portland:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 5.907, wheels: [4.15], joint: articulation}
+  - {length: 6.914, wheels: [], joint: articulation}
+  - {length: 5.907, wheels: [1.757]}
+  source:
+    url: "https://www.skodagroup.com/reference/tramcar-elektra-portland"
+    title: "Reference for the Škoda 10 T (Portland Streetcar / Tacoma Link) side view"
+    publisher: "skodagroup.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+skoda-15t-forcity-prague:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 10.7, wheels: [4.5], joint: jacobs}
+  - {length: 9.2, wheels: [], joint: jacobs}
+  - {length: 10.7, wheels: [5.8]}
+  source:
+    url: "https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795"
+    title: "Reference for the Škoda 15T ForCity Alfa (Prague) side view"
+    publisher: "fdrive.cz"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+skoda-26-tr-solaris-zilina:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The 26 Tr is built on the Solaris Urbino 12 body; front overhang 2 700 mm and wheelbase 5 900 mm as on the Urbino 12 data sheet."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
+    title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+skoda-27-tra-solaris:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 900 / 6 000 mm on an 18 250 mm body, the Solaris Urbino 18 body whose data sheet gives a 2.70 m front overhang. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.8, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 7.95, wheels: [4.3]}
+  source:
+    url: "https://imhd.sk/ba/vehicle-type-description/1032/Skoda-27-Tr-Solaris"
+    title: "Škoda 27 Tr Solaris (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+skoda-30-tr-sor:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 180 mm on a 12 180 mm body; the front overhang (2.7 m) is read off the reviewed side view."
+  value:
+  - {length: 12.18, wheels: [2.7, 8.88]}
+  source:
+    url: "https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR"
+    title: "Škoda 30 Tr SOR (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+skoda-solaris-trollino-24:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 900 / 6 000 / 7 350 mm on a 24 700 mm body; 2.70 m front overhang as on the Urbino 18 body it shares. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.8, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 5.6, wheels: [4.3], joint: articulation}
+  - {length: 8.3, wheels: [5.55]}
+  source:
+    url: "https://imhd.sk/za/vehicle-type-description/1107/Skoda-Solaris-Trollino-24"
+    title: "Škoda-Solaris Trollino 24 (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+solaris-urbino-12-electric-stoag:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 700 mm and wheelbase 5 900 mm from the data sheet."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
+    title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+solaris-urbino-12-hydrogen:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The Urbino 12 hydrogen uses the Urbino 12 body; front overhang 2 700 mm and wheelbase 5 900 mm as on the Urbino 12 electric data sheet (the hydrogen sheet is not reachable from this environment)."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
+    title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+solaris-urbino-18-gen4:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2.70 m, wheelbases 5.90 m and 6.00 m, rear overhang 3.40 m. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.8, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 7.7, wheels: [4.3]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_10_06_BUSWORLD/Technical_details_Solaris_Urbino_18_electric.pdf"
+    title: "Technical details: Solaris Urbino 18 electric (Busworld 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+sor-ns-12-electric:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle base 5 900 mm on a 12 000 mm body from the brochure; the split of the 6 100 mm of overhangs is not given, and the 2.7 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf"
+    title: "NS 12 electric (brochure, 2019)"
+    publisher: "SOR Libchavy"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+sor-tns-12:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The TNS 12 trolleybus uses the SOR NS 12 body, axle base 5 900 mm; the 2.7 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf"
+    title: "NS 12 electric (brochure, 2019)"
+    publisher: "SOR Libchavy"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+stadler-citylink-mav-szeged:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.634, wheels: [4.044], joint: articulation}
+  - {length: 10.231, wheels: [2.097, 8.134], joint: articulation}
+  - {length: 12.634, wheels: [8.559]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf"
+    title: "Reference for the Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-flirt-akku-nah-sh:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh."
+  value:
+  - {length: 22.65, wheels: [5.45], joint: jacobs}
+  - {length: 22.65, wheels: [17.2]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf"
+    title: "Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-flirt-pkp-intercity-ed160:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html."
+  value:
+  - {length: 22.7, wheels: [5.4], joint: jacobs}
+  - {length: 16.7, wheels: [], joint: jacobs}
+  - {length: 17.2, wheels: [], joint: jacobs}
+  - {length: 18.45, wheels: [15.0], joint: coupler}
+  - {length: 18.4, wheels: [3.2], joint: jacobs}
+  - {length: 17.0, wheels: [], joint: jacobs}
+  - {length: 16.8, wheels: [], joint: jacobs}
+  - {length: 22.85, wheels: [17.45]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf"
+    title: "Reference for the Stadler FLIRT ED160 (PKP Intercity 8-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-kiss-sbb-rabe-512:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf."
+  value:
+  - {length: 26.275, wheels: [5.1, 23.53], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
+  - {length: 26.275, wheels: [2.745, 21.175]}
+  source:
+    url: "https://stadlerrail.com/solutions/references/kiss-sbb-ir"
+    title: "Reference for the Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-smile-giruno-sbb:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://de.wikipedia.org/wiki/SBB_RABe_501."
+  value:
+  - {length: 22.025, wheels: [5.5], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 17.05, wheels: [], joint: jacobs}
+  - {length: 22.025, wheels: [16.525]}
+  source:
+    url: "https://en.wikipedia.org/wiki/SBB_RABe_501"
+    title: "Reference for the Stadler SMILE (Giruno) (SBB RABe 501, 11-car) side view"
+    publisher: "en.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+talgo-avril-renfe-106:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article."
+  value:
+  - {length: 22.675, wheels: [5.8, 18.375], joint: coupler}
+  - {length: 12.55, wheels: [0.275], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [], joint: jacobs}
+  - {length: 12.55, wheels: [12.275], joint: coupler}
+  - {length: 22.675, wheels: [4.3, 16.875]}
+  source:
+    url: "https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf"
+    title: "Reference for the Talgo AVRIL (Renfe class 106 (standard gauge)) side view"
+    publisher: "vialibre-ffe.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+vossloh-citylink-chemnitz:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/."
+  value:
+  - {length: 13.106, wheels: [4.556], joint: articulation}
+  - {length: 10.255, wheels: [2.144, 8.107], joint: articulation}
+  - {length: 12.955, wheels: [8.555]}
+  source:
+    url: "https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf"
+    title: "Reference for the Vossloh Citylink (Chemnitz (electric/diesel)) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+yutong-t15e:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 7 100 + 1 515 mm on a 14 950 mm body; the 2.75 m front overhang is read off the reviewed side view."
+  value:
+  - {length: 14.95, wheels: [2.75, 9.85, 11.365]}
+  source:
+    url: "https://www.yutong.co.nl/products/T15E-param.shtml"
+    title: "T15E parameters"
+    publisher: "Yutong (Netherlands)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Read through a search-result extract, 2026-12-22."

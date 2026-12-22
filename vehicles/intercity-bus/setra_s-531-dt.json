@@ -73,6 +73,25 @@
         "setra-daimler-buses-topclass-s-531-dt-technische-daten"
       ],
       "rationale": "Derived from the cited source; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 14.0,
+          "wheels": [
+            2.705,
+            9.405,
+            10.755
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "daimler-buses-topclass-s-531-dt-facts-and-figures-data"
+      ],
+      "rationale": "Front overhang 2 705 mm, front to drive axle 6 700 mm, drive to trailing axle 1 350 mm, rear overhang 3 245 mm."
     }
   },
   "turningCircle": {

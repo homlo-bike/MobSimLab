@@ -69,6 +69,24 @@
       "sources": [
         "imhd-sk-mercedes-benz-citaro-c2-k-vehicle-type-d"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 10.633,
+          "wheels": [
+            2.805,
+            7.203
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "daimler-buses-citaro-facts-and-figures-data-sheet"
+      ],
+      "rationale": "Citaro K: front overhang 2 805 mm, wheelbase 4 398 mm, rear overhang 3 430 mm."
     }
   },
   "doorsPerSide": {

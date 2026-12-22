@@ -90,6 +90,37 @@
       "sources": [
         "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.984,
+          "wheels": [
+            4.262
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.396,
+          "wheels": [
+            1.698
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 11.984,
+          "wheels": [
+            7.722
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
+      ],
+      "rationale": "Scaled from the side elevation to the 28 742 mm length over couplers: two end sections, each on a motor bogie, and a short centre section on a trailer bogie; the end sections include the coupler overhang."
     }
   },
   "minRadiusHorizontal": {

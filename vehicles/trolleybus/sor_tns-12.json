@@ -79,6 +79,24 @@
       "sources": [
         "imhd-sk-sor-tns-12-vehicle-type-description"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.7,
+            8.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "sor-libchavy-ns-12-electric-brochure-2019"
+      ],
+      "rationale": "The TNS 12 trolleybus uses the SOR NS 12 body, axle base 5 900 mm; the 2.7 m front overhang is read off the reviewed side view."
     }
   },
   "doorsPerSide": {

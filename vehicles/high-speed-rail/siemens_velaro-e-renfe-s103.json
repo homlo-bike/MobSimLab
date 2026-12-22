@@ -80,6 +80,80 @@
       "sources": [
         "wp-renfe-class-103"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 25.425,
+          "wheels": [
+            5.4,
+            22.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.275,
+          "wheels": [
+            3.45,
+            20.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.425,
+          "wheels": [
+            2.65,
+            20.025
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "assets-new-siemens-c-reference-for-the-siemens-velaro-e-ave-s"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "seats": {

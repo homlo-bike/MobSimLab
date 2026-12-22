@@ -90,6 +90,37 @@
       "sources": [
         "siemens-mobility-s700-low-floor-light-rail-vehicle-minnea"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.996,
+          "wheels": [
+            4.3
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.564,
+          "wheels": [
+            1.782
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 11.996,
+          "wheels": [
+            7.696
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-minnea"
+      ],
+      "rationale": "Scaled from the side elevation to the 28 742 mm length over couplers; the end sections include the coupler overhang."
     }
   },
   "minRadiusHorizontal": {
