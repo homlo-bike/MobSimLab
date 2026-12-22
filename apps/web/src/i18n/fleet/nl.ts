@@ -97,4 +97,5 @@ export const fleetNl = {
   "fleet.deleteTypeConfirm": "Alle {count} vlootvoertuigen van {name} verwijderen?",
   "fleet.deleteUnit": "Vlootvoertuig {number} verwijderen",
   "fleet.unknownVehicle": "Voertuig niet meer beschikbaar",
+  "fleet.sideViewAlt": "Zijaanzicht van {name}",
 } satisfies FleetMessages;

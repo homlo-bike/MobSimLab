@@ -97,4 +97,5 @@ export const fleetKo = {
   "fleet.deleteTypeConfirm": "{name}의 보유 차량 {count}대를 모두 삭제할까요?",
   "fleet.deleteUnit": "차량 {number} 삭제",
   "fleet.unknownVehicle": "더 이상 사용할 수 없는 차량",
+  "fleet.sideViewAlt": "{name} 측면도",
 } satisfies FleetMessages;

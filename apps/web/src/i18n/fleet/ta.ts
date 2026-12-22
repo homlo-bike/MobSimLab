@@ -97,4 +97,5 @@ export const fleetTa = {
   "fleet.deleteTypeConfirm": "{name} இன் எல்லா {count} தொகுப்பு வாகனங்களையும் நீக்கவா?",
   "fleet.deleteUnit": "தொகுப்பு வாகனம் {number} ஐ நீக்கு",
   "fleet.unknownVehicle": "வாகனம் இனி கிடைக்காது",
+  "fleet.sideViewAlt": "{name} பக்கத் தோற்றம்",
 } satisfies FleetMessages;

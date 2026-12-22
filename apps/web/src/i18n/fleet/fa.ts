@@ -96,4 +96,5 @@ export const fleetFa = {
   "fleet.deleteTypeConfirm": "همهٔ {count} وسیلهٔ ناوگان از نوع {name} حذف شوند؟",
   "fleet.deleteUnit": "حذف وسیلهٔ ناوگان {number}",
   "fleet.unknownVehicle": "وسیله دیگر در دسترس نیست",
+  "fleet.sideViewAlt": "نمای جانبی {name}",
 } satisfies FleetMessages;
