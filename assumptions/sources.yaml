@@ -549,6 +549,15 @@
   retrieved: 2026-10-27
   checked_via: none
 
+- id: boeing-walk-circuity-2019
+  title: "Boeing, G. (2019). The Morphology and Circuity of Walkable and Drivable Street Networks. In: D'Acci, L. (ed.), The Mathematics of Urban Morphology. Birkhäuser. doi:10.31235/osf.io/edj2s"
+  publisher: Birkhäuser (preprint on arXiv, 1708.00836)
+  url: https://arxiv.org/abs/1708.00836
+  licence: © the author; numbers cited as facts
+  access: free
+  retrieved: 2026-12-22
+  checked_via: direct
+
 - id: mobsimlab-derivation
   title: MobSimLab maintainers' derivation, written down in the entry's `rationale`
   publisher: MobSimLab contributors
