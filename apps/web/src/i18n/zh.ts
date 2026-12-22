@@ -211,6 +211,8 @@ export const zh: Messages = {
   "new.copyWhich": "要复制的项目",
   "new.modes": "计划使用的交通方式",
   "new.modesNote": "这只决定加载哪些设计规则和车辆。你可以随时添加更多方式。",
+  "new.areaNeeded": "项目在创建前需要一个区域。",
+  "new.areaFailed": "项目已创建，但无法保存其区域：{reason}。请重试。",
   "new.create": "创建并打开",
 
   "mode.street": "道路交通",

@@ -533,7 +533,7 @@ export const editorsEs = {
   "rail.takeover.title": "Vía OSM",
   "rail.takeover.loading": "Leyendo ferrocarriles…",
   "rail.takeover.noImport":
-    "El proyecto aún no tiene una importación de OpenStreetMap. Importe primero los datos del mapa del área del proyecto.",
+    "No se pudo leer ninguna vía férrea. El proyecto no tiene importación de OpenStreetMap y su área falta o es demasiado grande (más de 10 000 km²) para leerlas en directo. Dibuja el área del proyecto o importa sus datos del mapa en Datos del mapa.",
   "rail.takeover.status": "Estado",
   "rail.takeover.kind": "Tipo",
   "rail.takeover.kind.rail": "Ferrocarril",

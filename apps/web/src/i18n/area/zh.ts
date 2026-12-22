@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaZh = {
   "aw.title": "项目范围",
   "aw.editing": "正在编辑 {name} 的范围",
-  "aw.search": "搜索地点以移动地图，例如霍姆斯",
+  "aw.search": "搜索地点（如霍姆斯），前往该处并列出其 OSM 区域",
   "aw.tools": "绘图工具",
   "aw.draw": "绘制多边形",
   "aw.osm": "OSM 区域",
@@ -40,6 +40,11 @@ export const areaZh = {
   "aw.selectHint": "在地图上画出项目的边界。地图数据只在其内部下载。",
   "aw.change": "更改范围",
   "aw.download": "约 {mb} MB 地图数据",
+  "aw.downloadNow": "立即下载地图数据",
+  "aw.downloadNowHelp": "工具随后会从项目自己的副本读取街道、铁路和建筑。",
+  "aw.liveOnlyHelp":
+    "工具会改为实时读取 OpenStreetMap：速度较慢，服务繁忙时可能失败。你可以稍后在“地图数据”中下载。",
+  "aw.liveOnly": "实时读取地图数据",
   "aw.outline": "项目范围轮廓",
   "aw.prefsIntro": "围绕项目绘制的多边形。地图数据只在其内部、按各多边形的详细程度下载。",
   "aw.dataFrom": "{date} 的地图数据",
