@@ -1621,6 +1621,16 @@
   checked_via: direct
   kind: primary
   note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: transphoto-org-reference-for-the-siemens-combino-supra
+  title: Reference for the Siemens Combino Supra (NF12B Budapest) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/668463/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: transport-for-london-s-stock-information-sheet-july-2010
   title: S Stock information sheet (July 2010)
   publisher: Transport for London

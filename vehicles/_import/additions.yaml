@@ -1928,6 +1928,26 @@ siemens-combino-d2-melbourne:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+siemens-combino-supra-budapest:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/846371/, https://transphoto.org/photo/984785/, https://transphoto.org/model/460/."
+  value:
+  - {length: 9.03, wheels: [5.1], joint: articulation}
+  - {length: 8.26, wheels: [4.13], joint: articulation}
+  - {length: 8.205, wheels: [4.11], joint: articulation}
+  - {length: 8.205, wheels: [4.095], joint: articulation}
+  - {length: 8.26, wheels: [4.13], joint: articulation}
+  - {length: 9.03, wheels: [3.93]}
+  source:
+    url: "https://transphoto.org/photo/668463/"
+    title: "Reference for the Siemens Combino Supra (NF12B Budapest) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-ice-4-13-car:
 - field: consist.sections
   unit: m
