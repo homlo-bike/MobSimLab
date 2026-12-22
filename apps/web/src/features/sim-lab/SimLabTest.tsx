@@ -24,6 +24,7 @@ import { circuit, type StreetRunParams } from "../capacity/streetRun";
 import { depotParking } from "../capacity/parking";
 import { lineVehicleCount, type Parking } from "../capacity/systemReplay";
 import type { FleetDoc } from "../fleet/model";
+import { ownVehicles } from "../fleet/registry";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { paramNumber, sameNameStationM } from "../../workspace/preferences";
 import { clock } from "../journey-planner/format";
@@ -1095,6 +1096,7 @@ function MovementReplay({
         parking: await slotsOf(streets, streetParams, parking),
         heights: await streetHeights(streets, fetchHeights),
         planned: true,
+        ownVehicles: ownVehicles(),
       });
     } catch (e) {
       throw e instanceof NoReplayServer ? new Error(t("capacity.replay.noServer")) : e;

@@ -6,6 +6,7 @@
  * likeness: the hand-drawn views are what makes a vehicle recognisable.
  */
 import type { OwnMode } from "./model";
+import { type VehicleLayout, vehicleLayout } from "./vehicleLayout";
 
 /** What a fallback drawing is built from; null: the type's usual value. */
 export interface SideViewFacts {
@@ -22,6 +23,11 @@ export interface SideViewFacts {
   axlesM: number[] | null;
   /** Catalogue `energySource` value, such as "overhead-dc", "battery" or "diesel". */
   energy: string | null;
+  /**
+   * The vehicle's sections, axles and bogies as the replay's top view has them (vehicleLayout.ts), so the drawing
+   * and the map agree; worked out from the fields above when missing.
+   */
+  layout?: VehicleLayout | null;
 }
 
 const ROAD = new Set<OwnMode>(["bus", "brt", "trolleybus", "intercity_bus"]);
@@ -115,29 +121,67 @@ function share(total: number, parts: number): number[] {
   return Array.from({ length: parts }, (_, i) => Math.floor(total / parts) + (i < total % parts ? 1 : 0));
 }
 
+/** A section placed along the vehicle: `from` and `to` in mm behind the front, its pivots too. */
+interface Placed {
+  from: number;
+  to: number;
+  pivots: number[];
+  hung: boolean;
+  cabFront: boolean;
+  cabRear: boolean;
+  joint: VehicleLayout["sections"][number]["jointToNext"];
+}
+
+/** Purpose: the vehicle's sections, front first, scaled to `L` mm, from its layout or its fields. */
+function placedSections(f: SideViewFacts, L: number): Placed[] {
+  const lay =
+    f.layout ??
+    vehicleLayout({
+      mode: f.mode,
+      length_m: f.lengthM,
+      cars: f.cars,
+      articulations: f.articulations,
+      axles_m: f.axlesM,
+    });
+  const total = lay.sections.reduce((a, x) => a + x.lengthM + x.gapToNextM, 0);
+  const k = total > 0 ? L / (total * 1000) : 1;
+  let at = 0;
+  return lay.sections.map((x) => {
+    const from = at;
+    const to = from + x.lengthM * 1000 * k;
+    at = to + x.gapToNextM * 1000 * k;
+    return {
+      from,
+      to,
+      pivots: x.pivotsM.map((p) => from + p * 1000 * k),
+      hung: x.hung,
+      cabFront: x.cabFront,
+      cabRear: x.cabRear,
+      joint: x.jointToNext,
+    };
+  });
+}
+
 function roadVehicle(f: SideViewFacts, L: number, H: number): string {
   const floor = f.floorMm ?? DEFAULT_FLOOR_MM[f.mode];
   const coach = f.mode === "intercity_bus";
   const doubleDeck = H >= 4000;
-  const joint = 600;
-  // No more sections than the length holds at 3 m each, so the shapes cannot turn inside out.
-  const sections = Math.max(
-    1,
-    Math.min((f.articulations ?? 0) + 1, Math.floor((L + joint) / (3000 + joint))),
-  );
-  const secL = (L - joint * (sections - 1)) / sections;
+  // Drawn facing right (front at the right edge), so a section `from`..`to` behind the front spans L − to..L − from.
+  const placed = placedSections(f, L);
+  const sections = placed.length;
   const ground = H;
   const bodyBottom = ground - (coach ? 450 : 280);
   const top = H - (f.energy === "battery" || f.energy === "hydrogen" || f.energy === "cng" ? 250 : 120);
   const roofY = ground - top;
   const wr = coach ? 540 : 500;
   const out: string[] = [];
-  // Drawn facing right (front at the right edge), from the door side of a right-hand-traffic vehicle.
-  for (let i = 0; i < sections; i++) {
-    const x0 = i * (secL + joint);
-    const x1 = x0 + secL;
-    const front = i === sections - 1;
-    const rear = i === 0;
+  // From the door side of a right-hand-traffic vehicle.
+  for (const [i, sec] of placed.entries()) {
+    const x0 = L - sec.to;
+    const x1 = L - sec.from;
+    const secL = x1 - x0;
+    const front = i === 0;
+    const rear = i === sections - 1;
     const rr = 250;
     const path =
       `M${r(x0)},${r(bodyBottom)} L${r(x0)},${r(roofY + (rear ? rr : 0))}` +
@@ -175,9 +219,9 @@ function roadVehicle(f: SideViewFacts, L: number, H: number): string {
       );
     }
   }
-  for (let j = 1; j < sections; j++) {
-    const x = j * (secL + joint) - joint;
-    out.push(rect(x, roofY + 150, joint, bodyBottom - roofY - 150, C.bellows));
+  for (let j = 0; j + 1 < sections; j++) {
+    const x = L - placed[j + 1]!.from;
+    out.push(rect(x, roofY + 150, L - placed[j]!.to - x, bodyBottom - roofY - 150, C.bellows));
   }
   // Doors: the coach's at the front (and the middle), a city bus's spread from front to rear.
   const doors =
@@ -188,18 +232,8 @@ function roadVehicle(f: SideViewFacts, L: number, H: number): string {
     ? [L - 2200 - dw, ...(doors > 1 ? [L / 2 - dw / 2] : [])].slice(0, doors)
     : spread(doors, 1200, L - 1100, dw).reverse();
   for (const x of xs) out.push(door(x, ground - floor, dw, doorH, !coach && x < L - 2000));
-  // Axles: the given positions from the front, or the usual ones.
-  const axles = f.axlesM?.length
-    ? f.axlesM.map((a) => L - a * 1000)
-    : sections === 1
-      ? coach && L > 13
-        ? [L - 2700, 3900, 2500]
-        : [L - 2600, Math.max(2600, L * 0.27)]
-      : [
-          L - 2600,
-          ...Array.from({ length: sections - 1 }, (_, i) => (i + 1) * (secL + joint) - joint - 800),
-          2700,
-        ];
+  // Axles where the layout puts them (the given positions, or the usual ones).
+  const axles = placed.flatMap((sec) => sec.pivots.map((p) => L - p));
   for (const ax of axles) {
     out.push(rect(ax - wr - 120, bodyBottom - wr - 200, 2 * wr + 240, 200, C.gear, ' rx="200"'));
     out.push(wheel(ax, ground, wr));
@@ -219,22 +253,19 @@ function roadVehicle(f: SideViewFacts, L: number, H: number): string {
 function railVehicle(f: SideViewFacts, L: number, H: number): string {
   const floor = f.floorMm ?? DEFAULT_FLOOR_MM[f.mode];
   const urban = f.mode === "tram" || f.mode === "light_rail";
-  const gap = urban ? 400 : 700;
-  // No more cars than the length holds at 2 m each, so the shapes cannot turn inside out.
-  const cars = Math.max(
-    1,
-    Math.min(
-      f.cars ?? (urban ? 3 : f.mode === "metro" ? 6 : f.mode === "high_speed_rail" ? 8 : 4),
-      Math.floor((L + gap) / (2000 + gap)),
-    ),
-  );
-  const carL = (L - gap * (cars - 1)) / cars;
+  // Cab A at the left, so a section `from`..`to` behind the front spans from..to.
+  const placed = placedSections(f, L);
+  const cars = placed.length;
   const ground = H;
   const roofH = urban ? H - 250 : H - 350;
   const roofY = ground - roofH;
   const wr = urban ? 300 : 450;
   const bodyBottom = urban ? ground - 250 : ground - wr * 2 - 250;
-  const nose = f.mode === "high_speed_rail" ? Math.min(9000, carL * 0.4) : urban ? 700 : 1200;
+  const shortest = Math.min(...placed.map((sec) => sec.to - sec.from));
+  const nose =
+    f.mode === "high_speed_rail"
+      ? Math.min(9000, placed[0]!.to * 0.4)
+      : Math.min(urban ? 700 : 1200, shortest * 0.3);
   const electric = !!f.energy && f.energy.startsWith("overhead");
   const dual = f.energy === "dual";
   const thirdRail = f.energy === "third-rail";
@@ -254,11 +285,13 @@ function railVehicle(f: SideViewFacts, L: number, H: number): string {
   const dw = doubleDoors ? 1300 : 900;
   const doorH = Math.min(2000, roofH - floor - 350);
   const out: string[] = [];
-  for (let i = 0; i < cars; i++) {
-    const x0 = i * (carL + gap);
-    const x1 = x0 + carL;
-    const cabA = i === 0;
-    const cabB = i === cars - 1;
+  const bogies = new Set<number>();
+  for (const [i, sec] of placed.entries()) {
+    const x0 = sec.from;
+    const x1 = sec.to;
+    const carL = x1 - x0;
+    const cabA = sec.cabFront && i === 0;
+    const cabB = sec.cabRear && i === cars - 1;
     const n0 = cabA ? nose : 0;
     const n1 = cabB ? nose : 0;
     const p = [
@@ -313,16 +346,12 @@ function railVehicle(f: SideViewFacts, L: number, H: number): string {
           ? [cabA ? x1 - 1600 - dw : x0 + 1600]
           : spread(n, x0 + n0 + 1300, x1 - n1 - 1300, dw);
     for (const x of xs) out.push(door(x, ground - floor, dw, doorH, doubleDoors));
-    // Running gear: a bogie under each end of a car, or one under each joint of a tram.
-    const bogies = urban
-      ? [
-          ...(cabA ? [x0 + carL * 0.3] : []),
-          ...(cabB ? [x1 - carL * 0.3] : []),
-          ...(i < cars - 1 ? [x1 + gap / 2] : []),
-        ]
-      : [x0 + Math.max(n0 * 0.6, carL * 0.13), x1 - Math.max(n1 * 0.6, carL * 0.13)];
-    const wb = urban ? 1800 : 2500;
-    for (const b of bogies) {
+    // Running gear where the layout puts it: a shared (Jacobs) bogie is listed by both sections, so draw it once.
+    for (const b of sec.pivots) bogies.add(Math.round(b / 10) * 10);
+  }
+  const wb = urban ? 1800 : 2500;
+  for (const b of bogies) {
+    {
       out.push(
         rect(
           b - wb / 2 - 450,
@@ -337,14 +366,15 @@ function railVehicle(f: SideViewFacts, L: number, H: number): string {
       if (thirdRail) out.push(rect(b - 300, ground - 150, 600, 90, "#c77700"));
     }
   }
-  for (let j = 1; j < cars; j++) {
-    const x = j * (carL + gap) - gap;
-    out.push(rect(x, roofY + 200, gap, bodyBottom - roofY - 400, C.bellows));
+  for (let j = 0; j + 1 < cars; j++) {
+    const x = placed[j]!.to;
+    out.push(rect(x, roofY + 200, placed[j + 1]!.from - x, bodyBottom - roofY - 400, C.bellows));
   }
   // Roof: a lowered pantograph for overhead supply (two on long trains); an exhaust for diesel.
   const pantoCars = electric || dual ? (cars >= 8 ? [1, cars - 2] : [Math.floor(cars / 2)]) : [];
   for (const c of pantoCars) {
-    const px = c * (carL + gap) + carL / 2;
+    const sec = placed[c]!;
+    const px = (sec.from + sec.to) / 2;
     out.push(rect(px - 700, roofY - 140, 1400, 140, C.roof));
     out.push(
       `<path d="M${r(px - 600)},${r(roofY - 140)} L${r(px + 400)},${r(roofY - 210)} L${r(px)},${r(roofY - 230)}" stroke="${C.line}" stroke-width="50" fill="none"/>`,
@@ -354,8 +384,9 @@ function railVehicle(f: SideViewFacts, L: number, H: number): string {
     );
   }
   if (diesel || dual) {
-    for (let i = 0; i < cars; i++) {
-      const x = i * (carL + gap) + carL * 0.7;
+    for (const sec of placed) {
+      if (sec.hung) continue;
+      const x = sec.from + (sec.to - sec.from) * 0.7;
       out.push(rect(x, roofY - 200, 250, 200, C.line));
     }
   }
