@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 3500">
+<title>BYD K9 (Gemilang body (Singapore))</title>
+<g transform="translate(0 3500)">
+<defs><clipPath id="byd_k9-gemilang-singapore-c0"><path d="M120,-340 L30,-470 L0,-700 L0,-3000 C0,-3080 60,-3110 220,-3110 L11800,-3110 C11950,-3100 12000,-3040 12000,-2900 L12000,-470 L11930,-340 Z"/></clipPath></defs>
+<path d="M1100,-3110 C1100,-3380 1250,-3500 1600,-3500 L7000,-3500 C7350,-3500 7450,-3380 7450,-3110 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="7450" y="-3300" width="3550" height="190" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#byd_k9-gemilang-singapore-c0)">
+<rect x="-50" y="-3200" width="12100" height="2900" fill="#7AB829" class="line-colour"/>
+<path d="M-50,-1150 L330,-1150 L330,-2750 L-50,-2750 Z" fill="#1f2a36"/>
+<rect x="1600" y="-2850" width="10300" height="1450" fill="#1f2a36"/>
+<rect x="-50" y="-600" width="12100" height="260" fill="#5b6670"/>
+</g>
+<line x1="2800" x2="2800" y1="-2850" y2="-1410" stroke="#111111" stroke-width="40"/>
+<line x1="4100" x2="4100" y1="-2850" y2="-1410" stroke="#111111" stroke-width="40"/>
+<line x1="6300" x2="6300" y1="-2850" y2="-1410" stroke="#111111" stroke-width="40"/>
+<line x1="7600" x2="7600" y1="-2850" y2="-1410" stroke="#111111" stroke-width="40"/>
+<line x1="9300" x2="9300" y1="-2850" y2="-1410" stroke="#111111" stroke-width="40"/>
+<line x1="10600" x2="10600" y1="-2850" y2="-1410" stroke="#111111" stroke-width="40"/>
+<line x1="11300" x2="11900" y1="-700" y2="-700" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-810" y2="-810" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-920" y2="-920" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-1030" y2="-1030" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-1140" y2="-1140" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-1250" y2="-1250" stroke="#3a3a3a" stroke-width="35"/>
+<path d="M120,-340 L30,-470 L0,-700 L0,-3000 C0,-3080 60,-3110 220,-3110 L11800,-3110 C11950,-3100 12000,-3040 12000,-2900 L12000,-470 L11930,-340 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M30,-860 L330,-820 L330,-720 L30,-740 Z" fill="#cfd4d9"/>
+<path d="M2140,-480 A560,560 0 0 1 3260,-480 Z" fill="#1b1b1b"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2700" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8240,-480 A560,560 0 0 1 9360,-480 Z" fill="#1b1b1b"/>
+<circle cx="8800" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8800" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8800" cy="-480" r="96" fill="#3a3a3a"/>
+<rect x="400" y="-2750" width="1150" height="2410" fill="#3a4656"/>
+<rect x="440" y="-2710" width="515" height="2330" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="500" y="-2650" width="395" height="1370" fill="#1f2a36"/>
+<rect x="995" y="-2710" width="515" height="2330" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1055" y="-2650" width="395" height="1370" fill="#1f2a36"/>
+<line x1="975" x2="975" y1="-2750" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="340" y="-340" width="1270" height="40" fill="#e8b400"/>
+<rect x="5000" y="-2750" width="1200" height="2410" fill="#3a4656"/>
+<rect x="5040" y="-2710" width="540" height="2330" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5100" y="-2650" width="420" height="1370" fill="#1f2a36"/>
+<rect x="5620" y="-2710" width="540" height="2330" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5680" y="-2650" width="420" height="1370" fill="#1f2a36"/>
+<line x1="5600" x2="5600" y1="-2750" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="4940" y="-340" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

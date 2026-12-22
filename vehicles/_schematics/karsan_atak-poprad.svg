@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8154 3007">
+<title>Karsan Atak (diesel, 2 doors (SAD Poprad))</title>
+<g transform="translate(8154 3007) scale(-1 1)">
+<defs><clipPath id="karsan_atak-poprad-c0"><path d="M90,-325 L20,-440 L0,-650 L0,-2550 C0,-2800 120,-2860 400,-2870 L7850,-2870 C8080,-2850 8154,-2760 8154,-2550 L8154,-470 L8090,-325 Z"/></clipPath></defs>
+<path d="M1000,-2870 L1100,-3007 L3600,-3007 L3700,-2870 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#karsan_atak-poprad-c0)">
+<rect x="-50" y="-2950" width="8260" height="2700" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-950 L400,-950 C900,-950 1100,-1350 1700,-1350 L8200,-1350 L8200,-2780 L-50,-2780 Z" fill="#1f2a36"/>
+<path d="M-50,-950 L400,-950 C900,-950 1100,-1350 1700,-1350 L8200,-1350 L8200,-1220 L1700,-1220 C1150,-1220 950,-800 400,-800 L-50,-800 Z" fill="#5b6670"/>
+</g>
+<line x1="2600" x2="2600" y1="-2780" y2="-1350" stroke="#111111" stroke-width="40"/>
+<line x1="3950" x2="3950" y1="-2780" y2="-1350" stroke="#111111" stroke-width="40"/>
+<line x1="7700" x2="7700" y1="-2780" y2="-1350" stroke="#111111" stroke-width="40"/>
+<line x1="7300" x2="8000" y1="-560" y2="-560" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="7300" x2="8000" y1="-650" y2="-650" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="7300" x2="8000" y1="-740" y2="-740" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="7300" x2="8000" y1="-830" y2="-830" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="7300" x2="8000" y1="-920" y2="-920" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="7300" x2="8000" y1="-1010" y2="-1010" stroke="#3a3a3a" stroke-width="35"/>
+<path d="M90,-325 L20,-440 L0,-650 L0,-2550 C0,-2800 120,-2860 400,-2870 L7850,-2870 C8080,-2850 8154,-2760 8154,-2550 L8154,-470 L8090,-325 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="30" y="-720" width="140" height="100" rx="40" fill="#cfd4d9"/>
+<path d="M1480,-440 A520,520 0 0 1 2520,-440 Z" fill="#1b1b1b"/>
+<circle cx="2000" cy="-440" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2000" cy="-440" r="242" fill="#8a8a8a"/>
+<circle cx="2000" cy="-440" r="88" fill="#3a3a3a"/>
+<path d="M6060,-440 A520,520 0 0 1 7100,-440 Z" fill="#1b1b1b"/>
+<circle cx="6580" cy="-440" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="6580" cy="-440" r="242" fill="#8a8a8a"/>
+<circle cx="6580" cy="-440" r="88" fill="#3a3a3a"/>
+<rect x="420" y="-2650" width="880" height="2325" fill="#3a4656"/>
+<rect x="460" y="-2610" width="800" height="2245" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="520" y="-2550" width="680" height="1318" fill="#1f2a36"/>
+<rect x="360" y="-325" width="1000" height="40" fill="#e8b400"/>
+<rect x="4700" y="-2650" width="1330" height="2325" fill="#3a4656"/>
+<rect x="4740" y="-2610" width="605" height="2245" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4800" y="-2550" width="485" height="1318" fill="#1f2a36"/>
+<rect x="5385" y="-2610" width="605" height="2245" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5445" y="-2550" width="485" height="1318" fill="#1f2a36"/>
+<line x1="5365" x2="5365" y1="-2650" y2="-325" stroke="#111111" stroke-width="25"/>
+<rect x="4640" y="-325" width="1450" height="40" fill="#e8b400"/>
+</g>
+</svg>

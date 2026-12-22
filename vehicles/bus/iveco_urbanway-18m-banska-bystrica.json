@@ -174,6 +174,21 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/iveco_urbanway-18m-banska-bystrica.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: white body with a red lower band (catalogue livery); flush black glazing band reaching up to a thin white roof edge on both sections; tall windscreen; A/C pods near the front of each section; door 1 in the front overhang, door 2 mid-wheelbase, the joint right behind the middle axle, a short pane then door 3, door 4 behind the rear axle. Door, axle and joint positions from the imhd.sk side-view schematic; the Iveco technical sheets could not be reached (the maker's site redirects to a blocked host).",
+    "references": [
+      "https://imhd.sk/bb/popis-typu-vozidla/862/Iveco-Urbanway-18M"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 4
+    }
+  },
   "notes": "Series 1 (2017, 5 vehicles; 3 sold to DPMP Prešov in 2025). FPT Cursor 9 Euro 6 diesel 265 kW, Voith DIWA.6. Floor 320 mm (door 1), 330 mm (doors 2-3), 340 mm (door 4). Wheelbases 5,355 and 6,675 mm. Standing 97 (91 with a wheelchair). Series 3 mild hybrid (2023): length 18,003 mm, height 3,165 mm, 42 + 1 seats, 106 standing, 148 + 1 total, 1 kWh 48 V battery. Capacity excludes the driver. Two body sections with one articulation (front and rear section joined by a covered joint).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
