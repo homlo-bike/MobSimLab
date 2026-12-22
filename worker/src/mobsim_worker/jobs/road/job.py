@@ -532,7 +532,7 @@ def _run_period(
     begin = min(begin, max(0.0, first_depart - 1.0))
     end = max(to_s, last_planned) + RETURN_S
     transit_file = os.path.join(workdir, "transit.rou.xml")
-    service.write_transit(runnable, lines, net, transit_file)
+    service.write_transit(runnable, lines, net, transit_file, begin, end)
     additional = ""
     if any(pl.energy == "trolleybus" for pl in runnable) and wired:
         additional = os.path.join(workdir, "wires.add.xml")
@@ -769,7 +769,11 @@ def _run_period(
             return sim.ConflictPlace("street", street[0], street[1], (lon, lat)) if street else None
 
         conflicts = sim.read_conflicts(
-            files["ssm"], limits, locate, {v.id: pl.index for pl in runnable for v in pl.vehicles}
+            files["ssm"],
+            limits,
+            locate,
+            {v.id: pl.index for pl in runnable for v in pl.vehicles},
+            lambda vid, at_s: vid in out.watches and sim.in_slot(out.watches[vid], at_s),
         )
         if conflicts is not None:
             result["conflicts"] = conflicts

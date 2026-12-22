@@ -31,6 +31,7 @@ from typing import Any
 
 import structlog
 
+from mobsim_worker.jobs.road.depot_parking import arrange_slots, depot_stop, lane_edge, through_edges
 from mobsim_worker.jobs.road.messages import Msg, Note, msg, note
 from mobsim_worker.jobs.road.network import NoBusLink, RoadNet
 from mobsim_worker.jobs.road.osm import DepotWays
@@ -87,6 +88,14 @@ class TransitVehicle:
     depot: str | None
     #: The short turn each trip makes (an index into the line's ``short_turns``); None: the whole circuit.
     turns: list[int | None] = field(default_factory=list)
+    #: Starts and ends the run parked in a depot slot (``depot_parking``): in the run from its start, standing
+    #: in its slot until it leaves, and back in a slot until the end.
+    parks: bool = False
+    #: The lane of the slot it parks in at the end (with ``arrival_pos``).
+    arrival_lane: str | None = None
+    #: With ``parks``: stands in its slot after its service until the end of the run; False when no slot can
+    #: be reached then, and it leaves the run where its depot lane starts.
+    parks_back: bool = True
 
 
 @dataclass
@@ -680,6 +689,8 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 slot_in=place_in.center if ends_in_slot and place_in is not None else None,
                 depot=place_out.depot if place_out else depot_id,
                 turns=trip_turns,
+                parks=place_out is not None and ends_in_slot,
+                arrival_lane=place_in.lane if ends_in_slot and place_in is not None else None,
             )
         )
     return plan
@@ -742,18 +753,44 @@ def vtype(root: ET.Element, line: Mapping[str, Any]) -> str:
 
 
 def write_transit(
-    plans: Sequence[LinePlan], lines: Sequence[Mapping[str, Any]], net: RoadNet, path: str
+    plans: Sequence[LinePlan],
+    lines: Sequence[Mapping[str, Any]],
+    net: RoadNet,
+    path: str,
+    begin: float | None = None,
+    end: float | None = None,
 ) -> None:
-    """Write the vehicle types and vehicles of all lines, with their routes and stops, to a routes file."""
+    """Write the vehicle types and vehicles of all lines, with their routes and stops, to a routes file.
+
+    With ``begin`` and ``end``, vehicles that park in a depot slot stand there from ``begin`` until they
+    leave, and again after their service until ``end`` (``depot_parking``); without, they come into the run
+    when they leave and go when they are back.
+    """
     root = ET.Element("routes")
     types = {int(ln["index"]): vtype(root, ln) for ln in lines}
     lengths = {int(ln["index"]): float(ln["vehicle"].get("length_m", 12.0)) for ln in lines}
-    vehicles = sorted((v for p in plans for v in p.vehicles), key=lambda v: (v.depart, v.id))
+    vehicles = [v for p in plans for v in p.vehicles]
+    parking = begin is not None and end is not None
     for v in vehicles:
+        # Parked from the start only when it leaves after the start; otherwise as without parking.
+        v.parks = parking and v.parks and begin is not None and v.depart > float(f"{begin:.0f}")
+    if parking:
+        arrange_slots(vehicles, lengths)
+    through = through_edges(vehicles)
+
+    def written_depart(v: TransitVehicle) -> float:
+        # The run starts at ``begin`` in whole seconds (``sim.run_sumo``); SUMO drops a vehicle that departs
+        # before that, so the parked ones come in exactly then.
+        return float(f"{begin:.0f}") if v.parks and begin is not None else float(v.depart)
+
+    # SUMO reads the routes file in order and needs the vehicles sorted by when they come into the run.
+    vehicles.sort(key=lambda v: (written_depart(v), v.id))
+    for v in vehicles:
+        parks = v.parks
         attrs = {
             "id": v.id,
             "type": types[v.line],
-            "depart": f"{v.depart:.1f}",
+            "depart": f"{written_depart(v):.1f}",
             "departLane": v.depart_lane.rsplit("_", 1)[-1],
             "departPos": f"{v.depart_pos:.2f}",
             "departSpeed": "0",
@@ -762,6 +799,9 @@ def write_transit(
             attrs["arrivalPos"] = f"{v.arrival_pos:.2f}"
         el = ET.SubElement(root, "vehicle", attrs)
         ET.SubElement(el, "route", edges=" ".join(v.route))
+        if parks:
+            off = lane_edge(v.depart_lane) in through
+            ET.SubElement(el, "stop", depot_stop(v.depart_lane, v.depart_pos, v.depart, lengths[v.line], off))
         for s in v.stops:
             lane_len = float(net.net.getLane(s.lane).getLength())
             a, b = stop_range(s.pos, lane_len, lengths[v.line])
@@ -779,6 +819,17 @@ def write_transit(
                 # Off the lane while it stands, so the traffic behind passes the bay.
                 st["parking"] = "true"
             ET.SubElement(el, "stop", st)
+        if (
+            parks
+            and v.parks_back
+            and v.arrival_lane is not None
+            and v.arrival_pos is not None
+            and end is not None
+        ):
+            off = lane_edge(v.arrival_lane) in through
+            ET.SubElement(
+                el, "stop", depot_stop(v.arrival_lane, v.arrival_pos, end + 60.0, lengths[v.line], off)
+            )
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
