@@ -185,6 +185,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_velaro-e-renfe-s103.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: rounded \"duck\" nose in the ICE 3 family style: the roof falls in one smooth convex curve to a low, rounded snout at buffer height, without a chin or bumper; wrap-round windscreen on the upper nose and, behind it, the long lounge window of the cab car; long window panes in a band along each car (no continuous black band), white body; purple stripe low on the body side, running along every car and round the nose snout; one single plug door per car side: behind the lounge window on the cab cars, at the end next to car 1 on the middle cars (assumed from photos of car 2); underfloor equipment and plain skirts; pantographs with roof fairings on cars 2 and 7. Livery from the catalogue: white body (#FFFFFF), purple stripe (#6C2C8C). Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs placed on the transformer cars 2 and 7; colours from the catalogue livery.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Renfe_Class_103",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf",
+      "https://en.wikipedia.org/wiki/Siemens_Velaro"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Length derived from car lengths: 2 cab cars × 25.675 m + 6 × 24.775 m = 200.0 m. Capacity 404 passengers as published (a separate seat count is not given). Maximum service speed 300 km/h; certified 350 km/h. Weight 425 t as given.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

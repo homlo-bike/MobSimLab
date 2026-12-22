@@ -202,6 +202,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_class-185.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: Desiro UK cab: an upright front with a strongly rounded roof edge, a deep wrap-round windscreen, statutory warning-yellow front panel, a lower front with coupler and skirt; narrow crew door with a tall window right behind the cab; two pairs of sliding-plug double doors per car side at about 0.30 and 0.70 of the car; large individual windows with rounded corners, wider between the doors; one diesel power pack raft under every car and a roof exhaust/cooler housing on each car, no pantograph; secondary-colour band along the lower body. Livery from the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. Door, bogie and window positions, the cab shape and the exhaust positions are assumed; colours from the catalogue livery.",
+    "references": [
+      "https://en.wikipedia.org/wiki/British_Rail_Class_185",
+      "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seats 169 (15 first, 154 standard) plus 12 tip-up seats not counted. total = seats (no standing figure published). Weight is given as approx. 168.5 t. Power 1,683 kW = 3 × 561 kW engines.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

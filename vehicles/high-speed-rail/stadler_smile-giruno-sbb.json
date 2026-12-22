@@ -214,6 +214,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_smile-giruno-sbb.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: short, upright rounded nose: a steeply raked windscreen over a near-vertical front and a rounded lower nose with a separate light bumper cap; front cap (the stripe colour here; the catalogue has no livery) that wraps over the windscreen and runs back along the roof edge as a dark roof band; small square cab side window and a crew door right behind the cab; dark window band with individual windows set low, following the low-floor body; articulated train: Jacobs bogies under all ten joints and one bogie under each cab; one mid-car single door per car at low-floor height (two on cars 6 and 8, none on dining car 7); pantographs on cars 2, 4, 6 and 8. Door, bogie and window positions, the nose shape and the neutral colours are assumed; the catalogue has no livery for it.",
+    "references": [
+      "https://en.wikipedia.org/wiki/SBB_RABe_501",
+      "https://de.wikipedia.org/wiki/SBB_RABe_501"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Eleven-car EC250 multi-system unit. 405 seats (117 first / 288 second class) per the Stadler sheet (Wikipedia: 117 / 286), plus 17 dining-car seats not counted; total = seats (no standing figure published). Max. output at wheel 6,000 kW (Wikipedia: 4,800 kW continuous). 250 km/h maximum; approved for 200 km/h on Swiss lines in single formation. Floor 940 mm low-floor / 1,200 mm high-floor; level boarding at P55 and P76 platforms. Unladen weight 380 t (Wikipedia).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

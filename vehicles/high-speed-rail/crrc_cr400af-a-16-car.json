@@ -157,6 +157,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_cr400af-a-16-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: long wedge nose ending in a rounded, protruding lower chin (\"bumper\") with a lens; large windscreen set forward on the upper slope, outlined by the waist stripe that rises from the body side, broadens into a swoosh under the cab side window and wraps the windscreen; small dark triangular cab side window between windscreen and window band; continuous dark window band along every car with the stripe directly beneath it; one single plug door at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts; leading bogie set well back from the nose; low pantograph fairings on the pantograph cars. End and middle car lengths are taken from the 8-car CR400AF. Floor height, door count and positions, bogie and window positions, the nose length and the neutral colours are assumed.",
+    "references": [
+      "https://en.wikipedia.org/wiki/China_Railway_CR400AF",
+      "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seats 1193 = 22 business + 148 first + 1023 standard. Length 414 m from the specification table (the variant text says 415 m). Service speed 350 km/h (design 400 km/h). Traction power 20.8 MW under 25 kV. Entered service 16 June 2018.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

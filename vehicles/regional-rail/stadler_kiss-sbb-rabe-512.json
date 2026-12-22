@@ -155,6 +155,24 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_kiss-sbb-rabe-512.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: six double-deck cars (151.88 m) on conventional bogies, two per car (Bo'Bo'+2'2'x4+Bo'Bo'), full 4.6 m double-deck height along the whole train; underframe dropped between the bogies for the 443 mm lower deck, raised over the bogies; two 1300 mm double doors per car at the ends of the lowered section, at the 495 mm entrance floor; two rows of windows between the doors (lower and upper deck), a single mid-level window in each end section over the bogies; KISS cab: roof falling forward to a strongly raked windscreen, upright lower face with a protruding coupler, large cab side window high up and a small window below the roof slope; a recessed roof section with the pantograph behind each cab. Car lengths, door count and positions, bogie and window positions, the deck heights, the cab shape, the pantograph cars and the neutral colours are assumed; the catalogue has no livery for it.",
+    "references": [
+      "https://stadlerrail.com/solutions/references/kiss-sbb-ir",
+      "https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf",
+      "https://de.wikipedia.org/wiki/SBB_RABe_512",
+      "https://en.wikipedia.org/wiki/Stadler_KISS"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seats 466 (94 first + 372 second class); 15 tip-up seats not counted; standing spaces 838 as published; total = seats + standing. cars = 6 read from the axle arrangement Bo'Bo'+2'2'+2'2'+2'2'+2'2'+Bo'Bo'. Floor height is low floor at entrance (lower deck 443 mm, upper deck 2,527 mm). The sheet prints power at wheel as \"4000 W / 6000 W\" (unit apparently misprinted), so tractionPowerKw is left empty. Delivery from 2023; used on interregio and regional services.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
