@@ -1402,7 +1402,7 @@ export function Workspace({
             aria-label={panelLabel}
             data-tour="panel"
             data-sheet={sheetFull ? "full" : "half"}
-            className={`${panelShown ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-50 ${sheetFull ? "top-14" : "h-[55dvh]"} flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:h-auto md:shrink-0 md:rounded-none md:border-t-0 md:border-s md:shadow-none md:w-80 ${tab === "simulator" && sim === "journey" ? "lg:w-[26rem]" : "lg:w-96"}`}
+            className={`${panelShown ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-50 ${sheetFull ? "top-14" : "h-[55dvh]"} flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:h-auto md:shrink-0 md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-96 lg:w-[26rem]" : "md:w-80 lg:w-96"}`}
           >
             {/* The sheet's top edge: pull it up or down, or use the buttons. */}
             <div
