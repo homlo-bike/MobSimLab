@@ -193,6 +193,23 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-akku-nah-sh.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Car lengths, door and window positions, the cab shape, the roof battery boxes and the neutral colours are assumed; the catalogue has no livery for it.",
+    "references": [
+      "https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf",
+      "https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh",
+      "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Battery bi-mode EMU: 15 kV catenary plus lithium-ion traction battery for catenary-free sections, charged under the wire and at electrified terminals; braking energy stored in the batteries. Seats 105 + 18 flap seats = 123; standing 123 at 4 pers./m², 93 when the flap seats are occupied; the sheet gives 216 passengers in total (123 seated + 93 standing). tractionPowerKw derived from \"Drive 2 × 500 kW\". Battery capacity and battery range are not published in this sheet, so left empty. Floor height is low floor (high floor 1,145 mm).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

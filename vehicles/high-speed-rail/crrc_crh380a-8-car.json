@@ -147,6 +147,21 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_crh380a-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Car lengths, floor height, door count and positions, bogie and window positions, the nose length and the neutral colours are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/China_Railway_CRH380A"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "480 seats (the 'EC type' has 556). Max speed is the 350 km/h operating speed; design commercial maximum 380 km/h, test 486.1 km/h. Power 9.6 MW. Entered service 30 October 2010. The 16-car CRH380AL is 401.4 m with 1061 or 1028 seats.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -162,6 +162,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/talgo_avril-renfe-106.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Height is the 4,000 mm default, as the catalogue has none. Power car lengths are derived from the 13 m passenger cars. Floor height, door count and positions, axle and window positions, the nose length and the neutral colours are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Talgo_AVRIL",
+      "https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf",
+      "https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Two power cars and 12 short (13 m) articulated passenger cars; cars = 14 counts the power cars. 507 seats in the standard layout (581 in the Avlo layout); total = seats (no standing figure published). maxSpeedKmh = 330 is the certified speed; service speed 300 km/h, design 380 km/h; press reports of temporary speed restrictions are not reflected. Weight 325 t as listed (laden state not stated). Power 8.8 MW. Variable-gauge (1,435/1,668 mm) sets also exist. 2012 is the prototype year.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

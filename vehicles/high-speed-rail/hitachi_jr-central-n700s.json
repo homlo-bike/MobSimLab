@@ -190,6 +190,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_jr-central-n700s.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs on cars 5 and 12 as on the N700; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
+      "https://en.wikipedia.org/wiki/N700_Series_Shinkansen"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Length derived from car lengths: 2 end cars × 27.35 m + 14 × 25 m = 404.7 m. Seats 1,323 (200 Green + 1,123 ordinary). total = seats (no standing figure published). Maximum service speed 300 km/h on the San'yō Shinkansen, 285 km/h on the Tōkaidō; design speed 360 km/h. Supply 25 kV 60 Hz AC, which the project supply-system list does not include, so supplySystems is empty. Height excludes rooftop equipment.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

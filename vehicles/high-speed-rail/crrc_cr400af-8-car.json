@@ -175,6 +175,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_cr400af-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Floor height, door count and positions, bogie and window positions, the nose length, the pantograph cars and the neutral colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/China_Railway_CR400AF",
+      "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seated layout 576 = 10 business + 28 first + 538 standard; the article also lists 556- and 392-seat layouts. Max speed is the service speed (350 km/h); design speed 400 km/h, record 420 km/h. Traction power 10.4 MW under 25 kV. Axle load given only as <17 t, so left empty. Car lengths are the listed end (27.91 m) and intermediate (25.65 m) car lengths; their sum (209.72 m) differs slightly from the published train length of 209 m. Livery not described in the source.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
