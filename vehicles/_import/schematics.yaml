@@ -1037,6 +1037,10 @@ siemens-s70-ultra-short-salt-lake-city:
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
   - https://commons.wikimedia.org/wiki/Category:Siemens_S70_(Salt_Lake_City)
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 siemens-s700-minneapolis:
   file: vehicles/_schematics/siemens_s700-minneapolis.svg
   author: MobSimLab contributors
@@ -1351,11 +1355,21 @@ stadler-citylink-saarbahn:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery.
+  note: 'Drawn to the side elevation in Stadler''s Citylink VDV TramTrain data sheet, which shows the Saarbahn car, scaled
+    to its 37 200 mm length over couplers (700 mm wheels, 3 900 mm height); livery from Commons photos of cars 2002 and 2004.
+    Distinguishing features drawn: the three-section VDV TramTrain body with a long centre section on two trailer trucks and
+    no doors (Bo''2''2''Bo''), and two end sections on power trucks, each with two double doors; the new Stadler cab, a tall
+    raked windscreen over a deep, stepped lower nose with the coupler flap open at cab A; the cab roof raised above the body
+    roof; on cab A''s side a large cab window, on cab B''s side the crew door, as on this side of the elevation; seven windows
+    on the centre section, two with hoppers; destination displays above the first window behind each cab; the long row of
+    roof boxes (converters, brake resistors, HVAC) and two folded pantographs over the centre section for 750 V DC and 15
+    kV AC; Saarbahn livery: white body, blue roof band, a blue cab-frame stripe down behind each cab window and along under
+    it to the nose, blue-grey skirt.'
   references:
-  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf
+  - https://commons.wikimedia.org/wiki/File:Saarbahn_Citylink,_Berlin_(IMG_2469).jpg
+  - https://commons.wikimedia.org/wiki/File:20260511Saarbahn1.jpg
+  - https://commons.wikimedia.org/wiki/File:L04_964_Innotrans_2024,_ET_2002_(Citylink_Saarbahn).jpg
   review:
     result: approved
     date: '2026-12-22'
