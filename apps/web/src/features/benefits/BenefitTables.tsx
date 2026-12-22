@@ -7,7 +7,8 @@ import { withProject } from "../../geodata/projectData";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { type MessageKey } from "../../i18n/messages";
 import { useI18n } from "../../i18n/i18n";
-import { paramLabel, paramUnit } from "../../i18n/params";
+import { paramUnit } from "../../i18n/params";
+import { useParamLabel } from "../../workspace/dayTypeLabel";
 import { fmtMoney } from "../costs/CostTables";
 import { useModeLabel } from "../schematic/common";
 import type { Estimate as CostEstimate } from "../costs/model";
@@ -1026,9 +1027,10 @@ function ParamRow({
   setPref: (id: string, v: number | null) => void;
 }) {
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const modeLabel = useModeLabel();
   const p = PARAMS[k]!;
-  const label = paramLabel(language, k, p.label);
+  const label = paramName(k, p.label);
   const lib = libraryValue(k, mode);
   const id = prefId(k, mode);
   const own = prefs?.[id];

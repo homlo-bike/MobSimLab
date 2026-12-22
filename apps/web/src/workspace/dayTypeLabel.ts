@@ -1,7 +1,14 @@
 import { createContext, useContext } from "react";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
-import { type DayTypeId, SATURDAY_SUNDAY, type Weekend } from "./calendar";
+import { paramLabel } from "../i18n/params";
+import {
+  type DayTypeId,
+  SATURDAY_SUNDAY,
+  type Weekend,
+  WEEKEND_DAY_PARAMS,
+  weekendMovesDayType,
+} from "./calendar";
 
 /** The project's weekend (Project preferences → Calendar), for the day type names in every tool. */
 export const WeekendContext = createContext<Weekend>(SATURDAY_SUNDAY);
@@ -60,10 +67,32 @@ export function useDayTypeText(): (dt: DayTypeId, keys: Record<DayTypeId, Messag
   const { t, language } = useI18n();
   const weekend = useContext(WeekendContext);
   return (dt, keys) =>
-    (dt === "saturday" && weekend.second !== undefined && weekend.second !== 6) ||
-    (dt === "sunday" && weekend.rest !== 0)
-      ? dayTypeName(dt, weekend, language, t)
-      : t(keys[dt]);
+    weekendMovesDayType(dt, weekend) ? dayTypeName(dt, weekend, language, t) : t(keys[dt]);
+}
+
+/**
+ * Purpose: a parameter's name in a language, with the project's weekend: the Saturday and Sunday ridership shares
+ * are named after the days they apply to when the weekend moves them ("riders on a Friday" in Syria). Other
+ * parameters keep their translated library name (`paramLabel`).
+ * Inputs: parameter id, its English library name, the project's weekend, language, the page's `t`.
+ */
+export function weekendParamLabel(
+  id: string,
+  english: string,
+  weekend: Weekend,
+  language: string,
+  t: (key: MessageKey, vars?: Record<string, string>) => string,
+): string {
+  const dt = WEEKEND_DAY_PARAMS[id];
+  if (!dt || !weekendMovesDayType(dt, weekend)) return paramLabel(language, id, english);
+  return t("cal.ridershipShare", { day: dayTypeName(dt, weekend, language, t) });
+}
+
+/** Purpose: parameter names in the page's language with the project's weekend (`weekendParamLabel`). */
+export function useParamLabel(): (id: string, english: string) => string {
+  const { t, language } = useI18n();
+  const weekend = useContext(WeekendContext);
+  return (id, english) => weekendParamLabel(id, english, weekend, language, t);
 }
 
 const ENGLISH_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

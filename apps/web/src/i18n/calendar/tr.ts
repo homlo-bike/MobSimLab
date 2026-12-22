@@ -39,6 +39,7 @@ export const calendarTr = {
   "cal.weekendHint":
     "Her hafta sonu gününün aşağıda kendi hizmet günü ve gün sayısı vardır. Varsayılan, projenin ülkesindeki olağan hafta sonudur.",
   "cal.weekendSource": "Ülkelere göre olağan hafta sonları Unicode CLDR hafta verilerinden.",
+  "cal.ridershipShare": "Talep: {day} yolcuları, hafta içi günün payı olarak",
   "cal.counts": "Gün türüne göre günler",
   "cal.countsIntro":
     "Takvimden sayıldı. Kendi sayınızı kullanmak için bir sayı yazın; çerçevelenir ve ↺ sayılana döner.",
