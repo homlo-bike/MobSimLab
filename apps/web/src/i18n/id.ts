@@ -295,7 +295,8 @@ export const id: Messages = {
     "Perubahan Anda tidak lagi disimpan karena server dimulai ulang saat halaman ini terbuka. Muat ulang halaman untuk melanjutkan.",
   "session.reload": "Muat ulang halaman",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} menyimpan saat Anda mengubah {drawing}. Mana yang ingin disimpan?",
+  "save.conflict":
+    "{who} menyimpan saat Anda mengubah {drawing}. Mana yang ingin disimpan (yang lain tetap di riwayat versi, atau 7 hari di perangkat ini)?",
   "save.someone": "Orang lain",
   "save.keepMine": "Simpan milik saya",
   "save.takeTheirs": "Ambil milik mereka",

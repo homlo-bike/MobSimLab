@@ -292,7 +292,8 @@ export const ja: Messages = {
     "このページを開いている間にサーバーが再起動したため、変更が保存されなくなっています。作業を続けるにはページを再読み込みしてください。",
   "session.reload": "ページを再読み込み",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "あなたが{drawing}を変更している間に{who}が保存しました。どちらを残しますか？",
+  "save.conflict":
+    "あなたが{drawing}を変更している間に{who}が保存しました。どちらを残しますか（もう一方はバージョン履歴か、このデバイスに 7 日間残ります）？",
   "save.someone": "他のユーザー",
   "save.keepMine": "自分のものを残す",
   "save.takeTheirs": "相手のものを使う",

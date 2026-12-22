@@ -14,6 +14,12 @@ export const saveStatusKo = {
   "save.conflictShort": "저장 충돌",
   "save.kept.one": "도면 {count}개가 저장될 때까지 이 기기에 보관됩니다.",
   "save.kept.other": "도면 {count}개가 저장될 때까지 이 기기에 보관됩니다.",
+  "save.notKept.one":
+    "도면 {count}개를 이 기기에 보관하지 못했습니다. 저장될 때까지 이 페이지를 열어 두세요.",
+  "save.notKept.other":
+    "도면 {count}개를 이 기기에 보관하지 못했습니다. 저장될 때까지 이 페이지를 열어 두세요.",
+  "save.discarded": "버린 변경 내용 (상대방 것 사용)",
+  "save.bringBack": "되돌리기: {drawing} ({time})",
   "save.details": "저장 및 연결",
   "save.connection": "연결",
   "save.changes": "변경 사항",

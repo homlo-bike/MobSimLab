@@ -165,6 +165,9 @@ function fakeDrawings(over: Partial<Drawings> = {}): Drawings {
     keepMine: vi.fn(),
     takeTheirs: vi.fn(),
     resume: vi.fn(),
+    discarded: [],
+    keptOnDevice: true,
+    bringBack: vi.fn(),
     ...over,
   } as unknown as Drawings;
 }
@@ -271,6 +274,29 @@ describe("the save symbol", () => {
     );
     fireEvent.click(screen.getByRole("menuitem", { name: "Use theirs" }));
     expect(drawings.takeTheirs).toHaveBeenCalled();
+  });
+
+  it("says when the device could not keep the changes, so the page is not closed", () => {
+    const drawings = fakeDrawings({ status: "offline", pending: 1, keptOnDevice: false });
+    render(
+      <SaveStatus drawings={drawings} link="down" downSince={1} online onRetry={() => {}} pulse={null} />,
+    );
+    expect(screen.getByRole("status").textContent).toBe(
+      "No connection · 1 drawing is not kept on this device: keep this page open until it is saved.",
+    );
+  });
+
+  it("offers to bring back changes dropped with Use theirs", () => {
+    const at = new Date(2026, 11, 22, 9, 15).getTime();
+    const drawings = fakeDrawings({ discarded: [{ kind: "railway", doc: {}, at }] });
+    render(
+      <SaveStatus drawings={drawings} link="up" downSince={null} online onRetry={() => {}} pulse={null} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+    const back = screen.getByRole("menuitem", { name: /^Bring back: railway \(/ });
+    fireEvent.click(back);
+    expect(drawings.bringBack).toHaveBeenCalledWith("railway");
+    expect(screen.queryByTestId("save-details")).toBeNull();
   });
 
   it("sends a refused save again from its details", () => {

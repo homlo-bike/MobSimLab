@@ -286,7 +286,8 @@ export const am: Messages = {
   "session.staleToken": "ይህ ገጽ ክፍት ሆኖ ሳለ አገልጋዩ እንደገና ስለጀመረ ለውጦችዎ ከአሁን በኋላ አይቀመጡም። መስራት ለመቀጠል ገጹን እንደገና ይጫኑ።",
   "session.reload": "ገጹን እንደገና ጫን",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ?",
+  "save.conflict":
+    "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ (ሌላው በስሪት ታሪክ ውስጥ ወይም ለ7 ቀናት በዚህ መሣሪያ ላይ ይቆያል)?",
   "save.someone": "ሌላ ሰው",
   "save.keepMine": "የእኔን ያዝ",
   "save.takeTheirs": "የእነሱን ተጠቀም",

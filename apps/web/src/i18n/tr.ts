@@ -294,7 +294,8 @@ export const tr: Messages = {
     "Bu sayfa açıkken sunucu yeniden başlatıldığı için değişiklikleriniz artık kaydedilmiyor. Çalışmaya devam etmek için sayfayı yeniden yükleyin.",
   "session.reload": "Sayfayı yeniden yükle",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "Siz {drawing} üzerinde değişiklik yaparken {who} kaydetti. Hangisi kalsın?",
+  "save.conflict":
+    "Siz {drawing} üzerinde değişiklik yaparken {who} kaydetti. Hangisi kalsın (diğeri sürüm geçmişinde ya da 7 gün bu cihazda kalır)?",
   "save.someone": "Başka biri",
   "save.keepMine": "Benimkini koru",
   "save.takeTheirs": "Onlarınkini al",

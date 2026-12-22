@@ -294,7 +294,8 @@ export const ha: Messages = {
     "Ba a ƙara adana canje-canjenku saboda sabar ta sake farawa yayin da wannan shafi ke buɗe. Sake loda shafin don ci gaba da aiki.",
   "session.reload": "Sake loda shafi",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} ya adana {drawing} yayin da kake canza shi. Wanne ne aikin zai riƙe?",
+  "save.conflict":
+    "{who} ya adana {drawing} yayin da kake canza shi. Wanne ne aikin zai riƙe (ɗayan yana cikin tarihin sigogi, ko kwana 7 a wannan na'urar)?",
   "save.someone": "Wani daban",
   "save.keepMine": "Riƙe nawa",
   "save.takeTheirs": "Yi amfani da nasu",

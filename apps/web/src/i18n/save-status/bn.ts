@@ -14,6 +14,12 @@ export const saveStatusBn = {
   "save.conflictShort": "সংরক্ষণে দ্বন্দ্ব",
   "save.kept.one": "{count}টি অঙ্কন সংরক্ষিত না হওয়া পর্যন্ত এই ডিভাইসে রাখা আছে।",
   "save.kept.other": "{count}টি অঙ্কন সংরক্ষিত না হওয়া পর্যন্ত এই ডিভাইসে রাখা আছে।",
+  "save.notKept.one":
+    "{count}টি অঙ্কন এই ডিভাইসে রাখা যায়নি: সংরক্ষিত না হওয়া পর্যন্ত পৃষ্ঠাটি খোলা রাখুন।",
+  "save.notKept.other":
+    "{count}টি অঙ্কন এই ডিভাইসে রাখা যায়নি: সংরক্ষিত না হওয়া পর্যন্ত পৃষ্ঠাটি খোলা রাখুন।",
+  "save.discarded": "বাদ দেওয়া পরিবর্তন (তাঁদেরটা ব্যবহার করুন)",
+  "save.bringBack": "ফিরিয়ে আনুন: {drawing} ({time})",
   "save.details": "সংরক্ষণ ও সংযোগ",
   "save.connection": "সংযোগ",
   "save.changes": "পরিবর্তন",

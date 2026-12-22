@@ -292,7 +292,8 @@ export const yo: Messages = {
     "A kò tún ń fi àwọn àyípadà rẹ pamọ́ mọ́ nítorí pé sáfà tún bẹ̀rẹ̀ nígbà tí ojú-ìwé yìí ṣí sílẹ̀. Tún ojú-ìwé náà gbé láti máa bá iṣẹ́ lọ.",
   "session.reload": "Tún ojú-ìwé gbé",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} tọ́jú {drawing} nígbà tí o ń yí i padà. Èwo ni iṣẹ́ àkànṣe náà kí ó pa mọ́?",
+  "save.conflict":
+    "{who} tọ́jú {drawing} nígbà tí o ń yí i padà. Èwo ni iṣẹ́ àkànṣe náà kí ó pa mọ́ (èkejì wà nínú ìtàn ẹ̀yà, tàbí ọjọ́ 7 lórí ẹ̀rọ yìí)?",
   "save.someone": "Ẹlòmíràn",
   "save.keepMine": "Pa tèmi mọ́",
   "save.takeTheirs": "Lo tiwọn",

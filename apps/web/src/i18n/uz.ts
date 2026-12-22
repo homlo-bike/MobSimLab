@@ -296,7 +296,8 @@ export const uz: Messages = {
     "Bu sahifa ochiq turganda server qayta ishga tushgani uchun o‘zgarishlaringiz endi saqlanmayapti. Ishni davom ettirish uchun sahifani qayta yuklang.",
   "session.reload": "Sahifani qayta yuklash",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "Siz {drawing} ni oʻzgartirayotganingizda {who} uni saqladi. Loyihada qaysi biri qolsin?",
+  "save.conflict":
+    "Siz {drawing} ni oʻzgartirayotganingizda {who} uni saqladi. Loyihada qaysi biri qolsin (ikkinchisi versiyalar tarixida yoki 7 kun shu qurilmada qoladi)?",
   "save.someone": "Boshqa kishi",
   "save.keepMine": "Meniki qolsin",
   "save.takeTheirs": "Ularnikini olish",

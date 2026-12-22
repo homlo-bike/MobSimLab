@@ -301,7 +301,7 @@ export const de: Messages = {
   "session.reload": "Seite neu laden",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
-    "{who} hat {drawing} gespeichert, während Sie daran gearbeitet haben. Welche Fassung soll das Projekt behalten?",
+    "{who} hat {drawing} gespeichert, während Sie daran gearbeitet haben. Welche Fassung soll das Projekt behalten (die andere bleibt im Versionsverlauf oder 7 Tage auf diesem Gerät)?",
   "save.someone": "Jemand anderes",
   "save.keepMine": "Meine behalten",
   "save.takeTheirs": "Die andere übernehmen",

@@ -294,7 +294,8 @@ export const ig: Messages = {
     "A naghị echekwa mgbanwe gị ọzọ n'ihi na sava malitere ọzọ mgbe ibe a mepere emepe. Bugharịa ibe ahụ ka ị gaa n'ihu na-arụ ọrụ.",
   "session.reload": "Bugharịa ibe",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} chekwara {drawing} mgbe ị na-agbanwe ya. Kedu nke ọrụ ahụ ga-edebe?",
+  "save.conflict":
+    "{who} chekwara {drawing} mgbe ị na-agbanwe ya. Kedu nke ọrụ ahụ ga-edebe (nke ọzọ na-anọ n'akụkọ ụdị, ma ọ bụ ụbọchị 7 na ngwaọrụ a)?",
   "save.someone": "Onye ọzọ",
   "save.keepMine": "Debe nke m",
   "save.takeTheirs": "Jiri nke ha",

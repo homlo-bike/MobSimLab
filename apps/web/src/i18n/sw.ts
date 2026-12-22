@@ -293,7 +293,8 @@ export const sw: Messages = {
     "Mabadiliko yako hayahifadhiwi tena kwa sababu seva ilianzishwa upya ukurasa huu ukiwa wazi. Pakia upya ukurasa ili kuendelea kufanya kazi.",
   "session.reload": "Pakia upya ukurasa",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} alihifadhi {drawing} wakati ukiibadilisha. Mradi uhifadhi ipi?",
+  "save.conflict":
+    "{who} alihifadhi {drawing} wakati ukiibadilisha. Mradi uhifadhi ipi (lingine linabaki kwenye historia ya matoleo, au siku 7 kwenye kifaa hiki)?",
   "save.someone": "Mtu mwingine",
   "save.keepMine": "Weka yangu",
   "save.takeTheirs": "Tumia yao",

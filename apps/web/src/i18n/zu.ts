@@ -297,7 +297,7 @@ export const zu: Messages = {
   "session.reload": "Layisha kabusha ikhasi",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
-    "U-{who} ugcine i-{drawing} ngesikhathi uyishintsha. Iyiphi okufanele iphrojekthi iyigcine?",
+    "U-{who} ugcine i-{drawing} ngesikhathi uyishintsha. Iyiphi okufanele iphrojekthi iyigcine (enye ihlala emlandweni wezinguqulo, noma izinsuku ezi-7 kule divayisi)?",
   "save.someone": "Omunye umuntu",
   "save.keepMine": "Gcina okwami",
   "save.takeTheirs": "Sebenzisa okwabo",

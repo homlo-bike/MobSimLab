@@ -296,7 +296,8 @@ export const es: Messages = {
     "Tus cambios ya no se guardan porque el servidor se reinició mientras esta página estaba abierta. Vuelve a cargar la página para seguir trabajando.",
   "session.reload": "Volver a cargar la página",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} guardó {drawing} mientras lo cambiabas. ¿Qué versión debe conservar el proyecto?",
+  "save.conflict":
+    "{who} guardó {drawing} mientras lo cambiabas. ¿Qué versión debe conservar el proyecto (la otra queda en el historial de versiones o 7 días en este dispositivo)?",
   "save.someone": "Otra persona",
   "save.keepMine": "Conservar la mía",
   "save.takeTheirs": "Usar la suya",
