@@ -105,6 +105,13 @@ html.larger-targets .icon-btn {
   width: 3.25rem;
   height: 3.25rem;
 }
+/* A phone's top bar has no room to spare: its buttons stay 44 px (WCAG 2.5.5), so the project name still shows. */
+@media (width < 48rem) {
+  html.larger-targets header .icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
 /* The tools' own small buttons, menus and fields in the side panel. */
 html.larger-targets
   #side-panel
