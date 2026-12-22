@@ -529,6 +529,7 @@ def _run_period(
     if step("planning"):
         return "stopped", None
     depots = service.Depots(net, scenario.get("depots", []), depot_ways)
+    depot_yard = depots.yard
     plans: list[service.LinePlan] = []
     for ln in lines:
         t0 = time.monotonic()
@@ -706,7 +707,7 @@ def _run_period(
         priority.PriorityValues.of(scenario.get("signal_priority")),
     )
     barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
-    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles])
+    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
     hooks = [
         h
         for h, on in (
@@ -888,7 +889,7 @@ def _run_period(
         )
         base_paths = corridor.Paths(corridors, lines_of, from_s)
         base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
-        base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles])
+        base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
         base_hooks = [
             h
             for h, on in (

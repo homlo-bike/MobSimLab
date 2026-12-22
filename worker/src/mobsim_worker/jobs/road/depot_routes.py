@@ -10,13 +10,16 @@ road run a vehicle with a depot does not follow them (``service.plan_line`` leav
   quickest way with the traffic as it is then (``findRoute`` on the travel times it has measured on each
   street), and the vehicle takes it. Standing in a jam on the way (``JAM_S``) it looks again, at most every
   ``REROUTE_EVERY_S``. Only the depot run changes: from the first stop on, the vehicle keeps its line's route.
-- **Reported.** Each line's depot runs as driven against the drawn ones, and how often a vehicle took another
-  way than it had planned.
+- **Inside the depot.** A way found in traffic never goes through the depot yards: only the yard streets on
+  the vehicle's planned route, so it never meets buses parked on another yard lane.
+- **Reported.** Each line's depot runs on the streets as driven against the drawn ones (from leaving the yard
+  to the first stop's street, and from the last stop's street to the yard), and how often a vehicle took
+  another way than it had planned.
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -45,10 +48,11 @@ class DepotRun:
     #: The same for the last stop (back at the first stop after the last trip); the part after it is the
     #: pull-in run.
     last_from_end: int
-    #: Length of the drawn pull-out and pull-in runs, m (None: not drawn, or not on the run's streets).
+    #: The drawn pull-out and pull-in runs on the streets (outside the yard, to and from the first stop's
+    #: street), m; None: not drawn, or not on the run's streets.
     out_drawn_m: float | None = None
     in_drawn_m: float | None = None
-    #: Driven, m: from the slot to the first stop's street, and from the last stop's street to the end.
+    #: The same as driven, m (None: not driven to the end in the run).
     out_m: float | None = None
     in_m: float | None = None
     #: Phase: ``slot`` (not yet left), ``out``, ``service``, ``in``, ``done`` (back) or ``gone`` (left the
@@ -57,7 +61,8 @@ class DepotRun:
     at_last: bool = False
     #: Whether the run it is on now has been routed with the traffic (on a junction it waits for a street).
     routed: bool = False
-    in_from_m: float = 0.0
+    #: Distance driven (SUMO's odometer) where the measured part of the current run began, m.
+    from_m: float | None = None
     stood_since: float | None = None
     looked_at: float = -1e9
     rerouted: int = 0
@@ -66,9 +71,10 @@ class DepotRun:
 class DepotRouter:
     """Routes the depot runs of the line vehicles in traffic (a hook of ``sim.run_sumo``)."""
 
-    def __init__(self, runs: Sequence[DepotRun]) -> None:
-        """Watch these vehicles' depot runs."""
+    def __init__(self, runs: Sequence[DepotRun], yard: Iterable[str] = ()) -> None:
+        """Watch these vehicles' depot runs; ``yard`` are the SUMO edges of the depots' yards."""
         self.runs = {r.vid: r for r in runs}
+        self.yard = frozenset(yard)
         self._running: set[str] = set()
 
     @property
@@ -85,15 +91,15 @@ class DepotRouter:
             if vid in self._running:
                 self._running.discard(vid)
                 r = self.runs[vid]
-                # Left the run at the end of its route: its last measured distance stands.
                 r.phase = "done" if r.phase == "in" else "gone"
         for vid in list(self._running):
             try:
                 self._follow(libsumo, self.runs[vid], t)
             except libsumo.TraCIException:
-                # Taken out of the run during this step (stuck, or held up at its slot).
-                self._running.discard(vid)
-                self.runs[vid].phase = "gone"
+                if vid not in libsumo.vehicle.getIDList():
+                    # Taken out of the run during this step (stuck, or held up at its slot).
+                    self._running.discard(vid)
+                    self.runs[vid].phase = "gone"
 
     def _follow(self, libsumo: Any, r: DepotRun, t: float) -> None:
         if r.phase in ("done", "gone"):
@@ -102,14 +108,17 @@ class DepotRouter:
         idx = int(libsumo.vehicle.getRouteIndex(vid))
         first, last = len(route) - r.first_from_end, len(route) - r.last_from_end
         stopped = bool(libsumo.vehicle.getStopState(vid) & 1)
+        here = str(libsumo.vehicle.getRoadID(vid))
         if r.phase == "slot":
             if stopped or float(libsumo.vehicle.getSpeed(vid)) < STANDING_MPS:
                 return
             r.phase = "out"
         if r.phase == "out":
+            if r.from_m is None and here not in self.yard and not here.startswith(":"):
+                r.from_m = float(libsumo.vehicle.getDistance(vid))  # Out of the yard.
             if idx >= first:
-                r.out_m = float(libsumo.vehicle.getDistance(vid))
-                r.phase = "service"
+                r.out_m = float(libsumo.vehicle.getDistance(vid)) - (r.from_m or 0.0)
+                r.phase, r.from_m = "service", None
             elif not r.routed:
                 # Leaving its slot: the quickest way to the first stop with the traffic as it is now.
                 r.routed = self._route(libsumo, r, t, route, idx, first)
@@ -117,18 +126,17 @@ class DepotRouter:
                 self._unjam(libsumo, r, t, route, idx, first, stopped)
             return
         if r.phase == "service":
-            # Past the last stop's street, or gone from the last stop on it.
+            # Gone from the last stop, or past its street.
             if idx == last and stopped:
                 r.at_last = True
-            if idx > last or (r.at_last and not stopped):
-                r.phase = "in"
-                r.routed = False
-                r.in_from_m = float(libsumo.vehicle.getDistance(vid))
-                r.in_m = 0.0
-            else:
+            if not (idx > last or (r.at_last and not stopped)):
                 return
-        # Pull-in: keep the distance driven, and look for another way when stuck.
-        r.in_m = float(libsumo.vehicle.getDistance(vid)) - r.in_from_m
+            r.phase, r.routed = "in", False
+        # Pull-in: measured from the last stop's street to the yard; another way when stuck.
+        if r.from_m is None and idx > last and not here.startswith(":"):
+            r.from_m = float(libsumo.vehicle.getDistance(vid))
+        if r.in_m is None and r.from_m is not None and here in self.yard:
+            r.in_m = float(libsumo.vehicle.getDistance(vid)) - r.from_m
         if stopped and idx == len(route) - 1:
             r.phase = "done"  # Parked in its slot.
         elif not r.routed:
@@ -148,8 +156,9 @@ class DepotRouter:
         elif t - r.stood_since >= JAM_S and t - r.looked_at >= REROUTE_EVERY_S:
             self._route(libsumo, r, t, route, idx, target)
 
-    @staticmethod
-    def _route(libsumo: Any, r: DepotRun, t: float, route: Sequence[str], idx: int, target: int) -> bool:
+    def _route(
+        self, libsumo: Any, r: DepotRun, t: float, route: Sequence[str], idx: int, target: int
+    ) -> bool:
         """Take the quickest way from where the vehicle is to ``route[target]``; keep the route after it.
 
         Returns:
@@ -161,12 +170,22 @@ class DepotRouter:
         if here.startswith(":") or here != route[idx]:
             return False
         r.looked_at = t
-        found = libsumo.simulation.findRoute(
-            here, route[target], vType=libsumo.vehicle.getTypeID(r.vid), routingMode=ROUTING_AGGREGATED
-        )
+        try:
+            found = libsumo.simulation.findRoute(
+                here, route[target], vType=libsumo.vehicle.getTypeID(r.vid), routingMode=ROUTING_AGGREGATED
+            )
+        except libsumo.TraCIException:
+            return True  # No way found: it keeps its route.
         edges = [str(e) for e in found.edges]
-        same = edges == list(route[idx : target + 1])
-        if not edges or edges[0] != here or edges[-1] != route[target] or same:
+        if (
+            not edges
+            or edges[0] != here
+            or edges[-1] != route[target]
+            or edges == list(route[idx : target + 1])
+        ):
+            return True
+        # Through the yards only where it was going anyway: other yard lanes may have buses parked on them.
+        if any(e in self.yard and e not in route for e in edges):
             return True
         try:
             libsumo.vehicle.setRoute(r.vid, [*edges, *route[target + 1 :]])
@@ -186,7 +205,7 @@ class DepotRouter:
                 "out_drawn_m": _mean([r.out_drawn_m for r in runs]),
                 "out_m": _mean([r.out_m for r in runs]),
                 "in_drawn_m": _mean([r.in_drawn_m for r in runs]),
-                "in_m": _mean([r.in_m for r in runs if r.phase == "done"]),
+                "in_m": _mean([r.in_m for r in runs]),
                 "rerouted": sum(r.rerouted for r in runs),
             }
         return out
@@ -197,7 +216,7 @@ def _mean(xs: Sequence[float | None]) -> float | None:
     return round(sum(vals) / len(vals), 1) if vals else None
 
 
-def router_for(vehicles: Sequence[Any]) -> DepotRouter:
+def router_for(vehicles: Sequence[Any], yard: Iterable[str] = ()) -> DepotRouter:
     """A router for the line vehicles with depot runs (``service.TransitVehicle`` with ``first_from_end``)."""
     return DepotRouter(
         [
@@ -211,5 +230,6 @@ def router_for(vehicles: Sequence[Any]) -> DepotRouter:
             )
             for v in vehicles
             if v.first_from_end > 0
-        ]
+        ],
+        yard,
     )

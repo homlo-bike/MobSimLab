@@ -59,6 +59,28 @@ def test_the_drawn_depot_runs_are_measured_but_not_driven(tmp_path: Path) -> Non
     assert v.in_drawn_m is not None and v.in_drawn_m > 400
     # The drawn run's notes do not apply: it is not followed.
     assert not any(n["msg"]["key"].startswith("road.note.pull") for n in plan.notes)
+    # It leaves its slot in time to drive the whole way out to the first stop.
+    assert v.depart <= v.trips[0] - service.READY_BEFORE_S - out_m / 8.0
+
+
+def test_a_vehicle_without_a_slot_goes_back_in_through_a_gate(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road import osm, service  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+
+    data = osm.merge_tiles(tiles())
+    d = depot()
+    d["assignments"] = []
+    ways = {"d1": osm.add_depot(data, d["network"])}
+    keep = [str(i) for i in data.ways if i >= osm.ADDED_ID_BASE]
+    osm.write(data, str(tmp_path / "streets.osm"))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False, keep)
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    depots = service.Depots(net, [d], ways)
+    plan = service.plan_line(net, line(0, "battery"), depots)
+    assert plan.problem is None and plan.vehicles
+    for v in plan.vehicles:
+        assert v.route[-1] in depots.gate_edges["d1"] and not v.parks
 
 
 def test_buses_drive_the_quickest_way_to_the_first_stop_and_back(tmp_path: Path) -> None:
@@ -177,3 +199,19 @@ def test_a_bus_takes_the_quickest_way_when_it_leaves_and_again_when_stuck_and_ke
     router.step(sumo, 100.0, 1.0)
     assert r.phase == "service" and r.out_m == 200.0
     assert router.results()[0]["out_m"] == 200.0 and router.results()[0]["out_drawn_m"] == 900.0
+
+
+def test_a_way_found_in_traffic_never_crosses_another_yard_lane() -> None:
+    sumo = _Sumo(quickest=("a", "y", "c"))
+    r = DepotRun(vid="v", line=0, first_from_end=4, last_from_end=4)
+    router = DepotRouter([r], yard={"y", "a"})
+    sumo.stopped, sumo.speed = False, 5.0
+    router.step(sumo, 10.0, 1.0)
+    # Quicker through the yard lane y, where buses may stand parked: it keeps its planned way.
+    assert sumo.route == ["a", "b", "c", "d", "e", "f"] and r.rerouted == 0 and r.routed
+    # Measured from where it leaves the yard (a) to the first stop's street.
+    sumo.index, sumo.road = 1, "b"
+    router.step(sumo, 20.0, 1.0)
+    sumo.index, sumo.road = 2, "c"
+    router.step(sumo, 30.0, 1.0)
+    assert r.phase == "service" and r.out_m == 100.0
