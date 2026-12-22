@@ -216,6 +216,8 @@ export const id: Messages = {
   "new.modes": "Moda yang akan Anda gunakan",
   "new.modesNote":
     "Hanya menentukan aturan desain dan kendaraan yang dimuat. Anda dapat menambah moda kapan saja.",
+  "new.areaNeeded": "Proyek memerlukan area sebelum dibuat.",
+  "new.areaFailed": "Proyek telah dibuat, tetapi areanya tidak dapat disimpan: {reason}. Coba lagi.",
   "new.create": "Buat dan buka",
 
   "mode.street": "Di jalan",

@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-72fe-9be4-bb3c838897be",
+  "legacyId": "alstom-coradia-lint-41-erixx",
+  "name": "Alstom Coradia LINT 41 (erixx (2-car))",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "Coradia LINT 41",
+  "variant": "erixx (2-car)",
+  "family": "Coradia LINT",
+  "manufacturerCountry": "Germany",
+  "type": "dmu",
+  "mode": "regional_rail",
+  "operators": [
+    "erixx (Lower Saxony)"
+  ],
+  "length": {
+    "value": 41.81,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "width": {
+    "value": 2.75,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "height": {
+    "value": 4.34,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "floorHeight": {
+    "value": 598,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-alstom-coradia-lint"
+      ]
+    }
+  },
+  "minRadiusHorizontal": {
+    "value": 125,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "axleLoadMax": {
+    "value": 18,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "seats": {
+    "value": 106,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "standingQuoted": {
+    "value": 120,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "standingArea": {
+    "value": 30.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ],
+    "rationale": "120 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 20.0,
+    "central": 30.0,
+    "high": 40.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.6,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "serviceDeceleration": {
+    "value": 1.1,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 1600,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://de.wikipedia.org/wiki/Alstom_Coradia_LINT",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Two-car diesel-mechanical DMU on a Jacobs bogie (B'2'B'). Seats 106 plus 23 folding seats and about 120 standing places, as given for the erixx units. Length 41.81 m for DB class 648 (42.17 m for later builds); fuel 2 x 800 L; empty mass 63.5-79 t by version, so left empty. Top speed is 120-140 km/h by order; the lower value is used. Engine power differs by order (2 x 315 to 2 x 400 kW), so left empty. Low floor 598 mm (780 mm on LINT 41/H).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

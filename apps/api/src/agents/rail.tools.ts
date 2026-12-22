@@ -753,7 +753,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     {
       title: "List existing railways",
       description:
-        "The existing railways of the project's OpenStreetMap import that the railway tool's \"Take over existing " +
+        "The existing railways of the project's OpenStreetMap import (read live for a project area without one) " +
+        "that the railway tool's \"Take over existing " +
         'railway" offers, with its Status and Kind filters: each line from junction to junction with a point inside ' +
         "the project area (kept whole), parallel tracks paired into double track, fitted with curves; its key, name, " +
         "kind, status, siding or yard, proposed mode, single or double, length, gauge, power and speed from OSM, " +
@@ -786,7 +787,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         if (!r)
           return {
             lines: [],
-            note: "The project has no OpenStreetMap import; import it first (get_map_data_status, import_osm).",
+            note:
+              "The project has no OpenStreetMap import, and its area is missing or too large to read railways live " +
+              "(over 10,000 km²); set the area (set_project_area) or import it (get_map_data_status, import_osm).",
           };
         return {
           ...r,
@@ -804,7 +807,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     {
       title: "Take over existing railways",
       description:
-        "Take existing railways of the project's OpenStreetMap import over as tracks of the railway, as the railway " +
+        "Take existing railways of the project's OpenStreetMap import (read live for a project area without one) " +
+        "over as tracks of the railway, as the railway " +
         'tool\'s "Take over existing railway" does: the lines the filters keep (or only those whose keys you give, ' +
         "from list_existing_railways), each one track between free ends with its fitted corners, radii and levels, " +
         "single or double, its power from OSM, sidings and yards as storage tracks, marked as existing (kept), with " +

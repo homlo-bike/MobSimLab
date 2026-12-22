@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaVi = {
   "aw.title": "Khu vực dự án",
   "aw.editing": "Đang sửa khu vực của {name}",
-  "aw.search": "Tìm một địa điểm để di chuyển bản đồ, ví dụ Homs",
+  "aw.search": "Tìm một địa điểm, như Homs, để đến đó và liệt kê các vùng OSM của nó",
   "aw.tools": "Công cụ vẽ",
   "aw.draw": "Vẽ đa giác",
   "aw.osm": "Khu vực OSM",
@@ -44,6 +44,11 @@ export const areaVi = {
   "aw.selectHint": "Vẽ ranh giới dự án trên bản đồ. Dữ liệu bản đồ chỉ được tải bên trong đó.",
   "aw.change": "Đổi khu vực",
   "aw.download": "khoảng {mb} MB dữ liệu bản đồ",
+  "aw.downloadNow": "Tải dữ liệu bản đồ ngay",
+  "aw.downloadNowHelp": "Khi đó các công cụ đọc đường phố, đường sắt và tòa nhà từ bản sao riêng của dự án.",
+  "aw.liveOnlyHelp":
+    "Thay vào đó các công cụ đọc OpenStreetMap trực tiếp: chậm hơn và có thể lỗi khi dịch vụ bận. Bạn có thể tải xuống sau trong Dữ liệu bản đồ.",
+  "aw.liveOnly": "dữ liệu bản đồ đọc trực tiếp",
   "aw.outline": "Đường viền khu vực dự án",
   "aw.prefsIntro":
     "Các đa giác vẽ quanh dự án. Dữ liệu bản đồ chỉ được tải bên trong chúng, theo mức chi tiết của từng đa giác.",

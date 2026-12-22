@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaSw = {
   "aw.title": "Eneo la mradi",
   "aw.editing": "Kuhariri eneo la {name}",
-  "aw.search": "Tafuta mahali ili kusogeza ramani, kama Homs",
+  "aw.search": "Tafuta mahali, kama Homs, ili uende huko na kuorodhesha maeneo yake ya OSM",
   "aw.tools": "Zana za kuchora",
   "aw.draw": "Chora poligoni",
   "aw.osm": "Eneo la OSM",
@@ -44,6 +44,11 @@ export const areaSw = {
   "aw.selectHint": "Chora mipaka ya mradi kwenye ramani. Data ya ramani hupakuliwa ndani yake tu.",
   "aw.change": "Badilisha eneo",
   "aw.download": "takriban MB {mb} za data ya ramani",
+  "aw.downloadNow": "Pakua data ya ramani sasa",
+  "aw.downloadNowHelp": "Kisha zana husoma barabara, reli na majengo kutoka nakala ya mradi wenyewe.",
+  "aw.liveOnlyHelp":
+    "Badala yake zana husoma OpenStreetMap moja kwa moja: ni polepole, na inaweza kushindwa huduma ikiwa na shughuli nyingi. Unaweza kuipakua baadaye katika Data ya ramani.",
+  "aw.liveOnly": "data ya ramani husomwa moja kwa moja",
   "aw.outline": "Muhtasari wa eneo la mradi",
   "aw.prefsIntro":
     "Poligoni zilizochorwa kuzunguka mradi. Data ya ramani hupakuliwa ndani yake tu, kwa undani wa kila poligoni.",

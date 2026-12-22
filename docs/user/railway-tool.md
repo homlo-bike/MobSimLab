@@ -207,7 +207,7 @@ Existing railways cannot be edited as they are, and their stations and signals a
 
 ### Take over existing railways
 
-The **Take over existing railway** tool (key **E**) makes the existing railways of the project area into tracks of your design. It needs the project's imported map data, and offers only the railways in it.
+The **Take over existing railway** tool (key **E**) makes the existing railways of the project area into tracks of your design. It reads the project's imported map data, and offers only the railways in it. Without an import it reads the railways of the project area live from OpenStreetMap, when the boxes round its polygons cover at most about 10,000 km².
 
 1. Pick the tool. The railways of the project area are drawn in teal on the map and listed in the panel, each as one line from junction to junction. Where a railway carries on straight with another status, for example from in use to abandoned, it stays one line, unless a buffer stop is there. Two tracks side by side become one double track. A line that starts inside the area is kept whole.
 2. Choose which **Status** (in use, under construction, disused, abandoned, heritage) and **Kind** (railway, narrow gauge, light rail, tram, metro) to take over. Click a line on the map, or its box in the list, to leave it out or take it in again.

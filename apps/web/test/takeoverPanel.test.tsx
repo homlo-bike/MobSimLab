@@ -182,7 +182,7 @@ describe("OSM rail panel", () => {
         onNoImport={onNoImport}
       />,
     );
-    await screen.findByText(/no OpenStreetMap import yet/);
+    await screen.findByText(/No railways could be read/);
     await waitFor(() => expect(onNoImport).toHaveBeenLastCalledWith(true));
   });
 });
