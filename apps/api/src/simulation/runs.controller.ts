@@ -21,7 +21,7 @@ import type { ProjectActor } from "../projects/projects.service";
 import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
-import { replayPart, simulationSettings } from "./sim-lab";
+import { dwellPlan, replayPart, simulationSettings } from "./sim-lab";
 import { ProjectRunsService } from "./project-runs";
 import { type NewSimulationRun, RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
@@ -81,6 +81,7 @@ const simulationBody = z.strictObject({
   plan: calendarPlan,
   simulation: simulationSettings,
   scenario: roadScenario.nullable(),
+  dwellPlan: dwellPlan.optional(),
 });
 
 const count = z.number().int().min(0).max(10_000_000);

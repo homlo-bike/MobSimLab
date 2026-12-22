@@ -27,6 +27,8 @@ With **Ridership estimates** checked, **Run simulation** in the Simulator runs t
 
 The riders of the latest finished full simulation with a Ridership step are the project's ridership: everything listed under [Using the results as the project's ridership](#using-the-results-as-the-projects-ridership) takes them, unless a run picked there finished later. A one-period test's quick estimate never counts.
 
+The trains of the simulation stand at each station as long as the simulation's own riders need: once the Ridership step has run, its boardings at each station (shared among the lines that call there) replace the estimate the page worked the dwells out from, as in the [Simulator](simulator.md#passenger-loads) (boardings you typed for a station still come first). The dwell of each station is the longest of the period's hours, or of the morning peak in a full simulation.
+
 ## Cycling, walking and getting to the stops
 
 The model counts what makes walking, cycling and reaching a stop easier or harder. Every value below is in **Project preferences → Demand model → Catchment**.
