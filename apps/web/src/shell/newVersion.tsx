@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import { STATIC_VIEWER } from "../static/mode";
 
@@ -12,8 +12,12 @@ const MIN_GAP_MS = 60 * 1000;
  * `/assets/index-3f2a9c.js`). Output: its address, or null when the HTML has none.
  */
 export function entryScript(html: string): string | null {
-  const tag = /<script\b[^>]*\btype="module"[^>]*>/i.exec(html)?.[0];
-  return tag ? (/\bsrc="([^"]+)"/i.exec(tag)?.[1] ?? null) : null;
+  for (const [tag] of html.matchAll(/<script\b[^>]*>/gi)) {
+    if (!/\btype="module"/i.test(tag)) continue;
+    const src = /\bsrc="([^"]+)"/i.exec(tag)?.[1];
+    if (src) return src;
+  }
+  return null;
 }
 
 /**
@@ -59,19 +63,36 @@ export function useNewVersion(enabled = import.meta.env.PROD && !STATIC_VIEWER):
   return newer;
 }
 
-/** Shown once the app was updated while this page was open: reload now, or later. */
+/**
+ * Shown once the app was updated while this page was open: reload now, or later. The text is an alert, so a screen
+ * reader reads it out as the bar appears; Later sends focus back to where it was before it moved into the bar.
+ */
 export function NewVersionBar({ enabled }: { enabled?: boolean }) {
   const { t } = useI18n();
   const newer = useNewVersion(enabled);
   const [later, setLater] = useState(false);
+  const before = useRef<HTMLElement | null>(null);
   if (!newer || later) return null;
   return (
     <div
-      role="status"
+      onFocus={(e) => {
+        const from = e.relatedTarget;
+        if (from instanceof HTMLElement && !e.currentTarget.contains(from)) before.current = from;
+      }}
       className="fixed inset-x-0 bottom-0 z-[59] flex flex-wrap items-center gap-3 border-t border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-950 shadow-md"
     >
-      <p className="min-w-48 flex-1">{t("update.ready")}</p>
-      <button type="button" className="btn min-h-10" onClick={() => setLater(true)}>
+      <p role="alert" className="min-w-48 flex-1">
+        {t("update.ready")}
+      </p>
+      <button
+        type="button"
+        className="btn min-h-10"
+        onClick={() => {
+          setLater(true);
+          const back = before.current;
+          if (back?.isConnected) back.focus();
+        }}
+      >
         {t("update.later")}
       </button>
       <button type="button" className="btn btn-pri min-h-10" onClick={() => window.location.reload()}>

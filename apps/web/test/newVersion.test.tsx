@@ -28,18 +28,30 @@ describe("app updated while a page is open", () => {
   it("reads the entry script of a page", () => {
     expect(entryScript(page("/assets/index-3f2a.js"))).toBe("/assets/index-3f2a.js");
     expect(entryScript("<html></html>")).toBeNull();
+    expect(entryScript(`<script type="module">init()</script>${page("/assets/index-9b.js")}`)).toBe("/assets/index-9b.js");
   });
 
   it("offers a reload once the server serves another build, and can wait for later", async () => {
     const f = served("/assets/index-new.js");
-    render(<NewVersionBar enabled />);
+    render(
+      <>
+        <button type="button">Map</button>
+        <NewVersionBar enabled />
+      </>,
+    );
     await act(async () => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
     expect(f).toHaveBeenCalledWith("/", expect.objectContaining({ cache: "no-store" }));
-    expect((await screen.findByRole("status")).textContent).toContain("MobSimLab was updated");
-    fireEvent.click(screen.getByRole("button", { name: "Later" }));
-    expect(screen.queryByRole("status")).toBeNull();
+    expect((await screen.findByRole("alert")).textContent).toContain("MobSimLab was updated");
+    const map = screen.getByRole("button", { name: "Map" });
+    const later = screen.getByRole("button", { name: "Later" });
+    map.focus();
+    fireEvent.focus(later, { relatedTarget: map });
+    later.focus();
+    fireEvent.click(later);
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(document.activeElement).toBe(map);
   });
 
   it("stays quiet while the same build is served", async () => {
@@ -49,6 +61,6 @@ describe("app updated while a page is open", () => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
     expect(f).toHaveBeenCalled();
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });
