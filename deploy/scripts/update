@@ -303,22 +303,23 @@ prune_backups() {
 
 # Removes images this script built (mobsimlab:<name>-<7-hex commit>) beyond the newest `keep`, never the one
 # running nor the one before it (kept to go back to). An image a container still uses is refused by Docker and
-# kept. Other images of the mobsimlab repository (built by hand) are left alone.
+# kept. Other images of the mobsimlab repository (built by hand) are left alone. Each Docker call has a time limit,
+# as everywhere in this script, so a Docker that stops answering cannot hold the update lock.
 prune_images() {
   local running="$1" keep="$2" ref n=0 failed=0
   [ "$keep" -gt 0 ] || return 0
   # Newest first, as docker image ls lists them.
   while IFS= read -r ref; do
     [[ "$ref" =~ ^mobsimlab:[A-Za-z0-9_.-]+-[0-9a-f]{7}$ ]] || continue
-    [ -n "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref" 2>/dev/null)" ] \
+    [ -n "$(run_timeout 1 docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref" 2>/dev/null)" ] \
       || continue
     [ "$ref" = "$running" ] && continue
     n=$((n + 1))
     [ "$n" -le "$keep" ] && continue
     [ "$ref" = "${PREV_IMAGE:-}" ] && continue
     echo "Removing old image $ref"
-    docker image rm "$ref" > /dev/null || failed=1
-  done < <(docker image ls mobsimlab --format '{{.Repository}}:{{.Tag}}')
+    run_timeout 2 docker image rm "$ref" > /dev/null || failed=1
+  done < <(run_timeout 1 docker image ls mobsimlab --format '{{.Repository}}:{{.Tag}}')
   return "$failed"
 }
 
