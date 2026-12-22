@@ -241,3 +241,29 @@ def test_schematic_on_a_vehicle_without_length_is_reported_not_crashed(repo: Pat
     )
     edit(f, lambda r: (r.update(schematic=SCHEMATIC | {"file": svg}), r.pop("length")))
     assert any("no valid length" in p for p in check.check(repo))
+
+
+def test_sections_must_add_up_and_keep_wheels_inside(repo: Path) -> None:
+    f = first(repo)
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    length, sources = rec["length"]["value"], rec["length"]["sources"]
+    front, rear = round(length * 0.6, 3), round(length * 0.4 - 0.8, 3)
+    good = [
+        {"length": front, "wheels": [1.0, front - 1.0], "joint": "articulation"},
+        {"length": rear, "wheels": [rear - 1.0]},
+    ]
+
+    def put(value: list) -> None:
+        q = {"value": value, "unit": "m", "assumed": False, "basis": "cited", "sources": sources}
+        edit(f, lambda r: r.setdefault("consist", {}).update(sections=q))
+
+    put(good)
+    assert not any("consist.sections" in p for p in check.check(repo))
+    put([good[0] | {"wheels": [front + 1]}, good[1]])
+    assert any("outside" in p for p in check.check(repo))
+    put([{"length": front, "wheels": []}, good[1]])
+    assert any("no joint" in p for p in check.check(repo))
+    put([good[0], {"length": rear + 5, "wheels": []}])
+    assert any("add up to" in p for p in check.check(repo))
+    put([{"length": front}, "not a section"])
+    assert any("consist" in p for p in check.check(repo))  # reported by the schema, no crash
