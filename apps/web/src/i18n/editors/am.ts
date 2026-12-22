@@ -504,7 +504,8 @@ export const editorsAm = {
     "በፕሮጀክቱ ክልል ውስጥ ያሉ የባቡር መስመሮች ይታያሉ። መስመርን ለማስወጣት ወይም ለማካተት ጠቅ ያድርጉ፤ ከዚያም በፓነሉ ውስጥ ይረከቡ።",
   "rail.takeover.title": "OSM ሐዲድ",
   "rail.takeover.loading": "ባቡሮችን በማንበብ ላይ…",
-  "rail.takeover.noImport": "ፕሮጀክቱ ገና የOpenStreetMap ማስገቢያ የለውም። መጀመሪያ የፕሮጀክቱን ክልል የካርታ ውሂብ ያስገቡ።",
+  "rail.takeover.noImport":
+    "ምንም የባቡር መስመር ሊነበብ አልቻለም። ፕሮጀክቱ የOpenStreetMap ማስመጣት የለውም፣ ቦታውም የለም ወይም በቀጥታ ለማንበብ በጣም ትልቅ ነው (ከ10,000 ኪ.ሜ² በላይ)። የፕሮጀክቱን ቦታ ይሳሉ፣ ወይም የካርታ ውሂቡን በካርታ ውሂብ ውስጥ ያስመጡ።",
   "rail.takeover.status": "ሁኔታ",
   "rail.takeover.kind": "አይነት",
   "rail.takeover.kind.rail": "የባቡር መስመር",
