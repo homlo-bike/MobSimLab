@@ -386,6 +386,53 @@ describe("Street line editor", () => {
     expect(engine.insertPoint).toHaveBeenCalledWith(1, [7.416, 43.734], "via");
   });
 
+  it("pulls a via point out of the line with a finger, and a tap or a pinch adds none", async () => {
+    const { engine, handlers, map } = await openedWithMap();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    const boxes: unknown[] = [];
+    const dragPan = { disable: vi.fn(), enable: vi.fn() };
+    Object.assign(map, {
+      getLayer: () => ({}),
+      queryRenderedFeatures: (box: unknown) => {
+        boxes.push(box);
+        return [{ properties: { index: 0 } }];
+      },
+      dragPan,
+    });
+    fireEvent.keyDown(window, { key: "v" });
+    const canvas = document.createElement("canvas");
+    const preventDefault = vi.fn();
+    const touch = (type: string, x: number, fingers: number) =>
+      act(() =>
+        handlers.get(type)!({
+          point: { x, y: 10 },
+          lngLat: { lng: 7.416, lat: 43.734 },
+          originalEvent: { target: canvas, touches: { length: fingers } },
+          preventDefault,
+        }),
+      );
+    // A tap: no via point, and the line is hit 10 px either side of the finger (the hit layer adds 12).
+    touch("touchstart", 10, 1);
+    expect(boxes.at(-1)).toEqual([
+      [0, 0],
+      [20, 20],
+    ]);
+    expect(preventDefault).toHaveBeenCalled();
+    expect(dragPan.disable).toHaveBeenCalled();
+    touch("touchend", 14, 0);
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    expect(dragPan.enable).toHaveBeenCalled();
+    // A second finger: a pinch, not a pull.
+    touch("touchstart", 10, 1);
+    touch("touchstart", 10, 2);
+    touch("touchend", 80, 0);
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    // A drag: a new via point where the finger lifts.
+    touch("touchstart", 10, 1);
+    touch("touchend", 80, 0);
+    expect(engine.insertPoint).toHaveBeenCalledWith(1, [7.416, 43.734], "via");
+  });
+
   it("promotes a via point to a stop and deletes points", async () => {
     const { engine } = await opened();
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
