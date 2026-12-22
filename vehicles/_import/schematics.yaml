@@ -5,8 +5,9 @@ alstom-metropolis-amsterdam-m5-6-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: "2026-12-22"
-  note: "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery."
+  note: "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery. No dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents and Railway Gazette. Alstom confirms eight doors per car (four per side) and open gangways."
   references:
+  - https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam
   - https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg
   - https://commons.wikimedia.org/wiki/File:GVB_metro_M5,_109.jpg
   - https://commons.wikimedia.org/wiki/File:Amsterdam_Metro_M5_139-140,_2024.jpg
@@ -21,8 +22,9 @@ alstom-metropolis-sydney-6-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: "2026-12-22"
-  note: "Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record."
+  note: "Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record. No dimensioned drawing found; searched Alstom, Sydney Metro and Transport for NSW standards. The Sydney Metro train fact sheet confirms the double doors and the walk-through train."
   references:
+  - https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf
   - https://commons.wikimedia.org/wiki/File:0402_Chatswood,_2019_(01).jpg
   - https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock
   review:

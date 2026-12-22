@@ -42,16 +42,6 @@
   kind: primary
   date: '2003-04-29'
   note: Read from the document, 2026-12-22.
-- id: alstom-environmental-product-declaration-sydney
-  title: Environmental Product Declaration, Sydney Metro Metropolis train
-  publisher: Alstom (EPD International)
-  url: https://api.environdec.com/api/v1/EPDLibrary/Files/32a46be5-fc8c-47cc-1b8a-08da2ccce1bd/Data
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-11-16'
-  checked_via: search-snippet
-  kind: primary
-  note: Floor height read from a search-result extract of the document, 2026-11-16.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com
@@ -1230,6 +1220,26 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: wikimedia-commons-gvb-m5-107-108-and-109-110-line-53-vense
+  title: GVB M5 107-108 and 109-110, line 53, Venserpolder (side photo)
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: wikimedia-commons-sydney-metro-set-at-chatswood-2019-side
+  title: Sydney Metro set at Chatswood, 2019 (side photo)
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:0402_Chatswood,_2019_(01).jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: wikipedia-17000-tokyo-metro-17000-series
   title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
   publisher: Wikipedia (Japanese)

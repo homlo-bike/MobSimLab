@@ -43,15 +43,6 @@
       "wp-sydney-metro-metropolis-stock"
     ]
   },
-  "floorHeight": {
-    "value": 1200,
-    "unit": "mm",
-    "assumed": false,
-    "basis": "cited",
-    "sources": [
-      "alstom-environmental-product-declaration-sydney"
-    ]
-  },
   "consist": {
     "carLengths": {
       "value": [
@@ -77,6 +68,64 @@
       "sources": [
         "wp-sydney-metro-metropolis-stock"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.03,
+          "wheels": [
+            4.2,
+            17.65
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 20.03,
+          "wheels": [
+            2.38,
+            15.83
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikimedia-commons-sydney-metro-set-at-chatswood-2019-side"
+      ],
+      "rationale": "No dimensioned drawing found (searched Alstom, Sydney Metro, Transport for NSW). Car lengths as catalogued less the open gangway; bogie centres read off side photos against those lengths. Six cars on their own bogies, open gangways."
     }
   },
   "doorsPerSide": {
@@ -212,8 +261,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record.",
+    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record. No dimensioned drawing found; searched Alstom, Sydney Metro and Transport for NSW standards. The Sydney Metro train fact sheet confirms the double doors and the walk-through train.",
     "references": [
+      "https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf",
       "https://commons.wikimedia.org/wiki/File:0402_Chatswood,_2019_(01).jpg",
       "https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock"
     ],

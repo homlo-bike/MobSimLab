@@ -86,6 +86,64 @@
       "sources": [
         "wp-m5-amsterdam-metro"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.096,
+          "wheels": [
+            2.9,
+            17.746
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 18.49,
+          "wheels": [
+            2.35,
+            16.14
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 18.49,
+          "wheels": [
+            2.35,
+            16.14
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 18.49,
+          "wheels": [
+            2.35,
+            16.14
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 18.49,
+          "wheels": [
+            2.35,
+            16.14
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 20.096,
+          "wheels": [
+            2.35,
+            17.196
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikimedia-commons-gvb-m5-107-108-and-109-110-line-53-vense"
+      ],
+      "rationale": "No dimensioned drawing found (searched Alstom, GVB, TenderNed, Railway Gazette). Car lengths as catalogued less the open gangway; bogie centres read off side photos against those lengths. Six cars on their own bogies, open gangways."
     }
   },
   "doorsPerSide": {
@@ -213,8 +271,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery.",
+    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery. No dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents and Railway Gazette. Alstom confirms eight doors per car (four per side) and open gangways.",
     "references": [
+      "https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam",
       "https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg",
       "https://commons.wikimedia.org/wiki/File:GVB_metro_M5,_109.jpg",
       "https://commons.wikimedia.org/wiki/File:Amsterdam_Metro_M5_139-140,_2024.jpg",
