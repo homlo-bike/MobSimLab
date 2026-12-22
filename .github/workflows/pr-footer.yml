@@ -19,6 +19,8 @@ concurrency:
 jobs:
   text:
     name: No attribution footer
+    # Editing the description of a closed pull request starts a run too; those need nothing.
+    if: github.event.pull_request.state == 'open'
     runs-on: ubuntu-24.04
     permissions:
       pull-requests: write
