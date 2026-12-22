@@ -2115,8 +2115,10 @@ export const editorsEs = {
   "suggest.computing": "Esbozando líneas…",
   "suggest.fromDemand":
     "De la ejecución de demanda del {date}: viajes entre zonas que el transporte público atiende mal.",
+  "suggest.fromSimulation":
+    "De la simulación del {date}: viajes entre zonas que el transporte público atiende mal.",
   "suggest.fromEstimate":
-    "Estimación sin calibrar: no hay ninguna ejecución de demanda terminada con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una ejecución de demanda (sección Demanda) da mejores esbozos.",
+    "Estimación sin calibrar: no hay ninguna simulación completa ni ejecución de demanda con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una simulación completa con «Demanda de viajeros» da mejores esbozos.",
   "suggest.areaProject": "el área del proyecto",
   "suggest.areaView": "la vista del mapa",
   "suggest.noArea": "No hay área que mirar: dibuje el área del proyecto o mueva el mapa.",

@@ -2167,8 +2167,10 @@ export const editorsPl = {
   "suggest.computing": "Szkicowanie linii…",
   "suggest.fromDemand":
     "Z przebiegu popytu z {date}: podróże między strefami źle obsługiwane przez transport publiczny.",
+  "suggest.fromSimulation":
+    "Z symulacji z {date}: podróże między strefami źle obsługiwane przez transport publiczny.",
   "suggest.fromEstimate":
-    "Szacunek, nieskalibrowany: nie ma zakończonego przebiegu popytu ze środkami stref, więc podróże rozkładane są według miejsc zamieszkania w {area}. Przebieg popytu (sekcja Popyt) daje lepsze szkice.",
+    "Szacunek, nieskalibrowany: nie ma pełnej symulacji ani przebiegu popytu ze środkami stref, więc podróże rozkładane są według miejsc zamieszkania w {area}. Pełna symulacja z krokiem „Pasażerowie” daje lepsze szkice.",
   "suggest.areaProject": "obszarze projektu",
   "suggest.areaView": "widoku mapy",
   "suggest.noArea": "Nie ma obszaru do przejrzenia: narysuj obszar projektu albo przesuń mapę.",

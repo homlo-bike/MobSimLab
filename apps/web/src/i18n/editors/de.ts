@@ -2136,8 +2136,10 @@ export const editorsDe = {
   "suggest.computing": "Linien entwerfen…",
   "suggest.fromDemand":
     "Aus dem Nachfragelauf vom {date}: Fahrten zwischen Zonen, die der öffentliche Verkehr schlecht bedient.",
+  "suggest.fromSimulation":
+    "Aus der Simulation vom {date}: Fahrten zwischen Zonen, die der öffentliche Verkehr schlecht bedient.",
   "suggest.fromEstimate":
-    "Schätzung, nicht kalibriert: Es gibt keinen fertigen Nachfragelauf mit Zonenmittelpunkten, daher werden die Fahrten aus den Wohnorten in {area} verteilt. Ein Nachfragelauf (Bereich Nachfrage) gibt bessere Entwürfe.",
+    "Schätzung, nicht kalibriert: Es gibt keine vollständige Simulation und keinen Nachfragelauf mit Zonenmittelpunkten, daher werden die Fahrten aus den Wohnorten in {area} verteilt. Eine vollständige Simulation mit „Fahrgastzahlen“ gibt bessere Entwürfe.",
   "suggest.areaProject": "dem Projektgebiet",
   "suggest.areaView": "der Kartenansicht",
   "suggest.noArea":

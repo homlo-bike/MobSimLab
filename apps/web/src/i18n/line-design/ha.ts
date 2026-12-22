@@ -6,11 +6,11 @@ export const lineDesignHa = {
   "console.run.lineDesign": "Tsarin hanya",
   "ld.title": "Tsara hanyoyi da tazarar tafiya",
   "ld.intro":
-    "Yana ba da shawarar hanyoyin irin na bas a kan tituna da tazarar tafiyarsu daga tafiye-tafiyen aikin buƙata da ya kammala, cikin iyakar yawan motoci ko kuɗin gudanarwa. Kowane zaɓi yana samun maki kan lokacin tafiya, sauye-sauye, isa da kuɗin gudanarwa tare da nauyin da ke ƙasa; za a iya ajiye mafi kyau a matsayin yanayi.",
+    "Yana ba da shawarar hanyoyin irin na bas a kan tituna da tazarar tafiyarsu daga tafiye-tafiyen tsarin buƙata na cikakken kwaikwayo na ƙarshe, cikin iyakar yawan motoci ko kuɗin gudanarwa. Kowane zaɓi yana samun maki kan lokacin tafiya, sauye-sauye, isa da kuɗin gudanarwa tare da nauyin da ke ƙasa; za a iya ajiye mafi kyau a matsayin yanayi.",
   "ld.needDemand":
-    "Fara gudanar da tsarin buƙata: tsarin yana amfani da tafiye-tafiyen aikin buƙata da ya kammala.",
-  "ld.demandRun": "Aikin buƙata",
-  "ld.runOption": "{date} · yankuna {zones}",
+    'Fara gudanar da cikakken kwaikwayo tare da "Yawan fasinjoji": tsarin yana amfani da tafiye-tafiyen tsarin buƙatarsa.',
+  "ld.fromSimulation": "Tafiye-tafiyen kwaikwayon {date}.",
+  "ld.fromDemandRun": "Tafiye-tafiyen aikin buƙata na {date}.",
   "ld.mode": "Nau'in sababbin hanyoyi",
   "ld.existing": "Hanyoyin titi da aka riga aka zana",
   "ld.keep": "A ajiye su a ƙara sababbin hanyoyi",

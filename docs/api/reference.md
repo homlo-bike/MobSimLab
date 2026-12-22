@@ -3381,6 +3381,20 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/octet-stream): OK.
 
+### `GET /api/projects/{id}/simulation-runs/line-design/basis`
+
+The run a line design takes its trips from
+
+The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ## Street photos
 
 Street-level photos near a point.

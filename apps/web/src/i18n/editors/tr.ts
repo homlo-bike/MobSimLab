@@ -2064,8 +2064,10 @@ export const editorsTr = {
   "suggest.computing": "Hatlar çiziliyor…",
   "suggest.fromDemand":
     "{date} tarihli talep çalıştırmasından: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
+  "suggest.fromSimulation":
+    "{date} tarihli simülasyondan: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
   "suggest.fromEstimate":
-    "Tahmin, kalibre edilmemiş: bölge merkezli tamamlanmış bir talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. Bir talep çalıştırması (Talep bölümü) daha iyi taslaklar verir.",
+    "Tahmin, kalibre edilmemiş: bölge merkezli bir tam simülasyon ya da talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. «Yolcu sayısı» açık bir tam simülasyon daha iyi taslaklar verir.",
   "suggest.areaProject": "proje alanı",
   "suggest.areaView": "harita görünümü",
   "suggest.noArea": "Bakılacak alan yok: proje alanını çizin ya da haritayı kaydırın.",

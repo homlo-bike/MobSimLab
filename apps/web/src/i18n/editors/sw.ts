@@ -2100,8 +2100,10 @@ export const editorsSw = {
   "suggest.computing": "Inachora rasimu za njia…",
   "suggest.fromDemand":
     "Kutoka uendeshaji wa mahitaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
+  "suggest.fromSimulation":
+    "Kutoka uigaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
   "suggest.fromEstimate":
-    "Makadirio, hayajasawazishwa: hakuna uendeshaji wa mahitaji uliokamilika wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uendeshaji wa mahitaji (sehemu ya Mahitaji) hutoa rasimu bora zaidi.",
+    'Makadirio, hayajasawazishwa: hakuna uigaji kamili wala uendeshaji wa mahitaji wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uigaji kamili na "Idadi ya abiria" hutoa rasimu bora zaidi.',
   "suggest.areaProject": "eneo la mradi",
   "suggest.areaView": "mwonekano wa ramani",
   "suggest.noArea": "Hakuna eneo la kuangalia: chora eneo la mradi au sogeza ramani.",

@@ -2112,8 +2112,10 @@ export const editorsUz = {
   "suggest.computing": "Yo'nalish loyihalari chizilmoqda…",
   "suggest.fromDemand":
     "{date} talab hisobidan: jamoat transporti yomon xizmat ko'rsatadigan hududlar orasidagi safarlar.",
+  "suggest.fromSimulation":
+    "{date} simulyatsiyasidan: jamoat transporti yomon xizmat koʻrsatadigan hududlar orasidagi safarlar.",
   "suggest.fromEstimate":
-    "Taxmin, kalibrlanmagan: hudud markazlari bor tugallangan talab hisobi yo'q, shuning uchun safarlar {area} ichida odamlar yashaydigan joylardan taqsimlanadi. Talab hisobi (Talab bo'limi) yaxshiroq loyihalar beradi.",
+    "Taxmin, kalibrlanmagan: hudud markazlari bor toʻliq simulyatsiya ham, talab hisobi ham yoʻq, shuning uchun safarlar {area} ichida odamlar yashaydigan joylardan taqsimlanadi. «Yoʻlovchilar oqimi» yoqilgan toʻliq simulyatsiya yaxshiroq loyihalar beradi.",
   "suggest.areaProject": "loyiha hududi",
   "suggest.areaView": "xarita ko'rinishi",
   "suggest.noArea": "Ko'riladigan hudud yo'q: loyiha hududini chizing yoki xaritani suring.",

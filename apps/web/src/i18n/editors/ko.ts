@@ -2007,8 +2007,9 @@ export const editorsKo = {
   "suggest.loadingPeople": "거주지를 불러오는 중…",
   "suggest.computing": "노선 초안을 그리는 중…",
   "suggest.fromDemand": "{date} 수요 분석에서: 대중교통 서비스가 나쁜 존 간 통행.",
+  "suggest.fromSimulation": "{date} 시뮬레이션에서: 대중교통 서비스가 나쁜 존 간 통행.",
   "suggest.fromEstimate":
-    "추정, 보정 안 됨: 존 중심이 있는 완료된 수요 분석이 없어 {area}의 거주지에서 통행을 나눴습니다. 수요 분석(수요 섹션)을 하면 더 나은 초안이 나옵니다.",
+    "추정, 보정 안 됨: 존 중심이 있는 전체 시뮬레이션이나 수요 분석이 없어 {area}의 거주지에서 통행을 나눴습니다. '이용객 수'를 켠 전체 시뮬레이션을 하면 더 나은 초안이 나옵니다.",
   "suggest.areaProject": "프로젝트 영역",
   "suggest.areaView": "지도 화면",
   "suggest.noArea": "볼 영역이 없습니다. 프로젝트 영역을 그리거나 지도를 옮기세요.",
