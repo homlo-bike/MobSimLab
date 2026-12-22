@@ -53,8 +53,11 @@ export interface CheckGroup {
 
 interface Store {
   publish: (source: string, label: string, items: CheckItem[], context?: string) => void;
-  /** Checks of a closed tool found elsewhere (a run that built its drawing): kept until the tool reports its own. */
-  report: (source: string, label: string, items: CheckItem[]) => void;
+  /**
+   * The errors of a closed tool's drawing, found by something else that built it (a run): they replace the errors
+   * the tool had when it closed (none: the drawing has none now), until the tool reports its own.
+   */
+  report: (source: string, label: string, errors: CheckItem[]) => void;
   retire: (source: string) => void;
   groups: CheckGroup[];
   /** Opens a closed tool again and shows the check once its tool reports it; null when tools cannot be opened. */
@@ -100,17 +103,19 @@ export function ChecksProvider({
       }
     }
   }, []);
-  const report = useCallback((source: string, label: string, items: CheckItem[]) => {
+  const report = useCallback((source: string, label: string, errors: CheckItem[]) => {
     setGroups((gs) => {
       const i = gs.findIndex((g) => g.source === source);
       // The open tool's own checks are current.
       if (i >= 0 && gs[i]!.live) return gs;
-      const next = {
-        source,
-        label,
-        items: items.map((x) => ({ ...x, onShow: undefined, fixes: undefined })),
-        live: false,
-      };
+      // The build's errors take the place of the errors the tool had when it closed; its warnings, information
+      // and accepted findings stay as they were.
+      const items = [
+        ...errors.map((x) => ({ ...x, onShow: undefined, fixes: undefined })),
+        ...(i >= 0 ? gs[i]!.items.filter((x) => x.severity !== "error") : []),
+      ];
+      if (!items.length) return i < 0 ? gs : gs.filter((_, k) => k !== i);
+      const next = { ...(i >= 0 ? gs[i]! : {}), source, label, items, live: false };
       return i < 0 ? [...gs, next] : gs.map((g, k) => (k === i ? next : g));
     });
   }, []);
@@ -170,11 +175,12 @@ export function useCheckGroups(): CheckGroup[] {
 }
 
 /**
- * Purpose: put the checks of a closed tool, found by something else that built its drawing, in the Checks list (so
- * it does not say "0 errors" while a run refuses the drawing for its errors, SIM-1); the tool's own checks replace
- * them once it is open. A no-op outside a project.
+ * Purpose: put the errors of a closed tool's drawing, found by something else that built it, in the Checks list (so
+ * it does not say "0 errors" while a run refuses the drawing for its errors, SIM-1), in place of the errors the tool
+ * had when it closed; an empty list says the drawing has none now. The tool's own checks replace them once it is
+ * open. A no-op outside a project.
  */
-export function useReportChecks(): (source: string, label: string, items: CheckItem[]) => void {
+export function useReportChecks(): (source: string, label: string, errors: CheckItem[]) => void {
   return useContext(ChecksContext)?.report ?? noReport;
 }
 

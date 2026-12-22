@@ -271,12 +271,37 @@ describe("vehicle blocks", () => {
       [1, 6 * H],
       [2, 7 * H],
     ]);
-    // A train that runs both lines is listed under the line the planner gives it, once (DAM-N3).
-    const shared = { vehicle: 5, line: "M2", runs: [r("M1", "service", 8 * H), r("M2", "service", 9 * H)] };
-    const own = [{ ...shared, line: "M1", vehicle: 6 }];
-    expect(railBlocks([shared], "M1", "M1", "metro")).toEqual([]);
-    expect(railBlocks([shared], "M2", "M2", "metro")).toHaveLength(1);
-    expect(railBlocks(own, "M1", "M1", "metro")).toHaveLength(1);
+    // A train that runs both lines is in the fleet of the line the planner gives it, once; each line counts only
+    // its own trips of it, and the depot runs go to the line it belongs to (DAM-N3, code review).
+    const shared = {
+      vehicle: 5,
+      line: "M2",
+      runs: [
+        r("M2", "pull_out", 7 * H),
+        r("M1", "service", 8 * H),
+        r("M2", "service", 9 * H),
+        r("M2", "service", 10 * H),
+      ],
+    };
+    const m1 = railBlocks([shared], "M1", "M1", "metro");
+    const m2 = railBlocks([shared], "M2", "M2", "metro");
+    expect(m1).toHaveLength(1);
+    expect(m1[0]!.shared).toBe(true);
+    expect(fleetRow("M1", "metro", m1, 0.15)).toMatchObject({
+      blocks: 0,
+      fleet: 0,
+      trips: 1,
+      serviceKm: 5,
+      emptyKm: 0,
+    });
+    expect(fleetRow("M2", "metro", m2, 0.15)).toMatchObject({
+      blocks: 1,
+      fleet: 2,
+      trips: 2,
+      serviceKm: 10,
+      emptyKm: 5,
+    });
+    expect(fleetRow("M1", "metro", m1, 0.15).vehicleHours).toBeCloseTo(600 / 3600);
   });
 });
 

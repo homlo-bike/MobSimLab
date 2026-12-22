@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   hasFullSimulation,
@@ -14,7 +14,7 @@ import type { buildDrawnNetwork } from "../src/features/capacity/drawn";
 import { replayLayout, SimLabTest } from "../src/features/sim-lab/SimLabTest";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { withSimulationYears } from "../src/workspace/calendar";
-import { ChecksProvider, useCheckGroups } from "../src/shell/checks";
+import { ChecksProvider, useCheckGroups, usePublishChecks, useReportChecks } from "../src/shell/checks";
 import type { IssueView, Network } from "../src/features/railways/types";
 
 afterEach(cleanup);
@@ -276,7 +276,44 @@ describe("a railway drawing with errors", () => {
     expect(api.sent).toHaveLength(0);
     const rail = groups.find((g) => g.source === "rail");
     expect(rail?.live).toBe(false);
-    expect(rail?.items.map((i) => [i.severity, i.text])).toEqual([["error", ERROR.text]]);
+    expect(rail?.items.map((i) => [i.severity, i.text, i.rule])).toEqual([["error", ERROR.text, undefined]]);
+  });
+
+  it("keeps the tool's last warnings, and takes the errors back once a run builds without them (code review)", async () => {
+    const warning = {
+      severity: "warning" as const,
+      text: "Curve radius 33 m is below the recommended 50 m.",
+    };
+    let report: ReturnType<typeof useReportChecks> = () => {};
+    let groups: ReturnType<typeof useCheckGroups> = [];
+    function Probe() {
+      groups = useCheckGroups();
+      report = useReportChecks();
+      return null;
+    }
+    function Tool() {
+      usePublishChecks("rail", "Railway", [{ severity: "error", text: "old error" }, warning]);
+      return null;
+    }
+    const { rerender } = render(
+      <ChecksProvider>
+        <Probe />
+        <Tool />
+      </ChecksProvider>,
+    );
+    // The tool closes: its checks stay, not live.
+    rerender(
+      <ChecksProvider>
+        <Probe />
+      </ChecksProvider>,
+    );
+    act(() => report("rail", "Railway", [{ severity: "error", text: ERROR.text }]));
+    expect(groups.find((g) => g.source === "rail")?.items.map((i) => i.text)).toEqual([
+      ERROR.text,
+      warning.text,
+    ]);
+    act(() => report("rail", "Railway", []));
+    expect(groups.find((g) => g.source === "rail")?.items.map((i) => i.text)).toEqual([warning.text]);
   });
 });
 

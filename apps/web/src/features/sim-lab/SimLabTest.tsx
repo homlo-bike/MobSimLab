@@ -51,7 +51,6 @@ import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
 import { useReportChecks } from "../../shell/checks";
-import { ruleOfMessage } from "../../workspace/checkRules";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
 import {
   calendarFrom,
@@ -387,16 +386,17 @@ export function SimLabTest({
         setError(t("capacity.drawn.errors"));
         const texts = input.errors.map((i) => engineText(i));
         setDrawnErrors(texts);
+        // Without their design rule: the project's check settings must not hide or soften an error that stops the
+        // build, or Checks would again say "0 errors" while the run refuses.
         reportChecks(
           "rail",
           t("checks.railway"),
-          input.errors.map((i, k) => {
-            const rule = ruleOfMessage(i.msg?.key);
-            return { severity: "error" as const, text: texts[k]!, ...(rule ? { rule } : {}) };
-          }),
+          texts.map((text) => ({ severity: "error" as const, text })),
         );
         return;
       }
+      // Built without errors: errors reported by an earlier run, or left from the railway tool, are gone.
+      if (railway?.tracks.length) reportChecks("rail", t("checks.railway"), []);
       setCannotRun(input.cannotRun);
       let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
