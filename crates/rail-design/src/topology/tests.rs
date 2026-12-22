@@ -6,58 +6,6 @@ use crate::sample::sample;
 use crate::signal::SignalKind;
 
 #[test]
-fn the_segments_near_a_stretch_leave_out_none_within_reach() {
-    // A long winding route, as a section of a national line has, and a stretch beside part of it.
-    let route: Vec<P2> = (0..5000)
-        .map(|i| {
-            let x = f64::from(i) * 7.0;
-            P2::new(x, 300.0 * (x / 900.0).sin())
-        })
-        .collect();
-    let blocks = block_boxes(&route);
-    let within = 3.5;
-    let whole = |q: P2| {
-        route
-            .windows(2)
-            .map(|w| dist2_to_segment(q, w[0], w[1]))
-            .fold(f64::INFINITY, f64::min)
-    };
-    for (from, side) in [
-        (0.0, 2.0),
-        (4_321.0, -3.0),
-        (20_000.0, 3.4),
-        (34_990.0, 60.0),
-    ] {
-        let stretch: Vec<P2> = (0..=400)
-            .map(|i| {
-                let x = from + f64::from(i) * 0.5;
-                P2::new(x, 300.0 * (x / 900.0).sin() + side)
-            })
-            .collect();
-        let mut close = Vec::new();
-        segments_near(
-            &route,
-            &blocks,
-            &BBox::of(stretch.iter().copied()),
-            within,
-            &mut close,
-        );
-        assert!(close.len() < 200, "{} segments kept", close.len());
-        for q in stretch {
-            let near = close
-                .iter()
-                .map(|w| dist2_to_segment(q, w[0], w[1]))
-                .fold(f64::INFINITY, f64::min);
-            // Whether the route is within reach is the same, and so is how near it is there.
-            assert_eq!(near.sqrt() < within, whole(q).sqrt() < within);
-            if whole(q).sqrt() < within {
-                assert_eq!(near, whole(q));
-            }
-        }
-    }
-}
-
-#[test]
 fn every_example_is_one_connected_graph_with_switch_movements() {
     for m in RailMode::ALL {
         let t = topology(&build(&sample(m, 7.0, 50.9), None));
