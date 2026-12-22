@@ -18,6 +18,12 @@ export const simlabRu: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Движение, {day}",
   "simlab.step.capacity": "Вместимость, {period}",
   "simlab.step.road": "Пик на улицах, {peak}",
+  "simlab.step.ridership": "Пассажиропоток",
+  "simlab.ridership.full":
+    "{trips} поездок в день, из них {transit} на общественном транспорте (зон: {zones}).",
+  "simlab.ridership.quick":
+    "Быстрая оценка: {trips} поездок в день, из них {transit} на общественном транспорте (зон: {zones}, объединены для скорости).",
+  "simlab.ridership.note": "Пассажиропоток не смоделирован: {note}.",
   "simlab.done": "Моделирование завершено.",
   "simlab.paused": "Моделирование приостановлено.",
   "simlab.stopped": "Моделирование остановлено.",

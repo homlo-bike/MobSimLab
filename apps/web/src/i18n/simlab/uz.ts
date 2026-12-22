@@ -18,6 +18,12 @@ export const simlabUz: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Harakat, {day}",
   "simlab.step.capacity": "Sig‘im, {period}",
   "simlab.step.road": "Ko‘cha cho‘qqisi, {peak}",
+  "simlab.step.ridership": "Yoʻlovchilar oqimi",
+  "simlab.ridership.full":
+    "Kuniga {trips} ta safar, ulardan {transit} tasi jamoat transportida ({zones} ta hudud).",
+  "simlab.ridership.quick":
+    "Tezkor baho: kuniga {trips} ta safar, ulardan {transit} tasi jamoat transportida ({zones} ta hudud, tezlik uchun birlashtirilgan).",
+  "simlab.ridership.note": "Yoʻlovchilar oqimi modellashtirilmadi: {note}.",
   "simlab.done": "Simulyatsiya yakunlandi.",
   "simlab.paused": "Simulyatsiya pauzada.",
   "simlab.stopped": "Simulyatsiya to‘xtatildi.",

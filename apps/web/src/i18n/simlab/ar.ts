@@ -17,6 +17,11 @@ export const simlabAr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "الحركة، {day}",
   "simlab.step.capacity": "السعة، {period}",
   "simlab.step.road": "ذروة الشارع، {peak}",
+  "simlab.step.ridership": "عدد الركاب",
+  "simlab.ridership.full": "{trips} رحلة يوميًا، منها {transit} بالنقل العام ({zones} منطقة).",
+  "simlab.ridership.quick":
+    "تقدير سريع: {trips} رحلة يوميًا، منها {transit} بالنقل العام ({zones} منطقة، مجمّعة لتسريع التشغيل).",
+  "simlab.ridership.note": "لم يُنمذج عدد الركاب: {note}.",
   "simlab.done": "اكتملت المحاكاة.",
   "simlab.paused": "أُوقفت المحاكاة مؤقتًا.",
   "simlab.stopped": "أُوقفت المحاكاة.",

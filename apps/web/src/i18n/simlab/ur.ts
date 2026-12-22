@@ -17,6 +17,11 @@ export const simlabUr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "نقل و حرکت، {day}",
   "simlab.step.capacity": "گنجائش، {period}",
   "simlab.step.road": "سڑک کا رش، {peak}",
+  "simlab.step.ridership": "مسافروں کی تعداد",
+  "simlab.ridership.full": "روزانہ {trips} سفر، جن میں سے {transit} پبلک ٹرانسپورٹ سے ({zones} زون)۔",
+  "simlab.ridership.quick":
+    "فوری اندازہ: روزانہ {trips} سفر، جن میں سے {transit} پبلک ٹرانسپورٹ سے ({zones} زون، رفتار کے لیے یکجا)۔",
+  "simlab.ridership.note": "مسافروں کی تعداد کا ماڈل نہیں بنا: {note}۔",
   "simlab.done": "سمیولیشن مکمل ہو گئی۔",
   "simlab.paused": "سمیولیشن رک گئی ہے۔",
   "simlab.stopped": "سمیولیشن روک دی گئی۔",

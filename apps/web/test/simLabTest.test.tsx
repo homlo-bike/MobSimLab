@@ -250,6 +250,56 @@ describe("a finished simulation's capacity period", () => {
   });
 });
 
+describe("a finished simulation's Ridership step", () => {
+  const result = (over: Record<string, unknown>) => ({
+    steps: [{ key: "ridership", kind: "ridership" }],
+    steps_done: ["ridership"],
+    calendar: null,
+    capacity: {},
+    road: {},
+    parts: [],
+    checks: { max_capacity: false, ridership: true, street_peaks: false, conflicts: false },
+    verdict: null,
+    ...over,
+  });
+  const open = async (r: Record<string, unknown>) => {
+    render(
+      <SimLabTest
+        api={fakeApi([sim({ status: "done", result: r as never })])}
+        canRun
+        railway={null}
+        preferences={PREFS}
+        tables={TABLES}
+        currency={null}
+        today={TODAY}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+  };
+
+  it("says the day's trips and how many go by public transport", async () => {
+    await open(
+      result({
+        ridership: {
+          zones_count: 144,
+          totals: { trips: 125000.4, by_mode: { car: 70000, transit: 30000, walk: 20000, cycle: 5000 } },
+          quick: { zones_given: 576, zones: 144 },
+        },
+      }),
+    );
+    expect(
+      await screen.findByText(
+        /Quick estimate: 125,000 trips a day, 30,000 of them by public transport \(144 zones/,
+      ),
+    ).toBeTruthy();
+  });
+
+  it("says why the demand model did not run", async () => {
+    await open(result({ steps: [], steps_done: [], ridership: null, ridership_note: "no zones" }));
+    expect(await screen.findByText("Ridership was not modelled: no zones.")).toBeTruthy();
+  });
+});
+
 describe("the Journey view", () => {
   it("opens once a full simulation has finished", async () => {
     const period = sim({ id: "p", status: "done" }, {
