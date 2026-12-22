@@ -1,6 +1,6 @@
 //! Fouling points: where a train on one route from a switch point is clear of the others.
 
-use super::{length, outward, rd, FoulingPoint, NodeAt, Seg};
+use super::{length, outward, passes_through, rd, FoulingPoint, NodeAt, Seg};
 use crate::design::Design;
 use crate::geom::{with_headings, BBox, P2};
 use std::collections::BTreeMap;
@@ -182,7 +182,7 @@ pub(super) fn fouling_points(
                 .collect();
         let through: Vec<Vec<bool>> = dirs
             .iter()
-            .map(|a| dirs.iter().map(|b| a.dot(*b) < -0.5).collect())
+            .map(|a| dirs.iter().map(|b| passes_through(*a, *b)).collect())
             .collect();
         let blocks: Vec<Vec<BBox>> = walks.iter().map(|o| block_boxes(&o.pts)).collect();
         for (i, w) in walks.iter().enumerate() {

@@ -63,6 +63,13 @@ fn length(pts: &[Sample]) -> f64 {
     pts.windows(2).map(|w| w[0].p.dist(w[1].p)).sum()
 }
 
+/// Purpose: whether a train passes from one section end at a node into another: they leave the
+/// node in roughly opposite directions (so a train cannot run from one leg of a switch into the
+/// other). Inputs: the directions out of the node ([`outward`]).
+fn passes_through(a: P2, b: P2) -> bool {
+    a.dot(b) < -0.5
+}
+
 /// Purpose: unit direction pointing out of a segment at one end, from the end to a point about
 /// two metres inside.
 fn outward(pts: &[Sample], at_start: bool) -> P2 {
@@ -863,7 +870,7 @@ fn fouls_behind(
     n.2.iter()
         .filter(|&&(si, e)| (si, e) != (seg, end))
         // Only the sections a train passes into from this one (as for the links).
-        .filter(|&&(si, e)| outward(&segs[si].pts, e == 0).dot(out) < -0.5)
+        .filter(|&&(si, e)| passes_through(outward(&segs[si].pts, e == 0), out))
         .any(|&(si, e)| {
             let (lo, hi) = if e == 0 {
                 (0.0, rest_m)
