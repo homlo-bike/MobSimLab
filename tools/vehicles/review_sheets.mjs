@@ -75,10 +75,10 @@ for (const id of svgs) {
   const bigRuler = Math.round((big / lengthM) * 10);
   const small = Math.round(lengthM * 10);
   const panel = (bg, ink) =>
-    `<div style="background:${bg};padding:8px;border-radius:4px;overflow:hidden;max-width:2400px">
+    `<div style="background:${bg};padding:8px;border-radius:4px;width:max-content">
        <img src="${src}" style="width:${small}px;display:block">
        <div style="margin-top:6px;width:100px;height:6px;border:1px solid ${ink};border-top:0"></div></div>`;
-  await page.setContent(`<html><body style="margin:0;padding:16px;font:13px system-ui;background:#fff;width:${big + 40}px">
+  await page.setContent(`<html><body style="margin:0;padding:16px;font:13px system-ui;background:#fff;width:${Math.max(big, small) + 40}px">
     <h2 style="margin:0 0 8px">${esc(rec.name)} <small style="color:#64748b">${esc(id)}</small></h2>
     <div style="border:1px solid #cbd5e1;padding:8px;width:${big}px"><img src="${src}" style="width:${big}px;display:block">
       <div style="margin-top:6px;width:${bigRuler}px;height:8px;border:1px solid #111;border-top:0"></div><small>10 m</small></div>
@@ -87,7 +87,7 @@ for (const id of svgs) {
     <table style="margin-top:12px;border-collapse:collapse;max-width:900px">${facts(rec)}</table>
     <style>th{text-align:left;padding:2px 12px 2px 0;color:#475569;vertical-align:top}td{white-space:pre-wrap}</style>
   </body></html>`);
-  await page.setViewportSize({ width: big + 72, height: 400 });
+  await page.setViewportSize({ width: Math.max(big, small) + 72, height: 400 });
   await page.screenshot({ path: join(OUT, `${id}.png`), fullPage: true });
   console.log(join(OUT, `${id}.png`));
 }
