@@ -11,7 +11,7 @@ We treat accessibility barriers as bugs, and we will not lower this target witho
 ## What the app offers today
 
 - **Languages:** the interface is available in 32 languages, with right-to-left layout for Arabic, Persian and Urdu. It follows your device's language unless you choose another one.
-- **Settings:** under **Settings → App settings** you can turn on **Larger touch targets** and **Reduce motion**. Animations are also reduced when your operating system asks for less motion. These settings are saved to your account.
+- **Settings:** under **Settings → App settings** you can turn on **Larger touch targets** and **Reduce motion**. Larger touch targets are on by default on phones and tablets, until you change the setting. Animations are also reduced when your operating system asks for less motion. These settings are saved to your account.
 - **Labels:** many controls carry labels for screen readers.
 - **Colour vision preview:** the map's layers menu and the schematic's panel can show the drawing as people with protanopia, deuteranopia, tritanopia or achromatopsia see it, so a planner can check that line colours, noise bands and coverage colours can be told apart. The simulation follows Machado, Oliveira and Fernandes (2009).
 

@@ -1359,6 +1359,37 @@ describe("user menu and settings", () => {
     );
   });
 
+  it("turns larger touch targets on by default on a touch screen, and lets the planner turn them off", async () => {
+    const matchMedia = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q === "(pointer: coarse)",
+      media: q,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      onchange: null,
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+    try {
+      const calls = stubApi(owner);
+      render(<App />);
+      fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
+      expect(document.documentElement.classList.contains("larger-targets")).toBe(true);
+      fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
+      fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
+      const toggle = screen.getByRole("switch", { name: "Larger touch targets" });
+      expect(toggle.getAttribute("aria-checked")).toBe("true");
+      fireEvent.click(toggle);
+      expect(document.documentElement.classList.contains("larger-targets")).toBe(false);
+      await waitFor(() =>
+        expect(calls.find((c) => c.url === "/api/auth/preferences")?.body).toEqual({ largerTargets: false }),
+      );
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+
   it("switches to dark mode and saves the choice to the account", async () => {
     const calls = stubApi(owner);
     render(<App />);

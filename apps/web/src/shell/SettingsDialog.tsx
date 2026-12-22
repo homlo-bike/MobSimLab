@@ -9,6 +9,7 @@ import { BackIcon } from "./icons";
 import { LanguageList } from "./LanguagePicker";
 import type { SettingsSection } from "./UserMenu";
 import { serverName } from "./serverNames";
+import { largerTargetsOn } from "./coarsePointer";
 
 /** An on/off switch with a visible label; with `about`, a line under the label and the row set in. */
 function Toggle({
@@ -166,7 +167,7 @@ export function SettingsDialog({
           <div className={group}>
             <Toggle
               label={t("settings.largerTargets")}
-              on={Boolean(preferences.largerTargets)}
+              on={largerTargetsOn(preferences.largerTargets)}
               onChange={(v) => onChange({ largerTargets: v })}
             />
             <Toggle
