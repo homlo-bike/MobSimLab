@@ -26,6 +26,7 @@ mod sections;
 mod types;
 
 use graph::{NodeAt, Seg};
+use sections::section_scale;
 
 pub use types::{
     CrossingOut, CrossingTrack, DepotGroup, End, ExistingJoinOut, FoulingPoint, LevelCrossingOut,
@@ -998,12 +999,6 @@ struct Generated {
     signals: Vec<(SecSignal, Option<crate::signal::Signal>)>,
     /// Per section: switch, crossing and level crossing areas `(from, to, what)`.
     areas: Vec<Vec<(f64, f64, Area)>>,
-}
-
-/// Purpose: scale from centre-line chainage to distance along a track section.
-fn section_scale(s: &Seg) -> Option<(f64, f64)> {
-    let span = s.span?;
-    Some((span[0], s.len / (span[1] - span[0]).max(1e-9)))
 }
 
 /// Purpose: a document signal's section and offset from the section's `from` end.

@@ -82,6 +82,23 @@ fn ranges<T: Clone + PartialEq>(span: [f64; 2], items: &[(f64, f64, T)]) -> Vec<
     out
 }
 
+/// Purpose: scale from centre-line chainage to distance along a track section.
+pub(super) fn section_scale(s: &Seg) -> Option<(f64, f64)> {
+    let span = s.span?;
+    Some((span[0], s.len / (span[1] - span[0]).max(1e-9)))
+}
+
+/// Purpose: ranges along a track's centre line as distances along a section, scaled by `k`.
+fn scaled<T>(v: Vec<Range<T>>, k: f64) -> Vec<Range<T>> {
+    v.into_iter()
+        .map(|r| Range {
+            from_m: rd(r.from_m * k),
+            to_m: rd(r.to_m * k),
+            value: r.value,
+        })
+        .collect()
+}
+
 /// Purpose: the platform edges of the stations.
 pub(super) fn platform_edges(dz: &Design) -> Vec<PlatformEdge> {
     let net = &dz.network;
@@ -208,24 +225,9 @@ pub(super) fn sections(
                     .collect();
                 dl.sort_by(|a, b| a.0.total_cmp(&b.0));
                 // Chainage ranges are the centre line's; scale them to this line's length.
-                let k = len / (span[1] - span[0]).max(1e-9);
-                let sc = |v: Vec<Range<f64>>| {
-                    v.into_iter()
-                        .map(|r| Range {
-                            from_m: rd(r.from_m * k),
-                            to_m: rd(r.to_m * k),
-                            value: r.value,
-                        })
-                        .collect::<Vec<_>>()
-                };
-                let lv = ranges(span, &zl)
-                    .into_iter()
-                    .map(|r| Range {
-                        from_m: rd(r.from_m * k),
-                        to_m: rd(r.to_m * k),
-                        value: r.value,
-                    })
-                    .collect();
+                let (_, k) = section_scale(s).unwrap_or((span[0], 1.0));
+                let sc = |v: Vec<Range<f64>>| scaled(v, k);
+                let lv = scaled(ranges(span, &zl), k);
                 (
                     lv,
                     sc(ranges(span, &sp)),
