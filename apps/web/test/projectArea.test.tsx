@@ -154,6 +154,85 @@ describe("area window", () => {
     ]);
   });
 
+  it("lets a finger drag a corner, remove a tapped corner, and take back the last corner while drawing", async () => {
+    const estimate = vi.fn(async (ps: AreaPolygon[]) => estimateOf(ps));
+    render(<AreaWindow initial={[damascus]} estimate={estimate} onSave={() => {}} onClose={() => {}} />);
+    await waitFor(() => expect(maps[0]?.handlers.has("touchstart")).toBe(true));
+    const map = maps[0]! as FakeMap & {
+      queryRenderedFeatures: (box: unknown, o?: { layers?: string[] }) => unknown[];
+    };
+    fireEvent.click(screen.getByRole("button", { name: /Damascus/ }));
+    // The handle layer holds corner 1, and corner 2 a little further away: the nearer one is taken.
+    const boxes: unknown[] = [];
+    const corner = (i: number, at: [number, number]) => ({
+      properties: { kind: "corner", i },
+      geometry: { type: "Point", coordinates: at },
+    });
+    map.queryRenderedFeatures = (box, o) => {
+      if (o?.layers?.[0] !== "aw-handle-points") return [];
+      boxes.push(box);
+      return [corner(2, [36.35, 33.6]), corner(1, [36.35, 33.45])];
+    };
+    const finger = (lon: number, lat: number, fingers = 1) => ({
+      point: { x: lon * 1000, y: lat * 1000 },
+      lngLat: { lng: lon, lat },
+      originalEvent: { touches: Array.from({ length: fingers }, () => ({})) },
+      preventDefault: vi.fn(),
+    });
+    const down = finger(36.351, 33.451);
+    await act(async () => map.handlers.get("touchstart")!(down));
+    expect(down.preventDefault).toHaveBeenCalled();
+    // A finger reaches 22 px either side.
+    expect(boxes.at(-1)).toEqual([
+      [36351 - 22, 33451 - 22],
+      [36351 + 22, 33451 + 22],
+    ]);
+    await act(async () => map.handlers.get("touchmove")!(finger(36.4, 33.4)));
+    await act(async () => map.handlers.get("touchend")!(finger(36.4, 33.4, 0)));
+    // The tap's click keeps the polygon selected.
+    await act(async () =>
+      map.handlers.get("click")!({ ...finger(36.4, 33.4, 0), point: { x: 36400, y: 33400 } }),
+    );
+    await waitFor(() => expect(estimate.mock.calls.at(-1)![0][0]!.ring[1]).toEqual([36.4, 33.4]));
+
+    // The corner tapped last can be removed: three corners are left.
+    fireEvent.click(screen.getByRole("button", { name: "Remove corner" }));
+    await waitFor(() =>
+      expect(estimate.mock.calls.at(-1)![0][0]!.ring).toEqual([
+        [36.2, 33.45],
+        [36.35, 33.6],
+        [36.2, 33.6],
+        [36.2, 33.45],
+      ]),
+    );
+    // A triangle keeps its corners.
+    map.queryRenderedFeatures = (_box, o) =>
+      o?.layers?.[0] === "aw-handle-points" ? [corner(0, [36.2, 33.45])] : [];
+    await act(async () => map.handlers.get("touchstart")!(finger(36.2, 33.45)));
+    await act(async () => map.handlers.get("touchend")!(finger(36.2, 33.45, 0)));
+    expect((screen.getByRole("button", { name: "Remove corner" }) as HTMLButtonElement).disabled).toBe(true);
+
+    // Drawing: Remove last corner takes the last one back, and a tap near the first corner closes the polygon.
+    map.queryRenderedFeatures = () => [];
+    fireEvent.click(screen.getByRole("button", { name: /Draw polygon/ }));
+    await clickMap(37, 34);
+    await clickMap(37.1, 34);
+    await clickMap(37.5, 35);
+    fireEvent.click(screen.getByRole("button", { name: "Remove last corner" }));
+    await clickMap(37.1, 34.1);
+    await act(async () =>
+      map.handlers.get("click")!({ ...finger(37.01, 34.01, 0), point: { x: 37010, y: 34010 } }),
+    );
+    await waitFor(() =>
+      expect(estimate.mock.calls.at(-1)![0][1]!.ring).toEqual([
+        [37, 34],
+        [37.1, 34],
+        [37.1, 34.1],
+        [37, 34],
+      ]),
+    );
+  });
+
   it("totals the area at once when a polygon is closed, and marks the download as pending until it is known (#320)", async () => {
     // A server that takes its time: the answer comes only when the test lets it.
     let answer: (() => void) | null = null;

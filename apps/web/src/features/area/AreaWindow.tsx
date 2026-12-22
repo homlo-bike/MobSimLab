@@ -28,6 +28,7 @@ import {
 import { engineErrorText } from "../../i18n/engine";
 import { benefitsApi, type OsmArea } from "../benefits/data";
 import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
+import { byTouch, type MapPress, onMapPress } from "../../map/mapPress";
 
 /** The OpenStreetMap regions that contain a point, smallest first (the GIS tab's region import uses the same). */
 type OsmAreasAt = (at: LonLat) => Promise<OsmArea[]>;
@@ -73,8 +74,14 @@ function polygonFeatures(polygons: readonly AreaPolygon[], selected: string | nu
   );
 }
 
-/** Purpose: the corners and midpoints of the selected polygon, to drag while editing. */
-function handleFeatures(p: AreaPolygon | null) {
+/** A finger reaches a corner or midpoint within this many px of its middle: a 44 px target (WCAG 2.5.5). */
+const TOUCH_HANDLE_PX = 22;
+
+/**
+ * Purpose: the corners and midpoints of the selected polygon, to drag while editing; `picked` is the corner tapped
+ * last, which Remove corner takes away.
+ */
+function handleFeatures(p: AreaPolygon | null, picked: number | null = null) {
   if (!p) return collection([]);
   const out: Feature[] = [];
   const n = p.ring.length - 1;
@@ -83,7 +90,7 @@ function handleFeatures(p: AreaPolygon | null) {
     const b = p.ring[i + 1]!;
     out.push({
       type: "Feature",
-      properties: { kind: "corner", i },
+      properties: { kind: "corner", i, picked: i === picked },
       geometry: { type: "Point", coordinates: a },
     });
     out.push({
@@ -132,8 +139,15 @@ function addLayers(map: MapLibreMap) {
     type: "circle",
     source: HANDLES,
     paint: {
-      "circle-radius": ["case", ["==", ["get", "kind"], "corner"], 6, 4],
-      "circle-color": ["case", ["==", ["get", "kind"], "corner"], "#ffffff", "#93c5fd"],
+      "circle-radius": ["case", ["==", ["get", "picked"], true], 8, ["==", ["get", "kind"], "corner"], 6, 4],
+      "circle-color": [
+        "case",
+        ["==", ["get", "picked"], true],
+        "#1d4ed8",
+        ["==", ["get", "kind"], "corner"],
+        "#ffffff",
+        "#93c5fd",
+      ],
       "circle-stroke-color": "#1d4ed8",
       "circle-stroke-width": 2,
     },
@@ -292,9 +306,16 @@ export function AreaWindow({
   useEffect(() => {
     if (map) setData(map, SRC, polygonFeatures(polygons, selected));
   }, [map, polygons, selected]);
+  // The corner tapped last, for Remove corner; another polygon or tool forgets it.
+  const [corner, setCorner] = useState<number | null>(null);
+  const [cornerOf, setCornerOf] = useState({ selected, tool });
+  if (cornerOf.selected !== selected || cornerOf.tool !== tool) {
+    setCornerOf({ selected, tool });
+    setCorner(null);
+  }
   useEffect(() => {
-    if (map) setData(map, HANDLES, handleFeatures(tool === "select" ? chosen : null));
-  }, [map, chosen, tool]);
+    if (map) setData(map, HANDLES, handleFeatures(tool === "select" ? chosen : null, corner));
+  }, [map, chosen, tool, corner]);
   useEffect(() => {
     if (map) setData(map, DRAFT, draftFeatures(draft));
   }, [map, draft]);
@@ -392,9 +413,34 @@ export function AreaWindow({
     choose("select");
   };
 
-  // Map clicks and drags.
+  // Map clicks and drags, by mouse or by finger.
   useEffect(() => {
     if (!map) return;
+    // The handle under a press, the nearest one within a finger's reach on touch.
+    const handleAt = (ev: MapPress) => {
+      const { x, y } = ev.point;
+      const d = byTouch(ev) ? TOUCH_HANDLE_PX : 0;
+      const hits = map.queryRenderedFeatures(
+        d
+          ? [
+              [x - d, y - d],
+              [x + d, y + d],
+            ]
+          : ev.point,
+        { layers: [HANDLE_PTS] },
+      );
+      let best: (typeof hits)[number] | undefined;
+      let bestD = Infinity;
+      for (const h of hits) {
+        const at = (h.geometry as { coordinates?: [number, number] }).coordinates;
+        const p = at ? map.project(at) : { x, y };
+        const dist = Math.hypot(p.x - x, p.y - y);
+        if (dist < bestD) [best, bestD] = [h, dist];
+      }
+      return best;
+    };
+    // A press that took a handle: its click does not pick another polygon.
+    let onHandle = false;
     const pick = (ev: MapMouseEvent) => {
       const hits = map.queryRenderedFeatures(ev.point, { layers: [FILL] });
       const hit = hits[hits.length - 1]?.properties?.id;
@@ -407,21 +453,27 @@ export function AreaWindow({
       const s = now.current;
       const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
       if (s.tool === "osm") return lookUpNow.current(at);
-      if (s.tool !== "draw") return pick(ev);
+      if (s.tool !== "draw") {
+        if (onHandle) return void (onHandle = false);
+        return pick(ev);
+      }
       const first = s.draft[0];
       if (first && s.draft.length >= 3) {
         const p = map.project(first);
-        if (Math.hypot(p.x - ev.point.x, p.y - ev.point.y) < 12) return closeDraftNow.current();
+        const reach = byTouch(ev) ? TOUCH_HANDLE_PX : 12;
+        if (Math.hypot(p.x - ev.point.x, p.y - ev.point.y) < reach) return closeDraftNow.current();
       }
       setDraft([...s.draft, at]);
     };
-    // Editing: drag a corner, or a midpoint to add a corner there.
+    // Editing: drag a corner, or a midpoint to add a corner there; a tap on a corner picks it for Remove corner.
     let drag: { id: string; i: number } | null = null;
-    const onDown = (ev: MapMouseEvent) => {
+    const onDown = (ev: MapPress) => {
       const s = now.current;
+      onHandle = false;
       if (s.tool !== "select" || !s.selected) return;
-      const hit = map.queryRenderedFeatures(ev.point, { layers: [HANDLE_PTS] })[0];
+      const hit = handleAt(ev);
       if (!hit) return;
+      onHandle = true;
       ev.preventDefault();
       const i = Number(hit.properties?.i);
       if (hit.properties?.kind === "mid") {
@@ -433,9 +485,10 @@ export function AreaWindow({
         );
         drag = { id: s.selected, i: i + 1 };
       } else drag = { id: s.selected, i };
+      setCorner(drag.i);
       map.dragPan.disable();
     };
-    const onMove = (ev: MapMouseEvent) => {
+    const onMove = (ev: MapPress) => {
       if (!drag) return;
       const d = drag;
       const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
@@ -460,29 +513,31 @@ export function AreaWindow({
       const hit = map.queryRenderedFeatures(ev.point, { layers: [HANDLE_PTS] })[0];
       if (hit?.properties?.kind !== "corner") return;
       ev.preventDefault();
-      const i = Number(hit.properties.i);
-      setPolygons(
-        s.polygons.map((p) => {
-          // Three corners at least.
-          if (p.id !== s.selected || p.ring.length <= 4) return p;
-          const corners = p.ring.slice(0, -1).filter((_, k) => k !== i);
-          return { ...p, ring: [...corners, corners[0]!] };
-        }),
-      );
+      removeCornerNow.current(s.selected, Number(hit.properties.i));
     };
     map.on("click", onClick);
-    map.on("mousedown", onDown);
-    map.on("mousemove", onMove);
-    map.on("mouseup", onUp);
     map.on("dblclick", onDouble);
+    const stopPress = onMapPress(map, { down: onDown, move: onMove, up: onUp, cancel: onUp });
     return () => {
       map.off("click", onClick);
-      map.off("mousedown", onDown);
-      map.off("mousemove", onMove);
-      map.off("mouseup", onUp);
       map.off("dblclick", onDouble);
+      stopPress();
     };
   }, [map]);
+
+  // Remove corner: a polygon keeps three corners at least.
+  const removeCorner = (pid: string, i: number) => {
+    setPolygons((ps) =>
+      ps.map((p) => {
+        if (p.id !== pid || p.ring.length <= 4) return p;
+        const corners = p.ring.slice(0, -1).filter((_, k) => k !== i);
+        return { ...p, ring: [...corners, corners[0]!] };
+      }),
+    );
+    setCorner(null);
+  };
+  const removeCornerNow = useRef(removeCorner);
+  removeCornerNow.current = removeCorner;
 
   // A tool is picked, or pressed again to go back to selecting: what the last one was doing stops.
   const choose = (k: Tool) => {
@@ -730,6 +785,15 @@ export function AreaWindow({
                 {toolButton("draw", t("aw.draw"), "D", "✎")}
                 {toolButton("osm", t("aw.osm"), null, "⬚")}
               </div>
+              {tool === "draw" && draft.length > 0 && (
+                <button
+                  type="button"
+                  className="btn pointer-events-auto w-44 bg-white shadow-md"
+                  onClick={() => setDraft((d) => d.slice(0, -1))}
+                >
+                  {t("aw.removeLast")}
+                </button>
+              )}
               {tool === "osm" && osmAt && (
                 <div
                   className="pointer-events-auto max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 text-sm shadow-md"
@@ -894,6 +958,16 @@ export function AreaWindow({
                 <p className="mt-2 text-xs text-slate-600">
                   {t(chosen.detail === "full" ? "aw.fullHelp" : "aw.mainHelp")}
                 </p>
+                {tool === "select" && corner !== null && (
+                  <button
+                    type="button"
+                    className="btn mt-2 w-full"
+                    disabled={chosen.ring.length <= 4}
+                    onClick={() => removeCorner(chosen.id, corner)}
+                  >
+                    {t("aw.removeCorner")}
+                  </button>
+                )}
                 <button
                   type="button"
                   className="mt-1 min-h-10 text-sm text-red-700 underline"
