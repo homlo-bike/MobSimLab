@@ -8,7 +8,7 @@ Fails if any catalogue file:
 - lists a supply system that ``assumptions/supply-systems.yaml`` does not define (once it exists);
 - has a derived capacity value that does not match its inputs;
 - points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
-  ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox = length × height);
+  ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox);
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026).
 
 Also checks that every source register entry has the shared shape.
@@ -24,11 +24,10 @@ import argparse
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET  # noqa: S405 (only parses the repository's own SVG files)
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
-
-import xml.etree.ElementTree as ET
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -44,13 +43,29 @@ FILE_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*_[a-z0-9]+(-[a-z0-9]+)*\.json$")
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_MAX_BYTES = 60_000
 SVG_ELEMENTS = {
-    "svg", "title", "g", "path", "rect", "circle", "ellipse", "line",
-    "polyline", "polygon", "defs", "clipPath", "use",
+    "svg",
+    "title",
+    "g",
+    "path",
+    "rect",
+    "circle",
+    "ellipse",
+    "line",
+    "polyline",
+    "polygon",
+    "defs",
+    "clipPath",
+    "use",
 }
 # Heights the README tells drawers to use when the vehicle has none, by mode.
 DEFAULT_HEIGHT_MM = {
-    "bus": 3400, "trolleybus": 3400, "brt": 3400, "intercity_bus": 3700,
-    "tram": 3600, "light_rail": 3600, "metro": 3700,
+    "bus": 3400,
+    "trolleybus": 3400,
+    "brt": 3400,
+    "intercity_bus": 3700,
+    "tram": 3600,
+    "light_rail": 3600,
+    "metro": 3700,
 }
 
 
@@ -61,7 +76,7 @@ def check_svg(svg: Path, rec: dict[str, Any]) -> list[str]:
     if len(raw) > SVG_MAX_BYTES:
         out.append(f"schematic is {len(raw)} bytes (at most {SVG_MAX_BYTES})")
     try:
-        root = ET.fromstring(raw)
+        root = ET.fromstring(raw)  # noqa: S314 (a repository file, under 60 KB, checked before review)
     except ET.ParseError as e:
         return out + [f"schematic is not well-formed XML: {e}"]
     if root.tag != f"{SVG_NS}svg":

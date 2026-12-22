@@ -158,10 +158,14 @@ def test_schematic_must_exist_and_match(repo: Path) -> None:
     assert any("does not exist" in p for p in check.check(repo))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)
     rec = json.loads(f.read_text(encoding="utf-8"))
-    box = f"0 0 {rec['length']['value'] * 1000:.0f} {rec['height']['value'] * 1000:.0f}" if rec.get("height") else None
-    if box is None:
-        box = f"0 0 {rec['length']['value'] * 1000:.0f} {check.DEFAULT_HEIGHT_MM.get(rec['mode'], 4000)}"
-    good = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='{box}'><rect class='line-colour' width='1' height='1'/></svg>"
+    length = rec["length"]["value"] * 1000
+    height = (
+        rec["height"]["value"] * 1000 if rec.get("height") else check.DEFAULT_HEIGHT_MM.get(rec["mode"], 4000)
+    )
+    good = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {length:.0f} {height:.0f}'>"
+        "<rect class='line-colour' width='1' height='1'/></svg>"
+    )
     (repo / svg).write_text(good, encoding="utf-8")
     assert not any("schematic" in p for p in check.check(repo))
 
