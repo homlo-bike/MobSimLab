@@ -1770,16 +1770,23 @@ stadler-tramlink-blt-basel:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed (wheeled
-    modules joined by suspended modules, as published for the type). Neutral colours, as the catalogue has no livery. Items
-    3 to 8 of the visual review were checked against text only (no photo could be opened).
+  note: 'Drawn to the side elevation in Stadler''s data sheet for the BLT Tramlink (TLBLT0221e, page 2), scaled to the 44.18
+    m over the coupling faces. Distinguishing features drawn: seven sections (about 7.2, 6.0, 3.9, 6.0, 3.9, 6.0 and 7.2 m
+    between 0.68 m bellows), the bidirectional car symmetric end for end; four motor bogies with real axles (1.76 m wheelbase)
+    under the end sections and the third and fifth sections, behind deep skirts below a three-window group, sections 2, 4
+    and 6 hanging between them; the Tramlink cab at both ends, with the roof visor, raked windscreen, large cab side window,
+    the camera pod under the visor and the vertical bumper face with the headlights; seven doors per side as the sheet states,
+    a single door behind each cab and five double doors (two each on sections 2 and 6, one in the middle of section 4), each
+    leaf with a tall upper and a low pane and a light bar above; the window and display layout of each section; the roof covers
+    as drawn, and two single-arm pantographs on sections 3 and 5 folded toward the bellows between them. No operator livery:
+    the body takes the line colour. Assumed: folded, the pantographs stand 0.55 m above the roof, which the 3.61 m catalogue
+    height does not leave room for, so their rise is drawn flattened.'
   references:
-  - https://en.wikipedia.org/wiki/Stadler_Tramlink
-  - https://de.wikipedia.org/wiki/Waldenburgerbahn
+  - https://www.stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 stadler-variobahn-london-tramlink:
   file: vehicles/_schematics/stadler_variobahn-london-tramlink.svg
   author: MobSimLab contributors

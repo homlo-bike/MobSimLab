@@ -2138,6 +2138,27 @@ stadler-smile-giruno-sbb:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-tramlink-blt-basel:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 7.172, wheels: [5.237], joint: articulation}
+  - {length: 6.022, wheels: [], joint: articulation}
+  - {length: 3.886, wheels: [1.951], joint: articulation}
+  - {length: 6.03, wheels: [], joint: articulation}
+  - {length: 3.886, wheels: [1.935], joint: articulation}
+  - {length: 6.022, wheels: [], joint: articulation}
+  - {length: 7.172, wheels: [1.935]}
+  source:
+    url: "https://www.stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf"
+    title: "Reference for the Stadler Tramlink (BLT Basel 7-section) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 talgo-avril-renfe-106:
 - field: consist.sections
   unit: m

@@ -1480,6 +1480,16 @@
   checked_via: direct
   kind: primary
   note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: stadlerrail-com-reference-for-the-stadler-tramlink-blt-b
+  title: Reference for the Stadler Tramlink (BLT Basel 7-section) side view
+  publisher: stadlerrail.com
+  url: https://www.stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: stoag-stadtwerke-obe-technical-data-electric-buses
   title: Technical data (electric buses)
   publisher: STOAG Stadtwerke Oberhausen GmbH
