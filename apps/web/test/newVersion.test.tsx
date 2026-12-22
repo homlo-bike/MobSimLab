@@ -28,7 +28,9 @@ describe("app updated while a page is open", () => {
   it("reads the entry script of a page", () => {
     expect(entryScript(page("/assets/index-3f2a.js"))).toBe("/assets/index-3f2a.js");
     expect(entryScript("<html></html>")).toBeNull();
-    expect(entryScript(`<script type="module">init()</script>${page("/assets/index-9b.js")}`)).toBe("/assets/index-9b.js");
+    expect(entryScript(`<script type="module">init()</script>${page("/assets/index-9b.js")}`)).toBe(
+      "/assets/index-9b.js",
+    );
   });
 
   it("offers a reload once the server serves another build, and can wait for later", async () => {
