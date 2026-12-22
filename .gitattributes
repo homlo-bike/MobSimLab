@@ -1,1 +1,2 @@
 crates/rail-plan/tests/snapshots/*.txt text eol=lf
+crates/rail-design/tests/snapshots/*.txt text eol=lf

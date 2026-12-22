@@ -1,0 +1,4976 @@
+hash a8be1171a9d3fbda
+{
+  "export": {
+    "crossings": [
+      {
+        "angle_deg": 90.0,
+        "conflict": true,
+        "id": "x3-7-0",
+        "kind": "diamond",
+        "modes": [
+          "regional_rail",
+          "tram"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 1716.176,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [
+              "t3.0.2",
+              "t3.1.1"
+            ],
+            "track": 3
+          },
+          {
+            "chainage_m": 770.0,
+            "fouling_after_m": 5.5,
+            "fouling_before_m": 5.5,
+            "sections": [
+              "t7.0.0",
+              "t7.1.0"
+            ],
+            "track": 7
+          }
+        ],
+        "x": -26.405,
+        "y": 477.846
+      },
+      {
+        "angle_deg": 90.0,
+        "conflict": true,
+        "id": "x7-6-0",
+        "kind": "diamond",
+        "modes": [
+          "tram",
+          "regional_rail"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 777.5,
+            "fouling_after_m": 3.5,
+            "fouling_before_m": 3.5,
+            "sections": [
+              "t7.0.0",
+              "t7.1.0"
+            ],
+            "track": 7
+          },
+          {
+            "chainage_m": 206.004,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [
+              "t6.0.0"
+            ],
+            "track": 6
+          }
+        ],
+        "x": -30.538,
+        "y": 484.104
+      }
+    ],
+    "depot_groups": [
+      {
+        "id": "d6",
+        "kind": "siding",
+        "length_m": 228.655,
+        "sections": [
+          "t6.0.0"
+        ],
+        "tracks": [
+          6
+        ]
+      }
+    ],
+    "errors": [
+      "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside switch 5. A train stopped at it blocks switch 5 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside switch 5. A train stopped at it blocks switch 5 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside the crossing x7-6-0. A train stopped at it blocks the crossing x7-6-0 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside the crossing x3-7-0. A train stopped at it blocks the crossing x3-7-0 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside the crossing x7-6-0. A train stopped at it blocks the crossing x7-6-0 for every other train. Move it to the edge, before it.",
+      "Signal P stands inside the crossing x3-7-0. A train stopped at it blocks the crossing x3-7-0 for every other train. Move it to the edge, before it.",
+      "Signal 113 stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it."
+    ],
+    "existing_joins": [],
+    "level_crossings": [],
+    "links": [
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.1"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "w4.0"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "w4.0"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.2"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "w5.0"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.0"
+        },
+        "node": "s1.0.b"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.0"
+        },
+        "node": "s1.1.b"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.1.1"
+        },
+        "node": "s2.0.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.0.2"
+        },
+        "node": "s2.1.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t6.0.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "w5.0"
+        },
+        "node": "t6.0.a"
+      }
+    ],
+    "mode": "regional_rail",
+    "modes": [
+      "tram",
+      "regional_rail"
+    ],
+    "nodes": [
+      {
+        "id": "w4.0",
+        "kind": "switch",
+        "switch": 4,
+        "x": -310.214,
+        "y": 288.028
+      },
+      {
+        "id": "w4.1",
+        "kind": "switch",
+        "switch": 4,
+        "x": -254.646,
+        "y": 329.517
+      },
+      {
+        "id": "w5.0",
+        "kind": "switch",
+        "switch": 5,
+        "x": -226.915,
+        "y": 347.83
+      },
+      {
+        "id": "s1.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": -1875.0,
+        "y": -5.15
+      },
+      {
+        "id": "s1.0.b",
+        "kind": "join",
+        "switch": null,
+        "x": -1625.0,
+        "y": -5.15
+      },
+      {
+        "id": "s1.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": -1875.0,
+        "y": 5.15
+      },
+      {
+        "id": "s1.1.b",
+        "kind": "join",
+        "switch": null,
+        "x": -1625.0,
+        "y": 5.15
+      },
+      {
+        "id": "s2.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": 1625.0,
+        "y": 869.85
+      },
+      {
+        "id": "s2.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 1875.0,
+        "y": 869.85
+      },
+      {
+        "id": "s2.1.a",
+        "kind": "join",
+        "switch": null,
+        "x": 1625.0,
+        "y": 880.15
+      },
+      {
+        "id": "s2.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": 1875.0,
+        "y": 880.15
+      },
+      {
+        "id": "t6.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": -200.28,
+        "y": 367.618
+      },
+      {
+        "id": "t6.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": -11.636,
+        "y": 496.586
+      },
+      {
+        "id": "t7.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": 396.661,
+        "y": -165.518
+      },
+      {
+        "id": "t7.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": -451.974,
+        "y": 1119.557
+      },
+      {
+        "id": "t7.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": 399.164,
+        "y": -163.865
+      },
+      {
+        "id": "t7.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": -449.471,
+        "y": 1121.21
+      }
+    ],
+    "origin": [
+      7.0,
+      50.9
+    ],
+    "platform_edges": [
+      {
+        "from_m": 40.0,
+        "height_mm": 760.0,
+        "id": "p1.0.l",
+        "length_m": 170.0,
+        "mode": "regional_rail",
+        "section": "s1.0",
+        "side": "left",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 210.0,
+        "track": 0
+      },
+      {
+        "from_m": 40.0,
+        "height_mm": 760.0,
+        "id": "p1.1.r",
+        "length_m": 170.0,
+        "mode": "regional_rail",
+        "section": "s1.1",
+        "side": "right",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 210.0,
+        "track": 1
+      },
+      {
+        "from_m": 40.0,
+        "height_mm": 760.0,
+        "id": "p2.0.l",
+        "length_m": 170.0,
+        "mode": "regional_rail",
+        "section": "s2.0",
+        "side": "left",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 210.0,
+        "track": 0
+      },
+      {
+        "from_m": 40.0,
+        "height_mm": 760.0,
+        "id": "p2.1.r",
+        "length_m": 170.0,
+        "mode": "regional_rail",
+        "section": "s2.1",
+        "side": "right",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 210.0,
+        "track": 1
+      }
+    ],
+    "schema": "mobsimlab.rail-topology/1",
+    "sections": [
+      {
+        "from": "s1.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.0",
+        "length_m": 250.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [
+          "p1.0.l"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": 160.0
+          }
+        ],
+        "to": "s1.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.1",
+        "length_m": 250.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [
+          "p1.1.r"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": 160.0
+          }
+        ],
+        "to": "s1.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s2.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.0",
+        "length_m": 250.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [
+          "p2.0.l"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": 160.0
+          }
+        ],
+        "to": "s2.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s2.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.1",
+        "length_m": 250.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [
+          "p2.1.r"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 250.0,
+            "value": 160.0
+          }
+        ],
+        "to": "s2.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 59,
+        "gradient_permille": [],
+        "id": "t3.0.0",
+        "length_m": 1442.881,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1442.881,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 364.016,
+            "to_m": 1358.713,
+            "value": 1500.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            1443.978
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1442.881,
+            "value": 160.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w4.1",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t3.0.1",
+        "length_m": 33.232,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.232,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            1443.978,
+            1477.21
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.232,
+            "value": 160.0
+          }
+        ],
+        "to": "w5.0",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 60,
+        "gradient_permille": [],
+        "id": "t3.0.2",
+        "length_m": 1984.949,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1984.95,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 449.246,
+            "to_m": 1445.32,
+            "value": 1500.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            1477.21,
+            3460.922
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1984.95,
+            "value": 160.0
+          }
+        ],
+        "to": "s2.1.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.0.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 59,
+        "gradient_permille": [],
+        "id": "t3.1.0",
+        "length_m": 1375.984,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1375.984,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 364.621,
+            "to_m": 1360.97,
+            "value": 1500.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            1374.746
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1375.984,
+            "value": 160.0
+          }
+        ],
+        "to": "w4.0",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 60,
+        "gradient_permille": [],
+        "id": "t3.1.1",
+        "length_m": 2085.079,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 2085.079,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 551.14,
+            "to_m": 1546.07,
+            "value": 1500.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            1374.746,
+            3460.922
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 2085.079,
+            "value": 160.0
+          }
+        ],
+        "to": "s2.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "t7.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.0.0",
+        "length_m": 1540.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1540.0,
+            "value": "street"
+          }
+        ],
+        "mode": "tram",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-750v-dc"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            1540.0
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1540.0,
+            "value": 60.0
+          }
+        ],
+        "to": "t7.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "line_of_sight",
+        "use": "running"
+      },
+      {
+        "from": "t7.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.1.0",
+        "length_m": 1540.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 1540.0,
+            "value": "street"
+          }
+        ],
+        "mode": "tram",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-750v-dc"
+        },
+        "radius_m": [],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            1540.0
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 1540.0,
+            "value": 60.0
+          }
+        ],
+        "to": "t7.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "line_of_sight",
+        "use": "running"
+      },
+      {
+        "from": "t6.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 8,
+        "gradient_permille": [],
+        "id": "t6.0.0",
+        "length_m": 228.655,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 228.655,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 16.573,
+            "to_m": 49.771,
+            "value": 300.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": [
+            0.0,
+            228.655
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 6
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 228.655,
+            "value": 25.0
+          }
+        ],
+        "to": "t6.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "storage"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 12,
+        "gradient_permille": [],
+        "id": "w4.0",
+        "length_m": 69.386,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 69.386,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 69.386,
+            "value": 300.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 4
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 69.386,
+            "value": 50.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 5,
+        "gradient_permille": [],
+        "id": "w5.0",
+        "length_m": 33.198,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.198,
+            "value": "street"
+          }
+        ],
+        "mode": "regional_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.198,
+            "value": 300.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 5
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 33.198,
+            "value": 50.0
+          }
+        ],
+        "to": "t6.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      }
+    ],
+    "signals": [
+      {
+        "chainage_m": 125.0,
+        "facing": "from",
+        "id": "sg114",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 250.0,
+        "facing": "to",
+        "id": "g0",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 250.0,
+        "facing": "to",
+        "id": "g1",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 0.0,
+        "facing": "from",
+        "id": "g2",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s2.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 0.0,
+        "facing": "from",
+        "id": "g3",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s2.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 6.313,
+        "facing": "to",
+        "id": "g4",
+        "kind": "distant",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 21.302,
+        "facing": "to",
+        "id": "sg35",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 126.222,
+        "facing": "to",
+        "id": "sg36",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1270.972,
+        "facing": "to",
+        "id": "sg37",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1375.892,
+        "facing": "to",
+        "id": "sg38",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1390.881,
+        "facing": "to",
+        "id": "g5",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1404.113,
+        "facing": "from",
+        "id": "sg41",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1405.87,
+        "facing": "to",
+        "id": "sg39",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 32.991,
+        "facing": "from",
+        "id": "sg42",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 34.75,
+        "facing": "to",
+        "id": "sg40",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 48.0,
+        "facing": "from",
+        "id": "g6",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 63.009,
+        "facing": "from",
+        "id": "sg43",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 114.037,
+        "facing": "to",
+        "id": "sg45",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 124.043,
+        "facing": "from",
+        "id": "sg49",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 168.075,
+        "facing": "from",
+        "id": "sg44",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 219.102,
+        "facing": "to",
+        "id": "sg46",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 229.109,
+        "facing": "from",
+        "id": "sg50",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 234.112,
+        "facing": "to",
+        "id": "g7",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 244.118,
+        "facing": "from",
+        "id": "g8",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 249.121,
+        "facing": "to",
+        "id": "sg47",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 259.127,
+        "facing": "from",
+        "id": "sg51",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 354.187,
+        "facing": "to",
+        "id": "sg48",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 364.193,
+        "facing": "from",
+        "id": "sg52",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 994.459,
+        "facing": "to",
+        "id": "sg53",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 994.459,
+        "facing": "from",
+        "id": "sg57",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1099.524,
+        "facing": "to",
+        "id": "sg54",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1099.524,
+        "facing": "from",
+        "id": "sg58",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1114.533,
+        "facing": "to",
+        "id": "g9",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1114.533,
+        "facing": "from",
+        "id": "g10",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1129.543,
+        "facing": "to",
+        "id": "sg55",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1129.543,
+        "facing": "from",
+        "id": "sg59",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1234.608,
+        "facing": "to",
+        "id": "sg56",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1234.608,
+        "facing": "from",
+        "id": "sg60",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1245.876,
+        "facing": "to",
+        "id": "sg61",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1307.95,
+        "facing": "from",
+        "id": "sg65",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1350.97,
+        "facing": "to",
+        "id": "sg62",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1365.984,
+        "facing": "to",
+        "id": "g11",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 5.006,
+        "facing": "to",
+        "id": "sg63",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 37.008,
+        "facing": "from",
+        "id": "sg66",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 52.0,
+        "facing": "from",
+        "id": "g12",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 66.992,
+        "facing": "from",
+        "id": "sg67",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 109.951,
+        "facing": "to",
+        "id": "sg64",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 171.937,
+        "facing": "from",
+        "id": "sg68",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 216.316,
+        "facing": "to",
+        "id": "sg69",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 226.311,
+        "facing": "from",
+        "id": "sg73",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 321.261,
+        "facing": "to",
+        "id": "sg70",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 331.255,
+        "facing": "from",
+        "id": "sg74",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 336.253,
+        "facing": "to",
+        "id": "g13",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 346.248,
+        "facing": "from",
+        "id": "g14",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 351.245,
+        "facing": "to",
+        "id": "sg71",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 361.24,
+        "facing": "from",
+        "id": "sg75",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 456.19,
+        "facing": "to",
+        "id": "sg72",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 466.184,
+        "facing": "from",
+        "id": "sg76",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1095.726,
+        "facing": "to",
+        "id": "sg77",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1095.726,
+        "facing": "from",
+        "id": "sg81",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1200.671,
+        "facing": "to",
+        "id": "sg78",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1200.671,
+        "facing": "from",
+        "id": "sg82",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1215.663,
+        "facing": "to",
+        "id": "g15",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1215.663,
+        "facing": "from",
+        "id": "g16",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1230.655,
+        "facing": "to",
+        "id": "sg79",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1230.655,
+        "facing": "from",
+        "id": "sg83",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1335.6,
+        "facing": "to",
+        "id": "sg80",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1335.6,
+        "facing": "from",
+        "id": "sg84",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 14.802,
+        "facing": "from",
+        "id": "g17",
+        "kind": "shunting",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 29.802,
+        "facing": "from",
+        "id": "sg87",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 81.004,
+        "facing": "to",
+        "id": "sg89",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 91.004,
+        "facing": "from",
+        "id": "sg93",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 134.802,
+        "facing": "from",
+        "id": "sg88",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 186.004,
+        "facing": "to",
+        "id": "sg90",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 196.004,
+        "facing": "from",
+        "id": "sg94",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 201.004,
+        "facing": "to",
+        "id": "g18",
+        "kind": "shunting",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 211.004,
+        "facing": "from",
+        "id": "g19",
+        "kind": "shunting",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 216.004,
+        "facing": "to",
+        "id": "sg91",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 226.004,
+        "facing": "from",
+        "id": "sg95",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 644.5,
+        "facing": "to",
+        "id": "sg97",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 661.0,
+        "facing": "from",
+        "id": "sg101",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 749.5,
+        "facing": "to",
+        "id": "sg98",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 764.5,
+        "facing": "to",
+        "id": "g20",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 766.0,
+        "facing": "from",
+        "id": "sg102",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 779.5,
+        "facing": "to",
+        "id": "sg99",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 781.0,
+        "facing": "from",
+        "id": "g21",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 796.0,
+        "facing": "from",
+        "id": "sg103",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 884.5,
+        "facing": "to",
+        "id": "sg100",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 901.0,
+        "facing": "from",
+        "id": "sg104",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 644.5,
+        "facing": "to",
+        "id": "sg105",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 661.0,
+        "facing": "from",
+        "id": "sg109",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 749.5,
+        "facing": "to",
+        "id": "sg106",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 764.5,
+        "facing": "to",
+        "id": "g22",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 766.0,
+        "facing": "from",
+        "id": "sg110",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 779.5,
+        "facing": "to",
+        "id": "sg107",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 781.0,
+        "facing": "from",
+        "id": "g23",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 796.0,
+        "facing": "from",
+        "id": "sg111",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 884.5,
+        "facing": "to",
+        "id": "sg108",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 901.0,
+        "facing": "from",
+        "id": "sg112",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": null,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 3.0,
+        "facing": "to",
+        "id": "sg113",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 100.0,
+        "section": "w4.0",
+        "speed_kmh": null
+      }
+    ],
+    "signals_generated": false,
+    "street_running": [],
+    "switches": [
+      {
+        "chainage_m": [
+          1374.746,
+          1443.978
+        ],
+        "conflict_sections": [
+          "w4.0",
+          "t3.0.0",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 9.0,
+        "diverging_speed_kmh": 50.0,
+        "element": "db-ew-300-1-9",
+        "fouling_points": [
+          {
+            "at_offset_m": 1375.984,
+            "at_section": "t3.1.0",
+            "distance_m": 0.0,
+            "node": "w4.0",
+            "section": "t3.1.0"
+          },
+          {
+            "at_offset_m": 52.0,
+            "at_section": "t3.1.1",
+            "distance_m": 52.0,
+            "node": "w4.0",
+            "section": "t3.1.1"
+          },
+          {
+            "at_offset_m": 52.0,
+            "at_section": "w4.0",
+            "distance_m": 52.0,
+            "node": "w4.0",
+            "section": "w4.0"
+          },
+          {
+            "at_offset_m": 1390.881,
+            "at_section": "t3.0.0",
+            "distance_m": 52.0,
+            "node": "w4.1",
+            "section": "t3.0.0"
+          },
+          {
+            "at_offset_m": 0.0,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w4.1",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 17.386,
+            "at_section": "w4.0",
+            "distance_m": 52.0,
+            "node": "w4.1",
+            "section": "w4.0"
+          }
+        ],
+        "id": 4,
+        "kind": "crossover",
+        "label": "Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres",
+        "legs": [
+          "w4.0"
+        ],
+        "nodes": [
+          "w4.0",
+          "w4.1"
+        ],
+        "radius_m": 300.0,
+        "track": 3
+      },
+      {
+        "chainage_m": [
+          1477.21,
+          1510.341
+        ],
+        "conflict_sections": [
+          "w5.0",
+          "t3.0.2",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 9.0,
+        "diverging_speed_kmh": 50.0,
+        "element": "db-ew-300-1-9",
+        "fouling_points": [
+          {
+            "at_offset_m": 33.232,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w5.0",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 48.0,
+            "at_section": "t3.0.2",
+            "distance_m": 48.0,
+            "node": "w5.0",
+            "section": "t3.0.2"
+          },
+          {
+            "at_offset_m": 14.802,
+            "at_section": "t6.0.0",
+            "distance_m": 48.0,
+            "node": "w5.0",
+            "section": "w5.0"
+          }
+        ],
+        "id": 5,
+        "kind": "turnout",
+        "label": "DB EW 54/60-300-1:9, curved crossing",
+        "legs": [
+          "w5.0"
+        ],
+        "nodes": [
+          "w5.0"
+        ],
+        "radius_m": 300.0,
+        "track": 3
+      }
+    ],
+    "valid": false
+  },
+  "generated": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 125.0
+      },
+      "facing": 1,
+      "id": 115,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 125.0
+      },
+      "facing": 1,
+      "id": 116,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -125.0
+      },
+      "facing": -1,
+      "id": 117,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -125.0
+      },
+      "facing": -1,
+      "id": 118,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 6.318,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 119,
+      "kind": "distant",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1391.938,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 120,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1525.18,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 121,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1711.176,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 122,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1721.176,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 123,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 124,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 125,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1364.755,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 126,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1426.774,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 127,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1711.176,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 128,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1721.176,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 129,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 130,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 131,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 14.802,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 132,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 201.004,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 133,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 211.004,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 134,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 764.5,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 135,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 781.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 136,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 764.5,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 137,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 781.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 138,
+      "kind": "main",
+      "name": ""
+    }
+  ],
+  "plan": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 125.0
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 115,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 125.0
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 116,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -125.0
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 117,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -125.0
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 118,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 6.318,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 119,
+      "kind": "distant",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1391.938,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 120,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1525.18,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 121,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1711.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 122,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1721.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 123,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 124,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 125,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1364.755,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 126,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1426.774,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 127,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1711.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 128,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1721.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 129,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 130,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2591.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 131,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 14.802,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 132,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 201.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 133,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 211.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 134,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 764.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 135,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 781.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 136,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 764.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 137,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 781.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 138,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": -113.682,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 33,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": -8.682,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 34,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 21.318,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 35,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 126.318,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 36,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1271.938,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 37,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1376.938,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 38,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1406.938,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 39,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1511.938,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 40,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1405.18,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 41,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1510.18,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 42,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1540.18,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 43,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1645.18,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 44,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1591.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 45,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1696.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 46,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1726.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 47,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1831.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 48,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1601.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 49,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1706.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 50,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1736.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 51,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1841.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 52,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2471.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 53,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2576.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 54,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2606.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 55,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2711.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 56,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2471.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 57,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2576.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 58,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2606.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 59,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2711.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 60,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1244.755,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 61,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1349.755,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 62,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1379.755,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 63,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1484.755,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 64,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1306.774,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 65,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1411.774,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 66,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1441.774,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 67,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1546.774,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 68,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1591.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 69,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1696.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 70,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1726.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 71,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1831.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 72,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1601.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 73,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1706.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 74,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1736.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 75,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1841.176,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 76,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2471.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 77,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2576.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 78,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2606.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 79,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2711.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 80,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2471.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 81,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2576.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 82,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2606.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 83,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2711.049,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 84,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": -105.198,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 85,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": -0.198,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 86,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 29.802,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 87,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 134.802,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 88,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 81.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 89,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 186.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 90,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 216.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 91,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 321.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 92,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 91.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 93,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 196.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 94,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 226.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 95,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 331.004,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 96,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 644.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 97,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 749.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 98,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 779.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 99,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 884.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 100,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 661.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 101,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 766.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 102,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 796.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 103,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 901.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 104,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 644.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 105,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 749.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 106,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 779.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 107,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 884.5,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 108,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 661.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 109,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 766.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 110,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 796.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 111,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 901.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 112,
+      "kind": "main",
+      "name": "P"
+    },
+    {
+      "at": {
+        "leg": 0,
+        "switch": 4,
+        "type": "leg",
+        "x": 3.0
+      },
+      "auto": false,
+      "facing": 1,
+      "id": 113,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 0.0
+      },
+      "auto": false,
+      "facing": -1,
+      "id": 114,
+      "kind": "block",
+      "name": "S"
+    }
+  ],
+  "signal_issues": [
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 35,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "1.14 km",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 36,
+      "severity": "warning",
+      "text": "The next signal is only 1.14 km beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 37,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 38,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 39,
+      "severity": "error",
+      "text": "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "5"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 40,
+      "severity": "error",
+      "text": "Signal P stands inside switch 5. A train stopped at it blocks switch 5 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 41,
+      "severity": "error",
+      "text": "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "5"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 42,
+      "severity": "error",
+      "text": "Signal P stands inside switch 5. A train stopped at it blocks switch 5 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 43,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 44,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "5"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 45,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into switch 5, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 46,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 47,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 48,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 49,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 50,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 51,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 52,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 53,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 54,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 55,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.previous_too_close"
+      },
+      "ref_id": 56,
+      "severity": "warning",
+      "text": "Signal P is only 105 m beyond the signal before it, less than the 1.23 km a train needs to stop from 160 km/h. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "630 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 57,
+      "severity": "warning",
+      "text": "The next signal is only 630 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 58,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 59,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 60,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 61,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 62,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 63,
+      "severity": "error",
+      "text": "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 64,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into switch 4, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 65,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into switch 4, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 66,
+      "severity": "error",
+      "text": "Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 67,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 68,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 69,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into switch 4, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 70,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 71,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 72,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 73,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 74,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 75,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 76,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 77,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 78,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 79,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.previous_too_close"
+      },
+      "ref_id": 80,
+      "severity": "warning",
+      "text": "Signal P is only 105 m beyond the signal before it, less than the 1.23 km a train needs to stop from 160 km/h. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "630 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 81,
+      "severity": "warning",
+      "text": "The next signal is only 630 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 82,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "15 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 83,
+      "severity": "warning",
+      "text": "The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "1.23 km",
+          "distance": "105 m",
+          "signal": "P",
+          "speed": "160 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 84,
+      "severity": "warning",
+      "text": "The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.splits_line"
+      },
+      "ref_id": 87,
+      "severity": "info",
+      "text": "Signal P splits the line, so trains can follow each other closer and more fit per hour."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 88,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "5"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 89,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into switch 5, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "30 m",
+          "distance": "30 m",
+          "signal": "P",
+          "speed": "25 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 90,
+      "severity": "warning",
+      "text": "The next signal is only 30 m beyond signal P, less than the 30 m a train needs to stop from 25 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 91,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 93,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P",
+          "train": "165 m"
+        },
+        "key": "rail.signal.train_reaches_back"
+      },
+      "ref_id": 94,
+      "severity": "warning",
+      "text": "A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out."
+    },
+    {
+      "msg": {
+        "args": {
+          "braking": "30 m",
+          "distance": "30 m",
+          "signal": "P",
+          "speed": "25 km/h"
+        },
+        "key": "rail.signal.next_too_close"
+      },
+      "ref_id": 95,
+      "severity": "warning",
+      "text": "The next signal is only 30 m beyond signal P, less than the 30 m a train needs to stop from 25 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 97,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 98,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 99,
+      "severity": "error",
+      "text": "Signal P stands inside the crossing x7-6-0. A train stopped at it blocks the crossing x7-6-0 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 100,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 101,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 102,
+      "severity": "error",
+      "text": "Signal P stands inside the crossing x3-7-0. A train stopped at it blocks the crossing x3-7-0 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 103,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 104,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 105,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 106,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x7-6-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 107,
+      "severity": "error",
+      "text": "Signal P stands inside the crossing x7-6-0. A train stopped at it blocks the crossing x7-6-0 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 108,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 109,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "x3-7-0"
+            },
+            "key": "rail.area.crossing"
+          },
+          "signal": "P"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 110,
+      "severity": "error",
+      "text": "Signal P stands inside the crossing x3-7-0. A train stopped at it blocks the crossing x3-7-0 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 111,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "P"
+        },
+        "key": "rail.signal.line_of_sight"
+      },
+      "ref_id": 112,
+      "severity": "info",
+      "text": "Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings."
+    },
+    {
+      "msg": {
+        "args": {
+          "area": {
+            "args": {
+              "id": "4"
+            },
+            "key": "rail.area.switch"
+          },
+          "signal": "113"
+        },
+        "key": "rail.signal.inside_area"
+      },
+      "ref_id": 113,
+      "severity": "error",
+      "text": "Signal 113 stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it."
+    },
+    {
+      "msg": {
+        "args": {
+          "signal": "S"
+        },
+        "key": "rail.signal.splits_line"
+      },
+      "ref_id": 114,
+      "severity": "info",
+      "text": "Signal S splits the line, so trains can follow each other closer and more fit per hour."
+    }
+  ]
+}

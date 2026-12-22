@@ -1,0 +1,1749 @@
+hash 91331610c09b74cc
+{
+  "export": {
+    "crossings": [
+      {
+        "angle_deg": 90.0,
+        "conflict": false,
+        "id": "x3-7-0",
+        "kind": "grade_separated",
+        "modes": [
+          "long_distance_rail",
+          "long_distance_rail"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 2868.661,
+            "fouling_after_m": 5.5,
+            "fouling_before_m": 5.5,
+            "sections": [],
+            "track": 3
+          },
+          {
+            "chainage_m": 1320.0,
+            "fouling_after_m": 5.5,
+            "fouling_before_m": 5.5,
+            "sections": [],
+            "track": 7
+          }
+        ],
+        "x": -65.928,
+        "y": 808.383
+      },
+      {
+        "angle_deg": 90.0,
+        "conflict": false,
+        "id": "x7-6-0",
+        "kind": "grade_separated",
+        "modes": [
+          "long_distance_rail",
+          "long_distance_rail"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 1327.5,
+            "fouling_after_m": 3.5,
+            "fouling_before_m": 3.5,
+            "sections": [],
+            "track": 7
+          },
+          {
+            "chainage_m": 377.135,
+            "fouling_after_m": 5.5,
+            "fouling_before_m": 5.5,
+            "sections": [],
+            "track": 6
+          }
+        ],
+        "x": -70.206,
+        "y": 814.544
+      }
+    ],
+    "depot_groups": [
+      {
+        "id": "d6",
+        "kind": "siding",
+        "length_m": 505.408,
+        "sections": [
+          "t6.0.0"
+        ],
+        "tracks": [
+          6
+        ]
+      }
+    ],
+    "errors": [],
+    "existing_joins": [],
+    "level_crossings": [],
+    "links": [
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.1"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "w4.0"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "w4.0"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.2"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "w5.0"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.0"
+        },
+        "node": "s1.0.b"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.0"
+        },
+        "node": "s1.1.b"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.1.1"
+        },
+        "node": "s2.0.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.0.2"
+        },
+        "node": "s2.1.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t6.0.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "w5.0"
+        },
+        "node": "t6.0.a"
+      }
+    ],
+    "mode": "long_distance_rail",
+    "modes": [
+      "long_distance_rail"
+    ],
+    "nodes": [
+      {
+        "id": "w4.0",
+        "kind": "switch",
+        "switch": 4,
+        "x": -516.304,
+        "y": 493.187
+      },
+      {
+        "id": "w4.1",
+        "kind": "switch",
+        "switch": 4,
+        "x": -444.996,
+        "y": 547.577
+      },
+      {
+        "id": "w5.0",
+        "kind": "switch",
+        "switch": 5,
+        "x": -410.832,
+        "y": 571.302
+      },
+      {
+        "id": "s1.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": -3270.0,
+        "y": -5.15
+      },
+      {
+        "id": "s1.0.b",
+        "kind": "join",
+        "switch": null,
+        "x": -2730.0,
+        "y": -5.15
+      },
+      {
+        "id": "s1.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": -3270.0,
+        "y": 5.15
+      },
+      {
+        "id": "s1.1.b",
+        "kind": "join",
+        "switch": null,
+        "x": -2730.0,
+        "y": 5.15
+      },
+      {
+        "id": "s2.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": 2730.0,
+        "y": 1494.85
+      },
+      {
+        "id": "s2.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 3270.0,
+        "y": 1494.85
+      },
+      {
+        "id": "s2.1.a",
+        "kind": "join",
+        "switch": null,
+        "x": 2730.0,
+        "y": 1505.15
+      },
+      {
+        "id": "s2.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": 3270.0,
+        "y": 1505.15
+      },
+      {
+        "id": "t6.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": -377.712,
+        "y": 596.405
+      },
+      {
+        "id": "t6.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 35.154,
+        "y": 887.71
+      },
+      {
+        "id": "t7.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": 685.352,
+        "y": -276.966
+      },
+      {
+        "id": "t7.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": -820.493,
+        "y": 1891.451
+      },
+      {
+        "id": "t7.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": 688.637,
+        "y": -274.684
+      },
+      {
+        "id": "t7.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": -817.208,
+        "y": 1893.733
+      }
+    ],
+    "origin": [
+      7.0,
+      50.9
+    ],
+    "platform_edges": [
+      {
+        "from_m": 70.0,
+        "height_mm": 760.0,
+        "id": "p1.0.l",
+        "length_m": 400.0,
+        "mode": "long_distance_rail",
+        "section": "s1.0",
+        "side": "left",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 470.0,
+        "track": 0
+      },
+      {
+        "from_m": 70.0,
+        "height_mm": 760.0,
+        "id": "p1.1.r",
+        "length_m": 400.0,
+        "mode": "long_distance_rail",
+        "section": "s1.1",
+        "side": "right",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 470.0,
+        "track": 1
+      },
+      {
+        "from_m": 70.0,
+        "height_mm": 760.0,
+        "id": "p2.0.l",
+        "length_m": 400.0,
+        "mode": "long_distance_rail",
+        "section": "s2.0",
+        "side": "left",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 470.0,
+        "track": 0
+      },
+      {
+        "from_m": 70.0,
+        "height_mm": 760.0,
+        "id": "p2.1.r",
+        "length_m": 400.0,
+        "mode": "long_distance_rail",
+        "section": "s2.1",
+        "side": "right",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 470.0,
+        "track": 1
+      }
+    ],
+    "schema": "mobsimlab.rail-topology/1",
+    "sections": [
+      {
+        "from": "s1.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.0",
+        "length_m": 540.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [
+          "p1.0.l"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": 200.0
+          }
+        ],
+        "to": "s1.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.1",
+        "length_m": 540.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [
+          "p1.1.r"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": 200.0
+          }
+        ],
+        "to": "s1.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s2.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.0",
+        "length_m": 540.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [
+          "p2.0.l"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": 200.0
+          }
+        ],
+        "to": "s2.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s2.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.1",
+        "length_m": 540.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [
+          "p2.1.r"
+        ],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 540.0,
+            "value": 200.0
+          }
+        ],
+        "to": "s2.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 60,
+        "gradient_permille": [],
+        "id": "t3.0.0",
+        "length_m": 2407.382,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 2407.382,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 647.168,
+            "to_m": 2302.839,
+            "value": 2500.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            2408.543
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 2407.382,
+            "value": 200.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w4.1",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t3.0.1",
+        "length_m": 41.594,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 41.594,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            2408.543,
+            2450.137
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 41.594,
+            "value": 200.0
+          }
+        ],
+        "to": "w5.0",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 60,
+        "gradient_permille": [],
+        "id": "t3.0.2",
+        "length_m": 3383.74,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 3383.74,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 778.816,
+            "to_m": 2435.905,
+            "value": 2500.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            2450.137,
+            5832.609
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 3383.74,
+            "value": 200.0
+          }
+        ],
+        "to": "s2.1.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "s1.0.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 60,
+        "gradient_permille": [],
+        "id": "t3.1.0",
+        "length_m": 2320.216,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 2320.216,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 647.834,
+            "to_m": 2305.208,
+            "value": 2500.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            2318.949
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 2320.216,
+            "value": 200.0
+          }
+        ],
+        "to": "w4.0",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 60,
+        "gradient_permille": [],
+        "id": "t3.1.1",
+        "length_m": 3512.5,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 3512.5,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 909.411,
+            "to_m": 2565.333,
+            "value": 2500.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            2318.949,
+            5832.609
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 3512.5,
+            "value": 200.0
+          }
+        ],
+        "to": "s2.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "t7.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.0.0",
+        "length_m": 2640.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 2640.0,
+            "value": "elevated"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            2640.0
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 2640.0,
+            "value": 200.0
+          }
+        ],
+        "to": "t7.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "t7.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.1.0",
+        "length_m": 2640.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 2640.0,
+            "value": "elevated"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            2640.0
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 2640.0,
+            "value": 200.0
+          }
+        ],
+        "to": "t7.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "t6.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 8,
+        "gradient_permille": [],
+        "id": "t6.0.0",
+        "length_m": 505.408,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 505.408,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 24.634,
+            "to_m": 66.205,
+            "value": 500.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": [
+            0.0,
+            505.408
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 6
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 505.408,
+            "value": 25.0
+          }
+        ],
+        "to": "t6.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "storage"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 12,
+        "gradient_permille": [],
+        "id": "w4.0",
+        "length_m": 89.712,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 89.712,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 89.712,
+            "value": 499.993
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 4
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 89.712,
+            "value": 60.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 5,
+        "gradient_permille": [],
+        "id": "w5.0",
+        "length_m": 41.57,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 41.57,
+            "value": "street"
+          }
+        ],
+        "mode": "long_distance_rail",
+        "platform_edges": [],
+        "power": {
+          "kind": "overhead",
+          "system": "ocl-25kv-50hz"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 41.57,
+            "value": 499.993
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 5
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 41.57,
+            "value": 60.0
+          }
+        ],
+        "to": "t6.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "fixed_block",
+        "use": "running"
+      }
+    ],
+    "signals": [
+      {
+        "chainage_m": 540.0,
+        "facing": "to",
+        "id": "g0",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 540.0,
+        "facing": "to",
+        "id": "g1",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 0.0,
+        "facing": "from",
+        "id": "g2",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s2.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 0.0,
+        "facing": "from",
+        "id": "g3",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s2.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 2340.382,
+        "facing": "to",
+        "id": "g4",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 62.5,
+        "facing": "from",
+        "id": "g5",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1723.12,
+        "facing": "to",
+        "id": "g6",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1723.12,
+        "facing": "from",
+        "id": "g7",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 2310.216,
+        "facing": "to",
+        "id": "g8",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 67.0,
+        "facing": "from",
+        "id": "g9",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1789.75,
+        "facing": "to",
+        "id": "g10",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1789.75,
+        "facing": "from",
+        "id": "g11",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 20.93,
+        "facing": "from",
+        "id": "g12",
+        "kind": "shunting",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1320.0,
+        "facing": "to",
+        "id": "g13",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1320.0,
+        "facing": "from",
+        "id": "g14",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1320.0,
+        "facing": "to",
+        "id": "g15",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 1320.0,
+        "facing": "from",
+        "id": "g16",
+        "kind": "block",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      }
+    ],
+    "signals_generated": true,
+    "street_running": [],
+    "switches": [
+      {
+        "chainage_m": [
+          2318.949,
+          2408.543
+        ],
+        "conflict_sections": [
+          "w4.0",
+          "t3.0.0",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 12.0,
+        "diverging_speed_kmh": 60.0,
+        "element": "db-ew-500-1-12",
+        "fouling_points": [
+          {
+            "at_offset_m": 2320.216,
+            "at_section": "t3.1.0",
+            "distance_m": 0.0,
+            "node": "w4.0",
+            "section": "t3.1.0"
+          },
+          {
+            "at_offset_m": 67.0,
+            "at_section": "t3.1.1",
+            "distance_m": 67.0,
+            "node": "w4.0",
+            "section": "t3.1.1"
+          },
+          {
+            "at_offset_m": 67.0,
+            "at_section": "w4.0",
+            "distance_m": 67.0,
+            "node": "w4.0",
+            "section": "w4.0"
+          },
+          {
+            "at_offset_m": 2340.382,
+            "at_section": "t3.0.0",
+            "distance_m": 67.0,
+            "node": "w4.1",
+            "section": "t3.0.0"
+          },
+          {
+            "at_offset_m": 0.0,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w4.1",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 22.712,
+            "at_section": "w4.0",
+            "distance_m": 67.0,
+            "node": "w4.1",
+            "section": "w4.0"
+          }
+        ],
+        "id": 4,
+        "kind": "crossover",
+        "label": "Crossover with DB EW 54/60-500-1:12, curved crossing at 4.00 m track centres",
+        "legs": [
+          "w4.0"
+        ],
+        "nodes": [
+          "w4.0",
+          "w4.1"
+        ],
+        "radius_m": 499.993,
+        "track": 3
+      },
+      {
+        "chainage_m": [
+          2450.137,
+          2491.659
+        ],
+        "conflict_sections": [
+          "w5.0",
+          "t3.0.2",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 12.0,
+        "diverging_speed_kmh": 60.0,
+        "element": "db-ew-500-1-12",
+        "fouling_points": [
+          {
+            "at_offset_m": 41.594,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w5.0",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 62.5,
+            "at_section": "t3.0.2",
+            "distance_m": 62.5,
+            "node": "w5.0",
+            "section": "t3.0.2"
+          },
+          {
+            "at_offset_m": 20.93,
+            "at_section": "t6.0.0",
+            "distance_m": 62.5,
+            "node": "w5.0",
+            "section": "w5.0"
+          }
+        ],
+        "id": 5,
+        "kind": "turnout",
+        "label": "DB EW 54/60-500-1:12, curved crossing",
+        "legs": [
+          "w5.0"
+        ],
+        "nodes": [
+          "w5.0"
+        ],
+        "radius_m": 499.993,
+        "track": 3
+      }
+    ],
+    "valid": true
+  },
+  "generated": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 270.0
+      },
+      "facing": 1,
+      "id": 8,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 270.0
+      },
+      "facing": 1,
+      "id": 9,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -270.0
+      },
+      "facing": -1,
+      "id": 10,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -270.0
+      },
+      "facing": -1,
+      "id": 11,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2341.51,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 12,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2512.613,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 13,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 4172.611,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 14,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 4172.611,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 15,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2308.954,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 16,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2385.971,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 17,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 4109.29,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 18,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 4109.29,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 19,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 20.93,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 20,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 21,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 22,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 23,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 24,
+      "kind": "block",
+      "name": ""
+    }
+  ],
+  "plan": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 270.0
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 8,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 270.0
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 9,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -270.0
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 10,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -270.0
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 11,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2341.51,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 12,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 2512.613,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 13,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 4172.611,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 14,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 4172.611,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 15,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2308.954,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 16,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 2385.971,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 17,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 4109.29,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 18,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 4109.29,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 19,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 20.93,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 20,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 21,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 22,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 23,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 1320.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 24,
+      "kind": "block",
+      "name": ""
+    }
+  ],
+  "signal_issues": []
+}
