@@ -258,14 +258,18 @@ function railUnit(
     const l = lengths[i]!;
     const last = i === count - 1;
     // With hung modules each wheeled module stands on one bogie under its middle; an articulated train shares a
-    // bogie at each joint (Jacobs bogies); otherwise a bogie near each end.
+    // bogie at each joint (Jacobs bogies); a tram one under each section; otherwise a bogie near each end.
     const pivots = hung.has(i)
       ? []
       : hungCount
         ? [l / 2]
         : jacobs && count > 1
           ? [i === 0 ? l * BOGIE_IN : -gap / 2, last ? l * (1 - BOGIE_IN) : l + gap / 2]
-          : [l * BOGIE_IN, l * (1 - BOGIE_IN)];
+          : articulated && count > 1
+            ? // An articulated tram whose running gear is not researched: one bogie under the middle of each
+              // section, so no two bogies end up side by side at a joint (still marked assumed).
+              [l / 2]
+            : [l * BOGIE_IN, l * (1 - BOGIE_IN)];
     out.push({
       lengthM: l,
       widthM: width,
