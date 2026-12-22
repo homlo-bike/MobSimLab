@@ -730,6 +730,11 @@ fn evaluate(
         p.spare_share,
         p.occupancy_limit_share,
     );
+    let line_names: Vec<(String, String)> = lines
+        .iter()
+        .map(|l| (l.id.clone(), l.name.clone()))
+        .collect();
+    let trip_names = rail_plan::trip_names::TripNames::new(&pl, &line_names);
     let mut unplaced = vec![0usize; lines.len()];
     let mut issues = Vec::new();
     for i in &pl.issues {
@@ -747,7 +752,7 @@ fn evaluate(
             }
             _ => {}
         }
-        issues.push(rail_plan::service::issue_message(i, m));
+        issues.push(rail_plan::service::issue_message(i, m, &trip_names));
     }
     if stop() {
         return Ok(None);

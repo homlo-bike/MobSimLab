@@ -8,6 +8,7 @@ mod snapshot;
 use rail_model::topology::{import_json, ImportOptions};
 use rail_model::Model;
 use rail_plan::service::issue_message;
+use rail_plan::trip_names::TripNames;
 use rail_plan::{
     line_spec, plan, station_reachable, Issue, PlanParams, ServiceLine, ServiceVehicle,
 };
@@ -112,7 +113,7 @@ fn the_planner_says_which_stop_trains_cannot_carry_on_from() {
         .issues
         .iter()
         .filter(|i| matches!(i, Issue::NoPath { .. }))
-        .map(|i| issue_message(i, &m).english())
+        .map(|i| issue_message(i, &m, &TripNames::new(&p, &[])).english())
         .collect();
     assert_eq!(texts.len(), 2, "{texts:?}");
     assert!(
