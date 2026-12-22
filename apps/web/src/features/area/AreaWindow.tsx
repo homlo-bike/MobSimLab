@@ -477,7 +477,9 @@ export function AreaWindow({
       ev.preventDefault();
       const i = Number(hit.properties?.i);
       if (hit.properties?.kind === "mid") {
-        const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
+        // The new corner starts on the edge, where the midpoint is, and moves only when the press drags it.
+        const mid = (hit.geometry as { coordinates?: [number, number] }).coordinates;
+        const at: LonLat = mid ? [mid[0], mid[1]] : [ev.lngLat.lng, ev.lngLat.lat];
         setPolygons(
           s.polygons.map((p) =>
             p.id === s.selected ? { ...p, ring: [...p.ring.slice(0, i + 1), at, ...p.ring.slice(i + 1)] } : p,

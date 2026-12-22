@@ -233,6 +233,28 @@ describe("area window", () => {
     );
   });
 
+  it("adds a corner on the edge where a finger presses a midpoint, not where the finger is", async () => {
+    const estimate = vi.fn(async (ps: AreaPolygon[]) => estimateOf(ps));
+    render(<AreaWindow initial={[damascus]} estimate={estimate} onSave={() => {}} onClose={() => {}} />);
+    await waitFor(() => expect(maps[0]?.handlers.has("touchstart")).toBe(true));
+    const map = maps[0]! as FakeMap & {
+      queryRenderedFeatures: (box: unknown, o?: { layers?: string[] }) => unknown[];
+    };
+    fireEvent.click(screen.getByRole("button", { name: /Damascus/ }));
+    map.queryRenderedFeatures = (_box, o) =>
+      o?.layers?.[0] === "aw-handle-points"
+        ? [{ properties: { kind: "mid", i: 0 }, geometry: { type: "Point", coordinates: [36.275, 33.45] } }]
+        : [];
+    const at = {
+      point: { x: 36285, y: 33460 },
+      lngLat: { lng: 36.285, lat: 33.46 },
+      preventDefault: vi.fn(),
+    };
+    await act(async () => map.handlers.get("touchstart")!({ ...at, originalEvent: { touches: [{}] } }));
+    await act(async () => map.handlers.get("touchend")!({ ...at, originalEvent: { touches: [] } }));
+    await waitFor(() => expect(estimate.mock.calls.at(-1)![0][0]!.ring[1]).toEqual([36.275, 33.45]));
+  });
+
   it("totals the area at once when a polygon is closed, and marks the download as pending until it is known (#320)", async () => {
     // A server that takes its time: the answer comes only when the test lets it.
     let answer: (() => void) | null = null;
