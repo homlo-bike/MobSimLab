@@ -5,7 +5,7 @@
  * with it. A split leaves two free ends on one point; the engine treats such ends as running through.
  */
 import { mergedEnd, mergeEnds } from "./merges";
-import { nextId } from "./doc";
+import { nextId, platformCounts } from "./doc";
 import type {
   AcceptedFinding,
   Anchor,
@@ -763,9 +763,8 @@ export function stationOnTrack(
   const t = doc.tracks.find((x) => x.id === track);
   const v = view.tracks.find((x) => x.id === track);
   if (!st || !t || !v) return { error: "rail.edit.unknownTrack" };
-  const sides = Math.min(st.side_platforms, 2);
-  const islands = Math.min(st.island_platforms, 3);
-  const count = sides + islands === 0 ? 1 : sides + 2 * islands;
+  const { sides, islands } = platformCounts(st.side_platforms, st.island_platforms);
+  const count = sides + 2 * islands;
   if (count < t.tracks) return { error: "rail.edit.stationTooFewTracks" };
   // The platforms need the track straight and clear of switches and the planner's corners over their length.
   const half = st.platform_length_m / 2 + SPLIT_CLEAR_M;

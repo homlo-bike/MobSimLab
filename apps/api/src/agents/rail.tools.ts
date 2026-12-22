@@ -162,7 +162,7 @@ const stationFields = {
     ),
   level: level.optional(),
   side_platforms: z.number().int().min(0).max(4).optional(),
-  island_platforms: z.number().int().min(0).max(6).optional(),
+  island_platforms: z.number().int().min(0).max(10).optional(),
   platform_length_m: z.number().min(10).max(800).optional(),
   curve_radius_m: z
     .number()
@@ -484,7 +484,7 @@ const docStation = z.strictObject({
   rotation_deg: z.number().min(-360).max(360).optional(),
   level,
   side_platforms: z.number().int().min(0).max(4),
-  island_platforms: z.number().int().min(0).max(6),
+  island_platforms: z.number().int().min(0).max(10),
   platform_length_m: z.number().min(10).max(800),
   curve_radius_m: stationFields.curve_radius_m,
   ends: stationFields.ends,
