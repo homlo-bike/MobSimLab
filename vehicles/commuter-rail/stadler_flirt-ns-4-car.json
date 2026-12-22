@@ -93,38 +93,32 @@
     ]
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 173,
     "unit": "count",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
       "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ],
-    "rationale": "Total 202 minus 202 seats."
+    "rationale": "Not published. 375 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 80.7 m, minus 202 seats. Commuter trains usually take more standees than this regional reference.",
+    "low": 160,
+    "central": 173,
+    "high": 235,
+    "distribution": "triangular"
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 43.2,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "173 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 28.8,
+    "central": 43.2,
+    "high": 57.7,
     "distribution": "triangular"
-  },
-  "totalCapacityQuoted": {
-    "value": 202,
-    "unit": "count",
-    "assumed": false,
-    "basis": "documented",
-    "sources": [
-      "stadler-flirt-for-ns-netherlands-vehicle-data-3"
-    ],
-    "rationale": "Not attributed to one source in the import; see notes."
   },
   "topSpeed": {
     "value": 160,

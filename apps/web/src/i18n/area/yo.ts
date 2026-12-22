@@ -9,9 +9,11 @@ export const areaYo = {
   "aw.draw": "Ya àwòrán onígun púpọ̀",
   "aw.osm": "Agbègbè OSM",
   "aw.hint.draw":
-    "Tẹ̀ láti fi igun kún un. Tẹ igun àkọ́kọ́ tàbí tẹ Enter láti pa àwòrán náà dé. Backspace ń yọ igun tó kẹ́yìn.",
+    'Tẹ̀ láti fi igun kún un. Tẹ igun àkọ́kọ́ tàbí tẹ Enter láti pa àwòrán náà dé. "Yọ igun tó kẹ́yìn" tàbí Backspace ń yọ igun tó kẹ́yìn.',
   "aw.hint.edit":
-    "Tẹ àwòrán onígun láti yàn án. Fà igun láti gbé e, fà àárín ẹ̀gbẹ́ láti fi igun kún un, tẹ igun lẹ́ẹ̀mejì láti yọ ọ́.",
+    'Tẹ àwòrán onígun láti yàn án. Fà igun láti gbé e, fà àárín ẹ̀gbẹ́ láti fi igun kún un, tẹ igun kan kí o sì yan "Yọ igun" láti yọ ọ́.',
+  "aw.removeCorner": "Yọ igun",
+  "aw.removeLast": "Yọ igun tó kẹ́yìn",
   "aw.statArea": "Ìwọ̀n ilẹ̀",
   "aw.statDownload": "Ìgbàsílẹ̀ tí a fojú díwọ̀n",
   "aw.mb": "MB {mb}",

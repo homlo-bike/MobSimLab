@@ -13,7 +13,7 @@ Fails if any catalogue file:
 - lists ``consist.sections`` that do not add up to its length, put a wheel outside its section, or
   miss a joint between sections;
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
-  places may be assumed with a range and rationale).
+  places, and a bus's top speed, may be assumed with a range and rationale).
 
 Also checks that every source register entry has the shared shape.
 

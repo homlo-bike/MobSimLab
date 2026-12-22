@@ -1,0 +1,1973 @@
+hash b34af561836c449a
+{
+  "export": {
+    "crossings": [
+      {
+        "angle_deg": 90.0,
+        "conflict": false,
+        "id": "x3-7-0",
+        "kind": "grade_separated",
+        "modes": [
+          "metro",
+          "metro"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 640.176,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [],
+            "track": 3
+          },
+          {
+            "chainage_m": 286.0,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [],
+            "track": 7
+          }
+        ],
+        "x": 14.324,
+        "y": 199.17
+      },
+      {
+        "angle_deg": 90.0,
+        "conflict": false,
+        "id": "x7-6-0",
+        "kind": "grade_separated",
+        "modes": [
+          "metro",
+          "metro"
+        ],
+        "slip": null,
+        "tracks": [
+          {
+            "chainage_m": 293.385,
+            "fouling_after_m": 3.2,
+            "fouling_before_m": 3.2,
+            "sections": [],
+            "track": 7
+          },
+          {
+            "chainage_m": 71.116,
+            "fouling_after_m": 5.0,
+            "fouling_before_m": 5.0,
+            "sections": [],
+            "track": 6
+          }
+        ],
+        "x": 9.771,
+        "y": 204.984
+      }
+    ],
+    "depot_groups": [
+      {
+        "id": "d6",
+        "kind": "siding",
+        "length_m": 173.638,
+        "sections": [
+          "t6.0.0"
+        ],
+        "tracks": [
+          6
+        ]
+      }
+    ],
+    "errors": [],
+    "existing_joins": [],
+    "level_crossings": [],
+    "links": [
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.1"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "w4.0"
+        },
+        "node": "w4.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "w4.0"
+        },
+        "node": "w4.1"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.2"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "t3.0.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "w5.0"
+        },
+        "node": "w5.0"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.0"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.1.0"
+        },
+        "node": "s1.0.b"
+      },
+      {
+        "a": {
+          "end": "to",
+          "section": "s1.1"
+        },
+        "b": {
+          "end": "from",
+          "section": "t3.0.0"
+        },
+        "node": "s1.1.b"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.1.1"
+        },
+        "node": "s2.0.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "s2.1"
+        },
+        "b": {
+          "end": "to",
+          "section": "t3.0.2"
+        },
+        "node": "s2.1.a"
+      },
+      {
+        "a": {
+          "end": "from",
+          "section": "t6.0.0"
+        },
+        "b": {
+          "end": "to",
+          "section": "w5.0"
+        },
+        "node": "t6.0.a"
+      }
+    ],
+    "mode": "metro",
+    "modes": [
+      "metro"
+    ],
+    "nodes": [
+      {
+        "id": "w4.0",
+        "kind": "switch",
+        "switch": 4,
+        "x": -127.815,
+        "y": 85.57
+      },
+      {
+        "id": "w4.1",
+        "kind": "switch",
+        "switch": 4,
+        "x": -85.281,
+        "y": 123.452
+      },
+      {
+        "id": "w5.0",
+        "kind": "switch",
+        "switch": 5,
+        "x": -63.915,
+        "y": 140.184
+      },
+      {
+        "id": "s1.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": -735.0,
+        "y": -5.05
+      },
+      {
+        "id": "s1.0.b",
+        "kind": "join",
+        "switch": null,
+        "x": -565.0,
+        "y": -5.05
+      },
+      {
+        "id": "s1.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": -735.0,
+        "y": 5.05
+      },
+      {
+        "id": "s1.1.b",
+        "kind": "join",
+        "switch": null,
+        "x": -565.0,
+        "y": 5.05
+      },
+      {
+        "id": "s2.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": 565.0,
+        "y": 319.95
+      },
+      {
+        "id": "s2.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 735.0,
+        "y": 319.95
+      },
+      {
+        "id": "s2.1.a",
+        "kind": "join",
+        "switch": null,
+        "x": 565.0,
+        "y": 330.05
+      },
+      {
+        "id": "s2.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": 735.0,
+        "y": 330.05
+      },
+      {
+        "id": "t6.0.a",
+        "kind": "join",
+        "switch": null,
+        "x": -43.636,
+        "y": 158.157
+      },
+      {
+        "id": "t6.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": 90.487,
+        "y": 268.195
+      },
+      {
+        "id": "t7.0.a",
+        "kind": "end",
+        "switch": null,
+        "x": 189.244,
+        "y": -27.109
+      },
+      {
+        "id": "t7.0.b",
+        "kind": "end",
+        "switch": null,
+        "x": -163.43,
+        "y": 423.229
+      },
+      {
+        "id": "t7.1.a",
+        "kind": "end",
+        "switch": null,
+        "x": 192.079,
+        "y": -24.89
+      },
+      {
+        "id": "t7.1.b",
+        "kind": "end",
+        "switch": null,
+        "x": -160.596,
+        "y": 425.449
+      }
+    ],
+    "origin": [
+      7.0,
+      50.9
+    ],
+    "platform_edges": [
+      {
+        "from_m": 25.0,
+        "height_mm": 1000.0,
+        "id": "p1.0.l",
+        "length_m": 120.0,
+        "mode": "metro",
+        "section": "s1.0",
+        "side": "left",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 145.0,
+        "track": 0
+      },
+      {
+        "from_m": 25.0,
+        "height_mm": 1000.0,
+        "id": "p1.1.r",
+        "length_m": 120.0,
+        "mode": "metro",
+        "section": "s1.1",
+        "side": "right",
+        "station": 1,
+        "station_name": "Riverside",
+        "to_m": 145.0,
+        "track": 1
+      },
+      {
+        "from_m": 25.0,
+        "height_mm": 1000.0,
+        "id": "p2.0.l",
+        "length_m": 120.0,
+        "mode": "metro",
+        "section": "s2.0",
+        "side": "left",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 145.0,
+        "track": 0
+      },
+      {
+        "from_m": 25.0,
+        "height_mm": 1000.0,
+        "id": "p2.1.r",
+        "length_m": 120.0,
+        "mode": "metro",
+        "section": "s2.1",
+        "side": "right",
+        "station": 2,
+        "station_name": "Northgate",
+        "to_m": 145.0,
+        "track": 1
+      }
+    ],
+    "schema": "mobsimlab.rail-topology/1",
+    "sections": [
+      {
+        "from": "s1.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.0",
+        "length_m": 170.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": "underground"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [
+          "p1.0.l"
+        ],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": 80.0
+          }
+        ],
+        "to": "s1.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s1.1",
+        "length_m": 170.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": "underground"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [
+          "p1.1.r"
+        ],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 1
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": 80.0
+          }
+        ],
+        "to": "s1.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "s2.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.0",
+        "length_m": 170.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": "elevated"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [
+          "p2.0.l"
+        ],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": 80.0
+          }
+        ],
+        "to": "s2.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "s2.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "s2.1",
+        "length_m": 170.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": "elevated"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [
+          "p2.1.r"
+        ],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 1,
+          "kind": "station",
+          "ref": 2
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 170.0,
+            "value": 80.0
+          }
+        ],
+        "to": "s2.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "s1.1.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 54,
+        "gradient_permille": [
+          {
+            "from_m": 0.0,
+            "to_m": 279.43,
+            "value": 40.0
+          }
+        ],
+        "id": "t3.0.0",
+        "length_m": 514.023,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 279.43,
+            "value": "ramp"
+          },
+          {
+            "from_m": 279.43,
+            "to_m": 514.023,
+            "value": "street"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 198.512,
+            "to_m": 442.326,
+            "value": 300.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            515.072
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 198.272,
+            "value": 80.0
+          },
+          {
+            "from_m": 198.272,
+            "to_m": 445.502,
+            "value": 70.0
+          },
+          {
+            "from_m": 445.502,
+            "to_m": 514.023,
+            "value": 80.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "w4.1",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t3.0.1",
+        "length_m": 27.138,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 27.138,
+            "value": "street"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            515.072,
+            542.21
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 27.138,
+            "value": 80.0
+          }
+        ],
+        "to": "w5.0",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 54,
+        "gradient_permille": [
+          {
+            "from_m": 430.036,
+            "to_m": 685.537,
+            "value": 40.0
+          }
+        ],
+        "id": "t3.0.2",
+        "length_m": 685.537,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 430.036,
+            "value": "street"
+          },
+          {
+            "from_m": 430.036,
+            "to_m": 685.537,
+            "value": "ramp"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 176.311,
+            "to_m": 421.102,
+            "value": 300.0
+          }
+        ],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            542.21,
+            1226.404
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 176.809,
+            "value": 80.0
+          },
+          {
+            "from_m": 176.809,
+            "to_m": 422.572,
+            "value": 70.0
+          },
+          {
+            "from_m": 422.572,
+            "to_m": 685.537,
+            "value": 80.0
+          }
+        ],
+        "to": "s2.1.a",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "s1.0.b",
+        "gauge_mm": 1435.0,
+        "geometry_points": 54,
+        "gradient_permille": [
+          {
+            "from_m": 0.0,
+            "to_m": 280.821,
+            "value": 40.0
+          }
+        ],
+        "id": "t3.1.0",
+        "length_m": 459.571,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 280.821,
+            "value": "ramp"
+          },
+          {
+            "from_m": 280.821,
+            "to_m": 459.571,
+            "value": "street"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 199.5,
+            "to_m": 444.527,
+            "value": 300.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            458.228
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 199.259,
+            "value": 80.0
+          },
+          {
+            "from_m": 199.259,
+            "to_m": 447.719,
+            "value": 70.0
+          },
+          {
+            "from_m": 447.719,
+            "to_m": 459.571,
+            "value": 80.0
+          }
+        ],
+        "to": "w4.0",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 54,
+        "gradient_permille": [
+          {
+            "from_m": 512.475,
+            "to_m": 767.127,
+            "value": 40.0
+          }
+        ],
+        "id": "t3.1.1",
+        "length_m": 767.127,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 512.475,
+            "value": "street"
+          },
+          {
+            "from_m": 512.475,
+            "to_m": 767.127,
+            "value": "ramp"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 259.593,
+            "to_m": 503.571,
+            "value": 300.0
+          }
+        ],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            458.228,
+            1226.404
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 3
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 260.089,
+            "value": 80.0
+          },
+          {
+            "from_m": 260.089,
+            "to_m": 505.036,
+            "value": 70.0
+          },
+          {
+            "from_m": 505.036,
+            "to_m": 767.127,
+            "value": 80.0
+          }
+        ],
+        "to": "s2.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "t7.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.0.0",
+        "length_m": 572.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 572.0,
+            "value": "underground"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "down",
+        "source": {
+          "chainage_m": [
+            0.0,
+            572.0
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 572.0,
+            "value": 80.0
+          }
+        ],
+        "to": "t7.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "t7.1.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 2,
+        "gradient_permille": [],
+        "id": "t7.1.0",
+        "length_m": 572.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 572.0,
+            "value": "underground"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [],
+        "running": "up",
+        "source": {
+          "chainage_m": [
+            0.0,
+            572.0
+          ],
+          "index": 1,
+          "kind": "track",
+          "ref": 7
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 572.0,
+            "value": 80.0
+          }
+        ],
+        "to": "t7.1.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "t6.0.a",
+        "gauge_mm": 1435.0,
+        "geometry_points": 6,
+        "gradient_permille": [],
+        "id": "t6.0.0",
+        "length_m": 173.638,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 173.638,
+            "value": "street"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 25.136,
+            "to_m": 46.161,
+            "value": 190.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": [
+            0.0,
+            173.638
+          ],
+          "index": 0,
+          "kind": "track",
+          "ref": 6
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 173.638,
+            "value": 25.0
+          }
+        ],
+        "to": "t6.0.b",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "storage"
+      },
+      {
+        "from": "w4.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 8,
+        "gradient_permille": [],
+        "id": "w4.0",
+        "length_m": 57.0,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 57.0,
+            "value": "street"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 57.0,
+            "value": 190.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 4
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 57.0,
+            "value": 40.0
+          }
+        ],
+        "to": "w4.1",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      },
+      {
+        "from": "w5.0",
+        "gauge_mm": 1435.0,
+        "geometry_points": 5,
+        "gradient_permille": [],
+        "id": "w5.0",
+        "length_m": 27.117,
+        "levels": [
+          {
+            "from_m": 0.0,
+            "to_m": 27.117,
+            "value": "street"
+          }
+        ],
+        "mode": "metro",
+        "platform_edges": [],
+        "power": {
+          "kind": "third_rail",
+          "system": "third-rail-750v-dc"
+        },
+        "radius_m": [
+          {
+            "from_m": 0.0,
+            "to_m": 27.117,
+            "value": 190.0
+          }
+        ],
+        "running": "both",
+        "source": {
+          "chainage_m": null,
+          "index": 0,
+          "kind": "switch",
+          "ref": 5
+        },
+        "speed_kmh": [
+          {
+            "from_m": 0.0,
+            "to_m": 27.117,
+            "value": 40.0
+          }
+        ],
+        "to": "t6.0.a",
+        "traffic_delay_share": [],
+        "train_protection": "cbtc",
+        "use": "running"
+      }
+    ],
+    "signals": [
+      {
+        "chainage_m": 170.0,
+        "facing": "to",
+        "id": "g0",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 170.0,
+        "facing": "to",
+        "id": "g1",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 0.0,
+        "facing": "from",
+        "id": "g2",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s2.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 0.0,
+        "facing": "from",
+        "id": "g3",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "s2.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 235.762,
+        "facing": "to",
+        "id": "g4",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 235.762,
+        "facing": "from",
+        "id": "g5",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 471.523,
+        "facing": "to",
+        "id": "g6",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 41.0,
+        "facing": "from",
+        "id": "g7",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 363.269,
+        "facing": "to",
+        "id": "g8",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 363.269,
+        "facing": "from",
+        "id": "g9",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.0.2",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 224.786,
+        "facing": "to",
+        "id": "g10",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 229.786,
+        "facing": "from",
+        "id": "g11",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 449.571,
+        "facing": "to",
+        "id": "g12",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 42.5,
+        "facing": "from",
+        "id": "g13",
+        "kind": "main",
+        "lineside": true,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 404.814,
+        "facing": "to",
+        "id": "g14",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 404.814,
+        "facing": "from",
+        "id": "g15",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t3.1.1",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 13.883,
+        "facing": "from",
+        "id": "g16",
+        "kind": "shunting",
+        "lineside": true,
+        "overlap_m": 50.0,
+        "section": "t6.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 286.0,
+        "facing": "to",
+        "id": "g17",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 286.0,
+        "facing": "from",
+        "id": "g18",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t7.0.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 286.0,
+        "facing": "to",
+        "id": "g19",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      },
+      {
+        "chainage_m": 286.0,
+        "facing": "from",
+        "id": "g20",
+        "kind": "block",
+        "lineside": false,
+        "overlap_m": 200.0,
+        "section": "t7.1.0",
+        "speed_kmh": null
+      }
+    ],
+    "signals_generated": true,
+    "street_running": [],
+    "switches": [
+      {
+        "chainage_m": [
+          458.228,
+          515.072
+        ],
+        "conflict_sections": [
+          "w4.0",
+          "t3.0.0",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 9.0,
+        "diverging_speed_kmh": 40.0,
+        "element": "db-ew-190-1-9",
+        "fouling_points": [
+          {
+            "at_offset_m": 459.571,
+            "at_section": "t3.1.0",
+            "distance_m": 0.0,
+            "node": "w4.0",
+            "section": "t3.1.0"
+          },
+          {
+            "at_offset_m": 42.5,
+            "at_section": "t3.1.1",
+            "distance_m": 42.5,
+            "node": "w4.0",
+            "section": "t3.1.1"
+          },
+          {
+            "at_offset_m": 42.5,
+            "at_section": "w4.0",
+            "distance_m": 42.5,
+            "node": "w4.0",
+            "section": "w4.0"
+          },
+          {
+            "at_offset_m": 471.523,
+            "at_section": "t3.0.0",
+            "distance_m": 42.5,
+            "node": "w4.1",
+            "section": "t3.0.0"
+          },
+          {
+            "at_offset_m": 0.0,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w4.1",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 14.5,
+            "at_section": "w4.0",
+            "distance_m": 42.5,
+            "node": "w4.1",
+            "section": "w4.0"
+          }
+        ],
+        "id": 4,
+        "kind": "crossover",
+        "label": "Crossover with DB EW 49/54/60-190-1:9, straight crossing at 3.60 m track centres",
+        "legs": [
+          "w4.0"
+        ],
+        "nodes": [
+          "w4.0",
+          "w4.1"
+        ],
+        "radius_m": 190.0,
+        "track": 3
+      },
+      {
+        "chainage_m": [
+          542.21,
+          569.257
+        ],
+        "conflict_sections": [
+          "w5.0",
+          "t3.0.2",
+          "t3.1.1"
+        ],
+        "crossing_ratio_n": 9.0,
+        "diverging_speed_kmh": 40.0,
+        "element": "db-ew-190-1-9",
+        "fouling_points": [
+          {
+            "at_offset_m": 27.138,
+            "at_section": "t3.0.1",
+            "distance_m": 0.0,
+            "node": "w5.0",
+            "section": "t3.0.1"
+          },
+          {
+            "at_offset_m": 41.0,
+            "at_section": "t3.0.2",
+            "distance_m": 41.0,
+            "node": "w5.0",
+            "section": "t3.0.2"
+          },
+          {
+            "at_offset_m": 13.883,
+            "at_section": "t6.0.0",
+            "distance_m": 41.0,
+            "node": "w5.0",
+            "section": "w5.0"
+          }
+        ],
+        "id": 5,
+        "kind": "turnout",
+        "label": "DB EW 49/54/60-190-1:9, straight crossing",
+        "legs": [
+          "w5.0"
+        ],
+        "nodes": [
+          "w5.0"
+        ],
+        "radius_m": 190.0,
+        "track": 3
+      }
+    ],
+    "valid": true
+  },
+  "generated": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 85.0
+      },
+      "facing": 1,
+      "id": 8,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 85.0
+      },
+      "facing": 1,
+      "id": 9,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -85.0
+      },
+      "facing": -1,
+      "id": 10,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -85.0
+      },
+      "facing": -1,
+      "id": 11,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 236.242,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 12,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 236.242,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 13,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 472.485,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 14,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 583.13,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 15,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 904.767,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 16,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 904.767,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 17,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 224.129,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 18,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 229.114,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 19,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 448.257,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 20,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 500.786,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 21,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 863.595,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 22,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 863.595,
+        "track": 3,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 23,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 13.883,
+        "track": 6,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 24,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 25,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 26,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": 1,
+      "id": 27,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "facing": -1,
+      "id": 28,
+      "kind": "block",
+      "name": ""
+    }
+  ],
+  "plan": [
+    {
+      "at": {
+        "station": 1,
+        "track": 0,
+        "type": "station",
+        "x": 85.0
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 8,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 1,
+        "track": 1,
+        "type": "station",
+        "x": 85.0
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 9,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 0,
+        "type": "station",
+        "x": -85.0
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 10,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "station": 2,
+        "track": 1,
+        "type": "station",
+        "x": -85.0
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 11,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 236.242,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 12,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 236.242,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 13,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 472.485,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 14,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 583.13,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 15,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 904.767,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 16,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 904.767,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 17,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 224.129,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 18,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 229.114,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 19,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 448.257,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 20,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 500.786,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 21,
+      "kind": "main",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 863.595,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 22,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 863.595,
+        "track": 3,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 23,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 13.883,
+        "track": 6,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 24,
+      "kind": "shunting",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 25,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 0,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 26,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": 1,
+      "id": 27,
+      "kind": "block",
+      "name": ""
+    },
+    {
+      "at": {
+        "line": 1,
+        "s": 286.0,
+        "track": 7,
+        "type": "track"
+      },
+      "auto": true,
+      "facing": -1,
+      "id": 28,
+      "kind": "block",
+      "name": ""
+    }
+  ],
+  "signal_issues": []
+}
