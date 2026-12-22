@@ -108,6 +108,10 @@ pub struct Design {
     pub heights: crate::terrain::Heights,
     /// The effective signal plan: generated from this design, with the planner's changes.
     pub signals: Vec<crate::signal::PlanSignal>,
+    /// The topology a full build made for its signal plan, with the design errors of the finished build: kept
+    /// so asking for it again does not work out the whole network once more (`topology::built_topology`). A
+    /// national network took seconds each time (Syria, SYR-2). None for a quick build.
+    pub topology: Option<std::sync::Arc<crate::topology::Topology>>,
     /// The document it was built from.
     pub network: Network,
     /// The project's choice from the switches and crossings catalogue.
@@ -967,6 +971,7 @@ fn build_used(
         issues: switch_errors,
         heights: Default::default(),
         signals: vec![],
+        topology: None,
         network: net.clone(),
         switch_choice: choice.clone(),
     };
@@ -990,10 +995,14 @@ fn build_used(
     join_levels(&mut design);
     crate::signal::check(&mut design);
     // Signals follow the design: generated on every build, with the planner's changes on top.
-    let t = crate::topology::topology(&design);
-    design.signals = t.plan;
-    design.issues.extend(t.signal_issues);
+    let mut t = crate::topology::topology(&design);
+    design.signals = t.plan.clone();
+    design.issues.extend(t.signal_issues.iter().cloned());
     finish_issues(&mut design);
+    // The topology as the finished design gives it: only its errors change with the findings added since.
+    t.errors = crate::topology::design_errors(&design);
+    t.valid = t.errors.is_empty();
+    design.topology = Some(std::sync::Arc::new(t));
     design
 }
 
