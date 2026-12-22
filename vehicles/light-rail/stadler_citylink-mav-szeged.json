@@ -189,6 +189,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_citylink-mav-szeged.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Layout taken as the Chemnitz car's, which it resembles. Diesel exhaust on the roof is assumed. Stadler gives doors at two levels for 300 and 550 mm platforms; which doors are which is assumed (outer 300 mm, inner 550 mm). Items 9 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf",
+      "https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Twelve bidirectional bi-mode tram-trains (8 ordered in 2017, option for 4 taken in 2020), built by Stadler Rail Valencia on the Vossloh Citylink design. 600 V DC on the Szeged and Hódmezővásárhely tram networks (50 km/h) and diesel-electric at up to 100 km/h on the main line between them: two 390 kW diesel power packs (EU Stage IIIB). Traction motors 4 x 145 kW; axle arrangement Bo'2'2'Bo'. Total capacity 216 at 4 pers/m2; standing = total − seats (derived).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

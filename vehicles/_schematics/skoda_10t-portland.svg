@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20130 3440">
+<title>Škoda 10 T (Portland Streetcar / Tacoma Link)</title>
+<defs>
+<clipPath id="skoda_10t-portland-c0"><path d="M250,3190 L60,2740 L0,2340 C80,1140 270,700 900,300 L7200,300 L7200,3190 Z"/></clipPath>
+<clipPath id="skoda_10t-portland-c1"><path d="M7600,3190 L7600,300 L12530,300 L12530,3190 Z"/></clipPath>
+<clipPath id="skoda_10t-portland-c2"><path d="M12930,3190 L12930,300 L19230,300 C19860,700 20050,1140 20130,2340 L20070,2740 L19880,3190 Z"/></clipPath>
+</defs>
+<rect x="7200" y="450" width="400" height="2540" fill="#444444"/>
+<line x1="7200" y1="2990" x2="7200" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7280" y1="2990" x2="7280" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7360" y1="2990" x2="7360" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7440" y1="2990" x2="7440" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7520" y1="2990" x2="7520" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7600" y1="2990" x2="7600" y2="450" stroke="#222222" stroke-width="18"/>
+<rect x="12530" y="450" width="400" height="2540" fill="#444444"/>
+<line x1="12530" y1="2990" x2="12530" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="12610" y1="2990" x2="12610" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="12690" y1="2990" x2="12690" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="12770" y1="2990" x2="12770" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="12850" y1="2990" x2="12850" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="12930" y1="2990" x2="12930" y2="450" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#skoda_10t-portland-c0)">
+<rect x="-100" y="300" width="7400" height="2990" class="line-colour" fill="#C8102E"/>
+<rect x="-100" y="300" width="2200" height="2990" fill="#0072CE"/>
+<rect x="1350" y="900" width="3850" height="990" rx="80" fill="#1f2a36"/>
+<line x1="3275" y1="900" x2="3275" y2="1890" class="line-colour-stroke" stroke="#C8102E" stroke-width="70"/>
+<path d="M-50,2290 C60,1140 250,650 1000,450 L1250,450 L1250,2290 Z" fill="#1f2a36"/>
+<rect x="-100" y="2990" width="7400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M250,3190 L60,2740 L0,2340 C80,1140 270,700 900,300 L7200,300 L7200,3190 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2000" y="160" width="2600" height="140" rx="100" fill="#9aa0a6"/>
+<rect x="5250" y="1040" width="1300" height="2050" fill="#3a4656"/>
+<rect x="5290" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5940" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5900" y1="3090" x2="5900" y2="1040" stroke="#111111" stroke-width="25"/>
+<rect x="5190" y="3050" width="1420" height="40" fill="#e8b400"/>
+<rect x="1700" y="2740" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="2100" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2100" cy="3140" r="111" fill="#8a8a8a"/>
+<circle cx="3900" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="3900" cy="3140" r="111" fill="#8a8a8a"/>
+<g clip-path="url(#skoda_10t-portland-c1)">
+<rect x="7500" y="300" width="5130" height="2990" class="line-colour" fill="#C8102E"/>
+<rect x="7850" y="900" width="1715" height="1290" rx="80" fill="#1f2a36"/>
+<rect x="10965" y="900" width="1315" height="1290" rx="80" fill="#1f2a36"/>
+<rect x="7500" y="2990" width="5130" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M7600,3190 L7600,300 L12530,300 L12530,3190 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="9415" y="1040" width="1300" height="2050" fill="#3a4656"/>
+<rect x="9455" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10105" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10065" y1="3090" x2="10065" y2="1040" stroke="#111111" stroke-width="25"/>
+<rect x="9355" y="3050" width="1420" height="40" fill="#e8b400"/>
+<rect x="9165" y="180" width="1800" height="120" fill="#9aa0a6"/>
+<path d="M9465,180 L11065,120 L9865,40 M9065,30 L11365,30" fill="none" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#skoda_10t-portland-c2)">
+<rect x="12830" y="300" width="7400" height="2990" class="line-colour" fill="#C8102E"/>
+<rect x="17930" y="300" width="2200" height="2990" fill="#0072CE"/>
+<rect x="15130" y="900" width="3650" height="990" rx="80" fill="#1f2a36"/>
+<line x1="16955" y1="900" x2="16955" y2="1890" class="line-colour-stroke" stroke="#C8102E" stroke-width="70"/>
+<path d="M20180,2290 C20070,1140 19880,650 19130,450 L18880,450 L18880,2290 Z" fill="#1f2a36"/>
+<rect x="12830" y="2990" width="7400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M12930,3190 L12930,300 L19230,300 C19860,700 20050,1140 20130,2340 L20070,2740 L19880,3190 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="15530" y="160" width="2600" height="140" rx="100" fill="#9aa0a6"/>
+<rect x="13580" y="1040" width="1300" height="2050" fill="#3a4656"/>
+<rect x="13620" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="14270" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="14230" y1="3090" x2="14230" y2="1040" stroke="#111111" stroke-width="25"/>
+<rect x="13520" y="3050" width="1420" height="40" fill="#e8b400"/>
+<rect x="15830" y="2740" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="16230" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="16230" cy="3140" r="111" fill="#8a8a8a"/>
+<circle cx="18030" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="18030" cy="3140" r="111" fill="#8a8a8a"/>
+</svg>
