@@ -10,6 +10,7 @@ import { ClashRuns } from "./clash-runs";
 import { DATABASE, type Database } from "../db/database";
 import { polygonsBox } from "../projects/area-polygons";
 import { projectArea } from "../projects/project-area";
+import { runtimeError } from "../geodata/overpass-import";
 
 import { TILE_ZOOM } from "./tiles";
 
@@ -602,10 +603,15 @@ export class StreetNetworkService {
   private async railAreaLive(projectId: string): Promise<string | null> {
     const area = this.db ? await projectArea(this.db, projectId) : null;
     if (!area) return null;
-    const boxes = area.polygons.flatMap((p) => {
+    const all = area.polygons.flatMap((p) => {
       const b = polygonsBox([p]);
       return b ? [b] : [];
     });
+    // A box inside another (a Full town in a Main roads polygon) adds no ground: asked for once.
+    const inside = (a: Bbox, o: Bbox) => o[0] <= a[0] && o[1] <= a[1] && o[2] >= a[2] && o[3] >= a[3];
+    const boxes = all.filter(
+      (b, i) => !all.some((o, j) => j !== i && inside(b, o) && (!inside(o, b) || j < i)),
+    );
     // The boxes are what Overpass reads: a long thin polygon asks for far more ground than it covers.
     if (boxes.reduce((sum, b) => sum + boxKm2(b), 0) > LIVE_RAIL_AREA_MAX_KM2) return null;
     const key = boxes.map((b) => b.map((v) => v.toFixed(5)).join(",")).join(";");
@@ -613,7 +619,13 @@ export class StreetNetworkService {
     return this.cached(
       `rail-area/${key}`,
       () => railAreaQuery(boxes),
-      undefined,
+      (xml) => {
+        // Overpass answers a query it ran out of time or memory for with 200 and a remark, and what it read
+        // so far: not railways to keep for the project.
+        const failed = runtimeError(xml.slice(0, 20_000)) ?? runtimeError(xml.slice(-20_000));
+        if (failed) throw new OverpassError(`OpenStreetMap could not read the railways: ${failed}`, 504);
+        return xml;
+      },
       () => Promise.resolve(null),
       projectId,
     );

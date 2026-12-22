@@ -309,7 +309,11 @@ describe("street tiles", () => {
         [w, s],
       ],
     });
-    const noImport = { railArea: async () => null, onChange: () => {} } as unknown as GeodataReader;
+    const noImport = {
+      railArea: async () => null,
+      hasOsm: async () => false,
+      onChange: () => {},
+    } as unknown as GeodataReader;
     const { fetchImpl, c } = client([XML]);
     const s = new StreetNetworkService(
       c,
@@ -346,6 +350,24 @@ describe("street tiles", () => {
     const thin = new StreetNetworkService(c, noImport, undefined, db([corridor]));
     expect(await thin.railArea("p1")).toBeNull();
     expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // A box inside another is asked for once and adds no ground (a Full town in a Main roads polygon).
+    const { fetchImpl: f2, c: c2 } = client([XML]);
+    const nested = new StreetNetworkService(
+      c2,
+      noImport,
+      undefined,
+      db([square("a5", 36, 33, 0.9), square("a6", 36.2, 33.2, 0.3)]),
+    );
+    expect(await nested.railArea("p1")).toBe(XML);
+    const nestedAsk = decodeURIComponent(String(((f2.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(nestedAsk).toContain("33.00000,36.00000,33.90000,36.90000");
+    expect(nestedAsk).not.toContain("33.20000,36.20000");
+    // An Overpass answer that ran out of memory (200 with a remark) is an error, and is not kept.
+    const oom = `<osm version="0.6"><remark> runtime error: Query run out of memory using about 64 MB of RAM. </remark></osm>`;
+    const { c: c3 } = client([oom, XML]);
+    const failing = new StreetNetworkService(c3, noImport, undefined, db([square("a7", 37, 35, 0.2)]));
+    await expect(failing.railArea("p1")).rejects.toThrow(/run out of memory/);
+    expect(await failing.railArea("p1")).toBe(XML);
     // An import is read first.
     const withImport = {
       railArea: async () => ({ xml: "<osm/>", importId: "i1" }),
