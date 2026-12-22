@@ -141,8 +141,6 @@ interface Props {
   onBusy?: (busy: boolean) => void;
 }
 
-export type { Selection } from "./editorState";
-
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line
  * and track drawing mockup. The planner places stations, draws tracks between their connection
