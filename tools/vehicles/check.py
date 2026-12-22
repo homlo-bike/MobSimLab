@@ -8,7 +8,8 @@ Fails if any catalogue file:
 - lists a supply system that ``assumptions/supply-systems.yaml`` does not define (once it exists);
 - has a derived capacity value that does not match its inputs;
 - points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
-  ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox);
+  ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox), or
+  whose references are only Wikipedia or Wikimedia pages;
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
   places may be assumed with a range and rationale).
 
@@ -29,6 +30,7 @@ import xml.etree.ElementTree as ET  # noqa: S405 (only parses the repository's o
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -218,6 +220,11 @@ def check(root: Path) -> list[str]:
                     out.append(f"schematic {svg} is not named {path.stem}.svg")
                 else:
                     out += check_svg(root / svg, rec)
+                if not any(not _wiki(u) for u in rec["schematic"].get("references", [])):
+                    out.append(
+                        "schematic references are only Wikipedia or Wikimedia; add the drawings, data "
+                        "sheets or other sources found (vehicles/_schematics/README.md, Research first)"
+                    )
             gaps = core_gaps(rec)
             if draft and "draftReason" not in rec:
                 out.append("draft without draftReason")
@@ -225,6 +232,12 @@ def check(root: Path) -> list[str]:
                 out.append(f"core fields not sourced: {', '.join(gaps)} (move to vehicles/_drafts/)")
             problems += [f"{rel}: {p}" for p in out]
     return problems
+
+
+def _wiki(url: str) -> bool:
+    host = urlparse(url).hostname or ""
+    wikis = ("wikipedia.org", "wikimedia.org", "wikidata.org")
+    return any(host == d or host.endswith("." + d) for d in wikis)
 
 
 def main(argv: list[str] | None = None) -> int:
