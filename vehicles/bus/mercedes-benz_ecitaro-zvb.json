@@ -196,6 +196,23 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/mercedes-benz_ecitaro-zvb.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: eCitaro front with a rounded dome cap over a large, nearly upright windscreen and a dark lower front; smooth full-length roof cover hiding the batteries and A/C, rising straight from the side wall; flush black glazing reaching up to the roof cover with a straight lower edge (as on the official side view), above a light stripe that dips between the wheel arches and sweeps up over them; body-colour lower side; door 1 in the front overhang, door 2 mid-wheelbase and door 3 behind the rear axle. Door, axle and window-line positions from the dimensioned side view in the official Mercedes-Benz eCitaro facts sheet; length and wheelbase from the ZVB data sheet.",
+    "references": [
+      "https://www.mercedes-benz-bus.com/int/en/models/ecitaro/facts-ecitaro.pdf",
+      "https://www.zvb.ch/fileadmin/Files/ZVB/Bilder_nach_Seitenstruktur/Ueber-uns/Presse-PR/Medienmitteilungen/Technische_Daten_eCitaro.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Mercedes-Benz_eCitaro"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Figures for the ZVB eCitaro (2 x 125 kW wheel-hub motors, 400 V, NMC 622 battery of 243 kWh nominal, battery mass 2.6 t, maximum charging power 150 kW). tractionPowerKw is the peak 2 x 125 kW (continuous 2 x 60 kW). Seats 31 + 1 as published; total capacity not published by ZVB. Width, entry height (door 1/2: 320 mm), door opening width and turning circle are from the current Mercedes-Benz eCitaro (2 doors / 3 doors) data sheet, which lists the same length (12,135 mm); that sheet's drive (ZF AxTrax 2, 440/360 kW), batteries (444/555/666 kWh NMC, Combo2 plug standard, pantograph or charging rail optional, depot plug-in up to 150 kW preferred) and range (\"up to 600 km\", maker internal test) describe the newer build, not the ZVB buses. Axle positions derived from the data sheet: front overhang 2,805 mm, wheelbase 5,900 mm (rear overhang 3,430 mm). Range and charging time of the ZVB buses not published.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

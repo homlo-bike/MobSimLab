@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12185 3160">
+<title>MAN Lion's City 12 (12C EfficientHybrid diesel, 3 doors (DPMP Prešov))</title>
+<g transform="translate(12185 3160) scale(-1 1)">
+<defs><clipPath id="man_lions-city-12c-presov-c0"><path d="M110,-320 L30,-430 L0,-640 L0,-2600 C0,-2900 160,-3010 520,-3020 L11880,-3020 C12100,-3010 12185,-2930 12185,-2750 L12185,-460 L12120,-320 Z"/></clipPath></defs>
+<rect x="9700" y="-3160" width="2200" height="140" rx="60" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#man_lions-city-12c-presov-c0)">
+<rect x="-50" y="-3100" width="12300" height="2850" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1050 L1700,-1050 L1700,-1000 L12235,-1000 L12235,-2960 L-50,-2960 Z" fill="#1f2a36"/>
+<path d="M1830,-300 L1830,-1000 C1980,-1330 3580,-1330 3730,-1000 L3730,-300 Z M7830,-300 L7830,-1000 C7980,-1330 9540,-1330 9690,-1000 L9690,-300 Z" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="-560" width="12300" height="260" fill="#5b6670"/>
+<rect x="-50" y="-760" width="200" height="300" fill="#1f2a36"/>
+</g>
+<line x1="4020" x2="4020" y1="-2960" y2="-1340" stroke="#111111" stroke-width="40"/>
+<line x1="7960" x2="7960" y1="-2960" y2="-1340" stroke="#111111" stroke-width="40"/>
+<line x1="11400" x2="11400" y1="-2960" y2="-1340" stroke="#111111" stroke-width="40"/>
+<path d="M110,-320 L30,-430 L0,-640 L0,-2600 C0,-2900 160,-3010 520,-3020 L11880,-3020 C12100,-3010 12185,-2930 12185,-2750 L12185,-460 L12120,-320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M20,-980 L260,-900 L260,-820 L20,-860 Z" fill="#cfd4d9"/>
+<path d="M2220,-480 A560,560 0 0 1 3340,-480 Z" fill="#1b1b1b"/>
+<circle cx="2780" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2780" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2780" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8225,-480 A560,560 0 0 1 9345,-480 Z" fill="#1b1b1b"/>
+<circle cx="8785" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8785" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8785" cy="-480" r="96" fill="#3a3a3a"/>
+<rect x="510" y="-2780" width="1360" height="2460" fill="#3a4656"/>
+<rect x="550" y="-2740" width="620" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="610" y="-2680" width="500" height="1401" fill="#1f2a36"/>
+<rect x="1210" y="-2740" width="620" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1270" y="-2680" width="500" height="1401" fill="#1f2a36"/>
+<line x1="1190" x2="1190" y1="-2780" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="450" y="-320" width="1480" height="40" fill="#e8b400"/>
+<rect x="5720" y="-2780" width="1360" height="2460" fill="#3a4656"/>
+<rect x="5760" y="-2740" width="620" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5820" y="-2680" width="500" height="1401" fill="#1f2a36"/>
+<rect x="6420" y="-2740" width="620" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6480" y="-2680" width="500" height="1401" fill="#1f2a36"/>
+<line x1="6400" x2="6400" y1="-2780" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="5660" y="-320" width="1480" height="40" fill="#e8b400"/>
+<rect x="9690" y="-2780" width="1360" height="2460" fill="#3a4656"/>
+<rect x="9730" y="-2740" width="620" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9790" y="-2680" width="500" height="1401" fill="#1f2a36"/>
+<rect x="10390" y="-2740" width="620" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10450" y="-2680" width="500" height="1401" fill="#1f2a36"/>
+<line x1="10370" x2="10370" y1="-2780" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="9630" y="-320" width="1480" height="40" fill="#e8b400"/>
+</g>
+</svg>

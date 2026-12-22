@@ -174,6 +174,23 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/byd_k9-gemilang-singapore.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tall rounded battery pod over the front half of the roof with a lower, longer box behind it over the rear; upright Gemilang front with a big windscreen and destination display, separate driver's window; flush glazing band whose lower edge sits at about 1.4 m; door 1 in the front overhang and door 2 between the axles; louvred panel in the rear corner; Singapore \"Lush Green\" body colour (catalogue livery). No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://landtransportguru.net/byd-k9-gemilang/",
+      "https://commons.wikimedia.org/wiki/Category:Gemilang_bodied_BYD_K9_buses",
+      "https://en.wikipedia.org/wiki/BYD_K_series"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Singapore configuration: 28 seated + 52 standing = 80, two wheelchair bays, two doors (front entrance, middle exit). Max speed 96 km/h is BYD's general K9 figure (Wikipedia), not stated for this Singapore batch. 300 kW = 2 x 150 kW motors. Range 'over 250 km' (Singapore operation limited to 200 km). 20 units, in service from 29 July 2020.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
