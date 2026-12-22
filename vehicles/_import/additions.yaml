@@ -627,6 +627,21 @@ stadler-dt8-16-stuttgart-2car:
     kind: secondary
     checked_via: search-snippet
     note: Floor height of the DT 8 family read from a search-result extract of the page, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/de/events/innotrans/stadtbahn-stuttgart-innotran-2026, https://www.ssb-ag.de/unternehmen/informationen-fakten/fahrzeuge/s-dt-816/."
+  value:
+  - {length: 19.117, wheels: [4.257, 16.256], joint: articulation}
+  - {length: 19.117, wheels: [2.861, 14.859]}
+  source:
+    url: "https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf"
+    title: "Reference for the Stadler DT 8 (DT 8.16) side view"
+    publisher: "a.storyblok.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-dt8-16-stuttgart-4car:
 - field: floorHeight
   value: 1000

@@ -23,6 +23,7 @@ ROAD_MODES = {"bus", "brt", "trolleybus", "intercity_bus"}
 # Drawn from the door side, so the front may be at the right edge (README, Direction).
 MAY_FACE_RIGHT_MODES = ROAD_MODES | {"tram", "light_rail"}
 BOGIE_WHEELBASE_MAX_MM = 3300  # two axles closer than this, without a drawn frame, make one bogie
+VIEWPORT_SHARE = 0.95  # a clip this wide (of the drawing) frames the whole view
 WHEEL_ZONE = 0.6  # wheels are circles centred in the bottom 40 % of the drawing
 TOLERANCE_M = 0.15  # how far a drawing may sit from consist.sections (README, Sections)
 _PAIR = re.compile(r"(-?\d+(?:\.\d+)?(?:e-?\d+)?)[ ,]+(-?\d+(?:\.\d+)?(?:e-?\d+)?)")
@@ -159,7 +160,7 @@ def read_side_view(svg: Path, road: bool) -> SideView:
     circles: list[tuple[float, float, float]] = []  # x, y, r
     frames: list[tuple[float, float, float, float]] = []  # x from, x to, y from, y to
 
-    view_height = float((root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[3])
+    width, view_height = (float(v) for v in (root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[2:4])
     bodies: set[tuple[float, float]] = set()  # unclipped body rects
 
     def walk(el: ET.Element, m: Affine, clipped: bool = False) -> None:
@@ -205,7 +206,12 @@ def read_side_view(svg: Path, road: bool) -> SideView:
             walk(child, m, clipped)
 
     walk(root, IDENTITY)
-    body = _merge(sorted(s for s in sections | bodies if s[1] - s[0] > 1500))
+    spans = {sp for sp in sections | bodies if sp[1] - sp[0] > 1500}
+    # A clip over the whole drawing frames the view; it is not a body section when others exist.
+    whole = {sp for sp in spans if sp[1] - sp[0] >= VIEWPORT_SHARE * width}
+    if spans - whole:
+        spans -= whole
+    body = _merge(sorted(spans))
     # Wheels run along the bottom of the drawing; lamps, logos and roof gear sit higher.
     low = [(cx, cy, r) for cx, cy, r in circles if cy >= WHEEL_ZONE * view_height]
     r_max = max((r for _, _, r in low), default=0)
@@ -213,7 +219,6 @@ def read_side_view(svg: Path, road: bool) -> SideView:
     wheels = sorted({round(cx) for cx, _, _ in wheel_circles})
     # A bogie frame is drawn at wheel height; stroked dark boxes higher up are roof or underfloor gear.
     frames = [f for f in frames if any(f[2] <= cy + r and f[3] >= cy - r for _, cy, r in wheel_circles)]
-    width = float((root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[2])
     return SideView(body, wheels if road else _bogies(wheels, [(a, b) for a, b, _, _ in frames]), width)
 
 

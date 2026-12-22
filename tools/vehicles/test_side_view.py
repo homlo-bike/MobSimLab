@@ -197,3 +197,12 @@ def test_malformed_sections_are_left_to_the_schema(tmp_path: Path) -> None:
     del rec["consist"]["sections"]["value"][0]["wheels"]
     path.write_text(json.dumps(rec), encoding="utf-8")
     assert any(path.name in p and "wheels" in p for p in check.check(tmp_path))  # reported, no crash
+
+
+def test_a_clip_over_the_whole_view_is_not_a_section(tmp_path: Path) -> None:
+    body = (
+        '<clipPath id="v"><rect x="0" y="0" width="30500" height="3500"/></clipPath>'
+        f'<g clip-path="url(#v)">{section("a", 0, 15000)}{section("b", 15500, 30500)}</g>'
+    )
+    view = read_side_view(svg(tmp_path, 30500, body), road=False)
+    assert view.sections == [(0, 15000), (15500, 30500)]

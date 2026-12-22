@@ -1791,11 +1791,21 @@ stadler-dt8-16-stuttgart-2car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Door, bogie and window positions, the cab shape and where the yellow goes are assumed; the pantograph is on the first
-    car of each unit, as published. Items 3 to 6, 8 and 9 of the visual review were checked against text only (no photo could
-    be opened).
+  note: 'One two-car unit, drawn from Stadler''s own side elevation in the S-DT8.16 data sheet, measured at 900 dpi and scaled
+    by the sheet''s bogie centres (12 000 mm in each car); the sheet''s height (3 715 mm), wheelbase (2 000 mm), wheel (740
+    mm) and floor (970 mm) all agree with that scale. Positions are as Stadler drew them, good to about 0.05 m. Distinguishing
+    features drawn: two equal cars on two bogies each with a bellows between them; on this side two double plug doors per
+    car, two windows between the cab and the first door, three between the doors and two at the joint end; a raked windscreen
+    under a sloped roof cap with the lamp cluster below it; on the left cab a three-pane narrow window behind the cab side
+    window, on the right cab the single cab door with grab handles in its place (as drawn by Stadler); grey roof cap with
+    air-conditioning grilles over the doors, the pantograph, drawn folded, on the second car next to the joint; step plates
+    under the doors and the cab door. Checked against the InnoTrans 2026 photo of 3701/3702. The SSB livery (dark window band)
+    is not drawn: the body takes the service line colour, with SSB yellow as the fallback.'
   references:
-  - https://de.wikipedia.org/wiki/SSB_DT_8
+  - https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf
+  - https://www.stadlerrail.com/de/events/innotrans/stadtbahn-stuttgart-innotran-2026
+  - https://www.ssb-ag.de/unternehmen/informationen-fakten/fahrzeuge/s-dt-816/
+  - https://commons.wikimedia.org/wiki/File:L08_971_Innotrans_2026,_ET_3702_(Stuttgart).jpg
   review:
     result: approved
     date: '2026-12-22'
