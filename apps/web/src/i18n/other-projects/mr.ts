@@ -17,9 +17,13 @@ export const otherProjectsMr: OtherProjectsMessages = {
   "otherProjects.full": "जास्तीत जास्त {n} इतर प्रकल्प दाखवता येतात.",
   "otherProjects.snapshot": "{date} चा स्नॅपशॉट:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} मार्ग",
   "otherProjects.count.lines.other": "{count} मार्ग",
+  "otherProjects.count.stops.one": "{count} थांबा",
   "otherProjects.count.stops.other": "{count} थांबे",
+  "otherProjects.count.stations.one": "{count} स्थानक",
   "otherProjects.count.stations.other": "{count} स्थानके",
+  "otherProjects.count.depots.one": "{count} आगार",
   "otherProjects.count.depots.other": "{count} आगार",
   "otherProjects.readOnly":
     "फक्त वाचनासाठी. मार्ग, थांबा, स्थानक, आगार किंवा रूळ काय आहे हे पाहण्यासाठी त्यावर क्लिक करा. नवीन थांबे आणि स्थानके त्याच्या थांब्यांना आणि स्थानकांना चिकटतात.",

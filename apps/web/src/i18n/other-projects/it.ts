@@ -17,9 +17,13 @@ export const otherProjectsIt: OtherProjectsMessages = {
   "otherProjects.full": "Si possono mostrare al massimo {n} altri progetti.",
   "otherProjects.snapshot": "Istantanea del {date}:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} linea",
   "otherProjects.count.lines.other": "{count} linee",
+  "otherProjects.count.stops.one": "{count} fermata",
   "otherProjects.count.stops.other": "{count} fermate",
+  "otherProjects.count.stations.one": "{count} stazione",
   "otherProjects.count.stations.other": "{count} stazioni",
+  "otherProjects.count.depots.one": "{count} deposito",
   "otherProjects.count.depots.other": "{count} depositi",
   "otherProjects.readOnly":
     "Sola lettura. Fai clic su una linea, fermata, stazione, deposito o binario per vedere cos'è. Le nuove fermate e stazioni si agganciano alle sue fermate e stazioni.",

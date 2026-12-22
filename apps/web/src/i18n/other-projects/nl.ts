@@ -17,9 +17,13 @@ export const otherProjectsNl: OtherProjectsMessages = {
   "otherProjects.full": "Er kunnen hoogstens {n} andere projecten worden getoond.",
   "otherProjects.snapshot": "Momentopname van {date}:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} lijn",
   "otherProjects.count.lines.other": "{count} lijnen",
+  "otherProjects.count.stops.one": "{count} halte",
   "otherProjects.count.stops.other": "{count} haltes",
+  "otherProjects.count.stations.one": "{count} station",
   "otherProjects.count.stations.other": "{count} stations",
+  "otherProjects.count.depots.one": "{count} remise",
   "otherProjects.count.depots.other": "{count} remises",
   "otherProjects.readOnly":
     "Alleen-lezen. Klik op een lijn, halte, station, remise of spoor om te zien wat het is. Nieuwe haltes en stations klikken vast aan de haltes en stations ervan.",

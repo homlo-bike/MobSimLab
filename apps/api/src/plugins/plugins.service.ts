@@ -151,8 +151,8 @@ const latest = (versions: string[]) => [...versions].sort(compareVersions).at(-1
 
 /**
  * Plugins (ADR-0036 §9, Phase 1): Admins install and remove plugin packages and manage the publisher keys they
- * trust; a project's Owner turns plugins on or off for the project and picks the version. Installed plugins are
- * data plugins; code runs only in the plugins bundled with MobSimLab until the sandbox (Phase 2) exists.
+ * trust; a project's Owner turns plugins on or off for the project and picks the version. An installed plugin's
+ * WebAssembly code and tab pages run in the sandbox (Phase 2, `plugins/code`).
  */
 @Injectable()
 export class PluginsService {

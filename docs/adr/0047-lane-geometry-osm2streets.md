@@ -1,6 +1,6 @@
 # ADR-0047: Lane and junction shapes on the GIS map from osm2streets
 
-- Status: Proposed
+- Status: Proposed (first version built: lane shapes in the street layout and street setup)
 - Date: 2026-11-23
 - Deciders: product owner, architecture
 - Related: ADR-0009 (one routing library), ADR-0029 (street line authoring), ADR-0031 (street routing in the

@@ -17,9 +17,13 @@ export const otherProjectsAr: OtherProjectsMessages = {
   "otherProjects.full": "يمكن عرض {n} مشاريع أخرى على الأكثر.",
   "otherProjects.snapshot": "لقطة بتاريخ {date}:",
   "otherProjects.counts": "{lines}، {stops}، {stations}، {depots}.",
+  "otherProjects.count.lines.one": "{count} خط",
   "otherProjects.count.lines.other": "{count} خطوط",
+  "otherProjects.count.stops.one": "{count} موقف",
   "otherProjects.count.stops.other": "{count} مواقف",
+  "otherProjects.count.stations.one": "{count} محطة",
   "otherProjects.count.stations.other": "{count} محطات",
+  "otherProjects.count.depots.one": "{count} مستودع",
   "otherProjects.count.depots.other": "{count} مستودعات",
   "otherProjects.readOnly":
     "للقراءة فقط. انقر خطًا أو موقفًا أو محطة أو مستودعًا أو سكة لترى ما هو. المواقف والمحطات الجديدة تلتصق بمواقفه ومحطاته.",

@@ -10,8 +10,7 @@ import { values } from "./values";
  * service period. Street lines (bus, BRT, trolleybus, intercity bus) are routed on real streets by the same
  * router as the street line tool (ADR-0029); rail and tram lines run along a geometry the agent gives, else along
  * the drawn track of the project the scenario is linked to (project-track.ts), else the straight line between
- * stations. Until the projects module and the scenario overlays of ADR-0013 exist, scenarios live in the user's
- * own workspace.
+ * stations. These agent scenarios live in the user's own workspace, apart from a project's scenarios (ADR-0051).
  */
 
 export const MODES = [
