@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28742 3870">
+<title>Siemens S70 (Metro Transit Minneapolis/St. Paul)</title>
+<g transform="translate(0 3870)">
+<defs>
+<clipPath id="siemens_s70-twin-cities-e"><path d="M1150,-200 L800,-330 L720,-560 L760,-1800 C800,-2400 1000,-2900 1280,-3015 C1500,-3420 1900,-3560 2540,-3560 L11984,-3560 L11984,-200 Z"/></clipPath>
+<clipPath id="siemens_s70-twin-cities-m"><path d="M12673,-200 L12673,-3560 L16069,-3560 L16069,-200 Z"/></clipPath>
+</defs>
+<g transform="translate(0 0)">
+<rect x="2862.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3312.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3312.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="5212.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5212.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="13021.0" y="-760" width="2700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="13471.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="13471.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="15271.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15271.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="23080.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23530.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23530.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="25430.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="25430.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="11984" y="-3480" width="689" height="3120" fill="#444444"/>
+<path d="M12070,-3480V-360M12156,-3480V-360M12242,-3480V-360M12328,-3480V-360M12414,-3480V-360M12500,-3480V-360M12586,-3480V-360M12672,-3480V-360" stroke="#222222" stroke-width="18"/>
+<rect x="16069" y="-3480" width="689" height="3120" fill="#444444"/>
+<path d="M16155,-3480V-360M16241,-3480V-360M16327,-3480V-360M16413,-3480V-360M16499,-3480V-360M16585,-3480V-360M16671,-3480V-360M16757,-3480V-360" stroke="#222222" stroke-width="18"/>
+<g>
+<g clip-path="url(#siemens_s70-twin-cities-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1750" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2537" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3300 C3000,-3480 2700,-3330 2300,-3240 L0,-3240 Z" fill="#ffd200"/>
+<rect x="0" y="-760" width="2537" height="300" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1150,-1570 C1000,-1900 1080,-2700 1350,-2980 L2400,-2980 L2400,-1570 Z" fill="#1f2a36"/>
+</g>
+<line x1="2537" x2="2537" y1="-3560" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<rect x="2993" y="-2559" width="2559" height="1146" rx="50" fill="#1f2a36"/>
+<line x1="4273" x2="4273" y1="-2559" y2="-1413" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="6053" y="-2570" width="1547" height="2214" fill="#3a4656"/>
+<rect x="6073" y="-2550" width="753.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6243" y="-2380" width="413.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6826.5" y="-2550" width="753.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6996.5" y="-2380" width="413.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6826.5" x2="6826.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="6053" y="-396" width="1547" height="40" fill="#e8b400"/>
+<rect x="7733" y="-2559" width="1725" height="1413" rx="50" fill="#1f2a36"/>
+<line x1="8567" x2="8567" y1="-2559" y2="-1146" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9536" y="-2570" width="1580" height="2214" fill="#3a4656"/>
+<rect x="9556" y="-2550" width="770.0" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9726" y="-2380" width="430.0" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10326.0" y="-2550" width="770.0" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10496.0" y="-2380" width="430.0" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10326.0" x2="10326.0" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9536" y="-396" width="1580" height="40" fill="#e8b400"/>
+<rect x="11171" y="-2559" width="701" height="1413" rx="50" fill="#1f2a36"/>
+<path d="M1150,-200 L800,-330 L720,-560 L760,-1800 C800,-2400 1000,-2900 1280,-3015 C1500,-3420 1900,-3560 2540,-3560 L11984,-3560 L11984,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</g>
+<g transform="translate(28742 0) scale(-1 1)">
+<g clip-path="url(#siemens_s70-twin-cities-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1750" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2537" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3300 C3000,-3480 2700,-3330 2300,-3240 L0,-3240 Z" fill="#ffd200"/>
+<rect x="0" y="-760" width="2537" height="300" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1150,-1570 C1000,-1900 1080,-2700 1350,-2980 L2400,-2980 L2400,-1570 Z" fill="#1f2a36"/>
+</g>
+<line x1="2537" x2="2537" y1="-3560" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<rect x="2993" y="-2559" width="2559" height="1146" rx="50" fill="#1f2a36"/>
+<line x1="4273" x2="4273" y1="-2559" y2="-1413" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="6053" y="-2570" width="1547" height="2214" fill="#3a4656"/>
+<rect x="6073" y="-2550" width="753.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6243" y="-2380" width="413.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6826.5" y="-2550" width="753.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6996.5" y="-2380" width="413.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6826.5" x2="6826.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="6053" y="-396" width="1547" height="40" fill="#e8b400"/>
+<rect x="7733" y="-2559" width="1725" height="1413" rx="50" fill="#1f2a36"/>
+<line x1="8567" x2="8567" y1="-2559" y2="-1146" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9536" y="-2570" width="1580" height="2214" fill="#3a4656"/>
+<rect x="9556" y="-2550" width="770.0" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9726" y="-2380" width="430.0" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10326.0" y="-2550" width="770.0" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10496.0" y="-2380" width="430.0" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10326.0" x2="10326.0" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9536" y="-396" width="1580" height="40" fill="#e8b400"/>
+<rect x="11171" y="-2559" width="701" height="1413" rx="50" fill="#1f2a36"/>
+<path d="M1150,-200 L800,-330 L720,-560 L760,-1800 C800,-2400 1000,-2900 1280,-3015 C1500,-3420 1900,-3560 2540,-3560 L11984,-3560 L11984,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</g>
+<g clip-path="url(#siemens_s70-twin-cities-m)">
+<rect x="12600" y="-3700" width="3600" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="12500" y="-2750" width="3800" height="1750" fill="#0053a0"/>
+<rect x="12600" y="-480" width="3600" height="280" fill="#3a3a3a"/>
+</g>
+<rect x="13163" y="-2559" width="2415" height="1413" rx="50" fill="#1f2a36"/>
+<line x1="14371" x2="14371" y1="-2559" y2="-1146" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<path d="M12673,-200 L12673,-3560 L16069,-3560 L16069,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="-560" width="760" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="27982" y="-560" width="760" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="3093" y="-3640" width="779" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="4239" y="-3640" width="1102" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="5786" y="-3640" width="1168" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="7400" y="-3640" width="4183" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="17169" y="-3640" width="3672" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="23411" y="-3640" width="1101" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="24880" y="-3640" width="734" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="13700" y="-3640" width="2500" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="22300" y="-3660" width="1000" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M23100,-3660 L21000,-3760 L22800,-3830" fill="none" stroke="#222222" stroke-width="70"/>
+<rect x="20900" y="-3865" width="700" height="40" fill="#222222"/>
+</g>
+</g></svg>

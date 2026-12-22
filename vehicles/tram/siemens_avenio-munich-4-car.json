@@ -168,6 +168,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_avenio-munich-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Single-ended with its 8 double doors on one side (Siemens data sheet), so drawn from the door side, facing right. Module lengths, door and window positions, the cab shape and the pantograph's place are assumed; each module rides on its own central bogie, as published. Height not given for this batch, 3 600 mm default used; neutral colours, as the catalogue has no livery. Items 1 and 3 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:b4ea4abe-9746-423e-a005-a4516bb92def/siemens-mobility-avenio-muenchentz-datenblatt-de.pdf",
+      "https://de.wikipedia.org/wiki/Siemens_Avenio"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Figures for the 73 four-car units of the 2019 option (MVG class T4.8): 219 places incl. 60 seats at 4 persons/m²; standing = 219 − 60 = 159 (derived). The four-car units of the basic 2015 order have 215 places incl. 65 seats. Tare weight approx. 45 t; motor power 6 × 100 kW (600 kW). Each of the four modules has its own centrally installed bogie (Siemens sheet for the first Munich Avenios, same length and capacity), so suspendedModules = 0. Entrance/floor height 300 mm. First delivery of this option was scheduled for 2021; the actual year is not stated, so yearIntroduced is empty. Height not given for this batch (the first-batch sheet gives 3,550 mm).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

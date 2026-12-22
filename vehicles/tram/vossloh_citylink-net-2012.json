@@ -216,6 +216,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-net-2012.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Single-ended (with a shunting cab at the rear) and doors on one side, as for the VBK Citylink, so drawn from the door side, facing right; the fifth door is assumed to sit in the middle section. Items 3 to 7 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://de.wikipedia.org/wiki/NET_2012",
+      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Unidirectional low-floor light rail car (with a shunting cab at the rear) ordered in October 2011, approved under BOStrab and EBO for the Karlsruhe city network and the S1/S11 railway lines. Seats are 'up to 106' and standing places 166, quoted without a density. Motor power 4 x 125 kW. Boarding height 345 mm (34 cm platforms), low-floor share over 80 %. Empty mass 58 t, 83 t with exceptional load.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

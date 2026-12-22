@@ -204,6 +204,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-class-399.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Items 3 to 7 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seven bidirectional dual-voltage tram-trains (399201–399207) ordered from Vossloh in 2013 for the Sheffield–Rotherham pilot; in service since 2017. 750 V DC on Supertram and 25 kV 50 Hz AC for Network Rail lines (only 750 V DC in use so far). Seats 96 plus 8 folding; 140 standing at 4 pers/m2. Service speed 100 km/h, design speed 110 km/h. Tare weight approx. 66 t. Low-floor share over 70 %, entrance height 425 mm. Traction power 6 x 145 kW per Wikipedia.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

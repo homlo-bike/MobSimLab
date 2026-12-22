@@ -198,6 +198,21 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_citylink-rsb-neckar-alb.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door thresholds at 550 mm, the platform height in Stadler's VDV TramTrain table.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Column 'Regional-Stadtbahn Neckar-Alb' of the Stadler VDV TramTrain vehicle table. Seats include tip-up seats; standing places at 4 pers/m2; total = seats + standing (derived). Motor power 6 x 125 kW. Bidirectional tram-train for EBO and BOStrab routes.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

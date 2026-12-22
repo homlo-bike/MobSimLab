@@ -33,16 +33,37 @@
       "transport-infrastruc-trams-and-depots"
     ]
   },
+  "floorHeight": {
+    "value": 350,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-transport-citadis-in-dublin"
+    ],
+    "rationale": "Floor height 350 mm in the low-floor part (600 mm over the motor bogies); access height 320/350 mm."
+  },
   "consist": {
     "cars": {
-      "value": 5,
+      "value": 7,
       "unit": "count",
       "assumed": false,
-      "basis": "cited",
+      "basis": "documented",
       "sources": [
-        "wp-alstom-citadis"
-      ]
+        "alstom-irish-transport-minister-applauds-succes"
+      ],
+      "rationale": "Seven body modules (cab, suspended, bogie, suspended, bogie, suspended, cab), counted on side photos of cars 4003, 4006 and 4008; the 30 m Citadis 301 had five, and the 2007 extension added one 10 m pair of modules. Replaces the five from the Citadis type list."
     }
+  },
+  "doorsPerSide": {
+    "value": 7,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "alstom-transport-citadis-in-dublin"
+    ],
+    "rationale": "Counted on the side diagram of the 40 m version; a single 800 mm door behind each cab and five 1 300 mm double doors."
   },
   "seats": {
     "value": 72,
@@ -149,6 +170,25 @@
     "scope": "family",
     "checked_via": "source"
   },
-  "notes": "Original Citadis 301 trams extended to the 401 specification by 2007 (TII): 40.8 m, 2.4 m wide, 70% low floor. Capacity 358 including two wheelchairs (Wikipedia; seated/standing split and standing density not given). Top speed 70 km/h is stated for the Luas Citadis trams on off-street sections. Five sections per the Citadis type list (401). Module plan, bogie positions, doors per side, power, acceleration and cost not found.",
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_citadis-401-luas.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to Alstom's dimensioned side diagram of the 40 m Citadis for Dublin: bogie centres at 4.94, 14.82, 25.98 and 35.87 m (1 800 mm motor and 1 600 mm trailer wheelbases), 830 mm bellows, 3.90 m short bogie modules, a 1.92 m cab, 800 mm single and 1 300 mm double doors, height 3 270 mm to the roof. Distinguishing features drawn: five bodies between bellows (two long end bodies, each a cab module and a suspended module joined at a seam, two short bogie modules and a central suspended module); a low rounded nose with a raked windscreen under a short roof visor and a raked cab side window; on each end body a single door behind the cab, two windows over the motor bogie above the stepped Citadis skirt, then double door, window, double door; two windows and a plain rounded skirt on each short module; window, central double door, window in the middle; top-hung vent panes where the diagram shows them; the Luas dark band and thin yellow line under the roof edge and the yellow waist stripe round the nose. The single folded pantograph is on the second short module, as in the diagram. Assumed: the viewBox height is the 3 600 mm default (the catalogue has no height; Alstom's 3 270 mm is to the roof, and the pantograph sits above it); the Red Line cars, extended in 2007, are taken to match the 40 m diagram, which their photos confirm.",
+    "references": [
+      "https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf",
+      "https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605",
+      "https://www.tii.ie/public-transport/luas/trams-and-depots/",
+      "https://commons.wikimedia.org/wiki/File:Luas_tram_4008_at_The_Point.jpg",
+      "https://commons.wikimedia.org/wiki/File:Citadis_401_LUAS_red_line_n%C2%B04003.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "Original Citadis 301 trams extended to the 401 specification by 2007 (TII): 40.8 m, 2.4 m wide, 70% low floor. Capacity 358 including two wheelchairs (Wikipedia; seated/standing split and standing density not given). Top speed 70 km/h is stated for the Luas Citadis trams on off-street sections. Seven modules (five bodies between bellows) as counted on photos; the Citadis type list gives five. Module plan, bogie positions, doors per side, power, acceleration and cost not found.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

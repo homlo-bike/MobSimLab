@@ -180,6 +180,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-chemnitz.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Diesel exhaust on the roof is assumed. Entry heights 435 and 600 mm as published by City-Bahn; outer doors drawn at 435 mm and inner doors at 600 mm, as the operator's side view suggests.",
+    "references": [
+      "https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/",
+      "https://en.wikipedia.org/wiki/Stadler_Citylink"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Twelve bidirectional bi-mode tram-trains for the Chemnitz model: 600 V DC under the city tram wires and diesel-electric on unelectrified branch lines (two 350 kW diesel generator sets). Traction motors 4 x 145 kW; 100 km/h under EBO. Seats 87, of which 16 folding; standing places quoted without a density. Tare weight 68 t with supplies. Entry height 435 / 600 mm. Operator figures (as built) are used over Vossloh's 2012 pre-delivery data sheet, which gave 37.2 m and 67 t.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

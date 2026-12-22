@@ -213,6 +213,21 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_flexity-outlook-toronto.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Single-ended with its doors on the right only, so drawn from the door side, facing right (single door at each end, double doors in the middle, as published). Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed. Floor height not published, 360 mm assumed; where the livery colours go is assumed. Items 1 and 3 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Flexity_Outlook_(Toronto)"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Five-section low-floor streetcar on Toronto's 1495 mm gauge, 600 V DC. Total 251 (incl. 70 seated) from Railway Gazette; the TTC statistics page lists '70 seated; 130 maximum', so capacity depends on the loading standard used (standing density not stated); standing left null. Four doors on the right side only (single-ended), so doorsPerSide = 4 refers to the door side. consist.suspendedModules = 2 is derived: the source gives UIC arrangement Bo'+Bo'+Bo' (three bogies) under five sections, leaving two sections without running gear. Wikipedia gives a length of 28 m; the TTC figure 30.20 m is used. Acceleration, deceleration, traction power and floor height not found. Contract values are reported without currency in the source read, so costs are left empty.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
