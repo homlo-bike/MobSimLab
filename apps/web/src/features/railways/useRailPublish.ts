@@ -15,14 +15,7 @@ import type { RailEditorEngine } from "./editorEngine";
 import { type LinePaths, publishedLinePaths } from "./linePaths";
 import { publishKey } from "./railEditorDefaults";
 import type { Publication } from "./ServiceLinesPanel";
-import type {
-  EngineServiceLine,
-  IssueView,
-  Network,
-  NetworkFinding,
-  PublishOptions,
-  ServicePublication,
-} from "./types";
+import type { IssueView, Network, NetworkFinding, ServicePublication } from "./types";
 
 /** The last network check: the drawing it was made on (`publishKey`), its findings, running, or why it failed. */
 interface NetCheck {
@@ -105,12 +98,17 @@ export function useRailPublish({
       post(kind, source, `${layer} · ${engineTextNow(f)}`);
     }
   };
+  /** Purpose: the drawing's service lines as the engine takes them on one day type. */
+  const linesOn = (d: Network, day: (typeof DAY_TYPES)[number]) =>
+    dayEngineLines(d, day, calendar, prefValues);
+  /** Purpose: the day types the drawing has service lines on, in calendar order. */
+  const daysWithLines = (d: Network) => DAY_TYPES.filter((day) => linesOn(d, day).length > 0);
   const checkNetwork = async (built = false) => {
     const e = engine.current;
     if (!e || !doc) return;
     const key = publishKey(doc);
-    const day = DAY_TYPES.find((d) => dayEngineLines(doc, d, calendar, prefValues).length > 0) ?? "weekday";
-    const lines = dayEngineLines(doc, day, calendar, prefValues);
+    const day = daysWithLines(doc)[0] ?? "weekday";
+    const lines = linesOn(doc, day);
     setNetCheck({ key, findings: null, running: true, error: null });
     try {
       if (!built) await e.build(doc, null, true);
@@ -126,7 +124,7 @@ export function useRailPublish({
   const publish = async () => {
     const e = engine.current;
     if (!e || !doc || publishing) return;
-    const days = DAY_TYPES.filter((d) => dayEngineLines(doc, d, calendar, prefValues).length > 0);
+    const days = daysWithLines(doc);
     const steps = 1 + Math.max(1, days.length);
     const paint = () => new Promise<void>((r) => setTimeout(r, 0));
     let next: Published;
@@ -147,12 +145,10 @@ export function useRailPublish({
       // Every day type with its own times and the calendar's peaks; the journey planner takes the weekday. The
       // planner runs in a worker per day type where there are workers, all at once, so the page stays responsive
       // while it plans and the day types are planned side by side (four in a third of the time on four cores).
-      const plan = (lines: EngineServiceLine[], day: string, options: PublishOptions) =>
-        e.publishLines(lines, day, options);
+      const plan = (day: (typeof DAY_TYPES)[number]) =>
+        e.publishLines(linesOn(doc, day), day, publishOptionsFrom(prefValues));
       const toPlan = days.length ? days : (["weekday"] as const);
-      const inWorkers = toPlan.map((day) =>
-        plan(dayEngineLines(doc, day, calendar, prefValues), day, publishOptionsFrom(prefValues)),
-      );
+      const inWorkers = toPlan.map(plan);
       // A failed day type is reported once it is reached, in order; the others are not left unhandled meanwhile.
       inWorkers.forEach((p) => p.catch(() => {}));
       const byDay: DayPublications = {};
@@ -165,13 +161,7 @@ export function useRailPublish({
         await paint();
         byDay[day] = await inWorkers[i]!;
       }
-      const result =
-        byDay.weekday ??
-        (await plan(
-          dayEngineLines(doc, "weekday", calendar, prefValues),
-          "weekday",
-          publishOptionsFrom(prefValues),
-        ));
+      const result = byDay.weekday ?? (await plan("weekday"));
       byDay.weekday = result;
       postFindings(result.checks ?? []);
       next = { result, byDay, error: null, key: publishKey(doc), topology: await e.topology() };
