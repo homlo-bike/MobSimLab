@@ -16,7 +16,7 @@ export const mslabRu = {
     "На этом сайте пока нет проектов. Поместите файлы .mslab в папку projects и запустите tools/add-projects.mjs.",
   "mslab.save": "Сохранить файл",
   "mslab.saving": "Сохранение файла…",
-  "mslab.saveFailed": "Не удалось сохранить файл: {reason}",
+  "mslab.saveFailed": "Не сохранено: {reason}",
   "savedFiles.title": "Сохраняемые файлы проекта",
   "savedFiles.intro":
     "Выберите, что содержит сохранённый файл .mslab. Проект, открытый из файла, сразу использует эти данные. Размеры указаны до сжатия файла.",

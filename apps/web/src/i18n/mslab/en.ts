@@ -17,7 +17,7 @@ export const mslabEn = {
     "No projects in this site yet. Put .mslab files in its projects folder and run tools/add-projects.mjs.",
   "mslab.save": "Save file",
   "mslab.saving": "Saving the file…",
-  "mslab.saveFailed": "The file could not be saved: {reason}",
+  "mslab.saveFailed": "Not saved: {reason}",
   "savedFiles.title": "Saved project files",
   "savedFiles.intro":
     "Choose what a saved .mslab file holds. A project opened from the file uses this data straight away. Sizes are before the file is compressed.",

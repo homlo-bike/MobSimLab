@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "жоба аумағының карта деректері {mb} MB-тан үлкен; жоба аумағын кішірейтіңіз немесе карта деректерінсіз сақтаңыз",
   "api.mslab.not_valid_request": "жарамды сұрау емес",
   "api.mslab.osm_unavailable": "OpenStreetMap қазір қолжетімсіз, сондықтан карта деректерін сақтау мүмкін емес; қайталап көріңіз",
+  "api.mslab.save_not_found": "сақтау табылмады",
   "api.mslab.run_too_large": "{id} модельдеу жүргізуі жүргізуге рұқсат етілген өлшемнен үлкен",
   "api.mslab.send_mslab_file_request_body": ".mslab файлын сұрау денесі ретінде жіберіңіз (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "файлдағы модельдеу жүргізулерінің бірі жарамсыз",

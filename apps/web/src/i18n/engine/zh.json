@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "项目区域的地图数据大于 {mb} MB；请缩小项目区域，或不含地图数据保存",
   "api.mslab.not_valid_request": "不是有效的请求",
   "api.mslab.osm_unavailable": "OpenStreetMap 目前不可用，因此无法保存地图数据；请重试",
+  "api.mslab.save_not_found": "未找到保存",
   "api.mslab.run_too_large": "仿真运行 {id} 超过了运行允许的大小",
   "api.mslab.send_mslab_file_request_body": "请将 .mslab 文件作为请求正文发送（application/octet-stream）",
   "api.mslab.simulation_run_file_not_valid": "文件中有一个仿真运行无效",

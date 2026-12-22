@@ -15,7 +15,7 @@ export const mslabAm = {
     "በዚህ ጣቢያ ገና ፕሮጀክቶች የሉም። .mslab ፋይሎችን በ projects አቃፊ ውስጥ ያስቀምጡና tools/add-projects.mjs ን ያሂዱ።",
   "mslab.save": "ፋይል አስቀምጥ",
   "mslab.saving": "ፋይሉ በመቀመጥ ላይ…",
-  "mslab.saveFailed": "ፋይሉ ሊቀመጥ አልቻለም፦ {reason}",
+  "mslab.saveFailed": "አልተቀመጠም፦ {reason}",
   "savedFiles.title": "የተቀመጡ የፕሮጀክት ፋይሎች",
   "savedFiles.intro":
     "የተቀመጠ .mslab ፋይል ምን እንደሚይዝ ይምረጡ። ከፋይሉ የተከፈተ ፕሮጀክት ይህን ውሂብ ወዲያውኑ ይጠቀማል። መጠኖቹ ፋይሉ ከመጨመቁ በፊት ያሉት ናቸው።",

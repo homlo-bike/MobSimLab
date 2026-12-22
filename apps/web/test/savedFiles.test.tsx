@@ -241,7 +241,7 @@ describe("Save as .mslab file", () => {
       },
     });
 
-    expect((await screen.findByRole("alert")).textContent).toBe("The file could not be saved: not now");
+    expect((await screen.findByRole("alert")).textContent).toBe("Not saved: not now");
 
     // Without the downloaded data: every kind of it is left out.
     fireEvent.click(screen.getByRole("checkbox", { name: /Include downloaded data/ }));

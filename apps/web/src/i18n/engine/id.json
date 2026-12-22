@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "data peta area proyek lebih besar dari {mb} MB; perkecil area proyek atau simpan tanpa data peta",
   "api.mslab.not_valid_request": "bukan permintaan yang valid",
   "api.mslab.osm_unavailable": "OpenStreetMap sedang tidak tersedia, sehingga data peta tidak dapat disimpan; coba lagi",
+  "api.mslab.save_not_found": "penyimpanan tidak ditemukan",
   "api.mslab.run_too_large": "hasil simulasi {id} lebih besar dari ukuran yang diizinkan untuk satu simulasi",
   "api.mslab.send_mslab_file_request_body": "kirim berkas .mslab sebagai isi permintaan (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "salah satu hasil simulasi dalam berkas tidak valid",

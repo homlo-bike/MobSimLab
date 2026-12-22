@@ -370,9 +370,7 @@ describe("projects home", () => {
     const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
-    expect(
-      (await within(dlg).findByRole("alert")).textContent?.startsWith("The file could not be saved: "),
-    ).toBe(true);
+    expect((await within(dlg).findByRole("alert")).textContent?.startsWith("Not saved: ")).toBe(true);
     expect(click).not.toHaveBeenCalled();
     click.mockRestore();
     // The dialog stays, and the planner can try again.

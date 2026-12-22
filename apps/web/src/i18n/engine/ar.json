@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "بيانات الخريطة لمنطقة المشروع أكبر من {mb} MB؛ صغّر منطقة المشروع أو احفظ دون بيانات الخريطة",
   "api.mslab.not_valid_request": "طلب غير صالح",
   "api.mslab.osm_unavailable": "OpenStreetMap غير متاح حاليًا، لذا لا يمكن حفظ بيانات الخريطة؛ حاول مرة أخرى",
+  "api.mslab.save_not_found": "الحفظ غير موجود",
   "api.mslab.run_too_large": "عملية المحاكاة {id} أكبر من الحد المسموح لعملية المحاكاة",
   "api.mslab.send_mslab_file_request_body": "أرسل ملف .mslab في متن الطلب (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "إحدى عمليات المحاكاة في الملف غير صالحة",

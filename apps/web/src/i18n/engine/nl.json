@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "de kaartgegevens van het projectgebied zijn groter dan {mb} MB; maak het projectgebied kleiner of sla op zonder kaartgegevens",
   "api.mslab.not_valid_request": "geen geldig verzoek",
   "api.mslab.osm_unavailable": "OpenStreetMap is nu niet beschikbaar, dus de kaartgegevens kunnen niet worden opgeslagen; probeer het opnieuw",
+  "api.mslab.save_not_found": "opslag niet gevonden",
   "api.mslab.run_too_large": "simulatierun {id} is groter dan een run mag zijn",
   "api.mslab.send_mslab_file_request_body": "stuur het .mslab-bestand als body van het verzoek (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "een simulatierun in het bestand is niet geldig",

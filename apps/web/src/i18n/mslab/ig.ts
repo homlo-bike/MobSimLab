@@ -16,7 +16,7 @@ export const mslabIg = {
     "Enweghị ọrụ ọ bụla na saịtị a ugbu a. Tinye faịlụ .mslab na folda projects ya ma gbaa tools/add-projects.mjs.",
   "mslab.save": "Chekwaa faịlụ",
   "mslab.saving": "Na-echekwa faịlụ…",
-  "mslab.saveFailed": "Enweghị ike ịchekwa faịlụ ahụ: {reason}",
+  "mslab.saveFailed": "Echekwaghị: {reason}",
   "savedFiles.title": "Faịlụ ọrụ echekwara",
   "savedFiles.intro":
     "Họrọ ihe faịlụ .mslab echekwara ga-ejide. Ọrụ e meghere site na faịlụ na-eji data a ozugbo. Nha bụ tupu a kpakọọ faịlụ.",

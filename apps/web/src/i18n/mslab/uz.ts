@@ -16,7 +16,7 @@ export const mslabUz = {
     "Bu saytda hali loyihalar yo‘q. .mslab fayllarini projects jildiga joylang va tools/add-projects.mjs ni ishga tushiring.",
   "mslab.save": "Faylni saqlash",
   "mslab.saving": "Fayl saqlanmoqda…",
-  "mslab.saveFailed": "Faylni saqlab boʻlmadi: {reason}",
+  "mslab.saveFailed": "Saqlanmadi: {reason}",
   "savedFiles.title": "Saqlanadigan loyiha fayllari",
   "savedFiles.intro":
     "Saqlangan .mslab faylida nima bo‘lishini tanlang. Fayldan ochilgan loyiha bu ma’lumotlardan darhol foydalanadi. Hajmlar fayl siqilishidan oldingi.",

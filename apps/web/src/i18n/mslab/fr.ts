@@ -16,7 +16,7 @@ export const mslabFr = {
     "Ce site ne contient pas encore de projet. Placez des fichiers .mslab dans son dossier projects et lancez tools/add-projects.mjs.",
   "mslab.save": "Enregistrer le fichier",
   "mslab.saving": "Enregistrement du fichier…",
-  "mslab.saveFailed": "Le fichier n’a pas pu être enregistré : {reason}",
+  "mslab.saveFailed": "Non enregistré : {reason}",
   "savedFiles.title": "Fichiers de projet enregistrés",
   "savedFiles.intro":
     "Choisissez ce que contient un fichier .mslab enregistré. Un projet ouvert depuis le fichier utilise ces données tout de suite. Les tailles sont avant compression du fichier.",

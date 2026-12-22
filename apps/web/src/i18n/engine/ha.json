@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "bayanan taswirar yankin aiki sun fi {mb} MB girma; rage yankin aiki ko adana ba tare da bayanan taswira ba",
   "api.mslab.not_valid_request": "ba buƙata mai inganci ba ce",
   "api.mslab.osm_unavailable": "OpenStreetMap ba ya samuwa a yanzu, don haka ba za a iya adana bayanan taswira ba; sake gwadawa",
+  "api.mslab.save_not_found": "ba a sami ajiyar ba",
   "api.mslab.run_too_large": "gudanar kwaikwayo {id} ya fi girman da gudanarwa zai iya kasancewa",
   "api.mslab.send_mslab_file_request_body": "aika fayil ɗin .mslab a matsayin jikin buƙata (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "wani gudanar kwaikwayo a cikin fayil ɗin ba shi da inganci",

@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "프로젝트 지역의 지도 데이터가 {mb} MB보다 큽니다. 프로젝트 지역을 줄이거나 지도 데이터 없이 저장하세요",
   "api.mslab.not_valid_request": "올바른 요청이 아닙니다",
   "api.mslab.osm_unavailable": "지금은 OpenStreetMap을 사용할 수 없어 지도 데이터를 저장할 수 없습니다. 다시 시도하세요",
+  "api.mslab.save_not_found": "저장을 찾을 수 없습니다",
   "api.mslab.run_too_large": "시뮬레이션 실행 {id}이(가) 실행 크기 한도보다 큽니다",
   "api.mslab.send_mslab_file_request_body": ".mslab 파일을 요청 본문으로 보내세요(application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "파일의 시뮬레이션 실행 중 하나가 올바르지 않습니다",

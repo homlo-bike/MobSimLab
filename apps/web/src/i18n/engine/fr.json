@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "les données cartographiques de la zone du projet dépassent {mb} MB ; réduisez la zone du projet ou enregistrez sans les données cartographiques",
   "api.mslab.not_valid_request": "requête non valide",
   "api.mslab.osm_unavailable": "OpenStreetMap est indisponible pour le moment, les données cartographiques ne peuvent donc pas être enregistrées ; réessayez",
+  "api.mslab.save_not_found": "enregistrement introuvable",
   "api.mslab.run_too_large": "le calcul de simulation {id} dépasse la taille autorisée pour un calcul",
   "api.mslab.send_mslab_file_request_body": "envoyez le fichier .mslab comme corps de la requête (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "un calcul de simulation du fichier n'est pas valide",

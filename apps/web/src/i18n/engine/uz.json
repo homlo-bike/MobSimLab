@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "loyiha hududining xarita maʼlumotlari {mb} MB dan katta; loyiha hududini kichraytiring yoki xarita maʼlumotlarisiz saqlang",
   "api.mslab.not_valid_request": "yaroqli soʻrov emas",
   "api.mslab.osm_unavailable": "OpenStreetMap hozir mavjud emas, shuning uchun xarita maʼlumotlarini saqlab boʻlmaydi; qayta urinib koʻring",
+  "api.mslab.save_not_found": "saqlash topilmadi",
   "api.mslab.run_too_large": "{id} modellash hisobi hisob uchun ruxsat etilgandan katta",
   "api.mslab.send_mslab_file_request_body": ".mslab faylini soʻrov tanasi sifatida yuboring (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "fayldagi modellash hisoblaridan biri yaroqsiz",

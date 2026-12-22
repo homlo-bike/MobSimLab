@@ -16,7 +16,7 @@ export const mslabZu = {
     "Le sayithi ayikabi namaphrojekthi. Faka amafayela e-.mslab kufolda yayo ethi projects bese uqalisa i-tools/add-projects.mjs.",
   "mslab.save": "Londoloza ifayela",
   "mslab.saving": "Ilondoloza ifayela…",
-  "mslab.saveFailed": "Ifayela alikwazanga ukulondolozwa: {reason}",
+  "mslab.saveFailed": "Akugcinwanga: {reason}",
   "savedFiles.title": "Amafayela ephrojekthi alondoloziwe",
   "savedFiles.intro":
     "Khetha okuzoba kufayela le-.mslab elilondoloziwe. Iphrojekthi evulwe efayeleni isebenzisa le datha ngokushesha. Osayizi bangaphambi kokuminyaniswa kwefayela.",

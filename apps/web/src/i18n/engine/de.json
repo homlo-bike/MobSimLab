@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "die Kartendaten des Projektgebiets sind größer als {mb} MB; verkleinern Sie das Projektgebiet oder speichern Sie ohne Kartendaten",
   "api.mslab.not_valid_request": "keine gültige Anfrage",
   "api.mslab.osm_unavailable": "OpenStreetMap ist gerade nicht verfügbar, daher können die Kartendaten nicht gespeichert werden; versuchen Sie es erneut",
+  "api.mslab.save_not_found": "Speichern nicht gefunden",
   "api.mslab.run_too_large": "Simulationslauf {id} ist größer, als ein Lauf sein darf",
   "api.mslab.send_mslab_file_request_body": "senden Sie die .mslab-Datei als Anfrageinhalt (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "ein Simulationslauf in der Datei ist ungültig",

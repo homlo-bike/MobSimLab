@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "dữ liệu bản đồ của khu vực dự án lớn hơn {mb} MB; hãy thu nhỏ khu vực dự án hoặc lưu không kèm dữ liệu bản đồ",
   "api.mslab.not_valid_request": "yêu cầu không hợp lệ",
   "api.mslab.osm_unavailable": "OpenStreetMap hiện không khả dụng nên không thể lưu dữ liệu bản đồ; hãy thử lại",
+  "api.mslab.save_not_found": "không tìm thấy lần lưu",
   "api.mslab.run_too_large": "lần chạy mô phỏng {id} lớn hơn kích thước cho phép của một lần chạy",
   "api.mslab.send_mslab_file_request_body": "hãy gửi tệp .mslab làm nội dung yêu cầu (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "một lần chạy mô phỏng trong tệp không hợp lệ",

@@ -16,7 +16,7 @@ export const mslabIt = {
     "Questo sito non ha ancora progetti. Metti i file .mslab nella sua cartella projects ed esegui tools/add-projects.mjs.",
   "mslab.save": "Salva file",
   "mslab.saving": "Salvataggio del file…",
-  "mslab.saveFailed": "Impossibile salvare il file: {reason}",
+  "mslab.saveFailed": "Impossibile salvare: {reason}",
   "savedFiles.title": "File di progetto salvati",
   "savedFiles.intro":
     "Scegli cosa contiene un file .mslab salvato. Un progetto aperto dal file usa subito questi dati. Le dimensioni sono prima della compressione del file.",

@@ -49,6 +49,7 @@
   "api.mslab.map_data_too_large": "proje alanının harita verileri {mb} MB'tan büyük; proje alanını küçültün veya harita verileri olmadan kaydedin",
   "api.mslab.not_valid_request": "geçerli bir istek değil",
   "api.mslab.osm_unavailable": "OpenStreetMap şu anda kullanılamıyor, bu yüzden harita verileri kaydedilemiyor; yeniden deneyin",
+  "api.mslab.save_not_found": "kayıt bulunamadı",
   "api.mslab.run_too_large": "benzetim koşusu {id} bir koşunun olabileceğinden büyük",
   "api.mslab.send_mslab_file_request_body": ".mslab dosyasını istek gövdesi olarak gönderin (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "dosyadaki bir benzetim koşusu geçerli değil",

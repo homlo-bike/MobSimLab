@@ -16,7 +16,7 @@ export const mslabTr = {
     "Bu sitede henüz proje yok. .mslab dosyalarını projects klasörüne koyun ve tools/add-projects.mjs dosyasını çalıştırın.",
   "mslab.save": "Dosyayı kaydet",
   "mslab.saving": "Dosya kaydediliyor…",
-  "mslab.saveFailed": "Dosya kaydedilemedi: {reason}",
+  "mslab.saveFailed": "Kaydedilemedi: {reason}",
   "savedFiles.title": "Kaydedilen proje dosyaları",
   "savedFiles.intro":
     "Kaydedilen bir .mslab dosyasının neleri içereceğini seçin. Dosyadan açılan proje bu verileri hemen kullanır. Boyutlar dosya sıkıştırılmadan öncedir.",

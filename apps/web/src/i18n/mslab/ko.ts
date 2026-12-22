@@ -16,7 +16,7 @@ export const mslabKo = {
     "이 사이트에는 아직 프로젝트가 없습니다. .mslab 파일을 projects 폴더에 넣고 tools/add-projects.mjs를 실행하세요.",
   "mslab.save": "파일 저장",
   "mslab.saving": "파일을 저장하는 중…",
-  "mslab.saveFailed": "파일을 저장할 수 없습니다: {reason}",
+  "mslab.saveFailed": "저장할 수 없습니다: {reason}",
   "savedFiles.title": "저장되는 프로젝트 파일",
   "savedFiles.intro":
     "저장되는 .mslab 파일에 무엇을 담을지 선택하세요. 파일에서 연 프로젝트는 이 데이터를 바로 사용합니다. 크기는 파일 압축 전 기준입니다.",

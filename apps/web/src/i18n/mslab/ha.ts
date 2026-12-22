@@ -16,7 +16,7 @@ export const mslabHa = {
     "Babu ayyuka a wannan shafin tukuna. Saka fayilolin .mslab a babban fayil ɗin projects sannan ka gudanar da tools/add-projects.mjs.",
   "mslab.save": "Ajiye fayil",
   "mslab.saving": "Ana adana fayil…",
-  "mslab.saveFailed": "Ba a iya adana fayil ɗin ba: {reason}",
+  "mslab.saveFailed": "Ba a adana ba: {reason}",
   "savedFiles.title": "Fayilolin aikin da aka ajiye",
   "savedFiles.intro":
     "Zaɓi abin da fayil ɗin .mslab da aka ajiye zai ƙunsa. Aikin da aka buɗe daga fayil yana amfani da waɗannan bayanai nan take. Girman kafin a matse fayil ne.",

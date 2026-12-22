@@ -16,7 +16,7 @@ export const mslabJa = {
     "このサイトにはまだプロジェクトがありません。.mslab ファイルを projects フォルダーに置き、tools/add-projects.mjs を実行してください。",
   "mslab.save": "ファイルを保存",
   "mslab.saving": "ファイルを保存しています…",
-  "mslab.saveFailed": "ファイルを保存できませんでした: {reason}",
+  "mslab.saveFailed": "保存できませんでした：{reason}",
   "savedFiles.title": "保存するプロジェクトファイル",
   "savedFiles.intro":
     "保存する .mslab ファイルに含める内容を選びます。ファイルから開いたプロジェクトはこのデータをすぐに使います。サイズはファイル圧縮前のものです。",

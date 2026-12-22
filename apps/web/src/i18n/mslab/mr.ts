@@ -16,7 +16,7 @@ export const mslabMr = {
     "या साइटवर अजून कोणतेही प्रकल्प नाहीत. .mslab फाइल्स projects फोल्डरमध्ये ठेवा आणि tools/add-projects.mjs चालवा.",
   "mslab.save": "फाइल जतन करा",
   "mslab.saving": "फाइल जतन होत आहे…",
-  "mslab.saveFailed": "फाइल जतन करता आली नाही: {reason}",
+  "mslab.saveFailed": "जतन झाले नाही: {reason}",
   "savedFiles.title": "जतन केलेल्या प्रकल्प फाइल्स",
   "savedFiles.intro":
     "जतन केलेल्या .mslab फाइलमध्ये काय असावे ते निवडा. फाइलमधून उघडलेला प्रकल्प हा डेटा लगेच वापरतो. आकार फाइल संकुचित करण्यापूर्वीचे आहेत.",
