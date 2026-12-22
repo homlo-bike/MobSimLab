@@ -334,6 +334,10 @@ vossloh-citylink-chemnitz:
   references:
   - https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf
   - https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 1
 vossloh-citylink-class-399:
   file: vehicles/_schematics/vossloh_citylink-class-399.svg
   author: MobSimLab contributors

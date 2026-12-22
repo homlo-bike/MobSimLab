@@ -189,7 +189,12 @@
     "references": [
       "https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf",
       "https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/"
-    ]
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Twelve bidirectional bi-mode tram-trains for the Chemnitz model: 600 V DC under the city tram wires and diesel-electric on unelectrified branch lines (two 350 kW diesel generator sets). Traction motors 4 x 145 kW; 100 km/h under EBO. Seats 87, of which 16 folding; standing places quoted without a density. Tare weight 68 t with supplies. Entry height 435 / 600 mm. Operator figures (as built) are used over Vossloh's 2012 pre-delivery data sheet, which gave 37.2 m and 67 t.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
