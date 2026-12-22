@@ -8,7 +8,7 @@ Fails if any catalogue file:
 - lists a supply system that ``assumptions/supply-systems.yaml`` does not define (once it exists);
 - has a derived capacity value that does not match its inputs;
 - points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
-  ``vehicles/_schematics/README.md`` (size, allowed elements, viewBox = length × height);
+  ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox = length × height);
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026).
 
 Also checks that every source register entry has the shared shape.
@@ -66,8 +66,12 @@ def check_svg(svg: Path, rec: dict[str, Any]) -> list[str]:
         return out + [f"schematic is not well-formed XML: {e}"]
     if root.tag != f"{SVG_NS}svg":
         return out + ["schematic root is not an SVG element in the SVG namespace"]
+    if not any("line-colour" in (el.get("class") or "").split() for el in root.iter()):
+        out.append('schematic has no class="line-colour" shape for the line colour')
     for el in root.iter():
         name = el.tag.removeprefix(SVG_NS)
+        if el.get("id") and not el.get("id", "").startswith(f"{svg.stem}-"):
+            out.append(f"schematic id {el.get('id')} does not start with {svg.stem}-")
         if name not in SVG_ELEMENTS:
             out.append(f"schematic uses <{name}>, which is not allowed")
         for attr, value in el.attrib.items():

@@ -1,7 +1,8 @@
 # Vehicle side views
 
-One side view per catalogue vehicle, shown in the line settings next to the vehicle the line runs
-(rail service lines and street lines). Every drawing follows this spec so they look like one set and can
+One side view per catalogue vehicle, shown in the line settings under the vehicle the line runs
+(rail service lines and street lines), in the line's colour, with a 10 m scale ruler at the bottom left
+and nothing else. Every drawing follows this spec so they look like one set and can
 be compared at the same scale.
 
 ## File
@@ -64,7 +65,16 @@ Flat, simplified side elevation, like a fleet diagram. Same look for every vehic
 - Livery: the vehicle's `livery` colours (`primary` for the body, `secondary` for stripes or the lower
   body, `windows` if given). Without a `livery` record, use a neutral body `#e8eaed` with a `#5b6670`
   stripe; do not invent an operator's colours.
-- No text, dimension lines, logos, operator names, fleet numbers, shadows, gradients or filters.
+- **Line colour.** In the app the body takes the colour of the line it runs on. Give every shape painted
+  in the main body colour `class="line-colour"` (the app replaces its `fill`) and every line drawn in it,
+  such as window pillars, `class="line-colour-stroke"` (the app replaces its `stroke`). Keep the livery or
+  neutral colour in the file as the fallback. Stripes, skirts, glass, doors and running gear keep their
+  own colours. Every drawing needs at least one `line-colour` shape.
+- **No text or measurements at all**: no labels, dimension lines, scale bars, logos, operator names or
+  fleet numbers. The app adds the only extra, a 10 m scale ruler at the bottom left. No shadows,
+  gradients or filters.
+- Every `id` starts with the file name, for example `skoda_15t-forcity-prague-c0`, so drawings stay
+  correct when several are put on one page.
 - Transparent background: the app sets the drawing on a light panel in both light and dark themes.
 - Allowed elements only: `svg`, `title`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`,
   `polyline`, `polygon`, `defs`, `clipPath`, `use`. No `script`, `image`, `foreignObject`, `style`,
@@ -73,10 +83,10 @@ Flat, simplified side elevation, like a fleet diagram. Same look for every vehic
 
 ## Assumed parts
 
-Most drawings mix measured values with guesses. The drawing itself does not colour guesses; instead the
+Most drawings mix measured values with guesses. The drawing itself does not mark guesses; instead the
 `note` (below) lists what was assumed, in one or two plain sentences, for example
 "Door, bogie and window positions and the livery are assumed; section lengths estimated from photos."
-The app shows the note under the picture.
+The note is kept with the catalogue for reviewers; the app does not show it.
 
 ## Registering a drawing
 
@@ -102,5 +112,6 @@ Point the vehicle at the file with a `schematic` record:
   uv run --no-project --with jsonschema --with pyyaml python tools/vehicles/check.py
   ```
 
-  It fails if the file is missing, misnamed, too large, uses a forbidden element, or its viewBox does not
-  match the vehicle's length and height.
+  It fails if the file is missing, misnamed, too large, uses a forbidden element, has an `id` that does not
+  start with the file name or no `line-colour` shape, or its viewBox does not match the vehicle's length
+  and height.

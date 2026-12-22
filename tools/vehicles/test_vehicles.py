@@ -157,5 +157,25 @@ def test_schematic_must_exist_and_match(repo: Path) -> None:
     edit(f, lambda r: r.update(schematic={"file": svg, "author": "Homlo", "licence": "CC-BY-4.0"}))
     assert any("does not exist" in p for p in check.check(repo))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)
-    (repo / svg).write_text("<svg xmlns='http://www.w3.org/2000/svg'/>", encoding="utf-8")
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    box = f"0 0 {rec['length']['value'] * 1000:.0f} {rec['height']['value'] * 1000:.0f}" if rec.get("height") else None
+    if box is None:
+        box = f"0 0 {rec['length']['value'] * 1000:.0f} {check.DEFAULT_HEIGHT_MM.get(rec['mode'], 4000)}"
+    good = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='{box}'><rect class='line-colour' width='1' height='1'/></svg>"
+    (repo / svg).write_text(good, encoding="utf-8")
     assert not any("schematic" in p for p in check.check(repo))
+
+
+def test_schematic_svg_follows_the_spec(repo: Path) -> None:
+    f = first(repo)
+    svg = f"vehicles/_schematics/{f.stem}.svg"
+    edit(f, lambda r: r.update(schematic={"file": svg, "author": "Homlo", "licence": "CC-BY-4.0"}))
+    (repo / "vehicles/_schematics").mkdir(exist_ok=True)
+    bad = (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'>"
+        "<text>x</text><rect id='c0' onclick='x()'/><use href='other.svg#a'/></svg>"
+    )
+    (repo / svg).write_text(bad, encoding="utf-8")
+    problems = " ".join(check.check(repo))
+    for expected in ("<text>", "onclick", "other.svg", "id c0", "line-colour", "viewBox"):
+        assert expected in problems
