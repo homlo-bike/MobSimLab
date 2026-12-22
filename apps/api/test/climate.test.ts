@@ -4,6 +4,9 @@ import { describe, expect, it } from "vitest";
 import { CalendarModule } from "../src/calendar/calendar.module";
 import { NagerClient } from "../src/gateway/nager.client";
 import {
+  callWeight,
+  DEFAULT_OPENMETEO_URL,
+  FREE_LIMITS,
   LIMITED_FOR_MS,
   limitedUntil,
   monthlyClimate,
@@ -180,6 +183,62 @@ describe("Open-Meteo client", () => {
     expect(limitedUntil(at, LIMITED_FOR_MS, "Daily API request limit exceeded.")).toBe(
       Date.UTC(2026, 11, 16),
     );
+  });
+
+  it("counts a request as Open-Meteo does: thirty years of three temperatures are about 235 calls", () => {
+    expect(callWeight(10_957, 3)).toBeCloseTo(234.8, 1);
+    expect(callWeight(7, 3)).toBe(1);
+  });
+
+  it("spaces requests to the free API to stay within its limits, and refuses one that would wait too long", async () => {
+    const clock = { t: Date.UTC(2026, 11, 22, 18, 27) };
+    const waits: number[] = [];
+    const calls: string[] = [];
+    const client = new OpenMeteoClient({
+      fetchImpl: (async (url: string) => {
+        calls.push(url);
+        return new Response(JSON.stringify({ daily: daily() }), { status: 200 });
+      }) as unknown as typeof fetch,
+      sleep: async (ms) => {
+        waits.push(ms);
+      },
+      now: () => clock.t,
+      endpoint: DEFAULT_OPENMETEO_URL,
+      apiKey: null,
+    });
+    // 22 climate zones asked for at once: two fit in a minute (2 × 235 of 600), so they go 30 s apart, and the ones
+    // that would wait longer than 45 s are refused at once, without asking.
+    const zones = Array.from({ length: 22 }, (_, i) => client.climate(33 + i * 0.1, 36));
+    const got = await Promise.allSettled(zones);
+    expect(got.filter((g) => g.status === "fulfilled")).toHaveLength(2);
+    expect(waits).toEqual([30_000]);
+    expect(calls).toHaveLength(2);
+    const refused = got.find((g) => g.status === "rejected") as PromiseRejectedResult;
+    expect(refused.reason).toMatchObject({ status: 503 });
+    expect(String(refused.reason.message)).toMatch(/limit/);
+
+    // Asked one after the other as a zone list is, every one goes; about twenty fit in an hour (5,000 calls), then
+    // the hour is spent and the next is refused at once.
+    for (let i = 0; i < 40; i++) {
+      await client.climate(40 + i * 0.1, 36).catch(() => undefined);
+      clock.t += 30_000;
+    }
+    expect(calls.length).toBe(Math.floor(FREE_LIMITS[1].calls / callWeight(10_957, 3)));
+  });
+
+  it("does not space requests to another endpoint or with an API key", async () => {
+    const waits: number[] = [];
+    const client = new OpenMeteoClient({
+      fetchImpl: (async () =>
+        new Response(JSON.stringify({ daily: daily() }), { status: 200 })) as unknown as typeof fetch,
+      sleep: async (ms) => {
+        waits.push(ms);
+      },
+      endpoint: DEFAULT_OPENMETEO_URL,
+      apiKey: "key",
+    });
+    await Promise.all(Array.from({ length: 10 }, (_, i) => client.climate(33 + i * 0.1, 36)));
+    expect(waits).toEqual([]);
   });
 });
 

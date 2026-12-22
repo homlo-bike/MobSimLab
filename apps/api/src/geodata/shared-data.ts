@@ -14,6 +14,12 @@ const ARRAY_BATCH = 20_000;
 
 /** How often, at most, copies no project uses any more are removed. */
 const SWEEP_MS = 60 * 60 * 1000;
+/** How soon the clean-up runs again when it left copies to look at. */
+const SWEEP_AGAIN_MS = 60 * 1000;
+/** Longest one clean-up run keeps starting new batches, ms. */
+const SWEEP_BUDGET_MS = 5_000;
+/** Copies the clean-up looks at in one statement. */
+const SWEEP_BATCH = 20_000;
 
 /** A store of byte ranges, as the GLO-30 client reads them; `null` marks a cell file that does not exist. */
 export interface RangeStore {
@@ -33,6 +39,8 @@ export interface RangeStore {
 @Injectable()
 export class SharedDataStore {
   private lastSweep = 0;
+  private sweepEvery = SWEEP_MS;
+  private sweeping = false;
   private readonly osmDays: number;
 
   constructor(@Optional() @Inject(DATABASE) private readonly db?: Database) {
@@ -185,19 +193,84 @@ export class SharedDataStore {
 
   /**
    * Purpose: remove OpenStreetMap and height copies no project uses that are older than the OpenStreetMap reuse
-   * time (they are no longer taken by a new project either). At most once an hour.
+   * time (they are no longer taken by a new project either). At most once an hour, or a minute after a run that
+   * left work for later. Only the copies listed in `geo.shared_data_check` (new ones, and ones a project stopped
+   * pointing at; db/migrations/0054) are looked at, a batch at a time: reading every copy and pointer each hour took
+   * 42 to 46 s on an instance holding 18 million heights (Syria, 22 Dec).
    */
   private async sweep(): Promise<void> {
-    if (!this.db || Date.now() - this.lastSweep < SWEEP_MS) return;
+    if (!this.db || this.sweeping || Date.now() - this.lastSweep < this.sweepEvery) return;
     this.lastSweep = Date.now();
+    this.sweeping = true;
+    let more = false;
     try {
-      await sql`
-        DELETE FROM geo.shared_data s
-        WHERE s.kind IN ('osm', 'height')
-          AND s.data_date < now() - make_interval(days => ${this.osmDays})
-          AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)`.execute(this.db);
+      const until = Date.now() + SWEEP_BUDGET_MS;
+      more = await this.listHeld(until);
+      more = (await this.removeUnused(until)) || more;
     } catch {
       // Tried again later.
+    } finally {
+      this.sweeping = false;
+    }
+    this.sweepEvery = more ? SWEEP_AGAIN_MS : SWEEP_MS;
+  }
+
+  /**
+   * Purpose: list the unused copies held before 0054, a range of IDs at a time, until all are listed or `until`.
+   * Output: whether some are left. Side effects: inserts into `geo.shared_data_check`; moves `listed_to` on.
+   */
+  private async listHeld(until: number): Promise<boolean> {
+    const db = this.db!;
+    for (;;) {
+      const left = await db.transaction().execute(async (tx) => {
+        // Another API process listing the same range waits for nothing: it leaves the range to this one.
+        const at = await sql<{ listed_to: string; list_end: string }>`
+          SELECT listed_to, list_end FROM geo.shared_data_sweep FOR UPDATE SKIP LOCKED`.execute(tx);
+        const row = at.rows[0];
+        if (!row || BigInt(row.listed_to) >= BigInt(row.list_end)) return false;
+        const from = BigInt(row.listed_to);
+        const end = BigInt(row.list_end);
+        const to = from + BigInt(SWEEP_BATCH) < end ? from + BigInt(SWEEP_BATCH) : end;
+        await sql`
+          INSERT INTO geo.shared_data_check (shared_id, data_date)
+          SELECT s.id, s.data_date FROM geo.shared_data s
+          WHERE s.id > ${from.toString()}::bigint AND s.id <= ${to.toString()}::bigint
+            AND s.kind IN ('osm', 'height')
+            AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)`.execute(tx);
+        await sql`UPDATE geo.shared_data_sweep SET listed_to = ${to.toString()}::bigint`.execute(tx);
+        return to < end;
+      });
+      if (!left) return false;
+      if (Date.now() >= until) return true;
+    }
+  }
+
+  /**
+   * Purpose: look at the listed copies older than the reuse time, a batch at a time until none are left or `until`:
+   * remove those no project points at, and take all of them off the list (a copy still in use is listed again when
+   * its last pointer goes). Output: whether some are left.
+   */
+  private async removeUnused(until: number): Promise<boolean> {
+    const db = this.db!;
+    for (;;) {
+      const r = await sql<{ n: number }>`
+        WITH due AS (
+          SELECT c.id, c.shared_id FROM geo.shared_data_check c
+          WHERE c.data_date < now() - make_interval(days => ${this.osmDays})
+          ORDER BY c.data_date
+          LIMIT ${SWEEP_BATCH}
+          FOR UPDATE SKIP LOCKED
+        ), gone AS (
+          DELETE FROM geo.shared_data s USING due
+          WHERE s.id = due.shared_id AND s.kind IN ('osm', 'height')
+            AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)
+          RETURNING s.id
+        ), done AS (
+          DELETE FROM geo.shared_data_check c USING due WHERE c.id = due.id RETURNING 1
+        )
+        SELECT (SELECT count(*) FROM done)::int AS n`.execute(db);
+      if ((r.rows[0]?.n ?? 0) < SWEEP_BATCH) return false;
+      if (Date.now() >= until) return true;
     }
   }
 }
