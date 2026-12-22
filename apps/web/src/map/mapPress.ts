@@ -40,6 +40,9 @@ export function hitBox(
   ];
 }
 
+/** How long after a finger lifts the mouse events a browser sends for the same tap are still left out, ms. */
+const TAP_MOUSE_MS = 800;
+
 /**
  * Purpose: follow a press on the map, its drag and its release, by mouse or by one finger, with the same handlers.
  * A second finger, or the browser taking the touch over, drops the press with `cancel` instead of `up` (the map
@@ -59,10 +62,17 @@ export function onMapPress(
   },
 ): () => void {
   let finger = false;
+  // After a tap the browser also sends mouse events for it; those are the same press, so they are left out.
+  let touchedAt = -Infinity;
+  const fromTap = () => performance.now() - touchedAt < TAP_MOUSE_MS;
   const down = (ev: MapPress) => h.down?.(ev);
   const move = (ev: MapPress) => h.move?.(ev);
   const up = (ev: MapPress) => h.up?.(ev);
+  const mouseDown = (ev: MapPress) => !fromTap() && down(ev);
+  const mouseMove = (ev: MapPress) => !fromTap() && move(ev);
+  const mouseUp = (ev: MapPress) => !fromTap() && up(ev);
   const touchStart = (ev: MapTouchEvent) => {
+    touchedAt = performance.now();
     const fingers = ev.originalEvent.touches.length;
     if (fingers === 1) {
       finger = true;
@@ -77,6 +87,7 @@ export function onMapPress(
     if (finger && ev.originalEvent.touches.length === 1) move(ev);
   };
   const touchEnd = (ev: MapTouchEvent) => {
+    touchedAt = performance.now();
     if (!finger) return;
     finger = false;
     up(ev);
@@ -86,17 +97,17 @@ export function onMapPress(
     finger = false;
     h.cancel?.();
   };
-  map.on("mousedown", down);
-  map.on("mousemove", move);
-  map.on("mouseup", up);
+  map.on("mousedown", mouseDown);
+  map.on("mousemove", mouseMove);
+  map.on("mouseup", mouseUp);
   map.on("touchstart", touchStart);
   map.on("touchmove", touchMove);
   map.on("touchend", touchEnd);
   map.on("touchcancel", touchCancel);
   return () => {
-    map.off("mousedown", down);
-    map.off("mousemove", move);
-    map.off("mouseup", up);
+    map.off("mousedown", mouseDown);
+    map.off("mousemove", mouseMove);
+    map.off("mouseup", mouseUp);
     map.off("touchstart", touchStart);
     map.off("touchmove", touchMove);
     map.off("touchend", touchEnd);
