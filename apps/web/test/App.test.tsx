@@ -300,12 +300,13 @@ describe("projects home", () => {
   });
 
   it("saves a project as a .mslab file, with its runs when asked", async () => {
-    stubApi(owner);
+    const calls = stubApi(owner);
     render(<App />);
     fireEvent.contextMenu(await screen.findByText("Lakeside network"));
     fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
     const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
     fireEvent.click(within(dlg).getByLabelText(/Include saved simulation runs/));
+    Object.assign(URL, { createObjectURL: vi.fn(() => "blob:mslab"), revokeObjectURL: vi.fn() });
     const clicked: HTMLAnchorElement[] = [];
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
       this: HTMLAnchorElement,
@@ -313,11 +314,48 @@ describe("projects home", () => {
       clicked.push(this);
     });
     fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull());
     click.mockRestore();
-    expect(clicked.map((a) => [a.getAttribute("href"), a.hasAttribute("download")])).toEqual([
-      [`/api/projects/${P1}/mslab?runs=true`, true],
+    expect(calls.filter((c) => c.url.includes("/mslab")).map((c) => c.url)).toEqual([
+      `/api/projects/${P1}/mslab?runs=true`,
     ]);
-    expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull();
+    expect(clicked.map((a) => [a.getAttribute("href"), a.getAttribute("download")])).toEqual([
+      ["blob:mslab", "project.mslab"],
+    ]);
+  });
+
+  it("keeps the save dialog open with the server's reason when the file cannot be made", async () => {
+    stubApi(owner, {});
+    const fetchOk = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) =>
+        url.includes("/mslab?")
+          ? new Response(
+              JSON.stringify({
+                statusCode: 502,
+                message: "OpenStreetMap is unavailable right now, so the map data cannot be saved",
+              }),
+              { status: 502 },
+            )
+          : fetchOk(url, init),
+      ),
+    );
+    render(<App />);
+    fireEvent.contextMenu(await screen.findByText("Lakeside network"));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
+    const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
+    expect(
+      (await within(dlg).findByRole("alert")).textContent?.startsWith("The file could not be saved: "),
+    ).toBe(true);
+    expect(click).not.toHaveBeenCalled();
+    click.mockRestore();
+    // The dialog stays, and the planner can try again.
+    expect((within(dlg).getByRole("button", { name: "Save file" }) as HTMLButtonElement).disabled).toBe(
+      false,
+    );
   });
 
   it("opens a .mslab file as a new project and says what was left out", async () => {
@@ -461,7 +499,7 @@ describe("projects home", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save test area" }));
     await waitFor(() => expect(create.disabled).toBe(false));
     fireEvent.click(create);
-    expect(await screen.findByText("Choose a street route or a rail route to start.")).toBeTruthy();
+    expect(await screen.findByText("Choose what to draw to start.")).toBeTruthy();
     expect(screen.queryByText("What do you want to build first?")).toBeNull();
     expect(window.location.pathname).toBe(`/projects/${NEW}/create`);
     expect(calls.find((c) => c.method === "POST" && c.url === "/api/projects")?.body).toEqual({
@@ -673,7 +711,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/create?new=1`);
     render(<App />);
     expect(await screen.findByRole("complementary", { name: "Rail route" })).toBeTruthy();
-    expect(screen.queryByText("Choose a street route or a rail route to start.")).toBeNull();
+    expect(screen.queryByText("Choose what to draw to start.")).toBeNull();
   });
 
   it("asks which drawing to keep when someone else saved first", async () => {
@@ -1187,9 +1225,7 @@ describe("project workspace, as a whole", () => {
     stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
     window.history.replaceState(null, "", `/projects/${NEW}/create?new=1`);
     render(<App />);
-    expect(
-      await screen.findByText("Choose a street route or a rail route to start.", {}, { timeout: 5000 }),
-    ).toBeTruthy();
+    expect(await screen.findByText("Choose what to draw to start.", {}, { timeout: 5000 })).toBeTruthy();
   });
 
   it("reopens the Create tool last used in this browser, when the project plans its mode", async () => {

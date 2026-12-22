@@ -15,6 +15,8 @@ export const mslabId = {
   "static.empty":
     "Situs ini belum memiliki proyek. Letakkan berkas .mslab di folder projects lalu jalankan tools/add-projects.mjs.",
   "mslab.save": "Simpan berkas",
+  "mslab.saving": "Menyimpan berkas…",
+  "mslab.saveFailed": "Berkas tidak dapat disimpan: {reason}",
   "savedFiles.title": "File proyek tersimpan",
   "savedFiles.intro":
     "Pilih apa saja yang dimuat file .mslab tersimpan. Proyek yang dibuka dari file langsung memakai data ini. Ukuran adalah sebelum file dikompresi.",

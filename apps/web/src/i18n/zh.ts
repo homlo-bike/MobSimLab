@@ -324,7 +324,7 @@ export const zh: Messages = {
   "create.rail": "轨道线路",
   "create.noArea": "还没有研究区域。请先从 OpenStreetMap 导入街道和人口，用于路径规划和客流估算。",
   "create.setArea": "在 GIS 中设置区域",
-  "create.chooseFirst": "选择道路线路或轨道线路开始。",
+  "create.chooseFirst": "选择要绘制的内容开始。",
   "create.readOnlyTitle": "仅查看",
   "create.readOnly": "你可以查看此项目，但不能修改。请向所有者申请编辑者权限。",
 

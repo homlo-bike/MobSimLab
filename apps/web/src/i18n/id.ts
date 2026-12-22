@@ -335,7 +335,7 @@ export const id: Messages = {
   "create.noArea":
     "Belum ada wilayah studi. Impor jalan dan penduduk dari OpenStreetMap terlebih dahulu agar rute dan perkiraan penumpang tersedia.",
   "create.setArea": "Tetapkan wilayah di GIS",
-  "create.chooseFirst": "Pilih jalur jalan atau jalur rel untuk memulai.",
+  "create.chooseFirst": "Pilih apa yang akan digambar untuk memulai.",
   "create.readOnlyTitle": "Hanya lihat",
   "create.readOnly":
     "Anda dapat melihat proyek ini tetapi tidak mengubahnya. Minta peran editor kepada pemiliknya.",

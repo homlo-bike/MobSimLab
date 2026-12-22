@@ -335,7 +335,7 @@ export const pl: Messages = {
   "create.noArea":
     "Brak obszaru analizy. Najpierw zaimportuj ulice i ludność z OpenStreetMap, aby wyznaczanie tras i szacunki pasażerów były dostępne.",
   "create.setArea": "Ustaw obszar w GIS",
-  "create.chooseFirst": "Wybierz linie drogowe lub szynowe, aby zacząć.",
+  "create.chooseFirst": "Wybierz, co chcesz narysować, aby zacząć.",
   "create.readOnlyTitle": "Tylko do odczytu",
   "create.readOnly":
     "Możesz oglądać ten projekt, ale nie możesz go zmieniać. Poproś właściciela o rolę edytora.",

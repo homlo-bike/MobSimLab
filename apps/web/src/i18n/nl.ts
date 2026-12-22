@@ -337,7 +337,7 @@ export const nl: Messages = {
   "create.noArea":
     "Nog geen studiegebied. Importeer eerst straten en bevolking uit OpenStreetMap voor routes en reizigersschattingen.",
   "create.setArea": "Gebied instellen in GIS",
-  "create.chooseFirst": "Kies een wegroute of een spoorroute om te beginnen.",
+  "create.chooseFirst": "Kies wat u wilt tekenen om te beginnen.",
   "create.readOnlyTitle": "Alleen bekijken",
   "create.readOnly": "Je kunt dit project bekijken maar niet wijzigen. Vraag de eigenaar om bewerkrechten.",
 

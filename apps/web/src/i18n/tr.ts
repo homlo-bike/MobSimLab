@@ -334,7 +334,7 @@ export const tr: Messages = {
   "create.noArea":
     "Henüz çalışma alanı yok. Rota ve yolcu tahminlerinin kullanılabilmesi için önce OpenStreetMap'ten sokakları ve nüfusu içe aktarın.",
   "create.setArea": "Alanı CBS'de belirle",
-  "create.chooseFirst": "Başlamak için karayolu veya raylı hatları seçin.",
+  "create.chooseFirst": "Başlamak için ne çizeceğinizi seçin.",
   "create.readOnlyTitle": "Yalnızca görüntüleme",
   "create.readOnly": "Bu projeyi görebilirsiniz ama değiştiremezsiniz. Sahibinden düzenleyici rolü isteyin.",
 

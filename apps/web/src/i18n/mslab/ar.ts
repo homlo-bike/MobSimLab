@@ -15,6 +15,8 @@ export const mslabAr = {
   "static.empty":
     "لا توجد مشاريع في هذا الموقع بعد. ضع ملفات ‎.mslab في مجلد projects وشغّل tools/add-projects.mjs.",
   "mslab.save": "حفظ الملف",
+  "mslab.saving": "جارٍ حفظ الملف…",
+  "mslab.saveFailed": "تعذّر حفظ الملف: {reason}",
   "savedFiles.title": "ملفات المشروع المحفوظة",
   "savedFiles.intro":
     "اختر ما يحتويه ملف ‎.mslab المحفوظ. المشروع الذي يُفتح من الملف يستخدم هذه البيانات فورًا. الأحجام قبل ضغط الملف.",

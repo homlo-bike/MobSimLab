@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type AreaEstimate, type AreaPolygon, areaEstimator, megabytes } from "../features/area/api";
 import { AreaOutline, AreaWindow } from "../features/area/AreaWindow";
 import { PolygonList } from "../features/area/AreaSection";
@@ -7,7 +7,9 @@ import type { MessageKey } from "../i18n/messages";
 import { Dialog } from "../shell/Dialog";
 import { LinkIcon } from "../shell/icons";
 import { initials } from "../shell/UserMenu";
+import { download } from "../features/schematic/export";
 import {
+  fetchMslab,
   type Member,
   type MemberSuggestion,
   type Mode,
@@ -746,6 +748,42 @@ export function SaveMslabDialog({
       live = false;
     };
   }, [api, project.id]);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  // The save under way: stopped when the dialog closes (Cancel, Escape), so the server is not asked for nothing.
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => pending.current?.abort(), []);
+  // The file is fetched before it is handed to the browser, so a failure (OpenStreetMap unavailable while the
+  // map data is made, a proxy timeout) keeps the dialog open with the reason instead of a cancelled download.
+  const save = async () => {
+    setError(null);
+    setSaving(true);
+    const abort = new AbortController();
+    pending.current = abort;
+    try {
+      const url = api.mslabUrl(project.id, runs, map, {
+        results,
+        vehicles,
+        comments,
+        history,
+        // Ticked here while every kind is off in the preferences: all of it.
+        fetched: !fetched
+          ? Object.fromEntries(FETCHED_IDS.map((id) => [id, false]))
+          : FETCHED_IDS.some((id) => kinds[id])
+            ? kinds
+            : {},
+      });
+      const { blob, name } = await fetchMslab(url, abort.signal);
+      download(blob, name);
+      onClose();
+    } catch (e) {
+      if (abort.signal.aborted) return;
+      setError(t("mslab.saveFailed", { reason: message(e) }));
+    } finally {
+      if (pending.current === abort) pending.current = null;
+      if (!abort.signal.aborted) setSaving(false);
+    }
+  };
   const box = (checked: boolean, set: (v: boolean) => void, label: MessageKey, first = false) => (
     <label className={`${first ? "mt-4" : "mt-3"} flex items-start gap-2 text-sm`}>
       <input
@@ -768,32 +806,8 @@ export function SaveMslabDialog({
           <button type="button" className="btn" onClick={onClose}>
             {t("common.cancel")}
           </button>
-          <button
-            type="button"
-            className="btn btn-pri"
-            onClick={() => {
-              // A real button for keyboards and screen readers; the download itself goes through a link.
-              const a = document.createElement("a");
-              a.href = api.mslabUrl(project.id, runs, map, {
-                results,
-                vehicles,
-                comments,
-                history,
-                // Ticked here while every kind is off in the preferences: all of it.
-                fetched: !fetched
-                  ? Object.fromEntries(FETCHED_IDS.map((id) => [id, false]))
-                  : FETCHED_IDS.some((id) => kinds[id])
-                    ? kinds
-                    : {},
-              });
-              a.download = "";
-              document.body.append(a);
-              a.click();
-              a.remove();
-              onClose();
-            }}
-          >
-            {t("mslab.save")}
+          <button type="button" className="btn btn-pri" disabled={saving} onClick={() => void save()}>
+            {saving ? t("mslab.saving") : t("mslab.save")}
           </button>
         </>
       }
@@ -807,6 +821,12 @@ export function SaveMslabDialog({
       {box(fetched, setFetched, "mslab.fetched")}
       {box(map, setMap, "mslab.map")}
       <p className="mt-4 mb-0 text-xs text-slate-500">{t("mslab.fromPrefs")}</p>
+      {saving && (
+        <p role="status" className="mt-3 mb-0 text-sm text-slate-600">
+          {t("mslab.saving")}
+        </p>
+      )}
+      <ErrorLine error={error} />
     </Dialog>
   );
 }

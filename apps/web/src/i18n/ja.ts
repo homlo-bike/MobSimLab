@@ -332,7 +332,7 @@ export const ja: Messages = {
   "create.noArea":
     "対象地域がまだありません。経路探索と旅客推計のため、まず OpenStreetMap から道路と人口を取り込んでください。",
   "create.setArea": "GIS で地域を設定",
-  "create.chooseFirst": "道路路線か鉄道路線を選んで開始してください。",
+  "create.chooseFirst": "描くものを選んで開始してください。",
   "create.readOnlyTitle": "閲覧のみ",
   "create.readOnly":
     "このプロジェクトは閲覧できますが変更はできません。所有者に編集者の権限を依頼してください。",

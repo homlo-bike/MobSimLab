@@ -15,6 +15,8 @@ export const mslabUr = {
   "static.empty":
     "اس سائٹ میں ابھی کوئی منصوبہ نہیں۔ ‎.mslab فائلیں projects فولڈر میں رکھیں اور tools/add-projects.mjs چلائیں۔",
   "mslab.save": "فائل محفوظ کریں",
+  "mslab.saving": "فائل محفوظ ہو رہی ہے…",
+  "mslab.saveFailed": "فائل محفوظ نہیں ہو سکی: {reason}",
   "savedFiles.title": "محفوظ شدہ پروجیکٹ فائلیں",
   "savedFiles.intro":
     "منتخب کریں کہ محفوظ کی گئی ‎.mslab فائل میں کیا شامل ہو۔ فائل سے کھولا گیا پروجیکٹ یہ ڈیٹا فوراً استعمال کرتا ہے۔ سائز فائل کمپریس ہونے سے پہلے کے ہیں۔",

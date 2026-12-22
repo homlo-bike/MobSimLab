@@ -330,7 +330,7 @@ export const ko: Messages = {
   "create.noArea":
     "아직 연구 지역이 없습니다. 경로 탐색과 승객 추정을 위해 먼저 OpenStreetMap에서 도로와 인구를 가져오세요.",
   "create.setArea": "GIS에서 지역 설정",
-  "create.chooseFirst": "도로 노선 또는 철도 노선을 선택해 시작하세요.",
+  "create.chooseFirst": "그릴 대상을 선택해 시작하세요.",
   "create.readOnlyTitle": "보기 전용",
   "create.readOnly":
     "이 프로젝트를 볼 수는 있지만 변경할 수는 없습니다. 소유자에게 편집자 역할을 요청하세요.",

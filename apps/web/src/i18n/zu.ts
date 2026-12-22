@@ -337,7 +337,7 @@ export const zu: Messages = {
   "create.noArea":
     "Ayikho indawo yokufunda okwamanje. Qala ngokungenisa imigwaqo nenani labantu kusuka ku-OpenStreetMap ukuze uhlele imizila futhi ulinganise abagibeli.",
   "create.setArea": "Setha indawo ku-GIS",
-  "create.chooseFirst": "Khetha umzila womgwaqo noma umzila kajantshi ukuze uqale.",
+  "create.chooseFirst": "Khetha ozokudweba ukuze uqale.",
   "create.readOnlyTitle": "Ukubuka kuphela",
   "create.readOnly":
     "Ungayibuka le phrojekthi kodwa awukwazi ukuyishintsha. Cela umnikazi ukufinyelela koMhleli.",

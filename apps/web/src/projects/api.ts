@@ -426,3 +426,34 @@ async function importMslab(
     maxBytes: limits?.maxBytes ?? null,
   };
 }
+
+/**
+ * Purpose: fetch a saved `.mslab` file (`mslabUrl`), so a failure can be shown before anything is downloaded.
+ * Inputs: the file's URL and a signal that stops the request. Output: the file and its name from the server's
+ * Content-Disposition (`project.mslab` without one). Throws with the server's message (and its message key, for
+ * the app language) when the server refuses or fails, and with the HTTP status when the answer is not JSON (a
+ * reverse proxy's timeout page).
+ */
+export async function fetchMslab(url: string, signal?: AbortSignal): Promise<{ blob: Blob; name: string }> {
+  const res = await fetch(url, { credentials: "same-origin", signal });
+  if (!res.ok) {
+    const body = (await res.json().catch(() => ({}))) as { message?: string | string[] };
+    const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
+    throw withApiMsg(new Error(m ?? `HTTP ${res.status}`), body);
+  }
+  return { blob: await res.blob(), name: mslabFileName(res.headers.get("content-disposition")) };
+}
+
+/** Purpose: the file name in a Content-Disposition header (`filename*` first, then `filename`). */
+export function mslabFileName(disposition: string | null): string {
+  const star = /filename\*=UTF-8''([^;]+)/i.exec(disposition ?? "")?.[1];
+  if (star) {
+    try {
+      return decodeURIComponent(star.trim());
+    } catch {
+      // A broken encoding: the plain name below.
+    }
+  }
+  const plain = /filename="([^"]+)"/i.exec(disposition ?? "")?.[1];
+  return plain || "project.mslab";
+}

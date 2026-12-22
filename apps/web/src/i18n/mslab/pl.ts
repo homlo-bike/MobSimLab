@@ -15,6 +15,8 @@ export const mslabPl = {
   "static.empty":
     "Ta witryna nie ma jeszcze projektów. Umieść pliki .mslab w folderze projects i uruchom tools/add-projects.mjs.",
   "mslab.save": "Zapisz plik",
+  "mslab.saving": "Zapisywanie pliku…",
+  "mslab.saveFailed": "Nie udało się zapisać pliku: {reason}",
   "savedFiles.title": "Zapisane pliki projektu",
   "savedFiles.intro":
     "Wybierz, co zawiera zapisany plik .mslab. Projekt otwarty z pliku od razu korzysta z tych danych. Rozmiary podano przed kompresją pliku.",

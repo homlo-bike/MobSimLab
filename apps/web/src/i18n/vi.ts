@@ -332,7 +332,7 @@ export const vi: Messages = {
   "create.noArea":
     "Chưa có khu vực nghiên cứu. Hãy nhập đường phố và dân số từ OpenStreetMap trước để có tìm đường và ước tính hành khách.",
   "create.setArea": "Đặt khu vực trong GIS",
-  "create.chooseFirst": "Chọn tuyến đường phố hoặc tuyến đường sắt để bắt đầu.",
+  "create.chooseFirst": "Chọn nội dung cần vẽ để bắt đầu.",
   "create.readOnlyTitle": "Chỉ xem",
   "create.readOnly":
     "Bạn có thể xem dự án này nhưng không thể thay đổi. Hãy xin chủ sở hữu vai trò người chỉnh sửa.",

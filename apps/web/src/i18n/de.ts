@@ -341,7 +341,7 @@ export const de: Messages = {
   "create.noArea":
     "Noch kein Untersuchungsgebiet. Importieren Sie zuerst Straßen und Bevölkerung aus OpenStreetMap für Routen und Fahrgastschätzungen.",
   "create.setArea": "Gebiet im GIS festlegen",
-  "create.chooseFirst": "Wählen Sie eine Straßen- oder Schienenlinie, um zu beginnen.",
+  "create.chooseFirst": "Wählen Sie, was Sie zeichnen möchten, um zu beginnen.",
   "create.readOnlyTitle": "Nur ansehen",
   "create.readOnly":
     "Sie können dieses Projekt ansehen, aber nicht ändern. Bitten Sie den Eigentümer um Bearbeitungszugriff.",

@@ -334,7 +334,7 @@ export const it: Messages = {
   "create.noArea":
     "Non c'è ancora un'area di studio. Importa prima strade e popolazione da OpenStreetMap, così instradamento e stime dei passeggeri saranno disponibili.",
   "create.setArea": "Imposta l'area nel GIS",
-  "create.chooseFirst": "Scegli linee su strada o su ferro per iniziare.",
+  "create.chooseFirst": "Scegli cosa disegnare per iniziare.",
   "create.readOnlyTitle": "Sola lettura",
   "create.readOnly":
     "Puoi vedere questo progetto ma non modificarlo. Chiedi al proprietario il ruolo di editor.",

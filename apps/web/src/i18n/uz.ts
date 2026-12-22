@@ -336,7 +336,7 @@ export const uz: Messages = {
   "create.noArea":
     "Hali oʻrganish hududi yoʻq. Yoʻnalish qurish va yoʻlovchilarni baholash uchun avval OpenStreetMap dan koʻchalar va aholini import qiling.",
   "create.setArea": "GIS da hududni belgilash",
-  "create.chooseFirst": "Boshlash uchun koʻcha yoki relsli yoʻnalishni tanlang.",
+  "create.chooseFirst": "Boshlash uchun nima chizishni tanlang.",
   "create.readOnlyTitle": "Faqat koʻrish",
   "create.readOnly":
     "Bu loyihani koʻra olasiz, lekin oʻzgartira olmaysiz. Egasidan muharrir huquqini soʻrang.",

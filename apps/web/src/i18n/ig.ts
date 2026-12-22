@@ -334,7 +334,7 @@ export const ig: Messages = {
   "create.noArea":
     "Enwebeghị mpaghara ọmụmụ. Buru ụzọ bubata okporo ụzọ na ọnụ ọgụgụ ndị mmadụ site na OpenStreetMap maka nhazi ụzọ na atụmatụ ndị njem.",
   "create.setArea": "Debe mpaghara na GIS",
-  "create.chooseFirst": "Họrọ ụzọ okporo ụzọ ma ọ bụ ụzọ ígwè ka ịmalite.",
+  "create.chooseFirst": "Họrọ ihe ị ga-ese ka ịmalite.",
   "create.readOnlyTitle": "Naanị ilele",
   "create.readOnly":
     "Ị nwere ike ilele ọrụ a mana ị nweghị ike ịgbanwe ya. Rịọ onye nwe ya maka ohere Onye ndezi.",
