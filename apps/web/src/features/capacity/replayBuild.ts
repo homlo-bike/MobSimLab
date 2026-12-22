@@ -15,6 +15,7 @@ import { networkTrips, STOP_DEFAULTS, type StopSettings, type StreetRunParams } 
 import { lineMotionSpec, type Parking, REPLAY_FRAME_S, systemReplay } from "./systemReplay";
 import type { CapacityParams, RailReplay } from "./types";
 import { trainById } from "../railways/serviceLines";
+import { engineFleet, engineTrains } from "../railways/lineFleet";
 
 /** What the replay is made from. */
 export interface ReplayInput {
@@ -68,6 +69,11 @@ interface EngineLine {
   id: string;
   units?: number;
   vehicle?: { id?: string; length_m?: number; top_speed_kmh?: number };
+  other_vehicles?: {
+    vehicle: { id?: string; length_m?: number; top_speed_kmh?: number };
+    units?: number;
+    share: number;
+  }[];
 }
 
 /** Purpose: each rail line's train length (all its units) and width, m, and top speed, km/h, by line id. */
@@ -84,12 +90,15 @@ export function railLineFacts(
   }
   const out: Record<string, { size: [number, number]; topKmh?: number }> = {};
   for (const l of lines) {
-    const len = l.vehicle?.length_m;
-    if (!l.id || !(typeof len === "number" && len > 0)) continue;
-    const width = (l.vehicle?.id && trainById(l.vehicle.id)?.width_m) || TRAIN_WIDTH_M;
+    // A mixed fleet: drawn as its longest and widest train, at the slowest type's top speed.
+    const { longestM, topKmh } = engineTrains(l);
+    if (!l.id || longestM === null) continue;
+    const widths = engineFleet(l).map(
+      (f) => (f.vehicle.id && trainById(f.vehicle.id)?.width_m) || TRAIN_WIDTH_M,
+    );
     out[l.id] = {
-      size: [len * Math.max(1, Math.round(l.units ?? 1)), width],
-      ...(l.vehicle?.top_speed_kmh ? { topKmh: l.vehicle.top_speed_kmh } : {}),
+      size: [longestM, Math.max(...widths)],
+      ...(topKmh ? { topKmh } : {}),
     };
   }
   return out;

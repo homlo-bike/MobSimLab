@@ -240,6 +240,7 @@ fn trains_stabled_in_terminal_platforms_run_their_day() {
             capacity: 463.0,
         },
         units: 1,
+        other_vehicles: Vec::new(),
         mode: "metro".into(),
         first_s: 6.0 * 3600.0,
         last_s: 10.0 * 3600.0,

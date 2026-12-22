@@ -6,9 +6,10 @@ import type { MessageKey } from "../../i18n/messages";
  */
 import { railVehicles } from "../fleet/registry";
 import { paramNumber, usedVehicles } from "../../workspace/preferences";
-import type { CatalogueTrain, EngineServiceLine, Network, RailMode, ServiceLine } from "./types";
+import type { CatalogueTrain, EngineServiceLine, LineReport, Network, RailMode, ServiceLine } from "./types";
 import { gaugeOrPowerMisfit, type InfraView, railInfra } from "./trainFit";
 import { bandList, nightWindow } from "../street-lines/serviceBands";
+import { type FleetType, lineFleet, splitTrains } from "./lineFleet";
 
 /** Line colours in the order new lines take them. */
 export const LINE_COLORS = ["#1d4ed8", "#b91c1c", "#15803d", "#7e22ce", "#c2410c", "#0e7490", "#a16207"];
@@ -39,6 +40,52 @@ const HEADWAYS: Record<RailMode, [number, number]> = {
 export function trainsFor(mode: RailMode, all: readonly CatalogueTrain[] = railVehicles()): CatalogueTrain[] {
   const own = all.filter((t) => t.mode === mode);
   return own.length ? own : [...all];
+}
+
+/** A train type of a line's fleet with its catalogue entry. */
+export interface FleetTrain extends FleetType {
+  train: CatalogueTrain;
+}
+
+/** Purpose: the train types a line runs with their catalogue entries (`lineFleet`); unknown types are left out. */
+export function fleetTrains(l: Pick<ServiceLine, "vehicle" | "units" | "other_vehicles">): FleetTrain[] {
+  return lineFleet(l).flatMap((f) => {
+    const train = trainById(f.vehicle);
+    return train ? [{ ...f, train }] : [];
+  });
+}
+
+/** Purpose: the longest train a line runs (catalogue length × units coupled, of any of its types), m; null without one. */
+export function longestTrainM(l: Pick<ServiceLine, "vehicle" | "units" | "other_vehicles">): number | null {
+  const lengths = fleetTrains(l).map((f) => f.train.length_m * f.units);
+  return lengths.length ? Math.max(...lengths) : null;
+}
+
+/** A train type of a line with the trains of it the line runs. */
+export interface FleetCount extends FleetTrain {
+  /** Trains of this type in service. */
+  count: number;
+}
+
+/**
+ * Purpose: the trains of each type a published line runs: the planner's count per type where the report gives it,
+ * else the line's trains given out as the planner does (`splitTrains`). Types missing from the catalogue are left out.
+ * Inputs: the line and its report (`trains`, and `fleet` from engines that give it).
+ */
+export function fleetCounts(
+  l: Pick<ServiceLine, "vehicle" | "units" | "other_vehicles">,
+  r: Pick<LineReport, "trains" | "fleet">,
+): FleetCount[] {
+  const fleet = lineFleet(l);
+  const given = r.fleet;
+  const counts =
+    given && given.length === fleet.length && given.every((g, i) => g.vehicle === fleet[i]!.vehicle)
+      ? given.map((g) => g.trains)
+      : splitTrains(fleet, r.trains);
+  return fleet.flatMap((f, i) => {
+    const train = trainById(f.vehicle);
+    return train ? [{ ...f, train, count: counts[i] ?? 0 }] : [];
+  });
 }
 
 /** Purpose: a catalogue train by id. */
@@ -211,6 +258,7 @@ export function lineProblem(doc: Network, line: ServiceLine): MessageKey | null 
   const known = line.stations.filter((id) => doc.stations.some((s) => s.id === id));
   if (known.length < 2) return "rail.line.needsStops";
   if (!trainById(line.vehicle)) return "rail.line.needsTrain";
+  if (lineFleet(line).some((f) => !trainById(f.vehicle))) return "rail.line.needsTrain";
   // The weekday and every day type with its own times.
   const days = [
     [line.first_min, line.last_min, line.peak_headway_min, line.offpeak_headway_min],
@@ -275,7 +323,7 @@ export function engineLines(
   return lines.flatMap((l) => {
     const t = trainById(l.vehicle);
     if (!t || lineProblem(doc, l)) return [];
-    const vehicle = {
+    const engineVehicle = (t: CatalogueTrain) => ({
       id: t.id,
       name: t.name,
       length_m: t.length_m,
@@ -283,7 +331,13 @@ export function engineLines(
       power_kw: t.power_kw,
       empty_mass_t: t.empty_mass_t,
       capacity: t.capacity,
-    };
+    });
+    const vehicle = engineVehicle(t);
+    // Other types of a mixed fleet, each with its number of trains.
+    const others = lineFleet(l).flatMap((f) => {
+      const ot = f.trains === null ? null : trainById(f.vehicle);
+      return ot ? [{ vehicle: engineVehicle(ot), units: f.units, trains: f.trains! }] : [];
+    });
     const own = serviceValuesFor(values, lineMode(doc, l));
     const stations = l.stations.filter((id) => doc.stations.some((s) => s.id === id));
     const stopDwells = stations.map((id) => stopDwell(l, id));
@@ -299,6 +353,7 @@ export function engineLines(
         stations: stations.map((id) => `st${id}`),
         vehicle,
         units: Math.max(1, Math.round(l.units)),
+        ...(others.length ? { other_vehicles: others } : {}),
         mode: lineMode(doc, l),
         first_s: l.first_min * 60,
         last_s: l.last_min * 60,
@@ -425,8 +480,8 @@ export function parseHhmm(text: string): number | null {
  */
 export function linesTrainLength(doc: Network): number | null {
   const lengths = (doc.lines ?? []).flatMap((l) => {
-    const t = trainById(l.vehicle);
-    return t ? [t.length_m * Math.max(1, Math.round(l.units))] : [];
+    const len = longestTrainM(l);
+    return len === null ? [] : [len];
   });
   return lengths.length ? Math.round(Math.max(...lengths) * 10) / 10 : null;
 }
@@ -439,9 +494,9 @@ export function linesTrainLength(doc: Network): number | null {
 export function stationTrainLengths(doc: Network): Record<number, number> {
   const out: Record<number, number> = {};
   for (const l of doc.lines ?? []) {
-    const t = trainById(l.vehicle);
-    if (!t) continue;
-    const len = Math.round(t.length_m * Math.max(1, Math.round(l.units)) * 10) / 10;
+    const longest = longestTrainM(l);
+    if (longest === null) continue;
+    const len = Math.round(longest * 10) / 10;
     for (const id of l.stations) out[id] = Math.max(out[id] ?? 0, len);
   }
   return out;

@@ -35,6 +35,7 @@ fn shuttle() -> ServiceLine {
         stations: vec!["st1".into(), "st2".into()],
         vehicle: class_j(),
         units: 1,
+        other_vehicles: Vec::new(),
         mode: "metro".into(),
         first_s: 6.0 * 3600.0,
         last_s: 10.0 * 3600.0,
@@ -657,4 +658,148 @@ fn a_train_starts_the_day_in_its_terminal_platform_before_one_comes_from_far_awa
                 .collect::<Vec<_>>())
             .collect::<Vec<_>>()
     );
+}
+
+/// A slower, shorter metro unit for the mixed-fleet tests.
+fn old_unit() -> ServiceVehicle {
+    ServiceVehicle {
+        id: "old-unit".into(),
+        name: "Old unit".into(),
+        length_m: 48.0,
+        top_speed_kmh: 60.0,
+        power_kw: Some(600.0),
+        empty_mass_t: None,
+        capacity: 300.0,
+    }
+}
+
+fn mixed(trains: u32) -> ServiceLine {
+    ServiceLine {
+        other_vehicles: vec![rail_plan::OtherVehicle {
+            vehicle: old_unit(),
+            units: 1,
+            trains,
+        }],
+        ..shuttle()
+    }
+}
+
+#[test]
+fn a_mixed_fleet_lists_the_main_type_first_and_leaves_out_types_without_trains() {
+    let l = mixed(2);
+    let f = l.fleet();
+    assert_eq!(f.len(), 2);
+    assert_eq!(f[0].vehicle.id, "stadler_bvg-j-4-car");
+    assert_eq!(f[0].trains, None);
+    assert_eq!(f[1].trains, Some(2));
+    assert_eq!(mixed(0).fleet().len(), 1);
+    assert!(rail_plan::fleet_parts(&shuttle()).is_empty());
+    assert_eq!(rail_plan::fleet_parts(&l).len(), 2);
+}
+
+#[test]
+fn a_mixed_fleet_is_timed_on_its_slowest_type() {
+    let pace = rail_plan::pacing_train(&mixed(1));
+    let new = train_params(&class_j(), 1, "metro");
+    let old = train_params(&old_unit(), 1, "metro");
+    assert!((pace.max_speed_mps - old.max_speed_mps).abs() < 1e-9);
+    assert!((pace.length_m - new.length_m).abs() < 1e-9);
+    let per_t = |t: &rail_dynamics::TrainParams| t.power_w / t.mass_kg;
+    assert!(per_t(&pace) <= per_t(&new).min(per_t(&old)) + 1e-9);
+    // One type: its own train.
+    assert_eq!(rail_plan::pacing_train(&shuttle()), new);
+}
+
+#[test]
+fn each_train_of_a_mixed_fleet_keeps_one_type_and_the_other_types_get_their_numbers() {
+    let one = publish_service(&topology(), &[shuttle()], "weekday").unwrap();
+    let p = publish_service(&topology(), &[mixed(1)], "weekday").unwrap();
+    let r = &p.lines[0];
+    assert!(r.trains >= 2, "{r:?}");
+    assert_eq!(r.fleet.len(), 2);
+    assert_eq!(r.fleet[1].trains, 1, "{:?}", r.fleet);
+    assert_eq!(r.fleet[0].trains, r.trains - 1);
+    // Every train of the day says its type, and exactly one is the old unit.
+    assert!(p.blocks.iter().all(|b| !b.vehicle_type.is_empty()));
+    assert_eq!(
+        p.blocks
+            .iter()
+            .filter(|b| b.vehicle_type == "old-unit")
+            .count(),
+        1
+    );
+    // The slower type makes the trips no faster.
+    assert!(r.outbound_s.unwrap() >= one.lines[0].outbound_s.unwrap() - 1e-6);
+    // More trains asked for than the line needs: all of them, and none of the main type.
+    let all = publish_service(&topology(), &[mixed(99)], "weekday").unwrap();
+    assert_eq!(all.lines[0].fleet[0].trains, 0);
+    assert_eq!(all.lines[0].fleet[1].trains, all.lines[0].trains);
+    // A line of one type reports it with all its trains.
+    assert_eq!(one.lines[0].fleet.len(), 1);
+    assert_eq!(one.lines[0].fleet[0].trains, one.lines[0].trains);
+    assert!(one
+        .blocks
+        .iter()
+        .all(|b| b.vehicle_type == "stadler_bvg-j-4-car"));
+}
+
+#[test]
+fn two_lines_with_the_same_mixed_fleet_each_get_their_numbers() {
+    let a = ServiceLine {
+        peak_headway_s: 1200.0,
+        offpeak_headway_s: 2400.0,
+        ..mixed(1)
+    };
+    let b = ServiceLine {
+        id: "M8".into(),
+        name: "M8".into(),
+        first_s: a.first_s + 600.0,
+        ..a.clone()
+    };
+    // The same types and numbers on two lines: each line's fleet is its own, so they share no trains.
+    assert_ne!(rail_plan::fleet_parts(&a), rail_plan::fleet_parts(&b));
+    let p = publish_service(&topology(), &[a, b], "weekday").unwrap();
+    for r in &p.lines {
+        assert_eq!(r.fleet[1].trains, 1.min(r.trains), "{:?}", r.fleet);
+    }
+    assert_eq!(
+        p.blocks
+            .iter()
+            .filter(|b| b.vehicle_type == "old-unit")
+            .count(),
+        p.lines.iter().map(|r| 1.min(r.trains)).sum::<usize>()
+    );
+}
+
+#[test]
+fn each_train_of_a_mixed_fleet_runs_with_its_own_figures() {
+    let m = rail_model::Model::compile(
+        &rail_model::topology::import_json(&topology(), &Default::default())
+            .unwrap()
+            .spec,
+    )
+    .unwrap();
+    let l = mixed(1);
+    let spec = line_spec(&l, &m);
+    let mut p = rail_plan::plan(
+        &m,
+        std::slice::from_ref(&spec),
+        &rail_plan::PlanParams::default(),
+    )
+    .unwrap();
+    let types = rail_plan::fleet::give_types(std::slice::from_ref(&spec), &mut p);
+    let old = train_params(&old_unit(), 1, "metro");
+    let old_trains: Vec<usize> = types
+        .iter()
+        .filter(|(_, t)| t.1 == 1)
+        .map(|(v, _)| *v)
+        .collect();
+    assert_eq!(old_trains.len(), 1);
+    for r in &p.runs {
+        if r.vehicle == old_trains[0] {
+            assert_eq!(r.run.train, old);
+        } else {
+            assert_eq!(r.run.train, spec.fleet[0].train);
+        }
+    }
 }

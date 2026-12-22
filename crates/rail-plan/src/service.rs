@@ -18,8 +18,8 @@ use std::collections::{BTreeMap, HashSet};
 use crate::line::resolve;
 use crate::path::{departure_routes, find_path, reached_stations, Candidate, Place};
 use crate::{
-    journey_timetable, plan, Band, Call, Chain, Issue, LineSpec, Pick, PlanParams, RouteInfo,
-    RunKind, Short, ShortTrips,
+    journey_timetable, plan, Band, Call, Chain, FleetPart, Issue, LineSpec, Pick, PlanParams,
+    RouteInfo, RunKind, Short, ShortTrips,
 };
 
 /// A train type from the vehicle catalogue, as the editor sends it.
@@ -61,6 +61,11 @@ pub struct ServiceLine {
     /// Units coupled per train (≥ 1).
     #[serde(default = "one")]
     pub units: u32,
+    /// Other train types the line runs besides `vehicle` (a mixed fleet), each with its number of
+    /// trains; `vehicle` runs the rest. Every trip is timed on the slowest type, and each train
+    /// keeps one type all day and runs with its own figures ([`ServiceLine::fleet`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub other_vehicles: Vec<OtherVehicle>,
     /// Rail mode id for the assumptions (`metro`, `regional_rail`…).
     pub mode: String,
     /// First departure from the first terminal, s after midnight.
@@ -114,6 +119,60 @@ pub struct ServiceLine {
     pub short_turns: Vec<ServiceShortTurn>,
 }
 
+/// A train type a line runs besides its main one ([`ServiceLine::other_vehicles`]).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct OtherVehicle {
+    /// The train type.
+    pub vehicle: ServiceVehicle,
+    /// Units coupled per train (≥ 1).
+    #[serde(default = "one")]
+    pub units: u32,
+    /// Trains of this type the line runs (when it needs that many).
+    pub trains: u32,
+}
+
+/// One train type of a line's fleet ([`ServiceLine::fleet`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct FleetType<'a> {
+    /// The train type.
+    pub vehicle: &'a ServiceVehicle,
+    /// Units coupled per train.
+    pub units: u32,
+    /// Trains of this type; None for the main type, which runs the rest.
+    pub trains: Option<u32>,
+}
+
+impl ServiceLine {
+    /// Purpose: the train types the line runs: the main type first, then the other types with at
+    /// least one train. A line of one type gives that type alone.
+    pub fn fleet(&self) -> Vec<FleetType<'_>> {
+        let mut out = vec![FleetType {
+            vehicle: &self.vehicle,
+            units: self.units.max(1),
+            trains: None,
+        }];
+        out.extend(
+            self.other_vehicles
+                .iter()
+                .filter(|o| o.trains > 0)
+                .map(|o| FleetType {
+                    vehicle: &o.vehicle,
+                    units: o.units.max(1),
+                    trains: Some(o.trains),
+                }),
+        );
+        out
+    }
+
+    /// Purpose: the top speed the line's trips are timed for: the lowest of its types', km/h.
+    pub fn pace_kmh(&self) -> f64 {
+        self.fleet()
+            .iter()
+            .map(|t| t.vehicle.top_speed_kmh)
+            .fold(f64::INFINITY, f64::min)
+    }
+}
+
 /// A short turn of a service line.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ServiceShortTurn {
@@ -145,6 +204,9 @@ pub struct LineReport {
     pub return_s: Option<f64>,
     /// Trains the line needs (distinct vehicles of its trips).
     pub trains: usize,
+    /// Its trains by type, in the order of [`ServiceLine::fleet`] (one entry for a line of one
+    /// type).
+    pub fleet: Vec<FleetTrains>,
     /// What went wrong or was changed, in words (English).
     pub issues: Vec<String>,
     /// The same as messages, one per entry of `issues`, for the app to show in the user's language.
@@ -165,6 +227,19 @@ pub struct LineReport {
     pub shifted: Vec<ShiftedTrip>,
     /// Trips that could not run, with the reason and, for a conflict, the train in the way.
     pub unplaced: Vec<UnplacedTrip>,
+}
+
+/// The trains of one type a line needs.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct FleetTrains {
+    /// Catalogue id of the type.
+    pub vehicle: String,
+    /// Units coupled per train.
+    pub units: u32,
+    /// Trains of this type asked for; None for the main type, which runs the rest.
+    pub asked: Option<u32>,
+    /// Trains of this type the line's trips use.
+    pub trains: usize,
 }
 
 /// A station of a line and its distance along the track (time-distance graph).
@@ -250,6 +325,10 @@ pub struct BlockRun {
 pub struct VehicleBlock {
     /// Train number in the plan.
     pub vehicle: usize,
+    /// Catalogue id of the train's type (a line with a mixed fleet runs several).
+    pub vehicle_type: String,
+    /// Units coupled.
+    pub units: u32,
     /// Runs in time order.
     pub runs: Vec<BlockRun>,
 }
@@ -644,7 +723,7 @@ pub fn line_spec_with_roles(
                     .filter(|d| d.is_finite() && *d >= 0.0),
             })
             .collect(),
-        train: train_params_with(&l.vehicle, l.units, &l.mode, l.accel_ms2, l.decel_ms2),
+        train: pacing_train(l),
         dwell_s: l.dwell_s.unwrap_or(mv.dwell_s),
         turnback_s: l.turnback_s.unwrap_or(mv.turnback_s),
         supplement_share: l
@@ -658,7 +737,66 @@ pub fn line_spec_with_roles(
         priority: mode_priority(&l.mode),
         chain: None,
         short: None,
+        fleet: fleet_parts(l),
     }
+}
+
+/// Purpose: the train a line's trips are timed for. A line of one type: that type's train. A mixed
+/// fleet: a train no type of it is slower than: as long and heavy as the longest of them, with the
+/// lowest top speed, braking, and starting effort and power per tonne of any, and the air drag of
+/// the longest, so every train of the line keeps the timetable.
+/// Inputs: the line. Output: the train figures.
+pub fn pacing_train(l: &ServiceLine) -> TrainParams {
+    let all: Vec<TrainParams> = l
+        .fleet()
+        .iter()
+        .map(|t| train_params_with(t.vehicle, t.units, &l.mode, l.accel_ms2, l.decel_ms2))
+        .collect();
+    let mut out = all
+        .iter()
+        .max_by(|a, b| a.length_m.total_cmp(&b.length_m))
+        .cloned()
+        .unwrap_or_else(|| {
+            train_params_with(&l.vehicle, l.units, &l.mode, l.accel_ms2, l.decel_ms2)
+        });
+    if all.len() < 2 {
+        return out;
+    }
+    let per_t = |f: fn(&TrainParams) -> f64| {
+        all.iter()
+            .map(|t| f(t) / t.mass_kg.max(1.0))
+            .fold(f64::INFINITY, f64::min)
+    };
+    let least = |f: fn(&TrainParams) -> f64| all.iter().map(f).fold(f64::INFINITY, f64::min);
+    let most = |f: fn(&TrainParams) -> f64| all.iter().map(f).fold(0.0, f64::max);
+    out.mass_kg = most(|t| t.mass_kg);
+    out.max_tractive_effort_n = per_t(|t| t.max_tractive_effort_n) * out.mass_kg;
+    out.power_w = per_t(|t| t.power_w) * out.mass_kg;
+    out.davis_a_n = most(|t| t.davis_a_n);
+    out.davis_b_n_per_mps = most(|t| t.davis_b_n_per_mps);
+    out.davis_c_n_per_mps2 = most(|t| t.davis_c_n_per_mps2);
+    out.service_decel_mps2 = least(|t| t.service_decel_mps2);
+    out.max_speed_mps = least(|t| t.max_speed_mps);
+    out
+}
+
+/// Purpose: the planner's types of a line's mixed fleet ([`LineSpec::fleet`]), each with its own
+/// train figures; empty for a line of one type.
+pub fn fleet_parts(l: &ServiceLine) -> Vec<FleetPart> {
+    let fleet = l.fleet();
+    if fleet.len() < 2 {
+        return Vec::new();
+    }
+    fleet
+        .iter()
+        .map(|t| FleetPart {
+            id: t.vehicle.id.clone(),
+            units: t.units,
+            train: train_params_with(t.vehicle, t.units, &l.mode, l.accel_ms2, l.decel_ms2),
+            trains: t.trains,
+            line: l.id.clone(),
+        })
+        .collect()
 }
 
 /// Purpose: which line an issue belongs to (trip and run names start with the line id and `-`).
@@ -943,6 +1081,11 @@ pub fn publish_service_with(
         }
     }
     let mut p = plan(&m, &plan_specs, &params)?;
+    // Each train of a mixed fleet its type, by the plan's lines (each part carries its line's fleet).
+    let types: BTreeMap<usize, (usize, usize)> = crate::fleet::give_types(&plan_specs, &mut p)
+        .into_iter()
+        .map(|(v, (line, t))| (v, (part_of[line], t)))
+        .collect();
     // Runs of the short turns' lines: the line's figures (running times, stations) are those of
     // its whole trips.
     let short_run: Vec<bool> = p
@@ -1011,6 +1154,21 @@ pub fn publish_service_with(
             let mut trains: Vec<usize> = service().map(|r| r.vehicle).collect();
             trains.sort_unstable();
             trains.dedup();
+            let fleet = l
+                .fleet()
+                .iter()
+                .enumerate()
+                .map(|(t, ft)| FleetTrains {
+                    vehicle: ft.vehicle.id.clone(),
+                    units: ft.units,
+                    asked: ft.trains,
+                    // A line of one type: all its trains.
+                    trains: trains
+                        .iter()
+                        .filter(|v| types.get(v).map_or(0, |x| x.1) == t)
+                        .count(),
+                })
+                .collect();
             let stations = earliest(0)
                 .map(|parts| through_station_km(&m, parts))
                 .unwrap_or_default();
@@ -1043,6 +1201,7 @@ pub fn publish_service_with(
                 outbound_s: first(0),
                 return_s: first(1),
                 trains: trains.len(),
+                fleet,
                 issues: Vec::new(),
                 issue_msgs: Vec::new(),
                 stations,
@@ -1201,13 +1360,19 @@ pub fn publish_service_with(
         notes,
         note_msgs,
         section_trains,
-        blocks: vehicle_blocks(&m, &p, &ids),
+        blocks: vehicle_blocks(&m, &p, &ids, lines, &types),
         checks,
     })
 }
 
 /// Purpose: the plan's runs grouped by train, each in time order, trains by their first departure.
-fn vehicle_blocks(m: &Model, p: &crate::Plan, ids: &[&str]) -> Vec<VehicleBlock> {
+fn vehicle_blocks(
+    m: &Model,
+    p: &crate::Plan,
+    ids: &[&str],
+    lines: &[ServiceLine],
+    types: &BTreeMap<usize, (usize, usize)>,
+) -> Vec<VehicleBlock> {
     let mut by: BTreeMap<usize, Vec<&crate::PlannedRun>> = BTreeMap::new();
     for r in &p.runs {
         by.entry(r.vehicle).or_default().push(r);
@@ -1225,8 +1390,22 @@ fn vehicle_blocks(m: &Model, p: &crate::Plan, ids: &[&str]) -> Vec<VehicleBlock>
         .into_iter()
         .map(|(vehicle, mut runs)| {
             runs.sort_by(|a, b| a.depart_s().total_cmp(&b.depart_s()));
+            // A train of a mixed fleet: its type; else its line's one type.
+            let (line, t) = types
+                .get(&vehicle)
+                .copied()
+                .unwrap_or((runs.first().map_or(usize::MAX, |r| r.line), 0));
+            let (vehicle_type, units) = lines
+                .get(line)
+                .and_then(|l| {
+                    let ft = l.fleet().get(t).map(|ft| (ft.vehicle.id.clone(), ft.units));
+                    ft
+                })
+                .unwrap_or_default();
             VehicleBlock {
                 vehicle,
+                vehicle_type,
+                units,
                 runs: runs
                     .into_iter()
                     .map(|r| {

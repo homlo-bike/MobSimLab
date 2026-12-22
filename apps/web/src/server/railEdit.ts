@@ -42,6 +42,7 @@ import {
   turnStations,
   updateLine,
 } from "../features/railways/serviceLines";
+import { MAX_LINE_TYPES } from "../features/railways/lineFleet";
 import { type NightBand, validNight } from "../features/street-lines/serviceBands";
 import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
 import { freeTrackEnds, joinAtFreeEnds } from "../features/railways/trackEnds";
@@ -83,6 +84,7 @@ import type {
   RailMode,
   RailView,
   RailShortTurn,
+  OtherVehicle,
   ServiceLine,
   SignalKind,
   Station,
@@ -165,6 +167,8 @@ export interface LineProps {
   stations?: number[];
   vehicle?: string;
   units?: number;
+  /** Other train types of a mixed fleet, each on a share of the trains; [] makes the line one type again. */
+  other_vehicles?: OtherVehicle[];
   first_min?: number;
   last_min?: number;
   peak_headway_min?: number;
@@ -590,6 +594,7 @@ const LINE_KEYS = [
   "stations",
   "vehicle",
   "units",
+  "other_vehicles",
   "first_min",
   "last_min",
   "peak_headway_min",
@@ -701,6 +706,18 @@ export async function railwayChange(
             .map((t) => t.id)
             .join(", ")}`,
         );
+      for (const o of l.other_vehicles ?? []) {
+        if (!trainById(o.vehicle))
+          throw new Error(
+            `no train "${o.vehicle}" in the catalogue; trains of this mode: ${trainsFor(doc.mode)
+              .map((t) => t.id)
+              .join(", ")}`,
+          );
+        if (!(Number.isInteger(o.trains) && o.trains >= 1))
+          throw new Error("each other vehicle's trains is a whole number from 1");
+      }
+      if ((l.other_vehicles ?? []).length > MAX_LINE_TYPES - 1)
+        throw new Error(`a line runs at most ${MAX_LINE_TYPES} train types, the main one included`);
       if (l.color && !/^#[0-9a-fA-F]{6}$/.test(l.color))
         throw new Error("color is #rrggbb, for example #1d4ed8");
       for (const b of l.bands ?? [])
@@ -732,6 +749,7 @@ export async function railwayChange(
       const out = { ...l };
       if (out.bands && !out.bands.length) delete out.bands;
       if (out.short_turns && !out.short_turns.length) delete out.short_turns;
+      if (out.other_vehicles && !out.other_vehicles.length) delete out.other_vehicles;
       return out;
     };
     const points = (via: LonLat[] | undefined, level: Level): Pi[] =>

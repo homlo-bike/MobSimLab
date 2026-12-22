@@ -388,6 +388,19 @@ const lineFields = {
     .optional()
     .describe("catalogue train id; default: the train that suits the platforms"),
   units: z.number().int().min(1).max(8).optional().describe("units coupled per train"),
+  other_vehicles: z
+    .array(
+      z.object({
+        vehicle: z.string().max(100).describe("catalogue train id"),
+        units: z.number().int().min(1).max(8).describe("units coupled per train"),
+        trains: z.number().int().min(1).max(500).describe("trains of this type the line runs"),
+      }),
+    )
+    .max(3)
+    .optional()
+    .describe(
+      "a mixed fleet: other train types the line runs besides vehicle, each with its number of trains (vehicle runs the rest of the trains the timetable needs); every trip is timed on the slowest type, each train keeps one type all day and runs with its own figures; [] makes the line one type again",
+    ),
   first_min: z.number().int().min(0).max(1439).optional().describe("first departure, minutes after midnight"),
   last_min: z
     .number()

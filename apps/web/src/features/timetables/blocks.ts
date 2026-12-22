@@ -38,6 +38,8 @@ export interface VehicleBlock {
   /** Line name. */
   line: string;
   mode: string;
+  /** Units coupled on this train, where it differs by train (a rail line's mixed fleet); absent: the line's. */
+  units?: number;
   runs: BlockRun[];
 }
 
@@ -129,13 +131,28 @@ export function fleetRow(
     blocks: blocks.length,
     units: Math.max(1, Math.round(units)),
     spareShare: share,
-    // A small tolerance keeps 20 × 1.15 at 23, not 24.
-    fleet: blocks.length ? Math.ceil(blocks.length * (1 + share) - 1e-9) * Math.max(1, Math.round(units)) : 0,
+    fleet: ownedUnits(blocks, share, Math.max(1, Math.round(units))),
     trips,
     vehicleHours: seconds / 3600,
     serviceKm,
     emptyKm,
   };
+}
+
+/**
+ * Purpose: vehicles to own: per number of units coupled (a mixed fleet runs trains of several), its trains plus
+ * spares rounded up, times the units.
+ */
+function ownedUnits(blocks: readonly VehicleBlock[], share: number, units: number): number {
+  const trains = new Map<number, number>();
+  for (const b of blocks) {
+    const u = b.units && b.units > 0 ? Math.round(b.units) : units;
+    trains.set(u, (trains.get(u) ?? 0) + 1);
+  }
+  let out = 0;
+  // A small tolerance keeps 20 × 1.15 at 23, not 24.
+  for (const [u, n] of trains) out += Math.ceil(n * (1 + share) - 1e-9) * u;
+  return out;
 }
 
 /** Purpose: time a block stands at terminals between runs, s (not time in the depot). */
@@ -160,12 +177,12 @@ export function railBlocks(
 ): VehicleBlock[] {
   return blocks
     .filter((b) => b.runs.some((r) => r.kind === "service" && r.line === lineId))
-    .map((b) => b.runs)
-    .sort((a, b) => (a[0]?.depart_s ?? 0) - (b[0]?.depart_s ?? 0))
-    .map((runs, i) => ({
+    .sort((a, b) => (a.runs[0]?.depart_s ?? 0) - (b.runs[0]?.depart_s ?? 0))
+    .map(({ runs, units }, i) => ({
       n: i + 1,
       line: lineName,
       mode,
+      ...(units ? { units } : {}),
       runs: runs.map((r) => ({
         kind: r.kind,
         trip: r.trip,
