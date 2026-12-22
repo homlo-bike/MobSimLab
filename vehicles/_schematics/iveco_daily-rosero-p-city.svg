@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6950 2945">
+<title>Iveco Daily A50C / Rošero-P City (Daily DCLI 70)</title>
+<g transform="translate(6950 2945) scale(-1 1)">
+<defs>
+<clipPath id="iveco_daily-rosero-p-city-c0"><path d="M120,-280 L0,-530 L0,-1645 Q20,-1795 300,-1855 L900,-2045 Q1150,-2745 1550,-2945 L6600,-2945 Q6950,-2945 6950,-2545 L6950,-480 L6890,-280 Z"/></clipPath>
+</defs>
+<rect x="6770" y="-390" width="180" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<g clip-path="url(#iveco_daily-rosero-p-city-c0)">
+<rect x="-100" y="-2945" width="7150" height="2945" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1050" width="7150" height="160" fill="#5b6670"/>
+<rect x="-100" y="-480" width="7150" height="200" fill="#3a3a3a"/>
+<rect x="1250" y="-2645" width="5250" height="1575" rx="80" fill="#1f2a36"/>
+<line x1="2562" x2="2562" y1="-2645" y2="-1070" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="3875" x2="3875" y1="-2645" y2="-1070" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5188" x2="5188" y1="-2645" y2="-1070" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<path d="M700,-2095 L1300,-2795 L1650,-2795 L1650,-2095 Z" fill="#1f2a36"/>
+</g>
+<path d="M120,-280 L0,-530 L0,-1645 Q20,-1795 300,-1855 L900,-2045 Q1150,-2745 1550,-2945 L6600,-2945 Q6950,-2945 6950,-2545 L6950,-480 L6890,-280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M590,0 L590,-340 A410,410 0 0 1 1410,-340 L1410,0 Z" fill="#3a3a3a"/>
+<circle cx="1000" cy="-340" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1000" cy="-340" r="126" fill="#8a8a8a"/>
+<path d="M4540,0 L4540,-340 A410,410 0 0 1 5360,-340 L5360,0 Z" fill="#3a3a3a"/>
+<circle cx="4950" cy="-340" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4950" cy="-340" r="126" fill="#8a8a8a"/>
+<rect x="1450" y="-2595" width="900" height="2175" fill="#3a4656"/>
+<rect x="1490" y="-2555" width="820" height="2095" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1390" y="-420" width="1020" height="40" fill="#e8b400"/>
+<rect x="5650" y="-2595" width="900" height="2175" fill="#3a4656"/>
+<rect x="5690" y="-2555" width="820" height="2095" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5590" y="-420" width="1020" height="40" fill="#e8b400"/>
+</g>
+</svg>

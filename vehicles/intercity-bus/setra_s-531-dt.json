@@ -170,6 +170,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/setra_s-531-dt.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Two doors and their positions, entry step height, window layout and the neutral colours are assumed; axle positions are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://www.setra-bus.com/en_DE/models/tc-dt-models/models/facts-TopClass-500-S-531-DT-Modell.html",
+      "https://www.daimlertruck.com/en/newsroom/pressrelease/a-treat-for-passengers-modern-interior-design-safe-and-convenient-stairs-innovative-and-comfortable-washroom-34323699"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Maximum speed is the legal speed-limiter setting for M2/M3 vehicles in the EU (Directive 92/6/EEC Art. 2: cannot exceed 100 km/h), not a manufacturer design speed. Capacity: 83 seats in series seating; the data sheet gives a maximum passenger capacity of 93 and minimum of 54 depending on layout (no standing in coach service). Axle positions derived from the published 2705 mm front overhang, 6700 mm wheelbase to the drive axle and 1350 mm to the trailing axle. Turning circle 23.138 m as published. Door clear width approx. 900 mm. Engine OM 471, 375 kW (tractionPowerKw = rated engine power).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

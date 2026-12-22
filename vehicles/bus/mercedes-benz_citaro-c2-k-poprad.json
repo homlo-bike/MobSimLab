@@ -152,6 +152,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/mercedes-benz_citaro-c2-k-poprad.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Door and window positions and the neutral colours are assumed; front overhang, wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf",
+      "https://tplitalia.it/produttori/Mercedes-Benz/MB_Citaro_Facelift_K_scheda_tecnica_eng.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "SAD Poprad, 8 vehicles (2021-2022). OM 936 h Euro 6e diesel, 220 kW. Height 3,120 mm with air conditioning (3,095 mm without). Wheelbase 4,398 mm. Capacity excludes the driver (+1). Livery not described by the source.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

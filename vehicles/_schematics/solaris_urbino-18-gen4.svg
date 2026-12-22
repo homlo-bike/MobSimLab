@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18000 3050">
+<title>Solaris Urbino 18 (4th generation (New Urbino), diesel)</title>
+<g transform="translate(18000 3050) scale(-1 1)">
+<defs>
+<clipPath id="solaris_urbino-18-gen4-c0"><path d="M60,-250 L0,-550 L0,-2370 Q0,-2820 350,-2820 L9800,-2820 L9800,-250 Z"/></clipPath>
+<clipPath id="solaris_urbino-18-gen4-c1"><path d="M10300,-250 L10300,-2820 L17650,-2820 Q18000,-2820 18000,-2420 L18000,-450 L17940,-250 Z"/></clipPath>
+</defs>
+<rect x="9800" y="-2700" width="500" height="2400" fill="#444444"/>
+<line x1="9800" x2="9800" y1="-2700" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="9900" x2="9900" y1="-2700" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10000" x2="10000" y1="-2700" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10100" x2="10100" y1="-2700" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10200" x2="10200" y1="-2700" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10300" x2="10300" y1="-2700" y2="-300" stroke="#222222" stroke-width="18"/>
+<rect x="3200" y="-3050" width="2400" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="15400" y="-3050" width="1700" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="17350" y="-3050" width="110" height="260" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<g clip-path="url(#solaris_urbino-18-gen4-c0)">
+<rect x="-100" y="-3050" width="10000" height="3050" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1120" width="10000" height="160" fill="#5b6670"/>
+<rect x="-100" y="-450" width="10000" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-2490" width="8350" height="1350" rx="80" fill="#1f2a36"/>
+<line x1="2542" x2="2542" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="3933" x2="3933" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5325" x2="5325" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="6717" x2="6717" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8108" x2="8108" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="-100" y="-2700" width="430" height="1800" fill="#1f2a36"/>
+</g>
+<path d="M60,-250 L0,-550 L0,-2370 Q0,-2820 350,-2820 L9800,-2820 L9800,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#solaris_urbino-18-gen4-c1)">
+<rect x="10200" y="-3050" width="7900" height="3050" fill="#e8eaed" class="line-colour"/>
+<rect x="10200" y="-1120" width="7900" height="160" fill="#5b6670"/>
+<rect x="10200" y="-450" width="7900" height="200" fill="#3a3a3a"/>
+<rect x="10600" y="-2490" width="6950" height="1350" rx="80" fill="#1f2a36"/>
+<line x1="11990" x2="11990" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="13380" x2="13380" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="14770" x2="14770" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="16160" x2="16160" y1="-2490" y2="-1140" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="17800" y="-2490" width="300" height="1350" fill="#1f2a36"/>
+</g>
+<path d="M10300,-250 L10300,-2820 L17650,-2820 Q18000,-2820 18000,-2420 L18000,-450 L17940,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M2150,0 L2150,-480 A550,550 0 0 1 3250,-480 L3250,0 Z" fill="#3a3a3a"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M8050,0 L8050,-480 A550,550 0 0 1 9150,-480 L9150,0 Z" fill="#3a3a3a"/>
+<circle cx="8600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M14050,0 L14050,-480 A550,550 0 0 1 15150,-480 L15150,0 Z" fill="#3a3a3a"/>
+<circle cx="14600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="14600" cy="-480" r="178" fill="#8a8a8a"/>
+<rect x="350" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="390" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="990" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="950" x2="950" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="290" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="4900" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="4940" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5540" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5500" x2="5500" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="4840" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="10800" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="10840" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11440" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="11400" x2="11400" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="10740" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="15500" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="15540" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="16140" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="16100" x2="16100" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="15440" y="-320" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

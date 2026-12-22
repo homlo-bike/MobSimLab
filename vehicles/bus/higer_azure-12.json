@@ -168,6 +168,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/higer_azure-12.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "One passenger door (front) as listed by the distributor; axle positions, floor height, roof battery packs and the neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://higer.ie/higer-range/azure-12/",
+      "https://harrisgroup.ie/higer-azure-12m-electric-bus"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Max speed derived: reported cap of 52 mph = 83.7 km/h. Distributor page: 'up to 70 seated and standing', '39 + 3 seats' (split not used). The EPD (Belgian configuration) lists 78 passengers (34 seats + 3 folding + 1 wheelchair + 44 standing), dimensions 12090 x 2550 x 3350 mm, 422.9 kWh max battery, 22.2 m turning circle and 19.5 t gross weight; turning circle and gross weight are taken from it. Range 'over 400 km', recharge under three hours (CCS2).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

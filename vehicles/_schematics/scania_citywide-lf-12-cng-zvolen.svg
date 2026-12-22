@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11995 3377">
+<title>Scania Citywide LF 12M (CNG, 3 doors (MHD Zvolen))</title>
+<g transform="translate(11995 3377) scale(-1 1)">
+<defs>
+<clipPath id="scania_citywide-lf-12-cng-zvolen-c0"><path d="M60,-250 L0,-550 L0,-2597 Q0,-3047 350,-3047 L11645,-3047 Q11995,-3047 11995,-2647 L11995,-450 L11935,-250 Z"/></clipPath>
+</defs>
+<rect x="1200" y="-3377" width="5000" height="360" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="8395" y="-3377" width="2400" height="360" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#scania_citywide-lf-12-cng-zvolen-c0)">
+<rect x="-100" y="-3377" width="12195" height="3377" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1133" width="12195" height="160" fill="#5b6670"/>
+<rect x="-100" y="-450" width="12195" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-2717" width="10395" height="1564" rx="80" fill="#1f2a36"/>
+<line x1="2635" x2="2635" y1="-2717" y2="-1153" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4120" x2="4120" y1="-2717" y2="-1153" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5605" x2="5605" y1="-2717" y2="-1153" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="7090" x2="7090" y1="-2717" y2="-1153" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8575" x2="8575" y1="-2717" y2="-1153" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="10060" x2="10060" y1="-2717" y2="-1153" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="-100" y="-2927" width="430" height="2027" fill="#1f2a36"/>
+<rect x="11795" y="-2717" width="300" height="1564" fill="#1f2a36"/>
+</g>
+<path d="M60,-250 L0,-550 L0,-2597 Q0,-3047 350,-3047 L11645,-3047 Q11995,-3047 11995,-2647 L11995,-450 L11935,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M2150,0 L2150,-480 A550,550 0 0 1 3250,-480 L3250,0 Z" fill="#3a3a3a"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M8100,0 L8100,-480 A550,550 0 0 1 9200,-480 L9200,0 Z" fill="#3a3a3a"/>
+<circle cx="8650" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8650" cy="-480" r="178" fill="#8a8a8a"/>
+<rect x="350" y="-2383" width="1200" height="2050" fill="#3a4656"/>
+<rect x="390" y="-2343" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="990" y="-2343" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="950" x2="950" y1="-2383" y2="-333" stroke="#111111" stroke-width="25"/>
+<rect x="290" y="-333" width="1320" height="40" fill="#e8b400"/>
+<rect x="5000" y="-2383" width="1200" height="2050" fill="#3a4656"/>
+<rect x="5040" y="-2343" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5640" y="-2343" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5600" x2="5600" y1="-2383" y2="-333" stroke="#111111" stroke-width="25"/>
+<rect x="4940" y="-333" width="1320" height="40" fill="#e8b400"/>
+<rect x="9450" y="-2383" width="1200" height="2050" fill="#3a4656"/>
+<rect x="9490" y="-2343" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10090" y="-2343" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10050" x2="10050" y1="-2383" y2="-333" stroke="#111111" stroke-width="25"/>
+<rect x="9390" y="-333" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

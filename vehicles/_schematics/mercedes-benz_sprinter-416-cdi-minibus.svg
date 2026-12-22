@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6590 2610">
+<title>Mercedes-Benz Sprinter 416 CDI (city minibus (904.663 KA))</title>
+<g transform="translate(6590 2610) scale(-1 1)">
+<defs>
+<clipPath id="mercedes-benz_sprinter-416-cdi-minibus-c0"><path d="M120,-280 L0,-530 L0,-1310 Q20,-1460 300,-1520 L900,-1710 Q1150,-2410 1550,-2610 L6240,-2610 Q6590,-2610 6590,-2210 L6590,-480 L6530,-280 Z"/></clipPath>
+</defs>
+<rect x="6410" y="-390" width="180" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<g clip-path="url(#mercedes-benz_sprinter-416-cdi-minibus-c0)">
+<rect x="-100" y="-2610" width="6790" height="2610" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1030" width="6790" height="160" fill="#5b6670"/>
+<rect x="-100" y="-480" width="6790" height="200" fill="#3a3a3a"/>
+<rect x="1250" y="-2310" width="4890" height="1260" rx="80" fill="#1f2a36"/>
+<line x1="2880" x2="2880" y1="-2310" y2="-1050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4510" x2="4510" y1="-2310" y2="-1050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<path d="M700,-1760 L1300,-2460 L1650,-2460 L1650,-1760 Z" fill="#1f2a36"/>
+</g>
+<path d="M120,-280 L0,-530 L0,-1310 Q20,-1460 300,-1520 L900,-1710 Q1150,-2410 1550,-2610 L6240,-2610 Q6590,-2610 6590,-2210 L6590,-480 L6530,-280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M590,0 L590,-340 A410,410 0 0 1 1410,-340 L1410,0 Z" fill="#3a3a3a"/>
+<circle cx="1000" cy="-340" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1000" cy="-340" r="126" fill="#8a8a8a"/>
+<path d="M4615,0 L4615,-340 A410,410 0 0 1 5435,-340 L5435,0 Z" fill="#3a3a3a"/>
+<circle cx="5025" cy="-340" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="5025" cy="-340" r="126" fill="#8a8a8a"/>
+<rect x="1500" y="-2260" width="900" height="1860" fill="#3a4656"/>
+<rect x="1540" y="-2220" width="820" height="1780" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1440" y="-400" width="1020" height="40" fill="#e8b400"/>
+</g>
+</svg>

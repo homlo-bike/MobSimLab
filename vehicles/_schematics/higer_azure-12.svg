@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 3290">
+<title>Higer Azure 12 (Electric city bus (UK/Ireland))</title>
+<g transform="translate(0 3290)">
+<defs>
+<clipPath id="higer_azure-12-c0"><path d="M60,-250 L0,-550 L0,-2610 Q0,-3060 350,-3060 L11650,-3060 Q12000,-3060 12000,-2660 L12000,-450 L11940,-250 Z"/></clipPath>
+</defs>
+<rect x="3200" y="-3290" width="2400" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="6100" y="-3290" width="4400" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#higer_azure-12-c0)">
+<rect x="-100" y="-3290" width="12200" height="3290" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1140" width="12200" height="160" fill="#5b6670"/>
+<rect x="-100" y="-450" width="12200" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-2730" width="10400" height="1570" rx="80" fill="#1f2a36"/>
+<line x1="2636" x2="2636" y1="-2730" y2="-1160" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4121" x2="4121" y1="-2730" y2="-1160" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5607" x2="5607" y1="-2730" y2="-1160" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="7093" x2="7093" y1="-2730" y2="-1160" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8579" x2="8579" y1="-2730" y2="-1160" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="10064" x2="10064" y1="-2730" y2="-1160" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="-100" y="-2940" width="430" height="2040" fill="#1f2a36"/>
+<rect x="11800" y="-2730" width="300" height="1570" fill="#1f2a36"/>
+</g>
+<path d="M60,-250 L0,-550 L0,-2610 Q0,-3060 350,-3060 L11650,-3060 Q12000,-3060 12000,-2660 L12000,-450 L11940,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M2150,0 L2150,-480 A550,550 0 0 1 3250,-480 L3250,0 Z" fill="#3a3a3a"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M8050,0 L8050,-480 A550,550 0 0 1 9150,-480 L9150,0 Z" fill="#3a3a3a"/>
+<circle cx="8600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-480" r="178" fill="#8a8a8a"/>
+<rect x="350" y="-2390" width="1150" height="2050" fill="#3a4656"/>
+<rect x="390" y="-2350" width="495" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="965" y="-2350" width="495" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="925" x2="925" y1="-2390" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="290" y="-340" width="1270" height="40" fill="#e8b400"/>
+</g>
+</svg>
