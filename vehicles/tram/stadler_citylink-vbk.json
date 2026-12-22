@@ -202,15 +202,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Single-ended with doors on one side (Stadler's table), so drawn from the door side, facing right, with a plain rear end; the fifth door is assumed to sit in the middle section. Door thresholds at 340 mm, the platform height in Stadler's VDV TramTrain table. Items 4 and 6 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Drawn to the side view of the TramTrain-NF (Stadler Citylink Tram-Train) in AVG and VBK's VDV-TramTrain brochure, door side, with the front cab at the right as for a one-sided tram, scaled by its bogie centres, which match Stadler's dimensioned Citylink VDV TramTrain sheet, to the 37.2 m length over couplers; data from the brochure (one-way, 750 V DC only, 340 mm entrance, 700 mm wheels, 4 x 125 kW). Distinguishing features drawn: the three-section VDV TramTrain body, Bo'2'2'Bo'; five low double doors on the door side, two on each end section and a fifth in the middle of the centre section, with no sliding steps; three windows each side of the centre door and a destination display over them; the new Stadler cab at the front with its raked windscreen, black sill and the crew door with handrails and steps; the rear shunting cab with the same nose, a raked windscreen and two narrow side windows; destination displays behind both cabs; a 750 V DC roof with equipment covers on the end sections only and a bare centre section carrying the single pantograph, drawn folded to stay inside the height. No operator livery: the body takes the service line colour.",
     "references": [
-      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf",
-      "https://en.wikipedia.org/wiki/Stadler_Citylink"
+      "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf",
+      "https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 3
+      "rounds": 1
     }
   },
   "notes": "Column 'VBK' of the Stadler VDV TramTrain vehicle table. Seats include tip-up seats; standing places at 4 pers/m2; total = seats + standing (derived). Motor power 4 x 125 kW. Unidirectional city vehicle with 5 doors per side.",
