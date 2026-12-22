@@ -1,5 +1,6 @@
 use super::*;
 use crate::design::build;
+use crate::params::RailMode;
 use crate::sample::sample;
 use crate::signal::SignalKind;
 
