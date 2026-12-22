@@ -51,6 +51,12 @@ const vehicle = z.object({
   energy: z.enum(["battery", "trolleybus", "other"]),
   battery_kwh: z.number().finite().min(0).max(2000).nullable(),
   hvac_kw: z.number().finite().min(0).max(200),
+  /** Starting acceleration, m/s²; absent: SUMO's 1.0 (runs saved before it was sent). */
+  accel_ms2: z.number().finite().min(0.1).max(3).optional(),
+  /** Service braking, m/s²; absent: 1.5. */
+  decel_ms2: z.number().finite().min(0.1).max(5).optional(),
+  /** Power at the wheels when speeding up, kW; null or absent: acceleration is not limited by power. */
+  wheel_power_kw: z.number().finite().min(1).max(2000).nullable().optional(),
 });
 
 const depotRun = z.object({

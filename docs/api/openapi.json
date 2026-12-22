@@ -11553,6 +11553,28 @@
                                       "type": "number",
                                       "minimum": 0,
                                       "maximum": 200
+                                    },
+                                    "accel_ms2": {
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 3
+                                    },
+                                    "decel_ms2": {
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 5
+                                    },
+                                    "wheel_power_kw": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 1,
+                                          "maximum": 2000
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -12918,6 +12940,28 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "maximum": 200
+                                        },
+                                        "accel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 3
+                                        },
+                                        "decel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 5
+                                        },
+                                        "wheel_power_kw": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -15508,6 +15552,28 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "maximum": 200
+                                        },
+                                        "accel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 3
+                                        },
+                                        "decel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 5
+                                        },
+                                        "wheel_power_kw": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -16873,6 +16939,28 @@
                                               "type": "number",
                                               "minimum": 0,
                                               "maximum": 200
+                                            },
+                                            "accel_ms2": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 3
+                                            },
+                                            "decel_ms2": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 5
+                                            },
+                                            "wheel_power_kw": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "number",
+                                                  "minimum": 1,
+                                                  "maximum": 2000
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
                                             }
                                           },
                                           "required": [
