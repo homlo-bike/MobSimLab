@@ -40,7 +40,7 @@ export const calendarZu = {
   "cal.weekendHint":
     "Usuku ngalunye lwempelasonto lunosuku lwalo lwesevisi nenani lezinsuku ngezansi. Okuzenzakalelayo yimpelasonto evamile ezweni lephrojekthi.",
   "cal.weekendSource": "Izimpelasonto ezijwayelekile ngezwe kusuka kudatha yesonto ye-Unicode CLDR.",
-  "cal.ridershipShare": "Isidingo: abagibeli be-{day}, njengengxenye yosuku lomsebenzi",
+  "cal.ridershipShare": "Isidingo: ingxenye ye-{day}",
   "cal.counts": "Izinsuku ngohlobo losuku",
   "cal.countsIntro":
     "Kubalwe kusuka ekhalendeni. Thayipha inombolo ukuze usebenzise eyakho; izoba nohlaka futhi ↺ ibuyisa ebaliwe.",

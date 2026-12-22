@@ -38,7 +38,7 @@ export const calendarVi = {
   "cal.weekendHint":
     "Mỗi ngày cuối tuần có ngày phục vụ và số ngày riêng bên dưới. Mặc định là cuối tuần thông thường ở quốc gia của dự án.",
   "cal.weekendSource": "Ngày cuối tuần thông thường theo quốc gia từ dữ liệu tuần của Unicode CLDR.",
-  "cal.ridershipShare": "Nhu cầu: hành khách {day} theo tỷ lệ ngày thường",
+  "cal.ridershipShare": "Nhu cầu: tỷ lệ {day}",
   "cal.counts": "Số ngày theo loại ngày",
   "cal.countsIntro": "Đếm từ lịch. Nhập một số để dùng số của bạn; số đó được viền và ↺ trở về số đã đếm.",
   "cal.total": "Tổng",

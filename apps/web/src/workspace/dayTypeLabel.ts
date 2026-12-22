@@ -72,7 +72,7 @@ export function useDayTypeText(): (dt: DayTypeId, keys: Record<DayTypeId, Messag
 
 /**
  * Purpose: a parameter's name in a language, with the project's weekend: the Saturday and Sunday ridership shares
- * are named after the days they apply to when the weekend moves them ("riders on a Friday" in Syria). Other
+ * are named after the days they apply to when the weekend moves them ("Ridership: Friday share" in Syria). Other
  * parameters keep their translated library name (`paramLabel`).
  * Inputs: parameter id, its English library name, the project's weekend, language, the page's `t`.
  */

@@ -26,17 +26,15 @@ describe("ridership shares named after the project's weekend", () => {
   });
 
   it("names the Sunday share after Friday on a Friday and Saturday weekend (Syria)", () => {
-    expect(label(SUN, SUN_EN, FRIDAY_SATURDAY)).toBe(
-      "Ridership: riders on a Friday as a share of a weekday's",
-    );
+    expect(label(SUN, SUN_EN, FRIDAY_SATURDAY)).toBe("Ridership: Friday share");
     // The other weekend day is still Saturday.
     expect(label(SAT, SAT_EN, FRIDAY_SATURDAY)).toBe(SAT_EN);
   });
 
   it("names both shares on a Thursday and Friday weekend, and only the rest day on a one-day weekend", () => {
     const thuFri: Weekend = { rest: 5, second: 4 };
-    expect(label(SUN, SUN_EN, thuFri)).toBe("Ridership: riders on a Friday as a share of a weekday's");
-    expect(label(SAT, SAT_EN, thuFri)).toBe("Ridership: riders on a Thursday as a share of a weekday's");
+    expect(label(SUN, SUN_EN, thuFri)).toBe("Ridership: Friday share");
+    expect(label(SAT, SAT_EN, thuFri)).toBe("Ridership: Thursday share");
     expect(label(SAT, SAT_EN, { rest: 5 })).toBe(SAT_EN);
     expect(weekendMovesDayType("saturday", { rest: 5 })).toBe(false);
   });
@@ -48,13 +46,11 @@ describe("ridership shares named after the project's weekend", () => {
   });
 
   it("gives the agents' English report the same names", () => {
-    expect(englishParamLabel(SUN, SUN_EN, FRIDAY_SATURDAY)).toBe(
-      "Ridership: riders on a Friday as a share of a weekday's",
-    );
+    expect(englishParamLabel(SUN, SUN_EN, FRIDAY_SATURDAY)).toBe("Ridership: Friday share");
     expect(englishParamLabel(SUN, SUN_EN, SATURDAY_SUNDAY)).toBe(SUN_EN);
     const report = projectReport({ values: {}, calendar: { weekend: { rest: 5, second: 6 } } }, ["tram"]);
     const sun = report.lines.find((l) => l.param === SUN);
-    expect(sun?.label).toBe("Ridership: riders on a Friday as a share of a weekday's");
+    expect(sun?.label).toBe("Ridership: Friday share");
     const plain = projectReport({ values: {} }, ["tram"]);
     expect(plain.lines.find((l) => l.param === SUN)?.label).toBe(SUN_EN);
   });
@@ -62,7 +58,7 @@ describe("ridership shares named after the project's weekend", () => {
   it("gives the agents' preferences reads and search the same names", () => {
     const syria = { values: {}, calendar: { weekend: { rest: 5, second: 6 } } };
     const read = preferencesChange(syria, { action: "read", keys: [SUN] });
-    expect(read.params?.[0]?.label).toBe("Ridership: riders on a Friday as a share of a weekday's");
+    expect(read.params?.[0]?.label).toBe("Ridership: Friday share");
     const found = preferencesChange(syria, { action: "read", search: "friday" });
     expect(found.params?.map((p) => p.key)).toContain(SUN);
     const plain = preferencesChange({ values: {} }, { action: "read", keys: [SUN] });
