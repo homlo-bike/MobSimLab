@@ -225,10 +225,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions, the pole base place and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: SOR NB 12 based body with an upright front and very large windscreen; four doors: narrow single-leaf door 1 in the front overhang, door 2 right behind the front axle, door 3 just ahead of the rear axle, door 4 behind it; low roof box behind the windscreen, then a tall boxy traction-equipment housing over the middle of the roof with the trolley-pole bases at its rear end above the rear axle; poles lying back to the hooks over the rear end; black glazing band with a straight lower edge; plain lower body. Axle positions from the official Škoda Electric rescue handbook (figure 61, 30Tr); that figure shows the 3-door version, so the four doors of the Bratislava vehicles are placed from imhd.sk photos.",
     "references": [
-      "https://en.wikipedia.org/wiki/%C5%A0koda_30Tr_SOR",
-      "https://en.wikipedia.org/wiki/SOR_NB_12"
+      "https://admin.skodagroup.com/wp-content/uploads/2021/06/Skoda-Electric-Prirucka-zachranare-trolejbusy.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/738/%C5%A0koda-30-Tr-SOR"
     ],
     "review": {
       "result": "approved",

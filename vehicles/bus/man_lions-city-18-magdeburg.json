@@ -151,15 +151,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Axle positions, articulation place, floor height, door and window positions and the neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: current Lion's City styling: flush black glazing from a thin body-colour roof edge down to about 1 m on both sections, with body-colour arch surrounds bulging up into it; tall windscreen with an integrated destination display and a rounded visor; door 1 in the front overhang, door 2 between the front and middle axles, the joint behind the middle axle, a short pane then door 3 and door 4 behind the rear axle; hybrid fairing over the rear end of the roof. Door, axle, joint and pillar positions from the Lion's City 18 E side view (same body) in the official MAN brochure; length and door count from the MVB type sheet.",
     "references": [
-      "https://mvbnet.de//files/2024/06/2024_mvb_typenblaetter-Glenkbusse_A4_2024.pdf",
-      "https://www.man.eu/ntg_media/media/nl/content_medien/doc/bw_master/bus_1/datenblaetter/20201110_Bus_Datenblatt_18E.pdf"
+      "https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf",
+      "https://mvbnet.de//files/2024/06/2024_mvb_typenblaetter-Glenkbusse_A4_2024.pdf"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "MVB fleet numbers 3220-3236, built 2022/23. MAN EfficientHybrid (UltraCap store 40 Wh, 12 kW starter-generator), engine 9,037 cm³, drive power 265 kW. Consist (two body sections, one articulation) follows from the type \"Niederflurgelenkbus\"; not a published figure. Total capacity not published; seated + standing = 152. Livery not described.",

@@ -185,16 +185,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions, roof battery packs and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tall front cap that sweeps down from the top of the very large windscreen to the side roof edge just behind door 1, outlined by a body-colour band; low battery housing along most of the roof; flush black glazing band in which the first pane behind door 1 has a large rounded front corner; wide body-colour C-frame around the rear corner; doors in the front overhang, mid-wheelbase and behind the rear axle. The official Otokar KENT brochure has only small side icons (not to scale), used for the door layout; no dimensioned drawing found. Axle positions from the published overhangs and wheelbase; doors placed from imhd.sk photos.",
     "references": [
-      "https://imhd.sk/ba/popis-typu-vozidla/1134/Otokar-e-Kent-C-12",
-      "https://www.otokar.si/uploads/media/Datasheet_Kent_C_0126.pdf",
-      "https://www.otokarbulauto.com/assets/docs/Otokar-KENT-C-Bulauto-2021-EN.pdf"
+      "https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/1134/Otokar-e-Kent-C-12"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "First e-Kent prototype 2019; the second generation with CATL batteries was presented in 2024 (figures here are for the Bratislava vehicles with 449.3 kWh CATL LFP). Voith motor 310 kW continuous / 410 kW peak. Wheelbase 5900 mm. Capacity excludes the driver. Range not published by the source. The 550,000 EUR value reported for Bratislava was compensation in kind, not a purchase price, so it is not listed as a cost.",

@@ -1,51 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 4300">
 <title>Alexander Dennis Enviro500EV (Hong Kong 12 m, three-axle)</title>
 <g transform="translate(0 4300)">
-<defs>
-<clipPath id="alexander-dennis_enviro500ev-hong-kong-c0"><path d="M60,-250 L0,-550 L0,-3850 Q0,-4300 350,-4300 L11650,-4300 Q12000,-4300 12000,-3900 L12000,-450 L11940,-250 Z"/></clipPath>
-</defs>
+<defs><clipPath id="alexander-dennis_enviro500ev-hong-kong-c0"><path d="M120,-340 L30,-470 L0,-700 L0,-4000 C0,-4200 100,-4290 400,-4300 L11750,-4300 C11930,-4290 12000,-4200 12000,-4050 L12000,-460 L11930,-340 Z"/></clipPath></defs>
 <g clip-path="url(#alexander-dennis_enviro500ev-hong-kong-c0)">
-<rect x="-100" y="-4300" width="12200" height="4300" fill="#e8eaed" class="line-colour"/>
-<rect x="-100" y="-1130" width="12200" height="160" fill="#5b6670"/>
-<rect x="-100" y="-2530" width="12200" height="160" fill="#5b6670"/>
-<rect x="-100" y="-450" width="12200" height="200" fill="#3a3a3a"/>
-<rect x="1150" y="-2150" width="10400" height="1000" rx="80" fill="#1f2a36"/>
-<line x1="2636" x2="2636" y1="-2150" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="4121" x2="4121" y1="-2150" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="5607" x2="5607" y1="-2150" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="7093" x2="7093" y1="-2150" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="8579" x2="8579" y1="-2150" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="10064" x2="10064" y1="-2150" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<rect x="1150" y="-4020" width="10400" height="1470" rx="80" fill="#1f2a36"/>
-<line x1="2636" x2="2636" y1="-4020" y2="-2550" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="4121" x2="4121" y1="-4020" y2="-2550" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="5607" x2="5607" y1="-4020" y2="-2550" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="7093" x2="7093" y1="-4020" y2="-2550" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="8579" x2="8579" y1="-4020" y2="-2550" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="10064" x2="10064" y1="-4020" y2="-2550" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<rect x="-100" y="-2150" width="400" height="1000" fill="#1f2a36"/>
-<rect x="-100" y="-4020" width="400" height="1470" fill="#1f2a36"/>
-<rect x="11800" y="-4020" width="300" height="1470" fill="#1f2a36"/>
+<rect x="-50" y="-4400" width="12100" height="4100" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="-4150" width="11700" height="1050" fill="#1f2a36"/>
+<rect x="-50" y="-3100" width="420" height="700" fill="#1f2a36"/>
+<path d="M-50,-2300 L1700,-2300 L1700,-1420 L-50,-1420 Z" fill="#1f2a36"/>
+<rect x="1700" y="-2300" width="9850" height="880" fill="#1f2a36"/>
+<path d="M-50,-1300 L300,-1300 L300,-800 C150,-700 50,-600 -50,-500 Z" fill="#1f2a36"/>
+<rect x="11550" y="-4150" width="500" height="1950" fill="#1f2a36"/>
+<rect x="-50" y="-560" width="12100" height="220" fill="#5b6670"/>
 </g>
-<path d="M60,-250 L0,-550 L0,-3850 Q0,-4300 350,-4300 L11650,-4300 Q12000,-4300 12000,-3900 L12000,-450 L11940,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<path d="M1950,0 L1950,-480 A550,550 0 0 1 3050,-480 L3050,0 Z" fill="#3a3a3a"/>
-<circle cx="2500" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2500" cy="-480" r="178" fill="#8a8a8a"/>
-<path d="M7550,0 L7550,-480 A550,550 0 0 1 8650,-480 L8650,0 Z" fill="#3a3a3a"/>
-<circle cx="8100" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="8100" cy="-480" r="178" fill="#8a8a8a"/>
-<path d="M9050,0 L9050,-480 A550,550 0 0 1 10150,-480 L10150,0 Z" fill="#3a3a3a"/>
-<circle cx="9600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="9600" cy="-480" r="178" fill="#8a8a8a"/>
-<rect x="350" y="-2250" width="1100" height="1910" fill="#3a4656"/>
-<rect x="390" y="-2210" width="470" height="1830" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="940" y="-2210" width="470" height="1830" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="900" x2="900" y1="-2250" y2="-340" stroke="#111111" stroke-width="25"/>
-<rect x="290" y="-340" width="1220" height="40" fill="#e8b400"/>
-<rect x="3150" y="-2250" width="1100" height="1910" fill="#3a4656"/>
-<rect x="3190" y="-2210" width="470" height="1830" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="3740" y="-2210" width="470" height="1830" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="3700" x2="3700" y1="-2250" y2="-340" stroke="#111111" stroke-width="25"/>
-<rect x="3090" y="-340" width="1220" height="40" fill="#e8b400"/>
+<line x1="1250" x2="1250" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="2400" x2="2400" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="3700" x2="3700" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="5000" x2="5000" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="6300" x2="6300" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="7600" x2="7600" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="8900" x2="8900" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="10200" x2="10200" y1="-4150" y2="-3110" stroke="#111111" stroke-width="40"/>
+<line x1="3400" x2="3400" y1="-2300" y2="-1430" stroke="#111111" stroke-width="40"/>
+<line x1="6400" x2="6400" y1="-2300" y2="-1430" stroke="#111111" stroke-width="40"/>
+<line x1="7800" x2="7800" y1="-2300" y2="-1430" stroke="#111111" stroke-width="40"/>
+<line x1="9300" x2="9300" y1="-2300" y2="-1430" stroke="#111111" stroke-width="40"/>
+<line x1="10700" x2="10700" y1="-2300" y2="-1430" stroke="#111111" stroke-width="40"/>
+<rect x="11200" y="-1300" width="550" height="650" fill="none" stroke="#1f2933" stroke-width="25"/>
+<path d="M120,-340 L30,-470 L0,-700 L0,-4000 C0,-4200 100,-4290 400,-4300 L11750,-4300 C11930,-4290 12000,-4200 12000,-4050 L12000,-460 L11930,-340 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M40,-900 L380,-900 L380,-800 L40,-820 Z" fill="#cfd4d9"/>
+<path d="M1820,-500 A580,580 0 0 1 2980,-500 Z" fill="#1b1b1b"/>
+<circle cx="2400" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2400" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="2400" cy="-500" r="100" fill="#3a3a3a"/>
+<path d="M7420,-500 A580,580 0 0 1 8580,-500 Z" fill="#1b1b1b"/>
+<circle cx="8000" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8000" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="8000" cy="-500" r="100" fill="#3a3a3a"/>
+<path d="M8920,-500 A580,580 0 0 1 10080,-500 Z" fill="#1b1b1b"/>
+<circle cx="9500" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="9500" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="9500" cy="-500" r="100" fill="#3a3a3a"/>
+<rect x="820" y="-2450" width="1050" height="2110" fill="#3a4656"/>
+<rect x="860" y="-2410" width="465" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="920" y="-2350" width="345" height="1184" fill="#1f2a36"/>
+<rect x="1365" y="-2410" width="465" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1425" y="-2350" width="345" height="1184" fill="#1f2a36"/>
+<line x1="1345" x2="1345" y1="-2450" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="760" y="-340" width="1170" height="40" fill="#e8b400"/>
+<rect x="5100" y="-2450" width="1100" height="2110" fill="#3a4656"/>
+<rect x="5140" y="-2410" width="490" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5200" y="-2350" width="370" height="1184" fill="#1f2a36"/>
+<rect x="5670" y="-2410" width="490" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5730" y="-2350" width="370" height="1184" fill="#1f2a36"/>
+<line x1="5650" x2="5650" y1="-2450" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="5040" y="-340" width="1220" height="40" fill="#e8b400"/>
 </g>
 </svg>

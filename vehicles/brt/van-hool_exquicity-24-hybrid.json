@@ -217,10 +217,13 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Articulation places, door and window positions, the nose shape, the roof fairing, the exhaust place and the neutral colours are assumed; axle positions and boarding height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: three-section 23.8 m tram-look bus; tall rounded nose with the windscreen sweeping into the roof and a dark lower front; all four wheels hidden behind body-colour semicircular wheel spats; deep black band from just under the roof down to about 0.65 m on all sections; body-colour lower body; full-length smooth roof fairing hiding the hybrid gear; door 1 right behind the front wheel, door 2 mid front section, one door in the middle and one in the rear section. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites (the Van Hool folder sits on a blocked host). Door, axle and window positions estimated from side photos against the published length.",
     "references": [
-      "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity",
-      "https://www.vanhool.com/en/vehicles/public-transport/batteryelectric/exquicity24-electric"
+      "https://www.urban-transport-magazine.com/en/?p=5709",
+      "https://www.vanhool.be/sites/default/files/inline-files/folder_Exquicity2022_screen.pdf",
+      "https://www.vanhool.com/en/vehicles/public-transport/trolley/exquicity24-trolley",
+      "https://commons.wikimedia.org/wiki/Category:Van_Hool_ExquiCity_24",
+      "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity"
     ],
     "review": {
       "result": "approved",

@@ -1,40 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14950 3900">
 <title>Yutong T15E (Battery-electric coach)</title>
 <g transform="translate(14950 3900) scale(-1 1)">
-<defs>
-<clipPath id="yutong_t15e-c0"><path d="M60,-250 L0,-550 L0,-2600 Q20,-3750 550,-3900 L14600,-3900 Q14950,-3900 14950,-3500 L14950,-450 L14890,-250 Z"/></clipPath>
-</defs>
+<defs><clipPath id="yutong_t15e-c0"><path d="M150,-380 L40,-520 L0,-800 L60,-2200 C150,-3000 350,-3520 800,-3700 C950,-3750 1100,-3760 1300,-3760 L14700,-3760 C14890,-3750 14950,-3680 14950,-3500 L14950,-500 L14880,-380 Z"/></clipPath></defs>
+<path d="M3000,-3760 C3300,-3880 3500,-3895 3800,-3895 L14500,-3895 C14650,-3885 14700,-3830 14700,-3760 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <g clip-path="url(#yutong_t15e-c0)">
-<rect x="-100" y="-3900" width="15150" height="3900" fill="#e8eaed" class="line-colour"/>
-<rect x="-100" y="-2030" width="15150" height="160" fill="#5b6670"/>
-<rect x="-100" y="-450" width="15150" height="200" fill="#3a3a3a"/>
-<rect x="1150" y="-3650" width="13350" height="1600" rx="80" fill="#1f2a36"/>
-<line x1="2633" x2="2633" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="4117" x2="4117" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="5600" x2="5600" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="7083" x2="7083" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="8567" x2="8567" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="10050" x2="10050" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="11533" x2="11533" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<line x1="13017" x2="13017" y1="-3650" y2="-2050" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
-<rect x="-100" y="-3780" width="400" height="2030" fill="#1f2a36"/>
-<rect x="14750" y="-3650" width="300" height="1600" fill="#1f2a36"/>
+<rect x="-50" y="-3950" width="15050" height="3600" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1150 L330,-1150 L330,-1800 C800,-1900 1100,-2050 1400,-2300 L14700,-2300 L14700,-3660 L-50,-3660 Z" fill="#1f2a36"/>
+<rect x="-50" y="-700" width="15050" height="320" fill="#5b6670"/>
 </g>
-<path d="M60,-250 L0,-550 L0,-2600 Q20,-3750 550,-3900 L14600,-3900 Q14950,-3900 14950,-3500 L14950,-450 L14890,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<path d="M2180,0 L2180,-500 A570,570 0 0 1 3320,-500 L3320,0 Z" fill="#3a3a3a"/>
-<circle cx="2750" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2750" cy="-500" r="185" fill="#8a8a8a"/>
-<path d="M9280,0 L9280,-500 A570,570 0 0 1 10420,-500 L10420,0 Z" fill="#3a3a3a"/>
-<circle cx="9850" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="9850" cy="-500" r="185" fill="#8a8a8a"/>
-<path d="M10795,0 L10795,-500 A570,570 0 0 1 11935,-500 L11935,0 Z" fill="#3a3a3a"/>
-<circle cx="11365" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="11365" cy="-500" r="185" fill="#8a8a8a"/>
-<rect x="300" y="-3570" width="1000" height="3190" fill="#3a4656"/>
-<rect x="340" y="-3530" width="920" height="3110" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="240" y="-380" width="1120" height="40" fill="#e8b400"/>
-<rect x="5500" y="-3570" width="1000" height="3190" fill="#3a4656"/>
-<rect x="5540" y="-3530" width="920" height="3110" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="5440" y="-380" width="1120" height="40" fill="#e8b400"/>
+<line x1="3200" x2="3200" y1="-3660" y2="-2310" stroke="#111111" stroke-width="40"/>
+<line x1="5200" x2="5200" y1="-3660" y2="-2310" stroke="#111111" stroke-width="40"/>
+<line x1="7200" x2="7200" y1="-3660" y2="-2310" stroke="#111111" stroke-width="40"/>
+<line x1="9200" x2="9200" y1="-3660" y2="-2310" stroke="#111111" stroke-width="40"/>
+<line x1="11200" x2="11200" y1="-3660" y2="-2310" stroke="#111111" stroke-width="40"/>
+<line x1="13200" x2="13200" y1="-3660" y2="-2310" stroke="#111111" stroke-width="40"/>
+<rect x="3500" y="-1900" width="1400" height="1150" fill="none" stroke="#1f2933" stroke-width="25"/>
+<rect x="6600" y="-1900" width="1400" height="1150" fill="none" stroke="#1f2933" stroke-width="25"/>
+<rect x="8050" y="-1900" width="1250" height="1150" fill="none" stroke="#1f2933" stroke-width="25"/>
+<line x1="14100" x2="14850" y1="-900" y2="-900" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1020" y2="-1020" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1140" y2="-1140" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1260" y2="-1260" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1380" y2="-1380" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1500" y2="-1500" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1620" y2="-1620" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="14100" x2="14850" y1="-1740" y2="-1740" stroke="#3a3a3a" stroke-width="35"/>
+<path d="M150,-380 L40,-520 L0,-800 L60,-2200 C150,-3000 350,-3520 800,-3700 C950,-3750 1100,-3760 1300,-3760 L14700,-3760 C14890,-3750 14950,-3680 14950,-3500 L14950,-500 L14880,-380 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M40,-1000 L400,-960 L400,-860 L40,-880 Z" fill="#cfd4d9"/>
+<path d="M2150,-520 A600,600 0 0 1 3350,-520 Z" fill="#1b1b1b"/>
+<circle cx="2750" cy="-520" r="505" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2750" cy="-520" r="286" fill="#8a8a8a"/>
+<circle cx="2750" cy="-520" r="104" fill="#3a3a3a"/>
+<path d="M9250,-520 A600,600 0 0 1 10450,-520 Z" fill="#1b1b1b"/>
+<circle cx="9850" cy="-520" r="505" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="9850" cy="-520" r="286" fill="#8a8a8a"/>
+<circle cx="9850" cy="-520" r="104" fill="#3a3a3a"/>
+<path d="M10765,-520 A600,600 0 0 1 11965,-520 Z" fill="#1b1b1b"/>
+<circle cx="11365" cy="-520" r="505" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="11365" cy="-520" r="286" fill="#8a8a8a"/>
+<circle cx="11365" cy="-520" r="104" fill="#3a3a3a"/>
+<rect x="400" y="-3300" width="950" height="2920" fill="#3a4656"/>
+<rect x="440" y="-3260" width="870" height="2840" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="500" y="-3200" width="750" height="1686" fill="#1f2a36"/>
+<rect x="340" y="-380" width="1070" height="40" fill="#e8b400"/>
+<rect x="5450" y="-2250" width="1000" height="1870" fill="#3a4656"/>
+<rect x="5490" y="-2210" width="920" height="1790" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5550" y="-2150" width="800" height="1035" fill="#1f2a36"/>
+<rect x="5390" y="-380" width="1120" height="40" fill="#e8b400"/>
 </g>
 </svg>

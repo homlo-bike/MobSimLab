@@ -166,15 +166,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door positions, entry step height, body shape and the neutral colours are assumed; the 3.95 m wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 2006-generation Daily cab with a short bonnet, large black bumper and black plastic sill running the full length of the body; raked windscreen meeting a high fibreglass Rosero roof with a rounded front edge; fixed side window over the front wheel; single-leaf entrance door in place of the right cab door, right behind the front wheel; two tall tinted side panes; double door in the rear overhang behind the rear wheels; upright rear. Door, window and axle positions from the imhd.sk side-view schematic; no maker drawing found.",
     "references": [
-      "https://en.wikipedia.org/wiki/Iveco_Daily",
-      "https://imhd.sk/ba/vehicle-type-description/1011/Ro%C5%A1ero-First-FCLEI"
+      "https://imhd.sk/ba/popis-typu-vozidla/423/Iveco-Daily-Ro%C5%A1ero-P-City"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Figures for Bratislava vehicles 1902-1905 (built 2007-2008); vehicles 1906-1909 have 10 standing places (22 total) and 3.57 t kerb weight. Maximum speed 100 km/h with limiter. Capacity excludes the driver. Wheelbase 3950 mm. tractionPowerKw is the rated engine power (107 kW; 130 kW on one vehicle). Two passenger doors plus two service doors.",

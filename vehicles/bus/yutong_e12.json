@@ -150,15 +150,16 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, two doors and their positions, floor height, roof battery packs and the neutral colours are assumed; the wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tall squared battery pod with vent louvres from 1.6 to 5.5 m and a lower pod directly behind it ending just past the rear axle, leaving the rear overhang roof clear; upright front with a large windscreen and a black destination band; separate driver's window; deep black glazing band whose lower edge sits high (about 1.55 m); door 1 in the front overhang and door 2 between the axles; louvred service hatch in the rear corner. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
     "references": [
-      "https://landtransportguru.net/yutong-e12",
-      "https://en.wikipedia.org/wiki/Yutong_E10"
+      "https://en.yutong.com/products/E12.shtml",
+      "https://en.yutong.com/products/ZK6128BEVG.shtml",
+      "https://commons.wikimedia.org/wiki/Category:Yutong_E12"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Manufacturer page lists \"No. of passengers 61\" without a seated/standing split; capacity depends on the market layout. Turning circle is the published minimum turning diameter (19 m). Wheelbase 6000 mm; overhangs not published, so axle positions are left empty. Battery 422.87 kWh, liquid cooled (LFP per secondary sources). Range and charging time not published on this page.",

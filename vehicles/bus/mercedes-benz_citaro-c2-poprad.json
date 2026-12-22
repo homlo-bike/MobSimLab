@@ -196,9 +196,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions are assumed; white and blue are approximations of the delivery livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: raised white roof cap over the front (A/C) and over the engine at the rear, flush black glazing reaching almost to the roof between them, the C2 window line rising over each wheel arch, white arch surrounds breaking the blue lower body, tall upright windscreen, three double doors (front overhang, mid-wheelbase, rear overhang) and a short rear pane. Door and axle positions from the dimensioned side view in the official Mercedes-Benz Citaro facts sheet.",
     "references": [
-      "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf"
+      "https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/954/Mercedes-Benz-Citaro-C2"
     ],
     "review": {
       "result": "approved",

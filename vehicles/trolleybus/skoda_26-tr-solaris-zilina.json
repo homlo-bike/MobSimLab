@@ -228,14 +228,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions and the pole base place are assumed; white and green are approximations of the DPMŽ colours. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: New Urbino 12 body with the black glazed fin rising from the windscreen to the roof over door 1; continuous black glazing band; long equipment fairing on the roof with the trolley-pole bases at its rear end over the rear axle; the two poles lying back along the roof to the retaining hooks on a roof rack above the rear end; doors in the front overhang, between the axles and behind the rear axle; white body with a green lower band (catalogue livery). Door, axle, pillar and roof-equipment positions from the side view in the official Škoda 26Tr product sheet.",
     "references": [
-      "https://sk.wikipedia.org/wiki/%C5%A0koda_26Tr_Solaris"
+      "https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_26tr_12M_Produktovy-list_Skoda_A4_CZ_01_PREVIEW.pdf",
+      "https://imhd.sk/za/popis-typu-vozidla/854/%C5%A0koda-26-Tr-Solaris"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "First trolleybuses with the Solaris New Trollino body (Žilina, from December 2017; 9 x 26 Tr, 2 x 26TrA). Škoda SJ 10.1 IGBT converter with regeneration, rated 600/750 V DC; one Škoda 4ML 3444 K/4 asynchronous motor, 160 kW. Height with pantographs lowered. Floor 320 mm (250 mm kneeling). Wheelbase 5,900 mm. Seats 30 + 1 + 1 (driver and an extra seat not split out), standing 60, total given as 90 + 1 + 1. Empty weight 11,800 kg ± 3 %. 26TrA variant: 45.4 kWh Škoda TBS 5.1 traction battery, 25 + 1 seats, 45 standing, 12,950 kg empty, 19,500 kg gross; off-wire range not published.",

@@ -160,15 +160,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed; wheelbases are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 15 m high-deck coach with tandem rear axles; tall, steeply raked one-piece windscreen sweeping into the roof; deep black glazing band whose lower edge dips down at the front behind the windscreen and runs level at about 2.3 m along the side; very tall body-colour lower side with luggage-bay flaps between the axles; raised roof section from 3 m back to the rear; door 1 in the front overhang and door 2 in the middle of the wheelbase. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
     "references": [
-      "https://en.yutong.com/products/T15E-param.shtml",
-      "https://www.yutong.co.nl/products/T15E-param.shtml"
+      "https://www.yutong.co.nl/products/T15E-param.shtml",
+      "https://commons.wikimedia.org/wiki/Category:Yutong_T15E"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Seats 'up to 63 (61+1+1)': 61 passengers plus driver and guide. Battery 'up to 621.33 kWh'. Rated power 250 kW or 430 kW depending on configuration, so left empty. Wheelbase 7100+1515 mm (tri-axle).",

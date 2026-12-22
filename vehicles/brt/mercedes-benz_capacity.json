@@ -180,15 +180,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 19.5 m two-section body, Citaro facelift front with roof dome, separate rounded-corner side panes, door 1 in the front overhang, door 2 just ahead of the middle axle, door 3 right behind the joint, tandem rear axles (1.6 m apart) with door 4 behind them, louvred engine bay with a pane above at the rear. Door, axle, joint and window positions from the dimensioned side view in the official Mercedes-Benz CapaCity facts sheet; door 3 is kept right behind the joint as on the Bratislava vehicles (the sheet shows the newer model).",
     "references": [
-      "https://de.wikipedia.org/wiki/Mercedes-Benz_CapaCity",
-      "https://www.mercedes-benz-bus.com/int/en/models/capacity.html"
+      "https://www.mercedes-benz-bus.com/int/en/models/capacity/facts-capacity.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/428/Mercedes-Benz-CapaCity"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 3
     }
   },
   "notes": "Four-axle single-articulated bus developed for BRT/Metrobus systems; prototype 2005, series from 2007. Figures for Bratislava series vehicles (2010/2012). Maximum speed 80 km/h with limiter. Engine OM 457 hLA, 260 kW (tractionPowerKw = rated engine power). Wheelbases 5845, 5990 and 1600 mm (overhangs not given). Floor 320 mm at door 1, 340 mm at doors 2-4. Height with air conditioning. Capacity excludes the driver.",

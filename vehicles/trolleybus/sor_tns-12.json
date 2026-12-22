@@ -234,11 +234,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions, the pole base and battery housing places and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: SOR NS-generation body with a bulging rounded front and a black glazed dome that sweeps back from the windscreen over the front of the roof; very deep black side band reaching down to the arch tops, with only a body-colour skirt and arch rims below; full-length roof fairing, raised over the middle, carrying the trolley-pole bases at its rear end, poles lying back to the hooks on a rack over the rear end; door 1 in the front overhang, door 2 between the axles, door 3 behind the rear axle. Door and axle positions from the imhd.sk side-view schematic; SOR publishes only plan views and the Prešov operator documents have no drawing.",
     "references": [
-      "https://bratislava.sk/en/blog/bratislava-transport-company-dpb-improves-passenger-comfort-with-new-short-trolleybuses-entering-service-from-29-march",
-      "https://imhd.sk/po/vehicle-type-description/1066/SOR-TNS-12",
-      "https://smlouvy.gov.cz/smlouva/soubor/32266787/RD_P%C5%99%C3%ADloha%20%C4%8D.%204_Specifikace%20elektrobus%C5%AF.pdf"
+      "https://imhd.sk/ba/popis-typu-vozidla/1036/SOR-TNS-12"
     ],
     "review": {
       "result": "approved",

@@ -178,14 +178,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Axle positions, three doors and their positions, floor height, the roof pantograph's place, roof battery packs and the neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: third-generation Urbino body (rounded front with the black-framed windscreen sweeping up into a black destination band); large smooth body-colour battery fairing on the roof that starts behind the windscreen, is tallest over the front half and runs back over the rear; roof contact rails for the stop's charging hood over the rear axle; black glazing band from the roof edge down to about 1.3 m; door 1 in the front overhang, door 2 just ahead of the rear axle and door 3 behind it. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length and the STOAG data.",
     "references": [
-      "https://en.wikipedia.org/wiki/Solaris_Urbino_12_electric"
+      "https://www.stoag.de/en/stoag/elektromobilitaet/technische-daten.html",
+      "https://commons.wikimedia.org/wiki/Category:Solaris_Urbino_12_electric"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "STOAG figures: 24 seats plus 4 folding seats, 70 passengers in total (standing not given separately). Two asynchronous motors of 110 kW each on the rear axle (tractionPowerKw = 2 x 110 kW). LiFePO4 battery, 5 modules of 40 kWh. Charging by Schunk roof pantograph (opportunity charging) at 220 kW chargers; charging time and range not published. Single-body two-axle bus (consist not a published figure). Newer Urbino 12 electric generations differ (Solaris lists up to 600 kWh in 2024).",

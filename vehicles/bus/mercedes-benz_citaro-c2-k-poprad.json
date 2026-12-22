@@ -175,10 +175,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door and window positions and the neutral colours are assumed; front overhang, wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: short C2 body with the 4.4 m wheelbase and long rear overhang, raised roof caps front and rear, flush glazing almost to the roof, window line rising over the arches, two double doors (front overhang and just ahead of the rear axle), three panes behind the rear axle; neutral colours (no livery in the catalogue). Door and axle positions from the dimensioned Citaro K side view in the official Mercedes-Benz Citaro facts sheet.",
     "references": [
-      "https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf",
-      "https://tplitalia.it/produttori/Mercedes-Benz/MB_Citaro_Facelift_K_scheda_tecnica_eng.pdf"
+      "https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/1015/Mercedes-Benz-Citaro-C2-K"
     ],
     "review": {
       "result": "approved",

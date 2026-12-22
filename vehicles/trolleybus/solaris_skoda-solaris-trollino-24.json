@@ -249,11 +249,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, articulation places, door and window positions, the pole base and battery housing places and the neutral colours are assumed; wheelbases and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 24.7 m three-section New Urbino trolleybus with two joints and four axles; full-length raised equipment and battery fairings over the front and middle sections; trolley-pole bases on a short raised cap at the front of the rear section, a low roof box behind them, with the poles lying back to the hooks on a roof rack over the rear end; black glazed fin over door 1; door 2 mid-wheelbase, door 3 at the front of the middle section ahead of its axle, door 4 in the rear section ahead of the rear axle and door 5 behind it. Door, axle and joint positions from the side view in the official Škoda 38Tr product sheet.",
     "references": [
-      "https://www.skodagroup.com/reference/skoda-solaris-24m",
-      "https://vision-mobility.de/en/news/bratislava-orders-16-solaris-trollino-24-99234.html",
-      "https://en.wikipedia.org/wiki/Solaris_Trollino"
+      "https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_38tr_24M_Produktovy-list_Skoda_A4_CZ_PREVIEW.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/1033/%C5%A0koda-Solaris-Trollino-24"
     ],
     "review": {
       "result": "approved",

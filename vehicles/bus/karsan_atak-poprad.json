@@ -185,15 +185,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: short 8.2 m midibus with a rounded roof edge; flush black glazing band with a straight lower edge that dips down to the low windscreen, followed by the Atak's signature light stripe curving under the windscreen; single-leaf door 1 in the short front overhang, double door 2 just ahead of the rear axle; louvred engine grille in the rear overhang; small A/C unit. Door positions checked against the dimensioned side view of the e-ATAK (same body) in the official Karsan catalogue; axles from the catalogue data.",
     "references": [
-      "https://imhd.sk/tatry/vehicle-type-description/866/Karsan-Atak",
-      "https://cdn.karsan.com/Delivery/Public/File/Atak_Diesel_Brochure_EN.pdf"
+      "https://cdn.karsan.com/Delivery/Public/File/e-atak-catalog-30-10-25-en_bu7tac8e5w.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/866/Karsan-Atak"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 3
     }
   },
   "notes": "Low-entry midibus; SAD Poprad vehicles 2017-2018, withdrawn 2023. FPT NEF4 Euro 6 diesel 137 kW, Allison 2100 automatic. Height 3,007 mm with air conditioning. Floor 325 mm (door 1), 330 mm (door 2). Wheelbase 4,580 mm. Capacity excludes the driver. The battery-electric e-ATAK (8,315 mm, 220 kWh, up to 300 km, max. 52 passengers per Karsan) has no published top speed and is not covered by this entry.",

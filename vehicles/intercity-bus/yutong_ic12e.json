@@ -182,15 +182,17 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Two doors and their positions, entry step height, window layout and the neutral colours are assumed; wheelbase and overhangs are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: raised-floor intercity body; tall wrap-round windscreen with a black upper band; door 1 in the front overhang with an entry staircase; a tall black pane behind door 1 whose bottom edge curves down towards the front wheel; glazing band from about 1.55 m to the roof; low smooth battery fairing along almost the whole roof; door 2 just ahead of the rear axle; long body-colour skirt with service flaps between the axles. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
     "references": [
+      "https://en.yutong.com/products/IC12E.shtml",
       "https://en.yutong.com/products/IC12E_2026-param.shtml",
-      "https://en.yutong.com/products/IC12E_2026.shtml"
+      "https://en.yutong.com/z/2026NME/images/pdf/IC12E.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Yutong_IC12E"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Brochure: maximum number of passengers 61; the parameter page says 'up to 59+1+1' seats, so seated is left empty. Battery 399.92 kWh standard, 465.99 kWh optional; range up to 675 km (SORT2) with the larger battery. Rated power 215/250/430 kW by configuration.",

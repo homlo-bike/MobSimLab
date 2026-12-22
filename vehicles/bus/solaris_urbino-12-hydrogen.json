@@ -220,14 +220,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door and window positions, the roof tank and fuel-cell housings and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: raised roof line along the whole bus (hydrogen tank housing) with the side of the housing finished in black from the windscreen back to a long slanted edge over the rear axle; body-colour rear cap behind that edge with three vent slots; flush black glazing band with a straight lower edge; Solaris door 1 in the front overhang, door 2 between the axles and door 3 directly behind the rear axle; large black rear glass; small step-up over the windscreen. Axle positions from the overhangs and wheelbase in the Solaris specification (2.7 m front, 5.9 m, 3.4 m rear); door positions from the imhd.sk side-view schematic; no maker side drawing found.",
     "references": [
-      "https://en.wikipedia.org/wiki/Solaris_Urbino_12_hydrogen"
+      "https://www.solarisbus.com/public/assets/Biuro_prasowe/UITP_PR/Technical_specification_Solaris_Urbino_12_hydrogen_en.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/1054/Solaris-Urbino-12-hydrogen"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Fuel-cell electric bus: Ballard FCmove 70 kW fuel cell plus a 30.4 kWh LTO traction battery; two 125 kW in-wheel motors (250 kW total). Range 350 km per hydrogen fill is the guaranteed figure quoted by the source. Standing places at 5 persons/m². Kerb weight given only as approximately 13.2 t, so left empty. Wheelbase 5900 mm. Capacity excludes the driver.",

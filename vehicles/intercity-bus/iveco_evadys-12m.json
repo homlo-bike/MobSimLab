@@ -181,10 +181,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Front overhang, door positions, entry step height, window layout and the neutral colours are assumed; wheelbase and door widths are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: high-floor intercity coach with a high window line (about 1.9 m) and flush black glazing up to the roof edge; the black band sweeps down in a long curve towards door 1 at the front; tall windscreen above a black lower front; single-leaf door 1 in the front overhang; narrow single-leaf door 2 just ahead of the rear axle; luggage-bay flaps between the axles; louvred engine grille in the rear overhang; long A/C pod over the middle of the roof; 6.2 m wheelbase. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites (the Iveco site redirects to a blocked host). Door, axle and window positions estimated from side photos against the published length.",
     "references": [
-      "https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf",
-      "https://www.iveco.com/Documents/Irisbus/Technical-sheets/Tourism/EVADYS_HD.pdf"
+      "https://imhd.sk/pn/popis-typu-vozidla/1120/Iveco-Evadys"
     ],
     "review": {
       "result": "approved",

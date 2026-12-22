@@ -194,14 +194,17 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door positions, floor height, window layout and the neutral colours are assumed; two doors (front entrance, exit behind the front axle) as on Hong Kong three-axle double-deckers. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: three-axle double-decker with tandem rear axles; upright angular front with a black upper-deck screen panel and a black band around the lower windscreen; continuous upper-deck window band and a deep body-colour band between the decks; door 1 ahead of the front axle and an exit door halfway along the wheelbase; black vertical panel at the rear corner of the upper deck; plain lower rear quarter with a service hatch. Axle positions from the overhangs and wheelbases in the official ADL Enviro500 Hong Kong brochure (2.4 m front, 5.6 m and 1.5 m, 2.5 m rear); no dimensioned drawing found, doors and windows estimated from photos.",
     "references": [
-      "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC"
+      "https://www.alexander-dennis.com/site-content/uploads/2023/06/Enviro500-Hong-Kong-2023-07.pdf",
+      "https://www.alexander-dennis.com/buses/enviro500ev-asia-pacific/",
+      "https://eeb.gov.hk/sites/default/files/en/node5762/Alexander_Dennis_ENVIRO500EV_ENG.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Alexander_Dennis_Enviro500EV"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Capacity: 82 seats / up to 117 passengers (Hong Kong layout, manufacturer). Axle positions derived from the published 2.5 m front overhang and 5.6 m + 1.5 m wheelbases. Turning circle 22.2 m is twice the published 11.1 m turning radius. Maximum speed 70 km/h and range 200 km come from the Hong Kong government sheet for a non-franchised version (driver + 86 seats), which may differ from the franchised layout. 310 kW continuous / 410 kW peak motor. Range removed: the only published range is for a different seating layout.",

@@ -5,15 +5,21 @@ alexander-dennis-enviro500ev-hong-kong:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Door positions, floor height, window layout and the neutral colours are assumed; two doors (front entrance, exit behind
-    the front axle) as on Hong Kong three-axle double-deckers. Items 1 and 4 to 9 checked against text only (no photo could
-    be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: three-axle double-decker with tandem rear axles; upright
+    angular front with a black upper-deck screen panel and a black band around the lower windscreen; continuous upper-deck
+    window band and a deep body-colour band between the decks; door 1 ahead of the front axle and an exit door halfway along
+    the wheelbase; black vertical panel at the rear corner of the upper deck; plain lower rear quarter with a service hatch.
+    Axle positions from the overhangs and wheelbases in the official ADL Enviro500 Hong Kong brochure (2.4 m front, 5.6 m
+    and 1.5 m, 2.5 m rear); no dimensioned drawing found, doors and windows estimated from photos.'
   references:
-  - https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC
+  - https://www.alexander-dennis.com/site-content/uploads/2023/06/Enviro500-Hong-Kong-2023-07.pdf
+  - https://www.alexander-dennis.com/buses/enviro500ev-asia-pacific/
+  - https://eeb.gov.hk/sites/default/files/en/node5762/Alexander_Dennis_ENVIRO500EV_ENG.pdf
+  - https://commons.wikimedia.org/wiki/Category:Alexander_Dennis_Enviro500EV
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 alstom-citadis-401-luas:
   file: vehicles/_schematics/alstom_citadis-401-luas.svg
   author: MobSimLab contributors
@@ -204,10 +210,15 @@ byd-k8-japan:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, two doors and their positions, floor height and the neutral colours are assumed; the 5.3 m wheelbase
-    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 10.5 m boxy two-axle body with a short rear overhang; tall,
+    rounded battery housing over the front two thirds of the roof, stepping down to a lower box behind it; upright front with
+    a large windscreen; black glazing band from the roof edge down to about 1.4 m; door 1 ahead of the front axle and door
+    2 just ahead of the rear axle; black rear corner pane. No dimensioned side drawing found; searched the maker''s site and
+    brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from
+    side photos against the published length.'
   references:
-  - https://en.wikipedia.org/wiki/BYD_K_series
+  - https://www.electrive.com/2026/05/13/byd-puts-500th-electric-bus-on-japanese-roads/
+  - https://commons.wikimedia.org/wiki/Category:BYD_K8_buses_in_Japan
   review:
     result: approved
     date: '2026-12-22'
@@ -217,14 +228,20 @@ byd-k9-gemilang-singapore:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Axle and door positions, floor height and the window layout are assumed; the green is an approximation of the Singapore
-    livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: tall rounded battery pod over the front half of the roof
+    with a lower, longer box behind it over the rear; upright Gemilang front with a big windscreen and destination display,
+    separate driver''s window; flush glazing band whose lower edge sits at about 1.4 m; door 1 in the front overhang and door
+    2 between the axles; louvred panel in the rear corner; Singapore "Lush Green" body colour (catalogue livery). No dimensioned
+    side drawing found; searched the maker''s site and brochures, operator pages, imhd.sk, the trade press and enthusiast
+    sites. Door, axle and window positions estimated from side photos against the published length.'
   references:
+  - https://landtransportguru.net/byd-k9-gemilang/
+  - https://commons.wikimedia.org/wiki/Category:Gemilang_bodied_BYD_K9_buses
   - https://en.wikipedia.org/wiki/BYD_K_series
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 caf-class-195-0:
   file: vehicles/_schematics/caf_class-195-0.svg
   author: MobSimLab contributors
@@ -394,11 +411,17 @@ higer-azure-12:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: One passenger door (front) as listed by the distributor; axle positions, floor height, roof battery packs and the
-    neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: upright front with a large windscreen under a black destination
+    band and a protruding lower bumper; long, low A/C and battery pod from behind the windscreen to the middle of the roof
+    and a smaller box over the rear; black glazing band from the roof edge down to about 1.45 m; one door, in the front overhang
+    (catalogue); plain body-colour lower side with a service hatch in the rear overhang. No dimensioned side drawing found;
+    searched the maker''s site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and
+    window positions estimated from side photos against the published length.'
   references:
+  - https://britbrief.co.uk/business/tech/chinas-300k-electric-bus-set-to-hit-uk-roads-soon.html
+  - https://www.environdec.com/library/epd25966
   - https://higer.ie/higer-range/azure-12/
-  - https://harrisgroup.ie/higer-azure-12m-electric-bus
+  - https://commons.wikimedia.org/wiki/Category:Higer_KLQ6125GEV
   review:
     result: approved
     date: '2026-12-22'
@@ -490,12 +513,17 @@ irizar-ie-tram-12-aixpress:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Door and window positions, the nose shape, the roof fairing over the batteries and the neutral colours are assumed;
-    axle positions and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: tram-like nose with a strongly convex profile and a huge
+    wrap-round windscreen curving into the roof; light frame band outlining the nose; rounded rear; one continuous black glazing
+    band with a rounded top line; large rounded wheel arches; door 1 just behind the windscreen ahead of the front axle, a
+    wide door 2 between the axles and door 3 behind the rear axle; smooth full-length roof fairing over the batteries. Axle
+    positions from the official Irizar data sheet (wheelbase 5,955 mm, overhangs 2,805 and 3,400 mm); the sheet has seat plans
+    only, so doors and windows are estimated from photos.'
   references:
-  - https://www.railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article
-  - https://irizar-emobility.com/en/events-and-latest-news/news/irizar-e-mobility-carries-on-reaping-success-in-france-they-have-just-signed-a-contract-for-15-irizar-ie-tram-zero-emissions-buses-for-the-city-of-aix-en-provence-lang-en
-  - https://en.wikipedia.org/wiki/Irizar_ie_tram
+  - https://www.irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_EN.pdf
+  - https://irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_ES.pdf
+  - https://railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article
+  - https://commons.wikimedia.org/wiki/Category:Irizar_ie_tram
   review:
     result: approved
     date: '2026-12-22'
@@ -505,39 +533,47 @@ iveco-crossway-le-line-12m-arriva-bratislava:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published.
-    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: low-entry suburban body with a high, straight window line
+    (about 1.45 m) and flush black glazing up to the body-colour roof edge; windscreen with a high lower edge; narrow single-leaf
+    door 1 in the front overhang; double door 2 in the second half of the wheelbase; no door behind the rear axle; louvred
+    engine grille low in the rear overhang; A/C pod over the roof ahead of door 2. Door, axle and pillar positions from the
+    imhd.sk side-view schematic; the Iveco brochure could not be reached (the maker''s site redirects to a blocked host).'
   references:
-  - https://en.wikipedia.org/wiki/Irisbus_Crossway
-  - https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/1009/Iveco-Crossway-LE-12M
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 2
+    rounds: 3
 iveco-daily-rosero-p-city:
   file: vehicles/_schematics/iveco_daily-rosero-p-city.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door positions, entry step height, body shape and the neutral colours are assumed; the 3.95 m wheelbase
-    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 2006-generation Daily cab with a short bonnet, large black
+    bumper and black plastic sill running the full length of the body; raked windscreen meeting a high fibreglass Rosero roof
+    with a rounded front edge; fixed side window over the front wheel; single-leaf entrance door in place of the right cab
+    door, right behind the front wheel; two tall tinted side panes; double door in the rear overhang behind the rear wheels;
+    upright rear. Door, window and axle positions from the imhd.sk side-view schematic; no maker drawing found.'
   references:
-  - https://en.wikipedia.org/wiki/Iveco_Daily
-  - https://imhd.sk/ba/vehicle-type-description/1011/Ro%C5%A1ero-First-FCLEI
+  - https://imhd.sk/ba/popis-typu-vozidla/423/Iveco-Daily-Ro%C5%A1ero-P-City
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 iveco-evadys-12m:
   file: vehicles/_schematics/iveco_evadys-12m.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door positions, entry step height, window layout and the neutral colours are assumed; wheelbase and
-    door widths are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: high-floor intercity coach with a high window line (about
+    1.9 m) and flush black glazing up to the roof edge; the black band sweeps down in a long curve towards door 1 at the front;
+    tall windscreen above a black lower front; single-leaf door 1 in the front overhang; narrow single-leaf door 2 just ahead
+    of the rear axle; luggage-bay flaps between the axles; louvred engine grille in the rear overhang; long A/C pod over the
+    middle of the roof; 6.2 m wheelbase. No dimensioned side drawing found; searched the maker''s site and brochures, operator
+    pages, imhd.sk, the trade press and enthusiast sites (the Iveco site redirects to a blocked host). Door, axle and window
+    positions estimated from side photos against the published length.'
   references:
-  - https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf
-  - https://www.iveco.com/Documents/Irisbus/Technical-sheets/Tourism/EVADYS_HD.pdf
+  - https://imhd.sk/pn/popis-typu-vozidla/1120/Iveco-Evadys
   review:
     result: approved
     date: '2026-12-22'
@@ -547,27 +583,34 @@ iveco-urbanway-12m-bratislava:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published.
-    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: one continuous flush black glazing band from the windscreen
+    to the tall rear corner glass, reaching up to a thin body-colour roof edge; large windscreen with the destination display
+    in the same black band; long A/C pod over the front half of the roof and a small box near the rear; doors in the front
+    overhang, in the second half of the wheelbase (three window bays behind door 1) and behind the rear axle; deep body-colour
+    skirt below a straight window line. Door, axle and pillar positions from the imhd.sk side-view schematic of the DPB vehicles;
+    the Iveco technical sheets could not be reached (the maker''s site redirects to a blocked host).'
   references:
-  - https://fr.wikipedia.org/wiki/Iveco_Bus_Urbanway
+  - https://imhd.sk/ba/popis-typu-vozidla/790/Iveco-Urbanway-12M
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 3
 iveco-urbanway-18m-banska-bystrica:
   file: vehicles/_schematics/iveco_urbanway-18m-banska-bystrica.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, articulation place, door and window positions are assumed; red and white are approximations of the
-    delivery livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: white body with a red lower band (catalogue livery); flush
+    black glazing band reaching up to a thin white roof edge on both sections; tall windscreen; A/C pods near the front of
+    each section; door 1 in the front overhang, door 2 mid-wheelbase, the joint right behind the middle axle, a short pane
+    then door 3, door 4 behind the rear axle. Door, axle and joint positions from the imhd.sk side-view schematic; the Iveco
+    technical sheets could not be reached (the maker''s site redirects to a blocked host).'
   references:
-  - https://fr.wikipedia.org/wiki/Iveco_Bus_Urbanway
+  - https://imhd.sk/bb/popis-typu-vozidla/862/Iveco-Urbanway-18M
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 4
 jr-central-n700s:
   file: vehicles/_schematics/hitachi_jr-central-n700s.svg
   author: MobSimLab contributors
@@ -612,38 +655,50 @@ karsan-atak-poprad:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions and the neutral colours are assumed; wheelbase and floor height are published.
-    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: short 8.2 m midibus with a rounded roof edge; flush black
+    glazing band with a straight lower edge that dips down to the low windscreen, followed by the Atak''s signature light
+    stripe curving under the windscreen; single-leaf door 1 in the short front overhang, double door 2 just ahead of the rear
+    axle; louvred engine grille in the rear overhang; small A/C unit. Door positions checked against the dimensioned side
+    view of the e-ATAK (same body) in the official Karsan catalogue; axles from the catalogue data.'
   references:
-  - https://imhd.sk/tatry/vehicle-type-description/866/Karsan-Atak
-  - https://cdn.karsan.com/Delivery/Public/File/Atak_Diesel_Brochure_EN.pdf
+  - https://cdn.karsan.com/Delivery/Public/File/e-atak-catalog-30-10-25-en_bu7tac8e5w.pdf
+  - https://imhd.sk/tatry/popis-typu-vozidla/866/Karsan-Atak
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 3
 karsan-e-jest:
   file: vehicles/_schematics/karsan_e-jest.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: One side door, its position, the entry height, body shape and the neutral colours are assumed; axle positions are
-    published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: very short body with a short sloping nose and a big raked
+    windscreen rising almost to the roof; driver''s side window over the front wheel; double door directly behind the front
+    axle; a narrower pane and a large pane behind it; rounded roof edges with a low A/C unit near the rear; deep grey front
+    bumper and a thin grey sill; small van wheels and a short rear overhang with an upright, rounded rear. Door, window and
+    axle positions from the dimensioned side view in the official Karsan e-JEST catalogue.'
   references:
-  - https://en.wikipedia.org/wiki/Karsan_Jest
+  - https://cdn.karsan.com/Delivery/Public/File/e-jest-catalog-15-6-26-en_57p9dodpp5.pdf
+  - https://www.karsan.com/en-gb/electric-bus/e-jest/e-jest-specs
+  - https://commons.wikimedia.org/wiki/Category:Karsan_e-Jest
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 king-long-xmq6127:
   file: vehicles/_schematics/king-long_xmq6127.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed;
-    the 6 m wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: high-floor 12 m coach with a deep rounded front cap above
+    a big windscreen that drops low over the bumper; glazing band from about 1.85 m up to a curved roof edge; tall body-colour
+    skirt with luggage-bay flaps between the axles; door 1 ahead of the front axle and a centre door between the axles; long
+    rear overhang with an engine grille and a short rear corner pane. No dimensioned side drawing found; searched the maker''s
+    site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated
+    from side photos against the published length.'
   references:
   - https://www.chinabuses.com/english/spotlight/kinglong005.htm
-  - https://www.busandcoachbuyer.com/?p=9168
+  - https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6127
   review:
     result: approved
     date: '2026-12-22'
@@ -667,53 +722,67 @@ man-lions-city-12c-presov:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, floor height, door and window positions and the neutral colours are assumed; the wheelbase is published.
-    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: current-generation Lion''s City with flush black glazing
+    reaching right up to a thin body-colour roof edge; the black band runs low (about 1 m) along the whole side, leaving only
+    body-colour arch surrounds that bulge up into it and the skirt; tall windscreen with an integrated destination display
+    and a dark lower front; rounded roof visor over the windscreen; door 1 in the front overhang, door 2 ahead of the rear
+    axle, door 3 behind it; flat roof with a fairing over the rear end only. Door, axle and pillar positions from the Lion''s
+    City 12 E side view (same body) in the official MAN brochure.'
   references:
-  - https://imhd.sk/po/vehicle-type-description/1142/MAN-Lion-s-City-12C
-  - https://man.eu/ntg_media/media/si/content_medien/doc/bw_master/bus_1/datenblaetter/man_lions_city_12.pdf
+  - https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf
+  - https://imhd.sk/po/popis-typu-vozidla/1142/MAN-Lion-s-City-12C
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 man-lions-city-18-magdeburg:
   file: vehicles/_schematics/man_lions-city-18-magdeburg.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Axle positions, articulation place, floor height, door and window positions and the neutral colours are assumed. Items
-    1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: current Lion''s City styling: flush black glazing from a
+    thin body-colour roof edge down to about 1 m on both sections, with body-colour arch surrounds bulging up into it; tall
+    windscreen with an integrated destination display and a rounded visor; door 1 in the front overhang, door 2 between the
+    front and middle axles, the joint behind the middle axle, a short pane then door 3 and door 4 behind the rear axle; hybrid
+    fairing over the rear end of the roof. Door, axle, joint and pillar positions from the Lion''s City 18 E side view (same
+    body) in the official MAN brochure; length and door count from the MVB type sheet.'
   references:
+  - https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf
   - https://mvbnet.de//files/2024/06/2024_mvb_typenblaetter-Glenkbusse_A4_2024.pdf
-  - https://www.man.eu/ntg_media/media/nl/content_medien/doc/bw_master/bus_1/datenblaetter/20201110_Bus_Datenblatt_18E.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 mercedes-benz-capacity:
   file: vehicles/_schematics/mercedes-benz_capacity.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and
-    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 19.5 m two-section body, Citaro facelift front with roof
+    dome, separate rounded-corner side panes, door 1 in the front overhang, door 2 just ahead of the middle axle, door 3 right
+    behind the joint, tandem rear axles (1.6 m apart) with door 4 behind them, louvred engine bay with a pane above at the
+    rear. Door, axle, joint and window positions from the dimensioned side view in the official Mercedes-Benz CapaCity facts
+    sheet; door 3 is kept right behind the joint as on the Bratislava vehicles (the sheet shows the newer model).'
   references:
-  - https://de.wikipedia.org/wiki/Mercedes-Benz_CapaCity
-  - https://www.mercedes-benz-bus.com/int/en/models/capacity.html
+  - https://www.mercedes-benz-bus.com/int/en/models/capacity/facts-capacity.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/428/Mercedes-Benz-CapaCity
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 3
 mercedes-benz-citaro-c2-k-poprad:
   file: vehicles/_schematics/mercedes-benz_citaro-c2-k-poprad.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Door and window positions and the neutral colours are assumed; front overhang, wheelbase and floor height are published.
-    Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: short C2 body with the 4.4 m wheelbase and long rear overhang,
+    raised roof caps front and rear, flush glazing almost to the roof, window line rising over the arches, two double doors
+    (front overhang and just ahead of the rear axle), three panes behind the rear axle; neutral colours (no livery in the
+    catalogue). Door and axle positions from the dimensioned Citaro K side view in the official Mercedes-Benz Citaro facts
+    sheet.'
   references:
-  - https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf
-  - https://tplitalia.it/produttori/Mercedes-Benz/MB_Citaro_Facelift_K_scheda_tecnica_eng.pdf
+  - https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf
+  - https://imhd.sk/tatry/popis-typu-vozidla/1015/Mercedes-Benz-Citaro-C2-K
   review:
     result: approved
     date: '2026-12-22'
@@ -723,10 +792,14 @@ mercedes-benz-citaro-c2-poprad:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions are assumed; white and blue are approximations of the delivery livery. Items
-    1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: raised white roof cap over the front (A/C) and over the
+    engine at the rear, flush black glazing reaching almost to the roof between them, the C2 window line rising over each
+    wheel arch, white arch surrounds breaking the blue lower body, tall upright windscreen, three double doors (front overhang,
+    mid-wheelbase, rear overhang) and a short rear pane. Door and axle positions from the dimensioned side view in the official
+    Mercedes-Benz Citaro facts sheet.'
   references:
-  - https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf
+  - https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf
+  - https://imhd.sk/tatry/popis-typu-vozidla/954/Mercedes-Benz-Citaro-C2
   review:
     result: approved
     date: '2026-12-22'
@@ -736,22 +809,31 @@ mercedes-benz-ecitaro-zvb:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Three doors, their positions, the roof battery packs and the neutral colours are assumed; axle positions and entry
-    height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: eCitaro front with a rounded dome cap over a large, nearly
+    upright windscreen and a dark lower front; smooth full-length roof cover hiding the batteries and A/C, rising straight
+    from the side wall; flush black glazing reaching up to the roof cover with a straight lower edge (as on the official side
+    view), above a light stripe that dips between the wheel arches and sweeps up over them; body-colour lower side; door 1
+    in the front overhang, door 2 mid-wheelbase and door 3 behind the rear axle. Door, axle and window-line positions from
+    the dimensioned side view in the official Mercedes-Benz eCitaro facts sheet; length and wheelbase from the ZVB data sheet.'
   references:
-  - https://www.zvb.ch/fileadmin/Files/ZVB/Bilder_nach_Seitenstruktur/Ueber-uns/Presse-PR/Medienmitteilungen/Technische_Daten_eCitaro.pdf
   - https://www.mercedes-benz-bus.com/int/en/models/ecitaro/facts-ecitaro.pdf
+  - https://www.zvb.ch/fileadmin/Files/ZVB/Bilder_nach_Seitenstruktur/Ueber-uns/Presse-PR/Medienmitteilungen/Technische_Daten_eCitaro.pdf
+  - https://commons.wikimedia.org/wiki/Category:Mercedes-Benz_eCitaro
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 3
 mercedes-benz-sprinter-416-cdi-minibus:
   file: vehicles/_schematics/mercedes-benz_sprinter-416-cdi-minibus.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door position, entry step height, body shape and the neutral colours are assumed; the 4.025 m wheelbase
-    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: first-generation (T1N) Sprinter van profile with a short
+    sloping bonnet, steeply raked windscreen and a high roof that rises above the cab; cab door with its own window over the
+    front wheel; outward-opening double passenger door directly behind the cab; band of square side windows; small van wheels;
+    upright rear with a short rear overhang behind the rear axle; dark front bumper wrapping round to the front wheel. No
+    dimensioned side drawing found; searched the maker''s site and brochures, operator pages, imhd.sk, the trade press and
+    enthusiast sites. Door, axle and window positions estimated from side photos against the published length.'
   references:
   - https://imhd.sk/ba/popis-typu-vozidla/219/Mercedes-Benz-Sprinter
   review:
@@ -787,30 +869,37 @@ otokar-e-kent-c-12:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions, roof battery packs and the neutral colours are assumed; wheelbase and floor
-    height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: tall front cap that sweeps down from the top of the very
+    large windscreen to the side roof edge just behind door 1, outlined by a body-colour band; low battery housing along most
+    of the roof; flush black glazing band in which the first pane behind door 1 has a large rounded front corner; wide body-colour
+    C-frame around the rear corner; doors in the front overhang, mid-wheelbase and behind the rear axle. The official Otokar
+    KENT brochure has only small side icons (not to scale), used for the door layout; no dimensioned drawing found. Axle positions
+    from the published overhangs and wheelbase; doors placed from imhd.sk photos.'
   references:
+  - https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf
   - https://imhd.sk/ba/popis-typu-vozidla/1134/Otokar-e-Kent-C-12
-  - https://www.otokar.si/uploads/media/Datasheet_Kent_C_0126.pdf
-  - https://www.otokarbulauto.com/assets/docs/Otokar-KENT-C-Bulauto-2021-EN.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 otokar-kent-c-18-75:
   file: vehicles/_schematics/otokar_kent-c-18-75.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and
-    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: very deep black band (glazing plus black panels) running
+    down to about 0.95 m on both sections, with body-colour wheel-arch surrounds rising into it and a body-colour skirt; thin
+    body-colour roof edge; two separate A/C and roof units on the front section and two on the rear; tall windscreen; door
+    1 in the front overhang, door 2 just ahead of the middle axle, the joint right behind it, door 3 just ahead of the rear
+    axle and door 4 behind it. The official Otokar KENT brochure has only small side icons (not to scale), used for the door
+    and joint layout; no dimensioned drawing found. Positions estimated from imhd.sk photos against the published length.'
   references:
-  - https://imhd.sk/ba/popis-typu-vozidla/997/Otokar-Kent-C-18-75
   - https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/997/Otokar-Kent-C-18-75
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 pesa-swing-120na-warsaw:
   file: vehicles/_schematics/pesa_swing-120na-warsaw.svg
   author: MobSimLab contributors
@@ -831,24 +920,35 @@ scania-citywide-lf-12-cng-zvolen:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Axle positions, door and window positions, the roof gas tank housing and the neutral colours are assumed; floor height
-    is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: tall CNG tank housing covering the roof from just behind
+    the windscreen to beyond the middle door, then a lower sloped fairing over the rear; sharp roof edge overhanging the flat
+    windscreen; flush black glazing band from the roof edge down to a straight window line; doors in the front overhang, in
+    the second half of the wheelbase and behind the rear axle; plain body-colour lower side. Door and axle positions from
+    the 2-2-2 door-layout side view in the official Scania Citywide LF brochure.'
   references:
-  - https://en.wikipedia.org/wiki/Scania_Citywide
+  - https://www.scania.com/content/dam/www/market/master/products/buses-and-coaches/pdfs/product-brochure-scania-citywide-lf.pdf
+  - https://imhd.sk/zv/popis-typu-vozidla/1067/Scania-Citywide-LF-12M-CNG
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 setra-s-531-dt:
   file: vehicles/_schematics/setra_s-531-dt.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Two doors and their positions, entry step height, window layout and the neutral colours are assumed; axle positions
-    are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 14 m double-deck coach with tandem rear axles; very tall,
+    steeply raked one-piece front with a black glazed upper-deck screen running down into the lower windscreen; continuous
+    black upper-deck glazing band; black lower-deck glazing from door 1 back to door 2, which sits just ahead of the tandem
+    rear axles; door 1 ahead of the front axle; low body-colour skirt; louvred engine grille in the rear. Axle positions from
+    the overhangs and wheelbases in the official Setra TopClass DT facts sheet (2,705 mm front, 6,700 and 1,350 mm, 3,245
+    mm rear); the sheet has no side drawing, so door and window positions are estimated from photos.'
   references:
-  - https://www.setra-bus.com/en_DE/models/tc-dt-models/models/facts-TopClass-500-S-531-DT-Modell.html
-  - https://www.daimlertruck.com/en/newsroom/pressrelease/a-treat-for-passengers-modern-interior-design-safe-and-convenient-stairs-innovative-and-comfortable-washroom-34323699
+  - https://www.setra-bus.com/int/en/models/tc-dt-models/facts-tc-dt-models.pdf
+  - https://www.daimlertruck.com/en/newsroom/pressrelease/technical-data-and-equipment-of-the-setra-s-531-dt-nu-dt-5311-42758242
+  - https://www.legislation.gov.uk/eudr/1992/6/pdfs/eudr_19920006_2002-12-04_en.pdf
+  - https://www.setra-bus.com/de/de/models/tc-dt-models/facts-tc-dt-models.pdf
+  - https://commons.wikimedia.org/wiki/Category:Setra_S_531_DT
   review:
     result: approved
     date: '2026-12-22'
@@ -1196,38 +1296,52 @@ skoda-26-tr-solaris-zilina:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions and the pole base place are assumed; white and green are approximations
-    of the DPMŽ colours. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: New Urbino 12 body with the black glazed fin rising from
+    the windscreen to the roof over door 1; continuous black glazing band; long equipment fairing on the roof with the trolley-pole
+    bases at its rear end over the rear axle; the two poles lying back along the roof to the retaining hooks on a roof rack
+    above the rear end; doors in the front overhang, between the axles and behind the rear axle; white body with a green lower
+    band (catalogue livery). Door, axle, pillar and roof-equipment positions from the side view in the official Škoda 26Tr
+    product sheet.'
   references:
-  - https://sk.wikipedia.org/wiki/%C5%A0koda_26Tr_Solaris
+  - https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_26tr_12M_Produktovy-list_Skoda_A4_CZ_01_PREVIEW.pdf
+  - https://imhd.sk/za/popis-typu-vozidla/854/%C5%A0koda-26-Tr-Solaris
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 skoda-27-tra-solaris:
   file: vehicles/_schematics/skoda_27-tra-solaris.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, articulation place, door and window positions, the pole base and battery housing places and the neutral
-    colours are assumed; wheelbases and floor height are published. Items 1 and 4 to 9 checked against text only (no photo
-    could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: New Urbino 18 trolleybus body with the black glazed fin
+    over door 1; a large equipment fairing over the front section that rises towards the joint and ends at the joint; a rounded
+    housing just behind the joint carrying the trolley-pole bases; the poles lying back over the rear section to the hooks
+    on a roof rack above the rear end; door 1 in the front overhang, door 2 ahead of the middle axle, a window then the wide
+    joint, a window then door 3 ahead of the rear axle, door 4 behind the rear axle. Door, axle, joint and roof-equipment
+    positions from the side view in the official Škoda 27Tr product sheet, scaled to the catalogue length.'
   references:
-  - https://en.wikipedia.org/wiki/%C5%A0koda_27Tr_Solaris
+  - https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_27tr_18M_jeden_motor_Produktovy-list_Skoda_A4_CZ_01_PREVIEW.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/1032/%C5%A0koda-27-Tr-Solaris
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 skoda-30-tr-sor:
   file: vehicles/_schematics/skoda_30-tr-sor.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions, the pole base place and the neutral colours are assumed; wheelbase and
-    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: SOR NB 12 based body with an upright front and very large
+    windscreen; four doors: narrow single-leaf door 1 in the front overhang, door 2 right behind the front axle, door 3 just
+    ahead of the rear axle, door 4 behind it; low roof box behind the windscreen, then a tall boxy traction-equipment housing
+    over the middle of the roof with the trolley-pole bases at its rear end above the rear axle; poles lying back to the hooks
+    over the rear end; black glazing band with a straight lower edge; plain lower body. Axle positions from the official Škoda
+    Electric rescue handbook (figure 61, 30Tr); that figure shows the 3-door version, so the four doors of the Bratislava
+    vehicles are placed from imhd.sk photos.'
   references:
-  - https://en.wikipedia.org/wiki/%C5%A0koda_30Tr_SOR
-  - https://en.wikipedia.org/wiki/SOR_NB_12
+  - https://admin.skodagroup.com/wp-content/uploads/2021/06/Skoda-Electric-Prirucka-zachranare-trolejbusy.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/738/%C5%A0koda-30-Tr-SOR
   review:
     result: approved
     date: '2026-12-22'
@@ -1237,13 +1351,15 @@ skoda-solaris-trollino-24:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, articulation places, door and window positions, the pole base and battery housing places and the neutral
-    colours are assumed; wheelbases and floor height are published. Items 1 and 4 to 9 checked against text only (no photo
-    could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 24.7 m three-section New Urbino trolleybus with two joints
+    and four axles; full-length raised equipment and battery fairings over the front and middle sections; trolley-pole bases
+    on a short raised cap at the front of the rear section, a low roof box behind them, with the poles lying back to the hooks
+    on a roof rack over the rear end; black glazed fin over door 1; door 2 mid-wheelbase, door 3 at the front of the middle
+    section ahead of its axle, door 4 in the rear section ahead of the rear axle and door 5 behind it. Door, axle and joint
+    positions from the side view in the official Škoda 38Tr product sheet.'
   references:
-  - https://www.skodagroup.com/reference/skoda-solaris-24m
-  - https://vision-mobility.de/en/news/bratislava-orders-16-solaris-trollino-24-99234.html
-  - https://en.wikipedia.org/wiki/Solaris_Trollino
+  - https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_38tr_24M_Produktovy-list_Skoda_A4_CZ_PREVIEW.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/1033/%C5%A0koda-Solaris-Trollino-24
   review:
     result: approved
     date: '2026-12-22'
@@ -1253,51 +1369,66 @@ solaris-urbino-12-electric-stoag:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Axle positions, three doors and their positions, floor height, the roof pantograph's place, roof battery packs and
-    the neutral colours are assumed. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: third-generation Urbino body (rounded front with the black-framed
+    windscreen sweeping up into a black destination band); large smooth body-colour battery fairing on the roof that starts
+    behind the windscreen, is tallest over the front half and runs back over the rear; roof contact rails for the stop''s
+    charging hood over the rear axle; black glazing band from the roof edge down to about 1.3 m; door 1 in the front overhang,
+    door 2 just ahead of the rear axle and door 3 behind it. No dimensioned side drawing found; searched the maker''s site
+    and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated
+    from side photos against the published length and the STOAG data.'
   references:
-  - https://en.wikipedia.org/wiki/Solaris_Urbino_12_electric
+  - https://www.stoag.de/en/stoag/elektromobilitaet/technische-daten.html
+  - https://commons.wikimedia.org/wiki/Category:Solaris_Urbino_12_electric
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 solaris-urbino-12-hydrogen:
   file: vehicles/_schematics/solaris_urbino-12-hydrogen.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions, the roof tank and fuel-cell housings and the neutral colours are assumed;
-    wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: raised roof line along the whole bus (hydrogen tank housing)
+    with the side of the housing finished in black from the windscreen back to a long slanted edge over the rear axle; body-colour
+    rear cap behind that edge with three vent slots; flush black glazing band with a straight lower edge; Solaris door 1 in
+    the front overhang, door 2 between the axles and door 3 directly behind the rear axle; large black rear glass; small step-up
+    over the windscreen. Axle positions from the overhangs and wheelbase in the Solaris specification (2.7 m front, 5.9 m,
+    3.4 m rear); door positions from the imhd.sk side-view schematic; no maker side drawing found.'
   references:
-  - https://en.wikipedia.org/wiki/Solaris_Urbino_12_hydrogen
+  - https://www.solarisbus.com/public/assets/Biuro_prasowe/UITP_PR/Technical_specification_Solaris_Urbino_12_hydrogen_en.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/1054/Solaris-Urbino-12-hydrogen
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 solaris-urbino-18-gen4:
   file: vehicles/_schematics/solaris_urbino-18-gen4.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, articulation place, door and window positions and the neutral colours are assumed; wheelbases and
-    floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features:  Door, axle and joint positions from the official Solaris
+    dimensioned side view (overhangs 2.7 and 3.4 m, wheelbases 5.9 and 6.0 m).'
   references:
-  - https://en.wikipedia.org/wiki/Solaris_Urbino_18
-  - https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_03_27_Elekbu2023/Technical_details_Solaris_Urbino_18_electric.pdf
+  - https://www.solarisbus.com/public/assets/content/pojazdy/2024/Solaris_Urbiono_18_electric_omnibusspiegel.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/948/Solaris-New-Urbino-18
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 sor-ns-12-electric:
   file: vehicles/_schematics/sor_ns-12-electric.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, floor height, door and window positions, roof battery packs and the neutral colours are assumed; the
-    wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: bulging, rounded front whose profile curves back strongly
+    at the top into a light visor band, wrapped by a light C-shaped band down to the bumper; deep body-colour roof fairing
+    hiding the batteries along the whole bus above a flush black glazing band; black band dropping down around the front wheel
+    arch behind door 1; door 1 in the front overhang, door 2 between the axles and door 3 behind the rear axle; rounded rear
+    corner. The official SOR brochure has a plan view only, used for the door openings along the side; no side drawing found,
+    so heights and window positions are estimated from imhd.sk photos.'
   references:
-  - https://imhd.sk/ba/vehicle-type-description/861/SOR-NS-12-Electric
   - https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/861/SOR-NS-12-Electric
   review:
     result: approved
     date: '2026-12-22'
@@ -1307,12 +1438,14 @@ sor-tns-12:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, door and window positions, the pole base and battery housing places and the neutral colours are assumed;
-    wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: SOR NS-generation body with a bulging rounded front and
+    a black glazed dome that sweeps back from the windscreen over the front of the roof; very deep black side band reaching
+    down to the arch tops, with only a body-colour skirt and arch rims below; full-length roof fairing, raised over the middle,
+    carrying the trolley-pole bases at its rear end, poles lying back to the hooks on a rack over the rear end; door 1 in
+    the front overhang, door 2 between the axles, door 3 behind the rear axle. Door and axle positions from the imhd.sk side-view
+    schematic; SOR publishes only plan views and the Prešov operator documents have no drawing.'
   references:
-  - https://bratislava.sk/en/blog/bratislava-transport-company-dpb-improves-passenger-comfort-with-new-short-trolleybuses-entering-service-from-29-march
-  - https://imhd.sk/po/vehicle-type-description/1066/SOR-TNS-12
-  - https://smlouvy.gov.cz/smlouva/soubor/32266787/RD_P%C5%99%C3%ADloha%20%C4%8D.%204_Specifikace%20elektrobus%C5%AF.pdf
+  - https://imhd.sk/ba/popis-typu-vozidla/1036/SOR-TNS-12
   review:
     result: approved
     date: '2026-12-22'
@@ -1647,12 +1780,19 @@ van-hool-exquicity-24-hybrid:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Articulation places, door and window positions, the nose shape, the roof fairing, the exhaust place and the neutral
-    colours are assumed; axle positions and boarding height are published. Items 1 and 4 to 9 checked against text only (no
-    photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: three-section 23.8 m tram-look bus; tall rounded nose with
+    the windscreen sweeping into the roof and a dark lower front; all four wheels hidden behind body-colour semicircular wheel
+    spats; deep black band from just under the roof down to about 0.65 m on all sections; body-colour lower body; full-length
+    smooth roof fairing hiding the hybrid gear; door 1 right behind the front wheel, door 2 mid front section, one door in
+    the middle and one in the rear section. No dimensioned side drawing found; searched the maker''s site and brochures, operator
+    pages, imhd.sk, the trade press and enthusiast sites (the Van Hool folder sits on a blocked host). Door, axle and window
+    positions estimated from side photos against the published length.'
   references:
+  - https://www.urban-transport-magazine.com/en/?p=5709
+  - https://www.vanhool.be/sites/default/files/inline-files/folder_Exquicity2022_screen.pdf
+  - https://www.vanhool.com/en/vehicles/public-transport/trolley/exquicity24-trolley
+  - https://commons.wikimedia.org/wiki/Category:Van_Hool_ExquiCity_24
   - https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity
-  - https://www.vanhool.com/en/vehicles/public-transport/batteryelectric/exquicity24-electric
   review:
     result: approved
     date: '2026-12-22'
@@ -1752,56 +1892,75 @@ yutong-e12:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, two doors and their positions, floor height, roof battery packs and the neutral colours are assumed;
-    the wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: tall squared battery pod with vent louvres from 1.6 to 5.5
+    m and a lower pod directly behind it ending just past the rear axle, leaving the rear overhang roof clear; upright front
+    with a large windscreen and a black destination band; separate driver''s window; deep black glazing band whose lower edge
+    sits high (about 1.55 m); door 1 in the front overhang and door 2 between the axles; louvred service hatch in the rear
+    corner. No dimensioned side drawing found; searched the maker''s site and brochures, operator pages, imhd.sk, the trade
+    press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.'
   references:
-  - https://landtransportguru.net/yutong-e12
-  - https://en.wikipedia.org/wiki/Yutong_E10
+  - https://en.yutong.com/products/E12.shtml
+  - https://en.yutong.com/products/ZK6128BEVG.shtml
+  - https://commons.wikimedia.org/wiki/Category:Yutong_E12
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 yutong-ic12e:
   file: vehicles/_schematics/yutong_ic12e.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Two doors and their positions, entry step height, window layout and the neutral colours are assumed; wheelbase and
-    overhangs are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: raised-floor intercity body; tall wrap-round windscreen
+    with a black upper band; door 1 in the front overhang with an entry staircase; a tall black pane behind door 1 whose bottom
+    edge curves down towards the front wheel; glazing band from about 1.55 m to the roof; low smooth battery fairing along
+    almost the whole roof; door 2 just ahead of the rear axle; long body-colour skirt with service flaps between the axles.
+    No dimensioned side drawing found; searched the maker''s site and brochures, operator pages, imhd.sk, the trade press
+    and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.'
   references:
+  - https://en.yutong.com/products/IC12E.shtml
   - https://en.yutong.com/products/IC12E_2026-param.shtml
-  - https://en.yutong.com/products/IC12E_2026.shtml
+  - https://en.yutong.com/z/2026NME/images/pdf/IC12E.pdf
+  - https://commons.wikimedia.org/wiki/Category:Yutong_IC12E
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 2
+    rounds: 1
 yutong-t15e:
   file: vehicles/_schematics/yutong_t15e.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed;
-    wheelbases are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 15 m high-deck coach with tandem rear axles; tall, steeply
+    raked one-piece windscreen sweeping into the roof; deep black glazing band whose lower edge dips down at the front behind
+    the windscreen and runs level at about 2.3 m along the side; very tall body-colour lower side with luggage-bay flaps between
+    the axles; raised roof section from 3 m back to the rear; door 1 in the front overhang and door 2 in the middle of the
+    wheelbase. No dimensioned side drawing found; searched the maker''s site and brochures, operator pages, imhd.sk, the trade
+    press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.'
   references:
-  - https://en.yutong.com/products/T15E-param.shtml
   - https://www.yutong.co.nl/products/T15E-param.shtml
+  - https://commons.wikimedia.org/wiki/Category:Yutong_T15E
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 1
+    rounds: 2
 yutong-u12dd:
   file: vehicles/_schematics/yutong_u12dd.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Three doors as in Singapore's current double-deck layout; axle count and positions, door positions, floor height and
-    the window layout are assumed; the green is an approximation of the Singapore livery. Items 1 and 4 to 9 checked against
-    text only (no photo could be opened).
+  note: 'Drawn by hand for this vehicle. Distinguishing features: three-axle double-decker with tandem rear axles; upright
+    front with a big upper-deck screen above a destination band and a large lower windscreen; upper-deck glazing band with
+    a rounded front corner; deep body-colour band between decks; lower-deck glazing band; two doors as on all Singapore kerb-side
+    photos: front door ahead of the front axle and centre door just ahead of the tandem axles; vent grille on the upper rear
+    corner; Singapore "Lush Green" body colour (catalogue livery). No dimensioned side drawing found; searched the maker''s
+    site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated
+    from side photos against the published length.'
   references:
-  - https://landtransportguru.net/first-glimpses-yutong-u12dd-singapore/
-  - https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/12/news-releases/more-electric-buses-to-be-deployed-from-end-2026.html
-  - https://en.wikipedia.org/wiki/Yutong_U11DD
+  - https://landtransportguru.net/yutong-e12dd/
+  - https://landtransportguru.net/news-lush-green-chosen-for-the-singapore-bus/
   - https://en.yutong.com/products/U12DD.shtml
+  - https://commons.wikimedia.org/wiki/Category:Yutong_buses_in_Singapore
   review:
     result: approved
     date: '2026-12-22'

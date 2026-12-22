@@ -205,11 +205,12 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door and window positions, the nose shape, the roof fairing over the batteries and the neutral colours are assumed; axle positions and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tram-like nose with a strongly convex profile and a huge wrap-round windscreen curving into the roof; light frame band outlining the nose; rounded rear; one continuous black glazing band with a rounded top line; large rounded wheel arches; door 1 just behind the windscreen ahead of the front axle, a wide door 2 between the axles and door 3 behind the rear axle; smooth full-length roof fairing over the batteries. Axle positions from the official Irizar data sheet (wheelbase 5,955 mm, overhangs 2,805 and 3,400 mm); the sheet has seat plans only, so doors and windows are estimated from photos.",
     "references": [
-      "https://www.railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article",
-      "https://irizar-emobility.com/en/events-and-latest-news/news/irizar-e-mobility-carries-on-reaping-success-in-france-they-have-just-signed-a-contract-for-15-irizar-ie-tram-zero-emissions-buses-for-the-city-of-aix-en-provence-lang-en",
-      "https://en.wikipedia.org/wiki/Irizar_ie_tram"
+      "https://www.irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_EN.pdf",
+      "https://irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_ES.pdf",
+      "https://railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article",
+      "https://commons.wikimedia.org/wiki/Category:Irizar_ie_tram"
     ],
     "review": {
       "result": "approved",
