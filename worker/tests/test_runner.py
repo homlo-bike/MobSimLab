@@ -186,6 +186,45 @@ def test_a_resumed_simulation_goes_on_with_the_next_step(monkeypatch: Any) -> No
     assert settled["result"].obj["parts"] == ["road-am", "road-pm"]
 
 
+def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypatch: Any) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["road 1", "road 2", "zones only"])
+    demand: list[Any] = []
+
+    def demand_job(network: Any, lines: Any, settings: Any, reporter: Any) -> Any:
+        demand.append((lines, settings))
+        return "done", {"totals": {"trips": 10}}, []
+
+    monkeypatch.setattr(runner, "run_demand_job", demand_job)
+    roads: list[Any] = []
+
+    def road(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        roads.append(tiles)
+        return "done", {}, None
+
+    conn = SimulationConn()
+    conn.pause = False
+    take = SimulationConn.execute
+
+    def with_demand(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            row = take(conn, sql, params).row
+            settings = {**row[1], "demand": {"values": {"demand.trip_rate.hbw": 1.5}, "quick": True}}
+            lines = '{"rail": null, "road": {"lines": []}, "demand": "{\\"version\\": 1}"}'
+            return Rows((row[0], settings, '{"rail": null, "road_tiles": 2}', lines, row[4], row[5]))
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = with_demand  # type: ignore[method-assign]
+    job = Job(id="00000000-0000-0000-0000-000000000005", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, FakeQueue(), job, threading.Event(), road=road) == "done"  # type: ignore[arg-type]
+    assert demand == [('{"version": 1}', {"values": {"demand.trip_rate.hbw": 1.5}, "quick": True})]
+    # The street peaks take only the street lines' tiles.
+    assert roads == [["road 1", "road 2"], ["road 1", "road 2"]]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["result"].obj["steps_done"][0] == "ridership"
+    assert settled["result"].obj["ridership"] == {"totals": {"trips": 10}}
+
+
 def test_a_taken_job_says_how_long_it_waited_in_the_queue() -> None:
     from mobsim_worker.queue import Queue
 

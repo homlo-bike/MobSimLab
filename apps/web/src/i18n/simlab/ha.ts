@@ -18,6 +18,12 @@ export const simlabHa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Motsi, {day}",
   "simlab.step.capacity": "Iya ɗauka, {period}",
   "simlab.step.road": "Kololuwar titi, {peak}",
+  "simlab.step.ridership": "Yawan fasinjoji",
+  "simlab.ridership.full":
+    "Tafiye-tafiye {trips} a rana, {transit} daga ciki ta sufurin jama'a (yankuna {zones}).",
+  "simlab.ridership.quick":
+    "Kiyasi cikin sauri: tafiye-tafiye {trips} a rana, {transit} daga ciki ta sufurin jama'a (yankuna {zones}, an haɗa su don sauri).",
+  "simlab.ridership.note": "Ba a yi samfurin yawan fasinjoji ba: {note}.",
   "simlab.done": "Kwaikwayo ya kammala.",
   "simlab.paused": "An dakatar da kwaikwayo.",
   "simlab.stopped": "An tsayar da kwaikwayo.",

@@ -17,6 +17,11 @@ export const simlabMr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "हालचाल, {day}",
   "simlab.step.capacity": "क्षमता, {period}",
   "simlab.step.road": "रस्त्यावरील गर्दी, {peak}",
+  "simlab.step.ridership": "प्रवासी संख्या",
+  "simlab.ridership.full": "दररोज {trips} प्रवास, त्यापैकी {transit} सार्वजनिक वाहतुकीने ({zones} विभाग).",
+  "simlab.ridership.quick":
+    "झटपट अंदाज: दररोज {trips} प्रवास, त्यापैकी {transit} सार्वजनिक वाहतुकीने ({zones} विभाग, वेगासाठी एकत्रित).",
+  "simlab.ridership.note": "प्रवासी संख्येचे मॉडेल झाले नाही: {note}.",
   "simlab.done": "सिम्युलेशन पूर्ण झाले.",
   "simlab.paused": "सिम्युलेशन थांबवले आहे.",
   "simlab.stopped": "सिम्युलेशन बंद केले.",

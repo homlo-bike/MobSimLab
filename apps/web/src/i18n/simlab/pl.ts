@@ -18,6 +18,12 @@ export const simlabPl: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Ruch, {day}",
   "simlab.step.capacity": "Pojemność, {period}",
   "simlab.step.road": "Szczyt uliczny, {peak}",
+  "simlab.step.ridership": "Pasażerowie",
+  "simlab.ridership.full":
+    "{trips} podróży dziennie, w tym {transit} transportem publicznym ({zones} stref).",
+  "simlab.ridership.quick":
+    "Szybkie oszacowanie: {trips} podróży dziennie, w tym {transit} transportem publicznym ({zones} stref, połączonych dla szybkości).",
+  "simlab.ridership.note": "Nie zamodelowano pasażerów: {note}.",
   "simlab.done": "Symulacja zakończona.",
   "simlab.paused": "Symulacja wstrzymana.",
   "simlab.stopped": "Symulacja zatrzymana.",

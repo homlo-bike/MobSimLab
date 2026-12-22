@@ -18,6 +18,11 @@ export const simlabKo: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "이동, {day}",
   "simlab.step.capacity": "수용 능력, {period}",
   "simlab.step.road": "도로 피크, {peak}",
+  "simlab.step.ridership": "이용객 수",
+  "simlab.ridership.full": "하루 {trips}회 통행, 그중 대중교통 {transit}회 ({zones}개 존).",
+  "simlab.ridership.quick":
+    "빠른 추정: 하루 {trips}회 통행, 그중 대중교통 {transit}회 ({zones}개 존, 속도를 위해 묶음).",
+  "simlab.ridership.note": "이용객 수를 모델링하지 못했습니다: {note}.",
   "simlab.done": "시뮬레이션이 완료되었습니다.",
   "simlab.paused": "시뮬레이션이 일시 정지되었습니다.",
   "simlab.stopped": "시뮬레이션이 중지되었습니다.",

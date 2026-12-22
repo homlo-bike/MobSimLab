@@ -18,6 +18,12 @@ export const simlabSw: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Mwendo, {day}",
   "simlab.step.capacity": "Uwezo, {period}",
   "simlab.step.road": "Kilele cha barabara, {peak}",
+  "simlab.step.ridership": "Idadi ya abiria",
+  "simlab.ridership.full":
+    "Safari {trips} kwa siku, {transit} kati yake kwa usafiri wa umma (kanda {zones}).",
+  "simlab.ridership.quick":
+    "Makadirio ya haraka: safari {trips} kwa siku, {transit} kati yake kwa usafiri wa umma (kanda {zones}, zimeunganishwa ili kwenda haraka).",
+  "simlab.ridership.note": "Idadi ya abiria haikuigwa: {note}.",
   "simlab.done": "Uigaji umekamilika.",
   "simlab.paused": "Uigaji umesitishwa.",
   "simlab.stopped": "Uigaji umesimamishwa.",

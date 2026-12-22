@@ -5,10 +5,12 @@ import {
   ForbiddenException,
   Get,
   HttpCode,
+  Logger,
   Param,
   Post,
   Req,
   Res,
+  ServiceUnavailableException,
   StreamableFile,
 } from "@nestjs/common";
 import type { Response } from "express";
@@ -20,7 +22,8 @@ import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
 import { replayPart, simulationSettings } from "./sim-lab";
-import { RunsService } from "./runs.service";
+import { ProjectRunsService } from "./project-runs";
+import { type NewSimulationRun, RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
 import { LineDesignService } from "./line-design.service";
 import { parse } from "../http/parse";
@@ -152,6 +155,58 @@ const saveOptionsBody = z.strictObject({
 const fileName = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
 
 /**
+ * Purpose: the Ridership step's input of a simulation with Ridership on: the demand model's input as the Tables
+ * tab's Demand section builds it (`ProjectRunsService.demandRun`), in quick mode for a test of one period
+ * (worker `demand/quick.py`), or why it could not be built. Never throws: a simulation without it runs with the
+ * ridership estimate.
+ */
+export async function ridershipInput(
+  projectRuns: Pick<ProjectRunsService, "demandRun">,
+  actor: ProjectActor,
+  projectId: string,
+  scope: "full" | "period",
+): Promise<Pick<NewSimulationRun, "demand" | "ridershipNote">> {
+  let built: Awaited<ReturnType<ProjectRunsService["demandRun"]>>;
+  try {
+    built = await projectRuns.demandRun(actor, projectId);
+  } catch (e) {
+    // A busy server is said as such, so the simulation is started again later rather than without riders.
+    if (e instanceof ServiceUnavailableException) throw e;
+    // Anything else is logged and named only in general: the builder's errors can carry inner detail, and the
+    // note is saved with the run for every member to read.
+    new Logger("RunsController").warn(`ridership input of project ${projectId}: ${String(e)}`);
+    return { ridershipNote: "the demand model's input could not be built" };
+  }
+  if (built.problem) return { ridershipNote: built.problem };
+  // Held to the same limits as a demand run started from the Demand section or by an agent.
+  const body = demandBody.safeParse({
+    kind: "demand",
+    bundle: built.bundle,
+    values: built.values,
+    summary: built.summary,
+    ...(built.gbfsUrl ? { gbfsUrl: built.gbfsUrl } : {}),
+    ...(built.observed ? { observed: built.observed } : {}),
+  });
+  if (!body.success) {
+    const where = body.error.issues
+      .slice(0, 3)
+      .map((i) => i.path.join("."))
+      .join(", ");
+    return { ridershipNote: `the demand model's input is not valid (${where})` };
+  }
+  const d = body.data;
+  return {
+    demand: {
+      bundle: d.bundle,
+      values: d.values,
+      quick: scope === "period",
+      ...(d.gbfsUrl ? { gbfsUrl: d.gbfsUrl } : {}),
+      ...(d.observed ? { observed: d.observed } : {}),
+    },
+  };
+}
+
+/**
  * Simulation runs of a project, run by the background worker and saved with the project. Project roles are
  * checked in RunsService (Owners and Editors start and stop runs, every member reads them).
  */
@@ -162,6 +217,7 @@ export class RunsController {
     private readonly runs: RunsService,
     private readonly sessions: SessionService,
     private readonly designs: LineDesignService,
+    private readonly projectRuns: ProjectRunsService,
   ) {}
 
   private actor(req: MslRequest): ProjectActor {
@@ -202,7 +258,15 @@ export class RunsController {
   @Requires("projects.read")
   async start(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(startBody, body);
-    return { run: await this.runs.start(this.actor(req), parse(uuid, id), b) };
+    const actor = this.actor(req);
+    const projectId = parse(uuid, id);
+    if (b.kind === "simulation" && b.simulation.checks.ridership) {
+      // Only those who may start a run have the demand model's input built for it.
+      await this.runs.authorizeStart(actor, projectId);
+      const ridership = await ridershipInput(this.projectRuns, actor, projectId, b.simulation.scope.kind);
+      return { run: await this.runs.start(actor, projectId, { ...b, ...ridership }) };
+    }
+    return { run: await this.runs.start(actor, projectId, b) };
   }
 
   /** Purpose: one run with its progress and result. */

@@ -18,6 +18,11 @@ export const simlabDe: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Bewegung, {day}",
   "simlab.step.capacity": "Kapazität, {period}",
   "simlab.step.road": "Straßenspitze, {peak}",
+  "simlab.step.ridership": "Fahrgastzahlen",
+  "simlab.ridership.full": "{trips} Wege am Tag, davon {transit} mit dem ÖPNV ({zones} Zonen).",
+  "simlab.ridership.quick":
+    "Schnelle Schätzung: {trips} Wege am Tag, davon {transit} mit dem ÖPNV ({zones} Zonen, für mehr Tempo zusammengefasst).",
+  "simlab.ridership.note": "Fahrgastzahlen nicht modelliert: {note}.",
   "simlab.done": "Simulation abgeschlossen.",
   "simlab.paused": "Simulation pausiert.",
   "simlab.stopped": "Simulation gestoppt.",

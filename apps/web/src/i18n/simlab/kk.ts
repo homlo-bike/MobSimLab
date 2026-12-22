@@ -18,6 +18,11 @@ export const simlabKk: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Қозғалыс, {day}",
   "simlab.step.capacity": "Сыйымдылық, {period}",
   "simlab.step.road": "Көше шыңы, {peak}",
+  "simlab.step.ridership": "Жолаушылар ағыны",
+  "simlab.ridership.full": "Күніне {trips} сапар, оның {transit} қоғамдық көлікпен (аймақтар: {zones}).",
+  "simlab.ridership.quick":
+    "Жылдам бағалау: күніне {trips} сапар, оның {transit} қоғамдық көлікпен (аймақтар: {zones}, жылдамдық үшін біріктірілген).",
+  "simlab.ridership.note": "Жолаушылар ағыны модельденбеді: {note}.",
   "simlab.done": "Модельдеу аяқталды.",
   "simlab.paused": "Модельдеу кідіртілді.",
   "simlab.stopped": "Модельдеу тоқтатылды.",

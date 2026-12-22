@@ -18,6 +18,11 @@ export const simlabFa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "حرکت، {day}",
   "simlab.step.capacity": "ظرفیت، {period}",
   "simlab.step.road": "اوج خیابان، {peak}",
+  "simlab.step.ridership": "تعداد مسافران",
+  "simlab.ridership.full": "{trips} سفر در روز، {transit} مورد با حمل‌ونقل عمومی ({zones} ناحیه).",
+  "simlab.ridership.quick":
+    "برآورد سریع: {trips} سفر در روز، {transit} مورد با حمل‌ونقل عمومی ({zones} ناحیه، برای سرعت ادغام‌شده).",
+  "simlab.ridership.note": "تعداد مسافران مدل‌سازی نشد: {note}.",
   "simlab.done": "شبیه‌سازی کامل شد.",
   "simlab.paused": "شبیه‌سازی مکث شد.",
   "simlab.stopped": "شبیه‌سازی متوقف شد.",

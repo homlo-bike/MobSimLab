@@ -18,6 +18,12 @@ export const simlabTa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "இயக்கம், {day}",
   "simlab.step.capacity": "கொள்ளளவு, {period}",
   "simlab.step.road": "சாலை உச்சம், {peak}",
+  "simlab.step.ridership": "பயணிகள் எண்ணிக்கை",
+  "simlab.ridership.full":
+    "நாளொன்றுக்கு {trips} பயணங்கள், அவற்றில் {transit} பொதுப் போக்குவரத்தில் ({zones} மண்டலங்கள்).",
+  "simlab.ridership.quick":
+    "விரைவு மதிப்பீடு: நாளொன்றுக்கு {trips} பயணங்கள், அவற்றில் {transit} பொதுப் போக்குவரத்தில் ({zones} மண்டலங்கள், வேகத்துக்காக இணைக்கப்பட்டவை).",
+  "simlab.ridership.note": "பயணிகள் எண்ணிக்கை மாதிரியாக்கப்படவில்லை: {note}.",
   "simlab.done": "உருவகப்படுத்தல் முடிந்தது.",
   "simlab.paused": "உருவகப்படுத்தல் இடைநிறுத்தப்பட்டது.",
   "simlab.stopped": "உருவகப்படுத்தல் நிறுத்தப்பட்டது.",

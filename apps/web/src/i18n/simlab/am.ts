@@ -17,6 +17,11 @@ export const simlabAm: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "እንቅስቃሴ፣ {day}",
   "simlab.step.capacity": "አቅም፣ {period}",
   "simlab.step.road": "የመንገድ ከፍታ፣ {peak}",
+  "simlab.step.ridership": "የተሳፋሪ ብዛት",
+  "simlab.ridership.full": "በቀን {trips} ጉዞዎች፣ ከእነዚህ {transit} በሕዝብ ማመላለሻ ({zones} ዞኖች)።",
+  "simlab.ridership.quick":
+    "ፈጣን ግምት፦ በቀን {trips} ጉዞዎች፣ ከእነዚህ {transit} በሕዝብ ማመላለሻ ({zones} ዞኖች፣ ለፍጥነት የተቧደኑ)።",
+  "simlab.ridership.note": "የተሳፋሪ ብዛት አልተቀረጸም፦ {note}።",
   "simlab.done": "ማስመሰሉ ተጠናቋል።",
   "simlab.paused": "ማስመሰሉ ለአፍታ ቆሟል።",
   "simlab.stopped": "ማስመሰሉ ተቋርጧል።",

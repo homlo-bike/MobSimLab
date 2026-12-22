@@ -1,8 +1,10 @@
+import { gunzipSync } from "node:zlib";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { RunQueue } from "../src/simulation/queue";
+import { roadTiles } from "../src/simulation/road";
 import { RunsService } from "../src/simulation/runs.service";
 import { StreetNetworkService } from "../src/street-network/street-network.service";
 import { createApp, testConfig } from "./support/app";
@@ -98,6 +100,62 @@ describe("simulation street tiles loading", () => {
     expect(run.rows[0].status).toBe("queued");
     expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null, tiles_gz: expect.any(String) });
     expect(tile).toHaveBeenCalled();
+    await su.end();
+  });
+
+  it("runs a simulation without its Ridership step when a zone's streets cannot load", async () => {
+    const project = (
+      await request(app.getHttpServer())
+        .post("/api/projects")
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ name: "Zones", modes: ["bus"] })
+    ).body.project.id as string;
+    // One street line in one city, and a demand zone far from it.
+    const road = { lines: [{ legs: [{ coords: [[8.54, 47.37]] }] }], depots: [] };
+    const demand = JSON.stringify({ version: 1, zones: [{ id: "z0", centroid: [9.4, 47.0] }] });
+    const su = await db.superuser();
+    const { rows } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, input, network, lines, created_by)
+       VALUES ($1, 'simulation', $2, '{"rail":null}', $3, $4) RETURNING id`,
+      [
+        project,
+        JSON.stringify({ demand: { values: {}, quick: true } }),
+        JSON.stringify({ road, demand }),
+        alice.id,
+      ],
+    );
+    const id = rows[0].id as string;
+    const roadTileList = roadTiles(road as never).map(([x, y]) => `${x}/${y}`);
+    vi.spyOn(app.get(StreetNetworkService), "tile").mockImplementation(async (x: number, y: number) => {
+      if (!roadTileList.includes(`${x}/${y}`)) throw new Error("timed out");
+      return '<?xml version="1.0"?><osm version="0.6"></osm>';
+    });
+    const send = vi
+      .spyOn(app.get(RunQueue), "send")
+      .mockResolvedValue("00000000-0000-4000-8000-000000000002");
+    send.mockClear();
+    const runs = app.get(RunsService) as unknown as {
+      requeue(projectId: string, runId: string): Promise<void>;
+    };
+    await runs.requeue(project, id);
+    for (let i = 0; i < 100 && !send.mock.calls.length; i++) await new Promise((ok) => setTimeout(ok, 50));
+
+    // Queued with the street line's tiles alone, and the note that says why there is no Ridership step.
+    expect(send).toHaveBeenCalledTimes(1);
+    const run = await su.query(`SELECT status, input, network, lines FROM simulation.run WHERE id = $1`, [
+      id,
+    ]);
+    expect(run.rows[0].status).toBe("queued");
+    const tiles = JSON.parse(
+      gunzipSync(Buffer.from(JSON.parse(run.rows[0].network).tiles_gz, "base64")).toString(),
+    ) as string[];
+    expect(tiles).toHaveLength(roadTileList.length);
+    expect(JSON.parse(run.rows[0].lines)).not.toHaveProperty("demand");
+    expect(run.rows[0].input).toEqual({
+      ridershipNote: "the streets of the demand model's zones could not be loaded",
+    });
     await su.end();
   });
 });

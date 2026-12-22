@@ -3,6 +3,11 @@
 A simulation runs either one period of a day (a test) or the **full simulation**: every simulation year, every
 day type and the whole service day. It chains the engines the Sim Lab already has, one step at a time:
 
+* ``ridership`` first, when the run has a demand model input (the API adds it when *Ridership* is on): the
+  four-step demand model (``demand/model.py``) on the project's zones and published lines, its quick mode
+  (``demand/quick.py``) in a test of one period. Its whole result is saved as the part ``ridership``
+  and its summary (``RIDERSHIP_SUMMARY``) kept as the simulation's ``ridership``; when the model refuses its
+  input, the rest runs without it and ``ridership_note`` says why.
 * ``calendar``: the rail service of each day type over its service day, with the weather variants, expanded
   over the simulation years (``jobs/calendar.py``). The day figures (vehicle-km, passengers, energy, cost)
   come from the web app; without the ridership estimate the passengers come as null.
@@ -41,8 +46,15 @@ KernelFactory = Callable[..., CapacityKernel]
 #: Runs a road simulation: settings, scenario, street tiles, reporter → outcome, result, gzipped replay.
 RoadRunner = Callable[[Any, Any, list[str], Any], tuple[str, dict[str, Any], bytes | None]]
 
+#: What the simulation's result keeps of the Ridership step's demand model result; the whole is the part
+#: ``ridership``.
+RIDERSHIP_SUMMARY = ("version", "uncalibrated", "zones_count", "totals", "notes", "quick", "calibration")
+
 #: Saves a part of the run (its name and gzipped JSON) as soon as its step is done.
 SavePart = Callable[[str, bytes], None]
+
+#: Runs the demand model for the Ridership step: reporter → outcome, result.
+RidershipRunner = Callable[[Any], tuple[str, dict[str, Any]]]
 
 
 class _StepReporter:
@@ -60,7 +72,9 @@ class _StepReporter:
         return self.outer.should_stop()
 
 
-def steps_of(settings: Mapping[str, Any], has_rail: bool, has_road: bool) -> list[dict[str, Any]]:
+def steps_of(
+    settings: Mapping[str, Any], has_rail: bool, has_road: bool, has_ridership: bool = False
+) -> list[dict[str, Any]]:
     """The steps of a simulation, in the order they run.
 
     Args:
@@ -70,6 +84,7 @@ def steps_of(settings: Mapping[str, Any], has_rail: bool, has_road: bool) -> lis
             ``street_peaks`` (same).
         has_rail: Whether the project has rail service to run.
         has_road: Whether the run has street lines and street tiles for the road simulator.
+        has_ridership: Whether the run has a demand model input for the Ridership step.
 
     Returns:
         Each step's ``key`` (unique, for resuming), ``kind`` and what it runs.
@@ -77,6 +92,9 @@ def steps_of(settings: Mapping[str, Any], has_rail: bool, has_road: bool) -> lis
     checks = settings.get("checks") or {}
     scope = settings.get("scope") or {"kind": "full"}
     steps: list[dict[str, Any]] = []
+    # The riders come first: the steps after them can use them.
+    if has_ridership:
+        steps.append({"key": "ridership", "kind": "ridership"})
     if scope.get("kind") == "period":
         window = {"from_s": float(scope["from_s"]), "to_s": float(scope["to_s"])}
         if has_rail:
@@ -142,6 +160,7 @@ def run_simulation(
     scenario: Mapping[str, Any] | None = None,
     tiles: list[str] | None = None,
     before: Mapping[str, Any] | None = None,
+    ridership: RidershipRunner | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run a simulation, or go on with a paused one.
 
@@ -159,21 +178,24 @@ def run_simulation(
         scenario: The road simulator's scenario (street lines, depots, street setup, traffic), or None.
         tiles: The street tiles the scenario needs.
         before: The result saved when the run was paused: its finished steps are not run again.
+        ridership: Runs the demand model for the Ridership step; None without a demand model input.
 
     Returns:
         ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
-        keys), ``calendar`` (the calendar run's result), ``capacity`` (per period), ``road`` (per street
-        peak, without its replay), ``parts`` (the saved parts' names) and ``verdict`` (the worst of the rail
-        verdicts, or null).
+        keys), ``ridership`` (the summary of the demand model's result, or null), ``calendar`` (the calendar
+        run's result), ``capacity`` (per period), ``road`` (per street peak, without its replay), ``parts``
+        (the saved parts' names), ``ridership_note`` (why the Ridership step did not run, when it did not) and
+        ``verdict`` (the worst of the rail verdicts, or null).
     """
     checks = settings.get("checks") or {}
     has_rail = factory is not None and network is not None
     has_road = road is not None and scenario is not None and bool(tiles)
-    steps = steps_of(settings, has_rail, has_road)
+    steps = steps_of(settings, has_rail, has_road, ridership is not None)
     prior = dict(before or {})
     result: dict[str, Any] = {
         "steps": [{k: v for k, v in s.items() if k != "key"} | {"key": s["key"]} for s in steps],
         "steps_done": list(prior.get("steps_done") or []),
+        "ridership": prior.get("ridership"),
         "calendar": prior.get("calendar"),
         "capacity": dict(prior.get("capacity") or {}),
         "road": dict(prior.get("road") or {}),
@@ -183,6 +205,10 @@ def run_simulation(
         },
         "verdict": prior.get("verdict"),
     }
+    # Why the API could not give the Ridership step its input (the page says so; the riders then come from the
+    # ridership estimate).
+    if settings.get("ridership_note"):
+        result["ridership_note"] = str(settings["ridership_note"])
     params = {k: v for k, v in dict(settings.get("params") or {}).items() if k not in ("from_s", "to_s")}
     frame_s = float(settings.get("frame_s") or DEFAULT_FRAME_S)
     kernels: dict[str | None, CapacityKernel] = {}
@@ -212,7 +238,25 @@ def run_simulation(
         reporter.report(shown, result)
         inner = _StepReporter(reporter, shown, result)
         kind = step["kind"]
-        if kind == "calendar":
+        if kind == "ridership":
+            if ridership is None:  # steps_of leaves the step out without a demand model input
+                continue
+            try:
+                outcome, found = ridership(inner)
+            except (ValueError, RuntimeError) as e:
+                # The demand model refused its input, or this worker has none: the rest of the simulation runs
+                # without it, and the note says why.
+                result["ridership_note"] = str(e)
+            else:
+                if outcome != "done":
+                    return "stopped", result
+                # The whole result is a part of its own; the simulation's result keeps the summary, so each
+                # progress report of the later steps stays small.
+                save_part("ridership", gzip.compress(json.dumps(found).encode()))
+                if "ridership" not in result["parts"]:
+                    result["parts"].append("ridership")
+                result["ridership"] = {k: found[k] for k in RIDERSHIP_SUMMARY if k in found}
+        elif kind == "calendar":
             outcome, cal = run_calendar(
                 calendar_kernel if has_rail else None,
                 {"params": params, "plan": settings["plan"]},
