@@ -158,7 +158,7 @@ export function setGripLabel(el: HTMLElement, text: string | null, warn = false)
   if (sym) sym.style.outline = warn ? `3px solid ${COLORS.warn}` : "";
 }
 
-/** Purpose: switch an end grip between its parallel and tapered symbol, label and hint after a tap. */
+/** Purpose: switch an end grip between its parallel and tapered symbol, label and hint when its end changes. */
 /** How far the shape grips stand out from their point on the map, px, so they stay clear of a small station. */
 export const GRIP_PUSH_PX = 22;
 

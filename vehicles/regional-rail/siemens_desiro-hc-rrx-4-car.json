@@ -34,6 +34,16 @@
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ]
   },
+  "height": {
+    "value": 4.64,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-desiro-hc-double-deck-electrical-multipl"
+    ],
+    "rationale": "Car body height of the Desiro HC platform from Siemens data sheets for other Desiro HC fleets; the RRX sheet gives no height and its side elevation scales to the same height."
+  },
   "weightEmpty": {
     "value": 200,
     "unit": "t",
@@ -172,6 +182,25 @@
     "url": "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_desiro-hc-rrx-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: mixed formation: single-deck end cars and two double-deck middle cars; end cars: rounded Desiro HC nose with a vertical cab-end line, small cab side window, two 1.7 m double doors (8.45 m and 19.35 m from the nose), higher windows over the bogies and lower ones in the 800 mm low-floor middle, roof equipment and the pantograph at the inner end; middle cars: single-level end sections over the bogies under tall roof boxes, a double-deck centre dropped between the bogies, two double doors at its ends with slim upper-deck windows above them, four upper and four lower windows between; each car on its own two bogies. Car lengths, doors, windows, deck heights, bogies, roof equipment and the cab measured from the side elevation in the Siemens RRX data sheet; height 4.64 m from the Siemens Desiro HC data sheets. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf",
+      "https://de.wikipedia.org/wiki/DB-Baureihe_462",
+      "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Four-car unit: single-deck powered end cars and two double-deck trailers (Bo'Bo'+2'2'+2'2'+Bo'Bo'). 400 seats (36 first class); total = seats (no standing figure published). Access height 800 mm at the end cars and 730 mm at the middle cars; floorHeightMm holds 730. Weight 200 t. In operation since the end of 2018.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

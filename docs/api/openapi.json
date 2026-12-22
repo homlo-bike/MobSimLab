@@ -11554,6 +11554,28 @@
                                       "minimum": 0,
                                       "maximum": 200
                                     },
+                                    "accel_ms2": {
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 3
+                                    },
+                                    "decel_ms2": {
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 5
+                                    },
+                                    "wheel_power_kw": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 1,
+                                          "maximum": 2000
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
                                     "sections": {
                                       "minItems": 1,
                                       "maxItems": 12,
@@ -12904,6 +12926,85 @@
                             ],
                             "additionalProperties": false
                           },
+                          "level_crossings": {
+                            "maxItems": 500,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "way": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "street": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "lonlat": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -85,
+                                      "maximum": 85
+                                    }
+                                  ],
+                                  "items": false,
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                "protection": {
+                                  "type": "string",
+                                  "enum": [
+                                    "barriers",
+                                    "traffic_signals"
+                                  ]
+                                },
+                                "closures": {
+                                  "maxItems": 5000,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "way",
+                                "street",
+                                "lonlat",
+                                "protection",
+                                "closures"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
                           "second": {
                             "type": "object",
                             "properties": {
@@ -12987,6 +13088,28 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "maximum": 200
+                                        },
+                                        "accel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 3
+                                        },
+                                        "decel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 5
+                                        },
+                                        "wheel_power_kw": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
                                         },
                                         "sections": {
                                           "minItems": 1,
@@ -14401,7 +14524,7 @@
                             "type": "string",
                             "format": "uuid",
                             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                            "description": "a finished demand run of this project, whose trips the lines serve"
+                            "description": "a finished demand run, or full simulation with its Ridership step, of this project, whose trips the lines serve"
                           },
                           "mode": {
                             "default": "bus",
@@ -15646,6 +15769,28 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "maximum": 200
+                                        },
+                                        "accel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 3
+                                        },
+                                        "decel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 5
+                                        },
+                                        "wheel_power_kw": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
                                         },
                                         "sections": {
                                           "minItems": 1,
@@ -16997,6 +17142,85 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "level_crossings": {
+                                "maxItems": 500,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    },
+                                    "way": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "street": {
+                                      "type": "string",
+                                      "maxLength": 300
+                                    },
+                                    "lonlat": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": -180,
+                                          "maximum": 180
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": -85,
+                                          "maximum": 85
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    },
+                                    "protection": {
+                                      "type": "string",
+                                      "enum": [
+                                        "barriers",
+                                        "traffic_signals"
+                                      ]
+                                    },
+                                    "closures": {
+                                      "maxItems": 5000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "array",
+                                        "prefixItems": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          }
+                                        ],
+                                        "items": false,
+                                        "minItems": 2,
+                                        "maxItems": 2
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "way",
+                                    "street",
+                                    "lonlat",
+                                    "protection",
+                                    "closures"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "second": {
                                 "type": "object",
                                 "properties": {
@@ -17080,6 +17304,28 @@
                                               "type": "number",
                                               "minimum": 0,
                                               "maximum": 200
+                                            },
+                                            "accel_ms2": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 3
+                                            },
+                                            "decel_ms2": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 5
+                                            },
+                                            "wheel_power_kw": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "number",
+                                                  "minimum": 1,
+                                                  "maximum": 2000
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
                                             },
                                             "sections": {
                                               "minItems": 1,
@@ -17476,7 +17722,8 @@
                             "type": "null"
                           }
                         ]
-                      }
+                      },
+                      "dwellPlan": {}
                     },
                     "required": [
                       "kind",
@@ -17856,7 +18103,7 @@
           "Simulation runs"
         ],
         "summary": "A saved part of a simulation's replay",
-        "description": "The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "The movement of a day type (`movement-<day type>`), a street peak's replay (`road-<peak>`) or the demand model's result of the Ridership step (`ridership-result`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -18229,6 +18476,51 @@
                   "type": "string",
                   "contentMediaType": "application/octet-stream"
                 }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/simulation-runs/line-design/basis": {
+      "get": {
+        "operationId": "Runs_designBasis",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "The run a line design takes its trips from",
+        "description": "The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },

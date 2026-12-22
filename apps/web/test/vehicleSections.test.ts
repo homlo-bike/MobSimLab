@@ -145,6 +145,20 @@ describe("vehicleLayout", () => {
     expect(tiny.sections).toHaveLength(1);
   });
 
+  it("puts an unresearched articulated tram on one bogie per section, never two side by side at a joint", () => {
+    const tram = vehicleLayout({ mode: "tram", length_m: 30.1, cars: 5 });
+    expect(tram.assumed).toContain("bogies");
+    expect(tram.sections).toHaveLength(5);
+    let at = 0;
+    const bogies: number[] = [];
+    for (const s of tram.sections) {
+      expect(s.pivotsM).toEqual([s.lengthM / 2]);
+      bogies.push(at + s.pivotsM[0]!);
+      at += s.lengthM + s.gapToNextM;
+    }
+    for (let i = 1; i < bogies.length; i++) expect(bogies[i]! - bogies[i - 1]!).toBeGreaterThan(4);
+  });
+
   it("fills a vehicle known only by its mode and length, and says so", () => {
     const bus = vehicleLayout({ mode: "bus", length_m: 18 });
     expect(bus.sections).toHaveLength(2);

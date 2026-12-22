@@ -436,7 +436,7 @@ export const editorsZu = {
   "rail.hint.turnout":
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
   "rail.hint.branch":
-    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
+    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke isishintshi lapho esikhundleni salokho; u-Esc uyasisusa.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -501,6 +501,7 @@ export const editorsZu = {
   "rail.say.missedStationEnd":
     "Chofoza kahle esiphethweni sesiteshi ukuze uxhume ujantshi kuso. Sondeza uma kunzima ukushaya iziphetho.",
   "rail.say.trackFinished": "Umzila odwetshwe kuze kube manje ulondoloziwe, ngoba kukhethwe elinye ithuluzi.",
+  "rail.say.turnoutRemoved": "Isishintshi esisha sisusiwe, ngoba igatsha laso alidwetshwanga.",
   "rail.say.clickTrackSignal":
     "Chofoza ujantshi, ujantshi wesiteshi noma igatsha lesishintshi ukuze ubeke isiginali.",
   "rail.signalsReset": "Amasiginali abuyiselwe kulawo akhiqizwe kusuka ekuklameni.",
@@ -515,9 +516,9 @@ export const editorsZu = {
   "rail.handle.bend": "Goba",
   "rail.handle.bendHint": "Hudula eceleni. Thinta kabili ukuqondisa.",
   "rail.handle.endParallel": "Ukuphela: kuhambisana",
-  "rail.handle.endParallelHint": "Thinta ukuncipha",
+  "rail.handle.endParallelHint": "Hudula ukuncipha",
   "rail.handle.endTaper": "Ukuphela: kuncipha",
-  "rail.handle.endTaperHint": "Thinta ukuze kuhambisane. Hudula ubude.",
+  "rail.handle.endTaperHint": "Hudula ubude",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Ukuncipha {length} m",
   "rail.shape": "Isimo",
@@ -638,7 +639,10 @@ export const editorsZu = {
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka kuswishi noma ekuweleni.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Eduze kwalapho uchofoze khona akukho ngxenye eqondile noma ijika elingaguquki elide ngokwanele lesiteshi.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Isiteshi sibekwe ku-{m} m ukusuka lapho uchofoze khona, lapho singena khona.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka engxenyeni kajantshi oyedwa.",
@@ -2137,8 +2141,10 @@ export const editorsZu = {
   "suggest.computing": "Kudwetshwa imizila esalungiswa…",
   "suggest.fromDemand":
     "Kusukela ekusebenzeni kwesidingo kuka-{date}: uhambo phakathi kwezindawo izithuthi zomphakathi ezilusebenzela kabi.",
+  "suggest.fromSimulation":
+    "Kusukela ekulingiseni kwango-{date}: uhambo phakathi kwezindawo izithuthi zomphakathi ezilusebenzela kabi.",
   "suggest.fromEstimate":
-    "Isilinganiso, esingalungiswanga: akukho ukusebenza kwesidingo okuqediwe okunezikhungo zezindawo, ngakho uhambo lusatshalaliswa kusukela lapho abantu behlala khona ku-{area}. Ukusebenza kwesidingo (isigaba Sesidingo) kunikeza imizila esalungiswa engcono.",
+    'Isilinganiso, esingalungiswanga: akukho ukulingisa okugcwele noma ukusebenza kwesidingo okunezikhungo zezindawo, ngakho uhambo lusatshalaliswa kusukela lapho abantu behlala khona ku-{area}. Ukulingisa okugcwele ne-"Inani yabagibeli" ivuliwe kunikeza imizila esalungiswa engcono.',
   "suggest.areaProject": "indawo yephrojekthi",
   "suggest.areaView": "umbono webalazwe",
   "suggest.noArea": "Ayikho indawo yokubuka: dweba indawo yephrojekthi noma uhambise ibalazwe.",

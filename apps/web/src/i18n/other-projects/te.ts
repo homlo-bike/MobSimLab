@@ -17,9 +17,13 @@ export const otherProjectsTe: OtherProjectsMessages = {
   "otherProjects.full": "గరిష్టంగా {n} ఇతర ప్రాజెక్ట్‌లను చూపించవచ్చు.",
   "otherProjects.snapshot": "{date} స్నాప్‌షాట్:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} లైన్",
   "otherProjects.count.lines.other": "{count} లైన్లు",
+  "otherProjects.count.stops.one": "{count} స్టాప్",
   "otherProjects.count.stops.other": "{count} స్టాప్‌లు",
+  "otherProjects.count.stations.one": "{count} స్టేషన్",
   "otherProjects.count.stations.other": "{count} స్టేషన్లు",
+  "otherProjects.count.depots.one": "{count} డిపో",
   "otherProjects.count.depots.other": "{count} డిపోలు",
   "otherProjects.readOnly":
     "చదవడానికి మాత్రమే. లైన్, స్టాప్, స్టేషన్, డిపో లేదా ట్రాక్‌పై క్లిక్ చేసి అది ఏమిటో చూడండి. కొత్త స్టాప్‌లు, స్టేషన్లు దీని స్టాప్‌లకు, స్టేషన్లకు అతుక్కుంటాయి.",

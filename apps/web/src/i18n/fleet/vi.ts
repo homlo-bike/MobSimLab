@@ -99,4 +99,9 @@ export const fleetVi = {
   "fleet.deleteUnit": "Xóa phương tiện {number}",
   "fleet.unknownVehicle": "Phương tiện không còn khả dụng",
   "fleet.sideViewAlt": "Hình chiếu cạnh của {name}",
+  "fleet.sideViewOpen": "Phóng to {name}",
+  "fleet.sideViewSize": "Chiều dài {length} · chiều cao {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · chiều cao {height}",
+  "fleet.sideViewLength": "Chiều dài {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

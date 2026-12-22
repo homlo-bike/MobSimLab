@@ -98,4 +98,9 @@ export const fleetBn = {
   "fleet.deleteUnit": "বহরের যানবাহন {number} মুছুন",
   "fleet.unknownVehicle": "যানবাহনটি আর পাওয়া যায় না",
   "fleet.sideViewAlt": "{name}-এর পার্শ্বদৃশ্য",
+  "fleet.sideViewOpen": "{name} বড় করুন",
+  "fleet.sideViewSize": "দৈর্ঘ্য {length} · উচ্চতা {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · উচ্চতা {height}",
+  "fleet.sideViewLength": "দৈর্ঘ্য {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

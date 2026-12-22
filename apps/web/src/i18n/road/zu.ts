@@ -59,6 +59,10 @@ export const roadZu = {
   "road.kpi.energy": "Amandla",
   "road.kpi.lowest": "Ishaja yebhethri ephansi kakhulu",
   "road.kpi.ranOut": "Ishaja iphelile",
+  "road.kpi.depotOut": "Ukuphuma edepho",
+  "road.kpi.depotIn": "Ukubuyela edepho",
+  "road.kpi.drawn": "{km} km · okudwetshiwe {drawn} km",
+  "road.kpi.rerouted": "Ushintshe indlela ethrafikini",
   "road.kpi.dwell": "Ukuma, umzila / isilinganiso",
   "road.kpi.longestDwell": "Ukuma okude kakhulu",
   "road.events": "Izehlakalo",
@@ -271,4 +275,13 @@ export const roadZu = {
   "road.note.matrixCut":
     "Imatrix ifuna izimoto ezingaphezu kuka-{max}, ngakho kugcinwe u-{share}% wohambo lwayo.",
   "road.note.countsNotFound": "Ukubalwa akutholakalanga: {n}",
+  "road.levelCrossings": "Iziphambano zesitimela",
+  "road.levelCrossings.row":
+    "kuvalwe izikhathi ezingu-{closures}, kuvalwe imizuzu engu-{min}, kuze kube yizimoto ezingu-{queue} ezilindile.",
+  "road.levelCrossings.lost": "imigqa ilinde {min}",
+  "road.levelCrossings.note":
+    "Umgwaqo ngamunye uvalwa njalo njengoba ithuluzi lesitimela licabanga ngesiphambano (izitimela ngehora ngesikhathi sokuminyana nangaphandle kwaso), izitimela zihlukaniswe ngokulinganayo.",
+  "road.levelCrossings.unnamed": "Isiphambano sesitimela",
+  "road.note.levelCrossings":
+    "Iziphambano zesitimela: izindawo ezingu-{n} lapho izitimela zivala khona umgwaqo, ezingu-{skipped} zishiyiwe (azikho emgwaqweni wokugijima).",
 } satisfies RoadMessages;

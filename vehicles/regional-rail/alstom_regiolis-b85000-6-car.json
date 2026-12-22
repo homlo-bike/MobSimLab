@@ -165,6 +165,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_regiolis-b85000-6-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: short, bulbous rounded nose: the roof rolls down into a large dark front mask that holds the windscreen and wraps back along the cab side to a point; white lower nose with a teardrop headlight and a recessed coupler underneath; tall cab door directly behind the cab; full low-floor body: low windows in a band with pillars, one 1300 mm double door per car at low-floor height; two articulated 3-car halves: motor bogies under the cabs, Jacobs bogies at joints 1/2, 2/3, 4/5 and 5/6, plain bogies either side of the 3/4 coupling; roof equipment along the whole roof: diesel power packs with exhausts on the end cars, pantograph on car 3. No dimensioned side drawing found (searched Alstom's Régiolis pages and railway-technology.com). Car lengths, floor height, door and window positions, the cab shape, the roof diesel packs, the pantograph car and the neutral colours are assumed from photographs; the catalogue has no livery for it.",
+    "references": [
+      "https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/",
+      "https://fr.wikipedia.org/wiki/Coradia_Polyvalent"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Six-car bi-mode, dual-voltage (1.5 kV DC / 25 kV 50 Hz) Régiolis in the Intercités B 85000 version: 269 seats including 35 first class; total = seats (no standing figure published). Length, width and height are the infobox values for six-car Régiolis. Maximum speed 160 km/h (200 km/h optional). Double doors 1,300 mm wide. Diesel engines MAN D26, 338 kW each (number per set not stated); electric traction power not stated. First commercial Régiolis service 22 April 2014 (family).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

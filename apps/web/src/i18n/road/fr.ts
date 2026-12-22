@@ -60,6 +60,10 @@ export const roadFr = {
   "road.kpi.energy": "Énergie",
   "road.kpi.lowest": "Charge de batterie la plus basse",
   "road.kpi.ranOut": "Batterie épuisée",
+  "road.kpi.depotOut": "Sortie de dépôt",
+  "road.kpi.depotIn": "Retour au dépôt",
+  "road.kpi.drawn": "{km} km · tracé {drawn} km",
+  "road.kpi.rerouted": "Déviations en trafic",
   "road.kpi.dwell": "Arrêt, ligne / moyenne",
   "road.kpi.longestDwell": "Arrêt le plus long",
   "road.events": "Événements",
@@ -270,4 +274,12 @@ export const roadFr = {
   "road.note.matrixCut":
     "La matrice demande plus de {max} voitures, donc {share} % de ses déplacements ont été gardés.",
   "road.note.countsNotFound": "Comptages introuvables : {n}",
+  "road.levelCrossings": "Passages à niveau",
+  "road.levelCrossings.row": "{closures} fermetures, fermé {min} min, jusqu'à {queue} véhicules en attente.",
+  "road.levelCrossings.lost": "les lignes ont attendu {min}",
+  "road.levelCrossings.note":
+    "Chaque rue est fermée aussi souvent que l'outil ferroviaire le suppose pour le passage (trains par heure en pointe et hors pointe), les trains régulièrement espacés.",
+  "road.levelCrossings.unnamed": "Passage à niveau",
+  "road.note.levelCrossings":
+    "Passages à niveau : {n} endroits où les trains ferment la rue, {skipped} écartés (pas sur une rue de la simulation).",
 } satisfies RoadMessages;

@@ -59,6 +59,10 @@ export const roadTe = {
   "road.kpi.energy": "శక్తి",
   "road.kpi.lowest": "అత్యల్ప బ్యాటరీ ఛార్జ్",
   "road.kpi.ranOut": "ఛార్జ్ అయిపోయింది",
+  "road.kpi.depotOut": "డిపో నుండి బయలుదేరు",
+  "road.kpi.depotIn": "డిపోకు తిరుగు",
+  "road.kpi.drawn": "{km} కిమీ · గీసినది {drawn} కిమీ",
+  "road.kpi.rerouted": "ట్రాఫిక్‌లో దారి మార్పు",
   "road.kpi.dwell": "ఆగడం, లైన్ / సగటు",
   "road.kpi.longestDwell": "అత్యధిక ఆగే సమయం",
   "road.events": "సంఘటనలు",
@@ -264,4 +268,12 @@ export const roadTe = {
   "road.note.matrixCut":
     "మ్యాట్రిక్స్ {max} కంటే ఎక్కువ కార్లు కోరుతుంది, కాబట్టి దాని ప్రయాణాల్లో {share}% ఉంచబడ్డాయి.",
   "road.note.countsNotFound": "లెక్కలు దొరకలేదు: {n}",
+  "road.levelCrossings": "లెవెల్ క్రాసింగ్‌లు",
+  "road.levelCrossings.row": "{closures} సార్లు మూసివేత, {min} నిమి మూసి ఉంది, {queue} వరకు వాహనాలు వేచి.",
+  "road.levelCrossings.lost": "లైన్లు {min} వేచి ఉన్నాయి",
+  "road.levelCrossings.note":
+    "ప్రతి వీధి రైల్వే సాధనం క్రాసింగ్‌కు అనుకునే అన్ని సార్లు మూసివేయబడుతుంది (పీక్‌లో, బయట గంటకు రైళ్లు), రైళ్లు సమాన వ్యవధిలో.",
+  "road.levelCrossings.unnamed": "లెవెల్ క్రాసింగ్",
+  "road.note.levelCrossings":
+    "లెవెల్ క్రాసింగ్‌లు: రైళ్లు వీధిని మూసే {n} చోట్లు, {skipped} వదిలివేయబడ్డాయి (రన్ వీధిపై లేవు).",
 } satisfies RoadMessages;

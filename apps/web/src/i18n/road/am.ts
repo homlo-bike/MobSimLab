@@ -58,6 +58,10 @@ export const roadAm = {
   "road.kpi.energy": "ኃይል",
   "road.kpi.lowest": "ዝቅተኛው የባትሪ ቻርጅ",
   "road.kpi.ranOut": "ቻርጅ አልቋል",
+  "road.kpi.depotOut": "ከዴፖ መውጫ",
+  "road.kpi.depotIn": "ወደ ዴፖ መመለሻ",
+  "road.kpi.drawn": "{km} ኪሜ · የተሳለው {drawn} ኪሜ",
+  "road.kpi.rerouted": "በትራፊክ መንገድ ቀይሯል",
   "road.kpi.dwell": "ቆይታ፣ መስመር / አማካይ",
   "road.kpi.longestDwell": "ረጅሙ ቆይታ",
   "road.events": "ክስተቶች",
@@ -252,4 +256,12 @@ export const roadAm = {
     "GEH ትናንሽና ትላልቅ ፍሰቶች በእኩል እንዲመዘኑ የተቆጠሩና የተመሰሉ በሰዓት መኪኖችን ያነጻጽራል። TAG M3.1 ከ85% በላይ ቆጠራዎች GEH ከ5 በታች እንዲሆን ይጠይቃል።",
   "road.note.matrixCut": "ማትሪክሱ ከ{max} በላይ መኪኖች ይጠይቃል፣ ስለዚህ ከጉዞዎቹ {share}% ተቀምጠዋል።",
   "road.note.countsNotFound": "ቆጠራዎች አልተገኙም፦ {n}",
+  "road.levelCrossings": "የባቡር መሻገሪያዎች",
+  "road.levelCrossings.row": "{closures} ጊዜ ተዘግቷል፣ {min} ደቂቃ ዝግ፣ እስከ {queue} ተሽከርካሪዎች ይጠብቃሉ።",
+  "road.levelCrossings.lost": "መስመሮቹ {min} ጠብቀዋል",
+  "road.levelCrossings.note":
+    "እያንዳንዱ መንገድ የባቡር መሣሪያው ለመሻገሪያው የሚገምተውን ያህል ይዘጋል (በከፍተኛ ሰዓትና ከዚያ ውጭ በሰዓት ባቡሮች)፣ ባቡሮቹ በእኩል ልዩነት።",
+  "road.levelCrossings.unnamed": "የባቡር መሻገሪያ",
+  "road.note.levelCrossings":
+    "የባቡር መሻገሪያዎች፦ ባቡሮች መንገዱን የሚዘጉባቸው {n} ቦታዎች፣ {skipped} ቀርተዋል (በሩጫው መንገድ ላይ አይደሉም)።",
 } satisfies RoadMessages;

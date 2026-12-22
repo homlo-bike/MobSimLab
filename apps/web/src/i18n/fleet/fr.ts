@@ -98,4 +98,9 @@ export const fleetFr = {
   "fleet.deleteUnit": "Supprimer le véhicule de flotte {number}",
   "fleet.unknownVehicle": "Véhicule plus disponible",
   "fleet.sideViewAlt": "Vue latérale de {name}",
+  "fleet.sideViewOpen": "Agrandir {name}",
+  "fleet.sideViewSize": "Longueur {length} · hauteur {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · hauteur {height}",
+  "fleet.sideViewLength": "Longueur {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

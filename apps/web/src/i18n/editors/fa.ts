@@ -404,7 +404,7 @@ export const editorsFa = {
     "برای شروع روی یک اتصال یا نقشه کلیک کنید، با کلیک نقطه اضافه کنید، و با کلیک روی اتصال یا دوبار کلیک تمام کنید. + / − تراز را تغییر می‌دهد.",
   "rail.hint.turnout": "روی یک ریل کلیک کنید تا انشعاب (یا انشعاب دوخطه) قرار گیرد و شاخه را ترسیم کنید.",
   "rail.hint.branch":
-    "اکنون شاخهٔ سوزن جدید را بکشید: جایی که می‌رود کلیک کنید و برای پایان دوبار کلیک کنید. برای گذاشتن سوزن دیگر دوباره روی همان خط کلیک کنید؛ Esc سوزن را بدون شاخه نگه می‌دارد.",
+    "اکنون شاخهٔ سوزن جدید را بکشید: جایی که می‌رود کلیک کنید و برای پایان دوبار کلیک کنید. برای گذاشتن سوزن در آنجا به‌جای اینجا، دوباره روی همان خط کلیک کنید؛ Esc سوزن را برمی‌دارد.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -466,6 +466,7 @@ export const editorsFa = {
   "rail.say.missedStationEnd":
     "برای وصل کردن ریل، دقیقاً روی یک سر ایستگاه کلیک کنید. اگر زدن روی سرها سخت است، بزرگ‌نمایی کنید.",
   "rail.say.trackFinished": "خطی که تا اینجا کشیده شده بود ذخیره شد، چون ابزار دیگری انتخاب شد.",
+  "rail.say.turnoutRemoved": "سوزن جدید برداشته شد، چون شاخهٔ آن کشیده نشد.",
   "rail.say.clickTrackSignal": "روی ریل، ریل ایستگاه یا شاخهٔ انحرافی سوزن کلیک کنید تا علامت قرار گیرد.",
   "rail.signalsReset": "علائم به حالت ساخته‌شده از طراحی بازگشتند.",
   "rail.noiseFlows": "قطار در ساعت روی هر ریل (سرویس فرضی تا ترسیم سرویس‌های ریلی)",
@@ -478,9 +479,9 @@ export const editorsFa = {
   "rail.handle.bend": "خم کردن",
   "rail.handle.bendHint": "به پهلو بکشید. دوبار ضربه صاف می‌کند.",
   "rail.handle.endParallel": "انتها: موازی",
-  "rail.handle.endParallelHint": "برای باریک‌شدن ضربه بزنید",
+  "rail.handle.endParallelHint": "برای باریک‌شدن بکشید",
   "rail.handle.endTaper": "انتها: باریک‌شده",
-  "rail.handle.endTaperHint": "ضربه برای موازی. کشیدن برای طول.",
+  "rail.handle.endTaperHint": "کشیدن برای طول",
   "rail.grip.radius": "R {radius} متر",
   "rail.grip.taper": "باریک‌شدن {length} متر",
   "rail.shape": "شکل",
@@ -593,7 +594,10 @@ export const editorsFa = {
   "rail.edit.splitInSwitch": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از سوزن یا خط ارتباطی تقسیم کرد.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "نزدیک محل کلیک هیچ بخش مستقیم یا قوس ثابتی به اندازه کافی برای ایستگاه طولانی نیست.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "ایستگاه در {m} متری محل کلیک قرار گرفت، جایی که جا می‌شود.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از بخش تک‌خطه تقسیم کرد.",
   "rail.edit.joinNoEnds": "این خط‌ها سربه‌سر به هم نمی‌رسند.",
@@ -2046,8 +2050,9 @@ export const editorsFa = {
   "suggest.loadingPeople": "بارگیری محل زندگی مردم…",
   "suggest.computing": "کشیدن پیش‌نویس خطوط…",
   "suggest.fromDemand": "از اجرای تقاضای {date}: سفرهای بین ناحیه‌ها که حمل‌ونقل عمومی بد پوشش می‌دهد.",
+  "suggest.fromSimulation": "از شبیه‌سازی {date}: سفرهای بین ناحیه‌ها که حمل‌ونقل عمومی بد پوشش می‌دهد.",
   "suggest.fromEstimate":
-    "برآورد، کالیبره‌نشده: هیچ اجرای تقاضای تمام‌شده‌ای با مرکز ناحیه‌ها نیست، پس سفرها از محل زندگی مردم در {area} پخش می‌شوند. یک اجرای تقاضا (بخش تقاضا) پیش‌نویس‌های بهتری می‌دهد.",
+    "برآورد، کالیبره‌نشده: هیچ شبیه‌سازی کامل یا اجرای تقاضایی با مرکز ناحیه‌ها نیست، پس سفرها از محل زندگی مردم در {area} پخش می‌شوند. یک شبیه‌سازی کامل با «تعداد مسافران» پیش‌نویس‌های بهتری می‌دهد.",
   "suggest.areaProject": "محدودهٔ پروژه",
   "suggest.areaView": "نمای نقشه",
   "suggest.noArea": "محدوده‌ای برای بررسی نیست: محدودهٔ پروژه را بکشید یا نقشه را جابه‌جا کنید.",

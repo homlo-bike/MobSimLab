@@ -59,6 +59,10 @@ export const roadFa = {
   "road.kpi.energy": "انرژی",
   "road.kpi.lowest": "کمترین شارژ باتری",
   "road.kpi.ranOut": "شارژ تمام شد",
+  "road.kpi.depotOut": "خروج از دپو",
+  "road.kpi.depotIn": "بازگشت به دپو",
+  "road.kpi.drawn": "{km} کیلومتر · ترسیم‌شده {drawn} کیلومتر",
+  "road.kpi.rerouted": "تغییر مسیر در ترافیک",
   "road.kpi.dwell": "توقف، خط / میانگین",
   "road.kpi.longestDwell": "طولانی‌ترین توقف",
   "road.events": "رویدادها",
@@ -263,4 +267,12 @@ export const roadFa = {
     "GEH خودروهای شمرده و شبیه‌سازی‌شده در ساعت را چنان می‌سنجد که جریان‌های کوچک و بزرگ یکسان داوری شوند. TAG M3.1 برای بیش از ۸۵٪ شمارش‌ها GEH کمتر از ۵ می‌خواهد.",
   "road.note.matrixCut": "ماتریس بیش از {max} خودرو می‌خواهد، پس {share}٪ سفرهایش نگه داشته شد.",
   "road.note.countsNotFound": "شمارش‌ها پیدا نشد: {n}",
+  "road.levelCrossings": "گذرگاه‌های هم‌سطح",
+  "road.levelCrossings.row": "{closures} بار بسته شدن، {min} دقیقه بسته، تا {queue} وسیلهٔ منتظر.",
+  "road.levelCrossings.lost": "خطوط {min} منتظر ماندند",
+  "road.levelCrossings.note":
+    "هر خیابان به همان اندازه که ابزار راه‌آهن برای گذرگاه فرض می‌کند بسته می‌شود (قطار در ساعت در اوج و بیرون از آن)، با قطارهایی با فاصلهٔ یکسان.",
+  "road.levelCrossings.unnamed": "گذرگاه هم‌سطح",
+  "road.note.levelCrossings":
+    "گذرگاه‌های هم‌سطح: {n} جایی که قطارها خیابان را می‌بندند، {skipped} کنار گذاشته شد (روی خیابانی از اجرا نیست).",
 } satisfies RoadMessages;

@@ -63,13 +63,21 @@ import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/prefere
 import {
   isGoing,
   type SimProgress,
+  type SimRidership,
   type SimStep,
   type Simulation,
   type SimulationDetail,
   type SimulationSettings,
   type SimulationsApi,
 } from "./api";
-import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoads } from "./archive";
+import {
+  type ArchiveInputs,
+  archiveSimulation,
+  type DwellPlan,
+  simulationDwellPlan,
+  simulationDwells,
+  simulationLoads,
+} from "./archive";
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
@@ -337,7 +345,7 @@ export function SimLabTest({
   };
 
   /** Purpose: the street lines of the street peaks, or null without street lines or the check. */
-  const roadScenario = async (): Promise<RoadScenario | null> => {
+  const roadScenario = async (railTopology?: string | null): Promise<RoadScenario | null> => {
     if (!checks.street_peaks || !streetLines.length) return null;
     const w = scope === "full" ? STREET_PEAKS[0] : periodWindow();
     const second = scope === "full" ? { from: STREET_PEAKS[1].from_s, to: STREET_PEAKS[1].to_s } : undefined;
@@ -356,6 +364,7 @@ export function SimLabTest({
       warmup: ROAD_WARMUP_S,
       ...(second ? { second } : {}),
       engine,
+      railTopology,
     });
     return built.scenario.lines.length ? built.scenario : null;
   };
@@ -371,6 +380,7 @@ export function SimLabTest({
         return;
       }
       setCannotRun(input.cannotRun);
+      let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
       // the system test: worked out for the period run, or the morning peak of a full simulation.
       if (checks.ridership && input.network) {
@@ -378,8 +388,11 @@ export function SimLabTest({
         const w = scope === "full" ? { from_s: PERIODS[0].from, to_s: PERIODS[0].to } : periodWindow();
         const dwells = await simulationDwells(riders, w).catch(() => ({}));
         input.network = { ...input.network, lines: withStopDwells(input.network.lines, dwells) };
+        // The server works them out again from the simulation's own riders once its Ridership step has run.
+        dwellPlan = await simulationDwellPlan(riders, w).catch(() => null);
       }
-      const scenario = await roadScenario();
+      // The trains close the streets at the railway's level crossings in the road run too.
+      const scenario = await roadScenario(input.topology);
       setStatus(t("calrun.sending"));
       const settings: SimulationSettings = {
         scope: scope === "full" ? { kind: "full" } : { kind: "period", ...periodWindow() },
@@ -394,6 +407,7 @@ export function SimLabTest({
         plan: checks.ridership ? input.plan : withoutPassengers(input.plan),
         simulation: settings,
         scenario,
+        ...(dwellPlan ? { dwellPlan } : {}),
       });
       setFollowed(r);
       took(r);
@@ -592,13 +606,31 @@ function useStepName() {
       ? t(`capacity.period.${id as (typeof PERIODS)[number]["id"]}`)
       : span({ from_s: w.from_s ?? 0, to_s: w.to_s ?? 0 });
   return (step: SimStep) =>
-    step.kind === "calendar"
-      ? t("simlab.step.calendar")
-      : step.kind === "movement"
-        ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
-        : step.kind === "capacity"
-          ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
-          : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
+    step.kind === "ridership"
+      ? t("simlab.step.ridership")
+      : step.kind === "calendar"
+        ? t("simlab.step.calendar")
+        : step.kind === "movement"
+          ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
+          : step.kind === "capacity"
+            ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
+            : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
+}
+
+/** Purpose: what the Ridership step found, in one line: the day's trips and how many go by public transport. */
+function RidershipLine({ found }: { found: SimRidership }) {
+  const { t, language } = useI18n();
+  const n = (v: number) => new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(v);
+  return (
+    <p className="text-sm">
+      <span className="font-semibold">{t("simlab.step.ridership")}</span>{" "}
+      {t(found.quick ? "simlab.ridership.quick" : "simlab.ridership.full", {
+        trips: n(found.totals.trips),
+        transit: n(found.totals.by_mode.transit ?? 0),
+        zones: n(found.zones_count),
+      })}
+    </p>
+  );
 }
 
 /**
@@ -901,6 +933,10 @@ function SimulationPanel({
           <span className="font-semibold">{verdictText(r.verdict, t).title}</span>{" "}
           {verdictText(r.verdict, t).text}
         </p>
+      )}
+      {r?.ridership && <RidershipLine found={r.ridership} />}
+      {r?.ridership_note && (
+        <p className="text-sm text-slate-600">{t("simlab.ridership.note", { note: r.ridership_note })}</p>
       )}
       {r?.parts.some((p) => p.startsWith("movement-")) && (
         <MovementReplay

@@ -8,7 +8,9 @@
 #   4. switch the mobsimlab container to the new image and keep that choice in .env (MOBSIMLAB_IMAGE), so a later
 #      `docker compose up -d` stays on it
 #   5. wait until it is healthy and check that it runs the new commit and reports the right version
-# If step 4 or 5 fails, the previous image is put back and the script says so. Nothing is ever deleted.
+#   6. once the new image runs, delete the oldest database backups and MobSimLab images beyond the newest few
+#      (see MOBSIMLAB_KEEP_BACKUPS and MOBSIMLAB_KEEP_IMAGES)
+# If step 4 or 5 fails, the previous image is put back and the script says so, and nothing is deleted.
 #
 # Usage, from the folder with compose.yaml and .env:
 #   deploy/scripts/update              the latest main
@@ -22,6 +24,10 @@
 #   MOBSIMLAB_UPDATE_BUILD_MINUTES  longest a build may take before it is stopped as stuck (default 120)
 #   MOBSIMLAB_UPDATE_HEALTH_MINUTES longest the new container may take to become healthy (default 10)
 #   MOBSIMLAB_UPDATE_BACKUP_MINUTES longest the database backup may take before it is stopped as stuck (default 120)
+#   MOBSIMLAB_KEEP_BACKUPS          how many of this script's backups (mobsimlab-before-*.dump) to keep, newest
+#                                   first (default 10; 0 keeps all). An hourly update otherwise fills the disk.
+#   MOBSIMLAB_KEEP_IMAGES           how many images this script built (mobsimlab:<branch or tag>-<commit>) to keep,
+#                                   newest first, besides the one running (default 5; 0 keeps all)
 # Every step that waits on something else (git, the build, the backup, Docker) has a time limit, so a step that
 # hangs ends the update with a reason instead of holding it, and the next update, for good.
 set -euo pipefail
@@ -35,6 +41,10 @@ main() {
   local build_minutes="${MOBSIMLAB_UPDATE_BUILD_MINUTES:-120}"
   local health_minutes="${MOBSIMLAB_UPDATE_HEALTH_MINUTES:-10}"
   local backup_minutes="${MOBSIMLAB_UPDATE_BACKUP_MINUTES:-120}"
+  local keep_backups="${MOBSIMLAB_KEEP_BACKUPS:-10}"
+  local keep_images="${MOBSIMLAB_KEEP_IMAGES:-5}"
+  [[ "$keep_backups" =~ ^[0-9]+$ ]] || keep_backups=10
+  [[ "$keep_images" =~ ^[0-9]+$ ]] || keep_images=5
   local stamp; stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 
   mkdir -p data/updates
@@ -173,6 +183,12 @@ main() {
   SWITCHED=""
   DONE=1
 
+  # Only now, with the new image running: a failed update keeps everything it might need to go back.
+  # Clearing up never fails the update.
+  step "Removing old backups and images"
+  prune_backups "$backup_dir" "$keep_backups" || echo "Note: old backups could not all be removed (see above)."
+  prune_images "$image" "$keep_images" || echo "Note: old images could not all be removed (see above)."
+
   status "succeeded: $image, version $want_version, build $want_build ($(date -u +%H:%MZ))"
   echo
   echo "MobSimLab now runs $image: About shows version $want_version, build $want_build."
@@ -270,6 +286,41 @@ wait_healthy() {
     sleep 10
   done
   return 1
+}
+
+# Deletes this script's database backups beyond the newest `keep` (0: none deleted). Backups made by hand under
+# other names are left alone.
+prune_backups() {
+  local dir="$1" keep="$2" f n=0
+  [ "$keep" -gt 0 ] && [ -d "$dir" ] || return 0
+  while IFS= read -r f; do
+    n=$((n + 1))
+    [ "$n" -le "$keep" ] && continue
+    echo "Removing old backup $f"
+    rm -f -- "$f" || return 1
+  done < <(ls -1t -- "$dir"/mobsimlab-before-*.dump 2>/dev/null)
+}
+
+# Removes images this script built (mobsimlab:<name>-<7-hex commit>) beyond the newest `keep`, never the one
+# running nor the one before it (kept to go back to). An image a container still uses is refused by Docker and
+# kept. Other images of the mobsimlab repository (built by hand) are left alone. Each Docker call has a time limit,
+# as everywhere in this script, so a Docker that stops answering cannot hold the update lock.
+prune_images() {
+  local running="$1" keep="$2" ref n=0 failed=0
+  [ "$keep" -gt 0 ] || return 0
+  # Newest first, as docker image ls lists them.
+  while IFS= read -r ref; do
+    [[ "$ref" =~ ^mobsimlab:[A-Za-z0-9_.-]+-[0-9a-f]{7}$ ]] || continue
+    [ -n "$(run_timeout 1 docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref" 2>/dev/null)" ] \
+      || continue
+    [ "$ref" = "$running" ] && continue
+    n=$((n + 1))
+    [ "$n" -le "$keep" ] && continue
+    [ "$ref" = "${PREV_IMAGE:-}" ] && continue
+    echo "Removing old image $ref"
+    run_timeout 2 docker image rm "$ref" > /dev/null || failed=1
+  done < <(run_timeout 1 docker image ls mobsimlab --format '{{.Repository}}:{{.Tag}}')
+  return "$failed"
 }
 
 env_value() { sed -n "s/^$1=//p" .env | tail -1; }

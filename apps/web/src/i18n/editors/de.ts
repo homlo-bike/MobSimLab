@@ -434,7 +434,7 @@ export const editorsDe = {
   "rail.hint.turnout":
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
   "rail.hint.branch":
-    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt die Weiche stattdessen dorthin; Esc entfernt sie.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -503,6 +503,7 @@ export const editorsDe = {
     "Klicken Sie genau auf ein Bahnhofsende, um das Gleis dort anzuschließen. Zoomen Sie hinein, wenn die Enden schwer zu treffen sind.",
   "rail.say.trackFinished":
     "Das bisher gezeichnete Gleis wurde gespeichert, weil ein anderes Werkzeug gewählt wurde.",
+  "rail.say.turnoutRemoved": "Die neue Weiche wurde entfernt, weil ihr Abzweig nicht gezeichnet wurde.",
   "rail.say.clickTrackSignal":
     "Klicken Sie auf ein Gleis, ein Bahnhofsgleis oder einen Weichenstrang, um ein Signal zu setzen.",
   "rail.signalsReset": "Signale auf die aus dem Entwurf erzeugten zurückgesetzt.",
@@ -516,9 +517,9 @@ export const editorsDe = {
   "rail.handle.bend": "Biegen",
   "rail.handle.bendHint": "Seitlich ziehen. Doppeltippen macht gerade.",
   "rail.handle.endParallel": "Ende: parallel",
-  "rail.handle.endParallelHint": "Tippen zum Verjüngen",
+  "rail.handle.endParallelHint": "Ziehen zum Verjüngen",
   "rail.handle.endTaper": "Ende: verjüngt",
-  "rail.handle.endTaperHint": "Tippen für parallel. Ziehen für Länge.",
+  "rail.handle.endTaperHint": "Ziehen für Länge",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Verjüngung {length} m",
   "rail.shape": "Form",
@@ -638,7 +639,10 @@ export const editorsDe = {
     "Ein Gleis kann nicht innerhalb von 5 m an einer Weiche oder einem Gleiswechsel geteilt werden.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "In der Nähe des Klicks ist keine Gerade und kein gleichmäßiger Bogen lang genug für die Station.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "{m} m vom Klick entfernt platziert, wo die Station hineinpasst.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Ein Gleis kann nicht innerhalb von 5 m an einem eingleisigen Abschnitt geteilt werden.",
@@ -2135,8 +2139,10 @@ export const editorsDe = {
   "suggest.computing": "Linien entwerfen…",
   "suggest.fromDemand":
     "Aus dem Nachfragelauf vom {date}: Fahrten zwischen Zonen, die der öffentliche Verkehr schlecht bedient.",
+  "suggest.fromSimulation":
+    "Aus der Simulation vom {date}: Fahrten zwischen Zonen, die der öffentliche Verkehr schlecht bedient.",
   "suggest.fromEstimate":
-    "Schätzung, nicht kalibriert: Es gibt keinen fertigen Nachfragelauf mit Zonenmittelpunkten, daher werden die Fahrten aus den Wohnorten in {area} verteilt. Ein Nachfragelauf (Bereich Nachfrage) gibt bessere Entwürfe.",
+    "Schätzung, nicht kalibriert: Es gibt keine vollständige Simulation und keinen Nachfragelauf mit Zonenmittelpunkten, daher werden die Fahrten aus den Wohnorten in {area} verteilt. Eine vollständige Simulation mit „Fahrgastzahlen“ gibt bessere Entwürfe.",
   "suggest.areaProject": "dem Projektgebiet",
   "suggest.areaView": "der Kartenansicht",
   "suggest.noArea":

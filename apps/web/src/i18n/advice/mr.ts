@@ -77,4 +77,7 @@ export const adviceMr = {
   "advice.road.spot.junction": "उभे राहणे, {place}: एकूण {min} मिनिटे गमावली ({lines})",
   "advice.road.spot.junctionFix":
     "वाहने या चौकात वळण्यासाठी किंवा बाहेर पडण्याचा रस्ता मोकळा होण्यासाठी थांबून राहतात. तिथपर्यंत स्वतंत्र लेन, किंवा सिग्नलमध्ये वेगळा वळणाचा टप्पा, मदत करतो.",
+  "advice.road.spot.level_crossing": "{place} येथे गाड्यांची वाट: एकूण {min} मिनिटे गेली ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "गाड्यांसाठी अडथळे खाली असताना लाइन येथे थांबतात. रस्त्यासाठी किंवा रेल्वेसाठी पूल वा भुयारी मार्ग, किंवा दुसऱ्या रस्त्याने मार्ग, ही वाट टाळतो.",
 } satisfies AdviceMessages;

@@ -18,6 +18,12 @@ export const simlabId: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Pergerakan, {day}",
   "simlab.step.capacity": "Kapasitas, {period}",
   "simlab.step.road": "Puncak jalan, {peak}",
+  "simlab.step.ridership": "Jumlah penumpang",
+  "simlab.ridership.full":
+    "{trips} perjalanan sehari, {transit} di antaranya dengan transportasi umum ({zones} zona).",
+  "simlab.ridership.quick":
+    "Perkiraan cepat: {trips} perjalanan sehari, {transit} di antaranya dengan transportasi umum ({zones} zona, digabung agar lebih cepat).",
+  "simlab.ridership.note": "Jumlah penumpang tidak dimodelkan: {note}.",
   "simlab.done": "Simulasi selesai.",
   "simlab.paused": "Simulasi dijeda.",
   "simlab.stopped": "Simulasi dihentikan.",

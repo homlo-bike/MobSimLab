@@ -1,4 +1,4 @@
-import { createGzip, gzipSync } from "node:zlib";
+import { createGzip, gunzipSync, gzipSync } from "node:zlib";
 import { agentUsage } from "../agents/agent-call";
 import {
   BadRequestException,
@@ -28,7 +28,7 @@ import { TerrainService } from "../terrain/terrain.service";
 import type { CalendarPlan, CalendarSettings } from "./calendar";
 import { type LineDesignParams, workerSettings } from "./line-design";
 import { type ProjectPrefs, projectValues } from "../agents/values";
-import type { SimulationSettings } from "./sim-lab";
+import type { DwellPlan, SimulationSettings } from "./sim-lab";
 
 /** The network of a capacity run: the example metro, or the railway editor's topology with a lines file. */
 export type RunNetwork =
@@ -145,6 +145,22 @@ export interface NewSimulationRun {
   simulation: SimulationSettings;
   /** The street lines for the street peaks, or null when the project has none. */
   scenario: RoadScenario | null;
+  /**
+   * The Ridership step's demand model input, built by the API (`ProjectRunsService.demandRun`) when the
+   * simulation has Ridership on; never sent by the page. `quick` in a test of one period (worker
+   * `demand/quick.py`).
+   */
+  demand?: {
+    bundle: string;
+    values: Record<string, number>;
+    quick: boolean;
+    gbfsUrl?: string;
+    observed?: ObservedDemand;
+  };
+  /** Why the Ridership step has no input (the demand model's input could not be built); shown with the run. */
+  ridershipNote?: string;
+  /** With the Ridership step: what the worker works each station's dwell out from with its riders. */
+  dwellPlan?: DwellPlan;
 }
 
 export type NewRun =
@@ -238,6 +254,13 @@ interface StoredInput {
   lineDesign?: Record<string, unknown>;
   /** Simulations: what is run and checked. */
   simulation?: SimulationSettings;
+  /**
+   * Simulations with Ridership on: the demand values, whether the model runs quick (worker `runner.py`) and
+   * the shared-bike feed.
+   */
+  demand?: { values: Record<string, number>; quick: boolean; gbfsUrl?: string; observed?: ObservedDemand };
+  /** Simulations: why the Ridership step has no input. */
+  ridershipNote?: string;
 }
 
 /** A file a run saved next to its result. */
@@ -267,6 +290,15 @@ const MAX_ROAD_NETWORK_CHARS = 64 * 1024 * 1024;
  * (`MAX_ROAD_NETWORK_CHARS`) still guards a very dense area.
  */
 export const MAX_DEMAND_TILES = 320;
+
+/**
+ * Purpose: the street tiles of a simulation: the street lines' first (the road simulator takes those, worker
+ * `runner.py` `road_tiles`), then those only the Ridership step's zones need, each once.
+ */
+export function simulationTiles(road: [number, number][], zones: [number, number][]): [number, number][] {
+  const seen = new Set(road.map(([x, y]) => `${x}/${y}`));
+  return [...road, ...zones.filter(([x, y]) => !seen.has(`${x}/${y}`))];
+}
 
 /**
  * Purpose: the street tiles a demand run needs: the tile of every zone centre in the bundle (JSON text,
@@ -443,6 +475,11 @@ export class RunsService implements OnApplicationBootstrap {
    * `simulation.run_started` (settings and file names, not the files). 503 when the queue cannot be reached:
    * the run is then saved as failed, so the list says what happened.
    */
+  /** Purpose: refuse, before any work, someone who may not start a run of the project (Owners and Editors may). */
+  async authorizeStart(actor: ProjectActor, projectId: string): Promise<void> {
+    await this.projects.authorize(actor, projectId, "edit");
+  }
+
   async start(actor: ProjectActor, projectId: string, input: NewRun, via?: AgentVia): Promise<RunDetail> {
     await this.projects.authorize(actor, projectId, "edit");
     if (input.kind === "simulation") return this.startSimulation(actor, projectId, input, via);
@@ -626,14 +663,23 @@ export class RunsService implements OnApplicationBootstrap {
   private async requeue(projectId: string, runId: string): Promise<void> {
     const sim = await this.db
       .selectFrom("simulation.run")
-      .select(["lines"])
+      .select(["lines", "input"])
       .where("id", "=", runId)
       .where("kind", "=", "simulation")
       .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
       .executeTakeFirst();
-    const road = sim ? (JSON.parse(sim.lines) as { road: RoadScenario | null }).road : null;
-    if (road) {
-      void this.prepareStreets(runId, projectId, "simulation", roadTiles(road));
+    const own = sim ? (JSON.parse(sim.lines) as { road: RoadScenario | null; demand?: string }) : null;
+    if (own && (own.road || own.demand)) {
+      const road = own.road ? roadTiles(own.road) : [];
+      const zones = own.demand ? demandTiles(own.demand) : [];
+      void this.prepareStreets(
+        runId,
+        projectId,
+        "simulation",
+        simulationTiles(road, zones),
+        (sim?.input as StoredInput | undefined)?.demand?.gbfsUrl,
+        { roadTiles: road.length, ...(own.demand ? { bikesFor: zones } : {}) },
+      );
       return;
     }
     const stored = await this.db
@@ -721,6 +767,50 @@ export class RunsService implements OnApplicationBootstrap {
     if (!r) throw new NotFoundException("run not found");
     await this.reconcile([r]);
     return { ...this.summary(r), progress: r.progress ?? null, result: r.result ?? null };
+  }
+
+  /**
+   * Purpose: the riders of the project's latest finished full simulation asked for them: the demand model's whole
+   * result, saved as the simulation's part `ridership-result`, as the project's ridership. Of the three newest
+   * finished full simulations with Ridership checked, the first whose step saved riders that can be read (one
+   * whose step could not run has none); a test of one period (quick estimate) never counts. The page takes the
+   * same (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
+   * Inputs: the caller (must be able to read the project) and the project.
+   */
+  async latestRidership(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+    await this.projects.authorize(actor, projectId, "read");
+    const rows = await this.db
+      .selectFrom("simulation.run as r")
+      .leftJoin("simulation.run_replay_part as p", (j) =>
+        j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
+      )
+      .select(["r.id", "r.finished_at", "p.data"])
+      .where("r.project_id", "=", projectId)
+      .where("r.kind", "=", "simulation")
+      .where("r.status", "=", "done")
+      .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
+      .where(
+        sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
+        "=",
+        true,
+      )
+      .orderBy("r.finished_at", "desc")
+      .limit(3)
+      .execute();
+    for (const r of rows) {
+      if (!r.data) continue;
+      try {
+        const result = JSON.parse(gunzipSync(r.data).toString()) as { transit?: unknown; zones?: unknown };
+        if (!result?.transit || !Array.isArray(result.zones)) continue;
+        return { id: r.id, finishedAt: iso(r.finished_at), status: "done", result };
+      } catch (e) {
+        this.log.warn(`simulation ${r.id}: its riders cannot be read: ${String(e)}`);
+      }
+    }
+    return null;
   }
 
   /**
@@ -1050,6 +1140,16 @@ export class RunsService implements OnApplicationBootstrap {
     if (matrixRun && "demand_run_id" in matrixRun)
       await this.finishedDemandRun(projectId, matrixRun.demand_run_id);
     const streets = scenario ? this.roadNetwork(scenario) : null;
+    // The Ridership step's zones need their own street tiles, after the street lines' (worker `runner.py`).
+    let demand = input.demand;
+    let ridershipNote = input.ridershipNote;
+    const zoneTiles = demand ? demandTiles(demand.bundle) : [];
+    if (demand && zoneTiles.length > MAX_DEMAND_TILES) {
+      ridershipNote = `the demand model's zones cover too large an area for one run (${zoneTiles.length} street tiles, at most ${MAX_DEMAND_TILES})`;
+      demand = undefined;
+    }
+    const roadTiles = streets?.tiles ?? [];
+    const tiles = simulationTiles(roadTiles, demand ? zoneTiles : []);
     const rail = input.network ? await this.resolveNetwork(projectId, input.network) : null;
     const stored: StoredInput = {
       network: rail?.stored ?? { kind: "none" },
@@ -1057,6 +1157,18 @@ export class RunsService implements OnApplicationBootstrap {
       sweep: false,
       plan: input.plan,
       simulation: s,
+      ...(demand
+        ? {
+            demand: {
+              values: demand.values,
+              quick: demand.quick,
+              ...(demand.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
+              // A full run is calibrated to the project's observed figures, as a run of the Demand section is.
+              ...(demand.observed && !demand.quick ? { observed: demand.observed } : {}),
+            },
+          }
+        : {}),
+      ...(ridershipNote ? { ridershipNote } : {}),
     };
     const id = await this.db.transaction().execute(async (tx) => {
       if (via) await this.holdToLimit(tx, via);
@@ -1068,7 +1180,13 @@ export class RunsService implements OnApplicationBootstrap {
           kind: "simulation",
           input: JSON.stringify(stored),
           network: JSON.stringify({ rail: rail?.network ?? null }),
-          lines: JSON.stringify({ rail: rail?.lines ?? null, road: scenario }),
+          lines: JSON.stringify({
+            rail: rail?.lines ?? null,
+            road: scenario,
+            ...(demand ? { demand: demand.bundle } : {}),
+            // Kept with the lines, not the input: a network's plan can pass the input's size limit.
+            ...(demand && input.dwellPlan ? { dwell_plan: input.dwellPlan } : {}),
+          }),
           progress: null,
           result: null,
           error: null,
@@ -1096,6 +1214,7 @@ export class RunsService implements OnApplicationBootstrap {
             params: stored.params,
             simulation: s,
             streetLines: scenario ? scenario.lines.length : 0,
+            ...(demand ? { ridership: { quick: demand.quick } } : {}),
             ...(via ? { agent: agentNote(via) } : {}),
           },
         },
@@ -1103,7 +1222,11 @@ export class RunsService implements OnApplicationBootstrap {
       );
       return r.id;
     });
-    if (streets) void this.prepareStreets(id, projectId, "simulation", streets.tiles);
+    if (tiles.length)
+      void this.prepareStreets(id, projectId, "simulation", tiles, demand?.gbfsUrl, {
+        roadTiles: roadTiles.length,
+        ...(demand ? { bikesFor: zoneTiles } : {}),
+      });
     else await this.enqueue(id);
     return this.get(actor, projectId, id);
   }
@@ -1165,7 +1288,8 @@ export class RunsService implements OnApplicationBootstrap {
    * the same tiles and of the GBFS feed (`bikes`), and queue it. The run's progress counts the tiles (`streets`);
    * the log says when loading starts and how long it took. A run stopped meanwhile is left as it is; a run whose
    * streets cannot be loaded fails with the reason. Bike points that cannot be loaded are left out with a note
-   * in the result.
+   * in the result. A simulation with a Ridership step has the street lines' tiles first (`roadTiles` of them,
+   * with heights, for the road simulator) and then its zones' (`bikesFor`, also read for bike points).
    */
   private async prepareStreets(
     id: string,
@@ -1173,7 +1297,9 @@ export class RunsService implements OnApplicationBootstrap {
     kind: "demand" | "road" | "simulation",
     tiles: [number, number][],
     gbfsUrl?: string,
+    simulation?: { roadTiles: number; bikesFor?: [number, number][] },
   ): Promise<void> {
+    const roadCount = kind === "demand" ? 0 : (simulation?.roadTiles ?? tiles.length);
     // This loading goes on while it is the run's newest and the run is still queued.
     const me = {};
     this.loading.set(id, me);
@@ -1189,6 +1315,9 @@ export class RunsService implements OnApplicationBootstrap {
       )?.status === "queued" &&
       mine();
     let failedTile: string | undefined;
+    // A simulation's Ridership step needs the zones' tiles after the street lines' ones. When one of them cannot
+    // load, or they make the streets too large, the simulation runs without the step and says why.
+    let ridershipDropped: string | undefined;
     const started = Date.now();
     this.log.log(`${kind} run ${id}: loading ${tiles.length} street tiles`);
     try {
@@ -1206,17 +1335,25 @@ export class RunsService implements OnApplicationBootstrap {
       let stopped = false;
       const worker = async () => {
         for (let i = next++; i < tiles.length && !stopped; i = next++) {
+          const zoneTile = kind === "simulation" && i >= roadCount;
+          if (zoneTile && ridershipDropped) continue;
           const [x, y] = tiles[i]!;
           // The project's own OSM import where it has one, as the street line tool reads it; Overpass otherwise.
           let xml: string;
           try {
             xml = await this.streets.tile(x, y, projectId);
           } catch (e) {
+            if (zoneTile) {
+              // The list stops before the first missing tile, so the street lines' tiles, which come first, stay.
+              this.log.warn(`simulation run ${id}: zone tile ${TILE_ZOOM}/${x}/${y} failed: ${String(e)}`);
+              ridershipDropped ??= "the streets of the demand model's zones could not be loaded";
+              continue;
+            }
             // Name the tile that failed and why in the log; the run's reason stays the same.
             failedTile ??= `tile ${TILE_ZOOM}/${x}/${y} of ${tiles.length}: ${e instanceof Error ? e.message : String(e)}`;
             throw e;
           }
-          put(i, kind === "demand" ? xml : await this.roadTileHeights(xml, projectId));
+          put(i, i >= roadCount ? xml : await this.roadTileHeights(xml, projectId));
           done++;
           if (done % 8 === 0 || done === tiles.length) {
             if (!(await open())) stopped = true;
@@ -1243,13 +1380,14 @@ export class RunsService implements OnApplicationBootstrap {
         `${kind} run ${id}: ${tiles.length} street tiles loaded in ${Math.round((Date.now() - started) / 1000)} s`,
       );
       let bikes: Awaited<ReturnType<RunsService["demandBikes"]>> | undefined;
-      if (kind === "demand") {
+      const bikeTiles = kind === "demand" ? tiles : ridershipDropped ? undefined : simulation?.bikesFor;
+      if (bikeTiles) {
         await this.db
           .updateTable("simulation.run")
           .set({ progress: JSON.stringify({ step: "bikes" }) })
           .where("id", "=", id)
           .execute();
-        bikes = await this.demandBikes(tiles, gbfsUrl, projectId);
+        bikes = await this.demandBikes(bikeTiles, gbfsUrl, projectId);
         if (!(await open())) return;
       }
       // A simulation keeps its rail network next to the street tiles.
@@ -1268,11 +1406,19 @@ export class RunsService implements OnApplicationBootstrap {
             ).rail
           : undefined;
       // A city's street tiles are large; gzipped they fit the run's network column.
-      const network = JSON.stringify({
-        ...(kind === "simulation" ? { rail: rail ?? null } : {}),
-        tiles_gz: packed.toString("base64"),
-        ...(bikes ? { bikes } : {}),
-      });
+      const networkOf = (gz: Buffer) =>
+        JSON.stringify({
+          ...(kind === "simulation" ? { rail: rail ?? null } : {}),
+          tiles_gz: gz.toString("base64"),
+          ...(kind === "simulation" && simulation ? { road_tiles: simulation.roadTiles } : {}),
+          ...(bikes && !ridershipDropped ? { bikes } : {}),
+        });
+      let network = networkOf(packed);
+      if (network.length > MAX_ROAD_NETWORK_CHARS && kind === "simulation" && roadCount < tiles.length) {
+        ridershipDropped ??= "the streets of the demand model's zones are too large for one run";
+        const road = (JSON.parse(gunzipSync(packed).toString()) as string[]).slice(0, roadCount);
+        network = networkOf(gzipSync(JSON.stringify(road)));
+      }
       if (network.length > MAX_ROAD_NETWORK_CHARS) {
         await this.settle(
           id,
@@ -1288,9 +1434,10 @@ export class RunsService implements OnApplicationBootstrap {
       // Loaded: the run waits for the worker ("Waiting") until it takes it. Only a queued run whose streets are not
       // in yet takes them, so of two loadings only the first to finish queues the run.
       if (!mine()) return;
+      const without = ridershipDropped ? await this.withoutRidership(id, ridershipDropped) : {};
       const stored = await this.db
         .updateTable("simulation.run")
-        .set({ network, ...(kind === "demand" ? {} : { progress: null }) })
+        .set({ network, ...without, ...(kind === "demand" ? {} : { progress: null }) })
         .where("id", "=", id)
         .where("status", "=", "queued")
         .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
@@ -1313,6 +1460,24 @@ export class RunsService implements OnApplicationBootstrap {
     } finally {
       if (mine()) this.loading.delete(id);
     }
+  }
+
+  /**
+   * Purpose: a simulation's input and lines without its demand model input, and with the note that says why,
+   * for a simulation whose Ridership step cannot run (`prepareStreets`).
+   */
+  private async withoutRidership(id: string, note: string): Promise<{ input: string; lines: string }> {
+    const row = await this.db
+      .selectFrom("simulation.run")
+      .select(["input", "lines"])
+      .where("id", "=", id)
+      .executeTakeFirstOrThrow();
+    const input = { ...(row.input as StoredInput), ridershipNote: note };
+    delete input.demand;
+    const lines = JSON.parse(row.lines) as Record<string, unknown>;
+    delete lines.demand;
+    delete lines.dwell_plan;
+    return { input: JSON.stringify(input), lines: JSON.stringify(lines) };
   }
 
   /**
@@ -1405,23 +1570,74 @@ export class RunsService implements OnApplicationBootstrap {
   }
 
   /**
-   * Purpose: what a line design stores about its network: the demand run it is based on, which must be a
-   * finished demand run of the same project (404 when there is none, 400 when it is not finished). The worker
-   * reads that run's bundle, streets and trips when it starts.
+   * Purpose: the run a line design takes its trips from: the latest finished full simulation with Ridership checked
+   * whose step kept the demand model's trips (`od.omx`), else the latest finished demand run of the project; null
+   * when there is neither. The page's Design lines form starts from it.
+   * Inputs: the caller (must be able to read the project) and the project.
+   */
+  async designBasis(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<{ id: string; kind: "simulation" | "demand"; finishedAt: string | null } | null> {
+    await this.projects.authorize(actor, projectId, "read");
+    const latest = (kind: "simulation" | "demand") => {
+      let q = this.db
+        .selectFrom("simulation.run as r")
+        .innerJoin("simulation.run_file as f", (j) =>
+          j.onRef("f.run_id", "=", "r.id").on("f.name", "=", "od.omx"),
+        )
+        .select(["r.id", "r.finished_at"])
+        .where("r.project_id", "=", projectId)
+        .where("r.kind", "=", kind)
+        .where("r.status", "=", "done");
+      if (kind === "simulation")
+        q = q
+          .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
+          .where(
+            sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
+            "=",
+            true,
+          );
+      return q.orderBy("r.finished_at", "desc").limit(1).executeTakeFirst();
+    };
+    for (const kind of ["simulation", "demand"] as const) {
+      const r = await latest(kind);
+      if (r) return { id: r.id, kind, finishedAt: iso(r.finished_at) };
+    }
+    return null;
+  }
+
+  /**
+   * Purpose: what a line design stores about its network: the run whose trips it is based on, which must be a
+   * finished demand run, or a finished full simulation whose Ridership step kept the model's trips, of the same
+   * project (404 when there is none, 400 when it is not finished or kept no trips). The worker reads that run's
+   * bundle, streets and trips when it starts (`jobs/line_design.py`).
    */
   private async designNetwork(
     projectId: string,
     p: LineDesignParams,
   ): Promise<{ stored: StoredInput["network"]; network: string; lines: string }> {
     const r = await this.db
-      .selectFrom("simulation.run")
-      .select(["kind", "status"])
-      .where("project_id", "=", projectId)
-      .where("id", "=", p.demandRunId)
+      .selectFrom("simulation.run as r")
+      .leftJoin("simulation.run_file as f", (j) =>
+        j.onRef("f.run_id", "=", "r.id").on("f.name", "=", "od.omx"),
+      )
+      .select(["r.kind", "r.status", sql<boolean>`f.run_id IS NOT NULL`.as("trips")])
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", p.demandRunId)
       .executeTakeFirst();
-    if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
+    if (!r || (r.kind !== "demand" && r.kind !== "simulation"))
+      throw new NotFoundException("no such demand run or simulation in this project");
     if (r.status !== "done")
-      throw new BadRequestException("the demand run has not finished; lines are designed from its trips");
+      throw new BadRequestException(
+        r.kind === "simulation"
+          ? "the simulation has not finished; lines are designed from its trips"
+          : "the demand run has not finished; lines are designed from its trips",
+      );
+    if (r.kind === "simulation" && !r.trips)
+      throw new BadRequestException(
+        "the simulation kept no demand model trips: run a full simulation with Ridership on again",
+      );
     return { stored: { kind: "line_design", demandRunId: p.demandRunId }, network: "", lines: "" };
   }
 

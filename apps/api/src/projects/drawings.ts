@@ -336,7 +336,10 @@ const demand = z.looseObject({
         .optional(),
     })
     .optional(),
-  /** The demand run whose ridership the Tables tab, the service table and the system test use. */
+  /**
+   * The demand run an earlier version picked for ridership; no longer read (the latest full simulation's riders
+   * are the project's ridership), kept so saved documents stay valid.
+   */
   ridershipRun: z.string().min(1).max(64).optional(),
   zones: z
     .array(

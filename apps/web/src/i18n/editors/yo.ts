@@ -403,7 +403,7 @@ export const editorsYo = {
   "rail.hint.turnout":
     "Tẹ ojú irin láti gbé ìyípadà sí (ìsopọ̀ méjì lórí ojú irin méjì), lẹ́yìn náà ya ẹ̀ka náà.",
   "rail.hint.branch":
-    "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà mìíràn; Esc máa ń pa ìyípadà náà mọ́ láìsí ẹ̀ka.",
+    "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà náà síbẹ̀ dípò; Esc máa ń yọ ọ́ kúrò.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -464,6 +464,7 @@ export const editorsYo = {
   "rail.say.missedStationEnd":
     "Tẹ gangan sí òpin ibùdókọ̀ láti so ojú irin mọ́ ọn. Sún mọ́ tí ó bá ṣòro láti tẹ àwọn òpin.",
   "rail.say.trackFinished": "A ti fi ojú irin tí a yà títí di ìsinsìnyí pamọ́, nítorí a yan irinṣẹ́ mìíràn.",
+  "rail.say.turnoutRemoved": "A ti yọ ìyípadà ọ̀nà tuntun náà kúrò, nítorí a kò ya ẹ̀ka rẹ̀.",
   "rail.say.clickTrackSignal": "Tẹ ojú irin, ojú irin ibùdókọ̀ tàbí ẹ̀ka ìyípadà láti gbé àmì sí.",
   "rail.signalsReset": "A mú àwọn àmì padà sí àwọn tí a ṣẹ̀dá láti inú àpẹrẹ.",
   "rail.noiseFlows":
@@ -477,9 +478,9 @@ export const editorsYo = {
   "rail.handle.bend": "Tẹ̀",
   "rail.handle.bendHint": "Fà sẹ́gbẹ̀ẹ́. Tẹ̀ lẹ́ẹ̀mejì láti tọ́.",
   "rail.handle.endParallel": "Ìparí: ní ìbámu",
-  "rail.handle.endParallelHint": "Tẹ̀ láti dín",
+  "rail.handle.endParallelHint": "Fà láti dín",
   "rail.handle.endTaper": "Ìparí: dín",
-  "rail.handle.endTaperHint": "Tẹ̀ fún ìbámu. Fà fún gígùn.",
+  "rail.handle.endTaperHint": "Fà fún gígùn",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Ìdínkù {length} m",
   "rail.shape": "Ìrísí",
@@ -589,7 +590,10 @@ export const editorsYo = {
   "rail.edit.splitInSwitch": "A kò lè pín ọ̀nà láàárín m 5 sí ìyípadà ọ̀nà tàbí ìkọjá.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Kò sí apá tààrà tàbí títẹ̀ tí kò yí padà tí ó gùn tó fún ibùdókọ̀ nítòsí ibi tí o tẹ̀.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "A gbé ibùdókọ̀ náà sí {m} m sí ibi tí o tẹ̀, níbi tí ó ti bá a mu.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "A kò lè pín ọ̀nà láàárín m 5 sí apá ọ̀nà ẹyọkan.",
   "rail.edit.joinNoEnds": "Àwọn ọ̀nà wọ̀nyí kò pàdé ní òpin sí òpin.",
@@ -2040,8 +2044,10 @@ export const editorsYo = {
   "suggest.computing": "À ń ya àkọsílẹ̀ ọ̀nà…",
   "suggest.fromDemand":
     "Láti ìṣiṣẹ́ ìbéèrè ti {date}: ìrìn-àjò láàárín àwọn agbègbè tí ìrìnnà gbogbogbò kò sìn dáadáa.",
+  "suggest.fromSimulation":
+    "Láti ìṣàfarawé ti {date}: ìrìn-àjò láàárín àwọn agbègbè tí ìrìnnà gbogbogbò kò sìn dáadáa.",
   "suggest.fromEstimate":
-    "Àròjinlẹ̀, a kò ṣàtúnṣe rẹ̀: kò sí ìṣiṣẹ́ ìbéèrè tó parí tó ní àárín agbègbè, nítorí náà a pín ìrìn-àjò láti ibi tí àwọn ènìyàn ń gbé ní {area}. Ìṣiṣẹ́ ìbéèrè (apá Ìbéèrè) ń fún ní àkọsílẹ̀ tó dára jù.",
+    'Àròjinlẹ̀, a kò ṣàtúnṣe rẹ̀: kò sí ìṣàfarawé kíkún tàbí ìṣiṣẹ́ ìbéèrè tó ní àárín agbègbè, nítorí náà a pín ìrìn-àjò láti ibi tí àwọn ènìyàn ń gbé ní {area}. Ìṣàfarawé kíkún pẹ̀lú "Iye awọn arinrin-ajo" ń fún ní àkọsílẹ̀ tó dára jù.',
   "suggest.areaProject": "agbègbè iṣẹ́ náà",
   "suggest.areaView": "ìwò máàpù",
   "suggest.noArea": "Kò sí agbègbè láti wò: ya agbègbè iṣẹ́ náà tàbí gbé máàpù.",

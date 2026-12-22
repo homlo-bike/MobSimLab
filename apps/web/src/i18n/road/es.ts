@@ -59,6 +59,10 @@ export const roadEs = {
   "road.kpi.energy": "Energía",
   "road.kpi.lowest": "Carga mínima de batería",
   "road.kpi.ranOut": "Sin carga",
+  "road.kpi.depotOut": "Salida de cochera",
+  "road.kpi.depotIn": "Regreso a cochera",
+  "road.kpi.drawn": "{km} km · dibujado {drawn} km",
+  "road.kpi.rerouted": "Desvíos por tráfico",
   "road.kpi.dwell": "Parada, línea / media",
   "road.kpi.longestDwell": "Parada más larga",
   "road.events": "Eventos",
@@ -268,4 +272,12 @@ export const roadEs = {
   "road.note.matrixCut":
     "La matriz pide más de {max} coches, así que se conservó el {share} % de sus viajes.",
   "road.note.countsNotFound": "Aforos no encontrados: {n}",
+  "road.levelCrossings": "Pasos a nivel",
+  "road.levelCrossings.row": "{closures} cierres, cerrado {min} min, hasta {queue} vehículos esperando.",
+  "road.levelCrossings.lost": "las líneas esperaron {min}",
+  "road.levelCrossings.note":
+    "Cada calle se cierra tantas veces como supone la herramienta ferroviaria para el paso (trenes por hora en las puntas y fuera de ellas), con los trenes repartidos de forma regular.",
+  "road.levelCrossings.unnamed": "Paso a nivel",
+  "road.note.levelCrossings":
+    "Pasos a nivel: {n} lugares donde los trenes cierran la calle, {skipped} omitidos (no están en una calle de la simulación).",
 } satisfies RoadMessages;

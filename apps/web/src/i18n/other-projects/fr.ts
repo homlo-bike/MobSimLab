@@ -17,9 +17,13 @@ export const otherProjectsFr: OtherProjectsMessages = {
   "otherProjects.full": "Au plus {n} autres projets peuvent être affichés.",
   "otherProjects.snapshot": "Instantané du {date} :",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} ligne",
   "otherProjects.count.lines.other": "{count} lignes",
+  "otherProjects.count.stops.one": "{count} arrêt",
   "otherProjects.count.stops.other": "{count} arrêts",
+  "otherProjects.count.stations.one": "{count} gare",
   "otherProjects.count.stations.other": "{count} gares",
+  "otherProjects.count.depots.one": "{count} dépôt",
   "otherProjects.count.depots.other": "{count} dépôts",
   "otherProjects.readOnly":
     "Lecture seule. Cliquez sur une ligne, un arrêt, une gare, un dépôt ou une voie pour voir de quoi il s'agit. Les nouveaux arrêts et gares s'aimantent à ses arrêts et gares.",

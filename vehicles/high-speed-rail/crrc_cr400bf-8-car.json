@@ -145,6 +145,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_cr400bf-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: shorter, blunt nose with a rounded convex top and a full, rounded snout at buffer height (no protruding chin, unlike the CR400AF); very large dark windscreen covering most of the upper nose, reaching far forward and low; stripe that runs under the window band, rises along the windscreen's lower edge and frames a separate teardrop cab side window (\"eye\") behind the windscreen, rounded at the lower front and pointed at the upper rear; window band on the cab car starting right behind the eye window, two windows ahead of the cab-car door; headlights as a narrow strip along the windscreen's lower edge; one single plug door at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts, leading bogie well back from the nose; low pantograph fairings on cars 3 and 6. Car lengths over couplers, bogie centres (17.8 m), wheelbase and the pantograph cars from the china-emu.cn data table; no manufacturer drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://china-emu.cn/Trains/Model/CR400BF-0/",
+      "https://en.wikipedia.org/wiki/China_Railway_CR400BF",
+      "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seated layout 576 = 10 business + 28 first + 538 standard (a 556-seat layout is also listed). Service speed 350 km/h; design 400 km/h. Traction power 10.14 MW under 25 kV. End cars 27.089 m and intermediate cars 25.65 m per the article (not listed per car here). Axle load given only as <17 t. Year of entry into service not read from the source; livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -78,4 +78,7 @@ export const adviceHi = {
   "advice.road.spot.junction": "रुकना, {place}: कुल {min} मिनट खोए ({lines})",
   "advice.road.spot.junctionFix":
     "वाहन इस चौराहे के अंदर मुड़ने या निकास खुलने की प्रतीक्षा में खड़े रहते हैं। वहाँ तक अलग लेन, या बत्तियों में अलग मोड़ चरण, मदद करता है।",
+  "advice.road.spot.level_crossing": "{place} पर ट्रेनों की प्रतीक्षा: कुल {min} मिनट गँवाए ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "लाइनें यहाँ तब तक रुकती हैं जब तक ट्रेनों के लिए बैरियर नीचे हैं। सड़क या रेल के लिए पुल या अंडरपास, या किसी दूसरी सड़क से मार्ग, प्रतीक्षा से बचाता है।",
 } satisfies AdviceMessages;

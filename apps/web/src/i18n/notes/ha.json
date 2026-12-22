@@ -359,7 +359,8 @@
     "1a185e53": "binciken tafiyar sauya layi",
     "b6150b53": "binciken dandali a kan lanƙwasa ko gangare",
     "cc693d4f": "binciken tsawon tasha",
-    "e0851404": "binciken hawa ba tare da mataki ba"
+    "e0851404": "binciken hawa ba tare da mataki ba",
+    "76d82bd6": "ƙara gudu a kwaikwayon hanya"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1317,6 +1318,7 @@
     "3453908d": "Bas mai ƙasan bene da ke durƙusawa yana saukar da ƙofarsa kusan mm 70; tare da ɗagaggen gefen hanya na kusan mm 160 zuwa 180, ɗan gajeren gangare yana ƙetare matakin da ya rage.",
     "742ffc18": "BRT Standard tana tsammanin hawa a matakin dandali: dandali a tsayin benen bas, tare da ƙaramar tazara kawai.",
     "6797b117": "Layin dogo da ke akwai da aka sabunta kamar yadda yake: sababbin dogo, katakai da tsakuwa a kan tushen da ke akwai; tushe, wuta da siginoni sun ci gaba. Network Rail ta sabunta dogo na yau da kullum kan kimanin £0.91 miliyan kowace km na dogo (2013/14), Trafikverket kuma ta bayar da kimanin SEK 7.6 miliyan kowace km na dogo (1999–2016): kimanin US$ 2–3.5 miliyan kowace km na hanyar dogo biyu a PPP na 2023.",
-    "1f47842e": "Layin dogo da ke akwai da aka inganta a matakin ƙasa: an ƙarfafa tushe, an sabunta magudanar ruwa, an faɗaɗa lanƙwasa kuma an rufe mashigar mota. Ana kirga sabon dogo, wuta da siginoni a matsayin tsarin layin dogo. Tare da su kimanin US$ 11 miliyan kowace km na hanya, daidai da ingantawar Warsaw–Gdynia (E65, kimanin €7.7 miliyan kowace km na hanya a 2008)."
+    "1f47842e": "Layin dogo da ke akwai da aka inganta a matakin ƙasa: an ƙarfafa tushe, an sabunta magudanar ruwa, an faɗaɗa lanƙwasa kuma an rufe mashigar mota. Ana kirga sabon dogo, wuta da siginoni a matsayin tsarin layin dogo. Tare da su kimanin US$ 11 miliyan kowace km na hanya, daidai da ingantawar Warsaw–Gdynia (E65, kimanin €7.7 miliyan kowace km na hanya a 2008).",
+    "5ae13ef2": "Asarar da ke cikin akwatin giya ko inverter da mota, gatari da kayan taimako tana ɗaukar kusan kashi 10 zuwa 20 % na ƙarfin bas ɗin birni yayin da yake ƙara gudu. Tare da nauyin aiki tana iyakance ƙara gudu sama da saurin tafiya da ƙafa: a = min(ƙara gudun farawa, kaso × ƙarfi / (nauyi × gudu))."
   }
 }

@@ -162,6 +162,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/talgo_avril-renfe-106.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: 22.9 m power cars with a short, blunt rounded nose: a large dark windscreen that wraps down the nose side to a pointed lower tip, and a rounded light snout with headlight below it; power car sides without passenger windows: a crew door behind the cab, a small window and ventilation grilles, two bogies; twelve short (13 m) passenger cars on Talgo single axles shared at each joint (plus one at the outer end of each end car), roof a little lower than the power cars; one long window and one single door at one end of each passenger car; thin stripe low along the whole train. No dimensioned side drawing found (searched Talgo, whose site could not be reached, and the Vía Libre AVRIL article, which has no side view). Height is the 4,000 mm default, as the catalogue has none. Power car lengths are derived from the 13 m passenger cars. Floor height, door count and positions, axle and window positions, the nose length and the neutral colours are assumed from photographs.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Talgo_AVRIL",
+      "https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf",
+      "https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Two power cars and 12 short (13 m) articulated passenger cars; cars = 14 counts the power cars. 507 seats in the standard layout (581 in the Avlo layout); total = seats (no standing figure published). maxSpeedKmh = 330 is the certified speed; service speed 300 km/h, design 380 km/h; press reports of temporary speed restrictions are not reflected. Weight 325 t as listed (laden state not stated). Power 8.8 MW. Variable-gauge (1,435/1,668 mm) sets also exist. 2012 is the prototype year.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

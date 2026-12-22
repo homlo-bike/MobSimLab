@@ -359,7 +359,8 @@
     "1a185e53": "controle van de overstaploopafstand",
     "b6150b53": "controle van perrons in bochten of op hellingen",
     "cc693d4f": "controle van de haltelengte",
-    "e0851404": "controle van drempelloos instappen"
+    "e0851404": "controle van drempelloos instappen",
+    "76d82bd6": "optrekken in de wegsimulatie"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1317,6 +1318,7 @@
     "3453908d": "Een knielende lagevloerbus laat zijn deur ongeveer 70 mm zakken; met een verhoogde rand van ongeveer 160 tot 180 mm overbrugt een korte oprijplaat de resterende stap.",
     "742ffc18": "De BRT Standard verwacht instappen op perronhoogte: het perron op de hoogte van de busvloer, met slechts een kleine spleet.",
     "6797b117": "Een bestaande spoorlijn gelijkwaardig vernieuwd: nieuwe rails, dwarsliggers en ballast op de bestaande onderbouw; onderbouw, voeding en beveiliging blijven. Network Rail vernieuwde vrije-baanspoor voor ongeveer £0,91 miljoen per spoor-km (2013/14) en Trafikverket geeft ongeveer SEK 7,6 miljoen per spoor-km (1999–2016): ongeveer US$ 2–3,5 miljoen per baan-km dubbelspoor bij KKP 2023.",
-    "1f47842e": "Een bestaande spoorlijn gelijkvloers opgewaardeerd: onderbouw versterkt, afwatering vernieuwd, bogen verruimd en overwegen opgeheven. Nieuw spoor, voeding en beveiliging worden als spoorsystemen gerekend. Daarmee ongeveer US$ 11 miljoen per baan-km, in dezelfde orde als de opwaardering Warschau–Gdynia (E65, ongeveer €7,7 miljoen per baan-km in 2008)."
+    "1f47842e": "Een bestaande spoorlijn gelijkvloers opgewaardeerd: onderbouw versterkt, afwatering vernieuwd, bogen verruimd en overwegen opgeheven. Nieuw spoor, voeding en beveiliging worden als spoorsystemen gerekend. Daarmee ongeveer US$ 11 miljoen per baan-km, in dezelfde orde als de opwaardering Warschau–Gdynia (E65, ongeveer €7,7 miljoen per baan-km in 2008).",
+    "5ae13ef2": "Verliezen in de versnellingsbak of omvormer en motor, de as en de hulpsystemen nemen ongeveer 10 tot 20 % van het nominale vermogen van een stadsbus terwijl die optrekt. Met de rijmassa begrenst het aandeel de versnelling boven wandeltempo: a = min(aanzetversnelling, aandeel × vermogen / (massa × snelheid))."
   }
 }

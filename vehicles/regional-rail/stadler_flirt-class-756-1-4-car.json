@@ -180,6 +180,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-class-756-1-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: FLIRT UK cab: a short nose leaning back in one curve from the bumper to the cab roof, a narrow forward side window and a crew door with window behind the cab; four articulated cars on Jacobs bogies, the short PowerPack in the middle on its own two bogies, with large louvred side panels and small oval windows at each end; seven double sliding doors per side: two on each end car (9.9 m and 15.3 m behind the coupler face), one on car 2 and two on car 3; low floor (960 mm) at the doors; large rounded windows, smaller ones over the motor bogies; two pantographs, at the outer ends of cars 2 and 3 over the Jacobs bogies 1/2 and 3/4; roof equipment covers along every car; deep skirts under the PowerPack between its bogies. Measured from the side elevation in Stadler's FLIRT tri-mode Transport for Wales data sheet against its 80,700 mm length over couplers: bogie positions, PowerPack, the seven doors, windows, cab, roof equipment and pantographs. Wheelbase, wheel sizes, floor height and height from the sheet's data table. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc",
+      "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+      "https://www.flickr.com/search/?text=class%20756%20transport%20for%20wales"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Tri-mode FLIRT: 25 kV AC overhead, traction batteries and diesel engines in a central power pack (not counted as a passenger car). Seats 158 plus 32 tip-up and 204 standing; density not stated. Power at the wheel 2600 kW on AC, 1300 kW on battery, 480 kW on diesel. Passenger cars 2.720 m wide, power pack 2.822 m. Top speed 75 mph (120 km/h).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -359,7 +359,8 @@
     "1a185e53": "ukuhlola ukuhamba ukushintsha",
     "b6150b53": "ukuhlola amaplatifomu emagobeni noma emithambekweni",
     "cc693d4f": "ukuhlola ubude besitobhi",
-    "e0851404": "ukuhlola ukungena ngaphandle kwesitebhisi"
+    "e0851404": "ukuhlola ukungena ngaphandle kwesitebhisi",
+    "76d82bd6": "ukusheshisa ekulingiseni umgwaqo"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1317,6 +1318,7 @@
     "3453908d": "Ibhasi eliphansi eliguqayo lehlisa umnyango walo cishe ngo-70 mm; nonqenqema oluphakanyisiwe olucishe lube ngu-160 kuya ku-180 mm, irempu emfushane iwela isinyathelo esisele.",
     "742ffc18": "I-BRT Standard ilindele ukungena ezingeni leplatifomu: iplatifomu isekuphakameni kwaphansi ebhasini, negebe elincane kuphela.",
     "6797b117": "Ujantshi okhona uvuselelwa ngendlela efanayo: izinsimbi, izilili namatshe amasha phezu kwesisekelo esikhona; isisekelo, ugesi namasiginali kuyahlala. I-Network Rail yavuselela umzila ojwayelekile ngacishe u-£0.91 wezigidi nge-km yomzila ngamunye (2013/14), kanti i-Trafikverket inikeza cishe i-SEK 7.6 wezigidi nge-km yomzila (1999–2016): cishe i-US$ 2–3.5 wezigidi nge-km yendlela yomzila ophindwe kabili nge-PPP ka-2023.",
-    "1f47842e": "Ujantshi okhona uthuthukiswa ezingeni lomhlaba: isisekelo siyaqiniswa, amapayipi amanzi avuselelwa, amajika anwetshwa nezimpambanondlela ziyavalwa. Umzila omusha, ugesi namasiginali kubalwa njengezinhlelo zikajantshi. Kanye nazo cishe i-US$ 11 wezigidi nge-km yendlela, ezingeni elifanayo nokuthuthukiswa kwe-Warsaw–Gdynia (E65, cishe i-€7.7 wezigidi nge-km yendlela ngo-2008)."
+    "1f47842e": "Ujantshi okhona uthuthukiswa ezingeni lomhlaba: isisekelo siyaqiniswa, amapayipi amanzi avuselelwa, amajika anwetshwa nezimpambanondlela ziyavalwa. Umzila omusha, ugesi namasiginali kubalwa njengezinhlelo zikajantshi. Kanye nazo cishe i-US$ 11 wezigidi nge-km yendlela, ezingeni elifanayo nokuthuthukiswa kwe-Warsaw–Gdynia (E65, cishe i-€7.7 wezigidi nge-km yendlela ngo-2008).",
+    "5ae13ef2": "Ukulahlekelwa ebhokisini lamagiya noma ku-inverter nakumotho, ku-axle nasezisetshenzisweni ezisizayo kuthatha cishe u-10 kuya ku-20 % wamandla esilinganiso ebhasi ledolobha lapho lisheshisa. Kanye nesisindo sokusebenza kunciphisa ukusheshisa ngaphezu kwejubane lokuhamba ngezinyawo: a = min(ukusheshisa kokuqala, ingxenye × amandla / (isisindo × ijubane))."
   }
 }

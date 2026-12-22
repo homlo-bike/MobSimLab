@@ -61,6 +61,10 @@ export const roadDe = {
   "road.kpi.energy": "Energie",
   "road.kpi.lowest": "Niedrigster Batteriestand",
   "road.kpi.ranOut": "Ladung leer",
+  "road.kpi.depotOut": "Ausfahrt aus Depot",
+  "road.kpi.depotIn": "Rückfahrt ins Depot",
+  "road.kpi.drawn": "{km} km · gezeichnet {drawn} km",
+  "road.kpi.rerouted": "Im Verkehr umgeleitet",
   "road.kpi.dwell": "Haltezeit, Linie / Mittel",
   "road.kpi.longestDwell": "Längste Haltezeit",
   "road.events": "Ereignisse",
@@ -270,4 +274,13 @@ export const roadDe = {
   "road.note.matrixCut":
     "Die Matrix verlangt mehr als {max} Autos, daher wurden {share} % ihrer Wege behalten.",
   "road.note.countsNotFound": "Zählungen nicht gefunden: {n}",
+  "road.levelCrossings": "Bahnübergänge",
+  "road.levelCrossings.row":
+    "{closures} Schließungen, {min} min geschlossen, bis zu {queue} wartende Fahrzeuge.",
+  "road.levelCrossings.lost": "Linien warteten {min}",
+  "road.levelCrossings.note":
+    "Jede Straße wird so oft geschlossen, wie das Bahnwerkzeug für den Übergang annimmt (Züge pro Stunde in und außerhalb der Spitzen), die Züge gleichmäßig verteilt.",
+  "road.levelCrossings.unnamed": "Bahnübergang",
+  "road.note.levelCrossings":
+    "Bahnübergänge: {n} Stellen, an denen Züge die Straße schließen, {skipped} ausgelassen (nicht an einer Straße des Laufs).",
 } satisfies RoadMessages;

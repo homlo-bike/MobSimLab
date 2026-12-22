@@ -98,4 +98,9 @@ export const fleetIg = {
   "fleet.deleteUnit": "Hichapụ ụgbọ otu {number}",
   "fleet.unknownVehicle": "Ụgbọ adịghịzi",
   "fleet.sideViewAlt": "Ọdịdị n'akụkụ nke {name}",
+  "fleet.sideViewOpen": "Mee ka {name} buo ibu",
+  "fleet.sideViewSize": "Ogologo {length} · ịdị elu {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · ịdị elu {height}",
+  "fleet.sideViewLength": "Ogologo {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

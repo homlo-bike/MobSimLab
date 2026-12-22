@@ -419,7 +419,7 @@ export const editorsUr = {
     "شروع کرنے کے لیے جوڑ نقطے یا نقشے پر کلک کریں، نقطے شامل کرنے کے لیے کلک کریں، ختم کرنے کے لیے جوڑ نقطے پر کلک یا ڈبل کلک کریں۔ + / − سطح بدلتے ہیں۔",
   "rail.hint.turnout": "ٹرن آؤٹ (دوہری پٹری پر دوہرا جنکشن) رکھنے کے لیے پٹری پر کلک کریں، پھر شاخ بنائیں۔",
   "rail.hint.branch":
-    "اب نئے کانٹے کی شاخ بنائیں: جہاں وہ جاتی ہے وہاں کلک کریں، ختم کرنے کے لیے ڈبل کلک کریں۔ ایک اور کانٹا لگانے کے لیے اسی پٹری پر دوبارہ کلک کریں؛ Esc کانٹے کو بغیر شاخ کے رکھتا ہے۔",
+    "اب نئے کانٹے کی شاخ بنائیں: جہاں وہ جاتی ہے وہاں کلک کریں، ختم کرنے کے لیے ڈبل کلک کریں۔ کانٹا اس کے بجائے وہاں لگانے کے لیے اسی پٹری پر دوبارہ کلک کریں؛ Esc کانٹے کو ہٹا دیتا ہے۔",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -483,6 +483,7 @@ export const editorsUr = {
   "rail.say.missedStationEnd":
     "پٹری جوڑنے کے لیے عین اسٹیشن کے سرے پر کلک کریں۔ اگر سروں پر کلک کرنا مشکل ہو تو زوم اِن کریں۔",
   "rail.say.trackFinished": "اب تک کھینچی گئی پٹری محفوظ کر لی گئی، کیونکہ دوسرا ٹول چنا گیا۔",
+  "rail.say.turnoutRemoved": "نیا کانٹا ہٹا دیا گیا، کیونکہ اس کی شاخ نہیں بنائی گئی۔",
   "rail.say.clickTrackSignal": "سگنل رکھنے کے لیے پٹری، اسٹیشن کی پٹری یا سوئچ کی شاخ پر کلک کریں۔",
   "rail.signalsReset": "سگنل ڈیزائن سے بنی حالت میں بحال کر دیے گئے۔",
   "rail.noiseFlows": "ہر پٹری پر فی گھنٹہ ٹرینیں (ریل لائنیں بننے تک مثالی سروس)",
@@ -495,9 +496,9 @@ export const editorsUr = {
   "rail.handle.bend": "موڑیں",
   "rail.handle.bendHint": "پہلو میں گھسیٹیں. دو بار تھپتھپانا سیدھا کرتا ہے.",
   "rail.handle.endParallel": "سرا: متوازی",
-  "rail.handle.endParallelHint": "پتلا کرنے کے لیے تھپتھپائیں",
+  "rail.handle.endParallelHint": "پتلا کرنے کے لیے گھسیٹیں",
   "rail.handle.endTaper": "سرا: پتلا",
-  "rail.handle.endTaperHint": "متوازی کے لیے تھپتھپائیں. لمبائی کے لیے گھسیٹیں.",
+  "rail.handle.endTaperHint": "لمبائی کے لیے گھسیٹیں",
   "rail.grip.radius": "R {radius} میٹر",
   "rail.grip.taper": "پتلا پن {length} میٹر",
   "rail.shape": "شکل",
@@ -609,7 +610,9 @@ export const editorsUr = {
   "rail.edit.splitInSwitch": "کانٹے یا کراس اوور سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "کلک کی جگہ کے قریب اسٹیشن کے لیے کافی لمبا سیدھا حصہ یا یکساں موڑ نہیں ہے۔",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "اسٹیشن کلک سے {m} میٹر دور رکھا گیا، جہاں یہ سما جاتا ہے۔",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "اکہری پٹری والے حصے سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.joinNoEnds": "یہ پٹریاں سرے سے سرا نہیں ملتیں۔",
@@ -2074,8 +2077,10 @@ export const editorsUr = {
   "suggest.computing": "لائنوں کے مسودے بن رہے ہیں…",
   "suggest.fromDemand":
     "{date} کے طلب رن سے: زونوں کے درمیان وہ سفر جنہیں پبلک ٹرانسپورٹ بری طرح پورا کرتی ہے۔",
+  "suggest.fromSimulation":
+    "{date} کی سمیولیشن سے: زونوں کے درمیان وہ سفر جنہیں پبلک ٹرانسپورٹ بری طرح پورا کرتی ہے۔",
   "suggest.fromEstimate":
-    "اندازہ، غیر کیلیبریٹڈ: زون مراکز والا کوئی مکمل طلب رن نہیں، اس لیے سفر {area} میں لوگوں کی رہائش سے پھیلائے گئے ہیں۔ طلب رن (طلب حصہ) بہتر مسودے دیتا ہے۔",
+    "اندازہ، غیر کیلیبریٹڈ: زون مراکز والی کوئی مکمل سمیولیشن یا طلب رن نہیں، اس لیے سفر {area} میں لوگوں کی رہائش سے پھیلائے گئے ہیں۔ «مسافروں کی تعداد» کے ساتھ مکمل سمیولیشن بہتر مسودے دیتی ہے۔",
   "suggest.areaProject": "منصوبے کے علاقے",
   "suggest.areaView": "نقشے کے منظر",
   "suggest.noArea": "دیکھنے کو کوئی علاقہ نہیں: منصوبے کا علاقہ بنائیں یا نقشہ ہلائیں۔",
