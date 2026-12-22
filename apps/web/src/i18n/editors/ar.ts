@@ -638,7 +638,9 @@ export const editorsAr = {
   "rail.edit.splitInSwitch": "لا يمكن تقسيم المسار ضمن 5 م من تحويلة أو وصلة عبور.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "لا يوجد قرب النقرة جزء مستقيم أو منحنى ثابت طويل بما يكفي للمحطة.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "وُضعت المحطة على بعد {m} م من النقرة، حيث تتسع لها.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "لا يمكن تقسيم المسار ضمن 5 م من مقطع مفرد.",
   "rail.edit.joinNoEnds": "هذان المساران لا يلتقيان طرفًا بطرف.",

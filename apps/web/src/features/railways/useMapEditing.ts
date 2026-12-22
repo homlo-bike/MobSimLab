@@ -594,7 +594,13 @@ export function useMapEditing({
               return say(tNow("rail.say.stationNotOnTrack", { why: tNow(r.error) }));
             }
             place(r.doc);
-            setNote(tNow("rail.say.stationOnTrack"), "system");
+            // Moved along the track to where it fits: say how far, as a split does.
+            const moved = Math.round(r.movedM ?? 0);
+            const onTrack = tNow("rail.say.stationOnTrack");
+            setNote(
+              moved >= 1 ? `${onTrack} ${tNow("rail.say.stationMoved", { m: moved })}` : onTrack,
+              "system",
+            );
           },
           () => place(d),
         );
