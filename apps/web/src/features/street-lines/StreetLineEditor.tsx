@@ -23,6 +23,7 @@ import { depotElement, pointElement } from "./markers";
 import { sidedLegs } from "./geojson";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
+import { byTouch, hitBox, type MapPress, onMapPress } from "../../map/mapPress";
 import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
@@ -1086,11 +1087,7 @@ export function StreetLineEditor({
         run((e) => e.setDepot(at));
         setTool("select");
       } else if (t === "add") {
-        const { x, y } = ev.point;
-        const box: [[number, number], [number, number]] = [
-          [x - 6, y - 6],
-          [x + 6, y + 6],
-        ];
+        const box = hitBox(ev, 6);
         const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
         const hit = hits[0]?.properties?.index;
         const seq = hit === undefined ? v.points.length : Number(hit) + 1;
@@ -1099,11 +1096,7 @@ export function StreetLineEditor({
         run((e) => e.insertPoint(seq, placed, "via"));
       } else if (t === "select") {
         // Another line under the click: edit that one.
-        const { x, y } = ev.point;
-        const box: [[number, number], [number, number]] = [
-          [x - 4, y - 4],
-          [x + 4, y + 4],
-        ];
+        const box = hitBox(ev, 4);
         const other = map.getLayer(OTHERS_HIT_LAYER)
           ? map.queryRenderedFeatures(box, { layers: [OTHERS_HIT_LAYER] })[0]?.properties?.line
           : null;
@@ -1111,32 +1104,33 @@ export function StreetLineEditor({
         else setSelected(null);
       }
     };
-    // Select: press on the line and drag to pull a new via point out of it (the map does not pan meanwhile).
-    let pull: { seq: number; x: number; y: number } | null = null;
-    const onDown = (ev: MapMouseEvent) => {
+    // Select: press on the line and drag to pull a new via point out of it (the map does not pan meanwhile), with
+    // a mouse or a finger.
+    let pull: { seq: number; x: number; y: number; touch: boolean } | null = null;
+    const onDown = (ev: MapPress) => {
       if (latest.current.tool !== "select" || !map.getLayer(HIT_LAYER)) return;
       // A press on a point's marker drags that point. Every point sits on the line, so without this the release
       // would also pull a new via point out of the leg under it (or out of a leg on the other carriageway).
       const target = ev.originalEvent?.target;
       if (target instanceof Element && target.closest(".maplibregl-marker")) return;
-      const { x, y } = ev.point;
-      const hit = map.queryRenderedFeatures(
-        [
-          [x - 3, y - 3],
-          [x + 3, y + 3],
-        ],
-        { layers: [HIT_LAYER] },
-      )[0]?.properties?.index;
+      const hit = map.queryRenderedFeatures(hitBox(ev, 3), { layers: [HIT_LAYER] })[0]?.properties?.index;
       if (hit === undefined) return;
-      pull = { seq: Number(hit) + 1, x, y };
+      const touch = byTouch(ev);
+      pull = { seq: Number(hit) + 1, x: ev.point.x, y: ev.point.y, touch };
       map.dragPan.disable();
+      // A finger's pan has already been offered the press: this keeps it from starting.
+      if (touch) ev.preventDefault();
     };
-    const onUp = (ev: MapMouseEvent) => {
-      if (!pull) return;
-      const p = pull;
+    const endPull = () => {
       pull = null;
       map.dragPan.enable();
-      if (Math.hypot(ev.point.x - p.x, ev.point.y - p.y) < 5) return;
+    };
+    const onUp = (ev: MapPress) => {
+      if (!pull) return;
+      const p = pull;
+      endPull();
+      // A finger wobbles more than a mouse: a shorter move than this is a tap, which selects as a click does.
+      if (Math.hypot(ev.point.x - p.x, ev.point.y - p.y) < (p.touch ? 10 : 5)) return;
       run((e) => e.insertPoint(p.seq, [ev.lngLat.lng, ev.lngLat.lat], "via"));
     };
     // Lines that can be clicked or pulled show a pointer.
@@ -1157,13 +1151,11 @@ export function StreetLineEditor({
       setMapCursor(map, hoverOwner, "hover", over ? MAP_CURSOR.pointer : null);
     };
     map.on("click", onClick);
-    map.on("mousedown", onDown);
-    map.on("mouseup", onUp);
+    const stopPress = onMapPress(map, { down: onDown, up: onUp, cancel: () => pull && endPull() });
     map.on("mousemove", onHover);
     return () => {
       map.off("click", onClick);
-      map.off("mousedown", onDown);
-      map.off("mouseup", onUp);
+      stopPress();
       map.off("mousemove", onHover);
       setMapCursor(map, hoverOwner, "hover", null);
     };
