@@ -81,7 +81,10 @@ export function OtherTrains({
                   onChange={(e) => change(i, { vehicle: e.target.value })}
                   className={`${field} min-w-0 flex-1`}
                 >
-                  {!tr && <option value={o.vehicle}>{o.vehicle}</option>}
+                  {/* A type not offered (turned off, of another mode or unknown) is still shown as chosen. */}
+                  {!trains.some((x) => x.id === o.vehicle) && (
+                    <option value={o.vehicle}>{tr?.name ?? o.vehicle}</option>
+                  )}
                   {trains.map((x) => (
                     <option key={x.id} value={x.id}>
                       {x.name}

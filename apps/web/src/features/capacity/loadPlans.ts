@@ -56,7 +56,8 @@ export function railLoadPlans(railway: Network, infos: LineInfo[]): LoadPlan[] {
       mode: l.mode,
       sequences: [stops, [...stops].reverse()],
       loop: false,
-      // A mixed fleet: the places a train has on average over the types' shares.
+      // A mixed fleet: the main type's places. How many trains each type runs is known only from the
+      // published timetable, which the loads do not read.
       capacity: engineTrains(l).meanCapacity ?? l.vehicle.capacity * l.units,
       perHour: (h) => {
         const b = bands.find((x) => h + 1800 >= x.from_s && h + 1800 < x.to_s);
