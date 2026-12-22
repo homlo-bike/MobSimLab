@@ -434,7 +434,7 @@ export const editorsFr = {
   "rail.hint.turnout":
     "Cliquez sur une voie pour placer un aiguillage (double bifurcation sur voie double), puis dessinez la branche.",
   "rail.hint.branch":
-    "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour placer un autre aiguillage ; Échap garde l'aiguillage sans branche.",
+    "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour y placer l'aiguillage à la place ; Échap le retire.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -502,6 +502,7 @@ export const editorsFr = {
   "rail.say.missedStationEnd":
     "Cliquez exactement sur une extrémité de gare pour y raccorder la voie. Zoomez si les extrémités sont difficiles à atteindre.",
   "rail.say.trackFinished": "La voie tracée jusqu'ici a été enregistrée, car un autre outil a été choisi.",
+  "rail.say.turnoutRemoved": "Le nouvel aiguillage a été retiré, car sa branche n'a pas été dessinée.",
   "rail.say.clickTrackSignal":
     "Cliquez sur une voie, une voie de station ou une branche d’aiguillage pour placer un signal.",
   "rail.signalsReset": "Signaux remis à ceux générés à partir du projet.",

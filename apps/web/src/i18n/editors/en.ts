@@ -441,7 +441,7 @@ export const editorsEn = {
   "rail.hint.turnout":
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
   "rail.hint.branch":
-    "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
+    "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to put the turnout there instead; Esc removes it.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -504,6 +504,7 @@ export const editorsEn = {
   "rail.say.missedStationEnd":
     "Click right on a station end to join the track to it. Zoom in if the ends are hard to hit.",
   "rail.say.trackFinished": "The track drawn so far was saved, because another tool was chosen.",
+  "rail.say.turnoutRemoved": "The new turnout was removed, because its branch was not drawn.",
   "rail.say.clickTrackSignal": "Click on a track, station track or switch leg to place a signal.",
   "rail.signalsReset": "Signals reset to the ones generated from the design.",
   "rail.noiseFlows": "Trains per hour on each track (sample service until rail lines are drawn)",

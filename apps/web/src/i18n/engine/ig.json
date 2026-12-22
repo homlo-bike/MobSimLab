@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Ebe nkwụsị tram {stop} na {name} nwere ikpo okwu agwaetiti n'etiti okporo ụzọ: ndị njem na-eru ya site n'ofe ụzọ ụgbọ, ya mere ọ chọrọ ngafe ndị ije nwere akara ọkụ na njedebe ya.",
   "rail.street_running.stop_kerb": "Ebe nkwụsị tram {stop} na {name}: ndị njem na-abanye site n'akụkụ okporo ụzọ (ebe nkwụsị nsọtụ), na ụgbọ okporo ụzọ na-eche n'azụ tram mgbe ọ kwụ n'ebe nkwụsị.",
   "rail.street_running.stop_platforms": "Ebe nkwụsị tram {stop} na {name}: ndị njem na-abanye site n'ikpo okwu dị n'akụkụ ụzọ ígwè.",
+  "rail.switch.branch_free": "Ọ dịghị ụzọ ígwè na-esi n'akụkụ alaka {name} apụta: see alaka ya, ma ọ bụ hichapụ ya.",
   "rail.switch.built_with_legs": "{switch}: e wuru ya na {built} n'ihi na alaka {chosen} apụghị izute na oghere etiti ụzọ ígwè {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: e wuru ya na {built} n'ihi na ngafe abụọ n'usoro nwere {chosen} adabaghị n'ụzọ ígwè kwụ ọtọ ebe a.",
   "rail.switch.crossover_needs_double": "Ngafe na-ejikọ ụzọ ígwè abụọ nke ụzọ ígwè abụọ.",

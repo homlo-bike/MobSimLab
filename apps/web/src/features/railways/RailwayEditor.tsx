@@ -407,6 +407,7 @@ export function RailwayEditor({
   const {
     editTracks,
     branchOf,
+    dropBranch,
     startDraft,
     finishDraft,
     showIssues,
@@ -467,6 +468,7 @@ export function RailwayEditor({
     pxToM,
     showIssues,
     branchOf,
+    dropBranch,
     editTracks,
     local,
   });
@@ -502,6 +504,7 @@ export function RailwayEditor({
     anchorAt,
     toolChange,
     branchOf,
+    dropBranch,
   });
 
   const panelActions = useRailPanelActions({
@@ -524,6 +527,7 @@ export function RailwayEditor({
     setStationOpts,
     setSwitchOpts,
     finishDraft,
+    dropBranch,
     editTracks,
     setNote,
   });

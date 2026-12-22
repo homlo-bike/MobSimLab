@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "La fermata del tram {stop} su {name} ha una banchina a isola al centro della strada: i passeggeri la raggiungono attraversando le corsie stradali, quindi richiede un attraversamento pedonale semaforizzato alla sua estremità.",
   "rail.street_running.stop_kerb": "Fermata del tram {stop} su {name}: i passeggeri salgono dal marciapiede stradale (fermata a cordolo), e il traffico stradale attende dietro il tram mentre è fermo alla fermata.",
   "rail.street_running.stop_platforms": "Fermata del tram {stop} su {name}: i passeggeri salgono da banchine accanto ai binari.",
+  "rail.switch.branch_free": "Nessun binario parte da {name} sul lato deviato: disegna la sua diramazione, oppure eliminalo.",
   "rail.switch.built_with_legs": "{switch}: realizzato con {built} perché i rami di {chosen} non possono incontrarsi con un interasse di {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: realizzato con {built} perché qui due comunicazioni consecutive con {chosen} non entrano nel binario rettilineo.",
   "rail.switch.crossover_needs_double": "Le comunicazioni collegano i due binari di un doppio binario.",

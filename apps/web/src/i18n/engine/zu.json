@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Isitobhi sethremu {stop} ku-{name} sinepulatifomu yesiqhingi phakathi nomgwaqo: abagibeli bayifinyelela bewela imizila yomgwaqo, ngakho idinga impambano yabahamba ngezinyawo enamarobhothi ekugcineni kwayo.",
   "rail.street_running.stop_kerb": "Isitobhi sethremu {stop} ku-{name}: abagibeli bagibela besuka endleleni yabahamba ngezinyawo (isitobhi sasonqenqemeni), futhi izimoto zomgwaqo zilinda ngemuva kwethremu ngesikhathi imile esitobhini.",
   "rail.street_running.stop_platforms": "Isitobhi sethremu {stop} ku-{name}: abagibeli bagibela besuka emapulatifomini aseceleni kukajantshi.",
+  "rail.switch.branch_free": "Akukho mzila ophuma ku-{name} ohlangothini lwegatsha: dweba igatsha lalo, noma lisuse.",
   "rail.switch.built_with_legs": "{switch}: kwakhiwe nge-{built} ngoba imilenze ye-{chosen} ayikwazi ukuhlangana ebangeni phakathi kwamaphakathi kajantshi elingu-{spacing}.",
   "rail.switch.built_with_scissors": "{switch}: kwakhiwe nge-{built} ngoba ama-crossover amabili alandelanayo ane-{chosen} awangeni kujantshi oqondile lapha.",
   "rail.switch.crossover_needs_double": "Ama-crossover ahlanganisa ujantshi ababili bukajantshi ophindwe kabili.",

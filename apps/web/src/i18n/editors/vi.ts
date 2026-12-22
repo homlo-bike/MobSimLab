@@ -404,7 +404,7 @@ export const editorsVi = {
     "Nhấp vào điểm nối hoặc bản đồ để bắt đầu, nhấp để thêm điểm, nhấp vào điểm nối hoặc nhấp đúp để kết thúc. + / − đổi cao độ.",
   "rail.hint.turnout": "Nhấp vào đường ray để đặt rẽ nhánh (hoặc nút rẽ nhánh đường đôi) và vẽ nhánh.",
   "rail.hint.branch":
-    "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt thêm một ghi; Esc giữ ghi mà không có nhánh.",
+    "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt ghi ở đó thay vào đây; Esc gỡ bỏ ghi.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -467,6 +467,7 @@ export const editorsVi = {
   "rail.say.missedStationEnd":
     "Nhấp đúng vào một đầu ga để nối đường ray vào đó. Phóng to nếu khó nhấp trúng các đầu ga.",
   "rail.say.trackFinished": "Đoạn đường ray đã vẽ được lưu lại vì bạn đã chọn công cụ khác.",
+  "rail.say.turnoutRemoved": "Ghi mới đã bị gỡ bỏ vì nhánh của nó chưa được vẽ.",
   "rail.say.clickTrackSignal":
     "Nhấp vào đường ray, đường ray trong ga hoặc nhánh rẽ của ghi để đặt tín hiệu.",
   "rail.signalsReset": "Tín hiệu đã được khôi phục về bản tạo từ thiết kế.",

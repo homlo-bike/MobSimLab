@@ -417,6 +417,7 @@
   "rail.street_running.stop_island": "Tram stop {stop} on {name} has an island platform in the middle of the street: passengers reach it over the road lanes, so it needs a signalled pedestrian crossing at its end.",
   "rail.street_running.stop_kerb": "Tram stop {stop} on {name}: passengers board from the pavement (a kerb stop), and road traffic waits behind the tram while it stands at the stop.",
   "rail.street_running.stop_platforms": "Tram stop {stop} on {name}: passengers board from platforms beside the tracks.",
+  "rail.switch.branch_free": "No track leaves {name} on its diverging side: draw its branch, or delete it.",
   "rail.switch.built_with_legs": "{switch}: built with {built} because the legs of {chosen} cannot meet at {spacing} track centres.",
   "rail.switch.built_with_scissors": "{switch}: built with {built} because two crossovers in a row with {chosen} do not fit on the straight track here.",
   "rail.switch.crossover_needs_double": "Crossovers join the two tracks of a double track.",

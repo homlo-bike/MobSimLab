@@ -429,7 +429,7 @@ export const editorsUz = {
   "rail.hint.turnout":
     "Strelkali oʻtkazgich (ikki yoʻlli liniyada ikki tomonlama tutashma) qoʻyish uchun yoʻlni bosing, keyin tarmoqni chizing.",
   "rail.hint.branch":
-    "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Yana bir strelka qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani tarmoqsiz qoldiradi.",
+    "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Strelkani o'rniga o'sha joyga qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani olib tashlaydi.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -494,6 +494,7 @@ export const editorsUz = {
   "rail.say.missedStationEnd":
     "Yoʻlni ulash uchun aynan stansiya uchini bosing. Uchlarni bosish qiyin boʻlsa, yaqinlashtiring.",
   "rail.say.trackFinished": "Boshqa asbob tanlangani uchun shu paytgacha chizilgan yo‘l saqlandi.",
+  "rail.say.turnoutRemoved": "Yangi strelka olib tashlandi, chunki uning tarmog'i chizilmadi.",
   "rail.say.clickTrackSignal": "Svetofor qoʻyish uchun yoʻl, stansiya yoʻli yoki strelka tarmogʻini bosing.",
   "rail.signalsReset": "Svetoforlar loyihadan hosil qilingan holatga qaytarildi.",
   "rail.noiseFlows": "Har bir yoʻlda soatiga poyezdlar (relsli liniyalar chizilguncha namunaviy xizmat)",

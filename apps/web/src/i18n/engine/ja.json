@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "{name} の路面電車停留所 {stop} は道路中央の島式ホームです：乗客は車道を渡って到達するため、端に信号付きの横断歩道が必要です。",
   "rail.street_running.stop_kerb": "{name} の路面電車停留所 {stop}：乗客は歩道から乗車し（縁石停留所）、路面電車が停車している間は道路交通がその後ろで待ちます。",
   "rail.street_running.stop_platforms": "{name} の路面電車停留所 {stop}：乗客は線路脇のホームから乗車します。",
+  "rail.switch.branch_free": "{name} の分岐側から出る線路がありません。分岐線を描くか、分岐を削除してください。",
   "rail.switch.built_with_legs": "{switch}：線路中心間隔 {spacing} では {chosen} の分岐線がつながらないため、{built} で構築しました。",
   "rail.switch.built_with_scissors": "{switch}：ここの直線区間には {chosen} の渡り線 2 組を続けて配置できないため、{built} で構築しました。",
   "rail.switch.crossover_needs_double": "渡り線は複線の 2 本の線路をつなぐものです。",

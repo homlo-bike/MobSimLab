@@ -400,7 +400,7 @@ export const editorsIg = {
     "Pịa ntụpọ njikọ ma ọ bụ maapụ iji malite, pịa iji tinye ntụpọ, pịa ntụpọ njikọ ma ọ bụ pịa ugboro abụọ iji mechaa. + / − na-agbanwe ọkwa.",
   "rail.hint.turnout": "Pịa ụzọ ígwè iji tinye ihe ntụgharị (njikọ abụọ n'ụzọ ígwè abụọ), wee see alaka ahụ.",
   "rail.hint.branch":
-    "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ọzọ; Esc na-edebe ihe ntụgharị ahụ na-enweghị alaka.",
+    "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ahụ n'ebe ahụ kama; Esc na-ewepụ ya.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -461,6 +461,7 @@ export const editorsIg = {
   "rail.say.missedStationEnd":
     "Pịa kpọmkwem n'otu nsọtụ ọdụ ụgbọ oloko iji jikọọ ụzọ ígwè ahụ ebe ahụ. Bulie maapụ ma ọ bụrụ na ọ na-esiri ike ịpịa nsọtụ ndị ahụ.",
   "rail.say.trackFinished": "E chekwara ụzọ e sere ruo ugbu a, n'ihi na a họọrọ ngwá ọrụ ọzọ.",
+  "rail.say.turnoutRemoved": "E wepụrụ ihe ntụgharị ụzọ ọhụrụ ahụ, n'ihi na e seghị alaka ya.",
   "rail.say.clickTrackSignal": "Pịa ụzọ ígwè, ụzọ ígwè ọdụ ma ọ bụ alaka ihe ntụgharị iji tinye akara.",
   "rail.signalsReset": "Eweghachila akara na ndị emepụtara site na nhazi.",
   "rail.noiseFlows": "Ụgbọ oloko kwa elekere n'ụzọ ígwè ọ bụla (ọrụ ọmụmaatụ ruo mgbe e sere ahịrị ụzọ ígwè)",

@@ -30,6 +30,7 @@ export function useEditorKeys({
   anchorAt,
   toolChange,
   branchOf,
+  dropBranch,
 }: {
   latest: LatestRef;
   setDoc: Dispatch<SetStateAction<Network | null>>;
@@ -43,6 +44,8 @@ export function useEditorKeys({
   toolChange: MutableRefObject<(t: RailTool) => void>;
   /** The turnout the Turnout tool placed last (see `branching`). */
   branchOf: MutableRefObject<Branch | null>;
+  /** Removes the turnout just placed when the track being drawn is its branch (see `useRailTools`). */
+  dropBranch: () => void;
 }) {
   // Remade on every render: the key handler reads the latest ones, so it never deletes with an older view.
   const fns = useRef({ finishLine, anchorAt });
@@ -69,9 +72,10 @@ export function useEditorKeys({
         }
         if (ev.key === "Enter") return finishDraft(null);
         if (ev.key === "Escape") {
-          // The branch of a turnout just placed: the turnout stays, and the next click places
-          // another (Damascus test, B097).
+          // The branch of a turnout just placed: the turnout goes too, as it has no branch (Syria test,
+          // turnout 12 on track 9), and the Turnout tool comes back for the next one (Damascus test, B097).
           const br = branching(s.draft, branchOf.current);
+          dropBranch();
           setDraft(null);
           setCursor(null);
           if (br) toolChange.current("turnout");
@@ -135,5 +139,16 @@ export function useEditorKeys({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // The refs and state setters are always the same.
-  }, [branchOf, finishDraft, latest, setCursor, setDoc, setDraft, setSel, setTrackOpts, toolChange]);
+  }, [
+    branchOf,
+    dropBranch,
+    finishDraft,
+    latest,
+    setCursor,
+    setDoc,
+    setDraft,
+    setSel,
+    setTrackOpts,
+    toolChange,
+  ]);
 }

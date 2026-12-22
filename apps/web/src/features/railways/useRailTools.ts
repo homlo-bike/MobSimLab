@@ -12,7 +12,15 @@ import { tNow } from "../../i18n/i18n";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import type { ConsoleKind } from "../../shell/messageConsole";
 import { autoLeads, type LeadRule, type LocalConnection, newTrack, turnoutFacingBranch } from "./doc";
-import { type Branch, type Cursor, type EditorState, sameAnchor, type Selection } from "./editorState";
+import {
+  type Branch,
+  branchDraft,
+  type Cursor,
+  type EditorState,
+  sameAnchor,
+  type Selection,
+  withoutBranchless,
+} from "./editorState";
 import { useSelectCursor } from "./IssuePopover";
 import { mergeAtFreeEnds, mergeTurnout } from "./merges";
 import { parallelCorners } from "./parallelBranch";
@@ -137,6 +145,25 @@ export function useRailTools({
   }, [view, local, setDoc, latest]);
   // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
   const branchOf = useRef<Branch | null>(null);
+  /**
+   * Purpose: the track being drawn is dropped: when it was the branch of the turnout just placed, that turnout goes
+   * too, as a turnout without a diverging track leads nowhere (Syria test, turnout 12 on track 9: Esc and a change
+   * of tool kept it; Homlo, 22 Dec 2026). Side effects: changes the drawing and says so.
+   * Output: the drawing without the turnout, or null when nothing was removed.
+   */
+  const dropBranch = useCallback((): Network | null => {
+    const { draft: dr, doc: d } = latest.current;
+    const br = branchDraft(dr, branchOf.current);
+    if (!br || !d) return null;
+    branchOf.current = null;
+    const next = withoutBranchless(d, br.switch);
+    if (next === d) return null;
+    latest.current.doc = next;
+    setDoc(next);
+    // After the hint of the tool that comes next, as the newest line in Messages (see `changeTool`).
+    setAfterHint({ text: tNow("rail.say.turnoutRemoved") });
+    return next;
+  }, [latest, setDoc, setAfterHint]);
 
   const startDraft = useCallback(
     (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
@@ -159,6 +186,7 @@ export function useRailTools({
       if (!end) {
         const last = t.points[t.points.length - 1];
         if (!last) {
+          dropBranch();
           setDraft(null);
           return null;
         }
@@ -193,7 +221,7 @@ export function useRailTools({
       setSel(null);
       return id;
     },
-    [connLocal, minLead, setDoc, setDraft, lastView, latest, pendingStub, setCursor, setSel],
+    [connLocal, minLead, setDoc, setDraft, lastView, latest, pendingStub, setCursor, setSel, dropBranch],
   );
 
   const showIssues = useCallback(
@@ -284,6 +312,7 @@ export function useRailTools({
   return {
     editTracks,
     branchOf,
+    dropBranch,
     startDraft,
     finishDraft,
     showIssues,

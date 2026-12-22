@@ -431,7 +431,7 @@ export const editorsIt = {
   "rail.hint.turnout":
     "Fai clic su un binario per posizionare una diramazione (o un bivio a doppio binario) e disegnane il ramo.",
   "rail.hint.branch":
-    "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per collocare un altro deviatoio; Esc tiene il deviatoio senza diramazione.",
+    "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per mettere invece lì il deviatoio; Esc lo toglie.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -497,6 +497,8 @@ export const editorsIt = {
     "Fai clic proprio su un'estremità della stazione per collegarvi il binario. Ingrandisci se le estremità sono difficili da colpire.",
   "rail.say.trackFinished":
     "Il binario disegnato finora è stato salvato, perché è stato scelto un altro strumento.",
+  "rail.say.turnoutRemoved":
+    "Il nuovo deviatoio è stato tolto, perché la sua diramazione non è stata disegnata.",
   "rail.say.clickTrackSignal":
     "Fai clic su un binario, un binario di stazione o il ramo deviato di un deviatoio per posizionare un segnale.",
   "rail.signalsReset": "Segnali ripristinati come generati dal progetto.",
