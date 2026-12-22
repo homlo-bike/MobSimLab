@@ -21,6 +21,14 @@ function memoryCache() {
   c.putMany = async (p, kind, entries) => {
     for (const [key, body] of entries) rows.set(k(p, kind, key), body);
   };
+  c.getOwn = (p, kind, keys) => c.getMany(p, kind, keys);
+  c.putOwn = async (p, kind, entries) => {
+    await c.putMany(p, kind, entries);
+    return true;
+  };
+  c.forget = async (p, kind, keys) => {
+    for (const key of keys) rows.delete(k(p, kind, key));
+  };
   return { c, rows };
 }
 
@@ -142,6 +150,9 @@ describe("project data cache (#140 step 4)", () => {
     expect(dem.elevation).not.toHaveBeenCalled();
     expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({ "7.10000,50.10000": 71 });
     expect(JSON.parse(rows.get(`${P}|height|t:720,5020`)!)).toEqual({ "7.20000,50.20000": null });
+    // The points kept one by one are gone once their tile holds them.
+    expect(rows.has(`${P}|height|7.10000,50.10000`)).toBe(false);
+    expect(rows.has(`${P}|height|7.20000,50.20000`)).toBe(false);
   });
 
   it("fetches without a project, and keeps nothing", async () => {

@@ -189,4 +189,54 @@ describe("shared map data", () => {
     expect(win?.values.some((v) => !Number.isNaN(v))).toBe(true);
     expect(bucketRanges).toHaveLength(afterImportA);
   });
+  it("keeps a project's live heights in tiles of its own, one copy a tile, never handed to another project", async () => {
+    const a = await newProject("Ridge");
+    const b = await newProject("Plain");
+    const p1 = [7 + 0.5 / W, 51 - 6.5 / W];
+    const p2 = [p1[0]! + 0.00002, p1[1]!];
+    const rowsOf = async (project: string) =>
+      (
+        await su.query(
+          `SELECT u.key, s.key AS copy, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+           WHERE u.project_id = $1 AND u.kind = 'height' ORDER BY u.key`,
+          [project],
+        )
+      ).rows as { key: string; copy: string; body: Buffer }[];
+
+    // A point kept one by one before tiles came, as the instance held it: read, then moved into its tile.
+    const legacy = await su.query(
+      `INSERT INTO geo.shared_data (kind, key, body) VALUES ('height', $1, convert_to('123', 'UTF8')) RETURNING id`,
+      [`${p2[0]!.toFixed(5)},${p2[1]!.toFixed(5)}`],
+    );
+    await su.query(
+      `INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'height', $2, $3)`,
+      [a, `${p2[0]!.toFixed(5)},${p2[1]!.toFixed(5)}`, legacy.rows[0].id],
+    );
+
+    const first = await post("/api/terrain/points", { points: [p1], projectId: a });
+    expect(first.body.liveCount).toBe(1);
+    const second = await post("/api/terrain/points", { points: [p1, p2], projectId: a });
+    expect(second.body.liveCount).toBe(0);
+    expect(second.body.elevationsM).toEqual([first.body.elevationsM[0], 123]);
+    const kept = await rowsOf(a);
+    expect(kept).toHaveLength(1);
+    expect(kept[0]!.key).toMatch(/^t:/);
+    expect(kept[0]!.copy).toBe(`project/${a}/${kept[0]!.key}`);
+    expect(Object.keys(JSON.parse(kept[0]!.body.toString("utf8")))).toHaveLength(2);
+    // The copy the second request replaced is gone: one copy of the tile, not one a request.
+    const copies = await su.query(`SELECT count(*)::int AS n FROM geo.shared_data WHERE key LIKE $1`, [
+      `project/${a}/%`,
+    ]);
+    expect(copies.rows[0].n).toBe(1);
+
+    // Another project in the same area reads its own heights (from the GLO-30 ranges already held) and is never
+    // pointed at the first project's tile.
+    const ranges = bucketRanges.length;
+    const other = await post("/api/terrain/points", { points: [p1], projectId: b });
+    expect(other.body.liveCount).toBe(1);
+    expect(other.body.elevationsM).toEqual([first.body.elevationsM[0]]);
+    expect(bucketRanges).toHaveLength(ranges);
+    const theirs = await rowsOf(b);
+    expect(theirs.map((r) => r.copy)).toEqual([`project/${b}/${kept[0]!.key}`]);
+  });
 });

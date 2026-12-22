@@ -45,11 +45,15 @@ export class SharedDataStore {
     this.osmDays = days;
   }
 
-  /** Purpose: the copies a project points at among `keys`, by key. */
+  /**
+   * Purpose: the copies a project points at among `keys`, by key. With `strict`, a store that cannot be read
+   * throws instead of answering nothing, for a caller that writes back what it read (`keepOwn`).
+   */
   async used(
     projectId: string,
     kind: ProjectSharedKind,
     keys: readonly string[],
+    strict = false,
   ): Promise<Map<string, string>> {
     const out = new Map<string, string>();
     if (!this.db || keys.length === 0) return out;
@@ -65,7 +69,8 @@ export class SharedDataStore {
           .execute();
         for (const r of rows) out.set(r.key, r.body.toString("utf8"));
       }
-    } catch {
+    } catch (e) {
+      if (strict) throw e;
       // A store that cannot be read is a miss.
     }
     return out;
@@ -136,6 +141,77 @@ export class SharedDataStore {
     void this.sweep();
   }
 
+  /**
+   * Purpose: keep answers for this project alone, replacing the copies it pointed at for the same keys. They are
+   * stored under keys no tool asks for (`project/<id>/<key>`, as an imported file's are `file/<id>/<key>`), so
+   * `adopt` never hands them to another project, and a copy one replaces is removed once nothing points at it, so
+   * keeping a growing answer again and again leaves one copy, not one a time. Output: whether they were kept (a
+   * failing store keeps nothing and changes nothing).
+   */
+  async keepOwn(
+    projectId: string,
+    kind: ProjectSharedKind,
+    entries: readonly [string, string][],
+  ): Promise<boolean> {
+    if (!this.db || entries.length === 0) return false;
+    const unique = [...new Map(entries).entries()];
+    const own = `project/${projectId}/`;
+    const file = `file/${projectId}/`;
+    try {
+      await this.db.transaction().execute(async (tx) => {
+        for (let i = 0; i < unique.length; i += ARRAY_BATCH) {
+          const part = unique.slice(i, i + ARRAY_BATCH);
+          const keys = part.map(([k]) => k);
+          const before = await sql<{ id: string }>`
+            SELECT shared_id AS id FROM project.data_use
+            WHERE project_id = ${projectId}::uuid AND kind = ${kind} AND key = any(${keys}::text[])`.execute(
+            tx,
+          );
+          const rows = await sql<{ id: string; key: string }>`
+            INSERT INTO geo.shared_data (kind, key, body)
+            SELECT ${kind}, ${own} || e.key, convert_to(e.body, 'UTF8')
+            FROM unnest(${keys}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
+            RETURNING id, key`.execute(tx);
+          await this.point(
+            projectId,
+            kind,
+            rows.rows.map((r) => [r.key.slice(own.length), r.id]),
+            tx,
+          );
+          // Only this project's own copies, and only once nothing points at them any more.
+          if (before.rows.length)
+            await sql`
+              DELETE FROM geo.shared_data s
+              WHERE s.id = any(${before.rows.map((r) => r.id)}::bigint[])
+                AND (left(s.key, ${own.length}) = ${own} OR left(s.key, ${file.length}) = ${file})
+                AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)`.execute(tx);
+        }
+      });
+    } catch {
+      // Not kept this time; the tool fetches it again next time.
+      return false;
+    }
+    void this.sweep();
+    return true;
+  }
+
+  /**
+   * Purpose: stop the project pointing at its copies for `keys` (answers it now keeps another way). Copies nothing
+   * points at any more are removed by the hourly sweep. Side effects: deletes `project.data_use` rows.
+   */
+  async forget(projectId: string, kind: ProjectSharedKind, keys: readonly string[]): Promise<void> {
+    if (!this.db || keys.length === 0) return;
+    try {
+      for (let i = 0; i < keys.length; i += ARRAY_BATCH)
+        await sql`
+          DELETE FROM project.data_use
+          WHERE project_id = ${projectId}::uuid AND kind = ${kind}
+            AND key = any(${keys.slice(i, i + ARRAY_BATCH)}::text[])`.execute(this.db);
+    } catch {
+      // Left as they are: still read, and forgotten next time.
+    }
+  }
+
   /** Purpose: the GLO-30 byte ranges as a store for the Copernicus client; held for every project. */
   glo30(): RangeStore {
     return {
@@ -171,15 +247,20 @@ export class SharedDataStore {
     };
   }
 
-  private async point(projectId: string, kind: ProjectSharedKind, ids: [string, string][]): Promise<void> {
-    if (!this.db || ids.length === 0) return;
+  private async point(
+    projectId: string,
+    kind: ProjectSharedKind,
+    ids: [string, string][],
+    db: Database | undefined = this.db,
+  ): Promise<void> {
+    if (!db || ids.length === 0) return;
     for (let i = 0; i < ids.length; i += ARRAY_BATCH) {
       const part = ids.slice(i, i + ARRAY_BATCH);
       await sql`
         INSERT INTO project.data_use (project_id, kind, key, shared_id)
         SELECT ${projectId}::uuid, ${kind}, e.key, e.shared_id
         FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, id]) => id)}::bigint[]) AS e (key, shared_id)
-        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id`.execute(this.db);
+        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id`.execute(db);
     }
   }
 

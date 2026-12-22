@@ -256,13 +256,21 @@ export class TerrainService {
    * Purpose: add heights to the project's kept tiles: one row a tile, not one a point (a row a point made 18 million
    * rows on the Webtop, and keeping one request's heights took 15 to 44 s, 22 Dec). Each tile is read again and
    * kept whole with the new heights added, one project at a time, so two requests adding to the same tile at once
-   * both keep theirs.
+   * both keep theirs. Tiles are the project's own (`ProjectDataCache.putOwn`): never handed to another project,
+   * which would show it the points this one asked for and could carry heights from an imported file, and replaced
+   * in place rather than copied. Points kept one by one before (`moved`) are forgotten once their tile is kept.
+   * Side effects: writes the tiles; throws when the tiles could not be read, and then keeps nothing.
    */
-  private keepTiles(projectId: string, added: Map<string, Map<string, number | null>>): Promise<void> {
+  private keepTiles(
+    projectId: string,
+    added: Map<string, Map<string, number | null>>,
+    moved: string[],
+  ): Promise<void> {
     const kept = this.kept!;
     const run = async () => {
-      const now = await kept.getMany(projectId, "height", [...added.keys()]);
-      await kept.putMany(
+      // A tile that cannot be read is not written: it would replace the heights it holds with these alone.
+      const now = await kept.getOwn(projectId, "height", [...added.keys()], true);
+      const ok = await kept.putOwn(
         projectId,
         "height",
         [...added].map(([t, heights]) => {
@@ -271,6 +279,7 @@ export class TerrainService {
           return [t, JSON.stringify(Object.fromEntries(tile))];
         }),
       );
+      if (ok && moved.length) await kept.forget(projectId, "height", moved);
     };
     const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(run, run);
     const done = next.catch(() => {});
@@ -291,7 +300,10 @@ export class TerrainService {
       sources.push(...(r.sources as HeightSource[]));
     }
     // Outside the import: heights read live for the project before (#140 step 4), kept a tile at a time; points
-    // kept one by one before tiles came are still read.
+    // kept one by one before tiles came are still read, and moved into their tile. Only the project's own copies
+    // are read: another project's tiles are not taken (the GLO-30 file ranges they were read from are, so nothing
+    // is downloaded twice).
+    const moved: string[] = [];
     const tiles = new Map<string, Map<string, number | null>>();
     // Heights the tiles did not hold yet, by tile: added to them at the end.
     const added = new Map<string, Map<string, number | null>>();
@@ -303,7 +315,7 @@ export class TerrainService {
     };
     if (projectId && this.kept) {
       const want = values.flatMap((v, i) => (v === undefined ? [i] : []));
-      const tileHits = await this.kept.getMany(projectId, "height", [
+      const tileHits = await this.kept.getOwn(projectId, "height", [
         ...new Set(want.map((i) => heightTileKey(points[i]!))),
       ]);
       for (const [key, body] of tileHits) tiles.set(key, parseHeightTile(body));
@@ -319,17 +331,18 @@ export class TerrainService {
         }
       }
       if (left.length) {
-        const hits = await this.kept.getMany(projectId, "height", [
+        const hits = await this.kept.getOwn(projectId, "height", [
           ...new Set(left.map((i) => heightKey(points[i]!))),
         ]);
         for (const i of left) {
           const h = hits.get(heightKey(points[i]!));
           if (h === undefined) continue;
           values[i] = h === "" ? null : Number(h);
+          found = true;
           // Moved into its tile, so the next request finds it there.
           add(points[i]!, values[i]!);
         }
-        found ||= hits.size > 0;
+        moved.push(...hits.keys());
       }
       if (found) sources.push(TERRAIN_SOURCE);
     }
@@ -342,7 +355,8 @@ export class TerrainService {
       if (projectId && this.kept && source === TERRAIN_SOURCE)
         for (const i of rest) add(points[i]!, values[i] ?? null);
     }
-    if (projectId && added.size) await this.keepTiles(projectId, added);
+    // Keeping never fails the request: heights not kept are read live again next time.
+    if (projectId && added.size) await this.keepTiles(projectId, added, moved).catch(() => {});
     const seen = new Set<string>();
     return {
       live: rest.length,
