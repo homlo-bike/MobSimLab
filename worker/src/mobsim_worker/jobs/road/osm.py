@@ -298,6 +298,26 @@ def mapped_signals(data: OsmData) -> int:
     return sum(1 for n in used if signal_tagged(data.nodes[n][2]))
 
 
+def lit_junctions(data: OsmData, setups: Sequence[dict[str, Any]]) -> list[tuple[float, float]]:
+    """Where the junctions the planner gave traffic lights lie: ``[lon, lat]`` of each, the mean of its nodes.
+
+    Only junctions with at least one node in ``data`` count, as in ``apply_junction_setup``.
+    """
+    out: list[tuple[float, float]] = []
+    for s in setups:
+        control = s.get("control")
+        signals = control == "signals" if control in CONTROLS else s.get("signals")
+        nodes = [int(n) for n in s.get("nodes", []) if int(n) in data.nodes]
+        if signals is True and nodes:
+            out.append(
+                (
+                    sum(data.nodes[n][0] for n in nodes) / len(nodes),
+                    sum(data.nodes[n][1] for n in nodes) / len(nodes),
+                )
+            )
+    return out
+
+
 def apply_junction_setup(data: OsmData, setups: Sequence[dict[str, Any]]) -> tuple[int, int]:
     """Give junctions traffic lights or take them away, as the planner set them up in the GIS tab.
 

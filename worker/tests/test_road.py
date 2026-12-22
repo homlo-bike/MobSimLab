@@ -236,6 +236,32 @@ def test_lights_closer_than_20_m_count_as_junctions_not_controllers(tmp_path: Pa
     assert len(lit) == 3
 
 
+def test_junctions_given_lights_are_matched_to_the_junctions_of_the_network(tmp_path: Path) -> None:
+    # Damascus: 20 junctions given lights, 19 in the network (two a few metres apart were joined into one).
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import lit_junctions  # noqa: PLC0415
+
+    sets = [
+        {"nodes": [node_id(1, 2)], "signals": True},
+        {"nodes": [node_id(3, 2)], "control": "signals"},
+        {"nodes": [node_id(1, 1)], "signals": False},
+        {"nodes": [999_999], "signals": True},
+    ]
+    data, net = _town_with_setup(tmp_path, sets)
+    here = lit_junctions(data, sets)
+    assert [(round(x, 6), round(y, 6)) for x, y in here] == [
+        (round(x, 6), round(y, 6)) for x, y in (lonlat(1, 2), lonlat(3, 2))
+    ]
+    a, b = net.light_junctions_at(here)
+    assert a and b and a != b
+    # A point a few metres from a junction is served by it (as netconvert's joined junctions are); far away, none.
+    lon, lat = lonlat(1, 2)
+    near, far = net.light_junctions_at([(lon + 0.00004, lat), lonlat(0, 0)])
+    assert near == a
+    assert far is None
+
+
 def test_planned_times_add_the_line_dwell_at_each_stop() -> None:
     offs, cycle = planned_offsets(line(0, "other"))
     legs = [leg["time_s"] for leg in line(0, "other")["legs"]]

@@ -135,6 +135,8 @@ export const roadBn = {
     "এই রানটি সেবার সময় রেকর্ড হওয়ার আগে সংরক্ষিত, তাই যানগুলো তাদের লাইনের রঙে আছে। সময়ানুবর্তিতা দেখতে আবার চালান।",
   "road.step.streets": "রাস্তা লোড হচ্ছে: {done}/{of}…",
   "road.note.junctionSetup": "জংশন: {on}টি সিগন্যালসহ, {off}টি ছাড়া।",
+  "road.note.lightsJoined":
+    "সিগন্যাল: {set}টি জংশন সেট করা, মডেলে {net}টি (কয়েক মিটার দূরের জংশন একটিতে মিলে যায়)।",
   "road.note.stopSigns": "স্টপ সাইন: {planner}টি আপনার, {osm}টি OpenStreetMap থেকে।",
   "road.note.priorityCrossings": "অগ্রাধিকার ক্রসিং: {junctions}টি জংশন, ঘণ্টায় {people} পথচারী।",
   "road.note.gateOffStreet": "ডিপো {depot}: গেট বাসের রাস্তার কাছে নয়।",

@@ -136,6 +136,8 @@ export const roadJa = {
     "この実行は運行時刻の記録前に保存されたため、車両は路線の色のままです。定時性で見るには再実行してください。",
   "road.step.streets": "街路を読み込み中：{done}/{of}…",
   "road.note.junctionSetup": "交差点：信号あり {on}、なし {off}。",
+  "road.note.lightsJoined":
+    "信号：設定した交差点 {set}、モデル内 {net}（数メートルしか離れていない交差点は1つにまとめられます）。",
   "road.note.stopSigns": "一時停止標識：あなたの設定 {planner}、OpenStreetMap由来 {osm}。",
   "road.note.priorityCrossings": "優先横断：交差点 {junctions}、歩行者 毎時 {people} 人。",
   "road.note.gateOffStreet": "車庫 {depot}：ゲートがバス用街路の近くにありません。",

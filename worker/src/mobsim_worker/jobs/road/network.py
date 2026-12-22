@@ -607,6 +607,28 @@ class RoadNet:
         x, y = self.net.convertLonLat2XY(p[0], p[1])
         return float(x), float(y)
 
+    def light_junctions_at(self, points: Sequence[LonLat], within_m: float = 30.0) -> list[str | None]:
+        """Return the junction with lights that serves each point: the nearest within ``within_m``, else None.
+
+        netconvert joins junctions a few metres apart into one (``--junctions.join``), so two points can
+        get the same junction.
+        """
+        lit = [
+            (n.getID(), *n.getCoord()[:2])
+            for n in self.net.getNodes()
+            if n.getType().startswith("traffic_light")
+        ]
+        out: list[str | None] = []
+        for p in points:
+            x, y = self.xy(p)
+            best, dist = None, within_m
+            for nid, nx, ny in lit:
+                d = math.hypot(nx - x, ny - y)
+                if d <= dist:
+                    best, dist = nid, d
+            out.append(best)
+        return out
+
     def lonlat(self, x: float, y: float) -> LonLat:
         """Return ``[lon, lat]`` of network coordinates."""
         lon, lat = self.net.convertXY2LonLat(x, y)

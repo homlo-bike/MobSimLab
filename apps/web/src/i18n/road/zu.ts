@@ -140,6 +140,8 @@ export const roadZu = {
     "Lokhu kusebenza kwagcinwa ngaphambi kokuba kuqoshwe izikhathi zomsebenzi, ngakho izimoto zinombala womugqa wazo. Kuqalise futhi ukuze uzibone ngokufika ngesikhathi.",
   "road.step.streets": "Iyalayisha imigwaqo: {done}/{of}…",
   "road.note.junctionSetup": "Izimpambano: {on} ezinamarobhothi, {off} ezingenawo.",
+  "road.note.lightsJoined":
+    "Amarobhothi: izimpambano ezisethiwe {set}, {net} kumodeli (izimpambano eziqhelelene ngamamitha ambalwa zihlanganiswa zibe yinye).",
   "road.note.stopSigns": "Izimpawu zokuma: {planner} owazibekile, {osm} ezivela ku-OpenStreetMap.",
   "road.note.priorityCrossings":
     "Izindawo zokuwela ezinokuqala: izimpambano ezingu-{junctions}, abahambi ngezinyawo abangu-{people} ngehora.",

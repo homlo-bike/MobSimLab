@@ -136,6 +136,8 @@ export const roadHi = {
     "यह रन सेवा समय दर्ज होने से पहले सहेजा गया था, इसलिए वाहन अपनी लाइन के रंग में हैं। समयपालन के अनुसार देखने के लिए इसे फिर से चलाएँ।",
   "road.step.streets": "सड़कें लोड हो रही हैं: {done}/{of}…",
   "road.note.junctionSetup": "जंक्शन: {on} सिग्नल सहित, {off} बिना।",
+  "road.note.lightsJoined":
+    "सिग्नल: {set} जंक्शन सेट, मॉडल में {net} (कुछ मीटर दूर के जंक्शन एक में जुड़ जाते हैं)।",
   "road.note.stopSigns": "स्टॉप संकेत: {planner} आपके तय किए, {osm} OpenStreetMap से।",
   "road.note.priorityCrossings": "प्राथमिकता क्रॉसिंग: {junctions} जंक्शन, प्रति घंटा {people} पैदल यात्री।",
   "road.note.gateOffStreet": "डिपो {depot}: गेट बस सड़क के पास नहीं है।",
