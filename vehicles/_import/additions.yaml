@@ -1845,6 +1845,25 @@ otokar-kent-c-18-75:
     accessed: "2026-12-22"
     kind: "secondary"
     checked_via: "direct"
+pesa-swing-120na-warsaw:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/."
+  value:
+  - {length: 5.76, wheels: [3.935], joint: articulation}
+  - {length: 6.43, wheels: [], joint: articulation}
+  - {length: 3.87, wheels: [2.03], joint: articulation}
+  - {length: 6.44, wheels: [], joint: articulation}
+  - {length: 5.62, wheels: [2.245]}
+  source:
+    url: "https://transphoto.org/photo/1295004/"
+    title: "Reference for the PESA Swing (120Na Warsaw) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 scania-citywide-lf-12-cng-zvolen:
 - field: consist.sections
   unit: m
