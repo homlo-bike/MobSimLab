@@ -9,6 +9,7 @@ import type { TrafficCount } from "../traffic-counts/types";
 import type { SignalCorridor } from "../signal-plan/types";
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
+import { layoutForVehicle } from "../fleet/vehicleLayout";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
 import { projectServiceDay } from "../journey-planner/network";
 import { fittingTurns, plannedTrips, type ShortTurn, timingBands } from "../street-lines/serviceBands";
@@ -128,6 +129,8 @@ export function roadLine(
       energy,
       battery_kwh: energy === "other" ? null : central("road.battery_capacity_kwh", mode, prefs),
       hvac_kw: central("energy.hvac_power_kw", mode, prefs),
+      sections: layoutForVehicle(line.vehicle, 1, { mode, length_m: veh.length_m, width_m: veh.width_m })
+        .sections,
     },
     dwell_s: t.dwellS,
     layover_s: t.layoverMin * 60,

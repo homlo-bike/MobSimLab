@@ -204,8 +204,11 @@ def _simulation(
 ) -> tuple[str, dict[str, Any]]:
     """Run a simulation (``jobs/simulation.py``) or go on with a paused one, saving its parts when done.
 
-    The run's ``network`` is ``{"rail": topology or null, "tiles_gz": street tiles}`` and its ``lines``
-    ``{"rail": lines file or null, "road": scenario or null}``.
+    The run's ``network`` is ``{"rail": topology or null, "tiles_gz": street tiles, "road_tiles": count,
+    "bikes": bike points}`` and its ``lines`` ``{"rail": lines file or null, "road": scenario or null,
+    "demand": demand model bundle or null}``. The street tiles are the street lines' first (``road_tiles`` of
+    them, all when it is missing), then those only the demand model's zones need; the road simulator takes the
+    first, the demand model all.
     """
     from mobsim_worker.jobs.simulation import run_simulation  # noqa: PLC0415
 
@@ -214,17 +217,41 @@ def _simulation(
     rail: str | None = net.get("rail") or None
     rail_lines: str = own.get("rail") or ""
     scenario = own.get("road")
+    bundle = own.get("demand")
+    road_tiles = net.get("road_tiles")
     tiles: list[str] = []
     if scenario is not None:
         from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415
 
         scenario = demand_matrix.resolve(scenario, road_matrices or demand_matrix.db_loader(conn))
         tiles = street_tiles(network)
+        if isinstance(road_tiles, int):
+            tiles = tiles[:road_tiles]
 
     def save_part(name: str, data: bytes) -> None:
         conn.execute(PART, {"id": run_id, "part": name, "data": data})
 
+    demand = settings.get("demand") or {}
+    ridership = None
+    if isinstance(bundle, str) and bundle:
+
+        def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
+            """The Ridership step: the demand model, quick in a test of one period (``demand/quick.py``)."""
+            outcome, found, _files = run_demand_job(
+                network,
+                bundle,
+                {
+                    "values": demand.get("values") or {},
+                    **({"quick": True} if demand.get("quick") else {}),
+                    **({"observed": demand["observed"]} if demand.get("observed") else {}),
+                },
+                rep,
+            )
+            return outcome, found
+
     sim = dict(settings.get("simulation") or {})
+    if settings.get("ridershipNote"):
+        sim["ridership_note"] = settings["ridershipNote"]
     return run_simulation(
         (lambda n, own_lines=None: loader(n, own_lines or rail_lines)) if rail else None,
         rail,
@@ -235,6 +262,7 @@ def _simulation(
         scenario,
         tiles,
         before if isinstance(before, dict) else None,
+        ridership,
     )
 
 

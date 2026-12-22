@@ -17,6 +17,11 @@ export const simlabZh: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "运行，{day}",
   "simlab.step.capacity": "容量，{period}",
   "simlab.step.road": "道路高峰，{peak}",
+  "simlab.step.ridership": "客流量",
+  "simlab.ridership.full": "每天 {trips} 次出行，其中 {transit} 次乘坐公共交通（{zones} 个小区）。",
+  "simlab.ridership.quick":
+    "快速估算：每天 {trips} 次出行，其中 {transit} 次乘坐公共交通（{zones} 个小区，为加快速度已合并）。",
+  "simlab.ridership.note": "未建模客流量：{note}。",
   "simlab.done": "仿真已完成。",
   "simlab.paused": "仿真已暂停。",
   "simlab.stopped": "仿真已停止。",

@@ -18,6 +18,11 @@ export const simlabJa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "移動、{day}",
   "simlab.step.capacity": "容量、{period}",
   "simlab.step.road": "道路ピーク、{peak}",
+  "simlab.step.ridership": "利用者数",
+  "simlab.ridership.full": "1日 {trips} トリップ、うち公共交通 {transit}（{zones} ゾーン）。",
+  "simlab.ridership.quick":
+    "簡易推計：1日 {trips} トリップ、うち公共交通 {transit}（{zones} ゾーン、高速化のため集約）。",
+  "simlab.ridership.note": "利用者数はモデル化されませんでした：{note}。",
   "simlab.done": "シミュレーションが完了しました。",
   "simlab.paused": "シミュレーションを一時停止しました。",
   "simlab.stopped": "シミュレーションを停止しました。",

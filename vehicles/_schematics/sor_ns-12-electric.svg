@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 3200">
+<title>SOR NS 12 Electric</title>
+<g transform="translate(12000 3200) scale(-1 1)">
+<defs><clipPath id="sor_ns-12-electric-c0"><path d="M150,-320 L50,-430 L10,-650 C-10,-1200 0,-2000 60,-2500 C120,-2900 400,-3150 900,-3200 L11650,-3200 C11880,-3180 12000,-3080 12000,-2850 L12000,-460 L11930,-320 Z"/></clipPath></defs>
+<g clip-path="url(#sor_ns-12-electric-c0)">
+<rect x="-50" y="-3300" width="12100" height="3000" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-2750 L12100,-2750 L12100,-1150 L3700,-1150 C3500,-1150 3400,-600 3300,-600 L1650,-600 L1650,-1150 L-50,-1150 Z" fill="#1f2a36"/>
+<path d="M-50,-3300 L700,-3300 C500,-3100 330,-2850 300,-2550 L300,-650 L-50,-650 Z" fill="#cfd4d9"/>
+<path d="M-50,-2650 L240,-2650 L240,-1000 L-50,-1000 Z" fill="#1f2a36"/>
+<rect x="-50" y="-560" width="12100" height="240" fill="#5b6670"/>
+</g>
+<line x1="3800" x2="3800" y1="-2750" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="6300" x2="6300" y1="-2750" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="7500" x2="7500" y1="-2750" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="11800" x2="11800" y1="-2750" y2="-1160" stroke="#111111" stroke-width="40"/>
+<path d="M150,-320 L50,-430 L10,-650 C-10,-1200 0,-2000 60,-2500 C120,-2900 400,-3150 900,-3200 L11650,-3200 C11880,-3180 12000,-3080 12000,-2850 L12000,-460 L11930,-320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<circle cx="150" cy="-720" r="70" fill="#cfd4d9" stroke="#1f2933" stroke-width="20"/>
+<path d="M2140,-480 A560,560 0 0 1 3260,-480 Z" fill="#1b1b1b"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2700" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8040,-480 A560,560 0 0 1 9160,-480 Z" fill="#1b1b1b"/>
+<circle cx="8600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8600" cy="-480" r="96" fill="#3a3a3a"/>
+<rect x="380" y="-2650" width="1250" height="2330" fill="#3a4656"/>
+<rect x="420" y="-2610" width="565" height="2250" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="480" y="-2550" width="445" height="1321" fill="#1f2a36"/>
+<rect x="1025" y="-2610" width="565" height="2250" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1085" y="-2550" width="445" height="1321" fill="#1f2a36"/>
+<line x1="1005" x2="1005" y1="-2650" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="320" y="-320" width="1370" height="40" fill="#e8b400"/>
+<rect x="5000" y="-2650" width="1250" height="2330" fill="#3a4656"/>
+<rect x="5040" y="-2610" width="565" height="2250" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5100" y="-2550" width="445" height="1321" fill="#1f2a36"/>
+<rect x="5645" y="-2610" width="565" height="2250" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5705" y="-2550" width="445" height="1321" fill="#1f2a36"/>
+<line x1="5625" x2="5625" y1="-2650" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="4940" y="-320" width="1370" height="40" fill="#e8b400"/>
+<rect x="9350" y="-2650" width="1250" height="2330" fill="#3a4656"/>
+<rect x="9390" y="-2610" width="565" height="2250" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9450" y="-2550" width="445" height="1321" fill="#1f2a36"/>
+<rect x="9995" y="-2610" width="565" height="2250" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10055" y="-2550" width="445" height="1321" fill="#1f2a36"/>
+<line x1="9975" x2="9975" y1="-2650" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="9290" y="-320" width="1370" height="40" fill="#e8b400"/>
+</g>
+</svg>

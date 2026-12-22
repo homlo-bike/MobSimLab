@@ -170,6 +170,25 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/setra_s-531-dt.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 14 m double-deck coach with tandem rear axles; very tall, steeply raked one-piece front with a black glazed upper-deck screen running down into the lower windscreen; continuous black upper-deck glazing band; black lower-deck glazing from door 1 back to door 2, which sits just ahead of the tandem rear axles; door 1 ahead of the front axle; low body-colour skirt; louvred engine grille in the rear. Axle positions from the overhangs and wheelbases in the official Setra TopClass DT facts sheet (2,705 mm front, 6,700 and 1,350 mm, 3,245 mm rear); the sheet has no side drawing, so door and window positions are estimated from photos.",
+    "references": [
+      "https://www.setra-bus.com/int/en/models/tc-dt-models/facts-tc-dt-models.pdf",
+      "https://www.daimlertruck.com/en/newsroom/pressrelease/technical-data-and-equipment-of-the-setra-s-531-dt-nu-dt-5311-42758242",
+      "https://www.legislation.gov.uk/eudr/1992/6/pdfs/eudr_19920006_2002-12-04_en.pdf",
+      "https://www.setra-bus.com/de/de/models/tc-dt-models/facts-tc-dt-models.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Setra_S_531_DT"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Maximum speed is the legal speed-limiter setting for M2/M3 vehicles in the EU (Directive 92/6/EEC Art. 2: cannot exceed 100 km/h), not a manufacturer design speed. Capacity: 83 seats in series seating; the data sheet gives a maximum passenger capacity of 93 and minimum of 54 depending on layout (no standing in coach service). Axle positions derived from the published 2705 mm front overhang, 6700 mm wheelbase to the drive axle and 1350 mm to the trailing axle. Turning circle 23.138 m as published. Door clear width approx. 900 mm. Engine OM 471, 375 kW (tractionPowerKw = rated engine power).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

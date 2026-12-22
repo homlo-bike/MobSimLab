@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12130 3220">
+<title>Otokar e-Kent C 12 (2nd generation (CATL LFP battery), type EX16SR2BX)</title>
+<g transform="translate(12130 3220) scale(-1 1)">
+<defs><clipPath id="otokar_e-kent-c-12-c0"><path d="M110,-330 L30,-450 L0,-650 L0,-2950 C0,-3120 80,-3200 300,-3200 L700,-3200 C1100,-3180 1300,-2960 1800,-2940 L11800,-2940 C12030,-2930 12130,-2850 12130,-2650 L12130,-460 L12060,-330 Z"/></clipPath></defs>
+<rect x="2300" y="-3080" width="8600" height="140" rx="40" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="2600" y="-3220" width="1800" height="140" rx="40" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#otokar_e-kent-c-12-c0)">
+<rect x="-50" y="-3250" width="12250" height="3000" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-820 L330,-820 L330,-2760 L1600,-2760 L1600,-2860 C1300,-2880 1100,-3110 700,-3130 L-50,-3130 Z M1750,-1250 L1750,-2150 C1750,-2650 1950,-2860 2450,-2860 L11500,-2860 L11500,-1250 Z" fill="#1f2a36"/>
+<rect x="11900" y="-2700" width="300" height="1400" fill="#1f2a36"/>
+<rect x="-50" y="-560" width="12250" height="230" fill="#5b6670"/>
+</g>
+<line x1="3700" x2="3700" y1="-2860" y2="-1260" stroke="#111111" stroke-width="40"/>
+<line x1="6300" x2="6300" y1="-2860" y2="-1260" stroke="#111111" stroke-width="40"/>
+<line x1="7800" x2="7800" y1="-2860" y2="-1260" stroke="#111111" stroke-width="40"/>
+<line x1="11500" x2="11500" y1="-2860" y2="-1260" stroke="#111111" stroke-width="40"/>
+<path d="M110,-330 L30,-450 L0,-650 L0,-2950 C0,-3120 80,-3200 300,-3200 L700,-3200 C1100,-3180 1300,-2960 1800,-2940 L11800,-2940 C12030,-2930 12130,-2850 12130,-2650 L12130,-460 L12060,-330 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M20,-760 L300,-700 L300,-620 L20,-660 Z" fill="#cfd4d9"/>
+<path d="M2140,-480 A560,560 0 0 1 3260,-480 Z" fill="#1b1b1b"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2700" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8040,-480 A560,560 0 0 1 9160,-480 Z" fill="#1b1b1b"/>
+<circle cx="8600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8600" cy="-480" r="96" fill="#3a3a3a"/>
+<rect x="350" y="-2750" width="1200" height="2420" fill="#3a4656"/>
+<rect x="390" y="-2710" width="540" height="2340" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="450" y="-2650" width="420" height="1376" fill="#1f2a36"/>
+<rect x="970" y="-2710" width="540" height="2340" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1030" y="-2650" width="420" height="1376" fill="#1f2a36"/>
+<line x1="950" x2="950" y1="-2750" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="290" y="-330" width="1320" height="40" fill="#e8b400"/>
+<rect x="5000" y="-2750" width="1200" height="2420" fill="#3a4656"/>
+<rect x="5040" y="-2710" width="540" height="2340" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5100" y="-2650" width="420" height="1376" fill="#1f2a36"/>
+<rect x="5620" y="-2710" width="540" height="2340" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5680" y="-2650" width="420" height="1376" fill="#1f2a36"/>
+<line x1="5600" x2="5600" y1="-2750" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="4940" y="-330" width="1320" height="40" fill="#e8b400"/>
+<rect x="9400" y="-2750" width="1200" height="2420" fill="#3a4656"/>
+<rect x="9440" y="-2710" width="540" height="2340" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9500" y="-2650" width="420" height="1376" fill="#1f2a36"/>
+<rect x="10020" y="-2710" width="540" height="2340" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10080" y="-2650" width="420" height="1376" fill="#1f2a36"/>
+<line x1="10000" x2="10000" y1="-2750" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="9340" y="-330" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

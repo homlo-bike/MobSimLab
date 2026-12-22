@@ -18,6 +18,12 @@ export const simlabZu: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Ukunyakaza, {day}",
   "simlab.step.capacity": "Umthamo, {period}",
   "simlab.step.road": "Isikhathi esiphezulu somgwaqo, {peak}",
+  "simlab.step.ridership": "Inani yabagibeli",
+  "simlab.ridership.full":
+    "Uhambo olu-{trips} ngosuku, olu-{transit} kulo ngezokuthutha zomphakathi (izindawo ezingu-{zones}).",
+  "simlab.ridership.quick":
+    "Isilinganiso esisheshayo: uhambo olu-{trips} ngosuku, olu-{transit} kulo ngezokuthutha zomphakathi (izindawo ezingu-{zones}, ezihlanganisiwe ukuze kusheshe).",
+  "simlab.ridership.note": "Inani yabagibeli alenziwanga imodeli: {note}.",
   "simlab.done": "Ukulingisa kuphelile.",
   "simlab.paused": "Ukulingisa kumiswe okwesikhashana.",
   "simlab.stopped": "Ukulingisa kumisiwe.",

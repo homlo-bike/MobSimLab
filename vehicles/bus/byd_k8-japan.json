@@ -163,6 +163,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/byd_k8-japan.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 10.5 m boxy two-axle body with a short rear overhang; tall, rounded battery housing over the front two thirds of the roof, stepping down to a lower box behind it; upright front with a large windscreen; black glazing band from the roof edge down to about 1.4 m; door 1 ahead of the front axle and door 2 just ahead of the rear axle; black rear corner pane. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://www.electrive.com/2026/05/13/byd-puts-500th-electric-bus-on-japanese-roads/",
+      "https://commons.wikimedia.org/wiki/Category:BYD_K8_buses_in_Japan"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Urban version: 80 people including the driver = 22 fixed seats + 4 folding seats + 53 standing + driver. Seated (26) and total (79, without the driver) derived. Suburban version: 22 fixed + 8 folding + 45 standing + driver. 200 kW = 2 x 100 kW; charging up to 90 kW, up to 3.5 h. Wheelbase 5.3 m.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
