@@ -1,4 +1,4 @@
-import { createGzip, gzipSync } from "node:zlib";
+import { createGzip, gunzipSync, gzipSync } from "node:zlib";
 import { agentUsage } from "../agents/agent-call";
 import {
   BadRequestException,
@@ -150,7 +150,13 @@ export interface NewSimulationRun {
    * simulation has Ridership on; never sent by the page. `quick` in a test of one period (worker
    * `demand/quick.py`).
    */
-  demand?: { bundle: string; values: Record<string, number>; quick: boolean; gbfsUrl?: string };
+  demand?: {
+    bundle: string;
+    values: Record<string, number>;
+    quick: boolean;
+    gbfsUrl?: string;
+    observed?: ObservedDemand;
+  };
   /** Why the Ridership step has no input (the demand model's input could not be built); shown with the run. */
   ridershipNote?: string;
 }
@@ -250,7 +256,7 @@ interface StoredInput {
    * Simulations with Ridership on: the demand values, whether the model runs quick (worker `runner.py`) and
    * the shared-bike feed.
    */
-  demand?: { values: Record<string, number>; quick: boolean; gbfsUrl?: string };
+  demand?: { values: Record<string, number>; quick: boolean; gbfsUrl?: string; observed?: ObservedDemand };
   /** Simulations: why the Ridership step has no input. */
   ridershipNote?: string;
 }
@@ -1111,6 +1117,8 @@ export class RunsService implements OnApplicationBootstrap {
               values: demand.values,
               quick: demand.quick,
               ...(demand.gbfsUrl ? { gbfsUrl: demand.gbfsUrl } : {}),
+              // A full run is calibrated to the project's observed figures, as a run of the Demand section is.
+              ...(demand.observed && !demand.quick ? { observed: demand.observed } : {}),
             },
           }
         : {}),
@@ -1259,6 +1267,9 @@ export class RunsService implements OnApplicationBootstrap {
       )?.status === "queued" &&
       mine();
     let failedTile: string | undefined;
+    // A simulation's Ridership step needs the zones' tiles after the street lines' ones. When one of them cannot
+    // load, or they make the streets too large, the simulation runs without the step and says why.
+    let ridershipDropped: string | undefined;
     const started = Date.now();
     this.log.log(`${kind} run ${id}: loading ${tiles.length} street tiles`);
     try {
@@ -1276,12 +1287,20 @@ export class RunsService implements OnApplicationBootstrap {
       let stopped = false;
       const worker = async () => {
         for (let i = next++; i < tiles.length && !stopped; i = next++) {
+          const zoneTile = kind === "simulation" && i >= roadCount;
+          if (zoneTile && ridershipDropped) continue;
           const [x, y] = tiles[i]!;
           // The project's own OSM import where it has one, as the street line tool reads it; Overpass otherwise.
           let xml: string;
           try {
             xml = await this.streets.tile(x, y, projectId);
           } catch (e) {
+            if (zoneTile) {
+              // The list stops before the first missing tile, so the street lines' tiles, which come first, stay.
+              this.log.warn(`simulation run ${id}: zone tile ${TILE_ZOOM}/${x}/${y} failed: ${String(e)}`);
+              ridershipDropped ??= "the streets of the demand model's zones could not be loaded";
+              continue;
+            }
             // Name the tile that failed and why in the log; the run's reason stays the same.
             failedTile ??= `tile ${TILE_ZOOM}/${x}/${y} of ${tiles.length}: ${e instanceof Error ? e.message : String(e)}`;
             throw e;
@@ -1313,7 +1332,7 @@ export class RunsService implements OnApplicationBootstrap {
         `${kind} run ${id}: ${tiles.length} street tiles loaded in ${Math.round((Date.now() - started) / 1000)} s`,
       );
       let bikes: Awaited<ReturnType<RunsService["demandBikes"]>> | undefined;
-      const bikeTiles = kind === "demand" ? tiles : simulation?.bikesFor;
+      const bikeTiles = kind === "demand" ? tiles : ridershipDropped ? undefined : simulation?.bikesFor;
       if (bikeTiles) {
         await this.db
           .updateTable("simulation.run")
@@ -1339,12 +1358,19 @@ export class RunsService implements OnApplicationBootstrap {
             ).rail
           : undefined;
       // A city's street tiles are large; gzipped they fit the run's network column.
-      const network = JSON.stringify({
-        ...(kind === "simulation" ? { rail: rail ?? null } : {}),
-        tiles_gz: packed.toString("base64"),
-        ...(kind === "simulation" && simulation ? { road_tiles: simulation.roadTiles } : {}),
-        ...(bikes ? { bikes } : {}),
-      });
+      const networkOf = (gz: Buffer) =>
+        JSON.stringify({
+          ...(kind === "simulation" ? { rail: rail ?? null } : {}),
+          tiles_gz: gz.toString("base64"),
+          ...(kind === "simulation" && simulation ? { road_tiles: simulation.roadTiles } : {}),
+          ...(bikes && !ridershipDropped ? { bikes } : {}),
+        });
+      let network = networkOf(packed);
+      if (network.length > MAX_ROAD_NETWORK_CHARS && kind === "simulation" && roadCount < tiles.length) {
+        ridershipDropped ??= "the streets of the demand model's zones are too large for one run";
+        const road = (JSON.parse(gunzipSync(packed).toString()) as string[]).slice(0, roadCount);
+        network = networkOf(gzipSync(JSON.stringify(road)));
+      }
       if (network.length > MAX_ROAD_NETWORK_CHARS) {
         await this.settle(
           id,
@@ -1360,9 +1386,10 @@ export class RunsService implements OnApplicationBootstrap {
       // Loaded: the run waits for the worker ("Waiting") until it takes it. Only a queued run whose streets are not
       // in yet takes them, so of two loadings only the first to finish queues the run.
       if (!mine()) return;
+      const without = ridershipDropped ? await this.withoutRidership(id, ridershipDropped) : {};
       const stored = await this.db
         .updateTable("simulation.run")
-        .set({ network, ...(kind === "demand" ? {} : { progress: null }) })
+        .set({ network, ...without, ...(kind === "demand" ? {} : { progress: null }) })
         .where("id", "=", id)
         .where("status", "=", "queued")
         .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
@@ -1385,6 +1412,23 @@ export class RunsService implements OnApplicationBootstrap {
     } finally {
       if (mine()) this.loading.delete(id);
     }
+  }
+
+  /**
+   * Purpose: a simulation's input and lines without its demand model input, and with the note that says why,
+   * for a simulation whose Ridership step cannot run (`prepareStreets`).
+   */
+  private async withoutRidership(id: string, note: string): Promise<{ input: string; lines: string }> {
+    const row = await this.db
+      .selectFrom("simulation.run")
+      .select(["input", "lines"])
+      .where("id", "=", id)
+      .executeTakeFirstOrThrow();
+    const input = { ...(row.input as StoredInput), ridershipNote: note };
+    delete input.demand;
+    const lines = JSON.parse(row.lines) as Record<string, unknown>;
+    delete lines.demand;
+    return { input: JSON.stringify(input), lines: JSON.stringify(lines) };
   }
 
   /**

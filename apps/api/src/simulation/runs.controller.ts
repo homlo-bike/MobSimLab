@@ -2,7 +2,6 @@ import {
   Body,
   Controller,
   Delete,
-  BadRequestException,
   ForbiddenException,
   Get,
   HttpCode,
@@ -167,26 +166,44 @@ export async function ridershipInput(
   projectId: string,
   scope: "full" | "period",
 ): Promise<Pick<NewSimulationRun, "demand" | "ridershipNote">> {
+  let built: Awaited<ReturnType<ProjectRunsService["demandRun"]>>;
   try {
-    const built = await projectRuns.demandRun(actor, projectId);
-    if (built.problem) return { ridershipNote: built.problem };
-    return {
-      demand: {
-        bundle: built.bundle,
-        values: built.values,
-        quick: scope === "period",
-        ...(built.gbfsUrl ? { gbfsUrl: built.gbfsUrl } : {}),
-      },
-    };
+    built = await projectRuns.demandRun(actor, projectId);
   } catch (e) {
-    // The project's own mistakes come back as 400s, with a message meant for its members; anything else is
-    // logged and named only in general, so no inner detail reaches the run's result.
     // A busy server is said as such, so the simulation is started again later rather than without riders.
     if (e instanceof ServiceUnavailableException) throw e;
-    if (e instanceof BadRequestException) return { ridershipNote: e.message };
+    // Anything else is logged and named only in general: the builder's errors can carry inner detail, and the
+    // note is saved with the run for every member to read.
     new Logger("RunsController").warn(`ridership input of project ${projectId}: ${String(e)}`);
     return { ridershipNote: "the demand model's input could not be built" };
   }
+  if (built.problem) return { ridershipNote: built.problem };
+  // Held to the same limits as a demand run started from the Demand section or by an agent.
+  const body = demandBody.safeParse({
+    kind: "demand",
+    bundle: built.bundle,
+    values: built.values,
+    summary: built.summary,
+    ...(built.gbfsUrl ? { gbfsUrl: built.gbfsUrl } : {}),
+    ...(built.observed ? { observed: built.observed } : {}),
+  });
+  if (!body.success) {
+    const where = body.error.issues
+      .slice(0, 3)
+      .map((i) => i.path.join("."))
+      .join(", ");
+    return { ridershipNote: `the demand model's input is not valid (${where})` };
+  }
+  const d = body.data;
+  return {
+    demand: {
+      bundle: d.bundle,
+      values: d.values,
+      quick: scope === "period",
+      ...(d.gbfsUrl ? { gbfsUrl: d.gbfsUrl } : {}),
+      ...(d.observed ? { observed: d.observed } : {}),
+    },
+  };
 }
 
 /**

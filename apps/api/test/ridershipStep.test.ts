@@ -7,7 +7,7 @@ const actor = { userId: "u1" } as never;
 const built = (over: Record<string, unknown> = {}) => ({
   bundle: '{"version":1}',
   values: { a: 1 },
-  summary: {},
+  summary: { zones: 1, stops: 2, lines: 1 },
   problem: null,
   notes: [],
   ...over,
@@ -53,9 +53,23 @@ describe("the Ridership step of a simulation", () => {
         throw new BadRequestException("the demand run could not be built: no stations");
       },
     };
+    // The builder's own messages can carry inner detail: only a general note is kept with the run.
     expect(await ridershipInput(bad, actor, "p", "full")).toEqual({
-      ridershipNote: "the demand run could not be built: no stations",
+      ridershipNote: "the demand model's input could not be built",
     });
+  });
+
+  it("holds the input to the limits of a demand run", async () => {
+    const odd = { demandRun: async () => built({ values: { "Bad Key": 1 } }) as never };
+    const out = await ridershipInput(odd, actor, "p", "full");
+    expect(out.demand).toBeUndefined();
+    expect(out.ridershipNote).toBe("the demand model's input is not valid (values.Bad Key)");
+  });
+
+  it("passes the observed figures on for calibration", async () => {
+    const observed = { mean_car_km: 7 };
+    const runs = { demandRun: async () => built({ observed }) as never };
+    expect((await ridershipInput(runs, actor, "p", "full")).demand?.observed).toEqual(observed);
   });
 
   it("keeps inner errors out of the note and lets a busy server refuse the start", async () => {

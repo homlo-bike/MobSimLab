@@ -240,7 +240,11 @@ def _simulation(
             outcome, found, _files = run_demand_job(
                 network,
                 bundle,
-                {"values": demand.get("values") or {}, **({"quick": True} if demand.get("quick") else {})},
+                {
+                    "values": demand.get("values") or {},
+                    **({"quick": True} if demand.get("quick") else {}),
+                    **({"observed": demand["observed"]} if demand.get("observed") else {}),
+                },
                 rep,
             )
             return outcome, found
