@@ -212,14 +212,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Pantographs drawn on the two MPC cars as the formation names them. Review items 4, 5, 6, 7, 9 checked against text only (no photo could be opened).",
+    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: raked cab ends in dark grey with the turquoise swoosh running from the bumper up over the roof edge; a continuous dark window band along the train with paired windows between the doors; three double doors per car side, white below and glazed above; a thin turquoise line along the roof edge over a grey roof with air-conditioning units; lowered pantographs on the two MPC cars (2 and 5). Height not in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record.",
     "references": [
+      "https://commons.wikimedia.org/wiki/File:0402_Chatswood,_2019_(01).jpg",
       "https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Formation TC-MPC-MC-MC-MPC-TC, built at Sri City, India. carLengthsM uses the single 20.25 m car length given for all cars. emptyWeightT is the 240 t train weight in the infobox (tare/loaded basis not stated). doorsPerSide = 3 per side per car x 6 cars (derived). Max speed 120 km/h design, 100 km/h service. Deceleration is the service rate (1.4 m/s2 emergency). No density basis given for the 1,100 total. Figures from Wikipedia (secondary).",
