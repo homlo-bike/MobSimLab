@@ -23,7 +23,9 @@ Before a run, **Riders** shows the Tables tab's quick estimate: riders a weekday
 
 ### In a simulation
 
-With **Ridership estimates** checked, **Run simulation** in the Simulator runs the demand model first, on the server, as the step **Ridership**: the same zones, published lines and settings as a run here. A full simulation runs the full model. A one-period test runs a quick estimate: the zones are grouped into at most 200 squares (each keeps the people and jobs of its zones), the road assignment stops at a relative gap of 1 %, and the appraisal's users' benefit is left out; it takes seconds instead of a minute. The simulation's result says the day's trips and how many of them go by public transport. A full run is calibrated to the observed figures, as here; a quick estimate is not. When the model cannot run (no zones, zones over too large an area for one run, or their streets cannot load), the rest of the simulation still runs and its result says why. For now the passenger loads still come from the run picked under **Use this run for ridership**, or the estimate.
+With **Ridership estimates** checked, **Run simulation** in the Simulator runs the demand model first, on the server, as the step **Ridership**: the same zones, published lines and settings as a run here. A full simulation runs the full model. A one-period test runs a quick estimate: the zones are grouped into at most 200 squares (each keeps the people and jobs of its zones), the road assignment stops at a relative gap of 1 %, and the appraisal's users' benefit is left out; it takes seconds instead of a minute. The simulation's result says the day's trips and how many of them go by public transport. A full run is calibrated to the observed figures, as here; a quick estimate is not. When the model cannot run (no zones, zones over too large an area for one run, or their streets cannot load), the rest of the simulation still runs and its result says why. The street peaks of the simulation drive the model's car trips as their background traffic (the periods that overlap each peak), unless the street lines' traffic has a car matrix of its own.
+
+The riders of the latest finished full simulation with a Ridership step are the project's ridership: everything listed under [Using the results as the project's ridership](#using-the-results-as-the-projects-ridership) takes them, before a run picked there. A one-period test's quick estimate never does.
 
 ## Cycling, walking and getting to the stops
 
@@ -46,7 +48,7 @@ After a run, **Riders** shows for each line the boardings a weekday, the peak lo
 
 ## Using the results as the project's ridership
 
-Under a finished run, **Use this run for ridership** makes its boardings the project's ridership instead of the Tables tab's formula estimate:
+The riders of the latest full simulation with a Ridership step (see [In a simulation](#in-a-simulation)) are the project's ridership instead of the Tables tab's formula estimate. Until one has run, **Use this run for ridership** under a finished run here makes its boardings the project's ridership:
 
 - the benefit tables' **Riders a weekday** and **Boardings a year**, per line, per mode and in total (the model's number is the medium value; low and high keep the formula's spread);
 - the service table's **Riders a day** column;

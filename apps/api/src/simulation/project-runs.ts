@@ -1009,12 +1009,17 @@ export class ProjectRunsService {
     }
   }
 
-  /** Purpose: the demand run the project picked for ridership (Demand section), or null (none, or deleted since). */
+  /**
+   * Purpose: the project's ridership from the demand model: the riders of the latest full simulation with its
+   * Ridership step, else the demand run the project picked (Demand section), else null (none, or deleted since).
+   */
   private async pickedDemandRun(
     actor: ProjectActor,
     projectId: string,
     demandDoc: unknown,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+    const simulated = await this.runs.latestRidership(actor, projectId);
+    if (simulated) return simulated;
     const ridershipRun = (demandDoc as { ridershipRun?: string | null } | null)?.ridershipRun ?? null;
     if (!ridershipRun) return null;
     try {
