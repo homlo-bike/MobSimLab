@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-758e-8048-858e2b466cb0",
+  "legacyId": "vossloh-citylink-class-399",
+  "name": "Vossloh Citylink (Sheffield Class 399)",
+  "manufacturer": "Vossloh",
+  "builder": "Vossloh",
+  "model": "Citylink",
+  "variant": "Sheffield Class 399",
+  "family": "Stadler Citylink",
+  "manufacturerCountry": "Spain",
+  "type": "tram-train",
+  "mode": "light_rail",
+  "yearIntroduced": 2017,
+  "operators": [
+    "Stagecoach Supertram (South Yorkshire)"
+  ],
+  "length": {
+    "value": 37.2,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "width": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "height": {
+    "value": 3.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "weightEmpty": {
+    "value": 66,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "floorHeight": {
+    "value": 425,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "stadler-stadler-tram-train-citylink-of-sheffield"
+      ]
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-british-rail-class-399"
+      ]
+    }
+  },
+  "minRadiusHorizontal": {
+    "value": 22,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "seats": {
+    "value": 96,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "standingQuoted": {
+    "value": 140,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "standingDensityQuoted": {
+    "value": 4,
+    "unit": "pers/m2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "standingArea": {
+    "value": 35.0,
+    "unit": "m2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ],
+    "rationale": "140 standing places at the quoted 4 pers/m2."
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "power": {
+    "value": 870,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-british-rail-class-399"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.15,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "serviceDeceleration": {
+    "value": 1.2,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-multisystem",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-750v-dc",
+      "ocl-25kv-50hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-stadler-tram-train-citylink-of-sheffield"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "notes": "Seven bidirectional dual-voltage tram-trains (399201–399207) ordered from Vossloh in 2013 for the Sheffield–Rotherham pilot; in service since 2017. 750 V DC on Supertram and 25 kV 50 Hz AC for Network Rail lines (only 750 V DC in use so far). Seats 96 plus 8 folding; 140 standing at 4 pers/m2. Service speed 100 km/h, design speed 110 km/h. Tare weight approx. 66 t. Low-floor share over 70 %, entrance height 425 mm. Traction power 6 x 145 kW per Wikipedia.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

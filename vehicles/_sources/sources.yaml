@@ -31,6 +31,17 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: alstom-alstom-to-supply-rolling-stock-for-fgv-t
+  title: ALSTOM to supply rolling stock for FGV, the transport authority of the Spanish region of Valencia
+  publisher: Alstom
+  url: https://www.alstom.com/press-releases-news/2003/4/ALSTOM-to-supply-rolling-stock-for-FGV-the-transport-authority-of-the-Spanish-region-of-Valencia-20030429
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  date: '2003-04-29'
+  note: Read from the document, 2026-12-22.
 - id: alstom-environmental-product-declaration-sydney
   title: Environmental Product Declaration, Sydney Metro Metropolis train
   publisher: Alstom (EPD International)
@@ -94,6 +105,16 @@
   kind: secondary
   date: '2005-04-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: city-bahn-chemnitz-citylink-dual-system-vehicle
+  title: Citylink – dual-system vehicle
+  publisher: City-Bahn Chemnitz
+  url: https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the document, 2026-12-22.
 - id: daimler-truck-ag-technical-data-and-equipment-of-the-setr
   title: Technical data and equipment of the Setra S 531 DT
   publisher: Daimler Truck AG
@@ -197,6 +218,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: ferrocarrils-de-la-g-parque-movil-tram-serie-4100
+  title: Parque móvil TRAM (Serie 4100)
+  publisher: Ferrocarrils de la Generalitat Valenciana
+  url: https://www.fgv.es/conoce-fgv/fgv-en-cifras/tram-en-cifras/parque-movil/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the document, 2026-12-22.
 - id: foi-tfl-gov-uk-london-underground
   title: London Underground
   publisher: foi.tfl.gov.uk
@@ -863,6 +894,17 @@
   checked_via: direct
   kind: primary
   note: Read from the data sheet the project owner downloaded, 2026-10-27.
+- id: stadler-citylink-tram-train-mav-start-zrt-hungar
+  title: CITYLINK TRAM TRAIN – MÁV START Zrt., Hungary (CTTMAV0421e)
+  publisher: Stadler
+  url: https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  date: 2021-04
+  note: Read from the document, 2026-12-22.
 - id: stadler-electrical-double-decker-multiple-unit-s
   title: Electrical double decker multiple unit SBB IR-KISS – vehicle data
   publisher: Stadler
@@ -961,6 +1003,17 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: stadler-stadler-tram-train-citylink-of-sheffield
+  title: 'Stadler Tram-Train: Citylink of Sheffield – Rotherham (presentation)'
+  publisher: Stadler
+  url: https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  date: '2016-05-25'
+  note: Read from the document, 2026-12-22.
 - id: stadler-tramlink-low-floor-light-rail-vehicle-ba
   title: TRAMLINK low floor light rail vehicle – Baselland Transport AG
   publisher: Stadler
@@ -1095,6 +1148,37 @@
   checked_via: search-snippet
   kind: primary
   note: Seat count read from a search-result extract of the page, 2026-10-27.
+- id: verkehrsbetriebe-kar-citylink-die-niederflur-stadtbahn-fur-ka
+  title: Citylink – Die Niederflur-Stadtbahn für Karlsruhe
+  publisher: Verkehrsbetriebe Karlsruhe
+  url: https://www.vbk.info/fileadmin/user_upload/vbk/Dateien/Service/VBK_Broschuere_Citylink.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the document, 2026-12-22.
+- id: vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ
+  title: Hybrid Tram Train Citylink, Chemnitz, Germany (data sheet 757/01-09/12)
+  publisher: Vossloh Kiepe
+  url: https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  date: 2012-09
+  note: Read from the document, 2026-12-22.
+- id: vossloh-kiepe-tram-train-citylink-mallorca-spain-data
+  title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+  publisher: Vossloh Kiepe
+  url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the document, 2026-12-22.
 - id: wikipedia-17000-tokyo-metro-17000-series
   title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
   publisher: Wikipedia (Japanese)
@@ -1105,6 +1189,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wikipedia-british-rail-class-399
+  title: British Rail Class 399
+  publisher: Wikipedia (en)
+  url: https://en.wikipedia.org/wiki/British_Rail_Class_399
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the document, 2026-12-22.
 - id: wikipedia-coradia-polyvalent
   title: Coradia Polyvalent
   publisher: Wikipédia (French)
@@ -1155,6 +1249,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wikipedia-vossloh-citylink
+  title: Vossloh Citylink
+  publisher: Wikipedia (de)
+  url: https://de.wikipedia.org/wiki/Vossloh_Citylink
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the document, 2026-12-22.
 - id: wp-alstom-citadis
   title: Alstom Citadis
   publisher: Wikipedia

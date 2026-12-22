@@ -1,0 +1,194 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7326-bdea-7a71cab2bd35",
+  "legacyId": "stadler-citylink-mav-szeged",
+  "name": "Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel))",
+  "manufacturer": "Stadler",
+  "builder": "Stadler",
+  "model": "Citylink",
+  "variant": "MÁV Szeged–Hódmezővásárhely (electric/diesel)",
+  "family": "Stadler Citylink",
+  "manufacturerCountry": "Spain",
+  "type": "tram-train",
+  "mode": "light_rail",
+  "yearIntroduced": 2021,
+  "operators": [
+    "MÁV-START (Szeged–Hódmezővásárhely tram-train)"
+  ],
+  "length": {
+    "value": 37.2,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "width": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "height": {
+    "value": 3.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "stadler-citylink-tram-train-mav-start-zrt-hungar"
+      ]
+    }
+  },
+  "minRadiusHorizontal": {
+    "value": 22,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "seats": {
+    "value": 92,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "standingQuoted": {
+    "value": 124,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ],
+    "rationale": "Total 216 minus 92 seats."
+  },
+  "standingDensityQuoted": {
+    "value": 4,
+    "unit": "pers/m2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "standingArea": {
+    "value": 31.0,
+    "unit": "m2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ],
+    "rationale": "124 standing places at the quoted 4 pers/m2."
+  },
+  "totalCapacityQuoted": {
+    "value": 216,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "power": {
+    "value": 580,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "energySource": {
+    "value": "dual",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "platformHeightCompatible": {
+    "value": [
+      130,
+      300,
+      550
+    ],
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-citylink-tram-train-mav-start-zrt-hungar"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Twelve bidirectional bi-mode tram-trains (8 ordered in 2017, option for 4 taken in 2020), built by Stadler Rail Valencia on the Vossloh Citylink design. 600 V DC on the Szeged and Hódmezővásárhely tram networks (50 km/h) and diesel-electric at up to 100 km/h on the main line between them: two 390 kW diesel power packs (EU Stage IIIB). Traction motors 4 x 145 kW; axle arrangement Bo'2'2'Bo'. Total capacity 216 at 4 pers/m2; standing = total − seats (derived).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "vossloh-citylink-sfm-mallorca",
+  "mode": "light_rail",
+  "category": "tram_train",
+  "name": "Citylink",
+  "variant": "SFM Mallorca",
+  "family": "Stadler Citylink",
+  "producer": "Vossloh",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2012,
+  "dimensions": {
+    "lengthM": 37,
+    "widthM": 2.55,
+    "heightM": 3.67,
+    "emptyWeightT": 55.5,
+    "floorHeightMm": 360
+  },
+  "consist": {
+    "cars": 3,
+    "bidirectional": true
+  },
+  "doors": {
+    "doorsPerSide": 4
+  },
+  "capacity": {
+    "seated": 88,
+    "standing": 223
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "tractionPowerKw": 840,
+    "accelerationMs2": 1.2
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_1500"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1000
+  },
+  "operators": [
+    "Serveis Ferroviaris de Mallorca"
+  ],
+  "sources": [
+    {
+      "url": "https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF",
+      "title": "Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)",
+      "publisher": "Vossloh Kiepe",
+      "date": "2012-09",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "dimensions",
+        "consist.bidirectional",
+        "doors.doorsPerSide",
+        "capacity.seated",
+        "capacity.standing",
+        "performance",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Vossloh_Citylink",
+      "title": "Vossloh Citylink",
+      "publisher": "Wikipedia (de)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "consist.cars"
+      ]
+    }
+  ],
+  "quality": {
+    "capacity": {
+      "kind": "published"
+    }
+  },
+  "notes": "Six bidirectional metre-gauge tram-trains ordered in 2009 for the Manacor–Artà line, whose reopening was cancelled in 2012; largely the Alicante 4100 design for 1,500 V DC. Seats 88 plus folding seats (not counted). Traction 6 x 140 kW. Top speed 100 km/h on regional sections, 70 km/h on urban sections. Standing places are quoted without a density. Boarding height 360 mm, low-floor share 50 %.",
+  "livery": null
+}

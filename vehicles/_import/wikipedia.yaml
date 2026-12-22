@@ -64,6 +64,7 @@ siemens-combino-supra-budapest: {url: "https://hu.wikipedia.org/wiki/Siemens_Com
 skoda-10t-portland: {url: "https://en.wikipedia.org/wiki/%C5%A0koda_10_T", scope: model, checked_via: source}
 skoda-15t-forcity-prague: {url: "https://en.wikipedia.org/wiki/%C5%A0koda_15_T", scope: model, checked_via: source}
 stadler-citylink-vbk: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
+vossloh-citylink-net-2012: {url: "https://de.wikipedia.org/wiki/NET_2012", scope: model, checked_via: source}
 stadler-tramlink-blt-basel: {url: "https://en.wikipedia.org/wiki/Stadler_Tramlink", scope: family, checked_via: search}
 stadler-variobahn-london-tramlink: {url: "https://en.wikipedia.org/wiki/Stadler_Variobahn", scope: family, checked_via: source}
 
@@ -78,6 +79,11 @@ stadler-citylink-rsb-neckar-alb: {url: "https://en.wikipedia.org/wiki/Stadler_Ci
 stadler-citylink-saarbahn: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-salzburg: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-schiene-ooe: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
+vossloh-citylink-fgv-4100: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: source}
+vossloh-citylink-sfm-mallorca: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: source}
+vossloh-citylink-chemnitz: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: source}
+vossloh-citylink-class-399: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_399", scope: model, checked_via: source}
+stadler-citylink-mav-szeged: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: source}
 stadler-dt8-16-stuttgart-2car: {url: "https://de.wikipedia.org/wiki/SSB_DT_8", scope: model, checked_via: source}
 stadler-dt8-16-stuttgart-4car: {url: "https://de.wikipedia.org/wiki/SSB_DT_8", scope: model, checked_via: source}
 

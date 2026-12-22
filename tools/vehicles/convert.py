@@ -74,6 +74,7 @@ MANUFACTURERS: list[tuple[str, str, str]] = [
     (r"Stadler", "Stadler", "stadler"),
     (r"Talgo", "Talgo", "talgo"),
     (r"Van Hool", "Van Hool", "van-hool"),
+    (r"Vossloh", "Vossloh", "vossloh"),
     (r"Yutong", "Yutong", "yutong"),
 ]
 
