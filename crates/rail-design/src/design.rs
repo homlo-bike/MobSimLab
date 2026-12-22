@@ -4291,8 +4291,9 @@ mod tests {
         let attached = |a: &Anchor| matches!(a, Anchor::Station { station, .. } if *station == st);
         let id = net.tracks.iter().find(|t| attached(&t.start)).unwrap().id;
         let plain = build(&net, None);
+        let natural = plain.track(id).unwrap().curves.first().unwrap().transition;
         let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
-        t.lead_start_m = 150.0;
+        t.lead_start_m = 80.0 + natural + 1.0;
         t.station_curve_start_m = Some(80.0);
         let d = build(&net, None);
         let g = d.track(id).unwrap();
@@ -4302,7 +4303,8 @@ mod tests {
             assert!((q.k - k0).abs() < 1e-9, "curvature {} at {} m", q.k, q.s);
         }
         let pi = std::f64::consts::PI;
-        for w in g.centre.windows(2) {
+        let eased = 80.0 + natural;
+        for w in g.centre.windows(2).take_while(|w| w[1].s <= eased + 1e-6) {
             let dh = (w[1].h - w[0].h + pi).rem_euclid(2.0 * pi) - pi;
             assert!(dh.abs() < 0.02, "heading jumps by {dh} at {} m", w[0].s);
             assert!(
@@ -4311,26 +4313,39 @@ mod tests {
                 w[0].s
             );
         }
-        // One curve from the station: its transition is the easing's, and it turns by the arc and half the
-        // transition, more than the easing alone did.
+        let end = g.centre.iter().find(|q| q.s >= eased - 1e-6).unwrap();
+        assert!(
+            end.k.abs() < 1e-9,
+            "curvature {} where the easing ends",
+            end.k
+        );
+        // One curve from the station: the transition takes the rest of the lead but a metre, and the curve turns
+        // by the arc and half the transition.
         let c = g.curves.first().unwrap();
         assert_eq!(c.kind, crate::alignment::VertexKind::Start);
-        let eased = plain.track(id).unwrap().curves.first().unwrap();
-        assert!((c.transition - eased.transition).abs() < 1e-6);
+        assert!((c.transition - natural).abs() < 1e-6);
         assert!((c.s1 - c.s0 - 80.0 - c.transition).abs() < 0.01);
         assert!((c.deflection - k0 * (80.0 + c.transition / 2.0)).abs() < 1e-6);
-        assert!(!d
-            .issues
-            .iter()
-            .any(|i| i.msg.key == "rail.alignment.no_room_to_ease"));
-        // A lead too short for the arc and the transition keeps the arc and cuts the transition short.
-        let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
-        t.lead_start_m = 90.0;
-        let d = build(&net, None);
-        assert!(d
-            .issues
-            .iter()
-            .any(|i| i.msg.key == "rail.alignment.no_room_to_ease"));
+        let no_room = |d: &Design| {
+            d.issues
+                .iter()
+                .any(|i| i.msg.key == "rail.alignment.no_room_to_ease")
+        };
+        assert!(!no_room(&d));
+        // The curve's own transition, shorter than the one its radius needs (the planner's), or none: as given,
+        // with nothing to say.
+        for ls in [20.0, 0.0] {
+            let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
+            t.lead_start_m = 80.0 + ls + 1.0;
+            let d = build(&net, None);
+            let c = d.track(id).unwrap().curves.first().unwrap().clone();
+            assert!(
+                (c.s1 - c.s0 - 80.0 - ls).abs() < 0.01,
+                "{ls}: {} m",
+                c.s1 - c.s0
+            );
+            assert!(!no_room(&d), "{ls}");
+        }
     }
 
     #[test]

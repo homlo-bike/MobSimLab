@@ -14,6 +14,7 @@ import type {
   CurveView,
   Level,
   LonLat,
+  ModeParams,
   Network,
   Pi,
   RailMode,
@@ -65,8 +66,8 @@ export interface EditView {
   spacing?: (track: number) => number;
   /** The catalogue turnout a merge on the track is derived from: its mode's default (Join of a double and a single track). */
   turnout?: (track: number) => string | null;
-  /** How far a station's tracks run past the platform ends, by the station's mode, m (a station on a curve). */
-  beyondPlatform?: (mode: RailMode | null | undefined) => number;
+  /** The design values of a station's mode (a station dropped on a track). */
+  stationParams?: (mode: RailMode | null | undefined) => ModeParams;
 }
 
 /** Purpose: what of a build's view the edits need; the track spacing is that of each track's mode. */
@@ -83,10 +84,7 @@ export function editViewOf(v: RailView): EditView {
       const mode = v.tracks.find((t) => t.id === id)?.mode;
       return (mode ? v.modes[mode]?.params.default_turnout : undefined) || v.params.default_turnout || null;
     },
-    beyondPlatform: (mode) =>
-      (mode ? v.modes[mode]?.params.track_beyond_platform_m : undefined) ??
-      v.params.track_beyond_platform_m ??
-      0,
+    stationParams: (mode) => (mode ? v.modes[mode]?.params : undefined) ?? v.params,
   };
 }
 
@@ -793,7 +791,11 @@ export function stationOnTrack(
   const count = sides + 2 * islands;
   if (count < t.tracks) return { error: "rail.edit.stationTooFewTracks" };
   // The station's tracks run past the platform ends to its ends (parallel ends: a new station's).
-  const reach = st.platform_length_m / 2 + (view.beyondPlatform?.(st.mode ?? null) ?? 0);
+  const params = view.stationParams?.(st.mode ?? null);
+  const reach = st.platform_length_m / 2 + (params?.track_beyond_platform_m ?? 0);
+  // The engine draws a station no tighter than the mode's minimum radius for its innermost track (`station.rs`):
+  // on a tighter curve it would not lie on the track.
+  const leastRadius = params ? params.min_radius_m + innerOffset(sides, islands, params) : 0;
   const half = Math.max(st.platform_length_m / 2, reach) + SPLIT_CLEAR_M;
   const curves = v.curves.filter((c) => c.s0_m !== undefined && c.s1_m !== undefined);
   // Why a station centred at `x` does not fit, apart from the curves.
@@ -810,7 +812,13 @@ export function stationOnTrack(
   const fits = curves.flatMap((c) => {
     const ls = Math.max(0, c.transition_m);
     const [lo, hi] = [c.s0_m! + ls + reach, c.s1_m! - ls - reach];
-    return c.pi !== null && t.points[c.pi] && c.radius_m > 0 && hi >= lo ? [{ c, lo, hi }] : [];
+    const usable =
+      c.pi !== null &&
+      t.points[c.pi] &&
+      c.radius_m >= leastRadius - 0.01 &&
+      c.radius_m > 0 &&
+      c.radius_m < STRAIGHT_STATION_M;
+    return usable && hi >= lo ? [{ c, lo, hi }] : [];
   });
   // At most the station's own length away.
   const most = 2 * reach;
@@ -843,7 +851,7 @@ export function stationOnTrack(
   // the planner's point: the map's centre line has chords some 20 m long on a curve, and its chainage drifts by a
   // metre or so over a long track.
   let k = 0;
-  if (on && on.radius_m < STRAIGHT_STATION_M) {
+  if (on) {
     const pi = t.points[on.pi!]!;
     const back = pointAt(line, (on.s0_m! - 2) / scale).p;
     const hIn = Math.atan2(pi.y - back[1], pi.x - back[0]);
@@ -871,8 +879,9 @@ export function stationOnTrack(
   let partB: Partial<Track> = { lead_start_m: round2(Math.max(1, gapB)) };
   if (on && k) {
     // Past each end the track keeps the station's curve as far as the curve's constant part went, then eases onto
-    // a straight on the curve's own transition (the engine's `easing`), and a metre of straight. That ends on the
-    // track's straight before and after the curve, so the curve's point goes: the station and the ends are the curve.
+    // a straight on the curve's own transition (the engine's `easing` takes the rest of the lead but a metre, so
+    // the planner's own transition length too), and a metre of straight. That ends on the track's straight before
+    // and after the curve, so the curve's point goes: the station and the ends are the curve.
     const ls = Math.max(0, on.transition_m);
     const arcs = [s - reach - (on.s0_m! + ls), on.s1_m! - ls - (s + reach)].map((x) =>
       round2(Math.max(0, x)),
@@ -882,13 +891,13 @@ export function stationOnTrack(
       points: t.points.slice(0, on.pi!),
       lead_end_m: lead(arcs[0]!),
       radius_end_m: null,
-      station_curve_end_m: arcs[0] || null,
+      station_curve_end_m: arcs[0],
     };
     partB = {
       points: t.points.slice(on.pi! + 1),
       lead_start_m: lead(arcs[1]!),
       radius_start_m: null,
-      station_curve_start_m: arcs[1] || null,
+      station_curve_start_m: arcs[1],
     };
   }
   const radius = k ? Math.round(1 / k) : null;
@@ -954,4 +963,35 @@ function alongCurve(
   }
   const he = heading(x);
   return { p: at, dir: [Math.cos(he), Math.sin(he)] };
+}
+
+/**
+ * Purpose: how far the innermost station track lies from the station's centre line, m, as the engine lays the
+ * station out (`station.rs`, `layout`): side platforms on the outer edges, islands between their two tracks.
+ * Inputs: the side and island platform counts (as `platformCounts` gives them) and the mode's design values.
+ */
+function innerOffset(sides: number, islands: number, p: ModeParams): number {
+  type El = { w: number } | null;
+  const els: El[] = [];
+  if (sides >= 1) els.push({ w: p.side_platform_width_m }, null);
+  for (let i = 0; i < islands; i++) els.push(null, { w: p.island_platform_width_m }, null);
+  if (sides >= 2) els.push(null, { w: p.side_platform_width_m });
+  const edge = p.platform_edge_offset_m;
+  const sleeperHalf = p.gauge_mm / 2000 + 0.6;
+  const pos: [number, number][] = [];
+  let [lo, hi] = [Infinity, -Infinity];
+  els.forEach((el, i) => {
+    const prev = i > 0 ? { el: els[i - 1], at: pos[i - 1]! } : null;
+    if (el) {
+      const start = !prev ? 0 : prev.el ? prev.at[1] : prev.at[0] + edge;
+      pos.push([start, start + el.w]);
+      [lo, hi] = [Math.min(lo, start), Math.max(hi, start + el.w)];
+    } else {
+      const n = !prev ? 0 : prev.el ? prev.at[1] + edge : prev.at[0] + p.track_centre_m;
+      pos.push([n, n]);
+      [lo, hi] = [Math.min(lo, n - sleeperHalf), Math.max(hi, n + sleeperHalf)];
+    }
+  });
+  const mid = (lo + hi) / 2;
+  return Math.max(0, ...els.flatMap((el, i) => (el ? [] : [Math.abs(pos[i]![0] - mid)])));
 }

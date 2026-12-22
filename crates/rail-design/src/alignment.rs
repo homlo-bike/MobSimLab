@@ -320,17 +320,18 @@ pub fn transition_length(radius: f64, p: &ModeParams, embedded: bool) -> f64 {
     l.ceil()
 }
 
-/// Purpose: the transition curve a track eases out of a curved station on: first `arc` m more of the station's
-/// own curve (a station placed on a curve, whose curve carries on past its end), then curvature from `k` (1/m,
-/// left positive) down to 0 over the transition length its radius needs; all at most `max_len` (the lead it takes
-/// the place of), starting at `p` heading along `dir`.
+/// Purpose: the transition curve a track eases out of a curved station on: curvature from `k` (1/m, left
+/// positive) down to 0 over the transition length its radius needs, at most `max_len` (the lead it takes the
+/// place of), starting at `p` heading along `dir`. With `arc` (a station placed on a curve, whose curve carries on
+/// past its end): first that many metres more of the station's own curve, then the transition over the rest of
+/// `max_len`, the curve's own transition as the station tool sized the lead.
 /// Output: samples from `p` (s from 0) with the length of the transition in them, or none when the anchor is
 /// straight or needs no transition.
 fn easing(
     p: P2,
     dir: P2,
     k: f64,
-    arc: f64,
+    arc: Option<f64>,
     params: &ModeParams,
     embedded: bool,
     max_len: f64,
@@ -338,12 +339,14 @@ fn easing(
     if k.abs() < 1e-6 {
         return (Vec::new(), 0.0);
     }
-    let arc = if arc.is_finite() {
-        arc.clamp(0.0, max_len.max(0.0))
-    } else {
-        0.0
+    let len = match arc {
+        Some(_) => f64::INFINITY,
+        None => transition_length(1.0 / k.abs(), params, embedded),
     };
-    let len = transition_length(1.0 / k.abs(), params, embedded).min(max_len - arc);
+    let arc = arc
+        .filter(|a| a.is_finite())
+        .map_or(0.0, |a| a.clamp(0.0, max_len.max(0.0)));
+    let len = len.min(max_len - arc);
     let len = if len < 1.0 { 0.0 } else { len };
     if len + arc < 1.0 {
         return (Vec::new(), 0.0);
@@ -517,8 +520,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     // The easing is part of the lead, which is still measured from the station: the planner's leads and
     // the chainages along the track stay where they were. Storage tracks have no transitions, so none here.
     let storage = t.usage == TrackUse::Storage;
-    let arc_start = t.station_curve_start_m.unwrap_or(0.0);
-    let arc_end = t.station_curve_end_m.unwrap_or(0.0);
+    let (arc_start, arc_end) = (t.station_curve_start_m, t.station_curve_end_m);
     let (ease_start, ease_start_transition) = match a.dir {
         Some(d) if !storage => easing(
             a.p,
@@ -548,9 +550,12 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             transition_length(1.0 / r.k.abs(), p, inp.embedded)
         }
     };
+    // Carrying on a station's curve, the track eases out on the transition its curve had: the planner's own.
     let ends_short = [
-        (ease_needed(&a) > ease_start_transition + 0.5).then_some(a.p),
-        e_anchor.and_then(|e| (ease_needed(&e) > ease_end_transition + 0.5).then_some(e.p)),
+        (arc_start.is_none() && ease_needed(&a) > ease_start_transition + 0.5).then_some(a.p),
+        e_anchor.and_then(|e| {
+            (arc_end.is_none() && ease_needed(&e) > ease_end_transition + 0.5).then_some(e.p)
+        }),
     ];
     for at in ends_short.into_iter().flatten() {
         let name = t.name.trim();

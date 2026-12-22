@@ -174,13 +174,19 @@ describe("track editing", () => {
   });
 
   it("puts a station dropped on a curve onto it, following the curve and keeping the rest of it (Homlo)", () => {
-    for (const mode of ["metro", "regional_rail"] as const) {
+    // The mode's transitions, and the planner's own: longer, shorter, none.
+    const cases = [
+      { mode: "metro", radius_m: 600 },
+      { mode: "regional_rail", radius_m: null },
+      { mode: "metro", radius_m: 600, transition_m: 80 },
+      { mode: "metro", radius_m: 600, transition_m: 10 },
+      { mode: "metro", radius_m: 600, transition_m: 0 },
+    ] as const;
+    for (const { mode, ...point } of cases) {
       const base: Network = {
         ...line(),
         mode,
-        tracks: [
-          { ...line().tracks[0]!, points: [{ x: 1500, y: 0, radius_m: mode === "metro" ? 600 : null }] },
-        ],
+        tracks: [{ ...line().tracks[0]!, points: [{ x: 1500, y: 0, ...point }] }],
       };
       const v = e.build(base, null)!;
       const bend = v.tracks[0]!.curves[0]!;
@@ -192,7 +198,8 @@ describe("track editing", () => {
       });
       const mid = (bend.s0_m! + bend.s1_m!) / 2;
       const r = stationOnTrack(doc, editViewOf(v), id, 1, mid, local);
-      if ("error" in r) throw new Error(`${mode}: ${r.error}`);
+      const what = `${mode} ${JSON.stringify(point)}`;
+      if ("error" in r) throw new Error(`${what}: ${r.error}`);
       // On the curve's radius, turning left like it, and along it: half the bend at its middle.
       const st = r.doc.stations[0]!;
       expect(st.curve_radius_m).toBe(Math.round(bend.radius_m));
@@ -201,11 +208,14 @@ describe("track editing", () => {
       // The curve's point goes: past each end the tracks keep the curve, then ease out onto the old straights.
       const [a, b] = r.ids.map((x) => r.doc.tracks.find((t) => t.id === x)!);
       expect([a!.points, b!.points]).toEqual([[], []]);
-      expect(a!.station_curve_end_m).toBeGreaterThan(0);
+      expect(a!.station_curve_end_m, what).toBeGreaterThan(0);
       expect(b!.station_curve_start_m).toBeCloseTo(a!.station_curve_end_m!, 1);
       expect(a!.lead_end_m).toBeCloseTo(a!.station_curve_end_m! + bend.transition_m + 1, 1);
       const after = e.build(r.doc, null)!;
-      expect(after.issues.map((i) => i.msg?.key)).toEqual(["rail.track.open_start", "rail.track.open_end"]);
+      expect(
+        after.issues.map((i) => i.msg?.key),
+        what,
+      ).toEqual(["rail.track.open_start", "rail.track.open_end"]);
       // The tracks lie where the curve was, to a few decimetres (the map's line has 20 m chords on the curve).
       const was = v.tracks[0]!.centre.map(local);
       const off = (p: [number, number]) =>
@@ -222,7 +232,7 @@ describe("track editing", () => {
         );
       for (const t of after.tracks)
         for (const p of t.centre.map(local).filter((q) => Math.hypot(q[0] - 1500, q[1]) < 900))
-          expect(off(p), `${mode} track ${t.id} at ${p.map(Math.round).join(", ")}`).toBeLessThan(0.4);
+          expect(off(p), `${what} track ${t.id} at ${p.map(Math.round).join(", ")}`).toBeLessThan(0.4);
     }
   });
 
@@ -256,6 +266,21 @@ describe("track editing", () => {
     expect(next.lead_start_m).toBeLessThanOrEqual(5.5);
     const built = e.build(before.doc, null)!;
     expect(built.tracks.find((t) => t.id === next.id)!.curves[0]!.radius_m).toBeCloseTo(600, 0);
+    // A curve tighter than the station may be (the mode's minimum for its innermost track): never curved onto it.
+    const tight: Network = {
+      ...base,
+      tracks: [{ ...base.tracks[0]!, points: [{ x: 1500, y: 0, radius_m: v.params.min_radius_m + 1 }] }],
+    };
+    const tv = e.build(tight, null)!;
+    const tb = tv.tracks[0]!.curves[0]!;
+    const [td, tid] = addStation(tight, [0, 0], {
+      level: "street",
+      sides: 0,
+      islands: 1,
+      platformLength: 120,
+    });
+    const onTight = stationOnTrack(td, editViewOf(tv), tid, 1, (tb.s0_m! + tb.s1_m!) / 2, local);
+    expect("error" in onTight ? undefined : onTight.doc.stations[0]!.curve_radius_m).toBeUndefined();
     // A curve whose constant part is shorter than the station, with long transitions to the straights: left beside
     // the track.
     const long: Network = {
