@@ -15,6 +15,7 @@ import { agentSessionsAm } from "./agent-sessions/am";
 import { versionHistoryAm } from "./version-history/am";
 import { agentChatAm } from "./agent-chat/am";
 import { agentAdminAm } from "./agent-admin/am";
+import { dataLimitsAm } from "./data-limits/am";
 import { depotsAm } from "./depots/am";
 import { lineDesignAm } from "./line-design/am";
 import { geodataAm } from "./geodata/am";
@@ -639,6 +640,7 @@ export const am: Messages = {
   ...versionHistoryAm,
   ...agentChatAm,
   ...agentAdminAm,
+  ...dataLimitsAm,
   ...mslabAm,
   ...areaAm,
   ...workspaceUiAm,

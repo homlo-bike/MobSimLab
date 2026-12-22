@@ -15,6 +15,7 @@ import { agentSessionsIt } from "./agent-sessions/it";
 import { versionHistoryIt } from "./version-history/it";
 import { agentChatIt } from "./agent-chat/it";
 import { agentAdminIt } from "./agent-admin/it";
+import { dataLimitsIt } from "./data-limits/it";
 import { depotsIt } from "./depots/it";
 import { lineDesignIt } from "./line-design/it";
 import { geodataIt } from "./geodata/it";
@@ -657,6 +658,7 @@ export const it: Messages = {
   ...versionHistoryIt,
   ...agentChatIt,
   ...agentAdminIt,
+  ...dataLimitsIt,
   ...mslabIt,
   ...areaIt,
   ...workspaceUiIt,

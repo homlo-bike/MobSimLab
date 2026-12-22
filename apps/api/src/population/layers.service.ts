@@ -42,6 +42,7 @@ import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polyg
 import { coarsenMain } from "./coarsen";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import { dataLimits } from "../config/data-limits";
 import type { AreaCountries } from "../projects/area-facts";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { type Lattice, layerLattice } from "./lattice";
@@ -77,15 +78,15 @@ export const POPULATION_UPLOAD_PART = "population_upload";
 export const MAX_PROPOSED_UPLOAD_BYTES = 50 * 1024 * 1024;
 
 export interface PopulationSettings {
-  /** Largest uploaded file, bytes (default 200 MB). */
+  /** Largest uploaded file, bytes (default 200 MB; Administration → Data limits). */
   maxUploadBytes: number;
   /** Most features (cells with people, zones, points) one layer may hold (default 2,000,000). */
   maxFeatures: number;
-  /** Largest project area a grid is imported for, km² (default 50,000, as for map data and elevation). */
+  /** Largest project area a grid is imported for, km² (default 250,000, as for map data and elevation; Administration → Data limits). */
   maxAreaKm2: number;
 }
 
-/** Purpose: the limits from the environment. */
+/** Purpose: the limits in force: the environment's, with an Admin's upload size and area (config/data-limits.ts). */
 export function populationSettings(env: NodeJS.ProcessEnv = process.env): PopulationSettings {
   const int = (v: string | undefined, dflt: number, max: number) =>
     z.coerce
@@ -95,9 +96,9 @@ export function populationSettings(env: NodeJS.ProcessEnv = process.env): Popula
       .max(max)
       .parse(v || dflt);
   return {
-    maxUploadBytes: int(env.MOBSIMLAB_POPULATION_UPLOAD_MB, 200, 2_000) * 1024 * 1024,
+    maxUploadBytes: dataLimits(env).populationUploadMb * 1024 * 1024,
     maxFeatures: int(env.MOBSIMLAB_POPULATION_MAX_FEATURES, 2_000_000, 20_000_000),
-    maxAreaKm2: int(env.MOBSIMLAB_POPULATION_MAX_AREA_KM2, 50_000, 1_000_000),
+    maxAreaKm2: dataLimits(env).populationMaxAreaKm2,
   };
 }
 
@@ -315,8 +316,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         worldpopYears: WORLDPOP_YEARS,
         ghslEpochs: GHSL_EPOCHS,
         ghslResolutions: ["3ss", "30ss"],
-        maxUploadMb: Math.round(this.settings.maxUploadBytes / 1024 / 1024),
-        maxAreaKm2: this.settings.maxAreaKm2,
+        maxUploadMb: Math.round(populationSettings().maxUploadBytes / 1024 / 1024),
+        maxAreaKm2: populationSettings().maxAreaKm2,
         maxFeatures: this.settings.maxFeatures,
       },
     };
@@ -459,9 +460,9 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         "Draw the project area first (Project preferences, Project area): the import covers it",
       );
     const km2 = polygonsKm2(area.polygons);
-    if (km2 > this.settings.maxAreaKm2)
+    if (km2 > populationSettings().maxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2).toLocaleString("en")} km², above the ${this.settings.maxAreaKm2.toLocaleString("en")} km² an import may cover; make the project area smaller or ask the administrator to raise MOBSIMLAB_POPULATION_MAX_AREA_KM2`,
+        `The project area is ${Math.round(km2).toLocaleString("en")} km², above the ${populationSettings().maxAreaKm2.toLocaleString("en")} km² an import may cover; make the project area smaller or ask the administrator to raise MOBSIMLAB_POPULATION_MAX_AREA_KM2`,
       );
     const year = new Date().getUTCFullYear();
     const isWp = req.source === "worldpop";
@@ -746,9 +747,9 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     parsed: ParsedUpload | null;
     join: { values: Map<string, number>; skipped: number; zones: PopulationLayer } | null;
   }> {
-    if (bytes.length > this.settings.maxUploadBytes)
+    if (bytes.length > populationSettings().maxUploadBytes)
       throw new BadRequestException(
-        `The file is larger than ${Math.round(this.settings.maxUploadBytes / 1024 / 1024)} MB`,
+        `The file is larger than ${Math.round(populationSettings().maxUploadBytes / 1024 / 1024)} MB`,
       );
     if (!bytes.length) throw new BadRequestException("The file is empty");
     const limits = { maxFeatures: this.settings.maxFeatures };

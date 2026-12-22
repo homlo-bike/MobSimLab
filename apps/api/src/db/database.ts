@@ -71,6 +71,8 @@ export interface DB {
     esri_terms_accepted_by: string | null;
     /** Plugins an Admin turned off for the whole instance (db/migrations/0026_plugins_off.sql). */
     plugins_off: ColumnType<string[], never, string[]>;
+    /** An Admin's data limits over the environment's (db/migrations/0053_data_limits.sql, config/data-limits.ts). */
+    data_limits: ColumnType<Record<string, unknown>, never, string>;
   };
   "iam.user": {
     id: Generated<string>;

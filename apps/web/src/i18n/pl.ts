@@ -15,6 +15,7 @@ import { agentSessionsPl } from "./agent-sessions/pl";
 import { versionHistoryPl } from "./version-history/pl";
 import { agentChatPl } from "./agent-chat/pl";
 import { agentAdminPl } from "./agent-admin/pl";
+import { dataLimitsPl } from "./data-limits/pl";
 import { depotsPl } from "./depots/pl";
 import { lineDesignPl } from "./line-design/pl";
 import { geodataPl } from "./geodata/pl";
@@ -658,6 +659,7 @@ export const pl: Messages = {
   ...versionHistoryPl,
   ...agentChatPl,
   ...agentAdminPl,
+  ...dataLimitsPl,
   ...mslabPl,
   ...areaPl,
   ...workspaceUiPl,

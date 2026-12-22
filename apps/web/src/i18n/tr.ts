@@ -15,6 +15,7 @@ import { agentSessionsTr } from "./agent-sessions/tr";
 import { versionHistoryTr } from "./version-history/tr";
 import { agentChatTr } from "./agent-chat/tr";
 import { agentAdminTr } from "./agent-admin/tr";
+import { dataLimitsTr } from "./data-limits/tr";
 import { depotsTr } from "./depots/tr";
 import { lineDesignTr } from "./line-design/tr";
 import { geodataTr } from "./geodata/tr";
@@ -657,6 +658,7 @@ export const tr: Messages = {
   ...versionHistoryTr,
   ...agentChatTr,
   ...agentAdminTr,
+  ...dataLimitsTr,
   ...mslabTr,
   ...areaTr,
   ...workspaceUiTr,

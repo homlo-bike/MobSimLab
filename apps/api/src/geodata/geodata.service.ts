@@ -49,6 +49,7 @@ import {
   polygonsKm2,
   storedPolygons,
 } from "../projects/area-polygons";
+import { dataLimits } from "../config/data-limits";
 import { projectArea } from "../projects/project-area";
 import { mainRoadsOnlyTiles } from "./main-roads";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -215,7 +216,7 @@ export class GeodataService implements OnApplicationBootstrap {
       mirrors: this.settings.extractMirrors,
       dir: this.dirs.geofabrik,
       cacheDays: this.settings.geofabrikCacheDays,
-      maxBytes: this.settings.maxPbfMb * 1024 * 1024,
+      maxBytes: () => dataLimits().osmPbfMaxMb * 1024 * 1024,
       timeoutMs: 60_000,
       fetchImpl: (...a) => fetch(...a),
     });
@@ -283,10 +284,10 @@ export class GeodataService implements OnApplicationBootstrap {
         largestKm2 !== null && largestKm2 > this.settings.overpass.maxAreaKm2 ? "geofabrik" : "overpass",
       limits: {
         overpassMaxKm2: this.settings.overpass.maxAreaKm2,
-        osmMaxAreaKm2: this.settings.maxAreaKm2,
-        demMaxAreaKm2: this.settings.dem.maxAreaKm2,
-        maxPbfMb: this.settings.maxPbfMb,
-        demUploadMaxMb: this.settings.dem.maxUploadMb,
+        osmMaxAreaKm2: dataLimits().osmMaxAreaKm2,
+        demMaxAreaKm2: dataLimits().demMaxAreaKm2,
+        maxPbfMb: dataLimits().osmPbfMaxMb,
+        demUploadMaxMb: dataLimits().demUploadMaxMb,
       },
     };
   }
@@ -342,9 +343,9 @@ export class GeodataService implements OnApplicationBootstrap {
     refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
-    if (km2 > this.settings.maxAreaKm2)
+    if (km2 > dataLimits().osmMaxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${this.settings.maxAreaKm2} km² an import accepts`,
+        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().osmMaxAreaKm2} km² an import accepts`,
       );
     // Overpass is used for each polygon of up to the limit, however many there are (it reads the tiles each one
     // touches).
@@ -384,13 +385,13 @@ export class GeodataService implements OnApplicationBootstrap {
     refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
-    if (km2 > this.settings.maxAreaKm2)
+    if (km2 > dataLimits().osmMaxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${this.settings.maxAreaKm2} km² an import accepts`,
+        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().osmMaxAreaKm2} km² an import accepts`,
       );
     await mkdir(this.dirs.uploads, { recursive: true });
     const file = join(this.dirs.uploads, `${randomUUID()}.osm.pbf`);
-    const size = await this.saveUpload(body, file, this.settings.maxPbfMb);
+    const size = await this.saveUpload(body, file, dataLimits().osmPbfMaxMb);
     const run = await this.insert(actor, projectId, "osm", "upload", area, {
       planned: o.planned,
       upload: { name: o.fileName.slice(0, 200), bytes: size },
@@ -446,9 +447,9 @@ export class GeodataService implements OnApplicationBootstrap {
     refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
-    if (km2 > this.settings.dem.maxAreaKm2)
+    if (km2 > dataLimits().demMaxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${this.settings.dem.maxAreaKm2} km² an elevation import accepts`,
+        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().demMaxAreaKm2} km² an elevation import accepts`,
       );
     const run = await this.insert(actor, projectId, "dem", "copernicus", area, {});
     this.enqueue(run.id, projectId, "shared", () => this.demJob(run, projectId));
@@ -476,13 +477,13 @@ export class GeodataService implements OnApplicationBootstrap {
     refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
-    if (km2 > this.settings.dem.maxAreaKm2)
+    if (km2 > dataLimits().demMaxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km², more than the ${this.settings.dem.maxAreaKm2} km² an elevation import accepts`,
+        `The project area is ${Math.round(km2)} km², more than the ${dataLimits().demMaxAreaKm2} km² an elevation import accepts`,
       );
     await mkdir(this.dirs.uploads, { recursive: true });
     const file = join(this.dirs.uploads, `${randomUUID()}.tif`);
-    const size = await this.saveUpload(body, file, this.settings.dem.maxUploadMb);
+    const size = await this.saveUpload(body, file, dataLimits().demUploadMaxMb);
     const options = {
       upload: { name: o.fileName.slice(0, 200), bytes: size },
       crs: o.crs?.trim() || null,

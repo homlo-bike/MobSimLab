@@ -15,6 +15,7 @@ import { agentSessionsAr } from "./agent-sessions/ar";
 import { versionHistoryAr } from "./version-history/ar";
 import { agentChatAr } from "./agent-chat/ar";
 import { agentAdminAr } from "./agent-admin/ar";
+import { dataLimitsAr } from "./data-limits/ar";
 import { depotsAr } from "./depots/ar";
 import { lineDesignAr } from "./line-design/ar";
 import { geodataAr } from "./geodata/ar";
@@ -643,6 +644,7 @@ export const ar: Messages = {
   ...versionHistoryAr,
   ...agentChatAr,
   ...agentAdminAr,
+  ...dataLimitsAr,
   ...mslabAr,
   ...areaAr,
   ...workspaceUiAr,

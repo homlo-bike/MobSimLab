@@ -15,6 +15,7 @@ import { agentSessionsUk } from "./agent-sessions/uk";
 import { versionHistoryUk } from "./version-history/uk";
 import { agentChatUk } from "./agent-chat/uk";
 import { agentAdminUk } from "./agent-admin/uk";
+import { dataLimitsUk } from "./data-limits/uk";
 import { depotsUk } from "./depots/uk";
 import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
@@ -660,6 +661,7 @@ export const uk: Messages = {
   ...versionHistoryUk,
   ...agentChatUk,
   ...agentAdminUk,
+  ...dataLimitsUk,
   ...mslabUk,
   ...areaUk,
   ...workspaceUiUk,

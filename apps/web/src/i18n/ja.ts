@@ -15,6 +15,7 @@ import { agentSessionsJa } from "./agent-sessions/ja";
 import { versionHistoryJa } from "./version-history/ja";
 import { agentChatJa } from "./agent-chat/ja";
 import { agentAdminJa } from "./agent-admin/ja";
+import { dataLimitsJa } from "./data-limits/ja";
 import { depotsJa } from "./depots/ja";
 import { lineDesignJa } from "./line-design/ja";
 import { geodataJa } from "./geodata/ja";
@@ -650,6 +651,7 @@ export const ja: Messages = {
   ...versionHistoryJa,
   ...agentChatJa,
   ...agentAdminJa,
+  ...dataLimitsJa,
   ...mslabJa,
   ...areaJa,
   ...workspaceUiJa,

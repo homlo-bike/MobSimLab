@@ -15,6 +15,7 @@ import { agentSessionsId } from "./agent-sessions/id";
 import { versionHistoryId } from "./version-history/id";
 import { agentChatId } from "./agent-chat/id";
 import { agentAdminId } from "./agent-admin/id";
+import { dataLimitsId } from "./data-limits/id";
 import { depotsId } from "./depots/id";
 import { lineDesignId } from "./line-design/id";
 import { geodataId } from "./geodata/id";
@@ -659,6 +660,7 @@ export const id: Messages = {
   ...versionHistoryId,
   ...agentChatId,
   ...agentAdminId,
+  ...dataLimitsId,
   ...mslabId,
   ...areaId,
   ...workspaceUiId,

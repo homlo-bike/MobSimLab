@@ -157,27 +157,31 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   app.use(
     "/api/projects/import",
     // The route's own checks (AccessGuard), made before a byte is written (code review S3).
-    mslabUpload(mslabMaxBytes(), async (req) => {
-      // A script's API token: no cookie, so no origin or CSRF check; the token must open projects.create.
-      const apiToken = bearerApiToken(req.header("authorization"));
-      if (apiToken) {
-        const t = await apiTokens.resolve(apiToken);
-        if (!t || !can(t.actor, "projects.create") || !tokenAllows(t.call.permissions, "projects.create"))
-          return null;
-        return t.actor.userId;
-      }
-      const token = (req.cookies as Record<string, string> | undefined)?.[sessions.cookieName];
-      const session = token ? await sessions.resolve(token) : null;
-      if (!session || !can(session.actor, "projects.create")) return null;
-      if (!sameOrigin(req, config.publicUrl.origin)) return null;
-      if (!sessions.checkCsrf(session.tokenHash, req.header("x-csrf-token"))) return null;
-      return session.actor.userId;
-    }),
+    // The limit is read at each upload: an Admin may change it under Administration → Data limits.
+    mslabUpload(
+      () => mslabMaxBytes(),
+      async (req) => {
+        // A script's API token: no cookie, so no origin or CSRF check; the token must open projects.create.
+        const apiToken = bearerApiToken(req.header("authorization"));
+        if (apiToken) {
+          const t = await apiTokens.resolve(apiToken);
+          if (!t || !can(t.actor, "projects.create") || !tokenAllows(t.call.permissions, "projects.create"))
+            return null;
+          return t.actor.userId;
+        }
+        const token = (req.cookies as Record<string, string> | undefined)?.[sessions.cookieName];
+        const session = token ? await sessions.resolve(token) : null;
+        if (!session || !can(session.actor, "projects.create")) return null;
+        if (!sameOrigin(req, config.publicUrl.origin)) return null;
+        if (!sessions.checkCsrf(session.tokenHash, req.header("x-csrf-token"))) return null;
+        return session.actor.userId;
+      },
+    ),
   );
   // Planners' own population files (GeoTIFF, GeoJSON, CSV) are uploaded raw, up to MOBSIMLAB_POPULATION_UPLOAD_MB.
-  app.use(
-    "/api/projects/:id/population/uploads",
-    raw({ type: "application/octet-stream", limit: populationSettings().maxUploadBytes }),
+  // The limit is read at each upload: an Admin may change it under Administration → Data limits.
+  app.use("/api/projects/:id/population/uploads", (req: Request, res: Response, next: NextFunction) =>
+    raw({ type: "application/octet-stream", limit: populationSettings().maxUploadBytes })(req, res, next),
   );
   app.use(json({ limit: "100kb", verify: refuseNulInJson }));
   // Forms (the OAuth token and revocation endpoints take them), as Nest would add them; registered here so the NUL

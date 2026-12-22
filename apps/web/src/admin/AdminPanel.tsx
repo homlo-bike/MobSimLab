@@ -4,6 +4,7 @@ import { get, send } from "../session/api";
 import { PluginsAdmin } from "./PluginsAdmin";
 import { AgentsAdmin } from "./AgentsAdmin";
 import { ApiTokensAdmin } from "./ApiTokensAdmin";
+import { DataLimitsAdmin } from "./DataLimitsAdmin";
 import { engineErrorText } from "../i18n/engine";
 import { Dialog } from "../shell/Dialog";
 import { useOneSection } from "../shell/oneSection";
@@ -49,13 +50,14 @@ interface AuditRecord {
   reason: string | null;
 }
 
-type Tab = "users" | "signup" | "agents" | "plugins" | "tokens" | "audit";
+type Tab = "users" | "signup" | "agents" | "plugins" | "limits" | "tokens" | "audit";
 
 /** Purpose: a role's name for the admin lists. */
 const roleName = (r: string) => tNow(`admin.role.${r as Role}`);
 
 /**
- * Administration (05 §4): users, sign-up rules with group mappings, agents, plugins and the audit log.
+ * Administration (05 §4): users, sign-up rules with group mappings, agents, plugins, data limits, API tokens and
+ * the audit log.
  * Shown to Owners and Admins. Admins are not offered the Owner and Admin roles; the API enforces this too.
  */
 export function AdminPanel({
@@ -93,6 +95,7 @@ export function AdminPanel({
               ["signup", t("admin.signup")],
               ["agents", t("agentAdmin.tab")],
               ["plugins", t("admin.plugins")],
+              ["limits", t("dl.tab")],
               ["tokens", t("apiTokens.tab")],
               ["audit", t("admin.audit")],
             ] as const
@@ -119,6 +122,7 @@ export function AdminPanel({
           {tab === "signup" && <SignUpRules {...props} />}
           {tab === "agents" && <AgentsAdmin csrfToken={csrfToken} run={run} />}
           {tab === "plugins" && <PluginsAdmin csrfToken={csrfToken} run={run} actorRole={role} />}
+          {tab === "limits" && <DataLimitsAdmin csrfToken={csrfToken} run={run} />}
           {tab === "tokens" && <ApiTokensAdmin csrfToken={csrfToken} run={run} />}
           {tab === "audit" && <Audit run={run} csrfToken={csrfToken} />}
         </div>

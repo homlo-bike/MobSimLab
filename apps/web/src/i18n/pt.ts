@@ -15,6 +15,7 @@ import { agentSessionsPt } from "./agent-sessions/pt";
 import { versionHistoryPt } from "./version-history/pt";
 import { agentChatPt } from "./agent-chat/pt";
 import { agentAdminPt } from "./agent-admin/pt";
+import { dataLimitsPt } from "./data-limits/pt";
 import { depotsPt } from "./depots/pt";
 import { lineDesignPt } from "./line-design/pt";
 import { geodataPt } from "./geodata/pt";
@@ -660,6 +661,7 @@ export const pt: Messages = {
   ...versionHistoryPt,
   ...agentChatPt,
   ...agentAdminPt,
+  ...dataLimitsPt,
   ...mslabPt,
   ...areaPt,
   ...workspaceUiPt,

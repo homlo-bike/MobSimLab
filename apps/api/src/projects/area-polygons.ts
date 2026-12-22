@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DATA_LIMITS, dataLimits } from "../config/data-limits";
 import { pointInRing, ringAreaKm2, ringsAreaKm2 } from "../shared/rings";
 
 // The ring geometry the web app uses too.
@@ -31,8 +32,8 @@ export interface AreaPolygon {
 export const MAX_AREA_POLYGONS = 50;
 /** Most corners of one polygon. */
 export const MAX_POLYGON_POINTS = 2000;
-/** Largest map data a project area may hold by default, MB (`MOBSIMLAB_AREA_MAX_MB`). */
-export const DEFAULT_AREA_MAX_MB = 1000;
+/** Largest map data a project area may hold by default, MB (`MOBSIMLAB_AREA_MAX_MB`, or Administration → Data limits). */
+export const DEFAULT_AREA_MAX_MB: number = DATA_LIMITS.areaMaxMb.default;
 
 /** Zoom of the map tiles the estimate counts (the street network's tiles, street-network.service `TILE_ZOOM`). */
 export const ESTIMATE_ZOOM = 14;
@@ -293,12 +294,9 @@ export function storedPolygons(v: unknown): AreaPolygon[] {
   return out;
 }
 
-/** Purpose: the area limit in MB from the environment (`MOBSIMLAB_AREA_MAX_MB`, 1 to 1,000,000). */
+/** Purpose: the area limit in MB: an Admin's value, else `MOBSIMLAB_AREA_MAX_MB` (1 to 1,000,000), else the default. */
 export function areaLimitMb(env: NodeJS.ProcessEnv = process.env): number {
-  const v = Number(env.MOBSIMLAB_AREA_MAX_MB);
-  return env.MOBSIMLAB_AREA_MAX_MB && Number.isFinite(v) && v >= 1 && v <= 1_000_000
-    ? v
-    : DEFAULT_AREA_MAX_MB;
+  return dataLimits(env).areaMaxMb;
 }
 
 /** Purpose: the area some polygons cover together, km²: ground under several polygons counts once. */

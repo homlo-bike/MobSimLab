@@ -15,6 +15,7 @@ import { agentSessionsTa } from "./agent-sessions/ta";
 import { versionHistoryTa } from "./version-history/ta";
 import { agentChatTa } from "./agent-chat/ta";
 import { agentAdminTa } from "./agent-admin/ta";
+import { dataLimitsTa } from "./data-limits/ta";
 import { depotsTa } from "./depots/ta";
 import { lineDesignTa } from "./line-design/ta";
 import { geodataTa } from "./geodata/ta";
@@ -665,6 +666,7 @@ export const ta: Messages = {
   ...versionHistoryTa,
   ...agentChatTa,
   ...agentAdminTa,
+  ...dataLimitsTa,
   ...mslabTa,
   ...areaTa,
   ...workspaceUiTa,

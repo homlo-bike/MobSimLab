@@ -93,7 +93,7 @@ describe("project area polygons", () => {
     expect(r.status).toBe(200);
     expect(r.body.tiles.full).toBeGreaterThan(0);
     expect(r.body.tiles.main).toBeGreaterThan(100);
-    expect(r.body.limitBytes).toBe(1000 * 1024 * 1024);
+    expect(r.body.limitBytes).toBe(5000 * 1024 * 1024);
     expect(r.body.overLimit).toBe(false);
     expect(r.body.polygons.map((p: { id: string }) => p.id)).toEqual(["a1", "a2"]);
     // The corridor is larger than Overpass is used for: the data would come from Geofabrik. Editing an area of
@@ -163,7 +163,7 @@ describe("project area polygons", () => {
     const huge = { id: "a3", name: "Too much", detail: "full", ring: square(35, 32, 3) };
     const refused = await as("alice").put(base, { polygons: [huge], import: false });
     expect(refused.status).toBe(400);
-    expect(refused.body.message).toMatch(/MB of map data, more than the 1000 MB/);
+    expect(refused.body.message).toMatch(/MB of map data, more than the 5000 MB/);
     expect((await as("alice").get(base)).body.polygons).toHaveLength(2);
 
     // Members who only read cannot change it; people outside the project cannot read it.

@@ -104,14 +104,14 @@ const FETCHED_MARGIN_BYTES = 8 * 1024 * 1024;
  * 2 GB. It reads the file from disk one entry at a time, so its memory holds about one entry (at most
  * `fileBytes`), not the file.
  */
-const READ_LIMITS = {
+const readLimits = () => ({
   inputBytes: mslabMaxBytes(),
   memoryMb: 2048,
   cpuSeconds: 600,
   wallMs: 900_000,
   outputBytes: 1024 * 1024,
   fileBytes: MSLAB_ZIP_LIMITS.fileBytes,
-};
+});
 
 /** What the reader returns, checked again here: the API trusts nothing that comes out of the sandbox. */
 const scratchName = z.string().regex(/^[A-Za-z0-9_-]{1,80}(\.[A-Za-z0-9]{1,10}){0,2}$/);
@@ -1174,7 +1174,7 @@ export class MslabService {
           }
           return { newId, skipped, migratedFrom: res.migratedFrom, queued: jobs };
         },
-        READ_LIMITS,
+        readLimits(),
       ));
     } catch (e) {
       if (e instanceof ToolInputError)

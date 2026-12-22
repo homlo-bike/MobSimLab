@@ -3,21 +3,18 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { NextFunction, Request, Response } from "express";
-import { z } from "zod";
+import { dataLimits } from "../config/data-limits";
 import { MAX_MSLAB_BYTES } from "./format.mts";
 
 /** Media types a `.mslab` upload may be sent as. */
 const UPLOAD_TYPES = ["application/octet-stream", "application/zip", "application/vnd.mobsimlab.project+zip"];
 
-/** Purpose: the largest `.mslab` file this instance opens, from MOBSIMLAB_MSLAB_MAX_MB (default and most: 1 GB). */
+/**
+ * Purpose: the largest `.mslab` file this instance opens: an Admin's value (Administration → Data limits), else
+ * MOBSIMLAB_MSLAB_MAX_MB, else the most the format allows (1 GB).
+ */
 export function mslabMaxBytes(env: NodeJS.ProcessEnv = process.env): number {
-  const mb = z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(MAX_MSLAB_BYTES / 1024 / 1024)
-    .parse(env.MOBSIMLAB_MSLAB_MAX_MB || MAX_MSLAB_BYTES / 1024 / 1024);
-  return mb * 1024 * 1024;
+  return Math.min(dataLimits(env).mslabMaxMb * 1024 * 1024, MAX_MSLAB_BYTES);
 }
 
 /** A `.mslab` upload written to disk by `mslabUpload`: the request's body on the import route. */
@@ -36,9 +33,12 @@ export class MslabUpload {
  * request is theirs to make (same origin, CSRF token, allowed to create projects) and null otherwise; any other
  * request goes on unread, and the route refuses it. One person uploads one file at a time (429 for a second),
  * so nobody fills the temporary folder with parallel uploads.
- * Inputs: the most bytes, and who uploads. Side effects: writes and removes the temporary file.
+ * Inputs: the most bytes (or a function that gives them at each upload), and who uploads. Side effects: writes and removes the temporary file.
  */
-export function mslabUpload(maxBytes: number, uploader: (req: Request) => Promise<string | null>) {
+export function mslabUpload(
+  maxBytes: number | (() => number),
+  uploader: (req: Request) => Promise<string | null>,
+) {
   const uploading = new Set<string>();
   return (req: Request, res: Response, next: NextFunction) => {
     const type = (req.headers["content-type"] ?? "").split(";")[0]!.trim().toLowerCase();
@@ -57,7 +57,7 @@ export function mslabUpload(maxBytes: number, uploader: (req: Request) => Promis
         }
         uploading.add(who);
         res.on("close", () => uploading.delete(who));
-        receive(req, res, next, maxBytes);
+        receive(req, res, next, typeof maxBytes === "function" ? maxBytes() : maxBytes);
       },
       () => next(),
     );

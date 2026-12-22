@@ -15,6 +15,7 @@ import { agentSessionsZh } from "./agent-sessions/zh";
 import { versionHistoryZh } from "./version-history/zh";
 import { agentChatZh } from "./agent-chat/zh";
 import { agentAdminZh } from "./agent-admin/zh";
+import { dataLimitsZh } from "./data-limits/zh";
 import { depotsZh } from "./depots/zh";
 import { lineDesignZh } from "./line-design/zh";
 import { geodataZh } from "./geodata/zh";
@@ -631,6 +632,7 @@ export const zh: Messages = {
   ...versionHistoryZh,
   ...agentChatZh,
   ...agentAdminZh,
+  ...dataLimitsZh,
   ...mslabZh,
   ...areaZh,
   ...workspaceUiZh,

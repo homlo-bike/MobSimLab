@@ -32,7 +32,7 @@ you own; no existing project is changed. If the file holds something this MobSim
 plugin that is not installed here or a tool from a newer version, the rest is opened and a message lists what
 was left out.
 
-A file larger than this MobSimLab opens (1 GB, or less if the administrator set `MOBSIMLAB_MSLAB_MAX_MB`)
+A file larger than this MobSimLab opens (1 GB, or less if an Admin set a lower limit under **Administration**, **Data limits**)
 still opens: your browser leaves out the largest data that can be downloaded again (the OpenStreetMap extract,
 elevation, population, tiles fetched live, the static viewer's map data), largest first, until the file fits. A
 message names what was left out, and the project then offers to download it.
@@ -46,8 +46,8 @@ and bus network for Damascus.
 ## Safety
 
 Files are checked before anything is saved: every file inside must match the checksum in the manifest and the
-published JSON Schemas, and the file must not be larger than 1 GB or unpack to more than 2 GB. An administrator
-can set a lower limit with `MOBSIMLAB_MSLAB_MAX_MB`. The upload is written to a temporary file on the server, not
+published JSON Schemas, and the file must not be larger than 1 GB or unpack to more than 2 GB. An Admin
+can set a lower limit under **Administration**, **Data limits**. The upload is written to a temporary file on the server, not
 kept in memory, and read one part at a time in a separate,
 locked-down process with no network and no access to the server's files (see
 [the tool-runner](../../apps/api/src/tool-runner/README.md)).

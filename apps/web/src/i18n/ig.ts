@@ -15,6 +15,7 @@ import { agentSessionsIg } from "./agent-sessions/ig";
 import { versionHistoryIg } from "./version-history/ig";
 import { agentChatIg } from "./agent-chat/ig";
 import { agentAdminIg } from "./agent-admin/ig";
+import { dataLimitsIg } from "./data-limits/ig";
 import { depotsIg } from "./depots/ig";
 import { lineDesignIg } from "./line-design/ig";
 import { geodataIg } from "./geodata/ig";
@@ -658,6 +659,7 @@ export const ig: Messages = {
   ...versionHistoryIg,
   ...agentChatIg,
   ...agentAdminIg,
+  ...dataLimitsIg,
   ...mslabIg,
   ...areaIg,
   ...workspaceUiIg,

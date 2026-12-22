@@ -15,6 +15,7 @@ import { agentSessionsSw } from "./agent-sessions/sw";
 import { versionHistorySw } from "./version-history/sw";
 import { agentChatSw } from "./agent-chat/sw";
 import { agentAdminSw } from "./agent-admin/sw";
+import { dataLimitsSw } from "./data-limits/sw";
 import { depotsSw } from "./depots/sw";
 import { lineDesignSw } from "./line-design/sw";
 import { geodataSw } from "./geodata/sw";
@@ -657,6 +658,7 @@ export const sw: Messages = {
   ...versionHistorySw,
   ...agentChatSw,
   ...agentAdminSw,
+  ...dataLimitsSw,
   ...mslabSw,
   ...areaSw,
   ...workspaceUiSw,
