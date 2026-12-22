@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "土地和房产购置：沿单线购买的土地宽度",
     "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿",
     "road.passenger_load_share": "道路仿真：车辆平均被占用的座位和站位比例，用于计算其运行质量",
+    "road.traction_efficiency": "道路仿真：加速时传到车轮的车辆额定功率比例",
     "road.passenger_mass_kg": "道路仿真：每名乘客的质量",
     "analysis.suggest_speed_kmh": "线路建议：草案公交车在站间的速度",
     "analysis.suggest_detour": "线路建议：草案线路沿街长度与直线长度之比",

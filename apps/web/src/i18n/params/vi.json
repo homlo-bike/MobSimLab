@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Mua đất và tài sản: bề rộng đất mua dọc theo đường ray đơn",
     "cost.land.compensation_share": "Mua đất và tài sản: công trình và các khoản bồi thường khác cộng thêm vào giá trị đất",
     "road.passenger_load_share": "Mô phỏng đường bộ: tỷ lệ chỗ của xe có người trung bình, để tính khối lượng khi chạy",
+    "road.traction_efficiency": "Mô phỏng đường bộ: tỷ lệ công suất định mức của xe đến được bánh khi tăng tốc",
     "road.passenger_mass_kg": "Mô phỏng đường bộ: khối lượng một hành khách",
     "analysis.suggest_speed_kmh": "Gợi ý tuyến: tốc độ xe buýt phác thảo giữa các trạm",
     "analysis.suggest_detour": "Gợi ý tuyến: chiều dài theo đường phố của tuyến phác thảo so với chiều dài đường thẳng",

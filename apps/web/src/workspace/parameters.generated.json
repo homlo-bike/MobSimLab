@@ -6099,6 +6099,20 @@
    }
   },
   {
+   "id": "road.traction_efficiency",
+   "label": "Road simulation: share of the vehicle's rated power that reaches the wheels when it speeds up",
+   "group": "Depots and streets",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.8,
+     0.85,
+     0.9
+    ]
+   }
+  },
+  {
    "id": "road.passenger_mass_kg",
    "label": "Road simulation: mass of one passenger",
    "group": "Depots and streets",

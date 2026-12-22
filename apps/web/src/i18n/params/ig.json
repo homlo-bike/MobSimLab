@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ otu ụzọ ígwè",
     "cost.land.compensation_share": "Ịzụta ala na ihe onwunwe: ụlọ na ụgwọ mgbazi ndị ọzọ n'elu uru ala",
     "road.passenger_load_share": "Ịme ihe atụ okporo ụzọ: òkè ebe ụgbọ dị n'ụzọ nkezi juputara, maka ịdị arọ ya mgbe ọ na-aga",
+    "road.traction_efficiency": "Ịme ihe atụ okporo ụzọ: òkè ike ụgbọ ahụ na-erute wiil mgbe ọ na-agbakwu ọsọ",
     "road.passenger_mass_kg": "Ịme ihe atụ okporo ụzọ: ịdị arọ otu onye njem",
     "analysis.suggest_speed_kmh": "Aro ụzọ: ọsọ ụgbọ ala nwa oge n'etiti ebe nkwụsị",
     "analysis.suggest_detour": "Aro ụzọ: ogologo okporo ụzọ nke ụzọ nwa oge ma e jiri ya tụnyere ogologo ya kwụ ọtọ",

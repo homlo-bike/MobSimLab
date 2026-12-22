@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie unique",
     "cost.land.compensation_share": "Acquisition de terrains et de biens : bâtiments et autres indemnisations en plus de la valeur du terrain",
     "road.passenger_load_share": "Simulation routière : part des places d'un véhicule occupées en moyenne, pour sa masse en marche",
+    "road.traction_efficiency": "Simulation routière : part de la puissance nominale du véhicule qui arrive aux roues à l'accélération",
     "road.passenger_mass_kg": "Simulation routière : masse d'un voyageur",
     "analysis.suggest_speed_kmh": "Propositions de lignes : vitesse d'un bus esquissé entre les arrêts",
     "analysis.suggest_detour": "Propositions de lignes : longueur sur rue d'une ligne esquissée rapportée à sa longueur à vol d'oiseau",

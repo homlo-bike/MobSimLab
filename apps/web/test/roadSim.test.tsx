@@ -17,6 +17,7 @@ import {
   lineDepartures,
   roadLine,
   runningMass,
+  wheelPower,
 } from "../src/features/road-sim/scenario";
 import type { Replay } from "../src/features/road-sim/types";
 import { paramValue } from "../src/features/costs/params";
@@ -200,6 +201,40 @@ describe("road scenario", () => {
       engine: null,
     });
     expect(scenario.lines[0]!.vehicle.mass_t).toBe(runningMass(bus(), undefined));
+  });
+
+  it("sends each vehicle's starting acceleration, braking and power at the wheels", () => {
+    // The Solaris Urbino 12 electric has 220 kW: 0.85 of it reaches the wheels.
+    const electric = bus({ vehicle: "solaris_urbino-12-electric-stoag" });
+    expect(wheelPower(electric, undefined)).toBe(187);
+    expect(wheelPower(electric, { "road.traction_efficiency": 0.9 })).toBe(198);
+    expect(wheelPower(bus(), undefined)).toBeNull();
+    const { scenario } = buildScenario({
+      lines: [electric],
+      depots: [],
+      setups: [],
+      prefs: { "mode.acceleration_ms2.bus": 1.1 },
+      from: 7 * H,
+      to: 9 * H,
+      warmup: 0,
+      engine: null,
+    });
+    const v = scenario.lines[0]!.vehicle;
+    expect(v.accel_ms2).toBe(1.1);
+    expect(v.decel_ms2).toBe(1.25);
+    expect(v.wheel_power_kw).toBe(187);
+    // Out-of-range preferences are kept within what the road run accepts.
+    const odd = buildScenario({
+      lines: [electric],
+      depots: [],
+      setups: [],
+      prefs: { "mode.acceleration_ms2": 0, "mode.service_braking_ms2": 9, "road.traction_efficiency": 0 },
+      from: 7 * H,
+      to: 9 * H,
+      warmup: 0,
+      engine: null,
+    }).scenario.lines[0]!.vehicle;
+    expect([odd.accel_ms2, odd.decel_ms2, odd.wheel_power_kw]).toEqual([0.1, 5, null]);
   });
 
   it("leaves out lines that are not routed or have no service, and names lines without a depot", () => {

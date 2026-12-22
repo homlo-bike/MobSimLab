@@ -693,6 +693,21 @@
       sources: [mobsimlab-derivation]
       check: unverified
       rationale: "Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line."
+- key: road.traction_efficiency
+  label: "Road simulation: share of the vehicle's rated power that reaches the wheels when it speeds up"
+  group: Depots and streets
+  unit: share
+  used_by: [road simulation acceleration]
+  values:
+    - context:
+        mode: "*"
+      low: 0.8
+      central: 0.85
+      high: 0.9
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Losses in the gearbox or inverter and motor, the axle and the auxiliaries take about 10 to 20 % of the rated power of a city bus while it accelerates. With the running mass it limits acceleration above walking pace: a = min(starting acceleration, share × power / (mass × speed))."
 - key: road.passenger_mass_kg
   label: "Road simulation: mass of one passenger"
   group: Depots and streets

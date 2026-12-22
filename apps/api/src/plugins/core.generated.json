@@ -1554,6 +1554,7 @@
     "road.signal_cycle_min_s",
     "road.signal_intergreen_s",
     "road.signal_min_green_s",
+    "road.traction_efficiency",
     "road.trolley_wire_charge_kw",
     "road.tsp_detect_m",
     "road.tsp_insert_green_s",

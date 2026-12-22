@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Yer va mulkni sotib olish: yakka yoʻl boʻylab sotib olinadigan yer kengligi",
     "cost.land.compensation_share": "Yer va mulkni sotib olish: yer qiymati ustiga binolar va boshqa kompensatsiya",
     "road.passenger_load_share": "Yo'l simulyatsiyasi: transport vositasi joylarining o'rtacha band ulushi, uning harakatdagi massasi uchun",
+    "road.traction_efficiency": "Yo'l simulyatsiyasi: tezlashganda g'ildiraklarga yetib boradigan transport vositasi nominal quvvatining ulushi",
     "road.passenger_mass_kg": "Yo'l simulyatsiyasi: bitta yo'lovchining massasi",
     "analysis.suggest_speed_kmh": "Yo'nalish takliflari: loyiha avtobusining bekatlar orasidagi tezligi",
     "analysis.suggest_detour": "Yo'nalish takliflari: loyiha yo'nalishining ko'chalar bo'ylab uzunligining to'g'ri uzunligiga nisbati",

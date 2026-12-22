@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "土地・不動産の取得：単線沿いに取得する土地の幅",
     "cost.land.compensation_share": "土地・不動産の取得：土地の価値に上乗せする建物などの補償",
     "road.passenger_load_share": "道路シミュレーション：車両の定員のうち平均して埋まっている割合（走行時の質量に使用）",
+    "road.traction_efficiency": "道路シミュレーション：加速時に車輪に届く車両の定格出力の割合",
     "road.passenger_mass_kg": "道路シミュレーション：乗客1人の質量",
     "analysis.suggest_speed_kmh": "路線提案：路線案のバスの停留所間の速度",
     "analysis.suggest_detour": "路線提案：路線案の道路上の長さと直線距離の比",

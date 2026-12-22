@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Aankoop van grond en vastgoed: breedte van de gekochte grond langs een enkelspoor",
     "cost.land.compensation_share": "Aankoop van grond en vastgoed: gebouwen en andere vergoeding bovenop de grondwaarde",
     "road.passenger_load_share": "Wegsimulatie: aandeel van de plaatsen van een voertuig dat gemiddeld bezet is, voor zijn rijmassa",
+    "road.traction_efficiency": "Wegsimulatie: aandeel van het nominale vermogen van het voertuig dat bij het optrekken de wielen bereikt",
     "road.passenger_mass_kg": "Wegsimulatie: massa van één reiziger",
     "analysis.suggest_speed_kmh": "Lijnvoorstellen: snelheid van een ontwerpbus tussen haltes",
     "analysis.suggest_detour": "Lijnvoorstellen: straatlengte van een ontwerplijn ten opzichte van haar rechte lengte",

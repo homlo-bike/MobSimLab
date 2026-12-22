@@ -359,7 +359,8 @@
     "1a185e53": "almashish piyoda yo‘li tekshiruvi",
     "b6150b53": "burilish yoki qiyalikdagi platformalar tekshiruvi",
     "cc693d4f": "bekat uzunligi tekshiruvi",
-    "e0851404": "zinasiz chiqish tekshiruvi"
+    "e0851404": "zinasiz chiqish tekshiruvi",
+    "76d82bd6": "yo'l simulyatsiyasida tezlanish"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1317,6 +1318,7 @@
     "3453908d": "Engashuvchi past polli avtobus eshigini taxminan 70 mm tushiradi; taxminan 160–180 mm ko‘tarilgan bordyur bilan qolgan pog‘onani qisqa pandus bosib o‘tadi.",
     "742ffc18": "BRT Standard platforma darajasida chiqishni kutadi: platforma avtobus poli balandligida, faqat kichik tirqish bilan.",
     "6797b117": "Mavjud temir yoʻl teng darajada yangilanadi: mavjud yer polotnosi ustida yangi rels, shpal va ballast; polotno, quvvat va signalizatsiya qoladi. Network Rail oddiy yoʻlni yoʻl-km uchun taxminan £0,91 mln ga yangilagan (2013/14), Trafikverket yoʻl-km uchun taxminan SEK 7,6 mln beradi (1999–2016): 2023 XQP boʻyicha ikki yoʻlli marshrut-km uchun taxminan US$ 2–3,5 mln.",
-    "1f47842e": "Mavjud temir yoʻl yer sathida modernizatsiya qilinadi: polotno mustahkamlanadi, suv qochirish yangilanadi, egriliklar yumshatiladi va kesishmalar yopiladi. Yangi yoʻl, quvvat va signalizatsiya temir yoʻl tizimlari sifatida hisoblanadi. Ular bilan marshrut-km uchun taxminan US$ 11 mln, Varshava–Gdinya modernizatsiyasi (E65, 2008-yilda marshrut-km uchun taxminan €7,7 mln) bilan bir darajada."
+    "1f47842e": "Mavjud temir yoʻl yer sathida modernizatsiya qilinadi: polotno mustahkamlanadi, suv qochirish yangilanadi, egriliklar yumshatiladi va kesishmalar yopiladi. Yangi yoʻl, quvvat va signalizatsiya temir yoʻl tizimlari sifatida hisoblanadi. Ular bilan marshrut-km uchun taxminan US$ 11 mln, Varshava–Gdinya modernizatsiyasi (E65, 2008-yilda marshrut-km uchun taxminan €7,7 mln) bilan bir darajada.",
+    "5ae13ef2": "Uzatmalar qutisi yoki invertor va motor, o'q va yordamchi qurilmalardagi yo'qotishlar shahar avtobusi tezlashayotganda nominal quvvatining taxminan 10–20 % ini oladi. Ish massasi bilan birga u piyoda tezligidan yuqori tezlanishni cheklaydi: a = min(boshlang'ich tezlanish, ulush × quvvat / (massa × tezlik))."
   }
 }

@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Rírà ilẹ̀ àti dúkìá: fífẹ̀ ilẹ̀ tí a rà lẹ́gbẹ̀ẹ́ ojú irin kan",
     "cost.land.compensation_share": "Rírà ilẹ̀ àti dúkìá: àwọn ilé àti ìdáràn mìíràn lókè iye ilẹ̀",
     "road.passenger_load_share": "Ìṣàfihàn ọ̀nà: ìpín àwọn àyè ọkọ̀ tí ó kún ní àròpin, fún ìwúwo rẹ̀ nígbà ìrìn",
+    "road.traction_efficiency": "Ìṣàfihàn ọ̀nà: ìpín agbára ọkọ̀ tí ó ń dé àwọn táyà nígbà tí ó ń yára sí i",
     "road.passenger_mass_kg": "Ìṣàfihàn ọ̀nà: ìwúwo èrò kan",
     "analysis.suggest_speed_kmh": "Àbá ọ̀nà: ìyára bọ́ọ̀sì àkọsílẹ̀ láàárín àwọn ibùdókọ̀",
     "analysis.suggest_detour": "Àbá ọ̀nà: gígùn òpópónà ọ̀nà àkọsílẹ̀ ní ìfiwéra pẹ̀lú gígùn rẹ̀ ní ìlà tààrà",

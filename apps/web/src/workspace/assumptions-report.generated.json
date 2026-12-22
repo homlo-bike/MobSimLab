@@ -15439,6 +15439,24 @@
     "*": 0
    }
   },
+  "road.traction_efficiency": {
+   "used_by": [
+    "road simulation acceleration"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Losses in the gearbox or inverter and motor, the axle and the auxiliaries take about 10 to 20 % of the rated power of a city bus while it accelerates. With the running mass it limits acceleration above walking pace: a = min(starting acceleration, share × power / (mass × speed))."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "road.passenger_mass_kg": {
    "used_by": [
     "road simulation battery energy"

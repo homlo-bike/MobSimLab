@@ -32,6 +32,68 @@
     ]
    }
   },
+  "mode.acceleration_ms2": {
+   "label": "Acceleration (initial, at low speed)",
+   "unit": "m/s²",
+   "values": {
+    "*": [
+     0.5,
+     1.0,
+     1.3
+    ],
+    "bus": [
+     1.0,
+     1.2,
+     1.5
+    ],
+    "brt": [
+     1.0,
+     1.2,
+     1.5
+    ],
+    "trolleybus": [
+     1.0,
+     1.2,
+     1.5
+    ],
+    "intercity_bus": [
+     0.6,
+     0.8,
+     1.0
+    ]
+   }
+  },
+  "mode.service_braking_ms2": {
+   "label": "Service braking deceleration",
+   "unit": "m/s²",
+   "values": {
+    "*": [
+     0.5,
+     0.9,
+     1.3
+    ],
+    "bus": [
+     1.0,
+     1.25,
+     1.5
+    ],
+    "brt": [
+     1.0,
+     1.25,
+     1.5
+    ],
+    "trolleybus": [
+     1.0,
+     1.25,
+     1.5
+    ],
+    "intercity_bus": [
+     0.8,
+     1.0,
+     1.5
+    ]
+   }
+  },
   "street.peak_cars_trunk_vph": {
    "label": "Cars at peak on an urban trunk road (OSM trunk, trunk_link, motorway_link), per hour in each direction, where the planner sets none",
    "unit": "cars per hour per direction",
@@ -339,6 +401,37 @@
      0.15,
      0.25,
      0.4
+    ]
+   }
+  },
+  "road.traction_efficiency": {
+   "label": "Road simulation: share of the vehicle's rated power that reaches the wheels when it speeds up",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.8,
+     0.85,
+     0.9
+    ],
+    "bus": [
+     0.8,
+     0.85,
+     0.9
+    ],
+    "brt": [
+     0.8,
+     0.85,
+     0.9
+    ],
+    "trolleybus": [
+     0.8,
+     0.85,
+     0.9
+    ],
+    "intercity_bus": [
+     0.8,
+     0.85,
+     0.9
     ]
    }
   },

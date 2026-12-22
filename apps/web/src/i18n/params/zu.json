@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Ukuthenga umhlaba nempahla: ububanzi bomhlaba othengiwe eduze kukajantshi oyedwa",
     "cost.land.compensation_share": "Ukuthenga umhlaba nempahla: izakhiwo nesinye isinxephezelo phezu kwenani lomhlaba",
     "road.passenger_load_share": "Ukulingisa umgwaqo: ingxenye yezindawo zemoto ezigcwele ngokwesilinganiso, ngesisindo sayo lapho ihamba",
+    "road.traction_efficiency": "Ukulingisa umgwaqo: ingxenye yamandla esilinganiso emoto afika emasondweni lapho ishesha",
     "road.passenger_mass_kg": "Ukulingisa umgwaqo: isisindo somgibeli oyedwa",
     "analysis.suggest_speed_kmh": "Iziphakamiso zemizila: isivinini sebhasi elisalungiswa phakathi kwezitobhi",
     "analysis.suggest_detour": "Iziphakamiso zemizila: ubude bomgwaqo bomzila osalungiswa uqhathaniswa nobude bawo obuqondile",

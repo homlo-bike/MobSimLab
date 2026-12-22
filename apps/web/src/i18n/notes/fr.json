@@ -359,7 +359,8 @@
     "1a185e53": "vérification de la marche de correspondance",
     "b6150b53": "vérification des quais en courbe ou en pente",
     "cc693d4f": "vérification de la longueur d'arrêt",
-    "e0851404": "vérification de la montée de plain-pied"
+    "e0851404": "vérification de la montée de plain-pied",
+    "76d82bd6": "accélération dans la simulation routière"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1317,6 +1318,7 @@
     "3453908d": "Un bus à plancher bas avec agenouillement abaisse sa porte d'environ 70 mm ; avec une bordure rehaussée d'environ 160 à 180 mm, la marche restante se franchit par une courte rampe.",
     "742ffc18": "Le BRT Standard attend un embarquement de plain-pied : le quai à la hauteur du plancher du bus, avec seulement une petite lacune.",
     "6797b117": "Une voie ferrée existante renouvelée à l’identique : rails, traverses et ballast neufs sur la plateforme existante ; la plateforme, l’alimentation et la signalisation restent. Network Rail a renouvelé la voie courante pour environ 0,91 million de £ par km de voie (2013/14) et Trafikverket donne environ 7,6 millions de SEK par km de voie (1999–2016) : environ 2 à 3,5 millions de US$ par km de ligne à double voie en PPA 2023.",
-    "1f47842e": "Une voie ferrée existante modernisée au niveau du sol : plateforme renforcée, drainage renouvelé, courbes adoucies et passages à niveau supprimés. La voie, l’alimentation et la signalisation neuves sont chiffrées comme systèmes ferroviaires. Avec elles, environ 11 millions de US$ par km de ligne, du même ordre que la modernisation Varsovie–Gdynia (E65, environ 7,7 millions d’€ par km de ligne en 2008)."
+    "1f47842e": "Une voie ferrée existante modernisée au niveau du sol : plateforme renforcée, drainage renouvelé, courbes adoucies et passages à niveau supprimés. La voie, l’alimentation et la signalisation neuves sont chiffrées comme systèmes ferroviaires. Avec elles, environ 11 millions de US$ par km de ligne, du même ordre que la modernisation Varsovie–Gdynia (E65, environ 7,7 millions d’€ par km de ligne en 2008).",
+    "5ae13ef2": "Les pertes dans la boîte de vitesses ou l'onduleur et le moteur, l'essieu et les auxiliaires prennent environ 10 à 20 % de la puissance nominale d'un bus urbain pendant qu'il accélère. Avec la masse en service, cette part limite l'accélération au-delà du pas : a = min(accélération au démarrage, part × puissance / (masse × vitesse))."
   }
 }
