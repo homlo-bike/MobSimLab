@@ -63,6 +63,7 @@ import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/prefere
 import {
   isGoing,
   type SimProgress,
+  type SimRidership,
   type SimStep,
   type Simulation,
   type SimulationDetail,
@@ -592,13 +593,31 @@ function useStepName() {
       ? t(`capacity.period.${id as (typeof PERIODS)[number]["id"]}`)
       : span({ from_s: w.from_s ?? 0, to_s: w.to_s ?? 0 });
   return (step: SimStep) =>
-    step.kind === "calendar"
-      ? t("simlab.step.calendar")
-      : step.kind === "movement"
-        ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
-        : step.kind === "capacity"
-          ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
-          : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
+    step.kind === "ridership"
+      ? t("simlab.step.ridership")
+      : step.kind === "calendar"
+        ? t("simlab.step.calendar")
+        : step.kind === "movement"
+          ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
+          : step.kind === "capacity"
+            ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
+            : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
+}
+
+/** Purpose: what the Ridership step found, in one line: the day's trips and how many go by public transport. */
+function RidershipLine({ found }: { found: SimRidership }) {
+  const { t, language } = useI18n();
+  const n = (v: number) => new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(v);
+  return (
+    <p className="text-sm">
+      <span className="font-semibold">{t("simlab.step.ridership")}</span>{" "}
+      {t(found.quick ? "simlab.ridership.quick" : "simlab.ridership.full", {
+        trips: n(found.totals.trips),
+        transit: n(found.totals.by_mode.transit ?? 0),
+        zones: n(found.zones_count),
+      })}
+    </p>
+  );
 }
 
 /**
@@ -901,6 +920,10 @@ function SimulationPanel({
           <span className="font-semibold">{verdictText(r.verdict, t).title}</span>{" "}
           {verdictText(r.verdict, t).text}
         </p>
+      )}
+      {r?.ridership && <RidershipLine found={r.ridership} />}
+      {r?.ridership_note && (
+        <p className="text-sm text-slate-600">{t("simlab.ridership.note", { note: r.ridership_note })}</p>
       )}
       {r?.parts.some((p) => p.startsWith("movement-")) && (
         <MovementReplay

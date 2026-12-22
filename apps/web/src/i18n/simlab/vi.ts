@@ -18,6 +18,12 @@ export const simlabVi: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Di chuyển, {day}",
   "simlab.step.capacity": "Sức chứa, {period}",
   "simlab.step.road": "Cao điểm đường phố, {peak}",
+  "simlab.step.ridership": "Lượng hành khách",
+  "simlab.ridership.full":
+    "{trips} chuyến đi mỗi ngày, trong đó {transit} bằng giao thông công cộng ({zones} vùng).",
+  "simlab.ridership.quick":
+    "Ước tính nhanh: {trips} chuyến đi mỗi ngày, trong đó {transit} bằng giao thông công cộng ({zones} vùng, gộp lại để chạy nhanh hơn).",
+  "simlab.ridership.note": "Chưa mô hình hóa lượng hành khách: {note}.",
   "simlab.done": "Mô phỏng đã xong.",
   "simlab.paused": "Mô phỏng đã tạm dừng.",
   "simlab.stopped": "Mô phỏng đã dừng.",

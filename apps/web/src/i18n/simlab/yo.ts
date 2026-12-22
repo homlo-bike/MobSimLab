@@ -18,6 +18,12 @@ export const simlabYo: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "Ìrìn, {day}",
   "simlab.step.capacity": "Agbára gbígbà, {period}",
   "simlab.step.road": "Ìkún òpópónà, {peak}",
+  "simlab.step.ridership": "Iye awọn arinrin-ajo",
+  "simlab.ridership.full":
+    "Irin-ajo {trips} lojoojumọ, {transit} ninu wọn nipasẹ ọkọ irinna gbogbo eniyan (agbegbe {zones}).",
+  "simlab.ridership.quick":
+    "Iṣiro kiakia: irin-ajo {trips} lojoojumọ, {transit} ninu wọn nipasẹ ọkọ irinna gbogbo eniyan (agbegbe {zones}, ti a ko papọ fun iyara).",
+  "simlab.ridership.note": "A ko ṣe awoṣe iye awọn arinrin-ajo: {note}.",
   "simlab.done": "Ìṣàfarawé ti parí.",
   "simlab.paused": "A ti dá ìṣàfarawé dúró díẹ̀.",
   "simlab.stopped": "A ti dá ìṣàfarawé dúró.",
