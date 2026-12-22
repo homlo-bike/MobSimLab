@@ -188,7 +188,8 @@ export function SuggestLines({
       let basis = "";
       if (demandRuns) {
         setState({ kind: "busy", text: t("suggest.loadingDemand") });
-        const runs = (await demandRuns.list()).filter((r) => r.status === "done");
+        // A quick run's zones are coarse squares: suggestions come from the latest full run.
+        const runs = (await demandRuns.list()).filter((r) => r.status === "done" && !r.network.quick);
         const latest = runs.sort((a, b) => (b.finishedAt ?? "").localeCompare(a.finishedAt ?? ""))[0];
         const detail = latest ? await demandRuns.get(latest.id) : null;
         input = detail?.result ? demandInput(detail.result) : null;

@@ -1422,13 +1422,16 @@ export class RunsService implements OnApplicationBootstrap {
   ): Promise<{ stored: StoredInput["network"]; network: string; lines: string }> {
     const r = await this.db
       .selectFrom("simulation.run")
-      .select(["kind", "status"])
+      .select(["kind", "status", "input"])
       .where("project_id", "=", projectId)
       .where("id", "=", p.demandRunId)
       .executeTakeFirst();
     if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
     if (r.status !== "done")
       throw new BadRequestException("the demand run has not finished; lines are designed from its trips");
+    // A quick run's trips are between its gathered zones, not the zones of its bundle (worker `demand/quick.py`).
+    if ((r.input as StoredInput | null)?.quick)
+      throw new BadRequestException("a quick demand run cannot be used for a line design; use a full run");
     return { stored: { kind: "line_design", demandRunId: p.demandRunId }, network: "", lines: "" };
   }
 

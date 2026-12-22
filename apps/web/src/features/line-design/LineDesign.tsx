@@ -152,7 +152,8 @@ export function LineDesign({
     void demandRuns.list().then(
       (l) => {
         if (!live) return;
-        const done = l.filter((r) => r.status === "done");
+        // A quick run's trips are between its gathered zones, so lines are designed from full runs only.
+        const done = l.filter((r) => r.status === "done" && !r.network.quick);
         setFinished(done);
         setForm((f) => (f.demandRunId || !done[0] ? f : { ...f, demandRunId: done[0].id }));
       },

@@ -720,6 +720,7 @@ def test_a_quick_run_gathers_the_zones_and_leaves_out_the_appraisal(monkeypatch:
     assert 2 <= result["quick"]["zones"] <= 4
     assert len(result["zones"]) == result["quick"]["zones"]
     assert "appraisal" not in result
+    assert all("user_benefit" not in z for z in result["zones"])
     # Not calibrated, and the trips are the same as in a full run: the zones' people and jobs are all there.
     assert "calibration" not in result
     full = run_demand(json.dumps(town()), {"values": {}}, Recorder())[1]

@@ -452,7 +452,10 @@ export function Workspace({
       (r) => {
         if (!alive) return;
         setDemandRidership(
-          r.status === "done" && r.result ? demandRidership(r.id, r.finishedAt, r.result) : null,
+          // A quick run is never the project's ridership (worker `demand/quick.py`).
+          r.status === "done" && r.result && !r.result.quick
+            ? demandRidership(r.id, r.finishedAt, r.result)
+            : null,
         );
       },
       () => {

@@ -434,7 +434,8 @@ class DemandModel:
                     "attractions": {p: r1(ends.attractions[p][i]) for p in PURPOSES},
                     "origins": {m: r1(day[m][i, :].sum()) for m in MODES},
                     "destinations": {m: r1(day[m][:, i].sum()) for m in MODES},
-                    "user_benefit": round(float(benefit[i]), 2),
+                    # A quick run leaves the users' benefit out (quick.py), so it has no figure.
+                    **({"user_benefit": round(float(benefit[i]), 2)} if self.quick is None else {}),
                 }
             )
         # Busiest public transport pairs between different zones (desire lines).

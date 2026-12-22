@@ -1019,6 +1019,8 @@ export class ProjectRunsService {
     if (!ridershipRun) return null;
     try {
       const r = await this.runs.get(actor, projectId, ridershipRun);
+      // A quick run is never the project's ridership (worker `demand/quick.py`), as on the page.
+      if ("quick" in r.network && r.network.quick) return null;
       return { id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result };
     } catch {
       // A demand run deleted since it was picked: the page leaves it out too.
