@@ -126,6 +126,22 @@
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/king-long_xmq6127.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Front overhang, two doors and their positions, entry step height, window layout and the neutral colours are assumed; the 6 m wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://www.chinabuses.com/english/spotlight/kinglong005.htm",
+      "https://www.busandcoachbuyer.com/?p=9168"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "2005 specification: seats 51+1+1 (passengers + driver + guide), Cummins 335 Euro III engine, fuel consumption 24 L/100 km, wheelbase 6000 mm, max gradeability 30%. Later XMQ6127 versions differ.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

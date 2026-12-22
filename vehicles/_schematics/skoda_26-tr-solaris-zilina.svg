@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 3400">
+<title>Škoda 26 Tr Solaris (Solaris New Trollino 12 body, Škoda SJ 10.1 equipment (DPMŽ Žilina))</title>
+<g transform="translate(12000 3400) scale(-1 1)">
+<defs>
+<clipPath id="skoda_26-tr-solaris-zilina-c0"><path d="M60,-250 L0,-550 L0,-2570 Q0,-3020 350,-3020 L11650,-3020 Q12000,-3020 12000,-2620 L12000,-450 L11940,-250 Z"/></clipPath>
+</defs>
+<rect x="3000" y="-3160" width="1100" height="170" rx="60" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<line x1="3900" y1="-3190" x2="9200" y2="-3270" stroke="#222222" stroke-width="50"/>
+<line x1="3900" y1="-3260" x2="9200" y2="-3340" stroke="#222222" stroke-width="50"/>
+<path d="M9200,-3370 L9350,-3370 L9350,-3060" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="8800" y="-3160" width="80" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<g clip-path="url(#skoda_26-tr-solaris-zilina-c0)">
+<rect x="-100" y="-3400" width="12200" height="3400" fill="#FFFFFF" class="line-colour"/>
+<rect x="-100" y="-1120" width="12200" height="160" fill="#3AAA35"/>
+<rect x="-100" y="-450" width="12200" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-2690" width="10400" height="1550" rx="80" fill="#1f2a36"/>
+<line x1="2636" x2="2636" y1="-2690" y2="-1140" stroke="#FFFFFF" stroke-width="70" class="line-colour-stroke"/>
+<line x1="4121" x2="4121" y1="-2690" y2="-1140" stroke="#FFFFFF" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5607" x2="5607" y1="-2690" y2="-1140" stroke="#FFFFFF" stroke-width="70" class="line-colour-stroke"/>
+<line x1="7093" x2="7093" y1="-2690" y2="-1140" stroke="#FFFFFF" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8579" x2="8579" y1="-2690" y2="-1140" stroke="#FFFFFF" stroke-width="70" class="line-colour-stroke"/>
+<line x1="10064" x2="10064" y1="-2690" y2="-1140" stroke="#FFFFFF" stroke-width="70" class="line-colour-stroke"/>
+<rect x="-100" y="-2900" width="430" height="2000" fill="#1f2a36"/>
+<rect x="11800" y="-2690" width="300" height="1550" fill="#1f2a36"/>
+</g>
+<path d="M60,-250 L0,-550 L0,-2570 Q0,-3020 350,-3020 L11650,-3020 Q12000,-3020 12000,-2620 L12000,-450 L11940,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M2150,0 L2150,-480 A550,550 0 0 1 3250,-480 L3250,0 Z" fill="#3a3a3a"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M8050,0 L8050,-480 A550,550 0 0 1 9150,-480 L9150,0 Z" fill="#3a3a3a"/>
+<circle cx="8600" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-480" r="178" fill="#8a8a8a"/>
+<rect x="350" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="390" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="990" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="950" x2="950" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="290" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="5000" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="5040" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5640" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5600" x2="5600" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="4940" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="9400" y="-2370" width="1200" height="2050" fill="#3a4656"/>
+<rect x="9440" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10040" y="-2330" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10000" x2="10000" y1="-2370" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="9340" y="-320" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

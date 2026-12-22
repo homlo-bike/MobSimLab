@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23820 3300">
+<title>Van Hool ExquiCity 24 (Hybrid (diesel-electric series hybrid, Metz Mettis))</title>
+<g transform="translate(23820 3300) scale(-1 1)">
+<defs>
+<clipPath id="van-hool_exquicity-24-hybrid-c0"><path d="M250,-250 L60,-700 C0,-1500 60,-2820 650,-3070 L9900,-3070 L9900,-250 Z"/></clipPath>
+<clipPath id="van-hool_exquicity-24-hybrid-c1"><path d="M10400,-250 L10400,-3070 L16600,-3070 L16600,-250 Z"/></clipPath>
+<clipPath id="van-hool_exquicity-24-hybrid-c2"><path d="M17100,-250 L17100,-3070 L23470,-3070 Q23820,-3070 23820,-2670 L23820,-450 L23760,-250 Z"/></clipPath>
+</defs>
+<rect x="9900" y="-2950" width="500" height="2650" fill="#444444"/>
+<line x1="9900" x2="9900" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10000" x2="10000" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10100" x2="10100" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10200" x2="10200" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10300" x2="10300" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="10400" x2="10400" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<rect x="16600" y="-2950" width="500" height="2650" fill="#444444"/>
+<line x1="16600" x2="16600" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="16700" x2="16700" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="16800" x2="16800" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="16900" x2="16900" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="17000" x2="17000" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<line x1="17100" x2="17100" y1="-2950" y2="-300" stroke="#222222" stroke-width="18"/>
+<rect x="900" y="-3300" width="8500" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="10700" y="-3300" width="5400" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="17400" y="-3300" width="5420" height="260" rx="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="23000" y="-3290" width="120" height="240" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<g clip-path="url(#van-hool_exquicity-24-hybrid-c0)">
+<rect x="-100" y="-3300" width="10100" height="3300" fill="#e8eaed" class="line-colour"/>
+<rect x="-100" y="-1130" width="10100" height="160" fill="#5b6670"/>
+<rect x="-100" y="-450" width="10100" height="200" fill="#3a3a3a"/>
+<rect x="1150" y="-2740" width="8450" height="1590" rx="80" fill="#1f2a36"/>
+<line x1="2558" x2="2558" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="3967" x2="3967" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="5375" x2="5375" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="6783" x2="6783" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="8192" x2="8192" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<path d="M-50,-900 C30,-2670 200,-3010 600,-3010 L1100,-3010 L1100,-900 Z" fill="#1f2a36"/>
+</g>
+<path d="M250,-250 L60,-700 C0,-1500 60,-2820 650,-3070 L9900,-3070 L9900,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#van-hool_exquicity-24-hybrid-c1)">
+<rect x="10300" y="-3300" width="6400" height="3300" fill="#e8eaed" class="line-colour"/>
+<rect x="10300" y="-1130" width="6400" height="160" fill="#5b6670"/>
+<rect x="10300" y="-450" width="6400" height="200" fill="#3a3a3a"/>
+<rect x="10700" y="-2740" width="5600" height="1590" rx="80" fill="#1f2a36"/>
+<line x1="12100" x2="12100" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="13500" x2="13500" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="14900" x2="14900" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+</g>
+<path d="M10400,-250 L10400,-3070 L16600,-3070 L16600,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#van-hool_exquicity-24-hybrid-c2)">
+<rect x="17000" y="-3300" width="6920" height="3300" fill="#e8eaed" class="line-colour"/>
+<rect x="17000" y="-1130" width="6920" height="160" fill="#5b6670"/>
+<rect x="17000" y="-450" width="6920" height="200" fill="#3a3a3a"/>
+<rect x="17400" y="-2740" width="5970" height="1590" rx="80" fill="#1f2a36"/>
+<line x1="18892" x2="18892" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="20385" x2="20385" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<line x1="21878" x2="21878" y1="-2740" y2="-1150" stroke="#e8eaed" stroke-width="70" class="line-colour-stroke"/>
+<rect x="23620" y="-2740" width="300" height="1590" fill="#1f2a36"/>
+</g>
+<path d="M17100,-250 L17100,-3070 L23470,-3070 Q23820,-3070 23820,-2670 L23820,-450 L23760,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M1350,0 L1350,-480 A550,550 0 0 1 2450,-480 L2450,0 Z" fill="#3a3a3a"/>
+<circle cx="1900" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1900" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M7950,0 L7950,-480 A550,550 0 0 1 9050,-480 L9050,0 Z" fill="#3a3a3a"/>
+<circle cx="8500" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8500" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M14660,0 L14660,-480 A550,550 0 0 1 15760,-480 L15760,0 Z" fill="#3a3a3a"/>
+<circle cx="15210" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="15210" cy="-480" r="178" fill="#8a8a8a"/>
+<path d="M21370,0 L21370,-480 A550,550 0 0 1 22470,-480 L22470,0 Z" fill="#3a3a3a"/>
+<circle cx="21920" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="21920" cy="-480" r="178" fill="#8a8a8a"/>
+<rect x="2650" y="-2380" width="1200" height="2050" fill="#3a4656"/>
+<rect x="2690" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3290" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="3250" x2="3250" y1="-2380" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="2590" y="-330" width="1320" height="40" fill="#e8b400"/>
+<rect x="5400" y="-2380" width="1200" height="2050" fill="#3a4656"/>
+<rect x="5440" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6040" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="6000" x2="6000" y1="-2380" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="5340" y="-330" width="1320" height="40" fill="#e8b400"/>
+<rect x="11100" y="-2380" width="1200" height="2050" fill="#3a4656"/>
+<rect x="11140" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11740" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="11700" x2="11700" y1="-2380" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="11040" y="-330" width="1320" height="40" fill="#e8b400"/>
+<rect x="17800" y="-2380" width="1200" height="2050" fill="#3a4656"/>
+<rect x="17840" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="18440" y="-2340" width="520" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="18400" x2="18400" y1="-2380" y2="-330" stroke="#111111" stroke-width="25"/>
+<rect x="17740" y="-330" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

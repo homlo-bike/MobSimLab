@@ -211,6 +211,23 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/sor_tns-12.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Front overhang, door and window positions, the pole base and battery housing places and the neutral colours are assumed; wheelbase and floor height are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://bratislava.sk/en/blog/bratislava-transport-company-dpb-improves-passenger-comfort-with-new-short-trolleybuses-entering-service-from-29-march",
+      "https://imhd.sk/po/vehicle-type-description/1066/SOR-TNS-12",
+      "https://smlouvy.gov.cz/smlouva/soubor/32266787/RD_P%C5%99%C3%ADloha%20%C4%8D.%204_Specifikace%20elektrobus%C5%AF.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Series production from 2022. Bratislava vehicles have Škoda Electric SJ 10.4 equipment (converter input 600/750 V DC) and a 42 kWh Škoda TBS 5.1 traction battery for off-wire running; off-wire range not published. Wheelbase 5900 mm. Capacity excludes the driver.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

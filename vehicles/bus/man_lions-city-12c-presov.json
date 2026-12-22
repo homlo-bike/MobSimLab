@@ -134,6 +134,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/man_lions-city-12c-presov.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Front overhang, floor height, door and window positions and the neutral colours are assumed; the wheelbase is published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://imhd.sk/po/vehicle-type-description/1142/MAN-Lion-s-City-12C",
+      "https://man.eu/ntg_media/media/si/content_medien/doc/bw_master/bus_1/datenblaetter/man_lions_city_12.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "MAN 12C Lion's City NL330 EfficientHybrid (built 2020), leased by DPMP in 2026. MAN D1556 LOH Euro 6 diesel, 243 kW, Voith DIWA 6-speed. Height with air conditioning. Wheelbase 6,005 mm. The source gives seats 31 + 2, standing 67 and total 100; the two extra seats (driver/folding) are not split out, so total is left to seated + standing (98). Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

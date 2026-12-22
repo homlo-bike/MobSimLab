@@ -158,6 +158,24 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_u12dd.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Three doors as in Singapore's current double-deck layout; axle count and positions, door positions, floor height and the window layout are assumed; the green is an approximation of the Singapore livery. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://landtransportguru.net/first-glimpses-yutong-u12dd-singapore/",
+      "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/12/news-releases/more-electric-buses-to-be-deployed-from-end-2026.html",
+      "https://en.wikipedia.org/wiki/Yutong_U11DD",
+      "https://en.yutong.com/products/U12DD.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Successor name of the E12DD. Seated 74 = 55 upper + 19 lower deck seats as stated on the manufacturer page; 117 passengers total. Battery: the specification table gives 528 kWh, while the page text describes a 580 kWh standard and 621 kWh optional pack (670 km SORT2 range for 621 kWh); 528 kWh kept, range left empty. Turning circle is the published minimum turning diameter. Singapore operators listed ran the earlier E12DD (12 m, 422 kWh).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

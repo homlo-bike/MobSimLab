@@ -158,6 +158,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/iveco_evadys-12m.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Front overhang, door positions, entry step height, window layout and the neutral colours are assumed; wheelbase and door widths are published. Items 1 and 4 to 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf",
+      "https://www.iveco.com/Documents/Irisbus/Technical-sheets/Tourism/EVADYS_HD.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Two coaches (2023-2024) on suburban and long-distance lines of the Piešťany depot listed by imhd.sk (operator not named in the source). Engine 8,709 cm³, 294 kW, automatic gearbox; diesel assumed from the engine data (fuel not stated explicitly). Capacity 53 seats + 1 standing as published. Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
