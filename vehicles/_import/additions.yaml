@@ -503,22 +503,6 @@ siemens-class-185:
     kind: secondary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the page, 2026-11-16.
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
-  value:
-  - {length: 23.534, wheels: [3.5, 20.034], joint: coupler}
-  - {length: 23.309, wheels: [3.5, 19.809], joint: coupler}
-  - {length: 23.534, wheels: [3.5, 20.034]}
-  source:
-    url: "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
-    title: "Reference for the Siemens Class 185 (3-car) side view"
-    publisher: "railmagazine.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 - field: totalCapacityQuoted
   remove: true
   rationale: The import copied the seat count; no source states a total.
@@ -537,6 +521,22 @@ siemens-class-185:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 23.534, wheels: [3.5, 20.034], joint: coupler}
+  - {length: 23.309, wheels: [3.5, 19.809], joint: coupler}
+  - {length: 23.534, wheels: [3.5, 20.034]}
+  source:
+    url: "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
+    title: "Reference for the Siemens Class 185 (3-car) side view"
+    publisher: "railmagazine.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -728,23 +728,6 @@ siemens-desiro-hc-rrx-4-car:
     accessed: '2026-12-22'
     kind: primary
     note: "Car body width / height 2,820 mm / 4,640 mm; the Egypt Desiro HC sheet gives the same."
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
-  value:
-  - {length: 26.3, wheels: [4.56, 23.2], joint: coupler}
-  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
-  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
-  - {length: 26.3, wheels: [3.1, 21.74]}
-  source:
-    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf"
-    title: "Reference for the Siemens Desiro HC (Rhein-Ruhr-Express 4-car) side view"
-    publisher: "assets.new.siemens.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 - field: totalCapacityQuoted
   remove: true
   rationale: The import copied the seat count; no source states a total.
@@ -764,6 +747,23 @@ siemens-desiro-hc-rrx-4-car:
     accessed: '2026-10-26'
     kind: primary
     checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
+  value:
+  - {length: 26.3, wheels: [4.56, 23.2], joint: coupler}
+  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
+  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
+  - {length: 26.3, wheels: [3.1, 21.74]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf"
+    title: "Reference for the Siemens Desiro HC (Rhein-Ruhr-Express 4-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-s70-ultra-short-salt-lake-city:
 - field: height
   value: 3.75
@@ -831,6 +831,264 @@ bombardier-flexity-berlin-gt8-08zr:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+alstom-regiolis-b85000-6-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 242
+  low: 225
+  high: 326
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
+  source:
+    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+    title: Coradia Polyvalent
+    publisher: Wikipédia (French)
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 21.179, wheels: [3.0], joint: jacobs}
+  - {length: 16.343, wheels: [], joint: jacobs}
+  - {length: 16.343, wheels: [13.868], joint: coupler}
+  - {length: 16.343, wheels: [2.475], joint: jacobs}
+  - {length: 16.343, wheels: [], joint: jacobs}
+  - {length: 21.179, wheels: [18.179]}
+  source:
+    url: "https://fr.wikipedia.org/wiki/Coradia_Polyvalent"
+    title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
+    publisher: "fr.wikipedia.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "none"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-195-0:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 99
+  low: 92
+  high: 136
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
+  value:
+  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
+  - {length: 23.575, wheels: [3.225, 19.225]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
+    title: "Reference for the CAF Class 195/0 (2-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-195-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 128
+  low: 117
+  high: 182
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
+  value:
+  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
+  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
+  - {length: 23.575, wheels: [3.225, 19.225]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
+    title: "Reference for the CAF Class 195/1 (3-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-331-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 181
+  low: 165
+  high: 253
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
+    title: British Rail Class 331
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf."
+  value:
+  - {length: 23.575, wheels: [4.36, 20.36], joint: coupler}
+  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
+  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
+  - {length: 23.575, wheels: [3.215, 19.215]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9"
+    title: "Reference for the CAF Class 331/1 (4-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+siemens-class-717:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 204
+  low: 184
+  high: 296
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 566 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 121.7 m, minus 362 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_717
+    title: British Rail Class 717
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+siemens-mireo-rhine-neckar-3-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 125
+  low: 114
+  high: 178
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 325 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 69.86 m, minus 200 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
+    title: Mireo Rhine-Neckar S-Bahn for DB Regio AG (technical data)
+    publisher: Siemens
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+stadler-flirt-ns-4-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 173
+  low: 160
+  high: 235
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 375 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 80.7 m, minus 202 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf
+    title: FLIRT for NS, Netherlands – vehicle data (3-car and 4-car)
+    publisher: Stadler
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+yutong-v6-14-seat:
+- field: standingQuoted
+  value: 0
+  low: 0
+  high: 5
+  unit: count
+  basis: educated-guess
+  rationale: Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area,
+    so 0 is taken; up to 5 allows for informal crush loading in the aisle.
+  source:
+    url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
+    title: Yutong V6 Brochure 2025 (en)
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the brochure, 2026-12-22.
+# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
+# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
+yutong-zk6126hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
+yutong-zk6890hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
 alexander-dennis-enviro500ev-hong-kong:
 - field: consist.sections
   unit: m
@@ -866,44 +1124,6 @@ alstom-metropolis-amsterdam-m5-6-car:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-alstom-regiolis-b85000-6-car:
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
-  value:
-  - {length: 21.179, wheels: [3.0], joint: jacobs}
-  - {length: 16.343, wheels: [], joint: jacobs}
-  - {length: 16.343, wheels: [13.868], joint: coupler}
-  - {length: 16.343, wheels: [2.475], joint: jacobs}
-  - {length: 16.343, wheels: [], joint: jacobs}
-  - {length: 21.179, wheels: [18.179]}
-  source:
-    url: "https://fr.wikipedia.org/wiki/Coradia_Polyvalent"
-    title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
-    publisher: "fr.wikipedia.org"
-    accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "none"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 242
-  low: 225
-  high: 326
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
-  source:
-    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
-    title: Coradia Polyvalent
-    publisher: Wikipédia (French)
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
 bombardier-london-s8-stock-8-car:
 - field: consist.sections
   unit: m
@@ -953,111 +1173,6 @@ byd-k9-gemilang-singapore:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
-caf-class-195-0:
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
-  value:
-  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
-  - {length: 23.575, wheels: [3.225, 19.225]}
-  source:
-    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
-    title: "Reference for the CAF Class 195/0 (2-car) side view"
-    publisher: "cdn.prgloo.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 99
-  low: 92
-  high: 136
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
-    title: British Rail Class 195
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-caf-class-195-1:
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
-  value:
-  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
-  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
-  - {length: 23.575, wheels: [3.225, 19.225]}
-  source:
-    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
-    title: "Reference for the CAF Class 195/1 (3-car) side view"
-    publisher: "cdn.prgloo.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 128
-  low: 117
-  high: 182
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
-    title: British Rail Class 195
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-caf-class-331-1:
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf."
-  value:
-  - {length: 23.575, wheels: [4.36, 20.36], joint: coupler}
-  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
-  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
-  - {length: 23.575, wheels: [3.215, 19.215]}
-  source:
-    url: "https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9"
-    title: "Reference for the CAF Class 331/1 (4-car) side view"
-    publisher: "cdn.prgloo.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 181
-  low: 165
-  high: 253
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
-    title: British Rail Class 331
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
 crrc-cr400af-8-car:
 - field: consist.sections
   unit: m
@@ -1540,6 +1655,24 @@ setra-s-531-dt:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
+siemens-avenio-munich-4-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf."
+  value:
+  - {length: 9.078, wheels: [5.273], joint: articulation}
+  - {length: 7.67, wheels: [3.835], joint: articulation}
+  - {length: 7.67, wheels: [3.835], joint: articulation}
+  - {length: 9.078, wheels: [3.835]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:cc8e5045-622e-415a-b009-9c2ddc927c4a/siemens-mobility-avenio-munichtz-datasheet-en.pdf"
+    title: "Reference for the Siemens Avenio (Munich TZ 4-car) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-ice-4-13-car:
 - field: consist.sections
   unit: m
@@ -2027,122 +2160,3 @@ yutong-u12dd:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
-# Standing places for trains whose import copied the seat count into the total capacity, so
-# they counted no standing places (2026-12-22). No source states standing places for them, so
-# they are estimated as for stadler-flirt-bmu-greater-anglia-4-car above: passenger places per
-# metre (low 4.49, median 4.65, high 5.41) x length - seats. The copied total is removed.
-siemens-class-717:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 204
-  low: 184
-  high: 296
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 566 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 121.7 m, minus 362 seats. Commuter trains usually take more standees
-    than this regional reference.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_717
-    title: British Rail Class 717
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-siemens-mireo-rhine-neckar-3-car:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 125
-  low: 114
-  high: 178
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 325 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 69.86 m, minus 200 seats. Commuter trains usually take more standees
-    than this regional reference.
-  source:
-    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
-    title: Mireo Rhine-Neckar S-Bahn for DB Regio AG (technical data)
-    publisher: Siemens
-    accessed: '2026-10-26'
-    kind: primary
-    checked_via: none
-stadler-flirt-ns-4-car:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 173
-  low: 160
-  high: 235
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 375 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 80.7 m, minus 202 seats. Commuter trains usually take more standees
-    than this regional reference.
-  source:
-    url: https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf
-    title: FLIRT for NS, Netherlands – vehicle data (3-car and 4-car)
-    publisher: Stadler
-    accessed: '2026-10-26'
-    kind: primary
-    checked_via: none
-yutong-v6-14-seat:
-- field: standingQuoted
-  value: 0
-  low: 0
-  high: 5
-  unit: count
-  basis: educated-guess
-  rationale: Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area,
-    so 0 is taken; up to 5 allows for informal crush loading in the aisle.
-  source:
-    url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
-    title: Yutong V6 Brochure 2025 (en)
-    publisher: Yutong
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-    note: Read from the brochure, 2026-12-22.
-# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
-# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
-yutong-zk6126hg:
-- field: topSpeed
-  value: 80
-  low: 69
-  high: 95
-  unit: km/h
-  basis: educated-guess
-  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
-    domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
-    80 km/h is taken, range 69-95.
-  source:
-    url: https://en.yutong.com/products/ZK6186HG.shtml
-    title: ZK6186HG – Premium Low-Entry BRT
-    publisher: Yutong
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-    note: Read from the product page, 2026-12-22.
-yutong-zk6890hg:
-- field: topSpeed
-  value: 80
-  low: 69
-  high: 95
-  unit: km/h
-  basis: educated-guess
-  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
-    Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
-    80 km/h is taken, range 69-95.
-  source:
-    url: https://en.yutong.com/products/ZK6186HG.shtml
-    title: ZK6186HG – Premium Low-Entry BRT
-    publisher: Yutong
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-    note: Read from the product page, 2026-12-22.

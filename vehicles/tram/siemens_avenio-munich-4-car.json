@@ -69,6 +69,44 @@
       "sources": [
         "siemens-avenio-tram-munich-germany-first-eight-v"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.078,
+          "wheels": [
+            5.273
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.67,
+          "wheels": [
+            3.835
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.67,
+          "wheels": [
+            3.835
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 9.078,
+          "wheels": [
+            3.835
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-avenio-tram-tz-munich-germany-data-sheet"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf."
     }
   },
   "seats": {
@@ -173,15 +211,16 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Single-ended with its 8 double doors on one side (Siemens data sheet), so drawn from the door side, facing right. Module lengths, door and window positions, the cab shape and the pantograph's place are assumed; each module rides on its own central bogie, as published. Height not given for this batch, 3 600 mm default used; neutral colours, as the catalogue has no livery. Items 1 and 3 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Drawn to the side elevation of the four-section car in Siemens' data sheet for the Munich Avenio TZ (MORS-B10017-01), which shows the left side, without doors; the car runs one way with doors on the right only, so the drawing shows the right side, mirrored, with the driving cab at the right. The door side is checked against the door-side elevation in Siemens' sheet for the first eight Munich cars (same body and length) and photos of 2803. Distinguishing features drawn: four sections, each on one central truck behind a rounded frame, the frame panel over each truck cut up; a wide centre bellows and two narrower ones; eight double doors, two per section either side of the truck, each leaf with a tall upper pane and a low pane in a rounded frame; two windows with top-hung vents over each truck; the raked Avenio cab at both ends (driving cab with the sliding side window at the front, the auxiliary cab at the rear), with the large rounded cab side window; the TZ roof equipment, with the fairings that hang over the side wall on three sections, and the single-arm pantograph at the rear end of the second section, drawn folded within the 3 600 mm default height. No operator livery: the body takes the line colour. Assumed: the tow coupler pin at the front, which the elevation shows beyond the nose, is left out (36.85 m is taken nose to nose).",
     "references": [
-      "https://assets.new.siemens.com/siemens/assets/api/uuid:b4ea4abe-9746-423e-a005-a4516bb92def/siemens-mobility-avenio-muenchentz-datenblatt-de.pdf",
-      "https://de.wikipedia.org/wiki/Siemens_Avenio"
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:cc8e5045-622e-415a-b009-9c2ddc927c4a/siemens-mobility-avenio-munichtz-datasheet-en.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf",
+      "https://commons.wikimedia.org/wiki/File:Avenio_in_Munich_(geschnitten).JPG"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Figures for the 73 four-car units of the 2019 option (MVG class T4.8): 219 places incl. 60 seats at 4 persons/m²; standing = 219 − 60 = 159 (derived). The four-car units of the basic 2015 order have 215 places incl. 65 seats. Tare weight approx. 45 t; motor power 6 × 100 kW (600 kW). Each of the four modules has its own centrally installed bogie (Siemens sheet for the first Munich Avenios, same length and capacity), so suspendedModules = 0. Entrance/floor height 300 mm. First delivery of this option was scheduled for 2021; the actual year is not stated, so yearIntroduced is empty. Height not given for this batch (the first-batch sheet gives 3,550 mm).",
