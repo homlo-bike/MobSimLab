@@ -13,6 +13,7 @@ import {
   useState,
 } from "react";
 import { JobLines, useRunningJobs } from "./jobs";
+import { useScrollFade } from "./scrollFade";
 import { tNow, useI18n } from "../i18n/i18n";
 import { backgroundHeaders } from "../session/api";
 import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
@@ -587,6 +588,7 @@ export function MessageConsole({
   const shown = useMemo(() => (store ? store.entries.filter((e) => store.kinds.has(e.kind)) : []), [store]);
   const newest = shown[shown.length - 1];
   const jobs = useRunningJobs();
+  const tabStrip = useScrollFade(tab);
   // Keep the newest line in view, as a console does.
   useLayoutEffect(() => {
     const el = list.current;
@@ -679,9 +681,10 @@ export function MessageConsole({
       )}
       <div className="flex min-h-9 shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 ps-3 pe-1 text-sm">
         <div
+          ref={tabStrip}
           role="tablist"
           aria-label={t("console.title")}
-          className="-ms-2 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+          className="scroll-fade -ms-2 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
         >
           <button
             type="button"

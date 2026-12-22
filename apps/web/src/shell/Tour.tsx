@@ -75,6 +75,8 @@ export function Tour({
     let tries = 0;
     let frame = 0;
     const look = () => {
+      // A tab in a strip that scrolls sideways (the phone's bottom tabs) may be out of view: bring it in first.
+      visibleTarget(step.target)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
       if (measure()) return;
       if (++tries < 10) frame = requestAnimationFrame(look);
       else {
@@ -85,7 +87,7 @@ export function Tour({
     };
     look();
     return () => cancelAnimationFrame(frame);
-  }, [i, measure, steps.length, onClose]);
+  }, [i, measure, step.target, steps.length, onClose]);
   useEffect(() => {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
