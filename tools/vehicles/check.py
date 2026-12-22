@@ -10,6 +10,8 @@ Fails if any catalogue file:
 - points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
   ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox), or
   whose references are only Wikipedia or Wikimedia pages;
+- lists ``consist.sections`` that do not add up to its length, put a wheel outside its section, or
+  miss a joint between sections;
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
   places may be assumed with a range and rationale).
 
@@ -179,6 +181,47 @@ def check_derived(rec: dict[str, Any]) -> list[str]:
     return problems
 
 
+SECTION_GAP_MAX_M = 1.5  # bellows or coupler gap allowed per joint (vehicles/_schematics/README.md, Sections)
+
+
+def check_sections(rec: dict[str, Any]) -> list[str]:
+    """Check consist.sections against the vehicle's length and its own joints."""
+    sections = ((rec.get("consist") or {}).get("sections") or {}).get("value")
+    ok = isinstance(sections, list) and all(
+        isinstance(sec, dict)
+        and isinstance(sec.get("length"), (int, float))
+        and isinstance(sec.get("wheels"), list)
+        and all(isinstance(w, (int, float)) for w in sec["wheels"])
+        for sec in sections
+    )
+    if not sections or not ok:
+        return []  # the schema check reports a malformed list
+    out = []
+    for i, sec in enumerate(sections):
+        out += [
+            f"consist.sections[{i}]: wheel at {w} m is outside the {sec['length']} m section"
+            for w in sec["wheels"]
+            if w > sec["length"]
+        ]
+        last = i == len(sections) - 1
+        if last and "joint" in sec:
+            out.append(f"consist.sections[{i}]: the last section has a joint")
+        if not last and "joint" not in sec:
+            out.append(f"consist.sections[{i}]: no joint to the next section")
+    try:
+        length = rec["length"]["value"]
+    except (KeyError, TypeError):
+        return out
+    spare = length - sum(sec["length"] for sec in sections)
+    joints = len(sections) - 1
+    if spare < -0.05 or spare > SECTION_GAP_MAX_M * joints + 0.05:
+        out.append(
+            f"consist.sections add up to {length - spare:.2f} m; the vehicle is {length} m long "
+            f"(joints may take up to {SECTION_GAP_MAX_M} m each)"
+        )
+    return out
+
+
 def check(root: Path) -> list[str]:
     """Run every check on the catalogue under ``root``; return the problems found."""
     schema = json.loads((root / "vehicles/schema/vehicle.schema.json").read_text(encoding="utf-8"))
@@ -212,6 +255,7 @@ def check(root: Path) -> list[str]:
                     if s not in supply_ids
                 ]
             out += check_derived(rec)
+            out += check_sections(rec)
             if "schematic" in rec:
                 svg = rec["schematic"]["file"]
                 if not (root / svg).is_file():

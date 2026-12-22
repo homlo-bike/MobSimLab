@@ -74,6 +74,40 @@ reference must be a source other than Wikipedia or Wikimedia; `check.py` fails a
 a search finds no drawing, say so in the `note` ("no dimensioned drawing found; searched manufacturer,
 operator, tender documents") and which positions were then estimated from photos.
 
+## Sections
+
+While researching a vehicle, also record how its body is split and where it runs on its wheels, in
+`consist.sections`. The side view, the generated fallback drawing and the replay's top view (which bends
+each section on curves) all read it, so the map and the drawing show the same vehicle.
+
+List the sections from the front (cab A, or the driving end for a bus) back. For each one give:
+
+| Key | Meaning |
+|---|---|
+| `length` | body length of the section, in metres |
+| `wheels` | its own axles (road vehicles) or bogie centres (rail), in metres from the section's front; empty for a module hung between its neighbours with no wheels of its own |
+| `joint` | how it joins the next section: `articulation` (bellows, each section on its own wheels or hung), `jacobs` (a bogie shared by both sections, centred under the joint and listed in neither), or `coupler` (separate cars). The last section has none. |
+
+The section lengths plus the gaps at the joints equal `length` (each gap at most 1.5 m). Units coupled on
+a line are added by the app, so record one unit. Take the numbers from dimensioned drawings or data sheets
+when the search finds them (cite them as `sources`, `basis: cited`); otherwise read them off side photos
+against a known length and mark them `basis: documented` with a `rationale` that says how. Add the record in
+`vehicles/_import/additions.yaml` under the vehicle's legacyId (the numbers below only show the format):
+
+```yaml
+van-hool-exquicity-24-hybrid:
+- field: consist.sections
+  unit: m
+  basis: cited
+  value:
+  - {length: 10.0, wheels: [1.9, 8.5], joint: articulation}
+  - {length: 6.7, wheels: [4.8], joint: articulation}
+  - {length: 6.7, wheels: [4.8]}
+  source: {url: …, title: …, publisher: …, accessed: '2026-12-22', kind: primary}
+```
+
+`check.py` fails sections that do not add up to the length, put a wheel outside its section, or miss a joint.
+
 ## One vehicle at a time
 
 Each drawing is made **individually** for its vehicle, from its catalogue data, published dimensioned
