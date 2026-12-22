@@ -1948,6 +1948,8 @@ export const editorsKk = {
   "capacity.eachWay": "әр бағытта сағатына {n} пойыз",
   "capacity.used": "Пайдаланылған қабілет",
   "capacity.usedHint": "аралық {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 %-дан астам: жоспарланған пойыздарға желіде бір сағатта бар уақыттан көп жол уақыты керек.",
   "capacity.terminal": "соңғы бекет",
   "capacity.room": "Орын бар (бағалау)",
   "capacity.roomValue": "сағатына {n} пойыз",

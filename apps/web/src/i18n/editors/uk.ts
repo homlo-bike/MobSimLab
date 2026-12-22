@@ -2015,6 +2015,8 @@ export const editorsUk = {
   "capacity.eachWay": "{n} поїздів/год у кожен бік",
   "capacity.used": "Зайнята пропускна спроможність",
   "capacity.usedHint": "перегін {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Понад 100 %: запланованим поїздам потрібно більше колійного часу, ніж має лінія за годину.",
   "capacity.terminal": "кінцева",
   "capacity.room": "Місце для (оцінка)",
   "capacity.roomValue": "{n} поїздів/год",

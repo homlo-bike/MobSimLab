@@ -1905,6 +1905,8 @@ export const editorsVi = {
   "capacity.eachWay": "{n} tàu/giờ mỗi chiều",
   "capacity.used": "Năng lực đã dùng",
   "capacity.usedHint": "tuyến {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Trên 100 %: các đoàn tàu theo kế hoạch cần nhiều thời gian đường ray hơn tuyến có trong một giờ.",
   "capacity.terminal": "ga cuối",
   "capacity.room": "Còn chỗ cho (ước tính)",
   "capacity.roomValue": "{n} tàu/giờ",

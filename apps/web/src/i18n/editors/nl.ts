@@ -1965,6 +1965,8 @@ export const editorsNl = {
   "capacity.eachWay": "{n} treinen/u per richting",
   "capacity.used": "Gebruikte capaciteit",
   "capacity.usedHint": "baanvak {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Boven 100 %: de geplande treinen hebben meer spoortijd nodig dan de lijn in een uur heeft.",
   "capacity.terminal": "eindpunt",
   "capacity.room": "Ruimte voor (schatting)",
   "capacity.roomValue": "{n} treinen/u",

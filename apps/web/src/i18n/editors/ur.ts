@@ -1930,6 +1930,8 @@ export const editorsUr = {
   "capacity.eachWay": "ہر سمت {n} ٹرینیں فی گھنٹہ",
   "capacity.used": "استعمال شدہ گنجائش",
   "capacity.usedHint": "لائن {line}، {terminal} {share}",
+  "capacity.usedOver":
+    "100 % سے زیادہ: منصوبہ بند ٹرینوں کو ایک گھنٹے میں لائن کے پاس موجود وقت سے زیادہ ٹریک وقت چاہیے۔",
   "capacity.terminal": "آخری اسٹیشن",
   "capacity.room": "گنجائش برائے (اندازہ)",
   "capacity.roomValue": "{n} ٹرینیں فی گھنٹہ",

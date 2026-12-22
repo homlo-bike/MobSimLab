@@ -1878,6 +1878,7 @@ export const editorsJa = {
   "capacity.eachWay": "片方向 {n} 本/時",
   "capacity.used": "使用容量",
   "capacity.usedHint": "線路 {line}、{terminal} {share}",
+  "capacity.usedOver": "100 % 超：計画した列車には、路線が1時間に持つ以上の線路時間が必要です。",
   "capacity.terminal": "終端",
   "capacity.room": "余地（推定）",
   "capacity.roomValue": "{n} 本/時",

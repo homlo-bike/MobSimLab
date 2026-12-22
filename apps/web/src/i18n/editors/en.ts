@@ -1987,6 +1987,7 @@ export const editorsEn = {
   "capacity.eachWay": "{n} trains/h each way",
   "capacity.used": "Capacity used",
   "capacity.usedHint": "line {line}, {terminal} {share}",
+  "capacity.usedOver": "Over 100 %: the planned trains need more track time than the line has in an hour.",
   "capacity.terminal": "terminal",
   "capacity.room": "Room for (estimate)",
   "capacity.roomValue": "{n} trains/h",

@@ -2015,6 +2015,8 @@ export const editorsRu = {
   "capacity.eachWay": "{n} поездов/ч в каждую сторону",
   "capacity.used": "Занятая пропускная способность",
   "capacity.usedHint": "перегон {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Больше 100 %: запланированным поездам нужно больше путевого времени, чем есть у линии за час.",
   "capacity.terminal": "конечная",
   "capacity.room": "Место для (оценка)",
   "capacity.roomValue": "{n} поездов/ч",

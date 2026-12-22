@@ -1958,6 +1958,8 @@ export const editorsPt = {
   "capacity.eachWay": "{n} trens/h por sentido",
   "capacity.used": "Capacidade usada",
   "capacity.usedHint": "linha {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Acima de 100 %: os comboios planeados precisam de mais tempo de via do que a linha tem numa hora.",
   "capacity.terminal": "terminal",
   "capacity.room": "Espaço para (estimativa)",
   "capacity.roomValue": "{n} trens/h",

@@ -1937,6 +1937,8 @@ export const editorsTe = {
   "capacity.eachWay": "ప్రతి దిశలో {n} రైళ్లు/గం",
   "capacity.used": "వాడిన సామర్థ్యం",
   "capacity.usedHint": "లైన్ {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 % పైగా: ప్రణాళిక చేసిన రైళ్లకు గంటలో లైన్‌లో ఉన్నదానికంటే ఎక్కువ ట్రాక్ సమయం కావాలి.",
   "capacity.terminal": "టెర్మినల్",
   "capacity.room": "చోటు (అంచనా)",
   "capacity.roomValue": "{n} రైళ్లు/గం",

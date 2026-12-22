@@ -2020,6 +2020,8 @@ export const editorsPl = {
   "capacity.eachWay": "{n} pociągów/h w każdą stronę",
   "capacity.used": "Wykorzystana przepustowość",
   "capacity.usedHint": "szlak {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Ponad 100 %: planowane pociągi potrzebują więcej czasu toru, niż linia ma w ciągu godziny.",
   "capacity.terminal": "stacja końcowa",
   "capacity.room": "Miejsce na (szacunek)",
   "capacity.roomValue": "{n} pociągów/h",

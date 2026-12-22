@@ -1991,6 +1991,8 @@ export const editorsTa = {
   "capacity.eachWay": "ஒவ்வொரு திசையிலும் {n} ரயில்கள்/மணி",
   "capacity.used": "பயன்படுத்திய திறன்",
   "capacity.usedHint": "பாதை {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 %-க்கு மேல்: திட்டமிட்ட ரயில்களுக்கு ஒரு மணி நேரத்தில் பாதையில் உள்ளதைவிட அதிக தண்டவாள நேரம் தேவை.",
   "capacity.terminal": "முனையம்",
   "capacity.room": "இடம் (மதிப்பீடு)",
   "capacity.roomValue": "{n} ரயில்கள்/மணி",

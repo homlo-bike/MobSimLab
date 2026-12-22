@@ -1972,6 +1972,8 @@ export const editorsIt = {
   "capacity.eachWay": "{n} treni/h per direzione",
   "capacity.used": "Capacità usata",
   "capacity.usedHint": "linea {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Oltre il 100 %: i treni previsti richiedono più tempo di binario di quello che la linea ha in un'ora.",
   "capacity.terminal": "capolinea",
   "capacity.room": "Spazio per (stima)",
   "capacity.roomValue": "{n} treni/h",
