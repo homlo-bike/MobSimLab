@@ -44,11 +44,19 @@ function runs(r: DemandResult | null): DemandRunsApi {
     id: "r1",
     kind: "demand",
     status: "done",
+    network: { kind: "demand", zones: 64, stops: 0, lines: 0 },
     finishedAt: "2026-11-30T10:00:00Z",
     createdAt: "2026-11-30T09:00:00Z",
   };
+  // A later quick run is passed over: its zones are coarse squares.
+  const quick = {
+    ...run,
+    id: "q1",
+    network: { ...run.network, quick: true },
+    finishedAt: "2026-11-30T11:00:00Z",
+  };
   return {
-    list: vi.fn(async () => (r ? [run] : [])),
+    list: vi.fn(async () => (r ? [quick, run] : [])),
     get: vi.fn(async () => ({ ...run, result: r }) as unknown as DemandRunDetail),
   } as unknown as DemandRunsApi;
 }
