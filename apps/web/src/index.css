@@ -516,12 +516,12 @@ html.reduce-motion .job-sweep {
 /*
  * The tools' button clusters under the map's zoom and north buttons (map/MapTools.tsx). They end at the bottom
  * of the map, above the message console, and scroll up and down when there are more than fit: the column takes
- * the mouse wheel and its scroll bar can be dragged, also in the gaps between the clusters. The buttons' names
+ * the mouse wheel, also in the gaps between the clusters. The buttons' names
  * are placed on the page (MapToolButton), so the column does not cut them off.
  */
 .maplibregl-ctrl-top-right:has(> .map-tools) {
-  /* As wide as the map, not as wide as the buttons: a column measured to the buttons slid out of the map by
-     the width of its scroll bar once it had one. The space beside the buttons does not take clicks. */
+  /* As wide as the map, not as wide as the buttons, so the column always ends at the map's edge. The space
+     beside the buttons does not take clicks. */
   left: 0;
   bottom: 0;
   display: flex;
@@ -544,9 +544,14 @@ html.reduce-motion .job-sweep {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
+  /* No scroll bar: it would push the clusters out of line with the zoom buttons. The wheel scrolls the column
+     anywhere on it, and a finger on the buttons. */
+  scrollbar-width: none;
   padding-bottom: 10px;
   pointer-events: auto;
+}
+.maplibregl-ctrl-top-right > .map-tools::-webkit-scrollbar {
+  display: none;
 }
 .map-tools > .map-tool-group {
   pointer-events: auto;
