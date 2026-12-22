@@ -25,7 +25,7 @@
 <line x1="-35" x2="12619" y1="-1188" y2="-1188" stroke="#1f2933" stroke-width="12"/>
 <path d="M608,-1489 L853,-3027 L965,-3307 L1119,-3363 L1028,-3132 L748,-1454 Z" fill="#1f2a36"/>
 <path d="M944,-1335 L1049,-2887 L1888,-2887 L1888,-1384 Z" fill="#1f2a36"/>
-<path d="M315,-895 L874,-895 L874,-944 L315,-944 Z" fill="#2b55a6"/>
+<path d="M1890,-3100 H2030 V-1180 H0 V-1310 H1890 Z" fill="#2b55a6"/>
 </g>
 <line x1="2587" x2="2587" y1="-3516" y2="-266" stroke="#1f2933" stroke-width="20"/>
 <rect x="2971" y="-2943" width="1070" height="230" fill="#3a4656" stroke="#cfd4d9" stroke-width="20"/>
@@ -74,11 +74,14 @@
 <line x1="25063" x2="37227" y1="-1188" y2="-1188" stroke="#1f2933" stroke-width="12"/>
 <path d="M36039,-2901 L36598,-2901 L36843,-1314 L36039,-1314 Z" fill="#1f2a36"/>
 <path d="M36808,-3097 L36982,-3097 L37101,-1384 L36947,-1384 Z" fill="#1f2a36"/>
-<path d="M36808,-895 L37185,-895 L37185,-944 L36808,-944 Z" fill="#2b55a6"/>
+<path d="M36040,-3100 H35900 V-1180 H37200 V-1310 H36040 Z" fill="#2b55a6"/>
 </g>
 <line x1="35081" x2="35081" y1="-3516" y2="-266" stroke="#1f2933" stroke-width="20"/>
 <rect x="35235" y="-2901" width="664" height="1901" fill="#3a4656" stroke="#cfd4d9" stroke-width="30"/>
-<rect x="35395" y="-2713" width="350" height="909" fill="#1f2a36"/>
+<rect x="35395" y="-2700" width="350" height="540" fill="#1f2a36"/>
+<rect x="35395" y="-2130" width="350" height="330" fill="#1f2a36"/>
+<line x1="35180" x2="35180" y1="-2500" y2="-1100" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="36000" x2="36000" y1="-2500" y2="-1100" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="33627" y="-2943" width="1069" height="230" fill="#3a4656" stroke="#cfd4d9" stroke-width="20"/>
 <rect x="25433" y="-2643" width="748" height="1329" rx="110" fill="#1f2a36"/>
 <rect x="26440" y="-2817" width="1489" height="2446" fill="#3a4656"/>
