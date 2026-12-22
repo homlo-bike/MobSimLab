@@ -93,7 +93,7 @@ export interface LineInfra {
 function lineModes(doc: Network, line: ServiceLine): Set<RailMode> {
   const modes = new Set<RailMode>();
   for (const id of line.stations) {
-    const s = doc.stations.find((x) => x.id === id);
+    const s = (doc.stations ?? []).find((x) => x.id === id);
     if (s) modes.add(s.mode ?? doc.mode);
   }
   if (!modes.size) modes.add(doc.mode);
@@ -147,7 +147,7 @@ function pieces(doc: Network, lengths: ReadonlyMap<number, number>): Piece[] {
       : a?.type === "switch"
         ? atSwitch(a.switch, "leg")
         : { node: `f${track}${e}`, role: "any" };
-  for (const t of doc.tracks) {
+  for (const t of doc.tracks ?? []) {
     if (!running(t)) continue;
     const total = lengths.get(t.id);
     // Without a built length (drawn since the last build), every switch on it still splits it.
@@ -190,7 +190,7 @@ export function lineTracks(
   line: ServiceLine,
   lengths: ReadonlyMap<number, number>,
 ): Track[] | null {
-  const stops = line.stations.filter((id) => doc.stations.some((s) => s.id === id));
+  const stops = line.stations.filter((id) => (doc.stations ?? []).some((s) => s.id === id));
   if (stops.length < 2) return null;
   const all = pieces(doc, lengths);
   // Pieces by node, with the end (0 or 1) at that node.
@@ -203,7 +203,7 @@ export function lineTracks(
     const leg = shortestTracks(all, at, `s${stops[i]}`, `s${stops[i + 1]}`);
     if (leg) for (const id of leg) used.add(id);
     else
-      for (const t of doc.tracks)
+      for (const t of doc.tracks ?? [])
         if (
           running(t) &&
           [t.start, t.end].some(
@@ -212,7 +212,7 @@ export function lineTracks(
         )
           used.add(t.id);
   }
-  const byId = new Map(doc.tracks.map((t) => [t.id, t]));
+  const byId = new Map((doc.tracks ?? []).map((t) => [t.id, t]));
   return [...used].map((id) => byId.get(id)!);
 }
 
@@ -308,7 +308,7 @@ export function lineInfra(
   // A line without two stops yet (a new one): the running track of its mode.
   const tracks =
     lineTracks(doc, line, lengths) ??
-    doc.tracks.filter(
+    (doc.tracks ?? []).filter(
       (t) => running(t) && (stops.size ? atStop(t.start) || atStop(t.end) : modes.has(t.mode ?? doc.mode)),
     );
   let known = false;
