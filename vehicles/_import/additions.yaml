@@ -646,11 +646,6 @@ vossloh-citylink-fgv-4100:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-# Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
-# Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
-# single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
-# FLIRT Akku NAH.SH 4.73, LINT 41 erixx 5.41. Standing = places per metre x length - seats, at the
-# low (4.49), median (4.65) and high (5.41) value.
 stadler-flirt-bmu-greater-anglia-4-car:
 - field: standingQuoted
   value: 174
@@ -1819,6 +1814,23 @@ vossloh-citylink-class-399:
   source:
     url: "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
     title: "Reference for the Vossloh Citylink (Sheffield Class 399) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+vossloh-citylink-net-2012:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 12.578, wheels: [4.064], joint: articulation}
+  - {length: 10.392, wheels: [2.238, 8.167], joint: articulation}
+  - {length: 12.631, wheels: [8.567]}
+  source:
+    url: "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
+    title: "Reference for the Vossloh Citylink (VBK NET 2012) side view"
     publisher: "applrguk.co.uk"
     accessed: "2026-12-22"
     kind: "primary"
