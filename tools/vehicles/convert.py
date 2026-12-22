@@ -509,6 +509,31 @@ def convert(
     return folder, f"{mslug}_{model_slug}.json", rec
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """Safe loader that refuses a mapping with the same key twice."""
+
+
+def _unique_mapping(loader: yaml.SafeLoader, node: yaml.MappingNode, deep: bool = False) -> Any:
+    seen: set[Any] = set()
+    for key_node, _ in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        if key in seen:
+            raise ValueError(f"duplicate key {key!r} at line {key_node.start_mark.line + 1}")
+        seen.add(key)
+    return loader.construct_mapping(node, deep=deep)
+
+
+_UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
+
+
+def load_yaml(text: str) -> Any:
+    """Parse YAML like ``yaml.safe_load``, but fail on a duplicate key.
+
+    A second entry under the same vehicle id would otherwise silently replace the first.
+    """
+    return yaml.load(text, Loader=_UniqueKeyLoader)  # noqa: S506 - SafeLoader subclass
+
+
 def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Register) -> None:
     """Apply looked-up values from additions.yaml; they replace imported values of the same field.
 
@@ -600,9 +625,9 @@ def main(argv: list[str] | None = None) -> int:
 
     additions: dict[str, Any] = {}
     if args.additions.exists():
-        additions = yaml.safe_load(args.additions.read_text(encoding="utf-8")) or {}
+        additions = load_yaml(args.additions.read_text(encoding="utf-8")) or {}
     links, schematics = (
-        yaml.safe_load(p.read_text(encoding="utf-8")) or {} if p.exists() else {}
+        load_yaml(p.read_text(encoding="utf-8")) or {} if p.exists() else {}
         for p in (args.wikipedia, args.schematics)
     )
     reg = Register()

@@ -324,6 +324,24 @@ siemens-class-185:
     kind: secondary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the page, 2026-11-16.
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 162
+  low: 151
+  high: 217
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 331 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.276 m, minus 169 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_185
+    title: British Rail Class 185
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -593,25 +611,6 @@ caf-class-331-1:
   source:
     url: https://en.wikipedia.org/wiki/British_Rail_Class_331
     title: British Rail Class 331
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-siemens-class-185:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 162
-  low: 151
-  high: 217
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 331 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 71.276 m, minus 169 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_185
-    title: British Rail Class 185
     publisher: Wikipedia
     accessed: '2026-10-26'
     kind: secondary

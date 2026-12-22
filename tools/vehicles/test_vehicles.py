@@ -155,6 +155,11 @@ def test_addition_can_remove_an_imported_field() -> None:
     assert rec == {"consist": {}}
 
 
+def test_duplicate_yaml_key_fails() -> None:
+    with pytest.raises(ValueError, match="duplicate key 'a'"):
+        convert.load_yaml("a:\n- 1\nb: 2\na:\n- 3\n")
+
+
 def test_every_generated_file_comes_from_an_import() -> None:
     imported = {p.stem for p in (REPO / "vehicles/_import").glob("20*/*/*.json")}
     for f in [*(REPO / "vehicles").glob("*/*.json"), *(REPO / "vehicles/_drafts").glob("*/*.json")]:
