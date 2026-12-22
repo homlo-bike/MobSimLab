@@ -540,7 +540,7 @@ export const editorsDe = {
   "rail.takeover.title": "OSM-Bahn",
   "rail.takeover.loading": "Bahnstrecken werden gelesen…",
   "rail.takeover.noImport":
-    "Das Projekt hat noch keinen OpenStreetMap-Import. Importieren Sie zuerst die Kartendaten des Projektgebiets.",
+    "Es konnten keine Bahnstrecken gelesen werden. Das Projekt hat keinen OpenStreetMap-Import, und sein Gebiet fehlt oder ist zu groß (über 10.000 km²), um sie live zu lesen. Zeichnen Sie das Projektgebiet oder importieren Sie seine Kartendaten unter Kartendaten.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Art",
   "rail.takeover.kind.rail": "Eisenbahn",

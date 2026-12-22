@@ -501,7 +501,7 @@ export const editorsJa = {
   "rail.takeover.title": "OSM鉄道",
   "rail.takeover.loading": "鉄道を読み込み中…",
   "rail.takeover.noImport":
-    "このプロジェクトにはまだOpenStreetMapのインポートがありません。先にプロジェクト区域の地図データをインポートしてください。",
+    "鉄道を読み込めませんでした。プロジェクトに OpenStreetMap のインポートがなく、エリアがないか、ライブで読み込むには大きすぎます (10,000 km² 超)。プロジェクトのエリアを描くか、「地図データ」で地図データをインポートしてください。",
   "rail.takeover.status": "状態",
   "rail.takeover.kind": "種類",
   "rail.takeover.kind.rail": "鉄道",

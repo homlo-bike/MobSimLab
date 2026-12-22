@@ -16,6 +16,8 @@ import {
   placeKind,
   placeQuery,
   places,
+  LIVE_RAIL_AREA_MAX_KM2,
+  railAreaQuery,
   railQuery,
   StreetNetworkService,
   streetQuery,
@@ -279,12 +281,110 @@ describe("street tiles", () => {
       covered: false,
       features: [],
     });
-    // Taking railways over reads the project's import only: none without one.
+    // Taking railways over without an import and without a project area: none.
     expect(await new StreetNetworkService(overpass).railArea("p1")).toBeNull();
     // A country fits in one box; the water's 1° limit stays as it was.
     expect(parseBbox("35.5,32.25,42.5,37.5", 12)).toEqual([35.5, 32.25, 42.5, 37.5]);
     expect(() => parseBbox("35.5,32.3,48.4,37.4", 12)).toThrow(/12°/);
     expect(() => parseBbox("35.5,32.3,42.4,37.4")).toThrow(/1°/);
+  });
+
+  it("reads the railways of a project area without an import live, up to a size", async () => {
+    /** A database holding one project with these area polygons. */
+    const db = (polygons: unknown[]) =>
+      ({
+        selectFrom: () => ({
+          select: () => ({ where: () => ({ executeTakeFirst: async () => ({ area_polygons: polygons }) }) }),
+        }),
+      }) as never;
+    const square = (id: string, w: number, s: number, d: number) => ({
+      id,
+      name: id,
+      detail: "full",
+      ring: [
+        [w, s],
+        [w + d, s],
+        [w + d, s + d],
+        [w, s + d],
+        [w, s],
+      ],
+    });
+    const noImport = {
+      railArea: async () => null,
+      hasOsm: async () => false,
+      onChange: () => {},
+    } as unknown as GeodataReader;
+    const { fetchImpl, c } = client([XML]);
+    const s = new StreetNetworkService(
+      c,
+      noImport,
+      undefined,
+      db([square("a1", 36.2, 33.4, 0.2), square("a2", 36.7, 34.7, 0.1)]),
+    );
+    const got = await s.railAreaWithImport("p1");
+    expect(got).toEqual({ xml: XML, importId: null });
+    // One Overpass request with a box per polygon; asked again, it is not read twice.
+    expect(await s.railArea("p1")).toBe(XML);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    const asked = decodeURIComponent(String(((fetchImpl.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(asked).toContain("33.40000,36.20000,33.60000,36.40000");
+    expect(asked).toContain("34.70000,36.70000,34.80000,36.80000");
+    // A project area larger than the limit (about 3° square) is not read live.
+    const big = new StreetNetworkService(c, noImport, undefined, db([square("a3", 36, 32, 3)]));
+    expect(await big.railArea("p1")).toBeNull();
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(LIVE_RAIL_AREA_MAX_KM2).toBeLessThan(9 * 111 * 90);
+    // A thin diagonal corridor covers little ground, but its box is what Overpass would read: not read live.
+    const corridor = {
+      id: "a4",
+      name: "a4",
+      detail: "main",
+      ring: [
+        [36, 32],
+        [36.05, 32],
+        [38.05, 34],
+        [38, 34],
+        [36, 32],
+      ],
+    };
+    const thin = new StreetNetworkService(c, noImport, undefined, db([corridor]));
+    expect(await thin.railArea("p1")).toBeNull();
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    // A box inside another is asked for once and adds no ground (a Full town in a Main roads polygon).
+    const { fetchImpl: f2, c: c2 } = client([XML]);
+    const nested = new StreetNetworkService(
+      c2,
+      noImport,
+      undefined,
+      db([square("a5", 36, 33, 0.9), square("a6", 36.2, 33.2, 0.3)]),
+    );
+    expect(await nested.railArea("p1")).toBe(XML);
+    const nestedAsk = decodeURIComponent(String(((f2.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(nestedAsk).toContain("33.00000,36.00000,33.90000,36.90000");
+    expect(nestedAsk).not.toContain("33.20000,36.20000");
+    // An Overpass answer that ran out of memory (200 with a remark) is an error, and is not kept.
+    const oom = `<osm version="0.6"><remark> runtime error: Query run out of memory using about 64 MB of RAM. </remark></osm>`;
+    const { c: c3 } = client([oom, XML]);
+    const failing = new StreetNetworkService(c3, noImport, undefined, db([square("a7", 37, 35, 0.2)]));
+    await expect(failing.railArea("p1")).rejects.toThrow(/run out of memory/);
+    expect(await failing.railArea("p1")).toBe(XML);
+    // An import is read first.
+    const withImport = {
+      railArea: async () => ({ xml: "<osm/>", importId: "i1" }),
+      onChange: () => {},
+    } as unknown as GeodataReader;
+    const s2 = new StreetNetworkService(c, withImport, undefined, db([square("a1", 36.2, 33.4, 0.2)]));
+    expect(await s2.railAreaWithImport("p1")).toEqual({ xml: "<osm/>", importId: "i1" });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for every railway, station and platform of the area's boxes with the railways' nodes", () => {
+    const q = railAreaQuery([[36.2, 33.4, 36.4, 33.6]]);
+    expect(q).toContain('way["railway"~"^(rail|light_rail|');
+    expect(q).toContain('node["railway"~"^(station|halt)$"](33.40000,36.20000,33.60000,36.40000)');
+    expect(q).toContain('way["public_transport"="platform"]');
+    expect(q).toContain("node(w.w)");
+    expect(q).toContain("[out:xml]");
   });
 
   it("only accepts an https Overpass endpoint", () => {

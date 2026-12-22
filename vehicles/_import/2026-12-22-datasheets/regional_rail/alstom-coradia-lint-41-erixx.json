@@ -1,0 +1,71 @@
+{
+  "id": "alstom-coradia-lint-41-erixx",
+  "mode": "regional_rail",
+  "category": "dmu",
+  "name": "Coradia LINT 41",
+  "variant": "erixx (2-car)",
+  "family": "Coradia LINT",
+  "producer": "Alstom",
+  "manufacturerCountry": "Germany",
+  "dimensions": {
+    "lengthM": 41.81,
+    "widthM": 2.75,
+    "heightM": 4.34,
+    "floorHeightMm": 598,
+    "axleLoadT": 18,
+    "minCurveRadiusM": 125
+  },
+  "consist": {
+    "cars": 2
+  },
+  "capacity": {
+    "seated": 106,
+    "standing": 120
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "accelerationMs2": 0.6,
+    "decelerationMs2": 1.1
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 1600
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "erixx (Lower Saxony)"
+  ],
+  "sources": [
+    {
+      "url": "https://de.wikipedia.org/wiki/Alstom_Coradia_LINT",
+      "title": "Alstom Coradia LINT",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "LINT 41 infobox read directly, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.floorHeightMm",
+        "dimensions.axleLoadT",
+        "dimensions.minCurveRadiusM",
+        "consist.cars",
+        "capacity.seated",
+        "capacity.standing",
+        "performance.accelerationMs2",
+        "performance.decelerationMs2",
+        "energy.supply",
+        "energy.fuelL",
+        "infrastructure.gaugeMm",
+        "performance.maxSpeedKmh"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Two-car diesel-mechanical DMU on a Jacobs bogie (B'2'B'). Seats 106 plus 23 folding seats and about 120 standing places, as given for the erixx units. Length 41.81 m for DB class 648 (42.17 m for later builds); fuel 2 x 800 L; empty mass 63.5-79 t by version, so left empty. Top speed is 120-140 km/h by order; the lower value is used. Engine power differs by order (2 x 315 to 2 x 400 kW), so left empty. Low floor 598 mm (780 mm on LINT 41/H).",
+  "livery": null
+}

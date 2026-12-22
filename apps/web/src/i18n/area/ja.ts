@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaJa = {
   "aw.title": "プロジェクト範囲",
   "aw.editing": "{name} の範囲を編集中",
-  "aw.search": "地図を移動する場所を検索（例: ホムス）",
+  "aw.search": "ホムスなどの場所を検索して移動し、その OSM 地域を一覧表示します",
   "aw.tools": "描画ツール",
   "aw.draw": "ポリゴンを描く",
   "aw.osm": "OSM地域",
@@ -44,6 +44,11 @@ export const areaJa = {
   "aw.selectHint": "地図上にプロジェクトの境界を描きます。地図データはその内側だけダウンロードします。",
   "aw.change": "範囲を変更",
   "aw.download": "地図データ約 {mb} MB",
+  "aw.downloadNow": "地図データを今すぐダウンロード",
+  "aw.downloadNowHelp": "ツールは道路、鉄道、建物をプロジェクト自身のコピーから読み込みます。",
+  "aw.liveOnlyHelp":
+    "代わりにツールは OpenStreetMap をライブで読み込みます。遅く、サービスが混雑していると失敗することがあります。あとで「地図データ」からダウンロードできます。",
+  "aw.liveOnly": "地図データをライブで読み込み",
   "aw.outline": "プロジェクト範囲の輪郭",
   "aw.prefsIntro":
     "プロジェクトの周りに描いたポリゴンです。地図データはその内側だけ、各ポリゴンの詳細度でダウンロードします。",

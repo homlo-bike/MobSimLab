@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaIg = {
   "aw.title": "Mpaghara ọrụ",
   "aw.editing": "Na-edezi mpaghara {name}",
-  "aw.search": "Chọọ ebe iji bugharịa maapụ, dịka Homs",
+  "aw.search": "Chọọ ebe, dịka Homs, ka ịga ebe ahụ ma depụta mpaghara OSM ya",
   "aw.tools": "Ngwá ọrụ ise ihe",
   "aw.draw": "See ọtụtụ akụkụ",
   "aw.osm": "Mpaghara OSM",
@@ -44,6 +44,12 @@ export const areaIg = {
   "aw.selectHint": "See oke ọrụ ahụ na maapụ. A na-ebudata data maapụ naanị n'ime ha.",
   "aw.change": "Gbanwee mpaghara",
   "aw.download": "ihe dị ka MB {mb} nke data maapụ",
+  "aw.downloadNow": "Budata data maapụ ugbu a",
+  "aw.downloadNowHelp":
+    "Mgbe ahụ ngwaọrụ na-agụ okporo ụzọ, ụzọ ụgbọ oloko na ụlọ site na mbipụta nke ọrụ ahụ n'onwe ya.",
+  "aw.liveOnlyHelp":
+    "Kama nke ahụ ngwaọrụ na-agụ OpenStreetMap ozugbo: ọ na-adị nwayọ, ọ nwekwara ike ịda mgbe ọrụ ahụ jupụtara. Ị nwere ike ibudata ya emesia na Data maapụ.",
+  "aw.liveOnly": "a na-agụ data maapụ ozugbo",
   "aw.outline": "Ụdị mpaghara ọrụ",
   "aw.prefsIntro":
     "Ọdịdị e sere gburugburu ọrụ ahụ. A na-ebudata data maapụ naanị n'ime ha, n'ọkwa nkọwa nke ọdịdị ọ bụla.",
