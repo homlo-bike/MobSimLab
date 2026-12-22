@@ -86,64 +86,6 @@
       "sources": [
         "wp-m5-amsterdam-metro"
       ]
-    },
-    "sections": {
-      "value": [
-        {
-          "length": 20.096,
-          "wheels": [
-            2.9,
-            17.746
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 18.49,
-          "wheels": [
-            2.35,
-            16.14
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 18.49,
-          "wheels": [
-            2.35,
-            16.14
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 18.49,
-          "wheels": [
-            2.35,
-            16.14
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 18.49,
-          "wheels": [
-            2.35,
-            16.14
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 20.096,
-          "wheels": [
-            2.35,
-            17.196
-          ]
-        }
-      ],
-      "unit": "m",
-      "assumed": false,
-      "basis": "documented",
-      "sources": [
-        "wikimedia-commons-gvb-m5-107-108-and-109-110-line-53-vense"
-      ],
-      "rationale": "No dimensioned drawing found (searched Alstom, GVB, TenderNed, Railway Gazette). Car lengths as catalogued less the open gangway; bogie centres read off side photos against those lengths. Six cars on their own bogies, open gangways."
     }
   },
   "doorsPerSide": {

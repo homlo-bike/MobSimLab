@@ -43,6 +43,15 @@
       "wp-sydney-metro-metropolis-stock"
     ]
   },
+  "floorHeight": {
+    "value": 1200,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-environmental-product-declaration-sydney"
+    ]
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -68,64 +77,6 @@
       "sources": [
         "wp-sydney-metro-metropolis-stock"
       ]
-    },
-    "sections": {
-      "value": [
-        {
-          "length": 20.03,
-          "wheels": [
-            4.2,
-            17.65
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 19.81,
-          "wheels": [
-            2.38,
-            17.43
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 19.81,
-          "wheels": [
-            2.38,
-            17.43
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 19.81,
-          "wheels": [
-            2.38,
-            17.43
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 19.81,
-          "wheels": [
-            2.38,
-            17.43
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 20.03,
-          "wheels": [
-            2.38,
-            15.83
-          ]
-        }
-      ],
-      "unit": "m",
-      "assumed": false,
-      "basis": "documented",
-      "sources": [
-        "wikimedia-commons-sydney-metro-set-at-chatswood-2019-side"
-      ],
-      "rationale": "No dimensioned drawing found (searched Alstom, Sydney Metro, Transport for NSW). Car lengths as catalogued less the open gangway; bogie centres read off side photos against those lengths. Six cars on their own bogies, open gangways."
     }
   },
   "doorsPerSide": {
