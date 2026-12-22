@@ -1,9 +1,10 @@
 """Read body sections and wheels out of a side-view SVG and compare them with ``consist.sections``.
 
 A side view (vehicles/_schematics/README.md) draws each body section as shapes clipped by one
-``clipPath``, and each wheel as a ``circle`` (with a smaller hub circle on top). Rail bogies have a frame
-drawn as a ``rect`` filled ``#3a3a3a`` with a stroke around their wheels. ``<use>`` copies and
-``translate``/``scale`` transforms are followed, so repeated middle cars count once per copy.
+``clipPath`` (or, unclipped, as a ``line-colour`` rect at least 40 % of the drawing's height), and
+each wheel as a ``circle`` (with a smaller hub circle on top). Rail bogies have a frame drawn as a
+``rect`` filled ``#3a3a3a`` with a stroke around their wheels. ``<use>`` copies and ``translate``,
+``scale`` and unskewed ``matrix`` transforms are followed, so repeated middle cars count once per copy.
 
 Only x matters here: 1 SVG unit is 1 mm along the vehicle, from the front (x = 0).
 """
@@ -164,7 +165,9 @@ def _bogies(wheels: list[float], frames: list[tuple[float, float]]) -> list[floa
     return sorted(sum(g) / len(g) for g in [*groups.values(), *loose])
 
 
-def layout(sections: list[dict[str, Any]], gaps: list[float]) -> tuple[list[tuple[float, float]], list[float]]:
+def layout(
+    sections: list[dict[str, Any]], gaps: list[float]
+) -> tuple[list[tuple[float, float]], list[float]]:
     """Place ``consist.sections`` along the vehicle with the given joint gaps (m).
 
     Returns each section's start and end and every wheel, own or Jacobs (centred in its joint), in m.
@@ -203,7 +206,9 @@ def _compare(sections: list[dict[str, Any]], view: SideView, tol: float) -> list
     gaps are taken from the drawing, so a different bellows width does not shift every later section.
     """
     if len(sections) != len(view.sections):
-        return [f"the side view has {len(view.sections)} body sections; consist.sections lists {len(sections)}"]
+        return [
+            f"the side view has {len(view.sections)} body sections; consist.sections lists {len(sections)}"
+        ]
     drawn = [(a / 1000, b / 1000) for a, b in view.sections]
     # Couplers or buffers drawn beyond the end bodies belong to the end sections (README, Sections).
     drawn[0] = (0.0, drawn[0][1])
@@ -212,7 +217,10 @@ def _compare(sections: list[dict[str, Any]], view: SideView, tol: float) -> list
     out = []
     for i, (sec, (a, b)) in enumerate(zip(sections, drawn, strict=True)):
         if abs(sec["length"] - (b - a)) > tol:
-            out.append(f"section {i + 1} is {b - a:.3f} m long in the side view; consist.sections says {sec['length']}")
+            out.append(
+                f"section {i + 1} is {b - a:.3f} m long in the side view; "
+                f"consist.sections says {sec['length']}"
+            )
     _, wheels = layout(sections, gaps)
     seen = [w / 1000 for w in view.wheels]
     if len(wheels) != len(seen):

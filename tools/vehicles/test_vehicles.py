@@ -245,6 +245,7 @@ def test_schematic_on_a_vehicle_without_length_is_reported_not_crashed(repo: Pat
 
 def test_sections_must_add_up_and_keep_wheels_inside(repo: Path) -> None:
     f = first(repo)
+    edit(f, lambda r: r.pop("schematic", None))  # made-up sections; the side-view match is tested apart
     rec = json.loads(f.read_text(encoding="utf-8"))
     length, sources = rec["length"]["value"], rec["length"]["sources"]
     front, rear = round(length * 0.6, 3), round(length * 0.4 - 0.8, 3)

@@ -10,8 +10,9 @@ Fails if any catalogue file:
 - points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
   ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox), or
   whose references are only Wikipedia or Wikimedia pages;
-- lists ``consist.sections`` that do not add up to its length, put a wheel outside its section, or
-  miss a joint between sections;
+- lists ``consist.sections`` that do not add up to its length, put a wheel outside its section,
+  miss a joint between sections, or do not match its side view (section count, section lengths and
+  bogie or axle positions, within 0.15 m);
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
   places may be assumed with a range and rationale).
 
@@ -39,6 +40,7 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).parent))
 from catalogue import MODE_FOLDERS, core_gaps  # noqa: E402
+from side_view import ROAD_MODES, compare, read_side_view  # noqa: E402
 
 SUPPLY_SYSTEMS = "assumptions/supply-systems.yaml"
 REGISTERS = ("vehicles/_sources/sources.yaml", "assumptions/sources.yaml")
@@ -222,6 +224,18 @@ def check_sections(rec: dict[str, Any]) -> list[str]:
     return out
 
 
+def check_sections_match_view(svg: Path, rec: dict[str, Any]) -> list[str]:
+    """Compare consist.sections with the sections and wheels drawn in the side view."""
+    sections = ((rec.get("consist") or {}).get("sections") or {}).get("value")
+    if not sections:
+        return []
+    try:
+        view = read_side_view(svg, rec.get("mode") in ROAD_MODES)
+    except ValueError as e:
+        return [f"side view not compared with consist.sections: {e}"]
+    return [f"consist.sections: {p}" for p in compare(sections, view)]
+
+
 def check(root: Path) -> list[str]:
     """Run every check on the catalogue under ``root``; return the problems found."""
     schema = json.loads((root / "vehicles/schema/vehicle.schema.json").read_text(encoding="utf-8"))
@@ -255,7 +269,8 @@ def check(root: Path) -> list[str]:
                     if s not in supply_ids
                 ]
             out += check_derived(rec)
-            out += check_sections(rec)
+            section_problems = check_sections(rec)
+            out += section_problems
             if "schematic" in rec:
                 svg = rec["schematic"]["file"]
                 if not (root / svg).is_file():
@@ -263,7 +278,10 @@ def check(root: Path) -> list[str]:
                 elif Path(svg).stem != path.stem:
                     out.append(f"schematic {svg} is not named {path.stem}.svg")
                 else:
-                    out += check_svg(root / svg, rec)
+                    svg_problems = check_svg(root / svg, rec)
+                    out += svg_problems
+                    if not svg_problems and not section_problems:
+                        out += check_sections_match_view(root / svg, rec)
                 if not any(not _wiki(u) for u in rec["schematic"].get("references", [])):
                     out.append(
                         "schematic references are only Wikipedia or Wikimedia; add the drawings, data "
