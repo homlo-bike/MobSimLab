@@ -22,7 +22,9 @@ be compared at the same scale.
   3 700 (metro) or 4 000 (other trains) and say so in the note (below).
 - Rail top or road surface is the bottom edge (y = height). Wheels touch it. Nothing is drawn outside the
   viewBox: a lowered pantograph, roof equipment or trolley poles stay within `height`.
-- **Rail vehicles:** cab A on the **left**.
+- **Rail vehicles with doors on both sides:** cab A on the **left**.
+- **Single-ended rail vehicles with doors on one side only** (many trams): drawn from the door side, like
+  road vehicles, so a tram for right-hand running faces **right** (cab A at the right edge).
 - **Road vehicles:** drawn from the **door (kerb) side**, the side passengers board from. A vehicle built
   for right-hand traffic therefore faces **right** (front at the right edge); one built for left-hand
   traffic (UK, Ireland, Hong Kong, Singapore, Japan, …) faces **left**. A bus never shows doors on its
@@ -59,8 +61,8 @@ Flat, simplified side elevation, like a fleet diagram. Same look for every vehic
 | Window glass, windscreen | `#1f2a36` | none |
 | Doors | `#3a4656`, leaf outlines `#cfd4d9` 40, centre line `#111111` 25 | |
 | Door threshold marker | `#e8b400`, 40 high, at floor height | |
-| Bogie frames, underframe, skirts | `#3a3a3a` | none |
-| Wheels | `#1b1b1b`, hub `#8a8a8a` | none |
+| Bogie frames, underframe, skirts | `#3a3a3a` | `#8a8a8a`, 25 on bogie frames and the underframe (so they read on the dark panel); skirts none |
+| Wheels | `#1b1b1b`, hub `#8a8a8a` | rim `#8a8a8a`, 30 (so they read on the dark panel) |
 | Roof equipment, pantograph, poles | `#9aa0a6`, lines `#222222` 50 | |
 | Articulation bellows | `#444444`, folds `#222222` 18 | |
 
@@ -106,7 +108,7 @@ person, or a separate Claude session or subagent given only the files below, not
 
    | # | Item |
    |---|------|
-   | 1 | Direction and side: rail cab A left; road vehicles from the door side, facing the right way for their traffic side |
+   | 1 | Direction and side: double-sided rail vehicles cab A left; road vehicles and one-sided trams from the door side, facing the right way for their traffic side |
    | 2 | Length, height and proportions match the facts; nothing clipped at the edges |
    | 3 | Number of cars, sections and articulations, and where the joints sit |
    | 4 | Passenger doors: count per side as in `doorsPerSide`, and their positions and widths (single or double) as in the references |
