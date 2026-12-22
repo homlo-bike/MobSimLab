@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201400 3860">
 <title>CRRC CRH6A (8-car (4M4T))</title>
-<rect x="24949" y="310" width="580" height="2600" fill="#444444"/>
-<rect x="50103" y="310" width="580" height="2600" fill="#444444"/>
-<rect x="75256" y="310" width="580" height="2600" fill="#444444"/>
-<rect x="100410" y="310" width="580" height="2600" fill="#444444"/>
-<rect x="125564" y="310" width="580" height="2600" fill="#444444"/>
-<rect x="150717" y="310" width="580" height="2600" fill="#444444"/>
-<rect x="175871" y="310" width="580" height="2600" fill="#444444"/>
+<rect x="24949" y="500" width="580" height="2410" fill="#444444"/>
+<rect x="50103" y="500" width="580" height="2410" fill="#444444"/>
+<rect x="75256" y="500" width="580" height="2410" fill="#444444"/>
+<rect x="100410" y="500" width="580" height="2410" fill="#444444"/>
+<rect x="125564" y="500" width="580" height="2410" fill="#444444"/>
+<rect x="150717" y="500" width="580" height="2410" fill="#444444"/>
+<rect x="175871" y="500" width="580" height="2410" fill="#444444"/>
 <g transform="matrix(-1 0 0 1 25239 0)">
-<clipPath id="crrc_crh6a-8-car-c1"><path d="M550,60 L22239,60 C22939,60 23339,210 23589,510 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c1"><path d="M550,250 L22239,250 C22939,250 23339,380 23589,610 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c1)">
-<rect x="200" y="0" width="25089" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="25089" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="25089" height="300" fill="#9aa0a6"/>
 <path d="M24539,1860 C24039,1760 23639,1610 23189,1360 L22639,360 L22639,-240 L24739,-240 Z" fill="#1f2a36"/>
 <path d="M24539,1860 C23939,2160 23739,2710 23939,3160" fill="none" stroke="#1f2933" stroke-width="25"/>
@@ -32,18 +32,17 @@
 <line x1="18900" y1="1760" x2="18900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="20639" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L22239,60 C22939,60 23339,210 23589,510 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="12095" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="12745" y1="2610" x2="12745" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="12245" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="12905" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="12095" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="3348" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="3998" y1="2610" x2="3998" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="3498" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4158" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="3348" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L22239,250 C22939,250 23339,380 23589,610 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="12245" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="12545" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="12245" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="3498" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3798" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="3498" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19889" y="660" width="600" height="1900" fill="#e8eaed" class="line-colour" stroke="#9aa0a6" stroke-width="30"/>
+<rect x="19989" y="810" width="400" height="500" fill="#1f2a36" rx="50"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<rect x="12739" y="80" width="9000" height="170" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
 <rect x="18889" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="19189" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="19189" cy="3415" r="145" fill="#8a8a8a"/>
@@ -56,9 +55,9 @@
 <circle cx="4189" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(25239 0)">
-<clipPath id="crrc_crh6a-8-car-c2"><path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c2"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c2)">
-<rect x="200" y="0" width="24754" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="24754" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="24754" height="300" fill="#9aa0a6"/>
 <rect x="200" y="1010" width="24754" height="750" fill="#1f2a36"/>
 <line x1="900" y1="1760" x2="900" y2="1010" stroke="#3a4656" stroke-width="40"/>
@@ -78,18 +77,15 @@
 <line x1="21900" y1="1760" x2="21900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="24754" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="4531" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5181" y1="2610" x2="5181" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="4681" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="5341" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4531" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="19323" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="19973" y1="2610" x2="19973" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="19473" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="20133" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="19323" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="4681" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4981" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="4681" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19473" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19773" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
 <rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
@@ -102,9 +98,9 @@
 <circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(50393 0)">
-<clipPath id="crrc_crh6a-8-car-c3"><path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c3"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c3)">
-<rect x="200" y="0" width="24754" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="24754" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="24754" height="300" fill="#9aa0a6"/>
 <rect x="200" y="1010" width="24754" height="750" fill="#1f2a36"/>
 <line x1="900" y1="1760" x2="900" y2="1010" stroke="#3a4656" stroke-width="40"/>
@@ -124,18 +120,15 @@
 <line x1="21900" y1="1760" x2="21900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="24754" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="4531" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5181" y1="2610" x2="5181" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="4681" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="5341" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4531" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="19323" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="19973" y1="2610" x2="19973" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="19473" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="20133" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="19323" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="4681" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4981" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="4681" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19473" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19773" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
 <rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
@@ -148,9 +141,9 @@
 <circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(75546 0)">
-<clipPath id="crrc_crh6a-8-car-c4"><path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c4"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c4)">
-<rect x="200" y="0" width="24754" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="24754" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="24754" height="300" fill="#9aa0a6"/>
 <rect x="200" y="1010" width="24754" height="750" fill="#1f2a36"/>
 <line x1="900" y1="1760" x2="900" y2="1010" stroke="#3a4656" stroke-width="40"/>
@@ -170,20 +163,16 @@
 <line x1="21900" y1="1760" x2="21900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="24754" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="4531" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5181" y1="2610" x2="5181" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="4681" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="5341" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4531" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="19323" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="19973" y1="2610" x2="19973" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="19473" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="20133" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="19323" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="11077" y="-50" width="3000" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="11577,-70 13377,-110 12177,-140" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="4681" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4981" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="4681" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19473" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19773" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="11077" y="140" width="3000" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="11577,120 13377,80 12177,50" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
@@ -196,9 +185,9 @@
 <circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(100700 0)">
-<clipPath id="crrc_crh6a-8-car-c5"><path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c5"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c5)">
-<rect x="200" y="0" width="24754" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="24754" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="24754" height="300" fill="#9aa0a6"/>
 <rect x="200" y="1010" width="24754" height="750" fill="#1f2a36"/>
 <line x1="900" y1="1760" x2="900" y2="1010" stroke="#3a4656" stroke-width="40"/>
@@ -218,18 +207,15 @@
 <line x1="21900" y1="1760" x2="21900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="24754" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="4531" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5181" y1="2610" x2="5181" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="4681" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="5341" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4531" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="19323" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="19973" y1="2610" x2="19973" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="19473" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="20133" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="19323" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="4681" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4981" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="4681" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19473" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19773" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
 <rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
@@ -242,9 +228,9 @@
 <circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(125854 0)">
-<clipPath id="crrc_crh6a-8-car-c6"><path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c6"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c6)">
-<rect x="200" y="0" width="24754" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="24754" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="24754" height="300" fill="#9aa0a6"/>
 <rect x="200" y="1010" width="24754" height="750" fill="#1f2a36"/>
 <line x1="900" y1="1760" x2="900" y2="1010" stroke="#3a4656" stroke-width="40"/>
@@ -264,20 +250,16 @@
 <line x1="21900" y1="1760" x2="21900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="24754" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="4531" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5181" y1="2610" x2="5181" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="4681" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="5341" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4531" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="19323" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="19973" y1="2610" x2="19973" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="19473" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="20133" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="19323" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="11077" y="-50" width="3000" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="11577,-70 13377,-110 12177,-140" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="4681" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4981" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="4681" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19473" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19773" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="11077" y="140" width="3000" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="11577,120 13377,80 12177,50" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
@@ -290,9 +272,9 @@
 <circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(151007 0)">
-<clipPath id="crrc_crh6a-8-car-c7"><path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c7"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c7)">
-<rect x="200" y="0" width="24754" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="24754" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="24754" height="300" fill="#9aa0a6"/>
 <rect x="200" y="1010" width="24754" height="750" fill="#1f2a36"/>
 <line x1="900" y1="1760" x2="900" y2="1010" stroke="#3a4656" stroke-width="40"/>
@@ -312,18 +294,15 @@
 <line x1="21900" y1="1760" x2="21900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="24754" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L24604,60 Q24904,60 24904,360 L24904,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="4531" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5181" y1="2610" x2="5181" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="4681" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="5341" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4531" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="19323" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="19973" y1="2610" x2="19973" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="19473" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="20133" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="19323" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="4681" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4981" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="4681" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19473" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19773" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
 <rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
@@ -336,9 +315,9 @@
 <circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
 </g>
 <g transform="translate(176161 0)">
-<clipPath id="crrc_crh6a-8-car-c8"><path d="M550,60 L22239,60 C22939,60 23339,210 23589,510 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,360 Q250,60 550,60 Z"/></clipPath>
+<clipPath id="crrc_crh6a-8-car-c8"><path d="M550,250 L22239,250 C22939,250 23339,380 23589,610 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
 <g clip-path="url(#crrc_crh6a-8-car-c8)">
-<rect x="200" y="0" width="25089" height="3860" fill="#e8eaed" class="line-colour"/>
+<rect x="200" y="190" width="25089" height="3670" fill="#e8eaed" class="line-colour"/>
 <rect x="200" y="2870" width="25089" height="300" fill="#9aa0a6"/>
 <path d="M24539,1860 C24039,1760 23639,1610 23189,1360 L22639,360 L22639,-240 L24739,-240 Z" fill="#1f2a36"/>
 <path d="M24539,1860 C23939,2160 23739,2710 23939,3160" fill="none" stroke="#1f2933" stroke-width="25"/>
@@ -360,18 +339,17 @@
 <line x1="18900" y1="1760" x2="18900" y2="1010" stroke="#3a4656" stroke-width="40"/>
 <rect x="200" y="1870" width="20639" height="90" fill="#5b6670"/>
 </g>
-<path d="M550,60 L22239,60 C22939,60 23339,210 23589,510 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,360 Q250,60 550,60 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="12095" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="12745" y1="2610" x2="12745" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="12245" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="12905" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="12095" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="3348" y="610" width="1300" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="3998" y1="2610" x2="3998" y2="610" stroke="#111111" stroke-width="30"/>
-<rect x="3498" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="4158" y="810" width="340" height="750" fill="#1f2a36" rx="50"/>
-<rect x="3348" y="2610" width="1300" height="40" fill="#e8b400"/>
-<rect x="2750" y="-60" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<path d="M550,250 L22239,250 C22939,250 23339,380 23589,610 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,550 Q250,250 550,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="12245" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="12545" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="12245" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="3498" y="610" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3798" y="810" width="400" height="750" fill="#1f2a36" rx="50"/>
+<rect x="3498" y="2610" width="1000" height="40" fill="#e8b400"/>
+<rect x="19889" y="660" width="600" height="1900" fill="#e8eaed" class="line-colour" stroke="#9aa0a6" stroke-width="30"/>
+<rect x="19989" y="810" width="400" height="500" fill="#1f2a36" rx="50"/>
+<rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
+<rect x="12739" y="80" width="9000" height="170" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
 <rect x="18889" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="19189" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="19189" cy="3415" r="145" fill="#8a8a8a"/>

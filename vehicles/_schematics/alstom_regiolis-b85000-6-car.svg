@@ -33,7 +33,7 @@
 <rect x="9906" y="1845" width="360" height="850" fill="#1f2a36" rx="50"/>
 <rect x="9106" y="3695" width="1300" height="40" fill="#e8b400"/>
 <rect x="1725" y="95" width="7000" height="350" fill="#9aa0a6" rx="100" stroke="#222222" stroke-width="40"/>
-<rect x="4725" y="-25" width="500" height="120" fill="#3a3a3a"/>
+<rect x="4725" y="0" width="500" height="95" fill="#3a3a3a"/>
 </g>
 <g transform="translate(21404 0)">
 <clipPath id="alstom_regiolis-b85000-6-car-c2"><path d="M525,445 L16268,445 Q16568,445 16568,745 L16568,3845 L225,3845 L225,745 Q225,445 525,445 Z"/></clipPath>
@@ -151,7 +151,7 @@
 <rect x="9906" y="1845" width="360" height="850" fill="#1f2a36" rx="50"/>
 <rect x="9106" y="3695" width="1300" height="40" fill="#e8b400"/>
 <rect x="1725" y="95" width="7000" height="350" fill="#9aa0a6" rx="100" stroke="#222222" stroke-width="40"/>
-<rect x="4725" y="-25" width="500" height="120" fill="#3a3a3a"/>
+<rect x="4725" y="0" width="500" height="95" fill="#3a3a3a"/>
 </g>
 <rect x="1350" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="1850" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>

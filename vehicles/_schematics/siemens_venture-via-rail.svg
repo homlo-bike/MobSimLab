@@ -28,7 +28,7 @@
 <line x1="19313" y1="548" x2="19313" y2="148" stroke="#8a8a8a" stroke-width="25"/>
 <line x1="19793" y1="548" x2="19793" y2="148" stroke="#8a8a8a" stroke-width="25"/>
 <line x1="20273" y1="548" x2="20273" y2="148" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="12493" y="-72" width="1200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="12493" y="0" width="1200" height="118" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <path d="M8200,3268 L8600,3918 L14600,3918 L15000,3268 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="3250" y="3388" width="3900" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="3850" cy="3758" r="485.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
@@ -194,9 +194,6 @@
 <rect x="126393" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="126625" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="126393" y="2972" width="864" height="40" fill="#e8b400"/>
-<rect x="147301" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="147533" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
-<rect x="147301" y="2972" width="864" height="40" fill="#e8b400"/>
 <rect x="127047" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="127647" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="127647" cy="3808" r="160" fill="#8a8a8a"/>

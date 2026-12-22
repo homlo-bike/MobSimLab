@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80700 4000">
+<title>Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car))</title>
+<rect x="20880" y="950" width="600" height="1900" fill="#444444"/>
+<rect x="36480" y="950" width="600" height="1900" fill="#444444"/>
+<rect x="43650" y="950" width="600" height="1900" fill="#444444"/>
+<rect x="59210" y="950" width="600" height="1900" fill="#444444"/>
+<rect x="37010" y="240" width="6740" height="2840" fill="#d5d8dc" stroke="#1f2933" stroke-width="30"/>
+<polygon points="39010,3080 41750,3080 41150,3720 39610,3720" fill="#c4c8cd" stroke="#1f2933" stroke-width="25"/>
+<rect x="37770" y="1110" width="2330" height="1560" fill="#c4c8cd" stroke="#1f2933" stroke-width="30" rx="120"/>
+<rect x="37830" y="2240" width="2210" height="430" fill="#2b2f33"/>
+<rect x="37850" y="1170" width="2170" height="360" fill="#2b2f33"/>
+<rect x="38420" y="1830" width="450" height="190" fill="none" stroke="#1f2933" stroke-width="25"/>
+<rect x="40560" y="1110" width="2350" height="1560" fill="#c4c8cd" stroke="#1f2933" stroke-width="30" rx="120"/>
+<rect x="40620" y="2240" width="2230" height="430" fill="#2b2f33"/>
+<rect x="40640" y="1170" width="2190" height="360" fill="#2b2f33"/>
+<rect x="41210" y="1830" width="450" height="190" fill="none" stroke="#1f2933" stroke-width="25"/>
+<rect x="37240" y="1340" width="300" height="500" fill="#c4c8cd" stroke="#1f2933" stroke-width="25" rx="150"/>
+<rect x="43140" y="1340" width="300" height="500" fill="#c4c8cd" stroke="#1f2933" stroke-width="25" rx="150"/>
+<rect x="37610" y="370" width="2100" height="300" fill="#2b2f33"/>
+<rect x="41050" y="370" width="2100" height="300" fill="#2b2f33"/>
+<rect x="40200" y="3000" width="800" height="400" fill="none" stroke="#1f2933" stroke-width="25" rx="100"/>
+<g>
+<clipPath id="stadler_flirt-bmu-greater-anglia-4-car-c1"><path d="M570,3440 L570,2670 L750,1980 L1250,1340 L2030,610 L2940,240 L3200,240 L20750,650 Q20950,650 20950,850 L20950,3080 L19100,3080 L18800,3330 L8350,3330 L8050,3080 L3480,3080 L3480,3490 L1900,3490 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-bmu-greater-anglia-4-car-c1)">
+<rect x="-50" y="0" width="21050" height="4000" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="860" width="21050" height="40" fill="#5b6670"/>
+<polygon points="560,2500 760,1920 1260,1280 2050,550 2400,430 1500,1300 900,2000 700,2500" fill="#1f2a36"/>
+<polygon points="1390,1800 2390,1560 2390,1020 1800,1020" fill="#1f2a36"/>
+</g>
+<path d="M570,3440 L570,2670 L750,1980 L1250,1340 L2030,610 L2940,240 L3200,240 L20750,650 Q20950,650 20950,850 L20950,3080 L19100,3080 L18800,3330 L8350,3330 L8050,3080 L3480,3080 L3480,3490 L1900,3490 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="3040" width="600" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<rect x="2920" y="920" width="530" height="2010" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="3000" y="960" width="370" height="560" fill="#1f2a36" rx="60"/>
+<rect x="6420" y="1320" width="1390" height="800" fill="#1f2a36" rx="150"/>
+<rect x="8210" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="11800" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="13580" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="15370" y="1320" width="1390" height="980" fill="#1f2a36" rx="150"/>
+<rect x="17140" y="1320" width="1410" height="980" fill="#1f2a36" rx="150"/>
+<rect x="18970" y="1320" width="1370" height="980" fill="#1f2a36" rx="150"/>
+<rect x="9900" y="1000" width="1600" height="2040" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10700" y1="3040" x2="10700" y2="1000" stroke="#111111" stroke-width="30"/>
+<rect x="10110" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="10870" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="9900" y="3040" width="1600" height="40" fill="#e8b400"/>
+<rect x="3200" y="290" width="4100" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="7350" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="9150" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="10950" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="12750" y="290" width="1750" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="14550" y="290" width="6350" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="3630" y="3130" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="4130" cy="3565" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4130" cy="3565" r="150" fill="#8a8a8a"/>
+<circle cx="6830" cy="3565" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="6830" cy="3565" r="150" fill="#8a8a8a"/>
+</g>
+<clipPath id="stadler_flirt-bmu-greater-anglia-4-car-c2"><path d="M21440,850 Q21440,650 21640,650 L36330,650 Q36530,650 36530,850 L36530,3080 L36530,3080 L36230,3330 L22040,3330 L21740,3080 L21440,3080 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-bmu-greater-anglia-4-car-c2)">
+<rect x="-50" y="0" width="36630" height="4000" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="860" width="36630" height="40" fill="#5b6670"/>
+</g>
+<path d="M21440,850 Q21440,650 21640,650 L36330,650 Q36530,650 36530,850 L36530,3080 L36530,3080 L36230,3330 L22040,3330 L21740,3080 L21440,3080 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="22030" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="23810" y="1320" width="1390" height="980" fill="#1f2a36" rx="150"/>
+<rect x="27370" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="29160" y="1320" width="1420" height="980" fill="#1f2a36" rx="150"/>
+<rect x="32750" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="34530" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="30850" y="1000" width="1600" height="2040" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="31650" y1="3040" x2="31650" y2="1000" stroke="#111111" stroke-width="30"/>
+<rect x="31060" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="31820" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="30850" y="3040" width="1600" height="40" fill="#e8b400"/>
+<rect x="22640" y="290" width="2260" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="24900" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="26700" y="290" width="5000" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="31750" y="290" width="1850" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="33600" y="290" width="2780" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="29500" y="190" width="3500" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<rect x="22340" y="500" width="1000" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<polyline points="22840,470 21440,230 20640,180" fill="none" stroke="#222222" stroke-width="60"/>
+<rect x="20290" y="130" width="700" height="80" fill="#222222"/>
+<clipPath id="stadler_flirt-bmu-greater-anglia-4-car-c3"><path d="M44200,850 Q44200,650 44400,650 L59060,650 Q59260,650 59260,850 L59260,3080 L59260,3080 L58960,3330 L44800,3330 L44500,3080 L44200,3080 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-bmu-greater-anglia-4-car-c3)">
+<rect x="-50" y="0" width="59360" height="4000" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="860" width="59360" height="40" fill="#5b6670"/>
+</g>
+<path d="M44200,850 Q44200,650 44400,650 L59060,650 Q59260,650 59260,850 L59260,3080 L59260,3080 L58960,3330 L44800,3330 L44500,3080 L44200,3080 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="44770" y="1320" width="1390" height="980" fill="#1f2a36" rx="150"/>
+<rect x="46560" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="50150" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="51930" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="53730" y="1320" width="1390" height="980" fill="#1f2a36" rx="150"/>
+<rect x="55500" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="57270" y="1320" width="1390" height="980" fill="#1f2a36" rx="150"/>
+<rect x="48250" y="1000" width="1600" height="2040" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="49050" y1="3040" x2="49050" y2="1000" stroke="#111111" stroke-width="30"/>
+<rect x="48460" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="49220" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="48250" y="3040" width="1600" height="40" fill="#e8b400"/>
+<rect x="44350" y="290" width="2150" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="46500" y="290" width="1680" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="48180" y="290" width="3520" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="51700" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="53500" y="290" width="2300" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="55800" y="290" width="2260" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="48180" y="190" width="3520" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<rect x="57360" y="500" width="1000" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<polyline points="57860,470 59260,230 60060,180" fill="none" stroke="#222222" stroke-width="60"/>
+<rect x="59710" y="130" width="700" height="80" fill="#222222"/>
+<g transform="matrix(-1 0 0 1 80700 0)">
+<clipPath id="stadler_flirt-bmu-greater-anglia-4-car-c4"><path d="M570,3440 L570,2670 L750,1980 L1250,1340 L2030,610 L2940,240 L3200,240 L20750,650 Q20950,650 20950,850 L20950,3080 L19100,3080 L18800,3330 L8350,3330 L8050,3080 L3480,3080 L3480,3490 L1900,3490 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-bmu-greater-anglia-4-car-c4)">
+<rect x="-50" y="0" width="21050" height="4000" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="860" width="21050" height="40" fill="#5b6670"/>
+<polygon points="560,2500 760,1920 1260,1280 2050,550 2400,430 1500,1300 900,2000 700,2500" fill="#1f2a36"/>
+<polygon points="1390,1800 2390,1560 2390,1020 1800,1020" fill="#1f2a36"/>
+</g>
+<path d="M570,3440 L570,2670 L750,1980 L1250,1340 L2030,610 L2940,240 L3200,240 L20750,650 Q20950,650 20950,850 L20950,3080 L19100,3080 L18800,3330 L8350,3330 L8050,3080 L3480,3080 L3480,3490 L1900,3490 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="3040" width="600" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<rect x="2920" y="920" width="530" height="2010" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="3000" y="960" width="370" height="560" fill="#1f2a36" rx="60"/>
+<rect x="6420" y="1320" width="1390" height="800" fill="#1f2a36" rx="150"/>
+<rect x="8210" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="11800" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="13580" y="1320" width="1400" height="980" fill="#1f2a36" rx="150"/>
+<rect x="15370" y="1320" width="1390" height="980" fill="#1f2a36" rx="150"/>
+<rect x="17140" y="1320" width="1410" height="980" fill="#1f2a36" rx="150"/>
+<rect x="18970" y="1320" width="1370" height="980" fill="#1f2a36" rx="150"/>
+<rect x="9900" y="1000" width="1600" height="2040" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10700" y1="3040" x2="10700" y2="1000" stroke="#111111" stroke-width="30"/>
+<rect x="10110" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="10870" y="1310" width="420" height="960" fill="#1f2a36" rx="150"/>
+<rect x="9900" y="3040" width="1600" height="40" fill="#e8b400"/>
+<rect x="3200" y="290" width="4100" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="7350" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="9150" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="10950" y="290" width="1800" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="12750" y="290" width="1750" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="14550" y="290" width="6350" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="3630" y="3130" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="4130" cy="3565" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4130" cy="3565" r="150" fill="#8a8a8a"/>
+<circle cx="6830" cy="3565" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="6830" cy="3565" r="150" fill="#8a8a8a"/>
+</g>
+<rect x="19330" y="3130" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="19830" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="19830" cy="3620" r="150" fill="#8a8a8a"/>
+<circle cx="22530" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="22530" cy="3620" r="150" fill="#8a8a8a"/>
+<rect x="34930" y="3130" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="35430" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="35430" cy="3620" r="150" fill="#8a8a8a"/>
+<circle cx="38130" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="38130" cy="3620" r="150" fill="#8a8a8a"/>
+<rect x="42100" y="3130" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="42600" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="42600" cy="3620" r="150" fill="#8a8a8a"/>
+<circle cx="45300" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="45300" cy="3620" r="150" fill="#8a8a8a"/>
+<rect x="57660" y="3130" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="58160" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="58160" cy="3620" r="150" fill="#8a8a8a"/>
+<circle cx="60860" cy="3620" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="60860" cy="3620" r="150" fill="#8a8a8a"/>
+</svg>

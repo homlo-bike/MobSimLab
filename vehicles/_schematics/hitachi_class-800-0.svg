@@ -9,8 +9,8 @@
 <g clip-path="url(#hitachi_class-800-0-c1)">
 <rect x="450" y="240" width="25450" height="3760" fill="#0B3D2E" class="line-colour"/>
 <path d="M25960,3400 L24915,3400 C24750,2800 24585,2300 24420,1900 L24530,1000 L25960,1000 Z" fill="#f2c500"/>
-<path d="M24475,2000 C23870,1700 23320,1350 22935,1100 C22770,850 22660,650 22660,500 L22660,0 L24200,0 Z" fill="#1f2a36"/>
-<path d="M23500,1450 C23200,1050 22850,920 22400,920 L22400,1450 Z" fill="#1f2a36"/>
+<path d="M24475,2000 C23870,1700 23320,1350 22935,1100 L22900,700 L22900,0 L24200,0 Z" fill="#1f2a36"/>
+<path d="M22750,1050 C22450,800 22050,750 21650,750 L21650,1200 C22050,1200 22450,1170 22750,1050 Z" fill="#1f2a36"/>
 <rect x="4335" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
 <rect x="6385" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
 <rect x="8435" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
@@ -20,8 +20,8 @@
 <line x1="450" y1="2500" x2="23250" y2="2500" stroke="#5b6670" stroke-width="40"/>
 </g>
 <path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="21450" y="750" width="700" height="2000" fill="#0B3D2E" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
-<rect x="21600" y="950" width="400" height="500" fill="#1f2a36" rx="50"/>
+<rect x="20750" y="750" width="700" height="2000" fill="#0B3D2E" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
+<rect x="20900" y="950" width="400" height="500" fill="#1f2a36" rx="50"/>
 <rect x="17400" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="17670" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
 <rect x="17400" y="2850" width="1000" height="40" fill="#e8b400"/>
@@ -31,11 +31,11 @@
 <rect x="12225" y="3100" width="4000" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="4577" y="180" width="3000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="5077,160 6877,110 5677,80" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="18050" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="18350" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="18350" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="20950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20950" cy="3555" r="145" fill="#8a8a8a"/>
+<rect x="19650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="19950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="19950" cy="3555" r="145" fill="#8a8a8a"/>
+<circle cx="22550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="22550" cy="3555" r="145" fill="#8a8a8a"/>
 <rect x="2050" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2350" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2350" cy="3555" r="145" fill="#8a8a8a"/>
@@ -167,8 +167,8 @@
 <g clip-path="url(#hitachi_class-800-0-c5)">
 <rect x="450" y="240" width="25450" height="3760" fill="#0B3D2E" class="line-colour"/>
 <path d="M25960,3400 L24915,3400 C24750,2800 24585,2300 24420,1900 L24530,1000 L25960,1000 Z" fill="#f2c500"/>
-<path d="M24475,2000 C23870,1700 23320,1350 22935,1100 C22770,850 22660,650 22660,500 L22660,0 L24200,0 Z" fill="#1f2a36"/>
-<path d="M23500,1450 C23200,1050 22850,920 22400,920 L22400,1450 Z" fill="#1f2a36"/>
+<path d="M24475,2000 C23870,1700 23320,1350 22935,1100 L22900,700 L22900,0 L24200,0 Z" fill="#1f2a36"/>
+<path d="M22750,1050 C22450,800 22050,750 21650,750 L21650,1200 C22050,1200 22450,1170 22750,1050 Z" fill="#1f2a36"/>
 <rect x="4335" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
 <rect x="6385" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
 <rect x="8435" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
@@ -178,8 +178,8 @@
 <line x1="450" y1="2500" x2="23250" y2="2500" stroke="#5b6670" stroke-width="40"/>
 </g>
 <path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="21450" y="750" width="700" height="2000" fill="#0B3D2E" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
-<rect x="21600" y="950" width="400" height="500" fill="#1f2a36" rx="50"/>
+<rect x="20750" y="750" width="700" height="2000" fill="#0B3D2E" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
+<rect x="20900" y="950" width="400" height="500" fill="#1f2a36" rx="50"/>
 <rect x="17400" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="17670" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
 <rect x="17400" y="2850" width="1000" height="40" fill="#e8b400"/>
@@ -189,11 +189,11 @@
 <rect x="8225" y="3100" width="4000" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="4577" y="180" width="3000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="5077,160 6877,110 5677,80" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="18050" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="18350" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="18350" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="20950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20950" cy="3555" r="145" fill="#8a8a8a"/>
+<rect x="19650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="19950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="19950" cy="3555" r="145" fill="#8a8a8a"/>
+<circle cx="22550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="22550" cy="3555" r="145" fill="#8a8a8a"/>
 <rect x="2050" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2350" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2350" cy="3555" r="145" fill="#8a8a8a"/>
