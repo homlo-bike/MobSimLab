@@ -85,8 +85,9 @@ def test_the_light_is_green_then_yellow_then_red_while_closed() -> None:
 
 def test_buses_and_cars_wait_at_the_closed_crossing(tmp_path: Path) -> None:
     pytest.importorskip("libsumo")
-    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
     from test_road import SCENARIO, Recorder  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
 
     # Closed for two minutes every five minutes from 6:50, as a busy railway would.
     closures = [[t, t + 120.0] for t in range(int(6 * H + 3000), int(7.6 * H), 300)]
@@ -106,7 +107,8 @@ def test_buses_and_cars_wait_at_the_closed_crossing(tmp_path: Path) -> None:
     assert any(n["msg"]["key"] == "road.note.levelCrossings" for n in result["notes"])
     (lc,) = result["level_crossings"]
     assert lc["ids"] == ["lc1"] and lc["street"] == "Main Street"
-    assert lc["closures"] >= 8 and lc["closed_s"] >= 8 * 120
+    # Only closures in the reported half hour (7:00 to 7:30) count, not the warmup's.
+    assert lc["closures"] == 6 and lc["closed_s"] == pytest.approx(6 * 120)
     assert lc["max_queue"] >= 1
     # The line lost time there, and the place shows among the line's hotspots as a level crossing.
     assert lc["lines_lost_s"] > 0 and lc["lines"] == [0]

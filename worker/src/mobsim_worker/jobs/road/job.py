@@ -704,7 +704,7 @@ def _run_period(
         priority.overrides_of(net, scenario.get("junctions", []), by_osm),
         priority.PriorityValues.of(scenario.get("signal_priority")),
     )
-    barriers = level_crossings.CrossingControl(built.level_crossings, begin, end)
+    barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
     hooks = [
         h
         for h, on in (
@@ -877,7 +877,7 @@ def _run_period(
             priority.PriorityValues.of(scenario.get("signal_priority")),
         )
         base_paths = corridor.Paths(corridors, lines_of, from_s)
-        base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end)
+        base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
         base_hooks = [
             h
             for h, on in (

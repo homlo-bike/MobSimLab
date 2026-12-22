@@ -273,7 +273,7 @@ export const roadZu = {
   "road.note.countsNotFound": "Ukubalwa akutholakalanga: {n}",
   "road.levelCrossings": "Iziphambano zesitimela",
   "road.levelCrossings.row":
-    "kuvalwe izikhathi ezingu-{closures}, kuvalwe imizuzu engu-{min}, kuze kube yizimoto ezingu-{queue} ezilindile",
+    "kuvalwe izikhathi ezingu-{closures}, kuvalwe imizuzu engu-{min}, kuze kube yizimoto ezingu-{queue} ezilindile.",
   "road.levelCrossings.lost": "imigqa ilinde {min}",
   "road.levelCrossings.note":
     "Umgwaqo ngamunye uvalwa njalo njengoba ithuluzi lesitimela licabanga ngesiphambano (izitimela ngehora ngesikhathi sokuminyana nangaphandle kwaso), izitimela zihlukaniswe ngokulinganayo.",

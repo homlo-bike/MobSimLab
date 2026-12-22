@@ -263,7 +263,7 @@ export const roadHi = {
   "road.note.matrixCut": "मैट्रिक्स {max} से अधिक कारें माँगती है, इसलिए उसकी {share}% यात्राएँ रखी गईं।",
   "road.note.countsNotFound": "गणना नहीं मिली: {n}",
   "road.levelCrossings": "रेलवे फाटक",
-  "road.levelCrossings.row": "{closures} बार बंद, {min} मिनट बंद, {queue} तक वाहन प्रतीक्षा में",
+  "road.levelCrossings.row": "{closures} बार बंद, {min} मिनट बंद, {queue} तक वाहन प्रतीक्षा में।",
   "road.levelCrossings.lost": "लाइनों ने {min} प्रतीक्षा की",
   "road.levelCrossings.note":
     "हर सड़क उतनी बार बंद होती है जितना रेलवे टूल फाटक के लिए मानता है (पीक में और उसके बाहर प्रति घंटे ट्रेनें), ट्रेनें बराबर अंतराल पर।",

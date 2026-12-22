@@ -270,7 +270,7 @@ export const roadSw = {
   "road.note.countsNotFound": "Hesabu hazikupatikana: {n}",
   "road.levelCrossings": "Vivuko vya reli",
   "road.levelCrossings.row":
-    "mara {closures} kufungwa, imefungwa dakika {min}, hadi magari {queue} yanasubiri",
+    "mara {closures} kufungwa, imefungwa dakika {min}, hadi magari {queue} yanasubiri.",
   "road.levelCrossings.lost": "laini zilisubiri {min}",
   "road.levelCrossings.note":
     "Kila barabara hufungwa mara nyingi kama zana ya reli inavyodhania kwa kivuko (treni kwa saa wakati wa kilele na nje yake), treni zikiwa kwa vipindi sawa.",

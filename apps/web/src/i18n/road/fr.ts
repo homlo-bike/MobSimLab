@@ -271,7 +271,7 @@ export const roadFr = {
     "La matrice demande plus de {max} voitures, donc {share} % de ses déplacements ont été gardés.",
   "road.note.countsNotFound": "Comptages introuvables : {n}",
   "road.levelCrossings": "Passages à niveau",
-  "road.levelCrossings.row": "{closures} fermetures, fermé {min} min, jusqu'à {queue} véhicules en attente",
+  "road.levelCrossings.row": "{closures} fermetures, fermé {min} min, jusqu'à {queue} véhicules en attente.",
   "road.levelCrossings.lost": "les lignes ont attendu {min}",
   "road.levelCrossings.note":
     "Chaque rue est fermée aussi souvent que l'outil ferroviaire le suppose pour le passage (trains par heure en pointe et hors pointe), les trains régulièrement espacés.",

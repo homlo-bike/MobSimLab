@@ -449,8 +449,14 @@ def test_background_cars_stuck_for_minutes_are_taken_out_but_buses_never() -> No
     from mobsim_worker.jobs.road import sim  # noqa: PLC0415
 
     class Vehicle:
-        waiting = {"bg1": 200.0, "bg2": 20.0, "L0v0": 900.0}
+        waiting = {"bg1": 200.0, "bg2": 20.0, "L0v0": 900.0, "bg3": 600.0, "bg4": 600.0}
+        # bg3 queues 400 m back from a closed level crossing: it waits for the train and stays.
+        # bg4 stands 400 m back from a red junction light: too far for the light to hold it up.
+        ahead = {"bg3": [("lc_1", 0, 400.0, "r")], "bg4": [("j1", 0, 400.0, "r")]}
         removed: list[str] = []
+
+        def getNextTLS(self, vid: str) -> list[tuple[str, int, float, str]]:  # noqa: N802
+            return self.ahead.get(vid, [])
 
         def getIDList(self) -> list[str]:  # noqa: N802 (libsumo's names)
             return list(self.waiting)
@@ -465,8 +471,8 @@ def test_background_cars_stuck_for_minutes_are_taken_out_but_buses_never() -> No
         vehicle = Vehicle()
 
     watches = {"L0v0": object()}
-    assert sim._clear_stuck_cars(Libsumo(), watches) == 1  # type: ignore[arg-type]
-    assert Libsumo.vehicle.removed == ["bg1"]
+    assert sim._clear_stuck_cars(Libsumo(), watches) == 2  # type: ignore[arg-type]
+    assert Libsumo.vehicle.removed == ["bg1", "bg4"]
 
 
 def test_time_lost_is_added_up_by_red_light_street_and_junction_and_listed_most_first() -> None:

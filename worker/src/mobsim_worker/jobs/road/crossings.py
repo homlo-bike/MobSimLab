@@ -151,12 +151,10 @@ def place(data: osm.OsmData, crossings: Sequence[Mapping[str, Any]]) -> tuple[li
             p = data.nodes[n]
             if osm._metres(q, (p[0], p[1])) <= AT_NODE_M:  # noqa: SLF001
                 node = n
-        if node is not None:
-            streets = [v for v in data.ways.values() if node in v.nodes and osm.bus_way(v)]
-            if len(streets) > 1 or node in (w.nodes[0], w.nodes[-1]):
-                skipped += 1  # On a junction or at the street's end: the junction keeps its own control.
-                continue
-        else:
+        if node is not None and not _plain_node(data, node):
+            skipped += 1  # On a junction or at a dead end: the junction keeps its own control.
+            continue
+        if node is None:
             node = data.add_node(q)
             w.nodes.insert(seg + 1, node)
         # A short piece of the railway through the node, as OSM maps a crossing: netconvert then builds a
@@ -180,20 +178,51 @@ def place(data: osm.OsmData, crossings: Sequence[Mapping[str, Any]]) -> tuple[li
     return out, skipped
 
 
+def _plain_node(data: osm.OsmData, node: int) -> bool:
+    """Whether a node only carries one street on.
+
+    That is a node inside a way, or where one way of it ends and the next begins (OSM splits a street where
+    its tags change). A junction of streets or a dead end is not.
+    """
+    ends = 0
+    inner = 0
+    for v in data.ways.values():
+        if node not in v.nodes or not osm.bus_way(v):
+            continue
+        if node in (v.nodes[0], v.nodes[-1]):
+            ends += 1
+        else:
+            inner += 1
+    return (inner == 1 and ends == 0) or (inner == 0 and ends == 2)
+
+
 class CrossingControl:
     """Closes and opens the crossings' lights as the trains come (a hook of ``sim.run_sumo``)."""
 
-    def __init__(self, crossings: Sequence[Crossing], begin: float, end: float) -> None:
-        """Drive copies of the crossings for one run from ``begin`` to ``end`` (s)."""
+    def __init__(
+        self,
+        crossings: Sequence[Crossing],
+        begin: float,
+        end: float,
+        report: tuple[float, float] | None = None,
+    ) -> None:
+        """Drive copies of the crossings for one run from ``begin`` to ``end`` (s).
+
+        ``report`` is the period the results count (closures, time closed, queues), as the lines' results
+        do; absent: the whole run.
+        """
         self.begin, self.end = begin, end
+        self.report_from, self.report_to = report if report is not None else (begin, end)
         self.crossings = [
             Crossing(**{**x.__dict__, "lanes": [], "closed_in_run": 0, "closed_s": 0.0, "max_queue": 0})
             for x in crossings
         ]
+        lo, hi = self.report_from, self.report_to
         for x in self.crossings:
             x.closures = [(a, b) for a, b in x.closures if b > begin and a < end]
-            x.closed_in_run = len(x.closures)
-            x.closed_s = sum(min(b, end) - max(a, begin) for a, b in x.closures)
+            counted = [(a, b) for a, b in x.closures if b > lo and a < hi]
+            x.closed_in_run = len(counted)
+            x.closed_s = sum(min(b, hi) - max(a, lo) for a, b in counted)
         self._state: dict[str, str] = {}
         self._next: dict[str, int] = {}
         self._ready = False
@@ -236,6 +265,7 @@ class CrossingControl:
         count = t >= self._next_count
         if count:
             self._next_count += QUEUE_EVERY_S
+            count = self.report_from <= t < self.report_to
         for x in self.crossings:
             s = self.signal(x, t)
             if self._state.get(x.tl) != s:

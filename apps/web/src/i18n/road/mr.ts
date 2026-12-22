@@ -264,7 +264,7 @@ export const roadMr = {
   "road.note.matrixCut": "मॅट्रिक्स {max} पेक्षा जास्त कार मागते, म्हणून त्याचे {share}% प्रवास ठेवले.",
   "road.note.countsNotFound": "गणना सापडली नाही: {n}",
   "road.levelCrossings": "रेल्वे फाटक",
-  "road.levelCrossings.row": "{closures} वेळा बंद, {min} मिनिटे बंद, {queue} पर्यंत वाहने थांबलेली",
+  "road.levelCrossings.row": "{closures} वेळा बंद, {min} मिनिटे बंद, {queue} पर्यंत वाहने थांबलेली।",
   "road.levelCrossings.lost": "लाइनींनी {min} वाट पाहिली",
   "road.levelCrossings.note":
     "प्रत्येक रस्ता रेल्वे साधन फाटकासाठी जितक्या वेळा गृहीत धरते तितक्या वेळा बंद होतो (गर्दीच्या वेळी व बाहेर तासाला गाड्या), गाड्या समान अंतराने.",

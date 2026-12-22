@@ -262,7 +262,7 @@ export const roadBn = {
   "road.note.matrixCut": "ম্যাট্রিক্স {max}-এর বেশি গাড়ি চায়, তাই এর {share}% যাত্রা রাখা হয়েছে।",
   "road.note.countsNotFound": "গণনা পাওয়া যায়নি: {n}",
   "road.levelCrossings": "লেভেল ক্রসিং",
-  "road.levelCrossings.row": "{closures} বার বন্ধ, {min} মিনিট বন্ধ, {queue} পর্যন্ত যান অপেক্ষায়",
+  "road.levelCrossings.row": "{closures} বার বন্ধ, {min} মিনিট বন্ধ, {queue} পর্যন্ত যান অপেক্ষায়।",
   "road.levelCrossings.lost": "লাইনগুলো {min} অপেক্ষা করেছে",
   "road.levelCrossings.note":
     "প্রতিটি রাস্তা ততবার বন্ধ হয় যতবার রেল টুল ক্রসিংয়ের জন্য ধরে নেয় (পিকে ও পিকের বাইরে ঘণ্টায় ট্রেন), ট্রেনগুলো সমান ব্যবধানে।",

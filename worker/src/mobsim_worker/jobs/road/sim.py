@@ -294,7 +294,7 @@ def run_sumo(
                 at_stop = bool(libsumo.vehicle.getStopState(vid) & 1)
                 if speed < STANDING_MPS and not at_stop:
                     tls = libsumo.vehicle.getNextTLS(vid)
-                    red = bool(tls) and tls[0][2] <= SIGNAL_NEAR_M and tls[0][3] not in ("G", "g")
+                    red = _held_by_light(tls)
                     if red:
                         w.lost_signals_s += step_s
                     else:
@@ -433,11 +433,34 @@ def hotspot_list(hotspots: Mapping[str, Hotspot]) -> list[dict[str, Any]]:
     ]
 
 
+#: How far back from a closed level crossing a queue still waits for the train, m (beyond ``SIGNAL_NEAR_M``).
+CROSSING_QUEUE_M = 1000.0
+
+
+def _held_by_light(tls: Sequence[Any]) -> bool:
+    """Whether a vehicle stands because of the light ahead (``getNextTLS``).
+
+    That is a red light close by, or a closed level crossing with its queue reaching back to the vehicle.
+    """
+    if not tls:
+        return False
+    tl, dist, state = str(tls[0][0]), float(tls[0][2]), str(tls[0][3])
+    if state in ("G", "g"):
+        return False
+    return dist <= (CROSSING_QUEUE_M if is_crossing_light(tl) else SIGNAL_NEAR_M)
+
+
 def _clear_stuck_cars(libsumo: Any, watches: Mapping[str, Watch]) -> int:
-    """Take out the background cars that have stood for ``CAR_STUCK_S``; return how many."""
+    """Take out the background cars that have stood for ``CAR_STUCK_S``; return how many.
+
+    Cars queued at a closed level crossing are waiting for the train, not stuck: they stay.
+    """
     n = 0
     for vid in libsumo.vehicle.getIDList():
         if vid not in watches and float(libsumo.vehicle.getWaitingTime(vid)) >= CAR_STUCK_S:
+            nxt = libsumo.vehicle.getNextTLS(vid)
+            if nxt and is_crossing_light(str(nxt[0][0])) and _held_by_light(nxt):
+                continue
             libsumo.vehicle.remove(vid)
             n += 1
     return n

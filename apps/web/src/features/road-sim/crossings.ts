@@ -11,7 +11,8 @@
 import type { LonLat } from "../street-lines/types";
 import type { RoadLevelCrossing } from "./types";
 
-const DAY_S = 24 * 3600;
+/** Closures are made up to here, s after midnight: a run may go on past midnight (the API takes up to 48 h). */
+const LAST_S = 48 * 3600;
 
 interface TopologyCrossing {
   id: string;
@@ -36,7 +37,7 @@ function phase(id: string): number {
 }
 
 /**
- * Purpose: the times one crossing is closed over the service day.
+ * Purpose: the times one crossing is closed over the service day and the night after it (to 48 h).
  * Inputs: its closure per train and trains an hour in and outside the peaks; the peaks, s after midnight; a
  * phase in [0, 1) that shifts the first train.
  * Output: `[start, end]` pairs in time order, s after midnight.
@@ -54,7 +55,7 @@ export function crossingClosures(
   const rate = (t: number) => (inPeak(t) ? peakPerHour : offPeakPerHour);
   // The first train a phase of the headway after midnight, then each after the headway of its time of day.
   let t = shift * (3600 / Math.max(rate(0), 1));
-  while (t < DAY_S) {
+  while (t < LAST_S) {
     const perHour = rate(t);
     if (!(perHour > 0)) {
       // No trains now: go on at the next change of rate (a peak's start or end).
@@ -63,7 +64,7 @@ export function crossingClosures(
       t = Math.min(...next);
       continue;
     }
-    const end = Math.min(t + closureS, DAY_S);
+    const end = Math.min(t + closureS, LAST_S);
     const last = out[out.length - 1];
     if (last && t <= last[1]) last[1] = Math.max(last[1], end);
     else out.push([Math.round(t * 10) / 10, Math.round(end * 10) / 10]);

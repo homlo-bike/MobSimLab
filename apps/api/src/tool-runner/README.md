@@ -3,17 +3,17 @@
 Runs code on untrusted input (uploaded files, and later plugin code) in a child process that can do as little
 as possible (05 §3.3, threat model TB6). First used by the `.mslab` importer (ADR-0021).
 
-| File                          | What it is                                                                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `runner.ts`                   | `ToolRunner` (Nest provider): starts the host, feeds it the input, reads its answer and scratch files                                             |
-| `host.mts`                    | Entry of the child process: reads stdin, runs the tool, writes one line of JSON                                                                   |
-| `guard.mts`                   | Makes every network call in the child throw; loaded before any tool                                                                               |
-| `tools.mts`                   | The registry of tools, and `ToolContext`                                                                                                          |
-| `errors.mts`                  | `ToolError`: a refusal whose message is shown to the person                                                                                       |
-| `zip.mts`                     | Safe ZIP reader (entry, size and ratio limits, no `..`, absolute paths or links) and writer                                                       |
-| `check.mts`                   | The `sandbox-check` tool: reports what the sandbox stops                                                                                          |
+| File | What it is |
+|------|------------|
+| `runner.ts` | `ToolRunner` (Nest provider): starts the host, feeds it the input, reads its answer and scratch files |
+| `host.mts` | Entry of the child process: reads stdin, runs the tool, writes one line of JSON |
+| `guard.mts` | Makes every network call in the child throw; loaded before any tool |
+| `tools.mts` | The registry of tools, and `ToolContext` |
+| `errors.mts` | `ToolError`: a refusal whose message is shown to the person |
+| `zip.mts` | Safe ZIP reader (entry, size and ratio limits, no `..`, absolute paths or links) and writer |
+| `check.mts` | The `sandbox-check` tool: reports what the sandbox stops |
 | `../plugins/code/compile.mts` | The `plugin-compile` tool: checks a plugin's WebAssembly component and turns it into core modules and JavaScript glue with jco (ADR-0036 Phase 2) |
-| `../plugins/code/run.mts`     | The `plugin-run` tool: runs one call of a plugin's code with the Admins' memory limit                                                             |
+| `../plugins/code/run.mts` | The `plugin-run` tool: runs one call of a plugin's code with the Admins' memory limit |
 
 ## What a tool cannot do
 

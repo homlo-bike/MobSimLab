@@ -272,7 +272,7 @@ export const roadDe = {
   "road.note.countsNotFound": "Zählungen nicht gefunden: {n}",
   "road.levelCrossings": "Bahnübergänge",
   "road.levelCrossings.row":
-    "{closures} Schließungen, {min} min geschlossen, bis zu {queue} wartende Fahrzeuge",
+    "{closures} Schließungen, {min} min geschlossen, bis zu {queue} wartende Fahrzeuge.",
   "road.levelCrossings.lost": "Linien warteten {min}",
   "road.levelCrossings.note":
     "Jede Straße wird so oft geschlossen, wie das Bahnwerkzeug für den Übergang annimmt (Züge pro Stunde in und außerhalb der Spitzen), die Züge gleichmäßig verteilt.",

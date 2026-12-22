@@ -261,7 +261,7 @@ export const roadKo = {
   "road.note.matrixCut": "행렬이 {max}대를 넘는 승용차를 요구해 통행의 {share}%만 남겼습니다.",
   "road.note.countsNotFound": "교통량 조사 못 찾음: {n}",
   "road.levelCrossings": "건널목",
-  "road.levelCrossings.row": "{closures}회 차단, {min}분 차단, 최대 {queue}대 대기",
+  "road.levelCrossings.row": "{closures}회 차단, {min}분 차단, 최대 {queue}대 대기.",
   "road.levelCrossings.lost": "노선 대기 {min}",
   "road.levelCrossings.note":
     "각 도로는 철도 도구가 건널목에 가정하는 빈도(첨두 시와 그 외 시간당 열차 수)로 차단되며, 열차는 일정한 간격입니다.",

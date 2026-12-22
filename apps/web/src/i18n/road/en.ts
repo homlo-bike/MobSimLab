@@ -266,7 +266,7 @@ export const roadEn = {
   "road.note.matrixCut": "The matrix asks for more than {max} cars, so {share}% of its trips were kept.",
   "road.note.countsNotFound": "Counts not found: {n}",
   "road.levelCrossings": "Level crossings",
-  "road.levelCrossings.row": "{closures} closures, closed {min} min, up to {queue} vehicles waiting",
+  "road.levelCrossings.row": "{closures} closures, closed {min} min, up to {queue} vehicles waiting.",
   "road.levelCrossings.lost": "lines waited {min}",
   "road.levelCrossings.note":
     "Each street is closed as often as the railway tool assumes for the crossing (trains an hour in and outside the peaks), the trains evenly spaced.",

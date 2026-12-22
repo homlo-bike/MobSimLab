@@ -263,7 +263,7 @@ export const roadUr = {
   "road.note.matrixCut": "میٹرکس {max} سے زیادہ کاریں مانگتا ہے، اس لیے اس کے {share}% سفر رکھے گئے۔",
   "road.note.countsNotFound": "گنتیاں نہیں ملیں: {n}",
   "road.levelCrossings": "ریلوے پھاٹک",
-  "road.levelCrossings.row": "{closures} بار بند، {min} منٹ بند، {queue} تک گاڑیاں منتظر",
+  "road.levelCrossings.row": "{closures} بار بند، {min} منٹ بند، {queue} تک گاڑیاں منتظر۔",
   "road.levelCrossings.lost": "لائنوں نے {min} انتظار کیا",
   "road.levelCrossings.note":
     "ہر سڑک اتنی بار بند ہوتی ہے جتنا ریلوے ٹول پھاٹک کے لیے فرض کرتا ہے (رش اور غیر رش میں فی گھنٹہ ٹرینیں)، ٹرینیں برابر وقفے سے۔",

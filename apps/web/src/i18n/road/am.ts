@@ -253,7 +253,7 @@ export const roadAm = {
   "road.note.matrixCut": "ማትሪክሱ ከ{max} በላይ መኪኖች ይጠይቃል፣ ስለዚህ ከጉዞዎቹ {share}% ተቀምጠዋል።",
   "road.note.countsNotFound": "ቆጠራዎች አልተገኙም፦ {n}",
   "road.levelCrossings": "የባቡር መሻገሪያዎች",
-  "road.levelCrossings.row": "{closures} ጊዜ ተዘግቷል፣ {min} ደቂቃ ዝግ፣ እስከ {queue} ተሽከርካሪዎች ይጠብቃሉ",
+  "road.levelCrossings.row": "{closures} ጊዜ ተዘግቷል፣ {min} ደቂቃ ዝግ፣ እስከ {queue} ተሽከርካሪዎች ይጠብቃሉ።",
   "road.levelCrossings.lost": "መስመሮቹ {min} ጠብቀዋል",
   "road.levelCrossings.note":
     "እያንዳንዱ መንገድ የባቡር መሣሪያው ለመሻገሪያው የሚገምተውን ያህል ይዘጋል (በከፍተኛ ሰዓትና ከዚያ ውጭ በሰዓት ባቡሮች)፣ ባቡሮቹ በእኩል ልዩነት።",

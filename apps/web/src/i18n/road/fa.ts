@@ -264,7 +264,7 @@ export const roadFa = {
   "road.note.matrixCut": "ماتریس بیش از {max} خودرو می‌خواهد، پس {share}٪ سفرهایش نگه داشته شد.",
   "road.note.countsNotFound": "شمارش‌ها پیدا نشد: {n}",
   "road.levelCrossings": "گذرگاه‌های هم‌سطح",
-  "road.levelCrossings.row": "{closures} بار بسته شدن، {min} دقیقه بسته، تا {queue} وسیلهٔ منتظر",
+  "road.levelCrossings.row": "{closures} بار بسته شدن، {min} دقیقه بسته، تا {queue} وسیلهٔ منتظر.",
   "road.levelCrossings.lost": "خطوط {min} منتظر ماندند",
   "road.levelCrossings.note":
     "هر خیابان به همان اندازه که ابزار راه‌آهن برای گذرگاه فرض می‌کند بسته می‌شود (قطار در ساعت در اوج و بیرون از آن)، با قطارهایی با فاصلهٔ یکسان.",

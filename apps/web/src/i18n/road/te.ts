@@ -265,7 +265,7 @@ export const roadTe = {
     "మ్యాట్రిక్స్ {max} కంటే ఎక్కువ కార్లు కోరుతుంది, కాబట్టి దాని ప్రయాణాల్లో {share}% ఉంచబడ్డాయి.",
   "road.note.countsNotFound": "లెక్కలు దొరకలేదు: {n}",
   "road.levelCrossings": "లెవెల్ క్రాసింగ్‌లు",
-  "road.levelCrossings.row": "{closures} సార్లు మూసివేత, {min} నిమి మూసి ఉంది, {queue} వరకు వాహనాలు వేచి",
+  "road.levelCrossings.row": "{closures} సార్లు మూసివేత, {min} నిమి మూసి ఉంది, {queue} వరకు వాహనాలు వేచి.",
   "road.levelCrossings.lost": "లైన్లు {min} వేచి ఉన్నాయి",
   "road.levelCrossings.note":
     "ప్రతి వీధి రైల్వే సాధనం క్రాసింగ్‌కు అనుకునే అన్ని సార్లు మూసివేయబడుతుంది (పీక్‌లో, బయట గంటకు రైళ్లు), రైళ్లు సమాన వ్యవధిలో.",

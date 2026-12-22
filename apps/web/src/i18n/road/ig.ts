@@ -263,7 +263,7 @@ export const roadIg = {
   "road.note.matrixCut": "Matrix chọrọ ihe karịrị ụgbọ ala {max}, ya mere edobere {share}% nke njem ya.",
   "road.note.countsNotFound": "Achọtaghị ọnụ ọgụgụ: {n}",
   "road.levelCrossings": "Ebe ụzọ ụgbọ oloko gafere okporo ụzọ",
-  "road.levelCrossings.row": "emechiri ugboro {closures}, mechiri nkeji {min}, ruo ụgbọala {queue} na-eche",
+  "road.levelCrossings.row": "emechiri ugboro {closures}, mechiri nkeji {min}, ruo ụgbọala {queue} na-eche.",
   "road.levelCrossings.lost": "ahịrị chere {min}",
   "road.levelCrossings.note":
     "A na-emechi okporo ụzọ ọ bụla ugboro ole ngwa ụgbọ oloko chere maka ebe ngafe ahụ (ụgbọ oloko kwa elekere n'oge mkpọchi na mpụga ya), ụgbọ oloko nwere oghere hà nhata.",

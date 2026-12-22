@@ -269,7 +269,7 @@ export const roadEs = {
     "La matriz pide más de {max} coches, así que se conservó el {share} % de sus viajes.",
   "road.note.countsNotFound": "Aforos no encontrados: {n}",
   "road.levelCrossings": "Pasos a nivel",
-  "road.levelCrossings.row": "{closures} cierres, cerrado {min} min, hasta {queue} vehículos esperando",
+  "road.levelCrossings.row": "{closures} cierres, cerrado {min} min, hasta {queue} vehículos esperando.",
   "road.levelCrossings.lost": "las líneas esperaron {min}",
   "road.levelCrossings.note":
     "Cada calle se cierra tantas veces como supone la herramienta ferroviaria para el paso (trenes por hora en las puntas y fuera de ellas), con los trenes repartidos de forma regular.",

@@ -251,7 +251,7 @@ export const roadZh = {
   "road.note.matrixCut": "矩阵需要超过 {max} 辆汽车，因此保留了其 {share}% 的出行。",
   "road.note.countsNotFound": "未找到计数：{n}",
   "road.levelCrossings": "平交道口",
-  "road.levelCrossings.row": "关闭 {closures} 次，共 {min} 分钟，最多 {queue} 辆车排队",
+  "road.levelCrossings.row": "关闭 {closures} 次，共 {min} 分钟，最多 {queue} 辆车排队。",
   "road.levelCrossings.lost": "线路等候 {min}",
   "road.levelCrossings.note":
     "每条街道按铁路工具为该道口假定的频率关闭（高峰和非高峰每小时列车数），列车均匀间隔。",

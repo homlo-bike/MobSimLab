@@ -273,7 +273,7 @@ export const roadUz = {
     "Matritsa {max} dan ortiq avtomobil talab qiladi, shuning uchun uning safarlarining {share}% saqlandi.",
   "road.note.countsNotFound": "Hisoblashlar topilmadi: {n}",
   "road.levelCrossings": "Temir yo'l kesishmalari",
-  "road.levelCrossings.row": "{closures} marta yopildi, {min} daq yopiq, {queue} tagacha transport kutmoqda",
+  "road.levelCrossings.row": "{closures} marta yopildi, {min} daq yopiq, {queue} tagacha transport kutmoqda.",
   "road.levelCrossings.lost": "liniyalar {min} kutdi",
   "road.levelCrossings.note":
     "Har bir ko'cha temir yo'l vositasi kesishma uchun taxmin qilganicha tez-tez yopiladi (tig'iz vaqtda va undan tashqari soatiga poyezdlar), poyezdlar teng oraliqda.",

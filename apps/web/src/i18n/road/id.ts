@@ -266,7 +266,7 @@ export const roadId = {
   "road.note.matrixCut": "Matriks meminta lebih dari {max} mobil, jadi {share}% perjalanannya disimpan.",
   "road.note.countsNotFound": "Hitungan tidak ditemukan: {n}",
   "road.levelCrossings": "Perlintasan sebidang",
-  "road.levelCrossings.row": "{closures} penutupan, tertutup {min} menit, hingga {queue} kendaraan menunggu",
+  "road.levelCrossings.row": "{closures} penutupan, tertutup {min} menit, hingga {queue} kendaraan menunggu.",
   "road.levelCrossings.lost": "jalur menunggu {min}",
   "road.levelCrossings.note":
     "Setiap jalan ditutup sesering yang diasumsikan alat perkeretaapian untuk perlintasan (kereta per jam pada jam sibuk dan di luarnya), dengan kereta berjarak merata.",

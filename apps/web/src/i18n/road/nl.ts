@@ -269,7 +269,7 @@ export const roadNl = {
   "road.note.matrixCut": "De matrix vraagt meer dan {max} auto’s, dus {share}% van de ritten is bewaard.",
   "road.note.countsNotFound": "Tellingen niet gevonden: {n}",
   "road.levelCrossings": "Overwegen",
-  "road.levelCrossings.row": "{closures} sluitingen, {min} min dicht, tot {queue} wachtende voertuigen",
+  "road.levelCrossings.row": "{closures} sluitingen, {min} min dicht, tot {queue} wachtende voertuigen.",
   "road.levelCrossings.lost": "lijnen wachtten {min}",
   "road.levelCrossings.note":
     "Elke straat gaat zo vaak dicht als het spoorwerktuig voor de overweg aanneemt (treinen per uur in en buiten de spits), met de treinen gelijkmatig verdeeld.",

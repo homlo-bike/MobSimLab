@@ -115,11 +115,7 @@ async function untilDeadline<T>(db: Client, query: Promise<T>, ms: number): Prom
  * 0047 ran 3.5 h). The session asks the server to stop its statement if this process goes away. Throws if an applied
  * migration was edited afterwards (checksum mismatch), or with who holds the lock if it is not free in time.
  */
-export async function migrate(
-  db: Client,
-  migrations: Migration[],
-  opts: MigrateOptions = {},
-): Promise<string[]> {
+export async function migrate(db: Client, migrations: Migration[], opts: MigrateOptions = {}): Promise<string[]> {
   const { deadline } = opts;
   // A killed container leaves its statement running on the server, holding the lock, unless the server checks
   // that the client is still there. Not every platform has the check (Windows), so it is best effort.
@@ -145,16 +141,13 @@ export async function migrate(
       const left = deadline === undefined ? undefined : Math.floor(deadline - Date.now());
       if (left !== undefined && left < 1000)
         throw new Error(
-          `migration ${m.name} was not started: the time for this run is used up; ${appliedText(done)}. ` +
-            LONGER,
+          `migration ${m.name} was not started: the time for this run is used up; ${appliedText(done)}. ` + LONGER,
         );
       await db.query("BEGIN");
       try {
         await db.query("SET LOCAL lock_timeout = '10s'");
         if (left !== undefined) await db.query(`SET LOCAL statement_timeout = ${left}`);
-        await (left === undefined
-          ? db.query(m.sql)
-          : untilDeadline(db, db.query(m.sql), left + DEADLINE_GRACE_MS));
+        await (left === undefined ? db.query(m.sql) : untilDeadline(db, db.query(m.sql), left + DEADLINE_GRACE_MS));
         await db.query("INSERT INTO meta.migration (name, checksum) VALUES ($1, $2)", [m.name, m.checksum]);
         await db.query("COMMIT");
       } catch (e) {
@@ -195,13 +188,7 @@ async function takeLock(db: Client, deadline: number | undefined, pollMs: number
 
 /** Purpose: say which session holds the migration lock and what it is doing, for the error an operator reads. */
 async function lockHeldText(db: Client): Promise<string> {
-  type Holder = {
-    pid: number;
-    app: string | null;
-    state: string | null;
-    secs: number | null;
-    query: string | null;
-  };
+  type Holder = { pid: number; app: string | null; state: string | null; secs: number | null; query: string | null };
   const { rows } = await db.query<Holder>(
     `SELECT a.pid, a.application_name AS app, a.state,
             extract(epoch FROM now() - coalesce(a.xact_start, a.backend_start))::int AS secs,

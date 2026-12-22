@@ -261,7 +261,7 @@ export const roadJa = {
   "road.note.matrixCut": "OD表が {max} 台を超える車を求めるため、トリップの {share}% を残しました。",
   "road.note.countsNotFound": "観測交通量が見つかりません：{n}",
   "road.levelCrossings": "踏切",
-  "road.levelCrossings.row": "閉鎖 {closures} 回、計 {min} 分閉鎖、最大 {queue} 台待ち",
+  "road.levelCrossings.row": "閉鎖 {closures} 回、計 {min} 分閉鎖、最大 {queue} 台待ち。",
   "road.levelCrossings.lost": "路線の待ち {min}",
   "road.levelCrossings.note":
     "各道路は、鉄道ツールがその踏切に想定する頻度（ピーク時とそれ以外の1時間あたり列車本数）で閉鎖され、列車は等間隔です。",

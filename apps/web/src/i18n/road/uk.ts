@@ -268,7 +268,7 @@ export const roadUk = {
   "road.note.matrixCut": "Матриця вимагає понад {max} авто, тож збережено {share}% її поїздок.",
   "road.note.countsNotFound": "Підрахунки не знайдено: {n}",
   "road.levelCrossings": "Залізничні переїзди",
-  "road.levelCrossings.row": "{closures} закриттів, закрито {min} хв, до {queue} машин у черзі",
+  "road.levelCrossings.row": "{closures} закриттів, закрито {min} хв, до {queue} машин у черзі.",
   "road.levelCrossings.lost": "лінії чекали {min}",
   "road.levelCrossings.note":
     "Кожну вулицю закривають так часто, як інструмент залізниці припускає для переїзду (поїздів на годину в пік і поза ним), поїзди йдуть рівномірно.",

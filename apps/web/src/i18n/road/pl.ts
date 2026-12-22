@@ -266,7 +266,7 @@ export const roadPl = {
   "road.note.matrixCut": "Macierz wymaga ponad {max} aut, więc zachowano {share}% jej podróży.",
   "road.note.countsNotFound": "Nie znaleziono pomiarów: {n}",
   "road.levelCrossings": "Przejazdy kolejowe",
-  "road.levelCrossings.row": "{closures} zamknięć, zamknięty {min} min, do {queue} czekających pojazdów",
+  "road.levelCrossings.row": "{closures} zamknięć, zamknięty {min} min, do {queue} czekających pojazdów.",
   "road.levelCrossings.lost": "linie czekały {min}",
   "road.levelCrossings.note":
     "Każda ulica jest zamykana tak często, jak narzędzie kolejowe zakłada dla przejazdu (pociągi na godzinę w szczycie i poza nim), a pociągi jadą w równych odstępach.",

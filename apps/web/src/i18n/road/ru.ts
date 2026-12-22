@@ -267,7 +267,7 @@ export const roadRu = {
   "road.note.matrixCut": "Матрица требует более {max} машин, поэтому сохранено {share}% её поездок.",
   "road.note.countsNotFound": "Подсчёты не найдены: {n}",
   "road.levelCrossings": "Железнодорожные переезды",
-  "road.levelCrossings.row": "{closures} закрытий, закрыт {min} мин, до {queue} ожидающих машин",
+  "road.levelCrossings.row": "{closures} закрытий, закрыт {min} мин, до {queue} ожидающих машин.",
   "road.levelCrossings.lost": "линии ждали {min}",
   "road.levelCrossings.note":
     "Каждая улица закрывается так часто, как инструмент железной дороги предполагает для переезда (поездов в час в пик и вне пика), поезда идут равномерно.",

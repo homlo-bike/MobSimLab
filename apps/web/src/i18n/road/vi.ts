@@ -263,7 +263,7 @@ export const roadVi = {
   "road.note.matrixCut": "Ma trận cần hơn {max} ô tô nên giữ {share}% số chuyến của nó.",
   "road.note.countsNotFound": "Không tìm thấy số đếm: {n}",
   "road.levelCrossings": "Giao cắt đồng mức",
-  "road.levelCrossings.row": "{closures} lần đóng, đóng {min} phút, tối đa {queue} xe chờ",
+  "road.levelCrossings.row": "{closures} lần đóng, đóng {min} phút, tối đa {queue} xe chờ.",
   "road.levelCrossings.lost": "các tuyến đã chờ {min}",
   "road.levelCrossings.note":
     "Mỗi đường bị đóng thường xuyên như công cụ đường sắt giả định cho giao cắt (số tàu mỗi giờ trong và ngoài giờ cao điểm), các tàu cách đều nhau.",
