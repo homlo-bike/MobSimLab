@@ -375,7 +375,8 @@ export const editorsNl = {
   "rail.fit.current": "{name} past niet bij deze lijn.",
   "rail.fit.length": "Langer dan het perron in {name} ({platform}, nodig {needed}).",
   "rail.fit.gauge": "Gebouwd voor {gauge} mm spoorwijdte, de lijn is {line} mm.",
-  "rail.fit.unpowered": "Heeft bovenleiding of derde rail nodig, en de lijn heeft geen van beide.",
+  "rail.fit.unpowered":
+    "Heeft bovenleiding of derde rail nodig, en een deel van de lijn heeft geen van beide.",
   "rail.fit.supply": "Rijdt op {train}, de lijn heeft {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Halteertijd",

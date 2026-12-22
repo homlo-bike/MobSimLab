@@ -6,7 +6,7 @@ import { fmtM } from "./modes";
 import { Row } from "./panelControls";
 import { accessRules } from "./platformAccess";
 import { lineMode, trainById, trainsFor } from "./serviceLines";
-import { type FitReason, lineInfra, parseSupply, trainFits } from "./trainFit";
+import { type FitReason, parseSupply, railInfra, trainFits } from "./trainFit";
 import type { Network, RailView, ServiceLine } from "./types";
 
 const field = "rounded border border-slate-300 bg-slate-50 px-2 py-1";
@@ -33,17 +33,25 @@ export function TrainPicker({
   const vehiclesOff = useVehiclesOff();
   const mode = lineMode(doc, l);
   const train = trainById(l.vehicle);
+  // The line's way along the tracks changes only with the tracks, its stops and the build, not with its
+  // timetable: worked out again only then.
+  const { tracks, switches, stations, mode: docMode } = doc;
+  const stops = l.stations;
+  const infra = useMemo(
+    () =>
+      railInfra(
+        { tracks, switches, stations, mode: docMode } as Network,
+        { stations: stops } as ServiceLine,
+        view,
+      ),
+    [tracks, switches, stations, docMode, stops, view],
+  );
   const fits = useMemo(() => {
     const ofMode = trainsFor(mode);
     const used = usedVehicles(ofMode, vehiclesOff, l.vehicle);
-    const infra = lineInfra(
-      doc,
-      l,
-      (m) => view.modes[m]?.params ?? (m === doc.mode ? view.params : undefined),
-    );
     const all = trainFits(doc, l, used, infra, (m) => accessRules(designValues, m), view.stations);
     return { all, off: ofMode.length - used.length };
-  }, [doc, l, mode, vehiclesOff, view.modes, view.params, view.stations, designValues]);
+  }, [doc, l, mode, vehiclesOff, view.stations, infra, designValues]);
   const fitting = fits.all.filter((f) => !f.reasons.length);
   const hidden = fits.all.filter((f) => f.reasons.length);
   const unchecked = fitting.filter((f) => f.unchecked.length);

@@ -358,7 +358,7 @@ export const editorsAm = {
   "rail.fit.current": "{name} ከዚህ መስመር ጋር አይስማማም።",
   "rail.fit.length": "ከ{name} መድረክ ይረዝማል ({platform}፣ የሚያስፈልገው {needed})።",
   "rail.fit.gauge": "ለ{gauge} ሚሜ የሐዲድ ስፋት የተሠራ፣ መስመሩ {line} ሚሜ ነው።",
-  "rail.fit.unpowered": "የላይ ሽቦ ወይም ሦስተኛ ሐዲድ ያስፈልገዋል፣ መስመሩ ሁለቱም የሉትም።",
+  "rail.fit.unpowered": "የላይ ሽቦ ወይም ሦስተኛ ሐዲድ ያስፈልገዋል፣ የመስመሩ ክፍል ሁለቱም የሉትም።",
   "rail.fit.supply": "በ{train} ይሠራል፣ መስመሩ {line} አለው።",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "በማቆሚያዎች ላይ ቆይታ",

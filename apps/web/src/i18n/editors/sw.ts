@@ -370,7 +370,7 @@ export const editorsSw = {
   "rail.fit.current": "{name} haiendani na laini hii.",
   "rail.fit.length": "Ndefu kuliko jukwaa la {name} ({platform}, inahitaji {needed}).",
   "rail.fit.gauge": "Imejengwa kwa upana wa reli wa {gauge} mm, laini ni {line} mm.",
-  "rail.fit.unpowered": "Inahitaji nyaya za juu au reli ya tatu, na laini haina vyovyote.",
+  "rail.fit.unpowered": "Inahitaji nyaya za juu au reli ya tatu, na sehemu ya laini haina vyovyote.",
   "rail.fit.supply": "Inatumia {train}, laini ina {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Kusimama vituoni",

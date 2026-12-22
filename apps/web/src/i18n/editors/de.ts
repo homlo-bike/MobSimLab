@@ -379,7 +379,7 @@ export const editorsDe = {
   "rail.fit.current": "{name} passt nicht zu dieser Linie.",
   "rail.fit.length": "Länger als der Bahnsteig in {name} ({platform}, benötigt {needed}).",
   "rail.fit.gauge": "Für {gauge} mm Spurweite gebaut, die Linie hat {line} mm.",
-  "rail.fit.unpowered": "Braucht Oberleitung oder Stromschiene, die Linie hat keine.",
+  "rail.fit.unpowered": "Braucht Oberleitung oder Stromschiene, aber ein Teil der Strecke hat keine.",
   "rail.fit.supply": "Fährt mit {train}, die Linie hat {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Haltezeit an Halten",

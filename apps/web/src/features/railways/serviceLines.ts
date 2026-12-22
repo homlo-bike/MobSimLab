@@ -6,8 +6,8 @@ import type { MessageKey } from "../../i18n/messages";
  */
 import { railVehicles } from "../fleet/registry";
 import { paramNumber, usedVehicles } from "../../workspace/preferences";
-import type { CatalogueTrain, EngineServiceLine, ModeParams, Network, RailMode, ServiceLine } from "./types";
-import { gaugeOrPowerMisfit, lineInfra } from "./trainFit";
+import type { CatalogueTrain, EngineServiceLine, Network, RailMode, ServiceLine } from "./types";
+import { gaugeOrPowerMisfit, type InfraView, railInfra } from "./trainFit";
 import { bandList, nightWindow } from "../street-lines/serviceBands";
 
 /** Line colours in the order new lines take them. */
@@ -81,8 +81,8 @@ export function addLine(
     empty?: boolean;
     vehiclesOff?: ReadonlySet<string>;
     electrification?: string;
-    /** Design values per mode (`RailView.modes`): the train is then one of the railway's gauge and power. */
-    params?: (mode: RailMode) => ModeParams | undefined;
+    /** The build: the train is then one for the railway's gauge and power supply (`trainFit.ts`). */
+    view?: InfraView | null;
   } = {},
 ): [Network, string] {
   const lines = doc.lines ?? [];
@@ -101,7 +101,7 @@ export function addLine(
   // On a railway without wires or a conductor rail, a train that needs them cannot run (B025).
   const own = electrified(doc, opts.electrification) ? used : used.filter((t) => !t.electric_only);
   // Of those, the ones for the railway's gauge and power supply (vehicle picker, `trainFit.ts`).
-  const infra = opts.params && lineInfra(doc, { stations: st } as unknown as ServiceLine, opts.params);
+  const infra = opts.view && railInfra(doc, { stations: st } as unknown as ServiceLine, opts.view);
   const fit = infra ? own.filter((t) => !gaugeOrPowerMisfit(t, infra)) : own;
   const train = suggestTrain(mode, trainLengthM, fit.length ? fit : own.length ? own : used);
   const taken = new Set(lines.map((l) => l.color.toLowerCase()));

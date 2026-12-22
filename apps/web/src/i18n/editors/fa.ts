@@ -352,7 +352,7 @@ export const editorsFa = {
   "rail.fit.current": "{name} با این خط سازگار نیست.",
   "rail.fit.length": "بلندتر از سکوی {name} ({platform}، نیاز {needed}).",
   "rail.fit.gauge": "برای عرض خط {gauge} میلی‌متر ساخته شده، خط {line} میلی‌متر است.",
-  "rail.fit.unpowered": "به سیم بالاسری یا ریل سوم نیاز دارد و خط هیچ‌کدام را ندارد.",
+  "rail.fit.unpowered": "به سیم بالاسری یا ریل سوم نیاز دارد و بخشی از خط هیچ‌کدام را ندارد.",
   "rail.fit.supply": "با {train} کار می‌کند، خط {line} دارد.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "توقف در ایستگاه‌ها",

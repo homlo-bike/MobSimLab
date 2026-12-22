@@ -376,7 +376,7 @@ export const editorsIt = {
   "rail.fit.current": "{name} non è adatto a questa linea.",
   "rail.fit.length": "Più lungo del marciapiede a {name} ({platform}, servono {needed}).",
   "rail.fit.gauge": "Costruito per scartamento {gauge} mm, la linea è {line} mm.",
-  "rail.fit.unpowered": "Richiede linea aerea o terza rotaia, e la linea non ne ha.",
+  "rail.fit.unpowered": "Richiede linea aerea o terza rotaia, e parte della linea non ne ha.",
   "rail.fit.supply": "Funziona con {train}, la linea ha {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Sosta alle fermate",

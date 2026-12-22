@@ -375,7 +375,8 @@ export const editorsUz = {
   "rail.fit.current": "{name} bu liniyaga mos emas.",
   "rail.fit.length": "{name} platformasidan uzun ({platform}, kerak {needed}).",
   "rail.fit.gauge": "{gauge} mm yo‘l kengligi uchun qurilgan, liniya {line} mm.",
-  "rail.fit.unpowered": "Kontakt tarmog‘i yoki uchinchi relis kerak, liniyada ikkalasi ham yo‘q.",
+  "rail.fit.unpowered":
+    "Kontakt tarmog‘i yoki uchinchi relis kerak, liniyaning bir qismida ikkalasi ham yo‘q.",
   "rail.fit.supply": "{train} bilan ishlaydi, liniyada {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Bekatlarda turish",

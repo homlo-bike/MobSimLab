@@ -366,7 +366,7 @@ export const editorsUr = {
   "rail.fit.current": "{name} اس لائن کے موافق نہیں۔",
   "rail.fit.length": "{name} کے پلیٹ فارم سے لمبی ({platform}، درکار {needed})۔",
   "rail.fit.gauge": "{gauge} ملی میٹر گیج کے لیے بنی، لائن {line} ملی میٹر ہے۔",
-  "rail.fit.unpowered": "اوور ہیڈ تار یا تیسری ریل چاہیے، اور لائن پر دونوں نہیں۔",
+  "rail.fit.unpowered": "اوور ہیڈ تار یا تیسری ریل چاہیے، اور لائن کے کچھ حصے پر دونوں نہیں۔",
   "rail.fit.supply": "{train} پر چلتی ہے، لائن پر {line} ہے۔",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "اسٹیشنوں پر رکاؤ",

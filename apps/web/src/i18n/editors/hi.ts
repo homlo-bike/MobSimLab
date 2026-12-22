@@ -370,7 +370,7 @@ export const editorsHi = {
   "rail.fit.current": "{name} इस लाइन के अनुकूल नहीं।",
   "rail.fit.length": "{name} के प्लेटफ़ॉर्म से लंबी ({platform}, चाहिए {needed})।",
   "rail.fit.gauge": "{gauge} मिमी गेज के लिए बनी, लाइन {line} मिमी है।",
-  "rail.fit.unpowered": "ओवरहेड तार या तीसरी रेल चाहिए, और लाइन पर दोनों नहीं हैं।",
+  "rail.fit.unpowered": "ओवरहेड तार या तीसरी रेल चाहिए, और लाइन के कुछ हिस्से पर दोनों नहीं हैं।",
   "rail.fit.supply": "{train} पर चलती है, लाइन पर {line} है।",
   "rail.fit.system": "{voltage} {kind}",
   "rail.line.dwell": "स्टॉप पर ठहराव",

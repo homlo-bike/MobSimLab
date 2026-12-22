@@ -388,7 +388,7 @@ export const editorsEn = {
   "rail.fit.current": "{name} does not fit this line.",
   "rail.fit.length": "Longer than the platform at {name} ({platform}, needs {needed}).",
   "rail.fit.gauge": "Built for {gauge} mm gauge; the line is {line} mm.",
-  "rail.fit.unpowered": "Needs overhead wires or a third rail; the line has neither.",
+  "rail.fit.unpowered": "Needs overhead wires or a third rail, and some of the line's track has neither.",
   "rail.fit.supply": "Takes {train}; the line has {line}.",
   "rail.fit.system": "{voltage} {kind}",
   "rail.line.dwell": "Dwell at stops",

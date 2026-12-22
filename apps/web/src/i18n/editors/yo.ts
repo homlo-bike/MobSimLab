@@ -349,7 +349,7 @@ export const editorsYo = {
   "rail.fit.current": "{name} kò bá ọ̀nà yìí mu.",
   "rail.fit.length": "Ó gùn ju pèpéle ní {name} lọ ({platform}, ó nílò {needed}).",
   "rail.fit.gauge": "A ṣe é fún fífẹ̀ {gauge} mm, ọ̀nà náà jẹ́ {line} mm.",
-  "rail.fit.unpowered": "Ó nílò wáyà òkè tàbí irin kẹta, ọ̀nà náà kò ní ìkankan.",
+  "rail.fit.unpowered": "Ó nílò wáyà òkè tàbí irin kẹta, apá kan ọ̀nà náà kò ní ìkankan.",
   "rail.fit.supply": "Ó ń lo {train}, ọ̀nà náà ní {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Ìdúró ní àwọn ibùdó",

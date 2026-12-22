@@ -370,7 +370,8 @@ export const editorsHa = {
   "rail.fit.current": "{name} bai dace da wannan layi ba.",
   "rail.fit.length": "Ya fi dandalin {name} tsawo ({platform}, yana buƙatar {needed}).",
   "rail.fit.gauge": "An gina shi don faɗin dogo {gauge} mm, layin {line} mm ne.",
-  "rail.fit.unpowered": "Yana buƙatar wayar sama ko dogo na uku, layin ba shi da ko ɗaya.",
+  "rail.fit.unpowered":
+    "Yana buƙatar wayar sama ko dogo na uku, kuma wani ɓangare na layin ba shi da ko ɗaya.",
   "rail.fit.supply": "Yana amfani da {train}, layin yana da {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Tsayawa a tashoshi",

@@ -351,7 +351,7 @@ export const editorsVi = {
   "rail.fit.current": "{name} không phù hợp với tuyến này.",
   "rail.fit.length": "Dài hơn sân ga tại {name} ({platform}, cần {needed}).",
   "rail.fit.gauge": "Chế tạo cho khổ {gauge} mm, tuyến là {line} mm.",
-  "rail.fit.unpowered": "Cần dây tiếp xúc trên cao hoặc ray thứ ba, tuyến không có.",
+  "rail.fit.unpowered": "Cần dây tiếp xúc trên cao hoặc ray thứ ba, nhưng một phần tuyến không có.",
   "rail.fit.supply": "Chạy bằng {train}, tuyến có {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Thời gian dừng tại ga",

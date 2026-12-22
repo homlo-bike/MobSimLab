@@ -378,7 +378,8 @@ export const editorsFr = {
   "rail.fit.current": "{name} ne convient pas à cette ligne.",
   "rail.fit.length": "Plus long que le quai de {name} ({platform}, il faut {needed}).",
   "rail.fit.gauge": "Conçu pour un écartement de {gauge} mm, la ligne est à {line} mm.",
-  "rail.fit.unpowered": "A besoin d'une caténaire ou d'un troisième rail, la ligne n'en a pas.",
+  "rail.fit.unpowered":
+    "A besoin d'une caténaire ou d'un troisième rail, et une partie de la ligne n'en a pas.",
   "rail.fit.supply": "Fonctionne en {train}, la ligne est en {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Arrêt aux gares",

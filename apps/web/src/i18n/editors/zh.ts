@@ -337,7 +337,7 @@ export const editorsZh = {
   "rail.fit.current": "{name} 不适合本线。",
   "rail.fit.length": "比 {name} 站台长({platform},需要 {needed})。",
   "rail.fit.gauge": "为 {gauge} 毫米轨距制造,本线为 {line} 毫米。",
-  "rail.fit.unpowered": "需要接触网或第三轨,本线都没有。",
+  "rail.fit.unpowered": "需要接触网或第三轨,但本线部分区段都没有。",
   "rail.fit.supply": "使用 {train},本线为 {line}。",
   "rail.fit.system": "{voltage} {kind}",
   "rail.line.dwell": "停站时间",

@@ -377,7 +377,8 @@ export const editorsTa = {
   "rail.fit.current": "{name} இந்த வழித்தடத்துக்குப் பொருந்தவில்லை.",
   "rail.fit.length": "{name} நடைமேடையை விட நீளம் ({platform}, தேவை {needed}).",
   "rail.fit.gauge": "{gauge} மி.மீ. அகலத்துக்குக் கட்டப்பட்டது, வழித்தடம் {line} மி.மீ.",
-  "rail.fit.unpowered": "மேல்நிலைக் கம்பி அல்லது மூன்றாம் தண்டவாளம் தேவை, வழித்தடத்தில் இரண்டும் இல்லை.",
+  "rail.fit.unpowered":
+    "மேல்நிலைக் கம்பி அல்லது மூன்றாம் தண்டவாளம் தேவை, வழித்தடத்தின் ஒரு பகுதியில் இரண்டும் இல்லை.",
   "rail.fit.supply": "{train} இல் இயங்கும், வழித்தடத்தில் {line}.",
   "rail.fit.system": "{voltage} {kind}",
   "rail.line.dwell": "நிறுத்தங்களில் நிற்கும் நேரம்",

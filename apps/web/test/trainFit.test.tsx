@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { AccessRules } from "../src/features/railways/platformAccess";
+import { addLine } from "../src/features/railways/serviceLines";
 import { lineInfra, parseSupply, takesSupply, trainFits } from "../src/features/railways/trainFit";
 import { reasonText, supplyText, TrainPicker } from "../src/features/railways/TrainPicker";
 import { TRAINS } from "../src/features/railways/trains";
@@ -54,13 +55,18 @@ const station = (id: number, name: string, length: number) => ({
   platform_length_m: length,
 });
 
-const track = (over: Partial<Track> = {}) => ({ id: 1, power: "auto", use: "running", ...over }) as Track;
+const at = (station: number) => ({ type: "station", station, end: 0, tracks: [] }) as Track["start"];
+/** A running track from station 1 to station 2, the line's way. */
+const track = (over: Partial<Track> = {}) =>
+  ({ id: 1, power: "auto", use: "running", start: at(1), end: at(2), ...over }) as Track;
+const gauge = (mm: number) => ({ osm_source: { gauge_mm: mm } as Track["osm_source"] });
 
 const net = (tracks: Track[] = [track()]): Network =>
   ({
     mode: "regional_rail",
-    stations: [station(1, "Kanawat", 120), station(2, "Qadam", 200)],
+    stations: [station(1, "Kanawat", 120), station(2, "Qadam", 200), station(3, "Dera", 200)],
     tracks,
+    switches: [],
   }) as unknown as Network;
 
 const line = (over: Partial<ServiceLine> = {}) =>
@@ -90,22 +96,50 @@ describe("parseSupply and takesSupply", () => {
 });
 
 describe("lineInfra", () => {
-  it("reads the gauges and systems of the line's running track", () => {
+  it("reads the gauges and systems of the track the line runs on, not of other lines", () => {
     const doc = net([
       track({ id: 1 }),
-      track({ id: 2, osm_source: { gauge_mm: 1050 } as Track["osm_source"] }),
-      track({ id: 3, use: "storage", osm_source: { gauge_mm: 1000 } as Track["osm_source"] }),
-      track({ id: 4, existing_track: "abandoned", osm_source: { gauge_mm: 1520 } as Track["osm_source"] }),
+      // Another line's branch on to Dera, metre gauge without wires.
+      track({ id: 2, start: at(2), end: at(3), power: "none", ...gauge(1000) }),
     ]);
     expect(lineInfra(doc, line(), () => params())).toEqual({
-      gauges: [1050, 1435],
+      gauges: [1435],
       systems: ["ocl-25kv-50hz"],
       unpowered: false,
     });
   });
-  it("sees a railway without wires", () => {
-    const doc = net([track({ power: "none" })]);
-    expect(lineInfra(doc, line(), () => params()).unpowered).toBe(true);
+  it("takes the shortest way through switches, past storage and abandoned track", () => {
+    const doc = {
+      ...net([
+        // 1 → switch 9 on track 1 → track 2 → station 2 (short); track 3 is a long way round from 1 to 2.
+        track({ id: 1, end: at(3) }),
+        track({
+          id: 2,
+          start: { type: "switch", switch: 9, leg: 1 } as Track["start"],
+          end: at(2),
+          ...gauge(1050),
+        }),
+        track({ id: 3, ...gauge(1520) }),
+        track({ id: 4, use: "storage", ...gauge(1000) }),
+        track({ id: 5, existing_track: "abandoned", ...gauge(1067) }),
+      ]),
+      switches: [{ id: 9, track: 1, s: 100 }],
+    } as unknown as Network;
+    const lengths = new Map([
+      [1, 1000],
+      [2, 200],
+      [3, 5000],
+      [4, 10],
+      [5, 10],
+    ]);
+    expect(lineInfra(doc, line(), () => params(), lengths).gauges).toEqual([1050, 1435]);
+  });
+  it("falls back to the track at the stops when no track joins them", () => {
+    const doc = net([track({ id: 1, end: null, ...gauge(1000) })]);
+    expect(lineInfra(doc, line(), () => params()).gauges).toEqual([1000]);
+  });
+  it("sees track without wires on the way", () => {
+    expect(lineInfra(net([track({ power: "none" })]), line(), () => params()).unpowered).toBe(true);
     expect(lineInfra(net([]), line(), () => params({ electrification: "none" })).unpowered).toBe(true);
   });
   it("knows third rail track and an overhead line on a third-rail mode", () => {
@@ -230,6 +264,18 @@ describe("TrainPicker", () => {
       />,
     );
     expect((screen.getByLabelText("Train") as HTMLSelectElement).value).toBe(long.id);
-    expect(screen.getByTestId("train-misfit").textContent).toMatch(/does not fit this line\..*Longer than the platform at Kanawat/);
+    expect(screen.getByTestId("train-misfit").textContent).toMatch(
+      /does not fit this line\..*Longer than the platform at Kanawat/,
+    );
+  });
+});
+
+describe("addLine", () => {
+  it("starts a line with a train for the railway's gauge and power supply", () => {
+    const p15 = params({ electrification: "ocl-15kv-16-7hz", platform_length_m: 400 });
+    const view = { modes: {}, params: p15, tracks: [{ id: 1, length_m: 900 }] } as unknown as RailView;
+    const [d, id] = addLine(net(), 300, { view });
+    const chosen = TRAINS.find((x) => x.id === d.lines!.find((l) => l.id === id)!.vehicle)!;
+    expect(chosen.electric_only === false || takesSupply("ocl-15kv-16-7hz", chosen.supply ?? [])).toBe(true);
   });
 });

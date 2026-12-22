@@ -402,7 +402,7 @@ export const editorsAr = {
   "rail.fit.current": "{name} لا يناسب هذا الخط.",
   "rail.fit.length": "أطول من الرصيف في {name} ({platform}، يحتاج {needed}).",
   "rail.fit.gauge": "مصنوع لعرض سكة {gauge} مم، والخط {line} مم.",
-  "rail.fit.unpowered": "يحتاج إلى أسلاك علوية أو قضيب ثالث، والخط بلا أيٍّ منهما.",
+  "rail.fit.unpowered": "يحتاج إلى أسلاك علوية أو قضيب ثالث، وجزء من الخط بلا أيٍّ منهما.",
   "rail.fit.supply": "يعمل على {train}، والخط فيه {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "مدة التوقف في المحطات",

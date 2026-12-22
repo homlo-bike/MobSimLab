@@ -369,7 +369,7 @@ export const editorsBn = {
   "rail.fit.current": "{name} এই লাইনের সাথে মেলে না।",
   "rail.fit.length": "{name}-এর প্ল্যাটফর্মের চেয়ে লম্বা ({platform}, দরকার {needed})।",
   "rail.fit.gauge": "{gauge} মিমি গেজের জন্য তৈরি, লাইনটি {line} মিমি।",
-  "rail.fit.unpowered": "ওভারহেড তার বা তৃতীয় রেল দরকার, লাইনে কোনোটিই নেই।",
+  "rail.fit.unpowered": "ওভারহেড তার বা তৃতীয় রেল দরকার, আর লাইনের কিছু অংশে কোনোটিই নেই।",
   "rail.fit.supply": "{train}-এ চলে, লাইনে {line}।",
   "rail.fit.system": "{voltage} {kind}",
   "rail.line.dwell": "স্টপে থামার সময়",

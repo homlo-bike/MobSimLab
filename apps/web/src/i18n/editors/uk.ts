@@ -410,7 +410,7 @@ export const editorsUk = {
   "rail.fit.current": "{name} не підходить для цієї лінії.",
   "rail.fit.length": "Довший за платформу на {name} ({platform}, потрібно {needed}).",
   "rail.fit.gauge": "Збудований для колії {gauge} мм, на лінії {line} мм.",
-  "rail.fit.unpowered": "Потрібна контактна мережа або третя рейка, а на лінії їх немає.",
+  "rail.fit.unpowered": "Потрібна контактна мережа або третя рейка, а на частині лінії їх немає.",
   "rail.fit.supply": "Живлення {train}, на лінії {line}.",
   "rail.fit.system": "{kind} {voltage}",
   "rail.line.dwell": "Стоянка на зупинках",
