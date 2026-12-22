@@ -1125,6 +1125,11 @@ describe("project workspace, as a whole", () => {
     expect(panel.dataset.sheet).toBe("full");
     fireEvent.click(within(panel).getByRole("button", { name: "Shrink panel" }));
     expect(panel.dataset.sheet).toBe("half");
+    // Closed at full height, it opens again at half height.
+    fireEvent.click(within(panel).getByRole("button", { name: "Expand panel" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.click(menu);
+    expect(panel.dataset.sheet).toBe("half");
     const edge = within(panel).getByTestId("sheet-handle");
     fireEvent.pointerDown(edge, { clientY: 400, pointerId: 1 });
     fireEvent.pointerUp(edge, { clientY: 300, pointerId: 1 });

@@ -240,6 +240,8 @@ export function Workspace({
   const [panelShown, setPanelShown] = useState(false);
   const [sheetFull, setSheetFull] = useState(false);
   const sheetPull = useRef<{ y: number } | null>(null);
+  // However it was closed, the sheet opens again at half height.
+  if (!panelShown && sheetFull) setSheetFull(false);
   useEffect(() => {
     if (!panelShown) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelShown(false);
