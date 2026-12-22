@@ -144,6 +144,15 @@ describe("road scenario", () => {
     ).toBe(false);
   });
 
+  it("takes the railway whose trams run in the streets, and refuses odd ones", () => {
+    const trams = { topology: '{"street_running":[]}', lines: '{"lines":[]}', params: { min_buffer_s: 20 } };
+    expect(roadScenario.safeParse({ ...scenario(), trams }).success).toBe(true);
+    expect(roadScenario.safeParse({ ...scenario(), trams: { ...trams, lines: "" } }).success).toBe(false);
+    expect(roadScenario.safeParse({ ...scenario(), trams: { ...trams, extra: 1 } }).success).toBe(false);
+    const big = "x".repeat(8 * 1024 * 1024 + 1);
+    expect(roadScenario.safeParse({ ...scenario(), trams: { ...trams, topology: big } }).success).toBe(false);
+  });
+
   it("takes the cars' emission class and the conflict limits, and refuses others", () => {
     const ok = { ...scenario(), car_emission_class: "HBEFA4/PC_diesel_Euro-6d" };
     expect(roadScenario.safeParse(ok).success).toBe(true);

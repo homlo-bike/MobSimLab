@@ -400,6 +400,24 @@ export const roadScenario = z.object({
     )
     .max(500)
     .optional(),
+  /**
+   * The railway, when its trams run along the run's streets (the topology's `street_running`): the worker's rail
+   * kernel runs its day and hands the trams to the road run on those streets (ADR-0007). The texts are checked
+   * by the kernel; here only their size.
+   */
+  trams: z
+    .strictObject({
+      topology: z
+        .string()
+        .min(2)
+        .max(8 * 1024 * 1024),
+      lines: z
+        .string()
+        .min(2)
+        .max(8 * 1024 * 1024),
+      params: z.record(z.string(), z.unknown()),
+    })
+    .optional(),
   /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
   second: z.object({ lines: z.array(line).max(200) }).optional(),
 });
