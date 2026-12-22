@@ -112,6 +112,7 @@ export class AccessService {
     if (routes.length === 0)
       throw new NetworkError(`No line has a ${period.replace("_", "-")} headway; PTAL needs service.`);
     const area = this.analysis.studyArea(doc, 960);
+    const dem = await this.analysis.demandFor(doc, area, o.demand);
     const { graph: w, nearStops } = await this.network.walkGraphNear(
       area,
       doc.stops,
@@ -125,7 +126,7 @@ export class AccessService {
         JSON.stringify({
           stops: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
           routes,
-          demand: o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null,
+          demand: dem.points,
           cell_m: 100,
           study_area: area,
           walk_m_per_min: PTAL_WALK_M_PER_MIN,
@@ -163,8 +164,9 @@ export class AccessService {
         "the TfL method (not the project's walk speed), so results compare with published PTAL maps",
       demand:
         raw.demand_kind === "points"
-          ? "the demand points given (weights summed)"
-          : "street points on a 100 m grid weighted by walkable street length, a stand-in until the population layer is used",
+          ? dem.label!
+          : `street points on a 100 m grid weighted by walkable street length, as ${dem.note ?? "no demand was given"}`,
+      demand_source: dem.source,
       demand_total: round(raw.total, 0),
       study_area: area.map((v) => round(v, 5)),
       stops_off_network: raw.stops_off_network,
@@ -225,7 +227,8 @@ export class AccessService {
 
     const reachM = (minutes / 60) * speed * 1000;
     const profile = o.mode === "cycle" ? "cycle" : "walk";
-    const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
+    const dem = await this.analysis.demandFor(doc, area, o.demand);
+    const demandIn = dem.points;
     // Too many street tiles to load at once (#M005): measure the area in pieces, each loading the streets within
     // walking reach of its own part, and merge.
     // Counted from the tile ranges: a study area may be as large as the world, and listing its tiles ran the
@@ -402,8 +405,9 @@ export class AccessService {
       destinations_source: source,
       demand:
         raw.demand_kind === "points"
-          ? "the demand points given (weights summed)"
-          : "street points on a 200 m grid weighted by walkable street length, a stand-in until the population layer is used",
+          ? dem.label!
+          : `street points on a 200 m grid weighted by walkable street length, as ${dem.note ?? "no demand was given"}`,
+      demand_source: dem.source,
       demand_total: round(total, 0),
       origins_off_network: raw.origins_off_network,
       destinations_off_network: Object.fromEntries(

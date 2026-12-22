@@ -118,7 +118,7 @@ const demandPoints = z
   .max(20_000)
   .optional()
   .describe(
-    "weighted demand points, e.g. residents per building or grid cell; without them walkable street length is the stand-in",
+    "weighted demand points, e.g. residents per building or grid cell; without them the residents of the linked project's primary population layer, else walkable street length",
   );
 
 /**

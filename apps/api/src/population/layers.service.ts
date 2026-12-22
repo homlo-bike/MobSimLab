@@ -251,6 +251,35 @@ export function boxAreaKm2(b: Bbox): number {
   );
 }
 
+/**
+ * Purpose: the people of a lattice over a box as weighted points, one per cell with people at the cell's centre,
+ * at 3 arc seconds or the smallest whole multiple that gives at most `max` points (doubled while too many).
+ * Inputs: the box, the most points, and the lattice at a cell size in degrees. Output: the cell size in metres and
+ * the points. Side effects: those of `latticeAt`.
+ */
+export async function latticePoints(
+  bbox: Bbox,
+  max: number,
+  latticeAt: (d: number) => Promise<Lattice>,
+): Promise<{ cellM: number; points: { lon: number; lat: number; weight: number }[] }> {
+  const base = 3 / 3600;
+  const cells = (Math.max(0, bbox[2] - bbox[0]) / base) * (Math.max(0, bbox[3] - bbox[1]) / base);
+  for (let step = Math.max(1, Math.ceil(Math.sqrt(cells / max))); ; step *= 2) {
+    const l = await latticeAt(base * step);
+    const points: { lon: number; lat: number; weight: number }[] = [];
+    for (let r = 0; r < l.ny; r++)
+      for (let c = 0; c < l.nx; c++) {
+        const people = l.people[r * l.nx + c]!;
+        if (people > 0)
+          points.push({ lon: l.x0 + (c + 0.5) * l.dx, lat: l.y0 + (r + 0.5) * l.dy, weight: people });
+      }
+    if (points.length <= max) return { cellM: Math.round(l.dx * 3600 * ARC_SECOND_M), points };
+  }
+}
+
+/** Most points `primaryPoints` gives: the agent tools' own limit on demand points. */
+export const MAX_DEMAND_POINTS = 20_000;
+
 /** Purpose: a cell size in metres as degrees: whole multiples of 3 arc seconds, at least 3. */
 export function cellDegrees(cellM: number): number {
   return (Math.max(1, Math.round(cellM / ARC_SECOND_M / 3)) * 3) / 3600;
@@ -341,6 +370,26 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       .where("status", "=", "ready")
       .executeTakeFirst();
     return row ? this.view(row as LayerRow) : null;
+  }
+
+  /**
+   * Purpose: the project's primary population layer as weighted points over a box, for the agents' walk analyses
+   * (coverage, PTAL, the 15-minute city, stop suggestions): one point per cell with people, at the cell's
+   * centre, weighted by its residents. Cells are 3 arc seconds (WorldPop's lattice), made a whole multiple
+   * larger when the box would hold more than `max` points. The caller checks that the person may read the
+   * project.
+   * Output: the layer's name, the cell size in metres and the points; null when the project has no ready
+   * primary layer. Side effects: reads the layer's features in the box.
+   */
+  async primaryPoints(
+    projectId: string,
+    bbox: Bbox,
+    max = MAX_DEMAND_POINTS,
+  ): Promise<{ name: string; cellM: number; points: { lon: number; lat: number; weight: number }[] } | null> {
+    const layer = await this.primary(projectId);
+    if (!layer) return null;
+    const r = await latticePoints(bbox, max, (d) => layerLattice(this.db, layer.id, bbox, d));
+    return { name: layer.name, ...r };
   }
 
   /**

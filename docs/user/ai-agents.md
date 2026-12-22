@@ -335,7 +335,7 @@ With **Propose changes**, what the agent saves to the project's saved parts is n
 
 ## How the walk is measured
 
-Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Until population data is loaded, coverage counts the length of walkable street within the limit (labelled _street length proxy_); an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
+Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Coverage, PTAL, the 15-minute city and stop suggestions count the residents of the linked project's primary population layer (GIS tab, Population). Without one, they count the length of walkable street within the limit instead, and the report says why; an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
 
 ## Limits
 
