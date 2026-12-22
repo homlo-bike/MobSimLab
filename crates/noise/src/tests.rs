@@ -1009,7 +1009,7 @@ fn point_source_contexts_take_the_most_specific_value() {
         "noise.ferry_cruise_lw_db",
         &ctx(&["ferry/monohull", "ferry"]),
     );
-    assert_eq!(bus, [93.0, 100.0, 107.0]);
+    assert_eq!(bus, [93.0, 100.0, 110.0]);
     let t = checks(&["ferry/monohull", "ferry"]);
     assert!(t.iter().any(|x| x.contains("Bernardini")), "{t:?}");
     assert!(!t.iter().any(|x| x.contains("Fredianelli")), "{t:?}");

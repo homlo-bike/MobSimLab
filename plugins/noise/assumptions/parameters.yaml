@@ -1032,11 +1032,11 @@
     - context: { mode: ferry, vessel_type: monohull }
       low: 93
       central: 100
-      high: 107
+      high: 110
       basis: documented
       sources: [livorno-small-vessels-2019]
       check: read
-      rationale: "One study, so results using it are labelled indicative. Bernardini et al. 2019 (Table 2) measured pass-bys of small vessels in the port of Livorno 7.5 m from the microphone and give a sound power per metre of line source, LW/m, over the part of each pass-by within 10 dB(A) of its peak. The water bus takes their second category (small and mid-sized fishing boats, fireboats and public security boats) at the medium speed of 5.0 to 5.7 kn: 83.5 ± 6.7 dB(A). MobSimLab converts with Lw = LW/m + 10 log10(v T), as for the large ferries: a point source passing 7.5 m away stays within 10 dB of its peak over 6 × 7.5 = 45 m of its path, so v T = 45 m and Lw = 83.5 + 16.5 = 100 dB(A), low and high from the ± 6.7 dB. Their low and high speed classes (4.7 to 7.2 kn) give 81.2 and 84.9 dB(A); no water bus was measured, and faster running is likely louder."
+      rationale: "One study, so results using it are labelled indicative. Bernardini et al. 2019 (Table 2) measured pass-bys of small vessels in the port of Livorno 7.5 m from the microphone and give a sound power per metre of line source, LW/m, over the part of each pass-by within 10 dB(A) of its peak. The water bus takes their second category (small and mid-sized fishing boats, fireboats and public security boats) at the medium speed of 5.0 to 5.7 kn: 83.5 ± 6.7 dB(A). MobSimLab converts with Lw = LW/m + 10 log10(v T), as for the large ferries: a point source passing 7.5 m away stays within 10 dB of its peak over 6 × 7.5 = 45 m of its path, so v T = 45 m and Lw = 83.5 + 16.5 = 100 dB(A), low 93 from the − 6.7 dB. Water buses usually run faster than 5 to 7 kn and the value is not raised with speed, so the high value takes the loudest class the study measured, its first category (motorboats and inflatables) at 7.8 to 10.4 kn: 88.8 + 4.3 + 16.5 = 110 dB(A). Their second category's low and high speed classes (4.7 to 7.2 kn) give 81.2 and 84.9 dB(A); no water bus was measured."
     - context: { mode: ferry, vessel_type: [catamaran, hydrofoil] }
       low: 95
       central: 105
