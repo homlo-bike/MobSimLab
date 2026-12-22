@@ -24,6 +24,7 @@ import { withChecksOf } from "./railEditorDefaults";
 import type { LonLat, Network, RailEngineLoader, RailView, Track } from "./types";
 import { useTerrainHeights } from "./useTerrainHeights";
 
+/** How long the edits must pause before the whole network's checks are built, ms. */
 const CHECKS_PAUSE_MS = 350;
 
 /** Purpose: load the rail engine, or take over the one of the editor just closed on this project. */

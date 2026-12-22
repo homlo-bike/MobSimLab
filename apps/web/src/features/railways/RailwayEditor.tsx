@@ -179,8 +179,6 @@ export type { Selection } from "./editorState";
  * everything to scale and checks the design live.
  * Side effects: adds layers, markers and handlers to the map while mounted.
  */
-/** How long the edits must pause before the whole network's checks are built, ms. */
-
 export function RailwayEditor({
   map,
   panel = null,
