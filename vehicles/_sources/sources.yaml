@@ -73,6 +73,16 @@
   checked_via: direct
   kind: primary
   note: Dimensioned side and plan diagram of the 40 m version, read 2026-12-22.
+- id: auto-che-com-yutong-zk6122h9-bus-240
+  title: Yutong ZK6122H9 Bus (#240)
+  publisher: Auto-Che.com (Chinese vehicle type-approval database)
+  url: https://auto-che.com/v/zk/zk6122h9-240-yutong.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the database entry (Chinese MIIT type-approval bulletin 240), 2026-12-22.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com
@@ -2011,6 +2021,57 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: yutong-yutong-v6-brochure-2025-en
+  title: Yutong V6 Brochure 2025 (en)
+  publisher: Yutong
+  url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  date: '2025'
+  note: Read from the brochure, 2026-12-22.
+- id: yutong-yutong-v6-passenger-van-14-15-seater-shu
+  title: Yutong V6 Passenger Van | 14/15 Seater Shuttle Van
+  publisher: Yutong
+  url: https://en.yutong.com/products/qkv6.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the product page, 2026-12-22.
+- id: yutong-zk6126hg
+  title: ZK6126HG
+  publisher: Yutong
+  url: https://en.yutong.com/products/ZK6126HG.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the product page, 2026-12-22.
+- id: yutong-zk6186hg-premium-low-entry-brt
+  title: ZK6186HG – Premium Low-Entry BRT
+  publisher: Yutong
+  url: https://en.yutong.com/products/ZK6186HG.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the product page, 2026-12-22.
+- id: yutong-zk6890hg-9m-city-bus
+  title: ZK6890HG – 9m city bus
+  publisher: Yutong
+  url: https://en.yutong.com/products/ZK6890HG.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the product page, 2026-12-22.
 - id: zhengzhou-yutong-bus-ic12e
   title: IC12E
   publisher: Zhengzhou Yutong Bus Co., Ltd.

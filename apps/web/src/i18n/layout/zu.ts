@@ -13,7 +13,7 @@ export const layoutZu: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "Ojantshi bahlanganiswe baba ujantshi {a}.",
   "layout.rail.changeoverOnEnd":
     "Ushintsho lohlelo lubekwa ekugcineni kukajantshi: chofoza ukuphela kukajantshi.",
-  "layout.setup.latchHint": "Chofoza ukukhetha, chofoza futhi ukukhipha ukukhetha.",
+  "layout.setup.latchHint": "Thepha ukuze ukhethe, uphinde uthephe ukuze ususe ukukhetha.",
   "layout.reg.searchButton": "Sesha",
   "layout.reg.searching": "Kuseshwa “{query}”…",
   "layout.acc.osmTitle": "Izindawo ezivela ku-OpenStreetMap",
@@ -21,7 +21,7 @@ export const layoutZu: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "Amaphoyinti akho",
   "layout.acc.pointsHint": "Engeza izindawo ezingekho emephini, nokuthi ziyini.",
   "layout.acc.addPoint": "Engeza iphoyinti",
-  "layout.acc.placing": "Chofoza indawo emephini.",
+  "layout.acc.placing": "Thepha indawo emephini.",
   "layout.acc.newPoint": "Iphoyinti elisha",
   "layout.acc.category": "Uhlobo",
   "layout.acc.description": "Incazelo",
@@ -33,4 +33,6 @@ export const layoutZu: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Ukuthenga",
   "layout.acc.cat.leisure": "Ukuzilibazisa",
   "layout.acc.cat.other": "Okunye",
+  "layout.sheet.grow": "Bonisa okwengeziwe kwephaneli",
+  "layout.sheet.shrink": "Bonisa okwengeziwe kwemephu",
 };
