@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaUz = {
   "aw.title": "Loyiha hududi",
   "aw.editing": "{name} hududi tahrirlanmoqda",
-  "aw.search": "Xaritani siljitish uchun joy qidiring, masalan Hims",
+  "aw.search": "U yerga o‘tish va uning OSM hududlarini ko‘rish uchun joy qidiring, masalan Hims",
   "aw.tools": "Chizish vositalari",
   "aw.draw": "Ko‘pburchak chizish",
   "aw.osm": "OSM hududi",
@@ -44,6 +44,12 @@ export const areaUz = {
   "aw.selectHint": "Loyiha chegaralarini xaritada chizing. Xarita ma’lumoti faqat ularning ichida yuklanadi.",
   "aw.change": "Hududni o‘zgartirish",
   "aw.download": "taxminan {mb} MB xarita ma’lumoti",
+  "aw.downloadNow": "Xarita ma’lumotlarini hozir yuklab olish",
+  "aw.downloadNowHelp":
+    "Shunda vositalar ko‘chalar, temir yo‘llar va binolarni loyihaning o‘z nusxasidan o‘qiydi.",
+  "aw.liveOnlyHelp":
+    "Buning o‘rniga vositalar OpenStreetMap’ni jonli o‘qiydi: sekinroq va xizmat band bo‘lsa, muvaffaqiyatsiz bo‘lishi mumkin. Keyinroq Xarita ma’lumotlari bo‘limida yuklab olishingiz mumkin.",
+  "aw.liveOnly": "xarita ma’lumotlari jonli o‘qiladi",
   "aw.outline": "Loyiha hududi chizmasi",
   "aw.prefsIntro":
     "Loyiha atrofida chizilgan ko‘pburchaklar. Xarita ma’lumoti faqat ularning ichida, har bir ko‘pburchak tafsilotida yuklanadi.",

@@ -15,3 +15,7 @@ One JSON file per vehicle under `vehicles/<mode>/<manufacturer>_<model>.json`, v
 ## Consequences
 
 Slower initial catalogue growth, but trustworthy numbers.
+
+## Amendment, 2026-12-22
+
+Many makers publish seats but no standing places, which kept otherwise well-documented regional trains out of the catalogue. Standing places (`standingQuoted`) may now be an educated guess when no source states them. The guess needs a source, a low/central/high range and its working in `rationale`, and stays marked `assumed`. All other core fields must still be sourced. Approved by the product owner, 2026-12-22.

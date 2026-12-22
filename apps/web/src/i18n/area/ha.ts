@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaHa = {
   "aw.title": "Yankin aikin",
   "aw.editing": "Ana gyara yankin {name}",
-  "aw.search": "Nemi wuri don motsa taswira, kamar Homs",
+  "aw.search": "Nemi wuri, kamar Homs, don zuwa can da jera yankunansa na OSM",
   "aw.tools": "Kayan zane",
   "aw.draw": "Zana siffa mai kusurwa",
   "aw.osm": "Yankin OSM",
@@ -44,6 +44,12 @@ export const areaHa = {
   "aw.selectHint": "Zana iyakokin aikin a taswira. Ana sauke bayanan taswira a cikinsu kawai.",
   "aw.change": "Canza yanki",
   "aw.download": "kusan MB {mb} na bayanan taswira",
+  "aw.downloadNow": "Sauke bayanan taswira yanzu",
+  "aw.downloadNowHelp":
+    "Sai kayan aiki su karanta tituna, layukan dogo da gine-gine daga kwafin aikin na kansa.",
+  "aw.liveOnlyHelp":
+    "Maimakon haka kayan aiki suna karanta OpenStreetMap kai tsaye: ya fi jinkiri, kuma zai iya kasawa idan sabis ɗin yana da cunkoso. Kana iya sauke su daga baya a Bayanan taswira.",
+  "aw.liveOnly": "ana karanta bayanan taswira kai tsaye",
   "aw.outline": "Zanen iyakar yankin aiki",
   "aw.prefsIntro":
     "Siffofin da aka zana kewaye da aikin. Ana sauke bayanan taswira a cikinsu kawai, a matakin dalla-dalla na kowace siffa.",

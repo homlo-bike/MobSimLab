@@ -215,6 +215,8 @@ export const sw: Messages = {
   "new.copyWhich": "Mradi wa kunakili",
   "new.modes": "Aina za usafiri unazopanga kutumia",
   "new.modesNote": "Hii huweka tu kanuni za usanifu na magari yanayopakiwa. Ongeza aina zaidi wakati wowote.",
+  "new.areaNeeded": "Mradi unahitaji eneo kabla ya kuundwa.",
+  "new.areaFailed": "Mradi umeundwa, lakini eneo lake halikuweza kuhifadhiwa: {reason}. Jaribu tena.",
   "new.create": "Unda na ufungue",
 
   "mode.street": "Barabarani",

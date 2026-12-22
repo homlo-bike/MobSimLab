@@ -17,6 +17,35 @@ vi.mock("maplibre-gl", () => {
   };
 });
 
+// The area window draws on a map, which does not load here: a stand-in saves one polygon.
+vi.mock("../src/features/area/AreaWindow", async (original) => ({
+  ...(await original<typeof import("../src/features/area/AreaWindow")>()),
+  AreaWindow: ({ onSave }: { onSave: (ps: unknown[], download: boolean) => void }) => (
+    <button
+      type="button"
+      onClick={() =>
+        onSave(
+          [
+            {
+              id: "a1",
+              name: "Riverside",
+              detail: "full",
+              ring: [
+                [7, 50],
+                [7.1, 50],
+                [7.1, 50.1],
+                [7, 50],
+              ],
+            },
+          ],
+          true,
+        )
+      }
+    >
+      Save test area
+    </button>
+  ),
+}));
 import { App } from "../src/App";
 import { loadMessages, MESSAGE_LANGUAGES, MESSAGES_EN } from "../src/i18n/messages";
 import { LANGUAGES, resolveLanguage, translatePlural } from "../src/i18n/i18n";
@@ -424,14 +453,26 @@ describe("projects home", () => {
       target: { value: "Riverside tram study" },
     });
     fireEvent.click(within(dlg).getByRole("button", { name: "Metro" }));
-    fireEvent.click(within(dlg).getByRole("button", { name: "Create and open" }));
+    // A project needs its area first.
+    const create = within(dlg).getByRole("button", { name: "Create and open" }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    expect(within(dlg).getByText(/A project needs an area before it is created/)).toBeTruthy();
+    fireEvent.click(within(dlg).getByRole("button", { name: /Select area/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save test area" }));
+    await waitFor(() => expect(create.disabled).toBe(false));
+    fireEvent.click(create);
     expect(await screen.findByText("Choose a street route or a rail route to start.")).toBeTruthy();
     expect(screen.queryByText("What do you want to build first?")).toBeNull();
     expect(window.location.pathname).toBe(`/projects/${NEW}/create`);
-    expect(calls.find((c) => c.method === "POST")?.body).toEqual({
+    expect(calls.find((c) => c.method === "POST" && c.url === "/api/projects")?.body).toEqual({
       name: "Riverside tram study",
-      areaName: null,
+      areaName: "Riverside",
       modes: ["bus", "tram", "metro"],
+    });
+    expect(
+      calls.find((c) => c.method === "PUT" && c.url === `/api/projects/${NEW}/area`)?.body,
+    ).toMatchObject({
+      import: true,
     });
     fireEvent.click(screen.getByRole("tab", { name: "Street route" }));
     // The line tools are buttons on the map (none here, where the map does not load); the side panel opens.

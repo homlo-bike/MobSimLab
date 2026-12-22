@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaAm = {
   "aw.title": "የፕሮጀክት ክልል",
   "aw.editing": "የ{name} ክልል በመስተካከል ላይ",
-  "aw.search": "ካርታውን ለማንቀሳቀስ ቦታ ይፈልጉ፣ ለምሳሌ ሆምስ",
+  "aw.search": "ወደዚያ ለመሄድ እና የOSM ክልሎቹን ለመዘርዘር ቦታ ይፈልጉ፣ ለምሳሌ ሆምስ",
   "aw.tools": "የመሳያ መሣሪያዎች",
   "aw.draw": "ባለብዙ ጎን ይሳሉ",
   "aw.osm": "OSM ክልል",
@@ -44,6 +44,11 @@ export const areaAm = {
   "aw.selectHint": "የፕሮጀክቱን ወሰኖች በካርታ ላይ ይሳሉ። የካርታ ውሂብ የሚወርደው በውስጣቸው ብቻ ነው።",
   "aw.change": "ክልሉን ቀይር",
   "aw.download": "ወደ {mb} MB የካርታ ውሂብ",
+  "aw.downloadNow": "የካርታ ውሂቡን አሁን አውርድ",
+  "aw.downloadNowHelp": "ከዚያ መሣሪያዎቹ መንገዶችን፣ የባቡር መስመሮችን እና ሕንፃዎችን ከፕሮጀክቱ የራሱ ቅጂ ያነባሉ።",
+  "aw.liveOnlyHelp":
+    "በምትኩ መሣሪያዎቹ OpenStreetMapን በቀጥታ ያነባሉ፦ ቀርፋፋ ነው፣ አገልግሎቱ ሲጨናነቅም ሊሳካ ላይችል ይችላል። በኋላ በካርታ ውሂብ ውስጥ ማውረድ ይችላሉ።",
+  "aw.liveOnly": "የካርታ ውሂብ በቀጥታ ይነበባል",
   "aw.outline": "የፕሮጀክት ክልል ቅርጽ",
   "aw.prefsIntro": "በፕሮጀክቱ ዙሪያ የተሳሉ ባለብዙ ጎኖች። የካርታ ውሂብ በውስጣቸው ብቻ፣ በእያንዳንዱ ባለብዙ ጎን የዝርዝር ደረጃ ይወርዳል።",
   "aw.dataFrom": "የ{date} የካርታ ውሂብ",

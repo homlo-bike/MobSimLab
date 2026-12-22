@@ -218,6 +218,8 @@ export const fr: Messages = {
   "new.modes": "Modes prévus",
   "new.modesNote":
     "Détermine seulement les règles de conception et les véhicules chargés. Vous pourrez en ajouter à tout moment.",
+  "new.areaNeeded": "Un projet a besoin d'une zone avant d'être créé.",
+  "new.areaFailed": "Le projet a été créé, mais sa zone n'a pas pu être enregistrée : {reason}. Réessayez.",
   "new.create": "Créer et ouvrir",
 
   "mode.street": "Sur route",
