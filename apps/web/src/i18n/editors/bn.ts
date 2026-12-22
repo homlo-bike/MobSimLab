@@ -361,6 +361,7 @@ export const editorsBn = {
   "rail.line.units": "যুক্ত ইউনিট",
   "rail.fit.off.other": "প্রকল্প পছন্দে বন্ধ: {count}।",
   "rail.fit.length": "{name}-এর প্ল্যাটফর্মের চেয়ে লম্বা ({platform}, দরকার {needed})।",
+  "rail.fit.none": "ক্যাটালগের কোনো ট্রেন এই লাইনের সাথে মেলে না।",
   "rail.fit.check.gauge": "রেল গেজ",
   "rail.fit.check.power": "বিদ্যুৎ ব্যবস্থা",
   "rail.fit.check.length": "প্ল্যাটফর্মের দৈর্ঘ্য",

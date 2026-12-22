@@ -367,6 +367,7 @@ export const editorsUz = {
   "rail.line.units": "Ulangan birliklar",
   "rail.fit.off.other": "Loyiha sozlamalarida o‘chirilgan: {count}.",
   "rail.fit.length": "{name} platformasidan uzun ({platform}, kerak {needed}).",
+  "rail.fit.none": "Katalogdagi hech bir poyezd bu liniyaga mos emas.",
   "rail.fit.check.gauge": "Yo‘l kengligi",
   "rail.fit.check.power": "Quvvat tizimi",
   "rail.fit.check.length": "Platforma uzunligi",

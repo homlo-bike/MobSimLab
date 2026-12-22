@@ -395,6 +395,7 @@ export const editorsAr = {
   "rail.line.units": "الوحدات المقرونة",
   "rail.fit.off.other": "معطّلة في تفضيلات المشروع: {count}.",
   "rail.fit.length": "أطول من الرصيف في {name} ({platform}، يحتاج {needed}).",
+  "rail.fit.none": "لا يناسب أي قطار في الكتالوج هذا الخط.",
   "rail.fit.check.gauge": "عرض السكة",
   "rail.fit.check.power": "التغذية",
   "rail.fit.check.length": "طول الرصيف",

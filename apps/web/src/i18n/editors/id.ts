@@ -362,6 +362,7 @@ export const editorsId = {
   "rail.line.units": "Unit digabung",
   "rail.fit.off.other": "Dimatikan di preferensi proyek: {count}.",
   "rail.fit.length": "Lebih panjang dari peron di {name} ({platform}, perlu {needed}).",
+  "rail.fit.none": "Tidak ada kereta di katalog yang cocok untuk jalur ini.",
   "rail.fit.check.gauge": "Lebar sepur",
   "rail.fit.check.power": "Listrik",
   "rail.fit.check.length": "Panjang peron",

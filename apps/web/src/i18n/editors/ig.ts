@@ -340,6 +340,7 @@ export const editorsIg = {
   "rail.line.units": "Nkeji ejikọrọ",
   "rail.fit.off.other": "Agbanyụrụ na mmasị ọrụ: {count}.",
   "rail.fit.length": "Ogologo karịa ikpo okwu na {name} ({platform}, ọ chọrọ {needed}).",
+  "rail.fit.none": "Ọ dịghị ụgbọ oloko dị na katalọgụ dabara ahịrị a.",
   "rail.fit.check.gauge": "Obosara ụzọ ígwè",
   "rail.fit.check.power": "Usoro ọkụ",
   "rail.fit.check.length": "Ogologo ikpo okwu",

@@ -342,6 +342,7 @@ export const editorsYo = {
   "rail.line.units": "Àwọn ẹyọ tí a so pọ̀",
   "rail.fit.off.other": "A pa wọ́n nínú àwọn ààyò iṣẹ́ àkànṣe: {count}.",
   "rail.fit.length": "Ó gùn ju pèpéle ní {name} lọ ({platform}, ó nílò {needed}).",
+  "rail.fit.none": "Kò sí ọkọ̀ ojú irin kankan nínú àkójọ tó bá ọ̀nà yìí mu.",
   "rail.fit.check.gauge": "Fífẹ̀ ọ̀nà irin",
   "rail.fit.check.power": "Ètò iná",
   "rail.fit.check.length": "Gígùn pèpéle",

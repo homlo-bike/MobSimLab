@@ -402,6 +402,7 @@ export const editorsUk = {
   "rail.line.units": "Зчеплені секції",
   "rail.fit.off.other": "Вимкнено в налаштуваннях проєкту: {count}.",
   "rail.fit.length": "Довший за платформу на {name} ({platform}, потрібно {needed}).",
+  "rail.fit.none": "Жоден поїзд каталогу не підходить для цієї лінії.",
   "rail.fit.check.gauge": "Ширина колії",
   "rail.fit.check.power": "Живлення",
   "rail.fit.check.length": "Довжина платформи",

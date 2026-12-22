@@ -370,6 +370,7 @@ export const editorsEs = {
   "rail.line.units": "Unidades acopladas",
   "rail.fit.off.other": "Desactivados en las preferencias del proyecto: {count}.",
   "rail.fit.length": "Más largo que el andén de {name} ({platform}, necesita {needed}).",
+  "rail.fit.none": "Ningún tren del catálogo encaja en esta línea.",
   "rail.fit.check.gauge": "Ancho de vía",
   "rail.fit.check.power": "Alimentación",
   "rail.fit.check.length": "Longitud de andén",

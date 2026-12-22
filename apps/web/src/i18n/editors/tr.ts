@@ -346,6 +346,7 @@ export const editorsTr = {
   "rail.line.units": "Bağlı dizi sayısı",
   "rail.fit.off.other": "Proje tercihlerinde kapalı: {count}.",
   "rail.fit.length": "{name} peronundan uzun ({platform}, gereken {needed}).",
+  "rail.fit.none": "Katalogdaki hiçbir tren bu hatta uymuyor.",
   "rail.fit.check.gauge": "Ray açıklığı",
   "rail.fit.check.power": "Besleme",
   "rail.fit.check.length": "Peron uzunluğu",

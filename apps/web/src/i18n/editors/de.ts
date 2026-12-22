@@ -370,6 +370,7 @@ export const editorsDe = {
   "rail.line.units": "Gekuppelte Einheiten",
   "rail.fit.off.other": "In den Projekteinstellungen ausgeschaltet: {count}.",
   "rail.fit.length": "Länger als der Bahnsteig in {name} ({platform}, benötigt {needed}).",
+  "rail.fit.none": "Kein Zug des Katalogs passt zu dieser Linie.",
   "rail.fit.check.gauge": "Spurweite",
   "rail.fit.check.power": "Stromsystem",
   "rail.fit.check.length": "Bahnsteiglänge",

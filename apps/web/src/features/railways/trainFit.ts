@@ -463,7 +463,12 @@ export function trainFits(
     // is judged only with the train's own floor height (the mode's assumed one would only guess).
     const floorKnown = train.floor_height_mm !== null && train.floor_height_mm !== undefined;
     const clash = stops.find((s) => s.access === "clash");
-    const aid = floorKnown ? stops.find((s) => s.access === "aid") : undefined;
+    // A boarding aid for the gap alone (its width is known) counts without the floor height too.
+    const aid = stops.find(
+      (s) =>
+        s.access === "aid" &&
+        (floorKnown || (s.horizontal_mm !== null && s.horizontal_mm > s.rules.step_gap_horizontal_mm)),
+    );
     const step = floorKnown
       ? stops
           .filter((s) => s.access === "step")

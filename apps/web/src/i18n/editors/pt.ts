@@ -366,6 +366,7 @@ export const editorsPt = {
   "rail.line.units": "Unidades acopladas",
   "rail.fit.off.other": "Desativados nas preferências do projeto: {count}.",
   "rail.fit.length": "Mais comprido que a plataforma em {name} ({platform}, precisa de {needed}).",
+  "rail.fit.none": "Nenhum comboio do catálogo serve para esta linha.",
   "rail.fit.check.gauge": "Bitola",
   "rail.fit.check.power": "Alimentação",
   "rail.fit.check.length": "Comprimento da plataforma",

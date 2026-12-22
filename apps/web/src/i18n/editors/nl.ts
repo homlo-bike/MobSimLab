@@ -366,6 +366,7 @@ export const editorsNl = {
   "rail.line.units": "Gekoppelde eenheden",
   "rail.fit.off.other": "Uitgeschakeld in projectvoorkeuren: {count}.",
   "rail.fit.length": "Langer dan het perron in {name} ({platform}, nodig {needed}).",
+  "rail.fit.none": "Geen trein uit de catalogus past bij deze lijn.",
   "rail.fit.check.gauge": "Spoorwijdte",
   "rail.fit.check.power": "Voeding",
   "rail.fit.check.length": "Perronlengte",

@@ -364,6 +364,7 @@ export const editorsTe = {
   "rail.line.units": "జతచేసిన యూనిట్లు",
   "rail.fit.off.other": "ప్రాజెక్ట్ ప్రాధాన్యతల్లో ఆపివేసినవి: {count}.",
   "rail.fit.length": "{name} ప్లాట్‌ఫారమ్ కంటే పొడవు ({platform}, కావాలి {needed}).",
+  "rail.fit.none": "కేటలాగ్‌లోని ఏ రైలూ ఈ లైన్‌కు సరిపోదు.",
   "rail.fit.check.gauge": "పట్టాల గేజ్",
   "rail.fit.check.power": "విద్యుత్ వ్యవస్థ",
   "rail.fit.check.length": "ప్లాట్‌ఫారమ్ పొడవు",

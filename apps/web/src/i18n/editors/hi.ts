@@ -363,6 +363,7 @@ export const editorsHi = {
   "rail.line.units": "जुड़ी इकाइयाँ",
   "rail.fit.off.other": "प्रोजेक्ट प्राथमिकताओं में बंद: {count}।",
   "rail.fit.length": "{name} के प्लेटफ़ॉर्म से लंबी ({platform}, चाहिए {needed})।",
+  "rail.fit.none": "कैटलॉग की कोई ट्रेन इस लाइन के अनुकूल नहीं।",
   "rail.fit.check.gauge": "रेल गेज",
   "rail.fit.check.power": "बिजली प्रणाली",
   "rail.fit.check.length": "प्लेटफ़ॉर्म लंबाई",

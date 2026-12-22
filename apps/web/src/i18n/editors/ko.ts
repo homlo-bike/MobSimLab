@@ -337,6 +337,7 @@ export const editorsKo = {
   "rail.line.units": "연결 편성 수",
   "rail.fit.off.other": "프로젝트 설정에서 꺼짐: {count}.",
   "rail.fit.length": "{name} 승강장보다 김 ({platform}, 필요 {needed}).",
+  "rail.fit.none": "이 노선에 맞는 열차가 카탈로그에 없습니다.",
   "rail.fit.check.gauge": "궤간",
   "rail.fit.check.power": "전력 방식",
   "rail.fit.check.length": "승강장 길이",

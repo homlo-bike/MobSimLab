@@ -351,6 +351,7 @@ export const editorsAm = {
   "rail.line.units": "የተጣመሩ ክፍሎች",
   "rail.fit.off.other": "በፕሮጀክት ምርጫዎች ጠፍተዋል፦ {count}።",
   "rail.fit.length": "ከ{name} መድረክ ይረዝማል ({platform}፣ የሚያስፈልገው {needed})።",
+  "rail.fit.none": "ከካታሎጉ ምንም ባቡር ከዚህ መስመር ጋር አይስማማም።",
   "rail.fit.check.gauge": "የሐዲድ ስፋት",
   "rail.fit.check.power": "የኃይል ሥርዓት",
   "rail.fit.check.length": "የመድረክ ርዝመት",

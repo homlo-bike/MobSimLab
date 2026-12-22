@@ -343,6 +343,7 @@ export const editorsVi = {
   "rail.line.units": "Số đơn vị ghép",
   "rail.fit.off.other": "Đã tắt trong tùy chọn dự án: {count}.",
   "rail.fit.length": "Dài hơn sân ga tại {name} ({platform}, cần {needed}).",
+  "rail.fit.none": "Không có tàu nào trong danh mục phù hợp với tuyến này.",
   "rail.fit.check.gauge": "Khổ đường",
   "rail.fit.check.power": "Cấp điện",
   "rail.fit.check.length": "Chiều dài sân ga",

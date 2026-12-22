@@ -378,6 +378,7 @@ export const editorsEn = {
   "rail.fit.off.one": "{count} turned off in Project preferences.",
   "rail.fit.off.other": "{count} turned off in Project preferences.",
   "rail.fit.length": "Longer than the platform at {name} ({platform}, needs {needed}).",
+  "rail.fit.none": "No train of the catalogue fits this line.",
   "rail.fit.check.gauge": "Track gauge",
   "rail.fit.check.power": "Power supply",
   "rail.fit.check.length": "Platform length",

@@ -344,6 +344,7 @@ export const editorsFa = {
   "rail.line.units": "واحدهای متصل",
   "rail.fit.off.other": "در تنظیمات پروژه خاموش: {count}.",
   "rail.fit.length": "بلندتر از سکوی {name} ({platform}، نیاز {needed}).",
+  "rail.fit.none": "هیچ قطاری از کاتالوگ با این خط سازگار نیست.",
   "rail.fit.check.gauge": "عرض خط",
   "rail.fit.check.power": "تغذیه",
   "rail.fit.check.length": "طول سکو",

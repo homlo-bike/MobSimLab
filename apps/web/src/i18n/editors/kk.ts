@@ -362,6 +362,7 @@ export const editorsKk = {
   "rail.line.units": "Қосылған бірліктер",
   "rail.fit.off.other": "Жоба баптауларында өшірілген: {count}.",
   "rail.fit.length": "{name} платформасынан ұзын ({platform}, қажет {needed}).",
+  "rail.fit.none": "Каталогтағы бірде-бір пойыз бұл желіге сәйкес келмейді.",
   "rail.fit.check.gauge": "Жол ені",
   "rail.fit.check.power": "Қуат жүйесі",
   "rail.fit.check.length": "Платформа ұзындығы",

@@ -361,6 +361,7 @@ export const editorsMr = {
   "rail.line.units": "जोडलेले युनिट",
   "rail.fit.off.other": "प्रकल्प प्राधान्यांमध्ये बंद: {count}।",
   "rail.fit.length": "{name} येथील फलाटापेक्षा लांब ({platform}, हवे {needed})।",
+  "rail.fit.none": "कॅटलॉगमधील कोणतीही गाडी या मार्गाशी जुळत नाही.",
   "rail.fit.check.gauge": "रेल गेज",
   "rail.fit.check.power": "वीज प्रणाली",
   "rail.fit.check.length": "फलाटाची लांबी",

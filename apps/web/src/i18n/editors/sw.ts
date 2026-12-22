@@ -362,6 +362,7 @@ export const editorsSw = {
   "rail.line.units": "Vitengo vilivyounganishwa",
   "rail.fit.off.other": "Zimezimwa katika mapendeleo ya mradi: {count}.",
   "rail.fit.length": "Ndefu kuliko jukwaa la {name} ({platform}, inahitaji {needed}).",
+  "rail.fit.none": "Hakuna treni katika katalogi inayoendana na laini hii.",
   "rail.fit.check.gauge": "Upana wa reli",
   "rail.fit.check.power": "Umeme",
   "rail.fit.check.length": "Urefu wa jukwaa",

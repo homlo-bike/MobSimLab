@@ -410,3 +410,26 @@ describe("TrainPicker with a train of another mode", () => {
     );
   });
 });
+
+describe("TrainPicker when nothing fits", () => {
+  afterEach(cleanup);
+  it("says so under the picker", () => {
+    const metro = { gauge_mm: 1435, electrification: "third-rail-750v-dc" } as ModeParams;
+    const doc = {
+      mode: "metro",
+      stations: [station(1, "Kanawat", 10), station(2, "Qadam", 10)],
+      tracks: [track()],
+    } as unknown as Network;
+    const view = { modes: { metro: { params: metro } }, params: metro, stations: [] } as unknown as RailView;
+    render(
+      <TrainPicker
+        doc={doc}
+        view={view}
+        line={line({ vehicle: "" })}
+        designValues={null}
+        onChoose={() => {}}
+      />,
+    );
+    expect(screen.getByTestId("train-none").textContent).toBe("No train of the catalogue fits this line.");
+  });
+});

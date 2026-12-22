@@ -362,6 +362,7 @@ export const editorsHa = {
   "rail.line.units": "Raka'o'in da aka haɗa",
   "rail.fit.off.other": "An kashe a zaɓuɓɓukan aiki: {count}.",
   "rail.fit.length": "Ya fi dandalin {name} tsawo ({platform}, yana buƙatar {needed}).",
+  "rail.fit.none": "Babu jirgin kataloji da ya dace da wannan layi.",
   "rail.fit.check.gauge": "Faɗin dogo",
   "rail.fit.check.power": "Tsarin wuta",
   "rail.fit.check.length": "Tsawon dandali",

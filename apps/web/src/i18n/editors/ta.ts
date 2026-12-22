@@ -369,6 +369,7 @@ export const editorsTa = {
   "rail.line.units": "இணைக்கப்பட்ட அலகுகள்",
   "rail.fit.off.other": "திட்ட விருப்பங்களில் அணைக்கப்பட்டவை: {count}.",
   "rail.fit.length": "{name} நடைமேடையை விட நீளம் ({platform}, தேவை {needed}).",
+  "rail.fit.none": "அட்டவணையில் எந்த ரயிலும் இந்த வழித்தடத்துக்குப் பொருந்தவில்லை.",
   "rail.fit.check.gauge": "தண்டவாள அகலம்",
   "rail.fit.check.power": "மின் அமைப்பு",
   "rail.fit.check.length": "நடைமேடை நீளம்",

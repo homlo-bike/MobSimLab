@@ -5,7 +5,6 @@ import { BoltIcon, ChevronDownIcon, GaugeIcon, PlatformLengthIcon, StepIcon } fr
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { fmtM } from "./modes";
-import { Row } from "./panelControls";
 import { accessRules } from "./platformAccess";
 import { lineMode, trainById, trainsFor } from "./serviceLines";
 import {
@@ -30,6 +29,9 @@ const ICON: Record<CheckId, (p: { size?: number }) => ReactNode> = {
 };
 
 /** Colour of a check's icon: green fits, amber inconvenient, red does not fit, grey not checked. */
+/** A mark on the icon for each state, so it does not rest on colour alone (WCAG 1.4.1). */
+const MARK: Record<CheckStatus, string | null> = { ok: null, warn: "!", bad: "×", unknown: "?" };
+
 const TONE: Record<CheckStatus, string> = {
   ok: "bg-green-100 text-green-700",
   warn: "bg-amber-100 text-amber-700",
@@ -160,7 +162,9 @@ export function TrainPicker({
   const focus = options[active];
   return (
     <>
-      <Row label={t("rail.line.train")}>
+      {/* Not a <label> row: a click in the list would reach the button through the label and reopen it. */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-slate-700">{t("rail.line.train")}</span>
         <div ref={box} className="relative min-w-0 max-w-64 flex-1">
           <button
             ref={button}
@@ -236,7 +240,12 @@ export function TrainPicker({
             </div>
           )}
         </div>
-      </Row>
+      </div>
+      {!current && !fitting.length && (
+        <p className="text-xs text-red-800" role="status" data-testid="train-none">
+          {t("rail.fit.none")}
+        </p>
+      )}
       {misfit && (
         <div className="text-xs" role="status" data-testid="train-misfit">
           <Problems t={t} fit={misfit} only="bad" />
@@ -249,16 +258,24 @@ export function TrainPicker({
 /** The four check icons of a train, with their meaning for screen readers. */
 function Checks({ t, fit }: { t: Translate; fit: TrainFit }) {
   return (
-    <span className="flex shrink-0 gap-0.5">
+    <span className="flex shrink-0 gap-1.5">
       {CHECKS.map((c) => {
         const Glyph = ICON[c];
         return (
           <span
             key={c}
-            className={`inline-flex size-5 items-center justify-center rounded ${TONE[fit.checks[c]]}`}
+            className={`relative inline-flex size-5 items-center justify-center rounded ${TONE[fit.checks[c]]}`}
             data-check={`${c}:${fit.checks[c]}`}
           >
             <Glyph size={14} />
+            {MARK[fit.checks[c]] && (
+              <span
+                aria-hidden="true"
+                className="absolute -end-1 -top-1 flex size-3 items-center justify-center rounded-full bg-white text-[9px] leading-none font-bold ring-1 ring-current"
+              >
+                {MARK[fit.checks[c]]}
+              </span>
+            )}
             <span className="sr-only">{`${t(`rail.fit.check.${c}`)}: ${t(`rail.fit.status.${fit.checks[c]}`)}`}</span>
           </span>
         );

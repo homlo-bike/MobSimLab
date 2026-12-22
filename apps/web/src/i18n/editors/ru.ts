@@ -405,6 +405,7 @@ export const editorsRu = {
   "rail.line.units": "Сцепленных составов",
   "rail.fit.off.other": "Отключены в настройках проекта: {count}.",
   "rail.fit.length": "Длиннее платформы на станции {name} ({platform}, нужно {needed}).",
+  "rail.fit.none": "Ни один поезд каталога не подходит для этой линии.",
   "rail.fit.check.gauge": "Ширина колеи",
   "rail.fit.check.power": "Питание",
   "rail.fit.check.length": "Длина платформы",

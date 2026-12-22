@@ -371,6 +371,7 @@ export const editorsZu = {
   "rail.line.units": "Amayunithi ahlanganisiwe",
   "rail.fit.off.other": "Kucishiwe kokuncamelayo kwephrojekthi: {count}.",
   "rail.fit.length": "Side kunesiteji e-{name} ({platform}, sidinga {needed}).",
+  "rail.fit.none": "Asikho isitimela sekhathalogi esihambisana nalo layini.",
   "rail.fit.check.gauge": "Ububanzi bojantshi",
   "rail.fit.check.power": "Ugesi",
   "rail.fit.check.length": "Ubude besiteji",

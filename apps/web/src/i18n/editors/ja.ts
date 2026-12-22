@@ -343,6 +343,7 @@ export const editorsJa = {
   "rail.line.units": "連結編成数",
   "rail.fit.off.other": "プロジェクト設定でオフ: {count}。",
   "rail.fit.length": "{name} のホームより長い({platform}、必要 {needed})。",
+  "rail.fit.none": "この路線に合う列車はカタログにありません。",
   "rail.fit.check.gauge": "軌間",
   "rail.fit.check.power": "電気方式",
   "rail.fit.check.length": "ホーム長",

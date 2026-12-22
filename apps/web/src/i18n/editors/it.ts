@@ -368,6 +368,7 @@ export const editorsIt = {
   "rail.line.units": "Unità accoppiate",
   "rail.fit.off.other": "Disattivati nelle preferenze del progetto: {count}.",
   "rail.fit.length": "Più lungo del marciapiede a {name} ({platform}, servono {needed}).",
+  "rail.fit.none": "Nessun treno del catalogo è adatto a questa linea.",
   "rail.fit.check.gauge": "Scartamento",
   "rail.fit.check.power": "Alimentazione",
   "rail.fit.check.length": "Lunghezza marciapiede",

@@ -370,6 +370,7 @@ export const editorsFr = {
   "rail.line.units": "Unités couplées",
   "rail.fit.off.other": "Désactivés dans les préférences du projet : {count}.",
   "rail.fit.length": "Plus long que le quai de {name} ({platform}, il faut {needed}).",
+  "rail.fit.none": "Aucun train du catalogue ne convient à cette ligne.",
   "rail.fit.check.gauge": "Écartement",
   "rail.fit.check.power": "Alimentation",
   "rail.fit.check.length": "Longueur de quai",

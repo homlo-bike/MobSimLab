@@ -359,6 +359,7 @@ export const editorsUr = {
   "rail.line.units": "جڑے یونٹ",
   "rail.fit.off.other": "پروجیکٹ ترجیحات میں بند: {count}۔",
   "rail.fit.length": "{name} کے پلیٹ فارم سے لمبی ({platform}، درکار {needed})۔",
+  "rail.fit.none": "کیٹلاگ کی کوئی ٹرین اس لائن کے موافق نہیں۔",
   "rail.fit.check.gauge": "ریل گیج",
   "rail.fit.check.power": "بجلی کا نظام",
   "rail.fit.check.length": "پلیٹ فارم کی لمبائی",

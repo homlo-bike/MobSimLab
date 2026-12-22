@@ -330,6 +330,7 @@ export const editorsZh = {
   "rail.line.units": "重联编组数",
   "rail.fit.off.other": "在项目偏好中已关闭:{count}。",
   "rail.fit.length": "比 {name} 站台长({platform},需要 {needed})。",
+  "rail.fit.none": "目录中没有列车适合本线。",
   "rail.fit.check.gauge": "轨距",
   "rail.fit.check.power": "供电制式",
   "rail.fit.check.length": "站台长度",

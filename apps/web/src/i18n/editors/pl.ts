@@ -402,6 +402,7 @@ export const editorsPl = {
   "rail.line.units": "Sprzężone zespoły",
   "rail.fit.off.other": "Wyłączone w preferencjach projektu: {count}.",
   "rail.fit.length": "Dłuższy niż peron w {name} ({platform}, potrzeba {needed}).",
+  "rail.fit.none": "Żaden pociąg z katalogu nie pasuje do tej linii.",
   "rail.fit.check.gauge": "Rozstaw toru",
   "rail.fit.check.power": "Zasilanie",
   "rail.fit.check.length": "Długość peronu",
