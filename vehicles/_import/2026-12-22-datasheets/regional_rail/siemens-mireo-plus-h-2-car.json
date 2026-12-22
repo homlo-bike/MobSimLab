@@ -1,0 +1,69 @@
+{
+  "id": "siemens-mireo-plus-h-2-car",
+  "mode": "regional_rail",
+  "category": "hmu",
+  "name": "Mireo Plus H",
+  "variant": "2-car",
+  "family": "Mireo",
+  "producer": "Siemens",
+  "manufacturerCountry": "Germany",
+  "dimensions": {
+    "lengthM": 47,
+    "widthM": 2.808
+  },
+  "consist": {
+    "cars": 2
+  },
+  "capacity": {
+    "seated": 120
+  },
+  "performance": {
+    "maxSpeedKmh": 160,
+    "tractionPowerKw": 1700,
+    "accelerationMs2": 1.1
+  },
+  "energy": {
+    "supply": "hydrogen",
+    "rangeKm": 600
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "sources": [
+    {
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf",
+      "title": "Mireo Plus platform (Mireo Plus B and Mireo Plus H) technical data",
+      "publisher": "Siemens Mobility",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the data sheet, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "performance.accelerationMs2",
+        "energy.supply",
+        "energy.rangeKm",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
+      "title": "Siemens Mireo",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and Mireo Plus B/H sections read directly, 2026-12-22.",
+      "fields": [
+        "dimensions.widthM",
+        "consist.cars"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Hydrogen fuel-cell two-car EMU with LTO buffer battery. Length and seats are approximate on the Siemens sheet (approx. 47 m, approx. 120 seats); 3-car version approx. 63 m, 160 seats, up to 1000 km. Entrance height 600 or 800 mm. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",
+  "livery": null
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7ebd-a67d-1e61c6d3291d",
+  "legacyId": "stadler-flirt-class-756-1-4-car",
+  "name": "Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car))",
+  "manufacturer": "Stadler",
+  "builder": "Stadler",
+  "model": "FLIRT",
+  "variant": "Class 756/1 tri-mode (Transport for Wales 4-car)",
+  "family": "FLIRT",
+  "manufacturerCountry": "Switzerland",
+  "type": "bmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2024,
+  "operators": [
+    "Transport for Wales Rail"
+  ],
+  "length": {
+    "value": 80.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "width": {
+    "value": 2.72,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "height": {
+    "value": 3.915,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "floorHeight": {
+    "value": 960,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 4,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-british-rail-class-756"
+      ]
+    }
+  },
+  "doorsPerSide": {
+    "value": 7,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "doorClearWidth": {
+    "value": 1300,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "seats": {
+    "value": 158,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "standingQuoted": {
+    "value": 204,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "standingArea": {
+    "value": 51.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-british-rail-class-756"
+    ],
+    "rationale": "204 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 34.0,
+    "central": 51.0,
+    "high": 68.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "power": {
+    "value": 2600,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.1,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "energySource": {
+    "value": "dual",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-50hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-british-rail-class-756"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "notes": "Tri-mode FLIRT: 25 kV AC overhead, traction batteries and diesel engines in a central power pack (not counted as a passenger car). Seats 158 plus 32 tip-up and 204 standing; density not stated. Power at the wheel 2600 kW on AC, 1300 kW on battery, 480 kW on diesel. Passenger cars 2.720 m wide, power pack 2.822 m. Top speed 75 mph (120 km/h).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

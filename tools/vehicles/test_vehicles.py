@@ -50,6 +50,26 @@ def test_assumed_core_field_fails(repo: Path) -> None:
     assert any("core fields not sourced: width" in p for p in check.check(repo))
 
 
+def test_estimated_standing_with_range_passes(repo: Path) -> None:
+    def estimate(r):
+        r["standingQuoted"].update(
+            assumed=True, basis="educated-guess", rationale="x", low=10, central=20, high=30
+        )
+
+    edit(first(repo), estimate)
+    assert not any("core fields not sourced" in p for p in check.check(repo))
+
+
+def test_estimated_standing_without_range_fails(repo: Path) -> None:
+    def estimate(r):
+        r["standingQuoted"].update(assumed=True, basis="educated-guess", rationale="x")
+        for k in ("low", "central", "high"):
+            r["standingQuoted"].pop(k, None)
+
+    edit(first(repo), estimate)
+    assert any("core fields not sourced: standingQuoted" in p for p in check.check(repo))
+
+
 def test_wrong_folder_fails(repo: Path) -> None:
     edit(first(repo), lambda r: r.update(mode="metro"))
     assert any("does not match folder" in p for p in check.check(repo))

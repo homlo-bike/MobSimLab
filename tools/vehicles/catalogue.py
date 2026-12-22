@@ -22,18 +22,26 @@ MODE_FOLDERS = {
 # ADR-0026 / 08 §3 rule 1: these must be sourced (not assumed) before a file enters the catalogue.
 # Capacity is seats plus standing places at a stated density; standing area is then derived.
 CORE_FIELDS = ("length", "width", "seats", "standingQuoted", "topSpeed", "energySource")
+# ADR-0026 amendment (2026-12-22): standing places may be an educated guess, because many makers
+# publish only seats. The guess must carry a source, a low/high range and its working.
+MAY_BE_ESTIMATED = ("standingQuoted",)
 
 
 def core_gaps(rec: dict[str, Any]) -> list[str]:
     """Return the core fields of ``rec`` that are missing, assumed, or unknown.
 
     Input: a catalogue record. Output: field names in ``CORE_FIELDS`` order; empty means the
-    record may enter the catalogue. No side effects.
+    record may enter the catalogue. A field in ``MAY_BE_ESTIMATED`` may be assumed when it has
+    sources, a low and high value and a rationale. No side effects.
     """
     gaps = []
     for field in CORE_FIELDS:
         q = rec.get(field)
-        if not isinstance(q, dict) or q.get("assumed", True) or not q.get("sources"):
+        if not isinstance(q, dict) or not q.get("sources"):
+            gaps.append(field)
+        elif q.get("assumed", True) and not (
+            field in MAY_BE_ESTIMATED and {"low", "high", "rationale"} <= q.keys()
+        ):
             gaps.append(field)
         elif field == "energySource" and q.get("value") == "unknown":
             gaps.append(field)

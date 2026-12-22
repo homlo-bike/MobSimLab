@@ -1,0 +1,190 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7c51-b611-f017919d5338",
+  "legacyId": "siemens-mireo-plus-b-ortenau",
+  "name": "Siemens Mireo Plus B (SFBW Ortenau (2-car))",
+  "manufacturer": "Siemens",
+  "builder": "Siemens",
+  "model": "Mireo Plus B",
+  "variant": "SFBW Ortenau (2-car)",
+  "family": "Mireo",
+  "manufacturerCountry": "Germany",
+  "type": "emu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2024,
+  "operators": [
+    "SWEG (Ortenau network)"
+  ],
+  "length": {
+    "value": 46.56,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "width": {
+    "value": 2.808,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-siemens-mireo"
+    ]
+  },
+  "floorHeight": {
+    "value": 610,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-siemens-mireo"
+      ]
+    }
+  },
+  "axleLoadMax": {
+    "value": 20,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "seats": {
+    "value": 120,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "standingQuoted": {
+    "value": 97,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ],
+    "rationale": "Not published. 4.65 passenger places per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 46.56 m = 217, minus 120 seats.",
+    "low": 89,
+    "central": 97,
+    "high": 132,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 24.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ],
+    "rationale": "97 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 16.2,
+    "central": 24.2,
+    "high": 32.3,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 140,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "power": {
+    "value": 1700,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.1,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "energySource": {
+    "value": "dual",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-15kv-16-7hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "batteryCapacity": {
+    "value": 500,
+    "unit": "kWh",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-siemens-mireo"
+    ]
+  },
+  "range": {
+    "value": 80,
+    "unit": "km",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-platform-mireo-plus-b-and-mir"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Battery-electric two-car EMU (Bo'2'Bo'), 15 kV AC plus LTO traction battery. Entrance height 610 mm; max. axle load given as below 20 t. Range: up to 80 km per the Siemens platform sheet; up to 120 km quoted elsewhere. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

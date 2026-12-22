@@ -114,5 +114,5 @@
   },
   "notes": "Figures from a 2017 roll-out report; the source does not give the number of sections, power supply, seats or the line. Expected to enter service in Foshan in 2018.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: seats, standingQuoted, energySource"
+  "draftReason": "Core fields not sourced: seats, energySource"
 }

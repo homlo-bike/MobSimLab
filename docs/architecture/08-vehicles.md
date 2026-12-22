@@ -91,7 +91,7 @@ All fields from the brief, grouped. Every leaf numeric field is a `Quantity` = `
 
 ## 3. Provenance rules (ADR-0026)
 
-1. A catalogue file may be merged only if `length`, `width`, `capacity` (seats + standing at stated density), `topSpeed`, `energySource` and `mode` are sourced (not assumed).
+1. A catalogue file may be merged only if `length`, `width`, `capacity` (seats + standing at stated density), `topSpeed`, `energySource` and `mode` are sourced (not assumed). Exception (2026-12-22): standing places may be an educated guess when the maker publishes none, with a source, low/central/high and the working in `rationale`.
 2. Every other field is either sourced or an assumption with low/central/high and rationale.
 3. Sources are registry entries with licence/terms. Manufacturer brochures are cited as references (facts are not copyrightable; brochure text and images are not copied).
 4. Standing capacity is always recomputed from standing area × planning density (project preference, default 4 pers/m²), because manufacturers quote different densities. The manufacturer's quoted figure is kept for reference.

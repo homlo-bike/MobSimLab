@@ -1,0 +1,96 @@
+{
+  "id": "siemens-mireo-plus-b-ortenau",
+  "mode": "regional_rail",
+  "category": "emu",
+  "name": "Mireo Plus B",
+  "variant": "SFBW Ortenau (2-car)",
+  "family": "Mireo",
+  "producer": "Siemens",
+  "manufacturerCountry": "Germany",
+  "yearIntroduced": 2024,
+  "dimensions": {
+    "lengthM": 46.56,
+    "widthM": 2.808,
+    "floorHeightMm": 610,
+    "axleLoadT": 20
+  },
+  "consist": {
+    "cars": 2
+  },
+  "capacity": {
+    "seated": 120
+  },
+  "performance": {
+    "maxSpeedKmh": 140,
+    "tractionPowerKw": 1700,
+    "accelerationMs2": 1.1
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "ac_15k_16_7"
+    ],
+    "onboard": "battery",
+    "batteryKwh": 500,
+    "rangeKm": 80
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "SWEG (Ortenau network)"
+  ],
+  "sources": [
+    {
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:dcf4cd2c-bf4e-4f19-a351-63d2ab76d7cc/siemens-mobility-mireo-plus-b-ortenau-en.pdf",
+      "title": "Mireo Plus B Ortenau – for SFBW, Baden-Württemberg, Germany",
+      "publisher": "Siemens Mobility",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the data sheet, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.floorHeightMm",
+        "dimensions.axleLoadT",
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "performance.accelerationMs2",
+        "energy.supply",
+        "energy.supplySystems",
+        "energy.onboard",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf",
+      "title": "Mireo Plus platform (Mireo Plus B and Mireo Plus H) technical data",
+      "publisher": "Siemens Mobility",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the data sheet, 2026-12-22.",
+      "fields": [
+        "energy.rangeKm"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
+      "title": "Siemens Mireo",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and Mireo Plus B/H sections read directly, 2026-12-22.",
+      "fields": [
+        "dimensions.widthM",
+        "consist.cars",
+        "energy.batteryKwh"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Battery-electric two-car EMU (Bo'2'Bo'), 15 kV AC plus LTO traction battery. Entrance height 610 mm; max. axle load given as below 20 t. Range: up to 80 km per the Siemens platform sheet; up to 120 km quoted elsewhere. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",
+  "livery": null
+}
