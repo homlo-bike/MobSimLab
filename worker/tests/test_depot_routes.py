@@ -119,6 +119,9 @@ class _Sumo:
     quickest: tuple[str, ...] = ("a", "x", "c")
     asked: list[tuple[str, str]] = field(default_factory=list)
     departed: list[str] = field(default_factory=lambda: ["v"])
+    #: The quickest way back to the yard, and the odometer (None: 100 m a street).
+    back: tuple[str, ...] | None = None
+    odo: float | None = None
 
     class TraCIException(Exception):  # noqa: N818 (libsumo's name)
         pass
@@ -139,6 +142,8 @@ class _Sumo:
                 sumo.asked.append((a, b))
                 if b == "c":
                     return _Found(sumo.quickest)
+                if sumo.back is not None:
+                    return _Found(sumo.back)
                 return _Found(tuple(sumo.route[sumo.index :]))
 
         return Simulation()
@@ -167,7 +172,7 @@ class _Sumo:
                 return "bus"
 
             def getDistance(self, vid: str) -> float:  # noqa: N802
-                return 100.0 * sumo.index
+                return 100.0 * sumo.index if sumo.odo is None else sumo.odo
 
             def setRoute(self, vid: str, edges: list[str]) -> None:  # noqa: N802
                 # As SUMO does: the new route starts on the vehicle's edge.
@@ -218,3 +223,20 @@ def test_only_the_street_part_of_a_depot_run_is_found_in_traffic() -> None:
     sumo.index, sumo.road = 2, "c"
     router.step(sumo, 30.0, 1.0)
     assert r.phase == "service" and r.out_m == 100.0
+
+
+def test_the_run_back_is_measured_from_the_last_stop_s_street_also_when_its_way_changed() -> None:
+    sumo = _Sumo(back=("d", "y", "z", "f"), index=3, road="d", odo=900.0)
+    r = DepotRun(vid="v", line=0, first_from_end=4, last_from_end=3, phase="service")
+    router = DepotRouter([r], yard={"f"})
+    router.step(sumo, 10.0, 1.0)  # At the last stop (d).
+    sumo.stopped, sumo.speed = False, 5.0
+    router.step(sumo, 20.0, 1.0)  # Leaving it: a quicker way back, which starts on d.
+    assert r.phase == "in" and sumo.route == ["d", "y", "z", "f"] and r.from_m is None
+    sumo.index, sumo.road, sumo.odo = 1, "y", 1000.0
+    router.step(sumo, 30.0, 1.0)
+    sumo.index, sumo.road, sumo.odo = 2, "z", 1200.0
+    router.step(sumo, 40.0, 1.0)
+    sumo.index, sumo.road, sumo.odo = 3, "f", 1500.0
+    router.step(sumo, 50.0, 1.0)
+    assert r.in_m == 500.0
