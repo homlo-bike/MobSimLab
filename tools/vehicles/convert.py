@@ -510,8 +510,18 @@ def convert(
 
 
 def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Register) -> None:
-    """Apply looked-up values from additions.yaml; they replace imported values of the same field."""
+    """Apply looked-up values from additions.yaml; they replace imported values of the same field.
+
+    An entry with ``remove: true`` deletes the imported field instead (for an import value that no
+    source states, such as a total capacity copied from the seat count); it needs no source.
+    """
     for a in adds:
+        if a.get("remove"):
+            if a["field"].startswith("consist."):
+                rec.get("consist", {}).pop(a["field"].split(".", 1)[1], None)
+            else:
+                rec.pop(a["field"], None)
+            continue
         sid = reg.add(
             a["source"],
             checked_via=a["source"].get("checked_via", "direct"),

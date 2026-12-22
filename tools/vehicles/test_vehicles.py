@@ -148,6 +148,13 @@ def test_assumed_seats_make_standing_assumed() -> None:
     assert standing["assumed"] and (standing["low"], standing["high"]) == (140, 160)
 
 
+def test_addition_can_remove_an_imported_field() -> None:
+    rec = {"totalCapacityQuoted": {"value": 100}, "consist": {"cars": {"value": 2}}}
+    adds = [{"field": "totalCapacityQuoted", "remove": True}, {"field": "consist.cars", "remove": True}]
+    convert.apply_additions(rec, adds, convert.Register())
+    assert rec == {"consist": {}}
+
+
 def test_every_generated_file_comes_from_an_import() -> None:
     imported = {p.stem for p in (REPO / "vehicles/_import").glob("20*/*/*.json")}
     for f in [*(REPO / "vehicles").glob("*/*.json"), *(REPO / "vehicles/_drafts").glob("*/*.json")]:
