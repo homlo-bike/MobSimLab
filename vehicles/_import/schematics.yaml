@@ -1673,18 +1673,25 @@ vossloh-citylink-chemnitz:
   references:
   - https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf
   - https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 vossloh-citylink-class-399:
   file: vehicles/_schematics/vossloh_citylink-class-399.svg
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Items 3 to 7 of the visual
-    review were checked against text only (no photo could be opened).
+  note: 'Drawn to Stadler Rail Valencia''s side view of the Sheffield-Rotherham tram-train (APPLRG presentation, May 2016),
+    body 37.2 m. Distinguishing features drawn: the three-section Citylink, Bo''2''2''Bo'', with a doorless centre section
+    on two trailer trucks; the raked Sheffield cab with one tall cab side pane at both ends and the crew door at cab B (with
+    a horizontally divided window) as on this side of the view; on each end section two low double doors at the same 425 mm
+    floor, a window with a small destination display over it between them, two windows over the motor truck (the inner one
+    a top-opening hopper) and a narrow window beside the bellows; five windows on the centre section, hoppers in the outer
+    two; a dual-voltage (750 V DC / 25 kV AC) roof with flat equipment covers and no diesel, and one folded pantograph at
+    the A end of the centre section. No operator livery: the body takes the line colour.'
   references:
-  - https://en.wikipedia.org/wiki/British_Rail_Class_399
-  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf
   review:
     result: approved
     date: '2026-12-22'
