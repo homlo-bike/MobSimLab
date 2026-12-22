@@ -646,7 +646,7 @@ export const editorsSw = {
   "street.points": "Nukta za njia",
   "street.waitingForStreets":
     "Mstari uliohifadhiwa unaonyeshwa kama ulivyohifadhiwa. Unaweza kubadilishwa mara barabara zinazouzunguka zikishapakiwa.",
-  "street.noPoints": "Bado hakuna alama. Chagua Ongeza alama kisha gusa barabara.",
+  "street.noPoints": "Bado hakuna nukta. Chagua Ongeza nukta na uguse barabara.",
   "street.viaN": "Nukta ya kupitia {n}",
   "street.end": "mwisho",
   "street.pointName": "Jina la nukta {n}",
@@ -749,11 +749,10 @@ export const editorsSw = {
   "street.tools": "Zana za njia za barabarani",
   "street.tool.add": "Ongeza nukta",
   "street.tool.depot": "Bohari ya mabasi",
-  "street.hint.select":
-    "Buruta alama ili kuisogeza; njia inahesabiwa upya. Gusa alama ili kuihariri kwenye paneli.",
+  "street.hint.select": "Buruta nukta kuisogeza; njia hukokotolewa upya. Gusa nukta kuihariri kwenye paneli.",
   "street.hint.add":
-    "Gusa barabara ili kuongeza alama inayofuata. Gusa mstari ili kuweka alama kati ya nyingine mbili.",
-  "street.hint.depot": "Gusa barabara kwenye lango la bohari.",
+    "Gusa barabara kuongeza nukta inayofuata. Gusa njia kuingiza nukta kati ya nyingine mbili.",
+  "street.hint.depot": "Gusa barabara penye lango la karakana.",
   "street.defaultName": "Njia 1",
   "street.vehicle": "Gari",
   "street.vehicleTypical": "{mode} ya kawaida (makadirio)",

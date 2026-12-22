@@ -669,7 +669,7 @@ export const editorsZu = {
   "street.points": "Amaphoyinti omzila",
   "street.waitingForStreets":
     "Ulayini olondoloziwe uboniswa njengoba walondolozwa. Ungashintshwa uma imigwaqo ezungezile isilayishiwe.",
-  "street.noPoints": "Awekho amaphuzu okwamanje. Khetha Engeza iphuzu bese uthepha umgwaqo.",
+  "street.noPoints": "Awekho amaphoyinti okwamanje. Khetha Engeza amaphoyinti bese uthepha umgwaqo.",
   "street.viaN": "Iphoyinti lokudlula {n}",
   "street.end": "ukuphela",
   "street.pointName": "Igama lephoyinti {n}",
@@ -773,9 +773,9 @@ export const editorsZu = {
   "street.tool.add": "Engeza amaphoyinti",
   "street.tool.depot": "Idepho lamabhasi",
   "street.hint.select":
-    "Hudula iphuzu ukuze ulisuse; umzila uyabalwa kabusha. Thepha iphuzu ukuze ulihlele kuphaneli.",
+    "Donsa iphoyinti ukuze ulihambise; umzila uyabalwa kabusha. Thepha iphoyinti ukuze ulihlele kuphaneli.",
   "street.hint.add":
-    "Thepha umgwaqo ukuze wengeze iphuzu elilandelayo. Thepha umugqa ukuze ufake iphuzu phakathi kwamanye amabili.",
+    "Thepha umgwaqo ukuze wengeze iphoyinti elilandelayo. Thepha umugqa ukuze ufake iphoyinti phakathi kwamabili.",
   "street.hint.depot": "Thepha umgwaqo osesangweni ledepho.",
   "street.defaultName": "Umugqa 1",
   "street.vehicle": "Imoto",
@@ -976,7 +976,7 @@ export const editorsZu = {
     "Okwamanje ziyahlukahluka, ngakho akukho okukhethwe kumakiwe. Ukukhetha kwakho kuzosebenza kuzo zonke.",
   "setup.junction.unselect": "Susa {name} ekukhetheni",
   "setup.junction.clear": "Sula ukukhetha",
-  "setup.junction.more": "Thepha amanye amahlanganiso ukuze usethe amaningi ngesikhathi esisodwa.",
+  "setup.junction.more": "Thepha ezinye izimpambano ukuze ulungise eziningi ngesikhathi esisodwa.",
   "setup.junction.listTitle": "Izimpambano ezilungisiwe · {count}",
   "setup.junction.listEmpty":
     "Akukabi khona. Kusukela ku-zoom {zoom}, thepha impambanomgwaqo ukuze usethe amarobhothi ayo, izimpawu zokuma noma izindawo zokuwela.",

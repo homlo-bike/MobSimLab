@@ -689,7 +689,7 @@ export const editorsPl = {
   "street.points": "Punkty trasy",
   "street.waitingForStreets":
     "Zapisana linia jest pokazana tak, jak ją zapisano. Można ją zmienić, gdy ulice wokół niej się wczytają.",
-  "street.noPoints": "Brak punktów. Wybierz Dodaj punkt i dotknij ulicy.",
+  "street.noPoints": "Brak punktów. Wybierz Dodaj punkty i dotknij ulicy.",
   "street.viaN": "Przez {n}",
   "street.end": "Pętla",
   "street.pointName": "Nazwa punktu {n}",
@@ -793,10 +793,10 @@ export const editorsPl = {
   "street.tool.add": "Dodaj punkty",
   "street.tool.depot": "Zajezdnia autobusowa",
   "street.hint.select":
-    "Przeciągnij punkt, aby go przesunąć; trasa zostanie przeliczona. Dotknij punktu, aby edytować go w panelu.",
+    "Przeciągnij punkt, aby go przesunąć, a trasa zostanie przeliczona. Dotknij punktu, aby edytować go w panelu.",
   "street.hint.add":
-    "Dotknij ulicy, aby dodać następny punkt. Dotknij linii, aby wstawić punkt między dwoma innymi.",
-  "street.hint.depot": "Dotknij ulicy przy bramie zajezdni.",
+    "Dotknij ulicy, aby dodać następny punkt. Dotknij linii, aby wstawić punkt między dwoma punktami.",
+  "street.hint.depot": "Dotknij ulicy, przy której jest brama zajezdni.",
   "street.defaultName": "Linia 1",
   "street.vehicle": "Pojazd",
   "street.vehicleTypical": "Typowy {mode} (założenie)",

@@ -642,7 +642,7 @@ export const editorsHa = {
   "street.points": "Wuraren hanya",
   "street.waitingForStreets":
     "Ana nuna layin da aka ajiye kamar yadda aka ajiye shi. Za a iya canza shi idan titunan da ke kewaye da shi sun gama lodawa.",
-  "street.noPoints": "Babu maki tukuna. Zaɓi Ƙara maki sannan ka taɓa titi.",
+  "street.noPoints": "Babu wurare tukuna. Zaɓi Ƙara wurare ka taɓa titi.",
   "street.viaN": "Wurin wucewa {n}",
   "street.end": "ƙarshe",
   "street.pointName": "Sunan wuri {n}",
@@ -744,9 +744,10 @@ export const editorsHa = {
   "street.tools": "Kayan aikin layin titi",
   "street.tool.add": "Ƙara wurare",
   "street.tool.depot": "Tashar ajiyar bas",
-  "street.hint.select": "Ja maki don motsa shi; ana sake lissafin hanya. Taɓa maki don gyara shi a allon.",
-  "street.hint.add": "Taɓa titi don ƙara maki na gaba. Taɓa layin don saka maki tsakanin wasu biyu.",
-  "street.hint.depot": "Taɓa titin da ke ƙofar tashar motoci.",
+  "street.hint.select":
+    "Ja wuri don matsar da shi; ana sake lissafa hanyar. Taɓa wuri don gyara shi a faifan.",
+  "street.hint.add": "Taɓa titi don ƙara wuri na gaba. Taɓa layin don saka wuri tsakanin biyu.",
+  "street.hint.depot": "Taɓa titi a ƙofar gareji.",
   "street.defaultName": "Layi 1",
   "street.vehicle": "Abin hawa",
   "street.vehicleTypical": "{mode} na yau da kullum (hasashe)",
@@ -945,7 +946,7 @@ export const editorsHa = {
     "Sun bambanta yanzu, don haka ba a yi wa kowane zaɓi alama ba. Zaɓinka zai shafi duka.",
   "setup.junction.unselect": "Cire {name} daga zaɓi",
   "setup.junction.clear": "Share zaɓi",
-  "setup.junction.more": "Taɓa ƙarin mahaɗa don saita da yawa a lokaci ɗaya.",
+  "setup.junction.more": "Taɓa ƙarin mahaɗu don saita da yawa a lokaci ɗaya.",
   "setup.junction.listTitle": "Mahaɗun da aka saita · {count}",
   "setup.junction.listEmpty":
     "Babu tukuna. Daga zuƙowa {zoom}, taɓa mahaɗa don saita fitilunta, alamun tsayawa ko mashigai.",

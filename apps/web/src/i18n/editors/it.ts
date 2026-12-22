@@ -658,7 +658,7 @@ export const editorsIt = {
   "street.points": "Punti del percorso",
   "street.waitingForStreets":
     "La linea salvata è mostrata come salvata. Si potrà modificare quando le strade intorno saranno caricate.",
-  "street.noPoints": "Ancora nessun punto. Scegli Aggiungi punto e tocca una strada.",
+  "street.noPoints": "Ancora nessun punto. Scegli Aggiungi punti e tocca una strada.",
   "street.viaN": "Passaggio {n}",
   "street.end": "Capolinea",
   "street.pointName": "Nome del punto {n}",
@@ -762,10 +762,10 @@ export const editorsIt = {
   "street.tool.add": "Aggiungi punti",
   "street.tool.depot": "Deposito autobus",
   "street.hint.select":
-    "Trascina un punto per spostarlo; il percorso viene ricalcolato. Tocca un punto per modificarlo nel pannello.",
+    "Trascina un punto per spostarlo e il percorso viene ricalcolato. Tocca un punto per modificarlo nel pannello.",
   "street.hint.add":
-    "Tocca una strada per aggiungere il punto successivo. Tocca la linea per inserire un punto tra altri due.",
-  "street.hint.depot": "Tocca la strada all’ingresso del deposito.",
+    "Tocca una strada per aggiungere il punto successivo. Tocca la linea per inserirne uno tra due punti.",
+  "street.hint.depot": "Tocca la strada dove si trova il cancello del deposito.",
   "street.defaultName": "Linea 1",
   "street.vehicle": "Veicolo",
   "street.vehicleTypical": "{mode} tipico (ipotesi)",

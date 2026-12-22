@@ -654,7 +654,7 @@ export const editorsUz = {
   "street.points": "Marshrut nuqtalari",
   "street.waitingForStreets":
     "Saqlangan liniya saqlanganidek koʻrsatilmoqda. Atrofidagi koʻchalar yuklangach, uni oʻzgartirish mumkin.",
-  "street.noPoints": "Hozircha nuqtalar yo‘q. «Nuqta qo‘shish»ni tanlang va ko‘chaga bosing.",
+  "street.noPoints": "Hozircha nuqtalar yo‘q. «Nuqta qoʻshish»ni tanlang va ko‘chaga bosing.",
   "street.viaN": "Oraliq nuqta {n}",
   "street.end": "Oxir",
   "street.pointName": "{n} nuqta nomi",
