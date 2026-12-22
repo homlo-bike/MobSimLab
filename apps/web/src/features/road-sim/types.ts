@@ -2,6 +2,7 @@
  * The road simulation as the API and the worker see it (apps/api/src/simulation/road.ts,
  * worker/src/mobsim_worker/jobs/road): the scenario the panel builds, the result and the replay.
  */
+import type { LayoutSection } from "../fleet/vehicleLayout";
 import type { LonLat, Mode } from "../street-lines/types";
 import type { JunctionControl, JunctionPriority, Section } from "../street-setup/types";
 import type { RoadMsg, RoadNote } from "./notes";
@@ -24,6 +25,8 @@ export interface RoadLine {
     energy: Energy;
     battery_kwh: number | null;
     hvac_kw: number;
+    /** The vehicle's sections, front to back, passed on to the replay (absent: the mode's usual ones). */
+    sections?: LayoutSection[];
   };
   dwell_s: number;
   /**
@@ -550,7 +553,19 @@ export interface Replay {
   frame_s: number;
   frames: number;
   /** The lines, with their vehicle's length and width, m (absent in replays made before they were recorded). */
-  lines: { index: number; name: string; color: string; mode: string; length_m?: number; width_m?: number }[];
+  lines: {
+    index: number;
+    name: string;
+    color: string;
+    mode: string;
+    length_m?: number;
+    width_m?: number;
+    /**
+     * The sections of the line's vehicle, front to back (fleet/vehicleLayout.ts), for drawing it bending at its
+     * joints; absent in replays made before they were recorded (the mode's usual sections are drawn).
+     */
+    sections?: LayoutSection[];
+  }[];
   vehicles: {
     id: string;
     line: number;

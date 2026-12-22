@@ -11,7 +11,9 @@ import { TripsLayer } from "@deck.gl/geo-layers";
 import { PolygonLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import type { LonLat } from "../street-lines/types";
 import type { VehicleVisuals } from "../../workspace/preferences";
-import { replaySize, TO_SCALE_ZOOM, vehicleShape, vehicleState, vehiclesAt } from "./replay";
+import { isStreetBodyMode, type LayoutSection, vehicleLayout } from "../fleet/vehicleLayout";
+import { replaySize, TO_SCALE_ZOOM, vehicleShape, vehicleState, vehiclesAt, type VehicleAt } from "./replay";
+import { layoutLength, LocalFrame, pathRuns, placeAt, placeRail, placeRoad, sectionRing } from "./sections";
 import type { Replay } from "./types";
 
 /** How long the trail behind a moving vehicle is, s of replay time. */
@@ -81,11 +83,36 @@ export function rgb(hex: string, alpha = 255): [number, number, number, number] 
 interface Drawn {
   id: string;
   lonlat: LonLat;
-  ring: LonLat[];
+  /** The outline of each of its sections, to scale (only where it is drawn to scale and in view). */
+  rings: LonLat[][];
   color: [number, number, number, number];
   parked: boolean;
   label: string;
 }
+
+/** One section of a vehicle as drawn to scale. */
+interface DrawnSection {
+  /** The vehicle's id. */
+  id: string;
+  ring: LonLat[];
+  color: [number, number, number, number];
+}
+
+/** A line's vehicle as the replay draws it to scale. */
+interface LineLook {
+  name: string;
+  mode: string;
+  length: number;
+  width: number;
+  sections: LayoutSection[];
+  /** Steered on the street (trailers cut inside a turn), else every bogie on the track. */
+  road: boolean;
+  /** Placed by its middle (the rail engine), else by its front. */
+  byMiddle: boolean;
+}
+
+/** Modes whose replay position is the middle of the vehicle (as `vehicleShape`). */
+const BY_MIDDLE = new Set(["rail"]);
 
 /**
  * The replay on a map: a deck.gl overlay over the map, made once per replay and moved to a moment with `setTime`.
@@ -96,11 +123,15 @@ export class ReplayDeck {
   private readonly overlay = new MapboxOverlay({ interleaved: false, layers: [] });
   private readonly trips: ReplayTrip[];
   private readonly lineColor: Map<number, string>;
-  /** Each line's name, mode and vehicle size, looked up once rather than for every vehicle in every frame. */
-  private readonly lineOf: Map<number, { name: string; mode: string; length: number; width: number }>;
+  /** Each line's name, mode, vehicle size and sections, looked up once rather than for every vehicle in every frame. */
+  private readonly lineOf: Map<number, LineLook>;
+  /** Each vehicle's way as stretches without reversing, made when it is first drawn to scale. */
+  private readonly runsOf = new Map<string, ReturnType<typeof pathRuns>>();
+  private readonly tripOf: Map<string, ReplayTrip>;
+  private readonly frame: LocalFrame;
   private readonly colours = new Map<string, [number, number, number, number]>();
   private last: { t: number; visuals: VehicleVisuals } | null = null;
-  private readonly onZoom = () => this.last && this.setTime(this.last.t, this.last.visuals);
+  private readonly onMove = () => this.last && this.setTime(this.last.t, this.last.visuals);
 
   constructor(
     private readonly map: MapLibreMap,
@@ -108,15 +139,30 @@ export class ReplayDeck {
   ) {
     this.trips = replayTrips(replay);
     this.lineColor = new Map(replay.lines.map((l) => [l.index, l.color]));
+    this.tripOf = new Map(this.trips.map((t) => [t.id, t]));
+    this.frame = new LocalFrame(this.trips[0]?.path[0] ?? map.getCenter().toArray());
     this.lineOf = new Map(
       replay.lines.map((l) => {
         const [length, width] = replaySize(replay, l.index);
-        return [l.index, { name: l.name, mode: l.mode, length, width }];
+        // Replays made before sections were recorded: the usual sections of the mode at this length.
+        const sections = l.sections?.length
+          ? l.sections
+          : vehicleLayout({ mode: l.mode, length_m: length, width_m: width }).sections;
+        const look: LineLook = {
+          name: l.name,
+          mode: l.mode,
+          length,
+          width,
+          sections,
+          road: isStreetBodyMode(l.mode),
+          byMiddle: BY_MIDDLE.has(l.mode),
+        };
+        return [l.index, look];
       }),
     );
     map.addControl(this.overlay);
-    // Dots turn into shapes, and labels show, as the map zooms past their zoom.
-    map.on("zoomend", this.onZoom);
+    // Dots turn into shapes, and labels show, as the map zooms past their zoom; shapes come into view as it pans.
+    map.on("moveend", this.onMove);
   }
 
   /** Purpose: draw the vehicles and their trails at time `t` (s after midnight), coloured by `visuals`. */
@@ -126,6 +172,8 @@ export class ReplayDeck {
     const zoom = this.map.getZoom();
     const toScale = zoom >= TO_SCALE_ZOOM;
     const labels = zoom >= LABEL_ZOOM;
+    const now = t - r.begin;
+    const inView = toScale ? this.viewTest() : () => false;
     const drawn: Drawn[] = vehiclesAt(r, t).map((v) => {
       const state = vehicleState(v, visuals);
       const hex = state ? visuals.colors[state] : (this.lineColor.get(v.line) ?? "#d2392c");
@@ -133,15 +181,17 @@ export class ReplayDeck {
       return {
         id: v.id,
         lonlat: v.lonlat,
-        // The outline only where it is drawn: zoomed out every vehicle is a dot.
-        ring: toScale ? this.ring(v.lonlat, v.heading, v.line) : [],
+        // The outline only where it is drawn: zoomed out every vehicle is a dot, and off screen nothing.
+        rings: inView(v.lonlat, line ? layoutLength(line.sections) : 0) ? this.rings(v, now) : [],
         // A parked vehicle without stop times keeps its line's colour, faded, as before.
         color: this.colour(hex, !state && v.parked ? 115 : 255),
         parked: v.parked,
         label: labels ? `${line?.name ?? ""} ${v.number}`.trim() : "",
       };
     });
-    const now = t - r.begin;
+    const shapes: DrawnSection[] = toScale
+      ? drawn.flatMap((d) => d.rings.map((ring) => ({ id: d.id, ring, color: d.color })))
+      : [];
     this.overlay.setProps({
       layers: [
         new TripsLayer<ReplayTrip>({
@@ -175,9 +225,9 @@ export class ReplayDeck {
           getRadius: Math.max(3, Math.min(12, 3 + (zoom - 12))),
           updateTriggers: { getRadius: zoom },
         }),
-        new PolygonLayer<Drawn>({
+        new PolygonLayer<DrawnSection>({
           id: "replay-shapes",
-          data: toScale ? drawn : [],
+          data: shapes,
           visible: toScale,
           getPolygon: (d) => d.ring,
           getFillColor: (d) => d.color,
@@ -213,16 +263,51 @@ export class ReplayDeck {
     return c;
   }
 
-  /** Purpose: a vehicle's outline to scale, with its line's size (its mode's usual size for a line not listed). */
-  private ring(at: LonLat, heading: number, index: number): LonLat[] {
-    const line = this.lineOf.get(index);
-    const [length, width] = line ? [line.length, line.width] : replaySize(this.replay, index);
-    return vehicleShape(at, heading, length, width, line?.mode);
+  /**
+   * Purpose: whether a vehicle at a point, `lengthM` long, may be on screen: within half a screen around it plus
+   * its length, so a long train whose middle is off screen still shows the part that is on it.
+   */
+  private viewTest(): (p: LonLat, lengthM: number) => boolean {
+    const b = this.map.getBounds();
+    const [w, s, e, n] = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    const [dx, dy] = [(e - w) / 2, (n - s) / 2];
+    const mLat = 1 / 111_320;
+    const mLon = mLat / Math.max(0.01, Math.cos((((s + n) / 2) * Math.PI) / 180));
+    return (p, lengthM) =>
+      p[0] >= w - dx - lengthM * mLon &&
+      p[0] <= e + dx + lengthM * mLon &&
+      p[1] >= s - dy - lengthM * mLat &&
+      p[1] <= n + dy + lengthM * mLat;
+  }
+
+  /**
+   * Purpose: a vehicle's outline to scale at `now` (s after the replay's start): each of its sections on the way it
+   * drives, bending at its joints; one straight shape for a vehicle that never moves or a line not listed.
+   */
+  private rings(v: VehicleAt, now: number): LonLat[][] {
+    const line = this.lineOf.get(v.line);
+    if (!line) {
+      const [length, width] = replaySize(this.replay, v.line);
+      return [vehicleShape(v.lonlat, v.heading, length, width, undefined)];
+    }
+    let runs = this.runsOf.get(v.id);
+    if (!runs) {
+      const trip = this.tripOf.get(v.id);
+      runs = trip ? pathRuns(trip, this.frame) : [];
+      this.runsOf.set(v.id, runs);
+    }
+    const at = placeAt(runs, now);
+    if (!at) return [vehicleShape(v.lonlat, v.heading, line.length, line.width, line.mode)];
+    const front = at.s + (line.byMiddle ? layoutLength(line.sections) / 2 : 0);
+    const placed = line.road
+      ? placeRoad(at.run, front, line.sections)
+      : placeRail(at.run, front, line.sections);
+    return placed.map((p) => sectionRing(p, this.frame));
   }
 
   /** Purpose: take the replay off the map. */
   remove() {
-    this.map.off("zoomend", this.onZoom);
+    this.map.off("moveend", this.onMove);
     this.map.removeControl(this.overlay);
   }
 }

@@ -1388,3 +1388,15 @@ def test_rebuilding_the_network_keeps_its_street_names(tmp_path: Path) -> None:
     assert add_priority_crossings(net_file, str(tmp_path), False, [([node_id(3, 3)], 60.0)]).junctions == 1
     after = {e.getID(): e.getName() for e in RoadNet(net_file).net.getEdges()}
     assert {k: after[k] for k in names if k in after} == names
+
+
+def test_the_replay_carries_each_line_vehicles_sections_as_given() -> None:
+    from mobsim_worker.jobs.road.sim import vehicle_sections  # noqa: PLC0415
+
+    sec = {"lengthM": 9.7, "widthM": 2.55, "pivotsM": [1.9, 8.5], "hung": False}
+    lines = [
+        {"index": 0, "vehicle": {"length_m": 12.0, "sections": [sec]}},
+        {"index": 1, "vehicle": {"length_m": 12.0}},
+        {"index": 2, "vehicle": {"sections": []}},
+    ]
+    assert vehicle_sections(lines) == {0: [sec]}
