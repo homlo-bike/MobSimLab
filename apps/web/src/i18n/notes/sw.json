@@ -359,7 +359,8 @@
     "1a185e53": "ukaguzi wa kutembea kubadilisha usafiri",
     "b6150b53": "ukaguzi wa majukwaa kwenye mikunjo au miteremko",
     "cc693d4f": "ukaguzi wa urefu wa kituo",
-    "e0851404": "ukaguzi wa kupanda bila ngazi"
+    "e0851404": "ukaguzi wa kupanda bila ngazi",
+    "76d82bd6": "kuongeza kasi katika uigaji wa barabara"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1317,6 +1318,7 @@
     "3453908d": "Basi la sakafu ya chini linaloinama hushusha mlango wake kwa takriban mm 70; kwa ukingo ulioinuliwa wa takriban mm 160 hadi 180, ngazi iliyobaki huvukwa kwa njia fupi ya mteremko.",
     "742ffc18": "BRT Standard inatarajia kupanda kwa kiwango cha jukwaa: jukwaa kwenye kimo cha sakafu ya basi, na pengo dogo tu.",
     "6797b117": "Reli iliyopo inayofanywa upya kwa kiwango kilekile: reli, mataruma na kokoto mpya juu ya msingi uliopo; msingi, umeme na ishara hubaki. Network Rail ilifanya upya njia ya kawaida kwa takriban £0.91 milioni kwa kila km ya njia (2013/14) na Trafikverket inatoa takriban SEK 7.6 milioni kwa kila km ya njia (1999–2016): takriban US$ 2–3.5 milioni kwa kila km ya njia mbili kwa PPP ya 2023.",
-    "1f47842e": "Reli iliyopo inayoboreshwa usawa wa ardhi: msingi huimarishwa, mifereji hufanywa upya, kona hupanuliwa na vivuko vya barabara hufungwa. Njia, umeme na ishara mpya huhesabiwa kama mifumo ya reli. Pamoja nazo takriban US$ 11 milioni kwa kila km ya njia, kiwango kilekile na uboreshaji wa Warsaw–Gdynia (E65, takriban €7.7 milioni kwa kila km ya njia mwaka 2008)."
+    "1f47842e": "Reli iliyopo inayoboreshwa usawa wa ardhi: msingi huimarishwa, mifereji hufanywa upya, kona hupanuliwa na vivuko vya barabara hufungwa. Njia, umeme na ishara mpya huhesabiwa kama mifumo ya reli. Pamoja nazo takriban US$ 11 milioni kwa kila km ya njia, kiwango kilekile na uboreshaji wa Warsaw–Gdynia (E65, takriban €7.7 milioni kwa kila km ya njia mwaka 2008).",
+    "5ae13ef2": "Hasara katika giaboksi au inverta na mota, ekseli na vifaa saidizi huchukua karibu asilimia 10 hadi 20 % ya nguvu iliyokadiriwa ya basi la mjini linapoongeza kasi. Pamoja na uzito wa kazini, inapunguza kuongeza kasi juu ya mwendo wa kutembea: a = min(kuongeza kasi ya kuanza, sehemu × nguvu / (uzito × kasi))."
   }
 }

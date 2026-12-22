@@ -22,12 +22,25 @@ import os
 import tempfile
 import time
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Literal, Protocol
 
 import structlog
 
-from mobsim_worker.jobs.road import corridor, junctions, matrix, osm, priority, service, sim, traffic
+from mobsim_worker.jobs.road import (
+    corridor,
+    depot_routes,
+    junctions,
+    matrix,
+    osm,
+    priority,
+    service,
+    sim,
+    traffic,
+)
+from mobsim_worker.jobs.road import (
+    crossings as level_crossings,
+)
 from mobsim_worker.jobs.road.messages import note
 from mobsim_worker.jobs.road.network import (
     RoadNet,
@@ -305,6 +318,18 @@ def run_road(
                 off=lights_off,
             )
         )
+    # Level crossings of the planned railway: their trains close the street (``crossings``).
+    level, level_skipped = level_crossings.place(data, scenario.get("level_crossings", []))
+    if level or level_skipped:
+        result["notes"].append(
+            note(
+                f"Level crossings: {len(level):,} places where trains close the street"
+                + (f"; {level_skipped:,} left out (not on a street of the run)" if level_skipped else ""),
+                "road.note.levelCrossings",
+                n=len(level),
+                skipped=level_skipped,
+            )
+        )
     if controls.planner_stops or controls.osm_stops:
         result["notes"].append(
             note(
@@ -359,6 +384,7 @@ def run_road(
             reporter.should_stop,
             elevation=heights > 0,
             node_types=controls.types,
+            lights={x.node: x.tl for x in level},
         )
         set_main_roads(net_file, workdir, left, controls.main, reporter.should_stop)
         crossings = add_priority_crossings(net_file, workdir, left, zebras.junctions, reporter.should_stop)
@@ -382,7 +408,11 @@ def run_road(
         "edges": len(edges),
         "km": sum(e.getLength() for e in edges) / 1000.0,
         # Junctions with lights; netconvert runs lights closer than 20 m as one controller (``--tls.join``).
-        "signals": sum(1 for n in net.net.getNodes() if n.getType().startswith("traffic_light")),
+        "signals": sum(
+            1
+            for n in net.net.getNodes()
+            if n.getType().startswith("traffic_light") and n.getID() not in {str(x.node) for x in level}
+        ),
         "osm_signals": osm_signals,
         "warnings": len(warnings),
     }
@@ -396,7 +426,7 @@ def run_road(
             )
         )
 
-    built = _Built(net, net_file, data, depot_ways, wired, crossings, started)
+    built = _Built(net, net_file, data, depot_ways, wired, crossings, started, level)
     outcome, replay = _run_period(
         built, scenario, lines_of(scenario), p, from_s, to_s, workdir, reporter, result
     )
@@ -440,6 +470,7 @@ class _Built:
     wired: set[int]
     crossings: Any
     started: float
+    level_crossings: list[level_crossings.Crossing] = field(default_factory=list)
 
 
 @dataclass
@@ -498,6 +529,7 @@ def _run_period(
     if step("planning"):
         return "stopped", None
     depots = service.Depots(net, scenario.get("depots", []), depot_ways)
+    depot_yard = depots.yard
     plans: list[service.LinePlan] = []
     for ln in lines:
         t0 = time.monotonic()
@@ -532,7 +564,7 @@ def _run_period(
     begin = min(begin, max(0.0, first_depart - 1.0))
     end = max(to_s, last_planned) + RETURN_S
     transit_file = os.path.join(workdir, "transit.rou.xml")
-    service.write_transit(runnable, lines, net, transit_file)
+    service.write_transit(runnable, lines, net, transit_file, begin, end)
     additional = ""
     if any(pl.energy == "trolleybus" for pl in runnable) and wired:
         additional = os.path.join(workdir, "wires.add.xml")
@@ -674,9 +706,13 @@ def _run_period(
         priority.overrides_of(net, scenario.get("junctions", []), by_osm),
         priority.PriorityValues.of(scenario.get("signal_priority")),
     )
+    barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
+    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
     hooks = [
         h
         for h, on in (
+            (depot_runs.step, depot_runs.on),
+            (barriers.step, barriers.on),
             (sampler.step, bool(report_junctions)),
             (prio.step, prio.on),
             (paths.step, bool(plan_file)),
@@ -728,12 +764,24 @@ def _run_period(
         should_stop=reporter.should_stop,
         conflicts=limits,
         each_step=each_step if hooks else None,
+        period=(from_s, to_s),
     )
     stops = sim.read_stops(files["stops"])
     by_index = {int(ln["index"]): ln for ln in lines}
     result["lines"] = [line_results(pl, by_index[pl.index], stops, out, from_s, to_s) for pl in plans]
+    runs_of = depot_runs.results()
+    for ln in result["lines"]:
+        if ln["index"] in runs_of:
+            ln["depot_runs"] = runs_of[ln["index"]]
     result["events"] = out.events[:500]
     result["hotspots"] = sim.hotspot_list(out.hotspots)
+    if barriers.on:
+        lost = {
+            h.ref: (h.period_lost_s, sorted(h.period_lines))
+            for h in out.hotspots.values()
+            if h.kind == "level_crossing"
+        }
+        result["level_crossings"] = barriers.results(lost)
     if isinstance(tr, matrix.MatrixTraffic) and counts:
         result["counts"] = matrix.count_report(
             counts,
@@ -769,7 +817,11 @@ def _run_period(
             return sim.ConflictPlace("street", street[0], street[1], (lon, lat)) if street else None
 
         conflicts = sim.read_conflicts(
-            files["ssm"], limits, locate, {v.id: pl.index for pl in runnable for v in pl.vehicles}
+            files["ssm"],
+            limits,
+            locate,
+            {v.id: pl.index for pl in runnable for v in pl.vehicles},
+            lambda vid, at_s: vid in out.watches and sim.in_slot(out.watches[vid], at_s),
         )
         if conflicts is not None:
             result["conflicts"] = conflicts
@@ -836,9 +888,13 @@ def _run_period(
             priority.PriorityValues.of(scenario.get("signal_priority")),
         )
         base_paths = corridor.Paths(corridors, lines_of, from_s)
+        base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
+        base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
         base_hooks = [
             h
             for h, on in (
+                (base_depot_runs.step, base_depot_runs.on),
+                (base_barriers.step, base_barriers.on),
                 (base_sampler.step, bool(report_junctions)),
                 (base_prio.step, base_prio.on),
                 (base_paths.step, bool(plan_file)),
@@ -911,5 +967,7 @@ def _run_period(
             cmp.report,
             approach_edges,
         )
-    replay = sim.pack_replay(runnable, out, stops, sizes=sim.vehicle_sizes(lines))
+    replay = sim.pack_replay(
+        runnable, out, stops, sizes=sim.vehicle_sizes(lines), sections=sim.vehicle_sections(lines)
+    )
     return ("stopped" if out.stopped else "done"), replay

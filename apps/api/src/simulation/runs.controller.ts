@@ -5,10 +5,12 @@ import {
   ForbiddenException,
   Get,
   HttpCode,
+  Logger,
   Param,
   Post,
   Req,
   Res,
+  ServiceUnavailableException,
   StreamableFile,
 } from "@nestjs/common";
 import type { Response } from "express";
@@ -19,8 +21,9 @@ import type { ProjectActor } from "../projects/projects.service";
 import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
-import { replayPart, simulationSettings } from "./sim-lab";
-import { RunsService } from "./runs.service";
+import { type DwellPlan, dwellPlan, replayPart, simulationSettings } from "./sim-lab";
+import { ProjectRunsService } from "./project-runs";
+import { type NewSimulationRun, RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
 import { LineDesignService } from "./line-design.service";
 import { parse } from "../http/parse";
@@ -78,6 +81,9 @@ const simulationBody = z.strictObject({
   plan: calendarPlan,
   simulation: simulationSettings,
   scenario: roadScenario.nullable(),
+  // Checked in `start`: a plan the server cannot take is left out, so the simulation still runs (with the page's
+  // dwells).
+  dwellPlan: z.unknown().optional(),
 });
 
 const count = z.number().int().min(0).max(10_000_000);
@@ -152,6 +158,68 @@ const saveOptionsBody = z.strictObject({
 const fileName = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
 
 /**
+ * Purpose: the Ridership step's input of a simulation with Ridership on: the demand model's input as the Tables
+ * tab's Demand section builds it (`ProjectRunsService.demandRun`), in quick mode for a test of one period
+ * (worker `demand/quick.py`), or why it could not be built. Never throws: a simulation without it runs with the
+ * ridership estimate.
+ */
+export async function ridershipInput(
+  projectRuns: Pick<ProjectRunsService, "demandRun">,
+  actor: ProjectActor,
+  projectId: string,
+  scope: "full" | "period",
+): Promise<Pick<NewSimulationRun, "demand" | "ridershipNote">> {
+  let built: Awaited<ReturnType<ProjectRunsService["demandRun"]>>;
+  try {
+    built = await projectRuns.demandRun(actor, projectId);
+  } catch (e) {
+    // A busy server is said as such, so the simulation is started again later rather than without riders.
+    if (e instanceof ServiceUnavailableException) throw e;
+    // Anything else is logged and named only in general: the builder's errors can carry inner detail, and the
+    // note is saved with the run for every member to read.
+    new Logger("RunsController").warn(`ridership input of project ${projectId}: ${String(e)}`);
+    return { ridershipNote: "the demand model's input could not be built" };
+  }
+  if (built.problem) return { ridershipNote: built.problem };
+  // Held to the same limits as a demand run started from the Demand section or by an agent.
+  const body = demandBody.safeParse({
+    kind: "demand",
+    bundle: built.bundle,
+    values: built.values,
+    summary: built.summary,
+    ...(built.gbfsUrl ? { gbfsUrl: built.gbfsUrl } : {}),
+    ...(built.observed ? { observed: built.observed } : {}),
+  });
+  if (!body.success) {
+    const where = body.error.issues
+      .slice(0, 3)
+      .map((i) => i.path.join("."))
+      .join(", ");
+    return { ridershipNote: `the demand model's input is not valid (${where})` };
+  }
+  const d = body.data;
+  return {
+    demand: {
+      bundle: d.bundle,
+      values: d.values,
+      quick: scope === "period",
+      ...(d.gbfsUrl ? { gbfsUrl: d.gbfsUrl } : {}),
+      ...(d.observed ? { observed: d.observed } : {}),
+    },
+  };
+}
+
+/**
+ * Purpose: a simulation's dwell plan as the worker takes it (`dwellPlan`), or undefined when there is none or it
+ * does not fit: the plan only refines the dwells the page already worked out, so the simulation runs without it.
+ */
+export function takenDwellPlan(given: unknown): DwellPlan | undefined {
+  if (given === undefined) return undefined;
+  const plan = dwellPlan.safeParse(given);
+  return plan.success ? plan.data : undefined;
+}
+
+/**
  * Simulation runs of a project, run by the background worker and saved with the project. Project roles are
  * checked in RunsService (Owners and Editors start and stop runs, every member reads them).
  */
@@ -162,6 +230,7 @@ export class RunsController {
     private readonly runs: RunsService,
     private readonly sessions: SessionService,
     private readonly designs: LineDesignService,
+    private readonly projectRuns: ProjectRunsService,
   ) {}
 
   private actor(req: MslRequest): ProjectActor {
@@ -184,6 +253,21 @@ export class RunsController {
   }
 
   /**
+   * Purpose: the run a line design takes its trips from (ADR-0049): the latest full simulation whose Ridership
+   * step kept the demand model's trips, else the latest finished demand run; null when there is neither.
+   */
+  @Get("line-design/basis")
+  @ApiDoc({
+    summary: "The run a line design takes its trips from",
+    description:
+      "The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.",
+  })
+  @Requires("projects.read")
+  async designBasis(@Param("id") id: string, @Req() req: MslRequest) {
+    return { basis: await this.runs.designBasis(this.actor(req), parse(uuid, id)) };
+  }
+
+  /**
    * Purpose: start a run on the background worker. Body: `{ kind: "capacity", network, params, sweep }`, where
    * `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or
    * `{ kind: "road", params, scenario }` for the road simulation (./road.ts); or
@@ -202,7 +286,19 @@ export class RunsController {
   @Requires("projects.read")
   async start(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(startBody, body);
-    return { run: await this.runs.start(this.actor(req), parse(uuid, id), b) };
+    const actor = this.actor(req);
+    const projectId = parse(uuid, id);
+    if (b.kind === "simulation") {
+      const { dwellPlan: given, ...rest } = b;
+      const plan = takenDwellPlan(given);
+      const sim = { ...rest, ...(plan ? { dwellPlan: plan } : {}) };
+      if (!sim.simulation.checks.ridership) return { run: await this.runs.start(actor, projectId, sim) };
+      // Only those who may start a run have the demand model's input built for it.
+      await this.runs.authorizeStart(actor, projectId);
+      const ridership = await ridershipInput(this.projectRuns, actor, projectId, sim.simulation.scope.kind);
+      return { run: await this.runs.start(actor, projectId, { ...sim, ...ridership }) };
+    }
+    return { run: await this.runs.start(actor, projectId, b) };
   }
 
   /** Purpose: one run with its progress and result. */
@@ -272,7 +368,7 @@ export class RunsController {
   @ApiDoc({
     summary: "A saved part of a simulation's replay",
     description:
-      "The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.",
+      "The movement of a day type (`movement-<day type>`), a street peak's replay (`road-<peak>`) or the demand model's result of the Ridership step (`ridership-result`): gzipped JSON, sent with `Content-Encoding: gzip`.",
     response: "binary",
   })
   @Requires("projects.read")

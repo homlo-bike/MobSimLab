@@ -403,7 +403,7 @@ export const editorsJa = {
     "接続点または地図をクリックして開始し、クリックで点を追加、接続点のクリックかダブルクリックで終了します。+ / − で階層を変更します。",
   "rail.hint.turnout": "線路をクリックして分岐（複線では両渡り分岐）を配置し、分岐線を描きます。",
   "rail.hint.branch":
-    "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると次の分岐を配置し、Esc で分岐線なしの分岐を残します。",
+    "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると分岐をそこに置き直し、Esc で分岐を取り除きます。",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -465,6 +465,7 @@ export const editorsJa = {
   "rail.say.missedStationEnd":
     "線路をつなぐには駅の端を正確にクリックしてください。端をクリックしにくい場合は拡大してください。",
   "rail.say.trackFinished": "別のツールが選ばれたため、ここまで描いた線路を保存しました。",
+  "rail.say.turnoutRemoved": "分岐線が描かれなかったため、新しい分岐を取り除きました。",
   "rail.say.clickTrackSignal": "線路、駅の線路、または分岐器の分岐側をクリックして信号機を配置します。",
   "rail.signalsReset": "信号機を設計から生成した状態に戻しました。",
   "rail.noiseFlows": "各線路の1時間あたりの列車本数（鉄道系統を描くまでは仮の運行）",
@@ -477,9 +478,9 @@ export const editorsJa = {
   "rail.handle.bend": "曲げる",
   "rail.handle.bendHint": "横にドラッグ。ダブルタップで直線。",
   "rail.handle.endParallel": "端: 平行",
-  "rail.handle.endParallelHint": "タップで絞る",
+  "rail.handle.endParallelHint": "ドラッグで絞る",
   "rail.handle.endTaper": "端: 絞り",
-  "rail.handle.endTaperHint": "タップで平行。ドラッグで長さ。",
+  "rail.handle.endTaperHint": "ドラッグで長さ",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "絞り {length} m",
   "rail.shape": "形状",
@@ -591,7 +592,10 @@ export const editorsJa = {
   "rail.edit.splitInSwitch": "分岐器や渡り線から5 m以内では線路を分割できません。",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "クリック位置の近くに、駅が入るだけの長さの直線または一定半径の曲線がありません。",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "駅が収まる、クリック位置から {m} m の場所に配置しました。",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "単線区間から5 m以内では線路を分割できません。",
   "rail.edit.joinNoEnds": "これらの線路は端どうしで接していません。",
@@ -2016,8 +2020,9 @@ export const editorsJa = {
   "suggest.loadingPeople": "居住地を読み込み中…",
   "suggest.computing": "路線案を作成中…",
   "suggest.fromDemand": "{date} の需要計算より：公共交通のサービスが悪いゾーン間の移動。",
+  "suggest.fromSimulation": "{date} のシミュレーションより：公共交通のサービスが悪いゾーン間の移動。",
   "suggest.fromEstimate":
-    "推計（未較正）：ゾーン中心を持つ完了済みの需要計算がないため、{area} の居住地から移動を割り振っています。需要計算（需要セクション）を行うとより良い案になります。",
+    "推計（未較正）：ゾーン中心を持つ完全なシミュレーションも需要計算もないため、{area} の居住地から移動を割り振っています。「利用者数」を有効にした完全なシミュレーションを行うとより良い案になります。",
   "suggest.areaProject": "プロジェクト範囲",
   "suggest.areaView": "地図の表示範囲",
   "suggest.noArea": "見る範囲がありません。プロジェクト範囲を描くか地図を動かしてください。",

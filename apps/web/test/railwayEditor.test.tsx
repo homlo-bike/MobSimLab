@@ -2583,7 +2583,7 @@ describe("Railway editor", () => {
     expect(screen.queryByText(/Drawing track/)).toBeNull();
   });
 
-  it("places the next turnout on a click back on the track, and Escape keeps a turnout without a branch (B097)", async () => {
+  it("puts the turnout where the track is clicked again, and Escape removes a turnout without a branch (B097)", async () => {
     const base = twoStations();
     const opts = {
       tracks: 1 as const,
@@ -2634,7 +2634,8 @@ describe("Railway editor", () => {
     const doc = () => onDocChange.mock.lastCall![0] as Network;
     click(north(500));
     await waitFor(() => expect(doc().switches).toHaveLength(1));
-    // The drawing says the branch comes next, and how to place another turnout instead.
+    const first = doc().switches[0]!.s;
+    // The drawing says the branch comes next, and how to place the turnout elsewhere instead.
     await waitFor(() => expect(consoleText()).toMatch(/draw the new turnout's branch/));
     // The branch drawn so far follows the cursor to the click: the next turnout goes on track 10, not on
     // the branch, which is not kept (Syria retest, B099: it went on a track 14 that did not exist).
@@ -2646,16 +2647,93 @@ describe("Railway editor", () => {
     move(north(800));
     await frame();
     click(north(800));
-    await waitFor(() => expect(doc().switches).toHaveLength(2));
+    // The first turnout, its branch never drawn, is removed: a turnout without a diverging track leads nowhere
+    // (Syria test, turnout 12 on track 9).
+    await waitFor(() => expect(doc().switches.map((x) => x.s > first + 200)).toEqual([true]));
     expect(doc().tracks).toHaveLength(1);
-    expect(doc().switches.map((x) => x.track)).toEqual([10, 10]);
-    // Escape keeps the second turnout, without a branch, and the Turnout tool for the next one.
+    expect(doc().switches.map((x) => x.track)).toEqual([10]);
+    await waitFor(() => expect(consoleText()).toMatch(/new turnout was removed/));
+    // Escape removes the second turnout too, and keeps the Turnout tool for the next one.
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() =>
       expect(screen.getByRole("button", { name: /^Turnout/ }).getAttribute("aria-pressed")).toBe("true"),
     );
-    expect(doc().switches).toHaveLength(2);
+    await waitFor(() => expect(doc().switches).toHaveLength(0));
     expect(doc().tracks).toHaveLength(1);
+  });
+
+  it("removes a new turnout whose branch is left undrawn by choosing another tool, and keeps one whose branch is drawn", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1] },
+        },
+      ],
+    };
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    render(
+      withConsole(
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={saved}
+          onDocChange={onDocChange}
+        />,
+      ),
+    );
+    await screen.findByText(/\d+ errors?/);
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const north = (m: number): [number, number] => [ORIGIN[0], ORIGIN[1] + m / 111_000];
+    const click = (ll: [number, number]) =>
+      act(() =>
+        handlers.get("click")!({
+          lngLat: { lng: ll[0], lat: ll[1] },
+          point: project(ll),
+          originalEvent: { detail: 1 },
+        }),
+      );
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    // Syria test: turnout 12 on track 9 was placed, and another tool chosen before its branch was drawn.
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    click(north(500));
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: /^Station/ }));
+    await waitFor(() => expect(doc().switches).toHaveLength(0));
+    expect(doc().tracks).toHaveLength(1);
+    await waitFor(() => expect(consoleText()).toMatch(/new turnout was removed/));
+    // Escape after a point of the branch: the turnout goes too, and the Turnout tool comes back. Its id is not
+    // given again.
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    click(north(500));
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    const removed = doc().switches[0]!.id;
+    click([ORIGIN[0] + 100 / 70_000, ORIGIN[1] + 700 / 111_000]);
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(doc().switches).toHaveLength(0));
+    expect(screen.getByRole("button", { name: /^Turnout/ }).getAttribute("aria-pressed")).toBe("true");
+    // A turnout whose branch is drawn stays.
+    click(north(500));
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    const sw = doc().switches[0]!.id;
+    expect(sw).toBeGreaterThan(removed);
+    click([ORIGIN[0] + 200 / 70_000, ORIGIN[1] + 900 / 111_000]);
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() => expect(doc().tracks).toHaveLength(2));
+    expect(doc().switches.map((x) => x.id)).toEqual([sw]);
+    expect(doc().tracks[1]!.start).toEqual({ type: "switch", switch: sw, leg: 0 });
   });
 
   it("ends a track drawn to the side of another on a new turnout, and starts one there that follows the pointer", async () => {

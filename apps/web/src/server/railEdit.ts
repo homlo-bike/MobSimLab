@@ -65,6 +65,7 @@ import {
 } from "../features/railways/takeover";
 import { publishedLinePaths } from "../features/railways/linePaths";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
+import { tripName } from "../features/railways/timeDistance";
 import type { StreetTileFetcher } from "../features/railways/streetsUnder";
 import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../features/timetables/railPublish";
 import { calendarFrom, DAY_TYPES } from "../workspace/calendar";
@@ -691,6 +692,14 @@ export async function railwayChange(
         );
       return l;
     };
+    // A station needs a platform: refused rather than built with one the agent did not ask for.
+    const checkPlatforms = (id: number) => {
+      const s = station(id);
+      if (s.side_platforms + s.island_platforms === 0)
+        throw new Error(
+          "a station needs at least one platform: give it side_platforms (1 or 2) or island_platforms (1 or more)",
+        );
+    };
     const checkLine = (l: ServiceLine) => {
       if (l.stations.length < 2)
         throw new Error("a service line needs at least two stations: give them in stations");
@@ -756,6 +765,7 @@ export async function railwayChange(
         });
         doc = update(d, "stations", id, (s) => setProps(s, pickKeys(ask, STATION_KEYS) as Partial<Station>));
         made = id;
+        checkPlatforms(id);
         break;
       }
       case "change_station": {
@@ -766,6 +776,7 @@ export async function railwayChange(
           ...(at ? { x: at[0], y: at[1] } : {}),
         }));
         made = ask.station;
+        checkPlatforms(ask.station);
         break;
       }
       case "add_track": {
@@ -1646,7 +1657,7 @@ export async function railwayPublishing(
         length_km: l.length_km ?? null,
         issues: l.issues.map((text, i) => engineTextNow({ text, msg: l.issue_msgs?.[i] })),
         trips_not_run: l.unplaced.map((u) => ({
-          trip: u.trip,
+          trip: tripName(engineTextNow, u.trip, u.name, u.name_msg),
           reason: engineTextNow({ text: u.reason, msg: u.reason_msg }),
         })),
       })),

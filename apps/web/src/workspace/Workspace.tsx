@@ -13,8 +13,9 @@ import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { partStepFree, schematicNetwork } from "../features/schematic/lines";
-import { lineCapacities, periodWindows, transitOf } from "../features/demand/bundle";
+import { schematicNetwork } from "../features/schematic/lines";
+import type { DemandResult } from "../features/demand/api";
+import { periodWindows, transitOf } from "../features/demand/bundle";
 import {
   type DemandRidership,
   demandRidership,
@@ -22,7 +23,6 @@ import {
   withFrequency,
 } from "../features/demand/ridership";
 import { paramValue as benefitParam } from "../features/benefits/params";
-import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
@@ -106,7 +106,7 @@ import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import { type SimView, SimulatorPanel } from "./SimulatorPanel";
-import { hasFullSimulation } from "../features/sim-lab/api";
+import { RIDERSHIP_PART, riderSimulations } from "../features/sim-lab/api";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
@@ -342,8 +342,9 @@ export function Workspace({
     noticesApi,
     results,
     simulations,
+    simulationList,
     fullSim,
-    setFullSim,
+    setSimulations,
     demandRuns,
     lineDesigns,
     population,
@@ -438,40 +439,51 @@ export function Workspace({
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
-  // The demand run the planner picked for ridership (Demand section): its boardings replace the formula
-  // estimate in the Tables tab and the system test.
-  const ridershipRun = drawings.doc<DemandDoc>("demand")?.ridershipRun ?? null;
-  const [demandRidershipState, setDemandRidership] = useState<DemandRidership | null>(null);
+  // The project's ridership is the riders of the latest full simulation with a Ridership step (the server's tables
+  // take the same, `ProjectRunsService.simulatedRidership`).
+  const riderSims = useMemo(
+    () =>
+      riderSimulations(simulationList)
+        .slice(0, 3)
+        .map((r) => ({ id: r.id, finishedAt: r.finishedAt })),
+    [simulationList],
+  );
+  const riderSimsKey = riderSims.map((r) => r.id).join(",");
+  const [simRiders, setSimRiders] = useState<{
+    id: string;
+    finishedAt: string | null;
+    result: DemandResult;
+    ridership: DemandRidership;
+  } | null>(null);
   useEffect(() => {
-    if (!ridershipRun || !demandRuns) {
-      setDemandRidership(null);
+    if (!riderSims.length || !simulations) {
+      setSimRiders(null);
       return;
     }
     let alive = true;
-    demandRuns.get(ridershipRun).then(
-      (r) => {
-        if (!alive) return;
-        setDemandRidership(
-          r.status === "done" && r.result ? demandRidership(r.id, r.finishedAt, r.result) : null,
-        );
-      },
-      () => {
-        if (alive) setDemandRidership(null);
-      },
-    );
+    void (async () => {
+      // The newest that saved its riders: one whose Ridership step could not run has none.
+      for (const r of riderSims) {
+        const found = await simulations.part<DemandResult>(r.id, RIDERSHIP_PART).catch(() => null);
+        if (found?.transit && Array.isArray(found.zones)) {
+          if (alive)
+            setSimRiders({
+              id: r.id,
+              finishedAt: r.finishedAt,
+              result: found,
+              ridership: demandRidership(r.id, r.finishedAt, found),
+            });
+          return;
+        }
+      }
+      if (alive) setSimRiders(null);
+    })();
     return () => {
       alive = false;
     };
-  }, [ridershipRun, demandRuns]);
-  const runRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
-  // Drawn stops and platforms with their recorded step-free access, for the demand model.
-  const stopAccess = useMemo(
-    () =>
-      schematicNetwork(railway, streetLines).stations.flatMap((st) =>
-        st.parts.map((p) => ({ lonlat: p.lonlat, stepFree: partStepFree(p) })),
-      ),
-    [railway, streetLines],
-  );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
+  }, [riderSimsKey, simulations]);
+  const runRidership = simRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
   const junctionSetups = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
@@ -484,11 +496,6 @@ export function Workspace({
   const preferences = drawings.doc<PreferencesDoc>("preferences");
   // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
   const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
-  // Places per vehicle of each drawn line, so the demand model weighs crowding in its assignment (#288).
-  const demandCapacities = useMemo(
-    () => lineCapacities(railway, streetLines?.lines ?? [], preferences?.values),
-    [railway, streetLines, preferences?.values],
-  );
 
   // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
   // parking and tariff zones.
@@ -1153,7 +1160,13 @@ export function Workspace({
                 savedStreet={savedStreet}
                 suggestStreet={
                   editable
-                    ? { preferences, demandRuns, area: areaView?.polygons, onAdd: addStreetLines }
+                    ? {
+                        preferences,
+                        simulated: simRiders,
+                        demandRuns,
+                        area: areaView?.polygons,
+                        onAdd: addStreetLines,
+                      }
                     : undefined
                 }
                 suggestFirst={streetIndex === SUGGEST_LINES}
@@ -1379,9 +1392,7 @@ export function Workspace({
             accessResult={accessResult}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
-            setups={setups}
-            stopAccess={stopAccess}
-            lineCapacities={demandCapacities}
+            simulatedRiders={simRiders}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}
@@ -1518,7 +1529,7 @@ export function Workspace({
                   junctionSetups={junctionSetups}
                   corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
                   simulations={simulations}
-                  onSimulations={(l) => setFullSim(hasFullSimulation(l))}
+                  onSimulations={setSimulations}
                   tableFigures={tableFigures}
                   costCurrency={costInfo?.currency ?? null}
                 />

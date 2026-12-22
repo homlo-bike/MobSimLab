@@ -6,11 +6,11 @@ export const lineDesignIt = {
   "console.run.lineDesign": "Progetto di linee",
   "ld.title": "Progetta linee e frequenze",
   "ld.intro":
-    "Propone linee di tipo autobus sulle strade e i loro intervalli a partire dagli spostamenti di un calcolo della domanda concluso, entro un limite di flotta o di costo di esercizio. Ogni opzione riceve un punteggio su tempo di viaggio, cambi, copertura e costo di esercizio con i pesi qui sotto; le migliori si possono salvare come scenari.",
+    "Propone linee di tipo autobus sulle strade e i loro intervalli a partire dagli spostamenti del modello di domanda dell'ultima simulazione completa, entro un limite di flotta o di costo di esercizio. Ogni opzione riceve un punteggio su tempo di viaggio, cambi, copertura e costo di esercizio con i pesi qui sotto; le migliori si possono salvare come scenari.",
   "ld.needDemand":
-    "Esegui prima il modello di domanda: il progetto usa gli spostamenti di un calcolo della domanda concluso.",
-  "ld.demandRun": "Calcolo della domanda",
-  "ld.runOption": "{date} · {zones} zone",
+    "Esegui prima una simulazione completa con «Passeggeri»: il progetto usa gli spostamenti del suo modello di domanda.",
+  "ld.fromSimulation": "Spostamenti della simulazione del {date}.",
+  "ld.fromDemandRun": "Spostamenti del calcolo della domanda del {date}.",
   "ld.mode": "Modo delle nuove linee",
   "ld.existing": "Linee stradali già disegnate",
   "ld.keep": "Tenerle e aggiungere nuove linee",

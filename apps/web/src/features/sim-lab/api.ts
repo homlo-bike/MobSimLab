@@ -7,6 +7,7 @@ import type { CalendarPlan } from "../calendar-run/model";
 import type { CalendarResult } from "../calendar-run/api";
 import type { RunResult, RunStatus as CapacityStatus, ServerNetwork } from "../capacity/server";
 import type { RoadResult, RoadScenario } from "../road-sim/types";
+import type { DwellPlan } from "./archive";
 
 /** A simulation can also wait, paused, between two of its steps. */
 export type RunStatus = CapacityStatus | "paused";
@@ -31,7 +32,7 @@ export interface SimulationSettings {
 /** One step of a simulation (worker/src/mobsim_worker/jobs/simulation.py `steps_of`). */
 export interface SimStep {
   key: string;
-  kind: "calendar" | "movement" | "capacity" | "road";
+  kind: "ridership" | "calendar" | "movement" | "capacity" | "road";
   day_type?: string;
   period?: string;
   peak?: string;
@@ -58,6 +59,17 @@ export interface SimResult {
   parts: string[];
   checks: SimulationSettings["checks"];
   verdict: string | null;
+  /** The demand model's run of the Ridership step (worker/src/mobsim_worker/demand/model.py), when it ran. */
+  ridership?: SimRidership | null;
+  /** Why the Ridership step did not run, when the check was on but the demand model could not be set up. */
+  ridership_note?: string;
+}
+
+/** What the Ridership step found: the day's trips, all and by mode. */
+export interface SimRidership {
+  zones_count: number;
+  totals: { trips: number; by_mode: Record<"car" | "transit" | "walk" | "cycle", number> };
+  quick?: { zones_given: number; zones: number };
 }
 
 /** One saved simulation in the project's list. */
@@ -89,6 +101,8 @@ export interface NewSimulation {
   plan: CalendarPlan;
   simulation: SimulationSettings;
   scenario: RoadScenario | null;
+  /** With Ridership on: what the server works each station's dwell out from with the simulation's riders. */
+  dwellPlan?: DwellPlan;
 }
 
 export interface SimulationsApi {
@@ -139,10 +153,22 @@ export function projectSimulations(projectId: string, csrf: string): Simulations
   };
 }
 
-/** Whether a simulation is queued, running or paused (it can still go on). */
 /** Purpose: whether a full simulation of the years has finished, which the Journey view needs. */
 export const hasFullSimulation = (list: readonly Simulation[]) =>
   list.some((r) => r.status === "done" && r.simulation.scope.kind === "full");
 
+/** The part a simulation's Ridership step saves its demand model result in (worker `RIDERSHIP_PART`). */
+export const RIDERSHIP_PART = "ridership-result";
+
+/**
+ * Purpose: the finished full simulations that were asked for riders, newest first: the project's ridership is the
+ * first of them whose Ridership step saved its result (a one-period test's quick estimate never counts).
+ */
+export const riderSimulations = (list: readonly Simulation[]) =>
+  list
+    .filter((r) => r.status === "done" && r.simulation.scope.kind === "full" && r.simulation.checks.ridership)
+    .sort((a, b) => (b.finishedAt ?? "").localeCompare(a.finishedAt ?? ""));
+
+/** Whether a simulation is queued, running or paused (it can still go on). */
 export const isGoing = (r: { status: RunStatus }) =>
   r.status === "queued" || r.status === "running" || r.status === "paused";

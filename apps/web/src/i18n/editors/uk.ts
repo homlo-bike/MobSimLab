@@ -464,7 +464,7 @@ export const editorsUk = {
   "rail.hint.turnout":
     "Клацніть колію, щоб розмістити відгалуження (або двоколійне відгалуження), і намалюйте його гілку.",
   "rail.hint.branch":
-    "Тепер намалюйте відгалуження нової стрілки: клацайте, куди воно йде, подвійне клацання завершує. Клацання по тій самій колії ставить ще одну стрілку; Esc залишає стрілку без відгалуження.",
+    "Тепер намалюйте відгалуження нової стрілки: клацайте, куди воно йде, подвійне клацання завершує. Клацання по тій самій колії переносить стрілку туди; Esc прибирає стрілку.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -526,6 +526,7 @@ export const editorsUk = {
   "rail.say.missedStationEnd":
     "Клацніть точно на кінець станції, щоб приєднати до нього колію. Наблизьте мапу, якщо в кінці важко влучити.",
   "rail.say.trackFinished": "Намальовану досі колію збережено, бо вибрано інший інструмент.",
+  "rail.say.turnoutRemoved": "Нову стрілку прибрано, бо її відгалуження не намальовано.",
   "rail.say.clickTrackSignal":
     "Клацніть колію, станційну колію або відхилений напрямок стрілки, щоб розмістити світлофор.",
   "rail.signalsReset": "Світлофори повернуто до згенерованих із проєкту.",
@@ -539,9 +540,9 @@ export const editorsUk = {
   "rail.handle.bend": "Вигин",
   "rail.handle.bendHint": "Тягніть убік. Подвійний дотик випрямляє.",
   "rail.handle.endParallel": "Кінець: паралельний",
-  "rail.handle.endParallelHint": "Торкніться, щоб звузити",
+  "rail.handle.endParallelHint": "Тягніть, щоб звузити",
   "rail.handle.endTaper": "Кінець: звужений",
-  "rail.handle.endTaperHint": "Торкніться для паралельного. Тягніть для довжини.",
+  "rail.handle.endTaperHint": "Тягніть для довжини",
   "rail.grip.radius": "R {radius} м",
   "rail.grip.taper": "Звуження {length} м",
   "rail.shape": "Форма",
@@ -658,7 +659,10 @@ export const editorsUk = {
   "rail.edit.splitInSwitch": "Колію не можна розділити ближче ніж за 5 м від стрілки або з'їзду.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Поблизу місця клацання немає прямої чи кривої сталого радіуса, достатньо довгої для станції.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Станцію розміщено за {m} м від місця клацання, де вона вміщується.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Колію не можна розділити ближче ніж за 5 м від одноколійної ділянки.",
   "rail.edit.joinNoEnds": "Ці колії не сходяться кінцями.",
@@ -2160,8 +2164,10 @@ export const editorsUk = {
   "suggest.computing": "Накидання ліній…",
   "suggest.fromDemand":
     "За розрахунком попиту від {date}: поїздки між зонами, які громадський транспорт обслуговує погано.",
+  "suggest.fromSimulation":
+    "За моделюванням від {date}: поїздки між зонами, які громадський транспорт обслуговує погано.",
   "suggest.fromEstimate":
-    "Оцінка, без калібрування: немає завершеного розрахунку попиту з центрами зон, тож поїздки розподіляються за місцями проживання в межах {area}. Розрахунок попиту (розділ «Попит») дає кращі накиди.",
+    "Оцінка, без калібрування: немає ні повного моделювання, ні розрахунку попиту з центрами зон, тож поїздки розподіляються за місцями проживання в межах {area}. Повне моделювання з кроком «Пасажиропотік» дає кращі накиди.",
   "suggest.areaProject": "району проєкту",
   "suggest.areaView": "виду мапи",
   "suggest.noArea": "Немає району для аналізу: намалюйте район проєкту або посуньте мапу.",

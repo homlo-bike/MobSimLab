@@ -431,7 +431,7 @@ export const editorsNl = {
   "rail.hint.turnout":
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
   "rail.hint.branch":
-    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
+    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor om de wissel daar te zetten; Esc verwijdert de wissel.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -497,6 +497,7 @@ export const editorsNl = {
     "Klik precies op een stationseinde om het spoor daar aan te sluiten. Zoom in als de einden moeilijk te raken zijn.",
   "rail.say.trackFinished":
     "Het tot nu toe getekende spoor is opgeslagen, omdat een ander gereedschap is gekozen.",
+  "rail.say.turnoutRemoved": "De nieuwe wissel is verwijderd, omdat de aftakking niet is getekend.",
   "rail.say.clickTrackSignal": "Klik op een spoor, stationsspoor of wisseltak om een sein te plaatsen.",
   "rail.signalsReset": "Seinen teruggezet naar de uit het ontwerp gegenereerde.",
   "rail.noiseFlows": "Treinen per uur op elk spoor (voorbeelddienst tot er lijnen getekend zijn)",
@@ -509,9 +510,9 @@ export const editorsNl = {
   "rail.handle.bend": "Buigen",
   "rail.handle.bendHint": "Zijwaarts slepen. Dubbeltik maakt recht.",
   "rail.handle.endParallel": "Einde: parallel",
-  "rail.handle.endParallelHint": "Tik om te versmallen",
+  "rail.handle.endParallelHint": "Sleep om te versmallen",
   "rail.handle.endTaper": "Einde: versmald",
-  "rail.handle.endTaperHint": "Tik voor parallel. Sleep voor lengte.",
+  "rail.handle.endTaperHint": "Sleep voor lengte",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Versmalling {length} m",
   "rail.shape": "Vorm",
@@ -629,7 +630,9 @@ export const editorsNl = {
     "Een spoor kan niet binnen 5 m van een wissel of overloopwissel worden gesplitst.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "Bij de klik is geen recht stuk of constante boog lang genoeg voor het station.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Op {m} m van de klik geplaatst, waar het station past.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Een spoor kan niet binnen 5 m van een enkelsporig deel worden gesplitst.",
   "rail.edit.joinNoEnds": "Deze sporen komen niet eind aan eind samen.",
@@ -2110,8 +2113,10 @@ export const editorsNl = {
   "suggest.computing": "Lijnen ontwerpen…",
   "suggest.fromDemand":
     "Uit de vraagberekening van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
+  "suggest.fromSimulation":
+    "Uit de simulatie van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
   "suggest.fromEstimate":
-    "Schatting, niet gekalibreerd: er is geen afgeronde vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een vraagberekening (onderdeel Vraag) geeft betere ontwerpen.",
+    "Schatting, niet gekalibreerd: er is geen volledige simulatie of vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een volledige simulatie met ‘Reizigers’ aan geeft betere ontwerpen.",
   "suggest.areaProject": "het projectgebied",
   "suggest.areaView": "de kaartweergave",
   "suggest.noArea": "Er is geen gebied om te bekijken: teken het projectgebied of verschuif de kaart.",

@@ -98,7 +98,7 @@ interface Props {
   costs: { estimate: CostEstimate; currency: string | null; country: string | null; rate?: number } | null;
   /** Called with each new estimate, and with null while there is none (the service table shows its riders). */
   onEstimate?: (e: Estimate | null) => void;
-  /** The demand model run the planner picked for ridership; null for the formula estimate. */
+  /** The latest full simulation's demand model riders; null for the formula estimate. */
   ridership?: DemandRidership | null;
   /** The project's saved results: the travel times with and without each line show on opening. */
   results?: ResultsApi | null;

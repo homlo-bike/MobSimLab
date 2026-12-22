@@ -59,6 +59,10 @@ export const roadSw = {
   "road.kpi.energy": "Nishati",
   "road.kpi.lowest": "Chaji ya chini kabisa ya betri",
   "road.kpi.ranOut": "Chaji iliisha",
+  "road.kpi.depotOut": "Kutoka bohari",
+  "road.kpi.depotIn": "Kurudi bohari",
+  "road.kpi.drawn": "{km} km · iliyochorwa {drawn} km",
+  "road.kpi.rerouted": "Njia mbadala msongamanoni",
   "road.kpi.dwell": "Kusimama, njia / wastani",
   "road.kpi.longestDwell": "Kusimama kwa muda mrefu zaidi",
   "road.events": "Matukio",
@@ -268,4 +272,13 @@ export const roadSw = {
     "GEH hulinganisha magari yaliyohesabiwa na yaliyoigwa kwa saa ili mitiririko midogo na mikubwa ipimwe sawa. TAG M3.1 inataka GEH chini ya 5 kwa zaidi ya 85% ya hesabu.",
   "road.note.matrixCut": "Matriki inataka zaidi ya magari {max}, hivyo {share}% ya safari zake zimebaki.",
   "road.note.countsNotFound": "Hesabu hazikupatikana: {n}",
+  "road.levelCrossings": "Vivuko vya reli",
+  "road.levelCrossings.row":
+    "mara {closures} kufungwa, imefungwa dakika {min}, hadi magari {queue} yanasubiri.",
+  "road.levelCrossings.lost": "laini zilisubiri {min}",
+  "road.levelCrossings.note":
+    "Kila barabara hufungwa mara nyingi kama zana ya reli inavyodhania kwa kivuko (treni kwa saa wakati wa kilele na nje yake), treni zikiwa kwa vipindi sawa.",
+  "road.levelCrossings.unnamed": "Kivuko cha reli",
+  "road.note.levelCrossings":
+    "Vivuko vya reli: sehemu {n} ambapo treni hufunga barabara, {skipped} zimeachwa (haziko kwenye barabara ya uigaji).",
 } satisfies RoadMessages;

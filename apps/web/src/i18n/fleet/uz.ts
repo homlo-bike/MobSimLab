@@ -98,4 +98,9 @@ export const fleetUz = {
   "fleet.deleteUnit": "{number} park vositasini oʻchirish",
   "fleet.unknownVehicle": "Transport vositasi endi mavjud emas",
   "fleet.sideViewAlt": "{name} yon koʻrinishi",
+  "fleet.sideViewOpen": "{name}ni kattalashtirish",
+  "fleet.sideViewSize": "Uzunligi {length} · balandligi {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · balandligi {height}",
+  "fleet.sideViewLength": "Uzunligi {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

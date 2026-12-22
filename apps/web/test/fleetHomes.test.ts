@@ -16,9 +16,10 @@ import {
   homeChecks,
   lineDepot,
   pickLineDepot,
+  streetDeadRuns,
   vehicleHomes,
 } from "../src/features/depots/fleetHomes";
-import { lineFleet } from "../src/features/depots/model";
+import { depotGates, lineFleet } from "../src/features/depots/model";
 import { designChecks } from "../src/server/designChecks";
 import type { DepotEngine, DepotReports, SavedDepot } from "../src/features/depots/types";
 import type { FleetDoc } from "../src/features/fleet/model";
@@ -143,6 +144,22 @@ describe("Auto: the step chooses the depot", () => {
     const line = { ...lines[k]!, depotId: null, depotAuto: true };
     const id = await pickLineDepot(line, k, lines, depots, null, prefs, assign);
     expect(depots.map((d) => d.id)).toContain(id);
+  });
+
+  it("chooses the depot nearest by street, as the line tool measured it, and ignores runs to moved gates", () => {
+    const k = lines.findIndex((l) => l.name.startsWith("O4"));
+    const fresh = lines.map((l, i) => (i === k ? { ...l, depotId: null, depotAuto: true } : l));
+    const before = lineDepot(holds(fleetInput(depots, fresh, null, prefs)), k);
+    const other = depots.find((d) => d.id !== before && depotGates(d).exits.length)!;
+    const deadRuns = depots
+      .filter((d) => depotGates(d).exits.length)
+      .map((d) => ({ depot: d.id, exits: depotGates(d).exits, m: d.id === other.id ? 100 : 1_000_000 }));
+    const measured = fresh.map((l, i) => (i === k ? { ...l, deadRuns } : l));
+    const input = fleetInput(depots, measured, null, prefs);
+    expect(input.groups[k]!.dead_runs?.[other.id]).toBe(100);
+    expect(lineDepot(holds(input), k)).toBe(other.id);
+    const moved = deadRuns.map((r) => ({ ...r, exits: [[0, 0] as [number, number]] }));
+    expect(streetDeadRuns({ deadRuns: moved }, depots)).toEqual({});
   });
 
   it("says why when no depot takes a line", () => {

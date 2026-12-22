@@ -41,6 +41,8 @@ fn track(id: u32, start: Anchor, end: Option<Anchor>, level: Level) -> Track {
         lead_end_m: 30.0,
         radius_start_m: None,
         radius_end_m: None,
+        station_curve_start_m: None,
+        station_curve_end_m: None,
         directions: vec![],
         mode: None,
         storage_role: None,

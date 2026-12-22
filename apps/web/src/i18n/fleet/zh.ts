@@ -95,4 +95,9 @@ export const fleetZh = {
   "fleet.deleteUnit": "删除车辆 {number}",
   "fleet.unknownVehicle": "车辆已不可用",
   "fleet.sideViewAlt": "{name} 侧视图",
+  "fleet.sideViewOpen": "放大 {name}",
+  "fleet.sideViewSize": "长度 {length} · 高度 {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · 高度 {height}",
+  "fleet.sideViewLength": "长度 {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

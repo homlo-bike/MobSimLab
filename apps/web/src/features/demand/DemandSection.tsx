@@ -8,27 +8,10 @@ import type { Estimate as BenefitEstimate } from "../benefits/model";
 import type { Region } from "../benefits/regions";
 import type { Timetable } from "../journey-planner/types";
 import type { PreferencesDoc } from "../../workspace/preferences";
-import {
-  demandTiles,
-  MAX_DEMAND_TILES,
-  type DemandResult,
-  type DemandRun,
-  type DemandRunDetail,
-  type DemandRunsApi,
-  isOpen,
-} from "./api";
-import {
-  type BundleStreetSetup,
-  type Estimated,
-  estimateZones,
-  type LineCapacities,
-  makeBundle,
-  type StopAccess,
-  transitOf,
-  withStepFree,
-} from "./bundle";
+import { type DemandResult, type DemandRun, type DemandRunDetail, type DemandRunsApi, isOpen } from "./api";
+import { type Estimated, estimateZones, transitOf } from "./bundle";
 import { centreTile, loadZoneData, type ZoneData } from "./load";
-import { demandValue, demandValues } from "./params";
+import { demandValue } from "./params";
 import { TablePart } from "../tables/sections";
 import { activeZones, type DemandDoc, hexZones, linePoints } from "./zones";
 import { engineErrorText } from "../../i18n/engine";
@@ -43,20 +26,18 @@ interface Props {
   regions: Region[];
   preferences: PreferencesDoc | null;
   doc: DemandDoc | null;
-  /** Absent for people who may not edit the project. */
-  onDoc?: (doc: DemandDoc) => void;
   /** From the cost tables: the currency, the country, its rate to that currency and the PPP factor. */
   costs: { currency: string | null; country: string | null; rate?: number; ppp?: number } | null;
-  /** The project's demand runs; null while unknown. */
+  /** The project's earlier demand runs, still readable; null while unknown. */
   runs: DemandRunsApi | null;
-  canRun: boolean;
-  /** The GIS tab's street setups (lanes, bus lanes, bike lanes), applied to the streets of the run. */
-  streetSetups?: readonly BundleStreetSetup[];
-  /** The drawn stops and platforms with their recorded step-free access. */
-  stopAccess?: readonly StopAccess[];
-  /** Places per vehicle of each published line (`lineCapacities`), so the assignment weighs crowding. */
-  capacities?: LineCapacities;
-  /** The benefit tables' quick estimate: riders per line and boardings per station, shown before a run. */
+  /** Whether the person may delete earlier demand runs. */
+  canEdit: boolean;
+  /**
+   * The Ridership step's riders of the latest full simulation that has them (`RIDERSHIP_PART`): the project's
+   * ridership; null before one has run.
+   */
+  simulated?: { id: string; finishedAt: string | null; result: DemandResult } | null;
+  /** The benefit tables' quick estimate: riders per line and boardings per station, shown before a simulation. */
   quick?: BenefitEstimate | null;
   /** Tests inject these. */
   api?: BenefitsApi;
@@ -64,9 +45,6 @@ interface Props {
 }
 
 const DEFAULT_API = benefitsApi();
-const NO_SETUPS: readonly BundleStreetSetup[] = [];
-const NO_ACCESS: readonly StopAccess[] = [];
-const NO_CAPACITIES: LineCapacities = {};
 const card = "mt-4 rounded-2xl border border-slate-200 bg-white p-4 md:p-6";
 const th = "px-2 py-1.5 text-left font-medium text-slate-600";
 const td = "px-2 py-1.5 align-top";
@@ -148,23 +126,20 @@ function fromQuick(est: BenefitEstimate): { lines: LineRiders[]; stops: [string,
 /**
  * The demand model in the Tables tab (ADR-0019, 09 §2), kept simple: automatic zones around the published
  * lines, filled from the project's population, the GIS tab's regions and country defaults with nothing to type;
- * a summary of the people, jobs and trips; and riders per line and the busiest stops, from the quick estimate
- * until a run of the four-step model on the server gives better figures.
+ * a summary of the people, jobs and trips; and riders per line and the busiest stops, from the Ridership step of
+ * the latest full simulation, or the quick estimate until one has run. Earlier demand runs stay readable.
  * Side effects: asks the API for World Bank figures, the population and OpenStreetMap buildings and places;
- * starts, follows and deletes demand runs.
+ * reads, follows and deletes earlier demand runs.
  */
 export function DemandSection({
   timetable,
   regions,
   preferences,
   doc,
-  onDoc,
   costs,
   runs,
-  canRun,
-  streetSetups = NO_SETUPS,
-  stopAccess = NO_ACCESS,
-  capacities = NO_CAPACITIES,
+  canEdit,
+  simulated = null,
   quick = null,
   api = DEFAULT_API,
   pollMs = 3000,
@@ -175,9 +150,9 @@ export function DemandSection({
   const points = useMemo(() => linePoints(timetable), [timetable]);
   const auto = useMemo(() => hexZones(points, buffer, maxZones), [points, buffer, maxZones]);
   const zones = useMemo(() => activeZones(doc, auto.zones), [doc, auto.zones]);
-  const transit = useMemo(
-    () => withStepFree(transitOf(timetable, preferences, capacities), stopAccess),
-    [timetable, preferences, stopAccess, capacities],
+  const hasLines = useMemo(
+    () => transitOf(timetable, preferences).lines.length > 0,
+    [timetable, preferences],
   );
   const zonesKey = useMemo(
     () => zones.map((z) => `${z.id}:${z.ring.length}:${z.ring[0]?.join(",")}`).join("|"),
@@ -185,7 +160,6 @@ export function DemandSection({
   );
 
   const [ind, setInd] = useState<BenefitIndicators | null>(null);
-  const [indError, setIndError] = useState<string | null>(null);
   const [data, setData] = useState<{ key: string; data: ZoneData } | null>(null);
   const [loading, setLoading] = useState<number | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -194,15 +168,10 @@ export function DemandSection({
   useEffect(() => {
     if (!code) return;
     let live = true;
-    setIndError(null);
     api
       .indicators(code)
       .then((v) => live && setInd(v))
-      .catch((e: unknown) => {
-        if (!live) return;
-        setInd(null);
-        setIndError(message(e));
-      });
+      .catch(() => live && setInd(null));
     return () => {
       live = false;
     };
@@ -241,25 +210,15 @@ export function DemandSection({
     });
   }, [current, zones, country, regions, preferences]);
 
-  // Runs.
+  // Earlier demand runs: the simulation's Ridership step has replaced them, and they stay readable.
   const [saved, setSaved] = useState<DemandRun[]>([]);
   const [viewing, setViewing] = useState<DemandRunDetail | null>(null);
-  const [sending, setSending] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
   useEffect(() => {
     if (!runs) return;
     let live = true;
     void runs.list().then(
-      (l) => {
-        if (!live) return;
-        setSaved(l);
-        const last = l.find((r) => r.status === "done") ?? l[0];
-        if (last)
-          void runs.get(last.id).then(
-            (r) => live && setViewing((v) => v ?? r),
-            () => undefined,
-          );
-      },
+      (l) => live && setSaved(l),
       (e: unknown) => live && setRunError(message(e)),
     );
     return () => {
@@ -296,14 +255,8 @@ export function DemandSection({
     };
   }, [runs, viewingId, viewingOpen, pollMs, change.pings, change.up]);
 
-  const economy = useMemo(() => {
-    const gdp = country.gdpPerCapita;
-    if (!gdp || !costs?.currency) return null;
-    return { currency: costs.currency, gdp_per_capita: gdp, ppp_per_usd: (costs.ppp ?? 1) * rate };
-  }, [country.gdpPerCapita, costs?.currency, costs?.ppp, rate]);
-
   // Zones are filled from the regions, the population, the buildings and else the mean density, so a zone is
-  // only empty when nothing could be loaded anywhere (B106): then the reasons are shown and the run waits.
+  // only empty when nothing could be loaded anywhere (B106): then the reasons are shown.
   const empty = estimated && estimated.zones.length && estimated.zones.every((z) => !(z.population > 0));
   const noPeople =
     empty && current
@@ -315,37 +268,6 @@ export function DemandSection({
           .filter(Boolean)
           .join(" ")
       : null;
-  const blocker = !transit.lines.length
-    ? t("dem.block.noLines")
-    : noPeople
-      ? noPeople
-      : !economy
-        ? indError
-          ? t("dem.block.noWorldBank", { error: indError })
-          : t("dem.block.waiting")
-        : null;
-
-  const start = async () => {
-    if (!runs || blocker || !economy || !estimated) return;
-    setSending(true);
-    setRunError(null);
-    try {
-      const { bundle, summary } = makeBundle(estimated.zones, transit, economy, streetSetups);
-      // The server loads the streets around the zones; it takes at most MAX_DEMAND_TILES tiles.
-      const tiles = demandTiles(bundle.zones.map((z) => z.centroid));
-      if (tiles.length > MAX_DEMAND_TILES) {
-        setRunError(t("dem.tooLarge", { tiles: tiles.length, max: MAX_DEMAND_TILES }));
-        return;
-      }
-      const r = await runs.start(bundle, demandValues(preferences), summary);
-      setViewing(r);
-      setSaved((l) => [r, ...l.filter((x) => x.id !== r.id)]);
-    } catch (e) {
-      setRunError(message(e));
-    } finally {
-      setSending(false);
-    }
-  };
 
   const view = async (id: string) => {
     if (!runs) return;
@@ -376,8 +298,18 @@ export function DemandSection({
     }
   };
 
-  const result = viewing?.status === "done" ? viewing.result : null;
-  const riders = result ? fromRun(result) : quick ? fromQuick(quick) : null;
+  // An earlier demand run while one is opened, else the latest simulation's riders, else the quick estimate.
+  const shown = viewing
+    ? {
+        result: viewing.status === "done" ? viewing.result : null,
+        when: viewing.finishedAt ?? viewing.createdAt,
+      }
+    : simulated
+      ? { result: simulated.result, when: simulated.finishedAt }
+      : null;
+  const result = shown?.result ?? null;
+  const riders = result ? fromRun(result) : !viewing && quick ? fromQuick(quick) : null;
+  const when = shown?.when ? new Date(shown.when).toLocaleString("en") : "";
 
   // The summary: people and jobs in the zones and their trips a weekday (the model's trip rates).
   const totals = useMemo(() => {
@@ -407,7 +339,7 @@ export function DemandSection({
       <TablePart id="demand.zones">
         <div className={card}>
           <h3 className="caps m-0">{t("dem2.summary")}</h3>
-          {!transit.lines.length ? (
+          {!hasLines ? (
             <p className="mt-2 text-sm text-slate-600">{t("dem.block.noLines")}</p>
           ) : (
             <dl className="mt-3 grid grid-cols-2 gap-3 text-sm md:grid-cols-4" aria-busy={loading !== null}>
@@ -437,6 +369,7 @@ export function DemandSection({
               {t("dem2.fromRegions", { count: totals.fromRegions })}
             </p>
           )}
+          {noPeople && <p className="mt-2 text-sm text-slate-600">{noPeople}</p>}
           <ConsoleLine kind="error" source={t("tab.tables")} text={loadError} />
         </div>
       </TablePart>
@@ -447,31 +380,30 @@ export function DemandSection({
             <h3 className="caps m-0">{t("dem2.riders")}</h3>
             {riders && (
               <span className="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-700">
-                {viewing && result
-                  ? t("dem.status.done", {
-                      when: new Date(viewing.finishedAt ?? viewing.createdAt).toLocaleString("en"),
-                    })
-                  : t("dem2.quick")}
+                {!result
+                  ? t("dem2.quick")
+                  : viewing
+                    ? t("dem.status.done", { when })
+                    : t("dem.status.simulation", { when })}
               </span>
             )}
             <span className="flex-1" />
-            {canRun && runs && (
-              <button
-                type="button"
-                className="btn btn-pri min-h-10"
-                disabled={!!blocker || sending || loading !== null || !estimated}
-                onClick={() => void start()}
-              >
-                {sending ? t("dem.starting") : t("dem.run")}
-              </button>
-            )}
-            {viewing && isOpen(viewing) && canRun && (
+            {viewing && isOpen(viewing) && canEdit && (
               <button type="button" className="btn min-h-10" onClick={() => void cancel()}>
                 {t("dem.stop")}
               </button>
             )}
+            {viewing && (
+              <button type="button" className="btn min-h-10" onClick={() => setViewing(null)}>
+                {t("dem.rid.latest")}
+              </button>
+            )}
           </div>
-          {blocker && transit.lines.length > 0 && <p className="mt-2 text-sm text-slate-600">{blocker}</p>}
+          <p className="mt-2 text-sm text-slate-600">
+            {viewing
+              ? t("dem.rid.earlier")
+              : `${simulated ? t("dem.rid.simulation") : t("dem.rid.none")} ${t("dem.rid.typedFirst")}`}
+          </p>
           <ConsoleLine kind="error" source={t("tab.tables")} text={runError} />
           {viewing && (viewing.status !== "done" || !result) && <RunStatusLine run={viewing} />}
           {riders && riders.lines.length > 0 && <RidersTables riders={riders} withRun={!!result} />}
@@ -481,11 +413,10 @@ export function DemandSection({
               saved={saved}
               viewingId={viewingId}
               onView={view}
-              onRemove={canRun ? remove : undefined}
+              onRemove={canEdit ? remove : undefined}
             />
           )}
         </div>
-        {result && viewing && <RidershipChoice runId={viewing.id} doc={doc} onDoc={onDoc} />}
       </TablePart>
     </section>
   );
@@ -629,51 +560,5 @@ function SavedRuns({
         ))}
       </ul>
     </details>
-  );
-}
-
-/**
- * Whether the run shown is the one whose ridership the Tables tab (ridership, the service table's Riders
- * column, fare revenue) and the system test's passenger loads use, instead of the formula estimate.
- */
-function RidershipChoice({
-  runId,
-  doc,
-  onDoc,
-}: {
-  runId: string;
-  doc: DemandDoc | null;
-  onDoc?: (doc: DemandDoc) => void;
-}) {
-  const { t } = useI18n();
-  const used = doc?.ridershipRun === runId;
-  const other = !!doc?.ridershipRun && !used;
-  const set = (id: string | null) => {
-    const next: DemandDoc = { ...(doc ?? { source: "auto" }) };
-    if (id) next.ridershipRun = id;
-    else delete next.ridershipRun;
-    onDoc?.(next);
-  };
-  return (
-    <div className={card} aria-label={t("dem.rid.label")}>
-      <h3 className="caps m-0">{t("dem.rid.title")}</h3>
-      <p className="mt-2 text-sm text-slate-600">
-        {used ? t("dem.rid.used") : other ? t("dem.rid.other") : t("dem.rid.formula")}{" "}
-        {t("dem.rid.typedFirst")}
-      </p>
-      {onDoc && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {used ? (
-            <button type="button" className="btn min-h-10" onClick={() => set(null)}>
-              {t("dem.rid.back")}
-            </button>
-          ) : (
-            <button type="button" className="btn btn-pri min-h-10" onClick={() => set(runId)}>
-              {t("dem.rid.use")}
-            </button>
-          )}
-        </div>
-      )}
-    </div>
   );
 }

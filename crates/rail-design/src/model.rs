@@ -451,6 +451,14 @@ pub struct Track {
     /// Radius of the curve before the end lead.
     #[serde(default)]
     pub radius_end_m: Option<f64>,
+    /// How far the track keeps the curve of the curved station it starts at before easing out of it, m: a station
+    /// placed on a curve, where the track's curve carries on past the station's end. Part of the start lead; when
+    /// set, the easing takes the rest of the lead but its last metre (the curve's own transition).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub station_curve_start_m: Option<f64>,
+    /// The same into the curved station at the end, m. Part of the end lead.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub station_curve_end_m: Option<f64>,
     /// Running direction per track (left track first on double track); right-hand running when empty.
     #[serde(default)]
     pub directions: Vec<Direction>,

@@ -179,6 +179,24 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_crh6a-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: short nose: a raked windscreen in a dark surround set on the upper slope, and below it a rounded, bullet-shaped lower nose cone that protrudes furthest forward at about buffer height; slanted parallelogram cab side window behind the windscreen, with a chevron stripe in front of the window band; continuous dark window band along every car with a thin stripe below it; two single-leaf plug doors per car side, set in from the car ends (positions estimated from photos), and a narrow crew door behind the chevron on the cab cars; low roof equipment fairings, a long one behind the cab; conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths and bogie centres (17.5 m) from the china-emu.cn data table for the CRH6A-A, scaled to the catalogue length; no manufacturer drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://china-emu.cn/Trains/Model/CRH6A-A-2.0/",
+      "https://en.wikipedia.org/wiki/China_Railway_CRH6",
+      "https://china-emu.cn/EN/Trains/Model/Detail-26003-201-S.html",
+      "https://china-emu.cn/Trains/Model/FN-26003-201-6.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Chinese Wikipedia specification table: rated capacity 1488 (standard version; 613 for the 'high-spec' version), 557 seats. Operating speed 200 km/h, test 220 km/h. Starting acceleration >=0.65 m/s². Car length 24,500 mm is a single table value applied to every car; the English article gives 199.5 m for the train. Standing places not stated separately. Livery: units carry a blue or orange band; base colour not stated, so no livery is set.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

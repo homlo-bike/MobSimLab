@@ -400,7 +400,7 @@ export const editorsIg = {
     "Pịa ntụpọ njikọ ma ọ bụ maapụ iji malite, pịa iji tinye ntụpọ, pịa ntụpọ njikọ ma ọ bụ pịa ugboro abụọ iji mechaa. + / − na-agbanwe ọkwa.",
   "rail.hint.turnout": "Pịa ụzọ ígwè iji tinye ihe ntụgharị (njikọ abụọ n'ụzọ ígwè abụọ), wee see alaka ahụ.",
   "rail.hint.branch":
-    "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ọzọ; Esc na-edebe ihe ntụgharị ahụ na-enweghị alaka.",
+    "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ahụ n'ebe ahụ kama; Esc na-ewepụ ya.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -461,6 +461,7 @@ export const editorsIg = {
   "rail.say.missedStationEnd":
     "Pịa kpọmkwem n'otu nsọtụ ọdụ ụgbọ oloko iji jikọọ ụzọ ígwè ahụ ebe ahụ. Bulie maapụ ma ọ bụrụ na ọ na-esiri ike ịpịa nsọtụ ndị ahụ.",
   "rail.say.trackFinished": "E chekwara ụzọ e sere ruo ugbu a, n'ihi na a họọrọ ngwá ọrụ ọzọ.",
+  "rail.say.turnoutRemoved": "E wepụrụ ihe ntụgharị ụzọ ọhụrụ ahụ, n'ihi na e seghị alaka ya.",
   "rail.say.clickTrackSignal": "Pịa ụzọ ígwè, ụzọ ígwè ọdụ ma ọ bụ alaka ihe ntụgharị iji tinye akara.",
   "rail.signalsReset": "Eweghachila akara na ndị emepụtara site na nhazi.",
   "rail.noiseFlows": "Ụgbọ oloko kwa elekere n'ụzọ ígwè ọ bụla (ọrụ ọmụmaatụ ruo mgbe e sere ahịrị ụzọ ígwè)",
@@ -473,9 +474,9 @@ export const editorsIg = {
   "rail.handle.bend": "Hụgharịa",
   "rail.handle.bendHint": "Dọọ n'akụkụ. Pịa ugboro abụọ iji kwụ ọtọ.",
   "rail.handle.endParallel": "Njedebe: n'ahịrị",
-  "rail.handle.endParallelHint": "Pịa ka ọ dị warara",
+  "rail.handle.endParallelHint": "Dọọ ka ọ dị warara",
   "rail.handle.endTaper": "Njedebe: dị warara",
-  "rail.handle.endTaperHint": "Pịa maka n'ahịrị. Dọọ maka ogologo.",
+  "rail.handle.endTaperHint": "Dọọ maka ogologo",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Ịdị warara {length} m",
   "rail.shape": "Ọdịdị",
@@ -590,7 +591,10 @@ export const editorsIg = {
   "rail.edit.splitInSwitch": "Enweghị ike ịkewa ụzọ n'ime m 5 site na ngbanwe ụzọ ma ọ bụ ngafe.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Ọ dịghị akụkụ kwụ ọtọ ma ọ bụ ngagharị kwụsiri ike dị ogologo zuru maka ọdụ ahụ n’akụkụ ebe a pịrị.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Etinyere ọdụ ahụ {m} m site n’ebe a pịrị, ebe ọ dabara.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Enweghị ike ịkewa ụzọ n'ime m 5 site na akụkụ ụzọ otu.",
   "rail.edit.joinNoEnds": "Ụzọ ndị a ezughị isi na isi.",
@@ -2043,8 +2047,10 @@ export const editorsIg = {
   "suggest.computing": "Na-ese ụzọ nwa oge…",
   "suggest.fromDemand":
     "Site n'ọrụ ọchịchọ nke {date}: njem n'etiti mpaghara ndị njem ọha na-ejere ozi ọjọọ.",
+  "suggest.fromSimulation":
+    "Site n'ịme ka ọ dị ka nke {date}: njem n'etiti mpaghara ndị njem ọha na-ejere ozi ọjọọ.",
   "suggest.fromEstimate":
-    "Atụmatụ, a hazibeghị ya: enweghị ọrụ ọchịchọ gwụchara nwere etiti mpaghara, ya mere a na-ekesa njem site n'ebe ndị mmadụ bi na {area}. Ọrụ ọchịchọ (ngalaba Ọchịchọ) na-enye ụzọ nwa oge ka mma.",
+    'Atụmatụ, a hazibeghị ya: enweghị ịme ka ọ dị ka zuru ezu ma ọ bụ ọrụ ọchịchọ nwere etiti mpaghara, ya mere a na-ekesa njem site n\'ebe ndị mmadụ bi na {area}. Ịme ka ọ dị ka zuru ezu na "Ọnụ ọgụgụ ndị njem" na-enye ụzọ nwa oge ka mma.',
   "suggest.areaProject": "mpaghara ọrụ",
   "suggest.areaView": "ihe a na-ahụ na maapụ",
   "suggest.noArea": "Enweghị mpaghara a ga-ele anya: see mpaghara ọrụ ma ọ bụ bugharịa maapụ.",

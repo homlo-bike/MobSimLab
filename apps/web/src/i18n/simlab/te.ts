@@ -18,6 +18,11 @@ export const simlabTe: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "కదలిక, {day}",
   "simlab.step.capacity": "సామర్థ్యం, {period}",
   "simlab.step.road": "రోడ్డు గరిష్ఠం, {peak}",
+  "simlab.step.ridership": "ప్రయాణికుల సంఖ్య",
+  "simlab.ridership.full": "రోజుకు {trips} ప్రయాణాలు, వాటిలో {transit} ప్రజా రవాణాలో ({zones} జోన్లు).",
+  "simlab.ridership.quick":
+    "త్వరిత అంచనా: రోజుకు {trips} ప్రయాణాలు, వాటిలో {transit} ప్రజా రవాణాలో ({zones} జోన్లు, వేగం కోసం కలిపినవి).",
+  "simlab.ridership.note": "ప్రయాణికుల సంఖ్య మోడల్ కాలేదు: {note}.",
   "simlab.done": "సిమ్యులేషన్ పూర్తైంది.",
   "simlab.paused": "సిమ్యులేషన్ పాజ్ అయింది.",
   "simlab.stopped": "సిమ్యులేషన్ ఆగింది.",

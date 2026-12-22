@@ -174,6 +174,25 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_class-800-0.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: long, sharply pointed wedge nose: a straight raked upper face with the windscreen set high, a pointed lower tip and a deep cut-in under the nose with the coupler cover; statutory UK warning-yellow front panel round the nose tip; eye-shaped cab side window, crew door just behind it, then the first passenger door 7.95 m behind the nose tip; single-leaf passenger doors near both ends of every car (10 per side): about 2.9 m from the ends of the intermediate cars and 2.0 m from the inner end of the driving cars; individual square-cornered windows at seat-bay pitch; skirt-less underframe: outside-frame bogies, diesel generator units under cars 2, 3 and 4 with roof exhausts there, pantograph on the inner half of each driving car. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox, body drawn to its published 3.7 m height. Car body lengths and door positions from the dimensioned formation plan in Hitachi Review 2014-09; cab, nose and windows from photographs; bogie centres approximate. The catalogue has no height, so the view box is 4000 mm high and the body is drawn to its published 3.7 m.",
+    "references": [
+      "https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf",
+      "https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/",
+      "https://en.wikipedia.org/wiki/British_Rail_Class_800",
+      "https://www.wikipedia.com/wiki/BR_Class_800",
+      "https://dawlishtrains.com/class-800.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Electro-diesel bi-mode: 25 kV AC overhead plus underfloor diesel generator units (700 kW per engine on GWR units; the number of engines per 5-car set is not given in the source, so total traction power is left empty). Seats 326 (36 first, 290 standard). total = seats (no standing figure published). doorsPerSide derived: 2 doors per side per car × 5. Weight 243 t as given.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

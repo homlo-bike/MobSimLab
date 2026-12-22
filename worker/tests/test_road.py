@@ -449,8 +449,31 @@ def test_background_cars_stuck_for_minutes_are_taken_out_but_buses_never() -> No
     from mobsim_worker.jobs.road import sim  # noqa: PLC0415
 
     class Vehicle:
-        waiting = {"bg1": 200.0, "bg2": 20.0, "L0v0": 900.0}
+        waiting = {"bg1": 200.0, "bg2": 20.0, "L0v0": 900.0, "bg3": 600.0, "bg4": 600.0, "bg5": 600.0}
+        waiting |= {"bg6": 1000.0, "q1": 20.0, "go": 0.0}
+        # bg3 queues 400 m back from a closed level crossing behind q1, who waits at it: bg3 stays.
+        # bg4 stands 400 m back from a red junction light: too far for the light to hold it up.
+        # bg5 stands 400 m back from the closed crossing, but behind a moving car: something else holds it.
+        # bg6 has waited at the crossing longer than any closure should last.
+        ahead = {
+            "bg3": [("lc_1", 0, 400.0, "r")],
+            "bg4": [("j1", 0, 400.0, "r")],
+            "bg5": [("lc_1", 0, 400.0, "r")],
+            "bg6": [("lc_1", 0, 5.0, "r")],
+            "q1": [("lc_1", 0, 5.0, "r")],
+        }
+        leaders = {"bg3": ("q1", 2.0), "bg5": ("go", 2.0)}
+        speeds = {"q1": 0.0, "go": 8.0}
         removed: list[str] = []
+
+        def getNextTLS(self, vid: str) -> list[tuple[str, int, float, str]]:  # noqa: N802
+            return self.ahead.get(vid, [])
+
+        def getLeader(self, vid: str, dist: float) -> tuple[str, float] | None:  # noqa: N802
+            return self.leaders.get(vid)
+
+        def getSpeed(self, vid: str) -> float:  # noqa: N802
+            return self.speeds.get(vid, 0.0)
 
         def getIDList(self) -> list[str]:  # noqa: N802 (libsumo's names)
             return list(self.waiting)
@@ -465,8 +488,8 @@ def test_background_cars_stuck_for_minutes_are_taken_out_but_buses_never() -> No
         vehicle = Vehicle()
 
     watches = {"L0v0": object()}
-    assert sim._clear_stuck_cars(Libsumo(), watches) == 1  # type: ignore[arg-type]
-    assert Libsumo.vehicle.removed == ["bg1"]
+    assert sim._clear_stuck_cars(Libsumo(), watches) == 4  # type: ignore[arg-type]
+    assert Libsumo.vehicle.removed == ["bg1", "bg4", "bg5", "bg6"]
 
 
 def test_time_lost_is_added_up_by_red_light_street_and_junction_and_listed_most_first() -> None:
@@ -1388,3 +1411,15 @@ def test_rebuilding_the_network_keeps_its_street_names(tmp_path: Path) -> None:
     assert add_priority_crossings(net_file, str(tmp_path), False, [([node_id(3, 3)], 60.0)]).junctions == 1
     after = {e.getID(): e.getName() for e in RoadNet(net_file).net.getEdges()}
     assert {k: after[k] for k in names if k in after} == names
+
+
+def test_the_replay_carries_each_line_vehicles_sections_as_given() -> None:
+    from mobsim_worker.jobs.road.sim import vehicle_sections  # noqa: PLC0415
+
+    sec = {"lengthM": 9.7, "widthM": 2.55, "pivotsM": [1.9, 8.5], "hung": False}
+    lines = [
+        {"index": 0, "vehicle": {"length_m": 12.0, "sections": [sec]}},
+        {"index": 1, "vehicle": {"length_m": 12.0}},
+        {"index": 2, "vehicle": {"sections": []}},
+    ]
+    assert vehicle_sections(lines) == {0: [sec]}

@@ -17,6 +17,11 @@ export const simlabBn: Record<keyof typeof simlabEn, string> = {
   "simlab.step.movement": "চলাচল, {day}",
   "simlab.step.capacity": "ধারণক্ষমতা, {period}",
   "simlab.step.road": "সড়কের পিক, {peak}",
+  "simlab.step.ridership": "যাত্রীসংখ্যা",
+  "simlab.ridership.full": "দিনে {trips}টি যাত্রা, যার {transit}টি গণপরিবহনে ({zones}টি জোন)।",
+  "simlab.ridership.quick":
+    "দ্রুত অনুমান: দিনে {trips}টি যাত্রা, যার {transit}টি গণপরিবহনে ({zones}টি জোন, গতির জন্য একত্রিত)।",
+  "simlab.ridership.note": "যাত্রীসংখ্যার মডেল হয়নি: {note}।",
   "simlab.done": "সিমুলেশন সম্পূর্ণ হয়েছে।",
   "simlab.paused": "সিমুলেশন বিরতিতে আছে।",
   "simlab.stopped": "সিমুলেশন থামানো হয়েছে।",

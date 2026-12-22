@@ -41,7 +41,7 @@ import {
   type ProjectRole,
   type ProjectVisibility,
 } from "../db/database";
-import { projectParticipants } from "./participants";
+import { ProjectMembersService } from "./members.service";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES, sameDocument, withoutThumb } from "./drawings";
 import { keepHiddenSnapshots, OTHER_PROJECTS_KIND, otherProjectsAsSeen } from "./other-projects-access";
 import {
@@ -268,14 +268,82 @@ const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
 
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 
+/** A project row as `load` reads it, with the caller's own project role (null: not a member). */
+export interface ProjectRow {
+  id: string;
+  name: string;
+  description: string;
+  area_name: string | null;
+  modes: string[];
+  visibility: ProjectVisibility;
+  agent_chat_shared: boolean;
+  viewers_comment: boolean;
+  created_at: Date;
+  updated_at: Date;
+  archived_at: Date | null;
+  owner_id: string;
+  owner_name: string | null;
+  member_count: number;
+  thumb: SchematicThumb | null;
+  my_role: ProjectRole | null;
+}
+
+/** A project the caller may act on, as `load` gives it: the row, the caller's effective role, and whether only public. */
+export interface LoadedProject {
+  row: ProjectRow;
+  role: ProjectRole;
+  viaPublic: boolean;
+}
+
+/**
+ * What ProjectsService hands the services it is split into (members.service.ts and the others): the database, audit
+ * and live hub, and its own access check, audit write, project-list refresh and project read.
+ */
+export interface ProjectsCore {
+  db: Database;
+  audit: AuditService;
+  live?: LiveHub;
+  load(
+    actor: ProjectActor,
+    id: string,
+    action: ProjectAction,
+    db?: Database,
+    lock?: boolean,
+    viewersMayComment?: boolean,
+  ): Promise<LoadedProject>;
+  log(
+    actor: ProjectActor,
+    projectId: string,
+    action: string,
+    before: unknown,
+    after: unknown,
+    tx: Database,
+  ): Promise<string>;
+  listsChanged(id: string, also?: readonly string[], everyone?: boolean): Promise<void>;
+  get(actor: ProjectActor, id: string): Promise<ProjectSummary>;
+}
+
 /** Projects, their memberships and the actions on the projects home (rename, share, duplicate, archive, delete). */
 @Injectable()
 export class ProjectsService {
+  private readonly memberService: ProjectMembersService;
+
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly audit: AuditService,
     @Optional() private readonly live?: LiveHub,
-  ) {}
+  ) {
+    const core: ProjectsCore = {
+      db,
+      audit,
+      live,
+      load: (...a) => this.load(...a),
+      log: (...a) => this.log(...a),
+      listsChanged: (...a) => this.listsChanged(...a),
+      get: (...a) => this.get(...a),
+    };
+    this.memberService = new ProjectMembersService(core);
+  }
 
   /**
    * Purpose: the projects the caller is a member of, newest change first.
@@ -549,341 +617,76 @@ export class ProjectsService {
     await this.listsChanged(id);
   }
 
-  /**
-   * Purpose: the people with access, owner first. Any member may see who else has access; people who only see
-   * the project because it is public may not (403), so members' e-mail addresses stay among the members.
-   */
-  async members(actor: ProjectActor, id: string): Promise<ProjectMember[]> {
-    const { viaPublic } = await this.load(actor, id, "read");
-    if (viaPublic) throw new ForbiddenException("only members see who has access");
-    const rows = await this.db
-      .selectFrom("project.member as m")
-      .innerJoin("iam.user as u", "u.id", "m.user_id")
-      .select(["m.user_id", "m.role", "u.display_name", "u.email"])
-      .where("m.project_id", "=", id)
-      .where("u.status", "<>", "deleted")
-      .orderBy(sql`array_position(array['owner','editor','commenter','viewer'], m.role)`)
-      .orderBy("u.display_name")
-      .execute();
-    return rows.map((r) => ({
-      userId: r.user_id,
-      displayName: r.display_name,
-      email: r.email,
-      role: r.role,
-    }));
+  // Members and sharing (members.service.ts).
+
+  /** Purpose: the people with access, owner first (ProjectMembersService.members). */
+  members(actor: ProjectActor, id: string): Promise<ProjectMember[]> {
+    return this.memberService.members(actor, id);
   }
 
-  /**
-   * Purpose: give a person access, by the e-mail they sign in with. Owners only. The person must have signed
-   * in to this instance at least once. Audit `project.member_added`.
-   */
-  async addMember(
+  /** Purpose: give a person access, by the e-mail they sign in with (ProjectMembersService.addMember). */
+  addMember(
     actor: ProjectActor,
     id: string,
     email: string,
     role: Exclude<ProjectRole, "owner">,
   ): Promise<ProjectMember[]> {
-    await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "manage", tx, true);
-      const user = await tx
-        .selectFrom("iam.user")
-        .select(["id", "status", "instance_role"])
-        .where(sql`lower(email)`, "=", email.toLowerCase())
-        // Only an address the sign-in provider verified: anyone could put another person's e-mail on an
-        // account at a provider that does not check it.
-        .where("email_verified", "=", true)
-        .where("status", "=", "active")
-        .orderBy("last_login_at", "desc")
-        .executeTakeFirst();
-      if (!user)
-        throw new NotFoundException(
-          "nobody with that verified e-mail has signed in to this MobSimLab yet; they need to sign in once, with a provider that verifies e-mail addresses",
-        );
-      if (user.instance_role === "restricted") throw new ConflictException("that account is restricted");
-      const existing = await tx
-        .selectFrom("project.member")
-        .select("role")
-        .where("project_id", "=", id)
-        .where("user_id", "=", user.id)
-        .executeTakeFirst();
-      if (existing) throw new ConflictException("that person already has access");
-      await tx
-        .insertInto("project.member")
-        .values({ project_id: id, user_id: user.id, role, added_by: actor.userId })
-        .execute();
-      await this.log(actor, id, "project.member_added", null, { userId: user.id, role }, tx);
-    });
-    await this.listsChanged(id);
-    return this.members(actor, id);
+    return this.memberService.addMember(actor, id, email, role);
   }
 
-  /**
-   * Purpose: people the Owner may want to add, while typing in the share dialog: active users of this instance with
-   * a verified e-mail (the only ones `addMember` takes) whose name or e-mail contains `query`, not restricted and not
-   * yet in the project, and who already share another project with the Owner: any project's Owner could otherwise
-   * list every e-mail address on the instance (code review 2026-12-21, H6; product owner chose this). Anyone else is
-   * added by typing their whole e-mail. Owners only (they are the ones who add people). Output: at most 8, by name.
-   */
-  async memberSuggestions(actor: ProjectActor, id: string, query: string): Promise<MemberSuggestion[]> {
-    await this.load(actor, id, "manage");
-    const like = `%${query.toLowerCase().replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-    const rows = await this.db
-      .selectFrom("iam.user as u")
-      .select(["u.id", "u.display_name", "u.email", "u.picture_hash"])
-      .where("u.status", "=", "active")
-      .where("u.email_verified", "=", true)
-      .where("u.email", "is not", null)
-      .where("u.instance_role", "!=", "restricted")
-      .where((eb) =>
-        eb.or([eb(sql`lower(u.display_name)`, "like", like), eb(sql`lower(u.email)`, "like", like)]),
-      )
-      .where(({ not, exists, selectFrom }) =>
-        not(
-          exists(
-            selectFrom("project.member as m")
-              .select("m.user_id")
-              .whereRef("m.user_id", "=", "u.id")
-              .where("m.project_id", "=", id),
-          ),
-        ),
-      )
-      .where(({ exists, selectFrom }) =>
-        exists(
-          selectFrom("project.member as theirs")
-            .innerJoin("project.member as mine", "mine.project_id", "theirs.project_id")
-            .innerJoin("project.project as together", "together.id", "theirs.project_id")
-            .select("theirs.user_id")
-            .where("together.deleted_at", "is", null)
-            .whereRef("theirs.user_id", "=", "u.id")
-            .where("mine.user_id", "=", actor.userId),
-        ),
-      )
-      .orderBy(sql`lower(coalesce(u.display_name, u.email))`)
-      .limit(8)
-      .execute();
-    return rows.map((r) => ({
-      userId: r.id,
-      displayName: r.display_name,
-      email: r.email ?? "",
-      picture: r.picture_hash,
-    }));
+  /** Purpose: people the Owner may want to add (ProjectMembersService.memberSuggestions). */
+  memberSuggestions(actor: ProjectActor, id: string, query: string): Promise<MemberSuggestion[]> {
+    return this.memberService.memberSuggestions(actor, id, query);
   }
 
-  /** Purpose: change a member's role. Owners only; the owner's own role cannot change here. */
-  async setMemberRole(
+  /** Purpose: change a member's role (ProjectMembersService.setMemberRole). */
+  setMemberRole(
     actor: ProjectActor,
     id: string,
     userId: string,
     role: Exclude<ProjectRole, "owner">,
   ): Promise<ProjectMember[]> {
-    await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "manage", tx, true);
-      const m = await this.member(tx, id, userId);
-      if (m.role === "owner") throw new ConflictException("the owner's role cannot be changed");
-      await tx
-        .updateTable("project.member")
-        .set({ role })
-        .where("project_id", "=", id)
-        .where("user_id", "=", userId)
-        .execute();
-      await this.log(
-        actor,
-        id,
-        "project.member_role_changed",
-        { userId, role: m.role },
-        { userId, role },
-        tx,
-      );
-    });
-    await this.listsChanged(id);
-    return this.members(actor, id);
+    return this.memberService.setMemberRole(actor, id, userId, role);
   }
 
-  /** Purpose: remove a member. Owners remove anyone but themselves; any other member may leave. */
-  async removeMember(actor: ProjectActor, id: string, userId: string): Promise<void> {
-    await this.db.transaction().execute(async (tx) => {
-      const self = userId === actor.userId;
-      await this.load(actor, id, self ? "read" : "manage", tx, true);
-      const m = await this.member(tx, id, userId);
-      if (m.role === "owner") throw new ConflictException("the owner cannot be removed");
-      await tx
-        .deleteFrom("project.member")
-        .where("project_id", "=", id)
-        .where("user_id", "=", userId)
-        .execute();
-      await this.log(
-        actor,
-        id,
-        self ? "project.member_left" : "project.member_removed",
-        { userId, role: m.role },
-        null,
-        tx,
-      );
-    });
-    // Their open windows stop seeing the project and its people.
-    this.live?.kick(id, userId);
-    await this.listsChanged(id, [userId]);
+  /** Purpose: remove a member, or leave (ProjectMembersService.removeMember). */
+  removeMember(actor: ProjectActor, id: string, userId: string): Promise<void> {
+    return this.memberService.removeMember(actor, id, userId);
   }
 
-  /**
-   * Purpose: make a project public or private again. Owners only (10 §1.1).
-   * Inputs: the new visibility; `licenceAccepted` must be true to make a project public, after the Owner has seen
-   * that its OpenStreetMap-derived data is shared under the ODbL (C-12).
-   * Side effects: audit `project.visibility_changed` with the old and new visibility. 409 when nothing changes.
-   */
-  async setVisibility(
+  /** Purpose: make a project public or private again (ProjectMembersService.setVisibility). */
+  setVisibility(
     actor: ProjectActor,
     id: string,
     visibility: ProjectVisibility,
     licenceAccepted: boolean,
   ): Promise<ProjectSummary> {
-    await this.db.transaction().execute(async (tx) => {
-      const { row } = await this.load(actor, id, "manage", tx, true);
-      if (row.visibility === visibility) throw new ConflictException(`project is already ${visibility}`);
-      if (visibility === "public" && !licenceAccepted)
-        throw new BadRequestException("confirm the licence notice before making the project public");
-      await tx.updateTable("project.project").set({ visibility }).where("id", "=", id).execute();
-      await this.log(
-        actor,
-        id,
-        "project.visibility_changed",
-        { visibility: row.visibility },
-        visibility === "public" ? { visibility, licenceAccepted: true } : { visibility },
-        tx,
-      );
-    });
-    await this.listsChanged(id, [], true);
-    return this.get(actor, id);
+    return this.memberService.setVisibility(actor, id, visibility, licenceAccepted);
   }
 
-  /**
-   * Purpose: open the shared tab of the agents chat to every member and all their agent sessions in the project, or
-   * close it again so each person's shared tab is their own (ADR-0035, migration 0036). Owners only.
-   * Side effects: audit `project.agent_chat_shared_changed` when it changes.
-   */
-  async setAgentChatShared(actor: ProjectActor, id: string, shared: boolean): Promise<void> {
-    await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "manage", tx, true);
-      const row = await tx
-        .selectFrom("project.project")
-        .select("agent_chat_shared")
-        .where("id", "=", id)
-        .executeTakeFirstOrThrow();
-      if (row.agent_chat_shared === shared) return;
-      await tx
-        .updateTable("project.project")
-        .set({ agent_chat_shared: shared })
-        .where("id", "=", id)
-        .execute();
-      await this.log(
-        actor,
-        id,
-        "project.agent_chat_shared_changed",
-        { shared: row.agent_chat_shared },
-        { shared },
-        tx,
-      );
-    });
+  /** Purpose: open or close the agents chat's shared tab (ProjectMembersService.setAgentChatShared). */
+  setAgentChatShared(actor: ProjectActor, id: string, shared: boolean): Promise<void> {
+    return this.memberService.setAgentChatShared(actor, id, shared);
   }
 
-  /**
-   * Purpose: choose how long the project's agents chat keeps its messages: `days` (AGENT_CHAT_KEEP_DAYS), or null
-   * to keep them for good (migration 0048). Owners only. Output: the setting before the change.
-   * Side effects: audit `project.agent_chat_keep_changed` when it changes.
-   */
-  async setAgentChatKeepDays(actor: ProjectActor, id: string, days: number | null): Promise<number | null> {
-    return this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "manage", tx, true);
-      const row = await tx
-        .selectFrom("project.project")
-        .select("agent_chat_keep_days")
-        .where("id", "=", id)
-        .executeTakeFirstOrThrow();
-      if (row.agent_chat_keep_days === days) return days;
-      await tx
-        .updateTable("project.project")
-        .set({ agent_chat_keep_days: days })
-        .where("id", "=", id)
-        .execute();
-      await this.log(
-        actor,
-        id,
-        "project.agent_chat_keep_changed",
-        { days: row.agent_chat_keep_days },
-        { days },
-        tx,
-      );
-      return row.agent_chat_keep_days;
-    });
+  /** Purpose: how long the agents chat keeps its messages (ProjectMembersService.setAgentChatKeepDays). */
+  setAgentChatKeepDays(actor: ProjectActor, id: string, days: number | null): Promise<number | null> {
+    return this.memberService.setAgentChatKeepDays(actor, id, days);
   }
 
-  /**
-   * Purpose: choose the agent sessions that keep the shared summary of the project's agents chat: the keeper and
-   * a fallback (each one of the project's live agent sessions, or null). Owners only.
-   * Side effects: audit `project.agent_chat_summary_keeper_changed` when it changes.
-   * Throws: 400 for a session that does not work in the project; the refusals of `load`.
-   */
-  async setAgentChatSummaryKeeper(
+  /** Purpose: the agent sessions that keep the chat's shared summary (ProjectMembersService.setAgentChatSummaryKeeper). */
+  setAgentChatSummaryKeeper(
     actor: ProjectActor,
     id: string,
     keeper: string | null,
     fallback: string | null,
   ): Promise<void> {
-    await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "manage", tx, true);
-      const agents = (await projectParticipants(this.db, id, null)).agents;
-      for (const x of [keeper, fallback])
-        if (x !== null && !agents.some((a) => a.id === x))
-          throw new BadRequestException("that agent session does not work in this project");
-      const row = await tx
-        .selectFrom("project.project")
-        .select(["agent_chat_summary_keeper", "agent_chat_summary_fallback"])
-        .where("id", "=", id)
-        .executeTakeFirstOrThrow();
-      if (row.agent_chat_summary_keeper === keeper && row.agent_chat_summary_fallback === fallback) return;
-      await tx
-        .updateTable("project.project")
-        .set({ agent_chat_summary_keeper: keeper, agent_chat_summary_fallback: fallback })
-        .where("id", "=", id)
-        .execute();
-      await this.log(
-        actor,
-        id,
-        "project.agent_chat_summary_keeper_changed",
-        { keeper: row.agent_chat_summary_keeper, fallback: row.agent_chat_summary_fallback },
-        { keeper, fallback },
-        tx,
-      );
-    });
+    return this.memberService.setAgentChatSummaryKeeper(actor, id, keeper, fallback);
   }
 
-  /**
-   * Purpose: let the project's Viewers comment on its objects, or stop them (Project preferences). Owners only.
-   * Side effects: audit `project.viewers_comment_changed` when it changes.
-   */
-  async setViewersComment(actor: ProjectActor, id: string, allowed: boolean): Promise<void> {
-    await this.db.transaction().execute(async (tx) => {
-      await this.load(actor, id, "manage", tx, true);
-      const row = await tx
-        .selectFrom("project.project")
-        .select("viewers_comment")
-        .where("id", "=", id)
-        .executeTakeFirstOrThrow();
-      if (row.viewers_comment === allowed) return;
-      await tx
-        .updateTable("project.project")
-        .set({ viewers_comment: allowed })
-        .where("id", "=", id)
-        .execute();
-      await this.log(
-        actor,
-        id,
-        "project.viewers_comment_changed",
-        { allowed: row.viewers_comment },
-        { allowed },
-        tx,
-      );
-    });
+  /** Purpose: let the project's Viewers comment, or stop them (ProjectMembersService.setViewersComment). */
+  setViewersComment(actor: ProjectActor, id: string, allowed: boolean): Promise<void> {
+    return this.memberService.setViewersComment(actor, id, allowed);
   }
 
   /**
@@ -1841,7 +1644,7 @@ export class ProjectsService {
     db: Database = this.db,
     lock = false,
     viewersMayComment = false,
-  ) {
+  ): Promise<LoadedProject> {
     let q = this.baseQuery(db)
       .leftJoin("project.member as me", (j) =>
         j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId),
@@ -1873,17 +1676,6 @@ export class ProjectsService {
     // Settings only the Owner changes cannot be proposed; saved parts go to the proposal (saveDrawing).
     if (agent === "propose" && action === "manage") throw new ForbiddenException(NOT_PROPOSABLE);
     return { row, role, viaPublic };
-  }
-
-  private async member(db: Database, projectId: string, userId: string) {
-    const m = await db
-      .selectFrom("project.member")
-      .select("role")
-      .where("project_id", "=", projectId)
-      .where("user_id", "=", userId)
-      .executeTakeFirst();
-    if (!m) throw new NotFoundException("that person has no access to this project");
-    return m;
   }
 
   private summary(

@@ -60,6 +60,10 @@ export const roadEn = {
   "road.kpi.energy": "Energy",
   "road.kpi.lowest": "Lowest battery charge",
   "road.kpi.ranOut": "Out of charge",
+  "road.kpi.depotOut": "Depot run out",
+  "road.kpi.depotIn": "Depot run back",
+  "road.kpi.drawn": "{km} km · drawn {drawn} km",
+  "road.kpi.rerouted": "Rerouted in traffic",
   "road.kpi.dwell": "Dwell, line / mean",
   "road.kpi.longestDwell": "Longest dwell",
   "road.events": "Events",
@@ -265,6 +269,14 @@ export const roadEn = {
     "GEH compares counted and simulated cars an hour, so that small and large flows are judged alike. TAG M3.1 asks for a GEH below 5 at more than 85% of counts.",
   "road.note.matrixCut": "The matrix asks for more than {max} cars, so {share}% of its trips were kept.",
   "road.note.countsNotFound": "Counts not found: {n}",
+  "road.levelCrossings": "Level crossings",
+  "road.levelCrossings.row": "{closures} closures, closed {min} min, up to {queue} vehicles waiting.",
+  "road.levelCrossings.lost": "lines waited {min}",
+  "road.levelCrossings.note":
+    "Each street is closed as often as the railway tool assumes for the crossing (trains an hour in and outside the peaks), the trains evenly spaced.",
+  "road.levelCrossings.unnamed": "Level crossing",
+  "road.note.levelCrossings":
+    "Level crossings: {n} places where trains close the street, {skipped} left out (not on a street of the run).",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

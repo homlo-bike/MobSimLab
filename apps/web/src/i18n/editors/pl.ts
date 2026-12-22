@@ -465,7 +465,7 @@ export const editorsPl = {
   "rail.hint.turnout":
     "Kliknij tor, aby umieścić odgałęzienie (lub rozgałęzienie dwutorowe) i narysuj jego ramię.",
   "rail.hint.branch":
-    "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić kolejny rozjazd; Esc zostawia rozjazd bez odgałęzienia.",
+    "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić rozjazd tam zamiast tutaj; Esc go usuwa.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -528,6 +528,7 @@ export const editorsPl = {
   "rail.say.missedStationEnd":
     "Kliknij dokładnie koniec stacji, aby połączyć z nim tor. Przybliż mapę, jeśli trudno trafić w końce.",
   "rail.say.trackFinished": "Narysowany dotąd tor został zapisany, ponieważ wybrano inne narzędzie.",
+  "rail.say.turnoutRemoved": "Nowy rozjazd został usunięty, ponieważ nie narysowano jego odgałęzienia.",
   "rail.say.clickTrackSignal":
     "Kliknij tor, tor stacyjny lub kierunek zwrotny rozjazdu, aby umieścić sygnalizator.",
   "rail.signalsReset": "Przywrócono sygnalizatory wygenerowane z projektu.",
@@ -541,9 +542,9 @@ export const editorsPl = {
   "rail.handle.bend": "Wygnij",
   "rail.handle.bendHint": "Przeciągnij w bok. Dwuklik prostuje.",
   "rail.handle.endParallel": "Koniec: równoległy",
-  "rail.handle.endParallelHint": "Stuknij, aby zwęzić",
+  "rail.handle.endParallelHint": "Przeciągnij, aby zwęzić",
   "rail.handle.endTaper": "Koniec: zwężony",
-  "rail.handle.endTaperHint": "Stuknij dla równoległego. Przeciągnij dla długości.",
+  "rail.handle.endTaperHint": "Przeciągnij dla długości",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Zwężenie {length} m",
   "rail.shape": "Kształt",
@@ -658,7 +659,10 @@ export const editorsPl = {
     "Toru nie można podzielić w odległości mniejszej niż 5 m od rozjazdu lub przejazdu międzytorowego.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "W pobliżu kliknięcia nie ma prostej ani łuku o stałym promieniu wystarczająco długiego dla stacji.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Umieszczono {m} m od kliknięcia, tam gdzie stacja się mieści.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Toru nie można podzielić w odległości mniejszej niż 5 m od odcinka jednotorowego.",
@@ -2166,8 +2170,10 @@ export const editorsPl = {
   "suggest.computing": "Szkicowanie linii…",
   "suggest.fromDemand":
     "Z przebiegu popytu z {date}: podróże między strefami źle obsługiwane przez transport publiczny.",
+  "suggest.fromSimulation":
+    "Z symulacji z {date}: podróże między strefami źle obsługiwane przez transport publiczny.",
   "suggest.fromEstimate":
-    "Szacunek, nieskalibrowany: nie ma zakończonego przebiegu popytu ze środkami stref, więc podróże rozkładane są według miejsc zamieszkania w {area}. Przebieg popytu (sekcja Popyt) daje lepsze szkice.",
+    "Szacunek, nieskalibrowany: nie ma pełnej symulacji ani przebiegu popytu ze środkami stref, więc podróże rozkładane są według miejsc zamieszkania w {area}. Pełna symulacja z krokiem „Pasażerowie” daje lepsze szkice.",
   "suggest.areaProject": "obszarze projektu",
   "suggest.areaView": "widoku mapy",
   "suggest.noArea": "Nie ma obszaru do przejrzenia: narysuj obszar projektu albo przesuń mapę.",
