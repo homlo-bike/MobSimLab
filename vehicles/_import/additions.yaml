@@ -456,3 +456,45 @@ siemens-mireo-plus-h-2-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+bombardier-london-s8-stock-8-car:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: Body lengths over body ends and bogie centres from the DM, M1/M2 and MS side elevations; DM-M1-M2-MS-MS-M2-M1-DM,
+    cars joined by external bellows with a through gangway, each on its own two bogies.
+  value:
+  - {length: 17.439, wheels: [3.562, 14.382], joint: articulation}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: articulation}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: articulation}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: articulation}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: articulation}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: articulation}
+  - {length: 15.434, wheels: [2.307, 13.127], joint: articulation}
+  - {length: 17.439, wheels: [3.057, 13.877]}
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
+    title: S Stock information sheet (July 2010)
+    publisher: Transport for London
+    accessed: '2026-12-22'
+    kind: primary
+bombardier-london-2009-stock-8-car:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: Body lengths over body ends and bogie centres from the A, B/C and D car side elevations; A-B-C-D+D1-C-B-A1,
+    each car on its own two bogies with a bellows connection to the next.
+  value:
+  - {length: 16.595, wheels: [3.375, 13.47], joint: articulation}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: articulation}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: articulation}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: articulation}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: articulation}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: articulation}
+  - {length: 16.345, wheels: [3.125, 13.22], joint: articulation}
+  - {length: 16.595, wheels: [3.125, 13.22]}
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet, 2009 Tube Stock, Victoria line (January 2011)
+    publisher: Transport for London
+    accessed: '2026-12-22'
+    kind: primary

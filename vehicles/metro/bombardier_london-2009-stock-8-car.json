@@ -61,6 +61,80 @@
       "sources": [
         "wp-london-underground-2009-stock"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 16.595,
+          "wheels": [
+            3.375,
+            13.47
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 16.595,
+          "wheels": [
+            3.125,
+            13.22
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "transport-for-london-rolling-stock-data-sheet-2009-tube-stock"
+      ],
+      "rationale": "Body lengths over body ends and bogie centres from the A, B/C and D car side elevations; A-B-C-D+D1-C-B-A1, each car on its own two bogies with a bellows connection to the next."
     }
   },
   "seats": {
