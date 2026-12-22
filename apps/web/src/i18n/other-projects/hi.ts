@@ -17,9 +17,13 @@ export const otherProjectsHi: OtherProjectsMessages = {
   "otherProjects.full": "अधिकतम {n} अन्य परियोजनाएँ दिखाई जा सकती हैं।",
   "otherProjects.snapshot": "{date} का स्नैपशॉट:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}।",
+  "otherProjects.count.lines.one": "{count} लाइन",
   "otherProjects.count.lines.other": "{count} लाइनें",
+  "otherProjects.count.stops.one": "{count} स्टॉप",
   "otherProjects.count.stops.other": "{count} स्टॉप",
+  "otherProjects.count.stations.one": "{count} स्टेशन",
   "otherProjects.count.stations.other": "{count} स्टेशन",
+  "otherProjects.count.depots.one": "{count} डिपो",
   "otherProjects.count.depots.other": "{count} डिपो",
   "otherProjects.readOnly":
     "केवल पढ़ने के लिए। कोई लाइन, स्टॉप, स्टेशन, डिपो या पटरी क्लिक करके देखें कि वह क्या है। नए स्टॉप और स्टेशन इसके स्टॉप और स्टेशनों से चिपक जाते हैं।",

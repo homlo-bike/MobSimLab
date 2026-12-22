@@ -17,9 +17,13 @@ export const otherProjectsAm: OtherProjectsMessages = {
   "otherProjects.full": "ቢበዛ {n} ሌሎች ፕሮጀክቶች ሊታዩ ይችላሉ።",
   "otherProjects.snapshot": "የ{date} ቅጽበታዊ ምስል፦",
   "otherProjects.counts": "{lines}፣ {stops}፣ {stations}፣ {depots}።",
+  "otherProjects.count.lines.one": "{count} መስመር",
   "otherProjects.count.lines.other": "{count} መስመሮች",
+  "otherProjects.count.stops.one": "{count} ፌርማታ",
   "otherProjects.count.stops.other": "{count} ፌርማታዎች",
+  "otherProjects.count.stations.one": "{count} ጣቢያ",
   "otherProjects.count.stations.other": "{count} ጣቢያዎች",
+  "otherProjects.count.depots.one": "{count} ዴፖ",
   "otherProjects.count.depots.other": "{count} ዴፖዎች",
   "otherProjects.readOnly":
     "ለንባብ ብቻ። ምን እንደሆነ ለማየት መስመር፣ ፌርማታ፣ ጣቢያ፣ ዴፖ ወይም ሐዲድ ይጫኑ። አዲስ ፌርማታዎችና ጣቢያዎች ከፌርማታዎቹና ከጣቢያዎቹ ጋር ይጣበቃሉ።",

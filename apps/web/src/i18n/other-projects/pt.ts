@@ -17,9 +17,13 @@ export const otherProjectsPt: OtherProjectsMessages = {
   "otherProjects.full": "Podem ser mostrados no máximo {n} outros projetos.",
   "otherProjects.snapshot": "Instantâneo de {date}:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} linha",
   "otherProjects.count.lines.other": "{count} linhas",
+  "otherProjects.count.stops.one": "{count} paragem",
   "otherProjects.count.stops.other": "{count} paragens",
+  "otherProjects.count.stations.one": "{count} estação",
   "otherProjects.count.stations.other": "{count} estações",
+  "otherProjects.count.depots.one": "{count} garagem",
   "otherProjects.count.depots.other": "{count} garagens",
   "otherProjects.readOnly":
     "Só de leitura. Clique numa linha, paragem, estação, garagem ou via para ver o que é. As novas paragens e estações encaixam nas suas paragens e estações.",
