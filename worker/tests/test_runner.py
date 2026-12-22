@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from typing import Any
@@ -291,3 +292,49 @@ def test_a_taken_job_says_how_long_it_waited_in_the_queue() -> None:
     assert job is not None and job.queued_s == 12.3
     old = Queue(Conn(("j2", {}, 1))).fetch()
     assert old is not None and old.queued_s == 0.0
+
+
+def test_the_ridership_steps_riders_set_the_stops_dwells_of_the_rail_lines(monkeypatch: Any) -> None:
+    from test_dwells import PLAN
+
+    monkeypatch.setattr(runner, "street_tiles", lambda network: [])
+    riders = {"transit": {"stops": {"s1": {"name": "A", "boardings": 90000}}}, "zones": []}
+    monkeypatch.setattr(runner, "run_demand_job", lambda *a: ("done", riders, []))
+    built: list[Any] = []
+
+    def loader(network: Any, lines: Any) -> Any:
+        built.append(json.loads(lines))
+        raise RuntimeError("enough")  # the test only looks at the lines the kernel is built from
+
+    conn = SimulationConn()
+    take = SimulationConn.execute
+
+    def with_rail(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            row = take(conn, sql, params).row
+            settings = {
+                **row[1],
+                "simulation": {
+                    "scope": {"kind": "period", "from_s": 7 * 3600, "to_s": 8 * 3600},
+                    "checks": {},
+                },
+                "demand": {"values": {}, "quick": True},
+            }
+            lines = json.dumps(
+                {
+                    "rail": json.dumps({"service_lines": [{"id": "M1"}]}),
+                    "road": None,
+                    "demand": '{"version": 1}',
+                    "dwell_plan": PLAN,
+                }
+            )
+            return Rows((row[0], settings, '{"rail": "topology"}', lines, row[4], row[5]))
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = with_rail  # type: ignore[method-assign]
+    job = Job(id="00000000-0000-0000-0000-000000000007", data={"runId": "r"}, attempt=0)
+    runner.process(conn, FakeQueue(), job, threading.Event(), loader=loader)  # type: ignore[arg-type]
+    # 90,000 riders a weekday at A: trains stand there far longer than the usual 20 s.
+    dwells = built[0]["service_lines"][0]["stop_dwells_s"]
+    assert dwells[0] > 100

@@ -3206,6 +3206,7 @@ Body (JSON):
 | `plan` | object | yes |  |
 | `simulation` | object | yes |  |
 | `scenario` | object \\| null | yes |  |
+| `dwellPlan` | object | no |  |
 
 Answer `201` (application/json): OK.
 

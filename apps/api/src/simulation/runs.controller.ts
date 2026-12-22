@@ -21,7 +21,7 @@ import type { ProjectActor } from "../projects/projects.service";
 import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
-import { replayPart, simulationSettings } from "./sim-lab";
+import { type DwellPlan, dwellPlan, replayPart, simulationSettings } from "./sim-lab";
 import { ProjectRunsService } from "./project-runs";
 import { type NewSimulationRun, RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
@@ -81,6 +81,9 @@ const simulationBody = z.strictObject({
   plan: calendarPlan,
   simulation: simulationSettings,
   scenario: roadScenario.nullable(),
+  // Checked in `start`: a plan the server cannot take is left out, so the simulation still runs (with the page's
+  // dwells).
+  dwellPlan: z.unknown().optional(),
 });
 
 const count = z.number().int().min(0).max(10_000_000);
@@ -207,6 +210,16 @@ export async function ridershipInput(
 }
 
 /**
+ * Purpose: a simulation's dwell plan as the worker takes it (`dwellPlan`), or undefined when there is none or it
+ * does not fit: the plan only refines the dwells the page already worked out, so the simulation runs without it.
+ */
+export function takenDwellPlan(given: unknown): DwellPlan | undefined {
+  if (given === undefined) return undefined;
+  const plan = dwellPlan.safeParse(given);
+  return plan.success ? plan.data : undefined;
+}
+
+/**
  * Simulation runs of a project, run by the background worker and saved with the project. Project roles are
  * checked in RunsService (Owners and Editors start and stop runs, every member reads them).
  */
@@ -260,11 +273,15 @@ export class RunsController {
     const b = parse(startBody, body);
     const actor = this.actor(req);
     const projectId = parse(uuid, id);
-    if (b.kind === "simulation" && b.simulation.checks.ridership) {
+    if (b.kind === "simulation") {
+      const { dwellPlan: given, ...rest } = b;
+      const plan = takenDwellPlan(given);
+      const sim = { ...rest, ...(plan ? { dwellPlan: plan } : {}) };
+      if (!sim.simulation.checks.ridership) return { run: await this.runs.start(actor, projectId, sim) };
       // Only those who may start a run have the demand model's input built for it.
       await this.runs.authorizeStart(actor, projectId);
-      const ridership = await ridershipInput(this.projectRuns, actor, projectId, b.simulation.scope.kind);
-      return { run: await this.runs.start(actor, projectId, { ...b, ...ridership }) };
+      const ridership = await ridershipInput(this.projectRuns, actor, projectId, sim.simulation.scope.kind);
+      return { run: await this.runs.start(actor, projectId, { ...sim, ...ridership }) };
     }
     return { run: await this.runs.start(actor, projectId, b) };
   }

@@ -70,7 +70,14 @@ import {
   type SimulationSettings,
   type SimulationsApi,
 } from "./api";
-import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoads } from "./archive";
+import {
+  type ArchiveInputs,
+  archiveSimulation,
+  type DwellPlan,
+  simulationDwellPlan,
+  simulationDwells,
+  simulationLoads,
+} from "./archive";
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
@@ -372,6 +379,7 @@ export function SimLabTest({
         return;
       }
       setCannotRun(input.cannotRun);
+      let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
       // the system test: worked out for the period run, or the morning peak of a full simulation.
       if (checks.ridership && input.network) {
@@ -379,6 +387,8 @@ export function SimLabTest({
         const w = scope === "full" ? { from_s: PERIODS[0].from, to_s: PERIODS[0].to } : periodWindow();
         const dwells = await simulationDwells(riders, w).catch(() => ({}));
         input.network = { ...input.network, lines: withStopDwells(input.network.lines, dwells) };
+        // The server works them out again from the simulation's own riders once its Ridership step has run.
+        dwellPlan = await simulationDwellPlan(riders, w).catch(() => null);
       }
       const scenario = await roadScenario();
       setStatus(t("calrun.sending"));
@@ -395,6 +405,7 @@ export function SimLabTest({
         plan: checks.ridership ? input.plan : withoutPassengers(input.plan),
         simulation: settings,
         scenario,
+        ...(dwellPlan ? { dwellPlan } : {}),
       });
       setFollowed(r);
       took(r);

@@ -28,7 +28,7 @@ import { TerrainService } from "../terrain/terrain.service";
 import type { CalendarPlan, CalendarSettings } from "./calendar";
 import { type LineDesignParams, workerSettings } from "./line-design";
 import { type ProjectPrefs, projectValues } from "../agents/values";
-import type { SimulationSettings } from "./sim-lab";
+import type { DwellPlan, SimulationSettings } from "./sim-lab";
 
 /** The network of a capacity run: the example metro, or the railway editor's topology with a lines file. */
 export type RunNetwork =
@@ -159,6 +159,8 @@ export interface NewSimulationRun {
   };
   /** Why the Ridership step has no input (the demand model's input could not be built); shown with the run. */
   ridershipNote?: string;
+  /** With the Ridership step: what the worker works each station's dwell out from with its riders. */
+  dwellPlan?: DwellPlan;
 }
 
 export type NewRun =
@@ -1182,6 +1184,8 @@ export class RunsService implements OnApplicationBootstrap {
             rail: rail?.lines ?? null,
             road: scenario,
             ...(demand ? { demand: demand.bundle } : {}),
+            // Kept with the lines, not the input: a network's plan can pass the input's size limit.
+            ...(demand && input.dwellPlan ? { dwell_plan: input.dwellPlan } : {}),
           }),
           progress: null,
           result: null,
@@ -1472,6 +1476,7 @@ export class RunsService implements OnApplicationBootstrap {
     delete input.demand;
     const lines = JSON.parse(row.lines) as Record<string, unknown>;
     delete lines.demand;
+    delete lines.dwell_plan;
     return { input: JSON.stringify(input), lines: JSON.stringify(lines) };
   }
 
