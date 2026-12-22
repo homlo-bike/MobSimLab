@@ -1047,6 +1047,7 @@ export function RailwayEditor({
       empty: true,
       vehiclesOff,
       electrification: view?.params.electrification,
+      view,
     });
     setDoc(d);
     setDraft(null);

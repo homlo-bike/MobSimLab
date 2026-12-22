@@ -254,6 +254,22 @@ export const BoltIcon = (p: P) => (
     <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
   </Icon>
 );
+/* The vehicle picker of service lines: what a train is checked against (railways/TrainPicker.tsx). */
+export const GaugeIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M7 3v18M17 3v18M7 8h10M7 16h10" />
+  </Icon>
+);
+export const PlatformLengthIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 12h18M3 8v8M21 8v8M8 12v-2M13 12v-2" />
+  </Icon>
+);
+export const StepIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 19h6v-6h6V7h4" />
+  </Icon>
+);
 export const SoundIcon = (p: P) => (
   <Icon {...p}>
     <path d="M4 10v4h3l5 4V6L7 10z" />

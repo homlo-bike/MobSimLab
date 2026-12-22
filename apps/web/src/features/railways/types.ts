@@ -351,6 +351,10 @@ export interface CatalogueTrain {
   floor_height_mm: number | null;
   /** Runs only under a wire or on a conductor rail (not diesel, dual-mode or battery); absent for own vehicles. */
   electric_only?: boolean;
+  /** Track gauge, mm; null or absent when the catalogue does not say. */
+  gauge_mm?: number | null;
+  /** Power supply systems it takes (`ocl-25kv-50hz`, `third-rail-750v-dc`…); null or absent when unknown. */
+  supply?: string[] | null;
 }
 
 /** A service line of the design: the stations it stops at, its train and its headways. */

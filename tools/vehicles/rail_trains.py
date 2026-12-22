@@ -9,7 +9,10 @@ running-time estimate needs into ``apps/web/src/features/railways/trains.ts``:
 - planning capacity: seats plus the standing area at the mode's planning density
   (``mode.standing_density_ppm2`` in ``assumptions/DEFAULTS.md``; 08-vehicles.md §3 rule 4);
 - body width and floor height above rail, for the platform accessibility check (the floor height may be
-  missing; the check then uses the mode's ``vehicle.floor_height_mm`` and says so).
+  missing; the check then uses the mode's ``vehicle.floor_height_mm`` and says so);
+- track gauge and the power supply systems it takes (``ocl-25kv-50hz``, ``third-rail-750v-dc``…), for the
+  vehicle picker of service lines, which lists only trains that fit the line's track (null when the
+  catalogue does not say; the picker then lists the train as not checked).
 
 Usage:
     python tools/vehicles/rail_trains.py          # rewrite trains.ts
@@ -74,6 +77,8 @@ def trains() -> list[dict]:
             source = (v.get("energySource") or {}).get("value") or ""
             # Runs only under a wire or on a conductor rail (not diesel, dual-mode or battery).
             electric_only = source.startswith(("overhead", "third-rail", "fourth-rail"))
+            gauge = value(v, "trackGauge")  # mm
+            supply = (v.get("supplySystems") or {}).get("value")
             out.append(
                 {
                     "id": f.stem,
@@ -87,6 +92,8 @@ def trains() -> list[dict]:
                     "width_m": round(width, 3) if width else None,
                     "floor_height_mm": round(floor) if floor else None,
                     "electric_only": electric_only,
+                    "gauge_mm": round(gauge) if gauge else None,
+                    "supply": list(supply) if isinstance(supply, list) and supply else None,
                 }
             )
     out.sort(key=lambda t: (list(FOLDERS.values()).index(t["mode"]), t["name"]))
