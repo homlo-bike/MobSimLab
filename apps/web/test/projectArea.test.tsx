@@ -384,7 +384,7 @@ describe("area window", () => {
         onClose={() => {}}
       />,
     );
-    const box = screen.getByRole("checkbox", { name: /Download the map data now/ }) as HTMLInputElement;
+    const box = screen.getByRole("checkbox", { name: /Download map data/ }) as HTMLInputElement;
     expect(box.checked).toBe(true);
     fireEvent.click(box);
     expect(screen.getByText(/read OpenStreetMap live instead/)).toBeTruthy();
@@ -707,7 +707,7 @@ describe("new project", () => {
     await clickMap(36.35, 33.6);
     fireEvent.keyDown(document.body, { key: "Enter" });
     await screen.findByRole("button", { name: /Area 1/ });
-    if (live) fireEvent.click(screen.getByRole("checkbox", { name: /Download the map data now/ }));
+    if (live) fireEvent.click(screen.getByRole("checkbox", { name: /Download map data/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save area" }));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Save area" })).toBeNull());
   }
@@ -756,7 +756,15 @@ describe("new project", () => {
     fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
     fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
     await drawArea(true);
-    expect(await screen.findByText(/map data read live/)).toBeTruthy();
+    expect(await screen.findByText(/live map data/)).toBeTruthy();
+    // Opened again, the window keeps the choice.
+    fireEvent.click(screen.getByRole("button", { name: /Change area/ }));
+    const box = (await screen.findByRole("checkbox", {
+      name: /Download map data/,
+    })) as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Save area" }));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Save area" })).toBeNull());
     fireEvent.click(screen.getByRole("button", { name: "Create and open" }));
     await screen.findByText(/its area could not be saved/);
     expect(set.mock.calls[0]![1]).toBe(false);

@@ -529,7 +529,7 @@ export const editorsPt = {
   "rail.takeover.title": "Via OSM",
   "rail.takeover.loading": "A ler as ferrovias…",
   "rail.takeover.noImport":
-    "Não foi possível ler nenhuma ferrovia. O projeto não tem importação do OpenStreetMap e a sua área falta ou é grande demais (mais de 20 000 km²) para as ler em tempo real. Desenhe a área do projeto ou importe os seus dados do mapa em Dados do mapa.",
+    "Não foi possível ler nenhuma ferrovia. O projeto não tem importação do OpenStreetMap e a sua área falta ou é grande demais (mais de 10 000 km²) para as ler em tempo real. Desenhe a área do projeto ou importe os seus dados do mapa em Dados do mapa.",
   "rail.takeover.status": "Estado",
   "rail.takeover.kind": "Tipo",
   "rail.takeover.kind.rail": "Ferrovia",

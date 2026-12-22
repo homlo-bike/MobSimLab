@@ -8,7 +8,7 @@ import { type Bbox, waterQuery, waterShapes } from "./water";
 import { crossingsQuery, waterCrossings } from "./water-crossings";
 import { ClashRuns } from "./clash-runs";
 import { DATABASE, type Database } from "../db/database";
-import { polygonsBox, polygonsKm2 } from "../projects/area-polygons";
+import { polygonsBox } from "../projects/area-polygons";
 import { projectArea } from "../projects/project-area";
 
 import { TILE_ZOOM } from "./tiles";
@@ -101,11 +101,18 @@ export function railQuery(z: number, x: number, y: number): string {
 }
 
 /**
- * Largest project area, km², whose existing railways are read live from Overpass when the project has no
- * OpenStreetMap import (taking existing railways over). Railways are sparse, so this is far more than a full
- * import may ask Overpass for; a larger area is imported (Map data).
+ * Largest ground, km², whose existing railways are read live from Overpass when the project has no OpenStreetMap
+ * import (taking existing railways over): the boxes round the project area's polygons together, as they are what
+ * Overpass is asked for. Railways are sparse, so this is far more than a full import may ask Overpass for, yet
+ * small enough to be answered within the street tiles' deadline; a larger area is imported (Map data).
  */
-export const LIVE_RAIL_AREA_MAX_KM2 = 20_000;
+export const LIVE_RAIL_AREA_MAX_KM2 = 10_000;
+
+/** Purpose: the ground a box `[west, south, east, north]` covers, km² (at the box's middle latitude). */
+export function boxKm2(b: Bbox): number {
+  const lat = ((b[1] + b[3]) / 2) * (Math.PI / 180);
+  return (b[2] - b[0]) * 111.32 * Math.cos(lat) * (b[3] - b[1]) * 110.57;
+}
 
 /**
  * Purpose: Overpass QL for every railway inside some boxes with their nodes (switches carry tags), and the
@@ -122,7 +129,8 @@ export function railAreaQuery(boxes: readonly Bbox[]): string {
         `node["railway"~"^(station|halt)$"](${b});`,
     )
     .join("");
-  return `[out:xml][timeout:180][maxsize:268435456];(${parts})->.a;way.a->.w;node(w.w)->.n;(.a;.n;);out body;`;
+  // Overpass's own limits match the street-network client's: its deadline and largest answer (64 MB).
+  return `[out:xml][timeout:40][maxsize:67108864];(${parts})->.a;way.a->.w;node(w.w)->.n;(.a;.n;);out body;`;
 }
 
 /**
@@ -575,7 +583,7 @@ export class StreetNetworkService {
   /**
    * Purpose: OSM XML of every railway in the project's import, to take existing railways over. Without an import,
    * the railways of the project area are read live from Overpass (and kept for the project) when the area is at
-   * most `LIVE_RAIL_AREA_MAX_KM2`. Null without an import and without an area, or with a larger area.
+   * most `LIVE_RAIL_AREA_MAX_KM2` (the boxes round its polygons). Null without an import and without an area, or with a larger area.
    * Side effects: may call Overpass.
    */
   async railArea(projectId: string): Promise<string | null> {
@@ -593,11 +601,13 @@ export class StreetNetworkService {
   /** Purpose: the railways of the project area read live, as `railArea` without an import. */
   private async railAreaLive(projectId: string): Promise<string | null> {
     const area = this.db ? await projectArea(this.db, projectId) : null;
-    if (!area || polygonsKm2(area.polygons) > LIVE_RAIL_AREA_MAX_KM2) return null;
+    if (!area) return null;
     const boxes = area.polygons.flatMap((p) => {
       const b = polygonsBox([p]);
       return b ? [b] : [];
     });
+    // The boxes are what Overpass reads: a long thin polygon asks for far more ground than it covers.
+    if (boxes.reduce((sum, b) => sum + boxKm2(b), 0) > LIVE_RAIL_AREA_MAX_KM2) return null;
     const key = boxes.map((b) => b.map((v) => v.toFixed(5)).join(",")).join(";");
     // Asked through the project's import reader first, so what was read live before is kept with the project.
     return this.cached(

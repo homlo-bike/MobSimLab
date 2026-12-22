@@ -505,7 +505,7 @@ export const editorsAm = {
   "rail.takeover.title": "OSM ሐዲድ",
   "rail.takeover.loading": "ባቡሮችን በማንበብ ላይ…",
   "rail.takeover.noImport":
-    "ምንም የባቡር መስመር ሊነበብ አልቻለም። ፕሮጀክቱ የOpenStreetMap ማስመጣት የለውም፣ ቦታውም የለም ወይም በቀጥታ ለማንበብ በጣም ትልቅ ነው (ከ20,000 ኪ.ሜ² በላይ)። የፕሮጀክቱን ቦታ ይሳሉ፣ ወይም የካርታ ውሂቡን በካርታ ውሂብ ውስጥ ያስመጡ።",
+    "ምንም የባቡር መስመር ሊነበብ አልቻለም። ፕሮጀክቱ የOpenStreetMap ማስመጣት የለውም፣ ቦታውም የለም ወይም በቀጥታ ለማንበብ በጣም ትልቅ ነው (ከ10,000 ኪ.ሜ² በላይ)። የፕሮጀክቱን ቦታ ይሳሉ፣ ወይም የካርታ ውሂቡን በካርታ ውሂብ ውስጥ ያስመጡ።",
   "rail.takeover.status": "ሁኔታ",
   "rail.takeover.kind": "አይነት",
   "rail.takeover.kind.rail": "የባቡር መስመር",

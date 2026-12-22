@@ -789,7 +789,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
             lines: [],
             note:
               "The project has no OpenStreetMap import, and its area is missing or too large to read railways live " +
-              "(over 20,000 km²); set the area (set_project_area) or import it (get_map_data_status, import_osm).",
+              "(over 10,000 km²); set the area (set_project_area) or import it (get_map_data_status, import_osm).",
           };
         return {
           ...r,

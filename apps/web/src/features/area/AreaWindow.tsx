@@ -192,6 +192,7 @@ export function AreaWindow({
   onClose,
   search = searchPlaces,
   osmAreas = DEFAULT_OSM_AREAS,
+  initialDownload = true,
 }: {
   /** The polygons to start from. */
   initial: readonly AreaPolygon[];
@@ -210,6 +211,8 @@ export function AreaWindow({
   search?: typeof searchPlaces;
   /** The OpenStreetMap regions at a point (tests pass their own). */
   osmAreas?: OsmAreasAt;
+  /** Whether "Download the map data now" starts ticked: the choice made last time the window was open. */
+  initialDownload?: boolean;
 }) {
   const { t, tn, language } = useI18n();
   const id = useId();
@@ -231,7 +234,7 @@ export function AreaWindow({
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
   // Download the area's map data on saving; off, the tools read OpenStreetMap live.
-  const [download, setDownload] = useState(true);
+  const [download, setDownload] = useState(initialDownload);
   const [error, setError] = useState<string | null>(null);
   /** The map could not be made (no WebGL2): a notice shows in its place. */
   const [noMap, setNoMap] = useState(false);

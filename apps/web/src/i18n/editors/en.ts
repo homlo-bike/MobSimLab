@@ -540,7 +540,7 @@ export const editorsEn = {
   "rail.takeover.title": "OSM rail",
   "rail.takeover.loading": "Reading railways…",
   "rail.takeover.noImport":
-    "No railways could be read. The project has no OpenStreetMap import, and its area is missing or too large (over 20,000 km²) to read them live. Draw the project area, or import its map data in Map data.",
+    "No railways could be read: the project has no OpenStreetMap import, and its area is missing or too large (over 10,000 km²) to read them live. Draw the project area, or import its map data in Map data.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Kind",
   "rail.takeover.kind.rail": "Railway",

@@ -330,6 +330,22 @@ describe("street tiles", () => {
     expect(await big.railArea("p1")).toBeNull();
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(LIVE_RAIL_AREA_MAX_KM2).toBeLessThan(9 * 111 * 90);
+    // A thin diagonal corridor covers little ground, but its box is what Overpass would read: not read live.
+    const corridor = {
+      id: "a4",
+      name: "a4",
+      detail: "main",
+      ring: [
+        [36, 32],
+        [36.05, 32],
+        [38.05, 34],
+        [38, 34],
+        [36, 32],
+      ],
+    };
+    const thin = new StreetNetworkService(c, noImport, undefined, db([corridor]));
+    expect(await thin.railArea("p1")).toBeNull();
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
     // An import is read first.
     const withImport = {
       railArea: async () => ({ xml: "<osm/>", importId: "i1" }),

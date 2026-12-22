@@ -464,7 +464,7 @@ describe("projects home", () => {
     expect(await screen.findByText("Choose a street route or a rail route to start.")).toBeTruthy();
     expect(screen.queryByText("What do you want to build first?")).toBeNull();
     expect(window.location.pathname).toBe(`/projects/${NEW}/create`);
-    expect(calls.find((c) => c.method === "POST")?.body).toEqual({
+    expect(calls.find((c) => c.method === "POST" && c.url === "/api/projects")?.body).toEqual({
       name: "Riverside tram study",
       areaName: "Riverside",
       modes: ["bus", "tram", "metro"],

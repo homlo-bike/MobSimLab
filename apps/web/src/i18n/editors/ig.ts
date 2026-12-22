@@ -497,7 +497,7 @@ export const editorsIg = {
   "rail.takeover.title": "Ụzọ ígwè OSM",
   "rail.takeover.loading": "Na-agụ ụzọ ụgbọ oloko…",
   "rail.takeover.noImport":
-    "Enweghị ike ịgụ ụzọ ụgbọ oloko ọ bụla. Ọrụ ahụ enweghị mbubata OpenStreetMap, mpaghara ya adịghị ma ọ bụ buru oke ibu (karịa km² 20,000) ịgụ ozugbo. Sere mpaghara ọrụ ahụ, ma ọ bụ bubata data maapụ ya na Data maapụ.",
+    "Enweghị ike ịgụ ụzọ ụgbọ oloko ọ bụla. Ọrụ ahụ enweghị mbubata OpenStreetMap, mpaghara ya adịghị ma ọ bụ buru oke ibu (karịa km² 10,000) ịgụ ozugbo. Sere mpaghara ọrụ ahụ, ma ọ bụ bubata data maapụ ya na Data maapụ.",
   "rail.takeover.status": "Ọnọdụ",
   "rail.takeover.kind": "Ụdị",
   "rail.takeover.kind.rail": "Ụzọ ụgbọ oloko",

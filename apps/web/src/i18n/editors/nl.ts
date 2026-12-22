@@ -532,7 +532,7 @@ export const editorsNl = {
   "rail.takeover.title": "OSM-spoor",
   "rail.takeover.loading": "Spoorwegen lezen…",
   "rail.takeover.noImport":
-    "Er konden geen spoorlijnen worden gelezen. Het project heeft geen OpenStreetMap-import, en het gebied ontbreekt of is te groot (meer dan 20.000 km²) om ze live te lezen. Teken het projectgebied of importeer de kaartgegevens bij Kaartgegevens.",
+    "Er konden geen spoorlijnen worden gelezen. Het project heeft geen OpenStreetMap-import, en het gebied ontbreekt of is te groot (meer dan 10.000 km²) om ze live te lezen. Teken het projectgebied of importeer de kaartgegevens bij Kaartgegevens.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Soort",
   "rail.takeover.kind.rail": "Spoorweg",

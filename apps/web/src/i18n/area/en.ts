@@ -50,11 +50,11 @@ export const areaEn = {
   "aw.count.one": "{count} polygon",
   "aw.count.other": "{count} polygons",
   "aw.download": "about {mb} MB of map data",
-  "aw.downloadNow": "Download the map data now",
+  "aw.downloadNow": "Download map data",
   "aw.downloadNowHelp": "The tools then read streets, railways and buildings from the project's own copy.",
   "aw.liveOnlyHelp":
     "The tools read OpenStreetMap live instead: slower, and it can fail when the service is busy. You can download it later in Map data.",
-  "aw.liveOnly": "map data read live",
+  "aw.liveOnly": "live map data",
   "aw.outline": "Outline of the project area",
   "aw.prefsIntro":
     "The polygons drawn round the project. Map data is downloaded only inside them, at each polygon’s detail.",

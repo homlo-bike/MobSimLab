@@ -285,6 +285,7 @@ export function NewProjectDialog({
       {areaOpen && (
         <AreaWindow
           initial={polygons}
+          initialDownload={download}
           estimate={estimate}
           onSave={async (next, dl) => {
             setPolygons(next);

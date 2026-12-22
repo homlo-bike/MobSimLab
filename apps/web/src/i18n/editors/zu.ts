@@ -538,7 +538,7 @@ export const editorsZu = {
   "rail.takeover.title": "Ujantshi we-OSM",
   "rail.takeover.loading": "Iyafunda ojantshi…",
   "rail.takeover.noImport":
-    "Akukho zitimela ezikwazile ukufundwa. Iphrojekthi ayinakho ukungenisa kwe-OpenStreetMap, futhi indawo yayo ayikho noma inkulu kakhulu (ngaphezu kuka-km² 20,000) ukuyifunda ngqo. Dweba indawo yephrojekthi, noma ungenise idatha yayo yemephu kokuthi Idatha yemephu.",
+    "Akukho zitimela ezikwazile ukufundwa. Iphrojekthi ayinakho ukungenisa kwe-OpenStreetMap, futhi indawo yayo ayikho noma inkulu kakhulu (ngaphezu kuka-km² 10,000) ukuyifunda ngqo. Dweba indawo yephrojekthi, noma ungenise idatha yayo yemephu kokuthi Idatha yemephu.",
   "rail.takeover.status": "Isimo",
   "rail.takeover.kind": "Uhlobo",
   "rail.takeover.kind.rail": "Ujantshi",

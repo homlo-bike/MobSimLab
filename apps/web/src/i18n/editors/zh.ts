@@ -480,7 +480,7 @@ export const editorsZh = {
   "rail.takeover.title": "OSM 铁路",
   "rail.takeover.loading": "正在读取铁路…",
   "rail.takeover.noImport":
-    "无法读取任何铁路。项目没有 OpenStreetMap 导入，且其区域缺失或过大（超过 20,000 km²），无法实时读取。请绘制项目区域，或在“地图数据”中导入其地图数据。",
+    "无法读取任何铁路。项目没有 OpenStreetMap 导入，且其区域缺失或过大（超过 10,000 km²），无法实时读取。请绘制项目区域，或在“地图数据”中导入其地图数据。",
   "rail.takeover.status": "状态",
   "rail.takeover.kind": "类型",
   "rail.takeover.kind.rail": "铁路",

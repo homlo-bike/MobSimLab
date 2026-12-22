@@ -565,7 +565,7 @@ export const editorsPl = {
   "rail.takeover.title": "Kolej OSM",
   "rail.takeover.loading": "Wczytywanie linii kolejowych…",
   "rail.takeover.noImport":
-    "Nie udało się odczytać żadnych linii kolejowych. Projekt nie ma importu OpenStreetMap, a jego obszaru brak lub jest za duży (ponad 20 000 km²), by czytać je na żywo. Narysuj obszar projektu albo zaimportuj jego dane mapy w Danych mapy.",
+    "Nie udało się odczytać żadnych linii kolejowych. Projekt nie ma importu OpenStreetMap, a jego obszaru brak lub jest za duży (ponad 10 000 km²), by czytać je na żywo. Narysuj obszar projektu albo zaimportuj jego dane mapy w Danych mapy.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Rodzaj",
   "rail.takeover.kind.rail": "Kolej",

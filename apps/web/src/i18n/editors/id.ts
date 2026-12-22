@@ -524,7 +524,7 @@ export const editorsId = {
   "rail.takeover.title": "Rel OSM",
   "rail.takeover.loading": "Membaca jalur kereta…",
   "rail.takeover.noImport":
-    "Tidak ada rel yang dapat dibaca. Proyek belum memiliki impor OpenStreetMap, dan areanya belum ada atau terlalu besar (lebih dari 20.000 km²) untuk dibaca langsung. Gambar area proyek, atau impor data petanya di Data peta.",
+    "Tidak ada rel yang dapat dibaca. Proyek belum memiliki impor OpenStreetMap, dan areanya belum ada atau terlalu besar (lebih dari 10.000 km²) untuk dibaca langsung. Gambar area proyek, atau impor data petanya di Data peta.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Jenis",
   "rail.takeover.kind.rail": "Kereta api",

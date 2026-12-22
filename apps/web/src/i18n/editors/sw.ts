@@ -521,7 +521,7 @@ export const editorsSw = {
   "rail.takeover.title": "Reli ya OSM",
   "rail.takeover.loading": "Inasoma reli…",
   "rail.takeover.noImport":
-    "Hakuna reli iliyoweza kusomwa. Mradi hauna uingizaji wa OpenStreetMap, na eneo lake halipo au ni kubwa mno (zaidi ya km² 20,000) kusoma moja kwa moja. Chora eneo la mradi, au ingiza data yake ya ramani katika Data ya ramani.",
+    "Hakuna reli iliyoweza kusomwa. Mradi hauna uingizaji wa OpenStreetMap, na eneo lake halipo au ni kubwa mno (zaidi ya km² 10,000) kusoma moja kwa moja. Chora eneo la mradi, au ingiza data yake ya ramani katika Data ya ramani.",
   "rail.takeover.status": "Hali",
   "rail.takeover.kind": "Aina",
   "rail.takeover.kind.rail": "Reli",
