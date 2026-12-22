@@ -134,6 +134,41 @@ describe("lineInfra", () => {
     ]);
     expect(lineInfra(doc, line(), () => params(), lengths).gauges).toEqual([1050, 1435]);
   });
+  it("does not reverse from one leg of a turnout into the other", () => {
+    // Turnout 9 on track 1 (1 → 3) faces increasing chainage: its branch (track 2, unwired) leaves ahead of it.
+    // From Dera (3) back to the turnout and into the branch would reverse: the way to Qadam is the long track 3.
+    const sw = (over: object) => ({ type: "switch", switch: 9, leg: 1, ...over }) as Track["start"];
+    const doc = {
+      ...net([
+        track({ id: 1, end: at(3) }),
+        track({ id: 2, start: sw({}), end: at(2), power: "none" }),
+        track({ id: 3, start: at(3), end: at(2) }),
+      ]),
+      switches: [{ id: 9, kind: "turnout", track: 1, s: 900, direction: 1 }],
+    } as unknown as Network;
+    const lengths = new Map([
+      [1, 1000],
+      [2, 50],
+      [3, 5000],
+    ]);
+    const l = line({ stations: [3, 2] });
+    expect(lineInfra(doc, l, () => params(), lengths).unpowered).toBe(false);
+    // From Kanawat (1) the branch is ahead: it is the way.
+    expect(lineInfra(doc, line({ stations: [1, 2] }), () => params(), lengths).unpowered).toBe(true);
+  });
+  it("adds the track at both stops of a leg no track joins", () => {
+    const doc = net([
+      track({ id: 1 }),
+      track({ id: 2, start: at(3), end: null, ...gauge(1000), power: "none" }),
+    ]);
+    const infra = lineInfra(doc, line({ stations: [1, 2, 3] }), () => params());
+    expect(infra.gauges).toEqual([1000, 1435]);
+    expect(infra.unpowered).toBe(true);
+  });
+  it("reads the mode's running track for a line without stops", () => {
+    const doc = net([track({ id: 1, ...gauge(1000) })]);
+    expect(lineInfra(doc, line({ stations: [] }), () => params()).gauges).toEqual([1000]);
+  });
   it("falls back to the track at the stops when no track joins them", () => {
     const doc = net([track({ id: 1, end: null, ...gauge(1000) })]);
     expect(lineInfra(doc, line(), () => params()).gauges).toEqual([1000]);

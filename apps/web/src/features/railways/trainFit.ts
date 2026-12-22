@@ -78,9 +78,70 @@ function running(t: Track): boolean {
 }
 
 /**
- * Purpose: the tracks a line runs on: the shortest way along the running tracks from each stop to the next
- * (Dijkstra over stations, switches and free ends, as `lineRoutes.ts` draws an unpublished line), weighed by
- * the built track lengths. Null when no two stops are joined by track.
+ * A piece of running track between two nodes (stations, switches, free ends), and how it meets each: at a
+ * station the platform end, at a turnout the toe side or not, so a train neither reverses within a station nor
+ * goes from one leg of a turnout into the other.
+ */
+interface Piece {
+  track: number;
+  length: number;
+  ends: [{ node: string; role: string }, { node: string; role: string }];
+}
+
+/** Purpose: the running track of a drawing as pieces between stations, switches and free ends. */
+function pieces(doc: Network, lengths: ReadonlyMap<number, number>): Piece[] {
+  const out: Piece[] = [];
+  const switches = new Map((doc.switches ?? []).map((w) => [w.id, w]));
+  // The role of a piece at a switch: toe side, or one of the other legs.
+  const atSwitch = (id: number, side: "before" | "after" | "leg") => {
+    const w = switches.get(id);
+    if (!w || w.kind !== "turnout") return { node: `w${id}`, role: "any" };
+    const toe = w.direction === -1 ? "after" : "before";
+    return { node: `w${id}`, role: side === toe ? "toe" : side };
+  };
+  const end = (a: Track["start"] | null, track: number, e: "a" | "b") =>
+    a?.type === "station"
+      ? { node: `s${a.station}`, role: `end${a.end}` }
+      : a?.type === "switch"
+        ? atSwitch(a.switch, "leg")
+        : { node: `f${track}${e}`, role: "any" };
+  for (const t of doc.tracks) {
+    if (!running(t)) continue;
+    const total = lengths.get(t.id);
+    // Without a built length (drawn since the last build), every switch on it still splits it.
+    const cuts = (doc.switches ?? [])
+      .filter((w) => w.track === t.id && w.s > 0 && (total === undefined || w.s < total))
+      .sort((x, y) => x.s - y.s);
+    let from = end(t.start, t.id, "a");
+    let at = 0;
+    for (const w of cuts) {
+      out.push({ track: t.id, length: w.s - at, ends: [from, atSwitch(w.id, "before")] });
+      from = atSwitch(w.id, "after");
+      at = w.s;
+    }
+    out.push({
+      track: t.id,
+      length: Math.max((total ?? at + 1) - at, 1e-3),
+      ends: [from, end(t.end, t.id, "b")],
+    });
+  }
+  return out;
+}
+
+/** Purpose: whether a train can go on from one piece into another at a node (roles there). */
+function passes(into: string, outOf: string): boolean {
+  if (into === "any" || outOf === "any") return true;
+  // Through a station: in at one platform end, out at the other.
+  if (into.startsWith("end")) return into !== outOf;
+  // Through a turnout: to or from its toe.
+  return into === "toe" || outOf === "toe";
+}
+
+/**
+ * Purpose: the tracks a line runs on: the shortest way along the running track from each stop to the next
+ * (Dijkstra over the pieces of track, never reversing in a station or between the legs of a turnout), weighed
+ * by the built track lengths. A leg no track joins adds the running track at its two stops. Null when the line
+ * has fewer than two stops in the drawing.
  */
 export function lineTracks(
   doc: Network,
@@ -89,52 +150,46 @@ export function lineTracks(
 ): Track[] | null {
   const stops = line.stations.filter((id) => doc.stations.some((s) => s.id === id));
   if (stops.length < 2) return null;
-  const edges = new Map<string, { to: string; track: number; length: number }[]>();
-  const link = (a: string, b: string, track: number, length: number) => {
-    edges.set(a, [...(edges.get(a) ?? []), { to: b, track, length }]);
-    edges.set(b, [...(edges.get(b) ?? []), { to: a, track, length }]);
-  };
-  const node = (a: Track["start"] | null, track: number, end: string) =>
-    a?.type === "station" ? `s${a.station}` : a?.type === "switch" ? `w${a.switch}` : `f${track}${end}`;
-  const byId = new Map<number, Track>();
-  for (const t of doc.tracks) {
-    if (!running(t)) continue;
-    byId.set(t.id, t);
-    const total = Math.max(lengths.get(t.id) ?? 1, 1e-3);
-    const cuts = (doc.switches ?? [])
-      .filter((w) => w.track === t.id && w.s > 0 && w.s < total)
-      .sort((x, y) => x.s - y.s);
-    let from = node(t.start, t.id, "a");
-    let at = 0;
-    for (const w of cuts) {
-      link(from, `w${w.id}`, t.id, w.s - at);
-      from = `w${w.id}`;
-      at = w.s;
-    }
-    link(from, node(t.end, t.id, "b"), t.id, total - at);
-  }
+  const all = pieces(doc, lengths);
+  // Pieces by node, with the end (0 or 1) at that node.
+  const at = new Map<string, [number, 0 | 1][]>();
+  all.forEach((p, i) =>
+    p.ends.forEach((e, k) => at.set(e.node, [...(at.get(e.node) ?? []), [i, k as 0 | 1]])),
+  );
   const used = new Set<number>();
-  let joined = false;
   for (let i = 0; i + 1 < stops.length; i++) {
-    const leg = shortestTracks(edges, `s${stops[i]}`, `s${stops[i + 1]}`);
-    if (!leg) continue;
-    joined = true;
-    for (const id of leg) used.add(id);
+    const leg = shortestTracks(all, at, `s${stops[i]}`, `s${stops[i + 1]}`);
+    if (leg) for (const id of leg) used.add(id);
+    else
+      for (const t of doc.tracks)
+        if (
+          running(t) &&
+          [t.start, t.end].some(
+            (a) => a?.type === "station" && (a.station === stops[i] || a.station === stops[i + 1]),
+          )
+        )
+          used.add(t.id);
   }
-  return joined ? [...used].map((id) => byId.get(id)!) : null;
+  const byId = new Map(doc.tracks.map((t) => [t.id, t]));
+  return [...used].map((id) => byId.get(id)!);
 }
 
-/** Purpose: the tracks of the shortest way between two nodes (Dijkstra with a binary heap), or null. */
+/**
+ * Purpose: the tracks of the shortest way between two nodes, or null. A state is a piece entered at one end;
+ * the search leaves it at the other end into the pieces the node there lets it pass into.
+ */
 function shortestTracks(
-  edges: ReadonlyMap<string, readonly { to: string; track: number; length: number }[]>,
+  all: readonly Piece[],
+  at: ReadonlyMap<string, readonly [number, 0 | 1][]>,
   from: string,
   to: string,
 ): number[] | null {
   if (from === to) return [];
-  const best = new Map<string, number>([[from, 0]]);
-  const via = new Map<string, { from: string; track: number }>();
-  const heap: [number, string][] = [[0, from]];
-  const push = (x: [number, string]) => {
+  // State key: piece index * 2 + the end it was entered at.
+  const best = new Map<number, number>();
+  const via = new Map<number, number>();
+  const heap: [number, number][] = [];
+  const push = (x: [number, number]) => {
     heap.push(x);
     for (let i = heap.length - 1; i > 0;) {
       const p = (i - 1) >> 1;
@@ -143,7 +198,7 @@ function shortestTracks(
       i = p;
     }
   };
-  const pop = (): [number, string] => {
+  const pop = (): [number, number] => {
     const top = heap[0]!;
     const last = heap.pop()!;
     if (heap.length) {
@@ -160,27 +215,34 @@ function shortestTracks(
     }
     return top;
   };
+  const enter = (state: number, d: number, prev: number) => {
+    if (d < (best.get(state) ?? Infinity)) {
+      best.set(state, d);
+      if (prev >= 0) via.set(state, prev);
+      push([d, state]);
+    }
+  };
+  for (const [i, k] of at.get(from) ?? []) enter(i * 2 + k, all[i]!.length, -1);
+  let goal = -1;
   while (heap.length) {
-    const [d, n] = pop();
-    if (d > (best.get(n) ?? Infinity)) continue;
-    if (n === to) break;
-    for (const e of edges.get(n) ?? []) {
-      const nd = d + e.length;
-      if (nd < (best.get(e.to) ?? Infinity)) {
-        best.set(e.to, nd);
-        via.set(e.to, { from: n, track: e.track });
-        push([nd, e.to]);
-      }
+    const [d, state] = pop();
+    if (d > (best.get(state) ?? Infinity)) continue;
+    const piece = all[state >> 1]!;
+    const out = piece.ends[1 - (state & 1)]!;
+    if (out.node === to) {
+      goal = state;
+      break;
+    }
+    for (const [j, k] of at.get(out.node) ?? []) {
+      if (j === state >> 1) continue;
+      if (!passes(out.role, all[j]!.ends[k]!.role)) continue;
+      enter(j * 2 + k, d + all[j]!.length, state);
     }
   }
-  if (!via.has(to)) return null;
-  const out: number[] = [];
-  for (let n = to; n !== from;) {
-    const v = via.get(n)!;
-    out.push(v.track);
-    n = v.from;
-  }
-  return out;
+  if (goal < 0) return null;
+  const tracks: number[] = [];
+  for (let s: number | undefined = goal; s !== undefined; s = via.get(s)) tracks.push(all[s >> 1]!.track);
+  return tracks;
 }
 
 /**
@@ -201,9 +263,12 @@ export function lineInfra(
   let unpowered = false;
   const stops = new Set(line.stations);
   const atStop = (a: Track["start"] | null) => a?.type === "station" && stops.has(a.station);
+  // A line without two stops yet (a new one): the running track of its mode.
   const tracks =
     lineTracks(doc, line, lengths) ??
-    doc.tracks.filter((t) => running(t) && (atStop(t.start) || atStop(t.end)));
+    doc.tracks.filter(
+      (t) => running(t) && (stops.size ? atStop(t.start) || atStop(t.end) : modes.has(t.mode ?? doc.mode)),
+    );
   let known = false;
   for (const t of tracks) {
     const p = params(t.mode ?? doc.mode);
