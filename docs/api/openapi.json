@@ -14524,7 +14524,7 @@
                             "type": "string",
                             "format": "uuid",
                             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                            "description": "a finished demand run of this project, whose trips the lines serve"
+                            "description": "a finished demand run, or full simulation with its Ridership step, of this project, whose trips the lines serve"
                           },
                           "mode": {
                             "default": "bus",
@@ -18476,6 +18476,51 @@
                   "type": "string",
                   "contentMediaType": "application/octet-stream"
                 }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/simulation-runs/line-design/basis": {
+      "get": {
+        "operationId": "Runs_designBasis",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "The run a line design takes its trips from",
+        "description": "The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },

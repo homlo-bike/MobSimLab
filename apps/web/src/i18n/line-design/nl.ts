@@ -6,11 +6,11 @@ export const lineDesignNl = {
   "console.run.lineDesign": "Lijnontwerp",
   "ld.title": "Lijnen en frequenties ontwerpen",
   "ld.intro":
-    "Stelt busachtige lijnen op de straten en hun intervallen voor op basis van de verplaatsingen van een afgeronde vraagberekening, binnen een vloot- of exploitatiekostengrens. Elke optie krijgt een score op reistijd, overstappen, dekking en exploitatiekosten met de gewichten hieronder; de beste kunnen als scenario's worden opgeslagen.",
+    "Stelt busachtige lijnen op de straten en hun intervallen voor op basis van de verplaatsingen van het vraagmodel in de laatste volledige simulatie, binnen een vloot- of exploitatiekostengrens. Elke optie krijgt een score op reistijd, overstappen, dekking en exploitatiekosten met de gewichten hieronder; de beste kunnen als scenario's worden opgeslagen.",
   "ld.needDemand":
-    "Draai eerst het vraagmodel: het ontwerp gebruikt de verplaatsingen van een afgeronde vraagberekening.",
-  "ld.demandRun": "Vraagberekening",
-  "ld.runOption": "{date} · {zones} zones",
+    "Draai eerst een volledige simulatie met ‘Reizigers’ aan: het ontwerp gebruikt de verplaatsingen van haar vraagmodel.",
+  "ld.fromSimulation": "Verplaatsingen van de simulatie van {date}.",
+  "ld.fromDemandRun": "Verplaatsingen van de vraagberekening van {date}.",
   "ld.mode": "Vervoerwijze van de nieuwe lijnen",
   "ld.existing": "Al getekende straatlijnen",
   "ld.keep": "Behouden en nieuwe lijnen toevoegen",

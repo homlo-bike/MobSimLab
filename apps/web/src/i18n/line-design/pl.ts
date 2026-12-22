@@ -6,11 +6,11 @@ export const lineDesignPl = {
   "console.run.lineDesign": "Projekt linii",
   "ld.title": "Projektuj linie i takty",
   "ld.intro":
-    "Proponuje linie typu autobusowego na ulicach i ich częstotliwości na podstawie podróży z zakończonego obliczenia popytu, w granicach limitu taboru lub kosztów eksploatacji. Każda opcja jest oceniana pod względem czasu podróży, przesiadek, pokrycia i kosztów eksploatacji z wagami poniżej; najlepsze można zapisać jako scenariusze.",
+    "Proponuje linie typu autobusowego na ulicach i ich częstotliwości na podstawie podróży z modelu popytu ostatniej pełnej symulacji, w granicach limitu taboru lub kosztów eksploatacji. Każda opcja jest oceniana pod względem czasu podróży, przesiadek, pokrycia i kosztów eksploatacji z wagami poniżej; najlepsze można zapisać jako scenariusze.",
   "ld.needDemand":
-    "Najpierw uruchom model popytu: projekt korzysta z podróży z zakończonego obliczenia popytu.",
-  "ld.demandRun": "Obliczenie popytu",
-  "ld.runOption": "{date} · strefy: {zones}",
+    "Najpierw uruchom pełną symulację z krokiem „Pasażerowie”: projekt korzysta z podróży jej modelu popytu.",
+  "ld.fromSimulation": "Podróże z symulacji z {date}.",
+  "ld.fromDemandRun": "Podróże z obliczenia popytu z {date}.",
   "ld.mode": "Środek transportu nowych linii",
   "ld.existing": "Już narysowane linie uliczne",
   "ld.keep": "Zachowaj je i dodaj nowe linie",

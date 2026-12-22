@@ -6,11 +6,11 @@ export const lineDesignUz = {
   "console.run.lineDesign": "Yoʻnalish loyihasi",
   "ld.title": "Yoʻnalishlar va oraliqlarni loyihalash",
   "ld.intro":
-    "Tugallangan talab hisobining safarlaridan, avtopark yoki ekspluatatsiya xarajati chegarasida, koʻchalarda avtobus turidagi yoʻnalishlar va ularning oraliqlarini taklif qiladi. Har bir variant quyidagi vaznlar bilan safar vaqti, koʻchib oʻtishlar, qamrov va ekspluatatsiya xarajati boʻyicha baholanadi; eng yaxshilarini ssenariy sifatida saqlash mumkin.",
+    "Oxirgi toʻliq simulyatsiyaning talab modeli safarlaridan, avtopark yoki ekspluatatsiya xarajati chegarasida, koʻchalarda avtobus turidagi yoʻnalishlar va ularning oraliqlarini taklif qiladi. Har bir variant quyidagi vaznlar bilan safar vaqti, koʻchib oʻtishlar, qamrov va ekspluatatsiya xarajati boʻyicha baholanadi; eng yaxshilarini ssenariy sifatida saqlash mumkin.",
   "ld.needDemand":
-    "Avval talab modelini ishga tushiring: loyiha tugallangan talab hisobining safarlaridan foydalanadi.",
-  "ld.demandRun": "Talab hisobi",
-  "ld.runOption": "{date} · {zones} hudud",
+    "Avval «Yoʻlovchilar oqimi» yoqilgan toʻliq simulyatsiyani ishga tushiring: loyiha uning talab modeli safarlaridan foydalanadi.",
+  "ld.fromSimulation": "{date} simulyatsiyasining safarlari.",
+  "ld.fromDemandRun": "{date} talab hisobining safarlari.",
   "ld.mode": "Yangi yoʻnalishlar turi",
   "ld.existing": "Avval chizilgan koʻcha yoʻnalishlari",
   "ld.keep": "Ularni saqlab, yangi yoʻnalishlar qoʻshish",

@@ -2111,8 +2111,10 @@ export const editorsNl = {
   "suggest.computing": "Lijnen ontwerpen…",
   "suggest.fromDemand":
     "Uit de vraagberekening van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
+  "suggest.fromSimulation":
+    "Uit de simulatie van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
   "suggest.fromEstimate":
-    "Schatting, niet gekalibreerd: er is geen afgeronde vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een vraagberekening (onderdeel Vraag) geeft betere ontwerpen.",
+    "Schatting, niet gekalibreerd: er is geen volledige simulatie of vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een volledige simulatie met ‘Reizigers’ aan geeft betere ontwerpen.",
   "suggest.areaProject": "het projectgebied",
   "suggest.areaView": "de kaartweergave",
   "suggest.noArea": "Er is geen gebied om te bekijken: teken het projectgebied of verschuif de kaart.",

@@ -2119,8 +2119,10 @@ export const editorsIt = {
   "suggest.computing": "Abbozzo delle linee…",
   "suggest.fromDemand":
     "Dalla simulazione della domanda del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
+  "suggest.fromSimulation":
+    "Dalla simulazione del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
   "suggest.fromEstimate":
-    "Stima non calibrata: non c'è una simulazione della domanda conclusa con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione della domanda (sezione Domanda) dà abbozzi migliori.",
+    "Stima non calibrata: non c'è una simulazione completa né un calcolo della domanda con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione completa con «Passeggeri» dà abbozzi migliori.",
   "suggest.areaProject": "l'area del progetto",
   "suggest.areaView": "la vista della mappa",
   "suggest.noArea": "Non c'è un'area da esaminare: disegna l'area del progetto o sposta la mappa.",

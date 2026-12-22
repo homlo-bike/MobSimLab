@@ -1160,7 +1160,13 @@ export function Workspace({
                 savedStreet={savedStreet}
                 suggestStreet={
                   editable
-                    ? { preferences, demandRuns, area: areaView?.polygons, onAdd: addStreetLines }
+                    ? {
+                        preferences,
+                        simulated: simRiders,
+                        demandRuns,
+                        area: areaView?.polygons,
+                        onAdd: addStreetLines,
+                      }
                     : undefined
                 }
                 suggestFirst={streetIndex === SUGGEST_LINES}

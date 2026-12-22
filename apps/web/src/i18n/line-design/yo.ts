@@ -6,10 +6,11 @@ export const lineDesignYo = {
   "console.run.lineDesign": "Àgbékalẹ̀ ọ̀nà",
   "ld.title": "Ṣe àgbékalẹ̀ ọ̀nà àti àlàfo ìrìn",
   "ld.intro":
-    "Ó dábàá ọ̀nà irú bọ́ọ̀sì lórí òpópónà àti àlàfo ìrìn wọn láti inú ìrìn-àjò ìṣiṣẹ́ ìbéèrè tí ó ti parí, láàrin ààlà iye ọkọ̀ tàbí iye owó ìṣiṣẹ́. Àṣàyàn kọ̀ọ̀kan ń gba máàkì lórí àkókò ìrìn, ìyípadà, ìbòrí àti iye owó ìṣiṣẹ́ pẹ̀lú àwọn ìwọ̀n ìsàlẹ̀; a lè fi èyí tí ó dára jù pamọ́ bí ìṣẹ̀lẹ̀.",
-  "ld.needDemand": "Kọ́kọ́ ṣiṣẹ́ àwòṣe ìbéèrè: àgbékalẹ̀ náà ń lo ìrìn-àjò ìṣiṣẹ́ ìbéèrè tí ó ti parí.",
-  "ld.demandRun": "Ìṣiṣẹ́ ìbéèrè",
-  "ld.runOption": "{date} · agbègbè {zones}",
+    "Ó dábàá ọ̀nà irú bọ́ọ̀sì lórí òpópónà àti àlàfo ìrìn wọn láti inú ìrìn-àjò àwòṣe ìbéèrè ti ìṣàfarawé kíkún tó kẹ́yìn, láàrin ààlà iye ọkọ̀ tàbí iye owó ìṣiṣẹ́. Àṣàyàn kọ̀ọ̀kan ń gba máàkì lórí àkókò ìrìn, ìyípadà, ìbòrí àti iye owó ìṣiṣẹ́ pẹ̀lú àwọn ìwọ̀n ìsàlẹ̀; a lè fi èyí tí ó dára jù pamọ́ bí ìṣẹ̀lẹ̀.",
+  "ld.needDemand":
+    'Kọ́kọ́ ṣiṣẹ́ ìṣàfarawé kíkún pẹ̀lú "Iye awọn arinrin-ajo": àgbékalẹ̀ náà ń lo ìrìn-àjò àwòṣe ìbéèrè rẹ̀.',
+  "ld.fromSimulation": "Ìrìn-àjò ìṣàfarawé ti {date}.",
+  "ld.fromDemandRun": "Ìrìn-àjò ìṣiṣẹ́ ìbéèrè ti {date}.",
   "ld.mode": "Irú ọ̀nà tuntun",
   "ld.existing": "Ọ̀nà òpópónà tí a ti yà",
   "ld.keep": "Pa wọ́n mọ́ kí o sì fi ọ̀nà tuntun kún un",

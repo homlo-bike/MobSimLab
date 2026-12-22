@@ -6,11 +6,11 @@ export const lineDesignZu = {
   "console.run.lineDesign": "Ukuklama imizila",
   "ld.title": "Klama imizila nezikhawu zohambo",
   "ld.intro":
-    "Iphakamisa imizila yohlobo lwebhasi emigwaqweni nezikhawu zayo kusukela ohambweni lokusebenza kwesidingo okuqediwe, ngaphakathi komkhawulo wezimoto noma wezindleko zokusebenza. Inketho ngayinye ithola amaphuzu ngesikhathi sohambo, ukushintsha, ukufinyelela nezindleko zokusebenza ngezisindo ezingezansi; ezingcono kakhulu zingagcinwa njengezimo.",
+    "Iphakamisa imizila yohlobo lwebhasi emigwaqweni nezikhawu zayo kusukela ohambweni lwemodeli yesidingo yokulingisa okugcwele kwakamuva, ngaphakathi komkhawulo wezimoto noma wezindleko zokusebenza. Inketho ngayinye ithola amaphuzu ngesikhathi sohambo, ukushintsha, ukufinyelela nezindleko zokusebenza ngezisindo ezingezansi; ezingcono kakhulu zingagcinwa njengezimo.",
   "ld.needDemand":
-    "Qala ngokusebenzisa imodeli yesidingo: ukuklama kusebenzisa uhambo lokusebenza kwesidingo okuqediwe.",
-  "ld.demandRun": "Ukusebenza kwesidingo",
-  "ld.runOption": "{date} · izindawo ezingu-{zones}",
+    'Qala ngokusebenzisa ukulingisa okugcwele ne-"Inani yabagibeli" ivuliwe: ukuklama kusebenzisa uhambo lwemodeli yesidingo yakhona.',
+  "ld.fromSimulation": "Uhambo lokulingisa kwango-{date}.",
+  "ld.fromDemandRun": "Uhambo lokusebenza kwesidingo kwango-{date}.",
   "ld.mode": "Uhlobo lwemizila emisha",
   "ld.existing": "Imizila yemigwaqo esivele idwetshiwe",
   "ld.keep": "Igcine bese wengeza imizila emisha",

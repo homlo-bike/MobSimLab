@@ -1,12 +1,14 @@
-"""The line design run (ADR-0049): street lines and headways designed from a finished demand run.
+"""The line design run (ADR-0049): street lines and headways designed from finished demand model trips.
 
-The run names a demand run of the same project (the API checks it is the same project and finished). The
-worker reads that run's bundle, street tiles, demand values and origin–destination matrices (``od.omx``)
-and designs lines for the car and public transport trips of every period of the day (``linedesign.design``).
+The run names a demand run, or a full simulation whose Ridership step ran the demand model, of the same
+project (the API checks it is the same project and finished). The worker reads that run's bundle, street
+tiles, demand values and origin–destination matrices (``od.omx``) and designs lines for the car and public
+transport trips of every period of the day (``linedesign.design``).
 """
 
 from __future__ import annotations
 
+import json
 import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -43,15 +45,34 @@ SELECT content FROM simulation.run_file WHERE run_id = %(id)s::uuid AND name = '
 
 
 def db_loader(conn: Any) -> DemandLoader:
-    """A loader that reads the demand run and its ``od.omx`` from the database."""
+    """A loader that reads the demand run, or the simulation, and its ``od.omx`` from the database.
+
+    A simulation gives its Ridership step's bundle (``lines["demand"]``), its street tiles and its demand
+    values; one whose step ran the quick model (a test of one period) gives none, as its trips are between
+    larger zones.
+    """
 
     def load(run_id: str) -> DemandRun | None:
         row = conn.execute(LOAD_RUN, {"id": run_id}).fetchone()
-        if row is None or row[0] != "demand":
+        if row is None or row[0] not in ("demand", "simulation"):
             return None
-        _, status, given, network, lines = row
+        kind, status, given, network, lines = row
+        given = given if isinstance(given, dict) else {}
+        if kind == "simulation":
+            demand = given.get("demand")
+            if not isinstance(demand, dict) or demand.get("quick"):
+                return None
+            given = demand
+            try:
+                own = json.loads(lines or "{}")
+            except ValueError:
+                return None
+            bundle = own.get("demand") if isinstance(own, dict) else None
+            if not isinstance(bundle, str) or not bundle:
+                return None
+            lines = bundle
         f = conn.execute(LOAD_OD, {"id": run_id}).fetchone()
-        values = given.get("values") if isinstance(given, dict) else None
+        values = given.get("values")
         return DemandRun(
             status=str(status),
             network=network or "",
@@ -106,12 +127,12 @@ def day_trips(od: bytes, zone_ids: list[str]) -> dict[str, np.ndarray]:
 def run_line_design_job(
     settings: dict[str, Any], reporter: Reporter, load: DemandLoader
 ) -> tuple[Literal["done", "stopped"], dict[str, Any]]:
-    """Design lines and headways for the demand run the settings name.
+    """Design lines and headways for the demand run, or full simulation, the settings name.
 
     Args:
         settings: The run's settings: ``demand_run_id`` and the design settings (``design.Settings.of``).
         reporter: Where progress goes.
-        load: Reads the demand run.
+        load: Reads the demand run or simulation (``db_loader``).
 
     Raises:
         RuntimeError: This worker was built without the demand model.
@@ -126,9 +147,12 @@ def run_line_design_job(
     reporter.report({"step": "demand run"}, {})
     dr = load(run_id) if run_id else None
     if dr is None:
-        raise ValueError("the demand run this design is based on no longer exists")
+        raise ValueError("the demand run or simulation this design is based on no longer exists")
     if dr.status != "done" or dr.od is None:
-        raise ValueError("the demand run this design is based on has not finished; run it again first")
+        raise ValueError(
+            "the demand run or simulation this design is based on has not finished or kept no trips; "
+            "run it again first"
+        )
     if dr.lines:
         bundle = parse_bundle(dr.lines, dr.values, street_tiles(dr.network), street_bikes(dr.network))
     else:

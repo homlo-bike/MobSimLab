@@ -2093,8 +2093,10 @@ export const editorsHa = {
   "suggest.computing": "Ana zana zanen hanyoyi…",
   "suggest.fromDemand":
     "Daga aikin buƙata na {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
+  "suggest.fromSimulation":
+    "Daga kwaikwayon {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
   "suggest.fromEstimate":
-    "Kiyasi, ba a daidaita ba: babu kammalallen aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Aikin buƙata (sashen Buƙata) yana ba da kyawawan zane.",
+    'Kiyasi, ba a daidaita ba: babu cikakken kwaikwayo ko aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Cikakken kwaikwayo tare da "Yawan fasinjoji" yana ba da kyawawan zane.',
   "suggest.areaProject": "yankin aikin",
   "suggest.areaView": "kallon taswira",
   "suggest.noArea": "Babu yankin da za a duba: zana yankin aikin ko matsar da taswira.",

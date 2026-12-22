@@ -2137,8 +2137,10 @@ export const editorsFr = {
   "suggest.computing": "Esquisse des lignes…",
   "suggest.fromDemand":
     "D'après le calcul de demande du {date} : déplacements entre zones mal desservis par les transports publics.",
+  "suggest.fromSimulation":
+    "D'après la simulation du {date} : déplacements entre zones mal desservis par les transports publics.",
   "suggest.fromEstimate":
-    "Estimation non calibrée : aucun calcul de demande terminé n'a de centres de zones, les déplacements sont donc répartis à partir des lieux de résidence dans {area}. Un calcul de demande (section Demande) donne de meilleures esquisses.",
+    "Estimation non calibrée : aucune simulation complète ni calcul de demande n'a de centres de zones, les déplacements sont donc répartis à partir des lieux de résidence dans {area}. Une simulation complète avec « Fréquentation » donne de meilleures esquisses.",
   "suggest.areaProject": "la zone du projet",
   "suggest.areaView": "la vue de la carte",
   "suggest.noArea": "Il n'y a pas de zone à examiner : tracez la zone du projet ou déplacez la carte.",

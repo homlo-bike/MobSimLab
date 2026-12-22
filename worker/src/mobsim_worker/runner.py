@@ -80,6 +80,10 @@ SELECT id, %(name)s, %(media_type)s, %(content)s FROM simulation.run
 WHERE id = %(id)s::uuid AND status = 'running'
 """
 
+# The Ridership step's trips (``od.omx``), saved with the simulation for line design; a step run again after a
+# pause keeps the first.
+SAVE_FILE_ONCE = SAVE_FILE + " ON CONFLICT (run_id, name) DO NOTHING"
+
 REPLAY = "INSERT INTO simulation.run_replay (run_id, data) VALUES (%(id)s::uuid, %(data)s)"
 
 CANCELLED = """
@@ -285,7 +289,22 @@ def _simulation(
             )
             if outcome == "done":
                 apply_dwells(found)
-            od = next((f.content for f in files if f.name == "od.omx"), None)
+            od_file = next((f for f in files if f.name == "od.omx"), None)
+            od = od_file.content if od_file is not None else None
+            if outcome == "done" and od_file is not None and not demand.get("quick"):
+                # The full model's trips, for a line design based on this simulation (``line_design.py``).
+                try:
+                    conn.execute(
+                        SAVE_FILE_ONCE,
+                        {
+                            "id": run_id,
+                            "name": od_file.name,
+                            "media_type": od_file.media_type,
+                            "content": od_file.content,
+                        },
+                    )
+                except Exception as e:  # noqa: BLE001 - the trips are extra: the simulation stands without them
+                    log.warning("simulation_ridership_trips_failed", run_id=run_id, error=str(e))
             cars = None
             if outcome == "done" and od is not None:
                 from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415

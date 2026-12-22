@@ -226,6 +226,8 @@ def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypa
     assert settled["result"].obj["ridership"] == {"totals": {"trips": 10}}
     # Without an od.omx there are no car trips: the street peaks keep the streets' peak values.
     assert "ridership-cars" not in settled["result"].obj["parts"]
+    # A quick model's trips are between larger zones: nothing is kept for line design.
+    assert not any(sql == runner.SAVE_FILE_ONCE for sql, _ in conn.statements)
 
 
 def test_the_ridership_steps_car_trips_go_to_the_street_peaks(monkeypatch: Any) -> None:
@@ -270,6 +272,9 @@ def test_the_ridership_steps_car_trips_go_to_the_street_peaks(monkeypatch: Any) 
     assert runner.process(conn, FakeQueue(), job, threading.Event(), road=road) == "done"  # type: ignore[arg-type]
     assert read[0].od == b"omx" and read[0].values == {"demand.car_occupancy": 1.2} and read[0].zones == zones
     assert all(s["traffic"]["matrix"]["periods"][0]["trips"] == [[0, 1, 5.0]] for s in scenarios)
+    # The full model's trips stay with the simulation, for a line design based on it.
+    saved = [p for sql, p in conn.statements if sql == runner.SAVE_FILE_ONCE]
+    assert [(p["name"], p["content"]) for p in saved] == [("od.omx", b"omx")]
 
 
 def test_a_taken_job_says_how_long_it_waited_in_the_queue() -> None:

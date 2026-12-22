@@ -2048,8 +2048,10 @@ export const editorsVi = {
   "suggest.computing": "Đang phác thảo tuyến…",
   "suggest.fromDemand":
     "Từ lần chạy nhu cầu ngày {date}: các chuyến đi giữa các vùng mà giao thông công cộng phục vụ kém.",
+  "suggest.fromSimulation":
+    "Từ mô phỏng lúc {date}: các chuyến đi giữa các vùng mà giao thông công cộng phục vụ kém.",
   "suggest.fromEstimate":
-    "Ước tính, chưa hiệu chỉnh: không có lần chạy nhu cầu hoàn tất nào có tâm vùng, nên chuyến đi được phân bổ từ nơi người dân sống trong {area}. Một lần chạy nhu cầu (mục Nhu cầu) cho phác thảo tốt hơn.",
+    "Ước tính, chưa hiệu chỉnh: không có mô phỏng đầy đủ hay lần chạy nhu cầu nào có tâm vùng, nên chuyến đi được phân bổ từ nơi người dân sống trong {area}. Một mô phỏng đầy đủ có bật “Lượng hành khách” cho phác thảo tốt hơn.",
   "suggest.areaProject": "khu vực dự án",
   "suggest.areaView": "khung nhìn bản đồ",
   "suggest.noArea": "Không có khu vực để xem: hãy vẽ khu vực dự án hoặc di chuyển bản đồ.",

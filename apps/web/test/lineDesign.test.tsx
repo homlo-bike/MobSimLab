@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import type { DemandRun, DemandRunsApi } from "../src/features/demand/api";
 import type {
+  DesignBasis,
   DesignMetrics,
   LineDesignApi,
   LineDesignParams,
@@ -11,19 +11,6 @@ import { parseHeadways } from "../src/features/line-design/api";
 import { formParams, LineDesign } from "../src/features/line-design/LineDesign";
 
 afterEach(cleanup);
-
-const demandRun: DemandRun = {
-  id: "d1",
-  kind: "demand",
-  status: "done",
-  network: { kind: "demand", zones: 12, stops: 30, lines: 4 },
-  error: null,
-  cancelRequested: false,
-  createdBy: null,
-  createdAt: "2026-12-01T08:00:00Z",
-  startedAt: null,
-  finishedAt: "2026-12-01T08:10:00Z",
-};
 
 const metrics = (over: Partial<DesignMetrics> = {}): DesignMetrics => ({
   journey_min: 31.2,
@@ -38,7 +25,9 @@ const metrics = (over: Partial<DesignMetrics> = {}): DesignMetrics => ({
   ...over,
 });
 
-function fakeDesigns() {
+function fakeDesigns(
+  basis: DesignBasis | null = { id: "d1", kind: "simulation", finishedAt: "2026-12-01T09:00:00Z" },
+) {
   const started: LineDesignParams[] = [];
   const saved: { id: string; options: number[]; names?: string[] }[] = [];
   const done: LineDesignRunDetail = {
@@ -96,6 +85,7 @@ function fakeDesigns() {
   const api: LineDesignApi & { started: typeof started; saved: typeof saved } = {
     started,
     saved,
+    basis: async () => basis,
     list: async () => [done],
     get: async () => done,
     start: async (p) => {
@@ -115,7 +105,7 @@ function fakeDesigns() {
   return api;
 }
 
-const demandRuns = { list: async () => [demandRun] } as unknown as DemandRunsApi;
+const simulation = { id: "d1", finishedAt: "2026-12-01T09:00:00Z" };
 
 describe("line design form", () => {
   const base = {
@@ -158,10 +148,21 @@ describe("line design form", () => {
 });
 
 describe("Design lines section", () => {
-  it("asks for a demand run first", async () => {
-    const none = { list: async () => [] } as unknown as DemandRunsApi;
-    render(<LineDesign demandRuns={none} designs={fakeDesigns()} canRun currency="EUR" />);
-    expect(await screen.findByText(/Run the demand model first/)).toBeTruthy();
+  it("asks for a full simulation with Ridership first", async () => {
+    render(<LineDesign simulation={null} designs={fakeDesigns(null)} canRun currency="EUR" />);
+    expect(await screen.findByText(/Run a full simulation with Ridership on first/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Design lines" })).toBeNull();
+  });
+
+  it("designs from the latest demand run when no full simulation kept its trips", async () => {
+    const designs = fakeDesigns({ id: "dr", kind: "demand", finishedAt: "2026-11-01T09:00:00Z" });
+    render(<LineDesign simulation={null} designs={designs} canRun currency="EUR" pollMs={60_000} />);
+    expect(await screen.findByText(/^Trips of the demand run of /)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Fleet limit, vehicles"), { target: { value: "12" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Design lines" }));
+    });
+    expect(designs.started[0]).toMatchObject({ demandRunId: "dr" });
   });
 
   it("starts a design with the form's choices, shows the options and saves one as a scenario", async () => {
@@ -169,7 +170,7 @@ describe("Design lines section", () => {
     const versions: number[] = [];
     render(
       <LineDesign
-        demandRuns={demandRuns}
+        simulation={simulation}
         designs={designs}
         canRun
         currency="EUR"
@@ -178,6 +179,9 @@ describe("Design lines section", () => {
       />,
     );
     const start = await screen.findByRole("button", { name: "Design lines" });
+    // The design takes the latest simulation's trips: there is no run to pick.
+    expect(screen.getByText(/^Trips of the simulation of /)).toBeTruthy();
+    expect(screen.queryByRole("combobox", { name: "Demand run" })).toBeNull();
     fireEvent.click(screen.getByLabelText("Design from scratch"));
     fireEvent.change(screen.getByLabelText("Fleet limit, vehicles"), { target: { value: "12" } });
     fireEvent.change(screen.getByLabelText("Coverage"), { target: { value: "3" } });
@@ -211,7 +215,7 @@ describe("Design lines section", () => {
   });
 
   it("offers no start or save to someone who may only view", async () => {
-    render(<LineDesign demandRuns={demandRuns} designs={fakeDesigns()} canRun={false} currency="EUR" />);
+    render(<LineDesign simulation={simulation} designs={fakeDesigns()} canRun={false} currency="EUR" />);
     expect(await screen.findByText("Option 1")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Design lines" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Save as scenario" })).toBeNull();

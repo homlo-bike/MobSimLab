@@ -2120,8 +2120,10 @@ export const editorsEn = {
   "suggest.computing": "Drafting lines…",
   "suggest.fromDemand":
     "From the demand run of {date}: trips between zones that public transport serves badly.",
+  "suggest.fromSimulation":
+    "From the simulation of {date}: trips between zones that public transport serves badly.",
   "suggest.fromEstimate":
-    "Estimate, uncalibrated: there is no finished demand run with zone centres, so trips are spread from where people live in {area}. A demand run (Demand section) gives better drafts.",
+    "Estimate, uncalibrated: there is no full simulation or demand run with zone centres, so trips are spread from where people live in {area}. A full simulation with Ridership on gives better drafts.",
   "suggest.areaProject": "the project area",
   "suggest.areaView": "the map view",
   "suggest.noArea": "There is no area to look at: draw the project area or move the map.",

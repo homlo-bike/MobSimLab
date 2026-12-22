@@ -6,11 +6,11 @@ export const lineDesignVi = {
   "console.run.lineDesign": "Thiết kế tuyến",
   "ld.title": "Thiết kế tuyến và giãn cách",
   "ld.intro":
-    "Đề xuất các tuyến kiểu xe buýt trên đường phố và giãn cách chạy xe từ các chuyến đi của một lần chạy nhu cầu đã xong, trong giới hạn đội xe hoặc chi phí vận hành. Mỗi phương án được chấm điểm theo thời gian đi, số lần chuyển, độ phủ và chi phí vận hành với các trọng số bên dưới; các phương án tốt nhất có thể lưu thành kịch bản.",
+    "Đề xuất các tuyến kiểu xe buýt trên đường phố và giãn cách chạy xe từ các chuyến đi của mô hình nhu cầu trong lần mô phỏng đầy đủ gần nhất, trong giới hạn đội xe hoặc chi phí vận hành. Mỗi phương án được chấm điểm theo thời gian đi, số lần chuyển, độ phủ và chi phí vận hành với các trọng số bên dưới; các phương án tốt nhất có thể lưu thành kịch bản.",
   "ld.needDemand":
-    "Hãy chạy mô hình nhu cầu trước: thiết kế dùng các chuyến đi của một lần chạy nhu cầu đã xong.",
-  "ld.demandRun": "Lần chạy nhu cầu",
-  "ld.runOption": "{date} · {zones} vùng",
+    "Hãy chạy trước một mô phỏng đầy đủ có bật “Lượng hành khách”: thiết kế dùng các chuyến đi của mô hình nhu cầu trong đó.",
+  "ld.fromSimulation": "Các chuyến đi của mô phỏng lúc {date}.",
+  "ld.fromDemandRun": "Các chuyến đi của lần chạy nhu cầu lúc {date}.",
   "ld.mode": "Phương thức của tuyến mới",
   "ld.existing": "Các tuyến đường phố đã vẽ",
   "ld.keep": "Giữ lại và thêm tuyến mới",

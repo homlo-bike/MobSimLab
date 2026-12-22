@@ -329,7 +329,7 @@ export function TablesTab({
                     <TablePart id="demand.design">
                       <LoadingScreen>
                         <LineDesign
-                          demandRuns={demandRuns}
+                          simulation={simulatedRiders ?? null}
                           designs={lineDesigns}
                           canRun={editable}
                           currency={currency?.code ?? null}

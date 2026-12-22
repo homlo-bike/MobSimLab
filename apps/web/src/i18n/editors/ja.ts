@@ -2017,8 +2017,9 @@ export const editorsJa = {
   "suggest.loadingPeople": "居住地を読み込み中…",
   "suggest.computing": "路線案を作成中…",
   "suggest.fromDemand": "{date} の需要計算より：公共交通のサービスが悪いゾーン間の移動。",
+  "suggest.fromSimulation": "{date} のシミュレーションより：公共交通のサービスが悪いゾーン間の移動。",
   "suggest.fromEstimate":
-    "推計（未較正）：ゾーン中心を持つ完了済みの需要計算がないため、{area} の居住地から移動を割り振っています。需要計算（需要セクション）を行うとより良い案になります。",
+    "推計（未較正）：ゾーン中心を持つ完全なシミュレーションも需要計算もないため、{area} の居住地から移動を割り振っています。「利用者数」を有効にした完全なシミュレーションを行うとより良い案になります。",
   "suggest.areaProject": "プロジェクト範囲",
   "suggest.areaView": "地図の表示範囲",
   "suggest.noArea": "見る範囲がありません。プロジェクト範囲を描くか地図を動かしてください。",

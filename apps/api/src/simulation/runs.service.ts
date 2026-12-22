@@ -1570,23 +1570,74 @@ export class RunsService implements OnApplicationBootstrap {
   }
 
   /**
-   * Purpose: what a line design stores about its network: the demand run it is based on, which must be a
-   * finished demand run of the same project (404 when there is none, 400 when it is not finished). The worker
-   * reads that run's bundle, streets and trips when it starts.
+   * Purpose: the run a line design takes its trips from: the latest finished full simulation with Ridership checked
+   * whose step kept the demand model's trips (`od.omx`), else the latest finished demand run of the project; null
+   * when there is neither. The page's Design lines form starts from it.
+   * Inputs: the caller (must be able to read the project) and the project.
+   */
+  async designBasis(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<{ id: string; kind: "simulation" | "demand"; finishedAt: string | null } | null> {
+    await this.projects.authorize(actor, projectId, "read");
+    const latest = (kind: "simulation" | "demand") => {
+      let q = this.db
+        .selectFrom("simulation.run as r")
+        .innerJoin("simulation.run_file as f", (j) =>
+          j.onRef("f.run_id", "=", "r.id").on("f.name", "=", "od.omx"),
+        )
+        .select(["r.id", "r.finished_at"])
+        .where("r.project_id", "=", projectId)
+        .where("r.kind", "=", kind)
+        .where("r.status", "=", "done");
+      if (kind === "simulation")
+        q = q
+          .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
+          .where(
+            sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
+            "=",
+            true,
+          );
+      return q.orderBy("r.finished_at", "desc").limit(1).executeTakeFirst();
+    };
+    for (const kind of ["simulation", "demand"] as const) {
+      const r = await latest(kind);
+      if (r) return { id: r.id, kind, finishedAt: iso(r.finished_at) };
+    }
+    return null;
+  }
+
+  /**
+   * Purpose: what a line design stores about its network: the run whose trips it is based on, which must be a
+   * finished demand run, or a finished full simulation whose Ridership step kept the model's trips, of the same
+   * project (404 when there is none, 400 when it is not finished or kept no trips). The worker reads that run's
+   * bundle, streets and trips when it starts (`jobs/line_design.py`).
    */
   private async designNetwork(
     projectId: string,
     p: LineDesignParams,
   ): Promise<{ stored: StoredInput["network"]; network: string; lines: string }> {
     const r = await this.db
-      .selectFrom("simulation.run")
-      .select(["kind", "status"])
-      .where("project_id", "=", projectId)
-      .where("id", "=", p.demandRunId)
+      .selectFrom("simulation.run as r")
+      .leftJoin("simulation.run_file as f", (j) =>
+        j.onRef("f.run_id", "=", "r.id").on("f.name", "=", "od.omx"),
+      )
+      .select(["r.kind", "r.status", sql<boolean>`f.run_id IS NOT NULL`.as("trips")])
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", p.demandRunId)
       .executeTakeFirst();
-    if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
+    if (!r || (r.kind !== "demand" && r.kind !== "simulation"))
+      throw new NotFoundException("no such demand run or simulation in this project");
     if (r.status !== "done")
-      throw new BadRequestException("the demand run has not finished; lines are designed from its trips");
+      throw new BadRequestException(
+        r.kind === "simulation"
+          ? "the simulation has not finished; lines are designed from its trips"
+          : "the demand run has not finished; lines are designed from its trips",
+      );
+    if (r.kind === "simulation" && !r.trips)
+      throw new BadRequestException(
+        "the simulation kept no demand model trips: run a full simulation with Ridership on again",
+      );
     return { stored: { kind: "line_design", demandRunId: p.demandRunId }, network: "", lines: "" };
   }
 

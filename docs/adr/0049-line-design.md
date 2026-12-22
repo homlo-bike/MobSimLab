@@ -42,6 +42,11 @@ chose:
 ## Consequences
 
 - A design needs a finished demand run; the form says so when there is none.
+- Amended 2026-12-22: the demand model runs as the Ridership step of Run simulation, and a full simulation keeps
+  the model's `od.omx` as a run file. The form designs from the latest full simulation that kept them, else from
+  the latest finished demand run (`GET /api/projects/:id/simulation-runs/line-design/basis`), and says so when
+  there is neither; the worker reads that simulation's bundle (`lines.demand`), street tiles and `od.omx` as it
+  reads a demand run's.
 - Saved lines carry no route fingerprint, so the street line tool routes them again with the project's street
   setups and depots when they are opened.
 - The browser's "Suggest lines" helper stays as it is: it works without a demand run.

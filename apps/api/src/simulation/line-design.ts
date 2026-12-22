@@ -27,7 +27,11 @@ const weight = z.number().finite().min(0).max(100);
 /** What the form or an agent sends. The worker checks the same limits again. */
 export const lineDesignParams = z
   .strictObject({
-    demandRunId: z.uuid().describe("a finished demand run of this project, whose trips the lines serve"),
+    demandRunId: z
+      .uuid()
+      .describe(
+        "a finished demand run, or full simulation with its Ridership step, of this project, whose trips the lines serve",
+      ),
     mode: z.enum(DESIGN_MODES).default("bus").describe("the street mode of the new lines"),
     keepExisting: z
       .boolean()

@@ -6,11 +6,11 @@ export const lineDesignPt = {
   "console.run.lineDesign": "Projeto de linhas",
   "ld.title": "Projetar linhas e intervalos",
   "ld.intro":
-    "Propõe linhas do tipo ônibus pelas ruas e seus intervalos a partir das viagens de uma execução de demanda concluída, dentro de um limite de frota ou de custo operacional. Cada opção recebe uma nota por tempo de viagem, transbordos, cobertura e custo operacional com os pesos abaixo; as melhores podem ser salvas como cenários.",
+    "Propõe linhas do tipo ônibus pelas ruas e seus intervalos a partir das viagens do modelo de demanda da última simulação completa, dentro de um limite de frota ou de custo operacional. Cada opção recebe uma nota por tempo de viagem, transbordos, cobertura e custo operacional com os pesos abaixo; as melhores podem ser salvas como cenários.",
   "ld.needDemand":
-    "Execute primeiro o modelo de demanda: o projeto usa as viagens de uma execução de demanda concluída.",
-  "ld.demandRun": "Execução de demanda",
-  "ld.runOption": "{date} · {zones} zonas",
+    "Execute primeiro uma simulação completa com «Passageiros»: o projeto usa as viagens do seu modelo de demanda.",
+  "ld.fromSimulation": "Viagens da simulação de {date}.",
+  "ld.fromDemandRun": "Viagens da execução de demanda de {date}.",
   "ld.mode": "Modo das novas linhas",
   "ld.existing": "Linhas de rua já desenhadas",
   "ld.keep": "Mantê-las e adicionar novas linhas",

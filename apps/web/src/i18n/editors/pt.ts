@@ -2105,8 +2105,10 @@ export const editorsPt = {
   "suggest.computing": "A esboçar linhas…",
   "suggest.fromDemand":
     "Da simulação de procura de {date}: viagens entre zonas mal servidas pelo transporte público.",
+  "suggest.fromSimulation":
+    "Da simulação de {date}: viagens entre zonas mal servidas pelo transporte público.",
   "suggest.fromEstimate":
-    "Estimativa não calibrada: não há nenhuma simulação de procura concluída com centros de zona, por isso as viagens são distribuídas a partir de onde as pessoas vivem em {area}. Uma simulação de procura (secção Procura) dá melhores esboços.",
+    "Estimativa não calibrada: não há nenhuma simulação completa nem simulação de procura com centros de zona, por isso as viagens são distribuídas a partir de onde as pessoas vivem em {area}. Uma simulação completa com «Passageiros» dá melhores esboços.",
   "suggest.areaProject": "a área do projeto",
   "suggest.areaView": "a vista do mapa",
   "suggest.noArea": "Não há área para observar: desenhe a área do projeto ou mova o mapa.",

@@ -6,11 +6,11 @@ import type { MessageKey } from "../../i18n/messages";
 import { ConsoleLine } from "../../shell/messageConsole";
 import { engineErrorText } from "../../i18n/engine";
 import { fmtMoney, num, td, th } from "../costs/CostTables";
-import type { DemandRun, DemandRunsApi } from "../demand/api";
 import { MODE_ORDER, MODES } from "../street-lines/modes";
 import type { Mode } from "../street-lines/types";
 import {
   DEFAULT_HEADWAYS_MIN,
+  type DesignBasis,
   type DesignMetrics,
   type DesignOption,
   isOpen,
@@ -114,21 +114,23 @@ function fmt(v: number | null | undefined, digits = 0): string {
 
 /**
  * The Design lines section of the Tables tab's Demand group (ADR-0049): street lines and headways designed on
- * the background worker from a finished demand run, within a fleet or operating cost limit, scored with the
- * planner's weights; the best options are listed and saved as Tables tab scenarios.
- * Inputs: the demand runs and line designs of the project, whether the person may start runs, the project's
+ * the background worker from the demand model trips of the latest full simulation that kept them (else of the
+ * latest demand run), within a fleet or operating cost limit, scored with the planner's weights; the best options
+ * are listed and saved as Tables tab scenarios.
+ * Inputs: the latest full simulation with riders (to look again when it changes), the line designs of the project, whether the person may start runs, the project's
  * currency, and what to do once scenarios are saved (load the new scenarios drawing).
  * Side effects: starts, follows, stops and deletes line designs; saves scenarios through the API.
  */
 export function LineDesign({
-  demandRuns,
+  simulation,
   designs,
   canRun,
   currency,
   onScenariosSaved,
   pollMs = 3000,
 }: {
-  demandRuns: DemandRunsApi | null;
+  /** The latest full simulation whose Ridership step ran (Workspace `simRiders`): the basis is read again when it changes. */
+  simulation: { id: string } | null;
   designs: LineDesignApi | null;
   canRun: boolean;
   currency: string | null;
@@ -137,31 +139,35 @@ export function LineDesign({
 }) {
   const { t } = useI18n();
   const source = t("tab.tables");
-  const [finished, setFinished] = useState<DemandRun[]>([]);
   const [form, setForm] = useState<Form>({ ...FORM, demandRunId: "" });
+  // The run whose trips the design takes (the server picks it); undefined while it is read.
+  const [basis, setBasis] = useState<DesignBasis | null | undefined>(undefined);
+  const simId = simulation?.id ?? "";
+  useEffect(() => {
+    if (!designs) return;
+    let live = true;
+    void designs.basis().then(
+      (b) => {
+        if (!live) return;
+        setBasis(b);
+        setForm((f) => ({ ...f, demandRunId: b?.id ?? "" }));
+      },
+      (e: unknown) => {
+        if (!live) return;
+        setBasis(null);
+        setError(engineErrorText(e));
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [designs, simId]);
   const [saved, setSaved] = useState<LineDesignRun[]>([]);
   const [viewing, setViewing] = useState<LineDesignRunDetail | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState<number | null>(null);
   const [savedNote, setSavedNote] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!demandRuns) return;
-    let live = true;
-    void demandRuns.list().then(
-      (l) => {
-        if (!live) return;
-        const done = l.filter((r) => r.status === "done");
-        setFinished(done);
-        setForm((f) => (f.demandRunId || !done[0] ? f : { ...f, demandRunId: done[0].id }));
-      },
-      (e: unknown) => live && setError(engineErrorText(e)),
-    );
-    return () => {
-      live = false;
-    };
-  }, [demandRuns]);
 
   useEffect(() => {
     if (!designs) return;
@@ -291,7 +297,7 @@ export function LineDesign({
       </h2>
       <p className="mt-1 max-w-3xl text-slate-600">{t("ld.intro")}</p>
       <div className={card}>
-        {finished.length === 0 ? (
+        {basis === undefined ? null : !basis ? (
           <p className="text-sm text-slate-600">{t("ld.needDemand")}</p>
         ) : (
           <form
@@ -301,23 +307,11 @@ export function LineDesign({
               void start();
             }}
           >
-            <label className={label}>
-              {t("ld.demandRun")}
-              <select
-                className={input}
-                value={form.demandRunId}
-                onChange={(e) => set({ demandRunId: e.target.value })}
-              >
-                {finished.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {t("ld.runOption", {
-                      date: new Date(r.finishedAt ?? r.createdAt).toLocaleString("en"),
-                      zones: fmt(r.network.zones),
-                    })}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <p className="text-sm text-slate-600 md:col-span-2">
+              {t(basis.kind === "simulation" ? "ld.fromSimulation" : "ld.fromDemandRun", {
+                date: basis.finishedAt ? new Date(basis.finishedAt).toLocaleString("en") : "",
+              })}
+            </p>
             <label className={label}>
               {t("ld.mode")}
               <select

@@ -6,11 +6,11 @@ export const lineDesignSw = {
   "console.run.lineDesign": "Ubunifu wa njia",
   "ld.title": "Buni njia na vipindi vya safari",
   "ld.intro":
-    "Hupendekeza njia za aina ya basi barabarani na vipindi vyake kutokana na safari za uendeshaji wa mahitaji uliokamilika, ndani ya kikomo cha magari au gharama za uendeshaji. Kila chaguo hupewa alama kwa muda wa safari, mabadiliko, ufikiaji na gharama za uendeshaji kwa uzito ulio hapa chini; bora zaidi zinaweza kuhifadhiwa kama hali.",
+    "Hupendekeza njia za aina ya basi barabarani na vipindi vyake kutokana na safari za modeli ya mahitaji ya uigaji kamili wa hivi karibuni, ndani ya kikomo cha magari au gharama za uendeshaji. Kila chaguo hupewa alama kwa muda wa safari, mabadiliko, ufikiaji na gharama za uendeshaji kwa uzito ulio hapa chini; bora zaidi zinaweza kuhifadhiwa kama hali.",
   "ld.needDemand":
-    "Endesha kwanza modeli ya mahitaji: ubunifu hutumia safari za uendeshaji wa mahitaji uliokamilika.",
-  "ld.demandRun": "Uendeshaji wa mahitaji",
-  "ld.runOption": "{date} · kanda {zones}",
+    'Endesha kwanza uigaji kamili na "Idadi ya abiria": ubunifu hutumia safari za modeli yake ya mahitaji.',
+  "ld.fromSimulation": "Safari za uigaji wa {date}.",
+  "ld.fromDemandRun": "Safari za uendeshaji wa mahitaji wa {date}.",
   "ld.mode": "Aina ya njia mpya",
   "ld.existing": "Njia za barabarani zilizochorwa tayari",
   "ld.keep": "Zihifadhi na ongeza njia mpya",

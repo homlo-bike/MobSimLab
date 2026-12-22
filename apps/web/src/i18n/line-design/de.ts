@@ -6,11 +6,11 @@ export const lineDesignDe = {
   "console.run.lineDesign": "Linienentwurf",
   "ld.title": "Linien und Takte entwerfen",
   "ld.intro":
-    "Schlägt Buslinien auf den Straßen und ihre Takte vor, aus den Fahrten eines fertigen Nachfragelaufs, innerhalb einer Flotten- oder Betriebskostengrenze. Jede Option wird nach Reisezeit, Umstiegen, Erschließung und Betriebskosten mit den Gewichten unten bewertet; die besten lassen sich als Szenarien speichern.",
+    "Schlägt Buslinien auf den Straßen und ihre Takte vor, aus den Fahrten des Nachfragemodells der letzten vollständigen Simulation, innerhalb einer Flotten- oder Betriebskostengrenze. Jede Option wird nach Reisezeit, Umstiegen, Erschließung und Betriebskosten mit den Gewichten unten bewertet; die besten lassen sich als Szenarien speichern.",
   "ld.needDemand":
-    "Lassen Sie zuerst das Nachfragemodell laufen: Der Entwurf nutzt die Fahrten eines fertigen Nachfragelaufs.",
-  "ld.demandRun": "Nachfragelauf",
-  "ld.runOption": "{date} · {zones} Zonen",
+    "Lassen Sie zuerst eine vollständige Simulation mit „Fahrgastzahlen“ laufen: Der Entwurf nutzt die Fahrten ihres Nachfragemodells.",
+  "ld.fromSimulation": "Fahrten der Simulation vom {date}.",
+  "ld.fromDemandRun": "Fahrten des Nachfragelaufs vom {date}.",
   "ld.mode": "Verkehrsmittel der neuen Linien",
   "ld.existing": "Bereits gezeichnete Straßenlinien",
   "ld.keep": "Behalten und neue Linien hinzufügen",

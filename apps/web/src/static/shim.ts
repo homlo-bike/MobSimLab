@@ -270,6 +270,8 @@ export function staticFetch(base: typeof fetch): typeof fetch {
         });
         return json({ drawings });
       }
+      // A static file keeps no demand model trips, so line designs have nothing to start from.
+      if (rest === "/simulation-runs/line-design/basis") return json({ basis: null });
       if (rest === "/simulation-runs") return json({ runs: (await runFiles(e)).map(summary) });
       const run = /^\/simulation-runs\/([0-9a-f-]{36})(\/replay|\/scenario)?$/.exec(rest);
       if (run) {

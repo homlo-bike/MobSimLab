@@ -2138,8 +2138,10 @@ export const editorsZu = {
   "suggest.computing": "Kudwetshwa imizila esalungiswa…",
   "suggest.fromDemand":
     "Kusukela ekusebenzeni kwesidingo kuka-{date}: uhambo phakathi kwezindawo izithuthi zomphakathi ezilusebenzela kabi.",
+  "suggest.fromSimulation":
+    "Kusukela ekulingiseni kwango-{date}: uhambo phakathi kwezindawo izithuthi zomphakathi ezilusebenzela kabi.",
   "suggest.fromEstimate":
-    "Isilinganiso, esingalungiswanga: akukho ukusebenza kwesidingo okuqediwe okunezikhungo zezindawo, ngakho uhambo lusatshalaliswa kusukela lapho abantu behlala khona ku-{area}. Ukusebenza kwesidingo (isigaba Sesidingo) kunikeza imizila esalungiswa engcono.",
+    'Isilinganiso, esingalungiswanga: akukho ukulingisa okugcwele noma ukusebenza kwesidingo okunezikhungo zezindawo, ngakho uhambo lusatshalaliswa kusukela lapho abantu behlala khona ku-{area}. Ukulingisa okugcwele ne-"Inani yabagibeli" ivuliwe kunikeza imizila esalungiswa engcono.',
   "suggest.areaProject": "indawo yephrojekthi",
   "suggest.areaView": "umbono webalazwe",
   "suggest.noArea": "Ayikho indawo yokubuka: dweba indawo yephrojekthi noma uhambise ibalazwe.",

@@ -2044,8 +2044,10 @@ export const editorsIg = {
   "suggest.computing": "Na-ese ụzọ nwa oge…",
   "suggest.fromDemand":
     "Site n'ọrụ ọchịchọ nke {date}: njem n'etiti mpaghara ndị njem ọha na-ejere ozi ọjọọ.",
+  "suggest.fromSimulation":
+    "Site n'ịme ka ọ dị ka nke {date}: njem n'etiti mpaghara ndị njem ọha na-ejere ozi ọjọọ.",
   "suggest.fromEstimate":
-    "Atụmatụ, a hazibeghị ya: enweghị ọrụ ọchịchọ gwụchara nwere etiti mpaghara, ya mere a na-ekesa njem site n'ebe ndị mmadụ bi na {area}. Ọrụ ọchịchọ (ngalaba Ọchịchọ) na-enye ụzọ nwa oge ka mma.",
+    'Atụmatụ, a hazibeghị ya: enweghị ịme ka ọ dị ka zuru ezu ma ọ bụ ọrụ ọchịchọ nwere etiti mpaghara, ya mere a na-ekesa njem site n\'ebe ndị mmadụ bi na {area}. Ịme ka ọ dị ka zuru ezu na "Ọnụ ọgụgụ ndị njem" na-enye ụzọ nwa oge ka mma.',
   "suggest.areaProject": "mpaghara ọrụ",
   "suggest.areaView": "ihe a na-ahụ na maapụ",
   "suggest.noArea": "Enweghị mpaghara a ga-ele anya: see mpaghara ọrụ ma ọ bụ bugharịa maapụ.",

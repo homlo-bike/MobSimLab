@@ -6,11 +6,11 @@ export const lineDesignTr = {
   "console.run.lineDesign": "Hat tasarımı",
   "ld.title": "Hatları ve sefer aralıklarını tasarla",
   "ld.intro":
-    "Tamamlanmış bir talep çalışmasının yolculuklarından, bir filo veya işletme maliyeti sınırı içinde, sokaklarda otobüs tipi hatlar ve sefer aralıkları önerir. Her seçenek aşağıdaki ağırlıklarla yolculuk süresi, aktarmalar, kapsama ve işletme maliyetine göre puanlanır; en iyileri senaryo olarak kaydedilebilir.",
+    "Son tam simülasyonun talep modeli yolculuklarından, bir filo veya işletme maliyeti sınırı içinde, sokaklarda otobüs tipi hatlar ve sefer aralıkları önerir. Her seçenek aşağıdaki ağırlıklarla yolculuk süresi, aktarmalar, kapsama ve işletme maliyetine göre puanlanır; en iyileri senaryo olarak kaydedilebilir.",
   "ld.needDemand":
-    "Önce talep modelini çalıştırın: tasarım, tamamlanmış bir talep çalışmasının yolculuklarını kullanır.",
-  "ld.demandRun": "Talep çalışması",
-  "ld.runOption": "{date} · {zones} bölge",
+    "Önce «Yolcu sayısı» açık bir tam simülasyon çalıştırın: tasarım onun talep modeli yolculuklarını kullanır.",
+  "ld.fromSimulation": "{date} tarihli simülasyonun yolculukları.",
+  "ld.fromDemandRun": "{date} tarihli talep çalıştırmasının yolculukları.",
   "ld.mode": "Yeni hatların türü",
   "ld.existing": "Önceden çizilmiş sokak hatları",
   "ld.keep": "Koru ve yeni hatlar ekle",

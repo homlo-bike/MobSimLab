@@ -6,11 +6,11 @@ export const lineDesignId = {
   "console.run.lineDesign": "Rancangan trayek",
   "ld.title": "Rancang trayek dan selang waktu",
   "ld.intro":
-    "Mengusulkan trayek jenis bus di jalan beserta selang waktunya dari perjalanan suatu proses permintaan yang sudah selesai, dalam batas armada atau biaya operasi. Setiap opsi dinilai berdasarkan waktu perjalanan, perpindahan, cakupan, dan biaya operasi dengan bobot di bawah; yang terbaik dapat disimpan sebagai skenario.",
+    "Mengusulkan trayek jenis bus di jalan beserta selang waktunya dari perjalanan model permintaan pada simulasi penuh terakhir, dalam batas armada atau biaya operasi. Setiap opsi dinilai berdasarkan waktu perjalanan, perpindahan, cakupan, dan biaya operasi dengan bobot di bawah; yang terbaik dapat disimpan sebagai skenario.",
   "ld.needDemand":
-    "Jalankan model permintaan terlebih dahulu: rancangan memakai perjalanan dari proses permintaan yang sudah selesai.",
-  "ld.demandRun": "Proses permintaan",
-  "ld.runOption": "{date} · {zones} zona",
+    "Jalankan dulu simulasi penuh dengan «Jumlah penumpang»: rancangan memakai perjalanan model permintaannya.",
+  "ld.fromSimulation": "Perjalanan dari simulasi pada {date}.",
+  "ld.fromDemandRun": "Perjalanan dari proses permintaan pada {date}.",
   "ld.mode": "Moda trayek baru",
   "ld.existing": "Trayek jalan yang sudah digambar",
   "ld.keep": "Pertahankan dan tambah trayek baru",

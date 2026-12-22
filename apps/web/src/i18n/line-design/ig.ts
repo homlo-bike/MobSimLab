@@ -6,10 +6,11 @@ export const lineDesignIg = {
   "console.run.lineDesign": "Nhazi ụzọ",
   "ld.title": "Haziere ụzọ na oge n'etiti njem",
   "ld.intro":
-    "Na-atụ aro ụzọ ụdị bọs n'okporo ụzọ na oge n'etiti njem ha site na njem nke ọrụ ihe achọrọ mechara, n'ime oke ụgbọ ma ọ bụ ego ọrụ. A na-enye nhọrọ ọ bụla akara n'oge njem, mgbanwe, mkpuchi na ego ọrụ site na ịdị arọ dị n'okpuru; enwere ike ichekwa ndị kacha mma dịka ọnọdụ.",
-  "ld.needDemand": "Buru ụzọ mee ụdị ihe achọrọ: nhazi ahụ na-eji njem nke ọrụ ihe achọrọ mechara.",
-  "ld.demandRun": "Ọrụ ihe achọrọ",
-  "ld.runOption": "{date} · mpaghara {zones}",
+    "Na-atụ aro ụzọ ụdị bọs n'okporo ụzọ na oge n'etiti njem ha site na njem nke ụdị ihe achọrọ n'ime ịme ka ọ dị ka zuru ezu ikpeazụ, n'ime oke ụgbọ ma ọ bụ ego ọrụ. A na-enye nhọrọ ọ bụla akara n'oge njem, mgbanwe, mkpuchi na ego ọrụ site na ịdị arọ dị n'okpuru; enwere ike ichekwa ndị kacha mma dịka ọnọdụ.",
+  "ld.needDemand":
+    'Buru ụzọ gbaa ịme ka ọ dị ka zuru ezu na "Ọnụ ọgụgụ ndị njem": nhazi ahụ na-eji njem nke ụdị ihe achọrọ ya.',
+  "ld.fromSimulation": "Njem nke ịme ka ọ dị ka nke {date}.",
+  "ld.fromDemandRun": "Njem nke ọrụ ọchịchọ nke {date}.",
   "ld.mode": "Ụdị ụzọ ọhụrụ",
   "ld.existing": "Ụzọ okporo ụzọ esere ugbu a",
   "ld.keep": "Debe ha ma tinye ụzọ ọhụrụ",
