@@ -34,10 +34,15 @@ export interface DraftStore {
   remove(projectId: string, kind: DrawingKind, tab?: string): Promise<void>;
   /** The tabs open now, or null when the browser cannot tell (then every other tab's draft counts as left). */
   openTabs(): Promise<Set<string> | null>;
-  /** The changes dropped with Use theirs, one per kind (the latest). */
+  /** The changes dropped with Use theirs, or left by closed tabs behind a newer draft (one per kind and time). */
   discarded(projectId: string): Promise<DiscardedDraft[]>;
   putDiscarded(projectId: string, d: DiscardedDraft): Promise<void>;
-  removeDiscarded(projectId: string, kind: DrawingKind): Promise<void>;
+  removeDiscarded(projectId: string, d: DiscardedDraft): Promise<void>;
+  /**
+   * Purpose: run `fn` while no other tab runs it for the same project, so two tabs opening at once do not both take
+   * over the same drafts. Runs it at once when the browser has no Web Locks.
+   */
+  exclusive<T>(projectId: string, fn: () => Promise<T>): Promise<T>;
 }
 
 const DB = "mobsimlab-drafts";
@@ -51,7 +56,7 @@ export const DISCARDED_MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 const draftKey = (projectId: string, kind: string, tab?: string) =>
   tab ? `${projectId}/${kind}@${tab}` : `${projectId}/${kind}`;
 /** The key of dropped changes, outside the range of the project's drafts. */
-const discardedKey = (projectId: string, kind: string) => `discarded:${projectId}/${kind}`;
+const discardedKey = (projectId: string, d: DiscardedDraft) => `discarded:${projectId}/${d.kind}@${d.at}`;
 /** Every key that starts with `prefix`. */
 const startingWith = (prefix: string) => IDBKeyRange.bound(prefix, `${prefix}\uffff`);
 
@@ -67,7 +72,7 @@ function newTabId(): string {
 
 /** What this page needs of the browser's Web Locks. */
 interface Locks {
-  request(name: string, cb: () => Promise<void>): Promise<void>;
+  request<T>(name: string, cb: () => Promise<T>): Promise<T>;
   query(): Promise<{ held?: { name?: string }[] }>;
 }
 const locksOf = (): Locks | null => {
@@ -157,8 +162,12 @@ export function indexedDbDrafts(): DraftStore | null {
     remove: (projectId, kind, t) => write((s) => s.delete(draftKey(projectId, kind, t))),
     openTabs: openTabsByLocks,
     discarded: async (projectId) => (await read(startingWith(`discarded:${projectId}/`))) as DiscardedDraft[],
-    putDiscarded: (projectId, d) => write((s) => s.put(d, discardedKey(projectId, d.kind))),
-    removeDiscarded: (projectId, kind) => write((s) => s.delete(discardedKey(projectId, kind))),
+    putDiscarded: (projectId, d) => write((s) => s.put(d, discardedKey(projectId, d))),
+    removeDiscarded: (projectId, d) => write((s) => s.delete(discardedKey(projectId, d))),
+    exclusive: (projectId, fn) => {
+      const locks = locksOf();
+      return locks ? locks.request(`mobsimlab-drafts:${projectId}`, fn) : fn();
+    },
   };
 }
 
@@ -193,9 +202,10 @@ export function memoryDrafts(tab = "tab-1"): DraftStore & {
       [...dropped.entries()].filter(([k]) => k.startsWith(`discarded:${p}/`)).map(([, d]) => d),
     putDiscarded: async (p: string, d: DiscardedDraft) => {
       if (m.failWrites) throw new Error("QuotaExceededError");
-      dropped.set(discardedKey(p, d.kind), d);
+      dropped.set(discardedKey(p, d), d);
     },
-    removeDiscarded: async (p: string, k: DrawingKind) => void dropped.delete(discardedKey(p, k)),
+    removeDiscarded: async (p: string, d: DiscardedDraft) => void dropped.delete(discardedKey(p, d)),
+    exclusive: <T>(_p: string, fn: () => Promise<T>) => fn(),
   };
   return m;
 }
