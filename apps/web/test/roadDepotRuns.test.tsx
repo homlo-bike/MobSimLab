@@ -11,7 +11,7 @@ const LINE: RoadLineResult = {
   name: "Bus 1",
   mode: "bus",
   color: "#123456",
-  energy: "diesel",
+  energy: "battery",
   problem: null,
   notes: [],
   vehicles: 2,

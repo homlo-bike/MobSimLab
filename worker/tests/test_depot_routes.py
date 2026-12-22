@@ -201,17 +201,20 @@ def test_a_bus_takes_the_quickest_way_when_it_leaves_and_again_when_stuck_and_ke
     assert router.results()[0]["out_m"] == 200.0 and router.results()[0]["out_drawn_m"] == 900.0
 
 
-def test_a_way_found_in_traffic_never_crosses_another_yard_lane() -> None:
-    sumo = _Sumo(quickest=("a", "y", "c"))
+def test_only_the_street_part_of_a_depot_run_is_found_in_traffic() -> None:
+    sumo = _Sumo(quickest=("b", "y", "c"))
     r = DepotRun(vid="v", line=0, first_from_end=4, last_from_end=4)
     router = DepotRouter([r], yard={"y", "a"})
     sumo.stopped, sumo.speed = False, 5.0
     router.step(sumo, 10.0, 1.0)
-    # Quicker through the yard lane y, where buses may stand parked: it keeps its planned way.
-    assert sumo.route == ["a", "b", "c", "d", "e", "f"] and r.rerouted == 0 and r.routed
-    # Measured from where it leaves the yard (a) to the first stop's street.
+    # In the yard (a) it keeps its planned way.
+    assert sumo.asked == [] and not r.routed
+    # On the street (b): quicker through the yard lane y, where buses may stand parked, so not taken.
     sumo.index, sumo.road = 1, "b"
     router.step(sumo, 20.0, 1.0)
+    assert sumo.asked == [("b", "c")] and r.routed and r.rerouted == 0
+    assert sumo.route == ["a", "b", "c", "d", "e", "f"]
+    # Measured from where it left the yard (b) to the first stop's street.
     sumo.index, sumo.road = 2, "c"
     router.step(sumo, 30.0, 1.0)
     assert r.phase == "service" and r.out_m == 100.0

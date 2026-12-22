@@ -775,7 +775,8 @@ def drawn_lengths(
 
     out_m = in_m = None
     if out_edges:
-        on = circuit[m.at[out_at][0] :] if out_at and out_at in m.at else []
+        # Out of service along the circuit to its end, short of the first stop's street.
+        on = circuit[m.at[out_at][0] : m.end_at[0]] if out_at and out_at in m.at else []
         way = [e for e in joined(out_edges, on) if e not in yard]
         first = circuit[m.at[0][0]]
         if way and way[-1] == first:
