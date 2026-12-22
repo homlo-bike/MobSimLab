@@ -228,16 +228,6 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
-- id: foi-tfl-gov-uk-london-underground
-  title: London Underground
-  publisher: foi.tfl.gov.uk
-  url: https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: higer-ireland-azure-12
   title: Azure 12
   publisher: Higer Ireland (distributor)
@@ -1127,6 +1117,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: transport-for-london-rolling-stock-data-sheet-2009-tube-stock
+  title: Rolling Stock Data Sheet, 2009 Tube Stock, Victoria line (January 2011)
+  publisher: Transport for London
+  url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: transport-for-london-s-stock-information-sheet-july-2010
+  title: S Stock information sheet (July 2010)
+  publisher: Transport for London
+  url: https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: transport-infrastruc-trams-and-depots
   title: Trams and Depots
   publisher: Transport Infrastructure Ireland
