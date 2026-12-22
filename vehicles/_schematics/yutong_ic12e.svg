@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12660 3500">
+<title>Yutong IC12E (2026 battery-electric intercity bus)</title>
+<g transform="translate(12660 3500) scale(-1 1)">
+<defs><clipPath id="yutong_ic12e-c0"><path d="M120,-380 L40,-520 L0,-800 L0,-3050 C0,-3230 90,-3300 330,-3300 L12400,-3300 C12580,-3290 12660,-3200 12660,-3050 L12660,-500 L12590,-380 Z"/></clipPath></defs>
+<path d="M1400,-3300 L1550,-3500 L11600,-3500 L11900,-3300 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#yutong_ic12e-c0)">
+<rect x="-50" y="-3550" width="12760" height="3200" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1250 L330,-1250 L330,-3200 L-50,-3200 Z" fill="#1f2a36"/>
+<path d="M1450,-3200 L12710,-3200 L12710,-1550 L3200,-1550 C2900,-1550 2800,-1600 2700,-1700 C2500,-1150 2000,-1150 1500,-1500 Z" fill="#1f2a36"/>
+<rect x="-50" y="-650" width="12760" height="270" fill="#5b6670"/>
+</g>
+<line x1="2750" x2="2750" y1="-3200" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="4500" x2="4500" y1="-3200" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="6300" x2="6300" y1="-3200" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="8100" x2="8100" y1="-3200" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="11900" x2="11900" y1="-3200" y2="-1560" stroke="#111111" stroke-width="40"/>
+<rect x="3700" y="-1350" width="1400" height="650" fill="none" stroke="#1f2933" stroke-width="25"/>
+<rect x="5200" y="-1350" width="1400" height="650" fill="none" stroke="#1f2933" stroke-width="25"/>
+<path d="M120,-380 L40,-520 L0,-800 L0,-3050 C0,-3230 90,-3300 330,-3300 L12400,-3300 C12580,-3290 12660,-3200 12660,-3050 L12660,-500 L12590,-380 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M30,-1050 L360,-980 L360,-880 L30,-920 Z" fill="#cfd4d9"/>
+<path d="M2260,-500 A580,580 0 0 1 3420,-500 Z" fill="#1b1b1b"/>
+<circle cx="2840" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2840" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="2840" cy="-500" r="100" fill="#3a3a3a"/>
+<path d="M8640,-500 A580,580 0 0 1 9800,-500 Z" fill="#1b1b1b"/>
+<circle cx="9220" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="9220" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="9220" cy="-500" r="100" fill="#3a3a3a"/>
+<rect x="370" y="-3100" width="1050" height="2720" fill="#3a4656"/>
+<rect x="410" y="-3060" width="970" height="2640" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="470" y="-3000" width="850" height="1562" fill="#1f2a36"/>
+<rect x="310" y="-380" width="1170" height="40" fill="#e8b400"/>
+<rect x="7100" y="-2900" width="1000" height="2520" fill="#3a4656"/>
+<rect x="7140" y="-2860" width="440" height="2440" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="7200" y="-2800" width="320" height="1438" fill="#1f2a36"/>
+<rect x="7620" y="-2860" width="440" height="2440" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="7680" y="-2800" width="320" height="1438" fill="#1f2a36"/>
+<line x1="7600" x2="7600" y1="-2900" y2="-380" stroke="#111111" stroke-width="25"/>
+<rect x="7040" y="-380" width="1120" height="40" fill="#e8b400"/>
+</g>
+</svg>
