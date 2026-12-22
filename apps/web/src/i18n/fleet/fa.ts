@@ -97,4 +97,9 @@ export const fleetFa = {
   "fleet.deleteUnit": "حذف وسیلهٔ ناوگان {number}",
   "fleet.unknownVehicle": "وسیله دیگر در دسترس نیست",
   "fleet.sideViewAlt": "نمای جانبی {name}",
+  "fleet.sideViewOpen": "بزرگ‌نمایی {name}",
+  "fleet.sideViewSize": "طول {length} · ارتفاع {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · ارتفاع {height}",
+  "fleet.sideViewLength": "طول {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

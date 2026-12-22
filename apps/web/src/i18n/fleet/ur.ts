@@ -98,4 +98,9 @@ export const fleetUr = {
   "fleet.deleteUnit": "بیڑا گاڑی {number} حذف کریں",
   "fleet.unknownVehicle": "گاڑی اب دستیاب نہیں",
   "fleet.sideViewAlt": "{name} کا سائیڈ ویو",
+  "fleet.sideViewOpen": "{name} بڑا کریں",
+  "fleet.sideViewSize": "لمبائی {length} · اونچائی {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · اونچائی {height}",
+  "fleet.sideViewLength": "لمبائی {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

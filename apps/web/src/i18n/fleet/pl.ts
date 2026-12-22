@@ -98,4 +98,9 @@ export const fleetPl = {
   "fleet.deleteUnit": "Usuń pojazd taboru {number}",
   "fleet.unknownVehicle": "Pojazd nie jest już dostępny",
   "fleet.sideViewAlt": "Widok z boku: {name}",
+  "fleet.sideViewOpen": "Powiększ: {name}",
+  "fleet.sideViewSize": "Długość {length} · wysokość {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · wysokość {height}",
+  "fleet.sideViewLength": "Długość {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

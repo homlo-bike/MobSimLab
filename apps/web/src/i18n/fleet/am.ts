@@ -97,4 +97,9 @@ export const fleetAm = {
   "fleet.deleteUnit": "ተሽከርካሪ {number} ሰርዝ",
   "fleet.unknownVehicle": "ተሽከርካሪው ከእንግዲህ አይገኝም",
   "fleet.sideViewAlt": "የ{name} የጎን እይታ",
+  "fleet.sideViewOpen": "{name} አስፋ",
+  "fleet.sideViewSize": "ርዝመት {length} · ቁመት {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · ቁመት {height}",
+  "fleet.sideViewLength": "ርዝመት {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

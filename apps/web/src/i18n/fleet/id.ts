@@ -97,4 +97,9 @@ export const fleetId = {
   "fleet.deleteUnit": "Hapus kendaraan armada {number}",
   "fleet.unknownVehicle": "Kendaraan tidak tersedia lagi",
   "fleet.sideViewAlt": "Tampak samping {name}",
+  "fleet.sideViewOpen": "Perbesar {name}",
+  "fleet.sideViewSize": "Panjang {length} · tinggi {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · tinggi {height}",
+  "fleet.sideViewLength": "Panjang {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

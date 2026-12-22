@@ -98,4 +98,9 @@ export const fleetKo = {
   "fleet.deleteUnit": "차량 {number} 삭제",
   "fleet.unknownVehicle": "더 이상 사용할 수 없는 차량",
   "fleet.sideViewAlt": "{name} 측면도",
+  "fleet.sideViewOpen": "{name} 확대",
+  "fleet.sideViewSize": "길이 {length} · 높이 {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · 높이 {height}",
+  "fleet.sideViewLength": "길이 {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

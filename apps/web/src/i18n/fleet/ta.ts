@@ -98,4 +98,9 @@ export const fleetTa = {
   "fleet.deleteUnit": "தொகுப்பு வாகனம் {number} ஐ நீக்கு",
   "fleet.unknownVehicle": "வாகனம் இனி கிடைக்காது",
   "fleet.sideViewAlt": "{name} பக்கத் தோற்றம்",
+  "fleet.sideViewOpen": "{name} பெரிதாக்கு",
+  "fleet.sideViewSize": "நீளம் {length} · உயரம் {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · உயரம் {height}",
+  "fleet.sideViewLength": "நீளம் {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

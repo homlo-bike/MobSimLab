@@ -97,4 +97,9 @@ export const fleetHi = {
   "fleet.deleteUnit": "बेड़ा वाहन {number} हटाएँ",
   "fleet.unknownVehicle": "वाहन अब उपलब्ध नहीं है",
   "fleet.sideViewAlt": "{name} का पार्श्व दृश्य",
+  "fleet.sideViewOpen": "{name} बड़ा करें",
+  "fleet.sideViewSize": "लंबाई {length} · ऊँचाई {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · ऊँचाई {height}",
+  "fleet.sideViewLength": "लंबाई {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

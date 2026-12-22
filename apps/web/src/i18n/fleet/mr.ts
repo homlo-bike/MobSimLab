@@ -98,4 +98,9 @@ export const fleetMr = {
   "fleet.deleteUnit": "ताफा वाहन {number} हटवा",
   "fleet.unknownVehicle": "वाहन आता उपलब्ध नाही",
   "fleet.sideViewAlt": "{name} चे बाजूचे दृश्य",
+  "fleet.sideViewOpen": "{name} मोठे करा",
+  "fleet.sideViewSize": "लांबी {length} · उंची {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · उंची {height}",
+  "fleet.sideViewLength": "लांबी {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

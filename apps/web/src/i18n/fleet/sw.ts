@@ -98,4 +98,9 @@ export const fleetSw = {
   "fleet.deleteUnit": "Futa gari la kundi {number}",
   "fleet.unknownVehicle": "Gari halipatikani tena",
   "fleet.sideViewAlt": "Mwonekano wa pembeni wa {name}",
+  "fleet.sideViewOpen": "Kuza {name}",
+  "fleet.sideViewSize": "Urefu {length} · kimo {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · kimo {height}",
+  "fleet.sideViewLength": "Urefu {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;
