@@ -658,3 +658,14 @@ html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
     transform: translateX(-50%);
   }
 }
+
+/* A sideways-scrolling strip of tabs (shell/scrollFade.ts): the edge that hides more tabs fades out. */
+.scroll-fade[data-more-right] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+.scroll-fade[data-more-left] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
+}
+.scroll-fade[data-more-left][data-more-right] {
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}

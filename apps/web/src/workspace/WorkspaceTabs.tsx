@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useI18n } from "../i18n/i18n";
+import { useScrollFade } from "../shell/scrollFade";
 import type { Tab } from "../shell/route";
 
 /** What both rows of tabs are given. */
@@ -48,11 +49,14 @@ export function TopTabs({ projectId, tabs, tab, onTab, label, icon }: TabsProps)
 /** Purpose: the project's tabs along the bottom (phones). */
 export function BottomTabs({ tabs, tab, onTab, label, icon }: Omit<TabsProps, "projectId">) {
   const { t } = useI18n();
+  // Each tab keeps room for its name; more tabs than fit scroll sideways instead of cutting their names short.
+  const strip = useScrollFade(tab);
   return (
     <nav
+      ref={strip}
       aria-label={t("tab.label")}
       data-tour="tabs"
-      className="flex h-16 shrink-0 border-t border-slate-200 bg-white md:hidden"
+      className="scroll-fade flex h-16 shrink-0 overflow-x-auto overscroll-x-contain border-t border-slate-200 bg-white md:hidden"
     >
       {tabs.map((x) => (
         <button
@@ -61,7 +65,7 @@ export function BottomTabs({ tabs, tab, onTab, label, icon }: Omit<TabsProps, "p
           aria-current={tab === x ? "page" : undefined}
           data-tour={`tab-${x}`}
           onClick={() => onTab(x)}
-          className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${tab === x ? "text-blue-700" : "text-slate-500"}`}
+          className={`flex min-w-[4.5rem] flex-1 shrink-0 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${tab === x ? "text-blue-700" : "text-slate-500"}`}
         >
           {icon(x, 22)}
           <span className="max-w-full truncate px-0.5">{label(x)}</span>
@@ -86,8 +90,12 @@ export function ViewSwitch<T extends string>({
   views: readonly { id: T; label: string; chosen: boolean; disabled?: string }[];
   onChoose: (id: T) => void;
 }) {
+  const strip = useScrollFade(views.find((v) => v.chosen)?.id);
   return (
-    <div className="shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5">
+    <div
+      ref={strip}
+      className="scroll-fade shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5"
+    >
       <div className="seg w-max min-w-full" role="tablist" aria-label={label}>
         {views.map((v) => (
           <button

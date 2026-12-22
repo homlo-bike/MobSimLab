@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HOVER_DELAY_MS, HoverLabel } from "../src/shell/HoverLabel";
+import { HOLD_DELAY_MS, HOVER_DELAY_MS, HoverLabel } from "../src/shell/HoverLabel";
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -66,11 +66,41 @@ describe("HoverLabel", () => {
     expect(label()).toBeNull();
   });
 
-  it("ignores touch and buttons with text", () => {
+  it("ignores a passing finger and buttons with text", () => {
     page();
     fireEvent.pointerOver(screen.getByRole("button", { name: "Close" }), { pointerType: "touch" });
     fireEvent.pointerOver(screen.getByRole("button", { name: "Save" }), { pointerType: "mouse" });
     act(() => vi.advanceTimersByTime(HOVER_DELAY_MS));
+    expect(label()).toBeNull();
+  });
+
+  it("shows the label when a finger holds an icon button, without pressing it", () => {
+    page();
+    const close = screen.getByRole("button", { name: "Close" });
+    const pressed = vi.fn();
+    close.addEventListener("click", pressed);
+    fireEvent.pointerDown(close, { pointerType: "touch" });
+    act(() => vi.advanceTimersByTime(HOLD_DELAY_MS));
+    expect(label()?.textContent).toBe("Close");
+    fireEvent.pointerUp(close, { pointerType: "touch" });
+    fireEvent.pointerOut(close, { pointerType: "touch" });
+    fireEvent.click(close);
+    expect(pressed).not.toHaveBeenCalled();
+    expect(label()).not.toBeNull();
+    act(() => vi.advanceTimersByTime(2000));
+    expect(label()).toBeNull();
+  });
+
+  it("lets a short tap press the button without a label", () => {
+    page();
+    const close = screen.getByRole("button", { name: "Close" });
+    const pressed = vi.fn();
+    close.addEventListener("click", pressed);
+    fireEvent.pointerDown(close, { pointerType: "touch" });
+    fireEvent.pointerUp(close, { pointerType: "touch" });
+    fireEvent.click(close);
+    act(() => vi.advanceTimersByTime(HOLD_DELAY_MS));
+    expect(pressed).toHaveBeenCalledTimes(1);
     expect(label()).toBeNull();
   });
 });
