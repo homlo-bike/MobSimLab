@@ -103,4 +103,22 @@ describe("HoverLabel", () => {
     expect(pressed).toHaveBeenCalledTimes(1);
     expect(label()).toBeNull();
   });
+
+  it("presses the button on a later click after a hold that ended without one", () => {
+    page();
+    const close = screen.getByRole("button", { name: "Close" });
+    const pressed = vi.fn();
+    close.addEventListener("click", pressed);
+    fireEvent.pointerDown(close, { pointerType: "touch" });
+    act(() => vi.advanceTimersByTime(HOLD_DELAY_MS));
+    fireEvent.pointerUp(close, { pointerType: "touch" });
+    act(() => vi.advanceTimersByTime(1000));
+    fireEvent.click(close);
+    expect(pressed).toHaveBeenCalledTimes(1);
+    fireEvent.pointerDown(close, { pointerType: "touch" });
+    act(() => vi.advanceTimersByTime(HOLD_DELAY_MS));
+    fireEvent.pointerCancel(close, { pointerType: "touch" });
+    fireEvent.click(close);
+    expect(pressed).toHaveBeenCalledTimes(2);
+  });
 });

@@ -6,6 +6,8 @@ export const HOVER_DELAY_MS = 2000;
 export const HOLD_DELAY_MS = 500;
 /** How long the label stays after the finger lifts from a hold. */
 const HOLD_SHOWN_MS = 1500;
+/** How long after the finger lifts the click that ends a hold is still taken for it. */
+const HOLD_CLICK_MS = 400;
 
 /** The label an icon button shows: `data-hover-label` when the hover text adds a shortcut, else its aria-label. */
 function labelOf(el: HTMLElement): string {
@@ -86,6 +88,8 @@ export function HoverLabel() {
       if (!el) return;
       target = el;
       timer = setTimeout(() => {
+        // Only a hold that shows a label keeps the button from being pressed.
+        if (!labelOf(el) || !el.isConnected) return;
         held = el;
         show(el);
       }, HOLD_DELAY_MS);
@@ -93,8 +97,16 @@ export function HoverLabel() {
     const onUp = (e: PointerEvent) => {
       if (e.pointerType !== "touch" || !target) return;
       clearTimeout(timer);
-      if (held) timer = setTimeout(hide, HOLD_SHOWN_MS);
-      else target = null;
+      if (held) {
+        timer = setTimeout(hide, HOLD_SHOWN_MS);
+        // The click that ends the hold comes right after the finger lifts; a later click is a real press.
+        const was = held;
+        setTimeout(() => held === was && (held = null), HOLD_CLICK_MS);
+      } else target = null;
+    };
+    const onCancel = () => {
+      held = null;
+      hide();
     };
     const onClick = (e: MouseEvent) => {
       if (!held || !(e.target instanceof Node) || !held.contains(e.target)) return;
@@ -110,7 +122,7 @@ export function HoverLabel() {
     document.addEventListener("pointerout", onOut);
     document.addEventListener("pointerdown", onDown, true);
     document.addEventListener("pointerup", onUp, true);
-    document.addEventListener("pointercancel", hide, true);
+    document.addEventListener("pointercancel", onCancel, true);
     document.addEventListener("click", onClick, true);
     document.addEventListener("contextmenu", onMenu, true);
     document.addEventListener("focusin", onFocusIn);
@@ -124,7 +136,7 @@ export function HoverLabel() {
       document.removeEventListener("pointerout", onOut);
       document.removeEventListener("pointerdown", onDown, true);
       document.removeEventListener("pointerup", onUp, true);
-      document.removeEventListener("pointercancel", hide, true);
+      document.removeEventListener("pointercancel", onCancel, true);
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("contextmenu", onMenu, true);
       document.removeEventListener("focusin", onFocusIn);
