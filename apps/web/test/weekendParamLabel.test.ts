@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { translate } from "../src/i18n/i18n";
 import type { MessageKey } from "../src/i18n/messages";
 import { projectReport } from "../src/server/assumptionsReport";
+import { preferencesChange } from "../src/server/preferencesEdit";
 import {
   englishParamLabel,
   FRIDAY_SATURDAY,
@@ -56,6 +57,16 @@ describe("ridership shares named after the project's weekend", () => {
     expect(sun?.label).toBe("Ridership: riders on a Friday as a share of a weekday's");
     const plain = projectReport({ values: {} }, ["tram"]);
     expect(plain.lines.find((l) => l.param === SUN)?.label).toBe(SUN_EN);
+  });
+
+  it("gives the agents' preferences reads and search the same names", () => {
+    const syria = { values: {}, calendar: { weekend: { rest: 5, second: 6 } } };
+    const read = preferencesChange(syria, { action: "read", keys: [SUN] });
+    expect(read.params?.[0]?.label).toBe("Ridership: riders on a Friday as a share of a weekday's");
+    const found = preferencesChange(syria, { action: "read", search: "friday" });
+    expect(found.params?.map((p) => p.key)).toContain(SUN);
+    const plain = preferencesChange({ values: {} }, { action: "read", keys: [SUN] });
+    expect(plain.params?.[0]?.label).toBe(SUN_EN);
   });
 
   it("has the day placeholder in every language", () => {
