@@ -5,7 +5,7 @@ day type and the whole service day. It chains the engines the Sim Lab already ha
 
 * ``ridership`` first, when the run has a demand model input (the API adds it when *Ridership* is on): the
   four-step demand model (``demand/model.py``) on the project's zones and published lines, its quick mode
-  (``demand/quick.py``) in a test of one period. Its whole result is saved as the part ``ridership``
+  (``demand/quick.py``) in a test of one period. Its whole result is saved as the part ``ridership-result``
   and its summary (``RIDERSHIP_SUMMARY``) kept as the simulation's ``ridership``; when the model refuses its
   input, the rest runs without it and ``ridership_note`` says why.
 * ``calendar``: the rail service of each day type over its service day, with the weather variants, expanded
@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -47,8 +48,15 @@ KernelFactory = Callable[..., CapacityKernel]
 RoadRunner = Callable[[Any, Any, list[str], Any], tuple[str, dict[str, Any], bytes | None]]
 
 #: What the simulation's result keeps of the Ridership step's demand model result; the whole is the part
-#: ``ridership``.
+#: ``ridership-result``.
 RIDERSHIP_SUMMARY = ("version", "uncalibrated", "zones_count", "totals", "notes", "quick", "calibration")
+
+#: Name a saved part must have (db/migrations/0041_simulation_runs.sql, ``run_replay_part.part``): a word, a
+#: hyphen and a name; the database refuses any other, and the step that saves it fails.
+PART_NAME = re.compile(r"^[a-z]+-[a-z0-9_]{1,40}$")
+
+#: The part that keeps the Ridership step's whole demand model result.
+RIDERSHIP_PART = "ridership-result"
 
 #: Saves a part of the run (its name and gzipped JSON) as soon as its step is done.
 SavePart = Callable[[str, bytes], None]
@@ -252,9 +260,9 @@ def run_simulation(
                     return "stopped", result
                 # The whole result is a part of its own; the simulation's result keeps the summary, so each
                 # progress report of the later steps stays small.
-                save_part("ridership", gzip.compress(json.dumps(found).encode()))
-                if "ridership" not in result["parts"]:
-                    result["parts"].append("ridership")
+                save_part(RIDERSHIP_PART, gzip.compress(json.dumps(found).encode()))
+                if RIDERSHIP_PART not in result["parts"]:
+                    result["parts"].append(RIDERSHIP_PART)
                 result["ridership"] = {k: found[k] for k in RIDERSHIP_SUMMARY if k in found}
         elif kind == "calendar":
             outcome, cal = run_calendar(
