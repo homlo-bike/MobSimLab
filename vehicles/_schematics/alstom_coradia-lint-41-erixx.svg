@@ -47,12 +47,18 @@
 <rect x="9090" y="150" width="300" height="510" fill="#5b6670" stroke="#222222" stroke-width="20"/>
 <rect x="9500" y="220" width="300" height="440" fill="#5b6670" stroke="#222222" stroke-width="20"/>
 <rect x="15540" y="300" width="2680" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25" rx="150"/>
-<rect x="3140" y="3540" width="3000" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="3940" y="3390" width="1400" height="350" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3640" cy="3920" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3640" cy="3920" r="150" fill="#8a8a8a"/>
-<circle cx="5640" cy="3920" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5640" cy="3920" r="150" fill="#8a8a8a"/>
+<defs><g id="alstom_coradia-lint-41-erixx-bogie1">
+<circle cx="-1000" cy="3920" r="405" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1000" cy="3920" r="405" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-300" y="3660" width="600" height="320" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="-450" y="3240" width="900" height="400" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1280,3450 L-670,3450 L-360,3620 L360,3620 L670,3450 L1280,3450 L1280,3730 L710,3730 L360,4030 L-360,4030 L-710,3730 L-1280,3730 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1230" y="3720" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1000" cy="3920" r="126" fill="#8a8a8a"/>
+<rect x="770" y="3720" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1000" cy="3920" r="126" fill="#8a8a8a"/>
+</g></defs>
+<use href="#alstom_coradia-lint-41-erixx-bogie1" x="4640"/>
 </g>
 <g transform="matrix(-1 0 0 1 41810 0)">
 <clipPath id="alstom_coradia-lint-41-erixx-c2"><path d="M900,3690 L880,2920 L1000,2440 L1300,1740 L1700,1090 L2200,640 L2470,490 L3940,490 L3940,660 L20425,660 Q20625,660 20625,860 L20625,3240 L17300,3240 L17000,3820 L9800,3820 L9500,3240 L2000,3240 L1700,3690 Z"/></clipPath>
@@ -100,16 +106,17 @@
 <rect x="9090" y="150" width="300" height="510" fill="#5b6670" stroke="#222222" stroke-width="20"/>
 <rect x="9500" y="220" width="300" height="440" fill="#5b6670" stroke="#222222" stroke-width="20"/>
 <rect x="15540" y="300" width="2680" height="360" fill="#9aa0a6" stroke="#222222" stroke-width="25" rx="150"/>
-<rect x="3140" y="3540" width="3000" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="3940" y="3390" width="1400" height="350" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3640" cy="3920" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3640" cy="3920" r="150" fill="#8a8a8a"/>
-<circle cx="5640" cy="3920" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5640" cy="3920" r="150" fill="#8a8a8a"/>
+<use href="#alstom_coradia-lint-41-erixx-bogie1" x="4640"/>
 </g>
-<rect x="18980" y="3540" width="3850" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19480" cy="3920" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19480" cy="3920" r="150" fill="#8a8a8a"/>
-<circle cx="22330" cy="3920" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22330" cy="3920" r="150" fill="#8a8a8a"/>
+<defs><g id="alstom_coradia-lint-41-erixx-bogie2">
+<circle cx="-1425" cy="3920" r="405" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1425" cy="3920" r="405" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3240" width="900" height="400" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1705,3450 L-1095,3450 L-785,3620 L785,3620 L1095,3450 L1705,3450 L1705,3730 L1135,3730 L785,4030 L-785,4030 L-1135,3730 L-1705,3730 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1655" y="3720" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1425" cy="3920" r="126" fill="#8a8a8a"/>
+<rect x="1195" y="3720" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1425" cy="3920" r="126" fill="#8a8a8a"/>
+</g></defs>
+<use href="#alstom_coradia-lint-41-erixx-bogie2" x="20905"/>
 </svg>

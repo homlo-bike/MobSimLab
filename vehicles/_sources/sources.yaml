@@ -399,6 +399,16 @@
   kind: primary
   date: '2026-08-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca
+  title: Reference for the Siemens Class 185 (3-car) side view
+  publisher: eversholtrail.co.uk
+  url: https://eversholtrail.co.uk/fleet/class-185/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: expats-cz-portland-streetcar
   title: Portland Streetcar
   publisher: expats.cz

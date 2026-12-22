@@ -54,16 +54,18 @@
 <line x1="12625" y1="160" x2="12625" y2="50" stroke="#222222" stroke-width="25"/>
 <line x1="12925" y1="160" x2="12925" y2="50" stroke="#222222" stroke-width="25"/>
 <line x1="13225" y1="160" x2="13225" y2="50" stroke="#222222" stroke-width="25"/>
-<rect x="1875" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2225" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2225" cy="3290" r="140" fill="#8a8a8a"/>
-<circle cx="4825" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4825" cy="3290" r="140" fill="#8a8a8a"/>
-<rect x="16910" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="17260" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="17260" cy="3290" r="140" fill="#8a8a8a"/>
-<circle cx="19860" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19860" cy="3290" r="140" fill="#8a8a8a"/>
+<defs><g id="siemens_class-185-bogie1">
+<circle cx="-1300" cy="3290" r="405" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="3290" r="405" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="2730" width="900" height="280" rx="130" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1580,2820 L-970,2820 L-660,2990 L660,2990 L970,2820 L1580,2820 L1580,3100 L1010,3100 L660,3400 L-660,3400 L-1010,3100 L-1580,3100 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1530" y="3090" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1300" cy="3290" r="126" fill="#8a8a8a"/>
+<rect x="1070" y="3090" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1300" cy="3290" r="126" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_class-185-bogie1" x="3525"/>
+<use href="#siemens_class-185-bogie1" x="18560"/>
 </g>
 <g transform="translate(23760 0)">
 <clipPath id="siemens_class-185-c2"><path d="M675,180 L23081,180 Q23531,180 23531,630 L23531,2730 L225,2730 L225,630 Q225,180 675,180 Z"/></clipPath>
@@ -113,16 +115,8 @@
 <line x1="12625" y1="160" x2="12625" y2="50" stroke="#222222" stroke-width="25"/>
 <line x1="12925" y1="160" x2="12925" y2="50" stroke="#222222" stroke-width="25"/>
 <line x1="13225" y1="160" x2="13225" y2="50" stroke="#222222" stroke-width="25"/>
-<rect x="1875" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2225" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2225" cy="3290" r="140" fill="#8a8a8a"/>
-<circle cx="4825" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4825" cy="3290" r="140" fill="#8a8a8a"/>
-<rect x="18581" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="18931" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="18931" cy="3290" r="140" fill="#8a8a8a"/>
-<circle cx="21531" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21531" cy="3290" r="140" fill="#8a8a8a"/>
+<use href="#siemens_class-185-bogie1" x="3525"/>
+<use href="#siemens_class-185-bogie1" x="20231"/>
 </g>
 <g transform="translate(47516 0)">
 <clipPath id="siemens_class-185-c3"><path d="M675,180 L22460,180 C23060,180 23340,430 23430,880 L23580,2210 L23580,2730 L225,2730 L225,630 Q225,180 675,180 Z"/></clipPath>
@@ -177,15 +171,7 @@
 <line x1="12625" y1="160" x2="12625" y2="50" stroke="#222222" stroke-width="25"/>
 <line x1="12925" y1="160" x2="12925" y2="50" stroke="#222222" stroke-width="25"/>
 <line x1="13225" y1="160" x2="13225" y2="50" stroke="#222222" stroke-width="25"/>
-<rect x="1875" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2225" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2225" cy="3290" r="140" fill="#8a8a8a"/>
-<circle cx="4825" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4825" cy="3290" r="140" fill="#8a8a8a"/>
-<rect x="16910" y="2960" width="3300" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="17260" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="17260" cy="3290" r="140" fill="#8a8a8a"/>
-<circle cx="19860" cy="3290" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19860" cy="3290" r="140" fill="#8a8a8a"/>
+<use href="#siemens_class-185-bogie1" x="3525"/>
+<use href="#siemens_class-185-bogie1" x="18560"/>
 </g>
 </svg>

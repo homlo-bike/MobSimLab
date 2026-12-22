@@ -69,64 +69,80 @@
         {
           "length": 18.68,
           "wheels": [
-            5.0,
-            14.28
+            3.19,
+            6.19,
+            13.09,
+            16.09
           ],
           "joint": "coupler"
         },
         {
           "length": 25.9,
           "wheels": [
-            3.45,
-            22.45
+            2.2,
+            4.7,
+            21.2,
+            23.7
           ],
           "joint": "coupler"
         },
         {
           "length": 25.9,
           "wheels": [
-            3.45,
-            22.45
+            2.2,
+            4.7,
+            21.2,
+            23.7
           ],
           "joint": "coupler"
         },
         {
           "length": 25.9,
           "wheels": [
-            3.45,
-            22.45
+            2.2,
+            4.7,
+            21.2,
+            23.7
           ],
           "joint": "coupler"
         },
         {
           "length": 25.9,
           "wheels": [
-            3.45,
-            22.45
+            2.2,
+            4.7,
+            21.2,
+            23.7
           ],
           "joint": "coupler"
         },
         {
           "length": 25.9,
           "wheels": [
-            3.45,
-            22.45
+            2.2,
+            4.7,
+            21.2,
+            23.7
           ],
           "joint": "coupler"
         },
         {
           "length": 25.9,
           "wheels": [
-            3.45,
-            22.45
+            2.2,
+            4.7,
+            21.2,
+            23.7
           ],
           "joint": "coupler"
         },
         {
           "length": 26.5,
           "wheels": [
-            3.0,
-            22.0
+            1.75,
+            4.25,
+            20.75,
+            23.25
           ]
         }
       ],
@@ -287,7 +303,8 @@
       "https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf",
       "https://assets.new.siemens.com/siemens/assets/api/uuid:ab1e5333-84c6-4a40-84ad-ad60781ef609/siemens-mobility-viaggio-comfort-railjet-en.pdf",
       "https://de.wikipedia.org/wiki/Railjet_1._Generation",
-      "https://en.wikipedia.org/wiki/Railjet"
+      "https://en.wikipedia.org/wiki/Railjet",
+      "https://de.wikipedia.org/wiki/Siemens_ES64U2"
     ],
     "review": {
       "result": "approved",

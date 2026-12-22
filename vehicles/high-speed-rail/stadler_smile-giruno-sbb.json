@@ -77,59 +77,90 @@
         {
           "length": 22.025,
           "wheels": [
-            5.5
+            4.125,
+            6.875,
+            20.9
           ],
-          "joint": "jacobs"
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 17.05,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            1.125,
+            15.925
+          ],
+          "joint": "coupler"
         },
         {
           "length": 22.025,
           "wheels": [
-            16.525
+            1.125,
+            15.15,
+            17.9
           ]
         }
       ],
@@ -297,7 +328,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Eleven-car EC250 multi-system unit. 405 seats (117 first / 288 second class) per the Stadler sheet (Wikipedia: 117 / 286), plus 17 dining-car seats not counted; total = seats (no standing figure published). Max. output at wheel 6,000 kW (Wikipedia: 4,800 kW continuous). 250 km/h maximum; approved for 200 km/h on Swiss lines in single formation. Floor 940 mm low-floor / 1,200 mm high-floor; level boarding at P55 and P76 platforms. Unladen weight 380 t (Wikipedia).",

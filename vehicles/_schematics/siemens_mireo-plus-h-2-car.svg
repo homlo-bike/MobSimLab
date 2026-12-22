@@ -33,12 +33,16 @@
 <rect x="8600" y="20" width="5100" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="13700" y="20" width="4600" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="18300" y="20" width="4740" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3765" y="3500" width="3150" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="4640" y="3300" width="1400" height="300" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4215" cy="3825" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4215" cy="3825" r="150" fill="#8a8a8a"/>
-<circle cx="6465" cy="3825" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6465" cy="3825" r="150" fill="#8a8a8a"/>
+<defs><g id="siemens_mireo-plus-h-2-car-bogie1">
+<rect x="-425" y="3565" width="850" height="320" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="-450" y="3100" width="900" height="445" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1405,3355 L-795,3355 L-485,3525 L485,3525 L795,3355 L1405,3355 L1405,3635 L835,3635 L485,3935 L-485,3935 L-835,3635 L-1405,3635 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<circle cx="-1125" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="-1125" cy="3825" r="128" fill="#8a8a8a"/>
+<circle cx="1125" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1125" cy="3825" r="128" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_mireo-plus-h-2-car-bogie1" x="5340"/>
 </g>
 <g transform="matrix(-1 0 0 1 46560 0)">
 <clipPath id="siemens_mireo-plus-h-2-car-c2"><path d="M90,3270 L90,2870 L210,2410 L550,1720 L1130,1030 L1700,510 L2050,320 L3200,340 L3220,650 L22840,650 Q23040,650 23040,850 L23040,3100 L20450,3100 L20150,3530 L11570,3530 L11270,3100 L3000,3100 L2850,3560 L900,3690 Z"/></clipPath>
@@ -76,16 +80,15 @@
 <rect x="8600" y="20" width="5100" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="13700" y="20" width="4600" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="18300" y="20" width="4740" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3765" y="3500" width="3150" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="4640" y="3300" width="1400" height="300" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4215" cy="3825" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4215" cy="3825" r="150" fill="#8a8a8a"/>
-<circle cx="6465" cy="3825" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6465" cy="3825" r="150" fill="#8a8a8a"/>
+<use href="#siemens_mireo-plus-h-2-car-bogie1" x="5340"/>
 </g>
-<rect x="21520" y="3500" width="3500" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="21970" cy="3825" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21970" cy="3825" r="150" fill="#8a8a8a"/>
-<circle cx="24570" cy="3825" r="425" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="24570" cy="3825" r="150" fill="#8a8a8a"/>
+<defs><g id="siemens_mireo-plus-h-2-car-bogie2">
+<rect x="-450" y="3100" width="900" height="445" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1580,3355 L-970,3355 L-660,3525 L660,3525 L970,3355 L1580,3355 L1580,3635 L1010,3635 L660,3935 L-660,3935 L-1010,3635 L-1580,3635 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<circle cx="-1300" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="-1300" cy="3825" r="128" fill="#8a8a8a"/>
+<circle cx="1300" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="3825" r="128" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_mireo-plus-h-2-car-bogie2" x="23270"/>
 </svg>

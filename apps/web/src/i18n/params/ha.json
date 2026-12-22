@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo ɗaya",
     "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa",
     "road.passenger_load_share": "Kwaikwayon hanya: rabon wuraren abin hawa da ke cike a matsakaici, don nauyinsa yayin tafiya",
+    "road.traction_efficiency": "Kwaikwayon hanya: kason ƙarfin abin hawa da ke kaiwa tayoyi yayin da yake ƙara gudu",
     "road.passenger_mass_kg": "Kwaikwayon hanya: nauyin fasinja ɗaya",
     "analysis.suggest_speed_kmh": "Shawarwarin hanyoyi: saurin bas na zane tsakanin tashoshi",
     "analysis.suggest_detour": "Shawarwarin hanyoyi: tsawon hanyar zane a tituna idan aka kwatanta da tsawonta a miƙe",

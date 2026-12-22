@@ -35,16 +35,20 @@
 <rect x="23646" y="1250" width="430" height="820" fill="#1f2a36" rx="120"/>
 <rect x="23411" y="2880" width="900" height="40" fill="#e8b400"/>
 <rect x="6500" y="60" width="15950" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3485" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3810" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3810" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="6660" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6660" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19832" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20157" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20157" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="23007" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23007" cy="3620" r="150" fill="#8a8a8a"/>
+<defs><g id="hitachi_frecciarossa-1000-bogie1">
+<clipPath id="hitachi_frecciarossa-1000-bg2"><rect x="-100000" y="3490" width="400000" height="690"/></clipPath>
+<g clip-path="url(#hitachi_frecciarossa-1000-bg2)">
+<circle cx="-1425" cy="3620" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1425" cy="3620" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<path d="M-1705,3150 L-1095,3150 L-785,3320 L785,3320 L1095,3150 L1705,3150 L1705,3430 L1135,3430 L785,3730 L-785,3730 L-1135,3430 L-1705,3430 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1655" y="3420" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1425" cy="3620" r="130" fill="#8a8a8a"/>
+<rect x="1195" y="3420" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1425" cy="3620" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="5235"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21582"/>
 </g>
 <g transform="translate(25250 0)">
 <clipPath id="hitachi_frecciarossa-1000-c2"><path d="M550,130 L24700,130 Q24950,130 24950,380 L24950,3490 L300,3490 L300,380 Q300,130 550,130 Z"/></clipPath>
@@ -80,16 +84,8 @@
 <polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
 <polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
 <rect x="19813" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="5378" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5378" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19511" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19836" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19836" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="22686" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22686" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="3953"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21261"/>
 </g>
 <g transform="translate(50500 0)">
 <clipPath id="hitachi_frecciarossa-1000-c3"><path d="M550,130 L24700,130 Q24950,130 24950,380 L24950,3490 L300,3490 L300,380 Q300,130 550,130 Z"/></clipPath>
@@ -120,16 +116,8 @@
 <rect x="16684" y="1250" width="430" height="820" fill="#1f2a36" rx="120"/>
 <rect x="16449" y="2880" width="900" height="40" fill="#e8b400"/>
 <rect x="2800" y="60" width="19650" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="5378" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5378" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19511" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19836" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19836" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="22686" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22686" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="3953"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21261"/>
 </g>
 <g transform="translate(75750 0)">
 <clipPath id="hitachi_frecciarossa-1000-c4"><path d="M550,130 L24700,130 Q24950,130 24950,380 L24950,3490 L300,3490 L300,380 Q300,130 550,130 Z"/></clipPath>
@@ -165,16 +153,8 @@
 <polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
 <polyline points="19363,260 21863,150 20313,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
 <rect x="19813" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="5378" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5378" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19511" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19836" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19836" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="22686" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22686" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="3953"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21261"/>
 </g>
 <g transform="translate(101000 0)">
 <clipPath id="hitachi_frecciarossa-1000-c5"><path d="M550,130 L24700,130 Q24950,130 24950,380 L24950,3490 L300,3490 L300,380 Q300,130 550,130 Z"/></clipPath>
@@ -210,16 +190,8 @@
 <polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
 <polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
 <rect x="3930" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="5378" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5378" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19511" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19836" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19836" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="22686" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22686" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="3953"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21261"/>
 </g>
 <g transform="translate(126250 0)">
 <clipPath id="hitachi_frecciarossa-1000-c6"><path d="M550,130 L24700,130 Q24950,130 24950,380 L24950,3490 L300,3490 L300,380 Q300,130 550,130 Z"/></clipPath>
@@ -250,16 +222,8 @@
 <rect x="23824" y="1250" width="430" height="820" fill="#1f2a36" rx="120"/>
 <rect x="23589" y="2880" width="900" height="40" fill="#e8b400"/>
 <rect x="2800" y="60" width="19650" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="5378" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5378" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19511" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19836" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19836" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="22686" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22686" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="3953"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21261"/>
 </g>
 <g transform="translate(151500 0)">
 <clipPath id="hitachi_frecciarossa-1000-c7"><path d="M550,130 L24700,130 Q24950,130 24950,380 L24950,3490 L300,3490 L300,380 Q300,130 550,130 Z"/></clipPath>
@@ -295,16 +259,8 @@
 <polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#222222" stroke-width="110" stroke-linejoin="round"/>
 <polyline points="3480,260 5980,150 4430,60" fill="none" stroke="#9aa0a6" stroke-width="70" stroke-linejoin="round"/>
 <rect x="3930" y="15" width="1200" height="35" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
-<rect x="2203" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2528" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2528" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="5378" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5378" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19511" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19836" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19836" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="22686" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22686" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="3953"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21261"/>
 </g>
 <g transform="matrix(-1 0 0 1 202000 0)">
 <clipPath id="hitachi_frecciarossa-1000-c8"><path d="M140,3380 L285,2847 L570,2580 L855,2390 L1140,2240 L1424,2080 L1709,1850 L1994,1640 L2280,1500 L2563,1345 L2850,1195 L3130,1050 L3420,950 L3700,830 L3990,710 L4270,570 L4560,430 L4840,340 L5130,230 L5410,170 L5700,130 L24700,130 Q24950,130 24950,380 L24950,3490 L3420,3490 L3420,3830 L900,3830 L534,3820 L214,3606 Z"/></clipPath>
@@ -334,15 +290,7 @@
 <rect x="23646" y="1250" width="430" height="820" fill="#1f2a36" rx="120"/>
 <rect x="23411" y="2880" width="900" height="40" fill="#e8b400"/>
 <rect x="6500" y="60" width="15950" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3485" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3810" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3810" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="6660" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6660" cy="3620" r="150" fill="#8a8a8a"/>
-<rect x="19832" y="3420" width="3500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20157" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20157" cy="3620" r="150" fill="#8a8a8a"/>
-<circle cx="23007" cy="3620" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23007" cy="3620" r="150" fill="#8a8a8a"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="5235"/>
+<use href="#hitachi_frecciarossa-1000-bogie1" x="21582"/>
 </g>
 </svg>

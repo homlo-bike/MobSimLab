@@ -30,16 +30,18 @@
 <line x1="20273" y1="548" x2="20273" y2="148" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="12493" y="20" width="1200" height="98" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <path d="M8200,3268 L8600,3918 L14600,3918 L15000,3268 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="3250" y="3388" width="3900" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3850" cy="3758" r="485.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3850" cy="3758" r="160" fill="#8a8a8a"/>
-<circle cx="6550" cy="3758" r="485.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6550" cy="3758" r="160" fill="#8a8a8a"/>
-<rect x="15743" y="3388" width="3900" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="16343" cy="3758" r="485.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="16343" cy="3758" r="160" fill="#8a8a8a"/>
-<circle cx="19043" cy="3758" r="485.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19043" cy="3758" r="160" fill="#8a8a8a"/>
+<defs><g id="siemens_venture-via-rail-bogie1">
+<circle cx="-1350" cy="3768" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1350" cy="3768" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3268" width="900" height="220" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1630,3298 L-1020,3298 L-710,3468 L710,3468 L1020,3298 L1630,3298 L1630,3578 L1060,3578 L710,3878 L-710,3878 L-1060,3578 L-1630,3578 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1580" y="3568" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1350" cy="3768" r="130" fill="#8a8a8a"/>
+<rect x="1120" y="3568" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1350" cy="3768" r="130" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_venture-via-rail-bogie1" x="5200"/>
+<use href="#siemens_venture-via-rail-bogie1" x="17693"/>
 <clipPath id="siemens_venture-via-rail-c2"><path d="M22393,218 L47101,218 Q47401,218 47401,518 L47401,3268 L22093,3268 L22093,518 Q22093,218 22393,218 Z"/></clipPath>
 <g clip-path="url(#siemens_venture-via-rail-c2)">
 <rect x="22043" y="158" width="25408" height="4110" fill="#8A8D8F" class="line-colour"/>
@@ -63,16 +65,18 @@
 <rect x="45869" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="46101" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="45869" y="2972" width="864" height="40" fill="#e8b400"/>
-<rect x="23829" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="24429" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="24429" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="26929" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="26929" cy="3808" r="160" fill="#8a8a8a"/>
-<rect x="41965" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="42565" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="42565" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="45065" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="45065" cy="3808" r="160" fill="#8a8a8a"/>
+<defs><g id="siemens_venture-via-rail-bogie2">
+<circle cx="-1250" cy="3818" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1250" cy="3818" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3268" width="900" height="270" rx="125" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1530,3348 L-920,3348 L-610,3518 L610,3518 L920,3348 L1530,3348 L1530,3628 L960,3628 L610,3928 L-610,3928 L-960,3628 L-1530,3628 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1480" y="3618" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1250" cy="3818" r="130" fill="#8a8a8a"/>
+<rect x="1020" y="3618" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1250" cy="3818" r="130" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_venture-via-rail-bogie2" x="25679"/>
+<use href="#siemens_venture-via-rail-bogie2" x="43815"/>
 <clipPath id="siemens_venture-via-rail-c3"><path d="M48301,218 L73009,218 Q73309,218 73309,518 L73309,3268 L48001,3268 L48001,518 Q48001,218 48301,218 Z"/></clipPath>
 <g clip-path="url(#siemens_venture-via-rail-c3)">
 <rect x="47951" y="158" width="25408" height="4110" fill="#8A8D8F" class="line-colour"/>
@@ -96,16 +100,8 @@
 <rect x="71777" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="72009" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="71777" y="2972" width="864" height="40" fill="#e8b400"/>
-<rect x="49737" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="50337" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="50337" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="52837" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="52837" cy="3808" r="160" fill="#8a8a8a"/>
-<rect x="67873" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="68473" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="68473" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="70973" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="70973" cy="3808" r="160" fill="#8a8a8a"/>
+<use href="#siemens_venture-via-rail-bogie2" x="51587"/>
+<use href="#siemens_venture-via-rail-bogie2" x="69723"/>
 <clipPath id="siemens_venture-via-rail-c4"><path d="M74209,218 L98917,218 Q99217,218 99217,518 L99217,3268 L73909,3268 L73909,518 Q73909,218 74209,218 Z"/></clipPath>
 <g clip-path="url(#siemens_venture-via-rail-c4)">
 <rect x="73859" y="158" width="25408" height="4110" fill="#8A8D8F" class="line-colour"/>
@@ -129,16 +125,8 @@
 <rect x="97685" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="97917" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="97685" y="2972" width="864" height="40" fill="#e8b400"/>
-<rect x="75645" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="76245" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="76245" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="78745" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="78745" cy="3808" r="160" fill="#8a8a8a"/>
-<rect x="93781" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="94381" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="94381" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="96881" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="96881" cy="3808" r="160" fill="#8a8a8a"/>
+<use href="#siemens_venture-via-rail-bogie2" x="77495"/>
+<use href="#siemens_venture-via-rail-bogie2" x="95631"/>
 <clipPath id="siemens_venture-via-rail-c5"><path d="M100117,218 L124825,218 Q125125,218 125125,518 L125125,3268 L99817,3268 L99817,518 Q99817,218 100117,218 Z"/></clipPath>
 <g clip-path="url(#siemens_venture-via-rail-c5)">
 <rect x="99767" y="158" width="25408" height="4110" fill="#8A8D8F" class="line-colour"/>
@@ -162,16 +150,8 @@
 <rect x="123593" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="123825" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="123593" y="2972" width="864" height="40" fill="#e8b400"/>
-<rect x="101553" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="102153" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="102153" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="104653" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="104653" cy="3808" r="160" fill="#8a8a8a"/>
-<rect x="119689" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="120289" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="120289" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="122789" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="122789" cy="3808" r="160" fill="#8a8a8a"/>
+<use href="#siemens_venture-via-rail-bogie2" x="103403"/>
+<use href="#siemens_venture-via-rail-bogie2" x="121539"/>
 <clipPath id="siemens_venture-via-rail-c6"><path d="M126025,218 L148733,218 C148983,218 149083,338 149183,518 L150733,2368 C150883,2568 150913,2768 150913,2968 L150913,3268 L125725,3268 L125725,518 Q125725,218 126025,218 Z"/></clipPath>
 <g clip-path="url(#siemens_venture-via-rail-c6)">
 <rect x="125675" y="158" width="25708" height="4110" fill="#8A8D8F" class="line-colour"/>
@@ -194,14 +174,6 @@
 <rect x="126393" y="1022" width="864" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="126625" y="1222" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="126393" y="2972" width="864" height="40" fill="#e8b400"/>
-<rect x="127047" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="127647" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="127647" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="130147" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="130147" cy="3808" r="160" fill="#8a8a8a"/>
-<rect x="145183" y="3388" width="3700" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="145783" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="145783" cy="3808" r="160" fill="#8a8a8a"/>
-<circle cx="148283" cy="3808" r="435.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="148283" cy="3808" r="160" fill="#8a8a8a"/>
+<use href="#siemens_venture-via-rail-bogie2" x="128897"/>
+<use href="#siemens_venture-via-rail-bogie2" x="147033"/>
 </svg>

@@ -11554,6 +11554,28 @@
                                       "minimum": 0,
                                       "maximum": 200
                                     },
+                                    "accel_ms2": {
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 3
+                                    },
+                                    "decel_ms2": {
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 5
+                                    },
+                                    "wheel_power_kw": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 1,
+                                          "maximum": 2000
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
                                     "sections": {
                                       "minItems": 1,
                                       "maxItems": 12,
@@ -12987,6 +13009,28 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "maximum": 200
+                                        },
+                                        "accel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 3
+                                        },
+                                        "decel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 5
+                                        },
+                                        "wheel_power_kw": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
                                         },
                                         "sections": {
                                           "minItems": 1,
@@ -15647,6 +15691,28 @@
                                           "minimum": 0,
                                           "maximum": 200
                                         },
+                                        "accel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 3
+                                        },
+                                        "decel_ms2": {
+                                          "type": "number",
+                                          "minimum": 0.1,
+                                          "maximum": 5
+                                        },
+                                        "wheel_power_kw": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
                                         "sections": {
                                           "minItems": 1,
                                           "maxItems": 12,
@@ -17081,6 +17147,28 @@
                                               "minimum": 0,
                                               "maximum": 200
                                             },
+                                            "accel_ms2": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 3
+                                            },
+                                            "decel_ms2": {
+                                              "type": "number",
+                                              "minimum": 0.1,
+                                              "maximum": 5
+                                            },
+                                            "wheel_power_kw": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "number",
+                                                  "minimum": 1,
+                                                  "maximum": 2000
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
                                             "sections": {
                                               "minItems": 1,
                                               "maxItems": 12,
@@ -17856,7 +17944,7 @@
           "Simulation runs"
         ],
         "summary": "A saved part of a simulation's replay",
-        "description": "The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "The movement of a day type (`movement-<day type>`), a street peak's replay (`road-<peak>`) or the demand model's result of the Ridership step (`ridership-result`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {

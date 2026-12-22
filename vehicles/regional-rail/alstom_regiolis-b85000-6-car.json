@@ -59,38 +59,52 @@
         {
           "length": 21.179,
           "wheels": [
-            3.0
-          ],
-          "joint": "jacobs"
-        },
-        {
-          "length": 16.343,
-          "wheels": [],
-          "joint": "jacobs"
-        },
-        {
-          "length": 16.343,
-          "wheels": [
-            13.868
+            1.85,
+            4.15,
+            20.254
           ],
           "joint": "coupler"
         },
         {
           "length": 16.343,
           "wheels": [
-            2.475
+            0.925,
+            15.418
           ],
-          "joint": "jacobs"
+          "joint": "coupler"
         },
         {
           "length": 16.343,
-          "wheels": [],
-          "joint": "jacobs"
+          "wheels": [
+            0.925,
+            12.718,
+            15.018
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.343,
+          "wheels": [
+            1.325,
+            3.625,
+            15.418
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.343,
+          "wheels": [
+            0.925,
+            15.418
+          ],
+          "joint": "coupler"
         },
         {
           "length": 21.179,
           "wheels": [
-            18.179
+            0.925,
+            17.029,
+            19.329
           ]
         }
       ],
@@ -226,7 +240,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Six-car bi-mode, dual-voltage (1.5 kV DC / 25 kV 50 Hz) Régiolis in the Intercités B 85000 version: 269 seats including 35 first class; total = seats (no standing figure published). Length, width and height are the infobox values for six-car Régiolis. Maximum speed 160 km/h (200 km/h optional). Double doors 1,300 mm wide. Diesel engines MAN D26, 338 kW each (number per set not stated); electric traction power not stated. First commercial Régiolis service 22 April 2014 (family).",

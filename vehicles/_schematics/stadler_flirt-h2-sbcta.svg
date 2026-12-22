@@ -69,12 +69,18 @@
 <rect x="8520" y="62" width="2240" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="10800" y="202" width="2650" height="650" fill="#7d848c" stroke="#222222" stroke-width="25"/>
 <rect x="16900" y="92" width="4000" height="130" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3900" y="3512" width="3500" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="4850" y="3312" width="1600" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4400" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4400" cy="3912" r="150" fill="#8a8a8a"/>
-<circle cx="6900" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6900" cy="3912" r="150" fill="#8a8a8a"/>
+<defs><g id="stadler_flirt-h2-sbcta-bogie1">
+<circle cx="-1250" cy="3912" r="385" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1250" cy="3912" r="385" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-550" y="3652" width="1100" height="310" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="-450" y="3052" width="900" height="580" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1530,3442 L-920,3442 L-610,3612 L610,3612 L920,3442 L1530,3442 L1530,3722 L960,3722 L610,4022 L-610,4022 L-960,3722 L-1530,3722 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1480" y="3712" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1250" cy="3912" r="120" fill="#8a8a8a"/>
+<rect x="1020" y="3712" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1250" cy="3912" r="120" fill="#8a8a8a"/>
+</g></defs>
+<use href="#stadler_flirt-h2-sbcta-bogie1" x="5650"/>
 </g>
 <g transform="matrix(-1 0 0 1 51500 0)">
 <clipPath id="stadler_flirt-h2-sbcta-c3"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
@@ -105,21 +111,21 @@
 <rect x="8520" y="62" width="2240" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="10800" y="202" width="2650" height="650" fill="#7d848c" stroke="#222222" stroke-width="25"/>
 <rect x="16900" y="92" width="4000" height="130" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3900" y="3512" width="3500" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="4850" y="3312" width="1600" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4400" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4400" cy="3912" r="150" fill="#8a8a8a"/>
-<circle cx="6900" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6900" cy="3912" r="150" fill="#8a8a8a"/>
+<use href="#stadler_flirt-h2-sbcta-bogie1" x="5650"/>
 </g>
-<rect x="19440" y="3512" width="3700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19940" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19940" cy="3912" r="150" fill="#8a8a8a"/>
-<circle cx="22640" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22640" cy="3912" r="150" fill="#8a8a8a"/>
-<rect x="28360" y="3512" width="3700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="28860" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="28860" cy="3912" r="150" fill="#8a8a8a"/>
-<circle cx="31560" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="31560" cy="3912" r="150" fill="#8a8a8a"/>
+<defs><g id="stadler_flirt-h2-sbcta-bogie2">
+<clipPath id="stadler_flirt-h2-sbcta-bg3"><rect x="-100000" y="3482" width="400000" height="930"/></clipPath>
+<g clip-path="url(#stadler_flirt-h2-sbcta-bg3)">
+<circle cx="-1350" cy="3912" r="385" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1350" cy="3912" r="385" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3482" width="900" height="150" rx="65" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1630,3442 L-1020,3442 L-710,3612 L710,3612 L1020,3442 L1630,3442 L1630,3722 L1060,3722 L710,4022 L-710,4022 L-1060,3722 L-1630,3722 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1580" y="3712" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1350" cy="3912" r="120" fill="#8a8a8a"/>
+<rect x="1120" y="3712" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1350" cy="3912" r="120" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#stadler_flirt-h2-sbcta-bogie2" x="21290"/>
+<use href="#stadler_flirt-h2-sbcta-bogie2" x="30210"/>
 </svg>

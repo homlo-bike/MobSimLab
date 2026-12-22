@@ -153,46 +153,24 @@
 <rect x="1725" y="95" width="7000" height="350" fill="#9aa0a6" rx="100" stroke="#222222" stroke-width="40"/>
 <rect x="4725" y="0" width="500" height="95" fill="#3a3a3a"/>
 </g>
-<rect x="1350" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="1850" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="1850" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="4150" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4150" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="105330" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="105830" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="105830" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="108130" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="108130" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="19754" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20254" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20254" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="22554" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22554" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="36547" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="37047" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="37047" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="39347" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="39347" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="70133" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="70633" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="70633" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="72933" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="72933" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="86926" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="87426" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="87426" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="89726" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="89726" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="50640" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="51140" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="51140" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="53440" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="53440" cy="3905" r="130" fill="#8a8a8a"/>
-<rect x="56040" y="3645" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="56540" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="56540" cy="3905" r="130" fill="#8a8a8a"/>
-<circle cx="58840" cy="3905" r="365.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="58840" cy="3905" r="130" fill="#8a8a8a"/>
+<defs><g id="alstom_regiolis-b85000-6-car-bogie1">
+<circle cx="-1150" cy="3915" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1150" cy="3915" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3445" width="900" height="190" rx="85" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1430,3445 L-820,3445 L-510,3615 L510,3615 L820,3445 L1430,3445 L1430,3725 L860,3725 L510,4025 L-510,4025 L-860,3725 L-1430,3725 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1380" y="3715" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1150" cy="3915" r="114" fill="#8a8a8a"/>
+<rect x="920" y="3715" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1150" cy="3915" r="114" fill="#8a8a8a"/>
+</g></defs>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="3000"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="106980"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="21404"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="38197"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="71783"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="88576"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="52290"/>
+<use href="#alstom_regiolis-b85000-6-car-bogie1" x="57690"/>
 <rect x="45294" y="105" width="2600" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="45594,85 47394,50 46194,30" fill="none" stroke="#222222" stroke-width="50"/>
 </svg>

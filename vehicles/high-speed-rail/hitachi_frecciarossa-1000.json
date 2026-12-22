@@ -78,64 +78,80 @@
         {
           "length": 24.95,
           "wheels": [
-            5.235,
-            21.582
+            3.81,
+            6.66,
+            20.157,
+            23.007
           ],
           "joint": "coupler"
         },
         {
           "length": 24.65,
           "wheels": [
-            3.653,
-            20.961
+            2.228,
+            5.078,
+            19.536,
+            22.386
           ],
           "joint": "coupler"
         },
         {
           "length": 24.65,
           "wheels": [
-            3.653,
-            20.961
+            2.228,
+            5.078,
+            19.536,
+            22.386
           ],
           "joint": "coupler"
         },
         {
           "length": 24.65,
           "wheels": [
-            3.653,
-            20.961
+            2.228,
+            5.078,
+            19.536,
+            22.386
           ],
           "joint": "coupler"
         },
         {
           "length": 24.65,
           "wheels": [
-            3.653,
-            20.961
+            2.228,
+            5.078,
+            19.536,
+            22.386
           ],
           "joint": "coupler"
         },
         {
           "length": 24.65,
           "wheels": [
-            3.653,
-            20.961
+            2.228,
+            5.078,
+            19.536,
+            22.386
           ],
           "joint": "coupler"
         },
         {
           "length": 24.65,
           "wheels": [
-            3.653,
-            20.961
+            2.228,
+            5.078,
+            19.536,
+            22.386
           ],
           "joint": "coupler"
         },
         {
           "length": 24.95,
           "wheels": [
-            3.368,
-            19.715
+            1.943,
+            4.793,
+            18.29,
+            21.14
           ]
         }
       ],
@@ -296,7 +312,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 3
+      "rounds": 1
     }
   },
   "notes": "Eight-car (4M4T) ETR 1000: 457 seats (10 Executive, 69 Business, 76 Premium, 300 Standard) plus 2 wheelchair places; total = seats (no standing figure published). maxSpeedKmh = 300 is the service speed; design commercial speed 360 km/h (Italian Wikipedia: homologated 360 km/h), design maximum 400 km/h. Length 202 m (202.02 m in the Italian article). Empty mass 454 t, in-service mass 501 t. Power 9.8 MW (up to 10 MW). 15 kV 16.7 Hz listed as not active, so not entered. 28 doors in total (per side not stated).",

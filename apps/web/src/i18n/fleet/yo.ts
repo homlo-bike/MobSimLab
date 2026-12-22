@@ -98,4 +98,9 @@ export const fleetYo = {
   "fleet.deleteUnit": "Pa ọkọ̀ àkójọ {number} rẹ́",
   "fleet.unknownVehicle": "Ọkọ̀ náà kò sí mọ́",
   "fleet.sideViewAlt": "Ìwò ẹ̀gbẹ́ {name}",
+  "fleet.sideViewOpen": "Fẹ {name} lójú",
+  "fleet.sideViewSize": "Gígùn {length} · gíga {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · gíga {height}",
+  "fleet.sideViewLength": "Gígùn {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

@@ -632,7 +632,13 @@ function LineEditor({
         </p>
       )}
       {train && (
-        <VehicleSideView vehicleId={train.id} name={train.name} lengthM={train.length_m} colour={l.color} />
+        <VehicleSideView
+          vehicleId={train.id}
+          name={train.name}
+          lengthM={train.length_m}
+          colour={l.color}
+          units={l.units}
+        />
       )}
 
       {train && l.stations.length > 0 && (

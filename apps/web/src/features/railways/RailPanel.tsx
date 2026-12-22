@@ -4,7 +4,7 @@ import { planFindings, useSimulationFindings } from "../capacity/simulationFindi
 import { ruleOfMessage } from "../../workspace/checkRules";
 import { useEngineText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
-import { signalById } from "./doc";
+import { platformCounts, signalById } from "./doc";
 import { railIssueFix } from "./railFixes";
 import { field, input, levelOpts, Num, Row, Section, Segmented } from "./panelControls";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
@@ -259,9 +259,14 @@ export function RailPanel(props: Props) {
             <Num
               label={t("rail.sidePlatforms")}
               unit=""
+              // A station needs a platform: without an island, at least one side platform.
+              min={props.stationOpts.islands > 0 ? 0 : 1}
               value={props.stationOpts.sides}
               onChange={(sides) =>
-                a.setStationOpts({ ...props.stationOpts, sides: Math.min(2, Math.round(sides)) })
+                a.setStationOpts({
+                  ...props.stationOpts,
+                  ...platformCounts(sides, props.stationOpts.islands),
+                })
               }
             />
           </Row>
@@ -271,7 +276,11 @@ export function RailPanel(props: Props) {
               unit=""
               value={props.stationOpts.islands}
               onChange={(islands) =>
-                a.setStationOpts({ ...props.stationOpts, islands: Math.min(4, Math.round(islands)) })
+                // Taking the last island away leaves a side platform, never 0 + 0.
+                a.setStationOpts({
+                  ...props.stationOpts,
+                  ...platformCounts(props.stationOpts.sides, islands),
+                })
               }
             />
           </Row>

@@ -58,11 +58,18 @@
 <rect x="10760" y="125" width="1750" height="390" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="12510" y="125" width="1740" height="390" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="14250" y="125" width="6650" height="390" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3630" y="3045" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4130" cy="3480" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4130" cy="3480" r="150" fill="#8a8a8a"/>
-<circle cx="6830" cy="3480" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6830" cy="3480" r="150" fill="#8a8a8a"/>
+<defs><g id="stadler_flirt-class-756-1-4-car-bogie1">
+<circle cx="-1350" cy="3480" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1350" cy="3480" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-650" y="3220" width="1300" height="560" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="-450" y="2995" width="900" height="205" rx="92" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1630,3010 L-1020,3010 L-710,3180 L710,3180 L1020,3010 L1630,3010 L1630,3290 L1060,3290 L710,3590 L-710,3590 L-1060,3290 L-1630,3290 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1580" y="3280" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1350" cy="3480" r="130" fill="#8a8a8a"/>
+<rect x="1120" y="3280" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1350" cy="3480" r="130" fill="#8a8a8a"/>
+</g></defs>
+<use href="#stadler_flirt-class-756-1-4-car-bogie1" x="5480"/>
 </g>
 <clipPath id="stadler_flirt-class-756-1-4-car-c3"><path d="M21470,715 Q21470,515 21670,515 L36330,515 Q36530,515 36530,715 L36530,2995 L36530,2995 L36230,3245 L22070,3245 L21770,2995 L21470,2995 Z"/></clipPath>
 <g clip-path="url(#stadler_flirt-class-756-1-4-car-c3)">
@@ -158,30 +165,20 @@
 <rect x="10760" y="125" width="1750" height="390" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="12510" y="125" width="1740" height="390" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="14250" y="125" width="6650" height="390" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
-<rect x="3630" y="3045" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4130" cy="3480" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4130" cy="3480" r="150" fill="#8a8a8a"/>
-<circle cx="6830" cy="3480" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6830" cy="3480" r="150" fill="#8a8a8a"/>
+<use href="#stadler_flirt-class-756-1-4-car-bogie1" x="5480"/>
 </g>
-<rect x="19360" y="3045" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19860" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19860" cy="3535" r="150" fill="#8a8a8a"/>
-<circle cx="22560" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22560" cy="3535" r="150" fill="#8a8a8a"/>
-<rect x="34930" y="3045" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="35430" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="35430" cy="3535" r="150" fill="#8a8a8a"/>
-<circle cx="38130" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="38130" cy="3535" r="150" fill="#8a8a8a"/>
-<rect x="42110" y="3045" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="42610" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="42610" cy="3535" r="150" fill="#8a8a8a"/>
-<circle cx="45310" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="45310" cy="3535" r="150" fill="#8a8a8a"/>
-<rect x="57660" y="3045" width="3700" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="58160" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="58160" cy="3535" r="150" fill="#8a8a8a"/>
-<circle cx="60860" cy="3535" r="380" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="60860" cy="3535" r="150" fill="#8a8a8a"/>
+<defs><g id="stadler_flirt-class-756-1-4-car-bogie2">
+<circle cx="-1350" cy="3535" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1350" cy="3535" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="2995" width="900" height="260" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1630,3065 L-1020,3065 L-710,3235 L710,3235 L1020,3065 L1630,3065 L1630,3345 L1060,3345 L710,3645 L-710,3645 L-1060,3345 L-1630,3345 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1580" y="3335" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1350" cy="3535" r="114" fill="#8a8a8a"/>
+<rect x="1120" y="3335" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1350" cy="3535" r="114" fill="#8a8a8a"/>
+</g></defs>
+<use href="#stadler_flirt-class-756-1-4-car-bogie2" x="21210"/>
+<use href="#stadler_flirt-class-756-1-4-car-bogie2" x="36780"/>
+<use href="#stadler_flirt-class-756-1-4-car-bogie2" x="43960"/>
+<use href="#stadler_flirt-class-756-1-4-car-bogie2" x="59510"/>
 </svg>

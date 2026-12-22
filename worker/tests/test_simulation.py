@@ -288,10 +288,10 @@ def test_full_simulation_runs_heat_days_on_the_capped_network() -> None:
 def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
     calls: list[Any] = []
 
-    def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
+    def ridership(rep: Any) -> tuple[str, dict[str, Any], None]:
         calls.append(rep)
         rep.report({"step": "skims"}, {})
-        return "done", {"totals": {"by_mode": {"transit": 1234.0}}, "lines": [{"id": "M1"}] * 50}
+        return "done", {"totals": {"by_mode": {"transit": 1234.0}}, "lines": [{"id": "M1"}] * 50}, None
 
     reporter = Reporter()
     parts: dict[str, bytes] = {}
@@ -303,8 +303,8 @@ def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
     assert result["steps_done"][0] == "ridership"
     # The result keeps the summary; the whole demand model result is a part of its own.
     assert result["ridership"] == {"totals": {"by_mode": {"transit": 1234.0}}}
-    assert "ridership" in result["parts"]
-    assert len(json.loads(gzip.decompress(parts["ridership"]))["lines"]) == 50
+    assert "ridership-result" in result["parts"]
+    assert len(json.loads(gzip.decompress(parts["ridership-result"]))["lines"]) == 50
     assert len(calls) == 1
     # The demand model's own progress shows inside the simulation's first step.
     assert any(s.get("key") == "ridership" and s.get("detail") == {"step": "skims"} for s in reporter.steps)
@@ -315,8 +315,8 @@ def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
 
 
 def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
-    def stopped(rep: Any) -> tuple[str, dict[str, Any]]:
-        return "stopped", {}
+    def stopped(rep: Any) -> tuple[str, dict[str, Any], None]:
+        return "stopped", {}, None
 
     outcome, paused = run_simulation(
         Factory(), "{}", settings(), Reporter(), lambda n, d: None, ridership=stopped
@@ -325,8 +325,8 @@ def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
     assert paused["steps_done"] == []
     assert paused["ridership"] is None
 
-    def done(rep: Any) -> tuple[str, dict[str, Any]]:
-        return "done", {"zones_count": 9}
+    def done(rep: Any) -> tuple[str, dict[str, Any], None]:
+        return "done", {"zones_count": 9}, None
 
     outcome, result = run_simulation(
         Factory(), "{}", settings(), Reporter(), lambda n, d: None, before=paused, ridership=done
@@ -343,7 +343,7 @@ def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
 
 
 def test_a_refused_demand_model_input_leaves_the_rest_of_the_simulation_to_run() -> None:
-    def refused(rep: Any) -> tuple[str, dict[str, Any]]:
+    def refused(rep: Any) -> tuple[str, dict[str, Any], None]:
         raise ValueError("zones: more than 5000")
 
     outcome, result = run_simulation(
@@ -353,3 +353,97 @@ def test_a_refused_demand_model_input_leaves_the_rest_of_the_simulation_to_run()
     assert result["ridership"] is None
     assert result["ridership_note"] == "zones: more than 5000"
     assert len(result["steps_done"]) == len(result["steps"])
+
+
+CARS = {
+    "zones": [{"id": "a", "lonlat": [8.5, 47.3]}, {"id": "b", "lonlat": [8.6, 47.4]}],
+    "periods": [
+        {"from_s": 0, "to_s": 7 * 3600, "trips": [[0, 1, 10.0]]},
+        {"from_s": 7 * 3600, "to_s": 9 * 3600, "trips": [[0, 1, 120.0]]},
+        {"from_s": 9 * 3600, "to_s": 15 * 3600, "trips": [[1, 0, 40.0]]},
+        {"from_s": 22 * 3600, "to_s": 24 * 3600, "trips": [[1, 0, 5.0]]},
+    ],
+}
+
+
+def test_the_street_peaks_drive_the_ridership_steps_car_trips() -> None:
+    def ridership(rep: Any) -> tuple[str, dict[str, Any], dict[str, Any]]:
+        return "done", {"zones_count": 2}, CARS
+
+    road, parts = Road(), {}
+    outcome, result = run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: parts.__setitem__(name, data),
+        road,
+        {"lines": [], "traffic": {"seed": 1}},
+        ["tile"],
+        ridership=ridership,
+    )
+    assert outcome == "done"
+    # Only the periods that overlap a street peak or its warm-up half an hour before are kept, and saved for a
+    # resumed run.
+    wanted = {"zones": CARS["zones"], "periods": CARS["periods"][:2]}
+    assert road.calls[0][1]["traffic"] == {"seed": 1, "matrix": wanted}
+    assert json.loads(gzip.decompress(parts["ridership-cars"])) == wanted
+    assert "ridership-cars" in result["parts"]
+
+    # A run paused after the Ridership step reads them back for its street peaks.
+    paused = result | {"steps_done": ["ridership"], "road": {}}
+    again = Road()
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: None,
+        again,
+        {"lines": []},
+        ["tile"],
+        before=paused,
+        ridership=ridership,
+        load_part=lambda name: parts.get(name),
+    )
+    assert again.calls[0][1]["traffic"] == {"matrix": wanted}
+
+    # A matrix of the scenario's own stays.
+    own = Road()
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: None,
+        own,
+        {"lines": [], "traffic": {"matrix": {"demand_run_id": "x"}}},
+        ["tile"],
+        ridership=ridership,
+    )
+    assert own.calls[0][1]["traffic"] == {"matrix": {"demand_run_id": "x"}}
+
+
+def test_every_part_name_is_one_the_database_takes() -> None:
+    """The database refuses a part whose name does not match its check (#819 saved ``ridership``)."""
+    from mobsim_worker.jobs.simulation import PART_NAME, RIDERSHIP_PART
+
+    road, parts = Road(), {}
+
+    def ridership(rep: Any) -> tuple[str, dict[str, Any], dict[str, Any]]:
+        return "done", {"zones_count": 1}, CARS
+
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: parts.__setitem__(name, data),
+        road,
+        {"lines": []},
+        ["tile"],
+        ridership=ridership,
+    )
+    assert RIDERSHIP_PART in parts
+    assert "ridership-cars" in parts
+    assert all(PART_NAME.match(name) for name in parts), sorted(parts)

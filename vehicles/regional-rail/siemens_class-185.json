@@ -83,6 +83,46 @@
       "sources": [
         "wp-british-rail-class-185"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.535,
+          "wheels": [
+            3.9,
+            6.5,
+            18.935,
+            21.535
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.306,
+          "wheels": [
+            2.0,
+            4.6,
+            18.706,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.535,
+          "wheels": [
+            2.0,
+            4.6,
+            17.035,
+            19.635
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
     }
   },
   "seats": {
@@ -208,7 +248,12 @@
       "https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/",
       "https://en.wikipedia.org/wiki/British_Rail_Class_185",
       "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
-    ]
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Seats 169 (15 first, 154 standard) plus 12 tip-up seats not counted. total = seats (no standing figure published). Weight is given as approx. 168.5 t. Power 1,683 kW = 3 × 561 kW engines.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

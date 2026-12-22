@@ -31,16 +31,21 @@
 <rect x="12225" y="3100" width="4000" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="4577" y="180" width="3000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="5077,160 6877,110 5677,80" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="19650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19950" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="22550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22550" cy="3555" r="145" fill="#8a8a8a"/>
-<rect x="2050" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2350" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2350" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="4950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3555" r="145" fill="#8a8a8a"/>
+<defs><g id="hitachi_class-800-0-bogie1">
+<clipPath id="hitachi_class-800-0-bg2"><rect x="-100000" y="3100" width="400000" height="1000"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-bg2)">
+<circle cx="-1300" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3100" width="900" height="175" rx="78" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1580,3085 L-970,3085 L-660,3255 L660,3255 L970,3085 L1580,3085 L1580,3365 L1010,3365 L660,3665 L-660,3665 L-1010,3365 L-1580,3365 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1530" y="3355" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1300" cy="3555" r="130" fill="#8a8a8a"/>
+<rect x="1070" y="3355" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1300" cy="3555" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#hitachi_class-800-0-bogie1" x="21250"/>
+<use href="#hitachi_class-800-0-bogie1" x="3650"/>
 </g>
 <g transform="translate(25850 0)">
 <clipPath id="hitachi_class-800-0-c2"><path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
@@ -71,16 +76,8 @@
 <line x1="14500" y1="3100" x2="14500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
 <line x1="15500" y1="3100" x2="15500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="12100" y="140" width="1800" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<rect x="2650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2950" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="5550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5550" cy="3555" r="145" fill="#8a8a8a"/>
-<rect x="20150" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20450" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20450" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="23050" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23050" cy="3555" r="145" fill="#8a8a8a"/>
+<use href="#hitachi_class-800-0-bogie1" x="4250"/>
+<use href="#hitachi_class-800-0-bogie1" x="21750"/>
 </g>
 <g transform="translate(51850 0)">
 <clipPath id="hitachi_class-800-0-c3"><path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
@@ -111,16 +108,8 @@
 <line x1="14500" y1="3100" x2="14500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
 <line x1="15500" y1="3100" x2="15500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="12100" y="140" width="1800" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<rect x="2650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2950" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="5550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5550" cy="3555" r="145" fill="#8a8a8a"/>
-<rect x="20150" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20450" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20450" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="23050" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23050" cy="3555" r="145" fill="#8a8a8a"/>
+<use href="#hitachi_class-800-0-bogie1" x="4250"/>
+<use href="#hitachi_class-800-0-bogie1" x="21750"/>
 </g>
 <g transform="translate(77850 0)">
 <clipPath id="hitachi_class-800-0-c4"><path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
@@ -151,16 +140,8 @@
 <line x1="14500" y1="3100" x2="14500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
 <line x1="15500" y1="3100" x2="15500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="12100" y="140" width="1800" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<rect x="2650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2950" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="5550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5550" cy="3555" r="145" fill="#8a8a8a"/>
-<rect x="20150" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20450" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20450" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="23050" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23050" cy="3555" r="145" fill="#8a8a8a"/>
+<use href="#hitachi_class-800-0-bogie1" x="4250"/>
+<use href="#hitachi_class-800-0-bogie1" x="21750"/>
 </g>
 <g transform="translate(103850 0)">
 <clipPath id="hitachi_class-800-0-c5"><path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
@@ -189,15 +170,7 @@
 <rect x="8225" y="3100" width="4000" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="4577" y="180" width="3000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="5077,160 6877,110 5677,80" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="19650" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19950" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="22550" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22550" cy="3555" r="145" fill="#8a8a8a"/>
-<rect x="2050" y="3250" width="3200" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2350" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2350" cy="3555" r="145" fill="#8a8a8a"/>
-<circle cx="4950" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3555" r="145" fill="#8a8a8a"/>
+<use href="#hitachi_class-800-0-bogie1" x="21250"/>
+<use href="#hitachi_class-800-0-bogie1" x="3650"/>
 </g>
 </svg>

@@ -43,16 +43,20 @@
 <rect x="19989" y="810" width="400" height="500" fill="#1f2a36" rx="50"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="12739" y="80" width="9000" height="170" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
-<rect x="18889" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19189" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19189" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="21689" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21689" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="1389" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="1689" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="1689" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="4189" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4189" cy="3415" r="145" fill="#8a8a8a"/>
+<defs><g id="crrc_crh6a-8-car-bogie1">
+<clipPath id="crrc_crh6a-8-car-bg2"><rect x="-100000" y="3110" width="400000" height="850"/></clipPath>
+<g clip-path="url(#crrc_crh6a-8-car-bg2)">
+<circle cx="-1250" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1250" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<path d="M-1530,2945 L-920,2945 L-610,3115 L610,3115 L920,2945 L1530,2945 L1530,3225 L960,3225 L610,3525 L-610,3525 L-960,3225 L-1530,3225 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1480" y="3215" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1250" cy="3415" r="130" fill="#8a8a8a"/>
+<rect x="1020" y="3215" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1250" cy="3415" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#crrc_crh6a-8-car-bogie1" x="20439"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="2939"/>
 </g>
 <g transform="translate(25239 0)">
 <clipPath id="crrc_crh6a-8-car-c2"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -86,16 +90,8 @@
 <rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
-<rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="5077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5077" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="19777" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20077" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="22577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="3827"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="21327"/>
 </g>
 <g transform="translate(50393 0)">
 <clipPath id="crrc_crh6a-8-car-c3"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -129,16 +125,8 @@
 <rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
-<rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="5077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5077" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="19777" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20077" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="22577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="3827"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="21327"/>
 </g>
 <g transform="translate(75546 0)">
 <clipPath id="crrc_crh6a-8-car-c4"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -173,16 +161,8 @@
 <rect x="11077" y="140" width="3000" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="11577,120 13377,80 12177,50" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
-<rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="5077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5077" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="19777" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20077" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="22577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="3827"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="21327"/>
 </g>
 <g transform="translate(100700 0)">
 <clipPath id="crrc_crh6a-8-car-c5"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -216,16 +196,8 @@
 <rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
-<rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="5077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5077" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="19777" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20077" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="22577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="3827"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="21327"/>
 </g>
 <g transform="translate(125854 0)">
 <clipPath id="crrc_crh6a-8-car-c6"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -260,16 +232,8 @@
 <rect x="11077" y="140" width="3000" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="11577,120 13377,80 12177,50" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
-<rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="5077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5077" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="19777" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20077" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="22577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="3827"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="21327"/>
 </g>
 <g transform="translate(151007 0)">
 <clipPath id="crrc_crh6a-8-car-c7"><path d="M550,250 L24604,250 Q24904,250 24904,550 L24904,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -303,16 +267,8 @@
 <rect x="19473" y="2610" width="1000" height="40" fill="#e8b400"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="9577" y="90" width="6000" height="160" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
-<rect x="2277" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2577" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="5077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5077" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="19777" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20077" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20077" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="22577" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22577" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="3827"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="21327"/>
 </g>
 <g transform="translate(176161 0)">
 <clipPath id="crrc_crh6a-8-car-c8"><path d="M550,250 L22239,250 C22939,250 23339,380 23589,610 L24389,1710 C24839,1960 25159,2260 25209,2610 C25239,2910 25039,3160 24539,3240 L23739,3110 L250,3110 L250,550 Q250,250 550,250 Z"/></clipPath>
@@ -350,15 +306,7 @@
 <rect x="19989" y="810" width="400" height="500" fill="#1f2a36" rx="50"/>
 <rect x="2750" y="130" width="2600" height="120" fill="#9aa0a6" rx="60" stroke="#222222" stroke-width="40"/>
 <rect x="12739" y="80" width="9000" height="170" fill="#9aa0a6" rx="80" stroke="#222222" stroke-width="40"/>
-<rect x="18889" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19189" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19189" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="21689" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21689" cy="3415" r="145" fill="#8a8a8a"/>
-<rect x="1389" y="3140" width="3100" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="1689" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="1689" cy="3415" r="145" fill="#8a8a8a"/>
-<circle cx="4189" cy="3415" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4189" cy="3415" r="145" fill="#8a8a8a"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="20439"/>
+<use href="#crrc_crh6a-8-car-bogie1" x="2939"/>
 </g>
 </svg>

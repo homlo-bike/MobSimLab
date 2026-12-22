@@ -20,14 +20,14 @@ siemens-velaro-e-renfe-s103:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf."
   value:
-  - {length: 25.425, wheels: [5.4, 22.775], joint: coupler}
-  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
-  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
-  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
-  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
-  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
-  - {length: 24.275, wheels: [3.45, 20.824], joint: coupler}
-  - {length: 25.425, wheels: [2.65, 20.025]}
+  - {length: 25.425, wheels: [4.15, 6.65, 21.525, 24.025], joint: coupler}
+  - {length: 24.275, wheels: [2.2, 4.7, 19.574, 22.074], joint: coupler}
+  - {length: 24.275, wheels: [2.2, 4.7, 19.574, 22.074], joint: coupler}
+  - {length: 24.275, wheels: [2.2, 4.7, 19.574, 22.074], joint: coupler}
+  - {length: 24.275, wheels: [2.2, 4.7, 19.574, 22.074], joint: coupler}
+  - {length: 24.275, wheels: [2.2, 4.7, 19.574, 22.074], joint: coupler}
+  - {length: 24.275, wheels: [2.2, 4.7, 19.574, 22.074], joint: coupler}
+  - {length: 25.425, wheels: [1.4, 3.9, 18.775, 21.275]}
   source:
     url: "https://assets.new.siemens.com/siemens/assets/api/uuid:b546889f-1ed4-41ff-8042-cc4af5bba79c/siemens-mobility-velaro-e-datasheet-en.pdf"
     title: "Reference for the Siemens Velaro E (AVE S-103) (8-car) side view"
@@ -438,14 +438,14 @@ hitachi-frecciarossa-1000:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.cifi.it/UplDocumenti/AV_Freccia1000/ANSALDOBREDA%20Il%20Frecciarossa%201000.pdf, https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html."
   value:
-  - {length: 24.95, wheels: [5.235, 21.582], joint: coupler}
-  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
-  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
-  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
-  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
-  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
-  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
-  - {length: 24.95, wheels: [3.368, 19.715]}
+  - {length: 24.95, wheels: [3.81, 6.66, 20.157, 23.007], joint: coupler}
+  - {length: 24.65, wheels: [2.228, 5.078, 19.536, 22.386], joint: coupler}
+  - {length: 24.65, wheels: [2.228, 5.078, 19.536, 22.386], joint: coupler}
+  - {length: 24.65, wheels: [2.228, 5.078, 19.536, 22.386], joint: coupler}
+  - {length: 24.65, wheels: [2.228, 5.078, 19.536, 22.386], joint: coupler}
+  - {length: 24.65, wheels: [2.228, 5.078, 19.536, 22.386], joint: coupler}
+  - {length: 24.65, wheels: [2.228, 5.078, 19.536, 22.386], joint: coupler}
+  - {length: 24.95, wheels: [1.943, 4.793, 18.29, 21.14]}
   source:
     url: "https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf"
     title: "Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view"
@@ -474,14 +474,14 @@ obb-railjet:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:ab1e5333-84c6-4a40-84ad-ad60781ef609/siemens-mobility-viaggio-comfort-railjet-en.pdf."
   value:
-  - {length: 18.68, wheels: [5.0, 14.28], joint: coupler}
-  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
-  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
-  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
-  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
-  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
-  - {length: 25.9, wheels: [3.45, 22.45], joint: coupler}
-  - {length: 26.5, wheels: [3.0, 22.0]}
+  - {length: 18.68, wheels: [3.19, 6.19, 13.09, 16.09], joint: coupler}
+  - {length: 25.9, wheels: [2.2, 4.7, 21.2, 23.7], joint: coupler}
+  - {length: 25.9, wheels: [2.2, 4.7, 21.2, 23.7], joint: coupler}
+  - {length: 25.9, wheels: [2.2, 4.7, 21.2, 23.7], joint: coupler}
+  - {length: 25.9, wheels: [2.2, 4.7, 21.2, 23.7], joint: coupler}
+  - {length: 25.9, wheels: [2.2, 4.7, 21.2, 23.7], joint: coupler}
+  - {length: 25.9, wheels: [2.2, 4.7, 21.2, 23.7], joint: coupler}
+  - {length: 26.5, wheels: [1.75, 4.25, 20.75, 23.25]}
   source:
     url: "https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf"
     title: "Reference for the Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) side view"
@@ -521,6 +521,22 @@ siemens-class-185:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
+  value:
+  - {length: 23.535, wheels: [3.9, 6.5, 18.935, 21.535], joint: coupler}
+  - {length: 23.306, wheels: [2.0, 4.6, 18.706, 21.306], joint: coupler}
+  - {length: 23.535, wheels: [2.0, 4.6, 17.035, 19.635]}
+  source:
+    url: "https://eversholtrail.co.uk/fleet/class-185/"
+    title: "Reference for the Siemens Class 185 (3-car) side view"
+    publisher: "eversholtrail.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -679,6 +695,11 @@ vossloh-citylink-fgv-4100:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+# Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
+# Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
+# single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
+# FLIRT Akku NAH.SH 4.73, LINT 41 erixx 5.41. Standing = places per metre x length - seats, at the
+# low (4.49), median (4.65) and high (5.41) value.
 stadler-flirt-bmu-greater-anglia-4-car:
 - field: standingQuoted
   value: 174
@@ -701,11 +722,11 @@ stadler-flirt-bmu-greater-anglia-4-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu, https://www.flickr.com/search/?text=class%20755%20greater%20anglia."
   value:
-  - {length: 20.95, wheels: [5.48], joint: jacobs}
-  - {length: 15.09, wheels: [], joint: jacobs}
-  - {length: 6.74, wheels: [], joint: jacobs}
-  - {length: 15.06, wheels: [], joint: jacobs}
-  - {length: 20.95, wheels: [15.47]}
+  - {length: 20.95, wheels: [4.13, 6.83, 19.83], joint: coupler}
+  - {length: 15.09, wheels: [1.09, 13.99], joint: coupler}
+  - {length: 6.74, wheels: [1.12, 5.59], joint: coupler}
+  - {length: 15.06, wheels: [1.1, 13.96], joint: coupler}
+  - {length: 20.95, wheels: [1.11, 14.12, 16.82]}
   source:
     url: "https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf"
     title: "Reference for the Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) side view"
@@ -830,6 +851,285 @@ siemens-mireo-plus-h-2-car:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+# Standing places for trains whose import copied the seat count into the total capacity, so
+# they counted no standing places (2026-12-22). No source states standing places for them, so
+# they are estimated as for stadler-flirt-bmu-greater-anglia-4-car above: passenger places per
+# metre (low 4.49, median 4.65, high 5.41) x length - seats. The copied total is removed.
+siemens-class-717:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 204
+  low: 184
+  high: 296
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 566 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 121.7 m, minus 362 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_717
+    title: British Rail Class 717
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+siemens-mireo-rhine-neckar-3-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 125
+  low: 114
+  high: 178
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 325 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 69.86 m, minus 200 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
+    title: Mireo Rhine-Neckar S-Bahn for DB Regio AG (technical data)
+    publisher: Siemens
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+stadler-flirt-ns-4-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 173
+  low: 160
+  high: 235
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 375 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 80.7 m, minus 202 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf
+    title: FLIRT for NS, Netherlands – vehicle data (3-car and 4-car)
+    publisher: Stadler
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+alstom-regiolis-b85000-6-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 242
+  low: 225
+  high: 326
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
+  source:
+    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+    title: Coradia Polyvalent
+    publisher: Wikipédia (French)
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 242
+  low: 225
+  high: 326
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
+  source:
+    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+    title: Coradia Polyvalent
+    publisher: Wikipédia (French)
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 21.179, wheels: [1.85, 4.15, 20.254], joint: coupler}
+  - {length: 16.343, wheels: [0.925, 15.418], joint: coupler}
+  - {length: 16.343, wheels: [0.925, 12.718, 15.018], joint: coupler}
+  - {length: 16.343, wheels: [1.325, 3.625, 15.418], joint: coupler}
+  - {length: 16.343, wheels: [0.925, 15.418], joint: coupler}
+  - {length: 21.179, wheels: [0.925, 17.029, 19.329]}
+  source:
+    url: "https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/"
+    title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
+    publisher: "railway-technology.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-195-0:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 99
+  low: 92
+  high: 136
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 99
+  low: 92
+  high: 136
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
+  value:
+  - {length: 23.575, wheels: [3.225, 5.475, 19.225, 21.475], joint: coupler}
+  - {length: 23.575, wheels: [2.1, 4.35, 18.1, 20.35]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
+    title: "Reference for the CAF Class 195/0 (2-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-195-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 128
+  low: 117
+  high: 182
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 128
+  low: 117
+  high: 182
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
+  value:
+  - {length: 23.575, wheels: [3.225, 5.475, 19.225, 21.475], joint: coupler}
+  - {length: 22.45, wheels: [2.1, 4.35, 18.1, 20.35], joint: coupler}
+  - {length: 23.575, wheels: [2.1, 4.35, 18.1, 20.35]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
+    title: "Reference for the CAF Class 195/1 (3-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+caf-class-331-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 181
+  low: 165
+  high: 253
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
+    title: British Rail Class 331
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 181
+  low: 165
+  high: 253
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
+    title: British Rail Class 331
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf."
+  value:
+  - {length: 23.575, wheels: [3.235, 5.485, 19.235, 21.485], joint: coupler}
+  - {length: 22.45, wheels: [2.1, 4.35, 18.1, 20.35], joint: coupler}
+  - {length: 22.45, wheels: [2.1, 4.35, 18.1, 20.35], joint: coupler}
+  - {length: 23.575, wheels: [2.09, 4.34, 18.09, 20.34]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9"
+    title: "Reference for the CAF Class 331/1 (4-car) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-desiro-hc-rrx-4-car:
 - field: height
   value: 4.64
@@ -898,10 +1198,10 @@ siemens-desiro-hc-rrx-4-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
   value:
-  - {length: 26.3, wheels: [4.56, 23.2], joint: coupler}
-  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
-  - {length: 25.426, wheels: [3.25, 22.176], joint: coupler}
-  - {length: 26.3, wheels: [3.1, 21.74]}
+  - {length: 26.3, wheels: [3.26, 5.86, 21.9, 24.5], joint: coupler}
+  - {length: 25.426, wheels: [1.95, 4.55, 20.876, 23.476], joint: coupler}
+  - {length: 25.426, wheels: [1.95, 4.55, 20.876, 23.476], joint: coupler}
+  - {length: 26.3, wheels: [1.8, 4.4, 20.44, 23.04]}
   source:
     url: "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf"
     title: "Reference for the Siemens Desiro HC (Rhein-Ruhr-Express 4-car) side view"
@@ -910,6 +1210,61 @@ siemens-desiro-hc-rrx-4-car:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+yutong-v6-14-seat:
+- field: standingQuoted
+  value: 0
+  low: 0
+  high: 5
+  unit: count
+  basis: educated-guess
+  rationale: Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area,
+    so 0 is taken; up to 5 allows for informal crush loading in the aisle.
+  source:
+    url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
+    title: Yutong V6 Brochure 2025 (en)
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the brochure, 2026-12-22.
+# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
+# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
+yutong-zk6126hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
+yutong-zk6890hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
 siemens-s70-ultra-short-salt-lake-city:
 - field: height
   value: 3.75
@@ -977,336 +1332,6 @@ bombardier-flexity-berlin-gt8-08zr:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-alstom-regiolis-b85000-6-car:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 242
-  low: 225
-  high: 326
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
-  source:
-    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
-    title: Coradia Polyvalent
-    publisher: Wikipédia (French)
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 242
-  low: 225
-  high: 326
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
-  source:
-    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
-    title: Coradia Polyvalent
-    publisher: Wikipédia (French)
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
-  value:
-  - {length: 21.179, wheels: [3.0], joint: jacobs}
-  - {length: 16.343, wheels: [], joint: jacobs}
-  - {length: 16.343, wheels: [13.868], joint: coupler}
-  - {length: 16.343, wheels: [2.475], joint: jacobs}
-  - {length: 16.343, wheels: [], joint: jacobs}
-  - {length: 21.179, wheels: [18.179]}
-  source:
-    url: "https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/"
-    title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
-    publisher: "railway-technology.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-caf-class-195-0:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 99
-  low: 92
-  high: 136
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
-    title: British Rail Class 195
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 99
-  low: 92
-  high: 136
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
-    title: British Rail Class 195
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
-  value:
-  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
-  - {length: 23.575, wheels: [3.225, 19.225]}
-  source:
-    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
-    title: "Reference for the CAF Class 195/0 (2-car) side view"
-    publisher: "cdn.prgloo.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-caf-class-195-1:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 128
-  low: 117
-  high: 182
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
-    title: British Rail Class 195
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 128
-  low: 117
-  high: 182
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
-    title: British Rail Class 195
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
-  value:
-  - {length: 23.575, wheels: [4.35, 20.35], joint: coupler}
-  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
-  - {length: 23.575, wheels: [3.225, 19.225]}
-  source:
-    url: "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5"
-    title: "Reference for the CAF Class 195/1 (3-car) side view"
-    publisher: "cdn.prgloo.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-caf-class-331-1:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 181
-  low: 165
-  high: 253
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
-    title: British Rail Class 331
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 181
-  low: 165
-  high: 253
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
-    title: British Rail Class 331
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf."
-  value:
-  - {length: 23.575, wheels: [4.36, 20.36], joint: coupler}
-  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
-  - {length: 22.45, wheels: [3.225, 19.225], joint: coupler}
-  - {length: 23.575, wheels: [3.215, 19.215]}
-  source:
-    url: "https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9"
-    title: "Reference for the CAF Class 331/1 (4-car) side view"
-    publisher: "cdn.prgloo.com"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
-siemens-class-717:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 204
-  low: 184
-  high: 296
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 566 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 121.7 m, minus 362 seats. Commuter trains usually take more standees
-    than this regional reference.
-  source:
-    url: https://en.wikipedia.org/wiki/British_Rail_Class_717
-    title: British Rail Class 717
-    publisher: Wikipedia
-    accessed: '2026-10-26'
-    kind: secondary
-    checked_via: none
-siemens-mireo-rhine-neckar-3-car:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 125
-  low: 114
-  high: 178
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 325 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 69.86 m, minus 200 seats. Commuter trains usually take more standees
-    than this regional reference.
-  source:
-    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
-    title: Mireo Rhine-Neckar S-Bahn for DB Regio AG (technical data)
-    publisher: Siemens
-    accessed: '2026-10-26'
-    kind: primary
-    checked_via: none
-stadler-flirt-ns-4-car:
-- field: totalCapacityQuoted
-  remove: true
-  rationale: The import copied the seat count; no source states a total.
-- field: standingQuoted
-  value: 173
-  low: 160
-  high: 235
-  unit: count
-  basis: educated-guess
-  rationale: Not published. 375 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
-    FLIRT Akku and LINT 41 in the catalogue) x 80.7 m, minus 202 seats. Commuter trains usually take more standees
-    than this regional reference.
-  source:
-    url: https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf
-    title: FLIRT for NS, Netherlands – vehicle data (3-car and 4-car)
-    publisher: Stadler
-    accessed: '2026-10-26'
-    kind: primary
-    checked_via: none
-yutong-v6-14-seat:
-- field: standingQuoted
-  value: 0
-  low: 0
-  high: 5
-  unit: count
-  basis: educated-guess
-  rationale: Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area,
-    so 0 is taken; up to 5 allows for informal crush loading in the aisle.
-  source:
-    url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
-    title: Yutong V6 Brochure 2025 (en)
-    publisher: Yutong
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-    note: Read from the brochure, 2026-12-22.
-# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
-# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
-yutong-zk6126hg:
-- field: topSpeed
-  value: 80
-  low: 69
-  high: 95
-  unit: km/h
-  basis: educated-guess
-  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
-    domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
-    80 km/h is taken, range 69-95.
-  source:
-    url: https://en.yutong.com/products/ZK6186HG.shtml
-    title: ZK6186HG – Premium Low-Entry BRT
-    publisher: Yutong
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-    note: Read from the product page, 2026-12-22.
-yutong-zk6890hg:
-- field: topSpeed
-  value: 80
-  low: 69
-  high: 95
-  unit: km/h
-  basis: educated-guess
-  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
-    Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
-    80 km/h is taken, range 69-95.
-  source:
-    url: https://en.yutong.com/products/ZK6186HG.shtml
-    title: ZK6186HG – Premium Low-Entry BRT
-    publisher: Yutong
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-    note: Read from the product page, 2026-12-22.
 alexander-dennis-enviro500ev-hong-kong:
 - field: consist.sections
   unit: m
@@ -1328,8 +1353,8 @@ alstom-coradia-lint-41-erixx:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.alstom.com/de/press-releases-news/2007/11/2007-11-10_CL_SH_de, https://loco-info.com/view.aspx?id=9982&t=."
   value:
-  - {length: 20.625, wheels: [4.64], joint: jacobs}
-  - {length: 20.625, wheels: [15.985]}
+  - {length: 20.625, wheels: [3.64, 5.64, 19.48], joint: coupler}
+  - {length: 20.625, wheels: [1.145, 14.985, 16.985]}
   source:
     url: "https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf"
     title: "Reference for the Alstom Coradia LINT 41 (erixx (2-car)) side view"
@@ -1432,14 +1457,14 @@ crrc-cr400af-8-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/Trains/Model/CR400AF-A/, https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
   value:
-  - {length: 26.966, wheels: [6.9, 24.7], joint: coupler}
-  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
-  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
-  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
-  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
-  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
-  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
-  - {length: 26.966, wheels: [2.266, 20.066]}
+  - {length: 26.966, wheels: [5.65, 8.15, 23.45, 25.95], joint: coupler}
+  - {length: 25.086, wheels: [2.393, 4.893, 20.193, 22.693], joint: coupler}
+  - {length: 25.086, wheels: [2.393, 4.893, 20.193, 22.693], joint: coupler}
+  - {length: 25.086, wheels: [2.393, 4.893, 20.193, 22.693], joint: coupler}
+  - {length: 25.086, wheels: [2.393, 4.893, 20.193, 22.693], joint: coupler}
+  - {length: 25.086, wheels: [2.393, 4.893, 20.193, 22.693], joint: coupler}
+  - {length: 25.086, wheels: [2.393, 4.893, 20.193, 22.693], joint: coupler}
+  - {length: 26.966, wheels: [1.016, 3.516, 18.816, 21.316]}
   source:
     url: "https://china-emu.cn/Trains/Model/CR400AF-0/"
     title: "Reference for the CRRC CR400AF (8-car (4M4T)) side view"
@@ -1454,22 +1479,22 @@ crrc-cr400af-a-16-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/Trains/Model/CR400AF-A/, https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
   value:
-  - {length: 26.908, wheels: [6.9, 24.7], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
-  - {length: 26.908, wheels: [2.208, 20.008]}
+  - {length: 26.908, wheels: [5.65, 8.15, 23.45, 25.95], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 25.031, wheels: [2.366, 4.866, 20.166, 22.666], joint: coupler}
+  - {length: 26.908, wheels: [0.958, 3.458, 18.758, 21.258]}
   source:
     url: "https://china-emu.cn/Trains/Model/CR400AF-0/"
     title: "Reference for the CRRC CR400AF-A (16-car (8M8T)) side view"
@@ -1484,14 +1509,14 @@ crrc-cr400bf-8-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
   value:
-  - {length: 27.007, wheels: [6.4, 24.2], joint: coupler}
-  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
-  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
-  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
-  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
-  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
-  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
-  - {length: 27.007, wheels: [2.807, 20.607]}
+  - {length: 27.007, wheels: [5.15, 7.65, 22.95, 25.45], joint: coupler}
+  - {length: 25.073, wheels: [2.386, 4.886, 20.186, 22.686], joint: coupler}
+  - {length: 25.073, wheels: [2.386, 4.886, 20.186, 22.686], joint: coupler}
+  - {length: 25.073, wheels: [2.386, 4.886, 20.186, 22.686], joint: coupler}
+  - {length: 25.073, wheels: [2.386, 4.886, 20.186, 22.686], joint: coupler}
+  - {length: 25.073, wheels: [2.386, 4.886, 20.186, 22.686], joint: coupler}
+  - {length: 25.073, wheels: [2.386, 4.886, 20.186, 22.686], joint: coupler}
+  - {length: 27.007, wheels: [1.557, 4.057, 19.357, 21.857]}
   source:
     url: "https://china-emu.cn/Trains/Model/CR400BF-0/"
     title: "Reference for the CRRC CR400BF (8-car (4M4T)) side view"
@@ -1506,14 +1531,14 @@ crrc-crh380a-8-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
   value:
-  - {length: 26.065, wheels: [8.0, 25.5], joint: coupler}
-  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
-  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
-  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
-  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
-  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
-  - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
-  - {length: 26.065, wheels: [0.565, 18.065]}
+  - {length: 26.065, wheels: [6.75, 9.25, 24.25], joint: coupler}
+  - {length: 24.562, wheels: [0.185, 2.281, 4.781, 19.781, 22.281], joint: coupler}
+  - {length: 24.562, wheels: [2.281, 4.781, 19.781, 22.281], joint: coupler}
+  - {length: 24.562, wheels: [2.281, 4.781, 19.781, 22.281], joint: coupler}
+  - {length: 24.562, wheels: [2.281, 4.781, 19.781, 22.281], joint: coupler}
+  - {length: 24.562, wheels: [2.281, 4.781, 19.781, 22.281], joint: coupler}
+  - {length: 24.562, wheels: [2.281, 4.781, 19.781, 22.281, 24.377], joint: coupler}
+  - {length: 26.065, wheels: [1.815, 16.815, 19.315]}
   source:
     url: "https://china-emu.cn/Trains/Model/CRH380A/"
     title: "Reference for the CRRC CRH380A (8-car (6M2T)) side view"
@@ -1528,14 +1553,14 @@ crrc-crh6a-8-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/EN/Trains/Model/Detail-26003-201-S.html, https://china-emu.cn/Trains/Model/FN-26003-201-6.html."
   value:
-  - {length: 24.989, wheels: [4.8, 22.3], joint: coupler}
-  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
-  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
-  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
-  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
-  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
-  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
-  - {length: 24.989, wheels: [2.689, 20.189]}
+  - {length: 24.989, wheels: [3.55, 6.05, 21.05, 23.55], joint: coupler}
+  - {length: 24.654, wheels: [2.327, 4.827, 19.827, 22.327], joint: coupler}
+  - {length: 24.654, wheels: [2.327, 4.827, 19.827, 22.327], joint: coupler}
+  - {length: 24.654, wheels: [2.327, 4.827, 19.827, 22.327], joint: coupler}
+  - {length: 24.654, wheels: [2.327, 4.827, 19.827, 22.327], joint: coupler}
+  - {length: 24.654, wheels: [2.327, 4.827, 19.827, 22.327], joint: coupler}
+  - {length: 24.654, wheels: [2.327, 4.827, 19.827, 22.327], joint: coupler}
+  - {length: 24.989, wheels: [1.439, 3.939, 18.939, 21.439]}
   source:
     url: "https://china-emu.cn/Trains/Model/CRH6A-A-2.0/"
     title: "Reference for the CRRC CRH6A (8-car (4M4T)) side view"
@@ -1550,11 +1575,11 @@ hitachi-class-800-0:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/, https://www.wikipedia.com/wiki/BR_Class_800, https://dawlishtrains.com/class-800.html."
   value:
-  - {length: 25.35, wheels: [4.6, 22.2], joint: coupler}
-  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
-  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
-  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
-  - {length: 25.35, wheels: [3.15, 20.75]}
+  - {length: 25.35, wheels: [3.3, 5.9, 20.9, 23.5], joint: coupler}
+  - {length: 25.0, wheels: [2.45, 5.05, 19.95, 22.55], joint: coupler}
+  - {length: 25.0, wheels: [2.45, 5.05, 19.95, 22.55], joint: coupler}
+  - {length: 25.0, wheels: [2.45, 5.05, 19.95, 22.55], joint: coupler}
+  - {length: 25.35, wheels: [1.85, 4.45, 19.45, 22.05]}
   source:
     url: "https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf"
     title: "Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view"
@@ -1657,22 +1682,22 @@ jr-central-n700s:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf."
   value:
-  - {length: 27.1, wheels: [3.7, 24.2], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
-  - {length: 27.1, wheels: [2.9, 23.4]}
+  - {length: 27.1, wheels: [4.85, 7.35, 22.35, 24.85], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 24.5, wheels: [2.25, 4.75, 19.75, 22.25], joint: coupler}
+  - {length: 27.1, wheels: [2.25, 4.75, 19.75, 22.25]}
   source:
     url: "https://railway.jr-central.co.jp/train/shinkansen/n700s/"
     title: "Reference for the Hitachi N700S Shinkansen (16-car) side view"
@@ -1687,16 +1712,16 @@ jr-east-e657-series:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.jreast.co.jp/press/2025/20250610_ho03.pdf."
   value:
-  - {length: 20.875, wheels: [3.7, 17.5], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
-  - {length: 20.875, wheels: [3.375, 17.175]}
+  - {length: 20.875, wheels: [2.65, 4.75, 16.45, 18.55], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 19.55, wheels: [1.825, 3.925, 15.625, 17.725], joint: coupler}
+  - {length: 20.875, wheels: [2.325, 4.425, 16.125, 18.225]}
   source:
     url: "https://media.jreast.co.jp/articles/4458"
     title: "Reference for the Hitachi E657 series (10-car limited express) side view"
@@ -2007,19 +2032,19 @@ siemens-ice-4-13-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf."
   value:
-  - {length: 28.575, wheels: [5.2, 24.275], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.15, wheels: [4.3, 23.85], joint: coupler}
-  - {length: 28.575, wheels: [4.3, 23.375]}
+  - {length: 28.575, wheels: [3.95, 6.45, 23.025, 25.525], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.15, wheels: [3.05, 5.55, 22.6, 25.1], joint: coupler}
+  - {length: 28.575, wheels: [3.05, 5.55, 22.125, 24.625]}
   source:
     url: "https://www1.deutschebahn.com/resource/blob/12769324/4f034b0a28a988f4fe314756ad734c7f/DB-412_12-13T_01-2024-data.pdf"
     title: "Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view"
@@ -2085,12 +2110,12 @@ siemens-venture-via-rail:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html."
   value:
-  - {length: 21.493, wheels: [5.2, 17.693], joint: coupler}
-  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
-  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
-  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
-  - {length: 25.308, wheels: [3.586, 21.722], joint: coupler}
-  - {length: 25.608, wheels: [3.172, 21.308]}
+  - {length: 21.493, wheels: [3.85, 6.55, 16.343, 19.043], joint: coupler}
+  - {length: 25.308, wheels: [2.336, 4.836, 20.472, 22.972], joint: coupler}
+  - {length: 25.308, wheels: [2.336, 4.836, 20.472, 22.972], joint: coupler}
+  - {length: 25.308, wheels: [2.336, 4.836, 20.472, 22.972], joint: coupler}
+  - {length: 25.308, wheels: [2.336, 4.836, 20.472, 22.972], joint: coupler}
+  - {length: 25.608, wheels: [1.922, 4.422, 20.058, 22.558]}
   source:
     url: "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf"
     title: "Reference for the Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) side view"
@@ -2354,8 +2379,8 @@ stadler-flirt-akku-nah-sh:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh."
   value:
-  - {length: 22.65, wheels: [5.45], joint: jacobs}
-  - {length: 22.65, wheels: [17.2]}
+  - {length: 22.65, wheels: [4.1, 6.8, 21.5], joint: coupler}
+  - {length: 22.65, wheels: [1.15, 15.85, 18.55]}
   source:
     url: "https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf"
     title: "Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view"
@@ -2370,11 +2395,11 @@ stadler-flirt-class-756-1-4-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.flickr.com/search/?text=class%20756%20transport%20for%20wales."
   value:
-  - {length: 20.98, wheels: [5.48], joint: jacobs}
-  - {length: 15.06, wheels: [], joint: jacobs}
-  - {length: 6.75, wheels: [], joint: jacobs}
-  - {length: 15.05, wheels: [], joint: jacobs}
-  - {length: 20.98, wheels: [15.5]}
+  - {length: 20.98, wheels: [4.13, 6.83, 19.86], joint: coupler}
+  - {length: 15.06, wheels: [1.09, 13.96], joint: coupler}
+  - {length: 6.75, wheels: [1.12, 5.6], joint: coupler}
+  - {length: 15.05, wheels: [1.1, 13.95], joint: coupler}
+  - {length: 20.98, wheels: [1.14, 14.15, 16.85]}
   source:
     url: "https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc"
     title: "Reference for the Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) side view"
@@ -2389,9 +2414,9 @@ stadler-flirt-h2-sbcta:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta, https://www.flickr.com/search/?text=ZEMU%20Arrow%20Redlands%20hydrogen%20train."
   value:
-  - {length: 21.02, wheels: [5.65], joint: jacobs}
-  - {length: 8.38, wheels: [], joint: jacobs}
-  - {length: 21.02, wheels: [15.37]}
+  - {length: 21.02, wheels: [4.4, 6.9, 19.94], joint: coupler}
+  - {length: 8.38, wheels: [1.08, 7.3], joint: coupler}
+  - {length: 21.02, wheels: [1.08, 14.12, 16.62]}
   source:
     url: "https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf"
     title: "Reference for the Stadler FLIRT H2 (SBCTA (California)) side view"
@@ -2406,14 +2431,14 @@ stadler-flirt-pkp-intercity-ed160:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html."
   value:
-  - {length: 22.7, wheels: [5.4], joint: jacobs}
-  - {length: 16.7, wheels: [], joint: jacobs}
-  - {length: 17.2, wheels: [], joint: jacobs}
-  - {length: 18.45, wheels: [15.0], joint: coupler}
-  - {length: 18.4, wheels: [3.2], joint: jacobs}
-  - {length: 17.0, wheels: [], joint: jacobs}
-  - {length: 16.8, wheels: [], joint: jacobs}
-  - {length: 22.85, wheels: [17.45]}
+  - {length: 22.7, wheels: [4.15, 6.65, 21.55], joint: coupler}
+  - {length: 16.7, wheels: [1.15, 15.55], joint: coupler}
+  - {length: 17.2, wheels: [1.15, 16.05], joint: coupler}
+  - {length: 18.45, wheels: [1.15, 13.75, 16.25], joint: coupler}
+  - {length: 18.4, wheels: [1.95, 4.45, 17.25], joint: coupler}
+  - {length: 17.0, wheels: [1.15, 15.85], joint: coupler}
+  - {length: 16.8, wheels: [1.15, 15.65], joint: coupler}
+  - {length: 22.85, wheels: [1.15, 16.2, 18.7]}
   source:
     url: "https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf"
     title: "Reference for the Stadler FLIRT ED160 (PKP Intercity 8-car) side view"
@@ -2428,12 +2453,12 @@ stadler-kiss-sbb-rabe-512:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/solutions/references/kiss-sbb-ir."
   value:
-  - {length: 26.275, wheels: [5.1, 23.53], joint: coupler}
-  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
-  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
-  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
-  - {length: 24.27, wheels: [2.375, 21.895], joint: coupler}
-  - {length: 26.275, wheels: [2.745, 21.175]}
+  - {length: 26.275, wheels: [3.75, 6.45, 22.18, 24.88], joint: coupler}
+  - {length: 24.27, wheels: [1.125, 3.625, 20.645, 23.145], joint: coupler}
+  - {length: 24.27, wheels: [1.125, 3.625, 20.645, 23.145], joint: coupler}
+  - {length: 24.27, wheels: [1.125, 3.625, 20.645, 23.145], joint: coupler}
+  - {length: 24.27, wheels: [1.125, 3.625, 20.645, 23.145], joint: coupler}
+  - {length: 26.275, wheels: [1.395, 4.095, 19.825, 22.525]}
   source:
     url: "https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf"
     title: "Reference for the Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) side view"
@@ -2448,17 +2473,17 @@ stadler-smile-giruno-sbb:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
   value:
-  - {length: 22.025, wheels: [5.5], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 17.05, wheels: [], joint: jacobs}
-  - {length: 22.025, wheels: [16.525]}
+  - {length: 22.025, wheels: [4.125, 6.875, 20.9], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 17.05, wheels: [1.125, 15.925], joint: coupler}
+  - {length: 22.025, wheels: [1.125, 15.15, 17.9]}
   source:
     url: "https://www.stadlerrail.com/api/docs/x/a56791c29b/smile_sbb_en.pdf"
     title: "Reference for the Stadler SMILE (Giruno) (SBB RABe 501, 11-car) side view"
@@ -2513,7 +2538,7 @@ talgo-avril-renfe-106:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article."
   value:
-  - {length: 22.675, wheels: [5.8, 18.375], joint: coupler}
+  - {length: 22.675, wheels: [4.5, 7.1, 17.075, 19.675], joint: coupler}
   - {length: 12.55, wheels: [0.275], joint: jacobs}
   - {length: 12.55, wheels: [], joint: jacobs}
   - {length: 12.55, wheels: [], joint: jacobs}
@@ -2526,7 +2551,7 @@ talgo-avril-renfe-106:
   - {length: 12.55, wheels: [], joint: jacobs}
   - {length: 12.55, wheels: [], joint: jacobs}
   - {length: 12.55, wheels: [12.275], joint: coupler}
-  - {length: 22.675, wheels: [4.3, 16.875]}
+  - {length: 22.675, wheels: [3.0, 5.6, 15.575, 18.175]}
   source:
     url: "https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf"
     title: "Reference for the Talgo AVRIL (Renfe class 106 (standard gauge)) side view"
