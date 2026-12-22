@@ -1002,8 +1002,18 @@ fn point_source_contexts_take_the_most_specific_value() {
             .collect()
     };
     let t = checks(&["ferry/catamaran", "ferry"]);
-    assert!(t.iter().any(|x| x.starts_with("Water buses")), "{t:?}");
+    assert!(t.iter().any(|x| x.starts_with("Catamarans")), "{t:?}");
     assert!(!t.iter().any(|x| x.contains("Livorno")), "{t:?}");
+    // Water buses take the Livorno small-vessel study, not the large-ferry one nor the placeholder.
+    let bus = lib.range_in(
+        "noise.ferry_cruise_lw_db",
+        &ctx(&["ferry/monohull", "ferry"]),
+    );
+    assert_eq!(bus, [93.0, 100.0, 107.0]);
+    let t = checks(&["ferry/monohull", "ferry"]);
+    assert!(t.iter().any(|x| x.contains("Bernardini")), "{t:?}");
+    assert!(!t.iter().any(|x| x.contains("Fredianelli")), "{t:?}");
+    assert!(!t.iter().any(|x| x.contains("placeholder")), "{t:?}");
     let t = checks(&["ferry"]);
     assert!(t.iter().any(|x| x.contains("Livorno")), "{t:?}");
 }
