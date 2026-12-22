@@ -34,14 +34,14 @@ bombardier-london-2009-stock-8-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Floor height (700 mm) is assumed; car lengths are equal shares of the train length, as the catalogue does not place the two published car lengths. Doors per car (two double and two single doorways per side) are from the TfL data sheet. Review items 4, 5, 6, 7, 9 checked against text only (no photo could be opened).
+  note: "Drawn individually from photos used as reference. Distinguishing features drawn: small deep-tube profile with a rounded roof corner at the cab ends only and a light grey roof band; red cab ends with the dark window mask; red doors, a single door at each end of every car and two double doors in the middle; small windows between the doors; blue skirt along the bottom; closed bellows connections between the eight cars with square inner car ends; two bogies per car with shoes for the fourth rail. Roundel decals are left out because logos are not allowed. Door and window spacing and bogie positions are estimated from the photo; the body is the neutral fallback as the catalogue has no livery record."
   references:
+  - https://commons.wikimedia.org/wiki/File:Bombardier_2009_Stock_EMU_-_Victoria_Line.jpg
   - https://en.wikipedia.org/wiki/London_Underground_2009_Stock
-  - https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
   review:
     result: approved
     date: "2026-12-22"
-    rounds: 2
+    rounds: 1
 bombardier-london-s8-stock-8-car:
   file: vehicles/_schematics/bombardier_london-s8-stock-8-car.svg
   author: MobSimLab contributors
