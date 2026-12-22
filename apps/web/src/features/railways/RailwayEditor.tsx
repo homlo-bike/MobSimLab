@@ -33,14 +33,6 @@ import {
   branching,
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
-import {
-  editorEngineInPage,
-  keepEngine,
-  type LoadedTiles,
-  loadEditorEngine,
-  type RailEditorEngine,
-  takeKeptEngine,
-} from "./editorEngine";
 import { STATION_GROUPING_M } from "../naming/names";
 import { publishPlaces } from "../naming/registry";
 import { joinAtFreeEnds } from "./trackEnds";
@@ -66,7 +58,6 @@ import type {
   Network,
   RailEngineLoader,
   RailMode,
-  RailView,
   SwitchChoice,
   Track,
   Level,
@@ -81,10 +72,8 @@ import { useEditorKeys } from "./useEditorKeys";
 import { parallelCorners } from "./parallelBranch";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
-import { drawingTiles } from "./drawingTiles";
 import { useRailTiles } from "./useRailTiles";
-import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
-import { engineErrorText } from "../../i18n/engine";
+import { fetchTerrainHeights } from "./useTerrainHeights";
 import { type ConsoleKind, useConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
 import {
   HINTS,
@@ -95,7 +84,6 @@ import {
   NO_CALENDAR,
   NO_SETUPS,
   NO_STOPS,
-  withChecksOf,
   withNewMode,
 } from "./railEditorDefaults";
 import { RailConsoleMessages } from "./RailConsoleMessages";
@@ -103,8 +91,8 @@ import { useRailPanelActions } from "./useRailPanelActions";
 import { useRailTakeover } from "./useRailTakeover";
 import { useRailMapLayers } from "./useRailMapLayers";
 import { useRailPicking } from "./useRailPicking";
-import { fitBox } from "./railMapMoves";
 import { useRailPublish } from "./useRailPublish";
+import { useRailBuild, useRailEngine } from "./useRailBuild";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -192,7 +180,6 @@ export type { Selection } from "./editorState";
  * Side effects: adds layers, markers and handlers to the map while mounted.
  */
 /** How long the edits must pause before the whole network's checks are built, ms. */
-const CHECKS_PAUSE_MS = 350;
 
 export function RailwayEditor({
   map,
@@ -226,10 +213,8 @@ export function RailwayEditor({
   onBusy,
 }: Props) {
   const { t } = useI18n();
-  const engine = useRef<RailEditorEngine | null>(null);
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
-  const [ready, setReady] = useState(false);
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
   const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
@@ -338,34 +323,7 @@ export function RailwayEditor({
   }, [afterHint, setNote]);
   const [picking, setPicking] = useState<string | null>(null);
 
-  // The tiles in the engine (`useRailTiles`), kept with it.
-  const loadedTiles = useRef<LoadedTiles>({ keys: new Set(), rails: null });
-  useEffect(() => {
-    let alive = true;
-    // The engine of the editor just closed on this project (a scenario chosen, undo, redo) is taken over with
-    // what it loaded; a worker's only, as tests load their own.
-    const keepKey = !loadEngine && optsKey && typeof Worker !== "undefined" ? optsKey : null;
-    const kept = keepKey ? takeKeptEngine(keepKey) : null;
-    if (kept) {
-      engine.current = kept.engine;
-      loadedTiles.current = kept.tiles;
-      setReady(true);
-    } else
-      (loadEngine ? loadEngine().then(editorEngineInPage) : loadEditorEngine())
-        .then((e) => {
-          if (!alive) return e.dispose();
-          engine.current = e;
-          setReady(true);
-        })
-        .catch((err) => setError(tNow("rail.engineFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-      const e = engine.current;
-      engine.current = null;
-      if (e && keepKey) keepEngine(keepKey, e, loadedTiles.current);
-      else e?.dispose();
-    };
-  }, [loadEngine, optsKey]);
+  const { engine, ready, loadedTiles } = useRailEngine({ loadEngine, optsKey, setError });
 
   const { streets, setStreets, streetNote, loadUnder } = useRailTiles({
     map,
@@ -478,10 +436,13 @@ export function RailwayEditor({
   const areaRings = useMemo(() => (area ?? []).map((a) => a.ring), [area]);
   const docRef = useRef(doc);
   docRef.current = doc;
-  const local = useCallback((ll: LonLat): [number, number] => {
-    const d = docRef.current;
-    return engine.current && d ? engine.current.toLocal(d.origin, ll) : [0, 0];
-  }, []);
+  const local = useCallback(
+    (ll: LonLat): [number, number] => {
+      const d = docRef.current;
+      return engine.current && d ? engine.current.toLocal(d.origin, ll) : [0, 0];
+    },
+    [engine],
+  );
 
   // Platforms are checked against the longest train of the service lines (the mode's default without lines):
   // worked out once per drawing, not again on every move of the pointer while a track is drawn.
@@ -498,101 +459,25 @@ export function RailwayEditor({
     return { doc: { ...withTrains, tracks: [...doc.tracks, { ...draft, end }] }, draftId: draft.id };
   }, [doc, withTrains, draft, cursor]);
 
-  // The engine builds away from the page and answers later: the view is of the last build that came back,
-  // which is the drawing as it was a moment ago while a newer build is under way.
-  const [view, setView] = useState<RailView | null>(null);
-  // Whether the last build asked for has not come back: the counts of errors and warnings are then of the
-  // drawing before the last edit, and say so instead of a few seconds of wrong numbers (Syria test).
-  const [checking, setChecking] = useState(false);
-  const builds = useRef(0);
-  // The last full build's view: a quick build shows its checks until the next full one.
-  const fullView = useRef<RailView | null>(null);
-  useEffect(() => {
-    const e = engine.current;
-    if (!ready || !shown || !e) return;
-    const n = ++builds.current;
-    setChecking(true);
-    const done = () => n === builds.current && setChecking(false);
-    // While something is dragged or a track is drawn, the geometry only: the whole network's checks on every
-    // step made dragging and drawing lag (Damascus, Hijaz). The full build follows when it ends.
-    const quick = holding.current || shown.draftId !== null;
-    const shownFull = (v: RailView) => {
-      setError(null);
-      setView(v.quick ? withChecksOf(v, fullView.current) : v);
-      if (!v.quick) fullView.current = v;
-    };
-    // The pause before the full build, cleared when the quick build already brought the checks.
-    const pause: { t?: ReturnType<typeof setTimeout> } = {};
-    // Any other edit shows its geometry from a quick build first, and its checks when the full build behind it
-    // comes back: the map took a second to follow each click on a large drawing (Hijaz, 17 Dec).
-    if (!quick)
-      e.build(shown.doc, shown.draftId, false, true).then(
-        (v) => {
-          if (engine.current !== e || !v || n !== builds.current) return;
-          // An engine that builds in full anyway (in the page) answered with the checks: nothing to wait for.
-          if (!v.quick) {
-            clearTimeout(pause.t);
-            done();
-            shownFull(v);
-            return;
-          }
-          setView(withChecksOf(v, fullView.current));
-        },
-        () => {},
-      );
-    // While drawing or dragging, only the part the pointer moves is built when it can be (partBuild.ts).
-    const full = () =>
-      e.build(shown.doc, shown.draftId, false, quick, quick).then(
-        (v) => {
-          done();
-          // Null: a newer build was asked for before this one started.
-          if (engine.current !== e || !v) return;
-          shownFull(v);
-        },
-        (err: unknown) => {
-          done();
-          if (engine.current !== e) return;
-          setError(engineErrorText(err));
-          setView(null);
-        },
-      );
-    if (quick) {
-      void full();
-      return;
-    }
-    // The checks once the edits pause: clicks in a row do not each wait for the whole network's checks.
-    pause.t = setTimeout(() => void full(), CHECKS_PAUSE_MS);
-    return () => clearTimeout(pause.t);
-    // `streets` changes when new streets arrive; the engine holds them. `released`: a drag ended, so the
-    // drawing is built in full.
-  }, [ready, shown, streets, released]);
-  // The streets and existing railways under the whole drawing load, not only where the map has been (B082).
-  useEffect(() => {
-    if (view) loadUnder(drawingTiles(view));
-  }, [view, loadUnder]);
-  const lastView = useRef<RailView | null>(null);
-  if (view) lastView.current = view;
-  // The checks of the drawing as it stood before a track was started: while one is drawn, its
-  // loose end and the turnout it leaves were counted as errors in the top bar for a few seconds,
-  // and gone again when it was finished (Damascus test, B098).
-  const drawnView = useRef<RailView | null>(null);
-  if (view && !draft && !checking) drawnView.current = view;
-
-  const { terrainError, retryTerrain, loadAllTerrain } = useTerrainHeights({
+  const { view, checking, lastView, drawnView, loadAllTerrain } = useRailBuild({
+    map,
     engine,
-    view,
+    ready,
+    shown,
+    streets,
+    released,
+    holding,
     draft,
+    setError,
+    loadUnder,
     fetchHeights,
     setStreets,
-  });
-  // Terrain that did not load, with its Retry button, as a console line.
-  useConsoleNotice(
-    "rail.terrain",
-    "warning",
     source,
-    terrainError ? t("rail.terrainFailed", { reason: terrainError }) : null,
-    [{ label: t("save.retry"), run: retryTerrain }],
-  );
+    frame,
+    initial,
+    resumed,
+    onTopologyChange,
+  });
 
   const { published, publication, linesStale, networkIssues, networkCheck, publish } = useRailPublish({
     engine,
@@ -605,33 +490,6 @@ export function RailwayEditor({
     source,
   });
 
-  // A saved drawing opens with the map on it, unless the map is to stay where it is.
-  const framed = useRef(!frame || initial === null || resumed.current);
-  useEffect(() => {
-    if (framed.current || !map || !view) return;
-    framed.current = true;
-    if (view.bbox) fitBox(map, view.bbox, { padding: 60, duration: 0, maxZoom: 17 });
-  }, [map, view]);
-
-  // Share the topology with the street line tool when the level crossings change (not while drawing).
-  const topologyChanged = useRef(onTopologyChange);
-  topologyChanged.current = onTopologyChange;
-  const crossingsKey = view && shown?.draftId === null ? JSON.stringify(view.level_crossings) : null;
-  useEffect(() => {
-    const e = engine.current;
-    if (crossingsKey === null || !e) return;
-    let latest = true;
-    void e.topology().then(
-      (topology) => {
-        if (latest && engine.current === e) topologyChanged.current?.(topology);
-      },
-      () => undefined,
-    );
-    return () => {
-      latest = false;
-    };
-  }, [crossingsKey]);
-
   const connLocal = useCallback(
     (a: Anchor): LocalConnection | null => {
       const c = lastView.current?.connections.find((x) => sameAnchor(x.anchor, a));
@@ -639,7 +497,7 @@ export function RailwayEditor({
       const b = (c.bearing_deg * Math.PI) / 180;
       return { p: local(c.lonlat), dir: [Math.sin(b), Math.cos(b)] };
     },
-    [local],
+    [local, lastView],
   );
   const leadMin = view ? Math.max(8, view.params.recommended_radius_m * 0.08) : 20;
   // The same rule while the design stays (the map handles follow it): the turnouts are read from the latest view.
@@ -653,7 +511,7 @@ export function RailwayEditor({
         return sv ? Math.max(8, sv.radius_m * 0.08) : null;
       },
     }),
-    [leadMin],
+    [leadMin, lastView],
   );
 
   const lat = doc?.origin[1] ?? 50;
@@ -814,7 +672,7 @@ export function RailwayEditor({
       setSel(null);
       return id;
     },
-    [connLocal, minLead, setDoc, setDraft],
+    [connLocal, minLead, setDoc, setDraft, lastView],
   );
 
   const showIssues = useCallback(
