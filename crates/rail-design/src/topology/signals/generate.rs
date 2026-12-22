@@ -1,20 +1,13 @@
 //! Generating the signal plan on the sections: main signals in front of switch and crossing
 //! areas, starters, storage exits, block, distant and speed signals.
 
+use super::{area_at, speed_at, waiting_train};
 use crate::design::Design;
 use crate::topology::{
     outward, passes_through, section_scale, CrossingOut, LevelCrossingOut, NodeAt, PlatformEdge,
     Section, Seg, SwitchOut,
 };
 use std::collections::{BTreeMap, HashMap};
-
-/// Purpose: the line speed at a distance along a section, km/h (None outside its ranges).
-pub(in crate::topology) fn speed_at(s: &Section, x: f64) -> Option<f64> {
-    s.speed_kmh
-        .iter()
-        .find(|r| x >= r.from_m - 1e-6 && x <= r.to_m + 1e-6)
-        .map(|r| r.value)
-}
 
 /// A generated signal on a section.
 pub(in crate::topology) struct SecSignal {
@@ -368,9 +361,8 @@ pub(in crate::topology) fn generate_signals(
             ));
         }
     }
-    let inside = |i: usize, x: f64, areas: &Vec<Vec<(f64, f64, Area)>>| {
-        areas[i].iter().any(|(a, b, _)| x > a + 0.5 && x < b - 0.5)
-    };
+    let inside =
+        |i: usize, x: f64, areas: &Vec<Vec<(f64, f64, Area)>>| area_at(&areas[i], x).is_some();
     let mut out: Vec<SecSignal> = Vec::new();
     // The signals of each section and direction, by their place in `out`: looking through all of them for
     // each new one took most of a large railway's build (Syria, 17 Dec).
@@ -434,11 +426,7 @@ pub(in crate::topology) fn generate_signals(
         }
         // The train waits behind the signal: it must fit before the area behind it.
         let train = dz.train_length_for(segs[c.seg].mode);
-        let (lo, hi) = if c.to {
-            (c.x - train, c.x - 0.5)
-        } else {
-            (c.x + 0.5, c.x + train)
-        };
+        let (lo, hi) = waiting_train(c.x, c.to, train);
         if areas[c.seg].iter().any(|(a, b, _)| *a < hi && *b > lo) {
             continue;
         }
