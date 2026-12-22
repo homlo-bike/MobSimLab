@@ -251,11 +251,17 @@ export function boxAreaKm2(b: Bbox): number {
   );
 }
 
+/** Most lattice cells `latticePoints` reads at once (about 1,000 × 1,000). */
+const MAX_FINE_CELLS = 1_000_000;
+
 /**
- * Purpose: the people of a lattice over a box as weighted points, one per cell with people at the cell's centre,
- * at 3 arc seconds or the smallest whole multiple that gives at most `max` points (doubled while too many).
- * Inputs: the box, the most points, and the lattice at a cell size in degrees. Output: the cell size in metres and
- * the points. Side effects: those of `latticeAt`.
+ * Purpose: the people of a lattice over a box as weighted points. The lattice is read once at 3 arc seconds (a
+ * whole multiple larger when the box would hold more than a million cells); when that gives more than `max`
+ * cells with people, square blocks of cells are merged, each block's point at the people-weighted centre of its
+ * cells, so a point stays where people live rather than at a block centre in a park or a river. Points are kept
+ * inside the box (an edge cell's centre may lie just past it).
+ * Inputs: the box, the most points, and the lattice at a cell size in degrees. Output: the size in metres of a
+ * cell or block, and the points. Side effects: those of `latticeAt`.
  */
 export async function latticePoints(
   bbox: Bbox,
@@ -264,16 +270,31 @@ export async function latticePoints(
 ): Promise<{ cellM: number; points: { lon: number; lat: number; weight: number }[] }> {
   const base = 3 / 3600;
   const cells = (Math.max(0, bbox[2] - bbox[0]) / base) * (Math.max(0, bbox[3] - bbox[1]) / base);
-  for (let step = Math.max(1, Math.ceil(Math.sqrt(cells / max))); ; step *= 2) {
-    const l = await latticeAt(base * step);
-    const points: { lon: number; lat: number; weight: number }[] = [];
+  const l = await latticeAt(base * Math.max(1, Math.ceil(Math.sqrt(cells / MAX_FINE_CELLS))));
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  for (let block = 1; ; block *= 2) {
+    const bx = Math.ceil(l.nx / block);
+    const sums = new Map<number, [number, number, number]>();
     for (let r = 0; r < l.ny; r++)
       for (let c = 0; c < l.nx; c++) {
         const people = l.people[r * l.nx + c]!;
-        if (people > 0)
-          points.push({ lon: l.x0 + (c + 0.5) * l.dx, lat: l.y0 + (r + 0.5) * l.dy, weight: people });
+        if (!(people > 0)) continue;
+        const k = Math.floor(r / block) * bx + Math.floor(c / block);
+        const s = sums.get(k) ?? [0, 0, 0];
+        s[0] += people;
+        s[1] += people * (l.x0 + (c + 0.5) * l.dx);
+        s[2] += people * (l.y0 + (r + 0.5) * l.dy);
+        sums.set(k, s);
       }
-    if (points.length <= max) return { cellM: Math.round(l.dx * 3600 * ARC_SECOND_M), points };
+    if (sums.size <= max)
+      return {
+        cellM: Math.round(l.dx * block * 3600 * ARC_SECOND_M),
+        points: [...sums.values()].map(([w, x, y]) => ({
+          lon: clamp(x / w, bbox[0], bbox[2]),
+          lat: clamp(y / w, bbox[1], bbox[3]),
+          weight: w,
+        })),
+      };
   }
 }
 
@@ -374,22 +395,28 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
 
   /**
    * Purpose: the project's primary population layer as weighted points over a box, for the agents' walk analyses
-   * (coverage, PTAL, the 15-minute city, stop suggestions): one point per cell with people, at the cell's
-   * centre, weighted by its residents. Cells are 3 arc seconds (WorldPop's lattice), made a whole multiple
-   * larger when the box would hold more than `max` points. The caller checks that the person may read the
-   * project.
-   * Output: the layer's name, the cell size in metres and the points; null when the project has no ready
-   * primary layer. Side effects: reads the layer's features in the box.
+   * (coverage, PTAL, the 15-minute city, stop suggestions), weighted by residents (`latticePoints`). The caller
+   * checks that the person may read the project.
+   * Output: the layer's name, the cell size in metres, the points, and whether the box reaches past the area the
+   * layer covers (nobody is counted there); null when the project has no ready primary layer.
+   * Side effects: reads the layer's features in the box.
    */
   async primaryPoints(
     projectId: string,
     bbox: Bbox,
     max = MAX_DEMAND_POINTS,
-  ): Promise<{ name: string; cellM: number; points: { lon: number; lat: number; weight: number }[] } | null> {
+  ): Promise<{
+    name: string;
+    cellM: number;
+    points: { lon: number; lat: number; weight: number }[];
+    partial: boolean;
+  } | null> {
     const layer = await this.primary(projectId);
     if (!layer) return null;
     const r = await latticePoints(bbox, max, (d) => layerLattice(this.db, layer.id, bbox, d));
-    return { name: layer.name, ...r };
+    const c = layer.coverage;
+    const partial = !!c && (bbox[0] < c[0] || bbox[1] < c[1] || bbox[2] > c[2] || bbox[3] > c[3]);
+    return { name: layer.name, ...r, partial };
   }
 
   /**

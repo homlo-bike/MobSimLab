@@ -95,11 +95,17 @@ export class AnalysisService {
     @Optional() private readonly layers?: PopulationLayersService,
   ) {}
 
+  /** Layer points read in the last minute, by project and area: a call that runs several analyses reads once. */
+  private readonly recent = new Map<
+    string,
+    { at: number; points: ReturnType<PopulationLayersService["primaryPoints"]> }
+  >();
+
   /**
    * Purpose: the demand an analysis over `area` weighs: the points the agent gave; else the residents of the
    * linked project's primary population layer (as the app's own analyses use); else none, so the analysis weighs
    * by walkable street length. The caller has already checked that the person may read the linked project.
-   * Side effects: reads the population layer's features in the area.
+   * Side effects: reads the population layer's features in the area (kept for a minute for the same area).
    */
   async demandFor(
     doc: ScenarioDoc,
@@ -115,15 +121,33 @@ export class AnalysisService {
     const none = (note: string): Demand => ({ points: null, source: "streets", label: null, note });
     if (!doc.project_id || !this.layers)
       return none("the scenario is not linked to a project with a population layer");
-    const layer = await this.layers.primaryPoints(doc.project_id, area);
+    const layer = await this.layerPoints(doc.project_id, area);
     if (!layer) return none("the linked project has no ready population layer (import_population adds one)");
     if (layer.points.length === 0)
       return none(`the project's population layer "${layer.name}" has nobody in the study area`);
     return {
       points: layer.points,
       source: "population_layer",
-      label: `residents from the project's population layer "${layer.name}", in ${layer.cellM} m cells`,
+      label:
+        `residents from the project's population layer "${layer.name}", in ${layer.cellM} m cells` +
+        (layer.partial
+          ? "; the study area reaches past the area the layer covers, where nobody is counted"
+          : ""),
     };
+  }
+
+  /** Purpose: the linked project's layer points over an area, read once a minute for the same area. */
+  private layerPoints(projectId: string, area: [number, number, number, number]) {
+    const now = Date.now();
+    for (const [k, v] of this.recent) if (now - v.at > 60_000) this.recent.delete(k);
+    const key = `${projectId}:${area.join(",")}`;
+    let hit = this.recent.get(key);
+    if (!hit) {
+      hit = { at: now, points: this.layers!.primaryPoints(projectId, area) };
+      hit.points.catch(() => this.recent.delete(key));
+      this.recent.set(key, hit);
+    }
+    return hit.points;
   }
 
   /** Purpose: the area an analysis covers: the scenario's study area, else the stops plus a margin. */
@@ -238,7 +262,6 @@ export class AnalysisService {
       ),
     );
     const area = this.studyArea(doc, reach);
-    const dem = await this.demandFor(doc, area, o.demand);
     const { graph: w, nearStops } = await this.network.walkGraphNear(
       area,
       doc.stops,
@@ -246,6 +269,7 @@ export class AnalysisService {
       "walk",
       doc.project_id,
     );
+    const dem = await this.demandFor(doc, area, o.demand);
     const raw = JSON.parse(
       await w.coverage(
         JSON.stringify({

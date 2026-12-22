@@ -112,7 +112,6 @@ export class AccessService {
     if (routes.length === 0)
       throw new NetworkError(`No line has a ${period.replace("_", "-")} headway; PTAL needs service.`);
     const area = this.analysis.studyArea(doc, 960);
-    const dem = await this.analysis.demandFor(doc, area, o.demand);
     const { graph: w, nearStops } = await this.network.walkGraphNear(
       area,
       doc.stops,
@@ -120,6 +119,7 @@ export class AccessService {
       "walk",
       doc.project_id,
     );
+    const dem = await this.analysis.demandFor(doc, area, o.demand);
     const streets = nearStopsNote(nearStops, 960);
     const raw = JSON.parse(
       await w.ptal(
@@ -227,18 +227,18 @@ export class AccessService {
 
     const reachM = (minutes / 60) * speed * 1000;
     const profile = o.mode === "cycle" ? "cycle" : "walk";
-    const dem = await this.analysis.demandFor(doc, area, o.demand);
-    const demandIn = dem.points;
     // Too many street tiles to load at once (#M005): measure the area in pieces, each loading the streets within
     // walking reach of its own part, and merge.
     // Counted from the tile ranges: a study area may be as large as the world, and listing its tiles ran the
     // API out of memory (code review 2026-12-21, H2).
     const areaTiles = tileCount(area);
-    if (!demandIn && areaTiles > MAX_PIECE_TILES)
+    if (!o.demand && areaTiles > MAX_PIECE_TILES)
       throw new NetworkError(
         `The analysis needs ${areaTiles} street tiles measured; at most ${MAX_PIECE_TILES} (about 50 km × 50 km) ` +
           "are measured in pieces. Set a smaller study area (set_study_area), or give demand points.",
       );
+    const dem = await this.analysis.demandFor(doc, area, o.demand);
+    const demandIn = dem.points;
     const pieces =
       areaTiles > MAX_TILES
         ? walkPieces(
