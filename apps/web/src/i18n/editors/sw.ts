@@ -646,7 +646,7 @@ export const editorsSw = {
   "street.points": "Nukta za njia",
   "street.waitingForStreets":
     "Mstari uliohifadhiwa unaonyeshwa kama ulivyohifadhiwa. Unaweza kubadilishwa mara barabara zinazouzunguka zikishapakiwa.",
-  "street.noPoints": "Bado hakuna nukta. Chagua Ongeza nukta na ubofye kwenye barabara.",
+  "street.noPoints": "Bado hakuna nukta. Chagua Ongeza nukta na uguse barabara.",
   "street.viaN": "Nukta ya kupitia {n}",
   "street.end": "mwisho",
   "street.pointName": "Jina la nukta {n}",
@@ -749,11 +749,10 @@ export const editorsSw = {
   "street.tools": "Zana za njia za barabarani",
   "street.tool.add": "Ongeza nukta",
   "street.tool.depot": "Bohari ya mabasi",
-  "street.hint.select":
-    "Buruta nukta kuisogeza; njia hukokotolewa upya. Bofya nukta kuihariri kwenye paneli.",
+  "street.hint.select": "Buruta nukta kuisogeza; njia hukokotolewa upya. Gusa nukta kuihariri kwenye paneli.",
   "street.hint.add":
-    "Bofya kwenye barabara kuongeza nukta inayofuata. Bofya kwenye njia kuingiza nukta kati ya nyingine mbili.",
-  "street.hint.depot": "Bofya kwenye barabara penye lango la karakana.",
+    "Gusa barabara kuongeza nukta inayofuata. Gusa njia kuingiza nukta kati ya nyingine mbili.",
+  "street.hint.depot": "Gusa barabara penye lango la karakana.",
   "street.defaultName": "Njia 1",
   "street.vehicle": "Gari",
   "street.vehicleTypical": "{mode} ya kawaida (makadirio)",
@@ -953,7 +952,7 @@ export const editorsSw = {
     "Kwa sasa yanatofautiana, hivyo hakuna chaguo lililowekwa alama. Chaguo lako litatumika kwa yote.",
   "setup.junction.unselect": "Ondoa {name} kwenye uteuzi",
   "setup.junction.clear": "Futa uteuzi",
-  "setup.junction.more": "Bofya makutano mengine huku ukibonyeza Shift ili kuweka kadhaa kwa pamoja.",
+  "setup.junction.more": "Gusa makutano mengine ili kuweka kadhaa kwa pamoja.",
   "setup.junction.listTitle": "Makutano yaliyowekwa · {count}",
   "setup.junction.listEmpty":
     "Bado hakuna. Kuanzia kiwango cha kukuza {zoom}, gusa makutano kuweka taa, alama za simama au vivuko vyake.",

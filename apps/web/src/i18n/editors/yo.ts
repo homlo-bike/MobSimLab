@@ -921,7 +921,7 @@ export const editorsYo = {
     "Wọ́n yàtọ̀ síra báyìí, nítorí náà kò sí àṣàyàn tí a sàmì sí. Àṣàyàn rẹ yóò kan gbogbo wọn.",
   "setup.junction.unselect": "Yọ {name} kúrò nínú yíyàn",
   "setup.junction.clear": "Pa àṣàyàn rẹ́",
-  "setup.junction.more": "Tẹ Shift kí o sì tẹ àwọn oríta mìíràn láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
+  "setup.junction.more": "Tẹ àwọn oríta mìíràn láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
   "setup.junction.listTitle": "Àwọn oríta tí a ṣètò · {count}",
   "setup.junction.listEmpty":
     "Kò sí síbẹ̀. Láti ìsúnmọ́ {zoom}, tẹ oríta kan láti ṣètò iná, àmì ìdúró tàbí ọ̀nà-ìsọdá rẹ̀.",
