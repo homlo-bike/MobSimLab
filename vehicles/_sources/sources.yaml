@@ -569,6 +569,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-skoda-27-tr-solaris-vehicle-type
+  title: Škoda 27 Tr Solaris (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/ba/vehicle-type-description/1032/Skoda-27-Tr-Solaris
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-30-tr-sor-vehicle-type
   title: Škoda 30 Tr SOR (vehicle type)
   publisher: imhd.sk (Slovak public transport fleet database)
@@ -589,6 +599,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-skoda-solaris-trollino-24-vehicle-type
+  title: Škoda-Solaris Trollino 24 (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/za/vehicle-type-description/1107/Skoda-Solaris-Trollino-24
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-solaris-trollino-24-vehicle-type-d
   title: Škoda-Solaris Trollino 24 – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)

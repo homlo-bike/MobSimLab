@@ -630,6 +630,22 @@ vossloh-citylink-fgv-4100:
     kind: primary
     checked_via: direct
     note: Read from the document, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 13.191, wheels: [3.906], joint: articulation}
+  - {length: 9.252, wheels: [2.287, 6.966], joint: articulation}
+  - {length: 13.191, wheels: [9.265]}
+  source:
+    url: "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
+    title: "Reference for the Vossloh Citylink (FGV Alicante 4100 series) side view"
+    publisher: "applrguk.co.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 # Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
 # Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
 # single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
@@ -1530,6 +1546,21 @@ skoda-26-tr-solaris-zilina:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
+skoda-27-tra-solaris:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 900 / 6 000 mm on an 18 250 mm body, the Solaris Urbino 18 body whose data sheet gives a 2.70 m front overhang. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.7, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 7.05, wheels: [3.4]}
+  source:
+    url: "https://imhd.sk/ba/vehicle-type-description/1032/Skoda-27-Tr-Solaris"
+    title: "Škoda 27 Tr Solaris (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 skoda-30-tr-sor:
 - field: consist.sections
   unit: m
@@ -1540,6 +1571,22 @@ skoda-30-tr-sor:
   source:
     url: "https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR"
     title: "Škoda 30 Tr SOR (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+skoda-solaris-trollino-24:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbases 5 900 / 6 000 / 7 350 mm on a 24 700 mm body; 2.70 m front overhang as on the Urbino 18 body it shares. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.52, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 5.35, wheels: [3.58], joint: articulation}
+  - {length: 6.83, wheels: [4.08]}
+  source:
+    url: "https://imhd.sk/za/vehicle-type-description/1107/Skoda-Solaris-Trollino-24"
+    title: "Škoda-Solaris Trollino 24 (vehicle type)"
     publisher: "imhd.sk (Slovak public transport fleet database)"
     accessed: "2026-12-22"
     kind: "secondary"
