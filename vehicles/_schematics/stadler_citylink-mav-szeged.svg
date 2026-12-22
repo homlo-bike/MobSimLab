@@ -1,102 +1,118 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37200 3800">
-<title>Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel))</title>
-<defs>
-<clipPath id="stadler_citylink-mav-szeged-c0"><path d="M120,3500 L0,3000 L0,2500 C60,1500 472,410 1050,330 L12500,330 L12500,3500 Z"/></clipPath>
-<clipPath id="stadler_citylink-mav-szeged-c1"><path d="M13300,3500 L13300,330 L23900,330 L23900,3500 Z"/></clipPath>
-<clipPath id="stadler_citylink-mav-szeged-c2"><path d="M24700,3500 L24700,330 L36150,330 C36728,410 37140,1500 37200,2500 L37200,3000 L37080,3500 Z"/></clipPath>
-</defs>
-<rect x="12500" y="480" width="800" height="2820" fill="#444444"/>
-<line x1="12500" y1="3300" x2="12500" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12660" y1="3300" x2="12660" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12820" y1="3300" x2="12820" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12980" y1="3300" x2="12980" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="13140" y1="3300" x2="13140" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="13300" y1="3300" x2="13300" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="23900" y="480" width="800" height="2820" fill="#444444"/>
-<line x1="23900" y1="3300" x2="23900" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24060" y1="3300" x2="24060" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24220" y1="3300" x2="24220" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24380" y1="3300" x2="24380" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24540" y1="3300" x2="24540" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24700" y1="3300" x2="24700" y2="480" stroke="#222222" stroke-width="18"/>
-<g clip-path="url(#stadler_citylink-mav-szeged-c0)">
-<rect x="-100" y="330" width="12700" height="3270" class="line-colour" fill="#e8eaed"/>
-<rect x="-100" y="2900" width="12700" height="650" fill="#5b6670"/>
-<rect x="1500" y="880" width="4500" height="1670" rx="80" fill="#1f2a36"/>
-<line x1="3000" y1="880" x2="3000" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="4500" y1="880" x2="4500" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<rect x="7600" y="880" width="2200" height="1670" rx="80" fill="#1f2a36"/>
-<rect x="11400" y="880" width="850" height="1670" rx="80" fill="#1f2a36"/>
-<path d="M20,2650 C70,1500 472,480 1110,480 L1310,480 L1310,2650 Z" fill="#1f2a36"/>
-<rect x="-100" y="3300" width="12700" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<title>Stadler Citylink (MÁV Szeged–Hódmezővásárhely)</title>
+<g transform="translate(0 3800)">
+<defs><clipPath id="stadler_citylink-mav-szeged-a"><path d="M2247,-3472 L1161,-3472 L815,-3449 L670,-3403 L618,-3322 L618,-3125 L572,-2894 L514,-2663 L427,-2432 L352,-2201 L260,-1970 L196,-1623 L150,-1392 L52,-1277 L6,-1046 L0,-583 L29,-468 L352,-381 L739,-352 L2247,-295 L2721,-295 L2721,-514 L5378,-514 L5552,-352 L12634,-295 L12634,-3310 L2247,-3310 Z"/></clipPath><clipPath id="stadler_citylink-mav-szeged-m"><path d="M13460,-3310 L23691,-3310 L23691,-295 L23345,-295 L23229,-514 L19994,-514 L19936,-179 L17221,-179 L17163,-514 L13928,-514 L13813,-295 L13460,-295 Z"/></clipPath><clipPath id="stadler_citylink-mav-szeged-b"><path d="M34953,-3472 L36039,-3472 L36385,-3449 L36530,-3403 L36582,-3322 L36582,-3125 L36628,-2894 L36686,-2663 L36773,-2432 L36848,-2201 L36940,-1970 L37004,-1623 L37050,-1392 L37148,-1277 L37194,-1046 L37200,-583 L37171,-468 L36848,-381 L36461,-352 L34953,-295 L34479,-295 L34479,-514 L31822,-514 L31648,-352 L24566,-295 L24566,-3310 L34953,-3310 Z"/></clipPath></defs>
+<rect x="2569.0" y="-800" width="2950" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3089.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3089.0" cy="-360" r="120" fill="#8a8a8a"/>
+<circle cx="4999.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4999.0" cy="-360" r="120" fill="#8a8a8a"/>
+<rect x="14082.0" y="-800" width="2950" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="14602.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="14602.0" cy="-360" r="120" fill="#8a8a8a"/>
+<circle cx="16512.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="16512.0" cy="-360" r="120" fill="#8a8a8a"/>
+<rect x="20119.0" y="-800" width="2950" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="20639.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="20639.0" cy="-360" r="120" fill="#8a8a8a"/>
+<circle cx="22549.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="22549.0" cy="-360" r="120" fill="#8a8a8a"/>
+<rect x="31650.0" y="-800" width="2950" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="32170.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="32170.0" cy="-360" r="120" fill="#8a8a8a"/>
+<circle cx="34080.0" cy="-360" r="360" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="34080.0" cy="-360" r="120" fill="#8a8a8a"/>
+<rect x="12634" y="-3270" width="826" height="2987" fill="#444444"/>
+<path d="M12714,-3270V-283M12809,-3270V-283M12904,-3270V-283M12999,-3270V-283M13094,-3270V-283M13189,-3270V-283M13284,-3270V-283M13379,-3270V-283" stroke="#222222" stroke-width="18"/>
+<rect x="23691" y="-3270" width="861" height="2987" fill="#444444"/>
+<path d="M23771,-3270V-283M23866,-3270V-283M23961,-3270V-283M24056,-3270V-283M24151,-3270V-283M24246,-3270V-283M24341,-3270V-283M24436,-3270V-283M24531,-3270V-283" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#stadler_citylink-mav-szeged-a)">
+<rect x="0" y="-3800" width="12715" height="3800" class="line-colour" fill="#e7e9ec"/>
+<line x1="0" x2="12715" y1="-3044" y2="-3044" stroke="#1f2933" stroke-width="15"/>
+<line x1="0" x2="12715" y1="-1150" y2="-1150" stroke="#1f2933" stroke-width="12"/>
 </g>
-<path d="M120,3500 L0,3000 L0,2500 C60,1500 472,410 1050,330 L12500,330 L12500,3500 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="3000" y="190" width="6500" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="6050" y="1400" width="1500" height="2100" fill="#3a4656"/>
-<rect x="6090" y="1440" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="6840" y="1440" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="6800" y1="3500" x2="6800" y2="1400" stroke="#111111" stroke-width="25"/>
-<rect x="5990" y="3460" width="1620" height="40" fill="#e8b400"/>
-<rect x="9850" y="1150" width="1500" height="2100" fill="#3a4656"/>
-<rect x="9890" y="1190" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="10640" y="1190" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="10600" y1="3250" x2="10600" y2="1150" stroke="#111111" stroke-width="25"/>
-<rect x="9790" y="3210" width="1620" height="40" fill="#e8b400"/>
-<rect x="2710" y="3020" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3150" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3150" cy="3460" r="126" fill="#8a8a8a"/>
-<circle cx="5050" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5050" cy="3460" r="126" fill="#8a8a8a"/>
-<g clip-path="url(#stadler_citylink-mav-szeged-c1)">
-<rect x="13200" y="330" width="10800" height="3270" class="line-colour" fill="#e8eaed"/>
-<rect x="13200" y="2900" width="10800" height="650" fill="#5b6670"/>
-<rect x="13550" y="880" width="10100" height="1670" rx="80" fill="#1f2a36"/>
-<line x1="15233" y1="880" x2="15233" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="16917" y1="880" x2="16917" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="18600" y1="880" x2="18600" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="20283" y1="880" x2="20283" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="21967" y1="880" x2="21967" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<rect x="13200" y="3300" width="10800" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#stadler_citylink-mav-szeged-m)">
+<rect x="13408" y="-3800" width="10341" height="3800" class="line-colour" fill="#e7e9ec"/>
+<line x1="13408" x2="23749" y1="-3044" y2="-3044" stroke="#1f2933" stroke-width="15"/>
+<line x1="13408" x2="23749" y1="-1150" y2="-1150" stroke="#1f2933" stroke-width="12"/>
 </g>
-<path d="M13300,3500 L13300,330 L23900,330 L23900,3500 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="17700" y="210" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M18000,210 L19600,120 L18400,40 M17600,30 L19900,30" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="14010" y="3020" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="14450" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="14450" cy="3460" r="126" fill="#8a8a8a"/>
-<circle cx="16350" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="16350" cy="3460" r="126" fill="#8a8a8a"/>
-<rect x="20410" y="3020" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20850" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20850" cy="3460" r="126" fill="#8a8a8a"/>
-<circle cx="22750" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22750" cy="3460" r="126" fill="#8a8a8a"/>
-<rect x="21630" y="80" width="300" height="250" fill="#3a3a3a"/>
-<g clip-path="url(#stadler_citylink-mav-szeged-c2)">
-<rect x="24600" y="330" width="12700" height="3270" class="line-colour" fill="#e8eaed"/>
-<rect x="24600" y="2900" width="12700" height="650" fill="#5b6670"/>
-<rect x="24950" y="880" width="1250" height="1670" rx="80" fill="#1f2a36"/>
-<rect x="27800" y="880" width="2200" height="1670" rx="80" fill="#1f2a36"/>
-<rect x="31600" y="880" width="4100" height="1670" rx="80" fill="#1f2a36"/>
-<line x1="33650" y1="880" x2="33650" y2="2550" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<path d="M37180,2650 C37130,1500 36728,480 36090,480 L35890,480 L35890,2650 Z" fill="#1f2a36"/>
-<rect x="24600" y="3300" width="12700" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#stadler_citylink-mav-szeged-b)">
+<rect x="24485" y="-3800" width="12715" height="3800" class="line-colour" fill="#e7e9ec"/>
+<line x1="24485" x2="37200" y1="-3044" y2="-3044" stroke="#1f2933" stroke-width="15"/>
+<line x1="24485" x2="37200" y1="-1150" y2="-1150" stroke="#1f2933" stroke-width="12"/>
 </g>
-<path d="M24700,3500 L24700,330 L36150,330 C36728,410 37140,1500 37200,2500 L37200,3000 L37080,3500 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="27700" y="190" width="6500" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="25850" y="1150" width="1500" height="2100" fill="#3a4656"/>
-<rect x="25890" y="1190" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="26640" y="1190" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="26600" y1="3250" x2="26600" y2="1150" stroke="#111111" stroke-width="25"/>
-<rect x="25790" y="3210" width="1620" height="40" fill="#e8b400"/>
-<rect x="29650" y="1400" width="1500" height="2100" fill="#3a4656"/>
-<rect x="29690" y="1440" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="30440" y="1440" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="30400" y1="3500" x2="30400" y2="1400" stroke="#111111" stroke-width="25"/>
-<rect x="29590" y="3460" width="1620" height="40" fill="#e8b400"/>
-<rect x="31710" y="3020" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="32150" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="32150" cy="3460" r="126" fill="#8a8a8a"/>
-<circle cx="34050" cy="3460" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="34050" cy="3460" r="126" fill="#8a8a8a"/>
-</svg>
+<g clip-path="url(#stadler_citylink-mav-szeged-a)">
+<path d="M641,-1265 L745,-2692 C815,-2721 872,-2744 988,-2744 L1600,-2744 L1600,-1404 Z" fill="#1f2a36"/>
+<path d="M225,-1392 L572,-3010 L687,-3068 L387,-1392 Z" fill="#1f2a36"/>
+</g>
+<line x1="2247" x2="2247" y1="-3310" y2="-295" stroke="#1f2933" stroke-width="20"/>
+<rect x="2438" y="-2501" width="1525" height="1253" rx="110" fill="#1f2a36"/>
+<line x1="2518" x2="3883" y1="-2051" y2="-2051" stroke="#4b5868" stroke-width="30"/>
+<rect x="4142" y="-2501" width="1525" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="5945" y="-2785" width="1513" height="2386" rx="60" fill="#3a4656"/>
+<rect x="5965" y="-2765" width="736.5" height="2346" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6065" y="-2473" width="536.5" height="1196" rx="100" fill="#1f2a36"/>
+<rect x="6701.5" y="-2765" width="736.5" height="2346" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6801.5" y="-2473" width="536.5" height="1196" rx="100" fill="#1f2a36"/>
+<line x1="6701.5" x2="6701.5" y1="-2785" y2="-399" stroke="#111111" stroke-width="25"/>
+<rect x="5945" y="-399" width="1513" height="40" fill="#e8b400"/>
+<rect x="8221" y="-2785" width="1080" height="214" fill="#3a4656" stroke="#cfd4d9" stroke-width="20"/>
+<rect x="7735" y="-2501" width="2051" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="10064" y="-2785" width="1513" height="2190" rx="60" fill="#3a4656"/>
+<rect x="10084" y="-2765" width="736.5" height="2150" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10184" y="-2473" width="536.5" height="1196" rx="100" fill="#1f2a36"/>
+<rect x="10820.5" y="-2765" width="736.5" height="2150" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10920.5" y="-2473" width="536.5" height="1196" rx="100" fill="#1f2a36"/>
+<line x1="10820.5" x2="10820.5" y1="-2785" y2="-595" stroke="#111111" stroke-width="25"/>
+<rect x="10064" y="-595" width="1513" height="40" fill="#e8b400"/>
+<rect x="10004" y="-537" width="1633" height="185" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<rect x="11854" y="-2501" width="555" height="1253" rx="110" fill="#1f2a36"/>
+<path d="M2247,-3472 L1161,-3472 L815,-3449 L670,-3403 L618,-3322 L618,-3125 L572,-2894 L514,-2663 L427,-2432 L352,-2201 L260,-1970 L196,-1623 L150,-1392 L52,-1277 L6,-1046 L0,-583 L29,-468 L352,-381 L739,-352 L2247,-295 L2721,-295 L2721,-514 L5378,-514 L5552,-352 L12634,-295 L12634,-3310 L2247,-3310 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="13680" y="-2501" width="1843" height="1253" rx="110" fill="#1f2a36"/>
+<line x1="13760" x2="15443" y1="-2051" y2="-2051" stroke="#4b5868" stroke-width="30"/>
+<rect x="15713" y="-2501" width="1843" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="17828" y="-2501" width="1531" height="1253" rx="110" fill="#1f2a36"/>
+<line x1="17908" x2="19279" y1="-2051" y2="-2051" stroke="#4b5868" stroke-width="30"/>
+<rect x="19636" y="-2501" width="1843" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="21670" y="-2501" width="1842" height="1253" rx="110" fill="#1f2a36"/>
+<line x1="21750" x2="23432" y1="-2051" y2="-2051" stroke="#4b5868" stroke-width="30"/>
+<path d="M13460,-3310 L23691,-3310 L23691,-295 L23345,-295 L23229,-514 L19994,-514 L19936,-179 L17221,-179 L17163,-514 L13928,-514 L13813,-295 L13460,-295 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#stadler_citylink-mav-szeged-b)">
+<path d="M36559,-1265 L36455,-2692 C36385,-2721 36328,-2744 36212,-2744 L36039,-2744 L36039,-1404 Z" fill="#1f2a36"/>
+<path d="M36975,-1392 L36628,-3010 L36513,-3068 L36813,-1392 Z" fill="#1f2a36"/>
+</g>
+<line x1="34953" x2="34953" y1="-3310" y2="-295" stroke="#1f2933" stroke-width="20"/>
+<rect x="35095" y="-2877" width="572" height="1889" fill="#3a4656" stroke="#cfd4d9" stroke-width="30"/>
+<rect x="35217" y="-2721" width="335" height="1155" fill="#1f2a36"/>
+<rect x="24766" y="-2501" width="572" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="25615" y="-2785" width="1514" height="2190" rx="60" fill="#3a4656"/>
+<rect x="25635" y="-2765" width="737.0" height="2150" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="25735" y="-2473" width="537.0" height="1196" rx="100" fill="#1f2a36"/>
+<rect x="26372.0" y="-2765" width="737.0" height="2150" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="26472.0" y="-2473" width="537.0" height="1196" rx="100" fill="#1f2a36"/>
+<line x1="26372.0" x2="26372.0" y1="-2785" y2="-595" stroke="#111111" stroke-width="25"/>
+<rect x="25615" y="-595" width="1514" height="40" fill="#e8b400"/>
+<rect x="25555" y="-537" width="1634" height="185" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<rect x="27903" y="-2785" width="1069" height="214" fill="#3a4656" stroke="#cfd4d9" stroke-width="20"/>
+<rect x="27406" y="-2501" width="2045" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="29740" y="-2785" width="1508" height="2386" rx="60" fill="#3a4656"/>
+<rect x="29760" y="-2765" width="734.0" height="2346" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29860" y="-2473" width="534.0" height="1196" rx="100" fill="#1f2a36"/>
+<rect x="30494.0" y="-2765" width="734.0" height="2346" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="30594.0" y="-2473" width="534.0" height="1196" rx="100" fill="#1f2a36"/>
+<line x1="30494.0" x2="30494.0" y1="-2785" y2="-399" stroke="#111111" stroke-width="25"/>
+<rect x="29740" y="-399" width="1508" height="40" fill="#e8b400"/>
+<rect x="31525" y="-2501" width="1525" height="1253" rx="110" fill="#1f2a36"/>
+<rect x="33235" y="-2501" width="1525" height="1253" rx="110" fill="#1f2a36"/>
+<line x1="33315" x2="34680" y1="-2051" y2="-2051" stroke="#4b5868" stroke-width="30"/>
+<path d="M34953,-3472 L36039,-3472 L36385,-3449 L36530,-3403 L36582,-3322 L36582,-3125 L36628,-2894 L36686,-2663 L36773,-2432 L36848,-2201 L36940,-1970 L37004,-1623 L37050,-1392 L37148,-1277 L37194,-1046 L37200,-583 L37171,-468 L36848,-381 L36461,-352 L34953,-295 L34479,-295 L34479,-514 L31822,-514 L31648,-352 L24566,-295 L24566,-3310 L34953,-3310 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="1566" y="-3518" width="404" height="208" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="2432" y="-3576" width="462" height="266" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="3125" y="-3414" width="520" height="104" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="3876" y="-3484" width="1676" height="174" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="5812" y="-3553" width="1906" height="243" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="7978" y="-3645" width="3928" height="335" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="14910" y="-3576" width="925" height="266" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="16441" y="-3518" width="1965" height="208" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="25251" y="-3674" width="3755" height="364" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="29468" y="-3518" width="1849" height="208" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="31606" y="-3484" width="1733" height="174" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="33628" y="-3403" width="491" height="93" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="34321" y="-3559" width="636" height="249" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="35188" y="-3501" width="462" height="191" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="20919" y="-3368" width="2599" height="58" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M23229,-3368 L20976,-3414 L22940,-3460" fill="none" stroke="#222222" stroke-width="40"/>
+<rect x="20630" y="-3460" width="500" height="30" fill="#222222"/>
+</g></svg>
