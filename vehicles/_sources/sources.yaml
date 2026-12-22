@@ -113,6 +113,16 @@
   checked_via: direct
   kind: secondary
   note: Read from the database entry (Chinese MIIT type-approval bulletin 240), 2026-12-22.
+- id: avg-info-reference-for-the-stadler-citylink-avg-v
+  title: Reference for the Stadler Citylink (AVG (VDV TramTrain, 3-car)) side view
+  publisher: avg.info
+  url: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com

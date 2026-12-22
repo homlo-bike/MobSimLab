@@ -1573,16 +1573,24 @@ stadler-citylink-avg:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery.
+  note: 'Drawn to the side view of the TT-2S (Stadler Citylink Universal) in AVG and VBK''s VDV-TramTrain brochure, scaled
+    by its bogie centres, which match Stadler''s dimensioned Citylink VDV TramTrain sheet, to the 37.2 m length over couplers;
+    data from the brochure (two-way, 750 V DC and 15 kV AC, 550 mm entrance, 700 mm wheels). Distinguishing features drawn:
+    the three-section VDV TramTrain body, Bo''Bo''2''Bo'' per Stadler''s project sheet, with a long doorless centre section
+    on two trucks; the new Stadler cab, a raked windscreen wrapping into a large cab side window at cab A and the crew door
+    with handrails and steps at cab B, as on this side of the view; the cab roof sweeping down into the windscreen and a black
+    sill under it; on each end section two double doors at the 550 mm floor with sliding steps, a destination display over
+    the window behind each cab and windows between and beside the doors; seven windows on the centre section, four with top
+    hoppers; the dual-system roof with its equipment covers and one pantograph on the centre section, drawn folded to stay
+    inside the height. No operator livery: the body takes the service line colour.'
   references:
-  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
-  - https://en.wikipedia.org/wiki/Stadler_Citylink
+  - https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
+  - https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/Fahrzeuge/AVG_TramTrain_de.pdf
+  - https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 2
+    rounds: 1
 stadler-citylink-mav-szeged:
   file: vehicles/_schematics/stadler_citylink-mav-szeged.svg
   author: MobSimLab contributors
@@ -1625,13 +1633,13 @@ stadler-citylink-saarbahn:
   note: 'Drawn to the side elevation in Stadler''s Citylink VDV TramTrain data sheet, which shows the Saarbahn car, scaled
     to its 37 200 mm length over couplers (700 mm wheels, 3 900 mm height); livery from Commons photos of cars 2002 and 2004.
     Distinguishing features drawn: the three-section VDV TramTrain body with a long centre section on two trailer trucks and
-    no doors (Bo''2''2''Bo''), and two end sections on power trucks, each with two double doors; the new Stadler cab, a tall
-    raked windscreen over a deep, stepped lower nose with the coupler flap open at cab A; the cab roof raised above the body
-    roof; on cab A''s side a large cab window, on cab B''s side the crew door, as on this side of the elevation; seven windows
-    on the centre section, two with hoppers; destination displays above the first window behind each cab; the long row of
-    roof boxes (converters, brake resistors, HVAC) and two folded pantographs over the centre section for 750 V DC and 15
-    kV AC; Saarbahn livery: white body, blue roof band, a blue cab-frame stripe down behind each cab window and along under
-    it to the nose, blue-grey skirt.'
+    no doors (Bo''Bo''2''Bo'' per Stadler''s project sheet, one centre truck powered), and two end sections on power trucks,
+    each with two double doors; the new Stadler cab, a tall raked windscreen over a deep, stepped lower nose with the coupler
+    flap open at cab A; the cab roof raised above the body roof; on cab A''s side a large cab window, on cab B''s side the
+    crew door, as on this side of the elevation; seven windows on the centre section, two with hoppers; destination displays
+    above the first window behind each cab; the long row of roof boxes (converters, brake resistors, HVAC) and two folded
+    pantographs over the centre section for 750 V DC and 15 kV AC; Saarbahn livery: white body, blue roof band, a blue cab-frame
+    stripe down behind each cab window and along under it to the nose, blue-grey skirt.'
   references:
   - https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf
   - https://commons.wikimedia.org/wiki/File:Saarbahn_Citylink,_Berlin_(IMG_2469).jpg
@@ -1676,19 +1684,23 @@ stadler-citylink-vbk:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
-    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
-    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Single-ended with doors
-    on one side (Stadler's table), so drawn from the door side, facing right, with a plain rear end; the fifth door is assumed
-    to sit in the middle section. Door thresholds at 340 mm, the platform height in Stadler's VDV TramTrain table. Items 4
-    and 6 of the visual review were checked against text only (no photo could be opened).
+  note: 'Drawn to the side view of the TramTrain-NF (Stadler Citylink Tram-Train) in AVG and VBK''s VDV-TramTrain brochure,
+    door side, with the front cab at the right as for a one-sided tram, scaled by its bogie centres, which match Stadler''s
+    dimensioned Citylink VDV TramTrain sheet, to the 37.2 m length over couplers; data from the brochure (one-way, 750 V DC
+    only, 340 mm entrance, 700 mm wheels, 4 x 125 kW). Distinguishing features drawn: the three-section VDV TramTrain body,
+    Bo''2''2''Bo''; five low double doors on the door side, two on each end section and a fifth in the middle of the centre
+    section, with no sliding steps; three windows each side of the centre door and a destination display over them; the new
+    Stadler cab at the front with its raked windscreen, black sill and the crew door with handrails and steps; the rear shunting
+    cab with the same nose, a raked windscreen and two narrow side windows; destination displays behind both cabs; a 750 V
+    DC roof with equipment covers on the end sections only and a bare centre section carrying the single pantograph, drawn
+    folded to stay inside the height. No operator livery: the body takes the service line colour.'
   references:
-  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
-  - https://en.wikipedia.org/wiki/Stadler_Citylink
+  - https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
+  - https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 3
+    rounds: 1
 stadler-dt8-16-stuttgart-2car:
   file: vehicles/_schematics/stadler_dt8-16-stuttgart-2car.svg
   author: MobSimLab contributors

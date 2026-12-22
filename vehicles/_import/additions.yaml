@@ -613,6 +613,22 @@ stadler-citylink-avg:
     kind: primary
     checked_via: search-snippet
     note: Entrance height read from a search-result extract of the document, 2026-11-16.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/Fahrzeuge/AVG_TramTrain_de.pdf, https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf."
+  value:
+  - {length: 12.228, wheels: [4.162], joint: articulation}
+  - {length: 10.972, wheels: [2.021, 8.951], joint: articulation}
+  - {length: 12.248, wheels: [8.085]}
+  source:
+    url: "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf"
+    title: "Reference for the Stadler Citylink (AVG (VDV TramTrain, 3-car)) side view"
+    publisher: "avg.info"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 stadler-dt8-16-stuttgart-2car:
 - field: floorHeight
   value: 1000
@@ -2103,6 +2119,23 @@ stadler-citylink-mav-szeged:
     url: "https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf"
     title: "Reference for the Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) side view"
     publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-citylink-vbk:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf."
+  value:
+  - {length: 12.225, wheels: [4.172], joint: articulation}
+  - {length: 10.938, wheels: [2.018, 8.92], joint: articulation}
+  - {length: 12.206, wheels: [8.034]}
+  source:
+    url: "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf"
+    title: "Reference for the Stadler Citylink (VBK (VDV TramTrain, 3-car)) side view"
+    publisher: "avg.info"
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
