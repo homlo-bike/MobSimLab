@@ -78,6 +78,13 @@ class Watch:
     distance_m: float = 0.0
     arrived: bool = False
     last_lonlat: tuple[float, float] | None = None
+    #: For a vehicle parked in its depot slot from the start (``depot_parking``): when it left the slot, and
+    #: when it stood in its slot again (or was taken out of the run on its depot lane), s.
+    left_slot_s: float | None = None
+    back_s: float | None = None
+    #: Battery energy used and given back before it left its slot, Wh (not counted).
+    consumed_before_wh: float = 0.0
+    regenerated_before_wh: float = 0.0
 
 
 @dataclass
@@ -240,20 +247,43 @@ def run_sumo(
         next_check = begin + CAR_CHECK_EVERY_S
         last_wall = -PROGRESS_MIN_WALL_S
         active: set[str] = set()
+        parked: set[str] = set()
         left = set(watches)
         while t < end:
             libsumo.simulationStep()
             t = float(libsumo.simulation.getTime())
             for vid in libsumo.simulation.getDepartedIDList():
                 if vid in watches:
-                    active.add(vid)
+                    # A vehicle parked in its depot slot is watched once it leaves it (depot_parking).
+                    (parked if watches[vid].vehicle.parks else active).add(vid)
                 else:
                     inserted_bg += 1
+            for vid in list(parked):
+                if t >= watches[vid].vehicle.depart and not libsumo.vehicle.getStopState(vid) & 1:
+                    parked.discard(vid)
+                    active.add(vid)
+                    watches[vid].left_slot_s = t
+                    if vid in energy_ids:
+                        _leave_slot_charged(libsumo, vid, watches[vid])
             for vid in libsumo.simulation.getArrivedIDList():
                 if vid in watches:
                     active.discard(vid)
                     left.discard(vid)
                     watches[vid].arrived = True
+            for vid in [v for v in active if watches[v].vehicle.parks and watches[v].vehicle.parks_back]:
+                w = watches[vid]
+                back = _parked_back(libsumo, vid, w.vehicle)
+                if not back and _held_up_at_slot(libsumo, vid, w, t):
+                    # Held up on its depot lane by a vehicle standing short of its slot (the vehicles came
+                    # back in another order than planned): it is back, and leaves the run so it does not
+                    # block the lane for the ones behind it.
+                    libsumo.vehicle.remove(vid)
+                    back = True
+                if back:
+                    active.discard(vid)
+                    left.discard(vid)
+                    w.arrived = True
+                    w.back_s = t
             teleports += int(libsumo.simulation.getStartingTeleportNumber())
             collisions += int(libsumo.simulation.getCollidingVehiclesNumber())
             frame = t >= next_frame
@@ -421,8 +451,10 @@ def _energy(libsumo: Any, vid: str, w: Watch, t: float, events: list[dict[str, A
     if w.capacity_wh <= 0:
         w.capacity_wh = float(get(vid, "device.battery.capacity") or 0.0)
     charge = _charge(libsumo, vid)
-    w.consumed_wh = float(get(vid, "device.battery.totalEnergyConsumed") or 0.0)
-    w.regenerated_wh = float(get(vid, "device.battery.totalEnergyRegenerated") or 0.0)
+    w.consumed_wh = float(get(vid, "device.battery.totalEnergyConsumed") or 0.0) - w.consumed_before_wh
+    w.regenerated_wh = (
+        float(get(vid, "device.battery.totalEnergyRegenerated") or 0.0) - w.regenerated_before_wh
+    )
     w.min_charge_wh = charge if w.min_charge_wh is None else min(w.min_charge_wh, charge)
     if charge <= 0.0 and not w.energy_out:
         w.energy_out = True
@@ -558,6 +590,7 @@ def read_conflicts(
     limits: ConflictLimits,
     locate: Callable[[float, float], ConflictPlace | None],
     line_of: Mapping[str, int],
+    parked: Callable[[str, float], bool] | None = None,
 ) -> dict[str, Any] | None:
     """Count the conflicts SUMO's SSM device wrote: for the run, by kind and by place.
 
@@ -571,6 +604,8 @@ def read_conflicts(
         limits: The limits the run was made with.
         locate: The place of a longitude and latitude, or None when it is off the network.
         line_of: Street line vehicles by id, with their line's index.
+        parked: Whether a vehicle stood in its depot slot at a time (``in_slot``); encounters with a vehicle
+            standing there are not conflicts.
 
     Returns:
         ``limits``, ``total``, ``by_kind``, ``with_lines`` (conflicts a street line vehicle was in) and
@@ -606,6 +641,13 @@ def read_conflicts(
         pair = (min(ego, foe), max(ego, foe), c.get("begin", ""))
         if pair in seen:
             continue
+        if parked is not None:
+            try:
+                at_s = float(c.get("begin", "nan"))
+            except ValueError:
+                at_s = math.nan
+            if math.isfinite(at_s) and (parked(ego, at_s) or parked(foe, at_s)):
+                continue
         hit = (
             passed(c.find("minTTC"), True, limits.ttc_s)
             or passed(c.find("maxDRAC"), False, limits.drac_mps2)
@@ -647,6 +689,55 @@ def read_conflicts(
         "with_lines": with_lines,
         "places": [{**p, "lines": sorted(p["lines"])} for _, p in top],
     }
+
+
+def _leave_slot_charged(libsumo: Any, vid: str, w: Watch) -> None:
+    """Start a battery vehicle's service full, as planned, when it leaves its depot slot.
+
+    Standing in its slot from the start of the run it drew its auxiliary power the whole time; in the depot
+    it would have been on the charger. What it used there is not counted.
+    """
+    get = libsumo.vehicle.getParameter
+    capacity = float(get(vid, "device.battery.capacity") or 0.0)
+    if capacity > 0:
+        libsumo.vehicle.setParameter(vid, "device.battery.chargeLevel", f"{capacity:.0f}")
+    w.consumed_before_wh = float(get(vid, "device.battery.totalEnergyConsumed") or 0.0)
+    w.regenerated_before_wh = float(get(vid, "device.battery.totalEnergyRegenerated") or 0.0)
+
+
+#: How long a vehicle coming back may stand on its depot lane short of its slot before it counts as back, s.
+HELD_UP_AT_SLOT_S = 120.0
+
+
+def _held_up_at_slot(libsumo: Any, vid: str, w: Watch, t: float) -> bool:
+    """Whether a vehicle coming back has stood on its depot lane, off a stop, for ``HELD_UP_AT_SLOT_S``."""
+    v = w.vehicle
+    if not v.route or libsumo.vehicle.getRoadID(vid) != v.route[-1]:
+        return False
+    if libsumo.vehicle.getStopState(vid) & 1 or float(libsumo.vehicle.getSpeed(vid)) >= STANDING_MPS:
+        return False
+    # Only after its service, with the depot stop all it has left (it leaves on the same lane).
+    if len(libsumo.vehicle.getStops(vid)) > 1:
+        return False
+    return w.stood_since is not None and t - w.stood_since >= HELD_UP_AT_SLOT_S
+
+
+def in_slot(w: Watch, t: float) -> bool:
+    """Whether a vehicle parked in its depot slot from the start of the run stands there at ``t``."""
+    if not w.vehicle.parks:
+        return False
+    if w.left_slot_s is None or t < w.left_slot_s:
+        return True
+    return w.back_s is not None and t >= w.back_s
+
+
+def _parked_back(libsumo: Any, vid: str, v: TransitVehicle) -> bool:
+    """Whether a vehicle that parks back in its depot slot (``depot_parking``) stands there now."""
+    if not libsumo.vehicle.getStopState(vid) & 1 or not v.route:
+        return False
+    if libsumo.vehicle.getRoadID(vid) != v.route[-1]:
+        return False
+    return len(libsumo.vehicle.getStops(vid)) <= 1
 
 
 def read_stops(path: str) -> list[dict[str, str]]:
