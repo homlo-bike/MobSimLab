@@ -790,7 +790,10 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         }
         // Platforms: as OSM has them when they serve the tracks, else from the number of tracks.
         let (sides, islands) = if from_osm && usize::from(sides) + 2 * usize::from(islands) == n {
-            (sides.min(MAX_SIDE_PLATFORMS), islands.min(MAX_ISLAND_PLATFORMS))
+            (
+                sides.min(MAX_SIDE_PLATFORMS),
+                islands.min(MAX_ISLAND_PLATFORMS),
+            )
         } else {
             match n {
                 1 => (1, 0),
@@ -800,7 +803,10 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
                 // between.
                 n => {
                     let sides = 2 - n % 2;
-                    (sides as u8, ((n - sides) / 2).min(usize::from(MAX_ISLAND_PLATFORMS)) as u8)
+                    (
+                        sides as u8,
+                        ((n - sides) / 2).min(usize::from(MAX_ISLAND_PLATFORMS)) as u8,
+                    )
                 }
             }
         };
