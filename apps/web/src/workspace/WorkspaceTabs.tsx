@@ -65,7 +65,7 @@ export function BottomTabs({ tabs, tab, onTab, label, icon }: Omit<TabsProps, "p
           aria-current={tab === x ? "page" : undefined}
           data-tour={`tab-${x}`}
           onClick={() => onTab(x)}
-          className={`flex min-w-[4.5rem] flex-1 shrink-0 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${tab === x ? "text-blue-700" : "text-slate-500"}`}
+          className={`flex min-w-16 flex-1 shrink-0 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${tab === x ? "text-blue-700" : "text-slate-500"}`}
         >
           {icon(x, 22)}
           <span className="max-w-full truncate px-0.5">{label(x)}</span>
