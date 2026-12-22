@@ -385,7 +385,7 @@ export function ConflictsTable({
 }
 
 /** Purpose: one line's measures. */
-function LineCard({ line }: { line: RoadLineResult }) {
+export function LineCard({ line }: { line: RoadLineResult }) {
   const { t } = useI18n();
   const rows: [string, string][] = [];
   if (!line.problem) {
@@ -416,6 +416,19 @@ function LineCard({ line }: { line: RoadLineResult }) {
       rows.push([t("road.kpi.energy"), `${e.kwh_per_km.toFixed(2)} kWh/km · ${e.kwh.toFixed(0)} kWh`]);
       if (e.min_charge_share !== null) rows.push([t("road.kpi.lowest"), pct(e.min_charge_share)]);
       rows.push([t("road.kpi.ranOut"), String(e.ran_out)]);
+    }
+    const runs = line.depot_runs;
+    if (runs) {
+      const km = (m: number) => (m / 1000).toFixed(1);
+      const run = (m: number | null, drawn: number | null) =>
+        m === null
+          ? "–"
+          : drawn === null
+            ? withUnit(km(m), "km")
+            : t("road.kpi.drawn", { km: km(m), drawn: km(drawn) });
+      rows.push([t("road.kpi.depotOut"), run(runs.out_m, runs.out_drawn_m)]);
+      rows.push([t("road.kpi.depotIn"), run(runs.in_m, runs.in_drawn_m)]);
+      if (runs.rerouted > 0) rows.push([t("road.kpi.rerouted"), String(runs.rerouted)]);
     }
   }
   return (
