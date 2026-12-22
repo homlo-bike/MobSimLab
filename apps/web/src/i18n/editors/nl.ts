@@ -656,7 +656,7 @@ export const editorsNl = {
   "street.points": "Routepunten",
   "street.waitingForStreets":
     "De opgeslagen lijn wordt getoond zoals opgeslagen. Je kunt hem wijzigen zodra de straten eromheen geladen zijn.",
-  "street.noPoints": "Nog geen punten. Kies Punt toevoegen en klik op een straat.",
+  "street.noPoints": "Nog geen punten. Kies Punt toevoegen en tik op een straat.",
   "street.viaN": "Viapunt {n}",
   "street.end": "eind",
   "street.pointName": "Naam van punt {n}",
@@ -760,10 +760,10 @@ export const editorsNl = {
   "street.tool.add": "Punt toevoegen",
   "street.tool.depot": "Busremise",
   "street.hint.select":
-    "Sleep een punt om het te verplaatsen; de route wordt opnieuw berekend. Klik op een punt om het in het paneel te bewerken.",
+    "Sleep een punt om het te verplaatsen; de route wordt opnieuw berekend. Tik op een punt om het in het paneel te bewerken.",
   "street.hint.add":
-    "Klik op een straat om het volgende punt toe te voegen. Klik op de lijn om een punt tussen twee andere in te voegen.",
-  "street.hint.depot": "Klik op de straat bij de remisepoort.",
+    "Tik op een straat om het volgende punt toe te voegen. Tik op de lijn om een punt tussen twee andere in te voegen.",
+  "street.hint.depot": "Tik op de straat bij de stelplaatspoort.",
   "street.defaultName": "Lijn 1",
   "street.vehicle": "Voertuig",
   "street.vehicleTypical": "Typische {mode} (aanname)",
@@ -962,7 +962,7 @@ export const editorsNl = {
   "setup.junction.differ": "Ze verschillen nu, dus er is niets gemarkeerd. Uw keuze geldt voor allemaal.",
   "setup.junction.unselect": "{name} deselecteren",
   "setup.junction.clear": "Selectie wissen",
-  "setup.junction.more": "Shift-klik op meer kruispunten om er meerdere tegelijk in te stellen.",
+  "setup.junction.more": "Tik op meer kruispunten om er meerdere tegelijk in te stellen.",
   "setup.junction.listTitle": "Ingestelde kruispunten · {count}",
   "setup.junction.listEmpty":
     "Nog geen. Tik vanaf zoom {zoom} op een kruispunt om de verkeerslichten, stopborden of oversteekplaatsen in te stellen.",

@@ -666,7 +666,7 @@ export const editorsFr = {
   "street.points": "Points du tracé",
   "street.waitingForStreets":
     "La ligne enregistrée est affichée telle qu’enregistrée. Elle pourra être modifiée une fois les rues alentour chargées.",
-  "street.noPoints": "Aucun point. Choisissez Ajouter un point et cliquez sur une rue.",
+  "street.noPoints": "Aucun point pour l’instant. Choisissez Ajouter un point et touchez une rue.",
   "street.viaN": "Point de passage {n}",
   "street.end": "terminus",
   "street.pointName": "Nom du point {n}",
@@ -770,10 +770,10 @@ export const editorsFr = {
   "street.tool.add": "Ajouter un point",
   "street.tool.depot": "Dépôt de bus",
   "street.hint.select":
-    "Faites glisser un point pour le déplacer ; l’itinéraire se recalcule. Cliquez sur un point pour le modifier dans le panneau.",
+    "Faites glisser un point pour le déplacer ; l’itinéraire est recalculé. Touchez un point pour le modifier dans le panneau.",
   "street.hint.add":
-    "Cliquez sur une rue pour ajouter le point suivant. Cliquez sur la ligne pour insérer un point entre deux autres.",
-  "street.hint.depot": "Cliquez sur la rue à l’accès du dépôt.",
+    "Touchez une rue pour ajouter le point suivant. Touchez la ligne pour insérer un point entre deux autres.",
+  "street.hint.depot": "Touchez la rue à l’entrée du dépôt.",
   "street.defaultName": "Ligne 1",
   "street.vehicle": "Véhicule",
   "street.vehicleTypical": "{mode} type (hypothèse)",
@@ -972,7 +972,7 @@ export const editorsFr = {
   "setup.junction.differ": "Ils diffèrent, donc aucun choix n’est marqué. Votre choix s’applique à tous.",
   "setup.junction.unselect": "Désélectionner {name}",
   "setup.junction.clear": "Vider la sélection",
-  "setup.junction.more": "Maj-clic sur d’autres carrefours pour en régler plusieurs à la fois.",
+  "setup.junction.more": "Touchez d’autres carrefours pour en régler plusieurs à la fois.",
   "setup.junction.listTitle": "Carrefours réglés · {count}",
   "setup.junction.listEmpty":
     "Aucun pour l’instant. À partir du zoom {zoom}, touchez un carrefour pour régler ses feux, ses panneaux stop ou ses passages piétons.",

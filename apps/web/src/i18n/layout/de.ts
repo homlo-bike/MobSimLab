@@ -13,7 +13,7 @@ export const layoutDe: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "Die Gleise sind zu Gleis {a} verbunden.",
   "layout.rail.changeoverOnEnd":
     "Ein Systemwechsel liegt an einem Gleisende: Klicken Sie auf das Ende eines Gleises.",
-  "layout.setup.latchHint": "Klicken zum Auswählen, erneut klicken zum Abwählen.",
+  "layout.setup.latchHint": "Tippen zum Auswählen, erneut tippen zum Abwählen.",
   "layout.reg.searchButton": "Suchen",
   "layout.reg.searching": "Suche nach „{query}“ …",
   "layout.acc.osmTitle": "Orte aus OpenStreetMap",
@@ -21,7 +21,7 @@ export const layoutDe: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "Ihre Punkte",
   "layout.acc.pointsHint": "Fügen Sie Orte hinzu, die auf der Karte fehlen, mit ihrer Art.",
   "layout.acc.addPoint": "Punkt hinzufügen",
-  "layout.acc.placing": "Klicken Sie auf den Ort auf der Karte.",
+  "layout.acc.placing": "Tippen Sie auf den Ort auf der Karte.",
   "layout.acc.newPoint": "Neuer Punkt",
   "layout.acc.category": "Art",
   "layout.acc.description": "Beschreibung",
