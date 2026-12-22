@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121500 3700">
+<title>Alstom Metropolis Stock (Sydney Metro 6-car set)</title>
+<defs>
+<clipPath id="alstom_metropolis-sydney-6-car-c0"><path d="M150,2800 L20,2550 L0,1800 C250,664 450,380 1250,380 L19800,380 Q20100,380 20100,680 L20100,2800 Z"/></clipPath>
+<clipPath id="alstom_metropolis-sydney-6-car-c1"><path d="M20400,2800 L20400,680 Q20400,380 20700,380 L40050,380 Q40350,380 40350,680 L40350,2800 Z"/></clipPath>
+<clipPath id="alstom_metropolis-sydney-6-car-c2"><path d="M40650,2800 L40650,680 Q40650,380 40950,380 L60300,380 Q60600,380 60600,680 L60600,2800 Z"/></clipPath>
+<clipPath id="alstom_metropolis-sydney-6-car-c3"><path d="M60900,2800 L60900,680 Q60900,380 61200,380 L80550,380 Q80850,380 80850,680 L80850,2800 Z"/></clipPath>
+<clipPath id="alstom_metropolis-sydney-6-car-c4"><path d="M81150,2800 L81150,680 Q81150,380 81450,380 L100800,380 Q101100,380 101100,680 L101100,2800 Z"/></clipPath>
+<clipPath id="alstom_metropolis-sydney-6-car-c5"><path d="M101400,2800 L101400,680 Q101400,380 101700,380 L120250,380 C121050,380 121250,664 121500,1800 L121480,2550 L121350,2800 Z"/></clipPath>
+</defs>
+<rect x="1838" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="2288" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="2288" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="4588" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4588" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="15612" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="16062" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="16062" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="18362" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="18362" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="21688" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="22138" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="22138" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="24438" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="24438" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="35862" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="36312" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="36312" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="38612" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="38612" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="41938" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="42388" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="42388" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="44688" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="44688" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="56112" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="56562" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="56562" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="58862" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="58862" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="62188" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="62638" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="62638" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="64938" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="64938" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="76362" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="76812" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="76812" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="79112" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="79112" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="82438" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="82888" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="82888" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="85188" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="85188" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="96612" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="97062" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="97062" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="99362" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="99362" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="102688" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="103138" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="103138" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="105438" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="105438" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="116462" y="2800" width="3200" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="116912" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="116912" cy="3280" r="151" fill="#8a8a8a"/>
+<circle cx="119212" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="119212" cy="3280" r="151" fill="#8a8a8a"/>
+<rect x="5488" y="2800" width="9674" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="25338" y="2800" width="10074" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="45588" y="2800" width="10074" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="65838" y="2800" width="10074" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="86088" y="2800" width="10074" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="106338" y="2800" width="9674" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="20060" y="630" width="380" height="2070" fill="#444444"/>
+<line x1="20100" x2="20100" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="20175" x2="20175" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="20250" x2="20250" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="20325" x2="20325" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="20400" x2="20400" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<rect x="40310" y="630" width="380" height="2070" fill="#444444"/>
+<line x1="40350" x2="40350" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="40425" x2="40425" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="40500" x2="40500" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="40575" x2="40575" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="40650" x2="40650" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<rect x="60560" y="630" width="380" height="2070" fill="#444444"/>
+<line x1="60600" x2="60600" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="60675" x2="60675" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="60750" x2="60750" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="60825" x2="60825" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="60900" x2="60900" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<rect x="80810" y="630" width="380" height="2070" fill="#444444"/>
+<line x1="80850" x2="80850" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="80925" x2="80925" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="81000" x2="81000" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="81075" x2="81075" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="81150" x2="81150" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<rect x="101060" y="630" width="380" height="2070" fill="#444444"/>
+<line x1="101100" x2="101100" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="101175" x2="101175" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="101250" x2="101250" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="101325" x2="101325" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<line x1="101400" x2="101400" y1="630" y2="2700" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#alstom_metropolis-sydney-6-car-c0)">
+<rect x="-50" y="380" width="20200" height="2420" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2150" width="20200" height="650" fill="#5b6670"/>
+<rect x="-50" y="2640" width="20200" height="160" fill="#3a3a3a"/>
+<path fill="#1f2a36" d="M-50,1680 C200,760 400,660 1250,660 L1650,660 L1650,1680 Z"/>
+</g>
+<path d="M150,2800 L20,2550 L0,1800 C250,664 450,380 1250,380 L19800,380 Q20100,380 20100,680 L20100,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2200" y="830" width="2250" height="820" rx="80" fill="#1f2a36"/>
+<rect x="6250" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="8260" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="11950" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="13960" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="17650" y="830" width="2250" height="820" rx="80" fill="#1f2a36"/>
+<rect x="4700" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="4740" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5390" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5350" x2="5350" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="4640" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="10400" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="10440" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11090" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="11050" x2="11050" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="10340" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="16100" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="16140" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="16790" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="16750" x2="16750" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="16040" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="8450" y="220" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<g clip-path="url(#alstom_metropolis-sydney-6-car-c1)">
+<rect x="20350" y="380" width="20050" height="2420" class="line-colour" fill="#e8eaed"/>
+<rect x="20350" y="2150" width="20050" height="650" fill="#5b6670"/>
+<rect x="20350" y="2640" width="20050" height="160" fill="#3a3a3a"/>
+</g>
+<path d="M20400,2800 L20400,680 Q20400,380 20700,380 L40050,380 Q40350,380 40350,680 L40350,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="20600" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="24958" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="26504" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="28049" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="31275" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="32821" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="34366" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="37592" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="23408" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="23448" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="24098" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="24058" x2="24058" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="23348" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="29725" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="29765" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="30415" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="30375" x2="30375" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="29665" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="36042" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="36082" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="36732" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="36692" x2="36692" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="35982" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="24390" y="220" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<rect x="32667" y="260" width="1800" height="140" fill="#9aa0a6"/>
+<polyline points="32867,260 34067,150 33267,40" fill="none" stroke="#222222" stroke-width="50"/>
+<line x1="32467" x2="34067" y1="40" y2="40" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#alstom_metropolis-sydney-6-car-c2)">
+<rect x="40600" y="380" width="20050" height="2420" class="line-colour" fill="#e8eaed"/>
+<rect x="40600" y="2150" width="20050" height="650" fill="#5b6670"/>
+<rect x="40600" y="2640" width="20050" height="160" fill="#3a3a3a"/>
+</g>
+<path d="M40650,2800 L40650,680 Q40650,380 40950,380 L60300,380 Q60600,380 60600,680 L60600,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="40850" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="45208" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="46754" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="48299" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="51525" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="53071" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="54616" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="57842" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="43658" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="43698" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="44348" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="44308" x2="44308" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="43598" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="49975" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="50015" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="50665" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="50625" x2="50625" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="49915" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="56292" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="56332" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="56982" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="56942" x2="56942" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="56232" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="49025" y="220" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<g clip-path="url(#alstom_metropolis-sydney-6-car-c3)">
+<rect x="60850" y="380" width="20050" height="2420" class="line-colour" fill="#e8eaed"/>
+<rect x="60850" y="2150" width="20050" height="650" fill="#5b6670"/>
+<rect x="60850" y="2640" width="20050" height="160" fill="#3a3a3a"/>
+</g>
+<path d="M60900,2800 L60900,680 Q60900,380 61200,380 L80550,380 Q80850,380 80850,680 L80850,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="61100" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="65458" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="67004" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="68549" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="71775" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="73321" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="74866" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="78092" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="63908" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="63948" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="64598" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="64558" x2="64558" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="63848" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="70225" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="70265" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="70915" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="70875" x2="70875" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="70165" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="76542" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="76582" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="77232" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="77192" x2="77192" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="76482" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="69275" y="220" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<g clip-path="url(#alstom_metropolis-sydney-6-car-c4)">
+<rect x="81100" y="380" width="20050" height="2420" class="line-colour" fill="#e8eaed"/>
+<rect x="81100" y="2150" width="20050" height="650" fill="#5b6670"/>
+<rect x="81100" y="2640" width="20050" height="160" fill="#3a3a3a"/>
+</g>
+<path d="M81150,2800 L81150,680 Q81150,380 81450,380 L100800,380 Q101100,380 101100,680 L101100,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="81350" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="85708" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="87254" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="88799" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="92025" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="93571" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="95116" y="830" width="1426" height="820" rx="80" fill="#1f2a36"/>
+<rect x="98342" y="830" width="2558" height="820" rx="80" fill="#1f2a36"/>
+<rect x="84158" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="84198" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="84848" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="84808" x2="84808" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="84098" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="90475" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="90515" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="91165" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="91125" x2="91125" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="90415" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="96792" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="96832" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="97482" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="97442" x2="97442" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="96732" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="85140" y="220" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<rect x="93417" y="260" width="1800" height="140" fill="#9aa0a6"/>
+<polyline points="93617,260 94817,150 94017,40" fill="none" stroke="#222222" stroke-width="50"/>
+<line x1="93217" x2="94817" y1="40" y2="40" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#alstom_metropolis-sydney-6-car-c5)">
+<rect x="101350" y="380" width="20200" height="2420" class="line-colour" fill="#e8eaed"/>
+<rect x="101350" y="2150" width="20200" height="650" fill="#5b6670"/>
+<rect x="101350" y="2640" width="20200" height="160" fill="#3a3a3a"/>
+<path fill="#1f2a36" d="M121550,1680 C121300,760 121100,660 120250,660 L119850,660 L119850,1680 Z"/>
+</g>
+<path d="M101400,2800 L101400,680 Q101400,380 101700,380 L120250,380 C121050,380 121250,664 121500,1800 L121480,2550 L121350,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="101600" y="830" width="2250" height="820" rx="80" fill="#1f2a36"/>
+<rect x="105650" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="107660" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="111350" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="113360" y="830" width="1890" height="820" rx="80" fill="#1f2a36"/>
+<rect x="117050" y="830" width="2250" height="820" rx="80" fill="#1f2a36"/>
+<rect x="104100" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="104140" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="104790" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="104750" x2="104750" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="104040" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="109800" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="109840" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="110490" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="110450" x2="110450" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="109740" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="115500" y="730" width="1300" height="1770" fill="#3a4656"/>
+<rect x="115540" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="116190" y="770" width="570" height="1690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="116150" x2="116150" y1="730" y2="2500" stroke="#111111" stroke-width="25"/>
+<rect x="115440" y="2500" width="1420" height="40" fill="#e8b400"/>
+<rect x="109850" y="220" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+</svg>

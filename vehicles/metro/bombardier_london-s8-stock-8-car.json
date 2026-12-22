@@ -215,6 +215,21 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_london-s8-stock-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Driving motor cars 18.139 m, non-driving cars 16.234 m; open gangways throughout. doorsPerSide = 3 per side per car x 8 cars (derived); 4 wheelchair spaces per train. Capacity 1,350 with 306 seats; no density basis stated. Deceleration is the service rate (1.4 m/s2 emergency). Supply is 630-750 V DC fourth rail (shoe collection); recorded as third_rail with no supply-system id because the nominal voltage is a range. Figures from Wikipedia (secondary).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

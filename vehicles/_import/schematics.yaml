@@ -1,5 +1,153 @@
 # Side views (vehicles/_schematics/README.md) for vehicles made by tools/vehicles/convert.py, by legacyId.
 # convert.py copies each record into the vehicle's `schematic` field. Keep the keys sorted.
+alstom-metropolis-amsterdam-m5-6-car:
+  file: vehicles/_schematics/alstom_metropolis-amsterdam-m5-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/M5_(Amsterdam_Metro)
+  - https://www.infrasite.nl/?p=13180
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+alstom-metropolis-sydney-6-car:
+  file: vehicles/_schematics/alstom_metropolis-sydney-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Pantographs drawn on the two MPC cars as the formation names them. Review items 4, 5, 6, 7, 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+bombardier-london-2009-stock-8-car:
+  file: vehicles/_schematics/bombardier_london-2009-stock-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Floor height (700 mm) is assumed; car lengths are equal shares of the train length, as the catalogue does not place the two published car lengths. Doors per car (two double and two single doorways per side) are from the TfL data sheet. Review items 4, 5, 6, 7, 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/London_Underground_2009_Stock
+  - https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+bombardier-london-s8-stock-8-car:
+  file: vehicles/_schematics/bombardier_london-s8-stock-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+bombardier-toronto-rocket-4-car:
+  file: vehicles/_schematics/bombardier_toronto-rocket-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Toronto_Rocket
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+bombardier-toronto-rocket-6-car:
+  file: vehicles/_schematics/bombardier_toronto-rocket-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Toronto_Rocket
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+hitachi-honolulu-skyline-4-car:
+  file: vehicles/_schematics/hitachi_honolulu-skyline-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; three doors per side per car are from Hitachi Rail's Honolulu page; car lengths are equal shares. Review items 4, 5, 6, 7, 8, 9 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro
+  - https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/
+  - https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 3
+hyundai-rotem-canada-line-2-car:
+  file: vehicles/_schematics/hyundai-rotem_canada-line-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; two doors per side per car are from the Wikipedia article. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+kinki-sharyo-tokyo-metro-17000-8-car:
+  file: vehicles/_schematics/kinki-sharyo_tokyo-metro-17000-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Pantographs on the four M cars (2, 4, 5 and 7) as the Wikipedia formation table shows. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+siemens-class-717:
+  file: vehicles/_schematics/siemens_class-717.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 4,000 mm train default is used. Pantograph on the PTOS car as the formation names it; collector shoes for the 750 V DC section. Review items 4, 5, 6, 7 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_717
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+siemens-inspiro-warsaw-6-car:
+  file: vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Car lengths are equal shares of the train length. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Siemens_Inspiro
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+siemens-mireo-rhine-neckar-3-car:
+  file: vehicles/_schematics/siemens_mireo-rhine-neckar-3-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Two doors per side per car are assumed from the six entrance areas per train; car lengths from the family's 26 m end and 19 m middle cars scaled to the train length; pantograph car assumed. Review items 4, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Siemens_Mireo
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
 skoda-15t-forcity-prague:
   file: vehicles/_schematics/skoda_15t-forcity-prague.svg
   author: MobSimLab contributors
@@ -13,6 +161,44 @@ skoda-15t-forcity-prague:
   references:
     - https://en.wikipedia.org/wiki/%C5%A0koda_15_T
     - https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+stadler-bvg-j-4-car:
+  file: vehicles/_schematics/stadler_bvg-j-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Review items 4, 6, 7 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/BVG_Class_J
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+stadler-flirt-ns-4-car:
+  file: vehicles/_schematics/stadler_flirt-ns-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Car lengths are estimated; the pantograph car is assumed. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Stadler_FLIRT
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+stadler-glasgow-subway-4-car:
+  file: vehicles/_schematics/stadler_glasgow-subway-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Car lengths are estimated; the middle cars' single bogies are drawn at mid-car from the Bo'Bo'+2'+2'+Bo'Bo' axle arrangement. Review items 5, 6, 7 checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock
+  - https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article
+  - https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf
   review:
     result: approved
     date: "2026-12-22"

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39510 2642">
+<title>Stadler Metro Glasgow EMU (SPT Glasgow Subway)</title>
+<defs>
+<clipPath id="stadler_glasgow-subway-4-car-c0"><path d="M150,1922 L20,1672 L0,1247 C175,249 315,0 950,0 L9953,0 Q10453,0 10453,500 L10453,1922 Z"/></clipPath>
+<clipPath id="stadler_glasgow-subway-4-car-c1"><path d="M10753,1922 L10753,500 Q10753,0 11253,0 L19105,0 Q19605,0 19605,500 L19605,1922 Z"/></clipPath>
+<clipPath id="stadler_glasgow-subway-4-car-c2"><path d="M19905,1922 L19905,500 Q19905,0 20405,0 L28257,0 Q28757,0 28757,500 L28757,1922 Z"/></clipPath>
+<clipPath id="stadler_glasgow-subway-4-car-c3"><path d="M29057,1922 L29057,500 Q29057,0 29557,0 L38560,0 C39195,0 39335,249 39510,1247 L39490,1672 L39360,1922 Z"/></clipPath>
+</defs>
+<rect x="595" y="1922" width="2550" height="540" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1045" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="1045" cy="2312" r="119" fill="#8a8a8a"/>
+<circle cx="2695" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="2695" cy="2312" r="119" fill="#8a8a8a"/>
+<rect x="3065" y="2482" width="320" height="90" fill="#3a3a3a"/>
+<rect x="7738" y="1922" width="2550" height="540" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="8188" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="8188" cy="2312" r="119" fill="#8a8a8a"/>
+<circle cx="9838" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="9838" cy="2312" r="119" fill="#8a8a8a"/>
+<rect x="10208" y="2482" width="320" height="90" fill="#3a3a3a"/>
+<rect x="13904" y="1922" width="2550" height="540" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="14354" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="14354" cy="2312" r="119" fill="#8a8a8a"/>
+<circle cx="16004" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="16004" cy="2312" r="119" fill="#8a8a8a"/>
+<rect x="16374" y="2482" width="320" height="90" fill="#3a3a3a"/>
+<rect x="23056" y="1922" width="2550" height="540" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23506" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23506" cy="2312" r="119" fill="#8a8a8a"/>
+<circle cx="25156" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="25156" cy="2312" r="119" fill="#8a8a8a"/>
+<rect x="25526" y="2482" width="320" height="90" fill="#3a3a3a"/>
+<rect x="29222" y="1922" width="2550" height="540" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="29672" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="29672" cy="2312" r="119" fill="#8a8a8a"/>
+<circle cx="31322" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="31322" cy="2312" r="119" fill="#8a8a8a"/>
+<rect x="31692" y="2482" width="320" height="90" fill="#3a3a3a"/>
+<rect x="36365" y="1922" width="2550" height="540" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="36815" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="36815" cy="2312" r="119" fill="#8a8a8a"/>
+<circle cx="38465" cy="2312" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="38465" cy="2312" r="119" fill="#8a8a8a"/>
+<rect x="38835" y="2482" width="320" height="90" fill="#3a3a3a"/>
+<rect x="10413" y="250" width="380" height="1572" fill="#444444"/>
+<line x1="10453" x2="10453" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="10528" x2="10528" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="10603" x2="10603" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="10678" x2="10678" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="10753" x2="10753" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<rect x="19565" y="250" width="380" height="1572" fill="#444444"/>
+<line x1="19605" x2="19605" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="19680" x2="19680" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="19755" x2="19755" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="19830" x2="19830" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="19905" x2="19905" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<rect x="28717" y="250" width="380" height="1572" fill="#444444"/>
+<line x1="28757" x2="28757" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="28832" x2="28832" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="28907" x2="28907" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="28982" x2="28982" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<line x1="29057" x2="29057" y1="250" y2="1822" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#stadler_glasgow-subway-4-car-c0)">
+<rect x="-50" y="0" width="10553" height="1922" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="1597" width="10553" height="325" fill="#5b6670"/>
+<rect x="-50" y="1762" width="10553" height="160" fill="#3a3a3a"/>
+<path fill="#1f2a36" d="M-50,1127 C140,380 280,280 950,280 L1350,280 L1350,1127 Z"/>
+</g>
+<path d="M150,1922 L20,1672 L0,1247 C175,249 315,0 950,0 L9953,0 Q10453,0 10453,500 L10453,1922 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="1900" y="450" width="1388" height="647" rx="80" fill="#1f2a36"/>
+<rect x="4988" y="450" width="2177" height="647" rx="80" fill="#1f2a36"/>
+<rect x="8865" y="450" width="1388" height="647" rx="80" fill="#1f2a36"/>
+<rect x="3538" y="350" width="1200" height="1597" fill="#3a4656"/>
+<rect x="3578" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4178" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="4138" x2="4138" y1="350" y2="1947" stroke="#111111" stroke-width="25"/>
+<rect x="3478" y="1947" width="1320" height="40" fill="#e8b400"/>
+<rect x="7415" y="350" width="1200" height="1597" fill="#3a4656"/>
+<rect x="7455" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="8055" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="8015" x2="8015" y1="350" y2="1947" stroke="#111111" stroke-width="25"/>
+<rect x="7355" y="1947" width="1320" height="40" fill="#e8b400"/>
+<g clip-path="url(#stadler_glasgow-subway-4-car-c1)">
+<rect x="10703" y="0" width="8952" height="1922" class="line-colour" fill="#e8eaed"/>
+<rect x="10703" y="1597" width="8952" height="325" fill="#5b6670"/>
+<rect x="10703" y="1762" width="8952" height="160" fill="#3a3a3a"/>
+</g>
+<path d="M10753,1922 L10753,500 Q10753,0 11253,0 L19105,0 Q19605,0 19605,500 L19605,1922 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="10953" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="12701" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="16029" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="17777" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="14579" y="350" width="1200" height="1597" fill="#3a4656"/>
+<rect x="14619" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="15219" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="15179" x2="15179" y1="350" y2="1947" stroke="#111111" stroke-width="25"/>
+<rect x="14519" y="1947" width="1320" height="40" fill="#e8b400"/>
+<g clip-path="url(#stadler_glasgow-subway-4-car-c2)">
+<rect x="19855" y="0" width="8952" height="1922" class="line-colour" fill="#e8eaed"/>
+<rect x="19855" y="1597" width="8952" height="325" fill="#5b6670"/>
+<rect x="19855" y="1762" width="8952" height="160" fill="#3a3a3a"/>
+</g>
+<path d="M19905,1922 L19905,500 Q19905,0 20405,0 L28257,0 Q28757,0 28757,500 L28757,1922 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="20105" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="21853" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="25181" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="26929" y="450" width="1628" height="647" rx="80" fill="#1f2a36"/>
+<rect x="23731" y="350" width="1200" height="1597" fill="#3a4656"/>
+<rect x="23771" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="24371" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="24331" x2="24331" y1="350" y2="1947" stroke="#111111" stroke-width="25"/>
+<rect x="23671" y="1947" width="1320" height="40" fill="#e8b400"/>
+<g clip-path="url(#stadler_glasgow-subway-4-car-c3)">
+<rect x="29007" y="0" width="10553" height="1922" class="line-colour" fill="#e8eaed"/>
+<rect x="29007" y="1597" width="10553" height="325" fill="#5b6670"/>
+<rect x="29007" y="1762" width="10553" height="160" fill="#3a3a3a"/>
+<path fill="#1f2a36" d="M39560,1127 C39370,380 39230,280 38560,280 L38160,280 L38160,1127 Z"/>
+</g>
+<path d="M29057,1922 L29057,500 Q29057,0 29557,0 L38560,0 C39195,0 39335,249 39510,1247 L39490,1672 L39360,1922 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="29257" y="450" width="1388" height="647" rx="80" fill="#1f2a36"/>
+<rect x="32345" y="450" width="2177" height="647" rx="80" fill="#1f2a36"/>
+<rect x="36222" y="450" width="1388" height="647" rx="80" fill="#1f2a36"/>
+<rect x="30895" y="350" width="1200" height="1597" fill="#3a4656"/>
+<rect x="30935" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="31535" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="31495" x2="31495" y1="350" y2="1947" stroke="#111111" stroke-width="25"/>
+<rect x="30835" y="1947" width="1320" height="40" fill="#e8b400"/>
+<rect x="34772" y="350" width="1200" height="1597" fill="#3a4656"/>
+<rect x="34812" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="35412" y="390" width="520" height="1517" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="35372" x2="35372" y1="350" y2="1947" stroke="#111111" stroke-width="25"/>
+<rect x="34712" y="1947" width="1320" height="40" fill="#e8b400"/>
+</svg>

@@ -187,6 +187,21 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-ns-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Car lengths are estimated; the pantograph car is assumed. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Stadler_FLIRT"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "4-car column of the Stadler sheet: 170 second + 32 first class seats; 12 fold-up seats not counted. total = seats (no standing figure published). doorsPerSide derived: 2 entrance doors per car body and side × 4. Floor height is the low-floor value (PRM area 808 mm, high floor 1,180 mm). tractionPowerKw = maximum power at wheel.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

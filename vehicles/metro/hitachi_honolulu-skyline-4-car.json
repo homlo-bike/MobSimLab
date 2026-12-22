@@ -155,6 +155,23 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_honolulu-skyline-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; three doors per side per car are from Hitachi Rail's Honolulu page; car lengths are equal shares. Review items 4, 5, 6, 7, 8, 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro",
+      "https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/",
+      "https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Capacity = 4 cars x 195 people (36 seated) per car as listed for each car (derived); the article also says \"nearly 800 passengers\" per train. No density basis stated. Length 78.2 m and width 3.05 m from the Driverless Metro systems table (the Skyline article gives 256 ft / 64 ft per car). Top contact third rail. Driverless operation; no GoA grade stated. Figures from Wikipedia (secondary).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

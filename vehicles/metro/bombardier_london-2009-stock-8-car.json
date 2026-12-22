@@ -132,6 +132,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_london-2009-stock-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Floor height (700 mm) is assumed; car lengths are equal shares of the train length, as the catalogue does not place the two published car lengths. Doors per car (two double and two single doorways per side) are from the TfL data sheet. Review items 4, 5, 6, 7, 9 checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+      "https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Eight-car Victoria line train (47 trains, in service from 21 July 2009). Capacity 252 seats + 876 standing at 6 persons/m² = 1,128 (the article body also mentions an estimate of 1,196 standing). Supply is 630 V DC by fourth rail, which has no matching supply-system id, so supplySystems is empty. Traction 24 × 75 kW; the infobox acceleration (1.3 m/s²) and service braking (1.14 m/s²) are marked 'citation needed' and are not entered. Car lengths 16.8825 m (trailer) and 16.585 m (others); positions in the consist not stated, so carLengthsM is empty.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
