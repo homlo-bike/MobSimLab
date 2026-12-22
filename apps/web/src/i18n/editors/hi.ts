@@ -615,6 +615,7 @@ export const editorsHi = {
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.edit.stationNoRoom": "क्लिक के पास स्टेशन के लिए पर्याप्त लंबा सीधा हिस्सा या स्थिर वक्र नहीं है।",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "स्टेशन क्लिक से {m} मी दूर रखा गया, जहाँ वह समाता है।",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "एकल-ट्रैक खंड के 5 मी के भीतर ट्रैक विभाजित नहीं हो सकता।",
   "rail.edit.joinNoEnds": "ये ट्रैक सिरे से सिरा नहीं मिलते।",

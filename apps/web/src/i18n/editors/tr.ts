@@ -604,6 +604,7 @@ export const editorsTr = {
   "rail.edit.stationNoRoom":
     "Tıklanan yerin yakınında istasyon için yeterince uzun bir düz kesim veya sabit kurp yok.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "İstasyon, sığdığı yere, tıklanan yerden {m} m uzağa yerleştirildi.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Bir hat, tek hatlı bir kesime 5 m'den yakın bölünemez.",
   "rail.edit.joinNoEnds": "Bu hatlar uç uca buluşmuyor.",

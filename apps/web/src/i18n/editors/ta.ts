@@ -642,6 +642,7 @@ export const editorsTa = {
   "rail.edit.stationNoRoom":
     "கிளிக் செய்த இடத்தின் அருகே நிலையத்துக்குப் போதுமான நீளமுள்ள நேர்ப்பகுதியோ நிலையான வளைவோ இல்லை.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "நிலையம் பொருந்தும் இடத்தில், கிளிக்கிலிருந்து {m} மீ தொலைவில் வைக்கப்பட்டது.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "ஒற்றைத் தடப் பகுதியிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.joinNoEnds": "இந்தத் தடங்கள் முனைக்கு முனை சந்திக்கவில்லை.",

@@ -628,6 +628,7 @@ export const editorsEs = {
   "rail.edit.stationNoRoom":
     "Cerca del clic no hay ninguna recta ni curva constante lo bastante larga para la estación.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Colocada a {m} m del clic, donde cabe la estación.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "No se puede dividir una vía a menos de 5 m de un tramo de vía única.",
   "rail.edit.joinNoEnds": "Estas vías no se encuentran extremo con extremo.",

@@ -620,6 +620,7 @@ export const editorsSw = {
   "rail.edit.stationNoRoom":
     "Karibu na ulipobofya hakuna sehemu iliyonyooka au mkunjo thabiti mrefu wa kutosha kwa kituo.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Kituo kimewekwa mita {m} kutoka ulipobofya, mahali kinapotosha.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa sehemu ya njia moja.",
   "rail.edit.joinNoEnds": "Njia hizi hazikutani ncha kwa ncha.",

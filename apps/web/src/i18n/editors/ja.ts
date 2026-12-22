@@ -595,6 +595,7 @@ export const editorsJa = {
   "rail.edit.stationNoRoom":
     "クリック位置の近くに、駅が入るだけの長さの直線または一定半径の曲線がありません。",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "駅が収まる、クリック位置から {m} m の場所に配置しました。",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "単線区間から5 m以内では線路を分割できません。",
   "rail.edit.joinNoEnds": "これらの線路は端どうしで接していません。",

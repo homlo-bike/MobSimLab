@@ -628,6 +628,7 @@ export const editorsUz = {
   "rail.edit.stationNoRoom":
     "Bosilgan joy yaqinida bekat uchun yetarlicha uzun to‘g‘ri qism yoki doimiy egri yo‘q.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Bekat bosilgan joydan {m} m uzoqda, sig‘adigan joyga qo‘yildi.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Yakka yo'lli qismdan 5 m ichida yo'lni bo'lib bo'lmaydi.",
   "rail.edit.joinNoEnds": "Bu yo'llar uchma-uch tutashmaydi.",

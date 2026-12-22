@@ -635,6 +635,7 @@ export const editorsIt = {
   "rail.edit.stationNoRoom":
     "Vicino al clic non c’è un rettilineo o una curva costante abbastanza lunghi per la stazione.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Posizionata a {m} m dal clic, dove la stazione ci sta.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Un binario non può essere diviso entro 5 m da un tratto a binario semplice.",
   "rail.edit.joinNoEnds": "Questi binari non si incontrano estremità contro estremità.",

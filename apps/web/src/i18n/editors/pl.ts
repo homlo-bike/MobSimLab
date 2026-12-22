@@ -662,6 +662,7 @@ export const editorsPl = {
   "rail.edit.stationNoRoom":
     "W pobliżu kliknięcia nie ma prostej ani łuku o stałym promieniu wystarczająco długiego dla stacji.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Umieszczono {m} m od kliknięcia, tam gdzie stacja się mieści.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Toru nie można podzielić w odległości mniejszej niż 5 m od odcinka jednotorowego.",

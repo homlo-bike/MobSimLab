@@ -621,6 +621,7 @@ export const editorsId = {
   "rail.edit.stationNoRoom":
     "Di dekat klik tidak ada lintasan lurus atau lengkung tetap yang cukup panjang untuk stasiun.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Ditempatkan {m} m dari klik, di tempat stasiun muat.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Jalur tidak dapat dipisah dalam jarak 5 m dari bagian jalur tunggal.",
   "rail.edit.joinNoEnds": "Jalur-jalur ini tidak bertemu ujung ke ujung.",

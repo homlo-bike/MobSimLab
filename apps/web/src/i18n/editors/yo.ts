@@ -593,6 +593,7 @@ export const editorsYo = {
   "rail.edit.stationNoRoom":
     "Kò sí apá tààrà tàbí títẹ̀ tí kò yí padà tí ó gùn tó fún ibùdókọ̀ nítòsí ibi tí o tẹ̀.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "A gbé ibùdókọ̀ náà sí {m} m sí ibi tí o tẹ̀, níbi tí ó ti bá a mu.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "A kò lè pín ọ̀nà láàárín m 5 sí apá ọ̀nà ẹyọkan.",
   "rail.edit.joinNoEnds": "Àwọn ọ̀nà wọ̀nyí kò pàdé ní òpin sí òpin.",

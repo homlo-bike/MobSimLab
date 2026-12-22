@@ -641,6 +641,7 @@ export const editorsFr = {
   "rail.edit.stationNoRoom":
     "Près du clic, aucune ligne droite ni courbe constante n’est assez longue pour la gare.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Placée à {m} m du clic, là où la gare tient.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Une voie ne peut pas être coupée à moins de 5 m d'un tronçon à voie unique.",
   "rail.edit.joinNoEnds": "Ces voies ne se rejoignent pas bout à bout.",
