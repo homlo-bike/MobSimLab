@@ -84,10 +84,10 @@
 <rect x="21220" y="1200" width="1270" height="890" fill="#1f2a36" rx="140"/>
 <rect x="10200" y="870" width="1150" height="180" fill="#2b2f33"/>
 <rect x="3200" y="150" width="900" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
-<rect x="3450" y="0" width="160" height="150" fill="#222222"/>
-<polyline points="3500,70 2750,40 2200,10" fill="none" stroke="#222222" stroke-width="70"/>
-<rect x="2050" y="-50" width="120" height="120" fill="#222222"/>
-<line x1="2110" y1="10" x2="2110" y2="10" stroke="#222222" stroke-width="60"/>
+<rect x="3450" y="50" width="160" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<polyline points="3500,90 2750,70 2200,50" fill="none" stroke="#222222" stroke-width="70"/>
+<rect x="2050" y="10" width="120" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<line x1="2110" y1="50" x2="2110" y2="10" stroke="#222222" stroke-width="60"/>
 <rect x="1750" y="10" width="700" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <rect x="2175" y="2980" width="3000" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="3175" y="2790" width="1000" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>

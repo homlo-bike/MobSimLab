@@ -441,6 +441,19 @@ stadler-flirt-bmu-greater-anglia-4-car:
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
 siemens-mireo-plus-b-ortenau:
+- field: height
+  value: 4.22
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation in the Siemens data sheet against its 46,560 mm length over couplers: top of the roof battery and equipment housings 4.22 m above rail (body roof 3.57 m). The sheet gives no height in figures."
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf
+    title: Mireo Plus B Ortenau (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Measured from the side elevation on page 2, 2026-12-22.
 - field: standingQuoted
   value: 97
   low: 89
@@ -458,6 +471,45 @@ siemens-mireo-plus-b-ortenau:
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
 siemens-mireo-plus-h-2-car:
+- field: length
+  value: 46.56
+  unit: m
+  basis: cited
+  rationale: "The platform sheet rounds the 2-car unit to approx. 47 m; the data sheet of the 2-car Mireo Plus H fleet in service gives 46,560 mm over couplers, as does the Mireo Plus B sheet for the same car body."
+  source:
+    url: https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF
+    title: Mireo Plus H Heidekrautbahn (Datenblatt)
+    publisher: Siemens Mobility / Niederbarnimer Eisenbahn
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: "Länge (über Kupplung) 46.560 mm, read 2026-12-22."
+- field: floorHeight
+  value: 800
+  unit: mm
+  basis: cited
+  rationale: Entrance height of the 2-car Mireo Plus H fleet in service (the platform offers 600 or 800 mm).
+  source:
+    url: https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF
+    title: Mireo Plus H Heidekrautbahn (Datenblatt)
+    publisher: Siemens Mobility / Niederbarnimer Eisenbahn
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: "Einstiegshöhe 800 mm, read 2026-12-22."
+- field: height
+  value: 4.25
+  unit: m
+  basis: documented
+  rationale: "Scaled from the side elevation in the same data sheet against its 46,560 mm length: top of the roof hydrogen and fuel-cell housings 4.25 m above rail. The sheet gives no height in figures."
+  source:
+    url: https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF
+    title: Mireo Plus H Heidekrautbahn (Datenblatt)
+    publisher: Siemens Mobility / Niederbarnimer Eisenbahn
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Measured from the side elevation on page 2, 2026-12-22.
 - field: standingQuoted
   value: 99
   low: 91

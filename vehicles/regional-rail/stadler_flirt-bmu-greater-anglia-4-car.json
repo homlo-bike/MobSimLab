@@ -167,6 +167,17 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-bmu-greater-anglia-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: FLIRT UK cab: a short nose leaning back in one curve from the bumper to the cab roof, a narrow forward side window and a crew door with window behind the cab; four articulated cars on Jacobs bogies, the short PowerPack (diesel generator sets) in the middle on its own two bogies, with large louvred side panels and small oval windows at each end; one double sliding door per car, 9.9 m behind the coupler face on the end cars and next to the middle of cars 2 and 3; low floor (960 mm) at the doors; large rounded windows, smaller ones over the motor bogies; a windowless toilet section on car 2; two pantographs, at the outer ends of cars 2 and 3 over the Jacobs bogies 1/2 and 3/4; roof equipment covers along every car; deep skirts under the PowerPack between its bogies. Measured from the side elevation in Stadler's Greater Anglia BMU data sheet against its 80,700 mm length over couplers: bogie positions, PowerPack, doors, windows, cab, roof equipment and pantographs. Wheelbase, wheel sizes and floor height from the sheet's data table. Height is the 4,000 mm default, as the catalogue has none; the roof equipment scales to 3.71 m on the elevation. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf",
+      "https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu"
+    ]
+  },
   "notes": "Bi-mode FLIRT: 25 kV AC overhead plus four diesel generator sets (1920 kW in total) in a central power pack, not counted as a passenger car. Seats 202 plus 27 folding seats. The data sheet gives no standing places, so the vehicle stays a draft. Top speed 100 mph (160 km/h). Mean acceleration 0-40 mph 1.1 m/s2 electric, 0.9 m/s2 diesel. Passenger cars 2720 mm wide, power pack 2822 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

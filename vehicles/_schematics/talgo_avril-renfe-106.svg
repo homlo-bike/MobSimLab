@@ -42,8 +42,8 @@
 <line x1="5525" y1="1650" x2="5525" y2="1000" stroke="#1f2933" stroke-width="20"/>
 <line x1="5725" y1="1650" x2="5725" y2="1000" stroke="#1f2933" stroke-width="20"/>
 <line x1="5925" y1="1650" x2="5925" y2="1000" stroke="#1f2933" stroke-width="20"/>
-<rect x="3425" y="-70" width="4200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="4525,-90 6225,-130 5125,-160" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="3425" y="30" width="4200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="4525,45 6225,30 5125,25" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="15450" y="3300" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="15800" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="15800" cy="3545" r="150" fill="#8a8a8a"/>
@@ -192,8 +192,8 @@
 <line x1="5525" y1="1650" x2="5525" y2="1000" stroke="#1f2933" stroke-width="20"/>
 <line x1="5725" y1="1650" x2="5725" y2="1000" stroke="#1f2933" stroke-width="20"/>
 <line x1="5925" y1="1650" x2="5925" y2="1000" stroke="#1f2933" stroke-width="20"/>
-<rect x="3425" y="-70" width="4200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="4525,-90 6225,-130 5125,-160" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="3425" y="30" width="4200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="4525,45 6225,30 5125,25" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="15450" y="3300" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="15800" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="15800" cy="3545" r="150" fill="#8a8a8a"/>

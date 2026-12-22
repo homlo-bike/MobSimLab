@@ -170,6 +170,17 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_coradia-lint-41-erixx.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: LINT cab: a rounded nose that leans back from a low bumper to a cab roof slightly higher than the car roof, a large windscreen over the sloped front joining a large cab side window as tall as the passenger windows; two cars on a Jacobs bogie in the middle, gangway bellows over it; one double sliding door per car, low floor (598 mm) around it, raised floor over the bogies with the body's lower edge raised there; large square windows with thick frames: three between cab and door, four between door and the Jacobs bogie on each car; underfloor diesel power packs between the motor bogie and the door, covered by skirts with a grille; low rectangular fuel tanks either side of the Jacobs bogie; air-conditioning units on the roof of each car and an exhaust stack above the door end of each power pack. Measured from Alstom's LINT 41 side view in the Deutsche Bahn rescue data sheet for HLB's class 2648 against the 41,810 mm length (Alstom): bogie positions, doors, windows, cab, power packs, tanks and roof units. That drawing is of the same type for another operator and is small (22.7 px/m), so wheelbases are rounded; no erixx-specific drawing was found (searched Deutsche Bahn and Alstom). The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf",
+      "https://www.alstom.com/de/press-releases-news/2007/11/2007-11-10_CL_SH_de"
+    ]
+  },
   "notes": "Two-car diesel-mechanical DMU on a Jacobs bogie (B'2'B'). Seats 106 plus 23 folding seats and about 120 standing places, as given for the erixx units. Length 41.81 m for DB class 648 (42.17 m for later builds); fuel 2 x 800 L; empty mass 63.5-79 t by version, so left empty. Top speed is 120-140 km/h by order; the lower value is used. Engine power differs by order (2 x 315 to 2 x 400 kW), so left empty. Low floor 598 mm (780 mm on LINT 41/H).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

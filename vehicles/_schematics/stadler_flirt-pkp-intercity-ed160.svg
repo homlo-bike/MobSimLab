@@ -32,9 +32,10 @@
 <rect x="23050" y="0" width="16800" height="4120" fill="#e8eaed" class="line-colour"/>
 <rect x="23050" y="3320" width="16800" height="800" fill="#3a3a3a"/>
 <rect x="23050" y="2610" width="16800" height="260" fill="#5b6670"/>
-<rect x="25800" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
-<rect x="27800" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
-<rect x="29800" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
+<rect x="23900" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
+<rect x="25900" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
+<rect x="27900" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
+<rect x="29900" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
 <rect x="36400" y="1370" width="1300" height="850" fill="#1f2a36" rx="120"/>
 <rect x="38150" y="1370" width="1350" height="850" fill="#1f2a36" rx="120"/>
 </g>

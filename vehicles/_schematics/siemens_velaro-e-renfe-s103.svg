@@ -64,9 +64,12 @@
 <rect x="22740" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="23265" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="22740" y="2640" width="1050" height="40" fill="#e8b400"/>
-<path d="M16025,90 L16425,-50 L21625,-50 L22025,90 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="17925,-70 19725,-110 18525,-140" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="17875" y="-170" width="1300" height="30" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<path d="M16025,90 L16425,10 L17525,10 L17525,90 Z" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<path d="M22025,90 L21625,10 L20525,10 L20525,90 Z" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<rect x="17525" y="90" width="3000" height="180" fill="#5b6670"/>
+<rect x="19725" y="200" width="600" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<polyline points="19925,200 17925,160 19125,120" fill="none" stroke="#c4c8cc" stroke-width="40" stroke-linejoin="round"/>
+<rect x="18625" y="100" width="1000" height="30" fill="#c4c8cc"/>
 <rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
@@ -240,9 +243,12 @@
 <rect x="22740" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="23265" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="22740" y="2640" width="1050" height="40" fill="#e8b400"/>
-<path d="M2750,90 L3150,-50 L8350,-50 L8750,90 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="4650,-70 6450,-110 5250,-140" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="4600" y="-170" width="1300" height="30" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<path d="M2750,90 L3150,10 L4250,10 L4250,90 Z" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<path d="M8750,90 L8350,10 L7250,10 L7250,90 Z" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<rect x="4250" y="90" width="3000" height="180" fill="#5b6670"/>
+<rect x="6450" y="200" width="600" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<polyline points="6650,200 4650,160 5850,120" fill="none" stroke="#c4c8cc" stroke-width="40" stroke-linejoin="round"/>
+<rect x="5350" y="100" width="1000" height="30" fill="#c4c8cc"/>
 <rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>

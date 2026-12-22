@@ -27,11 +27,11 @@
 <rect x="5200" y="450" width="1500" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
 <rect x="9400" y="450" width="1500" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
 <rect x="12200" y="450" width="1500" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
-<rect x="6500" y="-100" width="6200" height="200" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<rect x="3200" y="10" width="2200" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="3400,-10 5100,-50 4000,-80" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="13580" y="10" width="2200" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="15580,-10 13880,-50 14980,-80" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="6500" y="0" width="6200" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="3200" y="50" width="2200" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="3400,40 5100,20 4000,0" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="13580" y="50" width="2200" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="15580,40 13880,20 14980,0" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="3075" y="3230" width="3850" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="3675" cy="3465" r="560.0" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="3675" cy="3465" r="170" fill="#8a8a8a"/>
@@ -263,12 +263,13 @@
 <rect x="191300" y="1400" width="1250" height="700" fill="#1f2a36" rx="80"/>
 <rect x="193020" y="1400" width="1250" height="700" fill="#1f2a36" rx="80"/>
 <rect x="194740" y="1400" width="1250" height="700" fill="#1f2a36" rx="80"/>
+<path d="M205130,2750 L203280,2750 L201780,-20 L205130,-20 Z" fill="#7A1F2B" class="line-colour"/>
+<path d="M203080,340 L203830,340 L204100,640 L204460,1400 L203580,1400 Z" fill="#1f2a36"/>
 </g>
 <path d="M178930,80 L202780,80 C203580,80 203930,330 204080,580 L204630,1600 C204760,1850 204780,2150 204780,2450 L204780,2700 L204780,3150 L178580,3150 L178580,430 Q178580,80 178930,80 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<path d="M204100,640 L204610,1550 L204230,1550 L203780,640 Z" fill="#1f2a36"/>
 <rect x="203580" y="2800" width="1400" height="600" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="204730" y="2840" width="350" height="260" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
-<rect x="202730" y="800" width="850" height="800" fill="#1f2a36" rx="80"/>
+<rect x="202080" y="800" width="700" height="800" fill="#1f2a36" rx="80"/>
 <rect x="179030" y="850" width="900" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="179280" y="1000" width="400" height="600" fill="#1f2a36" rx="60"/>
 <rect x="179030" y="2800" width="900" height="40" fill="#e8b400"/>

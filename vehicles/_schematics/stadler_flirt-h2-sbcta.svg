@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51500 4312">
+<title>Stadler FLIRT H2 (SBCTA (California))</title>
+<rect x="20990" y="312" width="600" height="2900" fill="#444444"/>
+<rect x="29910" y="312" width="600" height="2900" fill="#444444"/>
+<rect x="21560" y="22" width="8380" height="3460" fill="#c4c8cd" stroke="#1f2933" stroke-width="30"/>
+<rect x="21874" y="832" width="2489" height="2360" fill="#b1b5ba" stroke="#2b2f33" stroke-width="30" rx="160"/>
+<rect x="25346" y="832" width="2489" height="2360" fill="#b1b5ba" stroke="#2b2f33" stroke-width="30" rx="160"/>
+<line x1="22503" y1="3162" x2="22503" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="22857" y1="3162" x2="22857" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="23486" y1="3162" x2="23486" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="23813" y1="3162" x2="23813" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="25844" y1="3162" x2="25844" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="26328" y1="3162" x2="26328" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="26866" y1="3162" x2="26866" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<line x1="27350" y1="3162" x2="27350" y2="862" stroke="#2b2f33" stroke-width="25"/>
+<rect x="23813" y="852" width="510" height="690" fill="#2b2f33" rx="120"/>
+<rect x="21953" y="1252" width="262" height="480" fill="#2b2f33"/>
+<rect x="21953" y="2012" width="262" height="480" fill="#2b2f33"/>
+<rect x="23119" y="1252" width="262" height="480" fill="#2b2f33"/>
+<rect x="23119" y="2012" width="262" height="480" fill="#2b2f33"/>
+<rect x="25424" y="2182" width="341" height="400" fill="#2b2f33"/>
+<rect x="25424" y="2712" width="341" height="350" fill="#2b2f33"/>
+<rect x="26407" y="2182" width="393" height="400" fill="#2b2f33"/>
+<rect x="26407" y="2712" width="393" height="350" fill="#2b2f33"/>
+<rect x="27429" y="2182" width="328" height="400" fill="#2b2f33"/>
+<rect x="27429" y="2712" width="328" height="350" fill="#2b2f33"/>
+<rect x="28817" y="832" width="799" height="2360" fill="#b1b5ba" stroke="#2b2f33" stroke-width="30" rx="160"/>
+<rect x="28817" y="832" width="799" height="700" fill="#2b2f33" rx="160"/>
+<line x1="28857" y1="1312" x2="29577" y2="1312" stroke="#7d848c" stroke-width="30"/>
+<line x1="28857" y1="1162" x2="29577" y2="1162" stroke="#7d848c" stroke-width="30"/>
+<line x1="28857" y1="1012" x2="29577" y2="1012" stroke="#7d848c" stroke-width="30"/>
+<rect x="21560" y="22" width="616" height="340" fill="#2b2f33"/>
+<rect x="29315" y="22" width="625" height="340" fill="#2b2f33"/>
+<rect x="22176" y="22" width="1782" height="340" fill="#7d848c" stroke="#222222" stroke-width="25"/>
+<rect x="23957" y="22" width="1782" height="340" fill="#7d848c" stroke="#222222" stroke-width="25"/>
+<rect x="25739" y="22" width="1782" height="340" fill="#7d848c" stroke="#222222" stroke-width="25"/>
+<rect x="27520" y="22" width="1795" height="340" fill="#7d848c" stroke="#222222" stroke-width="25"/>
+<rect x="21860" y="3482" width="7780" height="380" fill="#4a4f55"/>
+<g>
+<clipPath id="stadler_flirt-h2-sbcta-c1"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-h2-sbcta-c1)">
+<rect x="0" y="0" width="21070" height="4312" fill="#e8eaed" class="line-colour"/>
+<rect x="0" y="812" width="21070" height="40" fill="#5b6670"/>
+<polygon points="820,2362 1150,1962 1750,1112 2450,672 2650,712 1900,1242 1350,1962 1000,2362" fill="#1f2a36"/>
+<polygon points="1740,2012 2790,2012 2790,1242 2300,1242" fill="#1f2a36"/>
+</g>
+<path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="3332" width="950" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<rect x="2990" y="1272" width="720" height="720" fill="#1f2a36" rx="120"/>
+<rect x="4240" y="1112" width="2110" height="1940" fill="none" stroke="#8a8f96" stroke-width="30"/>
+<rect x="5750" y="2772" width="250" height="180" fill="#5b6670"/>
+<rect x="6680" y="1572" width="1160" height="880" fill="#1f2a36" rx="150"/>
+<rect x="8490" y="1572" width="1190" height="880" fill="#1f2a36" rx="150"/>
+<rect x="11940" y="1702" width="1380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="13720" y="1702" width="1380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="15490" y="1702" width="1390" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="17270" y="1702" width="1380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="19120" y="1702" width="1210" height="890" fill="#1f2a36" rx="150"/>
+<rect x="10075" y="1372" width="1400" height="2330" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10775" y1="3702" x2="10775" y2="1372" stroke="#111111" stroke-width="30"/>
+<rect x="10235" y="1812" width="380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="10935" y="1812" width="380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="10075" y="3702" width="1400" height="40" fill="#e8b400"/>
+<rect x="4240" y="42" width="1910" height="180" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="8520" y="62" width="2240" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="10800" y="202" width="2650" height="650" fill="#7d848c" stroke="#222222" stroke-width="25"/>
+<rect x="16900" y="92" width="4000" height="130" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="3900" y="3512" width="3500" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4850" y="3312" width="1600" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="4400" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4400" cy="3912" r="150" fill="#8a8a8a"/>
+<circle cx="6900" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="6900" cy="3912" r="150" fill="#8a8a8a"/>
+</g>
+<g transform="matrix(-1 0 0 1 51500 0)">
+<clipPath id="stadler_flirt-h2-sbcta-c2"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-h2-sbcta-c2)">
+<rect x="0" y="0" width="21070" height="4312" fill="#e8eaed" class="line-colour"/>
+<rect x="0" y="812" width="21070" height="40" fill="#5b6670"/>
+<polygon points="820,2362 1150,1962 1750,1112 2450,672 2650,712 1900,1242 1350,1962 1000,2362" fill="#1f2a36"/>
+<polygon points="1740,2012 2790,2012 2790,1242 2300,1242" fill="#1f2a36"/>
+</g>
+<path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="3332" width="950" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<rect x="2990" y="1272" width="720" height="720" fill="#1f2a36" rx="120"/>
+<rect x="4240" y="1112" width="2110" height="1940" fill="none" stroke="#8a8f96" stroke-width="30"/>
+<rect x="5750" y="2772" width="250" height="180" fill="#5b6670"/>
+<rect x="6680" y="1572" width="1160" height="880" fill="#1f2a36" rx="150"/>
+<rect x="8490" y="1572" width="1190" height="880" fill="#1f2a36" rx="150"/>
+<rect x="11940" y="1702" width="1380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="13720" y="1702" width="1380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="15490" y="1702" width="1390" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="17270" y="1702" width="1380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="19120" y="1702" width="1210" height="890" fill="#1f2a36" rx="150"/>
+<rect x="10075" y="1372" width="1400" height="2330" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10775" y1="3702" x2="10775" y2="1372" stroke="#111111" stroke-width="30"/>
+<rect x="10235" y="1812" width="380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="10935" y="1812" width="380" height="1250" fill="#1f2a36" rx="150"/>
+<rect x="10075" y="3702" width="1400" height="40" fill="#e8b400"/>
+<rect x="4240" y="42" width="1910" height="180" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="8520" y="62" width="2240" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="10800" y="202" width="2650" height="650" fill="#7d848c" stroke="#222222" stroke-width="25"/>
+<rect x="16900" y="92" width="4000" height="130" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="3900" y="3512" width="3500" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4850" y="3312" width="1600" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="4400" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4400" cy="3912" r="150" fill="#8a8a8a"/>
+<circle cx="6900" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="6900" cy="3912" r="150" fill="#8a8a8a"/>
+</g>
+<rect x="19440" y="3512" width="3700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="19940" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="19940" cy="3912" r="150" fill="#8a8a8a"/>
+<circle cx="22640" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="22640" cy="3912" r="150" fill="#8a8a8a"/>
+<rect x="28360" y="3512" width="3700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="28860" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="28860" cy="3912" r="150" fill="#8a8a8a"/>
+<circle cx="31560" cy="3912" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="31560" cy="3912" r="150" fill="#8a8a8a"/>
+</svg>
