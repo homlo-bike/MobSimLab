@@ -83,6 +83,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: bombardier-transport-flexity-berlin-deutschland-data-sheet-10
+  title: FLEXITY Berlin, Deutschland (data sheet 10332/LRV/09-2008/de)
+  publisher: Bombardier Transportation
+  url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
 - id: brit-brief-china-s-300k-electric-bus-set-to-hit-uk
   title: China's £300k Electric Bus Set to Hit UK Roads Soon
   publisher: Brit Brief

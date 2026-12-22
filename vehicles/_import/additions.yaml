@@ -514,3 +514,19 @@ siemens-s70-ultra-short-salt-lake-city:
     kind: primary
     checked_via: direct
     note: Read from the technical data table and the side elevation, 2026-12-22.
+bombardier-flexity-berlin-gt8-08zr:
+- field: length
+  value: 40.55
+  unit: m
+  basis: cited
+  rationale: Overall length over the bumpers from the side elevation's dimension chain (7.100 + 0.700 + 5.150 + 0.700 +
+    4.050 + 0.700 + 3.750 + 0.700 + 4.050 + 0.700 + 5.150 + 0.700 + 7.100 = 40.550 m). The 40 m in the data table is the
+    length over the body end walls; the bumpers stand 0.275 m proud at each end.
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin, Deutschland (data sheet 10332/LRV/09-2008/de)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
