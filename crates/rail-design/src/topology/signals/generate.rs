@@ -144,6 +144,11 @@ pub(in crate::topology) fn to_anchor(
     }
 }
 
+/// Purpose: the node with an id.
+fn node<'a>(nodes: &'a [NodeAt], id: &str) -> Option<&'a NodeAt> {
+    nodes.iter().find(|n| n.0 == id)
+}
+
 /// Purpose: whether a train standing `rest_m` beyond one end of a section, on the sections joined
 /// to it there, would stand in a switch, crossing or level crossing area.
 /// Inputs: the segments, nodes, node of each section end, the areas and lengths per section, the
@@ -163,7 +168,7 @@ pub(in crate::topology) fn fouls_behind(
     let Some(id) = node_of.get(&(seg, end)) else {
         return false;
     };
-    let Some(n) = nodes.iter().find(|n| &n.0 == id) else {
+    let Some(n) = node(nodes, id) else {
         return false;
     };
     let out = outward(&segs[seg].pts, end == 0);
@@ -246,7 +251,7 @@ pub(in crate::topology) fn generate_signals(
             else {
                 continue;
             };
-            let Some(n) = nodes.iter().find(|n| n.0 == f.node) else {
+            let Some(n) = node(nodes, &f.node) else {
                 continue;
             };
             let Some(&(_, e)) = n.2.iter().find(|x| x.0 == si) else {
@@ -405,7 +410,7 @@ pub(in crate::topology) fn generate_signals(
             // a train standing there (for example on a depot's storage track) starts its route
             // at it; on the leg's end when nothing plain follows.
             let beyond = node_of.get(&(c.seg, 1)).and_then(|id| {
-                nodes.iter().find(|n| &n.0 == id).and_then(|n| {
+                node(nodes, id).and_then(|n| {
                     n.2.iter()
                         .find(|&&(si, _)| si != c.seg && segs[si].source.kind != "switch")
                         .copied()
@@ -463,10 +468,7 @@ pub(in crate::topology) fn generate_signals(
             continue;
         }
         for e in [0usize, 1] {
-            let continues = nodes
-                .iter()
-                .find(|n| n.0 == node_of[&(i, e)])
-                .is_some_and(|n| n.2.len() > 1);
+            let continues = node(nodes, &node_of[&(i, e)]).is_some_and(|n| n.2.len() > 1);
             if continues {
                 push(
                     &mut out,
@@ -489,10 +491,7 @@ pub(in crate::topology) fn generate_signals(
     // signalling system, trams included, since a route starts only at a signal.
     for i in (0..segs.len()).filter(|&i| storage(i)) {
         for e in [0usize, 1] {
-            let Some(n) = node_of
-                .get(&(i, e))
-                .and_then(|id| nodes.iter().find(|n| &n.0 == id))
-            else {
+            let Some(n) = node_of.get(&(i, e)).and_then(|id| node(nodes, id)) else {
                 continue;
             };
             let others: Vec<usize> = n.2.iter().map(|x| x.0).filter(|&s| s != i).collect();
