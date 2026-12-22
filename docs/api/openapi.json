@@ -12926,6 +12926,85 @@
                             ],
                             "additionalProperties": false
                           },
+                          "level_crossings": {
+                            "maxItems": 500,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "way": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "street": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "lonlat": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -85,
+                                      "maximum": 85
+                                    }
+                                  ],
+                                  "items": false,
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                "protection": {
+                                  "type": "string",
+                                  "enum": [
+                                    "barriers",
+                                    "traffic_signals"
+                                  ]
+                                },
+                                "closures": {
+                                  "maxItems": 5000,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "way",
+                                "street",
+                                "lonlat",
+                                "protection",
+                                "closures"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
                           "second": {
                             "type": "object",
                             "properties": {
@@ -17062,6 +17141,85 @@
                                   "corridors"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "level_crossings": {
+                                "maxItems": 500,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    },
+                                    "way": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "street": {
+                                      "type": "string",
+                                      "maxLength": 300
+                                    },
+                                    "lonlat": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": -180,
+                                          "maximum": 180
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": -85,
+                                          "maximum": 85
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    },
+                                    "protection": {
+                                      "type": "string",
+                                      "enum": [
+                                        "barriers",
+                                        "traffic_signals"
+                                      ]
+                                    },
+                                    "closures": {
+                                      "maxItems": 5000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "array",
+                                        "prefixItems": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          }
+                                        ],
+                                        "items": false,
+                                        "minItems": 2,
+                                        "maxItems": 2
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "way",
+                                    "street",
+                                    "lonlat",
+                                    "protection",
+                                    "closures"
+                                  ],
+                                  "additionalProperties": false
+                                }
                               },
                               "second": {
                                 "type": "object",

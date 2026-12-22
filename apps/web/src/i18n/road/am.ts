@@ -252,4 +252,12 @@ export const roadAm = {
     "GEH ትናንሽና ትላልቅ ፍሰቶች በእኩል እንዲመዘኑ የተቆጠሩና የተመሰሉ በሰዓት መኪኖችን ያነጻጽራል። TAG M3.1 ከ85% በላይ ቆጠራዎች GEH ከ5 በታች እንዲሆን ይጠይቃል።",
   "road.note.matrixCut": "ማትሪክሱ ከ{max} በላይ መኪኖች ይጠይቃል፣ ስለዚህ ከጉዞዎቹ {share}% ተቀምጠዋል።",
   "road.note.countsNotFound": "ቆጠራዎች አልተገኙም፦ {n}",
+  "road.levelCrossings": "የባቡር መሻገሪያዎች",
+  "road.levelCrossings.row": "{closures} ጊዜ ተዘግቷል፣ {min} ደቂቃ ዝግ፣ እስከ {queue} ተሽከርካሪዎች ይጠብቃሉ",
+  "road.levelCrossings.lost": "መስመሮቹ {min} ጠብቀዋል",
+  "road.levelCrossings.note":
+    "እያንዳንዱ መንገድ የባቡር መሣሪያው ለመሻገሪያው የሚገምተውን ያህል ይዘጋል (በከፍተኛ ሰዓትና ከዚያ ውጭ በሰዓት ባቡሮች)፣ ባቡሮቹ በእኩል ልዩነት።",
+  "road.levelCrossings.unnamed": "የባቡር መሻገሪያ",
+  "road.note.levelCrossings":
+    "የባቡር መሻገሪያዎች፦ ባቡሮች መንገዱን የሚዘጉባቸው {n} ቦታዎች፣ {skipped} ቀርተዋል (በሩጫው መንገድ ላይ አይደሉም)።",
 } satisfies RoadMessages;

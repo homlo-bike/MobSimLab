@@ -266,4 +266,12 @@ export const roadHa = {
   "road.note.matrixCut":
     "Matrix yana buƙatar motoci fiye da {max}, don haka an ajiye {share}% na tafiye-tafiyensa.",
   "road.note.countsNotFound": "Ba a samu ƙidayoyi ba: {n}",
+  "road.levelCrossings": "Mahaɗar dogo da titi",
+  "road.levelCrossings.row": "an rufe sau {closures}, a rufe minti {min}, har motoci {queue} suna jira",
+  "road.levelCrossings.lost": "layuka sun jira {min}",
+  "road.levelCrossings.note":
+    "Ana rufe kowane titi sau nawa kayan aikin layin dogo ya ɗauka don mahaɗar (jiragen ƙasa a sa'a lokacin cunkoso da waje da shi), jiragen a tazara ɗaya.",
+  "road.levelCrossings.unnamed": "Mahaɗar dogo da titi",
+  "road.note.levelCrossings":
+    "Mahaɗar dogo da titi: wurare {n} da jiragen ƙasa ke rufe titi, an bar {skipped} (ba a kan titin gudanarwa ba).",
 } satisfies RoadMessages;

@@ -27,6 +27,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.network import sumo_binary
 from mobsim_worker.jobs.road.service import LinePlan, TransitVehicle
 
@@ -399,7 +400,8 @@ def _lose(
     ``signal`` is the red traffic light it waits at, None when it stands in traffic.
     """
     if signal is not None:
-        key, kind, ref = f"signal:{signal}", "signal", signal
+        kind = "level_crossing" if is_crossing_light(signal) else "signal"
+        key, ref = f"signal:{signal}", signal
     else:
         ref = str(libsumo.vehicle.getRoadID(vid))
         kind = "junction" if ref.startswith(":") else "street"

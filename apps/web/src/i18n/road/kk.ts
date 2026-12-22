@@ -266,4 +266,12 @@ export const roadKk = {
   "road.note.matrixCut":
     "Матрица {max}-ден астам көлік талап етеді, сондықтан оның сапарларының {share}% сақталды.",
   "road.note.countsNotFound": "Санақтар табылмады: {n}",
+  "road.levelCrossings": "Теміржол өткелдері",
+  "road.levelCrossings.row": "{closures} рет жабылды, {min} мин жабық, {queue} көлікке дейін күтуде",
+  "road.levelCrossings.lost": "желілер {min} күтті",
+  "road.levelCrossings.note":
+    "Әр көше теміржол құралы өткел үшін болжайтындай жиі жабылады (шың кезінде және одан тыс сағатына пойыздар), пойыздар бірдей аралықпен.",
+  "road.levelCrossings.unnamed": "Теміржол өткелі",
+  "road.note.levelCrossings":
+    "Теміржол өткелдері: пойыздар көшені жабатын {n} орын, {skipped} алынып тасталды (жүгіртудің көшесінде емес).",
 } satisfies RoadMessages;

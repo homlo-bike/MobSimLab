@@ -262,4 +262,12 @@ export const roadHi = {
     "GEH गिनी और सिमुलेट की गई प्रति घंटा कारों की ऐसी तुलना करता है कि छोटे और बड़े प्रवाह एक जैसे आँके जाएँ। TAG M3.1 85% से अधिक गिनतियों में GEH 5 से कम माँगता है।",
   "road.note.matrixCut": "मैट्रिक्स {max} से अधिक कारें माँगती है, इसलिए उसकी {share}% यात्राएँ रखी गईं।",
   "road.note.countsNotFound": "गणना नहीं मिली: {n}",
+  "road.levelCrossings": "रेलवे फाटक",
+  "road.levelCrossings.row": "{closures} बार बंद, {min} मिनट बंद, {queue} तक वाहन प्रतीक्षा में",
+  "road.levelCrossings.lost": "लाइनों ने {min} प्रतीक्षा की",
+  "road.levelCrossings.note":
+    "हर सड़क उतनी बार बंद होती है जितना रेलवे टूल फाटक के लिए मानता है (पीक में और उसके बाहर प्रति घंटे ट्रेनें), ट्रेनें बराबर अंतराल पर।",
+  "road.levelCrossings.unnamed": "रेलवे फाटक",
+  "road.note.levelCrossings":
+    "रेलवे फाटक: {n} जगहें जहाँ ट्रेनें सड़क बंद करती हैं, {skipped} छोड़े गए (रन की किसी सड़क पर नहीं)।",
 } satisfies RoadMessages;

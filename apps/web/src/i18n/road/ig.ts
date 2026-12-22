@@ -262,4 +262,12 @@ export const roadIg = {
     "GEH na-atụnyere ụgbọ ala a gụrụ na nke e mere ka ha kwa elekere ka e kpee obere na nnukwu ọ̀sọ̀ ikpe otu. TAG M3.1 chọrọ GEH n'okpuru 5 n'ihe karịrị 85% nke ọgụgụ.",
   "road.note.matrixCut": "Matrix chọrọ ihe karịrị ụgbọ ala {max}, ya mere edobere {share}% nke njem ya.",
   "road.note.countsNotFound": "Achọtaghị ọnụ ọgụgụ: {n}",
+  "road.levelCrossings": "Ebe ụzọ ụgbọ oloko gafere okporo ụzọ",
+  "road.levelCrossings.row": "emechiri ugboro {closures}, mechiri nkeji {min}, ruo ụgbọala {queue} na-eche",
+  "road.levelCrossings.lost": "ahịrị chere {min}",
+  "road.levelCrossings.note":
+    "A na-emechi okporo ụzọ ọ bụla ugboro ole ngwa ụgbọ oloko chere maka ebe ngafe ahụ (ụgbọ oloko kwa elekere n'oge mkpọchi na mpụga ya), ụgbọ oloko nwere oghere hà nhata.",
+  "road.levelCrossings.unnamed": "Ebe ngafe ụgbọ oloko",
+  "road.note.levelCrossings":
+    "Ebe ngafe ụgbọ oloko: ebe {n} ụgbọ oloko na-emechi okporo ụzọ, ahapụrụ {skipped} (ọ nọghị n'okporo ụzọ nke ịgba ọsọ).",
 } satisfies RoadMessages;

@@ -51,9 +51,7 @@
       "publisher": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "properties": {
           "name": {
             "type": "string",
@@ -78,10 +76,7 @@
       "engines": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "mobsimlab",
-          "pluginApi"
-        ],
+        "required": ["mobsimlab", "pluginApi"],
         "properties": {
           "mobsimlab": {
             "description": "Range of MobSimLab versions, such as \">=0.1 <1\".",
@@ -101,11 +96,7 @@
         "minItems": 1,
         "uniqueItems": true,
         "items": {
-          "enum": [
-            "data",
-            "compute",
-            "ui"
-          ]
+          "enum": ["data", "compute", "ui"]
         }
       },
       "contributes": {
@@ -117,10 +108,7 @@
             "type": "array",
             "items": {
               "$ref": "#/$defs/fileItem",
-              "required": [
-                "id",
-                "file"
-              ]
+              "required": ["id", "file"]
             }
           },
           "contexts": {
@@ -129,11 +117,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "key",
-                "label",
-                "options"
-              ],
+              "required": ["key", "label", "options"],
               "properties": {
                 "key": {
                   "type": "string",
@@ -148,10 +132,7 @@
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": [
-                      "id",
-                      "label"
-                    ],
+                    "required": ["id", "label"],
                     "properties": {
                       "id": {
                         "type": "string",
@@ -171,9 +152,7 @@
             "type": "array",
             "items": {
               "$ref": "#/$defs/fileItem",
-              "required": [
-                "file"
-              ]
+              "required": ["file"]
             }
           },
           "sources": {
@@ -181,9 +160,7 @@
             "type": "array",
             "items": {
               "$ref": "#/$defs/fileItem",
-              "required": [
-                "file"
-              ]
+              "required": ["file"]
             }
           },
           "vehicles": {
@@ -191,9 +168,7 @@
             "type": "array",
             "items": {
               "$ref": "#/$defs/fileItem",
-              "required": [
-                "dir"
-              ]
+              "required": ["dir"]
             }
           },
           "tools": {
@@ -202,12 +177,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "id",
-                "label",
-                "kit",
-                "modes"
-              ],
+              "required": ["id", "label", "kit", "modes"],
               "properties": {
                 "id": {
                   "type": "string",
@@ -220,11 +190,7 @@
                   "type": "string"
                 },
                 "kit": {
-                  "enum": [
-                    "straight-spans",
-                    "water-route",
-                    "service-zone"
-                  ]
+                  "enum": ["straight-spans", "water-route", "service-zone"]
                 },
                 "modes": {
                   "type": "array",
@@ -242,13 +208,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "id",
-                "label",
-                "runtime",
-                "inputs",
-                "outputs"
-              ],
+              "required": ["id", "label", "runtime", "inputs", "outputs"],
               "properties": {
                 "id": {
                   "type": "string",
@@ -261,10 +221,7 @@
                   "type": "string"
                 },
                 "runtime": {
-                  "enum": [
-                    "bundled-wasm",
-                    "component"
-                  ]
+                  "enum": ["bundled-wasm", "component"]
                 },
                 "module": {
                   "description": "WebAssembly module name under apps/web/src/wasm/ (runtime bundled-wasm).",
@@ -291,13 +248,7 @@
                   "minItems": 1,
                   "uniqueItems": true,
                   "items": {
-                    "enum": [
-                      "grid",
-                      "segments",
-                      "table",
-                      "kpis",
-                      "findings"
-                    ]
+                    "enum": ["grid", "segments", "table", "kpis", "findings"]
                   }
                 },
                 "where": {
@@ -332,13 +283,9 @@
                     }
                   },
                   "then": {
-                    "required": [
-                      "module"
-                    ],
+                    "required": ["module"],
                     "not": {
-                      "required": [
-                        "component"
-                      ]
+                      "required": ["component"]
                     }
                   }
                 },
@@ -351,13 +298,9 @@
                     }
                   },
                   "then": {
-                    "required": [
-                      "component"
-                    ],
+                    "required": ["component"],
                     "not": {
-                      "required": [
-                        "module"
-                      ]
+                      "required": ["module"]
                     }
                   }
                 }
@@ -402,12 +345,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "id",
-                "label",
-                "calculation",
-                "style"
-              ],
+              "required": ["id", "label", "calculation", "style"],
               "properties": {
                 "id": {
                   "type": "string",
@@ -435,14 +373,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "id",
-                "label",
-                "tiles",
-                "tileSize",
-                "maxzoom",
-                "attribution"
-              ],
+              "required": ["id", "label", "tiles", "tileSize", "maxzoom", "attribution"],
               "properties": {
                 "id": {
                   "type": "string",
@@ -468,10 +399,7 @@
                   }
                 },
                 "tileSize": {
-                  "enum": [
-                    256,
-                    512
-                  ]
+                  "enum": [256, 512]
                 },
                 "maxzoom": {
                   "description": "Deepest zoom level the server has tiles for; the map enlarges them beyond it.",
@@ -482,9 +410,7 @@
                 "attribution": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": [
-                    "text"
-                  ],
+                  "required": ["text"],
                   "properties": {
                     "text": {
                       "type": "string",
@@ -500,10 +426,7 @@
                   "description": "Daily imagery: the layer control offers a date, from `first` to today minus `latencyDays` (the default).",
                   "type": "object",
                   "additionalProperties": false,
-                  "required": [
-                    "first",
-                    "latencyDays"
-                  ],
+                  "required": ["first", "latencyDays"],
                   "properties": {
                     "first": {
                       "type": "string",
@@ -518,9 +441,7 @@
                 },
                 "server": {
                   "description": "Imagery the API fetches with a key an Admin saved (keys stay on the server): offered only once the Admin has saved it. Tile URLs are then /api/basemaps/<server>/tiles/{z}/{y}/{x}.",
-                  "enum": [
-                    "esri"
-                  ]
+                  "enum": ["esri"]
                 }
               }
             }
@@ -531,14 +452,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "id",
-                "label",
-                "provider",
-                "coverage",
-                "attribution",
-                "pageName"
-              ],
+              "required": ["id", "label", "provider", "coverage", "attribution", "pageName"],
               "properties": {
                 "id": {
                   "type": "string",
@@ -550,10 +464,7 @@
                 },
                 "provider": {
                   "description": "The photo service the API knows how to search: its search and picture addresses are built into the API (apps/api/src/street-photos).",
-                  "enum": [
-                    "panoramax",
-                    "mapillary"
-                  ]
+                  "enum": ["panoramax", "mapillary"]
                 },
                 "note": {
                   "description": "One sentence in the Street photos panel about the source, such as who takes the photos and their licence.",
@@ -564,12 +475,7 @@
                   "description": "Vector tiles showing where photos were taken: lines of photo sequences and points of single photos, each from a named source layer.",
                   "type": "object",
                   "additionalProperties": false,
-                  "required": [
-                    "tiles",
-                    "minzoom",
-                    "maxzoom",
-                    "lines"
-                  ],
+                  "required": ["tiles", "minzoom", "maxzoom", "lines"],
                   "properties": {
                     "tiles": {
                       "description": "Tile URL templates with {z}, {x} and {y}: https URLs on a host the CSP lists, or, with `server`, the API's own path /api/street-photos/<provider>/tiles/.",
@@ -609,9 +515,7 @@
                 "attribution": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": [
-                    "text"
-                  ],
+                  "required": ["text"],
                   "properties": {
                     "text": {
                       "type": "string",
@@ -630,9 +534,7 @@
                 },
                 "server": {
                   "description": "The source needs a key an Admin saves under Administration → Plugins (keys stay on the server): offered only once it is saved, and the coverage tiles come through /api/street-photos/<provider>/tiles/.",
-                  "enum": [
-                    "mapillary"
-                  ]
+                  "enum": ["mapillary"]
                 }
               }
             }
@@ -646,10 +548,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "id",
-                "label"
-              ],
+              "required": ["id", "label"],
               "properties": {
                 "id": {
                   "type": "string",
@@ -678,14 +577,10 @@
               },
               "oneOf": [
                 {
-                  "required": [
-                    "view"
-                  ]
+                  "required": ["view"]
                 },
                 {
-                  "required": [
-                    "ui"
-                  ]
+                  "required": ["ui"]
                 }
               ]
             }
@@ -742,14 +637,7 @@
       "converter": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "label",
-          "format",
-          "contract",
-          "runtime",
-          "maxBytes"
-        ],
+        "required": ["id", "label", "format", "contract", "runtime", "maxBytes"],
         "properties": {
           "id": {
             "type": "string",
@@ -777,15 +665,10 @@
           },
           "contract": {
             "description": "The published contract read or written.",
-            "enum": [
-              "published-timetable"
-            ]
+            "enum": ["published-timetable"]
           },
           "runtime": {
-            "enum": [
-              "bundled-wasm",
-              "component"
-            ]
+            "enum": ["bundled-wasm", "component"]
           },
           "module": {
             "description": "WebAssembly module name under apps/web/src/wasm/ (runtime bundled-wasm).",
@@ -818,14 +701,9 @@
               }
             },
             "then": {
-              "required": [
-                "module",
-                "function"
-              ],
+              "required": ["module", "function"],
               "not": {
-                "required": [
-                  "component"
-                ]
+                "required": ["component"]
               }
             }
           },
@@ -838,20 +716,14 @@
               }
             },
             "then": {
-              "required": [
-                "component"
-              ],
+              "required": ["component"],
               "not": {
                 "anyOf": [
                   {
-                    "required": [
-                      "module"
-                    ]
+                    "required": ["module"]
                   },
                   {
-                    "required": [
-                      "function"
-                    ]
+                    "required": ["function"]
                   }
                 ]
               }
@@ -862,10 +734,7 @@
       "streetPhotoLayer": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "sourceLayer",
-          "minzoom"
-        ],
+        "required": ["sourceLayer", "minzoom"],
         "properties": {
           "sourceLayer": {
             "type": "string",
@@ -900,15 +769,7 @@
     "description": "One entry of a plugin's `modes` contribution point (ADR-0036 §3). Producer: plugin authors. Consumer: tools/plugins/check.py, the web app's mode and tool registry, the published timetable (`mode`, GTFS route_type).",
     "type": "object",
     "additionalProperties": false,
-    "required": [
-      "id",
-      "label",
-      "family",
-      "colour",
-      "gtfsRouteType",
-      "kit",
-      "operation"
-    ],
+    "required": ["id", "label", "family", "colour", "gtfsRouteType", "kit", "operation"],
     "properties": {
       "id": {
         "description": "Mode id, unique across the core and all plugins.",
@@ -920,13 +781,7 @@
         "minLength": 1
       },
       "family": {
-        "enum": [
-          "street",
-          "rail",
-          "guided",
-          "aerial",
-          "water"
-        ]
+        "enum": ["street", "rail", "guided", "aerial", "water"]
       },
       "colour": {
         "description": "Default line colour (assumption `mode.colour`).",
@@ -940,20 +795,11 @@
       },
       "kit": {
         "description": "Core authoring kit that draws the mode.",
-        "enum": [
-          "straight-spans",
-          "water-route",
-          "service-zone"
-        ]
+        "enum": ["straight-spans", "water-route", "service-zone"]
       },
       "operation": {
         "description": "frequency: a belt of vehicles with no timetable; shuttle: vehicles reverse between two ends; timetabled: exact trips; on_demand: vehicles answer ride requests inside a zone.",
-        "enum": [
-          "frequency",
-          "shuttle",
-          "timetabled",
-          "on_demand"
-        ]
+        "enum": ["frequency", "shuttle", "timetabled", "on_demand"]
       },
       "contextKey": {
         "description": "Assumption context key whose option picks the system or vessel type.",
@@ -991,13 +837,7 @@
     "tram",
     "trolleybus"
   ],
-  "tractions": [
-    "battery",
-    "diesel",
-    "hydrogen",
-    "cng",
-    "electric"
-  ],
+  "tractions": ["battery", "diesel", "hydrogen", "cng", "electric"],
   "coreParameterKeys": [
     "access.level_gap_horizontal_mm",
     "access.level_gap_vertical_mm",
@@ -1836,12 +1676,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
-      "permissions": [
-        "read:network"
-      ],
+      "tiers": ["data"],
+      "permissions": ["read:network"],
       "modes": [
         {
           "id": "cable_car",
@@ -1852,13 +1688,7 @@
           "kit": "straight-spans",
           "operation": "frequency",
           "contextKey": "ropeway_system",
-          "contexts": [
-            "mgd",
-            "2s",
-            "3s",
-            "funitel",
-            "pulsed"
-          ],
+          "contexts": ["mgd", "2s", "3s", "funitel", "pulsed"],
           "defaultContext": "mgd"
         },
         {
@@ -1870,9 +1700,7 @@
           "kit": "straight-spans",
           "operation": "shuttle",
           "contextKey": "ropeway_system",
-          "contexts": [
-            "reversible"
-          ],
+          "contexts": ["reversible"],
           "defaultContext": "reversible"
         }
       ],
@@ -1914,10 +1742,7 @@
           "label": "Cable car",
           "hint": "Gondolas and aerial tramways: click stations, towers follow.",
           "kit": "straight-spans",
-          "modes": [
-            "cable_car",
-            "aerial_tramway"
-          ]
+          "modes": ["cable_car", "aerial_tramway"]
         }
       ],
       "calculations": [],
@@ -3178,13 +3003,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data",
-        "compute"
-      ],
-      "permissions": [
-        "read:geodata"
-      ],
+      "tiers": ["data", "compute"],
+      "permissions": ["read:geodata"],
       "modes": [],
       "contexts": [],
       "tools": [],
@@ -3195,17 +3015,9 @@
           "description": "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.",
           "runtime": "bundled-wasm",
           "module": "cargo-bike",
-          "inputs": [
-            "geodata",
-            "parameters"
-          ],
-          "outputs": [
-            "segments",
-            "kpis"
-          ],
-          "where": [
-            "plugin-tab"
-          ]
+          "inputs": ["geodata", "parameters"],
+          "outputs": ["segments", "kpis"],
+          "where": ["plugin-tab"]
         },
         {
           "id": "cargo_bike_savings",
@@ -3213,15 +3025,9 @@
           "description": "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.",
           "runtime": "bundled-wasm",
           "module": "cargo-bike",
-          "inputs": [
-            "parameters"
-          ],
-          "outputs": [
-            "table"
-          ],
-          "where": [
-            "plugin-tab"
-          ]
+          "inputs": ["parameters"],
+          "outputs": ["table"],
+          "where": ["plugin-tab"]
         }
       ],
       "importers": [],
@@ -3250,10 +3056,7 @@
                 "paint": {
                   "line-color": "#15803d",
                   "line-width": 2,
-                  "line-dasharray": [
-                    2,
-                    1.5
-                  ]
+                  "line-dasharray": [2, 1.5]
                 }
               },
               {
@@ -3295,10 +3098,7 @@
                   "line-width": 5,
                   "line-color": [
                     "match",
-                    [
-                      "get",
-                      "class"
-                    ],
+                    ["get", "class"],
                     "separated",
                     "#15803d",
                     "lane",
@@ -3321,10 +3121,7 @@
                   "circle-stroke-color": "#ffffff",
                   "circle-color": [
                     "match",
-                    [
-                      "get",
-                      "kind"
-                    ],
+                    ["get", "kind"],
                     "charging",
                     "#d97706",
                     "secure_parking",
@@ -3378,10 +3175,7 @@
           "id": "cargo-bike",
           "label": "E-mobility",
           "view": "cargo-bike",
-          "calculations": [
-            "cargo_bike_range",
-            "cargo_bike_savings"
-          ]
+          "calculations": ["cargo_bike_range", "cargo_bike_savings"]
         }
       ],
       "parameters": {
@@ -6994,15 +6788,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data",
-        "compute"
-      ],
-      "permissions": [
-        "read:network",
-        "read:timetable",
-        "read:fleet"
-      ],
+      "tiers": ["data", "compute"],
+      "permissions": ["read:network", "read:timetable", "read:fleet"],
       "modes": [],
       "contexts": [],
       "tools": [],
@@ -7013,20 +6800,9 @@
           "description": "Electricity, diesel, final energy and CO2e a year per line, per mode and for the network, with the intensity per vehicle-km and per place-km.",
           "runtime": "bundled-wasm",
           "module": "energy",
-          "inputs": [
-            "street_lines",
-            "rail_design",
-            "timetable",
-            "fleet",
-            "parameters"
-          ],
-          "outputs": [
-            "table",
-            "kpis"
-          ],
-          "where": [
-            "tables"
-          ]
+          "inputs": ["street_lines", "rail_design", "timetable", "fleet", "parameters"],
+          "outputs": ["table", "kpis"],
+          "where": ["tables"]
         }
       ],
       "importers": [],
@@ -7951,9 +7727,7 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
+      "tiers": ["data"],
       "permissions": [],
       "modes": [],
       "contexts": [],
@@ -7967,9 +7741,7 @@
           "id": "esri-world-imagery",
           "label": "Esri World Imagery",
           "note": "Aerial photos at about 0.3 to 1 m per pixel in most cities, coarser in the countryside: sharp enough to see lanes, kerbs and track. Photo dates vary by place.",
-          "tiles": [
-            "/api/basemaps/esri/tiles/{z}/{y}/{x}"
-          ],
+          "tiles": ["/api/basemaps/esri/tiles/{z}/{y}/{x}"],
           "tileSize": 256,
           "maxzoom": 19,
           "attribution": {
@@ -8153,12 +7925,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
-      "permissions": [
-        "read:network"
-      ],
+      "tiers": ["data"],
+      "permissions": ["read:network"],
       "modes": [
         {
           "id": "ferry",
@@ -8169,11 +7937,7 @@
           "kit": "water-route",
           "operation": "timetabled",
           "contextKey": "vessel_type",
-          "contexts": [
-            "monohull",
-            "catamaran",
-            "hydrofoil"
-          ],
+          "contexts": ["monohull", "catamaran", "hydrofoil"],
           "defaultContext": "monohull"
         }
       ],
@@ -8203,9 +7967,7 @@
           "label": "Ferry",
           "hint": "Water buses and crossings: click piers, shape the route over water.",
           "kit": "water-route",
-          "modes": [
-            "ferry"
-          ]
+          "modes": ["ferry"]
         }
       ],
       "calculations": [],
@@ -8856,15 +8618,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data",
-        "compute"
-      ],
-      "permissions": [
-        "read:network",
-        "read:timetable",
-        "write:scenario"
-      ],
+      "tiers": ["data", "compute"],
+      "permissions": ["read:network", "read:timetable", "write:scenario"],
       "modes": [],
       "contexts": [],
       "tools": [],
@@ -8875,9 +8630,7 @@
           "label": "GTFS feed",
           "description": "Stops, routes and the trips of one service day (the busiest Wednesday unless a date is given), with frequencies.txt as frequency patterns and route types as modes.",
           "format": "gtfs",
-          "extensions": [
-            ".zip"
-          ],
+          "extensions": [".zip"],
           "contract": "published-timetable",
           "runtime": "bundled-wasm",
           "module": "gtfs",
@@ -8891,9 +8644,7 @@
           "label": "GTFS feed",
           "description": "The project's lines as a weekday GTFS feed: exact trips, frequency lines as frequencies.txt, stations for stop groups.",
           "format": "gtfs",
-          "extensions": [
-            ".zip"
-          ],
+          "extensions": [".zip"],
           "contract": "published-timetable",
           "runtime": "bundled-wasm",
           "module": "gtfs",
@@ -9139,9 +8890,7 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
+      "tiers": ["data"],
       "permissions": [],
       "modes": [],
       "contexts": [],
@@ -9504,15 +9253,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data",
-        "compute"
-      ],
-      "permissions": [
-        "read:network",
-        "read:timetable",
-        "read:fleet"
-      ],
+      "tiers": ["data", "compute"],
+      "permissions": ["read:network", "read:timetable", "read:fleet"],
       "modes": [],
       "contexts": [],
       "tools": [],
@@ -9523,21 +9265,9 @@
           "description": "L_den and L_night of the drawn lines at 4 m, free field: band distances either side, a receiver grid for the map and checks.",
           "runtime": "bundled-wasm",
           "module": "noise",
-          "inputs": [
-            "street_lines",
-            "rail_design",
-            "timetable",
-            "fleet",
-            "parameters"
-          ],
-          "outputs": [
-            "grid",
-            "segments",
-            "findings"
-          ],
-          "where": [
-            "gis"
-          ]
+          "inputs": ["street_lines", "rail_design", "timetable", "fleet", "parameters"],
+          "outputs": ["grid", "segments", "findings"],
+          "where": ["gis"]
         }
       ],
       "importers": [],
@@ -14238,9 +13968,7 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
+      "tiers": ["data"],
       "permissions": [],
       "modes": [],
       "contexts": [],
@@ -14393,12 +14121,8 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
-      "permissions": [
-        "read:network"
-      ],
+      "tiers": ["data"],
+      "permissions": ["read:network"],
       "modes": [
         {
           "id": "on_demand_bus",
@@ -14418,9 +14142,7 @@
           "label": "On-demand bus",
           "hint": "Minibuses booked by app: outline the zone, set the fleet and hours.",
           "kit": "service-zone",
-          "modes": [
-            "on_demand_bus"
-          ]
+          "modes": ["on_demand_bus"]
         }
       ],
       "calculations": [],
@@ -14707,9 +14429,7 @@
       "license": "AGPL-3.0-or-later",
       "dataLicense": "CC-BY-4.0",
       "bundled": true,
-      "tiers": [
-        "data"
-      ],
+      "tiers": ["data"],
       "permissions": [],
       "modes": [],
       "contexts": [],
@@ -14726,9 +14446,7 @@
           "provider": "panoramax",
           "note": "Photos shared by people and public bodies, under open licences (mostly CC BY-SA 4.0 or Etalab 2.0) that allow mapping from them. Credit the author when you use one.",
           "coverage": {
-            "tiles": [
-              "https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt"
-            ],
+            "tiles": ["https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt"],
             "minzoom": 0,
             "maxzoom": 15,
             "lines": {

@@ -260,4 +260,12 @@ export const roadJa = {
     "GEHは観測と模擬の時間交通量を、大小の交通量が同じ基準で評価されるように比べます。TAG M3.1は観測の85%超でGEH 5未満を求めます。",
   "road.note.matrixCut": "OD表が {max} 台を超える車を求めるため、トリップの {share}% を残しました。",
   "road.note.countsNotFound": "観測交通量が見つかりません：{n}",
+  "road.levelCrossings": "踏切",
+  "road.levelCrossings.row": "閉鎖 {closures} 回、計 {min} 分閉鎖、最大 {queue} 台待ち",
+  "road.levelCrossings.lost": "路線の待ち {min}",
+  "road.levelCrossings.note":
+    "各道路は、鉄道ツールがその踏切に想定する頻度（ピーク時とそれ以外の1時間あたり列車本数）で閉鎖され、列車は等間隔です。",
+  "road.levelCrossings.unnamed": "踏切",
+  "road.note.levelCrossings":
+    "踏切：列車が道路を閉鎖する {n} か所、{skipped} か所は除外（運行の道路上にない）。",
 } satisfies RoadMessages;

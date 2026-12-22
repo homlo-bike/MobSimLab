@@ -268,4 +268,12 @@ export const roadNl = {
     "GEH vergelijkt getelde en gesimuleerde auto’s per uur zodat kleine en grote stromen gelijk worden beoordeeld. TAG M3.1 vraagt een GEH onder 5 bij meer dan 85% van de tellingen.",
   "road.note.matrixCut": "De matrix vraagt meer dan {max} auto’s, dus {share}% van de ritten is bewaard.",
   "road.note.countsNotFound": "Tellingen niet gevonden: {n}",
+  "road.levelCrossings": "Overwegen",
+  "road.levelCrossings.row": "{closures} sluitingen, {min} min dicht, tot {queue} wachtende voertuigen",
+  "road.levelCrossings.lost": "lijnen wachtten {min}",
+  "road.levelCrossings.note":
+    "Elke straat gaat zo vaak dicht als het spoorwerktuig voor de overweg aanneemt (treinen per uur in en buiten de spits), met de treinen gelijkmatig verdeeld.",
+  "road.levelCrossings.unnamed": "Overweg",
+  "road.note.levelCrossings":
+    "Overwegen: {n} plaatsen waar treinen de straat sluiten, {skipped} weggelaten (niet op een straat van de run).",
 } satisfies RoadMessages;

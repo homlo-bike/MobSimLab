@@ -250,4 +250,11 @@ export const roadZh = {
     "GEH 比较观测与仿真的每小时车辆数，使小流量和大流量得到同样的评判。TAG M3.1 要求超过 85% 的观测 GEH 低于 5。",
   "road.note.matrixCut": "矩阵需要超过 {max} 辆汽车，因此保留了其 {share}% 的出行。",
   "road.note.countsNotFound": "未找到计数：{n}",
+  "road.levelCrossings": "平交道口",
+  "road.levelCrossings.row": "关闭 {closures} 次，共 {min} 分钟，最多 {queue} 辆车排队",
+  "road.levelCrossings.lost": "线路等候 {min}",
+  "road.levelCrossings.note":
+    "每条街道按铁路工具为该道口假定的频率关闭（高峰和非高峰每小时列车数），列车均匀间隔。",
+  "road.levelCrossings.unnamed": "平交道口",
+  "road.note.levelCrossings": "平交道口：{n} 处列车会封闭街道，{skipped} 处未纳入（不在本次运行的街道上）。",
 } satisfies RoadMessages;

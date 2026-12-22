@@ -266,4 +266,12 @@ export const roadTr = {
   "road.note.matrixCut":
     "Matris {max} otomobilden fazlasını istiyor, bu yüzden yolculuklarının %{share} kadarı tutuldu.",
   "road.note.countsNotFound": "Sayımlar bulunamadı: {n}",
+  "road.levelCrossings": "Hemzemin geçitler",
+  "road.levelCrossings.row": "{closures} kapanma, {min} dk kapalı, en çok {queue} araç bekliyor",
+  "road.levelCrossings.lost": "hatlar {min} bekledi",
+  "road.levelCrossings.note":
+    "Her sokak, demiryolu aracının geçit için varsaydığı sıklıkta kapanır (zirve içinde ve dışında saatte tren sayısı), trenler eşit aralıklıdır.",
+  "road.levelCrossings.unnamed": "Hemzemin geçit",
+  "road.note.levelCrossings":
+    "Hemzemin geçitler: trenlerin sokağı kapattığı {n} yer, {skipped} dışarıda bırakıldı (çalıştırmanın bir sokağında değil).",
 } satisfies RoadMessages;

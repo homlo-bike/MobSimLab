@@ -262,4 +262,12 @@ export const roadUr = {
     "GEH گنی اور سمولیٹ کی گئی فی گھنٹہ کاروں کا ایسے موازنہ کرتا ہے کہ چھوٹے اور بڑے بہاؤ ایک جیسے پرکھے جائیں۔ TAG M3.1 کہتا ہے کہ 85% سے زیادہ گنتیوں میں GEH 5 سے کم ہو۔",
   "road.note.matrixCut": "میٹرکس {max} سے زیادہ کاریں مانگتا ہے، اس لیے اس کے {share}% سفر رکھے گئے۔",
   "road.note.countsNotFound": "گنتیاں نہیں ملیں: {n}",
+  "road.levelCrossings": "ریلوے پھاٹک",
+  "road.levelCrossings.row": "{closures} بار بند، {min} منٹ بند، {queue} تک گاڑیاں منتظر",
+  "road.levelCrossings.lost": "لائنوں نے {min} انتظار کیا",
+  "road.levelCrossings.note":
+    "ہر سڑک اتنی بار بند ہوتی ہے جتنا ریلوے ٹول پھاٹک کے لیے فرض کرتا ہے (رش اور غیر رش میں فی گھنٹہ ٹرینیں)، ٹرینیں برابر وقفے سے۔",
+  "road.levelCrossings.unnamed": "ریلوے پھاٹک",
+  "road.note.levelCrossings":
+    "ریلوے پھاٹک: {n} جگہیں جہاں ٹرینیں سڑک بند کرتی ہیں، {skipped} چھوڑ دیے گئے (رن کی کسی سڑک پر نہیں)۔",
 } satisfies RoadMessages;

@@ -33,7 +33,8 @@ export async function setupDatabase(
     );
     changed.push(exists ? `password of ${role}` : `role ${role}`);
   }
-  const dbExists = (await admin.query("SELECT 1 FROM pg_database WHERE datname = $1", [dbName])).rowCount === 1;
+  const dbExists =
+    (await admin.query("SELECT 1 FROM pg_database WHERE datname = $1", [dbName])).rowCount === 1;
   if (!dbExists) {
     await execFormatted(admin, "CREATE DATABASE %I OWNER mobsimlab_migrator", dbName);
     changed.push(`database ${dbName}`);
@@ -55,7 +56,10 @@ export async function setupDatabase(
 /** Purpose: run `format(template, args...)` in PostgreSQL and execute the result (identifiers %I, literals %L). */
 async function execFormatted(db: Client, template: string, ...args: string[]): Promise<void> {
   const params = args.map((_, i) => `$${i + 2}::text`).join(", ");
-  const { rows } = await db.query<{ sql: string }>(`SELECT format($1, ${params}) AS sql`, [template, ...args]);
+  const { rows } = await db.query<{ sql: string }>(`SELECT format($1, ${params}) AS sql`, [
+    template,
+    ...args,
+  ]);
   const sql = rows[0]?.sql;
   if (!sql) throw new Error(`format() returned nothing for: ${template}`);
   await db.query(sql);

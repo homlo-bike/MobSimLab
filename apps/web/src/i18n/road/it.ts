@@ -270,4 +270,12 @@ export const roadIt = {
   "road.note.matrixCut":
     "La matrice chiede più di {max} auto, quindi è stato tenuto il {share}% dei suoi spostamenti.",
   "road.note.countsNotFound": "Conteggi non trovati: {n}",
+  "road.levelCrossings": "Passaggi a livello",
+  "road.levelCrossings.row": "{closures} chiusure, chiuso {min} min, fino a {queue} veicoli in attesa",
+  "road.levelCrossings.lost": "le linee hanno atteso {min}",
+  "road.levelCrossings.note":
+    "Ogni strada viene chiusa tante volte quante lo strumento ferroviario ipotizza per il passaggio (treni all'ora nelle punte e fuori), con i treni distribuiti in modo regolare.",
+  "road.levelCrossings.unnamed": "Passaggio a livello",
+  "road.note.levelCrossings":
+    "Passaggi a livello: {n} punti in cui i treni chiudono la strada, {skipped} esclusi (non su una strada della simulazione).",
 } satisfies RoadMessages;

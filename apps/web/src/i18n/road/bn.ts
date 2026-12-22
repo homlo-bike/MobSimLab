@@ -261,4 +261,12 @@ export const roadBn = {
     "GEH গণা ও সিমুলেটেড ঘণ্টাপ্রতি গাড়ি এমনভাবে তুলনা করে যাতে ছোট ও বড় প্রবাহ একইভাবে বিচার হয়। TAG M3.1 85%-এর বেশি গণনায় GEH 5-এর কম চায়।",
   "road.note.matrixCut": "ম্যাট্রিক্স {max}-এর বেশি গাড়ি চায়, তাই এর {share}% যাত্রা রাখা হয়েছে।",
   "road.note.countsNotFound": "গণনা পাওয়া যায়নি: {n}",
+  "road.levelCrossings": "লেভেল ক্রসিং",
+  "road.levelCrossings.row": "{closures} বার বন্ধ, {min} মিনিট বন্ধ, {queue} পর্যন্ত যান অপেক্ষায়",
+  "road.levelCrossings.lost": "লাইনগুলো {min} অপেক্ষা করেছে",
+  "road.levelCrossings.note":
+    "প্রতিটি রাস্তা ততবার বন্ধ হয় যতবার রেল টুল ক্রসিংয়ের জন্য ধরে নেয় (পিকে ও পিকের বাইরে ঘণ্টায় ট্রেন), ট্রেনগুলো সমান ব্যবধানে।",
+  "road.levelCrossings.unnamed": "লেভেল ক্রসিং",
+  "road.note.levelCrossings":
+    "লেভেল ক্রসিং: {n}টি জায়গা যেখানে ট্রেন রাস্তা বন্ধ করে, {skipped}টি বাদ (রানের কোনো রাস্তায় নয়)।",
 } satisfies RoadMessages;

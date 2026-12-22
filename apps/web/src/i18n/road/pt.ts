@@ -267,4 +267,12 @@ export const roadPt = {
   "road.note.matrixCut":
     "A matriz pede mais de {max} carros, então {share}% das suas viagens foram mantidas.",
   "road.note.countsNotFound": "Contagens não encontradas: {n}",
+  "road.levelCrossings": "Passagens de nível",
+  "road.levelCrossings.row": "{closures} fechamentos, fechada {min} min, até {queue} veículos esperando",
+  "road.levelCrossings.lost": "as linhas esperaram {min}",
+  "road.levelCrossings.note":
+    "Cada rua é fechada tantas vezes quanto a ferramenta ferroviária supõe para a passagem (trens por hora no pico e fora dele), com os trens espaçados de forma regular.",
+  "road.levelCrossings.unnamed": "Passagem de nível",
+  "road.note.levelCrossings":
+    "Passagens de nível: {n} locais onde os trens fecham a rua, {skipped} deixadas de fora (não estão numa rua da simulação).",
 } satisfies RoadMessages;
