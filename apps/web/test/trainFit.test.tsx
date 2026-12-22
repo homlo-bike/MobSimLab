@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AccessRules } from "../src/features/railways/platformAccess";
 import { addLine } from "../src/features/railways/serviceLines";
 import { lineInfra, parseSupply, takesSupply, trainFits } from "../src/features/railways/trainFit";
@@ -198,7 +198,47 @@ describe("trainFits", () => {
     )[0]!;
 
   it("lets a train that fits through", () => {
-    expect(judge(net(), train())).toEqual({ train: train(), reasons: [], unchecked: [] });
+    expect(judge(net(), train())).toEqual({
+      train: train(),
+      reasons: [],
+      unchecked: [],
+      checks: { gauge: "ok", power: "ok", length: "ok", step: "unknown" },
+      notes: [],
+    });
+  });
+  it("colours each check: a step to board and a neighbouring DC system are inconvenient", () => {
+    const dc = (over: Partial<ModeParams> = {}) => params({ electrification: "ocl-750v-dc", ...over });
+    const r = {
+      ...rules,
+      level_gap_vertical_mm: 50,
+      level_gap_horizontal_mm: 75,
+      step_gap_horizontal_mm: 200,
+      step_above_platform_mm: 230,
+      step_below_platform_mm: 160,
+    };
+    const l = line();
+    const doc = net();
+    const f = trainFits(
+      doc,
+      l,
+      [train({ supply: ["ocl-600v-dc"], floor_height_mm: 700 })],
+      lineInfra(doc, l, () => dc()),
+      () => r,
+    )[0]!;
+    expect(f.reasons).toEqual([]);
+    expect(f.checks).toEqual({ gauge: "ok", power: "warn", length: "ok", step: "warn" });
+    expect(f.notes).toEqual([
+      { kind: "close", train: ["ocl-600v-dc"], line: ["ocl-750v-dc"] },
+      { kind: "step", station: "Kanawat", step_mm: 150 },
+    ]);
+    const g = trainFits(
+      doc,
+      l,
+      [train({ gauge_mm: null, length_m: 150 })],
+      lineInfra(doc, l, () => params()),
+      () => r,
+    )[0]!;
+    expect(g.checks).toMatchObject({ gauge: "unknown", length: "bad" });
   });
   it("leaves out a train longer than the shortest platform, with the units coupled", () => {
     expect(judge(net(), train({ length_m: 120 })).reasons).toEqual([
@@ -266,25 +306,61 @@ describe("TrainPicker", () => {
     tracks: [track()],
   } as unknown as Network;
   const view = { modes: { metro: { params: metro } }, params: metro, stations: [] } as unknown as RailView;
+  const open = () => fireEvent.click(screen.getByRole("combobox", { name: "Train" }));
 
-  it("offers only the trains that fit, and says why the others are left out", () => {
+  it("offers the trains that fit first, with icons, and the others greyed under a divider", () => {
+    const chosen = vi.fn();
     render(
       <TrainPicker
         doc={doc}
         view={view}
         line={line({ vehicle: "" })}
         designValues={null}
-        onChoose={() => {}}
+        onChoose={chosen}
       />,
     );
-    const options = [...(screen.getByLabelText("Train") as HTMLSelectElement).options].filter((o) => o.value);
-    const metros = TRAINS.filter((x) => x.mode === "metro");
-    expect(options.length).toBeGreaterThan(0);
-    expect(options.length).toBeLessThan(metros.length);
-    for (const o of options) expect(TRAINS.find((x) => x.id === o.value)!.length_m).toBeLessThan(80);
-    const why = screen.getByTestId("train-fit");
-    expect(why.textContent).toMatch(/left out because/);
-    expect(why.textContent).toMatch(/Longer than the platform at Kanawat/);
+    open();
+    const options = screen.getAllByRole("option");
+    const fit = options.filter((o) => !o.getAttribute("aria-disabled"));
+    const out = options.filter((o) => o.getAttribute("aria-disabled") === "true");
+    expect(fit.length).toBeGreaterThan(0);
+    expect(out.length).toBeGreaterThan(0);
+    expect(options.indexOf(out[0]!)).toBe(fit.length);
+    expect(screen.getByText(`Don't fit (${out.length})`)).toBeTruthy();
+    // Each option names its four checks for screen readers.
+    expect(fit[0]!.textContent).toMatch(/Track gauge: Fits.*Power supply: Fits.*Platform length: Fits/);
+    expect(out[0]!.textContent).toMatch(/Platform length: Does not fit/);
+    // A train left out cannot be chosen; its reasons show at the foot of the list.
+    fireEvent.click(out[0]!);
+    expect(chosen).not.toHaveBeenCalled();
+    fireEvent.pointerEnter(out[0]!);
+    expect(screen.getByRole("listbox").parentElement!.textContent).toMatch(
+      /Longer than the platform at Kanawat/,
+    );
+    fireEvent.click(fit[0]!);
+    expect(chosen).toHaveBeenCalledWith(
+      fit[0]!.id && TRAINS.find((x) => fit[0]!.textContent!.startsWith(x.name))!.id,
+    );
+  });
+
+  it("works by keyboard", () => {
+    const chosen = vi.fn();
+    render(
+      <TrainPicker
+        doc={doc}
+        view={view}
+        line={line({ vehicle: "" })}
+        designValues={null}
+        onChoose={chosen}
+      />,
+    );
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Train" }), { key: "ArrowDown" });
+    const list = screen.getByRole("listbox");
+    fireEvent.keyDown(list, { key: "ArrowDown" });
+    expect(list.getAttribute("aria-activedescendant")).toBe(screen.getAllByRole("option")[1]!.id);
+    fireEvent.keyDown(list, { key: "Enter" });
+    expect(chosen).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("listbox")).toBeNull();
   });
 
   it("keeps a chosen train that no longer fits, with a warning", () => {
@@ -298,10 +374,8 @@ describe("TrainPicker", () => {
         onChoose={() => {}}
       />,
     );
-    expect((screen.getByLabelText("Train") as HTMLSelectElement).value).toBe(long.id);
-    expect(screen.getByTestId("train-misfit").textContent).toMatch(
-      /does not fit this line\..*Longer than the platform at Kanawat/,
-    );
+    expect(screen.getByRole("combobox", { name: "Train" }).getAttribute("data-vehicle")).toBe(long.id);
+    expect(screen.getByTestId("train-misfit").textContent).toMatch(/Longer than the platform at Kanawat/);
   });
 });
 

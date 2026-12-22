@@ -34,6 +34,46 @@ export interface TrainFit {
   train: CatalogueTrain;
   reasons: FitReason[];
   unchecked: ("gauge" | "supply")[];
+  /** How the train meets each check: fits, works but inconvenient, does not fit, or not checked. */
+  checks: Record<CheckId, CheckStatus>;
+  /** Why a check is inconvenient (the `warn` ones). */
+  notes: FitNote[];
+}
+
+/** The checks shown for each train, as icons, in this order. */
+export const CHECKS = ["gauge", "power", "length", "step"] as const;
+export type CheckId = (typeof CHECKS)[number];
+export type CheckStatus = "ok" | "warn" | "bad" | "unknown";
+
+/** Why a train that fits is inconvenient on the line. */
+export type FitNote =
+  /** Passengers step up (positive) or down into the train at a stop, mm. */
+  | { kind: "step"; station: string; step_mm: number }
+  /** A boarding aid (ramp, lift, gap filler) is needed at a stop. */
+  | { kind: "aid"; station: string }
+  /** The train is wider than the platform edge allows at a stop. */
+  | { kind: "edge"; station: string }
+  /** Built for a neighbouring supply system that the line's falls within (600 and 750 V DC). */
+  | { kind: "close"; train: string[]; line: string[] };
+
+/** Purpose: the check an obstacle or a note belongs to. */
+export function checkOf(x: FitReason | FitNote): CheckId | null {
+  switch (x.kind) {
+    case "gauge":
+      return "gauge";
+    case "unpowered":
+    case "supply":
+    case "close":
+      return "power";
+    case "length":
+      return "length";
+    case "step":
+    case "aid":
+    case "edge":
+      return "step";
+    default:
+      return null;
+  }
 }
 
 /** The railway a line runs on: its gauges and power systems. */
@@ -335,17 +375,24 @@ export function parseSupply(id: string): Supply | null {
  * (EN 50163: their permanent voltage ranges overlap, and light rail vehicles are commonly built for both).
  */
 export function takesSupply(line: string, train: readonly string[]): boolean {
+  return supplyMatch(line, train) !== null;
+}
+
+/** Purpose: how a train takes a line's supply: the same system, a neighbouring one (600/750 V DC), or not. */
+export function supplyMatch(line: string, train: readonly string[]): "same" | "close" | null {
   const want = parseSupply(line);
-  if (!want) return true;
-  return train.some((id) => {
+  if (!want) return "same";
+  let close = false;
+  for (const id of train) {
     const has = parseSupply(id);
-    if (!has || has.kind !== want.kind) return false;
-    if (want.volts === null || has.volts === null) return true;
-    if (want.current !== has.current) return false;
-    if (want.volts === has.volts) return true;
+    if (!has || has.kind !== want.kind) continue;
+    if (want.volts === null || has.volts === null) return "same";
+    if (want.current !== has.current) continue;
+    if (want.volts === has.volts) return "same";
     const light = (v: number) => v === 600 || v === 750;
-    return want.current === "dc" && light(want.volts) && light(has.volts);
-  });
+    if (want.current === "dc" && light(want.volts) && light(has.volts)) close = true;
+  }
+  return close ? "close" : null;
 }
 
 /** Gauges that differ by at most this much are the same in service (1520 and 1524 mm). */
@@ -394,19 +441,58 @@ export function trainFits(
 ): TrainFit[] {
   return trains.map((train) => {
     const [reasons, unchecked] = gaugeAndPower(train, infra);
-    // Platform length at the line's stops: the shortest that is too short.
-    if (line.stations.length) {
-      const short = lineAccess(doc, line, train, rulesFor, built)
-        .filter((s) => s.platform_length_m < s.needed_length_m)
-        .sort((a, b) => a.platform_length_m - b.platform_length_m)[0];
-      if (short)
-        reasons.push({
-          kind: "length",
-          station: short.name,
-          platform_m: short.platform_length_m,
-          needed_m: short.needed_length_m,
-        });
+    const notes: FitNote[] = [];
+    // Power from a neighbouring system: it runs, but say so.
+    if (train.electric_only && train.supply?.length && !reasons.some((r) => checkOf(r) === "power")) {
+      const close = infra.systems.filter((s) => supplyMatch(s, train.supply!) === "close");
+      if (close.length) notes.push({ kind: "close", train: train.supply, line: close });
     }
-    return { train, reasons, unchecked };
+    // Platform length and boarding at the line's stops.
+    const stops = line.stations.length ? lineAccess(doc, line, train, rulesFor, built) : [];
+    const short = stops
+      .filter((s) => s.platform_length_m < s.needed_length_m)
+      .sort((a, b) => a.platform_length_m - b.platform_length_m)[0];
+    if (short)
+      reasons.push({
+        kind: "length",
+        station: short.name,
+        platform_m: short.platform_length_m,
+        needed_m: short.needed_length_m,
+      });
+    // Boarding: the worst stop, a clash with the platform edge before a boarding aid before a step. The step
+    // is judged only with the train's own floor height (the mode's assumed one would only guess).
+    const floorKnown = train.floor_height_mm !== null && train.floor_height_mm !== undefined;
+    const clash = stops.find((s) => s.access === "clash");
+    const aid = floorKnown ? stops.find((s) => s.access === "aid") : undefined;
+    const step = floorKnown
+      ? stops
+          .filter((s) => s.access === "step")
+          .sort((a, b) => Math.abs(b.vertical_mm) - Math.abs(a.vertical_mm))[0]
+      : undefined;
+    if (clash) notes.push({ kind: "edge", station: clash.name });
+    else if (aid) notes.push({ kind: "aid", station: aid.name });
+    else if (step) notes.push({ kind: "step", station: step.name, step_mm: step.vertical_mm });
+    const status = (id: CheckId, known: boolean): CheckStatus =>
+      reasons.some((r) => checkOf(r) === id)
+        ? "bad"
+        : !known
+          ? "unknown"
+          : notes.some((n) => checkOf(n) === id)
+            ? "warn"
+            : "ok";
+    const checks: Record<CheckId, CheckStatus> = {
+      gauge: status("gauge", !unchecked.includes("gauge") && infra.gauges.length > 0),
+      power: status(
+        "power",
+        !unchecked.includes("supply") &&
+          (!train.electric_only || infra.unpowered || infra.systems.length > 0),
+      ),
+      length: status("length", stops.length > 0),
+      step: status(
+        "step",
+        stops.length > 0 && (stops.some((s) => !s.floor_assumed) || !!clash || !!aid || !!step),
+      ),
+    };
+    return { train, reasons, unchecked, checks, notes };
   });
 }
