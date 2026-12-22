@@ -77,4 +77,7 @@ export const adviceUr = {
   "advice.road.spot.junction": "رکنا، {place}: کل {min} منٹ ضائع ({lines})",
   "advice.road.spot.junctionFix":
     "گاڑیاں اس چوراہے کے اندر موڑ یا باہر نکلنے کا راستہ کھلنے کے انتظار میں کھڑی رہتی ہیں۔ وہاں تک الگ لین، یا بتیوں میں الگ موڑ کا مرحلہ، مدد کرتا ہے۔",
+  "advice.road.spot.level_crossing": "{place} پر ٹرینوں کا انتظار: کل {min} منٹ ضائع ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "لائنیں یہاں انتظار کرتی ہیں جب ٹرینوں کے لیے رکاوٹیں نیچے ہوں۔ سڑک یا ریلوے کے لیے پل یا انڈرپاس، یا کسی دوسری سڑک سے راستہ، انتظار ختم کرتا ہے۔",
 } satisfies AdviceMessages;

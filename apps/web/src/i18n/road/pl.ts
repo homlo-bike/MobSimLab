@@ -265,4 +265,12 @@ export const roadPl = {
     "GEH porównuje policzone i symulowane auta na godzinę tak, by małe i duże potoki oceniać jednakowo. TAG M3.1 wymaga GEH poniżej 5 dla ponad 85% pomiarów.",
   "road.note.matrixCut": "Macierz wymaga ponad {max} aut, więc zachowano {share}% jej podróży.",
   "road.note.countsNotFound": "Nie znaleziono pomiarów: {n}",
+  "road.levelCrossings": "Przejazdy kolejowe",
+  "road.levelCrossings.row": "{closures} zamknięć, zamknięty {min} min, do {queue} czekających pojazdów.",
+  "road.levelCrossings.lost": "linie czekały {min}",
+  "road.levelCrossings.note":
+    "Każda ulica jest zamykana tak często, jak narzędzie kolejowe zakłada dla przejazdu (pociągi na godzinę w szczycie i poza nim), a pociągi jadą w równych odstępach.",
+  "road.levelCrossings.unnamed": "Przejazd kolejowy",
+  "road.note.levelCrossings":
+    "Przejazdy kolejowe: {n} miejsc, gdzie pociągi zamykają ulicę, {skipped} pominięto (nie leżą na ulicy symulacji).",
 } satisfies RoadMessages;

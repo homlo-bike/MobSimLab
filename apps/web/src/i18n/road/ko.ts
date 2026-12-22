@@ -260,4 +260,11 @@ export const roadKo = {
     "GEH는 조사와 모의 시간당 승용차를 작은 흐름과 큰 흐름이 같은 기준으로 판단되도록 비교합니다. TAG M3.1은 조사의 85% 넘게 GEH 5 미만을 요구합니다.",
   "road.note.matrixCut": "행렬이 {max}대를 넘는 승용차를 요구해 통행의 {share}%만 남겼습니다.",
   "road.note.countsNotFound": "교통량 조사 못 찾음: {n}",
+  "road.levelCrossings": "건널목",
+  "road.levelCrossings.row": "{closures}회 차단, {min}분 차단, 최대 {queue}대 대기.",
+  "road.levelCrossings.lost": "노선 대기 {min}",
+  "road.levelCrossings.note":
+    "각 도로는 철도 도구가 건널목에 가정하는 빈도(첨두 시와 그 외 시간당 열차 수)로 차단되며, 열차는 일정한 간격입니다.",
+  "road.levelCrossings.unnamed": "건널목",
+  "road.note.levelCrossings": "건널목: 열차가 도로를 막는 {n}곳, {skipped}곳 제외(실행 도로에 없음).",
 } satisfies RoadMessages;

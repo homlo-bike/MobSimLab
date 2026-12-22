@@ -26,6 +26,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.service import LinePlan
 
 ACTIONS = ("extend", "early", "insert")
@@ -190,6 +191,8 @@ class Priority:
         return dep - planned if planned is not None and dep >= 0 else 0.0
 
     def _rule(self, tl: str, line: LineRule) -> Rule | None:
+        if is_crossing_light(tl):
+            return None  # A level crossing: the trains drive it (``crossings``).
         o = self.overrides.get(tl)
         if o is not None and o.off:
             return None

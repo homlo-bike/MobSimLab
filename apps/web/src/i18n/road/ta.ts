@@ -271,4 +271,13 @@ export const roadTa = {
   "road.note.matrixCut":
     "அணி {max}-க்கு மேல் கார்களைக் கேட்கிறது, எனவே அதன் பயணங்களில் {share}% வைக்கப்பட்டன.",
   "road.note.countsNotFound": "கணக்கெடுப்புகள் கிடைக்கவில்லை: {n}",
+  "road.levelCrossings": "லெவல் கிராசிங்குகள்",
+  "road.levelCrossings.row":
+    "{closures} முறை மூடல், {min} நிமிடம் மூடப்பட்டது, {queue} வரை வாகனங்கள் காத்திருப்பு.",
+  "road.levelCrossings.lost": "வழித்தடங்கள் {min} காத்திருந்தன",
+  "road.levelCrossings.note":
+    "ஒவ்வொரு தெருவும் ரயில் கருவி கிராசிங்கிற்கு கருதும் அளவு மூடப்படுகிறது (உச்ச நேரத்திலும் வெளியிலும் மணிக்கு ரயில்கள்), ரயில்கள் சம இடைவெளியில்.",
+  "road.levelCrossings.unnamed": "லெவல் கிராசிங்",
+  "road.note.levelCrossings":
+    "லெவல் கிராசிங்குகள்: ரயில்கள் தெருவை மூடும் {n} இடங்கள், {skipped} விடப்பட்டன (ஓட்டத்தின் தெருவில் இல்லை).",
 } satisfies RoadMessages;
