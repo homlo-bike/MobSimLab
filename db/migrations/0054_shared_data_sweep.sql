@@ -21,10 +21,8 @@ CREATE TABLE geo.shared_data_sweep (
   list_end  bigint  NOT NULL
 );
 
--- migration-check: bounded one row; max(id) reads the end of the primary key's index.
-INSERT INTO geo.shared_data_sweep (list_end) SELECT coalesce(max(id), 0) FROM geo.shared_data;
-
-GRANT SELECT, INSERT, DELETE ON geo.shared_data_check TO mobsimlab_app;
+-- UPDATE: the clean-up locks the rows it looks at (FOR UPDATE SKIP LOCKED), so two API processes share them out.
+GRANT SELECT, INSERT, UPDATE, DELETE ON geo.shared_data_check TO mobsimlab_app;
 GRANT USAGE ON SEQUENCE geo.shared_data_check_id_seq TO mobsimlab_app;
 GRANT SELECT, UPDATE ON geo.shared_data_sweep TO mobsimlab_app;
 
@@ -61,3 +59,8 @@ CREATE TRIGGER data_use_list_left_delete AFTER DELETE ON project.data_use
 CREATE TRIGGER data_use_list_left_update AFTER UPDATE ON project.data_use
   REFERENCING OLD TABLE AS old_rows NEW TABLE AS new_rows FOR EACH STATEMENT
   EXECUTE FUNCTION project.data_use_list_left();
+
+-- Read after the trigger is made: creating it waited for every insert under way, and holds off new ones until this
+-- commits, so each copy is either up to list_end or listed by the trigger.
+-- migration-check: bounded one row; max(id) reads the end of the primary key's index.
+INSERT INTO geo.shared_data_sweep (list_end) SELECT coalesce(max(id), 0) FROM geo.shared_data;

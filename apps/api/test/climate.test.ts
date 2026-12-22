@@ -226,6 +226,41 @@ describe("Open-Meteo client", () => {
     expect(calls.length).toBe(Math.floor(FREE_LIMITS[1].calls / callWeight(10_957, 3)));
   });
 
+  it("tries a request to the free API once, and does not send one that waited while the service began refusing", async () => {
+    const clock = { t: 0 };
+    const calls: string[] = [];
+    let status = 502;
+    const client = new OpenMeteoClient({
+      fetchImpl: (async (url: string) => {
+        calls.push(url);
+        return status === 429
+          ? new Response(JSON.stringify({ reason: "Minutely API request limit exceeded." }), { status })
+          : new Response("busy", { status });
+      }) as unknown as typeof fetch,
+      // The wait for a turn lets the requests under way finish first.
+      sleep: async (ms) => {
+        await new Promise((r) => setTimeout(r, 1));
+        clock.t += ms;
+      },
+      now: () => clock.t,
+      endpoint: DEFAULT_OPENMETEO_URL,
+      apiKey: null,
+    });
+    await expect(client.climate(33, 36)).rejects.toMatchObject({
+      status: 502,
+      message: "Open-Meteo answered 502",
+    });
+    expect(calls).toHaveLength(1);
+    // The second asks at once and is refused (429); the third, waiting its turn meanwhile, is then not sent.
+    status = 429;
+    clock.t += 30_000;
+    const second = client.climate(34, 36);
+    const third = client.climate(35, 36);
+    await expect(second).rejects.toMatchObject({ status: 503 });
+    await expect(third).rejects.toMatchObject({ status: 503 });
+    expect(calls).toHaveLength(2);
+  });
+
   it("does not space requests to another endpoint or with an API key", async () => {
     const waits: number[] = [];
     const client = new OpenMeteoClient({

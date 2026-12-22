@@ -17,8 +17,8 @@ import { USER_AGENT } from "./user-agent";
  * User-Agent, timeout, size limit, retries with backoff on 5xx and failed connections. Answers are cached for a
  * day. A request limit (429) and a timeout are not tried again: either would only hold the request longer (up to
  * 90 s) and spend more of the limit. After a 429 the service is not asked for a few minutes, or until the next UTC
- * day when it says its daily limit is exceeded; requests meanwhile fail at once. Every failure is logged with its
- * cause.
+ * day when it says its daily limit is exceeded; requests meanwhile fail at once. Requests to the free API are spaced
+ * to stay within its limits (`FREE_LIMITS`) and tried once. Every failure is logged with its cause.
  */
 
 export const DEFAULT_OPENMETEO_URL = "https://archive-api.open-meteo.com/v1/archive";
@@ -39,7 +39,10 @@ export const FREE_LIMITS = [
   { windowMs: 3600_000, calls: 5_000 },
   { windowMs: DAY_MS, calls: 10_000 },
 ] as const;
-/** Longest a climate request waits for its turn under the free API's limits before it is refused, ms. */
+/**
+ * Longest a climate request waits for its turn under the free API's limits before it is refused, ms: with the
+ * request's own 30 s timeout, well within the 90 s a reverse proxy waits.
+ */
 export const MAX_TURN_WAIT_MS = 45_000;
 
 /**
@@ -258,7 +261,16 @@ export class OpenMeteoClient {
     }
     const asked = wait > 0 ? this.o.sleep(wait) : Promise.resolve();
     const value = asked
-      .then(() => this.attempts(`${this.o.endpoint}?${q}`))
+      .then(() => {
+        // Refused while this one waited for its turn: asking anyway would keep the service refusing for longer.
+        if (this.limited && this.o.now() < this.limited.until)
+          throw new OpenMeteoError(`Open-Meteo request limit: ${this.limited.reason}`, 503);
+        // Under the free API's limits a request is tried once: a retry would count again without a turn of its own,
+        // and with the wait for its turn it could outlast the reverse proxy (90 s). The app asks again later.
+        return this.o.limits.length
+          ? this.once(`${this.o.endpoint}?${q}`).catch(unretried)
+          : this.attempts(`${this.o.endpoint}?${q}`);
+      })
       .then((body) => {
         const parsed = answer.safeParse(body);
         if (!parsed.success) throw new OpenMeteoError("Open-Meteo answered an unexpected document", 502);
@@ -375,6 +387,12 @@ export class OpenMeteoClient {
       clearTimeout(timer);
     }
   }
+}
+
+/** Purpose: an error of a request tried once, without the "retry: " mark meant for `attempts`. */
+function unretried(e: unknown): never {
+  const err = e instanceof OpenMeteoError ? e : new OpenMeteoError(String(e), 502);
+  throw err.message.startsWith("retry: ") ? new OpenMeteoError(err.message.slice(7), err.status) : err;
 }
 
 /**
