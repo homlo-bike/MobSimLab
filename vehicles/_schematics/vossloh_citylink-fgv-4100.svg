@@ -1,102 +1,106 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37010 3600">
 <title>Vossloh Citylink (FGV Alicante 4100 series)</title>
-<defs>
-<clipPath id="vossloh_citylink-fgv-4100-c0"><path d="M120,3300 L0,2800 L0,2300 C60,1300 472,410 1050,330 L12434,330 L12434,3300 Z"/></clipPath>
-<clipPath id="vossloh_citylink-fgv-4100-c1"><path d="M13234,3300 L13234,330 L23776,330 L23776,3300 Z"/></clipPath>
-<clipPath id="vossloh_citylink-fgv-4100-c2"><path d="M24576,3300 L24576,330 L35960,330 C36538,410 36950,1300 37010,2300 L37010,2800 L36890,3300 Z"/></clipPath>
-</defs>
-<rect x="12434" y="480" width="800" height="2620" fill="#444444"/>
-<line x1="12434" y1="3100" x2="12434" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12594" y1="3100" x2="12594" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12754" y1="3100" x2="12754" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12914" y1="3100" x2="12914" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="13074" y1="3100" x2="13074" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="13234" y1="3100" x2="13234" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="23776" y="480" width="800" height="2620" fill="#444444"/>
-<line x1="23776" y1="3100" x2="23776" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="23936" y1="3100" x2="23936" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24096" y1="3100" x2="24096" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24256" y1="3100" x2="24256" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24416" y1="3100" x2="24416" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="24576" y1="3100" x2="24576" y2="480" stroke="#222222" stroke-width="18"/>
-<g clip-path="url(#vossloh_citylink-fgv-4100-c0)">
-<rect x="-100" y="330" width="12634" height="3070" class="line-colour" fill="#e8eaed"/>
-<rect x="-100" y="2700" width="12634" height="650" fill="#5b6670"/>
-<rect x="1500" y="880" width="4465" height="1470" rx="80" fill="#1f2a36"/>
-<line x1="2988" y1="880" x2="2988" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="4477" y1="880" x2="4477" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<rect x="7565" y="880" width="2181" height="1470" rx="80" fill="#1f2a36"/>
-<rect x="11346" y="880" width="838" height="1470" rx="80" fill="#1f2a36"/>
-<path d="M20,2450 C70,1300 472,480 1110,480 L1310,480 L1310,2450 Z" fill="#1f2a36"/>
-<rect x="-100" y="3100" width="12634" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g transform="translate(0 3600)">
+<defs><clipPath id="vossloh_citylink-fgv-4100-a"><path d="M13191,-3384 L1903,-3384 L1480,-3331 L1163,-3146 L899,-2829 L687,-2406 L502,-1983 L370,-1560 L291,-1137 L238,-767 L185,-608 L185,-344 L317,-238 L2591,-238 L2670,-608 L5155,-608 L5287,-238 L13191,-238 Z"/></clipPath><clipPath id="vossloh_citylink-fgv-4100-m"><path d="M13879,-3384 L23131,-3384 L23131,-238 L13879,-238 Z"/></clipPath><clipPath id="vossloh_citylink-fgv-4100-b"><path d="M23819,-3384 L35107,-3384 L35530,-3331 L35847,-3146 L36111,-2829 L36323,-2406 L36508,-1983 L36640,-1560 L36719,-1137 L36772,-767 L36825,-608 L36825,-344 L36693,-238 L34419,-238 L34340,-608 L31829,-608 L31749,-238 L23819,-238 Z"/></clipPath></defs>
+<rect x="2458" y="-700" width="2896" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="2908" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="2908" cy="-330" r="110" fill="#8a8a8a"/>
+<circle cx="4904" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4904" cy="-330" r="110" fill="#8a8a8a"/>
+<rect x="14724" y="-700" width="2883" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="15174" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15174" cy="-330" r="110" fill="#8a8a8a"/>
+<circle cx="17157" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="17157" cy="-330" r="110" fill="#8a8a8a"/>
+<rect x="19403" y="-700" width="2883" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="19853" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="19853" cy="-330" r="110" fill="#8a8a8a"/>
+<circle cx="21836" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="21836" cy="-330" r="110" fill="#8a8a8a"/>
+<rect x="31643" y="-700" width="2883" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="32093" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="32093" cy="-330" r="110" fill="#8a8a8a"/>
+<circle cx="34076" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="34076" cy="-330" r="110" fill="#8a8a8a"/>
+<rect x="13191" y="-3331" width="688" height="3040" fill="#444444"/>
+<path d="M13271,-3331V-291M13361,-3331V-291M13451,-3331V-291M13541,-3331V-291M13631,-3331V-291M13721,-3331V-291M13811,-3331V-291" stroke="#222222" stroke-width="18"/>
+<rect x="23131" y="-3331" width="688" height="3040" fill="#444444"/>
+<path d="M23211,-3331V-291M23301,-3331V-291M23391,-3331V-291M23481,-3331V-291M23571,-3331V-291M23661,-3331V-291M23751,-3331V-291" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#vossloh_citylink-fgv-4100-a)">
+<rect x="185" y="-3600" width="13006" height="3600" class="line-colour" fill="#e7e9ec"/>
+<line x1="185" x2="13191" y1="-3357" y2="-3357" stroke="#1f2933" stroke-width="15"/>
+<path d="M1533,-2908 L1533,-1110 L370,-846 L317,-1190 L423,-1613 L608,-2088 L820,-2511 L1084,-2829 Z" fill="#1f2a36"/>
+<line x1="661" x2="846" y1="-1005" y2="-2406" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="50"/>
+<path d="M2829,-2459 L5869,-2459 L5869,-1533 L2829,-1533 Z" fill="#1f2a36"/>
+<line x1="4335" x2="4335" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<path d="M5869,-2459 L12134,-2459 L12134,-1533 L11949,-1057 L6027,-1057 L5869,-1533 Z" fill="#1f2a36"/>
+<line x1="8962" x2="8962" y1="-2459" y2="-1057" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<path d="M12134,-2459 L13033,-2459 L13033,-1533 L12134,-1533 Z" fill="#1f2a36"/>
 </g>
-<path d="M120,3300 L0,2800 L0,2300 C60,1300 472,410 1050,330 L12434,330 L12434,3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="2985" y="190" width="6467" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="6015" y="1120" width="1500" height="2100" fill="#3a4656"/>
-<rect x="6055" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="6805" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="6765" y1="3220" x2="6765" y2="1120" stroke="#111111" stroke-width="25"/>
-<rect x="5955" y="3180" width="1620" height="40" fill="#e8b400"/>
-<rect x="9796" y="1120" width="1500" height="2100" fill="#3a4656"/>
-<rect x="9836" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="10586" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="10546" y1="3220" x2="10546" y2="1120" stroke="#111111" stroke-width="25"/>
-<rect x="9736" y="3180" width="1620" height="40" fill="#e8b400"/>
-<rect x="2689" y="2820" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3129" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3129" cy="3260" r="126" fill="#8a8a8a"/>
-<circle cx="5029" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5029" cy="3260" r="126" fill="#8a8a8a"/>
-<g clip-path="url(#vossloh_citylink-fgv-4100-c1)">
-<rect x="13134" y="330" width="10742" height="3070" class="line-colour" fill="#e8eaed"/>
-<rect x="13134" y="2700" width="10742" height="650" fill="#5b6670"/>
-<rect x="13484" y="880" width="10042" height="1470" rx="80" fill="#1f2a36"/>
-<line x1="15158" y1="880" x2="15158" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="16831" y1="880" x2="16831" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="18505" y1="880" x2="18505" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="20179" y1="880" x2="20179" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<line x1="21852" y1="880" x2="21852" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<rect x="13134" y="3100" width="10742" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#vossloh_citylink-fgv-4100-m)">
+<rect x="13879" y="-3600" width="9252" height="3600" class="line-colour" fill="#e7e9ec"/>
+<line x1="13879" x2="23131" y1="-3357" y2="-3357" stroke="#1f2933" stroke-width="15"/>
+<path d="M14117,-2459 L22893,-2459 L22893,-1533 L14117,-1533 Z" fill="#1f2a36"/>
+<line x1="14672" x2="14672" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<line x1="16232" x2="16232" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<line x1="17712" x2="17712" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<line x1="19272" x2="19272" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<line x1="22338" x2="22338" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
 </g>
-<path d="M13234,3300 L13234,330 L23776,330 L23776,3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="19805" y="190" width="3171" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="17605" y="210" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M17905,210 L19505,120 L18305,40 M17505,30 L19805,30" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="13931" y="2820" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="14371" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="14371" cy="3260" r="126" fill="#8a8a8a"/>
-<circle cx="16271" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="16271" cy="3260" r="126" fill="#8a8a8a"/>
-<rect x="20299" y="2820" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20739" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20739" cy="3260" r="126" fill="#8a8a8a"/>
-<circle cx="22639" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22639" cy="3260" r="126" fill="#8a8a8a"/>
-<g clip-path="url(#vossloh_citylink-fgv-4100-c2)">
-<rect x="24476" y="330" width="12634" height="3070" class="line-colour" fill="#e8eaed"/>
-<rect x="24476" y="2700" width="12634" height="650" fill="#5b6670"/>
-<rect x="24826" y="880" width="1238" height="1470" rx="80" fill="#1f2a36"/>
-<rect x="27664" y="880" width="2181" height="1470" rx="80" fill="#1f2a36"/>
-<rect x="31445" y="880" width="4065" height="1470" rx="80" fill="#1f2a36"/>
-<line x1="33477" y1="880" x2="33477" y2="2350" class="line-colour-stroke" stroke="#e8eaed" stroke-width="70"/>
-<path d="M36990,2450 C36940,1300 36538,480 35900,480 L35700,480 L35700,2450 Z" fill="#1f2a36"/>
-<rect x="24476" y="3100" width="12634" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#vossloh_citylink-fgv-4100-b)">
+<rect x="23819" y="-3600" width="13006" height="3600" class="line-colour" fill="#e7e9ec"/>
+<line x1="23819" x2="36825" y1="-3357" y2="-3357" stroke="#1f2933" stroke-width="15"/>
+<path d="M35424,-2908 L35424,-1110 L36587,-846 L36640,-1190 L36534,-1613 L36349,-2088 L36138,-2511 L35873,-2829 Z" fill="#1f2a36"/>
+<line x1="36296" x2="36111" y1="-1005" y2="-2406" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="50"/>
+<path d="M23898,-2459 L24876,-2459 L24876,-1533 L23898,-1533 Z" fill="#1f2a36"/>
+<path d="M24876,-2459 L31141,-2459 L31141,-1533 L30983,-1057 L25061,-1057 L24876,-1533 Z" fill="#1f2a36"/>
+<line x1="28022" x2="28022" y1="-2459" y2="-1057" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
+<path d="M31141,-2459 L34208,-2459 L34208,-1533 L31141,-1533 Z" fill="#1f2a36"/>
+<line x1="32675" x2="32675" y1="-2459" y2="-1533" class="line-colour-stroke" stroke="#e7e9ec" stroke-width="60"/>
 </g>
-<path d="M24576,3300 L24576,330 L35960,330 C36538,410 36950,1300 37010,2300 L37010,2800 L36890,3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="27559" y="190" width="6467" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="25714" y="1120" width="1500" height="2100" fill="#3a4656"/>
-<rect x="25754" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="26504" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="26464" y1="3220" x2="26464" y2="1120" stroke="#111111" stroke-width="25"/>
-<rect x="25654" y="3180" width="1620" height="40" fill="#e8b400"/>
-<rect x="29495" y="1120" width="1500" height="2100" fill="#3a4656"/>
-<rect x="29535" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="30285" y="1160" width="670" height="2020" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="30245" y1="3220" x2="30245" y2="1120" stroke="#111111" stroke-width="25"/>
-<rect x="29435" y="3180" width="1620" height="40" fill="#e8b400"/>
-<rect x="31541" y="2820" width="2780" height="640" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="31981" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="31981" cy="3260" r="126" fill="#8a8a8a"/>
-<circle cx="33881" cy="3260" r="325" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="33881" cy="3260" r="126" fill="#8a8a8a"/>
-</svg>
+<rect x="6027" y="-2459" width="1534" height="2062" fill="#3a4656"/>
+<rect x="6047" y="-2439" width="747.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6117" y="-2369" width="607.0" height="1312" fill="#1f2a36"/>
+<rect x="6794.0" y="-2439" width="747.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6864.0" y="-2369" width="607.0" height="1312" fill="#1f2a36"/>
+<line x1="6794.0" x2="6794.0" y1="-2459" y2="-397" stroke="#111111" stroke-width="25"/>
+<rect x="6027" y="-397" width="1534" height="40" fill="#e8b400"/>
+<rect x="10389" y="-2459" width="1560" height="2062" fill="#3a4656"/>
+<rect x="10409" y="-2439" width="760.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10479" y="-2369" width="620.0" height="1312" fill="#1f2a36"/>
+<rect x="11169.0" y="-2439" width="760.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11239.0" y="-2369" width="620.0" height="1312" fill="#1f2a36"/>
+<line x1="11169.0" x2="11169.0" y1="-2459" y2="-397" stroke="#111111" stroke-width="25"/>
+<rect x="10389" y="-397" width="1560" height="40" fill="#e8b400"/>
+<rect x="25061" y="-2459" width="1560" height="2062" fill="#3a4656"/>
+<rect x="25081" y="-2439" width="760.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="25151" y="-2369" width="620.0" height="1312" fill="#1f2a36"/>
+<rect x="25841.0" y="-2439" width="760.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="25911.0" y="-2369" width="620.0" height="1312" fill="#1f2a36"/>
+<line x1="25841.0" x2="25841.0" y1="-2459" y2="-397" stroke="#111111" stroke-width="25"/>
+<rect x="25061" y="-397" width="1560" height="40" fill="#e8b400"/>
+<rect x="29449" y="-2459" width="1534" height="2062" fill="#3a4656"/>
+<rect x="29469" y="-2439" width="747.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29539" y="-2369" width="607.0" height="1312" fill="#1f2a36"/>
+<rect x="30216.0" y="-2439" width="747.0" height="2022" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="30286.0" y="-2369" width="607.0" height="1312" fill="#1f2a36"/>
+<line x1="30216.0" x2="30216.0" y1="-2459" y2="-397" stroke="#111111" stroke-width="25"/>
+<rect x="29449" y="-397" width="1534" height="40" fill="#e8b400"/>
+<line x1="1639" x2="1639" y1="-3357" y2="-238" stroke="#1f2933" stroke-width="20"/>
+<line x1="35345" x2="35345" y1="-3357" y2="-238" stroke="#1f2933" stroke-width="20"/>
+<path d="M13191,-3384 L1903,-3384 L1480,-3331 L1163,-3146 L899,-2829 L687,-2406 L502,-1983 L370,-1560 L291,-1137 L238,-767 L185,-608 L185,-344 L317,-238 L2591,-238 L2670,-608 L5155,-608 L5287,-238 L13191,-238 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M13879,-3384 L23131,-3384 L23131,-238 L13879,-238 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M23819,-3384 L35107,-3384 L35530,-3331 L35847,-3146 L36111,-2829 L36323,-2406 L36508,-1983 L36640,-1560 L36719,-1137 L36772,-767 L36825,-608 L36825,-344 L36693,-238 L34419,-238 L34340,-608 L31829,-608 L31749,-238 L23819,-238 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="-608" width="238" height="264" fill="#3a3a3a" stroke="#1f2933" stroke-width="20"/>
+<rect x="36772" y="-608" width="238" height="264" fill="#3a3a3a" stroke="#1f2933" stroke-width="20"/>
+<rect x="3225" y="-3542" width="582" height="158" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="4203" y="-3542" width="688" height="158" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="5340" y="-3569" width="1798" height="185" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="7508" y="-3516" width="1533" height="132" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="9411" y="-3490" width="1666" height="106" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="13720" y="-3490" width="2379" height="106" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="16232" y="-3542" width="845" height="158" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="17289" y="-3516" width="1586" height="132" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="19087" y="-3569" width="1771" height="185" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="21122" y="-3516" width="767" height="132" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="25933" y="-3516" width="1666" height="132" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="27995" y="-3516" width="1587" height="132" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="29899" y="-3569" width="1771" height="185" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="32119" y="-3542" width="714" height="158" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="33256" y="-3542" width="529" height="158" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="11473" y="-3463" width="1454" height="79" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M11605,-3463 L12927,-3516 L11790,-3542" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="11473" y="-3569" width="500" height="30" fill="#222222"/>
+</g></svg>

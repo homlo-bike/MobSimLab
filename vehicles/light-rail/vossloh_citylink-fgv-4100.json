@@ -163,15 +163,16 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door count (4 per side, as on most Citylinks), floor height (380 mm) and height (3 600 mm default) are not published and assumed. Items 4, 6, 7 and 9 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Drawn to Stadler Rail Valencia's side render of the Alicante Citylink (APPLRG presentation, May 2016), scaled to the catalogue's 37.01 m over couplers; checked against Commons photos of 4105 and 4159. Distinguishing features drawn: the three-section metre-gauge Citylink, Bo'2'2'Bo', with a doorless centre section on two trailer trucks; the Alicante cab, a smoothly curved nose with the windscreen wrapping round into a large raked cab side window; on each end section two low double doors with full-height glazing, the window band dropping lower over the whole door area (doors and the big window between them), two windows over the motor truck and a short window beside the bellows; a continuous window band with six panes on the centre section; a 750 V DC roof with low covers, no diesel, and a single-arm pantograph on end section A by the bellows. No operator livery: the body takes the line colour.",
     "references": [
-      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf",
-      "https://en.wikipedia.org/wiki/Stadler_Citylink"
+      "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf",
+      "https://commons.wikimedia.org/wiki/File:FGV_Tram_Alicante_4105_Sangueta_2014-09-13.jpg",
+      "https://commons.wikimedia.org/wiki/File:J29_482_Hp_Mercado,_ET_4159.jpg"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Nine single-system metre-gauge tram-trains ordered from Alstom in 2003 and built by Vossloh after it took over the Albuixech factory; in service since July 2007. Seats and standing places are the 2003 order figures (99 + 204 = 303); FGV's fleet page quotes 315 passengers and a mass of 57 t without saying whether empty. Body width is not published for this series; the 2.55 m of Vossloh's metre-gauge Citylink (Mallorca) is used.",
