@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Zakup gruntów i nieruchomości: szerokość kupowanego gruntu wzdłuż toru jednotorowego",
     "cost.land.compensation_share": "Zakup gruntów i nieruchomości: budynki i inne odszkodowania ponad wartość gruntu",
     "road.passenger_load_share": "Symulacja drogowa: część miejsc pojazdu zajęta średnio, do jego masy w ruchu",
+    "road.traction_efficiency": "Symulacja drogowa: udział mocy znamionowej pojazdu docierający do kół podczas przyspieszania",
     "road.passenger_mass_kg": "Symulacja drogowa: masa jednego pasażera",
     "analysis.suggest_speed_kmh": "Propozycje linii: prędkość szkicowanego autobusu między przystankami",
     "analysis.suggest_detour": "Propozycje linii: długość szkicowanej linii po ulicach względem jej długości w linii prostej",

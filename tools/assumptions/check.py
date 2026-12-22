@@ -39,7 +39,13 @@ ROAD_OUT = (
     ROOT / "apps" / "web" / "src" / "features" / "road-sim" / "defaults.generated.json"
 )
 #: Values the road simulation panel takes, by street mode.
-ROAD_KEYS = ("road.", "energy.hvac_power_kw", "street.peak_cars_")
+ROAD_KEYS = (
+    "road.",
+    "energy.hvac_power_kw",
+    "street.peak_cars_",
+    "mode.acceleration_ms2",
+    "mode.service_braking_ms2",
+)
 ROAD_MODES = ("bus", "brt", "trolleybus", "intercity_bus")
 DEPOT_OUT = (
     ROOT / "apps" / "web" / "src" / "features" / "depots" / "defaults.generated.json"

@@ -2797,6 +2797,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.15 | 0.25 | 0.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line. |
 
+### Road simulation: share of the vehicle's rated power that reaches the wheels when it speeds up
+
+`road.traction_efficiency` · unit: share · used by: road simulation acceleration
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.8 | 0.85 | 0.9 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Losses in the gearbox or inverter and motor, the axle and the auxiliaries take about 10 to 20 % of the rated power of a city bus while it accelerates. With the running mass it limits acceleration above walking pace: a = min(starting acceleration, share × power / (mass × speed)). |
+
 ### Road simulation: mass of one passenger
 
 `road.passenger_mass_kg` · unit: kg · used by: road simulation battery energy

@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Acquisto di terreni e immobili: larghezza del terreno acquistato lungo un binario singolo",
     "cost.land.compensation_share": "Acquisto di terreni e immobili: fabbricati e altri indennizzi oltre al valore del terreno",
     "road.passenger_load_share": "Simulazione stradale: quota dei posti di un veicolo occupati in media, per la sua massa in marcia",
+    "road.traction_efficiency": "Simulazione stradale: quota della potenza nominale del veicolo che arriva alle ruote in accelerazione",
     "road.passenger_mass_kg": "Simulazione stradale: massa di un passeggero",
     "analysis.suggest_speed_kmh": "Suggerimenti di linee: velocità di un autobus abbozzato tra le fermate",
     "analysis.suggest_detour": "Suggerimenti di linee: lunghezza su strada di una linea abbozzata rispetto alla lunghezza in linea d'aria",

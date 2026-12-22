@@ -129,6 +129,9 @@ export function roadLine(
       energy,
       battery_kwh: energy === "other" ? null : central("road.battery_capacity_kwh", mode, prefs),
       hvac_kw: central("energy.hvac_power_kw", mode, prefs),
+      accel_ms2: within(central("mode.acceleration_ms2", mode, prefs), 0.1, 3),
+      decel_ms2: within(central("mode.service_braking_ms2", mode, prefs), 0.1, 5),
+      wheel_power_kw: wheelPower(line, prefs),
       sections: layoutForVehicle(line.vehicle, 1, { mode, length_m: veh.length_m, width_m: veh.width_m })
         .sections,
     },
@@ -170,6 +173,26 @@ export function runningMass(line: SavedStreetLine, prefs: PreferencesDoc["values
   const empty = (1 - Math.min(1, central("road.passenger_load_share", mode, prefs))) * places;
   const mass = line.profile.weight_t - (empty * central("road.passenger_mass_kg", mode, prefs)) / 1000;
   return Math.max(1, Math.round(mass * 10) / 10);
+}
+
+/**
+ * Purpose: the power that reaches a line vehicle's wheels when it speeds up (kW): the catalogue vehicle's rated
+ * power times `road.traction_efficiency`. Null when the line has no catalogue vehicle or the vehicle no power,
+ * and the run then uses the starting acceleration at every speed.
+ */
+export function wheelPower(
+  line: SavedStreetLine,
+  prefs: PreferencesDoc["values"] | undefined,
+): number | null {
+  const kw = vehicleById(line.vehicle)?.power_kw;
+  if (typeof kw !== "number" || !Number.isFinite(kw) || kw <= 0) return null;
+  const p = Math.round(kw * central("road.traction_efficiency", line.profile.mode, prefs) * 10) / 10;
+  return p >= 1 ? Math.min(p, 2000) : null;
+}
+
+/** Purpose: a project value kept within what the road run accepts (a preference of 0 or 9 must not stop it). */
+function within(v: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, v));
 }
 
 /** Purpose: a depot for the road run: its driving network and a slot for each vehicle of its lines. */

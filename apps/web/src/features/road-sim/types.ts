@@ -25,6 +25,12 @@ export interface RoadLine {
     energy: Energy;
     battery_kwh: number | null;
     hvac_kw: number;
+    /** Starting acceleration, m/s² (`mode.acceleration_ms2`). */
+    accel_ms2: number;
+    /** Service braking, m/s² (`mode.service_braking_ms2`). */
+    decel_ms2: number;
+    /** Power at the wheels when speeding up, kW (catalogue power × `road.traction_efficiency`); null: unknown. */
+    wheel_power_kw: number | null;
     /** The vehicle's sections, front to back, passed on to the replay (absent: the mode's usual ones). */
     sections?: LayoutSection[];
   };

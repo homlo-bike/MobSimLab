@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "የመሬት እና ንብረት ግዢ፦ በአንድ ሐዲድ ዳር የሚገዛ የመሬት ስፋት",
     "cost.land.compensation_share": "የመሬት እና ንብረት ግዢ፦ ከመሬት ዋጋ በላይ ሕንፃዎችና ሌላ ካሳ",
     "road.passenger_load_share": "የመንገድ ማስመሰል፦ ከተሽከርካሪው ቦታዎች በአማካይ የሚሞላው ድርሻ፣ ለሚጓዝበት ክብደቱ",
+    "road.traction_efficiency": "የመንገድ ማስመሰል፦ ተሽከርካሪው ሲፈጥን ወደ ጎማዎቹ የሚደርሰው የተገመተ ኃይሉ ድርሻ",
     "road.passenger_mass_kg": "የመንገድ ማስመሰል፦ የአንድ ተሳፋሪ ክብደት",
     "analysis.suggest_speed_kmh": "የመስመር ጥቆማዎች፦ የረቂቅ አውቶቡስ በፌርማታዎች መካከል ያለው ፍጥነት",
     "analysis.suggest_detour": "የመስመር ጥቆማዎች፦ የረቂቅ መስመር የመንገድ ርዝመት ከቀጥታ ርዝመቱ አንጻር",

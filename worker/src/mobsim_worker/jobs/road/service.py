@@ -34,6 +34,7 @@ import structlog
 from mobsim_worker.jobs.road.messages import Msg, Note, msg, note
 from mobsim_worker.jobs.road.network import NoBusLink, RoadNet
 from mobsim_worker.jobs.road.osm import DepotWays
+from mobsim_worker.jobs.road.vehicle_types import driving_attrs
 
 log = structlog.get_logger("mobsim_worker")
 
@@ -706,14 +707,14 @@ def vtype(root: ET.Element, line: Mapping[str, Any]) -> str:
     tid = f"line{int(line['index'])}"
     length = float(v.get("length_m", 12.0))
     energy = str(v.get("energy", "other"))
+    max_speed = float(v.get("max_speed_kmh", 70.0)) / 3.6
     attrs = {
         "id": tid,
         "vClass": "bus",
         "length": f"{length:.2f}",
         "width": f"{float(v.get('width_m', 2.55)):.2f}",
-        "maxSpeed": f"{float(v.get('max_speed_kmh', 70.0)) / 3.6:.2f}",
-        "accel": "1.0",
-        "decel": "1.5",
+        "maxSpeed": f"{max_speed:.2f}",
+        **driving_attrs(v, max_speed),
         "minGap": "2.5",
         "guiShape": "bus/trolley"
         if energy == "trolleybus"
