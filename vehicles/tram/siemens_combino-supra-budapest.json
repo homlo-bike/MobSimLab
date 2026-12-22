@@ -212,15 +212,17 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, bogie and window positions, the cab shape and the pantograph's place are assumed; the 8 double doors are drawn on the side shown and equal module lengths are assumed. Items 2 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "note": "No maker elevation could be reached (the Siemens Combino Budapest reference brochure is no longer online), so this is drawn from a near side-on photo of car 2008, rectified along its length with a one-dimensional perspective fit on the point-symmetric door and bellows pairs (rms 0.6 px, the nose tip falls within 0.1 m of where 53.99 m puts it), and checked against photos of 2009 and 2003, which give the same layout to within about 0.2 m at the cabs. Distinguishing features drawn: six sections of about 9 m, each on its own bogie (Combino Supra, no suspended modules); the Budapest cab with a raked windscreen wrapping onto the side, a black visor wrapping back along the roof and holding the destination display, a swept pillar ahead of a short cab side window, a mirror and a bumper strip; on this side two double doors on each cab section (the first right behind the cab) and one on each other section, set point-symmetrically, with three-pane windows; two pantographs, on the second and fourth sections, drawn folded (the second just ahead of mid-section, the fourth at its rear end); a raised black roof fairing behind each visor and low roof covers. No operator livery: the body takes the service line colour.",
     "references": [
-      "https://en.wikipedia.org/wiki/Siemens_Combino",
-      "https://en.wikipedia.org/wiki/Trams_in_Budapest"
+      "https://transphoto.org/photo/668463/",
+      "https://transphoto.org/photo/846371/",
+      "https://transphoto.org/photo/984785/",
+      "https://transphoto.org/model/460/"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Six-module, 54 m Combino Supra for Budapest lines 4/6. Unlike the original Combino it has no suspended sections (two axles under each body section), so suspendedModules = 0. Maximum speed 60 km/h is the electronically limited permitted speed in the infobox; the text gives 70 km/h design maximum and 50 km/h permitted line speed. Capacity 350 (infobox; text says 353 places), 64 seats; standing and standing density not stated. Floor 320 mm at entrance, 350 mm inside. Power 8 x 100 kW. Doors listed as '8 x 2 doors, 1300 mm' without a per-side split, so doorsPerSide is null. Supply voltage and gauge not stated in the sources read; left empty.",
