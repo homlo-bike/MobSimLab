@@ -127,6 +127,10 @@ siemens-s70-ultra-short-salt-lake-city:
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
   - https://commons.wikimedia.org/wiki/Category:Siemens_S70_(Salt_Lake_City)
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 1
 siemens-s700-minneapolis:
   file: vehicles/_schematics/siemens_s700-minneapolis.svg
   author: MobSimLab contributors
