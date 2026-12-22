@@ -684,7 +684,7 @@ export const editorsEn = {
   "street.points": "Route points",
   "street.waitingForStreets":
     "The saved line is shown as saved. It can be changed once the streets around it have loaded.",
-  "street.noPoints": "No points yet. Choose Add point and click on a street.",
+  "street.noPoints": "No points yet. Choose Add point and tap a street.",
   "street.viaN": "Via point {n}",
   "street.end": "end",
   "street.pointName": "Name of point {n}",
@@ -799,10 +799,9 @@ export const editorsEn = {
   "street.tool.add": "Add point",
   "street.tool.depot": "Bus depot",
   "street.hint.select":
-    "Drag a point to move it; the route recalculates. Click a point to edit it in the panel.",
-  "street.hint.add":
-    "Click on a street to add the next point. Click on the line to insert a point between two others.",
-  "street.hint.depot": "Click on the street at the depot gate.",
+    "Drag a point to move it; the route recalculates. Tap a point to edit it in the panel.",
+  "street.hint.add": "Tap a street to add the next point. Tap the line to insert a point between two others.",
+  "street.hint.depot": "Tap the street at the depot gate.",
   "street.defaultName": "Line 1",
   "street.vehicle": "Vehicle",
   "street.vehicleTypical": "Typical {mode} (assumed)",
@@ -1001,7 +1000,7 @@ export const editorsEn = {
   "setup.junction.differ": "They differ now, so no choice is marked. Your choice applies to all of them.",
   "setup.junction.unselect": "Deselect {name}",
   "setup.junction.clear": "Clear the selection",
-  "setup.junction.more": "Shift-click more junctions to set several at once.",
+  "setup.junction.more": "Tap more junctions to set several at once.",
   "setup.junction.listTitle": "Junctions set up · {count}",
   "setup.junction.listEmpty":
     "None yet. From zoom {zoom}, tap a junction to set its traffic lights, stop signs or crossings.",

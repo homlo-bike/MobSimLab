@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7ae9-b5c8-388255a1bac8",
+  "legacyId": "yutong-v6-14-seat",
+  "name": "Yutong V6 (14+1-seat passenger van, diesel)",
+  "manufacturer": "Yutong",
+  "builder": "Yutong",
+  "model": "V6",
+  "variant": "14+1-seat passenger van, diesel",
+  "family": "Yutong Van",
+  "manufacturerCountry": "China",
+  "type": "minibus",
+  "mode": "bus",
+  "length": {
+    "value": 5.99,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "width": {
+    "value": 2.09,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "height": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+        "yutong-yutong-v6-brochure-2025-en"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+        "yutong-yutong-v6-brochure-2025-en"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    }
+  },
+  "seats": {
+    "value": 14,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-yutong-v6-brochure-2025-en"
+    ],
+    "rationale": "Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area, so 0 is taken; up to 5 allows for informal crush loading in the aisle.",
+    "low": 0,
+    "central": 0,
+    "high": 5,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-yutong-v6-brochure-2025-en"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "power": {
+    "value": 120,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-passenger-van-14-15-seater-shu",
+      "yutong-yutong-v6-brochure-2025-en"
+    ]
+  },
+  "notes": "Microbus (shuttle van) of the kind used for informal fixed-route services. 2.3 l DDi23 turbo-diesel, 120 kW, 400 Nm, Euro III, V or VI. Layouts 13+1 and 14+1 seats (also 7 and 9 seats); the 14+1 layout is taken. Maximum speed 100 km/h with steel wheels, 140 km/h with aluminium wheels; 100 km/h is taken. Wheelbase 3850 mm; interior height 1890 mm. No standing places are published (seated van).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

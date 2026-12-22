@@ -1404,7 +1404,7 @@ export function Workspace({
             id="side-panel"
             aria-label={panelLabel}
             data-tour="panel"
-            className={`${panelShown ? "flex" : "hidden"} fixed inset-y-0 end-0 z-50 w-[min(24rem,88vw)] flex-col overflow-hidden border-s border-slate-200 bg-white shadow-[-4px_0_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:shrink-0 md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
+            className={`${panelShown ? "flex" : "hidden"} fixed inset-y-0 end-0 z-50 w-[min(24rem,88vw)] flex-col overflow-hidden border-s border-slate-200 bg-white shadow-[-4px_0_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:shrink-0 md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-96 lg:w-[26rem]" : "md:w-80 lg:w-96"}`}
           >
             <div className="flex shrink-0 justify-end p-1 md:hidden">
               <button

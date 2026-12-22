@@ -942,7 +942,7 @@ export const editorsIg = {
   "setup.junction.differ": "Ha dị iche ugbu a, ya mere ọ dịghị nhọrọ akara. Nhọrọ gị ga-emetụta ha niile.",
   "setup.junction.unselect": "Wepụ {name} na nhọrọ",
   "setup.junction.clear": "Hichapụ nhọrọ",
-  "setup.junction.more": "Jiri Shift pịa nkwụkọ ụzọ ndị ọzọ iji hazie ọtụtụ n'otu oge.",
+  "setup.junction.more": "Pịa nkwụkọ ụzọ ndị ọzọ iji hazie ọtụtụ n'otu oge.",
   "setup.junction.listTitle": "Nkwụkọ ụzọ ahaziri · {count}",
   "setup.junction.listEmpty":
     "Ọ dịbeghị. Site na mbugharị {zoom}, pịa nkwụkọ iji tọọ ọkụ ya, akara nkwụsị ma ọ bụ ebe ngafe ya.",

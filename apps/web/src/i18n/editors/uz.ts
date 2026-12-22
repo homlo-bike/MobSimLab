@@ -676,7 +676,7 @@ export const editorsUz = {
   "street.points": "Marshrut nuqtalari",
   "street.waitingForStreets":
     "Saqlangan liniya saqlanganidek koʻrsatilmoqda. Atrofidagi koʻchalar yuklangach, uni oʻzgartirish mumkin.",
-  "street.noPoints": "Hali nuqtalar yoʻq. Nuqta qoʻshishni tanlang va koʻchani bosing.",
+  "street.noPoints": "Hozircha nuqtalar yo‘q. «Nuqta qoʻshish»ni tanlang va ko‘chaga bosing.",
   "street.viaN": "Oraliq nuqta {n}",
   "street.end": "Oxir",
   "street.pointName": "{n} nuqta nomi",
@@ -780,10 +780,10 @@ export const editorsUz = {
   "street.tool.add": "Nuqta qoʻshish",
   "street.tool.depot": "Avtobus parki",
   "street.hint.select":
-    "Nuqtani siljitish uchun torting; yoʻnalish qayta hisoblanadi. Panelda tahrirlash uchun nuqtani bosing.",
+    "Nuqtani surish uchun uni torting; yo‘nalish qayta hisoblanadi. Panelda tahrirlash uchun nuqtaga bosing.",
   "street.hint.add":
-    "Keyingi nuqtani qoʻshish uchun koʻchani bosing. Ikki nuqta orasiga qoʻyish uchun liniyani bosing.",
-  "street.hint.depot": "Depo darvozasi joylashgan koʻchani bosing.",
+    "Keyingi nuqtani qo‘shish uchun ko‘chaga bosing. Ikki nuqta orasiga nuqta qo‘yish uchun chiziqqa bosing.",
+  "street.hint.depot": "Depo darvozasi oldidagi ko‘chaga bosing.",
   "street.defaultName": "Liniya 1",
   "street.vehicle": "Transport vositasi",
   "street.vehicleTypical": "Odatiy {mode} (taxmin)",
@@ -985,7 +985,7 @@ export const editorsUz = {
     "Hozir ular har xil, shuning uchun hech narsa belgilanmagan. Tanlovingiz hammasiga qoʻllanadi.",
   "setup.junction.unselect": "{name} tanlovini olib tashlash",
   "setup.junction.clear": "Tanlovni tozalash",
-  "setup.junction.more": "Bir nechtasini birga sozlash uchun Shift bilan boshqa chorrahalarni bosing.",
+  "setup.junction.more": "Bir nechtasini birdan sozlash uchun boshqa chorrahalarga ham bosing.",
   "setup.junction.listTitle": "Sozlangan chorrahalar · {count}",
   "setup.junction.listEmpty":
     "Hozircha yo‘q. {zoom} masshtabidan chorrahaga bosib, uning svetofori, «To‘xtash» belgilari yoki o‘tish joylarini belgilang.",
