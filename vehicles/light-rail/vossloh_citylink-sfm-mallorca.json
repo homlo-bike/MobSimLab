@@ -180,6 +180,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-sfm-mallorca.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Items 6 and 7 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf",
+      "https://en.wikipedia.org/wiki/Stadler_Citylink"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Six bidirectional metre-gauge tram-trains ordered in 2009 for the Manacor–Artà line, whose reopening was cancelled in 2012; largely the Alicante 4100 design for 1,500 V DC. Seats 88 plus folding seats (not counted). Traction 6 x 140 kW. Top speed 100 km/h on regional sections, 70 km/h on urban sections. Standing places are quoted without a density. Boarding height 360 mm, low-floor share 50 %.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

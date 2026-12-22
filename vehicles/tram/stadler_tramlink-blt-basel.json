@@ -186,6 +186,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_tramlink-blt-basel.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed (wheeled modules joined by suspended modules, as published for the type). Neutral colours, as the catalogue has no livery. Items 3 to 8 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Stadler_Tramlink",
+      "https://de.wikipedia.org/wiki/Waldenburgerbahn"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Seven-section bidirectional metre-gauge Tramlink for BLT (10 units, delivery 2022). Capacity 265 at 4 persons/m² with 88 seats (+16 folding seats not counted). Five double and two single doors per side (7). Power 6 × 100 kW. Entrance height 400 mm. The data sheet prints the supply voltage as 1,500 V DC; this was not cross-checked, so supplySystems is left empty. Uses real-axle bogies; the number of suspended modules is not stated.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

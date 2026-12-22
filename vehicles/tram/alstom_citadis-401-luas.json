@@ -149,6 +149,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_citadis-401-luas.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; the door count (6 per side) is not published, nor are floor height (350 mm assumed) and height (3 600 mm default). Where the livery colours go is assumed. Items 3 to 9 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Alstom_Citadis",
+      "https://en.wikipedia.org/wiki/Luas"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Original Citadis 301 trams extended to the 401 specification by 2007 (TII): 40.8 m, 2.4 m wide, 70% low floor. Capacity 358 including two wheelchairs (Wikipedia; seated/standing split and standing density not given). Top speed 70 km/h is stated for the Luas Citadis trams on off-street sections. Five sections per the Citadis type list (401). Module plan, bogie positions, doors per side, power, acceleration and cost not found.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
