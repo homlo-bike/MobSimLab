@@ -253,6 +253,21 @@ export class RunsController {
   }
 
   /**
+   * Purpose: the run a line design takes its trips from (ADR-0049): the latest full simulation whose Ridership
+   * step kept the demand model's trips, else the latest finished demand run; null when there is neither.
+   */
+  @Get("line-design/basis")
+  @ApiDoc({
+    summary: "The run a line design takes its trips from",
+    description:
+      "The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.",
+  })
+  @Requires("projects.read")
+  async designBasis(@Param("id") id: string, @Req() req: MslRequest) {
+    return { basis: await this.runs.designBasis(this.actor(req), parse(uuid, id)) };
+  }
+
+  /**
    * Purpose: start a run on the background worker. Body: `{ kind: "capacity", network, params, sweep }`, where
    * `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or
    * `{ kind: "road", params, scenario }` for the road simulation (./road.ts); or

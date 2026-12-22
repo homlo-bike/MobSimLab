@@ -2094,8 +2094,10 @@ export const editorsId = {
   "suggest.computing": "Membuat draf trayek…",
   "suggest.fromDemand":
     "Dari simulasi permintaan {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
+  "suggest.fromSimulation":
+    "Dari simulasi {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
   "suggest.fromEstimate":
-    "Perkiraan, belum dikalibrasi: tidak ada simulasi permintaan selesai yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi permintaan (bagian Permintaan) memberi draf yang lebih baik.",
+    "Perkiraan, belum dikalibrasi: tidak ada simulasi penuh atau simulasi permintaan yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi penuh dengan «Jumlah penumpang» memberi draf yang lebih baik.",
   "suggest.areaProject": "area proyek",
   "suggest.areaView": "tampilan peta",
   "suggest.noArea": "Tidak ada area untuk dilihat: gambar area proyek atau geser peta.",

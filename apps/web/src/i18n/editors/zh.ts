@@ -1933,8 +1933,9 @@ export const editorsZh = {
   "suggest.loadingPeople": "正在加载居住分布…",
   "suggest.computing": "正在绘制线路草案…",
   "suggest.fromDemand": "来自 {date} 的需求计算：公共交通服务不佳的分区间出行。",
+  "suggest.fromSimulation": "来自 {date} 的仿真：公共交通服务不佳的分区间出行。",
   "suggest.fromEstimate":
-    "估算，未标定：没有带分区中心的已完成需求计算，因此按 {area} 内的居住分布分配出行。运行需求计算（需求部分）可得到更好的草案。",
+    "估算，未标定：没有带分区中心的完整仿真或需求计算，因此按 {area} 内的居住分布分配出行。开启“客流量”运行完整仿真可得到更好的草案。",
   "suggest.areaProject": "项目范围",
   "suggest.areaView": "地图视图",
   "suggest.noArea": "没有可查看的区域：请绘制项目范围或移动地图。",

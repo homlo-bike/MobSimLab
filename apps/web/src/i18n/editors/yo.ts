@@ -2041,8 +2041,10 @@ export const editorsYo = {
   "suggest.computing": "À ń ya àkọsílẹ̀ ọ̀nà…",
   "suggest.fromDemand":
     "Láti ìṣiṣẹ́ ìbéèrè ti {date}: ìrìn-àjò láàárín àwọn agbègbè tí ìrìnnà gbogbogbò kò sìn dáadáa.",
+  "suggest.fromSimulation":
+    "Láti ìṣàfarawé ti {date}: ìrìn-àjò láàárín àwọn agbègbè tí ìrìnnà gbogbogbò kò sìn dáadáa.",
   "suggest.fromEstimate":
-    "Àròjinlẹ̀, a kò ṣàtúnṣe rẹ̀: kò sí ìṣiṣẹ́ ìbéèrè tó parí tó ní àárín agbègbè, nítorí náà a pín ìrìn-àjò láti ibi tí àwọn ènìyàn ń gbé ní {area}. Ìṣiṣẹ́ ìbéèrè (apá Ìbéèrè) ń fún ní àkọsílẹ̀ tó dára jù.",
+    'Àròjinlẹ̀, a kò ṣàtúnṣe rẹ̀: kò sí ìṣàfarawé kíkún tàbí ìṣiṣẹ́ ìbéèrè tó ní àárín agbègbè, nítorí náà a pín ìrìn-àjò láti ibi tí àwọn ènìyàn ń gbé ní {area}. Ìṣàfarawé kíkún pẹ̀lú "Iye awọn arinrin-ajo" ń fún ní àkọsílẹ̀ tó dára jù.',
   "suggest.areaProject": "agbègbè iṣẹ́ náà",
   "suggest.areaView": "ìwò máàpù",
   "suggest.noArea": "Kò sí agbègbè láti wò: ya agbègbè iṣẹ́ náà tàbí gbé máàpù.",

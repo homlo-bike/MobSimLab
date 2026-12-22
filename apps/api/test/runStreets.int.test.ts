@@ -215,4 +215,75 @@ describe("simulation street tiles loading", () => {
     expect(part.body).toEqual({ totals: { trips: 100 }, transit: { lines: [] }, zones: [] });
     await su.end();
   });
+
+  it("designs lines from a full simulation that kept the demand model's trips, and says when one did not", async () => {
+    const project = (
+      await request(app.getHttpServer())
+        .post("/api/projects")
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ name: "Design", modes: ["bus"] })
+    ).body.project.id as string;
+    const su = await db.superuser();
+    const simulation = async (status: string, trips: boolean) => {
+      const { rows } = await su.query(
+        `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
+         VALUES ($1, 'simulation', $2, $3, '{}', '{}', $4, now()) RETURNING id`,
+        [
+          project,
+          status,
+          JSON.stringify({ simulation: { scope: { kind: "full" }, checks: { ridership: true } } }),
+          alice.id,
+        ],
+      );
+      const id = rows[0].id as string;
+      if (trips)
+        await su.query(
+          `INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'od.omx', 'application/x-hdf5', $2)`,
+          [id, Buffer.from("omx")],
+        );
+      return id;
+    };
+    const design = (id: string) =>
+      request(app.getHttpServer())
+        .post(`/api/projects/${project}/simulation-runs`)
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ kind: "line_design", params: { demandRunId: id, fleetLimit: 10 } });
+    const basis = async () =>
+      (
+        await request(app.getHttpServer())
+          .get(`/api/projects/${project}/simulation-runs/line-design/basis`)
+          .set("Cookie", alice.cookie)
+      ).body.basis;
+    expect(await basis()).toBeNull();
+    const { rows: demand } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
+       VALUES ($1, 'demand', 'done', '{}', '{}', '', $2, '2026-11-01T10:00:00Z') RETURNING id`,
+      [project, alice.id],
+    );
+    await su.query(
+      `INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'od.omx', 'application/x-hdf5', $2)`,
+      [demand[0].id, Buffer.from("omx")],
+    );
+    // A demand run until a full simulation keeps its trips; a simulation that kept none is passed over.
+    expect(await basis()).toMatchObject({ id: demand[0].id, kind: "demand" });
+    const kept = await simulation("done", true);
+    await simulation("done", false);
+    expect(await basis()).toMatchObject({ id: kept, kind: "simulation" });
+    const started = await design(kept);
+    expect(started.status).toBe(201);
+    expect(started.body.run.network).toEqual({ kind: "line_design", demandRunId: kept });
+    const without = await design(await simulation("done", false));
+    expect(without.status).toBe(400);
+    expect(without.body.message).toMatch(/kept no demand model trips/);
+    const running = await design(await simulation("running", false));
+    expect(running.status).toBe(400);
+    expect(running.body.message).toMatch(/simulation has not finished/);
+    const other = await design("00000000-0000-4000-8000-000000000099");
+    expect(other.status).toBe(404);
+    await su.end();
+  });
 });
