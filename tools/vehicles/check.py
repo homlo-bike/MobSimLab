@@ -100,8 +100,15 @@ def check_svg(svg: Path, rec: dict[str, Any]) -> list[str]:
         x, y, w, h = (float(v) for v in box)
     except ValueError:
         return out + ["schematic has no viewBox of four numbers"]
-    length = rec["length"]["value"] * 1000
-    height = rec["height"]["value"] * 1000 if rec.get("height") else DEFAULT_HEIGHT_MM.get(rec["mode"], 4000)
+    try:
+        length = float(rec["length"]["value"]) * 1000
+        height = (
+            float(rec["height"]["value"]) * 1000
+            if rec.get("height")
+            else DEFAULT_HEIGHT_MM.get(rec.get("mode", ""), 4000)
+        )
+    except (KeyError, TypeError, ValueError):
+        return out + ["schematic viewBox not checked: the vehicle has no valid length or height"]
     if (x, y) != (0, 0) or abs(w - length) > 1 or abs(h - height) > 1:
         out.append(
             f"schematic viewBox is {root.get('viewBox')}; expected 0 0 {length:.0f} {height:.0f} "

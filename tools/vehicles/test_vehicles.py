@@ -198,3 +198,15 @@ def test_schematic_svg_follows_the_spec(repo: Path) -> None:
     problems = " ".join(check.check(repo))
     for expected in ("<text>", "onclick", "other.svg", "id c0", "line-colour", "viewBox"):
         assert expected in problems
+
+
+def test_schematic_on_a_vehicle_without_length_is_reported_not_crashed(repo: Path) -> None:
+    f = first(repo)
+    svg = f"vehicles/_schematics/{f.stem}.svg"
+    (repo / "vehicles/_schematics").mkdir(exist_ok=True)
+    (repo / svg).write_text(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'><rect class='line-colour'/></svg>",
+        encoding="utf-8",
+    )
+    edit(f, lambda r: (r.update(schematic=SCHEMATIC | {"file": svg}), r.pop("length")))
+    assert any("no valid length" in p for p in check.check(repo))

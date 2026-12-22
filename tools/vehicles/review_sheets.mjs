@@ -72,6 +72,7 @@ for (const id of svgs) {
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(readFileSync(join(DIR, `${id}.svg`), "utf8"))}`;
   // Large view: 40 px per metre, at most 2400 px wide (long trains are shown whole, smaller).
   const big = Math.min(2400, Math.round(lengthM * 40));
+  const bigRuler = Math.round((big / lengthM) * 10);
   const small = Math.round(lengthM * 10);
   const panel = (bg, ink) =>
     `<div style="background:${bg};padding:8px;border-radius:4px;overflow:hidden;max-width:2400px">
@@ -80,7 +81,7 @@ for (const id of svgs) {
   await page.setContent(`<html><body style="margin:0;padding:16px;font:13px system-ui;background:#fff;width:${big + 40}px">
     <h2 style="margin:0 0 8px">${esc(rec.name)} <small style="color:#64748b">${esc(id)}</small></h2>
     <div style="border:1px solid #cbd5e1;padding:8px;width:${big}px"><img src="${src}" style="width:${big}px;display:block">
-      <div style="margin-top:6px;width:400px;height:8px;border:1px solid #111;border-top:0"></div><small>10 m</small></div>
+      <div style="margin-top:6px;width:${bigRuler}px;height:8px;border:1px solid #111;border-top:0"></div><small>10 m</small></div>
     <p style="margin:12px 0 4px;font-weight:600">At the app's scale, light and dark theme</p>
     <div style="display:flex;flex-direction:column;gap:8px">${panel("#ffffff", "#334155")}${panel("#0f1729", "#cbd5e1")}</div>
     <table style="margin-top:12px;border-collapse:collapse;max-width:900px">${facts(rec)}</table>
