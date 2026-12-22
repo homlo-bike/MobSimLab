@@ -2321,9 +2321,9 @@ describe("Railway editor", () => {
     expect(stops.textContent).toMatch(/Riverside.*Northgate/);
     expect((screen.getByLabelText("Line name") as HTMLInputElement).value).toBe("M1");
     // A catalogue metro train is chosen; its length follows from the units coupled.
-    const train = screen.getByLabelText("Train") as HTMLSelectElement;
-    expect(train.value).not.toBe("");
-    const len = trainById(train.value)!.length_m;
+    const train = screen.getByRole("combobox", { name: "Train" }).getAttribute("data-vehicle")!;
+    expect(train).not.toBe("");
+    const len = trainById(train)!.length_m;
     expect(screen.getByTestId("train-length").textContent).toContain(fmtM(len));
     fireEvent.change(screen.getByLabelText("Units coupled"), { target: { value: "2" } });
     expect(screen.getByTestId("train-length").textContent).toContain(fmtM(len * 2));
