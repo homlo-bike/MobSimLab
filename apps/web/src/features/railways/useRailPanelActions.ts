@@ -20,6 +20,7 @@ import { placesOtherThan } from "../naming/registry";
 import { deleteElement, resetSignals, stationPlaces } from "./doc";
 import { type Cursor, type Selection, sigs } from "./editorState";
 import { inHand, RAIL_FOCUS, withNewMode } from "./railEditorDefaults";
+import { fitBox, flyNear, middleOf } from "./railMapMoves";
 import type { NewStationOpts, NewSwitchOpts, NewTrackOpts, RailTool } from "./RailPanel";
 import { doubleToSingles, editViewOf, type TrackEditResult } from "./trackEdit";
 import type { Anchor, LonLat, Network, RailMode, RailView, Track } from "./types";
@@ -100,7 +101,7 @@ export function useRailPanelActions({
     if (!Number.isFinite(id)) return;
     if (tool !== "select") toolChange.current("select");
     setSel({ id });
-    const centre = (t?: { centre: LonLat[] }) => (t ? t.centre[Math.floor(t.centre.length / 2)] : undefined);
+    const centre = (t?: { centre: LonLat[] }) => (t ? middleOf(t) : undefined);
     const place =
       railFocus.type === "station"
         ? view.stations.find((x) => x.id === id)?.lonlat
@@ -109,9 +110,11 @@ export function useRailPanelActions({
           : railFocus.type === "switch"
             ? centre(view.tracks.find((x) => x.id === view.switches.find((w) => w.id === id)?.track))
             : view.signals.find((x) => x.id === id)?.lonlat;
-    if (place && map) map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 16) });
+    if (place && map) flyNear(map, place);
   }, [railFocus, railFocusDone, view, doc, tool, map, setSel, toolChange]);
 
+  /** Every other tool's stops and places, and this railway's stations: what a station's name is checked against. */
+  const placesWith = (d: Network) => [...placesOtherThan("rail"), ...stationPlaces(d, view)];
   const panelActions = {
     local,
     setTool: changeTool,
@@ -150,12 +153,7 @@ export function useRailPanelActions({
     },
     renameStation: (id: number, name: string) => {
       if (!doc || !name.trim()) return;
-      const r = renamePlace(
-        `rail:${id}`,
-        name,
-        [...placesOtherThan("rail"), ...stationPlaces(doc, view)],
-        stationGroupingM,
-      );
+      const r = renamePlace(`rail:${id}`, name, placesWith(doc), stationGroupingM);
       const members = new Set(r.members.filter((m) => m.startsWith("rail:")).map((m) => Number(m.slice(5))));
       members.add(id);
       setDoc({ ...doc, stations: doc.stations.map((s) => (members.has(s.id) ? { ...s, name: r.name } : s)) });
@@ -163,7 +161,7 @@ export function useRailPanelActions({
     },
     namePartners: (id: number) => {
       if (!doc) return [];
-      const places = [...placesOtherThan("rail"), ...stationPlaces(doc, view)];
+      const places = placesWith(doc);
       const self = places.find((p) => p.id === `rail:${id}`);
       if (!self) return [];
       return groupOf(self.id, places, stationGroupingM)
@@ -174,7 +172,7 @@ export function useRailPanelActions({
     separateStation: (id: number) => {
       const st = doc?.stations.find((s) => s.id === id);
       if (!doc || !st) return;
-      const places = [...placesOtherThan("rail"), ...stationPlaces(doc, view)];
+      const places = placesWith(doc);
       const name = uniqueName(st.name, places, new Set([`rail:${id}`]));
       setDoc({
         ...doc,
@@ -189,10 +187,10 @@ export function useRailPanelActions({
         at ??
         (ref
           ? (view?.stations.find((x) => x.id === ref)?.lonlat ??
-            (track ? track.centre[Math.floor(track.centre.length / 2)] : undefined) ??
+            (track ? middleOf(track) : undefined) ??
             null)
           : null);
-      if (place && map) map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 16) });
+      if (place && map) flyNear(map, place);
     },
     doubleToSingles: (id: number) => {
       if (!doc || !view) return;
@@ -208,8 +206,7 @@ export function useRailPanelActions({
     },
     fitPlaces: (points: LonLat[]) => {
       if (!map || points.length === 0) return;
-      if (points.length === 1)
-        return void map.easeTo({ center: points[0]!, zoom: Math.max(map.getZoom(), 16) });
+      if (points.length === 1) return flyNear(map, points[0]!);
       const lon = points.map((p) => p[0]);
       const lat = points.map((p) => p[1]);
       map.fitBounds(
@@ -222,14 +219,7 @@ export function useRailPanelActions({
     },
     fit: () => {
       const b = view?.bbox;
-      if (b && map)
-        map.fitBounds(
-          [
-            [b[0], b[1]],
-            [b[2], b[3]],
-          ],
-          { padding: 60 },
-        );
+      if (b && map) fitBox(map, b, { padding: 60 });
     },
   };
 

@@ -156,6 +156,7 @@ import {
 } from "./railEditorDefaults";
 import { RailConsoleMessages } from "./RailConsoleMessages";
 import { useRailPanelActions } from "./useRailPanelActions";
+import { fitBox } from "./railMapMoves";
 import { useRailPublish } from "./useRailPublish";
 
 interface Props {
@@ -670,14 +671,7 @@ export function RailwayEditor({
   useEffect(() => {
     if (framed.current || !map || !view) return;
     framed.current = true;
-    if (view.bbox)
-      map.fitBounds(
-        [
-          [view.bbox[0], view.bbox[1]],
-          [view.bbox[2], view.bbox[3]],
-        ],
-        { padding: 60, duration: 0, maxZoom: 17 },
-      );
+    if (view.bbox) fitBox(map, view.bbox, { padding: 60, duration: 0, maxZoom: 17 });
   }, [map, view]);
 
   // Share the topology with the street line tool when the level crossings change (not while drawing).
