@@ -97,4 +97,5 @@ export const fleetUr = {
   "fleet.deleteTypeConfirm": "{name} کی تمام {count} بیڑا گاڑیاں حذف کریں؟",
   "fleet.deleteUnit": "بیڑا گاڑی {number} حذف کریں",
   "fleet.unknownVehicle": "گاڑی اب دستیاب نہیں",
+  "fleet.sideViewAlt": "{name} کا سائیڈ ویو",
 } satisfies FleetMessages;

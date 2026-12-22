@@ -96,4 +96,5 @@ export const fleetAm = {
   "fleet.deleteTypeConfirm": "የ{name} ሁሉም {count} ተሽከርካሪዎች ይሰረዙ?",
   "fleet.deleteUnit": "ተሽከርካሪ {number} ሰርዝ",
   "fleet.unknownVehicle": "ተሽከርካሪው ከእንግዲህ አይገኝም",
+  "fleet.sideViewAlt": "የ{name} የጎን እይታ",
 } satisfies FleetMessages;

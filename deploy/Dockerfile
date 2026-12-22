@@ -68,6 +68,8 @@ COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 RUN pnpm install --frozen-lockfile
 COPY apps apps
+# The vehicle side views the web app bundles (vehicles/_schematics/README.md).
+COPY vehicles/_schematics vehicles/_schematics
 COPY --from=wasm-build /src/apps/web/src/wasm apps/web/src/wasm
 COPY --from=wasm-build /src/apps/api/wasm apps/api/wasm
 # The version and build, checked in the build-info stage above. The web build bakes them into the About dialog;

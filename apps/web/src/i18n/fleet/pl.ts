@@ -97,4 +97,5 @@ export const fleetPl = {
   "fleet.deleteTypeConfirm": "Usunąć wszystkie pojazdy taboru typu {name} ({count})?",
   "fleet.deleteUnit": "Usuń pojazd taboru {number}",
   "fleet.unknownVehicle": "Pojazd nie jest już dostępny",
+  "fleet.sideViewAlt": "Widok z boku: {name}",
 } satisfies FleetMessages;

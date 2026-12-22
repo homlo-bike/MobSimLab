@@ -97,4 +97,5 @@ export const fleetSw = {
   "fleet.deleteTypeConfirm": "Futa magari yote {count} ya kundi ya {name}?",
   "fleet.deleteUnit": "Futa gari la kundi {number}",
   "fleet.unknownVehicle": "Gari halipatikani tena",
+  "fleet.sideViewAlt": "Mwonekano wa pembeni wa {name}",
 } satisfies FleetMessages;

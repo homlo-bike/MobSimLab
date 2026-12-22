@@ -95,4 +95,5 @@ export const fleetAr = {
   "fleet.deleteTypeConfirm": "حذف كل مركبات الأسطول من نوع {name} ({count})؟",
   "fleet.deleteUnit": "حذف مركبة الأسطول {number}",
   "fleet.unknownVehicle": "المركبة لم تعد متاحة",
+  "fleet.sideViewAlt": "منظر جانبي لـ {name}",
 } satisfies FleetMessages;
