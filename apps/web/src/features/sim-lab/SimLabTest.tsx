@@ -74,6 +74,9 @@ import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoad
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
+import { FerryResults } from "./FerryResults";
+import { ferryRunLines } from "./ferries";
+import type { SavedPluginLine } from "../../kits/saved";
 import type { ResultsApi } from "../../projects/results";
 
 /** How often a run under way is asked for while the live connection pings each change, ms. */
@@ -112,6 +115,7 @@ const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
 const NO_CORRIDORS: readonly SignalCorridor[] = [];
+const NO_PLUGIN_LINES: Readonly<Record<string, SavedPluginLine>> = {};
 const message = (e: unknown) => engineErrorText(e);
 const span = (w: { from_s: number; to_s: number }) => `${clock(w.from_s)}–${clock(w.to_s)}`;
 
@@ -138,6 +142,8 @@ interface Props {
   currency: string | null;
   onOpenPreferences?: () => void;
   streetLines?: readonly SavedStreetLine[];
+  /** The plugin tools' lines by key (the tools that are on): the ferry lines among them run too. */
+  pluginLines?: Readonly<Record<string, SavedPluginLine>>;
   depots?: readonly SavedDepot[];
   setups?: readonly StreetSetup[];
   junctions?: readonly JunctionSetup[];
@@ -171,6 +177,7 @@ export function SimLabTest({
   currency,
   onOpenPreferences,
   streetLines = NO_LINES,
+  pluginLines = NO_PLUGIN_LINES,
   depots = NO_DEPOTS,
   setups = NO_SETUPS,
   junctions = NO_JUNCTIONS,
@@ -218,7 +225,8 @@ export function SimLabTest({
     to: iso,
     loadRail,
   });
-  const hasLines = (railway?.lines?.length ?? 0) > 0 || streetLines.length > 0;
+  const ferries = useMemo(() => ferryRunLines(pluginLines, prefs), [pluginLines, prefs]);
+  const hasLines = (railway?.lines?.length ?? 0) > 0 || streetLines.length > 0 || ferries.length > 0;
 
   useEffect(() => {
     if (!api) return;
@@ -388,6 +396,7 @@ export function SimLabTest({
         periods: PERIODS.map((p) => ({ id: p.id, from_s: p.from, to_s: p.to })),
         street_peaks: scope === "full" ? STREET_PEAKS.map((p) => ({ ...p })) : [],
         road: { warmup_s: ROAD_WARMUP_S, seed: 1 },
+        ...(ferries.length ? { ferries } : {}),
       };
       const r = await api.start({
         network: input.network,
@@ -601,7 +610,9 @@ function useStepName() {
           ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
           : step.kind === "capacity"
             ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
-            : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
+            : step.kind === "ferry"
+              ? t("simlab.step.ferry", { period: windowLabel(step.period, step) })
+              : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
 }
 
 /** Purpose: what the Ridership step found, in one line: the day's trips and how many go by public transport. */
@@ -987,6 +998,12 @@ function SimulationPanel({
               title={t("simlab.replay")}
             />
           )}
+        </section>
+      ))}
+      {Object.entries(r?.ferry ?? {}).map(([key, found]) => (
+        <section key={`ferry-${key}`} className="space-y-2">
+          <h3 className="caps">{stepName(stepOf(`ferry:${key}`) ?? { key, kind: "ferry", period: key })}</h3>
+          <FerryResults result={found} />
         </section>
       ))}
     </section>

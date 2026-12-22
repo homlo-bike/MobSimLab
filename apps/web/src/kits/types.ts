@@ -152,6 +152,12 @@ export interface WaterLock {
   line: LonLat[];
 }
 
+/** A breakwater, mole or groyne from OpenStreetMap: a leg must not sail through it. */
+export interface WaterBreakwater {
+  name: string;
+  line: LonLat[];
+}
+
 /** What lies around a ferry line (`mode_kits::water_checks::Surroundings`). */
 export interface Surroundings {
   /** `[west, south, east, north]` the data covers. */
@@ -161,6 +167,8 @@ export interface Surroundings {
   rivers: LonLat[][];
   bridges: WaterBridge[];
   locks: WaterLock[];
+  /** Absent in surroundings fetched before breakwaters were checked. */
+  breakwaters?: WaterBreakwater[];
   /** Depths (m below sea level, GEBCO) at the points the kit asked for. */
   depths: { lonlat: LonLat; depth_m: number | null }[];
 }
