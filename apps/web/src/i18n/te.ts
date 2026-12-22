@@ -15,6 +15,7 @@ import { agentSessionsTe } from "./agent-sessions/te";
 import { versionHistoryTe } from "./version-history/te";
 import { agentChatTe } from "./agent-chat/te";
 import { agentAdminTe } from "./agent-admin/te";
+import { dataLimitsTe } from "./data-limits/te";
 import { depotsTe } from "./depots/te";
 import { lineDesignTe } from "./line-design/te";
 import { geodataTe } from "./geodata/te";
@@ -654,6 +655,7 @@ export const te: Messages = {
   ...versionHistoryTe,
   ...agentChatTe,
   ...agentAdminTe,
+  ...dataLimitsTe,
   ...mslabTe,
   ...areaTe,
   ...workspaceUiTe,

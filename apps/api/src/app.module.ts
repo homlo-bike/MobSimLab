@@ -3,6 +3,8 @@ import { StorageUpkeep } from "./projects/upkeep";
 import { APP_GUARD, DiscoveryModule } from "@nestjs/core";
 import { AgentsModule } from "./agents/agents.module";
 import { AdminController } from "./admin/admin.controller";
+import { DataLimitsController } from "./admin/data-limits.controller";
+import { DataLimitsService } from "./admin/data-limits.service";
 import { UsersService } from "./admin/users.service";
 import { AuditService } from "./audit/audit.service";
 import { AuthController } from "./auth/auth.controller";
@@ -98,6 +100,7 @@ export class AppModule {
         AuthController,
         SetupController,
         AdminController,
+        DataLimitsController,
         ProjectsController,
         CommentsController,
         CommentNoticesController,
@@ -117,6 +120,7 @@ export class AppModule {
       ],
       providers: [
         AuditService,
+        DataLimitsService,
         ApiTokenService,
         AuthService,
         CredentialsAtRest,

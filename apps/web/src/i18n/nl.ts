@@ -15,6 +15,7 @@ import { agentSessionsNl } from "./agent-sessions/nl";
 import { versionHistoryNl } from "./version-history/nl";
 import { agentChatNl } from "./agent-chat/nl";
 import { agentAdminNl } from "./agent-admin/nl";
+import { dataLimitsNl } from "./data-limits/nl";
 import { depotsNl } from "./depots/nl";
 import { lineDesignNl } from "./line-design/nl";
 import { geodataNl } from "./geodata/nl";
@@ -662,6 +663,7 @@ export const nl: Messages = {
   ...versionHistoryNl,
   ...agentChatNl,
   ...agentAdminNl,
+  ...dataLimitsNl,
   ...mslabNl,
   ...areaNl,
   ...workspaceUiNl,

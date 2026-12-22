@@ -15,6 +15,7 @@ import { agentSessionsBn } from "./agent-sessions/bn";
 import { versionHistoryBn } from "./version-history/bn";
 import { agentChatBn } from "./agent-chat/bn";
 import { agentAdminBn } from "./agent-admin/bn";
+import { dataLimitsBn } from "./data-limits/bn";
 import { depotsBn } from "./depots/bn";
 import { lineDesignBn } from "./line-design/bn";
 import { geodataBn } from "./geodata/bn";
@@ -651,6 +652,7 @@ export const bn: Messages = {
   ...versionHistoryBn,
   ...agentChatBn,
   ...agentAdminBn,
+  ...dataLimitsBn,
   ...mslabBn,
   ...areaBn,
   ...workspaceUiBn,

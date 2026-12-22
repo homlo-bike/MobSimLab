@@ -15,6 +15,7 @@ import { agentSessionsFa } from "./agent-sessions/fa";
 import { versionHistoryFa } from "./version-history/fa";
 import { agentChatFa } from "./agent-chat/fa";
 import { agentAdminFa } from "./agent-admin/fa";
+import { dataLimitsFa } from "./data-limits/fa";
 import { depotsFa } from "./depots/fa";
 import { lineDesignFa } from "./line-design/fa";
 import { geodataFa } from "./geodata/fa";
@@ -652,6 +653,7 @@ export const fa: Messages = {
   ...versionHistoryFa,
   ...agentChatFa,
   ...agentAdminFa,
+  ...dataLimitsFa,
   ...mslabFa,
   ...areaFa,
   ...workspaceUiFa,

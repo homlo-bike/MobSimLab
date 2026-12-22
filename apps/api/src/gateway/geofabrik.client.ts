@@ -214,7 +214,8 @@ export interface GeofabrikOptions {
   mirrors?: string[];
   dir: string;
   cacheDays: number;
-  maxBytes: number;
+  /** Largest file, bytes; a function when an Admin may change it while the server runs (config/data-limits.ts). */
+  maxBytes: number | (() => number);
   timeoutMs: number;
   fetchImpl: typeof fetch;
   /**
@@ -470,17 +471,17 @@ export class GeofabrikClient {
       place = answerPlace(res, null)!;
     }
     const { start, total } = place;
-    if (total && total > this.o.maxBytes) {
+    const max = typeof this.o.maxBytes === "function" ? this.o.maxBytes() : this.o.maxBytes;
+    if (total && total > max) {
       await res.body?.cancel();
       throw new GeofabrikError(
-        `${name} is ${Math.round(total / 1e6)} MB, more than the ${Math.round(this.o.maxBytes / 1e6)} MB limit`,
+        `${name} is ${Math.round(total / 1e6)} MB, more than the ${Math.round(max / 1e6)} MB limit`,
         413,
       );
     }
     if (!start) await dropPart(part);
     await writePartInfo(part, res, url, total);
     let bytes = start;
-    const max = this.o.maxBytes;
     const stallMs = this.o.stallMs ?? STALL_MS;
     const stall = new AbortController();
     const quiet = setTimeout(() => stall.abort(), stallMs);

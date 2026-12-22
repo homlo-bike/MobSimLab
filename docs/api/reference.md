@@ -99,6 +99,37 @@ Who may call it: Owners and Admins.
 
 Answer `200` (application/json): Records and `brokenAt` (null if intact).
 
+### `GET /api/admin/data-limits`
+
+The data limits: the value in force, the server default and the allowed range of each
+
+Who may call it: Owners and Admins.
+
+Answer `200` (application/json): OK.
+
+### `PUT /api/admin/data-limits`
+
+Change data limits
+
+Body: some limits by key, each a whole number within its range or null for the server default. Takes effect at once. Audited.
+
+Who may call it: Owners and Admins.
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `osmMaxAreaKm2` | integer \\| null | no |  |
+| `osmPbfMaxMb` | integer \\| null | no |  |
+| `areaMaxMb` | integer \\| null | no |  |
+| `demMaxAreaKm2` | integer \\| null | no |  |
+| `demUploadMaxMb` | integer \\| null | no |  |
+| `populationMaxAreaKm2` | integer \\| null | no |  |
+| `populationUploadMb` | integer \\| null | no |  |
+| `mslabMaxMb` | integer \\| null | no |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/admin/group-mappings`
 
 List group mappings

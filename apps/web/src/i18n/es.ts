@@ -15,6 +15,7 @@ import { agentSessionsEs } from "./agent-sessions/es";
 import { versionHistoryEs } from "./version-history/es";
 import { agentChatEs } from "./agent-chat/es";
 import { agentAdminEs } from "./agent-admin/es";
+import { dataLimitsEs } from "./data-limits/es";
 import { depotsEs } from "./depots/es";
 import { lineDesignEs } from "./line-design/es";
 import { geodataEs } from "./geodata/es";
@@ -661,6 +662,7 @@ export const es: Messages = {
   ...versionHistoryEs,
   ...agentChatEs,
   ...agentAdminEs,
+  ...dataLimitsEs,
   ...mslabEs,
   ...areaEs,
   ...workspaceUiEs,

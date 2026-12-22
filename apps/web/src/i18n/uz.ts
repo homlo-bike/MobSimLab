@@ -15,6 +15,7 @@ import { agentSessionsUz } from "./agent-sessions/uz";
 import { versionHistoryUz } from "./version-history/uz";
 import { agentChatUz } from "./agent-chat/uz";
 import { agentAdminUz } from "./agent-admin/uz";
+import { dataLimitsUz } from "./data-limits/uz";
 import { depotsUz } from "./depots/uz";
 import { lineDesignUz } from "./line-design/uz";
 import { geodataUz } from "./geodata/uz";
@@ -663,6 +664,7 @@ export const uz: Messages = {
   ...versionHistoryUz,
   ...agentChatUz,
   ...agentAdminUz,
+  ...dataLimitsUz,
   ...mslabUz,
   ...areaUz,
   ...workspaceUiUz,

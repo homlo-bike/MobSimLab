@@ -15,6 +15,7 @@ import { agentSessionsMr } from "./agent-sessions/mr";
 import { versionHistoryMr } from "./version-history/mr";
 import { agentChatMr } from "./agent-chat/mr";
 import { agentAdminMr } from "./agent-admin/mr";
+import { dataLimitsMr } from "./data-limits/mr";
 import { depotsMr } from "./depots/mr";
 import { lineDesignMr } from "./line-design/mr";
 import { geodataMr } from "./geodata/mr";
@@ -652,6 +653,7 @@ export const mr: Messages = {
   ...versionHistoryMr,
   ...agentChatMr,
   ...agentAdminMr,
+  ...dataLimitsMr,
   ...mslabMr,
   ...areaMr,
   ...workspaceUiMr,
