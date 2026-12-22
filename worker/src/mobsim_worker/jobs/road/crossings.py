@@ -41,6 +41,19 @@ SAME_PLACE_M = 25.0
 #: Within this of a node of the street, the crossing uses that node, m.
 AT_NODE_M = 1.0
 
+#: Least room between a crossing and a junction of streets, m: a crossing closer is moved this far from it,
+#: so that a vehicle fits between the barrier and the junction.
+FROM_JUNCTION_M = 10.0
+
+#: Halting speed of a vehicle in a queue, as SUMO counts halting vehicles, m/s.
+HALTING_MPS = 0.1
+
+#: Largest gap to the vehicle ahead for two halting vehicles to be in one queue, m.
+QUEUE_GAP_M = 10.0
+
+#: Most vehicles followed back along one queue.
+QUEUE_MAX = 500
+
 #: Length of the piece of railway drawn through a crossing's node, degrees of latitude (about 5 m).
 STUB_DEG = 5.0 / 111_320.0
 
@@ -155,6 +168,20 @@ def place(data: osm.OsmData, crossings: Sequence[Mapping[str, Any]]) -> tuple[li
             skipped += 1  # On a junction or at a dead end: the junction keeps its own control.
             continue
         if node is None:
+            moved = _off_junctions(data, w.nodes[seg], w.nodes[seg + 1], q)
+            if moved is None:
+                skipped += 1  # Between two junctions too close together for a vehicle to wait in between.
+                continue
+            q = moved
+        on_node = next((x for x in out if x.node == node), None) if node is not None else None
+        if on_node is not None:
+            # Two railway lines crossing where the street's way splits, each recorded on one of the ways.
+            on_node.ids.append(str(c.get("id", "")))
+            on_node.closures = merge([*on_node.closures, *closures])
+            if c.get("protection") == "barriers":
+                on_node.protection = "barriers"
+            continue
+        if node is None:
             node = data.add_node(q)
             w.nodes.insert(seg + 1, node)
         # A short piece of the railway through the node, as OSM maps a crossing: netconvert then builds a
@@ -176,6 +203,26 @@ def place(data: osm.OsmData, crossings: Sequence[Mapping[str, Any]]) -> tuple[li
             )
         )
     return out, skipped
+
+
+def _off_junctions(data: osm.OsmData, a: int, b: int, q: tuple[float, float]) -> tuple[float, float] | None:
+    """Where on the street piece from node ``a`` to ``b`` a new crossing at ``q`` goes.
+
+    ``q`` itself, or moved to ``FROM_JUNCTION_M`` from an end of the piece that is a junction of streets or a
+    dead end; None when the piece has no such room.
+    """
+    pa, pb = data.nodes[a], data.nodes[b]
+    length = osm._metres((pa[0], pa[1]), (pb[0], pb[1]))  # noqa: SLF001
+    if length <= 0:
+        return None
+    at = osm._metres((pa[0], pa[1]), q)  # noqa: SLF001
+    lo = FROM_JUNCTION_M if not _plain_node(data, a) else 0.0
+    hi = length - FROM_JUNCTION_M if not _plain_node(data, b) else length
+    if lo > hi:
+        return None
+    at = min(max(at, lo), hi)
+    f = at / length
+    return (pa[0] + (pb[0] - pa[0]) * f, pa[1] + (pb[1] - pa[1]) * f)
 
 
 def _plain_node(data: osm.OsmData, node: int) -> bool:
@@ -272,8 +319,7 @@ class CrossingControl:
                 self._state[x.tl] = s
                 libsumo.trafficlight.setRedYellowGreenState(x.tl, s * x.links)
             if count and s != "G":
-                q = sum(int(libsumo.lane.getLastStepHaltingNumber(ln)) for ln in x.lanes)
-                x.max_queue = max(x.max_queue, q)
+                x.max_queue = max(x.max_queue, _queue(libsumo, x.lanes))
 
     def results(self, lost_by_tl: Mapping[str, tuple[float, list[int]]]) -> list[dict[str, Any]]:
         """Each crossing in the run: closures, minutes closed, longest queue and the lines' time lost."""
@@ -294,3 +340,34 @@ class CrossingControl:
                 }
             )
         return out
+
+
+def _queue(libsumo: Any, lanes: Sequence[str]) -> int:
+    """Vehicles halting at a light.
+
+    Those on the lanes it controls and, behind the last of them, the queue followed back over the streets
+    before.
+    """
+    n = 0
+    for ln in lanes:
+        halting = int(libsumo.lane.getLastStepHaltingNumber(ln))
+        if halting == 0:
+            continue
+        n += halting
+        standing = [
+            v
+            for v in libsumo.lane.getLastStepVehicleIDs(ln)
+            if float(libsumo.vehicle.getSpeed(v)) < HALTING_MPS
+        ]
+        if not standing:
+            continue
+        cur = min(standing, key=lambda v: float(libsumo.vehicle.getLanePosition(v)))
+        for _ in range(QUEUE_MAX):
+            f = libsumo.vehicle.getFollower(cur, QUEUE_GAP_M)
+            if not f or not f[0] or float(f[1]) > QUEUE_GAP_M:
+                break
+            cur = str(f[0])
+            if libsumo.vehicle.getLaneID(cur) in lanes or float(libsumo.vehicle.getSpeed(cur)) >= HALTING_MPS:
+                break
+            n += 1
+    return n

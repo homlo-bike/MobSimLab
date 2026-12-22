@@ -8,10 +8,13 @@ from typing import Any
 import pytest
 from road_fixture import DLON, depot, line, lonlat, node_id, tiles
 
+from mobsim_worker.jobs.road import osm
 from mobsim_worker.jobs.road.crossings import (
+    FROM_JUNCTION_M,
     LC_TLS_PREFIX,
     YELLOW_S,
     CrossingControl,
+    _queue,
     merge,
     place,
 )
@@ -70,6 +73,66 @@ def test_crossings_off_the_run_s_streets_or_on_a_junction_are_left_out() -> None
     placed, skipped = place(data, [far, on_junction, unknown])
     assert placed == [] and skipped == 3
     assert node_id(2, 2) in data.ways[MAIN_2_3].nodes
+
+
+def test_a_crossing_close_to_a_junction_leaves_room_for_a_vehicle() -> None:
+    data = merge_tiles(tiles())
+    junction = data.nodes[node_id(2, 2)]
+    (x,), skipped = place(data, [_crossing("near", 2 + 3 / 200, [])])
+    assert skipped == 0
+    at = data.nodes[x.node]
+    assert osm._metres((at[0], at[1]), (junction[0], junction[1])) == pytest.approx(FROM_JUNCTION_M, abs=0.5)
+
+
+def test_crossings_on_the_node_where_a_street_s_way_splits_are_one_place() -> None:
+    data = merge_tiles(tiles())
+    # Main Street split in two ways at a node halfway, as OSM splits a street where its tags change.
+    w = data.ways[MAIN_2_3]
+    mid = data.add_node((_between(2.5)[0], _between(2.5)[1]))
+    second = data.new_id()
+    data.ways[second] = osm.Way(second, [mid, w.nodes[-1]], dict(w.tags))
+    w.nodes[:] = [w.nodes[0], mid]
+    placed, skipped = place(
+        data,
+        [_crossing("lc1", 2.5, [[100, 160]]), _crossing("lc2", 2.5, [[300, 360]], way=second)],
+    )
+    assert skipped == 0 and len(placed) == 1
+    assert placed[0].node == mid and placed[0].ids == ["lc1", "lc2"]
+    assert placed[0].closures == [(100.0, 160.0), (300.0, 360.0)]
+
+
+def test_the_queue_is_followed_back_past_the_crossing_s_own_street() -> None:
+    class Lane:
+        def getLastStepHaltingNumber(self, lane: str) -> int:  # noqa: N802 (libsumo's names)
+            return 2 if lane == "in_0" else 0
+
+        def getLastStepVehicleIDs(self, lane: str) -> list[str]:  # noqa: N802
+            return ["a", "b"] if lane == "in_0" else []
+
+    class Vehicle:
+        # a and b wait on the crossing's lane; c and d stand behind them on the street before; e drives.
+        lane = {"a": "in_0", "b": "in_0", "c": "up_0", "d": "up_0", "e": "up_0"}
+        pos = {"a": 20.0, "b": 12.0}
+        follower = {"b": ("c", 2.0), "c": ("d", 3.0), "d": ("e", 4.0)}
+        speed = {"e": 9.0}
+
+        def getSpeed(self, vid: str) -> float:  # noqa: N802
+            return self.speed.get(vid, 0.0)
+
+        def getLanePosition(self, vid: str) -> float:  # noqa: N802
+            return self.pos[vid]
+
+        def getFollower(self, vid: str, dist: float) -> tuple[str, float]:  # noqa: N802
+            return self.follower.get(vid, ("", -1.0))
+
+        def getLaneID(self, vid: str) -> str:  # noqa: N802
+            return self.lane[vid]
+
+    class Libsumo:
+        lane = Lane()
+        vehicle = Vehicle()
+
+    assert _queue(Libsumo(), ["in_0", "in_1"]) == 4
 
 
 def test_the_light_is_green_then_yellow_then_red_while_closed() -> None:

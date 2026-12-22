@@ -760,6 +760,7 @@ def _run_period(
         should_stop=reporter.should_stop,
         conflicts=limits,
         each_step=each_step if hooks else None,
+        period=(from_s, to_s),
     )
     stops = sim.read_stops(files["stops"])
     by_index = {int(ln["index"]): ln for ln in lines}
@@ -768,7 +769,9 @@ def _run_period(
     result["hotspots"] = sim.hotspot_list(out.hotspots)
     if barriers.on:
         lost = {
-            h.ref: (h.lost_s, sorted(h.lines)) for h in out.hotspots.values() if h.kind == "level_crossing"
+            h.ref: (h.period_lost_s, sorted(h.period_lines))
+            for h in out.hotspots.values()
+            if h.kind == "level_crossing"
         }
         result["level_crossings"] = barriers.results(lost)
     if isinstance(tr, matrix.MatrixTraffic) and counts:
