@@ -89,7 +89,7 @@
     "sections": {
       "value": [
         {
-          "length": 26.6,
+          "length": 26.3,
           "wheels": [
             4.56,
             23.2
@@ -97,26 +97,26 @@
           "joint": "coupler"
         },
         {
-          "length": 26.03,
+          "length": 25.426,
           "wheels": [
-            3.55,
-            22.48
+            3.25,
+            22.176
           ],
           "joint": "coupler"
         },
         {
-          "length": 26.03,
+          "length": 25.426,
           "wheels": [
-            3.55,
-            22.48
+            3.25,
+            22.176
           ],
           "joint": "coupler"
         },
         {
-          "length": 26.6,
+          "length": 26.3,
           "wheels": [
-            3.4,
-            22.04
+            3.1,
+            21.74
           ]
         }
       ],
@@ -126,7 +126,7 @@
       "sources": [
         "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
       ],
-      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
     }
   },
   "seats": {

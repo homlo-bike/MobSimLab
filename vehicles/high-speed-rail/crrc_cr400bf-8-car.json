@@ -51,6 +51,80 @@
       "sources": [
         "wp-china-railway-cr400bf"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 27.413,
+          "wheels": [
+            6.4,
+            23.9
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.112,
+          "wheels": [
+            3.806,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.112,
+          "wheels": [
+            3.806,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.112,
+          "wheels": [
+            3.806,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.112,
+          "wheels": [
+            3.806,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.112,
+          "wheels": [
+            3.806,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.112,
+          "wheels": [
+            3.806,
+            21.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 27.413,
+          "wheels": [
+            3.513,
+            21.013
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "seats": {

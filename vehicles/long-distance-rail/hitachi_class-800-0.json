@@ -52,6 +52,56 @@
       "sources": [
         "wp-british-rail-class-800"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 25.6,
+          "wheels": [
+            6.2,
+            22.2
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            4.0,
+            21.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            4.0,
+            21.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            4.0,
+            21.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.6,
+          "wheels": [
+            3.4,
+            19.4
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-com-reference-for-the-hitachi-class-800-0-5"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://dawlishtrains.com/class-800.html."
     }
   },
   "doorsPerSide": {

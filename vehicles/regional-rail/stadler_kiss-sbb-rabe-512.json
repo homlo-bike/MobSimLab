@@ -65,7 +65,7 @@
     "sections": {
       "value": [
         {
-          "length": 26.5,
+          "length": 26.275,
           "wheels": [
             5.1,
             23.53
@@ -73,42 +73,42 @@
           "joint": "coupler"
         },
         {
-          "length": 24.72,
+          "length": 24.27,
           "wheels": [
-            2.6,
-            22.12
+            2.375,
+            21.895
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.72,
+          "length": 24.27,
           "wheels": [
-            2.6,
-            22.12
+            2.375,
+            21.895
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.72,
+          "length": 24.27,
           "wheels": [
-            2.6,
-            22.12
+            2.375,
+            21.895
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.72,
+          "length": 24.27,
           "wheels": [
-            2.6,
-            22.12
+            2.375,
+            21.895
           ],
           "joint": "coupler"
         },
         {
-          "length": 26.5,
+          "length": 26.275,
           "wheels": [
-            2.97,
-            21.4
+            2.745,
+            21.175
           ]
         }
       ],
@@ -116,9 +116,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "stadler-electrical-double-decker-multiple-unit-s"
+        "stadlerrail-com-reference-for-the-stadler-kiss-sbb-ir-ki"
       ],
-      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf."
     }
   },
   "doorClearWidth": {

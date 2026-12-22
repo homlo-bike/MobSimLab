@@ -54,6 +54,8 @@ def _x_transform(el: ET.Element) -> tuple[float, float]:
             ta, tb = 1.0, v[0]
         elif name == "scale":
             ta, tb = v[0], 0.0
+        elif name == "matrix" and len(v) == 6 and v[2] == 0:
+            ta, tb = v[0], v[4]
         else:
             raise ValueError(f"transform {name}() is not supported in a side view")
         a, b = a * ta, a * tb + b
@@ -89,7 +91,10 @@ def read_side_view(svg: Path, road: bool) -> SideView:
     circles: list[tuple[float, float]] = []  # x, r
     frames: list[tuple[float, float]] = []
 
-    def walk(el: ET.Element, m: tuple[float, float]) -> None:
+    view_height = float((root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[3])
+    bodies: set[tuple[float, float]] = set()  # unclipped body rects
+
+    def walk(el: ET.Element, m: tuple[float, float], clipped: bool = False) -> None:
         tag = el.tag.removeprefix(SVG)
         if tag in _SKIP:
             return
@@ -103,6 +108,15 @@ def read_side_view(svg: Path, road: bool) -> SideView:
         if ref and ref.group(1) in clips:
             a, b = clips[ref.group(1)]
             sections.add(tuple(sorted((round(x(a)), round(x(b))))))  # type: ignore[arg-type]
+            clipped = True
+        if (
+            tag == "rect"
+            and not clipped
+            and "line-colour" in (el.get("class") or "").split()
+            and float(el.get("height", 0)) >= 0.4 * view_height
+        ):
+            left = float(el.get("x", 0))
+            bodies.add(tuple(sorted((round(x(left)), round(x(left + float(el.get("width", 0))))))))  # type: ignore[arg-type]
         if tag == "circle":
             circles.append((x(float(el.get("cx", 0))), float(el.get("r", 0))))
         elif tag == "rect" and (el.get("fill") or "").lower() == "#3a3a3a" and el.get("stroke"):
@@ -111,13 +125,13 @@ def read_side_view(svg: Path, road: bool) -> SideView:
         elif tag == "use":
             target = ids.get((el.get("href") or el.get(XLINK_HREF) or "#")[1:])
             if target is not None:
-                walk(target, (m[0], x(float(el.get("x", 0)))))
+                walk(target, (m[0], x(float(el.get("x", 0)))), clipped)
             return
         for child in el:
-            walk(child, m)
+            walk(child, m, clipped)
 
     walk(root, (1.0, 0.0))
-    body = _merge(sorted(s for s in sections if s[1] - s[0] > 1500))
+    body = _merge(sorted(s for s in sections | bodies if s[1] - s[0] > 1500))
     r_max = max((r for _, r in circles), default=0)
     wheels = sorted({round(cx) for cx, r in circles if r >= 0.6 * r_max})
     width = float((root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[2])

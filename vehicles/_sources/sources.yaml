@@ -93,6 +93,26 @@
   checked_via: direct
   kind: primary
   note: Dimensioned side and plan diagram of the 40 m version, read 2026-12-22.
+- id: assets-new-siemens-c-reference-for-the-siemens-ice-4-13-car-c
+  title: Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view
+  publisher: assets.new.siemens.com
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: assets-new-siemens-c-reference-for-the-siemens-velaro-e-ave-s
+  title: Reference for the Siemens Velaro E (AVE S-103) (8-car) side view
+  publisher: assets.new.siemens.com
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com
@@ -135,6 +155,16 @@
   kind: primary
   date: '2023-03-20'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4
+  title: Reference for the CRRC CR400AF (8-car (4M4T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon
   title: XMQ6127 to be launched in the U.K soon
   publisher: ChinaBuses.com
@@ -237,6 +267,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: en-wikipedia-org-reference-for-the-crrc-crh380a-8-car-6m2
+  title: Reference for the CRRC CRH380A (8-car (6M2T)) side view
+  publisher: en.wikipedia.org
+  url: https://en.wikipedia.org/wiki/China_Railway_CRH380A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: none
+  kind: secondary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: en-wikipedia-org-reference-for-the-crrc-crh6a-8-car-4m4t
+  title: Reference for the CRRC CRH6A (8-car (4M4T)) side view
+  publisher: en.wikipedia.org
+  url: https://en.wikipedia.org/wiki/China_Railway_CRH6
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: none
+  kind: secondary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: en-wikipedia-org-yarra-trams-melbourne
   title: Yarra Trams (Melbourne)
   publisher: en.wikipedia.org
@@ -299,6 +349,16 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: fsitaliane-it-reference-for-the-hitachi-frecciarossa-1
+  title: Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view
+  publisher: fsitaliane.it
+  url: https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: higer-ireland-azure-12
   title: Azure 12
   publisher: Higer Ireland (distributor)
@@ -764,6 +824,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: mobility-siemens-com-reference-for-the-siemens-venture-via-ra
+  title: 'Reference for the Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) side view'
+  publisher: mobility.siemens.com
+  url: https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: mobsimlab-project-ow-estimates-supplied-by-the-project-owner
   title: Estimates supplied by the project owner
   publisher: MobSimLab project owner
@@ -806,6 +876,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: railmagazine-com-reference-for-the-siemens-class-185-3-ca
+  title: Reference for the Siemens Class 185 (3-car) side view
+  publisher: railmagazine.com
+  url: https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: railway-gazette-inte-crrc-rolls-out-tram-equipped-with-automa
   title: CRRC rolls out tram equipped with automatic train control
   publisher: Railway Gazette International
@@ -1258,17 +1338,6 @@
   checked_via: search-snippet
   kind: primary
   note: Access height read from a search-result extract of the document, 2026-11-16.
-- id: stadler-rail-flirt-akku-for-nah-sh-data-sheet
-  title: FLIRT Akku for NAH.SH (data sheet)
-  publisher: Stadler Rail
-  url: https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Section lengths and bogie centres measured from the side elevation in the data sheet, scaled to the published
-    length.
 - id: stadler-smile-electric-high-speed-multiple-unit
   title: SMILE electric high-speed multiple unit – SBB, Switzerland
   publisher: Stadler
@@ -1301,6 +1370,26 @@
   kind: primary
   date: '2020'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: stadlerrail-com-reference-for-the-stadler-flirt-akku-nah
+  title: Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view
+  publisher: stadlerrail.com
+  url: https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: stadlerrail-com-reference-for-the-stadler-kiss-sbb-ir-ki
+  title: Reference for the Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) side view
+  publisher: stadlerrail.com
+  url: https://stadlerrail.com/solutions/references/kiss-sbb-ir
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: stoag-stadtwerke-obe-technical-data-electric-buses
   title: Technical data (electric buses)
   publisher: STOAG Stadtwerke Oberhausen GmbH
@@ -1372,16 +1461,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: transport-for-london-rolling-stock-data-sheet-2009-tube-stock
-  title: Rolling Stock Data Sheet, 2009 Tube Stock, Victoria line (January 2011)
-  publisher: Transport for London
-  url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: transport-for-london-s-stock-information-sheet-july-2010
   title: S Stock information sheet (July 2010)
   publisher: Transport for London
@@ -1474,6 +1553,16 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: vialibre-ffe-com-reference-for-the-talgo-avril-renfe-clas
+  title: Reference for the Talgo AVRIL (Renfe class 106 (standard gauge)) side view
+  publisher: vialibre-ffe.com
+  url: https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ
   title: Hybrid Tram Train Citylink, Chemnitz, Germany (data sheet 757/01-09/12)
   publisher: Vossloh Kiepe
@@ -1515,6 +1604,16 @@
   checked_via: direct
   kind: secondary
   note: Read from the document, 2026-12-22.
+- id: wikipedia-com-reference-for-the-hitachi-class-800-0-5
+  title: Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view
+  publisher: wikipedia.com
+  url: https://www.wikipedia.com/wiki/BR_Class_800
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: wikipedia-coradia-polyvalent
   title: Coradia Polyvalent
   publisher: Wikipédia (French)

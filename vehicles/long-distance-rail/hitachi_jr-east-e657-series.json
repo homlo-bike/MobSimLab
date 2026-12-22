@@ -82,6 +82,96 @@
       "sources": [
         "wp-e657-series"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.875,
+          "wheels": [
+            3.7,
+            17.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.55,
+          "wheels": [
+            2.875,
+            16.675
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 20.875,
+          "wheels": [
+            3.375,
+            17.175
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-e657-series"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A."
     }
   },
   "doorsPerSide": {

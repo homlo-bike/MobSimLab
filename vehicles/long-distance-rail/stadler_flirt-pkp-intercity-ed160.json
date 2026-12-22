@@ -65,38 +65,14 @@
     "sections": {
       "value": [
         {
-          "length": 22.9,
+          "length": 22.7,
           "wheels": [
             5.4
           ],
           "joint": "jacobs"
         },
         {
-          "length": 17.1,
-          "wheels": [],
-          "joint": "jacobs"
-        },
-        {
-          "length": 17.6,
-          "wheels": [],
-          "joint": "jacobs"
-        },
-        {
-          "length": 18.85,
-          "wheels": [
-            15.2
-          ],
-          "joint": "coupler"
-        },
-        {
-          "length": 18.8,
-          "wheels": [
-            3.4
-          ],
-          "joint": "jacobs"
-        },
-        {
-          "length": 17.4,
+          "length": 16.7,
           "wheels": [],
           "joint": "jacobs"
         },
@@ -106,9 +82,33 @@
           "joint": "jacobs"
         },
         {
-          "length": 23.05,
+          "length": 18.45,
           "wheels": [
-            17.65
+            15.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 18.4,
+          "wheels": [
+            3.2
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 17.0,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 16.8,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 22.85,
+          "wheels": [
+            17.45
           ]
         }
       ],
@@ -118,7 +118,7 @@
       "sources": [
         "stadler-flirt-for-pkp-intercity-vehicle-data"
       ],
-      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html."
     }
   },
   "doorsPerSide": {

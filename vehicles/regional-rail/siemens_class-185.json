@@ -83,6 +83,40 @@
       "sources": [
         "wp-british-rail-class-185"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.534,
+          "wheels": [
+            3.5,
+            20.034
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.309,
+          "wheels": [
+            3.5,
+            19.809
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.534,
+          "wheels": [
+            3.5,
+            20.034
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "railmagazine-com-reference-for-the-siemens-class-185-3-ca"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "seats": {

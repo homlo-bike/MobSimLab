@@ -70,6 +70,120 @@
       "sources": [
         "wp-de-ice-4"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 28.575,
+          "wheels": [
+            5.2,
+            24.275
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.15,
+          "wheels": [
+            4.3,
+            23.85
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 28.575,
+          "wheels": [
+            4.3,
+            23.375
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "assets-new-siemens-c-reference-for-the-siemens-ice-4-13-car-c"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "seats": {

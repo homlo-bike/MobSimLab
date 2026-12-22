@@ -65,16 +65,16 @@
     "sections": {
       "value": [
         {
-          "length": 22.85,
+          "length": 22.65,
           "wheels": [
             5.45
           ],
           "joint": "jacobs"
         },
         {
-          "length": 22.85,
+          "length": 22.65,
           "wheels": [
-            17.4
+            17.2
           ]
         }
       ],
@@ -82,9 +82,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "stadler-rail-flirt-akku-for-nah-sh-data-sheet"
+        "stadlerrail-com-reference-for-the-stadler-flirt-akku-nah"
       ],
-      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh."
     }
   },
   "doorsPerSide": {

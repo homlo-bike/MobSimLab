@@ -52,6 +52,96 @@
       "sources": [
         "wp-talgo-avril"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.675,
+          "wheels": [
+            5.8,
+            18.375
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 12.55,
+          "wheels": [
+            0.275
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 12.55,
+          "wheels": [
+            12.275
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.675,
+          "wheels": [
+            4.3,
+            16.875
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "vialibre-ffe-com-reference-for-the-talgo-avril-renfe-clas"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article."
     }
   },
   "seats": {

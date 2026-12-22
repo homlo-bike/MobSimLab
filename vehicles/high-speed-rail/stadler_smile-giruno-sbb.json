@@ -75,61 +75,61 @@
     "sections": {
       "value": [
         {
-          "length": 22.25,
+          "length": 22.025,
           "wheels": [
             5.5
           ],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 17.5,
+          "length": 17.05,
           "wheels": [],
           "joint": "jacobs"
         },
         {
-          "length": 22.25,
+          "length": 22.025,
           "wheels": [
-            16.75
+            16.525
           ]
         }
       ],
@@ -137,9 +137,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "stadler-smile-electric-high-speed-multiple-unit"
+        "wp-sbb-rabe-501"
       ],
-      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://de.wikipedia.org/wiki/SBB_RABe_501."
     }
   },
   "doorClearWidth": {

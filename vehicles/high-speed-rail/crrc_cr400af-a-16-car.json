@@ -52,6 +52,144 @@
       "sources": [
         "wp-china-railway-cr400af"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 27.664,
+          "wheels": [
+            6.9,
+            24.4
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.084,
+          "wheels": [
+            3.792,
+            21.292
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 27.664,
+          "wheels": [
+            3.264,
+            20.764
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "seats": {

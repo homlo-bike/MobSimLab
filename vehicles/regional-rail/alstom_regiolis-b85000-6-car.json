@@ -53,6 +53,54 @@
       "sources": [
         "wikipedia-coradia-polyvalent"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.179,
+          "wheels": [
+            3.0
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 16.343,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 16.343,
+          "wheels": [
+            13.868
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.343,
+          "wheels": [
+            2.475
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 16.343,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 21.179,
+          "wheels": [
+            18.179
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-coradia-polyvalent"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorClearWidth": {

@@ -72,6 +72,80 @@
       "sources": [
         "wp-frecciarossa-1000"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 26.537,
+          "wheels": [
+            5.6,
+            23.1
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.238,
+          "wheels": [
+            3.369,
+            20.869
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.238,
+          "wheels": [
+            3.369,
+            20.869
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.238,
+          "wheels": [
+            3.369,
+            20.869
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.238,
+          "wheels": [
+            3.369,
+            20.869
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.238,
+          "wheels": [
+            3.369,
+            20.869
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.238,
+          "wheels": [
+            3.369,
+            20.869
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.537,
+          "wheels": [
+            3.437,
+            20.937
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "fsitaliane-it-reference-for-the-hitachi-frecciarossa-1"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf, https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.ferrovie.it/portale/articoli/782/pdf."
     }
   },
   "seats": {

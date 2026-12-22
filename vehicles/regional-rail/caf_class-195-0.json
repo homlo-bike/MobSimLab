@@ -52,6 +52,32 @@
       "sources": [
         "wp-british-rail-class-195"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.8,
+          "wheels": [
+            3.6,
+            20.2
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.8,
+          "wheels": [
+            3.6,
+            20.2
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-british-rail-class-195"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/British_Rail_Class_331."
     }
   },
   "doorsPerSide": {
