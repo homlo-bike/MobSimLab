@@ -118,3 +118,33 @@ describe("area facts (#140 step 3)", () => {
     expect(countryShares([sea])).toEqual([]);
   });
 });
+
+describe("terrain heights held in memory", () => {
+  it("asks the shared store only for heights it has not seen, and keeps those it puts", async () => {
+    const asked: string[][] = [];
+    const store = {
+      used: async (_p: string, _k: string, keys: readonly string[]) => {
+        asked.push([...keys]);
+        return new Map(keys.filter((k) => k !== "c").map((k) => [k, `h${k}`] as [string, string]));
+      },
+      adopt: async () => new Map<string, string>(),
+      keep: async () => {},
+    };
+    const c = new ProjectDataCache(undefined, store as never);
+    expect([...(await c.getMany(P, "height", ["a", "b", "c"]))]).toEqual([
+      ["a", "ha"],
+      ["b", "hb"],
+    ]);
+    await c.putMany(P, "height", [["c", "hc"]]);
+    expect(Object.fromEntries(await c.getMany(P, "height", ["a", "b", "c", "d"]))).toEqual({
+      a: "ha",
+      b: "hb",
+      c: "hc",
+      d: "hd",
+    });
+    expect(asked).toEqual([["a", "b", "c"], ["d"]]);
+    // Another project does not see them.
+    await c.getMany("22222222-2222-4222-8222-222222222222", "height", ["a"]);
+    expect(asked.at(-1)).toEqual(["a"]);
+  });
+});

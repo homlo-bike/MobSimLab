@@ -179,7 +179,9 @@ export class SharedDataStore {
         INSERT INTO project.data_use (project_id, kind, key, shared_id)
         SELECT ${projectId}::uuid, ${kind}, e.key, e.shared_id
         FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, id]) => id)}::bigint[]) AS e (key, shared_id)
-        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id`.execute(this.db);
+        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id
+        -- A pointer that already points there is left alone: rewriting it cost a row version and its triggers.
+        WHERE project.data_use.shared_id IS DISTINCT FROM excluded.shared_id`.execute(this.db);
     }
   }
 
