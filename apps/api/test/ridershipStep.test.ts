@@ -123,4 +123,11 @@ describe("the dwell plan a simulation sends with Ridership on", () => {
       false,
     );
   });
+
+  it("drops a plan it cannot take instead of refusing the simulation", () => {
+    expect(takenDwellPlan(undefined)).toBeUndefined();
+    expect(takenDwellPlan(plan)).toEqual(plan);
+    expect(takenDwellPlan({ ...plan, lines: [{ ...line, usual_s: -1 }] })).toBeUndefined();
+    expect(takenDwellPlan("not a plan")).toBeUndefined();
+  });
 });
