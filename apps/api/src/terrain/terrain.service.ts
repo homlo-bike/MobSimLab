@@ -307,12 +307,16 @@ export class TerrainService {
         ...new Set(want.map((i) => heightTileKey(points[i]!))),
       ]);
       for (const [key, body] of tileHits) tiles.set(key, parseHeightTile(body));
-      let found = tileHits.size > 0;
+      // Only a height taken from a tile counts as kept GLO-30, not a tile that holds none of these points.
+      let found = false;
       const left: number[] = [];
       for (const i of want) {
         const h = tiles.get(heightTileKey(points[i]!))?.get(heightKey(points[i]!));
-        if (h !== undefined) values[i] = h;
-        else left.push(i);
+        if (h === undefined) left.push(i);
+        else {
+          values[i] = h;
+          found = true;
+        }
       }
       if (left.length) {
         const hits = await this.kept.getMany(projectId, "height", [
