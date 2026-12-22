@@ -1218,6 +1218,7 @@ export function RailwayEditor({
       empty: true,
       vehiclesOff,
       electrification: view?.params.electrification,
+      params: (m) => view?.modes[m]?.params,
     });
     setDoc(d);
     setDraft(null);
