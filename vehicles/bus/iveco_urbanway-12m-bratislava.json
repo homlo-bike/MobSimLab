@@ -79,6 +79,24 @@
       "sources": [
         "imhd-sk-iveco-urbanway-12m-vehicle-type-descript"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.723,
+            8.843
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "imhd-sk-iveco-urbanway-12m-vehicle-type"
+      ],
+      "rationale": "Wheelbase 6 120 mm (imhd.sk); front overhang 2 723 mm from the Iveco Urbanway 12 m Euro VI sheet (ivecocr.cz, read through a search-result extract, host not reachable here)."
     }
   },
   "doorsPerSide": {

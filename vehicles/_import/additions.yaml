@@ -690,3 +690,51 @@ yutong-zk6890hg:
     kind: primary
     checked_via: direct
     note: Read from the product page, 2026-12-22.
+pesa-swing-120na-warsaw:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No maker drawing was found. Section lengths and bogie centres were measured on rectified side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/) against the 30.12 m length, good to about 0.3 m. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
+  value:
+  - {length: 5.76, wheels: [3.935], joint: articulation}
+  - {length: 6.43, wheels: [], joint: articulation}
+  - {length: 3.87, wheels: [2.03], joint: articulation}
+  - {length: 6.44, wheels: [], joint: articulation}
+  - {length: 5.62, wheels: [2.245]}
+  source:
+    url: "https://transphoto.org/photo/1295004/"
+    title: "Reference for the PESA Swing (120Na Warsaw) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+iveco-crossway-le-line-12m-arriva-bratislava:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 725 mm, wheelbase 6 030 mm, rear overhang 3 295 mm (12 050 mm)."
+  value:
+  - {length: 12.05, wheels: [2.725, 8.755]}
+  source:
+    url: "https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf"
+    title: "Crossway LE Line diesel C9/T7 10.8/12/13 m (technical sheet)"
+    publisher: "Iveco Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment."
+iveco-urbanway-12m-bratislava:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 120 mm (imhd.sk); front overhang 2 723 mm from the Iveco Urbanway 12 m Euro VI sheet (ivecocr.cz, read through a search-result extract, host not reachable here)."
+  value:
+  - {length: 12.0, wheels: [2.723, 8.843]}
+  source:
+    url: "https://imhd.sk/ba/vehicle-type-description/790/Iveco-Urbanway-12M"
+    title: "Iveco Urbanway 12M (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
