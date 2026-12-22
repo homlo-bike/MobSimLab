@@ -207,10 +207,11 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; bogies under the two end sections (four axles) with the low-floor middle section suspended, as the published 50% low floor suggests. Where the livery colours go is assumed. Items 3 to 6, 8 and 9 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: three body sections, a long low-floor middle section hung between two short end sections; raked, rounded cab ends with a wrap-round windscreen, a separate tall cab side window, a small mirror and a white bumper strip; on each side one single-leaf door just behind one cab (diagonally opposite on the other side, so the other end shows a narrow window in its place), and two double doors at the ends of the middle section with two windows between; two large windows over each end bogie; wide concertina bellows; skirts almost to rail level that hide the bogies (one bogie under each end section, four axles); low roof equipment covers, a single-arm pantograph on end section A and an HVAC unit over cab B; a light stripe at bumper height. Section, door and window positions are measured from side-on photos of Tacoma Link 1003 and Portland Streetcar 001. Assumed: the door thresholds all at the catalogue's 350 mm (the end-section doors may have a step inside), the bogie positions (read from where the wheels show below the skirts) and the stripe's tint.",
     "references": [
-      "https://en.wikipedia.org/wiki/%C5%A0koda_10_T",
-      "https://en.wikipedia.org/wiki/Portland_Streetcar"
+      "https://commons.wikimedia.org/wiki/File:Tacoma_Link_crosses_S_15th_Street.jpg",
+      "https://commons.wikimedia.org/wiki/File:Portland_Streetcar_%C5%A0koda-Inekon_10T_car_001_in_2019.jpg",
+      "https://en.wikipedia.org/wiki/%C5%A0koda_10_T"
     ],
     "review": {
       "result": "approved",

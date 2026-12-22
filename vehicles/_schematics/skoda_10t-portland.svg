@@ -1,76 +1,82 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20130 3440">
 <title>Škoda 10 T (Portland Streetcar / Tacoma Link)</title>
+<g transform="translate(0 3440)">
 <defs>
-<clipPath id="skoda_10t-portland-c0"><path d="M250,3190 L60,2740 L0,2340 C80,1140 270,700 900,300 L7200,300 L7200,3190 Z"/></clipPath>
-<clipPath id="skoda_10t-portland-c1"><path d="M7600,3190 L7600,300 L12530,300 L12530,3190 Z"/></clipPath>
-<clipPath id="skoda_10t-portland-c2"><path d="M12930,3190 L12930,300 L19230,300 C19860,700 20050,1140 20130,2340 L20070,2740 L19880,3190 Z"/></clipPath>
+<clipPath id="skoda_10t-portland-a"><path d="M300,-250 L70,-430 L0,-560 L0,-760 L40,-900 L330,-2700 C390,-2950 520,-3130 800,-3150 L5907,-3150 L5907,-250 Z"/></clipPath>
+<clipPath id="skoda_10t-portland-m"><path d="M6608,-250 L6608,-3150 L13522,-3150 L13522,-250 Z"/></clipPath>
+<clipPath id="skoda_10t-portland-b"><path d="M14223,-250 L14223,-3150 L19330,-3150 C19610,-3130 19740,-2950 19800,-2700 L20090,-900 L20130,-760 L20130,-560 L20060,-430 L19830,-250 Z"/></clipPath>
 </defs>
-<rect x="7200" y="450" width="400" height="2540" fill="#444444"/>
-<line x1="7200" y1="2990" x2="7200" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="7280" y1="2990" x2="7280" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="7360" y1="2990" x2="7360" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="7440" y1="2990" x2="7440" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="7520" y1="2990" x2="7520" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="7600" y1="2990" x2="7600" y2="450" stroke="#222222" stroke-width="18"/>
-<rect x="12530" y="450" width="400" height="2540" fill="#444444"/>
-<line x1="12530" y1="2990" x2="12530" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="12610" y1="2990" x2="12610" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="12690" y1="2990" x2="12690" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="12770" y1="2990" x2="12770" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="12850" y1="2990" x2="12850" y2="450" stroke="#222222" stroke-width="18"/>
-<line x1="12930" y1="2990" x2="12930" y2="450" stroke="#222222" stroke-width="18"/>
-<g clip-path="url(#skoda_10t-portland-c0)">
-<rect x="-100" y="300" width="7400" height="2990" class="line-colour" fill="#C8102E"/>
-<rect x="-100" y="300" width="2200" height="2990" fill="#0072CE"/>
-<rect x="1350" y="900" width="3850" height="990" rx="80" fill="#1f2a36"/>
-<line x1="3275" y1="900" x2="3275" y2="1890" class="line-colour-stroke" stroke="#C8102E" stroke-width="70"/>
-<path d="M-50,2290 C60,1140 250,650 1000,450 L1250,450 L1250,2290 Z" fill="#1f2a36"/>
-<rect x="-100" y="2990" width="7400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<!-- running gear: one motor bogie under each end section, low-floor middle section suspended -->
+<rect x="2850" y="-700" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3250" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3250" cy="-300" r="110" fill="#8a8a8a"/>
+<circle cx="5050" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5050" cy="-300" r="110" fill="#8a8a8a"/>
+<rect x="14680" y="-700" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="15080" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15080" cy="-300" r="110" fill="#8a8a8a"/>
+<circle cx="16880" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="16880" cy="-300" r="110" fill="#8a8a8a"/>
+<!-- concertina bellows at the two joints -->
+<rect x="5907" y="-2990" width="701" height="2690" fill="#444444"/>
+<path d="M5990,-2990V-300M6080,-2990V-300M6170,-2990V-300M6260,-2990V-300M6350,-2990V-300M6440,-2990V-300M6530,-2990V-300" stroke="#222222" stroke-width="18"/>
+<rect x="13522" y="-2990" width="701" height="2690" fill="#444444"/>
+<path d="M13605,-2990V-300M13695,-2990V-300M13785,-2990V-300M13875,-2990V-300M13965,-2990V-300M14055,-2990V-300M14145,-2990V-300" stroke="#222222" stroke-width="18"/>
+<!-- end section A: raked cab, wrap-round windscreen, cab side window, narrow window where the far side has its door, two windows over the bogie -->
+<g clip-path="url(#skoda_10t-portland-a)">
+<rect x="-50" y="-3200" width="6000" height="3000" class="line-colour" fill="#c8102e"/>
+<rect x="1720" y="-780" width="4200" height="160" fill="#ffffff" fill-opacity="0.45"/>
+<path d="M-50,-650 L1720,-650 L1720,-450 L-50,-450 Z" fill="#f2f2f2"/>
+<path d="M120,-1150 L330,-2560 C370,-2760 430,-2860 520,-2880 L580,-2880 L580,-1150 Z" fill="#1f2a36"/>
+<rect x="620" y="-2440" width="900" height="1070" rx="70" fill="#1f2a36"/>
+<rect x="1720" y="-2400" width="800" height="1030" rx="70" fill="#1f2a36"/>
+<rect x="2680" y="-2400" width="1320" height="1030" rx="70" fill="#1f2a36"/>
+<rect x="4140" y="-2400" width="1360" height="1030" rx="70" fill="#1f2a36"/>
 </g>
-<path d="M250,3190 L60,2740 L0,2340 C80,1140 270,700 900,300 L7200,300 L7200,3190 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="2000" y="160" width="2600" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="5250" y="1040" width="1300" height="2050" fill="#3a4656"/>
-<rect x="5290" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="5940" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="5900" y1="3090" x2="5900" y2="1040" stroke="#111111" stroke-width="25"/>
-<rect x="5190" y="3050" width="1420" height="40" fill="#e8b400"/>
-<rect x="1700" y="2740" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2100" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2100" cy="3140" r="111" fill="#8a8a8a"/>
-<circle cx="3900" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3900" cy="3140" r="111" fill="#8a8a8a"/>
-<g clip-path="url(#skoda_10t-portland-c1)">
-<rect x="7500" y="300" width="5130" height="2990" class="line-colour" fill="#C8102E"/>
-<rect x="7850" y="900" width="1715" height="1290" rx="80" fill="#1f2a36"/>
-<rect x="10965" y="900" width="1315" height="1290" rx="80" fill="#1f2a36"/>
-<rect x="7500" y="2990" width="5130" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M300,-250 L70,-430 L0,-560 L0,-760 L40,-900 L330,-2700 C390,-2950 520,-3130 800,-3150 L5907,-3150 L5907,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="590" y="-2380" width="90" height="300" fill="#1f2a36"/>
+<!-- middle section: two double sliding-plug doors with two windows between -->
+<g clip-path="url(#skoda_10t-portland-m)">
+<rect x="6550" y="-3200" width="7030" height="3000" class="line-colour" fill="#c8102e"/>
+<rect x="6550" y="-780" width="7030" height="160" fill="#ffffff" fill-opacity="0.45"/>
+<rect x="8700" y="-2400" width="1300" height="1030" rx="70" fill="#1f2a36"/>
+<rect x="10130" y="-2400" width="1300" height="1030" rx="70" fill="#1f2a36"/>
 </g>
-<path d="M7600,3190 L7600,300 L12530,300 L12530,3190 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="9415" y="1040" width="1300" height="2050" fill="#3a4656"/>
-<rect x="9455" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="10105" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="10065" y1="3090" x2="10065" y2="1040" stroke="#111111" stroke-width="25"/>
-<rect x="9355" y="3050" width="1420" height="40" fill="#e8b400"/>
-<rect x="9165" y="180" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M9465,180 L11065,120 L9865,40 M9065,30 L11365,30" fill="none" stroke="#222222" stroke-width="50"/>
-<g clip-path="url(#skoda_10t-portland-c2)">
-<rect x="12830" y="300" width="7400" height="2990" class="line-colour" fill="#C8102E"/>
-<rect x="17930" y="300" width="2200" height="2990" fill="#0072CE"/>
-<rect x="15130" y="900" width="3650" height="990" rx="80" fill="#1f2a36"/>
-<line x1="16955" y1="900" x2="16955" y2="1890" class="line-colour-stroke" stroke="#C8102E" stroke-width="70"/>
-<path d="M20180,2290 C20070,1140 19880,650 19130,450 L18880,450 L18880,2290 Z" fill="#1f2a36"/>
-<rect x="12830" y="2990" width="7400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M6608,-250 L6608,-3150 L13522,-3150 L13522,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<!-- end section B: mirror of A, with the single door behind the cab on this side -->
+<g clip-path="url(#skoda_10t-portland-b)">
+<rect x="14180" y="-3200" width="6000" height="3000" class="line-colour" fill="#c8102e"/>
+<rect x="14180" y="-780" width="3440" height="160" fill="#ffffff" fill-opacity="0.45"/>
+<path d="M18410,-650 L20180,-650 L20180,-450 L18410,-450 Z" fill="#f2f2f2"/>
+<path d="M20010,-1150 L19800,-2560 C19760,-2760 19700,-2860 19610,-2880 L19550,-2880 L19550,-1150 Z" fill="#1f2a36"/>
+<rect x="18610" y="-2440" width="900" height="1070" rx="70" fill="#1f2a36"/>
+<rect x="14630" y="-2400" width="1360" height="1030" rx="70" fill="#1f2a36"/>
+<rect x="16130" y="-2400" width="1320" height="1030" rx="70" fill="#1f2a36"/>
 </g>
-<path d="M12930,3190 L12930,300 L19230,300 C19860,700 20050,1140 20130,2340 L20070,2740 L19880,3190 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="15530" y="160" width="2600" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="13580" y="1040" width="1300" height="2050" fill="#3a4656"/>
-<rect x="13620" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="14270" y="1080" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="14230" y1="3090" x2="14230" y2="1040" stroke="#111111" stroke-width="25"/>
-<rect x="13520" y="3050" width="1420" height="40" fill="#e8b400"/>
-<rect x="15830" y="2740" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="16230" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="16230" cy="3140" r="111" fill="#8a8a8a"/>
-<circle cx="18030" cy="3140" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="18030" cy="3140" r="111" fill="#8a8a8a"/>
+<path d="M14223,-250 L14223,-3150 L19330,-3150 C19610,-3130 19740,-2950 19800,-2700 L20090,-900 L20130,-760 L20130,-560 L20060,-430 L19830,-250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="19450" y="-2380" width="90" height="300" fill="#1f2a36"/>
+<!-- doors -->
+<rect x="7010" y="-2430" width="1560" height="2080" fill="#3a4656"/>
+<rect x="7030" y="-2410" width="760" height="2040" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="7790" y="-2410" width="760" height="2040" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="7130" y="-2280" width="560" height="1560" rx="40" fill="#1f2a36"/>
+<rect x="7890" y="-2280" width="560" height="1560" rx="40" fill="#1f2a36"/>
+<line x1="7790" x2="7790" y1="-2430" y2="-350" stroke="#111111" stroke-width="25"/>
+<rect x="7010" y="-350" width="1560" height="40" fill="#e8b400"/>
+<rect x="11557" y="-2430" width="1560" height="2080" fill="#3a4656"/>
+<rect x="11577" y="-2410" width="760" height="2040" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="12337" y="-2410" width="760" height="2040" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11677" y="-2280" width="560" height="1560" rx="40" fill="#1f2a36"/>
+<rect x="12437" y="-2280" width="560" height="1560" rx="40" fill="#1f2a36"/>
+<line x1="12337" x2="12337" y1="-2430" y2="-350" stroke="#111111" stroke-width="25"/>
+<rect x="11557" y="-350" width="1560" height="40" fill="#e8b400"/>
+<rect x="17620" y="-2430" width="780" height="2080" fill="#3a4656"/>
+<rect x="17640" y="-2410" width="740" height="2040" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="17740" y="-2280" width="540" height="1560" rx="40" fill="#1f2a36"/>
+<rect x="17620" y="-350" width="780" height="40" fill="#e8b400"/>
+<!-- roof: low equipment covers, single-arm pantograph on end section A, HVAC unit over cab B -->
+<rect x="900" y="-3270" width="4700" height="120" rx="40" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<rect x="7000" y="-3250" width="6100" height="100" rx="40" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<polygon points="15100,-3150 15250,-3270 16850,-3270 17000,-3150" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<polygon points="17300,-3150 17450,-3380 18750,-3380 18900,-3150" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<rect x="3300" y="-3310" width="1200" height="40" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<path d="M4350,-3310 L3450,-3385 L4250,-3415" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="3950" y="-3435" width="560" height="30" fill="#222222"/>
+</g>
 </svg>
