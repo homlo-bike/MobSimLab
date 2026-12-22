@@ -77,6 +77,73 @@ describe("project data cache (#140 step 4)", () => {
     expect(dem.elevation).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps live heights a tile at a time, not a row a point (Syria, 22 Dec)", async () => {
+    const dem = { elevation: vi.fn(async (lon: number) => Math.round(lon * 1000)) };
+    const { c, rows } = memoryCache();
+    const imported = {
+      heights: vi.fn(async (_p: string, pts: unknown[]) => ({
+        values: pts.map(() => undefined),
+        sources: [],
+      })),
+    };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, undefined, c);
+    // 50 points about 30 m apart along a railway: two 0.01° tiles.
+    const pts: [number, number][] = Array.from({ length: 50 }, (_, i) => [36.995 + i * 0.0003, 35.3]);
+    const first = await terrain.heights(pts, P);
+    expect(first.live).toBe(50);
+    expect([...rows.keys()].sort()).toEqual([`${P}|height|t:3699,3530`, `${P}|height|t:3700,3530`]);
+    // A point added later goes into its tile with the heights it held.
+    await terrain.heights([[37.0099, 35.3]], P);
+    expect(rows.size).toBe(2);
+    const again = await terrain.heights([...pts, [37.0099, 35.3]], P);
+    expect(again.live).toBe(0);
+    expect(again.values).toEqual([...first.values, 37010]);
+    expect(dem.elevation).toHaveBeenCalledTimes(51);
+  });
+
+  it("keeps the heights of two requests adding to the same tile at once", async () => {
+    const dem = { elevation: vi.fn(async (lon: number) => Math.round(lon * 1000)) };
+    const { c, rows } = memoryCache();
+    const imported = {
+      heights: vi.fn(async (_p: string, pts: unknown[]) => ({
+        values: pts.map(() => undefined),
+        sources: [],
+      })),
+    };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, undefined, c);
+    await Promise.all([terrain.heights([[37.001, 35.301]], P), terrain.heights([[37.002, 35.302]], P)]);
+    expect(Object.keys(JSON.parse(rows.get(`${P}|height|t:3700,3530`)!)).sort()).toEqual([
+      "37.00100,35.30100",
+      "37.00200,35.30200",
+    ]);
+  });
+
+  it("still reads heights kept a point at a time, and moves them into their tile", async () => {
+    const dem = { elevation: vi.fn(async () => 1) };
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${P}|height|7.20000,50.20000`, "");
+    const imported = {
+      heights: vi.fn(async (_p: string, pts: unknown[]) => ({
+        values: pts.map(() => undefined),
+        sources: [],
+      })),
+    };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, undefined, c);
+    const h = await terrain.heights(
+      [
+        [7.1, 50.1],
+        [7.2, 50.2],
+      ],
+      P,
+    );
+    expect(h.values).toEqual([71, null]);
+    expect(h.live).toBe(0);
+    expect(dem.elevation).not.toHaveBeenCalled();
+    expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({ "7.10000,50.10000": 71 });
+    expect(JSON.parse(rows.get(`${P}|height|t:720,5020`)!)).toEqual({ "7.20000,50.20000": null });
+  });
+
   it("fetches without a project, and keeps nothing", async () => {
     const { c, rows } = memoryCache();
     const fetch = vi.fn(async () => "x");

@@ -131,6 +131,33 @@ export interface TileAsk {
 /** Purpose: the cache key of a point: lon,lat to 5 decimals (about a metre). */
 const heightKey = (p: LonLat) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`;
 
+/** Size of the tiles live heights are kept in, in units of 1e-5 degree: 0.01° (about 1 km). */
+const HEIGHT_TILE_UNITS = 1000;
+
+/**
+ * Purpose: the cache key of the tile a point's height is kept in ("t:" and its south-west corner counted in
+ * 0.01° tiles), worked out from the point's own key, so two points with the same key are always in the same tile.
+ */
+export const heightTileKey = (p: LonLat) => {
+  const [lon, lat] = heightKey(p).split(",");
+  // A 5-decimal number times 1e5 rounds to its exact whole number of units.
+  const cell = (s: string) => Math.floor(Math.round(Number(s) * 1e5) / HEIGHT_TILE_UNITS);
+  return `t:${cell(lon!)},${cell(lat!)}`;
+};
+
+/** Purpose: a kept tile's heights by point key (a JSON object of heights, null where there is no data). */
+function parseHeightTile(body: string): Map<string, number | null> {
+  const out = new Map<string, number | null>();
+  try {
+    const o = JSON.parse(body) as Record<string, unknown>;
+    for (const [k, v] of Object.entries(o))
+      if (v === null || (typeof v === "number" && Number.isFinite(v))) out.set(k, v);
+  } catch {
+    // A tile that cannot be read is a miss: its heights are read live and kept again.
+  }
+  return out;
+}
+
 /**
  * Purpose: the source to show next to a result: the least accurate of those used (C-09 shows the accuracy
  * next to every gradient, so a mixed result shows the worst), else GLO-30.
@@ -154,6 +181,8 @@ export class TerrainService {
   private readonly turns = new Turns(HEIGHTS_AT_ONCE);
   /** Heights of rail engine terrain tiles by project and tile, least recently used first (NaN: no data). */
   private readonly keptTiles = new Map<string, Float64Array>();
+  /** The tile writes under way, by project: one at a time, so none overwrites heights another just added. */
+  private readonly tileWrites = new Map<string, Promise<void>>();
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -223,6 +252,35 @@ export class TerrainService {
     return this.turns.run(() => this.heightsNow(points, projectId));
   }
 
+  /**
+   * Purpose: add heights to the project's kept tiles: one row a tile, not one a point (a row a point made 18 million
+   * rows on the Webtop, and keeping one request's heights took 15 to 44 s, 22 Dec). Each tile is read again and
+   * kept whole with the new heights added, one project at a time, so two requests adding to the same tile at once
+   * both keep theirs.
+   */
+  private keepTiles(projectId: string, added: Map<string, Map<string, number | null>>): Promise<void> {
+    const kept = this.kept!;
+    const run = async () => {
+      const now = await kept.getMany(projectId, "height", [...added.keys()]);
+      await kept.putMany(
+        projectId,
+        "height",
+        [...added].map(([t, heights]) => {
+          const tile = now.has(t) ? parseHeightTile(now.get(t)!) : new Map<string, number | null>();
+          for (const [k, h] of heights) tile.set(k, h);
+          return [t, JSON.stringify(Object.fromEntries(tile))];
+        }),
+      );
+    };
+    const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(run, run);
+    const done = next.catch(() => {});
+    this.tileWrites.set(projectId, done);
+    void done.then(() => {
+      if (this.tileWrites.get(projectId) === done) this.tileWrites.delete(projectId);
+    });
+    return next;
+  }
+
   /** Purpose: `heights` once it is this request's turn. */
   private async heightsNow(points: LonLat[], projectId?: string): Promise<Heights> {
     const values: Array<number | null | undefined> = new Array(points.length).fill(undefined);
@@ -232,17 +290,44 @@ export class TerrainService {
       r.values.forEach((v, i) => (values[i] = v));
       sources.push(...(r.sources as HeightSource[]));
     }
-    // Outside the import: heights read live for the project before (#140 step 4).
+    // Outside the import: heights read live for the project before (#140 step 4), kept a tile at a time; points
+    // kept one by one before tiles came are still read.
+    const tiles = new Map<string, Map<string, number | null>>();
+    // Heights the tiles did not hold yet, by tile: added to them at the end.
+    const added = new Map<string, Map<string, number | null>>();
+    const add = (p: LonLat, h: number | null) => {
+      const t = heightTileKey(p);
+      let tile = added.get(t);
+      if (!tile) added.set(t, (tile = new Map()));
+      tile.set(heightKey(p), h);
+    };
     if (projectId && this.kept) {
       const want = values.flatMap((v, i) => (v === undefined ? [i] : []));
-      const hits = await this.kept.getMany(projectId, "height", [
-        ...new Set(want.map((i) => heightKey(points[i]!))),
+      const tileHits = await this.kept.getMany(projectId, "height", [
+        ...new Set(want.map((i) => heightTileKey(points[i]!))),
       ]);
+      for (const [key, body] of tileHits) tiles.set(key, parseHeightTile(body));
+      let found = tileHits.size > 0;
+      const left: number[] = [];
       for (const i of want) {
-        const h = hits.get(heightKey(points[i]!));
-        if (h !== undefined) values[i] = h === "" ? null : Number(h);
+        const h = tiles.get(heightTileKey(points[i]!))?.get(heightKey(points[i]!));
+        if (h !== undefined) values[i] = h;
+        else left.push(i);
       }
-      if (hits.size) sources.push(TERRAIN_SOURCE);
+      if (left.length) {
+        const hits = await this.kept.getMany(projectId, "height", [
+          ...new Set(left.map((i) => heightKey(points[i]!))),
+        ]);
+        for (const i of left) {
+          const h = hits.get(heightKey(points[i]!));
+          if (h === undefined) continue;
+          values[i] = h === "" ? null : Number(h);
+          // Moved into its tile, so the next request finds it there.
+          add(points[i]!, values[i]!);
+        }
+        found ||= hits.size > 0;
+      }
+      if (found) sources.push(TERRAIN_SOURCE);
     }
     const rest = values.flatMap((v, i) => (v === undefined ? [i] : []));
     if (rest.length) {
@@ -250,11 +335,10 @@ export class TerrainService {
       rest.forEach((i, k) => (values[i] = zs[k] ?? null));
       sources.push(source);
       // Only GLO-30 heights are kept for the project: a fallback's are read again once GLO-30 answers.
-      if (projectId && this.kept && source === TERRAIN_SOURCE) {
-        const entries = new Map(rest.map((i) => [heightKey(points[i]!), String(values[i] ?? "")]));
-        await this.kept.putMany(projectId, "height", [...entries]);
-      }
+      if (projectId && this.kept && source === TERRAIN_SOURCE)
+        for (const i of rest) add(points[i]!, values[i] ?? null);
     }
+    if (projectId && added.size) await this.keepTiles(projectId, added);
     const seen = new Set<string>();
     return {
       live: rest.length,
