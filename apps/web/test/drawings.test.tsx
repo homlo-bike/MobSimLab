@@ -439,7 +439,7 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     expect(h.result.current.keptOnDevice).toBe(true);
   });
 
-  it("without Web Locks, takes over another tab's changes only once they are 10 minutes old", async () => {
+  it("without Web Locks, leaves other tabs' changes alone and brings back only its own", async () => {
     const { api } = fakeApi({
       railway: drawing("railway", { stations: [] }, 4),
       depots: drawing("depots", { depots: [] }, 2),
@@ -451,20 +451,47 @@ describe("unsaved changes kept on this device (#136.2)", () => {
       kind: "railway",
       doc: { stations: [1] },
       baseVersion: 4,
-      at: now - 1000,
+      at: now - 3600_000,
       tab: "tab-1",
     });
     await drafts.put("p1", {
       kind: "depots",
       doc: { depots: [1] },
       baseVersion: 2,
-      at: now - 3600_000,
-      tab: "tab-0",
+      at: now - 1000,
+      tab: "tab-2",
     });
     const h = await openWith(api, drafts);
     expect(h.result.current.restored).toBe(1);
     expect(h.result.current.doc("railway")).toEqual({ stations: [] });
     expect(h.result.current.doc("depots")).toEqual({ depots: [1] });
     expect(drafts.all.has("p1/railway@tab-1")).toBe(true);
+  });
+
+  it("keeps the newer copy taken over from a closed tab when this tab had an older one", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    // The save never goes through, so the draft must stay on the device.
+    api.saveDrawing.mockRejectedValue(new DrawingSaveError("no connection to the server", true));
+    const drafts = memoryDrafts("tab-2");
+    const now = Date.now();
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: ["mine"] },
+      baseVersion: 4,
+      at: now - 60_000,
+      tab: "tab-2",
+    });
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: ["closed"] },
+      baseVersion: 4,
+      at: now - 1000,
+      tab: "tab-1",
+    });
+    const h = await openWith(api, drafts);
+    expect(h.result.current.doc("railway")).toEqual({ stations: ["closed"] });
+    expect(drafts.all.get("p1/railway@tab-2")).toMatchObject({ doc: { stations: ["closed"] } });
+    expect(drafts.all.has("p1/railway@tab-1")).toBe(false);
+    await waitFor(() => expect(h.result.current.discarded).toHaveLength(1));
   });
 });

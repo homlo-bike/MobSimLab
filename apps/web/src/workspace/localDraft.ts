@@ -60,6 +60,8 @@ const discardedKey = (projectId: string, d: DiscardedDraft) => `discarded:${proj
 /** Every key that starts with `prefix`. */
 const startingWith = (prefix: string) => IDBKeyRange.bound(prefix, `${prefix}\uffff`);
 
+/** How long a tab waits for another to finish taking over drafts, ms. */
+const EXCLUSIVE_WAIT_MS = 5000;
 /** The name of the lock a tab holds while it is open. */
 const LOCK_PREFIX = "mobsimlab-tab:";
 
@@ -73,6 +75,7 @@ function newTabId(): string {
 /** What this page needs of the browser's Web Locks. */
 interface Locks {
   request<T>(name: string, cb: () => Promise<T>): Promise<T>;
+  request<T>(name: string, opts: { signal?: AbortSignal }, cb: () => Promise<T>): Promise<T>;
   query(): Promise<{ held?: { name?: string }[] }>;
 }
 const locksOf = (): Locks | null => {
@@ -164,9 +167,23 @@ export function indexedDbDrafts(): DraftStore | null {
     discarded: async (projectId) => (await read(startingWith(`discarded:${projectId}/`))) as DiscardedDraft[],
     putDiscarded: (projectId, d) => write((s) => s.put(d, discardedKey(projectId, d))),
     removeDiscarded: (projectId, d) => write((s) => s.delete(discardedKey(projectId, d))),
-    exclusive: (projectId, fn) => {
+    exclusive: async (projectId, fn) => {
       const locks = locksOf();
-      return locks ? locks.request(`mobsimlab-drafts:${projectId}`, fn) : fn();
+      if (!locks) return fn();
+      // A tab whose storage hangs while it holds the lock must not keep every other tab from opening the project:
+      // after 5 s of waiting, this tab goes on without the lock.
+      const signal =
+        typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(EXCLUSIVE_WAIT_MS) : undefined;
+      try {
+        return await locks.request(`mobsimlab-drafts:${projectId}`, { signal }, fn);
+      } catch (err) {
+        if (
+          (err as { name?: string })?.name === "TimeoutError" ||
+          (err as { name?: string })?.name === "AbortError"
+        )
+          return fn();
+        throw err;
+      }
     },
   };
 }
