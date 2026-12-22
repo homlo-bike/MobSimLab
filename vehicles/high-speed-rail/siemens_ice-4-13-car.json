@@ -183,6 +183,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_ice-4-13-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Car lengths, door count and positions, bogie and window positions, which car is the dining car, the nose shape and the neutral colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/ICE_4",
+      "https://de.wikipedia.org/wiki/ICE_4",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Thirteen-car ICE 4 (50 built). 918 seats per data sheet (920 in the German configuration table), 205 first class; total = seats (no standing figure published). Empty weight 736.249 t ready for service (German Wikipedia); the English infobox lists 890 t without saying whether laden. Power 14 × 825 kW = 11,550 kW continuous. Width 2,852 mm (external), height 4,115 mm for the middle cars (3,870 mm end cars). Floor 1,220 mm; entrances for 550–760 mm platforms. Entered service (family) 10 December 2017.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

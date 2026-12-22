@@ -156,6 +156,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/caf_class-195-0.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Car lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/British_Rail_Class_195",
+      "https://en.wikipedia.org/wiki/British_Rail_Class_331"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "total = seats (no standing figure published). doorsPerSide derived: 2 double-leaf plug doors per side per car × 2 cars. Maximum speed 100 mph (160 km/h).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

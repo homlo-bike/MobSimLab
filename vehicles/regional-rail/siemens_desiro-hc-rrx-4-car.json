@@ -179,6 +179,24 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_desiro-hc-rrx-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Height is the 4,000 mm default, as the catalogue has none. End car floor 800 mm from the vehicle notes. Door count from the Siemens data sheet and door widths from German Wikipedia; door count and positions, bogie and window positions, the deck heights, the cab shape and the neutral colours are assumed. Review items 4, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf",
+      "https://de.wikipedia.org/wiki/DB-Baureihe_462",
+      "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Four-car unit: single-deck powered end cars and two double-deck trailers (Bo'Bo'+2'2'+2'2'+Bo'Bo'). 400 seats (36 first class); total = seats (no standing figure published). Access height 800 mm at the end cars and 730 mm at the middle cars; floorHeightMm holds 730. Weight 200 t. In operation since the end of 2018.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

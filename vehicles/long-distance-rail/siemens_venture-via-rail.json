@@ -257,6 +257,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_venture-via-rail.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Height is the coach height. Door, bogie and window positions, the cab shapes and the locomotive details are assumed; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Siemens_Venture",
+      "https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Standard configuration per the Siemens sheet: four coaches, one cab car and one locomotive (flexible). Length derived: Charger 21.793 m (Wikipedia) + 5 × 25.908 m passenger cars (Siemens). Width/height are passenger-car values. Seats 281 = 194 economy + 87 business. total = seats (no standing figure published). Maximum operational speed 201 km/h; Canadian track class currently limits passenger trains to 160 km/h. tractionPowerKw = 4,200 hp diesel engine rating (3,100 kW per Wikipedia). Trainset weight 524.9 t is published for the standard configuration but not stated as empty or loaded, so it is left empty. Wheelchair spaces = mobility aid spaces. Platform heights: level boarding at 1,219 mm, step boarding from 203 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

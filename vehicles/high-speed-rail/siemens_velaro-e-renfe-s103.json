@@ -185,6 +185,23 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_velaro-e-renfe-s103.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs placed on the transformer cars 2 and 7; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Renfe_Class_103",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf",
+      "https://en.wikipedia.org/wiki/Siemens_Velaro"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Length derived from car lengths: 2 cab cars × 25.675 m + 6 × 24.775 m = 200.0 m. Capacity 404 passengers as published (a separate seat count is not given). Maximum service speed 300 km/h; certified 350 km/h. Weight 425 t as given.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

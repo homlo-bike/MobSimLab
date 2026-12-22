@@ -85,6 +85,20 @@ alstom-metropolis-sydney-6-car:
     result: approved
     date: '2026-12-22'
     rounds: 1
+alstom-regiolis-b85000-6-car:
+  file: vehicles/_schematics/alstom_regiolis-b85000-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, floor height, door and window positions, the cab shape, the roof diesel packs, the pantograph car and
+    the neutral colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
+    against text only, as no side photo could be opened.
+  references:
+  - https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 bombardier-flexity-berlin-gt8-08zr:
   file: vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg
   author: MobSimLab contributors
@@ -206,6 +220,123 @@ byd-k9-gemilang-singapore:
     result: approved
     date: '2026-12-22'
     rounds: 1
+caf-class-195-0:
+  file: vehicles/_schematics/caf_class-195-0.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are
+    assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side photo
+    could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_195
+  - https://en.wikipedia.org/wiki/British_Rail_Class_331
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+caf-class-195-1:
+  file: vehicles/_schematics/caf_class-195-1.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are
+    assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side photo
+    could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_195
+  - https://en.wikipedia.org/wiki/British_Rail_Class_331
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+caf-class-331-1:
+  file: vehicles/_schematics/caf_class-331-1.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, floor height, door, bogie and window positions, the cab shape, the pantograph car and the neutral colours
+    are assumed; the catalogue has no livery for it. Review items 4, 6, 7, 8, 9 were checked against text only, as no side
+    photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_331
+  - https://en.wikipedia.org/wiki/British_Rail_Class_195
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+crrc-cr400af-8-car:
+  file: vehicles/_schematics/crrc_cr400af-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Floor height, door count and positions, bogie and window positions, the nose length, the pantograph cars and the neutral
+    colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text
+    only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/China_Railway_CR400AF
+  - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+crrc-cr400af-a-16-car:
+  file: vehicles/_schematics/crrc_cr400af-a-16-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: End and middle car lengths are taken from the 8-car CR400AF. Floor height, door count and positions, bogie and window
+    positions, the nose length and the neutral colours are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against
+    text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/China_Railway_CR400AF
+  - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+crrc-cr400bf-8-car:
+  file: vehicles/_schematics/crrc_cr400bf-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths are the end and middle car lengths from the vehicle notes. Floor height, door count and positions, bogie
+    and window positions, the nose length, the pantograph cars and the neutral colours are assumed. Review items 1, 2, 3,
+    4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/China_Railway_CR400BF
+  - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+crrc-crh380a-8-car:
+  file: vehicles/_schematics/crrc_crh380a-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, floor height, door count and positions, bogie and window positions, the nose length and the neutral colours
+    are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/China_Railway_CRH380A
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+crrc-crh6a-8-car:
+  file: vehicles/_schematics/crrc_crh6a-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths are scaled to the catalogue length. Floor height, door count and positions, bogie and window positions,
+    the nose shape and the neutral colours are assumed. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only,
+    as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/China_Railway_CRH6
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 higer-azure-12:
   file: vehicles/_schematics/higer_azure-12.svg
   author: MobSimLab contributors
@@ -220,6 +351,41 @@ higer-azure-12:
     result: approved
     date: '2026-12-22'
     rounds: 1
+hitachi-class-800-0:
+  file: vehicles/_schematics/hitachi_class-800-0.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Height is the 4,000 mm default, as the catalogue has none. Car lengths, floor height, door, bogie and window positions,
+    the nose shape and the equipment boxes are assumed; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6,
+    7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_800
+  - https://www.wikipedia.com/wiki/BR_Class_800
+  - https://dawlishtrains.com/class-800.html
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+hitachi-frecciarossa-1000:
+  file: vehicles/_schematics/hitachi_frecciarossa-1000.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, door count and positions, bogie and window positions and the nose length are assumed; colours from the
+    catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/Frecciarossa_1000
+  - https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html
+  - https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf
+  - https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/
+  - https://www.ferrovie.it/portale/articoli/782/pdf
+  - https://www.ferrovie.it/portale/articoli/2996/pdf
+  - https://www.cifi.it/UplDocumenti/Padova17032017/6.%20Canetta_Bombardier.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 hitachi-honolulu-skyline-4-car:
   file: vehicles/_schematics/hitachi_honolulu-skyline-4-car.svg
   author: MobSimLab contributors
@@ -335,6 +501,35 @@ iveco-urbanway-18m-banska-bystrica:
     result: approved
     date: '2026-12-22'
     rounds: 1
+jr-central-n700s:
+  file: vehicles/_schematics/hitachi_jr-central-n700s.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs on
+    cars 5 and 12 as on the N700; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against
+    text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/N700S_Series_Shinkansen
+  - https://en.wikipedia.org/wiki/N700_Series_Shinkansen
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+jr-east-e657-series:
+  file: vehicles/_schematics/hitachi_jr-east-e657-series.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Floor height, door, bogie and window positions and the nose shape are assumed; colours from the catalogue livery.
+    Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/E657_series
+  - https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 karsan-atak-poprad:
   file: vehicles/_schematics/karsan_atak-poprad.svg
   author: MobSimLab contributors
@@ -486,6 +681,21 @@ mercedes-benz-sprinter-416-cdi-minibus:
     result: approved
     date: '2026-12-22'
     rounds: 1
+obb-railjet:
+  file: vehicles/_schematics/siemens_obb-railjet.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Coach lengths, bogie and window positions, the cab shapes and the locomotive details are assumed; the restaurant coach
+    is drawn without its loading door; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
+    against text only, as no side photo could be opened.
+  references:
+  - https://de.wikipedia.org/wiki/Railjet_1._Generation
+  - https://en.wikipedia.org/wiki/Railjet
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 otokar-e-kent-c-12:
   file: vehicles/_schematics/otokar_e-kent-c-12.svg
   author: MobSimLab contributors
@@ -573,6 +783,20 @@ siemens-avenio-munich-4-car:
     result: approved
     date: '2026-12-22'
     rounds: 2
+siemens-class-185:
+  file: vehicles/_schematics/siemens_class-185.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door, bogie and window positions, the cab shape and the exhaust positions are assumed; colours from the catalogue
+    livery. Review items 4, 6, 7, 8 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_185
+  - https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 siemens-class-717:
   file: vehicles/_schematics/siemens_class-717.svg
   author: MobSimLab contributors
@@ -633,6 +857,40 @@ siemens-combino-supra-budapest:
     result: approved
     date: '2026-12-22'
     rounds: 1
+siemens-desiro-hc-rrx-4-car:
+  file: vehicles/_schematics/siemens_desiro-hc-rrx-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Height is the 4,000 mm default, as the catalogue has none. End car floor 800 mm from the vehicle notes. Door count
+    from the Siemens data sheet and door widths from German Wikipedia; door count and positions, bogie and window positions,
+    the deck heights, the cab shape and the neutral colours are assumed. Review items 4, 9 were checked against text only,
+    as no side photo could be opened.
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf
+  - https://de.wikipedia.org/wiki/DB-Baureihe_462
+  - https://de.wikipedia.org/wiki/Siemens_Desiro_HC
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
+siemens-ice-4-13-car:
+  file: vehicles/_schematics/siemens_ice-4-13-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, door count and positions, bogie and window positions, which car is the dining car, the nose shape and
+    the neutral colours are assumed; the catalogue has no livery for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
+    against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/ICE_4
+  - https://de.wikipedia.org/wiki/ICE_4
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 siemens-inspiro-warsaw-6-car:
   file: vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg
   author: MobSimLab contributors
@@ -738,6 +996,37 @@ siemens-s700-san-diego:
     the all-red MTS livery with a dark roof edge and dark lower skirt, as in the data sheet''s cover photo.'
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+siemens-velaro-e-renfe-s103:
+  file: vehicles/_schematics/siemens_velaro-e-renfe-s103.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs placed
+    on the transformer cars 2 and 7; colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked
+    against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/Renfe_Class_103
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf
+  - https://en.wikipedia.org/wiki/Siemens_Velaro
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+siemens-venture-via-rail:
+  file: vehicles/_schematics/siemens_venture-via-rail.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Height is the coach height. Door, bogie and window positions, the cab shapes and the locomotive details are assumed;
+    colours from the catalogue livery. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo
+    could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/Siemens_Venture
+  - https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html
   review:
     result: approved
     date: '2026-12-22'
@@ -1060,6 +1349,21 @@ stadler-dt8-16-stuttgart-4car:
     result: approved
     date: '2026-12-22'
     rounds: 1
+stadler-flirt-akku-nah-sh:
+  file: vehicles/_schematics/stadler_flirt-akku-nah-sh.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, door and window positions, the cab shape, the roof battery boxes and the neutral colours are assumed;
+    the catalogue has no livery for it.
+  references:
+  - https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf
+  - https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh
+  - https://de.wikipedia.org/wiki/Stadler_Flirt_Akku
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 stadler-flirt-ns-4-car:
   file: vehicles/_schematics/stadler_flirt-ns-4-car.svg
   author: MobSimLab contributors
@@ -1070,6 +1374,21 @@ stadler-flirt-ns-4-car:
     text only (no photo could be opened).
   references:
   - https://en.wikipedia.org/wiki/Stadler_FLIRT
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+stadler-flirt-pkp-intercity-ed160:
+  file: vehicles/_schematics/stadler_flirt-pkp-intercity-ed160.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, door and bogie positions read from the Stadler side diagram; window positions, the cab shape and the
+    neutral colours are assumed; the catalogue has no livery for it.
+  references:
+  - https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf
+  - https://en.wikipedia.org/wiki/Stadler_FLIRT
+  - https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html
   review:
     result: approved
     date: '2026-12-22'
@@ -1086,6 +1405,37 @@ stadler-glasgow-subway-4-car:
   - https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock
   - https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article
   - https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+stadler-kiss-sbb-rabe-512:
+  file: vehicles/_schematics/stadler_kiss-sbb-rabe-512.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Car lengths, door count and positions, bogie and window positions, the deck heights, the cab shape, the pantograph
+    cars and the neutral colours are assumed; the catalogue has no livery for it. Review items 4, 8 were checked against text
+    only, as no side photo could be opened.
+  references:
+  - https://stadlerrail.com/solutions/references/kiss-sbb-ir
+  - https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf
+  - https://de.wikipedia.org/wiki/SBB_RABe_512
+  - https://en.wikipedia.org/wiki/Stadler_KISS
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+stadler-smile-giruno-sbb:
+  file: vehicles/_schematics/stadler_smile-giruno-sbb.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door, bogie and window positions, the nose shape and the neutral colours are assumed; the catalogue has no livery
+    for it. Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/SBB_RABe_501
+  - https://de.wikipedia.org/wiki/SBB_RABe_501
   review:
     result: approved
     date: '2026-12-22'
@@ -1119,6 +1469,22 @@ stadler-variobahn-london-tramlink:
     result: approved
     date: '2026-12-22'
     rounds: 1
+talgo-avril-renfe-106:
+  file: vehicles/_schematics/talgo_avril-renfe-106.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Height is the 4,000 mm default, as the catalogue has none. Power car lengths are derived from the 13 m passenger cars.
+    Floor height, door count and positions, axle and window positions, the nose length and the neutral colours are assumed.
+    Review items 1, 2, 3, 4, 5, 6, 7, 8, 9 were checked against text only, as no side photo could be opened.
+  references:
+  - https://en.wikipedia.org/wiki/Talgo_AVRIL
+  - https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf
+  - https://www.railwaygazette.com/high-speed/avril-high-speed-trains-enter-service/66594.article
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 van-hool-exquicity-24-hybrid:
   file: vehicles/_schematics/van-hool_exquicity-24-hybrid.svg
   author: MobSimLab contributors
