@@ -259,6 +259,8 @@ describe("Open-Meteo client", () => {
     await expect(second).rejects.toMatchObject({ status: 503 });
     await expect(third).rejects.toMatchObject({ status: 503 });
     expect(calls).toHaveLength(2);
+    // The one not sent gave its turn back: only the two sent count against the hour and the day.
+    expect((client as unknown as { turns: unknown[] }).turns).toHaveLength(2);
   });
 
   it("does not space requests to another endpoint or with an API key", async () => {

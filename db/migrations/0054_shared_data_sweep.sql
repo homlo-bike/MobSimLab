@@ -37,18 +37,29 @@ END $$;
 CREATE TRIGGER shared_data_list_new AFTER INSERT ON geo.shared_data
   REFERENCING NEW TABLE AS new_rows FOR EACH STATEMENT EXECUTE FUNCTION geo.shared_data_list_new();
 
--- A copy a pointer left (removed, or moved to another copy) is listed again. A copy removed in the same statement
--- (the pointer went with it) is not found and not listed.
-CREATE FUNCTION project.data_use_list_left() RETURNS trigger LANGUAGE plpgsql AS $$
+-- A copy a pointer left (removed, or moved to another copy) is listed again, with the date the pointer carries
+-- (0047); only a pointer set before 0047 without one reads its copy. Joins run as index lookups: a project's delete
+-- removes up to millions of pointers at once, and a transition table has no row count for the planner, which could
+-- otherwise read all of geo.shared_data inside that delete.
+CREATE FUNCTION project.data_use_list_left() RETURNS trigger LANGUAGE plpgsql
+SET enable_hashjoin = off SET enable_mergejoin = off AS $$
 BEGIN
   IF TG_OP = 'DELETE' THEN
     INSERT INTO geo.shared_data_check (shared_id, data_date)
-    SELECT s.id, s.data_date
-    FROM (SELECT DISTINCT o.shared_id FROM old_rows o) l JOIN geo.shared_data s ON s.id = l.shared_id;
-  ELSE
+    SELECT o.shared_id, o.data_date FROM old_rows o WHERE o.data_date IS NOT NULL;
     INSERT INTO geo.shared_data_check (shared_id, data_date)
     SELECT s.id, s.data_date
-    FROM (SELECT o.shared_id FROM old_rows o EXCEPT SELECT n.shared_id FROM new_rows n) l
+    FROM (SELECT DISTINCT o.shared_id FROM old_rows o WHERE o.data_date IS NULL) l
+    JOIN geo.shared_data s ON s.id = l.shared_id;
+  ELSE
+    INSERT INTO geo.shared_data_check (shared_id, data_date)
+    SELECT l.shared_id, l.data_date
+    FROM (SELECT o.shared_id, o.data_date FROM old_rows o WHERE o.data_date IS NOT NULL
+          EXCEPT SELECT n.shared_id, n.data_date FROM new_rows n) l;
+    INSERT INTO geo.shared_data_check (shared_id, data_date)
+    SELECT s.id, s.data_date
+    FROM (SELECT o.shared_id FROM old_rows o WHERE o.data_date IS NULL
+          EXCEPT SELECT n.shared_id FROM new_rows n) l
     JOIN geo.shared_data s ON s.id = l.shared_id;
   END IF;
   RETURN NULL;

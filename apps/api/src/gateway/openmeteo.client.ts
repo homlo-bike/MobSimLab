@@ -32,7 +32,9 @@ export const LIMITED_FOR_MS = 5 * 60_000;
 const DAILY_VARIABLES = ["temperature_2m_mean", "temperature_2m_max", "temperature_2m_min"] as const;
 /**
  * The free API's request limits, in its counted calls (https://open-meteo.com/en/terms): a call asking for more
- * than two weeks or ten variables counts as several (`callWeight`).
+ * than two weeks or ten variables counts as several (`callWeight`). Open-Meteo counts them per IP address; the
+ * requests are spaced per API process and from its start, which fits the one API process an installation runs
+ * (a second process, or a restart within the hour, can still meet a 429, which is then handled as before).
  */
 export const FREE_LIMITS = [
   { windowMs: 60_000, calls: 600 },
@@ -46,9 +48,12 @@ export const FREE_LIMITS = [
 export const MAX_TURN_WAIT_MS = 45_000;
 
 /**
- * Purpose: how many calls Open-Meteo counts for one request: days / 14 × variables / 10, at least 1
- * (https://open-meteo.com/en/pricing). Thirty years of three daily temperatures count as about 235 calls, so the
- * free API's 600 a minute let two or three through, and its 5,000 an hour about twenty.
+ * Purpose: how many calls Open-Meteo counts for one request: days / 14 × variables / 10, at least 1, the formula
+ * Open-Meteo gives for its fractional counting (https://open-meteo.com/en/pricing). Thirty years of three daily
+ * temperatures count as about 235 calls, so the free API's 600 a minute let two through, and its 5,000 an hour about
+ * twenty. A reading with a floor of 1 on each factor (783 calls) does not fit what the Syria instance saw on 22 Dec:
+ * one request would then count more than the 600 a minute allows, yet four went through in a minute. Should
+ * Open-Meteo count more, its 429 is still handled as before (not asked for a while).
  */
 export function callWeight(days: number, variables: number): number {
   return Math.max(1, (days / 14) * (variables / 10));
@@ -252,19 +257,23 @@ export class OpenMeteoClient {
     if (this.o.apiKey) q.set("apikey", this.o.apiKey);
     // Asked in turn, spaced to stay within the request limits: a project with 22 climate zones asked for all of
     // them, Open-Meteo let 4 through and refused the rest (and every request after them) for minutes (Syria, 22 Dec).
-    let wait: number;
+    let turn: { at: number; calls: number } | null;
     try {
-      wait = this.turn(callWeight(CLIMATE_DAYS, DAILY_VARIABLES.length));
+      turn = this.turn(callWeight(CLIMATE_DAYS, DAILY_VARIABLES.length));
     } catch (e) {
       log.warn(`climate at ${key} not asked: ${e instanceof Error ? e.message : String(e)}`);
       return Promise.reject(e);
     }
+    const wait = turn ? turn.at - this.o.now() : 0;
     const asked = wait > 0 ? this.o.sleep(wait) : Promise.resolve();
     const value = asked
       .then(() => {
         // Refused while this one waited for its turn: asking anyway would keep the service refusing for longer.
-        if (this.limited && this.o.now() < this.limited.until)
+        if (this.limited && this.o.now() < this.limited.until) {
+          // Not sent, so not counted: its turn goes back for the requests after it.
+          if (turn) this.turns.splice(this.turns.indexOf(turn), 1);
           throw new OpenMeteoError(`Open-Meteo request limit: ${this.limited.reason}`, 503);
+        }
         // Under the free API's limits a request is tried once: a retry would count again without a turn of its own,
         // and with the wait for its turn it could outlast the reverse proxy (90 s). The app asks again later.
         return this.o.limits.length
@@ -294,13 +303,13 @@ export class OpenMeteoClient {
 
   /**
    * Purpose: give a request of `calls` counted calls the first turn that keeps every limit window within its
-   * calls. Output: how long the request waits for it, ms. Throws OpenMeteoError 503 when that is longer than
+   * calls. Output: the turn (when it starts and what it counts), null without limits. Throws OpenMeteoError 503 when that is longer than
    * `MAX_TURN_WAIT_MS` (the hourly or daily limit is spent): asking anyway would be refused, and would keep the
    * service refusing for longer.
    */
-  private turn(calls: number): number {
+  private turn(calls: number): { at: number; calls: number } | null {
     const now = this.o.now();
-    if (!this.o.limits.length) return 0;
+    if (!this.o.limits.length) return null;
     const longest = Math.max(...this.o.limits.map((l) => l.windowMs));
     while (this.turns.length && this.turns[0]!.at <= now - longest) this.turns.shift();
     // Spread over the shortest window rather than all at its start: each request then waits a short while for its
@@ -332,9 +341,10 @@ export class OpenMeteoClient {
         503,
       );
     }
-    this.turns.push({ at, calls });
+    const turn = { at, calls };
+    this.turns.push(turn);
     this.turns.sort((a, b) => a.at - b.at);
-    return wait;
+    return turn;
   }
 
   private attempts(url: string): Promise<unknown> {

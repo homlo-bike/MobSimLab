@@ -223,6 +223,7 @@ export class SharedDataStore {
     const db = this.db!;
     for (;;) {
       const left = await db.transaction().execute(async (tx) => {
+        await guard(tx);
         // Another API process listing the same range waits for nothing: it leaves the range to this one.
         const at = await sql<{ listed_to: string; list_end: string }>`
           SELECT listed_to, list_end FROM geo.shared_data_sweep FOR UPDATE SKIP LOCKED`.execute(tx);
@@ -253,7 +254,9 @@ export class SharedDataStore {
   private async removeUnused(until: number): Promise<boolean> {
     const db = this.db!;
     for (;;) {
-      const r = await sql<{ n: number }>`
+      const r = await db.transaction().execute(async (tx) => {
+        await guard(tx);
+        return sql<{ n: number }>`
         WITH due AS (
           SELECT c.id, c.shared_id FROM geo.shared_data_check c
           WHERE c.data_date < now() - make_interval(days => ${this.osmDays})
@@ -268,11 +271,27 @@ export class SharedDataStore {
         ), done AS (
           DELETE FROM geo.shared_data_check c USING due WHERE c.id = due.id RETURNING 1
         )
-        SELECT (SELECT count(*) FROM done)::int AS n`.execute(db);
+        SELECT (SELECT count(*) FROM done)::int AS n`.execute(tx);
+      });
       if ((r.rows[0]?.n ?? 0) < SWEEP_BATCH) return false;
       if (Date.now() >= until) return true;
     }
   }
+}
+
+/** Longest one clean-up statement may run, s: a batch takes well under a second. */
+const SWEEP_STATEMENT_S = 20;
+
+/**
+ * Purpose: hold a clean-up transaction to a time limit and to lookups through the indexes, a row at a time: a
+ * batch reads only the pages of its own copies and pointers, never the whole of geo.shared_data or
+ * project.data_use (a hash join reads all of them, as the old sweep did). As in apps/api/src/mslab/contents.ts.
+ */
+async function guard(tx: Database): Promise<void> {
+  await sql`SELECT set_config('statement_timeout', ${`${SWEEP_STATEMENT_S}s`}, true),
+                   set_config('enable_hashjoin', 'off', true), set_config('enable_mergejoin', 'off', true)`.execute(
+    tx,
+  );
 }
 
 /** Purpose: `= any($1)` for a list of keys sent as one text array, however many there are. */
