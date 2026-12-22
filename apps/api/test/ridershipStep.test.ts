@@ -1,6 +1,6 @@
 import { BadRequestException, ServiceUnavailableException } from "@nestjs/common";
 import { describe, expect, it } from "vitest";
-import { ridershipInput } from "../src/simulation/runs.controller";
+import { ridershipInput, takenDwellPlan } from "../src/simulation/runs.controller";
 import { simulationTiles } from "../src/simulation/runs.service";
 import { dwellPlan } from "../src/simulation/sim-lab";
 

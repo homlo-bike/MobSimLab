@@ -201,22 +201,26 @@ def plan_dwells(plan: Mapping[str, Any], result: Mapping[str, Any]) -> dict[str,
             v = demand.get(norm(str(name)))
             if v is not None and name not in own:
                 boardings[name] = v / max(1.0, float(lines_at.get(name, 1)))
-        dwells = line_dwells(line, boardings, window, shares, day)
-        if any(d is not None for d in dwells):
-            out[str(line["id"])] = dwells
+        # Every planned line, even with no stop longer than usual: its dwells then go back to the usual one.
+        out[str(line["id"])] = line_dwells(line, boardings, window, shares, day)
     return out
 
 
 def with_stop_dwells(lines_json: str, dwells: Mapping[str, list[float | None]]) -> str:
-    """The service lines (``{"service_lines": [...]}``) with ``stop_dwells_s`` of each line that has any.
+    """The service lines (``{"service_lines": [...]}``) with ``stop_dwells_s`` of each line in ``dwells``.
 
-    A line without new dwells keeps what it had; with them, they replace what the page worked out.
+    A line in ``dwells`` takes them in place of what the page worked out, or none where no stop is longer
+    than usual; a line not in it keeps what it had.
     """
-    if not lines_json or not any(any(d is not None for d in v) for v in dwells.values()):
+    if not lines_json or not dwells:
         return lines_json
     doc = json.loads(lines_json)
     for line in doc.get("service_lines") or []:
         d = dwells.get(str(line.get("id")))
-        if d and any(x is not None for x in d):
+        if d is None:
+            continue
+        if any(x is not None for x in d):
             line["stop_dwells_s"] = d
+        else:
+            line.pop("stop_dwells_s", None)
     return json.dumps(doc)

@@ -258,9 +258,12 @@ def _simulation(
     done_before = list((before or {}).get("steps_done") or []) if isinstance(before, dict) else []
     if "ridership" in done_before and isinstance(dwell_plan, dict):
         # A run paused after its Ridership step: its riders are in the saved part.
-        saved = load_part(RIDERSHIP_PART)
-        if saved:
-            apply_dwells(json.loads(gzip.decompress(saved)))
+        try:
+            saved = load_part(RIDERSHIP_PART)
+            if saved:
+                apply_dwells(json.loads(gzip.decompress(saved)))
+        except Exception as e:  # noqa: BLE001 - the dwells are extra: the page's stay without them
+            log.warning("simulation_ridership_dwells_failed", run_id=run_id, error=str(e))
     ridership = None
     if isinstance(bundle, str) and bundle:
 

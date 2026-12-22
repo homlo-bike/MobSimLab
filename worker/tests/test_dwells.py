@@ -56,3 +56,8 @@ def test_the_dwells_go_into_the_service_lines() -> None:
     assert out["service_lines"][0]["stop_dwells_s"] == [None, 40.0]
     assert "stop_dwells_s" not in out["service_lines"][1]
     assert with_stop_dwells(lines, {}) == lines
+    # Fewer riders than the page's estimate: the page's longer dwells go.
+    quiet = json.loads(with_stop_dwells(lines, {"M1": [None, None]}))
+    assert "stop_dwells_s" not in quiet["service_lines"][0]
+    few = {"transit": {"stops": {f"s{n}": {"name": n, "boardings": 1} for n in "ABCD"}}}
+    assert plan_dwells(PLAN, few) == {"M1": [None, None, None, None]}
