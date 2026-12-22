@@ -190,7 +190,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Electro-diesel bi-mode: 25 kV AC overhead plus underfloor diesel generator units (700 kW per engine on GWR units; the number of engines per 5-car set is not given in the source, so total traction power is left empty). Seats 326 (36 first, 290 standard). total = seats (no standing figure published). doorsPerSide derived: 2 doors per side per car × 5. Weight 243 t as given.",

@@ -42,7 +42,7 @@
 <polyline points="1600,380 3300,270 2600,120" fill="none" stroke="#222222" stroke-width="50"/>
 </g>
 <g transform="translate(26600 0)">
-<clipPath id="siemens_desiro-hc-rrx-4-car-c2"><path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L300,4010 Z"/></clipPath>
+<clipPath id="siemens_desiro-hc-rrx-4-car-c2"><path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L24876,4010 L24726,3640 L20376,3640 L20226,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L5800,4010 L5650,3640 L1300,3640 L1150,4010 L300,4010 Z"/></clipPath>
 <g clip-path="url(#siemens_desiro-hc-rrx-4-car-c2)">
 <rect x="250" y="-50" width="25526" height="4690" fill="#e8eaed" class="line-colour"/>
 <rect x="250" y="4140" width="25526" height="500" fill="#3a3a3a"/>
@@ -63,7 +63,7 @@
 <rect x="15575" y="540" width="1850" height="770" fill="#1f2a36" rx="140"/>
 <rect x="15575" y="2520" width="1780" height="900" fill="#1f2a36" rx="140"/>
 </g>
-<path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L300,4010 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L24876,4010 L24726,3640 L20376,3640 L20226,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L5800,4010 L5650,3640 L1300,3640 L1150,4010 L300,4010 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <rect x="700" y="40" width="3000" height="470" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="22326" y="40" width="3000" height="470" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="6500" y="1540" width="2200" height="2370" fill="#3a4656" stroke="#cfd4d9" stroke-width="40" rx="80"/>
@@ -78,7 +78,7 @@
 <rect x="17326" y="3910" width="2200" height="40" fill="#e8b400"/>
 </g>
 <g transform="translate(52626 0)">
-<clipPath id="siemens_desiro-hc-rrx-4-car-c3"><path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L300,4010 Z"/></clipPath>
+<clipPath id="siemens_desiro-hc-rrx-4-car-c3"><path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L24876,4010 L24726,3640 L20376,3640 L20226,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L5800,4010 L5650,3640 L1300,3640 L1150,4010 L300,4010 Z"/></clipPath>
 <g clip-path="url(#siemens_desiro-hc-rrx-4-car-c3)">
 <rect x="250" y="-50" width="25526" height="4690" fill="#e8eaed" class="line-colour"/>
 <rect x="250" y="4140" width="25526" height="500" fill="#3a3a3a"/>
@@ -99,7 +99,7 @@
 <rect x="15575" y="540" width="1850" height="770" fill="#1f2a36" rx="140"/>
 <rect x="15575" y="2520" width="1780" height="900" fill="#1f2a36" rx="140"/>
 </g>
-<path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L300,4010 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M300,750 Q300,500 550,500 L3700,500 L3700,0 L22326,0 L22326,500 L25476,500 Q25726,500 25726,750 L25726,4010 L24876,4010 L24726,3640 L20376,3640 L20226,4010 L19926,4010 L19526,4290 L6500,4290 L6100,4010 L5800,4010 L5650,3640 L1300,3640 L1150,4010 L300,4010 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <rect x="700" y="40" width="3000" height="470" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="22326" y="40" width="3000" height="470" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="6500" y="1540" width="2200" height="2370" fill="#3a4656" stroke="#cfd4d9" stroke-width="40" rx="80"/>
@@ -151,44 +151,22 @@
 <rect x="1500" y="400" width="1800" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="1600,380 3300,270 2600,120" fill="none" stroke="#222222" stroke-width="50"/>
 </g>
-<rect x="2810" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3260" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3260" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="5860" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5860" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="21450" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="21900" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21900" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="24500" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="24500" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="28400" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="28850" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="28850" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="31450" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="31450" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="47326" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="47776" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="47776" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="50376" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="50376" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="54426" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="54876" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="54876" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="57476" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="57476" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="73352" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="73802" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="73802" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="76402" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="76402" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="80302" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="80752" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="80752" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="83352" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="83352" cy="4210" r="145" fill="#8a8a8a"/>
-<rect x="98942" y="3890" width="3500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="99392" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="99392" cy="4210" r="145" fill="#8a8a8a"/>
-<circle cx="101992" cy="4210" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="101992" cy="4210" r="145" fill="#8a8a8a"/>
+<defs><g id="siemens_desiro-hc-rrx-4-car-bogie1">
+<circle cx="-1300" cy="4210" r="415" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="4210" r="415" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3640" width="900" height="290" rx="135" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1580,3740 L-970,3740 L-660,3910 L660,3910 L970,3740 L1580,3740 L1580,4020 L1010,4020 L660,4320 L-660,4320 L-1010,4020 L-1580,4020 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1530" y="4010" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1300" cy="4210" r="129" fill="#8a8a8a"/>
+<rect x="1070" y="4010" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1300" cy="4210" r="129" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="4560"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="23200"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="30150"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="49076"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="56176"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="75102"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="82052"/>
+<use href="#siemens_desiro-hc-rrx-4-car-bogie1" x="100692"/>
 </svg>

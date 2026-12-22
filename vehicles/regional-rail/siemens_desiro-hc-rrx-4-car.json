@@ -199,7 +199,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Four-car unit: single-deck powered end cars and two double-deck trailers (Bo'Bo'+2'2'+2'2'+Bo'Bo'). 400 seats (36 first class); total = seats (no standing figure published). Access height 800 mm at the end cars and 730 mm at the middle cars; floorHeightMm holds 730. Weight 200 t. In operation since the end of 2018.",

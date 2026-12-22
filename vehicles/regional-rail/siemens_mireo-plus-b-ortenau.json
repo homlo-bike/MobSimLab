@@ -210,7 +210,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Battery-electric two-car EMU (Bo'2'Bo'), 15 kV AC plus LTO traction battery. Entrance height 610 mm; max. axle load given as below 20 t. Range: up to 80 km per the Siemens platform sheet; up to 120 km quoted elsewhere. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",

@@ -29,16 +29,20 @@
 <rect x="17300" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="17825" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="17300" y="2640" width="1050" height="40" fill="#e8b400"/>
-<rect x="18675" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19025" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19025" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="21525" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21525" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="1300" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="1650" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="1650" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4150" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4150" cy="3430" r="150" fill="#8a8a8a"/>
+<defs><g id="siemens_velaro-e-renfe-s103-bogie1">
+<clipPath id="siemens_velaro-e-renfe-s103-bg2"><rect x="-100000" y="3240" width="400000" height="750"/></clipPath>
+<g clip-path="url(#siemens_velaro-e-renfe-s103-bg2)">
+<circle cx="-1250" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1250" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<path d="M-1530,2960 L-920,2960 L-610,3130 L610,3130 L920,2960 L1530,2960 L1530,3240 L960,3240 L610,3540 L-610,3540 L-960,3240 L-1530,3240 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1480" y="3230" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1250" cy="3430" r="130" fill="#8a8a8a"/>
+<rect x="1020" y="3230" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1250" cy="3430" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="20275"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="2900"/>
 </g>
 <g transform="translate(25675 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c2"><path d="M570,90 L24205,90 Q24525,90 24525,410 L24525,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -71,16 +75,8 @@
 <polyline points="19925,200 17925,160 19125,120" fill="none" stroke="#222222" stroke-width="80" stroke-linejoin="round"/>
 <polyline points="19925,200 17925,160 19125,120" fill="none" stroke="#9aa0a6" stroke-width="40" stroke-linejoin="round"/>
 <rect x="18625" y="95" width="1000" height="40" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
-<rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4950" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="19474" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19824" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19824" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="22324" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22324" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="3700"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="21074"/>
 </g>
 <g transform="translate(50450 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c3"><path d="M570,90 L24205,90 Q24525,90 24525,410 L24525,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -106,16 +102,8 @@
 <rect x="22740" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="23265" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="22740" y="2640" width="1050" height="40" fill="#e8b400"/>
-<rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4950" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="19474" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19824" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19824" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="22324" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22324" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="3700"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="21074"/>
 </g>
 <g transform="translate(75225 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c4"><path d="M570,90 L24205,90 Q24525,90 24525,410 L24525,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -139,16 +127,8 @@
 <rect x="22740" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="23265" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="22740" y="2640" width="1050" height="40" fill="#e8b400"/>
-<rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4950" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="19474" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19824" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19824" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="22324" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22324" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="3700"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="21074"/>
 </g>
 <g transform="translate(100000 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c5"><path d="M570,90 L24205,90 Q24525,90 24525,410 L24525,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -174,16 +154,8 @@
 <rect x="22740" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="23265" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="22740" y="2640" width="1050" height="40" fill="#e8b400"/>
-<rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4950" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="19474" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19824" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19824" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="22324" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22324" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="3700"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="21074"/>
 </g>
 <g transform="translate(124775 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c6"><path d="M570,90 L24205,90 Q24525,90 24525,410 L24525,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -209,16 +181,8 @@
 <rect x="22740" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="23265" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="22740" y="2640" width="1050" height="40" fill="#e8b400"/>
-<rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4950" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="19474" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19824" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19824" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="22324" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22324" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="3700"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="21074"/>
 </g>
 <g transform="translate(149550 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c7"><path d="M570,90 L24205,90 Q24525,90 24525,410 L24525,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -251,16 +215,8 @@
 <polyline points="6650,200 4650,160 5850,120" fill="none" stroke="#222222" stroke-width="80" stroke-linejoin="round"/>
 <polyline points="6650,200 4650,160 5850,120" fill="none" stroke="#9aa0a6" stroke-width="40" stroke-linejoin="round"/>
 <rect x="5350" y="95" width="1000" height="40" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
-<rect x="2100" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2450" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2450" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4950" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4950" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="19474" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19824" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19824" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="22324" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22324" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="3700"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="21074"/>
 </g>
 <g transform="translate(174325 0)">
 <clipPath id="siemens_velaro-e-renfe-s103-c8"><path d="M570,90 L18675,90 C20875,90 22675,540 23975,1390 C24775,1940 25375,2440 25595,2740 C25715,2940 25615,3110 25275,3170 C24475,3240 23475,3240 22675,3240 L250,3240 L250,410 Q250,90 570,90 Z"/></clipPath>
@@ -284,15 +240,7 @@
 <rect x="17300" y="690" width="1050" height="1950" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <ellipse cx="17825" cy="1340" rx="200" ry="330" fill="#1f2a36"/>
 <rect x="17300" y="2640" width="1050" height="40" fill="#e8b400"/>
-<rect x="18675" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="19025" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="19025" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="21525" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="21525" cy="3430" r="150" fill="#8a8a8a"/>
-<rect x="1300" y="3190" width="3200" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="1650" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="1650" cy="3430" r="150" fill="#8a8a8a"/>
-<circle cx="4150" cy="3430" r="445" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4150" cy="3430" r="150" fill="#8a8a8a"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="20275"/>
+<use href="#siemens_velaro-e-renfe-s103-bogie1" x="2900"/>
 </g>
 </svg>

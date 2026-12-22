@@ -44,16 +44,20 @@
 <line x1="5925" y1="1650" x2="5925" y2="1000" stroke="#1f2933" stroke-width="20"/>
 <rect x="3425" y="30" width="4200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="4525,45 6225,30 5125,25" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="15450" y="3300" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="15800" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="15800" cy="3545" r="150" fill="#8a8a8a"/>
-<circle cx="18400" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="18400" cy="3545" r="150" fill="#8a8a8a"/>
-<rect x="2875" y="3300" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3225" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3225" cy="3545" r="150" fill="#8a8a8a"/>
-<circle cx="5825" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5825" cy="3545" r="150" fill="#8a8a8a"/>
+<defs><g id="talgo_avril-renfe-106-bogie1">
+<clipPath id="talgo_avril-renfe-106-bg2"><rect x="-100000" y="3350" width="400000" height="750"/></clipPath>
+<g clip-path="url(#talgo_avril-renfe-106-bg2)">
+<circle cx="-1300" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<path d="M-1580,3075 L-970,3075 L-660,3245 L660,3245 L970,3075 L1580,3075 L1580,3355 L1010,3355 L660,3655 L-660,3655 L-1010,3355 L-1580,3355 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1530" y="3345" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1300" cy="3545" r="130" fill="#8a8a8a"/>
+<rect x="1070" y="3345" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1300" cy="3545" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#talgo_avril-renfe-106-bogie1" x="17100"/>
+<use href="#talgo_avril-renfe-106-bogie1" x="4525"/>
 </g>
 <rect x="23125" y="250" width="12550" height="3100" fill="#e8eaed" class="line-colour" rx="250" stroke="#1f2933" stroke-width="30"/>
 <rect x="23140" y="3150" width="12520" height="200" fill="#3a3a3a"/>
@@ -194,54 +198,59 @@
 <line x1="5925" y1="1650" x2="5925" y2="1000" stroke="#1f2933" stroke-width="20"/>
 <rect x="3425" y="30" width="4200" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <polyline points="4525,45 6225,30 5125,25" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="15450" y="3300" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="15800" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="15800" cy="3545" r="150" fill="#8a8a8a"/>
-<circle cx="18400" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="18400" cy="3545" r="150" fill="#8a8a8a"/>
-<rect x="2875" y="3300" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3225" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3225" cy="3545" r="150" fill="#8a8a8a"/>
-<circle cx="5825" cy="3545" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="5825" cy="3545" r="150" fill="#8a8a8a"/>
+<use href="#talgo_avril-renfe-106-bogie1" x="17100"/>
+<use href="#talgo_avril-renfe-106-bogie1" x="4525"/>
 </g>
-<rect x="22700" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="23400" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23400" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="35200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="22750" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="23080" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23400" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="35900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="35900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="48200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="35250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="35580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="35900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="48900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="48900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="61200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="48250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="48580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="48900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="61900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="61900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="74200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="61250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="61580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="61900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="74900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="74900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="87200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="74250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="74580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="74900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="87900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="87900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="100200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="87250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="87580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="87900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="100900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="100900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="113200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="100250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="100580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="100900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="113900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="113900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="126200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="113250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="113580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="113900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="126900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="126900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="139200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="126250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="126580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="126900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="139900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="139900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="152200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="139250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="139580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="139900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="152900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="152900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="165200" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="152250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="152580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="152900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="165900" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="165900" cy="3585" r="150" fill="#8a8a8a"/>
-<rect x="177700" y="3320" width="1400" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="165250" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="165580" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="165900" cy="3585" r="124" fill="#8a8a8a"/>
 <circle cx="178400" cy="3585" r="400" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="178400" cy="3585" r="150" fill="#8a8a8a"/>
+<rect x="177750" y="3355" width="1300" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="178080" y="3350" width="640" height="25" rx="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="178400" cy="3585" r="124" fill="#8a8a8a"/>
 </svg>

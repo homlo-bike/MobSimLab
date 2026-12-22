@@ -245,92 +245,64 @@
 <rect x="187001" y="3315" width="1120" height="40" fill="#e8b400"/>
 <rect x="79760" y="1195" width="1120" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40" rx="80"/>
 <rect x="80070" y="1595" width="500" height="600" fill="#1f2a36" rx="70"/>
-<rect x="3675" y="3535" width="3650" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="4125" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4125" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="6875" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6875" cy="3795" r="150" fill="#8a8a8a"/>
-<rect x="194675" y="3535" width="3650" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="195125" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="195125" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="197875" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="197875" cy="3795" r="150" fill="#8a8a8a"/>
-<rect x="20450" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="20900" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="20900" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="23600" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="23600" cy="3795" r="150" fill="#8a8a8a"/>
+<defs><g id="stadler_smile-giruno-sbb-bogie1">
+<circle cx="-1375" cy="3800" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1375" cy="3800" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3225" width="900" height="295" rx="138" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1655,3330 L-1045,3330 L-735,3500 L735,3500 L1045,3330 L1655,3330 L1655,3610 L1085,3610 L735,3910 L-735,3910 L-1085,3610 L-1655,3610 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1605" y="3600" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1375" cy="3800" r="130" fill="#8a8a8a"/>
+<rect x="1145" y="3600" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1375" cy="3800" r="130" fill="#8a8a8a"/>
+</g></defs>
+<use href="#stadler_smile-giruno-sbb-bogie1" x="5500"/>
+<use href="#stadler_smile-giruno-sbb-bogie1" x="196500"/>
+<defs><g id="stadler_smile-giruno-sbb-bogie2">
+<circle cx="-1350" cy="3800" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1350" cy="3800" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3225" width="900" height="295" rx="138" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1630,3330 L-1020,3330 L-710,3500 L710,3500 L1020,3330 L1630,3330 L1630,3610 L1060,3610 L710,3910 L-710,3910 L-1060,3610 L-1630,3610 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1580" y="3600" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1350" cy="3800" r="130" fill="#8a8a8a"/>
+<rect x="1120" y="3600" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1350" cy="3800" r="130" fill="#8a8a8a"/>
+</g></defs>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="22250"/>
 <rect x="19250" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="23450" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="37950" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="38400" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="38400" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="41100" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="41100" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="39750"/>
 <rect x="36750" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="40950" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="55450" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="55900" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="55900" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="58600" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="58600" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="57250"/>
 <rect x="54250" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="58450" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="72950" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="73400" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="73400" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="76100" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="76100" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="74750"/>
 <rect x="71750" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="75950" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="90450" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="90900" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="90900" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="93600" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="93600" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="92250"/>
 <rect x="89250" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="93450" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="107950" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="108400" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="108400" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="111100" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="111100" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="109750"/>
 <rect x="106750" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="110950" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="125450" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="125900" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="125900" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="128600" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="128600" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="127250"/>
 <rect x="124250" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="128450" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="142950" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="143400" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="143400" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="146100" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="146100" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="144750"/>
 <rect x="141750" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="145950" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="160450" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="160900" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="160900" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="163600" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="163600" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="162250"/>
 <rect x="159250" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="163450" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
-<rect x="177950" y="3535" width="3600" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="178400" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="178400" cy="3795" r="150" fill="#8a8a8a"/>
-<circle cx="181100" cy="3795" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="181100" cy="3795" r="150" fill="#8a8a8a"/>
+<use href="#stadler_smile-giruno-sbb-bogie2" x="179750"/>
 <rect x="176750" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="180950" y="45" width="1800" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40" rx="40"/>
 <rect x="40100" y="15" width="2000" height="30" fill="#9aa0a6"/>
-<polyline points="40200,25 41800,15 40800,5" fill="none" stroke="#222222" stroke-width="50"/>
+<polyline points="40200,40 41800,35 40800,30" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="57600" y="15" width="2000" height="30" fill="#9aa0a6"/>
-<polyline points="57700,25 59300,15 58300,5" fill="none" stroke="#222222" stroke-width="50"/>
+<polyline points="57700,40 59300,35 58300,30" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="124918" y="15" width="2000" height="30" fill="#9aa0a6"/>
-<polyline points="125018,25 126618,15 125618,5" fill="none" stroke="#222222" stroke-width="50"/>
+<polyline points="125018,40 126618,35 125618,30" fill="none" stroke="#222222" stroke-width="50"/>
 <rect x="145060" y="15" width="2000" height="30" fill="#9aa0a6"/>
-<polyline points="145160,25 146760,15 145760,5" fill="none" stroke="#222222" stroke-width="50"/>
+<polyline points="145160,40 146760,35 145760,30" fill="none" stroke="#222222" stroke-width="50"/>
 </svg>

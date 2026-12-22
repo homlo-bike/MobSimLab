@@ -222,7 +222,7 @@
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 2
+      "rounds": 1
     }
   },
   "notes": "Length derived from car lengths (2 end cars × 21.1 m + 8 × 20.0 m = 202.2 m); weight derived as the sum of the ten published car weights (380.3 t). Seats 600 (30 Green, 570 standard). total = seats (no standing figure published). doorsPerSide derived: 1 per side per car, 2 on end cars. Also runs on 20 kV 50 Hz AC, which the project supply-system list does not include. Cape gauge 1,067 mm.",

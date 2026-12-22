@@ -168,12 +168,13 @@
       "https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf",
       "https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf",
       "https://de.wikipedia.org/wiki/Siemens_Mireo",
-      "https://www.flickr.com/search/?text=Mireo%20Plus%20H%20Heidekrautbahn"
+      "https://www.flickr.com/search/?text=Mireo%20Plus%20H%20Heidekrautbahn",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0a451202-2be4-485d-a736-974d74263e63/siemens-mobility-mireo-plus-b-mireo-plus-h-en.pdf"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Hydrogen fuel-cell two-car EMU with LTO buffer battery. Length and seats are approximate on the Siemens sheet (approx. 47 m, approx. 120 seats); 3-car version approx. 63 m, 160 seats, up to 1000 km. Entrance height 600 or 800 mm. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",

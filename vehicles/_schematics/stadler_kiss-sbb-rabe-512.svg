@@ -244,66 +244,43 @@
 <rect x="17730" y="2200" width="440" height="1250" fill="#1f2a36" rx="60"/>
 <rect x="16750" y="4100" width="1600" height="40" fill="#e8b400"/>
 </g>
-<rect x="3300" y="3795" width="3600" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="3750" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="3750" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="6450" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="6450" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="21730" y="3795" width="3600" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="22180" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="22180" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="24880" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="24880" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="126550" y="3795" width="3600" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="127000" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="127000" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="129700" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="129700" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="144980" y="3795" width="3600" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="145430" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="145430" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="148130" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="148130" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="27400" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="27850" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="27850" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="30350" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="30350" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="46920" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="47370" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="47370" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="49870" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="49870" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="52120" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="52570" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="52570" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="55070" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="55070" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="71640" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="72090" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="72090" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="74590" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="74590" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="76840" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="77290" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="77290" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="79790" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="79790" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="96360" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="96810" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="96810" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="99310" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="99310" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="101560" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="102010" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="102010" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="104510" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="104510" cy="4135" r="150" fill="#8a8a8a"/>
-<rect x="121080" y="3795" width="3400" height="470" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="121530" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="121530" cy="4135" r="150" fill="#8a8a8a"/>
-<circle cx="124030" cy="4135" r="455" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="124030" cy="4135" r="150" fill="#8a8a8a"/>
+<defs><g id="stadler_kiss-sbb-rabe-512-bogie1">
+<clipPath id="stadler_kiss-sbb-rabe-512-bg2"><rect x="-100000" y="3795" width="400000" height="900"/></clipPath>
+<g clip-path="url(#stadler_kiss-sbb-rabe-512-bg2)">
+<circle cx="-1350" cy="4140" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1350" cy="4140" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3795" width="900" height="65" rx="22" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1630,3670 L-1020,3670 L-710,3840 L710,3840 L1020,3670 L1630,3670 L1630,3950 L1060,3950 L710,4250 L-710,4250 L-1060,3950 L-1630,3950 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1580" y="3940" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1350" cy="4140" r="130" fill="#8a8a8a"/>
+<rect x="1120" y="3940" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1350" cy="4140" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#stadler_kiss-sbb-rabe-512-bogie1" x="5100"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie1" x="23530"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie1" x="128350"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie1" x="146780"/>
+<defs><g id="stadler_kiss-sbb-rabe-512-bogie3">
+<g clip-path="url(#stadler_kiss-sbb-rabe-512-bg2)">
+<circle cx="-1250" cy="4140" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1250" cy="4140" r="440" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3795" width="900" height="65" rx="22" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1530,3670 L-920,3670 L-610,3840 L610,3840 L920,3670 L1530,3670 L1530,3950 L960,3950 L610,4250 L-610,4250 L-960,3950 L-1530,3950 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1480" y="3940" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1250" cy="4140" r="130" fill="#8a8a8a"/>
+<rect x="1020" y="3940" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1250" cy="4140" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="29100"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="48620"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="53820"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="73340"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="78540"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="98060"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="103260"/>
+<use href="#stadler_kiss-sbb-rabe-512-bogie3" x="122780"/>
 <rect x="22100" y="325" width="4000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <rect x="125780" y="325" width="4000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <rect x="22800" y="215" width="2200" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
