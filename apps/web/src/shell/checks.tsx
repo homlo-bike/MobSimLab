@@ -53,6 +53,8 @@ export interface CheckGroup {
 
 interface Store {
   publish: (source: string, label: string, items: CheckItem[], context?: string) => void;
+  /** Checks of a closed tool found elsewhere (a run that built its drawing): kept until the tool reports its own. */
+  report: (source: string, label: string, items: CheckItem[]) => void;
   retire: (source: string) => void;
   groups: CheckGroup[];
   /** Opens a closed tool again and shows the check once its tool reports it; null when tools cannot be opened. */
@@ -98,6 +100,20 @@ export function ChecksProvider({
       }
     }
   }, []);
+  const report = useCallback((source: string, label: string, items: CheckItem[]) => {
+    setGroups((gs) => {
+      const i = gs.findIndex((g) => g.source === source);
+      // The open tool's own checks are current.
+      if (i >= 0 && gs[i]!.live) return gs;
+      const next = {
+        source,
+        label,
+        items: items.map((x) => ({ ...x, onShow: undefined, fixes: undefined })),
+        live: false,
+      };
+      return i < 0 ? [...gs, next] : gs.map((g, k) => (k === i ? next : g));
+    });
+  }, []);
   const retire = useCallback((source: string) => {
     setGroups((gs) =>
       gs.map((g) =>
@@ -121,8 +137,8 @@ export function ChecksProvider({
   // The project's settings: a rule turned off is left out, and its errors and warnings show as the project chose.
   const shown = useMemo(() => applyCheckSettings(groups, settings), [groups, settings]);
   const store = useMemo(
-    () => ({ publish, retire, groups: shown, reopen: onReopen ? reopen : null }),
-    [publish, retire, shown, reopen, onReopen],
+    () => ({ publish, report, retire, groups: shown, reopen: onReopen ? reopen : null }),
+    [publish, report, retire, shown, reopen, onReopen],
   );
   return <ChecksContext.Provider value={store}>{children}</ChecksContext.Provider>;
 }
@@ -152,6 +168,17 @@ export function applyCheckSettings(
 export function useCheckGroups(): CheckGroup[] {
   return useContext(ChecksContext)?.groups ?? [];
 }
+
+/**
+ * Purpose: put the checks of a closed tool, found by something else that built its drawing, in the Checks list (so
+ * it does not say "0 errors" while a run refuses the drawing for its errors, SIM-1); the tool's own checks replace
+ * them once it is open. A no-op outside a project.
+ */
+export function useReportChecks(): (source: string, label: string, items: CheckItem[]) => void {
+  return useContext(ChecksContext)?.report ?? noReport;
+}
+
+const noReport = () => {};
 
 /** Purpose: open a check's tool again and show the check; null when the project cannot (outside a project). */
 export function useReopenCheck(): ((group: CheckGroup, item: CheckItem) => void) | null {

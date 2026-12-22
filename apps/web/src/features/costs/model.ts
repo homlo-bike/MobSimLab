@@ -692,11 +692,11 @@ export function estimate(input: EstimateInput): Estimate {
       const units = Math.max(1, Math.round(l.units));
       const trainM = train.length_m * units;
       const spare = v("mode.spare_share", mode);
-      const fleet: Triple = [
-        r.trains * (1 + spare[0]),
-        r.trains * (1 + spare[1]),
-        r.trains * (1 + spare[2]),
-      ].map(Math.ceil) as Triple;
+      // A train that also runs other lines' trips is bought once, with the line it runs most (DAM-N3: the trams
+      // shared by T1, T2 and T3 were in each line's fleet), as the Vehicle blocks table counts it.
+      const own = r.fleet_trains ?? r.trains;
+      // A small tolerance keeps 20 × 1.15 at 23, not 24, as the Vehicle blocks table rounds.
+      const fleet = spare.map((s) => Math.ceil(own * (1 + s) - 1e-9)) as Triple;
       // The trips' own time and distance: short trips count as short (older reports: whole trips).
       const serviceS = railServiceS(r);
       const trainHours: Triple = mul(days, serviceS / 3600);
@@ -707,7 +707,7 @@ export function estimate(input: EstimateInput): Estimate {
         mode,
         color: l.color,
         lengthKm,
-        inService: r.trains,
+        inService: own,
         fleet: fleet[1] * units,
         hoursPerYear: trainHours[1],
         kmPerYear: trainKm[1],

@@ -158,25 +158,33 @@ export function railBlocks(
   lineName: string,
   mode: string,
 ): VehicleBlock[] {
-  return blocks
-    .filter((b) => b.runs.some((r) => r.kind === "service" && r.line === lineId))
-    .map((b) => b.runs)
-    .sort((a, b) => (a[0]?.depart_s ?? 0) - (b[0]?.depart_s ?? 0))
-    .map((runs, i) => ({
-      n: i + 1,
-      line: lineName,
-      mode,
-      runs: runs.map((r) => ({
-        kind: r.kind,
-        trip: r.trip,
-        direction: r.direction,
-        from: r.from,
-        to: r.to,
-        departS: r.depart_s,
-        arriveS: r.arrive_s,
-        km: r.km,
-      })),
-    }));
+  return (
+    blocks
+      // A train shared by several lines is the block of the line it runs most (`line`), so each train counts in one
+      // line's fleet; older publications without it list it under each line it runs.
+      .filter((b) =>
+        b.line !== undefined
+          ? b.line === lineId
+          : b.runs.some((r) => r.kind === "service" && r.line === lineId),
+      )
+      .map((b) => b.runs)
+      .sort((a, b) => (a[0]?.depart_s ?? 0) - (b[0]?.depart_s ?? 0))
+      .map((runs, i) => ({
+        n: i + 1,
+        line: lineName,
+        mode,
+        runs: runs.map((r) => ({
+          kind: r.kind,
+          trip: r.trip,
+          direction: r.direction,
+          from: r.from,
+          to: r.to,
+          departS: r.depart_s,
+          arriveS: r.arrive_s,
+          km: r.km,
+        })),
+      }))
+  );
 }
 
 /** Purpose: departures at the first stop of a frequency pattern, as the journey planner expands them. */

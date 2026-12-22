@@ -17,8 +17,11 @@ import {
   catchments,
   classify,
   type CountryFigures,
+  benefitValues,
   decay,
   estimate,
+  estimateCore,
+  finishEstimate,
   type PlaceIn,
   prepare,
   prepareValues,
@@ -464,6 +467,38 @@ describe("benefit estimate", () => {
     expect((gdp("rail:M1")[1] + gdp("street:0")[1]) / total.values.gdp[1]).toBeCloseTo(1, 1);
     const again = await run();
     expect(again.e.rows[4]!.values).toEqual(total.values);
+  });
+
+  it("works a cost change out from the kept draws over the zones and buildings (DAM-N6)", async () => {
+    const { P, acc, e } = await run();
+    const input = { prepared: P, access: acc, country: COUNTRY, prefs: undefined, doc: undefined, draws: 60 };
+    const core = estimateCore(input);
+    const spend = (civil: number) =>
+      new Map([
+        [
+          "rail:M1",
+          {
+            civil: [(civil * 2) / 3, civil, civil * 1.5] as [number, number, number],
+            systems: [100e6, 150e6, 200e6] as [number, number, number],
+            vehicles: [50e6, 60e6, 80e6] as [number, number, number],
+            operating: [20e6, 25e6, 30e6] as [number, number, number],
+          },
+        ],
+      ]);
+    // The same as the estimate in one go.
+    expect(finishEstimate(core, spend(600e6))).toEqual(e);
+    // A cost edit changes the stimulated economy only, and leaves the core as it was for the next edit.
+    const kept = JSON.stringify(core.results);
+    const dearer = finishEstimate(core, spend(900e6));
+    expect(JSON.stringify(core.results)).toBe(kept);
+    const total = (x: typeof e) => x.rows.find((r) => r.id === "total")!.values;
+    expect(total(dearer).construction_gdp[1]).toBeGreaterThan(total(e).construction_gdp[1]);
+    expect(total(dearer).land_value).toEqual(total(e).land_value);
+    expect(total(dearer).gdp).toEqual(total(e).gdp);
+    // Only the benefit values are read: a unit cost is not one of them.
+    expect(benefitValues({ "cost.opex.vehicle_hour.bus": 41, "benefit.property_tax_rate": 0.01 })).toEqual({
+      "benefit.property_tax_rate": 0.01,
+    });
   });
 
   it("splits the network's GDP growth between lines by what each adds on its own", () => {

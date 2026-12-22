@@ -50,6 +50,8 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
+import { useReportChecks } from "../../shell/checks";
+import { ruleOfMessage } from "../../workspace/checkRules";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
 import {
   calendarFrom,
@@ -211,6 +213,11 @@ export function SimLabTest({
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cannotRun, setCannotRun] = useState<string[]>([]);
+  // The drawing's errors when it refused to run: listed here and put in the Checks list, which has the railway's
+  // only once the railway tool has run in the page (it said "0 errors" while this refused, SIM-1).
+  const [drawnErrors, setDrawnErrors] = useState<string[]>([]);
+  const reportChecks = useReportChecks();
+  const engineText = useEngineText();
   const iso = today.toISOString().slice(0, 10);
   const plan = useCalendarPlan({
     railway,
@@ -373,10 +380,21 @@ export function SimLabTest({
     if (!api || !hasLines) return;
     setError(null);
     setCannotRun([]);
+    setDrawnErrors([]);
     try {
       const input = await plan.prepare(buildDrawn, () => setStatus(t("calrun.building")));
-      if (input === "errors") {
+      if ("errors" in input) {
         setError(t("capacity.drawn.errors"));
+        const texts = input.errors.map((i) => engineText(i));
+        setDrawnErrors(texts);
+        reportChecks(
+          "rail",
+          t("checks.railway"),
+          input.errors.map((i, k) => {
+            const rule = ruleOfMessage(i.msg?.key);
+            return { severity: "error" as const, text: texts[k]!, ...(rule ? { rule } : {}) };
+          }),
+        );
         return;
       }
       setCannotRun(input.cannotRun);
@@ -559,6 +577,13 @@ export function SimLabTest({
             </div>
           )}
           {api && !canRun && <p className="text-sm text-slate-600">{t("calrun.viewer")}</p>}
+          {drawnErrors.length > 0 && (
+            <ul data-testid="drawn-errors" className="list-disc ps-5 text-sm text-red-800">
+              {drawnErrors.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
+          )}
           {cannotRun.length > 0 && (
             <ul data-testid="cannot-run" className="list-disc ps-5 text-sm text-amber-900">
               {cannotRun.map((n, i) => (

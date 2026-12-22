@@ -14,6 +14,8 @@ import type { buildDrawnNetwork } from "../src/features/capacity/drawn";
 import { replayLayout, SimLabTest } from "../src/features/sim-lab/SimLabTest";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { withSimulationYears } from "../src/workspace/calendar";
+import { ChecksProvider, useCheckGroups } from "../src/shell/checks";
+import type { IssueView, Network } from "../src/features/railways/types";
 
 afterEach(cleanup);
 
@@ -184,6 +186,97 @@ describe("Sim Lab Test tab", () => {
     await waitFor(() => expect(api.resume).toHaveBeenCalledWith("s1"));
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByRole("button", { name: "Run simulation" })).toBeTruthy();
+  });
+});
+
+describe("a railway drawing with errors", () => {
+  /** Two stations, one double track between them and one line: enough to try a run. */
+  const RAILWAY = {
+    origin: [36.3, 33.51],
+    mode: "tram",
+    stations: [1, 2].map((id) => ({
+      id,
+      name: `S${id}`,
+      x: (id - 1) * 1000,
+      y: 0,
+      rotation_deg: 0,
+      level: "street",
+      side_platforms: 0,
+      island_platforms: 1,
+      platform_length_m: 45,
+    })),
+    tracks: [
+      {
+        id: 124,
+        name: "",
+        start: { type: "station", station: 1, end: 1, tracks: [0, 1] },
+        end: { type: "station", station: 2, end: 0, tracks: [0, 1] },
+        points: [],
+        tracks: 2,
+        level: "street",
+        power: "auto",
+        use: "running",
+        bed: "auto",
+        lead_start_m: 15,
+        lead_end_m: 15,
+      },
+    ],
+    switches: [],
+    lines: [
+      {
+        id: "T1",
+        name: "T1",
+        color: "#b91c1c",
+        stations: [1, 2],
+        vehicle: "pesa_swing-120na-warsaw",
+        units: 1,
+        first_min: 330,
+        last_min: 1410,
+        peak_headway_min: 12,
+        offpeak_headway_min: 15,
+      },
+    ],
+  } as unknown as Network;
+  const ERROR: IssueView = {
+    severity: "error",
+    text: "Curve radius 19 m is below the 20 m minimum for 60 km/h (not enough room between the points).",
+    at: null,
+    ref_id: 124,
+  };
+
+  it("names the errors, and puts them in the Checks list, which had the railway's only once its tool ran (SIM-1)", async () => {
+    const api = fakeApi();
+    const build = vi.fn(async (...args: Parameters<typeof buildDrawnNetwork>) => {
+      args[6]?.([ERROR]);
+      return "errors" as const;
+    });
+    let groups: ReturnType<typeof useCheckGroups> = [];
+    function Groups() {
+      groups = useCheckGroups();
+      return null;
+    }
+    render(
+      <ChecksProvider>
+        <Groups />
+        <SimLabTest
+          api={api}
+          canRun
+          railway={RAILWAY}
+          preferences={PREFS}
+          tables={TABLES}
+          currency={null}
+          buildDrawn={build as unknown as typeof buildDrawnNetwork}
+          today={TODAY}
+        />
+      </ChecksProvider>,
+    );
+    fireEvent.click(screen.getByLabelText("Simulate street peaks"));
+    fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
+    await waitFor(() => expect(screen.getByTestId("drawn-errors").textContent).toContain(ERROR.text));
+    expect(api.sent).toHaveLength(0);
+    const rail = groups.find((g) => g.source === "rail");
+    expect(rail?.live).toBe(false);
+    expect(rail?.items.map((i) => [i.severity, i.text])).toEqual([["error", ERROR.text]]);
   });
 });
 

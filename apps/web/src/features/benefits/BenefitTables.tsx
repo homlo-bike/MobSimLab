@@ -38,9 +38,11 @@ import {
   type AccessKind,
   type BuildingIn,
   catchment,
+  benefitValues,
   catchments,
-  estimate,
   type Estimate,
+  estimateCore,
+  finishEstimate,
   type Metric,
   type PlaceIn,
   type Prepared,
@@ -400,10 +402,21 @@ export function BenefitTables({
   }, [prepared, timetable, loadReach, keptAcc.loaded, recalc]);
 
   const spending = useMemo(() => spendingFrom(costs?.estimate ?? null), [costs?.estimate]);
-  const formulaEst: Estimate | null = useMemo(() => {
-    if (!prepared || !acc) return null;
-    return estimate({ prepared, access: acc, spending, country, prefs, doc, draws });
-  }, [prepared, acc, spending, country, prefs, doc, draws]);
+  // The draws over every zone and building read only the benefit values: a unit cost edit keeps them and works out
+  // the spending part alone (the whole estimate froze the page for 42 s on the Damascus network, DAM-N6).
+  const benefitKey = JSON.stringify(benefitValues(prefs));
+  const benefitPrefs = useMemo(() => JSON.parse(benefitKey) as Record<string, number>, [benefitKey]);
+  const core = useMemo(
+    () =>
+      prepared && acc
+        ? estimateCore({ prepared, access: acc, country, prefs: benefitPrefs, doc, draws })
+        : null,
+    [prepared, acc, country, benefitPrefs, doc, draws],
+  );
+  const formulaEst: Estimate | null = useMemo(
+    () => (core ? finishEstimate(core, spending) : null),
+    [core, spending],
+  );
   const est = useMemo(
     () => (formulaEst && ridership ? withDemandRidership(formulaEst, ridership, prefs) : formulaEst),
     [formulaEst, ridership, prefs],

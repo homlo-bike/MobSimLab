@@ -412,7 +412,13 @@ export interface LineReport {
   trips: number;
   outbound_s: number | null;
   return_s: number | null;
+  /** Distinct trains that run its trips; a train shared with other lines counts in each of them. */
   trains: number;
+  /**
+   * The trains whose block is the line's (`RailVehicleBlock.line`): each train counts in one line, so the lines'
+   * fleets add up to the network's (absent from reports published before it: then `trains`).
+   */
+  fleet_trains?: number;
   /** What went wrong or was changed, in English. */
   issues: string[];
   /** The same as engine messages, one per entry of `issues` (missing from reports published before them). */
@@ -460,6 +466,8 @@ export interface RailBlockRun {
 /** The runs one train makes in a day (Rust `rail_plan::VehicleBlock`). */
 export interface RailVehicleBlock {
   vehicle: number;
+  /** The line the train belongs to: the one it runs trips of for longest (absent from older publications). */
+  line?: string;
   runs: RailBlockRun[];
 }
 

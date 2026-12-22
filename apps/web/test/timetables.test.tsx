@@ -271,6 +271,12 @@ describe("vehicle blocks", () => {
       [1, 6 * H],
       [2, 7 * H],
     ]);
+    // A train that runs both lines is listed under the line the planner gives it, once (DAM-N3).
+    const shared = { vehicle: 5, line: "M2", runs: [r("M1", "service", 8 * H), r("M2", "service", 9 * H)] };
+    const own = [{ ...shared, line: "M1", vehicle: 6 }];
+    expect(railBlocks([shared], "M1", "M1", "metro")).toEqual([]);
+    expect(railBlocks([shared], "M2", "M2", "metro")).toHaveLength(1);
+    expect(railBlocks(own, "M1", "M1", "metro")).toHaveLength(1);
   });
 });
 
