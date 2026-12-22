@@ -82,11 +82,6 @@ export function useRailPublish({
   // them, and ends with what came out or why it failed.
   const [publishing, setPublishing] = useState<{ step: string; index: number; steps: number } | null>(null);
   /**
-   * Purpose: the network check of the service lines (weekday, else the first day type with lines) on the
-   * track as drawn: both directions on the track of their direction, turning at the terminals, places to pass.
-   * Its findings go to the checks. `built`: the engine has just built this drawing.
-   */
-  /**
    * Purpose: send the network check's findings to the message console (App settings), with what each is about
    * (line operation or capacity): an error as an error, a warning as a warning, a note as a suggestion. Nothing
    * while it is off.
@@ -103,6 +98,11 @@ export function useRailPublish({
     dayEngineLines(d, day, calendar, prefValues);
   /** Purpose: the day types the drawing has service lines on, in calendar order. */
   const daysWithLines = (d: Network) => DAY_TYPES.filter((day) => linesOn(d, day).length > 0);
+  /**
+   * Purpose: the network check of the service lines (weekday, else the first day type with lines) on the
+   * track as drawn: both directions on the track of their direction, turning at the terminals, places to pass.
+   * Its findings go to the checks. `built`: the engine has just built this drawing.
+   */
   const checkNetwork = async (built = false) => {
     const e = engine.current;
     if (!e || !doc) return;
