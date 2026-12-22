@@ -1,0 +1,95 @@
+{
+  "id": "vossloh-citylink-class-399",
+  "mode": "light_rail",
+  "category": "tram_train",
+  "name": "Citylink",
+  "variant": "Sheffield Class 399",
+  "family": "Stadler Citylink",
+  "producer": "Vossloh",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2017,
+  "dimensions": {
+    "lengthM": 37.2,
+    "widthM": 2.65,
+    "heightM": 3.6,
+    "emptyWeightT": 66,
+    "floorHeightMm": 425,
+    "minCurveRadiusM": 22
+  },
+  "consist": {
+    "cars": 3,
+    "bidirectional": true
+  },
+  "doors": {
+    "doorsPerSide": 4
+  },
+  "capacity": {
+    "seated": 96,
+    "standing": 140,
+    "standingDensityPersM2": 4
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "tractionPowerKw": 870,
+    "accelerationMs2": 1.15,
+    "decelerationMs2": 1.2
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_750",
+      "ac_25k_50"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Stagecoach Supertram (South Yorkshire)"
+  ],
+  "sources": [
+    {
+      "url": "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf",
+      "title": "Stadler Tram-Train: Citylink of Sheffield – Rotherham (presentation)",
+      "publisher": "Stadler",
+      "date": "2016-05-25",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "dimensions",
+        "consist.bidirectional",
+        "doors.doorsPerSide",
+        "capacity",
+        "performance.maxSpeedKmh",
+        "performance.accelerationMs2",
+        "performance.decelerationMs2",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+      "title": "British Rail Class 399",
+      "publisher": "Wikipedia (en)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "consist.cars",
+        "performance.tractionPowerKw"
+      ]
+    }
+  ],
+  "quality": {
+    "capacity": {
+      "kind": "published"
+    }
+  },
+  "notes": "Seven bidirectional dual-voltage tram-trains (399201–399207) ordered from Vossloh in 2013 for the Sheffield–Rotherham pilot; in service since 2017. 750 V DC on Supertram and 25 kV 50 Hz AC for Network Rail lines (only 750 V DC in use so far). Seats 96 plus 8 folding; 140 standing at 4 pers/m2. Service speed 100 km/h, design speed 110 km/h. Tare weight approx. 66 t. Low-floor share over 70 %, entrance height 425 mm. Traction power 6 x 145 kW per Wikipedia.",
+  "livery": null
+}

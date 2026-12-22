@@ -1,0 +1,80 @@
+{
+  "id": "stadler-citylink-mav-szeged",
+  "mode": "light_rail",
+  "category": "tram_train",
+  "name": "Citylink",
+  "variant": "MÁV Szeged–Hódmezővásárhely (electric/diesel)",
+  "family": "Stadler Citylink",
+  "producer": "Stadler",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2021,
+  "dimensions": {
+    "lengthM": 37.2,
+    "widthM": 2.65,
+    "heightM": 3.8,
+    "minCurveRadiusM": 22
+  },
+  "consist": {
+    "bidirectional": true
+  },
+  "doors": {
+    "doorsPerSide": 4
+  },
+  "capacity": {
+    "seated": 92,
+    "total": 216,
+    "standingDensityPersM2": 4
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "tractionPowerKw": 580
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_600"
+    ],
+    "onboard": "diesel"
+  },
+  "infrastructure": {
+    "gaugeMm": 1435,
+    "platformHeightsMm": [
+      130,
+      300,
+      550
+    ]
+  },
+  "operators": [
+    "MÁV-START (Szeged–Hódmezővásárhely tram-train)"
+  ],
+  "sources": [
+    {
+      "url": "https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf",
+      "title": "CITYLINK TRAM TRAIN – MÁV START Zrt., Hungary (CTTMAV0421e)",
+      "publisher": "Stadler",
+      "date": "2021-04",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "dimensions",
+        "consist",
+        "doors",
+        "capacity.seated",
+        "capacity.total",
+        "capacity.standingDensityPersM2",
+        "performance",
+        "energy",
+        "infrastructure"
+      ]
+    }
+  ],
+  "quality": {
+    "capacity": {
+      "kind": "published"
+    }
+  },
+  "notes": "Twelve bidirectional bi-mode tram-trains (8 ordered in 2017, option for 4 taken in 2020), built by Stadler Rail Valencia on the Vossloh Citylink design. 600 V DC on the Szeged and Hódmezővásárhely tram networks (50 km/h) and diesel-electric at up to 100 km/h on the main line between them: two 390 kW diesel power packs (EU Stage IIIB). Traction motors 4 x 145 kW; axle arrangement Bo'2'2'Bo'. Total capacity 216 at 4 pers/m2; standing = total − seats (derived).",
+  "livery": null
+}

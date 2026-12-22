@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7eb3-ac9d-1e2bfade74d4",
+  "legacyId": "vossloh-citylink-sfm-mallorca",
+  "name": "Vossloh Citylink (SFM Mallorca)",
+  "manufacturer": "Vossloh",
+  "builder": "Vossloh",
+  "model": "Citylink",
+  "variant": "SFM Mallorca",
+  "family": "Stadler Citylink",
+  "manufacturerCountry": "Spain",
+  "type": "tram-train",
+  "mode": "light_rail",
+  "yearIntroduced": 2012,
+  "operators": [
+    "Serveis Ferroviaris de Mallorca"
+  ],
+  "length": {
+    "value": 37,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "height": {
+    "value": 3.67,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "weightEmpty": {
+    "value": 55.5,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "floorHeight": {
+    "value": 360,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+      ]
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-vossloh-citylink"
+      ]
+    }
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "seats": {
+    "value": 88,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "standingQuoted": {
+    "value": 223,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "standingArea": {
+    "value": 55.8,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "223 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 37.2,
+    "central": 55.8,
+    "high": 74.3,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "power": {
+    "value": 840,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.2,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "trackGauge": {
+    "value": 1000,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Six bidirectional metre-gauge tram-trains ordered in 2009 for the Manacor–Artà line, whose reopening was cancelled in 2012; largely the Alicante 4100 design for 1,500 V DC. Seats 88 plus folding seats (not counted). Traction 6 x 140 kW. Top speed 100 km/h on regional sections, 70 km/h on urban sections. Standing places are quoted without a density. Boarding height 360 mm, low-floor share 50 %.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

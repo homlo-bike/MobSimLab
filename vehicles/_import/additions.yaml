@@ -386,6 +386,20 @@ stadler-dt8-16-stuttgart-4car:
   basis: documented
   rationale: The SSB DT 8 family has a 1000 mm floor (high-floor Stadtbahn platforms); taken as the same for the DT 8.16.
   source: *dt8
+vossloh-citylink-fgv-4100:
+- field: width
+  value: 2.55
+  unit: m
+  basis: documented
+  rationale: Width is not published for the 4100 series. The Mallorca Citylink, built by Vossloh to largely the same metre-gauge design, is 2.55 m wide; that width is used.
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the document, 2026-12-22.
 # Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
 # Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
 # single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,

@@ -1,0 +1,106 @@
+{
+  "id": "vossloh-citylink-fgv-4100",
+  "mode": "light_rail",
+  "category": "tram_train",
+  "name": "Citylink",
+  "variant": "FGV Alicante 4100 series",
+  "family": "Stadler Citylink",
+  "producer": "Vossloh",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2007,
+  "dimensions": {
+    "lengthM": 37.01
+  },
+  "consist": {
+    "cars": 3,
+    "bidirectional": true
+  },
+  "capacity": {
+    "seated": 99,
+    "standing": 204,
+    "total": 303
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "tractionPowerKw": 840
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_750"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1000
+  },
+  "operators": [
+    "Ferrocarrils de la Generalitat Valenciana (TRAM d'Alacant)"
+  ],
+  "costs": [
+    {
+      "item": "order of 9 trainsets",
+      "amount": 46000000,
+      "currency": "EUR",
+      "year": 2003,
+      "region": "Alicante, Spain",
+      "url": "https://www.alstom.com/press-releases-news/2003/4/ALSTOM-to-supply-rolling-stock-for-FGV-the-transport-authority-of-the-Spanish-region-of-Valencia-20030429",
+      "note": "Contract value for nine trainsets as announced by Alstom in April 2003, before Vossloh took over the Albuixech factory and the order."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fgv.es/conoce-fgv/fgv-en-cifras/tram-en-cifras/parque-movil/",
+      "title": "Parque móvil TRAM (Serie 4100)",
+      "publisher": "Ferrocarrils de la Generalitat Valenciana",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "energy.supplySystems"
+      ]
+    },
+    {
+      "url": "https://www.alstom.com/press-releases-news/2003/4/ALSTOM-to-supply-rolling-stock-for-FGV-the-transport-authority-of-the-Spanish-region-of-Valencia-20030429",
+      "title": "ALSTOM to supply rolling stock for FGV, the transport authority of the Spanish region of Valencia",
+      "publisher": "Alstom",
+      "date": "2003-04-29",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "consist.bidirectional",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Vossloh_Citylink",
+      "title": "Vossloh Citylink",
+      "publisher": "Wikipedia (de)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "consist.cars",
+        "infrastructure.gaugeMm"
+      ]
+    }
+  ],
+  "quality": {
+    "capacity": {
+      "kind": "published"
+    }
+  },
+  "notes": "Nine single-system metre-gauge tram-trains ordered from Alstom in 2003 and built by Vossloh after it took over the Albuixech factory; in service since July 2007. Seats and standing places are the 2003 order figures (99 + 204 = 303); FGV's fleet page quotes 315 passengers and a mass of 57 t without saying whether empty. Body width is not published for this series; the 2.55 m of Vossloh's metre-gauge Citylink (Mallorca) is used.",
+  "livery": null
+}
