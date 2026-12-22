@@ -157,22 +157,27 @@ export class SharedDataStore {
     try {
       await this.db.transaction().execute(async (tx) => {
         await sql`SELECT pg_advisory_xact_lock(hashtext(${`keep-own:${kind}:${projectId}`}))`.execute(tx);
+        const before: { id: string; key: string; body: Buffer }[] = [];
         for (let i = 0; i < all.length; i += ARRAY_BATCH) {
           const part = all.slice(i, i + ARRAY_BATCH);
-          const before = await sql<{ id: string; key: string; body: Buffer }>`
+          const rows = await sql<{ id: string; key: string; body: Buffer }>`
             SELECT u.shared_id AS id, u.key, s.body
             FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
             WHERE u.project_id = ${projectId}::uuid AND u.kind = ${kind} AND u.key = any(${part}::text[])`.execute(
             tx,
           );
-          const entries = [
-            ...new Map(update(new Map(before.rows.map((r) => [r.key, r.body.toString("utf8")])))).entries(),
-          ];
-          if (!entries.length) continue;
+          before.push(...rows.rows);
+        }
+        // Once, with every copy read: what it returns is all that is written.
+        const entries = [
+          ...new Map(update(new Map(before.map((r) => [r.key, r.body.toString("utf8")])))).entries(),
+        ];
+        for (let i = 0; i < entries.length; i += ARRAY_BATCH) {
+          const part = entries.slice(i, i + ARRAY_BATCH);
           const rows = await sql<{ id: string; key: string }>`
             INSERT INTO geo.shared_data (kind, key, body)
             SELECT ${kind}, ${own} || e.key, convert_to(e.body, 'UTF8')
-            FROM unnest(${entries.map(([k]) => k)}::text[], ${entries.map(([, b]) => b)}::text[]) AS e (key, body)
+            FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
             RETURNING id, key`.execute(tx);
           await this.point(
             projectId,
@@ -180,14 +185,16 @@ export class SharedDataStore {
             rows.rows.map((r) => [r.key.slice(own.length), r.id]),
             tx,
           );
-          // Only this project's own copies, and only once nothing points at them any more.
-          if (before.rows.length)
-            await sql`
-              DELETE FROM geo.shared_data s
-              WHERE s.id = any(${before.rows.map((r) => r.id)}::bigint[])
-                AND (left(s.key, ${own.length}) = ${own} OR left(s.key, ${file.length}) = ${file})
-                AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)`.execute(tx);
         }
+        // The copies replaced: only this project's own, and only once nothing points at them any more.
+        const written = new Set(entries.map(([k]) => k));
+        const replaced = before.filter((r) => written.has(r.key)).map((r) => r.id);
+        for (let i = 0; i < replaced.length; i += ARRAY_BATCH)
+          await sql`
+            DELETE FROM geo.shared_data s
+            WHERE s.id = any(${replaced.slice(i, i + ARRAY_BATCH)}::bigint[])
+              AND (left(s.key, ${own.length}) = ${own} OR left(s.key, ${file.length}) = ${file})
+              AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)`.execute(tx);
       });
     } catch {
       // Not kept this time; the tool fetches it again next time.

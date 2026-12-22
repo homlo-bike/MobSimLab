@@ -187,6 +187,8 @@ export class TerrainService {
   private readonly turns = new Turns(HEIGHTS_AT_ONCE);
   /** Heights of rail engine terrain tiles by project and tile, least recently used first (NaN: no data). */
   private readonly keptTiles = new Map<string, Float64Array>();
+  /** The tile writes under way, by project: one at a time (`keepTiles`). */
+  private readonly tileWrites = new Map<string, Promise<void>>();
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -269,20 +271,40 @@ export class TerrainService {
    * for and could carry heights from an imported file, and replaced in place rather than copied. A tile holding
    * `MAX_TILE_HEIGHTS` takes no more. Points kept one by one before (`moved`) are forgotten once their tile is kept.
    */
-  private async keepTiles(
+  private keepTiles(
     projectId: string,
     added: Map<string, Map<string, number | null>>,
     moved: string[],
   ): Promise<void> {
     const kept = this.kept!;
-    const ok = await kept.changeOwn(projectId, "height", [...added.keys()], (now) =>
-      [...added].map(([t, heights]) => {
-        const tile = now.has(t) ? parseHeightTile(now.get(t)!) : new Map<string, number | null>();
-        for (const [k, h] of heights) if (tile.size < MAX_TILE_HEIGHTS || tile.has(k)) tile.set(k, h);
-        return [t, JSON.stringify(Object.fromEntries(tile))];
-      }),
-    );
-    if (ok && moved.length) await kept.forget(projectId, "height", moved);
+    const run = async () => {
+      // The points kept one by one that are now in their tile: only those are forgotten.
+      const stored = new Set<string>();
+      const ok = await kept.changeOwn(projectId, "height", [...added.keys()], (now) =>
+        [...added].flatMap(([t, heights]): [string, string][] => {
+          const tile = now.has(t) ? parseHeightTile(now.get(t)!) : new Map<string, number | null>();
+          let changed = !now.has(t);
+          for (const [k, h] of heights) {
+            if (tile.size >= MAX_TILE_HEIGHTS && !tile.has(k)) continue;
+            if (tile.get(k) !== h) changed = true;
+            tile.set(k, h);
+            stored.add(k);
+          }
+          // A tile nothing was added to is not written again.
+          return changed ? [[t, JSON.stringify(Object.fromEntries(tile))]] : [];
+        }),
+      );
+      const gone = moved.filter((k) => stored.has(k));
+      if (ok && gone.length) await kept.forget(projectId, "height", gone);
+    };
+    // One write of a project at a time from this process, so its waiting writes hold no database connections.
+    const next = (this.tileWrites.get(projectId) ?? Promise.resolve()).then(run, run);
+    const done = next.catch(() => {});
+    this.tileWrites.set(projectId, done);
+    void done.then(() => {
+      if (this.tileWrites.get(projectId) === done) this.tileWrites.delete(projectId);
+    });
+    return next;
   }
 
   /** Purpose: `heights` once it is this request's turn, and what keeps the heights it read live, if any. */
