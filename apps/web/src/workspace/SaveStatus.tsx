@@ -122,7 +122,11 @@ export function SaveStatus({
   // Changes the server does not have yet are kept on this device while the connection is away.
   const away =
     shown === "deviceOffline" || shown === "noServer" || shown === "reconnecting" || shown === "retrying";
-  const kept = drawings.pending > 0 && away ? tn("save.kept", drawings.pending) : null;
+  // …unless the device refused them (a full disk, a private window): then say so, so nobody closes the page.
+  const kept =
+    drawings.pending > 0 && away
+      ? tn(drawings.keptOnDevice ? "save.kept" : "save.notKept", drawings.pending)
+      : null;
   const spoken = [label, shown === "failed" ? changes : null, kept].filter(Boolean).join(" · ");
 
   const icon =
@@ -181,6 +185,16 @@ export function SaveStatus({
             connection={connection}
             changes={changes}
             kept={kept}
+            discarded={drawings.discarded.map((d) => ({
+              label: t("save.bringBack", {
+                drawing: t(`drawing.${d.kind}` as MessageKey),
+                time: savedWhen(new Date(d.at).toISOString(), language),
+              }),
+              run: () => {
+                drawings.bringBack(d.kind);
+                setAt(null);
+              },
+            }))}
             clash={
               drawings.clash
                 ? t("save.conflict", {
@@ -218,6 +232,7 @@ function SaveDetails({
   connection,
   changes,
   kept,
+  discarded,
   clash,
   onKeepMine,
   onTakeTheirs,
@@ -226,6 +241,8 @@ function SaveDetails({
   connection: string | null;
   changes: string;
   kept: string | null;
+  /** Changes dropped with Use theirs that can be brought back, as their button labels and actions. */
+  discarded: { label: string; run: () => void }[];
   clash: string | null;
   onKeepMine: () => void;
   onTakeTheirs: () => void;
@@ -274,6 +291,18 @@ function SaveDetails({
           <SyncIcon />
           {t("save.retry")}
         </button>
+      )}
+      {discarded.length > 0 && (
+        <div role="group" aria-labelledby="save-discarded" data-testid="save-discarded">
+          <div id="save-discarded" className="caps px-3 pt-2 pb-1 text-sm">
+            {t("save.discarded")}
+          </div>
+          {discarded.map((d) => (
+            <button key={d.label} type="button" role="menuitem" className="menu-item" onClick={d.run}>
+              {d.label}
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );

@@ -305,7 +305,7 @@ export const zu: Messages = {
   "update.later": "Kamuva",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
-    "U-{who} ugcine i-{drawing} ngesikhathi uyishintsha. Iyiphi okufanele iphrojekthi iyigcine?",
+    "U-{who} ugcine i-{drawing} ngesikhathi uyishintsha. Iyiphi okufanele iphrojekthi iyigcine (enye ihlala emlandweni wezinguqulo, noma izinsuku ezi-7 kule divayisi)?",
   "save.someone": "Omunye umuntu",
   "save.keepMine": "Gcina okwami",
   "save.takeTheirs": "Sebenzisa okwabo",

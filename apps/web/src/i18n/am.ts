@@ -292,7 +292,8 @@ export const am: Messages = {
   "update.ready": "ይህ ገጽ ክፍት እያለ MobSimLab ተዘምኗል። አዲሱን ስሪት ለመጠቀም ገጹን እንደገና ይጫኑ።",
   "update.later": "በኋላ",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ?",
+  "save.conflict":
+    "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ (ሌላው በስሪት ታሪክ ውስጥ ወይም ለ7 ቀናት በዚህ መሣሪያ ላይ ይቆያል)?",
   "save.someone": "ሌላ ሰው",
   "save.keepMine": "የእኔን ያዝ",
   "save.takeTheirs": "የእነሱን ተጠቀም",

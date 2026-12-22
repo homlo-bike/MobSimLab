@@ -302,7 +302,8 @@ export const hi: Messages = {
     "यह पेज खुला रहते हुए MobSimLab अपडेट हो गया। नया संस्करण इस्तेमाल करने के लिए पेज फिर से लोड करें।",
   "update.later": "बाद में",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "आपके बदलाव करते समय {who} ने {drawing} सहेज दिया। प्रोजेक्ट में कौन-सा रखा जाए?",
+  "save.conflict":
+    "आपके बदलाव करते समय {who} ने {drawing} सहेज दिया। प्रोजेक्ट में कौन-सा रखा जाए (दूसरा संस्करण इतिहास में या 7 दिन इसी डिवाइस पर रहता है)?",
   "save.someone": "कोई और",
   "save.keepMine": "मेरा रखें",
   "save.takeTheirs": "उनका इस्तेमाल करें",

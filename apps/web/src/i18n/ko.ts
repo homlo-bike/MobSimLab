@@ -298,7 +298,8 @@ export const ko: Messages = {
     "이 페이지가 열려 있는 동안 MobSimLab이 업데이트되었습니다. 새 버전을 쓰려면 페이지를 새로 고치세요.",
   "update.later": "나중에",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "내가 {drawing}을(를) 변경하는 동안 {who}이(가) 저장했습니다. 어느 쪽을 유지할까요?",
+  "save.conflict":
+    "내가 {drawing}을(를) 변경하는 동안 {who}이(가) 저장했습니다. 어느 쪽을 유지할까요 (다른 쪽은 버전 기록이나 이 기기에 7일 동안 남습니다)?",
   "save.someone": "다른 사용자",
   "save.keepMine": "내 것 유지",
   "save.takeTheirs": "상대방 것 사용",

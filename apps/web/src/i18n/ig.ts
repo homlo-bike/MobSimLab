@@ -301,7 +301,8 @@ export const ig: Messages = {
   "update.ready": "Emelitere MobSimLab mgbe ibe a meghere. Bugharịa ibe ahụ ka ị jiri ụdị ọhụrụ ahụ.",
   "update.later": "Emechaa",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} chekwara {drawing} mgbe ị na-agbanwe ya. Kedu nke ọrụ ahụ ga-edebe?",
+  "save.conflict":
+    "{who} chekwara {drawing} mgbe ị na-agbanwe ya. Kedu nke ọrụ ahụ ga-edebe (nke ọzọ na-anọ n'akụkọ ụdị, ma ọ bụ ụbọchị 7 na ngwaọrụ a)?",
   "save.someone": "Onye ọzọ",
   "save.keepMine": "Debe nke m",
   "save.takeTheirs": "Jiri nke ha",

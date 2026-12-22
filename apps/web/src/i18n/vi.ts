@@ -300,7 +300,8 @@ export const vi: Messages = {
     "MobSimLab đã được cập nhật trong khi trang này đang mở. Hãy tải lại trang để dùng phiên bản mới.",
   "update.later": "Để sau",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict": "{who} đã lưu trong khi bạn thay đổi {drawing}. Bạn muốn giữ bản nào?",
+  "save.conflict":
+    "{who} đã lưu trong khi bạn thay đổi {drawing}. Bạn muốn giữ bản nào (bản còn lại vẫn ở lịch sử phiên bản, hoặc trên thiết bị này trong 7 ngày)?",
   "save.someone": "Người khác",
   "save.keepMine": "Giữ bản của tôi",
   "save.takeTheirs": "Lấy bản của họ",
