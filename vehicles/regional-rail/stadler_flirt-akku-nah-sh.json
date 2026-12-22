@@ -61,6 +61,30 @@
       "sources": [
         "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.85,
+          "wheels": [
+            5.45
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 22.85,
+          "wheels": [
+            17.4
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-rail-flirt-akku-for-nah-sh-data-sheet"
+      ],
+      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
     }
   },
   "doorsPerSide": {

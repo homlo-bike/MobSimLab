@@ -71,6 +71,24 @@
         "stoag-stadtwerke-obe-technical-data-electric-buses"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.7,
+            8.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "solaris-bus-coach-technical-details-solaris-urbino-12-elec"
+      ],
+      "rationale": "Front overhang 2 700 mm and wheelbase 5 900 mm from the data sheet."
     }
   },
   "seats": {

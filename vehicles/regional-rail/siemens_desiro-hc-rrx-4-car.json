@@ -75,6 +75,48 @@
       "sources": [
         "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 26.6,
+          "wheels": [
+            4.56,
+            23.2
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.03,
+          "wheels": [
+            3.55,
+            22.48
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.03,
+          "wheels": [
+            3.55,
+            22.48
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.6,
+          "wheels": [
+            3.4,
+            22.04
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
+      ],
+      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
     }
   },
   "seats": {

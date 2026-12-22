@@ -69,6 +69,24 @@
       "sources": [
         "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.7,
+            8.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "sor-libchavy-ns-12-electric-brochure-2019"
+      ],
+      "rationale": "Axle base 5 900 mm on a 12 000 mm body from the brochure; the split of the 6 100 mm of overhangs is not given, and the 2.7 m front overhang is read off the reviewed side view."
     }
   },
   "doorsPerSide": {

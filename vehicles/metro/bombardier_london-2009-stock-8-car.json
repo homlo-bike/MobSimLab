@@ -61,6 +61,80 @@
       "sources": [
         "wp-london-underground-2009-stock"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 16.763,
+          "wheels": [
+            3.543,
+            13.638
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.345,
+          "wheels": [
+            3.125,
+            13.22
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.763,
+          "wheels": [
+            3.125,
+            13.22
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "transport-for-london-rolling-stock-data-sheet-2009-tube-stock"
+      ],
+      "rationale": "A cars 16 595 mm over body ends with a 167.5 mm front coupler (counted in the end cars), inner cars 16 345 mm with 120 mm at each end; bogie centres 3 375 mm from the A-car front body end and 3 125 mm from every other body end. A-B-C-D+D-C-B-A, each car on two bogies."
     }
   },
   "seats": {

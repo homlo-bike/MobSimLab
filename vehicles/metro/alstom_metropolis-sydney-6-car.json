@@ -77,6 +77,64 @@
       "sources": [
         "wp-sydney-metro-metropolis-stock"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.03,
+          "wheels": [
+            4.2,
+            17.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.81,
+          "wheels": [
+            2.38,
+            17.43
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 20.03,
+          "wheels": [
+            2.38,
+            15.83
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "sydneymetro-info-reference-for-the-alstom-metropolis-stoc"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {

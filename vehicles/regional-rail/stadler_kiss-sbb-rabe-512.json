@@ -61,6 +61,64 @@
       "sources": [
         "stadler-electrical-double-decker-multiple-unit-s"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 26.5,
+          "wheels": [
+            5.1,
+            23.53
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.72,
+          "wheels": [
+            2.6,
+            22.12
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.72,
+          "wheels": [
+            2.6,
+            22.12
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.72,
+          "wheels": [
+            2.6,
+            22.12
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.72,
+          "wheels": [
+            2.6,
+            22.12
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.5,
+          "wheels": [
+            2.97,
+            21.4
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-electrical-double-decker-multiple-unit-s"
+      ],
+      "rationale": "Scaled from the side elevation in the manufacturer data sheet to the published length (by the regional and intercity drawing work, 2026-12-22)."
     }
   },
   "doorClearWidth": {
