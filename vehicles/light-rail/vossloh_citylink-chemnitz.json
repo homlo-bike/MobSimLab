@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7c74-bc1b-db0fd2ea2a98",
+  "legacyId": "vossloh-citylink-chemnitz",
+  "name": "Vossloh Citylink (Chemnitz (electric/diesel))",
+  "manufacturer": "Vossloh",
+  "builder": "Vossloh",
+  "model": "Citylink",
+  "variant": "Chemnitz (electric/diesel)",
+  "family": "Stadler Citylink",
+  "manufacturerCountry": "Spain",
+  "type": "tram-train",
+  "mode": "light_rail",
+  "yearIntroduced": 2016,
+  "operators": [
+    "City-Bahn Chemnitz"
+  ],
+  "length": {
+    "value": 37.93,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "width": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "height": {
+    "value": 3.845,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "weightEmpty": {
+    "value": 68,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "floorHeight": {
+    "value": 435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
+      ]
+    }
+  },
+  "minRadiusHorizontal": {
+    "value": 25,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
+    ]
+  },
+  "seats": {
+    "value": 87,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "standingQuoted": {
+    "value": 141,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "standingArea": {
+    "value": 35.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ],
+    "rationale": "141 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 23.5,
+    "central": 35.2,
+    "high": 47.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "power": {
+    "value": 580,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "energySource": {
+    "value": "dual",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc",
+      "ocl-750v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "city-bahn-chemnitz-citylink-dual-system-vehicle"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Twelve bidirectional bi-mode tram-trains for the Chemnitz model: 600 V DC under the city tram wires and diesel-electric on unelectrified branch lines (two 350 kW diesel generator sets). Traction motors 4 x 145 kW; 100 km/h under EBO. Seats 87, of which 16 folding; standing places quoted without a density. Tare weight 68 t with supplies. Entry height 435 / 600 mm. Operator figures (as built) are used over Vossloh's 2012 pre-delivery data sheet, which gave 37.2 m and 67 t.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}
