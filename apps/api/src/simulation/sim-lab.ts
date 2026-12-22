@@ -53,5 +53,5 @@ export const simulationSettings = z.strictObject({
 });
 export type SimulationSettings = z.infer<typeof simulationSettings>;
 
-/** Name of a saved part of a simulation's replay: the movement of a day type, or a street peak's replay. */
-export const replayPart = z.string().regex(/^(movement|road)-[a-z0-9_]{1,40}$/);
+/** Name of a saved part of a simulation: the movement of a day type, a street peak's replay, or its riders. */
+export const replayPart = z.string().regex(/^(movement|road|ridership)-[a-z0-9_]{1,40}$/);

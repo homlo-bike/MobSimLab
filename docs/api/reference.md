@@ -3286,7 +3286,7 @@ Answer `200` (application/json): The scenarios made and the scenarios drawing's 
 
 A saved part of a simulation's replay
 
-The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.
+The movement of a day type (`movement-<day type>`), a street peak's replay (`road-<peak>`) or the demand model's result of the Ridership step (`ridership-result`): gzipped JSON, sent with `Content-Encoding: gzip`.
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
