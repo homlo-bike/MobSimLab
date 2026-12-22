@@ -384,6 +384,18 @@ export interface RoadLineResult {
     min_charge_share: number | null;
     ran_out: number;
   };
+  /**
+   * The depot runs as driven, found in traffic, next to the drawn ones (worker `depot_routes`): mean metres
+   * per vehicle from the slot to the first stop and back (null: not driven or not drawn), and how many times
+   * a vehicle took another way than planned. Absent without a depot, and in runs saved before.
+   */
+  depot_runs?: {
+    out_m: number | null;
+    out_drawn_m: number | null;
+    in_m: number | null;
+    in_drawn_m: number | null;
+    rerouted: number;
+  };
 }
 
 export interface RoadEvent {

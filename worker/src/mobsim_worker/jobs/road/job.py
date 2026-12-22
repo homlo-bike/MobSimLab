@@ -29,6 +29,7 @@ import structlog
 
 from mobsim_worker.jobs.road import (
     corridor,
+    depot_routes,
     junctions,
     matrix,
     osm,
@@ -705,9 +706,11 @@ def _run_period(
         priority.PriorityValues.of(scenario.get("signal_priority")),
     )
     barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
+    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles])
     hooks = [
         h
         for h, on in (
+            (depot_runs.step, depot_runs.on),
             (barriers.step, barriers.on),
             (sampler.step, bool(report_junctions)),
             (prio.step, prio.on),
@@ -765,6 +768,10 @@ def _run_period(
     stops = sim.read_stops(files["stops"])
     by_index = {int(ln["index"]): ln for ln in lines}
     result["lines"] = [line_results(pl, by_index[pl.index], stops, out, from_s, to_s) for pl in plans]
+    runs_of = depot_runs.results()
+    for ln in result["lines"]:
+        if ln["index"] in runs_of:
+            ln["depot_runs"] = runs_of[ln["index"]]
     result["events"] = out.events[:500]
     result["hotspots"] = sim.hotspot_list(out.hotspots)
     if barriers.on:
@@ -881,9 +888,11 @@ def _run_period(
         )
         base_paths = corridor.Paths(corridors, lines_of, from_s)
         base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
+        base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles])
         base_hooks = [
             h
             for h, on in (
+                (base_depot_runs.step, base_depot_runs.on),
                 (base_barriers.step, base_barriers.on),
                 (base_sampler.step, bool(report_junctions)),
                 (base_prio.step, base_prio.on),
