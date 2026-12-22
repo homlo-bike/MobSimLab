@@ -97,4 +97,5 @@ export const fleetRu = {
   "fleet.deleteTypeConfirm": "Удалить все единицы парка типа {name} ({count})?",
   "fleet.deleteUnit": "Удалить единицу парка {number}",
   "fleet.unknownVehicle": "Транспортное средство больше недоступно",
+  "fleet.sideViewAlt": "Вид сбоку: {name}",
 } satisfies FleetMessages;

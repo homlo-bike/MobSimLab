@@ -97,4 +97,5 @@ export const fleetMr = {
   "fleet.deleteTypeConfirm": "{name} ची सर्व {count} ताफा वाहने हटवायची?",
   "fleet.deleteUnit": "ताफा वाहन {number} हटवा",
   "fleet.unknownVehicle": "वाहन आता उपलब्ध नाही",
+  "fleet.sideViewAlt": "{name} चे बाजूचे दृश्य",
 } satisfies FleetMessages;

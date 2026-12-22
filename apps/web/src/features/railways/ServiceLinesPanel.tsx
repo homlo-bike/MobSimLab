@@ -20,7 +20,6 @@ import {
   removeLine,
   stopDwell,
   trainById,
-  trainsFor,
   updateLine,
   withStopDwell,
   reversesAt,
@@ -28,6 +27,7 @@ import {
   withReversal,
 } from "./serviceLines";
 import { shiftText, TimeDistanceGraph } from "./TimeDistanceGraph";
+import { TrainPicker } from "./TrainPicker";
 import {
   type Access,
   type Grade,
@@ -37,8 +37,7 @@ import {
   gradeStep,
   lineAccess,
 } from "./platformAccess";
-import { paramNumber, usedVehicles } from "../../workspace/preferences";
-import { useVehiclesOff } from "../../workspace/projectVehicles";
+import { paramNumber } from "../../workspace/preferences";
 import type {
   CatalogueTrain,
   LonLat,
@@ -52,6 +51,7 @@ import type {
 import { JobProgress } from "../../shell/JobProgress";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import { withUnit } from "../../i18n/units";
+import { VehicleSideView } from "../fleet/VehicleSideView";
 
 /** The last publication, and whether the drawing changed since. */
 export interface Publication {
@@ -468,8 +468,6 @@ function LineEditor({
   const engineText = useEngineText();
   const [graph, setGraph] = useState(false);
   const mode = lineMode(doc, l);
-  const vehiclesOff = useVehiclesOff();
-  const trains = usedVehicles(trainsFor(mode), vehiclesOff, l.vehicle);
   const train = trainById(l.vehicle);
   const name = (id: number) => doc.stations.find((s) => s.id === id)?.name ?? t("rail.stationN", { id });
   const lonlat = (id: number) => view.stations.find((s) => s.id === id)?.lonlat ?? null;
@@ -608,21 +606,13 @@ function LineEditor({
           </li>
         ))}
       </ol>
-      <Row label={t("rail.line.train")}>
-        <select
-          aria-label={t("rail.line.train")}
-          value={l.vehicle}
-          onChange={(e) => set((x) => ({ ...x, vehicle: e.target.value }))}
-          className={`${field} min-w-0 max-w-56`}
-        >
-          {!train && <option value="">{t("rail.line.chooseTrain")}</option>}
-          {trains.map((tr) => (
-            <option key={tr.id} value={tr.id}>
-              {tr.name}
-            </option>
-          ))}
-        </select>
-      </Row>
+      <TrainPicker
+        doc={doc}
+        view={view}
+        line={l}
+        designValues={designValues}
+        onChoose={(id) => set((x) => ({ ...x, vehicle: id }))}
+      />
       <Row label={t("rail.line.units")}>
         <Num
           label={t("rail.line.units")}
@@ -640,6 +630,9 @@ function LineEditor({
             places: Math.round(train.capacity * l.units),
           })}
         </p>
+      )}
+      {train && (
+        <VehicleSideView vehicleId={train.id} name={train.name} lengthM={train.length_m} colour={l.color} />
       )}
 
       {train && l.stations.length > 0 && (
