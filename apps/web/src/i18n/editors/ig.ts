@@ -618,7 +618,7 @@ export const editorsIg = {
   "street.points": "Ebe ụzọ",
   "street.waitingForStreets":
     "A na-egosi ahịrị echekwara dịka e chekwara ya. Enwere ike ịgbanwe ya ozugbo okporo ụzọ gburugburu ya bujuru.",
-  "street.noPoints": "Enwebeghị ntụpọ. Họrọ Tinye ntụpọ ma pịa okporo ụzọ.",
+  "street.noPoints": "Enweghị isi ihe ọ bụla ugbu a. Họrọ Tinye isi ihe wee pịa okporo ụzọ.",
   "street.viaN": "Ntụpọ ngafe {n}",
   "street.end": "njedebe",
   "street.pointName": "Aha ntụpọ {n}",
@@ -721,9 +721,11 @@ export const editorsIg = {
   "street.tools": "Ngwá ọrụ ahịrị okporo ụzọ",
   "street.tool.add": "Tinye ntụpọ",
   "street.tool.depot": "Ebe ndọba bọs",
-  "street.hint.select": "Dọkpụ ntụpọ iji bugharịa ya; a na-agụkọ ụzọ ọzọ. Pịa ntụpọ iji dezie ya na panel.",
-  "street.hint.add": "Pịa okporo ụzọ iji tinye ntụpọ ọzọ. Pịa ahịrị ahụ iji tinye ntụpọ n'etiti abụọ.",
-  "street.hint.depot": "Pịa okporo ụzọ dị n'ọnụ ụzọ ámá ụlọ ụgbọ.",
+  "street.hint.select":
+    "Dọrọ isi ihe iji bugharịa ya; a ga-agbakọ ụzọ ọzọ. Pịa isi ihe iji dezie ya na panel.",
+  "street.hint.add":
+    "Pịa okporo ụzọ iji tinye isi ihe na-esote. Pịa ahịrị iji tinye isi ihe n'etiti abụọ ndị ọzọ.",
+  "street.hint.depot": "Pịa okporo ụzọ dị n'ọnụ ụzọ depo.",
   "street.defaultName": "Ahịrị 1",
   "street.vehicle": "Ụgbọ",
   "street.vehicleTypical": "{mode} nkịtị (echiche)",
@@ -921,7 +923,7 @@ export const editorsIg = {
   "setup.junction.differ": "Ha dị iche ugbu a, ya mere ọ dịghị nhọrọ akara. Nhọrọ gị ga-emetụta ha niile.",
   "setup.junction.unselect": "Wepụ {name} na nhọrọ",
   "setup.junction.clear": "Hichapụ nhọrọ",
-  "setup.junction.more": "Jiri Shift pịa nkwụkọ ụzọ ndị ọzọ iji hazie ọtụtụ n'otu oge.",
+  "setup.junction.more": "Pịa nkwụsị ụzọ ndị ọzọ iji hazie ọtụtụ n'otu oge.",
   "setup.junction.listTitle": "Nkwụkọ ụzọ ahaziri · {count}",
   "setup.junction.listEmpty":
     "Ọ dịbeghị. Site na mbugharị {zoom}, pịa nkwụkọ iji tọọ ọkụ ya, akara nkwụsị ma ọ bụ ebe ngafe ya.",

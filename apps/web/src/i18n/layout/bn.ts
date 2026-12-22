@@ -13,7 +13,7 @@ export const layoutBn: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "ট্র্যাকগুলো জুড়ে ট্র্যাক {a} করা হয়েছে।",
   "layout.rail.changeoverOnEnd":
     "সিস্টেম পরিবর্তন ট্র্যাকের প্রান্তে থাকে: কোনো ট্র্যাকের প্রান্তে ক্লিক করুন।",
-  "layout.setup.latchHint": "বাছতে ক্লিক করুন, বাছাই বাতিল করতে আবার ক্লিক করুন।",
+  "layout.setup.latchHint": "বাছাই করতে ট্যাপ করুন, বাছাই তুলতে আবার ট্যাপ করুন।",
   "layout.reg.searchButton": "খুঁজুন",
   "layout.reg.searching": "“{query}” খোঁজা হচ্ছে…",
   "layout.acc.osmTitle": "OpenStreetMap থেকে স্থান",
@@ -21,7 +21,7 @@ export const layoutBn: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "আপনার বিন্দু",
   "layout.acc.pointsHint": "মানচিত্রে নেই এমন জায়গা যোগ করুন, কী সেটা লিখে।",
   "layout.acc.addPoint": "বিন্দু যোগ করুন",
-  "layout.acc.placing": "মানচিত্রে জায়গাটিতে ক্লিক করুন।",
+  "layout.acc.placing": "মানচিত্রে জায়গাটিতে ট্যাপ করুন।",
   "layout.acc.newPoint": "নতুন বিন্দু",
   "layout.acc.category": "ধরন",
   "layout.acc.description": "বিবরণ",

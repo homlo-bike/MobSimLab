@@ -617,7 +617,7 @@ export const editorsYo = {
   "street.points": "Àwọn ojú ọ̀nà",
   "street.waitingForStreets":
     "A ń fi ìlà tí a fipamọ́ hàn bí a ṣe fipamọ́ rẹ̀. A lè yí i padà nígbà tí àwọn òpópónà tó yí i ká bá ti gbé wọlé.",
-  "street.noPoints": "Kò tíì sí ojúàmì. Yan Fi ojúàmì kún un kí o sì tẹ òpópónà kan.",
+  "street.noPoints": "Kò sí àmì kankan síbẹ̀. Yan Fi àmì kún, kí o sì fọwọ́ kan òpópónà kan.",
   "street.viaN": "Ojúàmì ìkọjá {n}",
   "street.end": "òpin",
   "street.pointName": "Orúkọ ojúàmì {n}",
@@ -720,9 +720,10 @@ export const editorsYo = {
   "street.tool.add": "Fi ojúàmì kún un",
   "street.tool.depot": "Ibùdó bọ́ọ̀sì",
   "street.hint.select":
-    "Fa ojúàmì kan láti gbé e; a ó ṣírò ọ̀nà náà padà. Tẹ ojúàmì kan láti ṣàtúnṣe rẹ̀ nínú pánẹ́lì.",
-  "street.hint.add": "Tẹ òpópónà kan láti fi ojúàmì tó kàn kún un. Tẹ ìlà náà láti fi ojúàmì sáàárín méjì.",
-  "street.hint.depot": "Tẹ òpópónà ní ẹnu ọ̀nà ibùdó ọkọ̀.",
+    "Fa àmì kan láti gbé e; a ó tún ọ̀nà ṣírò. Fọwọ́ kan àmì kan láti ṣàtúnṣe rẹ̀ nínú pánẹ́lì.",
+  "street.hint.add":
+    "Fọwọ́ kan òpópónà kan láti fi àmì tó kàn kún. Fọwọ́ kan ìlà náà láti fi àmì sí àárín àwọn méjì míì.",
+  "street.hint.depot": "Fọwọ́ kan òpópónà tó wà ní ẹnu ọ̀nà ibùdó ọkọ̀.",
   "street.defaultName": "Ìlà 1",
   "street.vehicle": "Ọkọ̀",
   "street.vehicleTypical": "{mode} àṣà (àròjinlẹ̀)",
@@ -921,7 +922,7 @@ export const editorsYo = {
     "Wọ́n yàtọ̀ síra báyìí, nítorí náà kò sí àṣàyàn tí a sàmì sí. Àṣàyàn rẹ yóò kan gbogbo wọn.",
   "setup.junction.unselect": "Yọ {name} kúrò nínú yíyàn",
   "setup.junction.clear": "Pa àṣàyàn rẹ́",
-  "setup.junction.more": "Tẹ Shift kí o sì tẹ àwọn oríta mìíràn láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
+  "setup.junction.more": "Fọwọ́ kan àwọn oríta míì láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
   "setup.junction.listTitle": "Àwọn oríta tí a ṣètò · {count}",
   "setup.junction.listEmpty":
     "Kò sí síbẹ̀. Láti ìsúnmọ́ {zoom}, tẹ oríta kan láti ṣètò iná, àmì ìdúró tàbí ọ̀nà-ìsọdá rẹ̀.",

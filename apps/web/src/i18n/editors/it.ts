@@ -658,7 +658,7 @@ export const editorsIt = {
   "street.points": "Punti del percorso",
   "street.waitingForStreets":
     "La linea salvata è mostrata come salvata. Si potrà modificare quando le strade intorno saranno caricate.",
-  "street.noPoints": "Ancora nessun punto. Scegli Aggiungi punti e fai clic su una strada.",
+  "street.noPoints": "Ancora nessun punto. Scegli Aggiungi punto e tocca una strada.",
   "street.viaN": "Passaggio {n}",
   "street.end": "Capolinea",
   "street.pointName": "Nome del punto {n}",
@@ -762,10 +762,10 @@ export const editorsIt = {
   "street.tool.add": "Aggiungi punti",
   "street.tool.depot": "Deposito autobus",
   "street.hint.select":
-    "Trascina un punto per spostarlo e il percorso viene ricalcolato. Fai clic su un punto per modificarlo nel pannello.",
+    "Trascina un punto per spostarlo; il percorso viene ricalcolato. Tocca un punto per modificarlo nel pannello.",
   "street.hint.add":
-    "Fai clic su una strada per aggiungere il punto successivo. Fai clic sulla linea per inserirne uno tra due punti.",
-  "street.hint.depot": "Fai clic sulla strada dove si trova il cancello del deposito.",
+    "Tocca una strada per aggiungere il punto successivo. Tocca la linea per inserire un punto tra altri due.",
+  "street.hint.depot": "Tocca la strada all’ingresso del deposito.",
   "street.defaultName": "Linea 1",
   "street.vehicle": "Veicolo",
   "street.vehicleTypical": "{mode} tipico (ipotesi)",
@@ -964,7 +964,7 @@ export const editorsIt = {
   "setup.junction.differ": "Ora sono diversi, quindi nessuna scelta è segnata. La scelta vale per tutti.",
   "setup.junction.unselect": "Deseleziona {name}",
   "setup.junction.clear": "Svuota la selezione",
-  "setup.junction.more": "Maiusc-clic su altri incroci per impostarne diversi insieme.",
+  "setup.junction.more": "Tocca altri incroci per impostarne diversi insieme.",
   "setup.junction.listTitle": "Incroci impostati · {count}",
   "setup.junction.listEmpty":
     "Ancora nessuno. Dallo zoom {zoom}, tocca un incrocio per impostarne semafori, segnali di stop o attraversamenti.",
