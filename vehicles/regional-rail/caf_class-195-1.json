@@ -195,8 +195,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: Civity UK cab: an almost upright, slightly raked flat front with a rounded roof edge, a big windscreen, a statutory warning-yellow front panel, and a grey lower front with skirt and exposed coupler; crew door with a drop window right behind the cab; two pairs of sliding-plug double doors per car side, at the thirds of each car; individual rectangular windows with rounded corners, a row of them between the doors; underfloor diesel power packs (raft) on every car, exhaust boxes on the roof, no pantograph; inside-frame style bogies set close to the car ends. Car lengths, floor height, door, bogie and window positions, the cab shape, the exhausts and the neutral colours are assumed; the catalogue has no livery for it.",
+    "note": "Distinguishing features drawn: Civity UK cab: a nose that leans back from the coupler to the roof in one smooth curve, a triangular side window behind the windscreen and a cab roof box; narrow crew door with a drop window right behind the cab; two pairs of sliding-plug double doors per car, on the end cars 6.9 m and 16.2 m behind the coupler face, on the middle car 6.2 m from each end; small rounded windows, 1.24 m wide on a 1.78 m pitch: 2 + 4 + 3 on each end car and 3 + 4 + 3 on the middle car; passenger information display above the windows between the doors; HVAC box in the middle of each roof, no pantograph (diesel); bogies 4.1 m behind the nose and 3.675 m from the inner car ends, 16 m apart; short bar couplings with gangway bellows between the cars. Car lengths, bogie centres and wheelbase from the dimensioned elevation in the CAF vehicle specification; doors, windows, cab and roof equipment measured from it. The catalogue has no livery for it, so the colours are neutral.",
     "references": [
+      "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5",
+      "https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf",
       "https://en.wikipedia.org/wiki/British_Rail_Class_195",
       "https://en.wikipedia.org/wiki/British_Rail_Class_331"
     ],

@@ -212,8 +212,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: Civity UK cab: almost upright, slightly raked flat front with a rounded roof edge, big windscreen, statutory warning-yellow front panel, grey lower front with skirt and coupler; crew door with a drop window behind each cab; two pairs of sliding-plug double doors per car side, at the thirds of each car; individual rectangular windows with rounded corners; electric: pantograph with its roof well on car 2, flat roof elsewhere, compact underframe equipment cases instead of diesel power packs. Car lengths, floor height, door, bogie and window positions, the cab shape, the pantograph car and the neutral colours are assumed; the catalogue has no livery for it.",
+    "note": "Distinguishing features drawn: Civity UK cab: a nose that leans back from the coupler to the roof in one smooth curve, a triangular side window behind the windscreen; narrow crew door with a drop window right behind the cab; two pairs of sliding-plug double doors per car, on the end cars 6.9 m and 16.3 m behind the coupler face, on the middle cars 6.25 m from each end; small rounded windows, 1.27 m wide on a 1.78 m pitch: 2 + 4 + 3 on each end car and 3 + 4 + 3 on the middle cars; deep body sides with skirts down to 0.85 m covering the underframe equipment; passenger information display above the windows between the doors; electric: a single-arm pantograph on car 2 (PTS) near its cab-car end, otherwise a plain roof; bogies 4.09 m behind the nose and 3.675 m from the inner car ends, 16 m apart; short bar couplings with gangway bellows between the cars. Car lengths, bogie centres and wheelbase from the dimensioned elevation in the CAF vehicle specification; doors, windows, cab, skirts and the pantograph measured from it. The catalogue has no livery for it, so the colours are neutral.",
     "references": [
+      "https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9",
+      "https://www.orr.gov.uk/sites/default/files/om/caf-class-331-interoperability-authorisation.pdf",
       "https://en.wikipedia.org/wiki/British_Rail_Class_331",
       "https://en.wikipedia.org/wiki/British_Rail_Class_195"
     ],
