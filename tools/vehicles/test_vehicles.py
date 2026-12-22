@@ -198,6 +198,16 @@ def test_schematic_must_exist_and_match(repo: Path) -> None:
     assert not any("schematic" in p for p in check.check(repo))
 
 
+def test_schematic_needs_a_source_beyond_wikipedia(repo: Path) -> None:
+    f = first(repo)
+    only_wiki = ["https://en.wikipedia.org/wiki/Tram", "https://commons.wikimedia.org/wiki/File:Tram.jpg"]
+    svg = f"vehicles/_schematics/{f.stem}.svg"
+    edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg, "references": only_wiki}))
+    assert any("only Wikipedia or Wikimedia" in p for p in check.check(repo))
+    edit(f, lambda r: r["schematic"].update(references=[*only_wiki, "https://maker.example/datasheet.pdf"]))
+    assert not any("only Wikipedia" in p for p in check.check(repo))
+
+
 def test_schematic_needs_an_approved_review(repo: Path) -> None:
     f = first(repo)
     unreviewed = {k: v for k, v in SCHEMATIC.items() if k != "review"}

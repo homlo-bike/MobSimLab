@@ -51,6 +51,29 @@ window count, nose length), then draw it yourself. Do not trace, import or embed
 manufacturer drawing: the drawings are published with the catalogue under CC BY 4.0, and most photos
 are CC BY-SA or all rights reserved.
 
+## Research first
+
+Before drawing anything, **search for the vehicle's schematics and technical information**, not just its
+Wikipedia page. Photos come second. Look for, in this order:
+
+1. **Dimensioned drawings and diagrams**: the manufacturer's type sheet or brochure, the operator's
+   fleet or rolling stock documents, tender and procurement documents, homologation or rail authority
+   registers, and published diagram books.
+2. **Technical data sheets and articles**: manufacturer and operator pages, the trade press (for example
+   Railway Gazette, Railvolution, Metro Report, Bus & Coach), and technical and enthusiast sites with
+   measured drawings or fleet data (for example tramwayinfo, railcolornews, London Underground or other
+   fleet databases).
+3. **Photos from the side**: Wikimedia Commons, the operator, the manufacturer.
+
+Wikipedia is a starting point for names and links, never the only source. Search in the vehicle's home
+language as well as English. Use what you find for door, bogie, axle, joint and window positions before
+estimating anything from photos.
+
+Record every useful source in `references`, with the dimensioned drawing or data sheet first. At least one
+reference must be a source other than Wikipedia or Wikimedia; `check.py` fails a drawing without one. When
+a search finds no drawing, say so in the `note` ("no dimensioned drawing found; searched manufacturer,
+operator, tender documents") and which positions were then estimated from photos.
+
 ## One vehicle at a time
 
 Each drawing is made **individually** for its vehicle, from its catalogue data, published dimensioned
@@ -113,9 +136,10 @@ person, or a separate Claude session or subagent given only the files below, not
 1. **Render.** `node tools/vehicles/review_sheets.mjs <out-dir> <vehicle-id> …` writes one PNG per drawing:
    the drawing at 40 px per metre, the same at the app's scale on a light and a dark panel, and the
    catalogue facts it must match.
-2. **Gather references.** At least one published page that shows the real vehicle from the side: a photo
-   (Wikimedia Commons, the operator, the manufacturer), a data sheet or a dimensioned diagram. Look at it;
-   never trace or copy it. List the pages in `references`.
+2. **Gather references.** The sources from [Research first](#research-first): dimensioned drawings and data
+   sheets first, then side photos. The reviewer checks that the search went beyond Wikipedia and, when a
+   drawing was found, checks positions against the drawing rather than a photo. Look at them; never trace
+   or copy them. List the pages in `references`.
 3. **Check.** The reviewer looks at the sheet and the references and marks each item pass or fail:
 
    | # | Item |
