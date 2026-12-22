@@ -195,6 +195,16 @@
   checked_via: direct
   kind: primary
   note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: cdn-prgloo-com-reference-for-the-stadler-flirt-class-75
+  title: Reference for the Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) side view
+  publisher: cdn.prgloo.com
+  url: https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4
   title: Reference for the CRRC CR400AF (8-car (4M4T)) side view
   publisher: china-emu.cn
@@ -379,16 +389,6 @@
   kind: primary
   date: '2026-08-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca
-  title: Reference for the Siemens Class 185 (3-car) side view
-  publisher: eversholtrail.co.uk
-  url: https://eversholtrail.co.uk/fleet/class-185/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: expats-cz-portland-streetcar
   title: Portland Streetcar
   publisher: expats.cz
@@ -2474,6 +2474,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: www1-deutschebahn-co-reference-for-the-alstom-coradia-lint-41
+  title: Reference for the Alstom Coradia LINT 41 (erixx (2-car)) side view
+  publisher: www1.deutschebahn.com
+  url: https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: www1-deutschebahn-co-reference-for-the-siemens-ice-4-13-car-c
   title: Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view
   publisher: www1.deutschebahn.com

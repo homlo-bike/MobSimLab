@@ -125,8 +125,8 @@
 <path d="M126900.0,235 L127200.0,115 L131800.0,115 L132100.0,235 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <rect x="127910" y="45" width="180" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
 <rect x="130510" y="45" width="180" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
-<polyline points="128100.0,45 130400.0,25 128800.0,5" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="128000" y="0" width="1500" height="25" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<polyline points="128100.0,55 130400.0,45 128800.0,35" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="128000" y="20" width="1500" height="25" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
 <g clip-path="url(#siemens_ice-4-13-car-c6)">
 <rect x="144125" y="175" width="28250" height="3940" fill="#e8eaed" class="line-colour"/>
 <rect x="144125" y="3245" width="28250" height="260" fill="#3a3a3a"/>
@@ -218,8 +218,8 @@
 <path d="M241900.0,235 L242200.0,115 L246800.0,115 L247100.0,235 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
 <rect x="242910" y="45" width="180" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
 <rect x="245510" y="45" width="180" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
-<polyline points="243100.0,45 245400.0,25 243800.0,5" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="243000" y="0" width="1500" height="25" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<polyline points="243100.0,55 245400.0,45 243800.0,35" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="243000" y="20" width="1500" height="25" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
 <g clip-path="url(#siemens_ice-4-13-car-c10)">
 <rect x="259125" y="175" width="28250" height="3940" fill="#e8eaed" class="line-colour"/>
 <rect x="259125" y="3245" width="28250" height="260" fill="#3a3a3a"/>

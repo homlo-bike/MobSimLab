@@ -4,7 +4,11 @@
 <rect x="36480" y="815" width="600" height="1950" fill="#444444"/>
 <rect x="43660" y="815" width="600" height="1950" fill="#444444"/>
 <rect x="59210" y="815" width="600" height="1950" fill="#444444"/>
-<rect x="37010" y="155" width="6750" height="2840" fill="#d5d8dc" stroke="#1f2933" stroke-width="30"/>
+<clipPath id="stadler_flirt-class-756-1-4-car-pp1"><path d="M37010,2995 L43760,2995 L43760,155 L37010,155 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-class-756-1-4-car-pp1)">
+<rect x="36960" y="0" width="6850" height="3915" fill="#e8eaed" class="line-colour"/>
+</g>
+<path d="M37010,2995 L43760,2995 L43760,155 L37010,155 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <polygon points="39010,2995 41760,2995 41160,3635 39610,3635" fill="#c4c8cd" stroke="#1f2933" stroke-width="25"/>
 <rect x="37770" y="1025" width="2330" height="1560" fill="#c4c8cd" stroke="#1f2933" stroke-width="30" rx="120"/>
 <rect x="37830" y="2155" width="2210" height="430" fill="#2b2f33"/>
@@ -20,8 +24,8 @@
 <rect x="41060" y="285" width="2100" height="300" fill="#2b2f33"/>
 <rect x="40200" y="2915" width="800" height="400" fill="none" stroke="#1f2933" stroke-width="25" rx="100"/>
 <g>
-<clipPath id="stadler_flirt-class-756-1-4-car-c1"><path d="M570,3355 L570,2585 L750,1895 L1250,1255 L2030,525 L2940,155 L3200,155 L20780,515 Q20980,515 20980,715 L20980,2995 L19100,2995 L18800,3245 L8350,3245 L8050,2995 L3480,2995 L3480,3405 L1900,3405 Z"/></clipPath>
-<g clip-path="url(#stadler_flirt-class-756-1-4-car-c1)">
+<clipPath id="stadler_flirt-class-756-1-4-car-c2"><path d="M570,3355 L570,2585 L750,1895 L1250,1255 L2030,525 L2940,155 L3200,155 L20780,515 Q20980,515 20980,715 L20980,2995 L19100,2995 L18800,3245 L8350,3245 L8050,2995 L3480,2995 L3480,3405 L1900,3405 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-class-756-1-4-car-c2)">
 <rect x="-50" y="0" width="21080" height="3915" fill="#e8eaed" class="line-colour"/>
 <rect x="-50" y="755" width="21080" height="40" fill="#5b6670"/>
 <polygon points="560,2415 760,1835 1260,1195 2050,465 2400,345 1500,1215 900,1915 700,2415" fill="#1f2a36"/>
@@ -60,8 +64,8 @@
 <circle cx="6830" cy="3480" r="435" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="6830" cy="3480" r="150" fill="#8a8a8a"/>
 </g>
-<clipPath id="stadler_flirt-class-756-1-4-car-c2"><path d="M21470,715 Q21470,515 21670,515 L36330,515 Q36530,515 36530,715 L36530,2995 L36530,2995 L36230,3245 L22070,3245 L21770,2995 L21470,2995 Z"/></clipPath>
-<g clip-path="url(#stadler_flirt-class-756-1-4-car-c2)">
+<clipPath id="stadler_flirt-class-756-1-4-car-c3"><path d="M21470,715 Q21470,515 21670,515 L36330,515 Q36530,515 36530,715 L36530,2995 L36530,2995 L36230,3245 L22070,3245 L21770,2995 L21470,2995 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-class-756-1-4-car-c3)">
 <rect x="-50" y="0" width="36630" height="3915" fill="#e8eaed" class="line-colour"/>
 <rect x="-50" y="755" width="36630" height="40" fill="#5b6670"/>
 </g>
@@ -87,8 +91,8 @@
 <rect x="22370" y="365" width="1000" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
 <polyline points="22870,335 21470,95 20670,45" fill="none" stroke="#222222" stroke-width="60"/>
 <rect x="20320" y="5" width="700" height="80" fill="#222222"/>
-<clipPath id="stadler_flirt-class-756-1-4-car-c3"><path d="M44210,715 Q44210,515 44410,515 L59060,515 Q59260,515 59260,715 L59260,2995 L59260,2995 L58960,3245 L44810,3245 L44510,2995 L44210,2995 Z"/></clipPath>
-<g clip-path="url(#stadler_flirt-class-756-1-4-car-c3)">
+<clipPath id="stadler_flirt-class-756-1-4-car-c4"><path d="M44210,715 Q44210,515 44410,515 L59060,515 Q59260,515 59260,715 L59260,2995 L59260,2995 L58960,3245 L44810,3245 L44510,2995 L44210,2995 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-class-756-1-4-car-c4)">
 <rect x="-50" y="0" width="59360" height="3915" fill="#e8eaed" class="line-colour"/>
 <rect x="-50" y="755" width="59360" height="40" fill="#5b6670"/>
 </g>
@@ -120,8 +124,8 @@
 <polyline points="57860,335 59260,95 60060,45" fill="none" stroke="#222222" stroke-width="60"/>
 <rect x="59710" y="5" width="700" height="80" fill="#222222"/>
 <g transform="matrix(-1 0 0 1 80700 0)">
-<clipPath id="stadler_flirt-class-756-1-4-car-c4"><path d="M570,3355 L570,2585 L750,1895 L1250,1255 L2030,525 L2940,155 L3200,155 L20780,515 Q20980,515 20980,715 L20980,2995 L19100,2995 L18800,3245 L8350,3245 L8050,2995 L3480,2995 L3480,3405 L1900,3405 Z"/></clipPath>
-<g clip-path="url(#stadler_flirt-class-756-1-4-car-c4)">
+<clipPath id="stadler_flirt-class-756-1-4-car-c5"><path d="M570,3355 L570,2585 L750,1895 L1250,1255 L2030,525 L2940,155 L3200,155 L20780,515 Q20980,515 20980,715 L20980,2995 L19100,2995 L18800,3245 L8350,3245 L8050,2995 L3480,2995 L3480,3405 L1900,3405 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-class-756-1-4-car-c5)">
 <rect x="-50" y="0" width="21080" height="3915" fill="#e8eaed" class="line-colour"/>
 <rect x="-50" y="755" width="21080" height="40" fill="#5b6670"/>
 <polygon points="560,2415 760,1835 1260,1195 2050,465 2400,345 1500,1215 900,1915 700,2415" fill="#1f2a36"/>

@@ -521,22 +521,6 @@ siemens-class-185:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
-- field: consist.sections
-  unit: m
-  basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
-  value:
-  - {length: 23.535, wheels: [5.2, 20.235], joint: coupler}
-  - {length: 23.306, wheels: [3.3, 20.006], joint: coupler}
-  - {length: 23.535, wheels: [3.3, 18.335]}
-  source:
-    url: "https://eversholtrail.co.uk/fleet/class-185/"
-    title: "Reference for the Siemens Class 185 (3-car) side view"
-    publisher: "eversholtrail.co.uk"
-    accessed: "2026-12-22"
-    kind: "primary"
-    checked_via: "direct"
-    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -697,6 +681,24 @@ stadler-flirt-bmu-greater-anglia-4-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu, https://www.flickr.com/search/?text=class%20755%20greater%20anglia."
+  value:
+  - {length: 20.95, wheels: [5.48], joint: jacobs}
+  - {length: 15.09, wheels: [], joint: jacobs}
+  - {length: 6.74, wheels: [], joint: jacobs}
+  - {length: 15.06, wheels: [], joint: jacobs}
+  - {length: 20.95, wheels: [15.47]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf"
+    title: "Reference for the Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-mireo-plus-b-ortenau:
 - field: height
   value: 4.22
@@ -727,6 +729,21 @@ siemens-mireo-plus-b-ortenau:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:0a451202-2be4-485d-a736-974d74263e63/siemens-mobility-mireo-plus-b-mireo-plus-h-en.pdf, https://www.flickr.com/search/?text=Mireo%20Plus%20B%20563."
+  value:
+  - {length: 23.04, wheels: [5.34], joint: jacobs}
+  - {length: 23.04, wheels: [17.7]}
+  source:
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf"
+    title: "Reference for the Siemens Mireo Plus B (SFBW Ortenau (2-car)) side view"
+    publisher: "assets.new.siemens.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-mireo-plus-h-2-car:
 - field: length
   value: 46.56
@@ -783,6 +800,21 @@ siemens-mireo-plus-h-2-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf, https://www.flickr.com/search/?text=Mireo%20Plus%20H%20Heidekrautbahn."
+  value:
+  - {length: 23.04, wheels: [5.34], joint: jacobs}
+  - {length: 23.04, wheels: [17.7]}
+  source:
+    url: "https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF"
+    title: "Reference for the Siemens Mireo Plus H (2-car) side view"
+    publisher: "neb.de"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 siemens-desiro-hc-rrx-4-car:
 - field: height
   value: 4.64
@@ -1275,6 +1307,22 @@ alexander-dennis-enviro500ev-hong-kong:
     kind: "primary"
     checked_via: "search-snippet"
     note: "Product page read through a search-result extract, 2026-12-22."
+alstom-coradia-lint-41-erixx:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.alstom.com/de/press-releases-news/2007/11/2007-11-10_CL_SH_de, https://loco-info.com/view.aspx?id=9982&t=."
+  value:
+  - {length: 20.625, wheels: [4.64], joint: jacobs}
+  - {length: 20.625, wheels: [15.985]}
+  source:
+    url: "https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf"
+    title: "Reference for the Alstom Coradia LINT 41 (erixx (2-car)) side view"
+    publisher: "www1.deutschebahn.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alstom-metropolis-amsterdam-m5-6-car:
 - field: consist.sections
   unit: m
@@ -1444,7 +1492,7 @@ crrc-crh6a-8-car:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/EN/Trains/Model/Detail-26003-201-S.html, https://china-emu.cn/Trains/Model/FN-26003-201-6.html."
   value:
   - {length: 24.989, wheels: [4.8, 22.3], joint: coupler}
   - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
@@ -2202,6 +2250,42 @@ stadler-flirt-akku-nah-sh:
   source:
     url: "https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf"
     title: "Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view"
+    publisher: "stadlerrail.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-flirt-class-756-1-4-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.flickr.com/search/?text=class%20756%20transport%20for%20wales."
+  value:
+  - {length: 20.98, wheels: [5.48], joint: jacobs}
+  - {length: 15.06, wheels: [], joint: jacobs}
+  - {length: 6.75, wheels: [], joint: jacobs}
+  - {length: 15.05, wheels: [], joint: jacobs}
+  - {length: 20.98, wheels: [15.5]}
+  source:
+    url: "https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc"
+    title: "Reference for the Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) side view"
+    publisher: "cdn.prgloo.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-flirt-h2-sbcta:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta, https://www.flickr.com/search/?text=ZEMU%20Arrow%20Redlands%20hydrogen%20train."
+  value:
+  - {length: 21.02, wheels: [5.65], joint: jacobs}
+  - {length: 8.38, wheels: [], joint: jacobs}
+  - {length: 21.02, wheels: [15.37]}
+  source:
+    url: "https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf"
+    title: "Reference for the Stadler FLIRT H2 (SBCTA (California)) side view"
     publisher: "stadlerrail.com"
     accessed: "2026-12-22"
     kind: "primary"

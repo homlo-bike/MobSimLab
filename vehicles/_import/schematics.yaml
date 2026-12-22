@@ -56,16 +56,24 @@ alstom-coradia-lint-41-erixx:
     higher than the car roof, a large windscreen over the sloped front joining a large cab side window as tall as the passenger
     windows; two cars on a Jacobs bogie in the middle, gangway bellows over it; one double sliding door per car, low floor
     (598 mm) around it, raised floor over the bogies with the body''s lower edge raised there; large square windows with thick
-    frames: three between cab and door, four between door and the Jacobs bogie on each car; underfloor diesel power packs
-    between the motor bogie and the door, covered by skirts with a grille; low rectangular fuel tanks either side of the Jacobs
-    bogie; air-conditioning units on the roof of each car and an exhaust stack above the door end of each power pack. Measured
-    from Alstom''s LINT 41 side view in the Deutsche Bahn rescue data sheet for HLB''s class 2648 against the 41,810 mm length
-    (Alstom): bogie positions, doors, windows, cab, power packs, tanks and roof units. That drawing is of the same type for
-    another operator and is small (22.7 px/m), so wheelbases are rounded; no erixx-specific drawing was found (searched Deutsche
-    Bahn and Alstom). The catalogue has no livery for it, so the colours are neutral.'
+    frames: three between cab and door, four between door and the Jacobs bogie on each car, the three in the low-floor section
+    reaching lower; underfloor diesel power packs between the motor bogie and the door, covered by skirts with a grille; low
+    rectangular fuel tanks either side of the Jacobs bogie; air-conditioning units on the roof of each car and an exhaust
+    stack above the door end of each power pack. Measured from Alstom''s LINT 41 side view in the Deutsche Bahn rescue data
+    sheet for HLB''s class 2648 against the 41,810 mm length (Alstom): bogie positions, doors, windows, cab, power packs,
+    tanks and roof units. That drawing is of the same type for another operator and is small (22.7 px/m), so wheelbases are
+    rounded; no erixx-specific drawing was found (searched Deutsche Bahn and Alstom). The catalogue has no livery for it,
+    so the colours are neutral.'
   references:
   - https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf
   - https://www.alstom.com/de/press-releases-news/2007/11/2007-11-10_CL_SH_de
+  - https://en.wikipedia.org/wiki/Alstom_Coradia_LINT
+  - https://loco-info.com/view.aspx?id=9982&t=
+  - https://de.wikipedia.org/wiki/Alstom_Coradia_LINT
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 alstom-metropolis-amsterdam-m5-6-car:
   file: vehicles/_schematics/alstom_metropolis-amsterdam-m5-6-car.svg
   author: MobSimLab contributors
@@ -444,6 +452,8 @@ crrc-crh6a-8-car:
   references:
   - https://china-emu.cn/Trains/Model/CRH6A-A-2.0/
   - https://en.wikipedia.org/wiki/China_Railway_CRH6
+  - https://china-emu.cn/EN/Trains/Model/Detail-26003-201-S.html
+  - https://china-emu.cn/Trains/Model/FN-26003-201-6.html
   review:
     result: approved
     date: '2026-12-22'
@@ -1052,10 +1062,6 @@ siemens-class-185:
   - https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/
   - https://en.wikipedia.org/wiki/British_Rail_Class_185
   - https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines
-  review:
-    result: approved
-    date: '2026-12-22'
-    rounds: 2
 siemens-class-717:
   file: vehicles/_schematics/siemens_class-717.svg
   author: MobSimLab contributors
@@ -1138,7 +1144,7 @@ siemens-desiro-hc-rrx-4-car:
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 3
+    rounds: 1
 siemens-ice-4-13-car:
   file: vehicles/_schematics/siemens_ice-4-13-car.svg
   author: MobSimLab contributors
@@ -1159,7 +1165,7 @@ siemens-ice-4-13-car:
   review:
     result: approved
     date: '2026-12-22'
-    rounds: 3
+    rounds: 2
 siemens-inspiro-warsaw-6-car:
   file: vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg
   author: MobSimLab contributors
@@ -1192,6 +1198,12 @@ siemens-mireo-plus-b-ortenau:
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf
   - https://assets.new.siemens.com/siemens/assets/api/uuid:0a451202-2be4-485d-a736-974d74263e63/siemens-mobility-mireo-plus-b-mireo-plus-h-en.pdf
+  - https://de.wikipedia.org/wiki/Siemens_Mireo
+  - https://www.flickr.com/search/?text=Mireo%20Plus%20B%20563
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 siemens-mireo-plus-h-2-car:
   file: vehicles/_schematics/siemens_mireo-plus-h-2-car.svg
   author: MobSimLab contributors
@@ -1212,6 +1224,12 @@ siemens-mireo-plus-h-2-car:
   - https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF
   - https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf
   - https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf
+  - https://de.wikipedia.org/wiki/Siemens_Mireo
+  - https://www.flickr.com/search/?text=Mireo%20Plus%20H%20Heidekrautbahn
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 siemens-mireo-rhine-neckar-3-car:
   file: vehicles/_schematics/siemens_mireo-rhine-neckar-3-car.svg
   author: MobSimLab contributors
@@ -1324,8 +1342,7 @@ siemens-velaro-e-renfe-s103:
     and second intermediate cars, and one on the cafeteria car at its end toward car 5; underfloor equipment and plain skirts;
     pantographs with roof fairings on the transformer cars (2 and 7), toward the converter cars. Livery from the catalogue:
     white body (#FFFFFF), purple stripe (#6C2C8C). Door and pantograph positions follow the car illustration in the Siemens
-    data sheet; bogie and window positions read from it without dimensions are approximate. The catalogue has no livery for
-    it, so the colours are neutral.'
+    data sheet; bogie and window positions read from it without dimensions are approximate.'
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:b546889f-1ed4-41ff-8042-cc4af5bba79c/siemens-mobility-velaro-e-datasheet-en.pdf
   - https://en.wikipedia.org/wiki/Renfe_Class_103
@@ -1790,6 +1807,12 @@ stadler-flirt-bmu-greater-anglia-4-car:
   references:
   - https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf
   - https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu
+  - https://en.wikipedia.org/wiki/British_Rail_Class_755
+  - https://www.flickr.com/search/?text=class%20755%20greater%20anglia
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 stadler-flirt-class-756-1-4-car:
   file: vehicles/_schematics/stadler_flirt-class-756-1-4-car.svg
   author: MobSimLab contributors
@@ -1807,6 +1830,12 @@ stadler-flirt-class-756-1-4-car:
     has no livery for it, so the colours are neutral.'
   references:
   - https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc
+  - https://en.wikipedia.org/wiki/British_Rail_Class_756
+  - https://www.flickr.com/search/?text=class%20756%20transport%20for%20wales
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 stadler-flirt-h2-sbcta:
   file: vehicles/_schematics/stadler_flirt-h2-sbcta.svg
   author: MobSimLab contributors
@@ -1827,6 +1856,13 @@ stadler-flirt-h2-sbcta:
   references:
   - https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf
   - https://stadlerrail.com/en/solutions/references/flirt-h2-sbcta
+  - https://en.wikipedia.org/wiki/Arrow_(rail_service)
+  - https://www.flickr.com/search/?text=ZEMU%20Arrow%20Redlands%20hydrogen%20train
+  - https://en.wikipedia.org/wiki/Stadler_FLIRT
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 stadler-flirt-ns-4-car:
   file: vehicles/_schematics/stadler_flirt-ns-4-car.svg
   author: MobSimLab contributors
@@ -1857,6 +1893,7 @@ stadler-flirt-pkp-intercity-ed160:
   - https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf
   - https://en.wikipedia.org/wiki/Stadler_FLIRT
   - https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html
+  - https://en.wikipedia.org/wiki/PKP_Intercity
   review:
     result: approved
     date: '2026-12-22'

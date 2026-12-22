@@ -2,7 +2,11 @@
 <title>Stadler FLIRT H2 (SBCTA (California))</title>
 <rect x="20990" y="312" width="600" height="2900" fill="#444444"/>
 <rect x="29910" y="312" width="600" height="2900" fill="#444444"/>
-<rect x="21560" y="22" width="8380" height="3460" fill="#c4c8cd" stroke="#1f2933" stroke-width="30"/>
+<clipPath id="stadler_flirt-h2-sbcta-pp1"><path d="M21560,3482 L29940,3482 L29940,22 L21560,22 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-h2-sbcta-pp1)">
+<rect x="21510" y="0" width="8480" height="4312" fill="#e8eaed" class="line-colour"/>
+</g>
+<path d="M21560,3482 L29940,3482 L29940,22 L21560,22 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 <rect x="21874" y="832" width="2489" height="2360" fill="#b1b5ba" stroke="#2b2f33" stroke-width="30" rx="160"/>
 <rect x="25346" y="832" width="2489" height="2360" fill="#b1b5ba" stroke="#2b2f33" stroke-width="30" rx="160"/>
 <line x1="22503" y1="3162" x2="22503" y2="862" stroke="#2b2f33" stroke-width="25"/>
@@ -37,8 +41,8 @@
 <rect x="27520" y="22" width="1795" height="340" fill="#7d848c" stroke="#222222" stroke-width="25"/>
 <rect x="21860" y="3482" width="7780" height="380" fill="#4a4f55"/>
 <g>
-<clipPath id="stadler_flirt-h2-sbcta-c1"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
-<g clip-path="url(#stadler_flirt-h2-sbcta-c1)">
+<clipPath id="stadler_flirt-h2-sbcta-c2"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-h2-sbcta-c2)">
 <rect x="0" y="0" width="21070" height="4312" fill="#e8eaed" class="line-colour"/>
 <rect x="0" y="812" width="21070" height="40" fill="#5b6670"/>
 <polygon points="820,2362 1150,1962 1750,1112 2450,672 2650,712 1900,1242 1350,1962 1000,2362" fill="#1f2a36"/>
@@ -73,8 +77,8 @@
 <circle cx="6900" cy="3912" r="150" fill="#8a8a8a"/>
 </g>
 <g transform="matrix(-1 0 0 1 51500 0)">
-<clipPath id="stadler_flirt-h2-sbcta-c2"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
-<g clip-path="url(#stadler_flirt-h2-sbcta-c2)">
+<clipPath id="stadler_flirt-h2-sbcta-c3"><path d="M950,3612 L800,2952 L840,2432 L1080,1902 L1600,1112 L2400,522 L3250,222 L20820,222 Q21020,222 21020,422 L21020,3482 L19100,3482 L18850,3912 L8060,3912 L7500,3052 L3900,3052 L3300,3792 L2300,3812 Z"/></clipPath>
+<g clip-path="url(#stadler_flirt-h2-sbcta-c3)">
 <rect x="0" y="0" width="21070" height="4312" fill="#e8eaed" class="line-colour"/>
 <rect x="0" y="812" width="21070" height="40" fill="#5b6670"/>
 <polygon points="820,2362 1150,1962 1750,1112 2450,672 2650,712 1900,1242 1350,1962 1000,2362" fill="#1f2a36"/>

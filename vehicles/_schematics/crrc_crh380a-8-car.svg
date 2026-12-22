@@ -173,8 +173,8 @@
 <rect x="23512" y="730" width="400" height="520" fill="#1f2a36" rx="60"/>
 <rect x="23242" y="2450" width="940" height="40" fill="#e8b400"/>
 <path d="M9931,150 C10531,0 14531,0 15131,150 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="11531,90 13331,60 12231,35" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="11581" y="5" width="1300" height="30" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<polyline points="11531,90 13331,70 12231,55" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="11581" y="25" width="1300" height="25" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
 <rect x="2131" y="2980" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2531" cy="3270" r="415" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2531" cy="3270" r="140" fill="#8a8a8a"/>
@@ -268,8 +268,8 @@
 <rect x="23512" y="730" width="400" height="520" fill="#1f2a36" rx="60"/>
 <rect x="23242" y="2450" width="940" height="40" fill="#e8b400"/>
 <path d="M9931,150 C10531,0 14531,0 15131,150 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
-<polyline points="11531,90 13331,60 12231,35" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="11581" y="5" width="1300" height="30" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<polyline points="11531,90 13331,70 12231,55" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="11581" y="25" width="1300" height="25" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
 <rect x="2131" y="2980" width="3300" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="2531" cy="3270" r="415" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
 <circle cx="2531" cy="3270" r="140" fill="#8a8a8a"/>
