@@ -280,3 +280,17 @@ export function demandStopBoardings(
 }
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+/**
+ * Purpose: the project's ridership from the demand model: the newer of the riders of the latest full simulation
+ * and of the picked demand run, or the one there is; null without either. The server takes the same
+ * (`ProjectRunsService.pickedDemandRun`). Pure.
+ */
+export function newerRidership(
+  simulated: DemandRidership | null,
+  picked: DemandRidership | null,
+): DemandRidership | null {
+  if (simulated && picked)
+    return (picked.finishedAt ?? "") > (simulated.finishedAt ?? "") ? picked : simulated;
+  return simulated ?? picked;
+}

@@ -246,7 +246,10 @@ def run_simulation(
             return kernel(own)
         return factory(net, own) if own is not None else factory(net)  # type: ignore[misc]
 
-    road_windows = [(float(s["from_s"]), float(s["to_s"])) for s in steps if s["kind"] == "road"]
+    # Each street peak's run starts its warm-up before the peak (the road job's ``warmup_s``, 30 min by
+    # default), and its background cars drive from then on.
+    warmup = float(dict(settings.get("road") or {}).get("warmup_s", 1800.0))
+    road_windows = [(float(s["from_s"]) - warmup, float(s["to_s"])) for s in steps if s["kind"] == "road"]
     cars: dict[str, Any] | None = None
     if CARS_PART in result["parts"] and load_part is not None:
         saved = load_part(CARS_PART)

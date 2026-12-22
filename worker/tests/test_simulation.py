@@ -358,8 +358,10 @@ def test_a_refused_demand_model_input_leaves_the_rest_of_the_simulation_to_run()
 CARS = {
     "zones": [{"id": "a", "lonlat": [8.5, 47.3]}, {"id": "b", "lonlat": [8.6, 47.4]}],
     "periods": [
+        {"from_s": 0, "to_s": 7 * 3600, "trips": [[0, 1, 10.0]]},
         {"from_s": 7 * 3600, "to_s": 9 * 3600, "trips": [[0, 1, 120.0]]},
         {"from_s": 9 * 3600, "to_s": 15 * 3600, "trips": [[1, 0, 40.0]]},
+        {"from_s": 22 * 3600, "to_s": 24 * 3600, "trips": [[1, 0, 5.0]]},
     ],
 }
 
@@ -381,8 +383,9 @@ def test_the_street_peaks_drive_the_ridership_steps_car_trips() -> None:
         ridership=ridership,
     )
     assert outcome == "done"
-    # Only the periods that overlap a street peak are kept, and saved for a resumed run.
-    wanted = {"zones": CARS["zones"], "periods": CARS["periods"][:1]}
+    # Only the periods that overlap a street peak or its warm-up half an hour before are kept, and saved for a
+    # resumed run.
+    wanted = {"zones": CARS["zones"], "periods": CARS["periods"][:2]}
     assert road.calls[0][1]["traffic"] == {"seed": 1, "matrix": wanted}
     assert json.loads(gzip.decompress(parts["ridership-cars"])) == wanted
     assert "ridership-cars" in result["parts"]

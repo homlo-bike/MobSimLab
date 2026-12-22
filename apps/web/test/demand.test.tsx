@@ -24,6 +24,7 @@ import {
   demandStopBoardings,
   withDemandRidership,
   withFrequency,
+  newerRidership,
 } from "../src/features/demand/ridership";
 import { appraisalLines } from "../src/features/appraisal/inputs";
 import { paramValue } from "../src/features/benefits/params";
@@ -876,5 +877,20 @@ describe("demand model calibration", () => {
       mean_car_km: 8,
       counts: [{ kind: "line", id: "T1", value: 900 }],
     });
+  });
+});
+
+describe("the project's ridership from the demand model", () => {
+  const riders = (runId: string, finishedAt: string) =>
+    ({ runId, finishedAt, lines: {}, stations: {}, sections: {}, stops: {} }) as never;
+  it("is the newer of the latest full simulation's riders and the picked demand run", () => {
+    const sim = riders("sim", "2026-12-05T00:00:00Z");
+    const older = riders("old", "2026-12-01T00:00:00Z");
+    const newer = riders("new", "2026-12-09T00:00:00Z");
+    expect(newerRidership(sim, older)).toBe(sim);
+    expect(newerRidership(sim, newer)).toBe(newer);
+    expect(newerRidership(null, older)).toBe(older);
+    expect(newerRidership(sim, null)).toBe(sim);
+    expect(newerRidership(null, null)).toBeNull();
   });
 });

@@ -268,8 +268,11 @@ def _simulation(
                     cars = demand_matrix.car_matrix(
                         demand_matrix.DemandRun("done", dict(values), list(found.get("zones") or []), od)
                     )
-                except ValueError:
-                    cars = None  # no zone centres: the street peaks keep the streets' peak values
+                except Exception as e:  # noqa: BLE001 - the matrix is extra: the riders stand without it
+                    # No zone centres, or an od.omx that cannot be read: the street peaks keep the streets'
+                    # peak values.
+                    log.warning("simulation_ridership_cars_failed", run_id=run_id, error=str(e))
+                    cars = None
             return outcome, found, cars
 
     sim = dict(settings.get("simulation") or {})

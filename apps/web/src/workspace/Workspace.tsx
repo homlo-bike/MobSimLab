@@ -19,6 +19,7 @@ import { lineCapacities, periodWindows, transitOf } from "../features/demand/bun
 import {
   type DemandRidership,
   demandRidership,
+  newerRidership,
   lineDepartures,
   withFrequency,
 } from "../features/demand/ridership";
@@ -466,8 +467,8 @@ export function Workspace({
     };
   }, [ridershipRun, demandRuns]);
   const pickedRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
-  // The riders of the latest full simulation with a Ridership step come first: they are the project's ridership
-  // (the server's tables take the same, `ProjectRunsService.pickedDemandRun`).
+  // The project's ridership is the newer of the riders of the latest full simulation with a Ridership step and the
+  // picked demand run (the server's tables take the same, `ProjectRunsService.pickedDemandRun`).
   const riderSims = useMemo(
     () =>
       riderSimulations(simulationList)
@@ -487,7 +488,7 @@ export function Workspace({
       // The newest that saved its riders: one whose Ridership step could not run has none.
       for (const r of riderSims) {
         const found = await simulations.part<DemandResult>(r.id, RIDERSHIP_PART).catch(() => null);
-        if (found?.transit) {
+        if (found?.transit && Array.isArray(found.zones)) {
           if (alive) setSimRidership(demandRidership(r.id, r.finishedAt, found));
           return;
         }
@@ -499,7 +500,7 @@ export function Workspace({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
   }, [riderSimsKey, simulations]);
-  const runRidership = simRidership ?? pickedRidership;
+  const runRidership = newerRidership(simRidership, pickedRidership);
   // Drawn stops and platforms with their recorded step-free access, for the demand model.
   const stopAccess = useMemo(
     () =>

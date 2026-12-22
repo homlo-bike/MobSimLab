@@ -173,13 +173,18 @@ describe("simulation street tiles loading", () => {
       const { rows } = await su.query(
         `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
          VALUES ($1, 'simulation', 'done', $2, '{}', '{}', $3, $4) RETURNING id`,
-        [project, JSON.stringify({ simulation: { scope: { kind: scope } } }), alice.id, finished],
+        [
+          project,
+          JSON.stringify({ simulation: { scope: { kind: scope }, checks: { ridership: true } } }),
+          alice.id,
+          finished,
+        ],
       );
       const id = rows[0].id as string;
       if (riders !== null)
         await su.query(
           `INSERT INTO simulation.run_replay_part (run_id, part, data) VALUES ($1, 'ridership-result', $2)`,
-          [id, gzipSync(JSON.stringify({ totals: { trips: riders } }))],
+          [id, gzipSync(JSON.stringify({ totals: { trips: riders }, transit: { lines: [] }, zones: [] }))],
         );
       return id;
     };
@@ -190,18 +195,24 @@ describe("simulation street tiles loading", () => {
     // A later test of one period, and a later full simulation without riders, leave it as it is.
     await saved("period", "2026-12-02T10:00:00Z", 5);
     await saved("full", "2026-12-03T10:00:00Z", null);
+    // A part that cannot be read is passed over.
+    const broken = await saved("full", "2026-12-04T10:00:00Z", null);
+    await su.query(
+      `INSERT INTO simulation.run_replay_part (run_id, part, data) VALUES ($1, 'ridership-result', $2)`,
+      [broken, Buffer.from("not gzip")],
+    );
     expect(await runs.latestRidership(actor, project)).toEqual({
       id: full,
       finishedAt: "2026-12-01T10:00:00.000Z",
       status: "done",
-      result: { totals: { trips: 100 } },
+      result: { totals: { trips: 100 }, transit: { lines: [] }, zones: [] },
     });
     // Every member reads it as a part of the simulation.
     const part = await request(app.getHttpServer())
       .get(`/api/projects/${project}/simulation-runs/${full}/parts/ridership-result`)
       .set("Cookie", alice.cookie);
     expect(part.status).toBe(200);
-    expect(part.body).toEqual({ totals: { trips: 100 } });
+    expect(part.body).toEqual({ totals: { trips: 100 }, transit: { lines: [] }, zones: [] });
     await su.end();
   });
 });

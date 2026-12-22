@@ -768,9 +768,11 @@ export class RunsService implements OnApplicationBootstrap {
   }
 
   /**
-   * Purpose: the riders of the project's latest finished full simulation that ran its Ridership step: the demand
-   * model's whole result, saved as the simulation's part `ridership-result`, as the project's ridership. A test of one
-   * period (quick estimate) does not count. Null when no full simulation has riders yet.
+   * Purpose: the riders of the project's latest finished full simulation asked for them: the demand model's whole
+   * result, saved as the simulation's part `ridership-result`, as the project's ridership. Of the three newest
+   * finished full simulations with Ridership checked, the first whose step saved riders that can be read (one
+   * whose step could not run has none); a test of one period (quick estimate) never counts. The page takes the
+   * same (`riderSimulations`). Null when none has riders; a part that cannot be read is passed over and logged.
    * Inputs: the caller (must be able to read the project) and the project.
    */
   async latestRidership(
@@ -778,9 +780,9 @@ export class RunsService implements OnApplicationBootstrap {
     projectId: string,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
     await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
+    const rows = await this.db
       .selectFrom("simulation.run as r")
-      .innerJoin("simulation.run_replay_part as p", (j) =>
+      .leftJoin("simulation.run_replay_part as p", (j) =>
         j.onRef("p.run_id", "=", "r.id").on("p.part", "=", "ridership-result"),
       )
       .select(["r.id", "r.finished_at", "p.data"])
@@ -788,16 +790,25 @@ export class RunsService implements OnApplicationBootstrap {
       .where("r.kind", "=", "simulation")
       .where("r.status", "=", "done")
       .where(sql<string>`r.input -> 'simulation' -> 'scope' ->> 'kind'`, "=", "full")
+      .where(
+        sql<boolean>`coalesce((r.input -> 'simulation' -> 'checks' ->> 'ridership')::boolean, false)`,
+        "=",
+        true,
+      )
       .orderBy("r.finished_at", "desc")
-      .limit(1)
-      .executeTakeFirst();
-    if (!r) return null;
-    return {
-      id: r.id,
-      finishedAt: iso(r.finished_at),
-      status: "done",
-      result: JSON.parse(gunzipSync(r.data).toString()) as unknown,
-    };
+      .limit(3)
+      .execute();
+    for (const r of rows) {
+      if (!r.data) continue;
+      try {
+        const result = JSON.parse(gunzipSync(r.data).toString()) as { transit?: unknown; zones?: unknown };
+        if (!result?.transit || !Array.isArray(result.zones)) continue;
+        return { id: r.id, finishedAt: iso(r.finished_at), status: "done", result };
+      } catch (e) {
+        this.log.warn(`simulation ${r.id}: its riders cannot be read: ${String(e)}`);
+      }
+    }
+    return null;
   }
 
   /**
