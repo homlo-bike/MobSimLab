@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Tramvay durağı {stop} ({name}) sokağın ortasında bir ada perona sahip: yolcular ona karayolu şeritlerinin üzerinden ulaşır, bu yüzden ucunda sinyalize bir yaya geçidi gerekir.",
   "rail.street_running.stop_kerb": "Tramvay durağı {stop} ({name}): yolcular kaldırımdan biner (bordür durağı) ve tramvay durakta beklerken karayolu trafiği arkasında bekler.",
   "rail.street_running.stop_platforms": "Tramvay durağı {stop} ({name}): yolcular hatların yanındaki peronlardan biner.",
+  "rail.switch.branch_free": "{name} makasının sapan tarafından hiçbir hat çıkmıyor: kolunu çizin ya da makası silin.",
   "rail.switch.built_with_legs": "{switch}: {built} ile yapıldı, çünkü {chosen} kolları {spacing} hat eksenleri arası mesafede buluşamaz.",
   "rail.switch.built_with_scissors": "{switch}: {built} ile yapıldı, çünkü {chosen} ile art arda iki geçiş makası buradaki düz hatta sığmaz.",
   "rail.switch.crossover_needs_double": "Geçiş makasları bir çift hattın iki hattını birleştirir.",

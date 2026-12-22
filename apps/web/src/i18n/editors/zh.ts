@@ -388,7 +388,7 @@ export const editorsZh = {
   "rail.hint.track": "点击连接点或地图开始，点击添加点，点击连接点或双击结束。+ / − 改变层。",
   "rail.hint.turnout": "点击轨道放置道岔（双线上为双向分岔），然后绘制分支。",
   "rail.hint.branch":
-    "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可放置下一个道岔；按 Esc 保留道岔而不画支线。",
+    "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可把道岔改放到那里；按 Esc 移除道岔。",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -445,6 +445,7 @@ export const editorsZh = {
   "rail.endJoins": "终点连接",
   "rail.say.missedStationEnd": "请准确点击车站的一端，把轨道接到那里。如果难以点中端点，请放大地图。",
   "rail.say.trackFinished": "已保存目前画出的轨道，因为选择了其他工具。",
+  "rail.say.turnoutRemoved": "新道岔已移除，因为没有绘制它的支线。",
   "rail.say.clickTrackSignal": "点击轨道、站内轨道或道岔分支放置信号机。",
   "rail.signalsReset": "信号机已恢复为根据设计自动生成的。",
   "rail.noiseFlows": "每条轨道每小时列车数（绘制线路前使用示例运营）",

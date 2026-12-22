@@ -432,7 +432,7 @@ export const editorsEs = {
   "rail.hint.turnout":
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
   "rail.hint.branch":
-    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
+    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para poner el desvío allí en su lugar; Esc lo quita.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -496,6 +496,7 @@ export const editorsEs = {
   "rail.say.missedStationEnd":
     "Haz clic justo en un extremo de la estación para unir la vía a él. Acércate si cuesta acertar en los extremos.",
   "rail.say.trackFinished": "La vía dibujada hasta aquí se ha guardado, porque se eligió otra herramienta.",
+  "rail.say.turnoutRemoved": "Se quitó el nuevo desvío, porque no se dibujó su ramal.",
   "rail.say.clickTrackSignal":
     "Haz clic en una vía, una vía de estación o un ramal de desvío para colocar una señal.",
   "rail.signalsReset": "Señales restablecidas a las generadas a partir del diseño.",

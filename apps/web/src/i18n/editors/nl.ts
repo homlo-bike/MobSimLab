@@ -431,7 +431,7 @@ export const editorsNl = {
   "rail.hint.turnout":
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
   "rail.hint.branch":
-    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
+    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor om de wissel daar te zetten; Esc verwijdert de wissel.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -497,6 +497,7 @@ export const editorsNl = {
     "Klik precies op een stationseinde om het spoor daar aan te sluiten. Zoom in als de einden moeilijk te raken zijn.",
   "rail.say.trackFinished":
     "Het tot nu toe getekende spoor is opgeslagen, omdat een ander gereedschap is gekozen.",
+  "rail.say.turnoutRemoved": "De nieuwe wissel is verwijderd, omdat de aftakking niet is getekend.",
   "rail.say.clickTrackSignal": "Klik op een spoor, stationsspoor of wisseltak om een sein te plaatsen.",
   "rail.signalsReset": "Seinen teruggezet naar de uit het ontwerp gegenereerde.",
   "rail.noiseFlows": "Treinen per uur op elk spoor (voorbeelddienst tot er lijnen getekend zijn)",

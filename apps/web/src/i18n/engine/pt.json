@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "A parada de bonde {stop} em {name} tem uma plataforma central no meio da rua: os passageiros chegam a ela atravessando as faixas rodoviárias, por isso precisa de uma faixa de pedestres semaforizada no seu topo.",
   "rail.street_running.stop_kerb": "Parada de bonde {stop} em {name}: os passageiros embarcam a partir da calçada (parada no meio-fio), e o trânsito rodoviário espera atrás do bonde enquanto este está parado na parada.",
   "rail.street_running.stop_platforms": "Parada de bonde {stop} em {name}: os passageiros embarcam a partir de plataformas ao lado das vias.",
+  "rail.switch.branch_free": "Nenhuma via sai de {name} pelo lado desviado: desenhe o seu ramal ou apague-o.",
   "rail.switch.built_with_legs": "{switch}: construído com {built} porque as pernas de {chosen} não se encontram com um entre-eixos de {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: construído com {built} porque dois travessões seguidos com {chosen} não cabem aqui na via reta.",
   "rail.switch.crossover_needs_double": "Os travessões ligam as duas vias de uma via dupla.",

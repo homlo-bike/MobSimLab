@@ -403,7 +403,7 @@ export const editorsJa = {
     "接続点または地図をクリックして開始し、クリックで点を追加、接続点のクリックかダブルクリックで終了します。+ / − で階層を変更します。",
   "rail.hint.turnout": "線路をクリックして分岐（複線では両渡り分岐）を配置し、分岐線を描きます。",
   "rail.hint.branch":
-    "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると次の分岐を配置し、Esc で分岐線なしの分岐を残します。",
+    "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると分岐をそこに置き直し、Esc で分岐を取り除きます。",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -465,6 +465,7 @@ export const editorsJa = {
   "rail.say.missedStationEnd":
     "線路をつなぐには駅の端を正確にクリックしてください。端をクリックしにくい場合は拡大してください。",
   "rail.say.trackFinished": "別のツールが選ばれたため、ここまで描いた線路を保存しました。",
+  "rail.say.turnoutRemoved": "分岐線が描かれなかったため、新しい分岐を取り除きました。",
   "rail.say.clickTrackSignal": "線路、駅の線路、または分岐器の分岐側をクリックして信号機を配置します。",
   "rail.signalsReset": "信号機を設計から生成した状態に戻しました。",
   "rail.noiseFlows": "各線路の1時間あたりの列車本数（鉄道系統を描くまでは仮の運行）",

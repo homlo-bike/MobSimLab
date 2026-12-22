@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Tramhalte {stop} in {name} heeft een eilandperron midden in de straat: reizigers bereiken het over de rijstroken, dus aan het einde is een voetgangersoversteek met verkeerslichten nodig.",
   "rail.street_running.stop_kerb": "Tramhalte {stop} in {name}: reizigers stappen in vanaf het trottoir (een kaaphalte), en het wegverkeer wacht achter de tram zolang die bij de halte staat.",
   "rail.street_running.stop_platforms": "Tramhalte {stop} in {name}: reizigers stappen in vanaf perrons naast de sporen.",
+  "rail.switch.branch_free": "Er gaat geen spoor af van {name} aan de afbuigende kant: teken de aftakking, of verwijder de wissel.",
   "rail.switch.built_with_legs": "{switch}: gebouwd met {built} omdat de benen van {chosen} niet samenkomen bij een spoorafstand van {spacing} hart op hart.",
   "rail.switch.built_with_scissors": "{switch}: gebouwd met {built} omdat twee overloopwissels achter elkaar met {chosen} hier niet op het rechte spoor passen.",
   "rail.switch.crossover_needs_double": "Overloopwissels verbinden de twee sporen van een dubbelspoor.",

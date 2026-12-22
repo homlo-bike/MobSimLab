@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "لمحطة الترام {stop} في {name} رصيف جزيرة في منتصف الشارع: يصل إليه الركاب عبر حارات الطريق، لذا تحتاج إلى معبر مشاة بإشارات عند طرفها.",
   "rail.street_running.stop_kerb": "محطة الترام {stop} في {name}: يصعد الركاب من الرصيف الجانبي (محطة على حافة الرصيف)، وتنتظر حركة الطرق خلف الترام أثناء وقوفه في المحطة.",
   "rail.street_running.stop_platforms": "محطة الترام {stop} في {name}: يصعد الركاب من أرصفة بجانب السكك.",
+  "rail.switch.branch_free": "لا يخرج أي مسار من {name} على جانبها المنحرف: ارسم فرعها أو احذفها.",
   "rail.switch.built_with_legs": "{switch}: بُني باستخدام {built} لأن فرعي {chosen} لا يلتقيان عند مسافة {spacing} بين محوري السكتين.",
   "rail.switch.built_with_scissors": "{switch}: بُني باستخدام {built} لأن وصلتي عبور متتاليتين باستخدام {chosen} لا تتسعان على السكة المستقيمة هنا.",
   "rail.switch.crossover_needs_double": "تربط وصلات العبور سكتي السكة المزدوجة.",

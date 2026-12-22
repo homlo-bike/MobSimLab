@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "{name} dagi {stop} tramvay bekatida koʻcha oʻrtasida orolcha platforma bor: yoʻlovchilar unga yoʻl polosalari orqali yetadi, shuning uchun uning uchida svetoforli piyodalar oʻtish joyi kerak.",
   "rail.street_running.stop_kerb": "{name} dagi {stop} tramvay bekati: yoʻlovchilar piyodalar yoʻlagidan chiqadi (bordyur bekati), tramvay bekatda turganda yoʻl harakati uning ortida kutadi.",
   "rail.street_running.stop_platforms": "{name} dagi {stop} tramvay bekati: yoʻlovchilar yoʻllar yonidagi platformalardan chiqadi.",
+  "rail.switch.branch_free": "{name} ning burilish tomonidan hech qanday yo'l chiqmaydi: tarmog'ini chizing yoki uni o'chiring.",
   "rail.switch.built_with_legs": "{switch}: {built} bilan qurilgan, chunki {chosen} shoxobchalari yoʻl oʻqlari orasidagi {spacing} masofada uchrasha olmaydi.",
   "rail.switch.built_with_scissors": "{switch}: {built} bilan qurilgan, chunki {chosen} bilan ketma-ket ikki oʻtish yoʻli bu yerdagi toʻgʻri yoʻlga sigʻmaydi.",
   "rail.switch.crossover_needs_double": "Oʻtish yoʻllari ikki yoʻlli yoʻlning ikki yoʻlini ulaydi.",

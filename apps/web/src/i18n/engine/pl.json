@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Przystanek tramwajowy {stop} na: {name} ma peron wyspowy na środku ulicy: pasażerowie dochodzą do niego przez pasy ruchu, więc wymaga przejścia dla pieszych z sygnalizacją na jego końcu.",
   "rail.street_running.stop_kerb": "Przystanek tramwajowy {stop} na: {name}: pasażerowie wsiadają z chodnika (przystanek przy krawężniku), a ruch drogowy czeka za tramwajem, gdy stoi on na przystanku.",
   "rail.street_running.stop_platforms": "Przystanek tramwajowy {stop} na: {name}: pasażerowie wsiadają z peronów obok torów.",
+  "rail.switch.branch_free": "Z {name} nie odchodzi żaden tor po stronie zwrotnej: narysuj odgałęzienie albo usuń rozjazd.",
   "rail.switch.built_with_legs": "{switch}: zbudowany z elementem {built}, ponieważ odgałęzienia elementu {chosen} nie mogą się spotkać przy rozstawie osi torów {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: zbudowany z elementem {built}, ponieważ dwa kolejne przejazdy międzytorowe z elementem {chosen} nie mieszczą się tu na torze prostym.",
   "rail.switch.crossover_needs_double": "Przejazdy międzytorowe łączą dwa tory linii dwutorowej.",

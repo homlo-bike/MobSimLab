@@ -2005,6 +2005,23 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 ));
             }
         }
+        // A turnout no track leaves on its diverging side leads nowhere: its branch was never drawn
+        // (Syria test, turnout 12 on track 9: placed, flipped, and its branch left out).
+        if matches!(sw.kind, SwitchKind::Turnout | SwitchKind::DoubleJunction)
+            && net.switches.iter().any(|w| w.id == sw.id)
+            && !net.tracks.iter().any(|t| {
+                [Some(&t.start), t.end.as_ref()]
+                    .into_iter()
+                    .flatten()
+                    .any(|a| matches!(a, Anchor::Switch { switch, .. } if *switch == sw.id))
+            })
+        {
+            iss.push(Issue::warning(
+                msg!("rail.switch.branch_free", name = name),
+                at,
+                sw.id,
+            ));
+        }
         if let Some(r) = min_radius(g, sw.s0, sw.s1) {
             let limit = dz.track_params(sw.track).switch_min_main_radius_m;
             let radius = format!("{r:.0} m");
@@ -3323,6 +3340,47 @@ mod tests {
         let tight = issue(limit * 0.7).expect("a turnout on a tight curve is reported");
         assert_eq!(tight.msg.key, "rail.switch.on_curve");
         assert_eq!(tight.severity, Severity::Error);
+    }
+
+    #[test]
+    fn a_turnout_without_a_diverging_track_is_a_warning() {
+        // Syria test: turnout 12 on track 9 was placed and flipped, but its branch was never drawn,
+        // and no check said so.
+        let mode = RailMode::RegionalRail;
+        let mut net = Network::new(mode, [7.0, 50.9]);
+        net.tracks
+            .push(straight(1, (0.0, 0.0), (4000.0, 0.0), None));
+        net.switches.push(crate::model::Switch {
+            id: 2,
+            kind: SwitchKind::Turnout,
+            track: 1,
+            s: 1000.0,
+            element: defaults().mode(mode).default_turnout.clone(),
+            side: 1,
+            direction: 1,
+            flip: false,
+        });
+        let branch_free = |net: &Network, draft: Option<u32>| {
+            build(net, draft)
+                .issues
+                .into_iter()
+                .filter(|i| i.msg.key == "rail.switch.branch_free")
+                .collect::<Vec<_>>()
+        };
+        let found = branch_free(&net, None);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].ref_id, Some(2));
+        assert_eq!(found[0].severity, Severity::Warning);
+        // A crossover has no diverging track of its own.
+        let mut crossover = net.clone();
+        crossover.switches[0].kind = SwitchKind::Crossover;
+        assert!(branch_free(&crossover, None).is_empty());
+        // Its branch drawn, or being drawn: no warning.
+        let mut branch = straight(3, (0.0, 0.0), (1200.0, 300.0), None);
+        branch.start = Anchor::Switch { switch: 2, leg: 0 };
+        net.tracks.push(branch);
+        assert!(branch_free(&net, None).is_empty());
+        assert!(branch_free(&net, Some(3)).is_empty());
     }
 
     #[test]

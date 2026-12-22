@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "{name}의 트램 정류장 {stop}은(는) 도로 가운데 섬식 승강장입니다. 승객이 도로 차로를 건너 접근하므로 승강장 끝에 신호 횡단보도가 필요합니다.",
   "rail.street_running.stop_kerb": "{name}의 트램 정류장 {stop}: 승객이 보도에서 승차하며(연석 정류장), 트램이 정차하는 동안 도로 교통은 트램 뒤에서 기다립니다.",
   "rail.street_running.stop_platforms": "{name}의 트램 정류장 {stop}: 승객이 선로 옆 승강장에서 승차합니다.",
+  "rail.switch.branch_free": "{name}의 분기 측에서 나가는 선로가 없습니다. 분기선을 그리거나 분기기를 삭제하세요.",
   "rail.switch.built_with_legs": "{switch}: {chosen}의 분기 선로가 선로 중심 간격 {spacing}에서 만날 수 없어 {built}(으)로 구성했습니다.",
   "rail.switch.built_with_scissors": "{switch}: {chosen}(으)로 건넘선 두 개를 잇달아 놓으면 이곳 직선 선로에 들어가지 않아 {built}(으)로 구성했습니다.",
   "rail.switch.crossover_needs_double": "건넘선은 복선의 두 선로를 잇습니다.",

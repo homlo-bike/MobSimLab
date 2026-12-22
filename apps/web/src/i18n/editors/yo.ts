@@ -403,7 +403,7 @@ export const editorsYo = {
   "rail.hint.turnout":
     "Tẹ ojú irin láti gbé ìyípadà sí (ìsopọ̀ méjì lórí ojú irin méjì), lẹ́yìn náà ya ẹ̀ka náà.",
   "rail.hint.branch":
-    "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà mìíràn; Esc máa ń pa ìyípadà náà mọ́ láìsí ẹ̀ka.",
+    "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà náà síbẹ̀ dípò; Esc máa ń yọ ọ́ kúrò.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -464,6 +464,7 @@ export const editorsYo = {
   "rail.say.missedStationEnd":
     "Tẹ gangan sí òpin ibùdókọ̀ láti so ojú irin mọ́ ọn. Sún mọ́ tí ó bá ṣòro láti tẹ àwọn òpin.",
   "rail.say.trackFinished": "A ti fi ojú irin tí a yà títí di ìsinsìnyí pamọ́, nítorí a yan irinṣẹ́ mìíràn.",
+  "rail.say.turnoutRemoved": "A ti yọ ìyípadà ọ̀nà tuntun náà kúrò, nítorí a kò ya ẹ̀ka rẹ̀.",
   "rail.say.clickTrackSignal": "Tẹ ojú irin, ojú irin ibùdókọ̀ tàbí ẹ̀ka ìyípadà láti gbé àmì sí.",
   "rail.signalsReset": "A mú àwọn àmì padà sí àwọn tí a ṣẹ̀dá láti inú àpẹrẹ.",
   "rail.noiseFlows":

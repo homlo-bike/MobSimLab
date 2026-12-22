@@ -465,7 +465,7 @@ export const editorsPl = {
   "rail.hint.turnout":
     "Kliknij tor, aby umieścić odgałęzienie (lub rozgałęzienie dwutorowe) i narysuj jego ramię.",
   "rail.hint.branch":
-    "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić kolejny rozjazd; Esc zostawia rozjazd bez odgałęzienia.",
+    "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić rozjazd tam zamiast tutaj; Esc go usuwa.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -528,6 +528,7 @@ export const editorsPl = {
   "rail.say.missedStationEnd":
     "Kliknij dokładnie koniec stacji, aby połączyć z nim tor. Przybliż mapę, jeśli trudno trafić w końce.",
   "rail.say.trackFinished": "Narysowany dotąd tor został zapisany, ponieważ wybrano inne narzędzie.",
+  "rail.say.turnoutRemoved": "Nowy rozjazd został usunięty, ponieważ nie narysowano jego odgałęzienia.",
   "rail.say.clickTrackSignal":
     "Kliknij tor, tor stacyjny lub kierunek zwrotny rozjazdu, aby umieścić sygnalizator.",
   "rail.signalsReset": "Przywrócono sygnalizatory wygenerowane z projektu.",

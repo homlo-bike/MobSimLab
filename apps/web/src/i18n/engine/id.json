@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Halte trem {stop} di {name} memiliki peron pulau di tengah jalan: penumpang mencapainya dengan menyeberangi lajur jalan, sehingga halte ini memerlukan penyeberangan pejalan kaki bersinyal di ujungnya.",
   "rail.street_running.stop_kerb": "Halte trem {stop} di {name}: penumpang naik dari trotoar (halte kerb), dan lalu lintas jalan menunggu di belakang trem selama trem berhenti di halte.",
   "rail.street_running.stop_platforms": "Halte trem {stop} di {name}: penumpang naik dari peron di samping rel.",
+  "rail.switch.branch_free": "Tidak ada jalur yang keluar dari sisi belok {name}: gambar cabangnya, atau hapus wesel itu.",
   "rail.switch.built_with_legs": "{switch}: dibangun dengan {built} karena kaki-kaki {chosen} tidak dapat bertemu pada jarak antarsumbu rel {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: dibangun dengan {built} karena dua penyeberangan rel berturut-turut dengan {chosen} tidak muat pada rel lurus di sini.",
   "rail.switch.crossover_needs_double": "Penyeberangan rel menyambungkan dua rel dari satu rel ganda.",

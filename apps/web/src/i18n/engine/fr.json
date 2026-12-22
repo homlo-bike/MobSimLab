@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "L'arrêt de tramway {stop} sur {name} a un quai central au milieu de la rue : les voyageurs l'atteignent en traversant les voies routières, il lui faut donc un passage piéton à feux à son extrémité.",
   "rail.street_running.stop_kerb": "Arrêt de tramway {stop} sur {name} : les voyageurs montent depuis le trottoir (arrêt en bordure de trottoir), et la circulation routière attend derrière le tramway pendant qu'il est à l'arrêt.",
   "rail.street_running.stop_platforms": "Arrêt de tramway {stop} sur {name} : les voyageurs montent depuis des quais situés à côté des voies.",
+  "rail.switch.branch_free": "Aucune voie ne part de {name} côté dévié : dessinez sa branche, ou supprimez-le.",
   "rail.switch.built_with_legs": "{switch} : construit avec {built}, car les branches de {chosen} ne peuvent pas se rejoindre avec un entraxe de {spacing}.",
   "rail.switch.built_with_scissors": "{switch} : construit avec {built}, car deux communications successives avec {chosen} ne tiennent pas sur la voie en alignement à cet endroit.",
   "rail.switch.crossover_needs_double": "Les communications relient les deux voies d'une double voie.",

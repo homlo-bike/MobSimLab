@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Ibùdókọ̀ tírámù {stop} lórí {name} ní pẹpẹ erékùṣù ní àárín títì: àwọn èrò ń dé ọ̀dọ̀ rẹ̀ nípa ríré àwọn ìlà títì kọjá, nítorí náà ó nílò ìkọjá ẹlẹ́sẹ̀ oní-iná ní òpin rẹ̀.",
   "rail.street_running.stop_kerb": "Ibùdókọ̀ tírámù {stop} lórí {name}: àwọn èrò ń wọlé láti ọ̀nà ẹlẹ́sẹ̀ (ibùdókọ̀ etí ọ̀nà), ọkọ̀ títì sì ń dúró lẹ́yìn tírámù nígbà tí ó dúró ní ibùdókọ̀.",
   "rail.street_running.stop_platforms": "Ibùdókọ̀ tírámù {stop} lórí {name}: àwọn èrò ń wọlé láti pẹpẹ lẹ́gbẹ̀ẹ́ àwọn ojú irin.",
+  "rail.switch.branch_free": "Kò sí ojú irin kankan tí ó jáde láti ẹ̀gbẹ́ ẹ̀ka {name}: ya ẹ̀ka rẹ̀, tàbí pa á rẹ́.",
   "rail.switch.built_with_legs": "{switch}: a kọ́ ọ pẹ̀lú {built} nítorí ẹsẹ̀ {chosen} kò lè pàdé ní ìjìnnà àárín ojú irin {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: a kọ́ ọ pẹ̀lú {built} nítorí ìkọjá-ọ̀nà méjì tó tẹ̀lé ara wọn pẹ̀lú {chosen} kò wọ̀ sórí ojú irin títọ́ níbí.",
   "rail.switch.crossover_needs_double": "Ìkọjá-ọ̀nà ń so ojú irin méjèèjì ti ojú irin méjì pọ̀.",
