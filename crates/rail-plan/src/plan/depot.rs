@@ -566,7 +566,12 @@ impl<'a> Planner<'a> {
                     let in_platform = self.m.tracks[s.track].usage == TrackUse::Running
                         || self.m.platforms.iter().any(|p| p.track == s.track);
                     let c = fp.cost
-                        + self.depot_against_m(&fp)
+                        // Between storage tracks, the one reached without running against the lines'
+                        // trains (Damascus: a siding off each track of the branch). Not between
+                        // terminal platforms, where trains stand until needed: there the nearer one
+                        // keeps the line's trains turning (metro sample, one line between two
+                        // terminals without storage: 28 trips instead of 133).
+                        + if in_platform { 0.0 } else { self.depot_against_m(&fp) }
                         + if s.layover { 1.0e5 } else { 0.0 }
                         + if in_platform { 1.0e6 } else { 0.0 };
                     opts.push((c, si, fp, *d));

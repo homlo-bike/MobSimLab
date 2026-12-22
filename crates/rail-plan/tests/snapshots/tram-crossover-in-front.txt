@@ -1,4 +1,4 @@
-hash 8f26244cb428cfad
+hash e37c225381d0120c
 vehicles 1
 runs 30
 
@@ -11,11 +11,11 @@ T1-1-000 Service dir 1 train 0 slot 6:15:00.0 blocks 12
 T1-0-001 Service dir 0 train 0 slot 6:30:00.0 blocks 13
   p1.0.r -6:30:00.0, p2.1.l 6:31:37.4-6:34:37.4
 T1-0-001-pi PullIn dir 0 train 0 slot 6:34:37.4 blocks 12
-  p2.1.l -6:34:37.4, s1.0 6:36:16.3-6:49:34.2
+  p2.1.l -6:34:37.4, s1.1 6:36:04.2-6:49:34.2
 T1-1-001-po PullOut dir 1 train 0 slot 6:49:34.2 blocks 12
-  s1.0 -6:49:34.2, p2.0.r 6:51:00.0-6:52:30.0
+  s1.1 -6:49:34.2, p2.1.l 6:51:00.0-6:52:30.0
 T1-1-001 Service dir 1 train 0 slot 6:52:30.0 blocks 12
-  p2.0.r -6:52:30.0, p1.0.r 6:53:55.9-7:00:00.0
+  p2.1.l -6:52:30.0, p1.0.r 6:54:07.9-7:00:00.0
 T1-0-002 Service dir 0 train 0 slot 7:00:00.0 blocks 13
   p1.0.r -7:00:00.0, p2.1.l 7:01:37.4-7:15:00.0
 T1-1-002 Service dir 1 train 0 slot 7:15:00.0 blocks 12
@@ -51,17 +51,17 @@ T1-1-009 Service dir 1 train 0 slot 10:45:00.0 blocks 12
 T1-0-010 Service dir 0 train 0 slot 11:00:00.0 blocks 13
   p1.0.r -11:00:00.0, p2.1.l 11:01:37.4-11:04:37.4
 T1-0-010-pi PullIn dir 0 train 0 slot 11:04:37.4 blocks 12
-  p2.1.l -11:04:37.4, s1.0 11:06:16.3-11:19:34.2
+  p2.1.l -11:04:37.4, s1.1 11:06:04.2-11:19:34.2
 T1-1-010-po PullOut dir 1 train 0 slot 11:19:34.2 blocks 12
-  s1.0 -11:19:34.2, p2.0.r 11:21:00.0-11:22:30.0
+  s1.1 -11:19:34.2, p2.1.l 11:21:00.0-11:22:30.0
 T1-1-010 Service dir 1 train 0 slot 11:22:30.0 blocks 12
-  p2.0.r -11:22:30.0, p1.0.r 11:23:55.9-11:30:00.0
+  p2.1.l -11:22:30.0, p1.0.r 11:24:07.9-11:30:00.0
 T1-0-011 Service dir 0 train 0 slot 11:30:00.0 blocks 13
   p1.0.r -11:30:00.0, p2.1.l 11:31:37.4-11:45:00.0
 T1-1-011 Service dir 1 train 0 slot 11:45:00.0 blocks 12
   p2.1.l -11:45:00.0, p1.0.r 11:46:37.9-11:49:37.9
-T1-1-011-pi PullIn dir 1 train 0 slot 11:49:37.9 blocks 13
-  p1.0.r -11:49:37.9, s2.1 11:51:16.2-
+T1-1-011-pi PullIn dir 1 train 0 slot 11:49:37.9 blocks 12
+  p1.0.r -11:49:37.9, s2.0 11:51:04.6-
 
 issues
 
@@ -76,7 +76,7 @@ stabling at the start
 stabling at the end
   s1.0: []
   s1.1: []
-  s2.0: []
-  s2.1: [0]
+  s2.0: [0]
+  s2.1: []
   t6.0.0/0: []
   t6.0.0/1: []

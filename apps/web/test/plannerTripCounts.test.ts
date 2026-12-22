@@ -69,7 +69,10 @@ const PINNED: Record<string, Record<string, number>> = {
   // were run by 71 m units taken out as 179 m intercity trains (Webtop retest 2026-12-10).
   // IC1c 5 → 10 (Dec 2026): the CAF Class 195/1 that runs R1, R3 and S1 got its standing places (capacity 204 → 268),
   // so its planned load and mass grew, and the planner now publishes 10 IC1c trips with no change to the drawing.
-  "Syria N1": { IC1a: 8, R1: 17, R3: 22, S1: 57, IC1b: 6, IC1c: 10 },
+  // IC1c 10 → 5, R1 16 → 19 (Dec 2026): depot runs now keep off the track the lines' trains run the other way (the
+  // Damascus lost trips). The day stays at 116 trips; on this drawing the trips shift between lines with any change
+  // to how trains reach their first trip (B092), and the intercity pull-outs from t118 and t119 now come back later.
+  "Syria N1": { IC1a: 7, R1: 19, R3: 21, S1: 59, IC1b: 5, IC1c: 5 },
 };
 
 /** A small edit: what it is, and the railway it gives. */
