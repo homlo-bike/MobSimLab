@@ -129,8 +129,8 @@ export function roadLine(
       energy,
       battery_kwh: energy === "other" ? null : central("road.battery_capacity_kwh", mode, prefs),
       hvac_kw: central("energy.hvac_power_kw", mode, prefs),
-      accel_ms2: central("mode.acceleration_ms2", mode, prefs),
-      decel_ms2: central("mode.service_braking_ms2", mode, prefs),
+      accel_ms2: within(central("mode.acceleration_ms2", mode, prefs), 0.1, 3),
+      decel_ms2: within(central("mode.service_braking_ms2", mode, prefs), 0.1, 5),
       wheel_power_kw: wheelPower(line, prefs),
       sections: layoutForVehicle(line.vehicle, 1, { mode, length_m: veh.length_m, width_m: veh.width_m })
         .sections,
@@ -186,7 +186,13 @@ export function wheelPower(
 ): number | null {
   const kw = vehicleById(line.vehicle)?.power_kw;
   if (typeof kw !== "number" || !Number.isFinite(kw) || kw <= 0) return null;
-  return Math.round(kw * central("road.traction_efficiency", line.profile.mode, prefs) * 10) / 10;
+  const p = Math.round(kw * central("road.traction_efficiency", line.profile.mode, prefs) * 10) / 10;
+  return p >= 1 ? Math.min(p, 2000) : null;
+}
+
+/** Purpose: a project value kept within what the road run accepts (a preference of 0 or 9 must not stop it). */
+function within(v: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, v));
 }
 
 /** Purpose: a depot for the road run: its driving network and a slot for each vehicle of its lines. */

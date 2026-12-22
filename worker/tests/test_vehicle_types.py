@@ -32,6 +32,14 @@ def test_no_profile_without_power_or_when_power_never_limits() -> None:
     assert accel_profile(1.2, 1000.0, 10.0, 20.0) is None
 
 
+def test_speeds_stay_apart_near_top_speed() -> None:
+    # A knee 0.004 m/s below top speed: no table; a step 0.004 below top speed is not written.
+    assert accel_profile(1.0, 21.996 * 18.0, 18.0, 22.0) is None
+    speeds, _ = accel_profile(1.0, 9.996 * 18.0, 18.0, 22.0) or ([], [])
+    text = [f"{s:.2f}" for s in speeds]
+    assert len(set(text)) == len(text) and text[-1] == "22.00"
+
+
 def test_attrs_use_the_project_values_and_fall_back_to_the_old_ones() -> None:
     old = driving_attrs({"weight_t": 18.0}, 20.0)
     assert old == {"accel": "1.00", "decel": "1.50"}

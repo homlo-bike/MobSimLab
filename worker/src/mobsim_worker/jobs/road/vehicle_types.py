@@ -25,6 +25,10 @@ DEFAULT_DECEL_MPS2 = 1.5
 PROFILE_STEP_MPS = 2.0
 
 
+#: Least gap between two speeds of the table, so they stay apart when written with two decimals, m/s.
+MIN_SPEED_GAP_MPS = 0.05
+
+
 def accel_profile(
     accel: float, wheel_power_kw: float | None, mass_t: float, max_speed_mps: float
 ) -> tuple[list[float], list[float]] | None:
@@ -44,11 +48,11 @@ def accel_profile(
         return None
     force_per_mass = wheel_power_kw * 1000.0 / (mass_t * 1000.0)  # P / m, W/kg = m²/s³
     knee = force_per_mass / accel  # speed where P / (m v) falls to the starting acceleration
-    if knee >= max_speed_mps:
+    if knee >= max_speed_mps - MIN_SPEED_GAP_MPS:
         return None
     speeds = [0.0, knee]
     v = knee + PROFILE_STEP_MPS
-    while v < max_speed_mps:
+    while v < max_speed_mps - MIN_SPEED_GAP_MPS:
         speeds.append(v)
         v += PROFILE_STEP_MPS
     speeds.append(max_speed_mps)

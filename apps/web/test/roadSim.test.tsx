@@ -223,6 +223,18 @@ describe("road scenario", () => {
     expect(v.accel_ms2).toBe(1.1);
     expect(v.decel_ms2).toBe(1.25);
     expect(v.wheel_power_kw).toBe(187);
+    // Out-of-range preferences are kept within what the road run accepts.
+    const odd = buildScenario({
+      lines: [electric],
+      depots: [],
+      setups: [],
+      prefs: { "mode.acceleration_ms2": 0, "mode.service_braking_ms2": 9, "road.traction_efficiency": 0 },
+      from: 7 * H,
+      to: 9 * H,
+      warmup: 0,
+      engine: null,
+    }).scenario.lines[0]!.vehicle;
+    expect([odd.accel_ms2, odd.decel_ms2, odd.wheel_power_kw]).toEqual([0.1, 5, null]);
   });
 
   it("leaves out lines that are not routed or have no service, and names lines without a depot", () => {
