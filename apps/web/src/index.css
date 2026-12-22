@@ -111,18 +111,23 @@ html.larger-targets
   :is(button, select, input:not([type="checkbox"], [type="radio"], [type="range"])) {
   min-height: 2.75rem;
 }
+/* Round and square icon buttons grow both ways, so they keep their shape. */
+html.larger-targets #side-panel button {
+  min-width: 2.75rem;
+}
 html.larger-targets input[type="checkbox"],
 html.larger-targets input[type="radio"] {
   width: 1.5rem;
   height: 1.5rem;
 }
 /*
- * Fingers: a handle drawn on the map (a point, a corner, a track end) takes a tap or a drag within 44 px of its
- * middle, however small it is drawn. The ring is invisible and belongs to the marker, so the editors see a press on
- * the marker itself.
+ * Fingers: a handle that can be dragged on the map (a point, a corner, a track end) takes a tap or a drag within
+ * 44 px of its middle, however small it is drawn, while larger touch targets are on. The ring is invisible and
+ * belongs to the marker, so the editors see a press on the marker itself. Where handles are drawn closer than
+ * 44 px apart, the rings overlap and the one drawn last wins; zooming in separates them.
  */
 @media (pointer: coarse) {
-  .maplibregl-marker::after {
+  html.larger-targets .maplibregl-marker-draggable::after {
     content: "";
     position: absolute;
     top: 50%;
