@@ -25,23 +25,29 @@ CORE_FIELDS = ("length", "width", "seats", "standingQuoted", "topSpeed", "energy
 # ADR-0026 amendment (2026-12-22): standing places may be an educated guess, because many makers
 # publish only seats. The guess must carry a source, a low/high range and its working.
 MAY_BE_ESTIMATED = ("standingQuoted",)
+# Second amendment (2026-12-22): a bus's top speed may be estimated too, because bus makers often
+# publish none and city buses run speed-limited well below it.
+BUS_MODES = ("bus", "brt", "trolleybus", "intercity_bus")
+MAY_BE_ESTIMATED_FOR_BUSES = ("topSpeed",)
 
 
 def core_gaps(rec: dict[str, Any]) -> list[str]:
     """Return the core fields of ``rec`` that are missing, assumed, or unknown.
 
     Input: a catalogue record. Output: field names in ``CORE_FIELDS`` order; empty means the
-    record may enter the catalogue. A field in ``MAY_BE_ESTIMATED`` may be assumed when it has
-    sources, a low and high value and a rationale. No side effects.
+    record may enter the catalogue. A field in ``MAY_BE_ESTIMATED`` (and, for a bus, in
+    ``MAY_BE_ESTIMATED_FOR_BUSES``) may be assumed when it has sources, a low and high value and a
+    rationale. No side effects.
     """
+    estimable: tuple[str, ...] = MAY_BE_ESTIMATED
+    if rec.get("mode") in BUS_MODES:
+        estimable += MAY_BE_ESTIMATED_FOR_BUSES
     gaps = []
     for field in CORE_FIELDS:
         q = rec.get(field)
         if not isinstance(q, dict) or not q.get("sources"):
             gaps.append(field)
-        elif q.get("assumed", True) and not (
-            field in MAY_BE_ESTIMATED and {"low", "high", "rationale"} <= q.keys()
-        ):
+        elif q.get("assumed", True) and not (field in estimable and {"low", "high", "rationale"} <= q.keys()):
             gaps.append(field)
         elif field == "energySource" and q.get("value") == "unknown":
             gaps.append(field)

@@ -1,0 +1,57 @@
+{
+  "id": "yutong-zk6186hg",
+  "mode": "bus",
+  "category": "articulated_bus",
+  "simulatorCategory": "18 m Articulated Bus",
+  "name": "ZK6186HG",
+  "variant": "18 m low-entry diesel articulated city bus (export)",
+  "family": "ZK6186HG",
+  "producer": "Yutong",
+  "manufacturerCountry": "China",
+  "dimensions": {
+    "lengthM": 18.17,
+    "widthM": 2.55,
+    "heightM": 3.22
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 1
+  },
+  "capacity": {
+    "seated": 45,
+    "total": 121
+  },
+  "performance": {
+    "maxSpeedKmh": 70
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 300
+  },
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://en.yutong.com/products/ZK6186HG.shtml",
+      "title": "ZK6186HG – Premium Low-Entry BRT",
+      "publisher": "Yutong",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the product page, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "consist.articulations",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.fuelL"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Diesel articulated city/BRT bus, Euro V EEV, 300 l fuel tank; diesel inferred from the Euro V engine and fuel tank listed on the page (Yutong lists it among its city buses, apart from its e-buses). 45 seats, 121 passengers; standing 76 is total minus seats. Tyres 275/70R22.5."
+}

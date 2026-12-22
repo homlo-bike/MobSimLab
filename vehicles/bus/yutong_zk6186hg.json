@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7d0f-a063-1d4a4f274059",
+  "legacyId": "yutong-zk6186hg",
+  "name": "Yutong ZK6186HG (18 m low-entry diesel articulated city bus (export))",
+  "manufacturer": "Yutong",
+  "builder": "Yutong",
+  "model": "ZK6186HG",
+  "variant": "18 m low-entry diesel articulated city bus (export)",
+  "family": "ZK6186HG",
+  "manufacturerCountry": "China",
+  "type": "articulated-bus",
+  "mode": "bus",
+  "length": {
+    "value": 18.17,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "height": {
+    "value": 3.22,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "yutong-zk6186hg-premium-low-entry-brt"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-zk6186hg-premium-low-entry-brt"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    }
+  },
+  "seats": {
+    "value": 45,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "standingQuoted": {
+    "value": 76,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ],
+    "rationale": "Total 121 minus 45 seats."
+  },
+  "standingArea": {
+    "value": 19.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ],
+    "rationale": "76 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 12.7,
+    "central": 19.0,
+    "high": 25.3,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 121,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "topSpeed": {
+    "value": 70,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 300,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ]
+  },
+  "notes": "Diesel articulated city/BRT bus, Euro V EEV, 300 l fuel tank; diesel inferred from the Euro V engine and fuel tank listed on the page (Yutong lists it among its city buses, apart from its e-buses). 45 seats, 121 passengers; standing 76 is total minus seats. Tyres 275/70R22.5.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

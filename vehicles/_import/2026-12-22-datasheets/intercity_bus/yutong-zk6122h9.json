@@ -1,0 +1,58 @@
+{
+  "id": "yutong-zk6122h9",
+  "mode": "intercity_bus",
+  "category": "coach",
+  "simulatorCategory": "12 m Coach",
+  "name": "ZK6122H9",
+  "variant": "12 m diesel coach (Chinese type approval, batch 240)",
+  "family": "ZK6122H9",
+  "producer": "Yutong",
+  "manufacturerCountry": "China",
+  "dimensions": {
+    "lengthM": 12.0,
+    "widthM": 2.55,
+    "heightM": 3.83,
+    "emptyWeightT": 13.4,
+    "grossWeightT": 18.0
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "capacity": {
+    "seated": 58,
+    "total": 58
+  },
+  "performance": {
+    "maxSpeedKmh": 125
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://auto-che.com/v/zk/zk6122h9-240-yutong.html",
+      "title": "Yutong ZK6122H9 Bus (#240)",
+      "publisher": "Auto-Che.com (Chinese vehicle type-approval database)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the database entry (Chinese MIIT type-approval bulletin 240), 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.emptyWeightT",
+        "dimensions.grossWeightT",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Long-distance diesel coach, Euro III; the most widely exported Yutong 12 m coach family. Type approval lists 25 to 59 places including the driver; the largest layout, 58 passenger seats, is taken, with no standing places. Engines 233-274 kW net depending on option (Yuchai, Weichai, Cummins). Wheelbase 6050 mm. Other bulletins list 100 or 120 km/h for some variants."
+}

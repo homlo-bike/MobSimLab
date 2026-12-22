@@ -1,0 +1,51 @@
+{
+  "id": "yutong-zk6126hg",
+  "mode": "bus",
+  "category": "standard_bus",
+  "simulatorCategory": "12 m Standard Bus",
+  "name": "ZK6126HG",
+  "variant": "12 m diesel city bus (export)",
+  "family": "ZK6126HG",
+  "producer": "Yutong",
+  "manufacturerCountry": "China",
+  "dimensions": {
+    "lengthM": 12.17,
+    "widthM": 2.55,
+    "heightM": 3.18
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "capacity": {
+    "seated": 36,
+    "total": 90
+  },
+  "performance": {},
+  "energy": {
+    "supply": "diesel"
+  },
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://en.yutong.com/products/ZK6126HG.shtml",
+      "title": "ZK6126HG",
+      "publisher": "Yutong",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the product page, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "capacity.seated",
+        "capacity.total",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Diesel city bus, Euro V. 36+1 seats; 90 or 95 passengers depending on layout, 90 taken. Maximum speed not published for the export version (the Chinese type-approval entries for ZK6126HG are a different 11.65 m body and are not used)."
+}

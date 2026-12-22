@@ -109,38 +109,32 @@
     ]
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 204,
     "unit": "count",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
       "wp-british-rail-class-717"
     ],
-    "rationale": "Total 362 minus 362 seats."
+    "rationale": "Not published. 566 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 121.7 m, minus 362 seats. Commuter trains usually take more standees than this regional reference.",
+    "low": 184,
+    "central": 204,
+    "high": 296,
+    "distribution": "triangular"
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 51.0,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "wp-british-rail-class-717"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "204 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 34.0,
+    "central": 51.0,
+    "high": 68.0,
     "distribution": "triangular"
-  },
-  "totalCapacityQuoted": {
-    "value": 362,
-    "unit": "count",
-    "assumed": false,
-    "basis": "documented",
-    "sources": [
-      "wp-british-rail-class-717"
-    ],
-    "rationale": "Not attributed to one source in the import; see notes."
   },
   "topSpeed": {
     "value": 137,

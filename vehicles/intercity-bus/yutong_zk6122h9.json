@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-78a0-ad97-c65fedef7145",
+  "legacyId": "yutong-zk6122h9",
+  "name": "Yutong ZK6122H9 (12 m diesel coach (Chinese type approval, batch 240))",
+  "manufacturer": "Yutong",
+  "builder": "Yutong",
+  "model": "ZK6122H9",
+  "variant": "12 m diesel coach (Chinese type approval, batch 240)",
+  "family": "ZK6122H9",
+  "manufacturerCountry": "China",
+  "type": "coach",
+  "mode": "intercity_bus",
+  "length": {
+    "value": 12.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "height": {
+    "value": 3.83,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "weightEmpty": {
+    "value": 13.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "weightLoaded": {
+    "value": 18.0,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "auto-che-com-yutong-zk6122h9-bus-240"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "auto-che-com-yutong-zk6122h9-bus-240"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    }
+  },
+  "seats": {
+    "value": 58,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ],
+    "rationale": "Total 58 minus 58 seats."
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 58,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "topSpeed": {
+    "value": 125,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-yutong-zk6122h9-bus-240"
+    ]
+  },
+  "notes": "Long-distance diesel coach, Euro III; the most widely exported Yutong 12 m coach family. Type approval lists 25 to 59 places including the driver; the largest layout, 58 passenger seats, is taken, with no standing places. Engines 233-274 kW net depending on option (Yuchai, Weichai, Cummins). Wheelbase 6050 mm. Other bulletins list 100 or 120 km/h for some variants.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

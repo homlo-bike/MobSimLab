@@ -324,6 +324,24 @@ siemens-class-185:
     kind: secondary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the page, 2026-11-16.
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 162
+  low: 151
+  high: 217
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 331 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.276 m, minus 169 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_185
+    title: British Rail Class 185
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
 alstom-metropolis-sydney-6-car:
 - field: floorHeight
   value: 1200
@@ -456,3 +474,219 @@ siemens-mireo-plus-h-2-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+
+# Standing places for trains whose import copied the seat count into the total capacity, so
+# they counted no standing places (2026-12-22). No source states standing places for them, so
+# they are estimated as for stadler-flirt-bmu-greater-anglia-4-car above: passenger places per
+# metre (low 4.49, median 4.65, high 5.41) x length - seats. The copied total is removed.
+siemens-class-717:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 204
+  low: 184
+  high: 296
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 566 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 121.7 m, minus 362 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_717
+    title: British Rail Class 717
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+siemens-mireo-rhine-neckar-3-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 125
+  low: 114
+  high: 178
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 325 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 69.86 m, minus 200 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
+    title: Mireo Rhine-Neckar S-Bahn for DB Regio AG (technical data)
+    publisher: Siemens
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+stadler-flirt-ns-4-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 173
+  low: 160
+  high: 235
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 375 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 80.7 m, minus 202 seats. Commuter trains usually take more standees
+    than this regional reference.
+  source:
+    url: https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf
+    title: FLIRT for NS, Netherlands – vehicle data (3-car and 4-car)
+    publisher: Stadler
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+alstom-regiolis-b85000-6-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 242
+  low: 225
+  high: 326
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
+  source:
+    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+    title: Coradia Polyvalent
+    publisher: Wikipédia (French)
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+caf-class-195-0:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 99
+  low: 92
+  high: 136
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+caf-class-195-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 128
+  low: 117
+  high: 182
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+caf-class-331-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 181
+  low: 165
+  high: 253
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
+    title: British Rail Class 331
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
+siemens-desiro-hc-rrx-4-car:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 89
+  low: 73
+  high: 169
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 489 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 105.252 m, minus 400 seats. The two middle cars are double-deck,
+    so the single-deck reference is likely low.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf
+    title: Desiro HC RRX – Electrical multiple units and maintenance for the Rhine-Ruhr Express
+    publisher: Siemens Mobility
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
+yutong-v6-14-seat:
+- field: standingQuoted
+  value: 0
+  low: 0
+  high: 5
+  unit: count
+  basis: educated-guess
+  rationale: Not published. A seated shuttle van (14+1 high-back seats, 1890 mm interior height) has no standing area,
+    so 0 is taken; up to 5 allows for informal crush loading in the aisle.
+  source:
+    url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
+    title: Yutong V6 Brochure 2025 (en)
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the brochure, 2026-12-22.
+# Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
+# export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
+yutong-zk6126hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    domestic ZK6126HG batches list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
+yutong-zk6890hg:
+- field: topSpeed
+  value: 80
+  low: 69
+  high: 95
+  unit: km/h
+  basis: educated-guess
+  rationale: Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for
+    Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85).
+    80 km/h is taken, range 69-95.
+  source:
+    url: https://en.yutong.com/products/ZK6186HG.shtml
+    title: ZK6186HG – Premium Low-Entry BRT
+    publisher: Yutong
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the product page, 2026-12-22.
