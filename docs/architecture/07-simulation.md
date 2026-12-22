@@ -144,8 +144,8 @@ Where rail and road meet:
 
 | Case | Mechanism |
 |------|-----------|
-| Street-running tram | Tram is simulated **in SUMO** on the street section (vClass `tram`, on tram lanes or shared lanes), and in the rail kernel on segregated sections. Handover at **portal nodes**: the owning engine releases the vehicle; the receiving engine inserts it at the portal only when the entry space is free (otherwise the vehicle waits before the portal). The persistent vehicle ID is kept. No teleport: the handover position is identical. |
-| Level crossing | Rail kernel owns the crossing state. When a route over the crossing is set, the coordinator sets the SUMO junction's traffic light to red for road traffic (after a configurable warning time) and the rail route is only cleared after the crossing is confirmed closed. |
+| Street-running tram | Tram is simulated **in SUMO** on the street section (vClass `tram`, on tram lanes or shared lanes), and in the rail kernel on segregated sections. Handover at **portal nodes**: the owning engine releases the vehicle; the receiving engine inserts it at the portal only when the entry space is free (otherwise the vehicle waits before the portal). The persistent vehicle ID is kept. No teleport: the handover position is identical. The street sections and their portals are the topology export's `street_running` stretches; the tram's lane is added to the OSM street as the stretch's running says (ADR-0007 amendment). |
+| Level crossing | Rail kernel owns the crossing state (ADR-0007 amendment: the network kernel's crossings drive the road run's crossing lights when trams are in the run; otherwise the published timetable closes them). When a route over the crossing is set, the coordinator sets the SUMO junction's traffic light to red for road traffic (after a configurable warning time) and the rail route is only cleared after the crossing is confirmed closed. |
 | Tram priority at signals | Rail/tram approach triggers SUMO actuated signal priority via TraCI detectors. |
 | Bus–rail interchanges | Passenger engine handles transfers between modes; no vehicle interaction. |
 
