@@ -547,7 +547,11 @@ html.reduce-motion .job-sweep {
   /* No scroll bar: it would push the clusters out of line with the zoom buttons. The wheel scrolls the column
      anywhere on it, and a finger on the buttons. */
   scrollbar-width: none;
-  padding-bottom: 10px;
+  /* Room round the clusters for their outline, so the column does not cut it off; at the top and bottom the
+     clusters fade out where the column cuts them while it scrolls. */
+  margin-top: 4px;
+  padding: 6px 0 10px 4px;
+  mask-image: linear-gradient(to bottom, transparent, #000 6px, #000 calc(100% - 10px), transparent);
   pointer-events: auto;
 }
 .maplibregl-ctrl-top-right > .map-tools::-webkit-scrollbar {
@@ -555,7 +559,7 @@ html.reduce-motion .job-sweep {
 }
 .map-tools > .map-tool-group {
   pointer-events: auto;
-  margin: 10px 10px 0 0;
+  margin: 0 10px 10px 0;
   float: none;
 }
 .map-tool-group {
@@ -623,7 +627,9 @@ html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
     /* The rows end at the bottom of the map too. A finger scrolls them on the buttons; the space beside the
        shorter rows stays the map's. */
     max-height: 100%;
-    padding: 0 0 10px;
+    margin-top: 0;
+    padding: 0 0 10px 4px;
+    mask-image: none;
     pointer-events: none;
   }
   .map-tools > .map-tool-group {
