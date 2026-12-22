@@ -147,6 +147,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_crh380a-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: very long, slender nose (about 12 m) with a low, rounded \"duck-bill\" tip at buffer height and a long concave rise to the cockpit; windscreen set far back and high on a raised canopy, almost on the roof line; dark tapered cab side window below and behind the canopy; thin twin stripes below the windows that run forward and sweep down along the nose; individual small passenger windows at seat pitch (no continuous band); one single plug door behind the cab on the cab cars and one at each end of the middle cars; lower body skirt set in, low pantograph fairings on cars 4 and 6. Car lengths, bogie centres (17.5 m), wheelbase and the pantograph cars from the china-emu.cn data table; no manufacturer drawing found (searched CRRC and china-emu.cn); door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://china-emu.cn/Trains/Model/CRH380A/",
+      "https://en.wikipedia.org/wiki/China_Railway_CRH380A"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "480 seats (the 'EC type' has 556). Max speed is the 350 km/h operating speed; design commercial maximum 380 km/h, test 486.1 km/h. Power 9.6 MW. Entered service 30 October 2010. The 16-car CRH380AL is 401.4 m with 1061 or 1028 seats.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
