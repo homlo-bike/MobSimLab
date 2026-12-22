@@ -10,9 +10,4 @@ export const demandSimpleIg: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.quick": "Atụmatụ ngwa ngwa",
   "dem2.fromRegions": "Mpaghara {count} na-eji ọnụọgụ mpaghara gị.",
   "dzone2.none": "Enweghị mpaghara ka: bipụta otu ahịrị.",
-  "dem2.quickRun": "Ịgba ngwa ngwa",
-  "dem2.quickDone": "Ịgba ngwa ngwa {when}.",
-  "dem2.quickNote":
-    "Ịgba ngwa ngwa na mpaghara {zones} buru ibu, na-enweghị uru maka nyocha: atụmatụ nke ndị njem. Jiri ịgba zuru ezu maka ndị njem nke ọrụ ahụ.",
-  "dem2.quickTag": ", ịgba ngwa ngwa",
 };

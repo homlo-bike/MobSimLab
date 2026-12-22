@@ -42,8 +42,6 @@ export interface DemandResult {
   currency: string;
   notes: string[];
   zones_count: number;
-  /** A quick run (worker `demand/quick.py`): the zones it was given and the larger ones it ran on. */
-  quick?: { zones_given: number; zones: number };
   period_hours: Record<string, number>;
   totals: {
     trips: number;
@@ -180,7 +178,7 @@ export interface DemandRun {
   id: string;
   kind: "demand";
   status: RunStatus;
-  network: { kind: "demand"; zones: number; stops: number; lines: number; quick?: true };
+  network: { kind: "demand"; zones: number; stops: number; lines: number };
   error: string | null;
   cancelRequested: boolean;
   createdBy: { id: string; displayName: string | null } | null;
@@ -200,8 +198,7 @@ export interface DemandRunsApi {
   start(
     bundle: Bundle,
     values: Record<string, number>,
-    /** The bundle's size for the list; `quick` asks for a quick run (fewer, larger zones, no appraisal). */
-    summary: { zones: number; stops: number; lines: number; quick?: true },
+    summary: { zones: number; stops: number; lines: number },
     /** The GBFS feed of the project's shared-bike scheme. */
     gbfsUrl?: string,
     /** What was observed, to calibrate to. */

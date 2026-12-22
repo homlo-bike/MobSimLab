@@ -21,8 +21,6 @@ The **Summary** shows the people, jobs and trips a weekday of the zones (the tri
 
 Before a run, **Riders** shows the Tables tab's quick estimate: riders a weekday per line and the busiest stops. **Run** sends the zones, the published lines (their stopping patterns, running times and headways in each period) and the country's GDP per person and price level to the server, which adds the OpenStreetMap streets around the zones. A run of a few hundred zones takes about a minute.
 
-**Quick run** runs the same model on fewer, larger zones for a rough number of riders in seconds rather than a minute. The server gathers the zones into squares until at most 200 are left, adding up their people, jobs, pupils and visits, leaves out the users' benefit the appraisal needs, and stops the road assignment at a 1 % gap. The run time grows with the square of the number of zones, so a quarter of the zones takes about a third of the time; loading the streets takes as long as for a full run. A quick run is marked **Quick run** in the results and in **Saved runs**, is never calibrated, and cannot be used for the project's ridership: use a full run for that.
-
 ## Cycling, walking and getting to the stops
 
 The model counts what makes walking, cycling and reaching a stop easier or harder. Every value below is in **Project preferences → Demand model → Catchment**.

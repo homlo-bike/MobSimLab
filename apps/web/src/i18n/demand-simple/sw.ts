@@ -10,9 +10,4 @@ export const demandSimpleSw: Record<keyof typeof demandSimpleEn, string> = {
   "dem2.quick": "Makadirio ya haraka",
   "dem2.fromRegions": "Kanda {count} zinatumia namba za maeneo yako.",
   "dzone2.none": "Bado hakuna kanda: chapisha njia.",
-  "dem2.quickRun": "Endesha haraka",
-  "dem2.quickDone": "Iliendeshwa haraka {when}.",
-  "dem2.quickNote":
-    "Uendeshaji wa haraka kwenye kanda {zones} kubwa zaidi, bila manufaa ya tathmini: makadirio ya jumla ya abiria. Tumia uendeshaji kamili kwa abiria wa mradi.",
-  "dem2.quickTag": ", endesha haraka",
 };

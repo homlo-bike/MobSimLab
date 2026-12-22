@@ -12,9 +12,4 @@ export const demandSimpleEn = {
   "dem2.quick": "Quick estimate",
   "dem2.fromRegions": "{count} zones use your region numbers.",
   "dzone2.none": "No zones yet: publish a line.",
-  "dem2.quickRun": "Quick run",
-  "dem2.quickDone": "Quick run of {when}.",
-  "dem2.quickNote":
-    "A quick run on {zones} larger zones, without the appraisal's benefits: a rough guide to riders. Use a full run for the project's ridership.",
-  "dem2.quickTag": ", quick run",
 };
