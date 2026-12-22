@@ -18,7 +18,7 @@ describe("map tool button names", () => {
     });
   });
 
-  it("show on the page itself, so the scrolling tool column does not cut them off, and go when it scrolls", () => {
+  it("show on the page itself, so the scrolling tool column does not cut them off, and follow the button when the column scrolls", () => {
     vi.useFakeTimers();
     const { container } = render(
       <div className="map-tools">
@@ -35,9 +35,47 @@ describe("map tool button names", () => {
     expect(container.contains(tip)).toBe(false);
     expect(tip.style.top).toBe("314.5px");
     expect(screen.getByRole("button", { name: "Draw track" }).getAttribute("aria-describedby")).toBe(tip.id);
+    // Another part of the page scrolling (the message console moving to its newest line) leaves it alone.
+    const other = document.createElement("div");
+    document.body.append(other);
     act(() => {
-      container.querySelector(".map-tools")!.dispatchEvent(new Event("scroll"));
+      other.dispatchEvent(new Event("scroll"));
     });
-    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(screen.getByRole("tooltip").style.top).toBe("314.5px");
+    other.remove();
+    // The column scrolling moves it with the button, and it is hidden while the button is out of the column.
+    const column = container.querySelector(".map-tools") as HTMLElement;
+    column.getBoundingClientRect = () => ({
+      ...box,
+      top: 100,
+      bottom: 400,
+      x: 0,
+      y: 100,
+      toJSON: () => ({}),
+    });
+    item.getBoundingClientRect = () => ({
+      ...box,
+      top: 200,
+      bottom: 229,
+      x: box.left,
+      y: 200,
+      toJSON: () => ({}),
+    });
+    act(() => {
+      column.dispatchEvent(new Event("scroll"));
+    });
+    expect(screen.getByRole("tooltip").style.top).toBe("214.5px");
+    item.getBoundingClientRect = () => ({
+      ...box,
+      top: 420,
+      bottom: 449,
+      x: box.left,
+      y: 420,
+      toJSON: () => ({}),
+    });
+    act(() => {
+      column.dispatchEvent(new Event("scroll"));
+    });
+    expect(document.querySelector<HTMLElement>("[role=tooltip]")?.style.visibility).toBe("hidden");
   });
 });

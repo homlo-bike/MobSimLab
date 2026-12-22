@@ -132,15 +132,26 @@ export function MapToolButton({
     setShownAt(null);
   };
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  // The name is placed on the page, not in the scrolling column, so it goes when anything scrolls.
+  // The name is placed on the page, not in the scrolling column, so it follows the button when the column (or
+  // the page) scrolls, and is hidden while the button is out of sight (a button reached with Tab scrolls into
+  // sight after its name shows). Other scrolling, such as the message console moving to its newest line, leaves
+  // it alone.
   useEffect(() => {
     if (!shown) return;
-    const gone = () => setShownAt(null);
-    window.addEventListener("scroll", gone, true);
-    window.addEventListener("resize", gone);
+    const follow = (e: Event) => {
+      const el = item.current;
+      if (!el) return;
+      if (e.type === "scroll" && e.target instanceof Node && !e.target.contains(el)) return;
+      const box = el.getBoundingClientRect();
+      const column = el.closest(".map-tools")?.getBoundingClientRect();
+      const away = column && (box.bottom <= column.top || box.top >= column.bottom);
+      setShownAt({ ...labelPlace(box), ...(away ? { visibility: "hidden" } : {}) });
+    };
+    window.addEventListener("scroll", follow, true);
+    window.addEventListener("resize", follow);
     return () => {
-      window.removeEventListener("scroll", gone, true);
-      window.removeEventListener("resize", gone);
+      window.removeEventListener("scroll", follow, true);
+      window.removeEventListener("resize", follow);
     };
   }, [shown]);
   const touch = (e: PointerEvent) => e.pointerType !== "mouse";
