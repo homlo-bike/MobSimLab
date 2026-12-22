@@ -1,3 +1,4 @@
+import { MAX_ISLAND_PLATFORMS, MAX_SIDE_PLATFORMS, platformCounts } from "./doc";
 import { withoutMerges } from "./merges";
 import { withTrackCount } from "./trackEnds";
 import { useState } from "react";
@@ -258,27 +259,21 @@ export function MultiStationInspector({ ids, doc, view, actions: a }: Props & { 
         label={t("rail.sidePlatforms")}
         unit=""
         min={0}
-        max={2}
+        max={MAX_SIDE_PLATFORMS}
         value={shared(stations, (x) => x.side_platforms)}
         // A station needs a platform: without an island, at least one side platform.
-        onChange={(v) =>
-          set((s) => ({ ...s, side_platforms: Math.max(s.island_platforms > 0 ? 0 : 1, Math.round(v)) }))
-        }
+        onChange={(v) => set((s) => ({ ...s, side_platforms: platformCounts(v, s.island_platforms).sides }))}
       />
       <Amount
         label={t("rail.islandPlatforms")}
         unit=""
         min={0}
-        max={3}
+        max={MAX_ISLAND_PLATFORMS}
         value={shared(stations, (x) => x.island_platforms)}
         onChange={(v) =>
           set((s) => {
-            const island = Math.round(v);
-            return {
-              ...s,
-              island_platforms: island,
-              side_platforms: island > 0 ? s.side_platforms : Math.max(1, s.side_platforms),
-            };
+            const { sides, islands } = platformCounts(s.side_platforms, v);
+            return { ...s, island_platforms: islands, side_platforms: sides };
           })
         }
       />

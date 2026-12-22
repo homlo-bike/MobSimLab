@@ -201,6 +201,22 @@ export function isEmptyDrawing(doc: Network): boolean {
   );
 }
 
+/** The most side platforms a station can have: one along each outer edge. */
+export const MAX_SIDE_PLATFORMS = 2;
+/** The most island platforms a station can have (the engine lays out no more). */
+export const MAX_ISLAND_PLATFORMS = 10;
+
+/**
+ * Purpose: a station's platform counts kept to what can be built: whole numbers within the limits, and never no
+ * platform at all (without an island, at least one side platform).
+ * Inputs: the side and island platforms asked for. Output: the counts to keep.
+ */
+export function platformCounts(sides: number, islands: number): { sides: number; islands: number } {
+  const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v) || 0));
+  const isl = clamp(islands, 0, MAX_ISLAND_PLATFORMS);
+  return { islands: isl, sides: clamp(sides, isl > 0 ? 0 : 1, MAX_SIDE_PLATFORMS) };
+}
+
 /** Purpose: add a station at a local position. Output: the document and the new station's id. */
 export function addStation(
   doc: Network,
@@ -209,6 +225,7 @@ export function addStation(
 ): [Network, number] {
   const id = nextId(doc);
   const name = opts.name ?? fallbackStationName(doc);
+  const { sides, islands } = platformCounts(opts.sides, opts.islands);
   const st: Station = {
     id,
     name,
@@ -216,8 +233,8 @@ export function addStation(
     y: at[1],
     rotation_deg: 0,
     level: opts.level,
-    side_platforms: opts.sides,
-    island_platforms: opts.islands,
+    side_platforms: sides,
+    island_platforms: islands,
     platform_length_m: opts.platformLength,
   };
   return [{ ...doc, stations: [...doc.stations, st] }, id];
