@@ -115,12 +115,16 @@ bombardier-flexity-berlin-gt8-08zr:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: Module lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed; the
-    door count (5 per side) is not published. Four running gears under alternate modules, as in the published Bo'2'Bo'Bo'
-    arrangement. Items 3 to 8 of the visual review were checked against text only (no photo could be opened).
+  note: 'Drawn to the dimensioned side elevation in Bombardier''s FLEXITY Berlin data sheet (10332/LRV/09-2008/de), which
+    shows the 40 m bidirectional car, over the bumpers 40.55 m (the catalogue length now uses that, cited). Distinguishing
+    features drawn: seven modules (7.10, 5.15, 4.05, 3.75, 4.05, 5.15, 7.10 m with 0.70 m joints), trucks under modules 1,
+    3, 5 and 7 only, with the boxy wheel-arch skirt panels either side of each truck, modules 2, 4 and 6 hanging between them;
+    the flat-fronted Berlin cab with a raked windscreen, low bumper strip and sloping cab roof at both ends; five double doors
+    per side (modules 1, 2, 4, 6, 7), each leaf with an upper and a lower pane; square windows with a top light, two per truck
+    module; the single-arm pantograph on module 5, drawn folded flat because the catalogue height (3.45 m) is the roof height.
+    No operator livery: the body takes the line colour.'
   references:
-  - https://en.wikipedia.org/wiki/Flexity_Berlin
-  - https://de.wikipedia.org/wiki/Flexity_Berlin
+  - https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
   review:
     result: approved
     date: '2026-12-22'

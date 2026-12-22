@@ -758,6 +758,42 @@ siemens-s70-ultra-short-salt-lake-city:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+bombardier-flexity-berlin-gt8-08zr:
+- field: length
+  value: 40.55
+  unit: m
+  basis: cited
+  rationale: Overall length over the bumpers from the side elevation's dimension chain (7.100 + 0.700 + 5.150 + 0.700 +
+    4.050 + 0.700 + 3.750 + 0.700 + 4.050 + 0.700 + 5.150 + 0.700 + 7.100 = 40.550 m). The 40 m in the data table is the
+    length over the body end walls; the bumpers stand 0.275 m proud at each end.
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin, Deutschland (data sheet 10332/LRV/09-2008/de)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 7.105, wheels: [5.082], joint: articulation}
+  - {length: 5.151, wheels: [], joint: articulation}
+  - {length: 4.07, wheels: [2.047], joint: articulation}
+  - {length: 3.76, wheels: [], joint: articulation}
+  - {length: 4.058, wheels: [2.058], joint: articulation}
+  - {length: 5.162, wheels: [], joint: articulation}
+  - {length: 7.105, wheels: [2.023]}
+  source:
+    url: "https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf"
+    title: "Reference for the Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) side view"
+    publisher: "trampicturebook.de"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 alexander-dennis-enviro500ev-hong-kong:
 - field: consist.sections
   unit: m
