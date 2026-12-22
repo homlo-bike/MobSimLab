@@ -1009,21 +1009,30 @@ export class ProjectRunsService {
     }
   }
 
-  /** Purpose: the demand run the project picked for ridership (Demand section), or null (none, or deleted since). */
+  /**
+   * Purpose: the project's ridership from the demand model: the newer of the riders of the latest full simulation
+   * with its Ridership step and the demand run the project picked (Demand section); either alone; or null (none,
+   * or deleted since). The page takes the same (Workspace `runRidership`).
+   */
   private async pickedDemandRun(
     actor: ProjectActor,
     projectId: string,
     demandDoc: unknown,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
     const ridershipRun = (demandDoc as { ridershipRun?: string | null } | null)?.ridershipRun ?? null;
-    if (!ridershipRun) return null;
-    try {
-      const r = await this.runs.get(actor, projectId, ridershipRun);
-      return { id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result };
-    } catch {
-      // A demand run deleted since it was picked: the page leaves it out too.
-      return null;
-    }
+    const [simulated, picked] = await Promise.all([
+      this.runs.latestRidership(actor, projectId),
+      ridershipRun
+        ? this.runs.get(actor, projectId, ridershipRun).then(
+            (r) => ({ id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result }),
+            // A demand run deleted since it was picked: the page leaves it out too.
+            () => null,
+          )
+        : null,
+    ]);
+    if (simulated && picked?.status === "done" && (picked.finishedAt ?? "") > (simulated.finishedAt ?? ""))
+      return picked;
+    return simulated ?? picked;
   }
 
   /**

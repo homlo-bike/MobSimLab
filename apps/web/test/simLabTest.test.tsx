@@ -2,6 +2,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   hasFullSimulation,
+  RIDERSHIP_PART,
+  riderSimulations,
   type NewSimulation,
   type SimulationDetail,
   type SimulationsApi,
@@ -297,6 +299,37 @@ describe("a finished simulation's Ridership step", () => {
   it("says why the demand model did not run", async () => {
     await open(result({ steps: [], steps_done: [], ridership: null, ridership_note: "no zones" }));
     expect(await screen.findByText("Ridership was not modelled: no zones.")).toBeTruthy();
+  });
+});
+
+describe("the project's riders from its simulations", () => {
+  it("come from the newest finished full simulation asked for riders, never from a test of one period", () => {
+    const full = (id: string, finishedAt: string, ridership = true) =>
+      sim({ id, status: "done", finishedAt }, {
+        simulation: {
+          scope: { kind: "full" },
+          checks: { max_capacity: true, ridership, street_peaks: true, conflicts: true },
+          periods: [],
+          street_peaks: [],
+        },
+      } as unknown as NewSimulation);
+    const period = sim({ id: "p", status: "done", finishedAt: "2026-12-09T00:00:00Z" }, {
+      simulation: {
+        scope: { kind: "period", from_s: 0, to_s: 3600 },
+        checks: { max_capacity: true, ridership: true, street_peaks: true, conflicts: true },
+        periods: [],
+        street_peaks: [],
+      },
+    } as unknown as NewSimulation);
+    const list = [
+      full("old", "2026-12-01T00:00:00Z"),
+      period,
+      full("new", "2026-12-05T00:00:00Z"),
+      full("off", "2026-12-07T00:00:00Z", false),
+      sim({ id: "going", status: "running" }),
+    ];
+    expect(riderSimulations(list).map((r) => r.id)).toEqual(["new", "old"]);
+    expect(RIDERSHIP_PART).toMatch(/^[a-z]+-[a-z0-9_]{1,40}$/);
   });
 });
 

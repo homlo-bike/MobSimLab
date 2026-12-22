@@ -14,10 +14,12 @@ import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { partStepFree, schematicNetwork } from "../features/schematic/lines";
+import type { DemandResult } from "../features/demand/api";
 import { lineCapacities, periodWindows, transitOf } from "../features/demand/bundle";
 import {
   type DemandRidership,
   demandRidership,
+  newerRidership,
   lineDepartures,
   withFrequency,
 } from "../features/demand/ridership";
@@ -106,7 +108,7 @@ import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import { type SimView, SimulatorPanel } from "./SimulatorPanel";
-import { hasFullSimulation } from "../features/sim-lab/api";
+import { RIDERSHIP_PART, riderSimulations } from "../features/sim-lab/api";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
@@ -342,8 +344,9 @@ export function Workspace({
     noticesApi,
     results,
     simulations,
+    simulationList,
     fullSim,
-    setFullSim,
+    setSimulations,
     demandRuns,
     lineDesigns,
     population,
@@ -463,7 +466,41 @@ export function Workspace({
       alive = false;
     };
   }, [ridershipRun, demandRuns]);
-  const runRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
+  const pickedRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
+  // The project's ridership is the newer of the riders of the latest full simulation with a Ridership step and the
+  // picked demand run (the server's tables take the same, `ProjectRunsService.pickedDemandRun`).
+  const riderSims = useMemo(
+    () =>
+      riderSimulations(simulationList)
+        .slice(0, 3)
+        .map((r) => ({ id: r.id, finishedAt: r.finishedAt })),
+    [simulationList],
+  );
+  const riderSimsKey = riderSims.map((r) => r.id).join(",");
+  const [simRidership, setSimRidership] = useState<DemandRidership | null>(null);
+  useEffect(() => {
+    if (!riderSims.length || !simulations) {
+      setSimRidership(null);
+      return;
+    }
+    let alive = true;
+    void (async () => {
+      // The newest that saved its riders: one whose Ridership step could not run has none.
+      for (const r of riderSims) {
+        const found = await simulations.part<DemandResult>(r.id, RIDERSHIP_PART).catch(() => null);
+        if (found?.transit && Array.isArray(found.zones)) {
+          if (alive) setSimRidership(demandRidership(r.id, r.finishedAt, found));
+          return;
+        }
+      }
+      if (alive) setSimRidership(null);
+    })();
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
+  }, [riderSimsKey, simulations]);
+  const runRidership = newerRidership(simRidership, pickedRidership);
   // Drawn stops and platforms with their recorded step-free access, for the demand model.
   const stopAccess = useMemo(
     () =>
@@ -1518,7 +1555,7 @@ export function Workspace({
                   junctionSetups={junctionSetups}
                   corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
                   simulations={simulations}
-                  onSimulations={(l) => setFullSim(hasFullSimulation(l))}
+                  onSimulations={setSimulations}
                   tableFigures={tableFigures}
                   costCurrency={costInfo?.currency ?? null}
                 />
