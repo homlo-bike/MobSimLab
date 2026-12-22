@@ -278,4 +278,8 @@ export const roadHa = {
   "road.levelCrossings.unnamed": "Mahaɗar dogo da titi",
   "road.note.levelCrossings":
     "Mahaɗar dogo da titi: wurare {n} da jiragen ƙasa ke rufe titi, an bar {skipped} (ba a kan titin gudanarwa ba).",
+  "road.note.trams":
+    "Tram: {matched} daga cikin sassan titi {stretches} an tuka su cikin cunkoso ({edges} gefunan titi sun sami layin tram); a wasu wurare tram na bin kwaikwayon layin dogo kaɗai.",
+  "road.note.tramsLeftOut": "Babu tram a wannan gudu: {why}",
+  "road.note.tramsStopped": "Tram: layin dogo bai iya ci gaba ba ({why}); gudun ya ci gaba ba tare da su ba.",
 } satisfies RoadMessages;

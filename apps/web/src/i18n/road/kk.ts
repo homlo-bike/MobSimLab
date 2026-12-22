@@ -278,4 +278,8 @@ export const roadKk = {
   "road.levelCrossings.unnamed": "Теміржол өткелі",
   "road.note.levelCrossings":
     "Теміржол өткелдері: пойыздар көшені жабатын {n} орын, {skipped} алынып тасталды (жүгіртудің көшесінде емес).",
+  "road.note.trams":
+    "Трамвайлар: {stretches} көше учаскесінің {matched}-і көлік ағынында жүрді ({edges} көше бөлігіне трамвай жолағы берілді); басқа жерлерде трамвайлар тек темір жол моделіне ереді.",
+  "road.note.tramsLeftOut": "Бұл іске қосуда трамвайлар жоқ: {why}",
+  "road.note.tramsStopped": "Трамвайлар: темір жол жалғаса алмады ({why}); іске қосу оларсыз жалғасты.",
 } satisfies RoadMessages;

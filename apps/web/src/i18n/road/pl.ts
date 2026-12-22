@@ -277,4 +277,8 @@ export const roadPl = {
   "road.levelCrossings.unnamed": "Przejazd kolejowy",
   "road.note.levelCrossings":
     "Przejazdy kolejowe: {n} miejsc, gdzie pociągi zamykają ulicę, {skipped} pominięto (nie leżą na ulicy symulacji).",
+  "road.note.trams":
+    "Tramwaje: {matched} z {stretches} odcinków ulicznych przejechane w ruchu ({edges} odcinków ulic z pasem tramwajowym); gdzie indziej tramwaje podążają tylko za symulacją kolejową.",
+  "road.note.tramsLeftOut": "Tramwaje nie biorą udziału w tym przebiegu: {why}",
+  "road.note.tramsStopped": "Tramwaje: kolej nie mogła jechać dalej ({why}); przebieg trwał bez nich.",
 } satisfies RoadMessages;

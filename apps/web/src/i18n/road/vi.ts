@@ -274,4 +274,9 @@ export const roadVi = {
   "road.levelCrossings.unnamed": "Giao cắt đồng mức",
   "road.note.levelCrossings":
     "Giao cắt đồng mức: {n} nơi tàu đóng đường, {skipped} bị bỏ qua (không nằm trên đường của lần chạy).",
+  "road.note.trams":
+    "Tàu điện: {matched}/{stretches} đoạn chạy trên phố được chạy trong dòng xe ({edges} đoạn phố được thêm làn tàu điện); ở nơi khác tàu điện chỉ theo mô phỏng đường sắt.",
+  "road.note.tramsLeftOut": "Lần chạy này không có tàu điện: {why}",
+  "road.note.tramsStopped":
+    "Tàu điện: đường sắt không thể tiếp tục ({why}); lần chạy tiếp tục mà không có chúng.",
 } satisfies RoadMessages;

@@ -1,0 +1,520 @@
+"""Trams in the road run: the railway's street-running stretches driven in SUMO (ADR-0007, amended).
+
+The rail network kernel (``mobsim_kernels.StreetCoSim``, ``crates/rail-sim/src/cosim.rs``) runs the planned
+day of the railway under its interlocking. Where the track runs along a street (the topology export's
+``street_running``), the kernel hands the tram out and SUMO drives it among the cars and buses; at the far end
+the kernel takes it back. Each step this module:
+
+1. tells the kernel how far SUMO drove each tram it drives, its speed and whether it stands at a tram stop;
+2. steps the kernel (the road run's step must be the kernel's, 0.5 s);
+3. puts a tram the kernel hands out into SUMO at the portal, on the stretch's street, with its stops (the
+   dwell and the planned departure), and takes it out of SUMO when the kernel takes it back;
+4. says whether each portal a tram is coming to has room on the street (the first ``ENTRY_CLEAR_M`` of the
+   tram's lane free), so the kernel holds the tram at the portal otherwise;
+5. keeps each tram SUMO drives within its authority: it brakes to stop before the end of the route the kernel
+   set for it (a tram goes back onto its own track only once its route there is set).
+
+**The street in SUMO.** The road network comes from OpenStreetMap, which does not hold a planned tram. Each
+stretch's centre line (the topology's sections, in its local metres round its origin) is matched to the
+street's edges, both ways, and the network is changed with ``netconvert`` before the run: a ``mixed`` stretch
+lets trams use the lane next to the middle of the street (in the traffic), a ``reserved`` one gets a lane of
+its own there, and consecutive edges are joined lane to lane for trams. A pedestrian street is not in the road
+network (it has no cars or buses): trams there, and on a stretch that cannot be matched, are driven by the
+kernel alone, as without the road run, and the run says so.
+
+Distances are measured along the kernel's track and along SUMO's lanes, which ``netconvert`` makes a little
+shorter or longer: each stretch converts between the two by the ratio of its two lengths.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import shutil
+import subprocess  # noqa: S404 (runs SUMO's own netconvert with fixed arguments)
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import Any
+from xml.sax.saxutils import quoteattr
+
+from mobsim_worker.jobs.road import network
+
+LonLat = tuple[float, float]
+
+#: Prefix of the SUMO ids of trams (``tram:<vehicle>:<n>``), so the run tells them from cars.
+PREFIX = "tram:"
+#: Free length of the tram's lane a portal needs before a tram enters the street, beyond the tram's own, m.
+ENTRY_CLEAR_M = 20.0
+#: How hard a tram brakes to stop before the end of its authority on the street, m/s² (service brake).
+BRAKE_MPS2 = 1.2
+#: The kernel's step, s: the road run must step the same.
+KERNEL_STEP_S = 0.5
+#: A matched path this much shorter or longer than the stretch is taken as a wrong match, share.
+MATCH_TOLERANCE = 0.35
+#: Spacing of the centre line's points before matching, m.
+SAMPLE_M = 10.0
+
+EARTH_RADIUS_M = 6_371_008.8
+
+
+def from_local(origin: LonLat, x: float, y: float) -> LonLat:
+    """Degrees of a point given in metres on the transverse Mercator round ``origin`` (spherical inverse).
+
+    The railway is stored on a transverse Mercator centred on its origin (``crates/rail-design/src/proj.rs``);
+    within a city the spherical inverse is a few metres off at most, well inside the matching radius.
+    """
+    lat0 = math.radians(origin[1])
+    d = y / EARTH_RADIUS_M + lat0
+    k = x / EARTH_RADIUS_M
+    lat = math.asin(math.sin(d) / math.cosh(k))
+    lon = math.radians(origin[0]) + math.atan2(math.sinh(k), math.cos(d))
+    return (math.degrees(lon), math.degrees(lat))
+
+
+@dataclass
+class Path:
+    """A stretch on SUMO's street, one way: the edges and where the stretch starts and ends on them."""
+
+    edges: list[str]
+    from_pos: float
+    to_pos: float
+    #: Lengths of the edges, m.
+    lengths: list[float]
+    #: Index of the tram's lane on each edge (set when the network is changed).
+    lanes: list[int] = field(default_factory=list)
+
+    @property
+    def length_m(self) -> float:
+        """Length along SUMO's lanes from the start to the end of the stretch, m."""
+        if len(self.edges) == 1:
+            return max(0.0, self.to_pos - self.from_pos)
+        return self.lengths[0] - self.from_pos + sum(self.lengths[1:-1]) + self.to_pos
+
+    def at(self, d: float) -> tuple[int, float]:
+        """Return the edge (index) and position on it ``d`` metres after the start of the stretch."""
+        pos = self.from_pos + max(0.0, d)
+        for k, length in enumerate(self.lengths):
+            if pos <= length or k == len(self.lengths) - 1:
+                return k, min(pos, length)
+            pos -= length
+        return len(self.lengths) - 1, self.lengths[-1]
+
+
+@dataclass
+class Street:
+    """A street-running stretch of one track, as the kernel numbers it."""
+
+    index: int
+    id: str
+    line: int
+    way: int
+    running: str
+    #: Centre line in the stretch's order (the kernel's end 0 first), degrees.
+    line_lonlat: list[LonLat]
+    #: The matched way along the street by the end a tram enters through (0 or 1).
+    paths: dict[int, Path] = field(default_factory=dict)
+    #: Trams handed out to SUMO on it.
+    trams: int = 0
+    #: Time trams waited at its portals for room on the street, s.
+    portal_wait_s: float = 0.0
+    #: Trams the kernel drove alone (no path in SUMO for their way).
+    unmatched: int = 0
+
+
+def streets_of(topology: str, kernel_stretches: Sequence[Mapping[str, Any]]) -> list[Street]:
+    """Return the kernel's street stretches with their street and centre line from the topology export.
+
+    Args:
+        topology: The topology export (contracts/rail-topology.schema.json), JSON text.
+        kernel_stretches: ``StreetCoSim.stretches()``: ``id`` and ``line`` of each stretch, kernel order.
+    """
+    t = json.loads(topology)
+    origin = (float(t.get("origin", [0.0, 0.0])[0]), float(t.get("origin", [0.0, 0.0])[1]))
+    sections = {s["id"]: s for s in t.get("sections", [])}
+    runs = {r["id"]: r for r in t.get("street_running", [])}
+    out: list[Street] = []
+    for k, ks in enumerate(kernel_stretches):
+        r = runs.get(str(ks["id"]))
+        if r is None:
+            continue
+        line = int(ks.get("line", 0))
+        lo, hi = sorted((float(r["from_m"]), float(r["to_m"])))
+        pts: list[tuple[float, float, float]] = []  # (chainage, x, y)
+        for sid in r.get("sections", []):
+            s = sections.get(sid)
+            src = (s or {}).get("source", {})
+            ch = src.get("chainage_m")
+            geom = (s or {}).get("geometry") or []
+            if (
+                s is None
+                or int(src.get("ref", -1)) != int(r["track"])
+                or int(src.get("index", 0)) != line
+                or not ch
+                or len(geom) < 2
+            ):
+                continue
+            pts.extend(_cut(geom, float(ch[0]), float(ch[1]), lo, hi))
+        pts.sort()
+        pts = [q for k, q in enumerate(pts) if k == 0 or q[0] - pts[k - 1][0] > 1e-6]
+        if len(pts) < 2:
+            continue
+        out.append(
+            Street(
+                index=k,
+                id=str(r["id"]),
+                line=line,
+                way=int((r.get("street") or {}).get("way", 0)),
+                running=str(r.get("running", "mixed")),
+                line_lonlat=[from_local(origin, x, y) for _, x, y in pts],
+            )
+        )
+    return out
+
+
+def _cut(
+    geom: Sequence[Sequence[float]], a: float, b: float, lo: float, hi: float
+) -> list[tuple[float, float, float]]:
+    """Points ``(chainage, x, y)`` of a section's line (chainage ``a`` to ``b``) between chainages lo and hi.
+
+    The chainage runs evenly along the drawn line; the cut ends are put on the line.
+    """
+    seg = [math.dist(geom[i], geom[i + 1]) for i in range(len(geom) - 1)]
+    total = sum(seg) or 1.0
+    ch = [a]
+    for d in seg:
+        ch.append(ch[-1] + (b - a) * d / total)
+    out: list[tuple[float, float, float]] = []
+    for i in range(len(seg)):
+        c0, c1 = ch[i], ch[i + 1]
+        u0, u1 = max(lo, min(c0, c1)), min(hi, max(c0, c1))
+        if u1 < u0 - 1e-9 or c1 == c0:
+            continue
+        for u in (u0, u1):
+            f = (u - c0) / (c1 - c0)
+            out.append(
+                (
+                    u,
+                    geom[i][0] + f * (geom[i + 1][0] - geom[i][0]),
+                    geom[i][1] + f * (geom[i + 1][1] - geom[i][1]),
+                )
+            )
+    return out
+
+
+def _densify(pts: Sequence[tuple[float, float]], step: float) -> list[tuple[float, float]]:
+    out = [pts[0]]
+    for a, b in zip(pts, pts[1:], strict=False):
+        n = max(1, int(math.dist(a, b) // step))
+        out.extend((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(1, n + 1))
+    return out
+
+
+def match(net: Any, streets: Sequence[Street]) -> None:
+    """Match each stretch's centre line to the street's edges, both ways (``Street.paths``).
+
+    A way is matched when SUMO has the street's edges in that direction and the matched path is about as
+    long as the stretch; a pedestrian street (not in the road network) or a one-way street against the tram
+    has no path.
+    """
+    import sumolib  # noqa: PLC0415 (only in the worker image and local builds with the ``sim`` extra)
+
+    for st in streets:
+        xy = [net.convertLonLat2XY(lon, lat) for lon, lat in st.line_lonlat]
+        if st.running == "pedestrian_zone":
+            continue
+        for end, trace in ((0, xy), (1, list(reversed(xy)))):
+            pts = _densify(trace, SAMPLE_M)
+            try:
+                edges = sumolib.route.mapTrace(
+                    pts, net, network.MATCH_M, fillGaps=500, gapPenalty=5000, vClass="bus", direction=True
+                )
+            except Exception:  # noqa: BLE001, S112 (sumolib raises plain errors on odd geometry: no path)
+                continue
+            if not edges:
+                continue
+            first, last = edges[0], edges[-1]
+            p0 = sumolib.geomhelper.polygonOffsetWithMinimumDistanceToPoint(pts[0], first.getShape())
+            p1 = sumolib.geomhelper.polygonOffsetWithMinimumDistanceToPoint(pts[-1], last.getShape())
+            path = Path(
+                edges=[e.getID() for e in edges],
+                from_pos=max(0.0, min(float(p0), first.getLength())),
+                to_pos=max(0.0, min(float(p1), last.getLength())),
+                lengths=[float(e.getLength()) for e in edges],
+            )
+            centre = sum(math.dist(a, b) for a, b in zip(trace, trace[1:], strict=False))
+            if path.length_m <= 0 or abs(path.length_m - centre) > MATCH_TOLERANCE * centre + 20.0:
+                continue
+            st.paths[end] = path
+
+
+def patch_network(
+    net_file: str, workdir: str, streets: Sequence[Street], should_stop: Callable[[], bool] | None = None
+) -> int:
+    """Give trams their lanes on the matched streets: change the network file in place with ``netconvert``.
+
+    A ``mixed`` stretch lets trams use the lane next to the middle of the street (its highest index, in
+    both driving sides); a ``reserved`` one adds a lane there for trams only. Consecutive edges of a path
+    are joined on those lanes. Sets ``Path.lanes``.
+
+    Returns:
+        How many edges were changed.
+    """
+    import sumolib  # noqa: PLC0415
+
+    net = sumolib.net.readNet(net_file, withInternal=False)
+    changed: dict[str, tuple[int, str]] = {}  # edge -> (tram lane, edit)
+    for st in streets:
+        for path in st.paths.values():
+            path.lanes = []
+            for eid in path.edges:
+                if eid in changed:
+                    path.lanes.append(changed[eid][0])
+                    continue
+                e = net.getEdge(eid)
+                n = e.getLaneNumber()
+                if st.running == "reserved":
+                    lane = n
+                    edit = (
+                        f'<edge id={quoteattr(eid)} numLanes="{n + 1}">'
+                        f'<lane index="{lane}" allow="tram"/></edge>'
+                    )
+                else:
+                    lane = n - 1
+                    allowed = sorted(set(e.getLane(lane).getPermissions()) | {"tram"})
+                    perms = quoteattr(" ".join(allowed))
+                    edit = f'<edge id={quoteattr(eid)}><lane index="{lane}" allow={perms}/></edge>'
+                changed[eid] = (lane, edit)
+                path.lanes.append(lane)
+    if not changed:
+        return 0
+    edges_file = os.path.join(workdir, "trams.edg.xml")
+    cons_file = os.path.join(workdir, "trams.con.xml")
+    with open(edges_file, "w", encoding="utf-8") as f:
+        f.write("<edges>\n")
+        f.writelines(f"  {edit}\n" for _, edit in changed.values())
+        f.write("</edges>\n")
+    with open(cons_file, "w", encoding="utf-8") as f:
+        f.write("<connections>\n")
+        seen: set[tuple[str, str]] = set()
+        for st in streets:
+            for path in st.paths.values():
+                for k in range(len(path.edges) - 1):
+                    a, b = path.edges[k], path.edges[k + 1]
+                    if (a, b) in seen:
+                        continue
+                    seen.add((a, b))
+                    f.write(
+                        f"  <connection from={quoteattr(a)} to={quoteattr(b)} "
+                        f'fromLane="{path.lanes[k]}" toLane="{path.lanes[k + 1]}"/>\n'
+                    )
+        f.write("</connections>\n")
+    out = os.path.join(workdir, "net.trams.net.xml")
+    args = [network.sumo_binary("netconvert"), "-s", net_file, "-e", edges_file, "-x", cons_file, "-o", out]
+    proc = subprocess.run(  # noqa: S603 (fixed arguments)
+        args, env=network.tool_env(), capture_output=True, text=True, timeout=900, check=False
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"netconvert could not add the tram lanes: {proc.stderr.strip()[-500:]}")
+    if should_stop is not None and should_stop():
+        return 0
+    shutil.move(out, net_file)
+    return len(changed)
+
+
+@dataclass
+class _Out:
+    """A tram SUMO drives: its SUMO id, the stretch and path, and the odometer at the last step."""
+
+    vid: str
+    street: Street
+    path: Path
+    ratio: float
+    last_m: float
+
+
+@dataclass
+class Trams:
+    """The rail kernel stepped with SUMO (``mobsim_kernels.StreetCoSim``) and its trams in SUMO.
+
+    ``kernel`` is the kernel set at the start of the day; ``start`` runs it alone up to the road run's start.
+    """
+
+    kernel: Any
+    streets: list[Street]
+    begin: float
+    out: dict[int, _Out] = field(default_factory=dict)
+    #: Kernel errors (a deadlock, a broken safety invariant): the run goes on without trams after one.
+    error: str | None = None
+    _types: set[str] = field(default_factory=set)
+    _n: int = 0
+
+    def start(self) -> None:
+        """Run the kernel alone until the road run starts (a kernel error stops the trams: ``error``)."""
+        try:
+            self.kernel.run_until(self.begin)
+        except RuntimeError as e:
+            self.error = str(e)
+
+    def step(self, libsumo: Any, t: float, step_s: float) -> None:
+        """One road run step: report SUMO's trams to the kernel, step it, act on what it hands out."""
+        if self.error is not None:
+            return
+        by = {s.index: s for s in self.streets}
+        for train, o in list(self.out.items()):
+            try:
+                d = float(libsumo.vehicle.getDistance(o.vid))
+            except libsumo.TraCIException:
+                continue  # Gone from SUMO (arrived at the end of its way): the kernel drives it on.
+            v = float(libsumo.vehicle.getSpeed(o.vid))
+            at_stop = bool(int(libsumo.vehicle.getStopState(o.vid)) & 1)
+            self.kernel.drive_on_street(train, (d - o.last_m) / o.ratio, v / o.ratio, at_stop)
+            o.last_m = d
+        try:
+            while self.kernel.time() < t + 1e-6:
+                self.kernel.step()
+        except RuntimeError as e:
+            self.error = str(e)
+            for o in self.out.values():
+                _remove(libsumo, o.vid)
+            self.out.clear()
+            return
+        views = {int(x["train"]): x for x in json.loads(self.kernel.street_trains())}
+        for ev in json.loads(self.kernel.street_events()):
+            kind, data = next(iter(ev.items()))
+            train = int(data["train"])
+            if kind == "TakenBack":
+                gone = self.out.pop(train, None)
+                if gone is not None:
+                    _remove(libsumo, gone.vid)
+            elif kind == "HandedOut":
+                st = by.get(int(data["stretch"]))
+                view = views.get(train)
+                path = st.paths.get(int(data["end"])) if st is not None else None
+                if st is None or view is None or path is None:
+                    if st is not None:
+                        st.unmatched += 1
+                    continue
+                self._insert(libsumo, train, st, path, view)
+        # Room at the portals trams come to; braking before the end of each tram's authority.
+        for train, x in views.items():
+            st = by.get(int(x["stretch"]))
+            if st is None:
+                continue
+            path = st.paths.get(int(x["end"]))
+            if path is None:
+                continue
+            if not x["out"]:
+                if float(x["head_m"]) > -float(x["length_train_m"]) - 200.0:
+                    free = _entry_free(libsumo, path, float(x["length_train_m"]) + ENTRY_CLEAR_M)
+                    self.kernel.set_entry_open(st.index, int(x["end"]), free)
+                    if not free and float(x["speed_mps"]) == 0.0 and abs(float(x["head_m"])) < 2.0:
+                        st.portal_wait_s += step_s
+                continue
+            mine = self.out.get(train)
+            if mine is None:
+                continue
+            # SUMO acts on the speed one step later: keep a step's run in hand.
+            v_now = float(x["speed_mps"]) * mine.ratio
+            room = (float(x["authority_m"]) - float(x["head_m"])) * mine.ratio - 1.0 - v_now * step_s
+            cap = math.sqrt(2.0 * BRAKE_MPS2 * max(0.0, room))
+            top = float(x["max_speed_mps"]) * mine.ratio
+            try:
+                libsumo.vehicle.setMaxSpeed(mine.vid, max(0.1, top))
+                libsumo.vehicle.setSpeed(mine.vid, cap if cap < top else -1.0)
+            except libsumo.TraCIException:
+                continue
+
+    def _insert(self, libsumo: Any, train: int, st: Street, path: Path, view: Mapping[str, Any]) -> None:
+        kernel_len = float(view["length_m"])
+        ratio = path.length_m / kernel_len if kernel_len > 0 else 1.0
+        length = float(view["length_train_m"])
+        vtype = f"{PREFIX}{length:.0f}"
+        if vtype not in self._types:
+            libsumo.vehicletype.copy("DEFAULT_VEHTYPE", vtype)
+            libsumo.vehicletype.setVehicleClass(vtype, "tram")
+            libsumo.vehicletype.setLength(vtype, length)
+            libsumo.vehicletype.setAccel(vtype, 1.0)
+            libsumo.vehicletype.setDecel(vtype, BRAKE_MPS2)
+            libsumo.vehicletype.setMinGap(vtype, 2.0)
+            self._types.add(vtype)
+        k, pos = path.at(float(view["head_m"]) * ratio)
+        self._n += 1
+        vid = f"{PREFIX}{train}:{self._n}"
+        route = f"{vid}:route"
+        try:
+            libsumo.route.add(route, path.edges[k:])
+            libsumo.vehicle.add(
+                vid,
+                route,
+                typeID=vtype,
+                depart="now",
+                departLane=str(path.lanes[k]),
+                departPos=f"{pos:.2f}",
+                departSpeed=f"{max(0.0, float(view['speed_mps']) * ratio):.2f}",
+                arrivalPos=f"{path.to_pos:.2f}",
+            )
+            for d, dwell, until in view.get("stops", []):
+                # A stop at the street's end (a run ending there) is just inside it in SUMO.
+                ek, ep = path.at(min(float(d) * ratio, path.length_m - 0.5))
+                if ek < k:
+                    continue
+                libsumo.vehicle.setStop(
+                    vid,
+                    path.edges[ek],
+                    pos=ep,
+                    laneIndex=path.lanes[ek],
+                    duration=float(dwell),
+                    until=float(until),
+                )
+        except libsumo.TraCIException:
+            st.unmatched += 1
+            _remove(libsumo, vid)
+            return
+        st.trams += 1
+        self.out[train] = _Out(vid=vid, street=st, path=path, ratio=ratio, last_m=0.0)
+
+    def results(self) -> list[dict[str, Any]]:
+        """Per street-running stretch: trams handed to SUMO, portal waits, trams the kernel drove."""
+        return [
+            {
+                "id": s.id,
+                "line": s.line,
+                "way": s.way,
+                "running": s.running,
+                "matched": sorted(s.paths),
+                "trams": s.trams,
+                "portal_wait_s": round(s.portal_wait_s, 1),
+                "kernel_only": s.unmatched,
+            }
+            for s in self.streets
+        ]
+
+
+def _remove(libsumo: Any, vid: str) -> None:
+    try:
+        libsumo.vehicle.remove(vid)
+    except libsumo.TraCIException:
+        pass
+
+
+def _entry_free(libsumo: Any, path: Path, need_m: float) -> bool:
+    """Whether the first ``need_m`` metres of the tram's lane from the portal hold no vehicle."""
+    left = need_m
+    pos = path.from_pos
+    for k, eid in enumerate(path.edges):
+        lane = f"{eid}_{path.lanes[k]}" if path.lanes else f"{eid}_0"
+        try:
+            ids = libsumo.lane.getLastStepVehicleIDs(lane)
+        except libsumo.TraCIException:
+            return True
+        for vid in ids:
+            p = float(libsumo.vehicle.getLanePosition(vid))
+            back = p - float(libsumo.vehicle.getLength(vid))
+            if p >= pos - 1.0 and back <= pos + left:
+                return False
+        left -= path.lengths[k] - pos
+        if left <= 0:
+            return True
+        pos = 0.0
+    return True

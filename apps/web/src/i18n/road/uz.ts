@@ -284,4 +284,9 @@ export const roadUz = {
   "road.levelCrossings.unnamed": "Temir yo'l kesishmasi",
   "road.note.levelCrossings":
     "Temir yo'l kesishmalari: poyezdlar ko'chani yopadigan {n} joy, {skipped} chiqarib tashlandi (ishga tushirish ko'chasida emas).",
+  "road.note.trams":
+    "Tramvaylar: {stretches} ta ko‘cha qismidan {matched} tasi transport oqimida yurdi ({edges} ta ko‘cha qismiga tramvay yo‘lagi berildi); boshqa joylarda tramvaylar faqat temir yo‘l modeliga amal qiladi.",
+  "road.note.tramsLeftOut": "Bu ishga tushirishda tramvaylar yo‘q: {why}",
+  "road.note.tramsStopped":
+    "Tramvaylar: temir yo‘l davom eta olmadi ({why}); ishga tushirish ularsiz davom etdi.",
 } satisfies RoadMessages;

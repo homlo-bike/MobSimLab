@@ -282,4 +282,9 @@ export const roadIt = {
   "road.levelCrossings.unnamed": "Passaggio a livello",
   "road.note.levelCrossings":
     "Passaggi a livello: {n} punti in cui i treni chiudono la strada, {skipped} esclusi (non su una strada della simulazione).",
+  "road.note.trams":
+    "Tram: {matched} di {stretches} tratte su strada percorse nel traffico ({edges} tratti di strada con corsia tram); altrove i tram seguono solo la simulazione ferroviaria.",
+  "road.note.tramsLeftOut": "I tram non sono in questa simulazione: {why}",
+  "road.note.tramsStopped":
+    "Tram: la ferrovia non ha potuto proseguire ({why}); la simulazione è continuata senza di essi.",
 } satisfies RoadMessages;

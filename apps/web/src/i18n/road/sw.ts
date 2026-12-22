@@ -281,4 +281,8 @@ export const roadSw = {
   "road.levelCrossings.unnamed": "Kivuko cha reli",
   "road.note.levelCrossings":
     "Vivuko vya reli: sehemu {n} ambapo treni hufunga barabara, {skipped} zimeachwa (haziko kwenye barabara ya uigaji).",
+  "road.note.trams":
+    "Tramu: sehemu {matched} kati ya {stretches} za barabarani ziliendeshwa ndani ya msongamano ({edges} kingo za barabara zilipewa njia ya tramu); kwingineko tramu hufuata uigaji wa reli pekee.",
+  "road.note.tramsLeftOut": "Tramu hazimo katika uendeshaji huu: {why}",
+  "road.note.tramsStopped": "Tramu: reli haikuweza kuendelea ({why}); uendeshaji uliendelea bila hizo.",
 } satisfies RoadMessages;

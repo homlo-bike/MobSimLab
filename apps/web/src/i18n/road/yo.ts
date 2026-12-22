@@ -273,4 +273,8 @@ export const roadYo = {
   "road.levelCrossings.unnamed": "Ìkọjá ojú-irin",
   "road.note.levelCrossings":
     "Àwọn ìkọjá ojú-irin: ibi {n} tí ọkọ̀ ojú-irin ń ti òpópónà, a fi {skipped} sílẹ̀ (kò sí lórí òpópónà ìṣàfihàn).",
+  "road.note.trams":
+    "Tram: {matched} nínú {stretches} apá òpópónà ni a wakọ̀ nínú ọkọ̀ ({edges} etí òpópónà gba ọ̀nà tram); níbòmíràn tram ń tẹ̀lé àfarawé ojú-irin nìkan.",
+  "road.note.tramsLeftOut": "Kò sí tram nínú ìṣiṣẹ́ yìí: {why}",
+  "road.note.tramsStopped": "Tram: ojú-irin kò lè tẹ̀síwájú ({why}); ìṣiṣẹ́ náà tẹ̀síwájú láìsí wọn.",
 } satisfies RoadMessages;
