@@ -40,6 +40,18 @@ const coords = z.array(lonlat).min(2).max(20_000);
 const text = (max: number) => z.string().max(max);
 const id = z.string().min(1).max(200);
 
+/** One section of the vehicle seen from above (web fleet/vehicleLayout.ts), passed on to the replay as given. */
+const vehicleSection = z.strictObject({
+  lengthM: z.number().finite().min(0.1).max(60),
+  widthM: z.number().finite().min(1).max(4),
+  pivotsM: z.array(z.number().finite().min(-2).max(62)).max(8),
+  hung: z.boolean(),
+  cabFront: z.boolean(),
+  cabRear: z.boolean(),
+  jointToNext: z.enum(["articulation", "jacobs", "coupler"]).nullable(),
+  gapToNextM: z.number().finite().min(0).max(5),
+});
+
 const vehicle = z.object({
   length_m: z.number().finite().min(3).max(30),
   width_m: z.number().finite().min(1.5).max(3.5),
@@ -57,6 +69,8 @@ const vehicle = z.object({
   decel_ms2: z.number().finite().min(0.1).max(5).optional(),
   /** Power at the wheels when speeding up, kW; null or absent: acceleration is not limited by power. */
   wheel_power_kw: z.number().finite().min(1).max(2000).nullable().optional(),
+  /** The vehicle's sections, front to back, for the replay to draw it bending at its joints. */
+  sections: z.array(vehicleSection).min(1).max(12).optional(),
 });
 
 const depotRun = z.object({

@@ -6,6 +6,9 @@
  * the same motion and checks.
  */
 import type { EngineMsg } from "../../i18n/engine";
+import type { OwnVehicle } from "../fleet/model";
+import { ownVehicles, setOwnVehicles } from "../fleet/registry";
+import { type LayoutSection, layoutForVehicle } from "../fleet/vehicleLayout";
 import type { Replay } from "../road-sim/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
@@ -43,6 +46,11 @@ export interface ReplayInput {
   heights?: Record<number, (number[] | null)[]>;
   /** The vehicles as planned (every trip with the expected traffic), before any test has run. */
   planned?: boolean;
+  /**
+   * The project's own vehicles, so a line running one gets its size and sections here too (the replay is made in
+   * a worker or on the server, which do not have the page's vehicles).
+   */
+  ownVehicles?: readonly OwnVehicle[];
 }
 
 /** The replay, what the checks found in it, and why the rail engine stopped early, if it did. */
@@ -73,7 +81,7 @@ interface EngineLine {
 /** Purpose: each rail line's train length (all its units) and width, m, and top speed, km/h, by line id. */
 export function railLineFacts(
   linesText: string | undefined,
-): Record<string, { size: [number, number]; topKmh?: number }> {
+): Record<string, { size: [number, number]; topKmh?: number; sections: LayoutSection[] }> {
   if (!linesText) return {};
   let lines: EngineLine[];
   try {
@@ -82,13 +90,21 @@ export function railLineFacts(
   } catch {
     return {};
   }
-  const out: Record<string, { size: [number, number]; topKmh?: number }> = {};
+  const out: Record<string, { size: [number, number]; topKmh?: number; sections: LayoutSection[] }> = {};
   for (const l of lines) {
     const len = l.vehicle?.length_m;
     if (!l.id || !(typeof len === "number" && len > 0)) continue;
-    const width = (l.vehicle?.id && trainById(l.vehicle.id)?.width_m) || TRAIN_WIDTH_M;
+    const train = l.vehicle?.id ? trainById(l.vehicle.id) : undefined;
+    const width = train?.width_m || TRAIN_WIDTH_M;
+    const units = Math.max(1, Math.round(l.units ?? 1));
     out[l.id] = {
-      size: [len * Math.max(1, Math.round(l.units ?? 1)), width],
+      size: [len * units, width],
+      // The train's cars (all its units), so the map draws it bending between them.
+      sections: layoutForVehicle(l.vehicle?.id, units, {
+        mode: train?.mode ?? "rail",
+        length_m: len,
+        width_m: width,
+      }).sections,
       ...(l.vehicle?.top_speed_kmh ? { topKmh: l.vehicle.top_speed_kmh } : {}),
     };
   }
@@ -101,6 +117,18 @@ export function railLineFacts(
  * Output: the replay (null when nothing runs), the problems found, why the rail engine stopped early.
  */
 export function buildReplay(input: ReplayInput, runRail?: RailReplayer): ReplayOutput {
+  if (!input.ownVehicles) return buildWithVehicles(input, runRail);
+  const before = ownVehicles();
+  setOwnVehicles(input.ownVehicles);
+  try {
+    return buildWithVehicles(input, runRail);
+  } finally {
+    setOwnVehicles(before);
+  }
+}
+
+/** Purpose: `buildReplay` with the project's own vehicles in place. */
+function buildWithVehicles(input: ReplayInput, runRail?: RailReplayer): ReplayOutput {
   let rail: Parameters<typeof systemReplay>[0] = null;
   let stopped: ReplayOutput["stopped"] = null;
   const facts = railLineFacts(input.rail?.lines);
@@ -118,7 +146,8 @@ export function buildReplay(input: ReplayInput, runRail?: RailReplayer): ReplayO
     if (replay?.stopped) stopped = { text: replay.stopped, msg: replay.stopped_msg ?? null };
     if (replay && locate) {
       const sizes = Object.fromEntries(Object.entries(facts).map(([id, f]) => [id, f.size]));
-      rail = { replay, locate, colors: input.rail.colors, sizes };
+      const sections = Object.fromEntries(Object.entries(facts).map(([id, f]) => [id, f.sections]));
+      rail = { replay, locate, colors: input.rail.colors, sizes, sections };
     }
   }
   const slots = new Map((input.parking ?? []).map(([l, v, p]) => [`${l}|${v}`, p]));
