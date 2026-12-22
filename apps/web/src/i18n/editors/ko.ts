@@ -493,7 +493,7 @@ export const editorsKo = {
   "rail.takeover.title": "OSM 철도",
   "rail.takeover.loading": "철도 읽는 중…",
   "rail.takeover.noImport":
-    "프로젝트에 아직 OpenStreetMap 가져오기가 없습니다. 먼저 프로젝트 구역의 지도 데이터를 가져오세요.",
+    "철도를 읽을 수 없습니다. 프로젝트에 OpenStreetMap 가져오기가 없고, 영역이 없거나 실시간으로 읽기에는 너무 큽니다(10,000km² 초과). 프로젝트 영역을 그리거나 지도 데이터에서 지도 데이터를 가져오세요.",
   "rail.takeover.status": "상태",
   "rail.takeover.kind": "종류",
   "rail.takeover.kind.rail": "철도",
@@ -607,7 +607,7 @@ export const editorsKo = {
   "street.points": "경로 점",
   "street.waitingForStreets":
     "저장된 노선을 저장된 그대로 표시합니다. 주변 도로가 불러와지면 변경할 수 있습니다.",
-  "street.noPoints": "아직 점이 없습니다. '점 추가'를 선택하고 도로를 클릭하세요.",
+  "street.noPoints": "아직 점이 없습니다. 점 추가를 선택하고 도로를 탭하세요.",
   "street.viaN": "경유 {n}",
   "street.end": "종점",
   "street.pointName": "점 {n} 이름",
@@ -708,10 +708,9 @@ export const editorsKo = {
   "street.tools": "도로 노선 도구",
   "street.tool.add": "점 추가",
   "street.tool.depot": "버스 차고지",
-  "street.hint.select":
-    "점을 드래그해 옮기면 경로가 다시 계산됩니다. 점을 클릭하면 패널에서 편집할 수 있습니다.",
-  "street.hint.add": "도로를 클릭해 다음 점을 추가합니다. 노선을 클릭하면 두 점 사이에 삽입합니다.",
-  "street.hint.depot": "차고지 출입구가 있는 도로를 클릭하세요.",
+  "street.hint.select": "점을 끌어 옮기면 경로가 다시 계산됩니다. 점을 탭하면 패널에서 편집할 수 있습니다.",
+  "street.hint.add": "도로를 탭하여 다음 점을 추가합니다. 노선을 탭하면 두 점 사이에 점을 넣습니다.",
+  "street.hint.depot": "차고지 출입구가 있는 도로를 탭하세요.",
   "street.defaultName": "노선 1",
   "street.vehicle": "차량",
   "street.vehicleTypical": "일반적인 {mode}(가정)",
@@ -908,7 +907,7 @@ export const editorsKo = {
   "setup.junction.differ": "지금은 서로 달라서 표시된 선택이 없습니다. 선택하면 모두에 적용됩니다.",
   "setup.junction.unselect": "{name} 선택 해제",
   "setup.junction.clear": "선택 지우기",
-  "setup.junction.more": "여러 교차로를 한 번에 설정하려면 Shift를 누른 채 다른 교차로를 클릭하세요.",
+  "setup.junction.more": "교차로를 더 탭하면 여러 개를 한 번에 설정할 수 있습니다.",
   "setup.junction.listTitle": "설정한 교차로 · {count}",
   "setup.junction.listEmpty":
     "아직 없습니다. 줌 {zoom}부터 교차로를 눌러 신호등, 정지 표지 또는 횡단보도를 설정하세요.",

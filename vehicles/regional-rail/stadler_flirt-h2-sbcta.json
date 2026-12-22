@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7937-bdee-a9ebe1dd247e",
+  "legacyId": "stadler-flirt-h2-sbcta",
+  "name": "Stadler FLIRT H2 (SBCTA (California))",
+  "manufacturer": "Stadler",
+  "builder": "Stadler",
+  "model": "FLIRT H2",
+  "variant": "SBCTA (California)",
+  "family": "FLIRT",
+  "manufacturerCountry": "Switzerland",
+  "type": "hmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2024,
+  "operators": [
+    "San Bernardino County Transportation Authority (SBCTA)"
+  ],
+  "length": {
+    "value": 51.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "width": {
+    "value": 2.98,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "height": {
+    "value": 4.312,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "floorHeight": {
+    "value": 610,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "axleLoadMax": {
+    "value": 20,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "doorClearWidth": {
+    "value": 1300,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "seats": {
+    "value": 116,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "standingQuoted": {
+    "value": 120,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "standingDensityQuoted": {
+    "value": 4,
+    "unit": "pers/m2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "standingArea": {
+    "value": 30.0,
+    "unit": "m2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ],
+    "rationale": "120 standing places at the quoted 4 pers/m2."
+  },
+  "topSpeed": {
+    "value": 127,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "power": {
+    "value": 700,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "energySource": {
+    "value": "hydrogen",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "range": {
+    "value": 460,
+    "unit": "km",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "regenerativeBraking": {
+    "value": true,
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-flirt-h2-san-bernardino-county-transport"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Stadler_FLIRT",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "notes": "Hydrogen fuel-cell FLIRT with LTO batteries for recuperation; hydrogen stored in the central power pack. Two passenger cars plus power pack (Bo'2'2'Bo'). Seats 116 plus 12 folding seats; standing 120 at 4 pers/m2. Max. dynamic brake 1450 kW, tractive effort 160 kN. Low floor 610 mm, high floor 1210 mm.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

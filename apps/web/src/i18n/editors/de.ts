@@ -540,7 +540,7 @@ export const editorsDe = {
   "rail.takeover.title": "OSM-Bahn",
   "rail.takeover.loading": "Bahnstrecken werden gelesen…",
   "rail.takeover.noImport":
-    "Das Projekt hat noch keinen OpenStreetMap-Import. Importieren Sie zuerst die Kartendaten des Projektgebiets.",
+    "Es konnten keine Bahnstrecken gelesen werden. Das Projekt hat keinen OpenStreetMap-Import, und sein Gebiet fehlt oder ist zu groß (über 10.000 km²), um sie live zu lesen. Zeichnen Sie das Projektgebiet oder importieren Sie seine Kartendaten unter Kartendaten.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Art",
   "rail.takeover.kind.rail": "Eisenbahn",
@@ -669,7 +669,7 @@ export const editorsDe = {
   "street.points": "Routenpunkte",
   "street.waitingForStreets":
     "Die gespeicherte Linie wird wie gespeichert gezeigt. Sie kann geändert werden, sobald die Straßen in ihrer Umgebung geladen sind.",
-  "street.noPoints": "Noch keine Punkte. Wählen Sie „Punkt hinzufügen“ und klicken Sie auf eine Straße.",
+  "street.noPoints": "Noch keine Punkte. Wählen Sie „Punkt hinzufügen“ und tippen Sie auf eine Straße.",
   "street.viaN": "Wegpunkt {n}",
   "street.end": "Ende",
   "street.pointName": "Name von Punkt {n}",
@@ -774,10 +774,10 @@ export const editorsDe = {
   "street.tool.add": "Punkt hinzufügen",
   "street.tool.depot": "Busdepot",
   "street.hint.select":
-    "Ziehen Sie einen Punkt, um ihn zu verschieben; die Route wird neu berechnet. Klicken Sie auf einen Punkt, um ihn im Panel zu bearbeiten.",
+    "Ziehen Sie einen Punkt, um ihn zu verschieben; die Route wird neu berechnet. Tippen Sie auf einen Punkt, um ihn im Panel zu bearbeiten.",
   "street.hint.add":
-    "Klicken Sie auf eine Straße, um den nächsten Punkt hinzuzufügen. Klicken Sie auf die Linie, um einen Punkt zwischen zwei anderen einzufügen.",
-  "street.hint.depot": "Klicken Sie auf die Straße am Depottor.",
+    "Tippen Sie auf eine Straße, um den nächsten Punkt hinzuzufügen. Tippen Sie auf die Linie, um einen Punkt zwischen zwei anderen einzufügen.",
+  "street.hint.depot": "Tippen Sie auf die Straße am Depottor.",
   "street.defaultName": "Linie 1",
   "street.vehicle": "Fahrzeug",
   "street.vehicleTypical": "Typischer {mode} (Annahme)",
@@ -977,8 +977,7 @@ export const editorsDe = {
     "Sie unterscheiden sich gerade, darum ist nichts markiert. Ihre Wahl gilt für alle.",
   "setup.junction.unselect": "{name} abwählen",
   "setup.junction.clear": "Auswahl aufheben",
-  "setup.junction.more":
-    "Mit Umschalt-Klick weitere Knotenpunkte wählen, um mehrere auf einmal einzustellen.",
+  "setup.junction.more": "Tippen Sie auf weitere Knotenpunkte, um mehrere auf einmal einzustellen.",
   "setup.junction.listTitle": "Eingestellte Knotenpunkte · {count}",
   "setup.junction.listEmpty":
     "Noch keine. Ab Zoom {zoom} tippe auf eine Kreuzung, um ihre Ampel, Stoppschilder oder Überwege festzulegen.",

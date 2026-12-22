@@ -523,7 +523,8 @@ export const editorsId = {
     "Rel yang ada di area proyek ditampilkan. Klik sebuah jalur untuk mengecualikan atau menyertakannya, lalu ambil alih di panel.",
   "rail.takeover.title": "Rel OSM",
   "rail.takeover.loading": "Membaca jalur kereta…",
-  "rail.takeover.noImport": "Proyek belum punya impor OpenStreetMap. Impor dulu data peta area proyek.",
+  "rail.takeover.noImport":
+    "Tidak ada rel yang dapat dibaca. Proyek belum memiliki impor OpenStreetMap, dan areanya belum ada atau terlalu besar (lebih dari 10.000 km²) untuk dibaca langsung. Gambar area proyek, atau impor data petanya di Data peta.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Jenis",
   "rail.takeover.kind.rail": "Kereta api",
@@ -644,7 +645,7 @@ export const editorsId = {
   "street.points": "Titik rute",
   "street.waitingForStreets":
     "Jalur yang disimpan ditampilkan seperti saat disimpan. Jalur ini dapat diubah setelah jalan di sekitarnya dimuat.",
-  "street.noPoints": "Belum ada titik. Pilih Tambah titik dan klik jalan.",
+  "street.noPoints": "Belum ada titik. Pilih Tambah titik lalu ketuk sebuah jalan.",
   "street.viaN": "Lewat {n}",
   "street.end": "Terminal",
   "street.pointName": "Nama titik {n}",
@@ -748,10 +749,10 @@ export const editorsId = {
   "street.tool.add": "Tambah titik",
   "street.tool.depot": "Depo bus",
   "street.hint.select":
-    "Seret titik untuk memindahkannya dan rute dihitung ulang. Klik titik untuk mengeditnya di panel.",
+    "Seret titik untuk memindahkannya; rute dihitung ulang. Ketuk titik untuk mengeditnya di panel.",
   "street.hint.add":
-    "Klik jalan untuk menambah titik berikutnya. Klik jalur untuk menyisipkan titik di antara dua titik.",
-  "street.hint.depot": "Klik jalan tempat gerbang depo berada.",
+    "Ketuk jalan untuk menambah titik berikutnya. Ketuk jalur untuk menyisipkan titik di antara dua titik lain.",
+  "street.hint.depot": "Ketuk jalan di gerbang depo.",
   "street.defaultName": "Jalur 1",
   "street.vehicle": "Kendaraan",
   "street.vehicleTypical": "{mode} tipikal (asumsi)",
@@ -951,7 +952,7 @@ export const editorsId = {
     "Saat ini berbeda, jadi tidak ada pilihan yang ditandai. Pilihan Anda berlaku untuk semuanya.",
   "setup.junction.unselect": "Batalkan pilihan {name}",
   "setup.junction.clear": "Kosongkan pilihan",
-  "setup.junction.more": "Shift-klik persimpangan lain untuk mengatur beberapa sekaligus.",
+  "setup.junction.more": "Ketuk persimpangan lain untuk mengatur beberapa sekaligus.",
   "setup.junction.listTitle": "Persimpangan yang diatur · {count}",
   "setup.junction.listEmpty":
     "Belum ada. Dari zoom {zoom}, ketuk persimpangan untuk mengatur lampu, rambu berhenti, atau penyeberangannya.",

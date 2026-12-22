@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaId = {
   "aw.title": "Area proyek",
   "aw.editing": "Mengedit area {name}",
-  "aw.search": "Cari tempat untuk menggeser peta, misalnya Homs",
+  "aw.search": "Cari tempat, seperti Homs, untuk menuju ke sana dan menampilkan wilayah OSM-nya",
   "aw.tools": "Alat gambar",
   "aw.draw": "Gambar poligon",
   "aw.osm": "Wilayah OSM",
@@ -44,6 +44,11 @@ export const areaId = {
   "aw.selectHint": "Gambar batas proyek di peta. Data peta hanya diunduh di dalamnya.",
   "aw.change": "Ubah area",
   "aw.download": "sekitar {mb} MB data peta",
+  "aw.downloadNow": "Unduh data peta sekarang",
+  "aw.downloadNowHelp": "Alat kemudian membaca jalan, rel, dan bangunan dari salinan milik proyek.",
+  "aw.liveOnlyHelp":
+    "Alat akan membaca OpenStreetMap secara langsung: lebih lambat, dan bisa gagal saat layanan sibuk. Anda dapat mengunduhnya nanti di Data peta.",
+  "aw.liveOnly": "data peta dibaca langsung",
   "aw.outline": "Garis luar area proyek",
   "aw.prefsIntro":
     "Poligon yang digambar di sekitar proyek. Data peta hanya diunduh di dalamnya, dengan tingkat detail tiap poligon.",

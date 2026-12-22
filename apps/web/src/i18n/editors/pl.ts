@@ -565,7 +565,7 @@ export const editorsPl = {
   "rail.takeover.title": "Kolej OSM",
   "rail.takeover.loading": "Wczytywanie linii kolejowych…",
   "rail.takeover.noImport":
-    "Projekt nie ma jeszcze importu OpenStreetMap. Najpierw zaimportuj dane mapy obszaru projektu.",
+    "Nie udało się odczytać żadnych linii kolejowych. Projekt nie ma importu OpenStreetMap, a jego obszaru brak lub jest za duży (ponad 10 000 km²), by czytać je na żywo. Narysuj obszar projektu albo zaimportuj jego dane mapy w Danych mapy.",
   "rail.takeover.status": "Status",
   "rail.takeover.kind": "Rodzaj",
   "rail.takeover.kind.rail": "Kolej",
@@ -689,7 +689,7 @@ export const editorsPl = {
   "street.points": "Punkty trasy",
   "street.waitingForStreets":
     "Zapisana linia jest pokazana tak, jak ją zapisano. Można ją zmienić, gdy ulice wokół niej się wczytają.",
-  "street.noPoints": "Brak punktów. Wybierz Dodaj punkty i kliknij ulicę.",
+  "street.noPoints": "Brak punktów. Wybierz Dodaj punkty i dotknij ulicy.",
   "street.viaN": "Przez {n}",
   "street.end": "Pętla",
   "street.pointName": "Nazwa punktu {n}",
@@ -793,10 +793,10 @@ export const editorsPl = {
   "street.tool.add": "Dodaj punkty",
   "street.tool.depot": "Zajezdnia autobusowa",
   "street.hint.select":
-    "Przeciągnij punkt, aby go przesunąć, a trasa zostanie przeliczona. Kliknij punkt, aby edytować go w panelu.",
+    "Przeciągnij punkt, aby go przesunąć, a trasa zostanie przeliczona. Dotknij punktu, aby edytować go w panelu.",
   "street.hint.add":
-    "Kliknij ulicę, aby dodać następny punkt. Kliknij linię, aby wstawić punkt między dwoma punktami.",
-  "street.hint.depot": "Kliknij ulicę, przy której jest brama zajezdni.",
+    "Dotknij ulicy, aby dodać następny punkt. Dotknij linii, aby wstawić punkt między dwoma punktami.",
+  "street.hint.depot": "Dotknij ulicy, przy której jest brama zajezdni.",
   "street.defaultName": "Linia 1",
   "street.vehicle": "Pojazd",
   "street.vehicleTypical": "Typowy {mode} (założenie)",
@@ -997,7 +997,7 @@ export const editorsPl = {
   "setup.junction.differ": "Różnią się teraz, więc nic nie jest zaznaczone. Wybór dotyczy wszystkich.",
   "setup.junction.unselect": "Odznacz {name}",
   "setup.junction.clear": "Wyczyść wybór",
-  "setup.junction.more": "Kliknij z Shiftem kolejne skrzyżowania, aby ustawić kilka naraz.",
+  "setup.junction.more": "Dotknij kolejnych skrzyżowań, aby ustawić kilka naraz.",
   "setup.junction.listTitle": "Ustawione skrzyżowania · {count}",
   "setup.junction.listEmpty":
     "Jeszcze żadnych. Od przybliżenia {zoom} stuknij skrzyżowanie, aby ustawić jego sygnalizację, znaki stop lub przejścia.",

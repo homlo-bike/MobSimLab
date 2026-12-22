@@ -216,6 +216,8 @@ export const ig: Messages = {
   "new.copyWhich": "Ọrụ a ga-edetu",
   "new.modes": "Ụdị njem ị na-eme atụmatụ iji",
   "new.modesNote": "Nke a na-ahọrọ naanị iwu nhazi na ụgbọ a ga-ebugo. Tinye ụdị ndị ọzọ oge ọ bụla.",
+  "new.areaNeeded": "Ọrụ chọrọ mpaghara tupu e mepụta ya.",
+  "new.areaFailed": "E mepụtara ọrụ ahụ, mana enweghị ike ichekwa mpaghara ya: {reason}. Nwaa ọzọ.",
   "new.create": "Mepụta ma mepee",
 
   "mode.street": "N'okporo ụzọ",

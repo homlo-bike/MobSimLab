@@ -509,7 +509,7 @@ export const editorsTr = {
   "rail.takeover.title": "OSM demiryolu",
   "rail.takeover.loading": "Demiryolları okunuyor…",
   "rail.takeover.noImport":
-    "Projede henüz OpenStreetMap içe aktarımı yok. Önce proje alanının harita verilerini içe aktarın.",
+    "Hiç demiryolu okunamadı. Projenin OpenStreetMap içe aktarımı yok ve alanı eksik ya da canlı okumak için çok büyük (10.000 km² üzeri). Proje alanını çizin veya harita verilerini Harita verileri bölümünden içe aktarın.",
   "rail.takeover.status": "Durum",
   "rail.takeover.kind": "Tür",
   "rail.takeover.kind.rail": "Demiryolu",
@@ -626,7 +626,7 @@ export const editorsTr = {
   "street.points": "Güzergâh noktaları",
   "street.waitingForStreets":
     "Kaydedilen hat kaydedildiği gibi gösteriliyor. Çevresindeki sokaklar yüklendiğinde değiştirilebilir.",
-  "street.noPoints": "Henüz nokta yok. Nokta ekle'yi seçip bir sokağa tıklayın.",
+  "street.noPoints": "Henüz nokta yok. Nokta ekle’yi seçip bir sokağa dokunun.",
   "street.viaN": "Ara nokta {n}",
   "street.end": "Son durak",
   "street.pointName": "{n}. nokta adı",
@@ -730,10 +730,10 @@ export const editorsTr = {
   "street.tool.add": "Nokta ekle",
   "street.tool.depot": "Otobüs garajı",
   "street.hint.select":
-    "Taşımak için bir noktayı sürükleyin, güzergâh yeniden hesaplanır. Panelde düzenlemek için noktaya tıklayın.",
+    "Taşımak için bir noktayı sürükleyin; güzergâh yeniden hesaplanır. Panelde düzenlemek için bir noktaya dokunun.",
   "street.hint.add":
-    "Sonraki noktayı eklemek için bir sokağa tıklayın. İki nokta arasına eklemek için hatta tıklayın.",
-  "street.hint.depot": "Garaj kapısının bulunduğu sokağa tıklayın.",
+    "Sonraki noktayı eklemek için bir sokağa dokunun. İki nokta arasına nokta eklemek için hatta dokunun.",
+  "street.hint.depot": "Garaj kapısındaki sokağa dokunun.",
   "street.defaultName": "Hat 1",
   "street.vehicle": "Araç",
   "street.vehicleTypical": "Tipik {mode} (varsayım)",
@@ -931,7 +931,7 @@ export const editorsTr = {
     "Şu an farklılar, bu yüzden hiçbir seçenek işaretli değil. Seçiminiz hepsine uygulanır.",
   "setup.junction.unselect": "{name} seçimini kaldır",
   "setup.junction.clear": "Seçimi temizle",
-  "setup.junction.more": "Birkaçını birden ayarlamak için Shift ile başka kavşaklara tıklayın.",
+  "setup.junction.more": "Birkaçını birden ayarlamak için başka kavşaklara da dokunun.",
   "setup.junction.listTitle": "Ayarlanan kavşaklar · {count}",
   "setup.junction.listEmpty":
     "Henüz yok. {zoom} yakınlaştırmasından itibaren bir kavşağa dokunarak trafik ışıklarını, dur levhalarını veya geçitlerini ayarlayın.",

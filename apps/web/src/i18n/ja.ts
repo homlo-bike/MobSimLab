@@ -215,6 +215,9 @@ export const ja: Messages = {
   "new.copyWhich": "コピーするプロジェクト",
   "new.modes": "使用する予定の交通モード",
   "new.modesNote": "読み込む設計ルールと車両を決めるだけです。モードはいつでも追加できます。",
+  "new.areaNeeded": "プロジェクトを作成する前にエリアが必要です。",
+  "new.areaFailed":
+    "プロジェクトは作成されましたが、エリアを保存できませんでした: {reason}。もう一度お試しください。",
   "new.create": "作成して開く",
 
   "mode.street": "道路上",

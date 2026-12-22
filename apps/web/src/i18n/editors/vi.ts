@@ -504,7 +504,7 @@ export const editorsVi = {
   "rail.takeover.title": "Đường sắt OSM",
   "rail.takeover.loading": "Đang đọc đường sắt…",
   "rail.takeover.noImport":
-    "Dự án chưa nhập dữ liệu OpenStreetMap. Hãy nhập dữ liệu bản đồ của khu vực dự án trước.",
+    "Không đọc được đường sắt nào. Dự án chưa nhập OpenStreetMap, và khu vực của nó chưa có hoặc quá lớn (trên 10.000 km²) để đọc trực tiếp. Hãy vẽ khu vực dự án, hoặc nhập dữ liệu bản đồ của nó trong Dữ liệu bản đồ.",
   "rail.takeover.status": "Trạng thái",
   "rail.takeover.kind": "Loại",
   "rail.takeover.kind.rail": "Đường sắt",
@@ -623,7 +623,7 @@ export const editorsVi = {
   "street.points": "Điểm lộ trình",
   "street.waitingForStreets":
     "Tuyến đã lưu được hiển thị như khi lưu. Có thể thay đổi tuyến sau khi các đường phố xung quanh được tải.",
-  "street.noPoints": "Chưa có điểm. Chọn Thêm điểm và nhấp vào đường phố.",
+  "street.noPoints": "Chưa có điểm nào. Chọn Thêm điểm rồi chạm vào một con đường.",
   "street.viaN": "Qua {n}",
   "street.end": "Bến cuối",
   "street.pointName": "Tên điểm {n}",
@@ -726,9 +726,10 @@ export const editorsVi = {
   "street.tool.add": "Thêm điểm",
   "street.tool.depot": "Bãi xe buýt",
   "street.hint.select":
-    "Kéo điểm để di chuyển và tuyến sẽ được tính lại. Nhấp vào điểm để chỉnh sửa trong bảng.",
-  "street.hint.add": "Nhấp vào đường phố để thêm điểm tiếp theo. Nhấp vào tuyến để chèn điểm giữa hai điểm.",
-  "street.hint.depot": "Nhấp vào đường phố nơi có cổng bãi xe.",
+    "Kéo một điểm để di chuyển; tuyến sẽ được tính lại. Chạm vào một điểm để sửa trong bảng.",
+  "street.hint.add":
+    "Chạm vào một con đường để thêm điểm tiếp theo. Chạm vào tuyến để chèn một điểm giữa hai điểm khác.",
+  "street.hint.depot": "Chạm vào con đường ở cổng bãi xe.",
   "street.defaultName": "Tuyến 1",
   "street.vehicle": "Phương tiện",
   "street.vehicleTypical": "{mode} điển hình (giả định)",
@@ -927,7 +928,7 @@ export const editorsVi = {
     "Hiện chúng khác nhau nên chưa có lựa chọn nào được đánh dấu. Lựa chọn của bạn áp dụng cho tất cả.",
   "setup.junction.unselect": "Bỏ chọn {name}",
   "setup.junction.clear": "Xóa lựa chọn",
-  "setup.junction.more": "Giữ Shift và nhấp thêm nút giao để thiết lập nhiều nút cùng lúc.",
+  "setup.junction.more": "Chạm thêm các nút giao để thiết lập nhiều nút cùng lúc.",
   "setup.junction.listTitle": "Nút giao đã thiết lập · {count}",
   "setup.junction.listEmpty":
     "Chưa có. Từ mức thu phóng {zoom}, chạm vào một nút giao để đặt đèn, biển dừng hoặc lối qua đường.",

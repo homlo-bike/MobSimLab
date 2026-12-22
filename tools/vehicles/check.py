@@ -8,7 +8,8 @@ Fails if any catalogue file:
 - lists a supply system that ``assumptions/supply-systems.yaml`` does not define (once it exists);
 - has a derived capacity value that does not match its inputs;
 - points at a schematic that does not exist or is not named after the catalogue file;
-- is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026).
+- is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
+  places may be assumed with a range and rationale).
 
 Also checks that every source register entry has the shared shape.
 

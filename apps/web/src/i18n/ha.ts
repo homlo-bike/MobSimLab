@@ -216,6 +216,8 @@ export const ha: Messages = {
   "new.modes": "Nau'o'in sufurin da kake shirin amfani da su",
   "new.modesNote":
     "Wannan kawai yana zaɓar dokokin tsarawa da ababen hawan da za a loda. Ƙara wasu nau'o'i kowane lokaci.",
+  "new.areaNeeded": "Aiki yana buƙatar yanki kafin a ƙirƙira shi.",
+  "new.areaFailed": "An ƙirƙiri aikin, amma ba a iya ajiye yankinsa ba: {reason}. Sake gwadawa.",
   "new.create": "Ƙirƙira ka buɗe",
 
   "mode.street": "A kan tituna",

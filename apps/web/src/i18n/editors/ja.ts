@@ -501,7 +501,7 @@ export const editorsJa = {
   "rail.takeover.title": "OSM鉄道",
   "rail.takeover.loading": "鉄道を読み込み中…",
   "rail.takeover.noImport":
-    "このプロジェクトにはまだOpenStreetMapのインポートがありません。先にプロジェクト区域の地図データをインポートしてください。",
+    "鉄道を読み込めませんでした。プロジェクトに OpenStreetMap のインポートがなく、エリアがないか、ライブで読み込むには大きすぎます (10,000 km² 超)。プロジェクトのエリアを描くか、「地図データ」で地図データをインポートしてください。",
   "rail.takeover.status": "状態",
   "rail.takeover.kind": "種類",
   "rail.takeover.kind.rail": "鉄道",
@@ -616,7 +616,7 @@ export const editorsJa = {
   "street.points": "経路の点",
   "street.waitingForStreets":
     "保存した路線を保存時のまま表示しています。周辺の道路が読み込まれると変更できます。",
-  "street.noPoints": "まだ点がありません。「点を追加」を選んで道路をクリックしてください。",
+  "street.noPoints": "まだ点がありません。「点を追加」を選んで道路をタップしてください。",
   "street.viaN": "経由点 {n}",
   "street.end": "終点",
   "street.pointName": "点 {n} の名前",
@@ -719,9 +719,9 @@ export const editorsJa = {
   "street.tool.add": "点を追加",
   "street.tool.depot": "バス車庫",
   "street.hint.select":
-    "点をドラッグして動かすと経路が再計算されます。点をクリックするとパネルで編集できます。",
-  "street.hint.add": "道路をクリックして次の点を追加します。系統をクリックすると2点の間に挿入します。",
-  "street.hint.depot": "営業所の出入口がある道路をクリックしてください。",
+    "点をドラッグして動かすと経路が再計算されます。点をタップするとパネルで編集できます。",
+  "street.hint.add": "道路をタップして次の点を追加します。系統をタップすると2点の間に挿入します。",
+  "street.hint.depot": "営業所の出入口がある道路をタップしてください。",
   "street.defaultName": "系統 1",
   "street.vehicle": "車両",
   "street.vehicleTypical": "標準的な{mode}（仮定）",
@@ -918,7 +918,7 @@ export const editorsJa = {
   "setup.junction.differ": "今は設定が異なるため、どれも選ばれていません。選んだ設定はすべてに適用されます。",
   "setup.junction.unselect": "{name} の選択を外す",
   "setup.junction.clear": "選択を解除",
-  "setup.junction.more": "Shift キーを押しながら他の交差点をクリックすると、まとめて設定できます。",
+  "setup.junction.more": "他の交差点もタップすると、まとめて設定できます。",
   "setup.junction.listTitle": "設定した交差点 · {count}",
   "setup.junction.listEmpty":
     "まだありません。ズーム {zoom} から交差点をタップして、信号機・一時停止標識・横断歩道を設定します。",

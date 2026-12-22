@@ -159,7 +159,7 @@ export interface RailwayDone {
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
 export interface RailwayExisting {
-  osm_import: string;
+  osm_import: string | null;
   lines: Record<string, unknown>[];
   total: number;
   total_km: number;

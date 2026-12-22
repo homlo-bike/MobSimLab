@@ -4,7 +4,7 @@ import type { AreaMessages } from "./en";
 export const areaTr = {
   "aw.title": "Proje alanı",
   "aw.editing": "{name} alanı düzenleniyor",
-  "aw.search": "Haritayı taşımak için bir yer arayın, örneğin Humus",
+  "aw.search": "Oraya gitmek ve OSM bölgelerini listelemek için Humus gibi bir yer arayın",
   "aw.tools": "Çizim araçları",
   "aw.draw": "Çokgen çiz",
   "aw.osm": "OSM bölgesi",
@@ -44,6 +44,11 @@ export const areaTr = {
   "aw.selectHint": "Projenin sınırlarını haritada çizin. Harita verisi yalnızca bunların içinde indirilir.",
   "aw.change": "Alanı değiştir",
   "aw.download": "yaklaşık {mb} MB harita verisi",
+  "aw.downloadNow": "Harita verilerini şimdi indir",
+  "aw.downloadNowHelp": "Araçlar sokakları, demiryollarını ve binaları projenin kendi kopyasından okur.",
+  "aw.liveOnlyHelp":
+    "Araçlar bunun yerine OpenStreetMap'i canlı okur: daha yavaştır ve hizmet yoğunken başarısız olabilir. Verileri daha sonra Harita verileri bölümünden indirebilirsiniz.",
+  "aw.liveOnly": "harita verileri canlı okunuyor",
   "aw.outline": "Proje alanının ana hatları",
   "aw.prefsIntro":
     "Projenin çevresine çizilen çokgenler. Harita verisi yalnızca bunların içinde, her çokgenin ayrıntısında indirilir.",

@@ -501,7 +501,7 @@ export const editorsYo = {
   "rail.takeover.title": "Ojú irin OSM",
   "rail.takeover.loading": "Ń ka àwọn ojú irin…",
   "rail.takeover.noImport":
-    "Iṣẹ́ náà kò tíì kó dátà OpenStreetMap wọlé. Kọ́kọ́ kó dátà máàpù agbègbè iṣẹ́ náà wọlé.",
+    "A kò lè ka ọ̀nà ojú irin kankan. Iṣẹ́ náà kò ní ìkówọlé OpenStreetMap, agbègbè rẹ̀ kò sì sí tàbí ó tóbi jù (ju km² 10,000 lọ) láti kà tààrà. Ya agbègbè iṣẹ́ náà, tàbí kó dátà máàpù rẹ̀ wọlé nínú Dátà máàpù.",
   "rail.takeover.status": "Ipò",
   "rail.takeover.kind": "Irú",
   "rail.takeover.kind.rail": "Ọ̀nà ojú irin",
@@ -921,7 +921,7 @@ export const editorsYo = {
     "Wọ́n yàtọ̀ síra báyìí, nítorí náà kò sí àṣàyàn tí a sàmì sí. Àṣàyàn rẹ yóò kan gbogbo wọn.",
   "setup.junction.unselect": "Yọ {name} kúrò nínú yíyàn",
   "setup.junction.clear": "Pa àṣàyàn rẹ́",
-  "setup.junction.more": "Tẹ Shift kí o sì tẹ àwọn oríta mìíràn láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
+  "setup.junction.more": "Tẹ àwọn oríta mìíràn láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
   "setup.junction.listTitle": "Àwọn oríta tí a ṣètò · {count}",
   "setup.junction.listEmpty":
     "Kò sí síbẹ̀. Láti ìsúnmọ́ {zoom}, tẹ oríta kan láti ṣètò iná, àmì ìdúró tàbí ọ̀nà-ìsọdá rẹ̀.",

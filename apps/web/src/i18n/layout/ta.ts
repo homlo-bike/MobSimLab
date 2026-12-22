@@ -13,7 +13,7 @@ export const layoutTa: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "தண்டவாளங்கள் தண்டவாளம் {a} ஆக இணைக்கப்பட்டன.",
   "layout.rail.changeoverOnEnd":
     "அமைப்பு மாற்றம் தண்டவாள முனையில் இருக்கும்: ஒரு தண்டவாளத்தின் முனையைச் சொடுக்கவும்.",
-  "layout.setup.latchHint": "தேர்ந்தெடுக்கச் சொடுக்கவும், தேர்வை நீக்க மீண்டும் சொடுக்கவும்.",
+  "layout.setup.latchHint": "தேர்ந்தெடுக்கத் தட்டவும், நீக்க மீண்டும் தட்டவும்.",
   "layout.reg.searchButton": "தேடு",
   "layout.reg.searching": "“{query}” தேடப்படுகிறது…",
   "layout.acc.osmTitle": "OpenStreetMap இடங்கள்",
@@ -21,7 +21,7 @@ export const layoutTa: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "உங்கள் புள்ளிகள்",
   "layout.acc.pointsHint": "வரைபடத்தில் இல்லாத இடங்களை, அவை என்ன என்பதுடன் சேர்க்கவும்.",
   "layout.acc.addPoint": "புள்ளியைச் சேர்",
-  "layout.acc.placing": "வரைபடத்தில் அந்த இடத்தைச் சொடுக்கவும்.",
+  "layout.acc.placing": "வரைபடத்தில் இடத்தைத் தட்டவும்.",
   "layout.acc.newPoint": "புதிய புள்ளி",
   "layout.acc.category": "வகை",
   "layout.acc.description": "விளக்கம்",

@@ -521,7 +521,7 @@ export const editorsHa = {
   "rail.takeover.title": "Layin dogo na OSM",
   "rail.takeover.loading": "Ana karanta layukan dogo…",
   "rail.takeover.noImport":
-    "Aikin bai shigo da bayanan OpenStreetMap ba tukuna. Fara shigo da bayanan taswirar yankin aikin.",
+    "Ba a iya karanta wani layin dogo ba. Aikin ba shi da shigo da OpenStreetMap, kuma yankinsa babu ko ya yi girma sosai (fiye da km² 10,000) don karantawa kai tsaye. Zana yankin aikin, ko shigo da bayanan taswirarsa a Bayanan taswira.",
   "rail.takeover.status": "Matsayi",
   "rail.takeover.kind": "Iri",
   "rail.takeover.kind.rail": "Layin dogo",
@@ -642,7 +642,7 @@ export const editorsHa = {
   "street.points": "Wuraren hanya",
   "street.waitingForStreets":
     "Ana nuna layin da aka ajiye kamar yadda aka ajiye shi. Za a iya canza shi idan titunan da ke kewaye da shi sun gama lodawa.",
-  "street.noPoints": "Babu wurare tukuna. Zaɓi Ƙara wurare ka danna titi.",
+  "street.noPoints": "Babu wurare tukuna. Zaɓi Ƙara wurare ka taɓa titi.",
   "street.viaN": "Wurin wucewa {n}",
   "street.end": "ƙarshe",
   "street.pointName": "Sunan wuri {n}",
@@ -745,9 +745,9 @@ export const editorsHa = {
   "street.tool.add": "Ƙara wurare",
   "street.tool.depot": "Tashar ajiyar bas",
   "street.hint.select":
-    "Ja wuri don matsar da shi; ana sake lissafa hanyar. Danna wuri don gyara shi a faifan.",
-  "street.hint.add": "Danna titi don ƙara wuri na gaba. Danna layin don saka wuri tsakanin biyu.",
-  "street.hint.depot": "Danna titi a ƙofar gareji.",
+    "Ja wuri don matsar da shi; ana sake lissafa hanyar. Taɓa wuri don gyara shi a faifan.",
+  "street.hint.add": "Taɓa titi don ƙara wuri na gaba. Taɓa layin don saka wuri tsakanin biyu.",
+  "street.hint.depot": "Taɓa titi a ƙofar gareji.",
   "street.defaultName": "Layi 1",
   "street.vehicle": "Abin hawa",
   "street.vehicleTypical": "{mode} na yau da kullum (hasashe)",
@@ -946,7 +946,7 @@ export const editorsHa = {
     "Sun bambanta yanzu, don haka ba a yi wa kowane zaɓi alama ba. Zaɓinka zai shafi duka.",
   "setup.junction.unselect": "Cire {name} daga zaɓi",
   "setup.junction.clear": "Share zaɓi",
-  "setup.junction.more": "Danna ƙarin mahaɗu tare da Shift don saita da yawa a lokaci ɗaya.",
+  "setup.junction.more": "Taɓa ƙarin mahaɗu don saita da yawa a lokaci ɗaya.",
   "setup.junction.listTitle": "Mahaɗun da aka saita · {count}",
   "setup.junction.listEmpty":
     "Babu tukuna. Daga zuƙowa {zoom}, taɓa mahaɗa don saita fitilunta, alamun tsayawa ko mashigai.",

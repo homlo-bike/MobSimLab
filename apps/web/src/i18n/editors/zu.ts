@@ -538,7 +538,7 @@ export const editorsZu = {
   "rail.takeover.title": "Ujantshi we-OSM",
   "rail.takeover.loading": "Iyafunda ojantshi…",
   "rail.takeover.noImport":
-    "Iphrojekthi ayikabi nokungenisa kwe-OpenStreetMap. Qala ungenise idatha yemephu yendawo yephrojekthi.",
+    "Akukho zitimela ezikwazile ukufundwa. Iphrojekthi ayinakho ukungenisa kwe-OpenStreetMap, futhi indawo yayo ayikho noma inkulu kakhulu (ngaphezu kuka-km² 10,000) ukuyifunda ngqo. Dweba indawo yephrojekthi, noma ungenise idatha yayo yemephu kokuthi Idatha yemephu.",
   "rail.takeover.status": "Isimo",
   "rail.takeover.kind": "Uhlobo",
   "rail.takeover.kind.rail": "Ujantshi",
@@ -669,7 +669,7 @@ export const editorsZu = {
   "street.points": "Amaphoyinti omzila",
   "street.waitingForStreets":
     "Ulayini olondoloziwe uboniswa njengoba walondolozwa. Ungashintshwa uma imigwaqo ezungezile isilayishiwe.",
-  "street.noPoints": "Awekho amaphoyinti okwamanje. Khetha Engeza amaphoyinti bese uchofoza umgwaqo.",
+  "street.noPoints": "Awekho amaphoyinti okwamanje. Khetha Engeza amaphoyinti bese uthepha umgwaqo.",
   "street.viaN": "Iphoyinti lokudlula {n}",
   "street.end": "ukuphela",
   "street.pointName": "Igama lephoyinti {n}",
@@ -773,10 +773,10 @@ export const editorsZu = {
   "street.tool.add": "Engeza amaphoyinti",
   "street.tool.depot": "Idepho lamabhasi",
   "street.hint.select":
-    "Donsa iphoyinti ukuze ulihambise; umzila uyabalwa kabusha. Chofoza iphoyinti ukuze ulihlele kuphaneli.",
+    "Donsa iphoyinti ukuze ulihambise; umzila uyabalwa kabusha. Thepha iphoyinti ukuze ulihlele kuphaneli.",
   "street.hint.add":
-    "Chofoza umgwaqo ukuze wengeze iphoyinti elilandelayo. Chofoza umugqa ukuze ufake iphoyinti phakathi kwamabili.",
-  "street.hint.depot": "Chofoza umgwaqo osesangweni ledepho.",
+    "Thepha umgwaqo ukuze wengeze iphoyinti elilandelayo. Thepha umugqa ukuze ufake iphoyinti phakathi kwamabili.",
+  "street.hint.depot": "Thepha umgwaqo osesangweni ledepho.",
   "street.defaultName": "Umugqa 1",
   "street.vehicle": "Imoto",
   "street.vehicleTypical": "I-{mode} evamile (okucatshangwayo)",
@@ -976,8 +976,7 @@ export const editorsZu = {
     "Okwamanje ziyahlukahluka, ngakho akukho okukhethwe kumakiwe. Ukukhetha kwakho kuzosebenza kuzo zonke.",
   "setup.junction.unselect": "Susa {name} ekukhetheni",
   "setup.junction.clear": "Sula ukukhetha",
-  "setup.junction.more":
-    "Cindezela u-Shift bese uchofoza ezinye izimpambano ukuze ulungise eziningi ngesikhathi esisodwa.",
+  "setup.junction.more": "Thepha ezinye izimpambano ukuze ulungise eziningi ngesikhathi esisodwa.",
   "setup.junction.listTitle": "Izimpambano ezilungisiwe · {count}",
   "setup.junction.listEmpty":
     "Akukabi khona. Kusukela ku-zoom {zoom}, thepha impambanomgwaqo ukuze usethe amarobhothi ayo, izimpawu zokuma noma izindawo zokuwela.",

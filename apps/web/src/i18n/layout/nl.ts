@@ -13,7 +13,7 @@ export const layoutNl: Record<keyof typeof layoutEn, string> = {
   "layout.rail.joined": "De sporen zijn samengevoegd tot spoor {a}.",
   "layout.rail.changeoverOnEnd":
     "Een systeemovergang ligt op een spooreinde: klik op het einde van een spoor.",
-  "layout.setup.latchHint": "Klik om te selecteren, klik opnieuw om te deselecteren.",
+  "layout.setup.latchHint": "Tik om te selecteren, tik nogmaals om te deselecteren.",
   "layout.reg.searchButton": "Zoeken",
   "layout.reg.searching": "Zoeken naar ‘{query}’…",
   "layout.acc.osmTitle": "Plaatsen uit OpenStreetMap",
@@ -21,7 +21,7 @@ export const layoutNl: Record<keyof typeof layoutEn, string> = {
   "layout.acc.pointsTitle": "Uw punten",
   "layout.acc.pointsHint": "Voeg plaatsen toe die op de kaart ontbreken, met wat ze zijn.",
   "layout.acc.addPoint": "Punt toevoegen",
-  "layout.acc.placing": "Klik op de plaats op de kaart.",
+  "layout.acc.placing": "Tik op de plek op de kaart.",
   "layout.acc.newPoint": "Nieuw punt",
   "layout.acc.category": "Wat het is",
   "layout.acc.description": "Beschrijving",

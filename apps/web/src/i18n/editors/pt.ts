@@ -529,7 +529,7 @@ export const editorsPt = {
   "rail.takeover.title": "Via OSM",
   "rail.takeover.loading": "A ler as ferrovias…",
   "rail.takeover.noImport":
-    "O projeto ainda não tem uma importação do OpenStreetMap. Importe primeiro os dados do mapa da área do projeto.",
+    "Não foi possível ler nenhuma ferrovia. O projeto não tem importação do OpenStreetMap e a sua área falta ou é grande demais (mais de 10 000 km²) para as ler em tempo real. Desenhe a área do projeto ou importe os seus dados do mapa em Dados do mapa.",
   "rail.takeover.status": "Estado",
   "rail.takeover.kind": "Tipo",
   "rail.takeover.kind.rail": "Ferrovia",
@@ -651,7 +651,7 @@ export const editorsPt = {
   "street.points": "Pontos do percurso",
   "street.waitingForStreets":
     "A linha salva é mostrada como foi salva. Ela pode ser alterada quando as ruas ao redor forem carregadas.",
-  "street.noPoints": "Ainda sem pontos. Escolha Adicionar ponto e clique em uma rua.",
+  "street.noPoints": "Ainda não há pontos. Escolha Adicionar ponto e toque numa rua.",
   "street.viaN": "Ponto de passagem {n}",
   "street.end": "terminal",
   "street.pointName": "Nome do ponto {n}",
@@ -755,10 +755,10 @@ export const editorsPt = {
   "street.tool.add": "Adicionar ponto",
   "street.tool.depot": "Garagem de ônibus",
   "street.hint.select":
-    "Arraste um ponto para movê-lo; o trajeto é recalculado. Clique em um ponto para editá-lo no painel.",
+    "Arraste um ponto para movê-lo; a rota é recalculada. Toque num ponto para editá-lo no painel.",
   "street.hint.add":
-    "Clique em uma rua para adicionar o próximo ponto. Clique na linha para inserir um ponto entre dois outros.",
-  "street.hint.depot": "Clique na rua no portão da garagem.",
+    "Toque numa rua para adicionar o próximo ponto. Toque na linha para inserir um ponto entre outros dois.",
+  "street.hint.depot": "Toque na rua junto ao portão da garagem.",
   "street.defaultName": "Linha 1",
   "street.vehicle": "Veículo",
   "street.vehicleTypical": "{mode} típico (suposição)",
@@ -958,7 +958,7 @@ export const editorsPt = {
     "Agora diferem, por isso nenhuma opção está marcada. A sua escolha vale para todos.",
   "setup.junction.unselect": "Desmarcar {name}",
   "setup.junction.clear": "Limpar a seleção",
-  "setup.junction.more": "Shift-clique em mais cruzamentos para configurar vários de uma vez.",
+  "setup.junction.more": "Toque em mais cruzamentos para configurar vários de uma vez.",
   "setup.junction.listTitle": "Cruzamentos configurados · {count}",
   "setup.junction.listEmpty":
     "Nenhum ainda. A partir do zoom {zoom}, toque num cruzamento para definir seus semáforos, placas de pare ou travessias.",

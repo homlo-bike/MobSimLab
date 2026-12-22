@@ -497,7 +497,7 @@ export const editorsIg = {
   "rail.takeover.title": "Ụzọ ígwè OSM",
   "rail.takeover.loading": "Na-agụ ụzọ ụgbọ oloko…",
   "rail.takeover.noImport":
-    "Ọrụ ahụ enwebeghị data OpenStreetMap ebubatara. Buru ụzọ bubata data maapụ nke ógbè ọrụ ahụ.",
+    "Enweghị ike ịgụ ụzọ ụgbọ oloko ọ bụla. Ọrụ ahụ enweghị mbubata OpenStreetMap, mpaghara ya adịghị ma ọ bụ buru oke ibu (karịa km² 10,000) ịgụ ozugbo. Sere mpaghara ọrụ ahụ, ma ọ bụ bubata data maapụ ya na Data maapụ.",
   "rail.takeover.status": "Ọnọdụ",
   "rail.takeover.kind": "Ụdị",
   "rail.takeover.kind.rail": "Ụzọ ụgbọ oloko",
@@ -921,7 +921,7 @@ export const editorsIg = {
   "setup.junction.differ": "Ha dị iche ugbu a, ya mere ọ dịghị nhọrọ akara. Nhọrọ gị ga-emetụta ha niile.",
   "setup.junction.unselect": "Wepụ {name} na nhọrọ",
   "setup.junction.clear": "Hichapụ nhọrọ",
-  "setup.junction.more": "Jiri Shift pịa nkwụkọ ụzọ ndị ọzọ iji hazie ọtụtụ n'otu oge.",
+  "setup.junction.more": "Pịa nkwụkọ ụzọ ndị ọzọ iji hazie ọtụtụ n'otu oge.",
   "setup.junction.listTitle": "Nkwụkọ ụzọ ahaziri · {count}",
   "setup.junction.listEmpty":
     "Ọ dịbeghị. Site na mbugharị {zoom}, pịa nkwụkọ iji tọọ ọkụ ya, akara nkwụsị ma ọ bụ ebe ngafe ya.",

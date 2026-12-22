@@ -211,6 +211,8 @@ export const am: Messages = {
   "new.copyWhich": "የሚቀዳው ፕሮጀክት",
   "new.modes": "ለመጠቀም ያቀዷቸው የትራንስፖርት ዓይነቶች",
   "new.modesNote": "ይህ የትኞቹ የንድፍ ደንቦች እና ተሽከርካሪዎች እንደሚጫኑ ብቻ ያዘጋጃል። በማንኛውም ጊዜ ተጨማሪ ዓይነቶችን ያክሉ።",
+  "new.areaNeeded": "ፕሮጀክት ከመፈጠሩ በፊት ቦታ ያስፈልገዋል።",
+  "new.areaFailed": "ፕሮጀክቱ ተፈጥሯል፣ ግን ቦታው ሊቀመጥ አልቻለም፦ {reason}። እንደገና ይሞክሩ።",
   "new.create": "ፍጠር እና ክፈት",
 
   "mode.street": "በመንገዶች ላይ",
