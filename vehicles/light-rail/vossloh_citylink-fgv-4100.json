@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7807-9383-74ed3b1c7e80",
+  "legacyId": "vossloh-citylink-fgv-4100",
+  "name": "Vossloh Citylink (FGV Alicante 4100 series)",
+  "manufacturer": "Vossloh",
+  "builder": "Vossloh",
+  "model": "Citylink",
+  "variant": "FGV Alicante 4100 series",
+  "family": "Stadler Citylink",
+  "manufacturerCountry": "Spain",
+  "type": "tram-train",
+  "mode": "light_rail",
+  "yearIntroduced": 2007,
+  "operators": [
+    "Ferrocarrils de la Generalitat Valenciana (TRAM d'Alacant)"
+  ],
+  "length": {
+    "value": 37.01,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "Width is not published for the 4100 series. The Mallorca Citylink, built by Vossloh to largely the same metre-gauge design, is 2.55 m wide; that width is used."
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
+      ]
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-vossloh-citylink"
+      ]
+    }
+  },
+  "seats": {
+    "value": 99,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
+    ]
+  },
+  "standingQuoted": {
+    "value": 204,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
+    ]
+  },
+  "standingArea": {
+    "value": 51.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
+    ],
+    "rationale": "204 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 34.0,
+    "central": 51.0,
+    "high": 68.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 303,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
+    ]
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
+    ]
+  },
+  "power": {
+    "value": 840,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-750v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
+    ]
+  },
+  "trackGauge": {
+    "value": 1000,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-vossloh-citylink"
+    ]
+  },
+  "costRecords": [
+    {
+      "item": "order of 9 trainsets",
+      "value": 46000000,
+      "currency": "EUR",
+      "priceBaseYear": 2003,
+      "region": "Alicante, Spain",
+      "note": "Contract value for nine trainsets as announced by Alstom in April 2003, before Vossloh took over the Albuixech factory and the order.",
+      "sources": [
+        "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
+      ]
+    }
+  ],
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Nine single-system metre-gauge tram-trains ordered from Alstom in 2003 and built by Vossloh after it took over the Albuixech factory; in service since July 2007. Seats and standing places are the 2003 order figures (99 + 204 = 303); FGV's fleet page quotes 315 passengers and a mass of 57 t without saying whether empty. Body width is not published for this series; the 2.55 m of Vossloh's metre-gauge Citylink (Mallorca) is used.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

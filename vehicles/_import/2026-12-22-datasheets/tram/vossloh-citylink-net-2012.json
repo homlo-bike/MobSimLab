@@ -1,0 +1,80 @@
+{
+  "id": "vossloh-citylink-net-2012",
+  "mode": "tram",
+  "category": "tram_low_floor",
+  "name": "Citylink",
+  "variant": "VBK NET 2012",
+  "family": "Stadler Citylink",
+  "producer": "Vossloh",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2014,
+  "dimensions": {
+    "lengthM": 37.2,
+    "widthM": 2.65,
+    "heightM": 3.655,
+    "emptyWeightT": 58,
+    "grossWeightT": 83,
+    "floorHeightMm": 345,
+    "minCurveRadiusM": 22
+  },
+  "consist": {
+    "cars": 3,
+    "bidirectional": false
+  },
+  "doors": {
+    "doorsPerSide": 5,
+    "doorWidthMm": 1300
+  },
+  "capacity": {
+    "seated": 106,
+    "standing": 166
+  },
+  "performance": {
+    "maxSpeedKmh": 80,
+    "tractionPowerKw": 500,
+    "accelerationMs2": 0.6,
+    "decelerationMs2": 1.6
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_750"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Verkehrsbetriebe Karlsruhe"
+  ],
+  "sources": [
+    {
+      "url": "https://www.vbk.info/fileadmin/user_upload/vbk/Dateien/Service/VBK_Broschuere_Citylink.pdf",
+      "title": "Citylink – Die Niederflur-Stadtbahn für Karlsruhe",
+      "publisher": "Verkehrsbetriebe Karlsruhe",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the document, 2026-12-22.",
+      "fields": [
+        "dimensions",
+        "consist",
+        "doors",
+        "capacity.seated",
+        "capacity.standing",
+        "performance",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm"
+      ]
+    }
+  ],
+  "quality": {
+    "capacity": {
+      "kind": "published"
+    }
+  },
+  "notes": "Unidirectional low-floor light rail car (with a shunting cab at the rear) ordered in October 2011, approved under BOStrab and EBO for the Karlsruhe city network and the S1/S11 railway lines. Seats are 'up to 106' and standing places 166, quoted without a density. Motor power 4 x 125 kW. Boarding height 345 mm (34 cm platforms), low-floor share over 80 %. Empty mass 58 t, 83 t with exceptional load.",
+  "livery": null
+}
