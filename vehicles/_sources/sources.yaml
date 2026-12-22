@@ -569,6 +569,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-skoda-30-tr-sor-vehicle-type
+  title: Škoda 30 Tr SOR (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-30-tr-sor-vehicle-type-description
   title: Škoda 30 Tr SOR – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -794,6 +804,16 @@
   kind: primary
   note: Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this
     environment. imhd.sk gives the same 6 005 mm wheelbase for the Prešov buses.
+- id: man-truck-bus-man-lion-s-city-e-brochure
+  title: MAN Lion's City E brochure
+  publisher: MAN Truck & Bus
+  url: https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
 - id: mercedes-benz-buses-the-ecitaro-technical-data-and-equipment
   title: The eCitaro. Technical data and equipment at a glance.
   publisher: Mercedes-Benz Buses (Daimler Buses)
@@ -1172,6 +1192,16 @@
   title: 'Technical details: Solaris Urbino 12 electric (UITP 2023)'
   publisher: Solaris Bus & Coach
   url: https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: solaris-bus-coach-technical-details-solaris-urbino-18-elec
+  title: 'Technical details: Solaris Urbino 18 electric (Busworld 2023)'
+  publisher: Solaris Bus & Coach
+  url: https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_10_06_BUSWORLD/Technical_details_Solaris_Urbino_18_electric.pdf
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-22'
@@ -1770,10 +1800,10 @@
   url: https://en.wikipedia.org/wiki/BYD_K_series
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: wp-china-railway-cr400af
   title: China Railway CR400AF
   publisher: Wikipedia
@@ -2344,6 +2374,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: yutong-zk6128bevg-europe
+  title: ZK6128BEVG (Europe)
+  publisher: Yutong
+  url: https://cdnsrc-men.yutong.com/products/ZK6128BEVG-europe.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: zhengzhou-yutong-bus-ic12e
   title: IC12E
   publisher: Zhengzhou Yutong Bus Co., Ltd.

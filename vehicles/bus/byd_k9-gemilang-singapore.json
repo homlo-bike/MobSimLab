@@ -61,6 +61,24 @@
       "sources": [
         "land-transport-guru-byd-k9-gemilang"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.7,
+            8.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "land-transport-guru-byd-k9-gemilang"
+      ],
+      "rationale": "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
     }
   },
   "doorsPerSide": {

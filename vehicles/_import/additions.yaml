@@ -81,6 +81,19 @@ higer-azure-12:
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
   rationale: Seating 39 + 3 folding seats; passenger capacity 70. The distributor Harris Group also quotes 42 seated.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "The distributor page leaves the wheelbase blank. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.6]}
+  source:
+    url: "https://higer.ie/higer-range/azure-12/"
+    title: "Azure 12"
+    publisher: "Higer Ireland (distributor)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 yutong-e12:
 - field: seats
   value: 33
@@ -96,6 +109,19 @@ yutong-e12:
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
   rationale: Seats 32 + 1 per the manufacturer's specification. UK-market E12s are reported with 39 seats and 70
     places.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.17, wheels: [2.7, 8.7]}
+  source:
+    url: "https://cdnsrc-men.yutong.com/products/ZK6128BEVG-europe.shtml"
+    title: "ZK6128BEVG (Europe)"
+    publisher: "Yutong"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 yutong-ic12e:
 - field: seats
   value: 61
@@ -797,6 +823,34 @@ bombardier-london-s8-stock-8-car:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
+byd-k8-japan:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "10.5 m Japanese K8. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 10.5, wheels: [2.3, 7.6]}
+  source:
+    url: "https://en.wikipedia.org/wiki/BYD_K_series"
+    title: "BYD K series"
+    publisher: "Wikipedia"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+byd-k9-gemilang-singapore:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.0, wheels: [2.7, 8.8]}
+  source:
+    url: "https://landtransportguru.net/byd-k9-gemilang/"
+    title: "BYD K9 (Gemilang)"
+    publisher: "Land Transport Guru"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 caf-class-195-0:
 - field: consist.sections
   unit: m
@@ -1155,6 +1209,20 @@ karsan-e-jest:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
+king-long-xmq6127:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 12.0, wheels: [2.6, 8.6]}
+  source:
+    url: "https://www.chinabuses.com/english/spotlight/kinglong005.htm"
+    title: "XMQ6127 to be launched in the UK"
+    publisher: "ChinaBuses.com"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
 man-lions-city-12c-presov:
 - field: consist.sections
   unit: m
@@ -1170,6 +1238,37 @@ man-lions-city-12c-presov:
     kind: "primary"
     checked_via: "search-snippet"
     note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment. imhd.sk gives the same 6 005 mm wheelbase for the Prešov buses."
+man-lions-city-18-magdeburg:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Axle and joint positions read off the reviewed side view, which was redrawn to the side view of the Lion's City 18 E, which has the same body, scaled to 18.04 m."
+  value:
+  - {length: 9.0, wheels: [2.72, 7.92], joint: articulation}
+  - {length: 7.54, wheels: [4.16]}
+  source:
+    url: "https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf"
+    title: "MAN Lion's City E brochure"
+    publisher: "MAN Truck & Bus"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
+mercedes-benz-capacity:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "This is the first CapaCity (O 530 GL, 19 540 mm). The current CapaCity data sheet (19 725 mm: 2 805 mm front overhang, 5 900 / 5 990 / 1 600 mm wheelbases) is a longer later model and was not used. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 9.5, wheels: [2.7, 8.545], joint: articulation}
+  - {length: 8.94, wheels: [3.935, 5.535]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/428/Mercedes-Benz-CapaCity"
+    title: "Mercedes-Benz CapaCity (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 mercedes-benz-citaro-c2-k-poprad:
 - field: consist.sections
   unit: m
@@ -1212,6 +1311,20 @@ mercedes-benz-ecitaro-zvb:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
+mercedes-benz-sprinter-416-cdi-minibus:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 6.59, wheels: [1.0, 5.025]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/219/Mercedes-Benz-Sprinter"
+    title: "Mercedes-Benz Sprinter (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 otokar-e-kent-c-12:
 - field: consist.sections
   unit: m
@@ -1227,6 +1340,21 @@ otokar-e-kent-c-12:
     kind: "primary"
     checked_via: "direct"
     note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
+otokar-kent-c-18-75:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 10.15, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 8.05, wheels: [4.64]}
+  source:
+    url: "https://imhd.sk/ba/popis-typu-vozidla/997/Otokar-Kent-C-18-75"
+    title: "Otokar Kent C 18,75 (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 scania-citywide-lf-12-cng-zvolen:
 - field: consist.sections
   unit: m
@@ -1402,6 +1530,20 @@ skoda-26-tr-solaris-zilina:
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
+skoda-30-tr-sor:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Wheelbase 6 180 mm on a 12 180 mm body; the front overhang (2.45 m) is read off the side view redrawn by the bus drawing work."
+  value:
+  - {length: 12.18, wheels: [2.45, 8.63]}
+  source:
+    url: "https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR"
+    title: "Škoda 30 Tr SOR (vehicle type)"
+    publisher: "imhd.sk (Slovak public transport fleet database)"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
 solaris-urbino-12-electric-stoag:
 - field: consist.sections
   unit: m
@@ -1426,6 +1568,21 @@ solaris-urbino-12-hydrogen:
   source:
     url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf"
     title: "Technical details: Solaris Urbino 12 electric (UITP 2023)"
+    publisher: "Solaris Bus & Coach"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+solaris-urbino-18-gen4:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2.70 m, wheelbases 5.90 m and 6.00 m, rear overhang 3.40 m. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
+  value:
+  - {length: 9.65, wheels: [2.7, 8.6], joint: articulation}
+  - {length: 6.85, wheels: [3.45]}
+  source:
+    url: "https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_10_06_BUSWORLD/Technical_details_Solaris_Urbino_18_electric.pdf"
+    title: "Technical details: Solaris Urbino 18 electric (Busworld 2023)"
     publisher: "Solaris Bus & Coach"
     accessed: "2026-12-22"
     kind: "primary"
@@ -1635,3 +1792,17 @@ yutong-t15e:
     kind: "primary"
     checked_via: "search-snippet"
     note: "Read through a search-result extract, 2026-12-22."
+yutong-u12dd:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
+  value:
+  - {length: 11.98, wheels: [2.5, 8.0, 9.4]}
+  source:
+    url: "https://en.yutong.com/products/U12DD.shtml"
+    title: "U12DD"
+    publisher: "Yutong"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"

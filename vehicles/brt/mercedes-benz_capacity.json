@@ -79,6 +79,32 @@
       "sources": [
         "imhd-sk-mercedes-benz-capacity-vehicle-type-desc"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.5,
+          "wheels": [
+            2.7,
+            8.545
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.94,
+          "wheels": [
+            3.935,
+            5.535
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "imhd-sk-mercedes-benz-capacity-vehicle-type-desc"
+      ],
+      "rationale": "This is the first CapaCity (O 530 GL, 19 540 mm). The current CapaCity data sheet (19 725 mm: 2 805 mm front overhang, 5 900 / 5 990 / 1 600 mm wheelbases) is a longer later model and was not used. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
     }
   },
   "doorsPerSide": {
