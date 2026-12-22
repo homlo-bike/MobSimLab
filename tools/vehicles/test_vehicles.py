@@ -151,10 +151,18 @@ def test_non_wikipedia_link_fails(repo: Path) -> None:
     assert any("wikipedia" in p for p in check.check(repo))
 
 
+SCHEMATIC = {
+    "author": "Homlo",
+    "licence": "CC-BY-4.0",
+    "references": ["https://example.org/photo"],
+    "review": {"result": "approved", "date": "2026-12-22", "rounds": 1},
+}
+
+
 def test_schematic_must_exist_and_match(repo: Path) -> None:
     f = first(repo)
     svg = f"vehicles/_schematics/{f.stem}.svg"
-    edit(f, lambda r: r.update(schematic={"file": svg, "author": "Homlo", "licence": "CC-BY-4.0"}))
+    edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg}))
     assert any("does not exist" in p for p in check.check(repo))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)
     rec = json.loads(f.read_text(encoding="utf-8"))
@@ -170,10 +178,17 @@ def test_schematic_must_exist_and_match(repo: Path) -> None:
     assert not any("schematic" in p for p in check.check(repo))
 
 
+def test_schematic_needs_an_approved_review(repo: Path) -> None:
+    f = first(repo)
+    unreviewed = {k: v for k, v in SCHEMATIC.items() if k != "review"}
+    edit(f, lambda r: r.update(schematic=unreviewed | {"file": f"vehicles/_schematics/{f.stem}.svg"}))
+    assert any("review" in p for p in check.check(repo))
+
+
 def test_schematic_svg_follows_the_spec(repo: Path) -> None:
     f = first(repo)
     svg = f"vehicles/_schematics/{f.stem}.svg"
-    edit(f, lambda r: r.update(schematic={"file": svg, "author": "Homlo", "licence": "CC-BY-4.0"}))
+    edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg}))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)
     bad = (
         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'>"

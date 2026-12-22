@@ -22,9 +22,11 @@ be compared at the same scale.
   3 700 (metro) or 4 000 (other trains) and say so in the note (below).
 - Rail top or road surface is the bottom edge (y = height). Wheels touch it. Nothing is drawn outside the
   viewBox: a lowered pantograph, roof equipment or trolley poles stay within `height`.
-- Cab A (or the bus front) on the **left**, so the vehicle runs to the left. The near side is shown:
-  for buses, the side with the passenger doors in a right-hand-traffic country unless the vehicle is
-  built for left-hand traffic.
+- **Rail vehicles:** cab A on the **left**.
+- **Road vehicles:** drawn from the **door (kerb) side**, the side passengers board from. A vehicle built
+  for right-hand traffic therefore faces **right** (front at the right edge); one built for left-hand
+  traffic (UK, Ireland, Hong Kong, Singapore, Japan, …) faces **left**. A bus never shows doors on its
+  driver's side.
 - Draw the **whole unit** as the catalogue lists it (all cars of a 16-car train), to scale. The app
   scrolls long trains sideways; it never stretches a drawing.
 
@@ -75,7 +77,8 @@ Flat, simplified side elevation, like a fleet diagram. Same look for every vehic
   gradients or filters.
 - Every `id` starts with the file name, for example `skoda_15t-forcity-prague-c0`, so drawings stay
   correct when several are put on one page.
-- Transparent background: the app sets the drawing on a light panel in both light and dark themes.
+- Transparent background: the app sets the drawing on the panel colour of the current theme (light or
+  dark), with a ground line under the wheels, so the outline and running gear must read on both.
 - Allowed elements only: `svg`, `title`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`,
   `polyline`, `polygon`, `defs`, `clipPath`, `use`. No `script`, `image`, `foreignObject`, `style`,
   `text`, event attributes or links to other files.
@@ -88,6 +91,40 @@ Most drawings mix measured values with guesses. The drawing itself does not mark
 "Door, bogie and window positions and the livery are assumed; section lengths estimated from photos."
 The note is kept with the catalogue for reviewers; the app does not show it.
 
+## Visual review
+
+No drawing is registered until a reviewer has approved it. The reviewer is not the one who drew it (another
+person, or a separate Claude session or subagent given only the files below, not the drawer's reasoning).
+
+1. **Render.** `node tools/vehicles/review_sheets.mjs <out-dir> <vehicle-id> …` writes one PNG per drawing:
+   the drawing at 40 px per metre, the same at the app's scale on a light and a dark panel, and the
+   catalogue facts it must match.
+2. **Gather references.** At least one published page that shows the real vehicle from the side: a photo
+   (Wikimedia Commons, the operator, the manufacturer), a data sheet or a dimensioned diagram. Look at it;
+   never trace or copy it. List the pages in `references`.
+3. **Check.** The reviewer looks at the sheet and the references and marks each item pass or fail:
+
+   | # | Item |
+   |---|------|
+   | 1 | Direction and side: rail cab A left; road vehicles from the door side, facing the right way for their traffic side |
+   | 2 | Length, height and proportions match the facts; nothing clipped at the edges |
+   | 3 | Number of cars, sections and articulations, and where the joints sit |
+   | 4 | Passenger doors: count per side as in `doorsPerSide`, and their positions and widths (single or double) as in the references |
+   | 5 | Running gear: number and position of axles, bogies or wheels (Jacobs bogies under joints, a bus's axles under the right sections) |
+   | 6 | Cab or front shape: flat, raked, rounded or a long nose, as in the references |
+   | 7 | Windows: band height and rough number of bays; windscreen |
+   | 8 | Roof and power equipment: pantograph(s), trolley poles, roof batteries or tanks, exhaust, as the energy source needs |
+   | 9 | Floor height: door thresholds at `floorHeight`; low-floor vs high-floor look |
+   | 10 | Style: spec colours, `line-colour` on the body, no text, reads well on both panels |
+
+4. **Decide.** Approve only when every item passes. Any fail: write what is wrong, redraw, render again and
+   review again. After three rounds without approval, stop and ask Homlo instead of registering it.
+5. **Record.** Add `references` and `review` (`result: approved`, the date, the number of rounds) to the
+   `schematic` record. `check.py` fails a drawing without them.
+
+When a reference photo cannot be opened (some sites refuse automated downloads), the reviewer uses the
+other references and says in the `note` which items were checked against text only.
+
 ## Registering a drawing
 
 Point the vehicle at the file with a `schematic` record:
@@ -98,7 +135,9 @@ Point the vehicle at the file with a `schematic` record:
   "author": "MobSimLab contributors",
   "licence": "CC-BY-4.0",
   "created": "2026-12-22",
-  "note": "Section lengths, door and bogie positions, pantograph place and livery are assumed."
+  "note": "Section lengths, door and bogie positions, pantograph place and livery are assumed.",
+  "references": ["https://en.wikipedia.org/wiki/%C5%A0koda_15_T"],
+  "review": { "result": "approved", "date": "2026-12-22", "rounds": 2 }
 }
 ```
 
@@ -106,6 +145,7 @@ Point the vehicle at the file with a `schematic` record:
   `vehicles/_import/schematics.yaml` under the `legacyId`, then run `python tools/vehicles/convert.py`
   so the JSON picks it up. Keep the file sorted by `legacyId` to keep merges small.
 - Hand-written vehicles: put the record in the JSON file.
+- Register only after the visual review has approved the drawing (above).
 - Then run the check:
 
   ```sh

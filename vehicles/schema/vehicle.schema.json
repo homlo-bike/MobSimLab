@@ -216,7 +216,7 @@
     "schematic": {
       "description": "Hand-drawn side view used instead of the one generated from the geometry fields. Optional; without it the app draws the vehicle from length, consist, doors and livery.",
       "type": "object",
-      "required": ["file", "author", "licence"],
+      "required": ["file", "author", "licence", "references", "review"],
       "additionalProperties": false,
       "properties": {
         "file": {
@@ -227,7 +227,24 @@
         "author": { "type": "string", "minLength": 1 },
         "licence": { "const": "CC-BY-4.0" },
         "created": { "type": "string", "format": "date" },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "references": {
+          "description": "Pages the drawing was checked against (photos, data sheets, articles); looked at, never traced or copied.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https://\\S+$" }
+        },
+        "review": {
+          "description": "Visual review (vehicles/_schematics/README.md): approved by a reviewer who did not draw it.",
+          "type": "object",
+          "required": ["result", "date", "rounds"],
+          "additionalProperties": false,
+          "properties": {
+            "result": { "const": "approved" },
+            "date": { "type": "string", "format": "date" },
+            "rounds": { "type": "integer", "minimum": 1 }
+          }
+        }
       }
     },
     "notes": { "type": "string" },
