@@ -299,6 +299,9 @@ export const de: Messages = {
   "session.staleToken":
     "Ihre Änderungen werden nicht mehr gespeichert, weil der Server neu gestartet wurde, während diese Seite offen war. Laden Sie die Seite neu, um weiterzuarbeiten.",
   "session.reload": "Seite neu laden",
+  "update.ready":
+    "MobSimLab wurde aktualisiert, während diese Seite geöffnet war. Laden Sie die Seite neu, um die neue Version zu nutzen.",
+  "update.later": "Später",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} hat {drawing} gespeichert, während Sie daran gearbeitet haben. Welche Fassung soll das Projekt behalten?",

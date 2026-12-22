@@ -288,6 +288,8 @@ export const en = {
   "session.staleToken":
     "Your changes are no longer being saved because the server restarted while this page was open. Reload the page to keep working.",
   "session.reload": "Reload page",
+  "update.ready": "MobSimLab was updated while this page was open. Reload the page to use the new version.",
+  "update.later": "Later",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} saved the {drawing} while you were changing it. Which one should the project keep?",
   "save.someone": "Someone else",
