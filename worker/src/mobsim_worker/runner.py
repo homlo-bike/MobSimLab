@@ -7,6 +7,7 @@ before the job, so the API never shows a finished job with an open run.
 
 from __future__ import annotations
 
+import gzip
 import json
 import threading
 import time
@@ -20,6 +21,7 @@ from psycopg.types.json import Jsonb
 from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles
+from mobsim_worker.jobs.dwells import plan_dwells, with_stop_dwells
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
 
@@ -214,7 +216,7 @@ def _simulation(
     them, all when it is missing), then those only the demand model's zones need; the road simulator takes the
     first, the demand model all.
     """
-    from mobsim_worker.jobs.simulation import run_simulation  # noqa: PLC0415
+    from mobsim_worker.jobs.simulation import RIDERSHIP_PART, run_simulation  # noqa: PLC0415
 
     net = json.loads(network or "{}")
     own = json.loads(lines or "{}")
@@ -240,6 +242,28 @@ def _simulation(
         return bytes(row[0]) if row is not None else None
 
     demand = settings.get("demand") or {}
+    # The rail lines the kernels are built from: with the stops' dwells from the Ridership step's riders once
+    # it has run (``jobs/dwells.py``), in place of those the page worked out before.
+    dwell_plan = own.get("dwell_plan")
+    lines_now = {"rail": rail_lines}
+
+    def apply_dwells(found: dict[str, Any]) -> None:
+        if not isinstance(dwell_plan, dict) or not rail_lines:
+            return
+        try:
+            lines_now["rail"] = with_stop_dwells(rail_lines, plan_dwells(dwell_plan, found))
+        except Exception as e:  # noqa: BLE001 - the dwells are extra: the page's stay without them
+            log.warning("simulation_ridership_dwells_failed", run_id=run_id, error=str(e))
+
+    done_before = list((before or {}).get("steps_done") or []) if isinstance(before, dict) else []
+    if "ridership" in done_before and isinstance(dwell_plan, dict):
+        # A run paused after its Ridership step: its riders are in the saved part.
+        try:
+            saved = load_part(RIDERSHIP_PART)
+            if saved:
+                apply_dwells(json.loads(gzip.decompress(saved)))
+        except Exception as e:  # noqa: BLE001 - the dwells are extra: the page's stay without them
+            log.warning("simulation_ridership_dwells_failed", run_id=run_id, error=str(e))
     ridership = None
     if isinstance(bundle, str) and bundle:
 
@@ -259,6 +283,8 @@ def _simulation(
                 },
                 rep,
             )
+            if outcome == "done":
+                apply_dwells(found)
             od = next((f.content for f in files if f.name == "od.omx"), None)
             cars = None
             if outcome == "done" and od is not None:
@@ -279,7 +305,7 @@ def _simulation(
     if settings.get("ridershipNote"):
         sim["ridership_note"] = settings["ridershipNote"]
     return run_simulation(
-        (lambda n, own_lines=None: loader(n, own_lines or rail_lines)) if rail else None,
+        (lambda n, own_lines=None: loader(n, own_lines or lines_now["rail"])) if rail else None,
         rail,
         {**sim, "plan": settings.get("plan"), "params": settings.get("params") or {}},
         reporter,

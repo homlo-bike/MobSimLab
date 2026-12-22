@@ -17564,7 +17564,8 @@
                             "type": "null"
                           }
                         ]
-                      }
+                      },
+                      "dwellPlan": {}
                     },
                     "required": [
                       "kind",

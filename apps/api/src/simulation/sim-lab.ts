@@ -55,3 +55,54 @@ export type SimulationSettings = z.infer<typeof simulationSettings>;
 
 /** Name of a saved part of a simulation: the movement of a day type, a street peak's replay, or its riders. */
 export const replayPart = z.string().regex(/^(movement|road|ridership)-[a-z0-9_]{1,40}$/);
+
+const seconds = z
+  .number()
+  .finite()
+  .min(0)
+  .max(48 * 3600);
+const stationName = z.string().min(1).max(200);
+const span = z.tuple([seconds, seconds]);
+const nonNegative = z.number().finite().min(0).max(1e9);
+
+/**
+ * What the worker works each station's dwell out from once a simulation's Ridership step has run (worker
+ * `jobs/dwells.py`): the page's `simulationDwellPlan`. The worker only does arithmetic on it.
+ */
+export const dwellPlan = z.strictObject({
+  window: z.strictObject({ from_s: seconds, to_s: seconds }),
+  shares: z.strictObject({
+    peak_hour: z.number().finite().min(0).max(1),
+    peak_direction: z.number().finite().min(0).max(1),
+  }),
+  day: z.strictObject({ first_s: seconds, last_s: seconds, peaks: z.array(span).max(10) }),
+  lines: z
+    .array(
+      z.strictObject({
+        id: z.string().min(1).max(100),
+        sequences: z.array(z.array(stationName).max(500)).max(2),
+        loop: z.boolean(),
+        boardings: z.record(stationName, nonNegative).refine((b) => Object.keys(b).length <= 1000),
+        own: z.array(stationName).max(1000),
+        lines_at: z
+          .record(stationName, z.number().int().min(0).max(1000))
+          .refine((b) => Object.keys(b).length <= 1000),
+        train_length_m: z.number().finite().min(0).max(2000),
+        usual_s: nonNegative,
+        model: z.strictObject({
+          door_s: nonNegative,
+          board_s: nonNegative,
+          alight_s: nonNegative,
+          channels_per_100m: nonNegative,
+          peaking: nonNegative,
+        }),
+        first_s: seconds,
+        last_s: seconds,
+        peak_headway_s: nonNegative,
+        offpeak_headway_s: nonNegative,
+        peaks: z.array(span).max(10).optional(),
+      }),
+    )
+    .max(300),
+});
+export type DwellPlan = z.infer<typeof dwellPlan>;
