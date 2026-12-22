@@ -11,9 +11,10 @@ use rail_model::{Dir, PieceId, PlatformId, RouteId};
 
 use super::Planner;
 use crate::blocking::{route_steps, TrainRun};
-use crate::path::{
-    departure_routes, find_path, find_path_costed, stop_at, Candidate, FoundPath, Place,
-};
+use crate::path::{departure_routes, find_path_costed, stop_at, Candidate, FoundPath, Place};
+
+/// How much more a metre of empty run against the way the lines run costs than one with it.
+const AGAINST_FACTOR: f64 = 2.0;
 
 impl<'a> Planner<'a> {
     /// Purpose: candidates with penalties for call `i` of a line direction.
@@ -222,6 +223,25 @@ impl<'a> Planner<'a> {
         })
     }
 
+    /// Purpose: the extra cost of a route for an empty run: the track it runs on against the way
+    /// the lines' trains run there (pieces they pass only the other way), m, times
+    /// [`AGAINST_FACTOR`].
+    pub(super) fn against_cost(&self) -> impl Fn(RouteId) -> f64 + '_ {
+        let ways: HashSet<(PieceId, Dir)> = self.heads.values().flatten().copied().collect();
+        move |r: RouteId| -> f64 {
+            self.m.routes[r as usize]
+                .steps
+                .iter()
+                .filter(|st| {
+                    ways.contains(&(st.piece, st.dir.reverse()))
+                        && !ways.contains(&(st.piece, st.dir))
+                })
+                .map(|st| self.m.pieces[st.piece as usize].length_m())
+                .sum::<f64>()
+                * AGAINST_FACTOR
+        }
+    }
+
     /// Purpose: [`Planner::depot_path`] without the kept answers.
     pub(super) fn find_depot_path(
         &self,
@@ -231,7 +251,8 @@ impl<'a> Planner<'a> {
         end: &[Candidate],
         to_terminal: bool,
     ) -> Option<FoundPath> {
-        let shortest = find_path(self.m, start, &[end.to_vec()], self.p.max_routes)?;
+        let extra = self.against_cost();
+        let shortest = find_path_costed(self.m, start, &[end.to_vec()], self.p.max_routes, &extra)?;
         let last = self.cands[line][e as usize].len() - 1;
         let via: Vec<Place> = (1..last)
             .filter_map(|i| self.memory.get(&(line, e, i)).map(|&p| Place::Platform(p)))
@@ -246,7 +267,7 @@ impl<'a> Planner<'a> {
             };
             let mut calls: Vec<Vec<Candidate>> = part.iter().map(|&p| vec![(p, 0.0)]).collect();
             calls.push(end.to_vec());
-            if let Some(fp) = find_path(self.m, start, &calls, self.p.max_routes) {
+            if let Some(fp) = find_path_costed(self.m, start, &calls, self.p.max_routes, &extra) {
                 if fp.cost <= limit {
                     return Some(fp);
                 }
