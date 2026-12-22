@@ -38,6 +38,8 @@ export interface VehicleGroup {
   ends: LonLat[];
   current: string | null;
   fixed: boolean;
+  /** The dead run on the streets from depots, m, by depot id (the line's `deadRuns` that still hold). */
+  dead_runs?: Record<string, number>;
 }
 
 export interface FleetInput {
@@ -54,7 +56,7 @@ export interface Part {
   /** First vehicle number, from 1. */
   first: number;
   count: number;
-  /** Straight distance from the depot's nearest exit to the group's nearest terminal, m. */
+  /** The dead run from the depot to the group's nearest terminal, m: on the streets, or estimated (Rust `fleet`). */
   dead_run_m: number;
 }
 
@@ -93,6 +95,23 @@ export function lineEnds(line: Pick<SavedStreetLine, "view">): LonLat[] {
 /** Purpose: whether a line takes part: it uses a shared depot (chosen or Auto), not a depot point of its own. */
 function inStep(line: SavedStreetLine): boolean {
   return !line.depot && (!!line.depotId || !!line.depotAuto);
+}
+
+/**
+ * Purpose: a line's dead runs on the streets that still hold: from depots of the project whose exit gates are
+ * where they were when the street line tool routed them.
+ * Output: `{ dead_runs }` by depot id, or nothing when none holds.
+ */
+export function streetDeadRuns(
+  line: Pick<SavedStreetLine, "deadRuns">,
+  depots: readonly SavedDepot[],
+): { dead_runs?: Record<string, number> } {
+  const out: Record<string, number> = {};
+  for (const r of line.deadRuns ?? []) {
+    const d = depots.find((x) => x.id === r.depot);
+    if (d && JSON.stringify(depotGates(d).exits) === JSON.stringify(r.exits)) out[r.depot] = r.m;
+  }
+  return Object.keys(out).length ? { dead_runs: out } : {};
 }
 
 /**
@@ -144,6 +163,7 @@ export function fleetInput(
       ends: lineEnds(line),
       current: line.depotId ?? null,
       fixed: !!line.depotId && !line.depotAuto,
+      ...streetDeadRuns(line, depots),
     });
   });
   // Spares: the Fleet vehicles no line needs.

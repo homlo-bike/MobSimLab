@@ -656,6 +656,24 @@ export function StreetLineEditor({
     }
   }, [gatesKey, ready, run]);
 
+  // The dead run on the streets from each depot the line's vehicle fits, for the depot step to choose the line's
+  // depot by (a depot near in a straight line can be far by road). Again when the line, its terminals' streets
+  // or the depots change.
+  const deadRuns = useMemo(() => {
+    const e = engine.current;
+    if (!ready || !profile || !e?.depotDeadRuns || !view.points.some((p) => p.kind !== "via")) return [];
+    const fit = depots
+      .filter((d) => depotFit(d, { profile, vehicle }) === null)
+      .map((d) => ({ id: d.id, exits: depotGates(d).exits }))
+      .filter((d) => d.exits.length > 0);
+    if (!fit.length) return [];
+    const runs = e.depotDeadRuns(fit);
+    return fit.flatMap((d, i) => {
+      const m = runs[i]?.length_m;
+      return typeof m === "number" ? [{ depot: d.id, exits: d.exits, m: Math.round(m) }] : [];
+    });
+  }, [ready, profile, vehicle, depots, view]);
+
   // "Auto": the depot step's choice (every check, room, the shortest dead run, keeping the line's depot while
   // it has room); without the step, the closest depot the line's vehicle fits, to its first end stop.
   const closest = useMemo(() => {
@@ -682,6 +700,7 @@ export function StreetLineEditor({
           depotAuto: true,
           depotStops: {},
           view,
+          ...(deadRuns.length ? { deadRuns } : {}),
         }
       : null;
   // The step reads the line's vehicles (its timetable) and terminals, and the depots.
@@ -694,6 +713,7 @@ export function StreetLineEditor({
         view.points.filter((p) => p.kind === "end_stop").map((p) => p.lonlat),
         view.points.length > 1,
         depots,
+        deadRuns,
       ])
     : null;
   const pickNow = useRef(pickInput);
@@ -1306,6 +1326,7 @@ export function StreetLineEditor({
             ...(depotStops.out !== undefined && ids.has(depotStops.out) && { out: ids.get(depotStops.out) }),
             ...(depotStops.in !== undefined && ids.has(depotStops.in) && { in: ids.get(depotStops.in) }),
           },
+          ...(deadRuns.length ? { deadRuns } : {}),
         }
       : null;
   // The route goes with the fingerprint of what it was worked out from: as saved while the saved route shows.
@@ -1335,6 +1356,8 @@ export function StreetLineEditor({
           Object.entries(l.rules).filter(([k]) => !(k in (projectRulesNow.current ?? {}))),
         ),
         routedWith: null,
+        // Worked out again from the streets loaded: saved with the line, but not a change of it.
+        deadRuns: null,
       });
     // Opening the tool is not a change; the first state after opening is only saved for a new drawing, for a
     // line that was never routed (one made from an imported GTFS route), or for a line saved before routes had

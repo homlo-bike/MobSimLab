@@ -1,6 +1,6 @@
 //! Scenario tests for the route-point tool on small synthetic street networks.
 
-use street_routing::line::{PointKind, Status, StopDesign, StreetLine};
+use street_routing::line::{DepotGates, PointKind, Status, StopDesign, StreetLine};
 use street_routing::osm::parse_osm_xml;
 use street_routing::profile::{Mode, RoutingRules, VehicleProfile};
 use street_routing::RoadGraph;
@@ -462,6 +462,55 @@ fn end_stops_split_directions_and_depot_trips_are_routed() {
     let end = *v.depot_trips[0].coords.last().unwrap();
     let start = v.legs[0].coords[0];
     assert!((end[0] - start[0]).abs() < 1e-9 && (end[1] - start[1]).abs() < 1e-9);
+}
+
+#[test]
+fn the_dead_run_from_each_depot_is_the_shortest_pull_out_on_the_streets() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 300.0, -5.0, PointKind::Stop);
+    add(&mut line, &g, 600.0, 405.0, PointKind::EndStop);
+    let gate = |x: f64, y: f64| {
+        let (lon, lat) = ll(x, y);
+        vec![[lon, lat]]
+    };
+    let depots = [
+        DepotGates {
+            id: "near".into(),
+            exits: gate(0.0, 500.0),
+        },
+        DepotGates {
+            id: "far".into(),
+            exits: gate(600.0, 610.0),
+        },
+        DepotGates {
+            id: "none".into(),
+            exits: vec![],
+        },
+        DepotGates {
+            id: "off".into(),
+            exits: gate(50_000.0, 50_000.0),
+        },
+    ];
+    let runs = line.depot_dead_runs(&g, &depots);
+    assert_eq!(runs.len(), 4);
+    assert_eq!(runs[0].depot, "near");
+    // The same as the line's own pull-out from that depot, to its nearer terminal.
+    let (lon, lat) = ll(0.0, 500.0);
+    line.set_depot(&g, Some((lon, lat)));
+    let v = line.view(&g);
+    let own = v
+        .depot_trips
+        .iter()
+        .filter(|t| t.kind == "pull_out")
+        .map(|t| t.length_m)
+        .fold(f64::INFINITY, f64::min);
+    assert!((runs[0].length_m.unwrap() - own).abs() < 1e-6);
+    assert!(runs[1].length_m.unwrap() > 0.0);
+    // No exit gate, or a gate off the loaded streets: no dead run.
+    assert_eq!(runs[2].length_m, None);
+    assert_eq!(runs[3].length_m, None);
 }
 
 #[test]

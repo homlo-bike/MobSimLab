@@ -334,6 +334,19 @@ impl StreetLineEditor {
         Ok(self.view())
     }
 
+    /// Purpose: the dead run on the streets from each of several depots to this line (`depots_json`: a
+    /// list of `{id, exits: [[lon, lat]]}`): JSON list of `{depot, length_m}` in the same order, `length_m`
+    /// null where no way was found; an empty list before the streets are loaded.
+    pub fn depot_dead_runs(&self, depots_json: &str) -> Result<String, JsValue> {
+        let Some(g) = self.graph.as_ref() else {
+            return Ok("[]".to_string());
+        };
+        let depots: Vec<street_routing::line::DepotGates> =
+            serde_json::from_str(depots_json).map_err(|e| JsError::new(&e.to_string()))?;
+        serde_json::to_string(&self.line.depot_dead_runs(g, &depots))
+            .map_err(|e| JsError::new(&e.to_string()).into())
+    }
+
     /// Purpose: remove the depot. Returns the view.
     pub fn clear_depot(&mut self) -> Result<String, JsValue> {
         let g = self.graph.as_ref().ok_or_else(not_ready)?;

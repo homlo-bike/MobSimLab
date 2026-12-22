@@ -251,6 +251,11 @@ export interface StreetEngine {
   clearDepot(): LineView;
   /** Depot runs start at the nearest of `exits` and end at the nearest of `entrances` (a shared depot's gates). */
   setDepotGates(exits: LonLat[], entrances: LonLat[]): LineView;
+  /**
+   * The dead run on the streets loaded from each depot to the line: the shortest pull-out from its exit gates
+   * to one of the line's terminals, m (null: no way found, or a gate off the streets loaded). Same order.
+   */
+  depotDeadRuns?(depots: { id: string; exits: LonLat[] }[]): { depot: string; length_m: number | null }[];
   optimise(): LineView;
   setSettings(profile: VehicleProfile, rules: RoutingRules): LineView;
   /**

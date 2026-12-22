@@ -318,6 +318,25 @@ pub struct StationGroupView {
     pub stops: Vec<u32>,
 }
 
+/// A depot that may serve a line: its id and its exit gates, `[lon, lat]`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct DepotGates {
+    /// Depot id.
+    pub id: String,
+    /// Exit gates.
+    #[serde(default)]
+    pub exits: Vec<[f64; 2]>,
+}
+
+/// The dead run from one depot to a line ([`StreetLine::depot_dead_runs`]).
+#[derive(Debug, Clone, Serialize, PartialEq)]
+pub struct DepotDeadRun {
+    /// Depot id.
+    pub depot: String,
+    /// The shortest pull-out on the streets to one of the line's terminals, m; None: no way found.
+    pub length_m: Option<f64>,
+}
+
 /// Non-revenue trip between the depot and a terminal stop.
 #[derive(Debug, Clone, Serialize)]
 pub struct DepotTripView {
@@ -630,6 +649,11 @@ impl StreetLine {
             self.depot = None;
             return;
         }
+        self.depot = Some(self.snap_depot(g, exits, entrances));
+    }
+
+    /// Purpose: a depot's gates snapped to the streets.
+    fn snap_depot(&self, g: &RoadGraph, exits: &[(f64, f64)], entrances: &[(f64, f64)]) -> Depot {
         let gate = |(lon, lat): &(f64, f64)| {
             let click = g.proj.to_xy(*lon, *lat);
             let (candidates, error) = match self.snap(g, click, false) {
@@ -642,10 +666,55 @@ impl StreetLine {
                 error,
             }
         };
-        self.depot = Some(Depot {
+        Depot {
             exits: exits.iter().map(gate).collect(),
             entrances: entrances.iter().map(gate).collect(),
-        });
+        }
+    }
+
+    /// Purpose: the line's terminals: its end stops, else its first stop (indices into its points).
+    fn terminals(&self) -> Vec<usize> {
+        let n = self.points.len();
+        let ends: Vec<usize> = (0..n)
+            .filter(|&i| self.points[i].kind == PointKind::EndStop)
+            .collect();
+        if !ends.is_empty() {
+            return ends;
+        }
+        (0..n)
+            .find(|&i| self.points[i].kind.is_stop())
+            .into_iter()
+            .collect()
+    }
+
+    /// Purpose: the dead run from each of several depots to this line, on the streets: the shortest
+    /// pull-out from the depot's exit gates to one of the line's terminals, as the depot runs are routed
+    /// (the quickest legal way for the line's vehicle). The fleet step chooses the line's depot by it.
+    /// Output: per depot in input order, its id and the length (None: no gate on the loaded streets, or
+    /// no legal way to a terminal).
+    pub fn depot_dead_runs(&self, g: &RoadGraph, depots: &[DepotGates]) -> Vec<DepotDeadRun> {
+        let terminals = self.terminals();
+        depots
+            .iter()
+            .map(|d| {
+                let exits: Vec<(f64, f64)> = d.exits.iter().map(|p| (p[0], p[1])).collect();
+                let length_m = if exits.is_empty() || terminals.is_empty() {
+                    None
+                } else {
+                    let depot = self.snap_depot(g, &exits, &[]);
+                    terminals
+                        .iter()
+                        .map(|&t| self.depot_trip(g, &depot, &self.points[t], true))
+                        .filter(|v| v.status != Status::Error)
+                        .map(|v| v.length_m)
+                        .min_by(f64::total_cmp)
+                };
+                DepotDeadRun {
+                    depot: d.id.clone(),
+                    length_m,
+                }
+            })
+            .collect()
     }
 
     /// Purpose: choose the travel direction at every point for the shortest whole circuit and route all legs.

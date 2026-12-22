@@ -60,6 +60,7 @@ class DepotRun:
     #: run another way, e.g. taken out stuck).
     phase: str = "slot"
     at_last: bool = False
+    last_edge: str = ""  # The last stop's street, kept by name: a reroute changes the route's indices.
     #: Whether the run it is on now has been routed with the traffic (on a junction it waits for a street).
     routed: bool = False
     #: Distance driven (SUMO's odometer) where the measured part of the current run began, and at the last
@@ -138,10 +139,10 @@ class DepotRouter:
                 r.at_last = True
             if not (idx > last or (r.at_last and not stopped)):
                 return
-            r.phase, r.routed = "in", False
+            r.phase, r.routed, r.last_edge = "in", False, str(route[last])
         # Pull-in: measured from the last stop's street to the yard; another way when stuck.
         r.last_m = float(libsumo.vehicle.getDistance(vid))
-        if r.from_m is None and idx > last and on_street:
+        if r.from_m is None and on_street and here != r.last_edge:
             r.from_m = r.last_m
         in_yard = bool(here) and here in self.yard
         if r.in_m is None and r.from_m is not None and in_yard:
