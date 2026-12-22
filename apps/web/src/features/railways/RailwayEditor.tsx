@@ -1,7 +1,7 @@
 import { outsideDrawings } from "../area/outside";
 import { type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -11,10 +11,6 @@ import type { StreetSetup } from "../street-setup/types";
 import {
   autoLeads,
   turnoutFacingBranch,
-  rememberIds,
-  repairAnchors,
-  emptyNetwork,
-  isEmptyDrawing,
   newTrack,
   stationPlaces,
   type LeadRule,
@@ -37,8 +33,6 @@ import { STATION_GROUPING_M } from "../naming/names";
 import { publishPlaces } from "../naming/registry";
 import { joinAtFreeEnds } from "./trackEnds";
 import { mergeAtFreeEnds, mergeTurnout } from "./merges";
-import { RAIL_MODES } from "./modes";
-import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
   RailPanel,
   type NewStationOpts,
@@ -47,7 +41,7 @@ import {
   type RailTool,
 } from "./RailPanel";
 import { RailToolPalette } from "./RailToolPalette";
-import { addLine, removeLine, savable, withLineTrains } from "./serviceLines";
+import { addLine, removeLine, withLineTrains } from "./serviceLines";
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type {
   Anchor,
@@ -84,7 +78,6 @@ import {
   NO_CALENDAR,
   NO_SETUPS,
   NO_STOPS,
-  withNewMode,
 } from "./railEditorDefaults";
 import { RailConsoleMessages } from "./RailConsoleMessages";
 import { useRailPanelActions } from "./useRailPanelActions";
@@ -93,6 +86,7 @@ import { useRailMapLayers } from "./useRailMapLayers";
 import { useRailPicking } from "./useRailPicking";
 import { useRailPublish } from "./useRailPublish";
 import { useRailBuild, useRailEngine } from "./useRailBuild";
+import { useRailDrawing, useRailDrawingSaves } from "./useRailDrawing";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -213,50 +207,10 @@ export function RailwayEditor({
   const { t } = useI18n();
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
-  // A drawing saved with tracks that point at a deleted station is repaired as it opens.
-  const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
-  // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
-  const planned = usePlannedModes();
-  const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);
-  const newMode: RailMode =
-    planned.length && plannedRail.length < RAIL_MODES.length ? plannedRail[0]!.id : "metro";
-  const [draft, setDraftState] = useState<Track | null>(null);
-  const latestRef = useRef<EditorState | null>(null);
-  // Clicks can come faster than the page renders, above all on a large network: each change is written to
-  // `latest` at once, so the next click builds on it instead of on the drawing as it was last rendered (which
-  // lost the first point of a track, or the track before).
-  const setDoc = useCallback<Dispatch<SetStateAction<Network | null>>>((next) => {
-    const before = latestRef.current?.doc ?? null;
-    const made = typeof next === "function" ? next(before) : next;
-    // The id of a deleted object is not given again.
-    const value = made && made !== before ? rememberIds(before, made) : made;
-    if (latestRef.current) latestRef.current.doc = value;
-    setDocState(value);
-  }, []);
-  // A station stub drawn for the track being drawn from a station's two-track point (Homlo, 18 Dec 2026): it goes
-  // again when the track is not drawn after all.
-  const pendingStub = useRef<{ draft: number; track: number } | null>(null);
-  const setDraft = useCallback<Dispatch<SetStateAction<Track | null>>>((next) => {
-    const before = latestRef.current?.draft ?? null;
-    const value = typeof next === "function" ? next(before) : next;
-    // The track drawn from a station's two-track point was dropped (Escape, or no point drawn): its stub goes too.
-    const stub = pendingStub.current;
-    if (stub && before?.id === stub.draft && value?.id !== stub.draft) {
-      pendingStub.current = null;
-      const d = latestRef.current?.doc ?? null;
-      if (d) {
-        const doc2: Network = {
-          ...d,
-          tracks: d.tracks.filter((t) => t.id !== stub.track),
-          switches: d.switches.filter((w) => w.track !== stub.track),
-        };
-        latestRef.current!.doc = doc2;
-        setDocState(doc2);
-      }
-    }
-    if (latestRef.current) latestRef.current.draft = value;
-    setDraftState(value);
-  }, []);
+  const { doc, setDoc, draft, setDraft, latestRef, pendingStub, planned, plannedRail, newMode } =
+    useRailDrawing({
+      initial,
+    });
   const [cursor, setCursor] = useState<Cursor | null>(null);
   // The tool opens with Select and move in hand, as every Create tool does, so a stray click on the map places
   // nothing (Syria test, B075).
@@ -339,90 +293,20 @@ export function RailwayEditor({
     tiles: loadedTiles,
   });
 
-  // A new drawing starts at the map centre.
-  useEffect(() => {
-    if (!map || doc) return;
-    const c = map.getCenter();
-    setDoc(emptyNetwork((optsKey && inHand.get(optsKey)?.mode) || newMode, [c.lng, c.lat]));
-  }, [map, doc, newMode, optsKey, setDoc]);
-  // The mode chosen for new stations and tracks is the planner's, like the tool in hand: undo takes back what
-  // was drawn, not that choice (the third station of a regional railway came out as a tram stop; Syria test,
-  // bug 43). The drawing undo brought back is given the choice again, and saved with the next change.
-  // A drawing repaired as it opens is not saved for that alone: opening a project never saves it (B102, an old
-  // copy's railway was saved on opening the Create page). The repair goes with the next change.
-  const quiet = useRef<Network | null>(initial && doc !== initial ? doc : null);
-  useEffect(() => {
-    const chosen = optsKey ? inHand.get(optsKey)?.mode : undefined;
-    const d = latestRef.current?.doc;
-    if (!resumed.current || !chosen || !d || d.mode === chosen) return;
-    setDoc(withNewMode(d, chosen));
-    quiet.current = latestRef.current?.doc ?? null;
-    // Once, as the editor opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  // An empty drawing follows the project's plan while the planner has not chosen: a plan changed to regional
-  // rail alone no longer leaves the tram of the first plan as the mode of the first station.
-  useEffect(() => {
-    if (!doc || !isEmptyDrawing(doc) || doc.mode === newMode) return;
-    if (optsKey && inHand.get(optsKey)?.mode) return;
-    if (!planned.length || plannedRail.length === RAIL_MODES.length) return;
-    if (plannedRail.some((m) => m.id === doc.mode)) return;
-    setDoc({ ...doc, mode: newMode, params: null, train_length_m: null });
-  }, [doc, newMode, optsKey, planned.length, plannedRail, setDoc]);
-  // Positions are local metres around the drawing's origin, which is only exact near it: an origin left where the
-  // map first opened (say over Europe) rotates and stretches a station drawn 2,500 km away. While nothing is drawn,
-  // the origin follows the map.
-  const draftNow = useRef(draft);
-  draftNow.current = draft;
-  useEffect(() => {
-    if (!map) return;
-    const follow = () => {
-      if (draftNow.current) return;
-      const c = map.getCenter();
-      setDoc((d) =>
-        d && isEmptyDrawing(d) && (d.origin[0] !== c.lng || d.origin[1] !== c.lat)
-          ? { ...d, origin: [c.lng, c.lat] }
-          : d,
-      );
-    };
-    map.on("moveend", follow);
-    return () => {
-      map.off("moveend", follow);
-    };
-  }, [map, setDoc]);
-  // Save every change; an empty drawing only once something was drawn or saved before.
-  const docChanged = useRef(onDocChange);
-  docChanged.current = onDocChange;
-  const drawn = useRef(initial !== null);
-  // A drag (a station, switch, signal or handle) is one change to undo: while it is under way the drawing is
-  // only shown here, and sent once it ends.
-  const holding = useRef(false);
-  const [released, setReleased] = useState(0);
-  const hold = useCallback((on: boolean) => {
-    if (holding.current === on) return;
-    holding.current = on;
-    if (!on) setReleased((n) => n + 1);
-  }, []);
-  // A drag ends when the button is let go, wherever that is (also outside the map).
-  useEffect(() => {
-    const end = () => hold(false);
-    window.addEventListener("pointerup", end, true);
-    window.addEventListener("pointercancel", end, true);
-    window.addEventListener("mouseup", end, true);
-    window.addEventListener("touchend", end, true);
-    return () => {
-      window.removeEventListener("pointerup", end, true);
-      window.removeEventListener("pointercancel", end, true);
-      window.removeEventListener("mouseup", end, true);
-      window.removeEventListener("touchend", end, true);
-    };
-  }, [hold]);
-  useEffect(() => {
-    if (!doc || holding.current) return;
-    drawn.current ||= doc.stations.length + doc.tracks.length + doc.switches.length > 0;
-    // The mode given back after undo is not a change of its own: it is saved with the next one.
-    if (drawn.current && doc !== quiet.current) docChanged.current?.(savable(doc, latest.current.picking));
-  }, [doc, released]);
+  const { holding, released, hold } = useRailDrawingSaves({
+    map,
+    doc,
+    draft,
+    setDoc,
+    latestRef,
+    planned,
+    plannedRail,
+    newMode,
+    optsKey,
+    initial,
+    resumed,
+    onDocChange,
+  });
 
   // Read through a ref so the callbacks built on it keep their identity while the drawing changes:
   // the edit handles are rebuilt when they change, which would end a drag after its first step.
@@ -563,20 +447,8 @@ export function RailwayEditor({
     trackHintOn,
   });
 
-  const latest = useRef<EditorState>({
-    tool,
-    doc,
-    draft,
-    sel,
-    trackOpts,
-    stationOpts,
-    switchOpts,
-    view,
-    cursor,
-    picking,
-    stationGroupingM,
-  });
-  latest.current = {
+  // The editor as it stands at this render, for the callbacks below and for `setDoc` and `setDraft`.
+  latestRef.current = {
     tool,
     doc,
     draft,
@@ -589,7 +461,7 @@ export function RailwayEditor({
     picking,
     stationGroupingM,
   };
-  latestRef.current = latest.current;
+  const latest = latestRef as MutableRefObject<EditorState>;
   // Slips name the crossing they sit in, and a crossing's id names its tracks: after a split, a join or two single
   // tracks, each slip goes to the crossing at its place once the next build is back.
   const slipsBefore = useRef<CrossingView[] | null>(null);
@@ -602,7 +474,7 @@ export function RailwayEditor({
       setSel({ id: r.ids[0]! });
       setNote(done(r.ids), "tool");
     },
-    [say, setDoc, setNote],
+    [say, setDoc, setNote, latest],
   );
   useEffect(() => {
     const before = slipsBefore.current;
@@ -611,7 +483,7 @@ export function RailwayEditor({
     slipsBefore.current = null;
     const next = remapSlips(d, before, view.crossings, local);
     if (next !== d) setDoc(next);
-  }, [view, local, setDoc]);
+  }, [view, local, setDoc, latest]);
   // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
   const branchOf = useRef<Branch | null>(null);
 
@@ -622,7 +494,7 @@ export function RailwayEditor({
       setCursor(null);
       setSel(null);
     },
-    [setDraft],
+    [setDraft, latest],
   );
 
   const finishDraft = useCallback(
@@ -670,7 +542,7 @@ export function RailwayEditor({
       setSel(null);
       return id;
     },
-    [connLocal, minLead, setDoc, setDraft, lastView],
+    [connLocal, minLead, setDoc, setDraft, lastView, latest, pendingStub],
   );
 
   const showIssues = useCallback(
