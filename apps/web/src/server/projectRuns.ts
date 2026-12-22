@@ -396,7 +396,7 @@ export interface RoadRunAsk {
   lines?: string[];
 }
 
-/** A finished demand run the project picked for ridership (Demand section), as the API has it. */
+/** The riders of the latest full simulation's Ridership step, as the API has them. */
 export interface DemandRunIn {
   id: string;
   finishedAt: string | null;
@@ -481,8 +481,8 @@ function usedRidership(
  * Purpose: build a road run of the project as the Simulator tab's Run button does: its street lines (the ones
  * asked for), their depots with their layouts checked by the depot engine, the GIS tab's street and junction
  * setups, the cars' emission class, and each line's dwells from passengers (the Tables tab's ridership estimate,
- * the demand run the project picked, and the planner's own boardings).
- * Inputs: the project's documents, its plugins, the demand run it picked for ridership (or null), what to run,
+ * the latest full simulation's riders, and the planner's own boardings).
+ * Inputs: the project's documents, its plugins, the latest full simulation's riders (or null), what to run,
  * and the page's data calls answered by the API. Output: the run's settings and scenario. Throws when the depot
  * engine was not loaded.
  */
@@ -910,7 +910,7 @@ export interface BenefitTablesBuilt {
   estimate: BenefitEstimate | null;
   /** Weekday riders of each line (low, medium, high), as the service table and the calendar runs read them. */
   riders: Record<string, Triple> | null;
-  /** Whether the demand run the project picked gives the ridership (else the formulas do). */
+  /** Whether the latest full simulation's riders give the ridership (else the formulas do). */
   demandRidership: boolean;
   /**
    * People and jobs within walking reach of the stations and stops: every 50 m cell within a station's
@@ -927,9 +927,9 @@ export interface BenefitTablesBuilt {
  * Purpose: the Tables tab's benefit estimate of the project as the benefit tables work it out: the network's
  * timetable (street lines, published trains, plugin lines), each station's zone from the buildings, places,
  * WorldPop population and the GIS tab's regions, the travel times with and without each line from the journey
- * planner, the cost tables' spending and country, and the ridership of the demand run the project picked.
- * Inputs: the project's documents, its plugins, the area's main country (or null), the demand run it picked (or
- * null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
+ * planner, the cost tables' spending and country, and the riders of the latest full simulation.
+ * Inputs: the project's documents, its plugins, the area's main country (or null), the latest full simulation's
+ * riders (or null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
  * the engines were not loaded.
  */
 export async function benefitTables(
@@ -1235,7 +1235,7 @@ export interface AppraisalTablesBuilt {
 /**
  * Purpose: the Tables tab's appraisal of the project as the page works it out: the cost tables' estimate and
  * prices, the benefit tables' estimate, the fare revenue table's input, the energy section's estimate, the
- * country's facts (income, grid, consumption), the demand run the project picked, the GIS tab's regions, the
+ * country's facts (income, grid, consumption), the latest full simulation's riders, the GIS tab's regions, the
  * appraisal settings, and crowding and reliability against the base scenario from the saved system tests.
  * The GIS tab's last access-to-opportunities result is not saved with the project, so access by income band is
  * left out (said in `notes`).

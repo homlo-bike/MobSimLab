@@ -13,18 +13,16 @@ import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { partStepFree, schematicNetwork } from "../features/schematic/lines";
+import { schematicNetwork } from "../features/schematic/lines";
 import type { DemandResult } from "../features/demand/api";
-import { lineCapacities, periodWindows, transitOf } from "../features/demand/bundle";
+import { periodWindows, transitOf } from "../features/demand/bundle";
 import {
   type DemandRidership,
   demandRidership,
-  newerRidership,
   lineDepartures,
   withFrequency,
 } from "../features/demand/ridership";
 import { paramValue as benefitParam } from "../features/benefits/params";
-import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
@@ -441,34 +439,8 @@ export function Workspace({
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
-  // The demand run the planner picked for ridership (Demand section): its boardings replace the formula
-  // estimate in the Tables tab and the system test.
-  const ridershipRun = drawings.doc<DemandDoc>("demand")?.ridershipRun ?? null;
-  const [demandRidershipState, setDemandRidership] = useState<DemandRidership | null>(null);
-  useEffect(() => {
-    if (!ridershipRun || !demandRuns) {
-      setDemandRidership(null);
-      return;
-    }
-    let alive = true;
-    demandRuns.get(ridershipRun).then(
-      (r) => {
-        if (!alive) return;
-        setDemandRidership(
-          r.status === "done" && r.result ? demandRidership(r.id, r.finishedAt, r.result) : null,
-        );
-      },
-      () => {
-        if (alive) setDemandRidership(null);
-      },
-    );
-    return () => {
-      alive = false;
-    };
-  }, [ridershipRun, demandRuns]);
-  const pickedRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
-  // The project's ridership is the newer of the riders of the latest full simulation with a Ridership step and the
-  // picked demand run (the server's tables take the same, `ProjectRunsService.pickedDemandRun`).
+  // The project's ridership is the riders of the latest full simulation with a Ridership step (the server's tables
+  // take the same, `ProjectRunsService.simulatedRidership`).
   const riderSims = useMemo(
     () =>
       riderSimulations(simulationList)
@@ -477,10 +449,15 @@ export function Workspace({
     [simulationList],
   );
   const riderSimsKey = riderSims.map((r) => r.id).join(",");
-  const [simRidership, setSimRidership] = useState<DemandRidership | null>(null);
+  const [simRiders, setSimRiders] = useState<{
+    id: string;
+    finishedAt: string | null;
+    result: DemandResult;
+    ridership: DemandRidership;
+  } | null>(null);
   useEffect(() => {
     if (!riderSims.length || !simulations) {
-      setSimRidership(null);
+      setSimRiders(null);
       return;
     }
     let alive = true;
@@ -489,26 +466,24 @@ export function Workspace({
       for (const r of riderSims) {
         const found = await simulations.part<DemandResult>(r.id, RIDERSHIP_PART).catch(() => null);
         if (found?.transit && Array.isArray(found.zones)) {
-          if (alive) setSimRidership(demandRidership(r.id, r.finishedAt, found));
+          if (alive)
+            setSimRiders({
+              id: r.id,
+              finishedAt: r.finishedAt,
+              result: found,
+              ridership: demandRidership(r.id, r.finishedAt, found),
+            });
           return;
         }
       }
-      if (alive) setSimRidership(null);
+      if (alive) setSimRiders(null);
     })();
     return () => {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
   }, [riderSimsKey, simulations]);
-  const runRidership = newerRidership(simRidership, pickedRidership);
-  // Drawn stops and platforms with their recorded step-free access, for the demand model.
-  const stopAccess = useMemo(
-    () =>
-      schematicNetwork(railway, streetLines).stations.flatMap((st) =>
-        st.parts.map((p) => ({ lonlat: p.lonlat, stepFree: partStepFree(p) })),
-      ),
-    [railway, streetLines],
-  );
+  const runRidership = simRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
   const junctionSetups = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
@@ -521,11 +496,6 @@ export function Workspace({
   const preferences = drawings.doc<PreferencesDoc>("preferences");
   // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
   const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
-  // Places per vehicle of each drawn line, so the demand model weighs crowding in its assignment (#288).
-  const demandCapacities = useMemo(
-    () => lineCapacities(railway, streetLines?.lines ?? [], preferences?.values),
-    [railway, streetLines, preferences?.values],
-  );
 
   // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
   // parking and tariff zones.
@@ -1416,9 +1386,7 @@ export function Workspace({
             accessResult={accessResult}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
-            setups={setups}
-            stopAccess={stopAccess}
-            lineCapacities={demandCapacities}
+            simulatedRiders={simRiders}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}
