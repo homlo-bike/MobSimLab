@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Điểm dừng tàu điện {stop} trên {name} có sân ga đảo giữa đường phố: hành khách đến đó phải băng qua các làn xe, nên cần một lối qua đường có đèn tín hiệu ở đầu sân ga.",
   "rail.street_running.stop_kerb": "Điểm dừng tàu điện {stop} trên {name}: hành khách lên tàu từ vỉa hè (điểm dừng sát bó vỉa), và xe cộ chờ phía sau tàu điện khi nó đứng tại điểm dừng.",
   "rail.street_running.stop_platforms": "Điểm dừng tàu điện {stop} trên {name}: hành khách lên tàu từ sân ga bên cạnh đường ray.",
+  "rail.switch.branch_free": "Không có đường ray nào rời {name} ở phía rẽ: hãy vẽ nhánh của nó, hoặc xóa nó.",
   "rail.switch.built_with_legs": "{switch}: được xây bằng {built} vì các nhánh của {chosen} không thể gặp nhau ở khoảng cách tim đường {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: được xây bằng {built} vì hai đường chuyển tuyến liên tiếp bằng {chosen} không vừa trên đoạn đường thẳng tại đây.",
   "rail.switch.crossover_needs_double": "Đường chuyển tuyến (crossover) nối hai đường ray của một đường đôi.",

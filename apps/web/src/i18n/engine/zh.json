@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "{name}上的有轨电车站 {stop} 为位于街道中央的岛式站台：乘客需穿过机动车道到达，因此其端部需要设置信号控制的人行横道。",
   "rail.street_running.stop_kerb": "{name}上的有轨电车站 {stop}：乘客从人行道上车（路边站），有轨电车停站时道路交通在其后方等待。",
   "rail.street_running.stop_platforms": "{name}上的有轨电车站 {stop}：乘客从轨道旁的站台上车。",
+  "rail.switch.branch_free": "{name} 的侧向没有引出任何线路：请绘制它的支线，或删除它。",
   "rail.switch.built_with_legs": "{switch}：采用 {built} 建造，因为 {chosen} 的分支无法在 {spacing} 的线间距下衔接。",
   "rail.switch.built_with_scissors": "{switch}：采用 {built} 建造，因为采用 {chosen} 的两组连续渡线无法容纳在此处的直线轨道上。",
   "rail.switch.crossover_needs_double": "渡线连接双线的两条轨道。",

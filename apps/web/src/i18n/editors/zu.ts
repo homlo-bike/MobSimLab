@@ -436,7 +436,7 @@ export const editorsZu = {
   "rail.hint.turnout":
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
   "rail.hint.branch":
-    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
+    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke isishintshi lapho esikhundleni salokho; u-Esc uyasisusa.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -501,6 +501,7 @@ export const editorsZu = {
   "rail.say.missedStationEnd":
     "Chofoza kahle esiphethweni sesiteshi ukuze uxhume ujantshi kuso. Sondeza uma kunzima ukushaya iziphetho.",
   "rail.say.trackFinished": "Umzila odwetshwe kuze kube manje ulondoloziwe, ngoba kukhethwe elinye ithuluzi.",
+  "rail.say.turnoutRemoved": "Isishintshi esisha sisusiwe, ngoba igatsha laso alidwetshwanga.",
   "rail.say.clickTrackSignal":
     "Chofoza ujantshi, ujantshi wesiteshi noma igatsha lesishintshi ukuze ubeke isiginali.",
   "rail.signalsReset": "Amasiginali abuyiselwe kulawo akhiqizwe kusuka ekuklameni.",

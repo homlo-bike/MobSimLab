@@ -434,7 +434,7 @@ export const editorsDe = {
   "rail.hint.turnout":
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
   "rail.hint.branch":
-    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt die Weiche stattdessen dorthin; Esc entfernt sie.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -503,6 +503,7 @@ export const editorsDe = {
     "Klicken Sie genau auf ein Bahnhofsende, um das Gleis dort anzuschließen. Zoomen Sie hinein, wenn die Enden schwer zu treffen sind.",
   "rail.say.trackFinished":
     "Das bisher gezeichnete Gleis wurde gespeichert, weil ein anderes Werkzeug gewählt wurde.",
+  "rail.say.turnoutRemoved": "Die neue Weiche wurde entfernt, weil ihr Abzweig nicht gezeichnet wurde.",
   "rail.say.clickTrackSignal":
     "Klicken Sie auf ein Gleis, ein Bahnhofsgleis oder einen Weichenstrang, um ein Signal zu setzen.",
   "rail.signalsReset": "Signale auf die aus dem Entwurf erzeugten zurückgesetzt.",

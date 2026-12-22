@@ -428,7 +428,7 @@ export const editorsPt = {
   "rail.hint.turnout":
     "Clique em uma via para colocar um AMV (bifurcação dupla em via dupla) e depois desenhe o ramal.",
   "rail.hint.branch":
-    "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para colocar outro; Esc mantém o aparelho sem ramal.",
+    "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para pôr o aparelho lá em vez disso; Esc remove-o.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -492,6 +492,8 @@ export const editorsPt = {
   "rail.say.missedStationEnd":
     "Clique exatamente numa extremidade da estação para ligar a via a ela. Aproxime o mapa se for difícil acertar nas extremidades.",
   "rail.say.trackFinished": "A via desenhada até aqui foi guardada, porque foi escolhida outra ferramenta.",
+  "rail.say.turnoutRemoved":
+    "O novo aparelho de mudança de via foi removido, porque o seu ramal não foi desenhado.",
   "rail.say.clickTrackSignal":
     "Clique em uma via, uma via de estação ou um ramo de AMV para colocar um sinal.",
   "rail.signalsReset": "Sinais redefinidos para os gerados a partir do projeto.",

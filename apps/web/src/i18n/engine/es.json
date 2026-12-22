@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "La parada de tranvía {stop} en {name} tiene un andén central en medio de la calle: los viajeros llegan a él cruzando los carriles de circulación, así que necesita un paso de peatones semaforizado en su extremo.",
   "rail.street_running.stop_kerb": "Parada de tranvía {stop} en {name}: los viajeros suben desde la acera (parada en bordillo) y el tráfico viario espera detrás del tranvía mientras está parado.",
   "rail.street_running.stop_platforms": "Parada de tranvía {stop} en {name}: los viajeros suben desde andenes junto a las vías.",
+  "rail.switch.branch_free": "Ninguna vía sale de {name} por su lado desviado: dibuje su ramal o bórrelo.",
   "rail.switch.built_with_legs": "{switch}: construido con {built} porque los ramales de {chosen} no pueden encontrarse con un entreeje de {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: construido con {built} porque dos escapes seguidos con {chosen} no caben aquí en la vía recta.",
   "rail.switch.crossover_needs_double": "Los escapes unen las dos vías de una vía doble.",

@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "በ{name} ላይ ያለው የትራም ማቆሚያ {stop} በመንገዱ መሃል የደሴት መድረክ አለው፡ ተሳፋሪዎች የመንገድ መስመሮቹን አቋርጠው ይደርሱበታል፣ ስለዚህ በጫፉ የትራፊክ መብራት ያለው የእግረኛ መሻገሪያ ይፈልጋል።",
   "rail.street_running.stop_kerb": "በ{name} ላይ ያለው የትራም ማቆሚያ {stop}፡ ተሳፋሪዎች ከእግረኛ መንገዱ ይሳፈራሉ (የጠርዝ ማቆሚያ)፣ ትራሙ በማቆሚያው በሚቆምበት ጊዜም የመንገድ ትራፊክ ከኋላው ይጠብቃል።",
   "rail.street_running.stop_platforms": "በ{name} ላይ ያለው የትራም ማቆሚያ {stop}፡ ተሳፋሪዎች ከሐዲዶቹ አጠገብ ካሉ መድረኮች ይሳፈራሉ።",
+  "rail.switch.branch_free": "ከ{name} በቅርንጫፉ በኩል የሚወጣ ሐዲድ የለም፦ ቅርንጫፉን ይሳሉ ወይም ይሰርዙት።",
   "rail.switch.built_with_legs": "{switch}፡ በ{built} ተገንብቷል፣ ምክንያቱም የ{chosen} ቅርንጫፎች በ{spacing} የሐዲድ ማዕከል ርቀት መገናኘት አይችሉም።",
   "rail.switch.built_with_scissors": "{switch}፡ በ{built} ተገንብቷል፣ ምክንያቱም በ{chosen} በተከታታይ ሁለት መሻገሪያዎች (crossovers) እዚህ ባለው ቀጥታ ሐዲድ ላይ አይገቡም።",
   "rail.switch.crossover_needs_double": "መሻገሪያዎች (crossovers) የድርብ ሐዲድን ሁለቱን ሐዲዶች ያገናኛሉ።",

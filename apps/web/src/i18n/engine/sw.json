@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Kituo cha tramu {stop} kwenye {name} kina jukwaa la kisiwa katikati ya mtaa: abiria hulifikia kwa kuvuka njia za magari, kwa hiyo kinahitaji kivuko cha watembea kwa miguu chenye taa mwishoni mwake.",
   "rail.street_running.stop_kerb": "Kituo cha tramu {stop} kwenye {name}: abiria hupanda kutoka kijia cha watembea kwa miguu (kituo cha ukingoni), na magari husubiri nyuma ya tramu ikiwa imesimama kituoni.",
   "rail.street_running.stop_platforms": "Kituo cha tramu {stop} kwenye {name}: abiria hupanda kutoka majukwaa kando ya reli.",
+  "rail.switch.branch_free": "Hakuna njia inayotoka {name} upande wa tawi: chora tawi lake, au kifute.",
   "rail.switch.built_with_legs": "{switch}: imejengwa kwa {built} kwa sababu matawi ya {chosen} hayawezi kukutana kwa umbali wa vitovu vya reli wa {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: imejengwa kwa {built} kwa sababu vivuko viwili vya kubadilisha reli mfululizo kwa {chosen} havitoshei kwenye reli iliyonyooka hapa.",
   "rail.switch.crossover_needs_double": "Vivuko vya kubadilisha reli (crossover) huunganisha reli mbili za reli maradufu.",

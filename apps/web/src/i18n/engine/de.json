@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Die Straßenbahnhaltestelle {stop} (Straße: {name}) hat einen Mittelbahnsteig in der Straßenmitte: Fahrgäste erreichen ihn über die Fahrstreifen, daher braucht sie an ihrem Ende einen signalisierten Fußgängerüberweg.",
   "rail.street_running.stop_kerb": "Straßenbahnhaltestelle {stop} (Straße: {name}): Fahrgäste steigen vom Gehweg aus ein (Haltestellenkap), und der Straßenverkehr wartet hinter der Straßenbahn, solange sie an der Haltestelle steht.",
   "rail.street_running.stop_platforms": "Straßenbahnhaltestelle {stop} (Straße: {name}): Fahrgäste steigen von Bahnsteigen neben den Gleisen ein.",
+  "rail.switch.branch_free": "Von {name} geht auf der abzweigenden Seite kein Gleis ab: Zeichnen Sie den Abzweig, oder löschen Sie die Weiche.",
   "rail.switch.built_with_legs": "{switch}: mit {built} gebaut, weil sich die Schenkel von {chosen} bei einem Gleisabstand von {spacing} nicht treffen können.",
   "rail.switch.built_with_scissors": "{switch}: mit {built} gebaut, weil zwei aufeinanderfolgende Gleiswechsel mit {chosen} hier nicht auf das gerade Gleis passen.",
   "rail.switch.crossover_needs_double": "Gleiswechsel verbinden die beiden Gleise einer zweigleisigen Strecke.",

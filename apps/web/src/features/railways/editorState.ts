@@ -38,13 +38,25 @@ export type Branch = { switch: number; track: number };
 
 /**
  * Purpose: whether the track being drawn is the branch of a turnout the Turnout tool just placed,
- * with no point yet: the drawing then says so, a click back on the turnout's track places the next
- * turnout, and Escape keeps the turnout without a branch (Damascus test, B097).
+ * with no point yet: the drawing then says so, a click back on the turnout's track puts the turnout
+ * there instead, and Escape removes it (Damascus test, B097; Syria test, turnout 12 on track 9).
  * Inputs: the track being drawn and the last turnout the tool placed. Output: that turnout, or null.
  */
 export function branching(draft: Track | null, branch: Branch | null): Branch | null {
   if (!draft || !branch || draft.points.length > 0) return null;
   return draft.start.type === "switch" && draft.start.switch === branch.switch ? branch : null;
+}
+
+/**
+ * Purpose: the drawing without the turnout `id` when no track starts or ends on it: a new turnout whose branch was
+ * left undrawn is removed again, as a turnout without a diverging track leads nowhere (Syria test, turnout 12 on
+ * track 9; Homlo, 22 Dec 2026).
+ * Inputs: the drawing and the turnout's id. Output: the drawing without it, or the same drawing when a track uses it.
+ */
+export function withoutBranchless(doc: Network, id: number): Network {
+  const used = doc.tracks.some((t) => [t.start, t.end].some((a) => a?.type === "switch" && a.switch === id));
+  if (used || !doc.switches.some((x) => x.id === id)) return doc;
+  return { ...doc, switches: doc.switches.filter((x) => x.id !== id) };
 }
 
 /** The point under the cursor while drawing, and the connection there. */

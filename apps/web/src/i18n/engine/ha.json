@@ -557,6 +557,7 @@
   "rail.street_running.stop_island": "Tashar tram {stop} a {name} tana da dandamalin tsibiri a tsakiyar titi: fasinjoji suna kaiwa gare shi ta kan layukan titi, don haka yana buƙatar mashigar masu tafiya da ƙafa mai fitila a ƙarshensa.",
   "rail.street_running.stop_kerb": "Tashar tram {stop} a {name}: fasinjoji suna hawa daga gefen titi (tashar gefen titi), kuma zirga-zirgar titi tana jira a bayan tram yayin da yake tsaye a tasha.",
   "rail.street_running.stop_platforms": "Tashar tram {stop} a {name}: fasinjoji suna hawa daga dandamali a gefen dogaye.",
+  "rail.switch.branch_free": "Babu layin dogo da ke fita daga {name} ta gefen reshensa: zana reshensa, ko share shi.",
   "rail.switch.built_with_legs": "{switch}: an gina shi da {built} domin ƙafafun {chosen} ba za su iya haɗuwa a tazarar tsakiyoyin dogo ta {spacing} ba.",
   "rail.switch.built_with_scissors": "{switch}: an gina shi da {built} domin makunnan ketarewa biyu a jere da {chosen} ba su dace a dogo madaidaici a nan ba.",
   "rail.switch.crossover_needs_double": "Makunnan ketarewa (crossover) suna haɗa dogayen biyu na dogo biyu.",
