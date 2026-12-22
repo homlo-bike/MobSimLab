@@ -73,6 +73,22 @@ yutong-ic12e:
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
 alstom-citadis-401-luas:
+- field: consist.cars
+  value: 7
+  unit: count
+  basis: documented
+  rationale: Seven body modules (cab, suspended, bogie, suspended, bogie, suspended, cab), counted on side photos of
+    cars 4003, 4006 and 4008; the 30 m Citadis 301 had five, and the 2007 extension added one 10 m pair of modules.
+    Replaces the five from the Citadis type list.
+  source:
+    url: https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605
+    title: Irish Transport Minister applauds successful tram extension programme
+    publisher: Alstom
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: search-snippet
+    note: The added 10 m module is stated in a search-result extract, 2026-12-22; the module count is from Commons photos
+      (File:Citadis 401 LUAS red line n°4003.jpg, File:Luas tram 4008 at The Point.jpg).
 - field: seats
   value: 72
   unit: count
