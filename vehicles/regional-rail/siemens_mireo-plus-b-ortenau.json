@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/vehicle.schema.json",
+  "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-7c51-b611-f017919d5338",
   "legacyId": "siemens-mireo-plus-b-ortenau",
@@ -71,6 +71,34 @@
     "sources": [
       "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
     ]
+  },
+  "standingQuoted": {
+    "value": 97,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ],
+    "rationale": "Not published. 4.65 passenger places per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 46.56 m = 217, minus 120 seats.",
+    "low": 89,
+    "central": 97,
+    "high": 132,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 24.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
+    ],
+    "rationale": "97 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 16.2,
+    "central": 24.2,
+    "high": 32.3,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 140,
@@ -158,6 +186,5 @@
     "checked_via": "source"
   },
   "notes": "Battery-electric two-car EMU (Bo'2'Bo'), 15 kV AC plus LTO traction battery. Entrance height 610 mm; max. axle load given as below 20 t. Range: up to 80 km per the Siemens platform sheet; up to 120 km quoted elsewhere. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",
-  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: standingQuoted"
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
