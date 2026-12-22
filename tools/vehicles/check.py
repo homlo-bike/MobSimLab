@@ -14,7 +14,7 @@ Fails if any catalogue file:
   miss a joint between sections, or do not match its side view (section count, section lengths and
   bogie or axle positions, within 0.15 m);
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
-  places may be assumed with a range and rationale).
+  places, and a bus's top speed, may be assumed with a range and rationale).
 
 Also checks that every source register entry has the shared shape.
 

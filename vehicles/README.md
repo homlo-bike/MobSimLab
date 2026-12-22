@@ -7,7 +7,7 @@ Licence: **CC BY 4.0** (see `CONTRIBUTING.md`). Manufacturer, model and operator
 | Path | Content |
 |------|---------|
 | `<mode>/<manufacturer>_<model>.json` | Catalogue vehicles. Core fields (length, width, seats, standing places, top speed, energy source) are sourced (ADR-0026). |
-| `_drafts/<mode>/…` | Vehicles still missing a sourced core field; `draftReason` says which. Standing places may instead be an educated guess with a range (ADR-0026 amendment). Usable as project-level vehicles, not shipped as catalogue entries. |
+| `_drafts/<mode>/…` | Vehicles still missing a sourced core field; `draftReason` says which. Standing places, and a bus's top speed, may instead be an educated guess with a range (ADR-0026 amendments). Usable as project-level vehicles, not shipped as catalogue entries. |
 | `_sources/sources.yaml` | Source register, same entry shape as `assumptions/sources.yaml`. |
 | `_import/<date>/` | Imported vehicle records the files are generated from: the 2026-10-26 catalogue, unchanged, and `2026-10-27-datasheets/`, transcribed from manufacturer data sheets. |
 | `_import/additions.yaml` | Values looked up after the import, each with its source. |

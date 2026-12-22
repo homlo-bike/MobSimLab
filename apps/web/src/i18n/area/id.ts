@@ -9,9 +9,11 @@ export const areaId = {
   "aw.draw": "Gambar poligon",
   "aw.osm": "Wilayah OSM",
   "aw.hint.draw":
-    "Klik untuk menambah sudut. Klik sudut pertama atau tekan Enter untuk menutup poligon. Backspace menghapus sudut terakhir.",
+    "Ketuk untuk menambah sudut. Ketuk sudut pertama atau tekan Enter untuk menutup poligon. “Hapus sudut terakhir” atau Backspace menghapus sudut terakhir.",
   "aw.hint.edit":
-    "Klik poligon untuk memilihnya. Seret sudut untuk memindahkannya, seret titik tengah untuk menambah sudut, klik dua kali sudut untuk menghapusnya.",
+    "Ketuk poligon untuk memilihnya. Seret sudut untuk memindahkannya, seret titik tengah untuk menambah sudut, ketuk sudut lalu pilih “Hapus sudut” untuk menghapusnya.",
+  "aw.removeCorner": "Hapus sudut",
+  "aw.removeLast": "Hapus sudut terakhir",
   "aw.statArea": "Luas",
   "aw.statDownload": "Perkiraan unduhan",
   "aw.mb": "{mb} MB",

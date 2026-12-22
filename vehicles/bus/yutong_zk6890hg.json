@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7df5-8fa8-b93e600ca391",
+  "legacyId": "yutong-zk6890hg",
+  "name": "Yutong ZK6890HG (9 m diesel city midibus (export))",
+  "manufacturer": "Yutong",
+  "builder": "Yutong",
+  "model": "ZK6890HG",
+  "variant": "9 m diesel city midibus (export)",
+  "family": "ZK6890HG",
+  "manufacturerCountry": "China",
+  "type": "standard-bus",
+  "mode": "bus",
+  "length": {
+    "value": 8.94,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ]
+  },
+  "width": {
+    "value": 2.42,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ]
+  },
+  "height": {
+    "value": 3.34,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-zk6890hg-9m-city-bus"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-zk6890hg-9m-city-bus"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    }
+  },
+  "seats": {
+    "value": 22,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ]
+  },
+  "standingQuoted": {
+    "value": 38,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ],
+    "rationale": "Total 60 minus 22 seats."
+  },
+  "standingArea": {
+    "value": 9.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ],
+    "rationale": "38 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 6.3,
+    "central": 9.5,
+    "high": 12.7,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 60,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ]
+  },
+  "topSpeed": {
+    "value": 80,
+    "unit": "km/h",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-zk6186hg-premium-low-entry-brt"
+    ],
+    "rationale": "Not published. Yutong's own diesel ZK6186HG city bus states 70 km/h, and Chinese type approvals for Yutong ZK6126HG city buses list 69 or 85 km/h; diesel city buses in the catalogue state 70-95 km/h (median 85). 80 km/h is taken, range 69-95.",
+    "low": 69,
+    "central": 80,
+    "high": 95,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-zk6890hg-9m-city-bus"
+    ]
+  },
+  "notes": "Diesel city midibus, Euro V. 22+1 seats, 60 passengers; standing 38 is total minus seats. Maximum speed not published. Yutong's brochure for this model describes the CNG version (ZK6890HGQ, 9350 kg kerb, 600 l of roof gas cylinders), so it is not used for the diesel figures.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

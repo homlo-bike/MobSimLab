@@ -1,0 +1,72 @@
+{
+  "id": "yutong-v6-14-seat",
+  "mode": "bus",
+  "category": "minibus",
+  "simulatorCategory": "6 m Minibus",
+  "name": "V6",
+  "variant": "14+1-seat passenger van, diesel",
+  "family": "Yutong Van",
+  "producer": "Yutong",
+  "manufacturerCountry": "China",
+  "dimensions": {
+    "lengthM": 5.99,
+    "widthM": 2.09,
+    "heightM": 2.65
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "capacity": {
+    "seated": 14
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "tractionPowerKw": 120
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://en.yutong.com/products/qkv6.shtml",
+      "title": "Yutong V6 Passenger Van | 14/15 Seater Shuttle Van",
+      "publisher": "Yutong",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the product page, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf",
+      "title": "Yutong V6 Brochure 2025 (en)",
+      "publisher": "Yutong",
+      "date": "2025",
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the brochure, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Microbus (shuttle van) of the kind used for informal fixed-route services. 2.3 l DDi23 turbo-diesel, 120 kW, 400 Nm, Euro III, V or VI. Layouts 13+1 and 14+1 seats (also 7 and 9 seats); the 14+1 layout is taken. Maximum speed 100 km/h with steel wheels, 140 km/h with aluminium wheels; 100 km/h is taken. Wheelbase 3850 mm; interior height 1890 mm. No standing places are published (seated van)."
+}

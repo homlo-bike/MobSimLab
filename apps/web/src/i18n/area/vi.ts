@@ -9,9 +9,11 @@ export const areaVi = {
   "aw.draw": "Vẽ đa giác",
   "aw.osm": "Khu vực OSM",
   "aw.hint.draw":
-    "Nhấp để thêm đỉnh. Nhấp vào đỉnh đầu tiên hoặc nhấn Enter để khép đa giác. Backspace xoá đỉnh cuối.",
+    "Chạm để thêm đỉnh. Chạm vào đỉnh đầu tiên hoặc nhấn Enter để khép đa giác. “Xoá đỉnh cuối” hoặc Backspace xoá đỉnh cuối.",
   "aw.hint.edit":
-    "Nhấp vào một đa giác để chọn. Kéo một đỉnh để di chuyển, kéo một trung điểm để thêm đỉnh, nhấp đúp vào một đỉnh để xoá.",
+    "Chạm vào một đa giác để chọn. Kéo một đỉnh để di chuyển, kéo một trung điểm để thêm đỉnh, chạm vào một đỉnh rồi chọn “Xoá đỉnh” để xoá.",
+  "aw.removeCorner": "Xoá đỉnh",
+  "aw.removeLast": "Xoá đỉnh cuối",
   "aw.statArea": "Diện tích",
   "aw.statDownload": "Dung lượng tải ước tính",
   "aw.mb": "{mb} MB",

@@ -129,38 +129,32 @@
     ]
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 162,
     "unit": "count",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
       "wp-british-rail-class-185"
     ],
-    "rationale": "Total 169 minus 169 seats."
+    "rationale": "Not published. 331 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 71.276 m, minus 169 seats.",
+    "low": 151,
+    "central": 162,
+    "high": 217,
+    "distribution": "triangular"
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 40.5,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "wp-british-rail-class-185"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "162 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 27.0,
+    "central": 40.5,
+    "high": 54.0,
     "distribution": "triangular"
-  },
-  "totalCapacityQuoted": {
-    "value": 169,
-    "unit": "count",
-    "assumed": false,
-    "basis": "documented",
-    "sources": [
-      "wp-british-rail-class-185"
-    ],
-    "rationale": "Not attributed to one source in the import; see notes."
   },
   "topSpeed": {
     "value": 160,

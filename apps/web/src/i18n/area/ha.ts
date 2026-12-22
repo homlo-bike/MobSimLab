@@ -9,9 +9,11 @@ export const areaHa = {
   "aw.draw": "Zana siffa mai kusurwa",
   "aw.osm": "Yankin OSM",
   "aw.hint.draw":
-    "Danna don ƙara kusurwoyi. Danna kusurwa ta farko ko danna Enter don rufe siffar. Backspace yana cire kusurwa ta ƙarshe.",
+    'Taɓa don ƙara kusurwoyi. Taɓa kusurwa ta farko ko danna Enter don rufe siffar. "Cire kusurwa ta ƙarshe" ko Backspace yana cire kusurwa ta ƙarshe.',
   "aw.hint.edit":
-    "Danna siffa don zaɓar ta. Ja kusurwa don motsa ta, ja tsakiyar gefe don ƙara kusurwa, danna kusurwa sau biyu don cire ta.",
+    'Taɓa siffa don zaɓar ta. Ja kusurwa don motsa ta, ja tsakiyar gefe don ƙara kusurwa, taɓa kusurwa ka zaɓi "Cire kusurwa" don cire ta.',
+  "aw.removeCorner": "Cire kusurwa",
+  "aw.removeLast": "Cire kusurwa ta ƙarshe",
   "aw.statArea": "Faɗi",
   "aw.statDownload": "Kiyasin saukewa",
   "aw.mb": "MB {mb}",
