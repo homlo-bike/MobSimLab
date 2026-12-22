@@ -20,7 +20,10 @@ from typing import Any
 SVG = "{http://www.w3.org/2000/svg}"
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 ROAD_MODES = {"bus", "brt", "trolleybus", "intercity_bus"}
+# Drawn from the door side, so the front may be at the right edge (README, Direction).
+MAY_FACE_RIGHT_MODES = ROAD_MODES | {"tram", "light_rail"}
 BOGIE_WHEELBASE_MAX_MM = 3300  # two axles closer than this, without a drawn frame, make one bogie
+WHEEL_ZONE = 0.6  # wheels are circles centred in the bottom 40 % of the drawing
 TOLERANCE_M = 0.15  # how far a drawing may sit from consist.sections (README, Sections)
 _PAIR = re.compile(r"(-?\d+(?:\.\d+)?(?:e-?\d+)?)[ ,]+(-?\d+(?:\.\d+)?(?:e-?\d+)?)")
 _SKIP = {"defs", "clipPath", "symbol", "title", "mask", "pattern"}
@@ -46,34 +49,98 @@ class SideView:
         )
 
 
-def _x_transform(el: ET.Element) -> tuple[float, float]:
-    """The element's transform along x, as (a, b) for x' = a * x + b."""
-    a, b = 1.0, 0.0
+Affine = tuple[float, float, float, float]  # x' = ax * x + bx, y' = ay * y + by
+IDENTITY: Affine = (1.0, 0.0, 1.0, 0.0)
+
+
+def _transform(el: ET.Element) -> Affine:
+    """The element's ``transform`` as an axis-aligned affine map; ``ValueError`` on rotation or skew."""
+    ax, bx, ay, by = IDENTITY
     for name, args in re.findall(r"(\w+)\(([^)]*)\)", el.get("transform") or ""):
-        v = [float(x) for x in re.split(r"[ ,]+", args.strip())]
+        v = [float(n) for n in _NUM.findall(args)]
         if name == "translate":
-            ta, tb = 1.0, v[0]
+            t = (1.0, v[0], 1.0, v[1] if len(v) > 1 else 0.0)
         elif name == "scale":
-            ta, tb = v[0], 0.0
-        elif name == "matrix" and len(v) == 6 and v[2] == 0:
-            ta, tb = v[0], v[4]
+            t = (v[0], 0.0, v[1] if len(v) > 1 else v[0], 0.0)
+        elif name == "matrix" and len(v) == 6 and v[1] == 0 and v[2] == 0:
+            t = (v[0], v[4], v[3], v[5])
         else:
             raise ValueError(f"transform {name}() is not supported in a side view")
-        a, b = a * ta, a * tb + b
-    return a, b
+        ax, bx, ay, by = ax * t[0], ax * t[1] + bx, ay * t[2], ay * t[3] + by
+    return ax, bx, ay, by
+
+
+def _then(outer: Affine, inner: Affine) -> Affine:
+    """``inner`` applied first, then ``outer``."""
+    return (
+        outer[0] * inner[0],
+        outer[0] * inner[1] + outer[1],
+        outer[2] * inner[2],
+        outer[2] * inner[3] + outer[3],
+    )
+
+
+_NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+_ARGS = {"M": 2, "L": 2, "T": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "A": 7, "Z": 0}
+
+
+def _path_xs(d: str) -> list[float]:
+    """Every x a path's ``d`` reaches (end and control points), with relative commands resolved."""
+    xs: list[float] = []
+    x = y = x0 = y0 = 0.0
+    for cmd, body in re.findall(r"([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)", d):
+        up, rel = cmd.upper(), cmd.islower()
+        if up == "Z":
+            x, y = x0, y0
+            continue
+        nums = [float(n) for n in _NUM.findall(body)]
+        n = _ARGS[up]
+        for k in range(0, len(nums) - n + 1, n):
+            a = nums[k : k + n]
+            if up == "H":
+                x = a[0] + (x if rel else 0)
+                xs.append(x)
+                continue
+            if up == "V":
+                y = a[0] + (y if rel else 0)
+                continue
+            pts = [a[5:7]] if up == "A" else [a[m : m + 2] for m in range(0, n, 2)]
+            bx, by = x, y
+            for px, _py in pts:
+                xs.append(px + (bx if rel else 0))
+            x, y = pts[-1][0] + (bx if rel else 0), pts[-1][1] + (by if rel else 0)
+            if up == "M" and k == 0:
+                x0, y0 = x, y
+            if up == "M":
+                up = "L"  # further pairs after a moveto are linetos
+    return xs
 
 
 def _x_extent(clip: ET.Element) -> tuple[float, float] | None:
+    """The x range a clipPath covers, in the user space of the element it clips."""
+    if clip.get("clipPathUnits", "userSpaceOnUse") != "userSpaceOnUse":
+        raise ValueError("clipPathUnits other than userSpaceOnUse are not supported in a side view")
     xs: list[float] = []
-    for e in clip.iter():
+
+    def walk(e: ET.Element, m: Affine) -> None:
+        m = _then(m, _transform(e))
         tag = e.tag.removeprefix(SVG)
+        raw: list[float] = []
         if tag == "path":
-            xs += [float(x) for x, _ in _PAIR.findall(e.get("d", ""))]
-        elif tag == "polygon":
-            xs += [float(x) for x, _ in _PAIR.findall(e.get("points", ""))]
+            raw = _path_xs(e.get("d", ""))
+        elif tag in ("polygon", "polyline"):
+            raw = [float(v) for v in _NUM.findall(e.get("points", ""))[0::2]]
         elif tag == "rect":
-            x = float(e.get("x", 0))
-            xs += [x, x + float(e.get("width", 0))]
+            left = float(e.get("x", 0))
+            raw = [left, left + float(e.get("width", 0))]
+        elif tag in ("circle", "ellipse"):
+            cx, r = float(e.get("cx", 0)), float(e.get("r", e.get("rx", 0)))
+            raw = [cx - r, cx + r]
+        xs.extend(m[0] * v + m[1] for v in raw)
+        for child in e:
+            walk(child, m)
+
+    walk(clip, IDENTITY)
     return (min(xs), max(xs)) if xs else None
 
 
@@ -89,21 +156,23 @@ def read_side_view(svg: Path, road: bool) -> SideView:
         cid: ext for cid, e in ids.items() if e.tag == f"{SVG}clipPath" and (ext := _x_extent(e)) is not None
     }
     sections: set[tuple[float, float]] = set()
-    circles: list[tuple[float, float]] = []  # x, r
-    frames: list[tuple[float, float]] = []
+    circles: list[tuple[float, float, float]] = []  # x, y, r
+    frames: list[tuple[float, float, float, float]] = []  # x from, x to, y from, y to
 
     view_height = float((root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[3])
     bodies: set[tuple[float, float]] = set()  # unclipped body rects
 
-    def walk(el: ET.Element, m: tuple[float, float], clipped: bool = False) -> None:
+    def walk(el: ET.Element, m: Affine, clipped: bool = False) -> None:
         tag = el.tag.removeprefix(SVG)
         if tag in _SKIP:
             return
-        ta, tb = _x_transform(el)
-        m = (m[0] * ta, m[0] * tb + m[1])
+        m = _then(m, _transform(el))
 
         def x(v: float) -> float:
             return m[0] * v + m[1]
+
+        def y(v: float) -> float:
+            return m[2] * v + m[3]
 
         ref = re.search(r"#([^)]+)", el.get("clip-path") or "")
         if ref and ref.group(1) in clips:
@@ -114,29 +183,38 @@ def read_side_view(svg: Path, road: bool) -> SideView:
             tag == "rect"
             and not clipped
             and "line-colour" in (el.get("class") or "").split()
-            and float(el.get("height", 0)) >= 0.4 * view_height
+            and float(el.get("height", 0)) * abs(m[2]) >= 0.4 * view_height
         ):
             left = float(el.get("x", 0))
             bodies.add(tuple(sorted((round(x(left)), round(x(left + float(el.get("width", 0))))))))  # type: ignore[arg-type]
         if tag == "circle":
-            circles.append((x(float(el.get("cx", 0))), float(el.get("r", 0))))
+            circles.append(
+                (x(float(el.get("cx", 0))), y(float(el.get("cy", 0))), float(el.get("r", 0)) * abs(m[2]))
+            )
         elif tag == "rect" and (el.get("fill") or "").lower() == "#3a3a3a" and el.get("stroke"):
             left = float(el.get("x", 0))
-            frames.append(tuple(sorted((x(left), x(left + float(el.get("width", 0)))))))  # type: ignore[arg-type]
+            x0, x1 = sorted((x(left), x(left + float(el.get("width", 0)))))
+            y0, y1 = sorted((y(float(el.get("y", 0))), y(float(el.get("y", 0)) + float(el.get("height", 0)))))
+            frames.append((x0, x1, y0, y1))
         elif tag == "use":
             target = ids.get((el.get("href") or el.get(XLINK_HREF) or "#")[1:])
             if target is not None:
-                walk(target, (m[0], x(float(el.get("x", 0)))), clipped)
+                walk(target, _then(m, (1.0, float(el.get("x", 0)), 1.0, float(el.get("y", 0)))), clipped)
             return
         for child in el:
             walk(child, m, clipped)
 
-    walk(root, (1.0, 0.0))
+    walk(root, IDENTITY)
     body = _merge(sorted(s for s in sections | bodies if s[1] - s[0] > 1500))
-    r_max = max((r for _, r in circles), default=0)
-    wheels = sorted({round(cx) for cx, r in circles if r >= 0.6 * r_max})
+    # Wheels run along the bottom of the drawing; lamps, logos and roof gear sit higher.
+    low = [(cx, cy, r) for cx, cy, r in circles if cy >= WHEEL_ZONE * view_height]
+    r_max = max((r for _, _, r in low), default=0)
+    wheel_circles = [(cx, cy, r) for cx, cy, r in low if r >= 0.6 * r_max]
+    wheels = sorted({round(cx) for cx, _, _ in wheel_circles})
+    # A bogie frame is drawn at wheel height; stroked dark boxes higher up are roof or underfloor gear.
+    frames = [f for f in frames if any(f[2] <= cy + r and f[3] >= cy - r for _, cy, r in wheel_circles)]
     width = float((root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[2])
-    return SideView(body, wheels if road else _bogies(wheels, frames), width)
+    return SideView(body, wheels if road else _bogies(wheels, [(a, b) for a, b, _, _ in frames]), width)
 
 
 def _merge(spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
@@ -186,15 +264,19 @@ def layout(
     return spans, sorted(wheels)
 
 
-def compare(sections: list[dict[str, Any]], view: SideView, tol: float = TOLERANCE_M) -> list[str]:
+def compare(
+    sections: list[dict[str, Any]], view: SideView, may_face_right: bool, tol: float = TOLERANCE_M
+) -> list[str]:
     """Where ``consist.sections`` and a side view disagree by more than ``tol`` metres.
 
     Road vehicles and one-sided trams are drawn from the door side, so their front may be at either
-    edge (README, Direction); the view is read from the left edge and, if that does not match, from the
-    right one. The problems reported are those read from the left edge.
+    edge (README, Direction). The view is read from the left edge and, if that does not match and
+    ``may_face_right`` (see ``MAY_FACE_RIGHT_MODES``), from the right one. Double-sided rail vehicles
+    have cab A on the left, so their sections must be listed from there. The problems reported are
+    those read from the left edge.
     """
     problems = _compare(sections, view, tol)
-    if problems and not _compare(sections, view.turned(), tol):
+    if problems and may_face_right and not _compare(sections, view.turned(), tol):
         return []
     return problems
 

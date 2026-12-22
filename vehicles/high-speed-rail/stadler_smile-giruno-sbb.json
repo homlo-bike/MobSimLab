@@ -137,9 +137,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wp-sbb-rabe-501"
+        "stadler-smile-electric-high-speed-multiple-unit"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://de.wikipedia.org/wiki/SBB_RABe_501."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorClearWidth": {

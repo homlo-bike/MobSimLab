@@ -93,20 +93,10 @@
   checked_via: direct
   kind: primary
   note: Dimensioned side and plan diagram of the 40 m version, read 2026-12-22.
-- id: assets-new-siemens-c-reference-for-the-siemens-ice-4-13-car-c
-  title: Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view
-  publisher: assets.new.siemens.com
-  url: https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: assets-new-siemens-c-reference-for-the-siemens-velaro-e-ave-s
   title: Reference for the Siemens Velaro E (AVE S-103) (8-car) side view
   publisher: assets.new.siemens.com
-  url: https://assets.new.siemens.com/siemens/assets/api/uuid:c993a507-4e7c-406f-b644-9a9641b8a639/factsheet-high-speed-trainset-velaro-e.pdf
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:b546889f-1ed4-41ff-8042-cc4af5bba79c/siemens-mobility-velaro-e-datasheet-en.pdf
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-22'
@@ -155,6 +145,26 @@
   kind: primary
   date: '2023-03-20'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: cdn-prgloo-com-reference-for-the-caf-class-195-0-2-car
+  title: Reference for the CAF Class 195/0 (2-car) side view
+  publisher: cdn.prgloo.com
+  url: https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: cdn-prgloo-com-reference-for-the-caf-class-331-1-4-car
+  title: Reference for the CAF Class 331/1 (4-car) side view
+  publisher: cdn.prgloo.com
+  url: https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4
   title: Reference for the CRRC CR400AF (8-car (4M4T)) side view
   publisher: china-emu.cn
@@ -559,26 +569,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: imhd-sk-skoda-27-tr-solaris-vehicle-type
-  title: Škoda 27 Tr Solaris (vehicle type)
-  publisher: imhd.sk (Slovak public transport fleet database)
-  url: https://imhd.sk/ba/vehicle-type-description/1032/Skoda-27-Tr-Solaris
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
-- id: imhd-sk-skoda-30-tr-sor-vehicle-type
-  title: Škoda 30 Tr SOR (vehicle type)
-  publisher: imhd.sk (Slovak public transport fleet database)
-  url: https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-30-tr-sor-vehicle-type-description
   title: Škoda 30 Tr SOR – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -589,16 +579,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: imhd-sk-skoda-solaris-trollino-24-vehicle-type
-  title: Škoda-Solaris Trollino 24 (vehicle type)
-  publisher: imhd.sk (Slovak public transport fleet database)
-  url: https://imhd.sk/za/vehicle-type-description/1107/Skoda-Solaris-Trollino-24
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-solaris-trollino-24-vehicle-type-d
   title: Škoda-Solaris Trollino 24 – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -824,16 +804,6 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: mobility-siemens-com-reference-for-the-siemens-venture-via-ra
-  title: 'Reference for the Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) side view'
-  publisher: mobility.siemens.com
-  url: https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: mobsimlab-project-ow-estimates-supplied-by-the-project-owner
   title: Estimates supplied by the project owner
   publisher: MobSimLab project owner
@@ -866,6 +836,16 @@
   kind: primary
   date: '2019-10-14'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: otokar-otokar-kent-brochure
+  title: Otokar KENT brochure
+  publisher: Otokar
+  url: https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
 - id: passengertrainjourna-san-diego-metropolitan-transit-system-tr
   title: San Diego Metropolitan Transit System (Trolley)
   publisher: passengertrainjournal.com
@@ -1001,6 +981,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: scania-scania-citywide-lf-product-brochure
+  title: Scania Citywide LF product brochure
+  publisher: Scania
+  url: https://www.scania.com/content/dam/www/market/master/products/buses-and-coaches/pdfs/product-brochure-scania-citywide-lf.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
 - id: setra-daimler-buses-topclass-s-531-dt-technische-daten
   title: TopClass S 531 DT – Technische Daten
   publisher: Setra / Daimler Buses (EvoBus GmbH)
@@ -1188,16 +1178,6 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: solaris-bus-coach-technical-details-solaris-urbino-18-elec
-  title: 'Technical details: Solaris Urbino 18 electric (Busworld 2023)'
-  publisher: Solaris Bus & Coach
-  url: https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_10_06_BUSWORLD/Technical_details_Solaris_Urbino_18_electric.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: sor-libchavy-ns-12-electric-brochure-2019
   title: NS 12 electric (brochure, 2019)
   publisher: SOR Libchavy
@@ -1374,16 +1354,6 @@
   title: Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view
   publisher: stadlerrail.com
   url: https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
-- id: stadlerrail-com-reference-for-the-stadler-kiss-sbb-ir-ki
-  title: Reference for the Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) side view
-  publisher: stadlerrail.com
-  url: https://stadlerrail.com/solutions/references/kiss-sbb-ir
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-22'
@@ -2344,6 +2314,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: www1-deutschebahn-co-reference-for-the-siemens-ice-4-13-car-c
+  title: Reference for the Siemens ICE 4 (13-car (class 412, XXL)) side view
+  publisher: www1.deutschebahn.com
+  url: https://www1.deutschebahn.com/resource/blob/12769324/4f034b0a28a988f4fe314756ad734c7f/DB-412_12-13T_01-2024-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: www1-deutschebahn-co-reference-for-the-siemens-railjet-1st-ge
+  title: Reference for the Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) side view
+  publisher: www1.deutschebahn.com
+  url: https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: yutong-yutong-t15e-technical-parameters
   title: Yutong T15E technical parameters
   publisher: Yutong (Netherlands)

@@ -78,6 +78,24 @@
       "sources": [
         "imhd-sk-iveco-daily-rosero-p-city-vehicle-type-d"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 6.95,
+          "wheels": [
+            0.9,
+            5.01
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "imhd-sk-iveco-daily-rosero-p-city-vehicle-type-d"
+      ],
+      "rationale": "Axle and joint positions read off the reviewed side view, which was redrawn to the side schematic on the imhd.sk type page."
     }
   },
   "doorsPerSide": {

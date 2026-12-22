@@ -69,10 +69,8 @@
         {
           "length": 18.68,
           "wheels": [
-            3.675,
-            6.325,
-            12.955,
-            15.605
+            5.0,
+            14.28
           ],
           "joint": "coupler"
         },
@@ -136,9 +134,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-railjet-1-generation"
+        "www1-deutschebahn-co-reference-for-the-siemens-railjet-1st-ge"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/Railjet."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:ab1e5333-84c6-4a40-84ad-ad60781ef609/siemens-mobility-viaggio-comfort-railjet-en.pdf."
     }
   },
   "seats": {

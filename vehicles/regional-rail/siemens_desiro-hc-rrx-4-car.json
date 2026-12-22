@@ -126,7 +126,7 @@
       "sources": [
         "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf."
     }
   },
   "seats": {

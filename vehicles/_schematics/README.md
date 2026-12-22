@@ -106,7 +106,16 @@ van-hool-exquicity-24-hybrid:
   source: {url: …, title: …, publisher: …, accessed: '2026-12-22', kind: primary}
 ```
 
+Couplers or buffers beyond the end bodies count in the first and last sections, so the first section
+starts at the front of the vehicle's length and the last one ends at its rear.
+
 `check.py` fails sections that do not add up to the length, put a wheel outside its section, or miss a joint.
+When the vehicle has a side view, it also compares the two (`tools/vehicles/side_view.py`): the same number
+of body sections, each section's length and every bogie centre or axle within 0.15 m, with the joint gaps
+taken from the drawing. Bodies are read from the clipped section groups (or unclipped `line-colour` rects at
+least 40 % of the drawing's height), wheels from the circles in the bottom 40 % of the drawing, and bogies
+from the stroked `#3a3a3a` frames at wheel height (else two wheels within 3.3 m). Road vehicles and trams
+may face either way; other rail vehicles are read with cab A at the left.
 
 ## One vehicle at a time
 

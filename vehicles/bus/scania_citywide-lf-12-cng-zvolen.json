@@ -80,6 +80,24 @@
       "sources": [
         "imhd-sk-scania-citywide-lf-12m-cng-vehicle-type"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.995,
+          "wheels": [
+            2.64,
+            8.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "scania-scania-citywide-lf-product-brochure"
+      ],
+      "rationale": "Axle and joint positions read off the reviewed side view, which was redrawn to the 2-2-2 side view in the Citywide LF brochure, scaled to 12.0 m."
     }
   },
   "doorsPerSide": {

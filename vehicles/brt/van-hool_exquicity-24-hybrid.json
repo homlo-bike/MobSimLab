@@ -94,7 +94,7 @@
     "sections": {
       "value": [
         {
-          "length": 9.9,
+          "length": 9.5,
           "wheels": [
             1.9,
             8.5
@@ -102,16 +102,16 @@
           "joint": "articulation"
         },
         {
-          "length": 6.2,
+          "length": 5.4,
           "wheels": [
-            4.81
+            4.41
           ],
           "joint": "articulation"
         },
         {
-          "length": 6.72,
+          "length": 6.32,
           "wheels": [
-            4.82
+            4.42
           ]
         }
       ],

@@ -154,9 +154,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "mobility-siemens-com-reference-for-the-siemens-venture-via-ra"
+        "siemens-mobility-venture-trainsets-via-rail-data-sheet"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html."
     }
   },
   "doorClearWidth": {

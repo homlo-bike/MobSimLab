@@ -11,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import check  # noqa: E402
-from side_view import ROAD_MODES, compare, read_side_view  # noqa: E402
+from side_view import MAY_FACE_RIGHT_MODES, ROAD_MODES, compare, read_side_view  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 NS = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"'
@@ -58,7 +58,7 @@ CATALOGUE = [
 def test_each_vehicle_matches_its_side_view(path: Path) -> None:
     rec = json.loads(path.read_text(encoding="utf-8"))
     view = read_side_view(REPO / rec["schematic"]["file"], rec["mode"] in ROAD_MODES)
-    assert compare(rec["consist"]["sections"]["value"], view) == []
+    assert compare(rec["consist"]["sections"]["value"], view, rec["mode"] in MAY_FACE_RIGHT_MODES) == []
 
 
 def test_two_car_train_with_bogies(tmp_path: Path) -> None:
@@ -81,9 +81,9 @@ def test_two_car_train_with_bogies(tmp_path: Path) -> None:
         {"length": 20.0, "wheels": [3.0, 17.0], "joint": "coupler"},
         {"length": 20.0, "wheels": [3.0, 17.0]},
     ]
-    assert compare(cars, view) == []
+    assert compare(cars, view, False) == []
     moved = [cars[0], {"length": 20.0, "wheels": [3.0, 16.5]}]
-    assert compare(moved, view) == [
+    assert compare(moved, view, False) == [
         "bogie or axle 4 is at 37.500 m from the front in the side view; consist.sections puts it at 37.000 m"
     ]
 
@@ -98,8 +98,8 @@ def test_jacobs_bogie_sits_in_the_joint(tmp_path: Path) -> None:
         road=False,
     )
     cars = [{"length": 15.0, "wheels": [3.0], "joint": "jacobs"}, {"length": 15.0, "wheels": [12.0]}]
-    assert compare(cars, view) == []
-    assert compare([cars[0] | {"joint": "coupler"}, cars[1]], view)  # the shared bogie is missing
+    assert compare(cars, view, False) == []
+    assert compare([cars[0] | {"joint": "coupler"}, cars[1]], view, False)  # the shared bogie is missing
 
 
 def test_use_copies_and_couplers_beyond_the_ends(tmp_path: Path) -> None:
@@ -120,7 +120,7 @@ def test_use_copies_and_couplers_beyond_the_ends(tmp_path: Path) -> None:
     assert len(view.sections) == 4
     end = {"length": 15.3, "wheels": [3.0, 13.0], "joint": "coupler"}
     mid = {"length": 15.0, "wheels": [2.5, 12.5], "joint": "coupler"}
-    assert compare([end, mid, mid, {"length": 15.3, "wheels": [2.3, 12.3]}], view) == []
+    assert compare([end, mid, mid, {"length": 15.3, "wheels": [2.3, 12.3]}], view, False) == []
 
 
 def test_bus_drawn_facing_right_is_read_from_its_front(tmp_path: Path) -> None:
@@ -129,8 +129,9 @@ def test_bus_drawn_facing_right_is_read_from_its_front(tmp_path: Path) -> None:
     body = f'<g transform="translate(12000 0) scale(-1 1)">{bus}</g>'
     view = read_side_view(svg(tmp_path, 12000, body), road=True)
     assert view.wheels == [3400, 9300]
-    assert compare([{"length": 12.0, "wheels": [2.7, 8.6]}], view) == []
-    assert compare([{"length": 12.0, "wheels": [2.7, 8.0]}], view)
+    assert compare([{"length": 12.0, "wheels": [2.7, 8.6]}], view, True) == []
+    assert compare([{"length": 12.0, "wheels": [2.7, 8.6]}], view, False)  # a train must face left
+    assert compare([{"length": 12.0, "wheels": [2.7, 8.0]}], view, True)
 
 
 def test_unclipped_body_rects_and_matrix_transforms(tmp_path: Path) -> None:
@@ -163,3 +164,36 @@ def test_check_reports_sections_that_disagree_with_the_side_view(tmp_path: Path)
     path.write_text(json.dumps(rec), encoding="utf-8")
     problems = check.check(tmp_path)
     assert any(path.name in p and "in the side view" in p for p in problems)
+
+
+def test_clip_paths_with_relative_and_line_commands(tmp_path: Path) -> None:
+    body = (
+        '<clipPath id="a"><path d="M0 0 H15000 V3000 H0 Z"/></clipPath>'
+        '<g clip-path="url(#a)"><rect width="20000" height="3000" class="line-colour"/></g>'
+        '<clipPath id="b"><path d="m15500 0 l15000 0 0 3000 -15000 0z"/></clipPath>'
+        '<g clip-path="url(#b)"><rect width="31000" height="3000" class="line-colour"/></g>'
+    )
+    view = read_side_view(svg(tmp_path, 30500, body), road=False)
+    assert view.sections == [(0, 15000), (15500, 30500)]
+
+
+def test_only_wheel_height_circles_and_frames_count(tmp_path: Path) -> None:
+    body = (
+        section("a", 0, 20000)
+        + bogie(3000)
+        + bogie(17000)
+        + '<circle cx="500" cy="1500" r="900"/>'  # a logo, higher up and larger than the wheels
+        + '<circle cx="19800" cy="2000" r="300"/>'  # a lamp
+        + '<rect x="15500" y="200" width="1200" height="400" fill="#3a3a3a" stroke="#888"/>'  # roof box
+    )
+    view = read_side_view(svg(tmp_path, 20000, body), road=False)
+    assert view.wheels == [3000, 17000]
+
+
+def test_malformed_sections_are_left_to_the_schema(tmp_path: Path) -> None:
+    shutil.copytree(REPO / "vehicles", tmp_path / "vehicles", ignore=shutil.ignore_patterns("_import"))
+    path = tmp_path / CATALOGUE[0].relative_to(REPO)
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    del rec["consist"]["sections"]["value"][0]["wheels"]
+    path.write_text(json.dumps(rec), encoding="utf-8")
+    assert any(path.name in p and "wheels" in p for p in check.check(tmp_path))  # reported, no crash

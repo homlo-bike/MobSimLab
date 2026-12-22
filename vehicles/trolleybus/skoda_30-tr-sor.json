@@ -88,24 +88,6 @@
       "sources": [
         "imhd-sk-skoda-30-tr-sor-vehicle-type-description"
       ]
-    },
-    "sections": {
-      "value": [
-        {
-          "length": 12.18,
-          "wheels": [
-            2.7,
-            8.88
-          ]
-        }
-      ],
-      "unit": "m",
-      "assumed": false,
-      "basis": "documented",
-      "sources": [
-        "imhd-sk-skoda-30-tr-sor-vehicle-type"
-      ],
-      "rationale": "Wheelbase 6 180 mm on a 12 180 mm body; the front overhang (2.7 m) is read off the reviewed side view."
     }
   },
   "doorsPerSide": {

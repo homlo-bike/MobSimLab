@@ -181,9 +181,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "assets-new-siemens-c-reference-for-the-siemens-ice-4-13-car-c"
+        "www1-deutschebahn-co-reference-for-the-siemens-ice-4-13-car-c"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:7fcccac1-32f9-4fb2-9763-a4584bed5cc8/data-sheet-ice4-e.pdf."
     }
   },
   "seats": {

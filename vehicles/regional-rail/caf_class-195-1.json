@@ -58,24 +58,24 @@
         {
           "length": 23.575,
           "wheels": [
-            3.6,
-            19.975
+            4.35,
+            20.35
           ],
           "joint": "coupler"
         },
         {
-          "length": 23.35,
+          "length": 22.45,
           "wheels": [
-            3.6,
-            19.75
+            3.225,
+            19.225
           ],
           "joint": "coupler"
         },
         {
           "length": 23.575,
           "wheels": [
-            3.6,
-            19.975
+            3.225,
+            19.225
           ]
         }
       ],
@@ -83,9 +83,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wp-british-rail-class-195"
+        "cdn-prgloo-com-reference-for-the-caf-class-195-0-2-car"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/British_Rail_Class_331."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
     }
   },
   "doorsPerSide": {

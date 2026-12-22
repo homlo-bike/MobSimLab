@@ -40,7 +40,7 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).parent))
 from catalogue import MODE_FOLDERS, core_gaps  # noqa: E402
-from side_view import ROAD_MODES, compare, read_side_view  # noqa: E402
+from side_view import MAY_FACE_RIGHT_MODES, ROAD_MODES, compare, read_side_view  # noqa: E402
 
 SUPPLY_SYSTEMS = "assumptions/supply-systems.yaml"
 REGISTERS = ("vehicles/_sources/sources.yaml", "assumptions/sources.yaml")
@@ -186,17 +186,25 @@ def check_derived(rec: dict[str, Any]) -> list[str]:
 SECTION_GAP_MAX_M = 1.5  # bellows or coupler gap allowed per joint (vehicles/_schematics/README.md, Sections)
 
 
+def _well_formed(sections: Any) -> bool:
+    """Whether consist.sections is a non-empty list of sections with a numeric length and wheels."""
+    return (
+        isinstance(sections, list)
+        and bool(sections)
+        and all(
+            isinstance(sec, dict)
+            and isinstance(sec.get("length"), (int, float))
+            and isinstance(sec.get("wheels"), list)
+            and all(isinstance(w, (int, float)) for w in sec["wheels"])
+            for sec in sections
+        )
+    )
+
+
 def check_sections(rec: dict[str, Any]) -> list[str]:
     """Check consist.sections against the vehicle's length and its own joints."""
     sections = ((rec.get("consist") or {}).get("sections") or {}).get("value")
-    ok = isinstance(sections, list) and all(
-        isinstance(sec, dict)
-        and isinstance(sec.get("length"), (int, float))
-        and isinstance(sec.get("wheels"), list)
-        and all(isinstance(w, (int, float)) for w in sec["wheels"])
-        for sec in sections
-    )
-    if not sections or not ok:
+    if not _well_formed(sections):
         return []  # the schema check reports a malformed list
     out = []
     for i, sec in enumerate(sections):
@@ -227,13 +235,15 @@ def check_sections(rec: dict[str, Any]) -> list[str]:
 def check_sections_match_view(svg: Path, rec: dict[str, Any]) -> list[str]:
     """Compare consist.sections with the sections and wheels drawn in the side view."""
     sections = ((rec.get("consist") or {}).get("sections") or {}).get("value")
-    if not sections:
-        return []
+    if not _well_formed(sections):
+        return []  # check_sections and the schema report a malformed list
     try:
         view = read_side_view(svg, rec.get("mode") in ROAD_MODES)
     except ValueError as e:
         return [f"side view not compared with consist.sections: {e}"]
-    return [f"consist.sections: {p}" for p in compare(sections, view)]
+    return [
+        f"consist.sections: {p}" for p in compare(sections, view, rec.get("mode") in MAY_FACE_RIGHT_MODES)
+    ]
 
 
 def check(root: Path) -> list[str]:

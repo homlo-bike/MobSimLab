@@ -116,9 +116,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "stadlerrail-com-reference-for-the-stadler-kiss-sbb-ir-ki"
+        "stadler-electrical-double-decker-multiple-unit-s"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://stadlerrail.com/solutions/references/kiss-sbb-ir."
     }
   },
   "doorClearWidth": {

@@ -88,31 +88,6 @@
       "sources": [
         "imhd-sk-solaris-new-urbino-18-vehicle-type-descr"
       ]
-    },
-    "sections": {
-      "value": [
-        {
-          "length": 9.8,
-          "wheels": [
-            2.7,
-            8.6
-          ],
-          "joint": "articulation"
-        },
-        {
-          "length": 7.7,
-          "wheels": [
-            4.3
-          ]
-        }
-      ],
-      "unit": "m",
-      "assumed": false,
-      "basis": "cited",
-      "sources": [
-        "solaris-bus-coach-technical-details-solaris-urbino-18-elec"
-      ],
-      "rationale": "Front overhang 2.70 m, wheelbases 5.90 m and 6.00 m, rear overhang 3.40 m. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
     }
   },
   "doorsPerSide": {
