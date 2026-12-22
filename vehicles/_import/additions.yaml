@@ -2159,6 +2159,25 @@ stadler-tramlink-blt-basel:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+stadler-variobahn-london-tramlink:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  value:
+  - {length: 6.26, wheels: [4.383], joint: articulation}
+  - {length: 6.887, wheels: [], joint: articulation}
+  - {length: 3.019, wheels: [1.509], joint: articulation}
+  - {length: 7.071, wheels: [], joint: articulation}
+  - {length: 6.15, wheels: [1.805]}
+  source:
+    url: "https://foi.tfl.gov.uk/FOI-4043-2324/Stadler%20Website%20Croydon%20Variobahn%20Spec%20Sheet.pdf"
+    title: "Reference for the Stadler Variobahn (London Tramlink (Croydon)) side view"
+    publisher: "foi.tfl.gov.uk"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 talgo-avril-renfe-106:
 - field: consist.sections
   unit: m
