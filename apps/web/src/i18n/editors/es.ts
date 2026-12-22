@@ -1208,6 +1208,8 @@ export const editorsEs = {
   "schematic.row.level": "Discurre",
   "schematic.row.elevationLoading": "Cargando alturas del terreno…",
   "schematic.row.elevationNone": "Las alturas del terreno no están disponibles aquí.",
+  "schematic.row.elevationWater":
+    "La línea va por el agua todo el recorrido, así que no hay terreno que mostrar.",
   "schematic.timeNote":
     "Minutos sobre la línea: tiempo de marcha estimado entre paradas, sin el tiempo de parada.",
   "schematic.openStrip": "Abrir el diagrama lineal de {line}",

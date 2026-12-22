@@ -1213,6 +1213,8 @@ export const editorsIt = {
   "schematic.row.level": "Corre",
   "schematic.row.elevationLoading": "Caricamento quote del terreno…",
   "schematic.row.elevationNone": "Le quote del terreno non sono disponibili qui.",
+  "schematic.row.elevationWater":
+    "La linea corre sull’acqua per tutto il percorso, quindi non c’è terreno da mostrare.",
   "schematic.timeNote": "Minuti sopra la linea: tempo di marcia stimato tra le fermate, senza la sosta.",
   "schematic.openStrip": "Apri lo schema lineare di {line}",
   "schematic.popup.stops": "Fermate",

@@ -1252,6 +1252,7 @@ export const editorsRu = {
   "schematic.row.level": "Уровень",
   "schematic.row.elevationLoading": "Загрузка высот рельефа…",
   "schematic.row.elevationNone": "Высоты рельефа здесь недоступны.",
+  "schematic.row.elevationWater": "Линия на всём пути идёт по воде, поэтому рельеф не показывается.",
   "schematic.timeNote": "Минуты над линией: расчётное время в пути между остановками, без стоянки.",
   "schematic.openStrip": "Открыть схему линии {line}",
   "schematic.popup.stops": "Остановки",

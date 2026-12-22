@@ -1179,6 +1179,7 @@ export const editorsTr = {
   "schematic.row.level": "Seviye",
   "schematic.row.elevationLoading": "Zemin yükseklikleri yükleniyor…",
   "schematic.row.elevationNone": "Zemin yükseklikleri burada mevcut değil.",
+  "schematic.row.elevationWater": "Hat tüm yol boyunca su üzerinde gider, gösterilecek zemin yok.",
   "schematic.timeNote":
     "Hattın üzerindeki dakikalar: duraklar arası tahmini sürüş süresi, durakta bekleme hariç.",
   "schematic.openStrip": "{line} hat şemasını aç",

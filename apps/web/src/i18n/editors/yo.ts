@@ -1167,6 +1167,7 @@ export const editorsYo = {
   "schematic.row.level": "Ìpele",
   "schematic.row.elevationLoading": "Ń gbé gíga ilẹ̀ wọlé…",
   "schematic.row.elevationNone": "Gíga ilẹ̀ kò sí níbí.",
+  "schematic.row.elevationWater": "Ọ̀nà yìí ń lọ lórí omi ní gbogbo ọ̀nà, nítorí náà kò sí ilẹ̀ láti fihàn.",
   "schematic.timeNote": "Ìṣẹ́jú lókè ìlà: àkókò ìwakọ̀ tí a fojú dá láàrin àwọn ibùdó, láìka àkókò ìdúró.",
   "schematic.openStrip": "Ṣí máàpù ìlà {line}",
   "schematic.popup.stops": "Àwọn ibùdó",

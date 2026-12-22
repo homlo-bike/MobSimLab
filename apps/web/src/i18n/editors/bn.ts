@@ -1186,6 +1186,7 @@ export const editorsBn = {
   "schematic.row.level": "স্তর",
   "schematic.row.elevationLoading": "ভূমির উচ্চতা লোড হচ্ছে…",
   "schematic.row.elevationNone": "এখানে ভূমির উচ্চতা পাওয়া যায় না।",
+  "schematic.row.elevationWater": "লাইনটি পুরো পথ জলের উপর দিয়ে চলে, তাই দেখানোর মতো ভূমি নেই।",
   "schematic.timeNote": "লাইনের উপরের মিনিট: থামার সময় বাদে স্টপের মধ্যে আনুমানিক চলার সময়।",
   "schematic.openStrip": "{line}-এর স্ট্রিপ ম্যাপ খুলুন",
   "schematic.popup.stops": "স্টপ",

@@ -1166,6 +1166,7 @@ export const editorsIg = {
   "schematic.row.level": "Ogo",
   "schematic.row.elevationLoading": "Na-ebudata ịdị elu ala…",
   "schematic.row.elevationNone": "Ịdị elu ala adịghị ebe a.",
+  "schematic.row.elevationWater": "Ụzọ a na-aga n'elu mmiri n'ụzọ niile, ya mere enweghị ala a ga-egosi.",
   "schematic.timeNote": "Nkeji n'elu ahịrị: oge ịnya a tụrụ atụ n'etiti ọdụ, na-agụnyeghị oge nkwụsị.",
   "schematic.openStrip": "Mepee map ahịrị {line}",
   "schematic.popup.stops": "Ọdụ",

@@ -1202,6 +1202,8 @@ export const editorsSw = {
   "schematic.row.level": "Kiwango",
   "schematic.row.elevationLoading": "Inapakia vimo vya ardhi…",
   "schematic.row.elevationNone": "Vimo vya ardhi havipatikani hapa.",
+  "schematic.row.elevationWater":
+    "Njia hii inapita juu ya maji njia yote, kwa hiyo hakuna ardhi ya kuonyesha.",
   "schematic.timeNote":
     "Dakika juu ya mstari: muda unaokadiriwa wa safari kati ya vituo, bila muda wa kusimama.",
   "schematic.openStrip": "Fungua ramani ya mstari {line}",

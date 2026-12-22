@@ -1189,6 +1189,7 @@ export const editorsMr = {
   "schematic.row.level": "पातळी",
   "schematic.row.elevationLoading": "जमिनीची उंची लोड होत आहे…",
   "schematic.row.elevationNone": "येथे जमिनीची उंची उपलब्ध नाही.",
+  "schematic.row.elevationWater": "ही लाइन संपूर्ण मार्ग पाण्यावरून जाते, त्यामुळे दाखवण्यासाठी जमीन नाही.",
   "schematic.timeNote": "मार्गावरील मिनिटे: थांब्यांदरम्यान अंदाजे प्रवास वेळ, थांबण्याचा वेळ वगळून.",
   "schematic.openStrip": "{line} चा स्ट्रिप नकाशा उघडा",
   "schematic.popup.stops": "थांबे",

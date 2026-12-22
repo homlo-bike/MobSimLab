@@ -1228,6 +1228,7 @@ export const editorsDe = {
   "schematic.row.level": "Verläuft",
   "schematic.row.elevationLoading": "Geländehöhen werden geladen…",
   "schematic.row.elevationNone": "Geländehöhen sind hier nicht verfügbar.",
+  "schematic.row.elevationWater": "Die Linie fährt ganz auf dem Wasser, es gibt kein Gelände zu zeigen.",
   "schematic.timeNote":
     "Minuten über der Linie: geschätzte Fahrzeit zwischen den Halten, ohne die Haltezeit.",
   "schematic.openStrip": "Linienband von {line} öffnen",

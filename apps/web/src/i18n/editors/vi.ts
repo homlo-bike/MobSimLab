@@ -1172,6 +1172,8 @@ export const editorsVi = {
   "schematic.row.level": "Cao độ",
   "schematic.row.elevationLoading": "Đang tải độ cao mặt đất…",
   "schematic.row.elevationNone": "Không có dữ liệu độ cao mặt đất ở đây.",
+  "schematic.row.elevationWater":
+    "Tuyến chạy trên mặt nước suốt hành trình nên không có mặt đất để hiển thị.",
   "schematic.timeNote":
     "Số phút trên tuyến: thời gian chạy ước tính giữa các điểm dừng, không tính thời gian dừng.",
   "schematic.openStrip": "Mở sơ đồ tuyến {line}",

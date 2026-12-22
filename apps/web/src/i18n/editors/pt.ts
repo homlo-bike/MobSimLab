@@ -1206,6 +1206,8 @@ export const editorsPt = {
   "schematic.row.level": "Corre",
   "schematic.row.elevationLoading": "Carregando altitudes do terreno…",
   "schematic.row.elevationNone": "As altitudes do terreno não estão disponíveis aqui.",
+  "schematic.row.elevationWater":
+    "A linha segue sobre a água todo o percurso, por isso não há terreno a mostrar.",
   "schematic.timeNote":
     "Minutos sobre a linha: tempo de percurso estimado entre paradas, sem o tempo parado.",
   "schematic.openStrip": "Abrir o diagrama linear de {line}",

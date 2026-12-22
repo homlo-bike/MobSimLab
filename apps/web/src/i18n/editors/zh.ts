@@ -1118,6 +1118,7 @@ export const editorsZh = {
   "schematic.row.level": "线路位置",
   "schematic.row.elevationLoading": "正在加载地面高程…",
   "schematic.row.elevationNone": "此处无法获取地面高程。",
+  "schematic.row.elevationWater": "该线路全程在水上运行，没有地面可显示。",
   "schematic.timeNote": "线路上方的分钟数：站间估计行驶时间，不含停站时间。",
   "schematic.openStrip": "打开 {line} 的线路图",
   "schematic.popup.stops": "站点",

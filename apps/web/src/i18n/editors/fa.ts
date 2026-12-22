@@ -1175,6 +1175,7 @@ export const editorsFa = {
   "schematic.row.level": "تراز",
   "schematic.row.elevationLoading": "در حال بارگیری ارتفاع زمین…",
   "schematic.row.elevationNone": "ارتفاع زمین اینجا در دسترس نیست.",
+  "schematic.row.elevationWater": "این خط در تمام مسیر روی آب است، پس زمینی برای نمایش نیست.",
   "schematic.timeNote": "دقیقه‌ها روی خط: زمان تخمینی حرکت بین ایستگاه‌ها، بدون زمان توقف.",
   "schematic.openStrip": "باز کردن نقشه نواری {line}",
   "schematic.popup.stops": "توقفگاه‌ها",

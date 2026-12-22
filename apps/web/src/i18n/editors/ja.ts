@@ -1162,6 +1162,7 @@ export const editorsJa = {
   "schematic.row.level": "走行位置",
   "schematic.row.elevationLoading": "地盤高を読み込み中…",
   "schematic.row.elevationNone": "ここでは地盤高を取得できません。",
+  "schematic.row.elevationWater": "この路線は全区間が水上のため、地盤は表示されません。",
   "schematic.timeNote": "線の上の分数：停車時間を除く駅間の推定走行時間。",
   "schematic.openStrip": "{line} の路線図を開く",
   "schematic.popup.stops": "停留所",

@@ -290,15 +290,37 @@ export function WaterRouteEditor({
         pier === i,
         !full && pier !== i,
       );
+      // A pier dragged to a new place is not a click on it as well.
+      let dragged = false;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (dragged) {
+          dragged = false;
+          return;
+        }
+        const { mode } = latest.current;
+        // Adding via points or a zone, a click on a pier marker is a point where it was clicked, as on the
+        // water around it: at zoom 10–11 the markers cover the water near the piers, and those clicks were lost
+        // (Beirut test).
+        if (mode !== "pier") {
+          const box = map.getCanvasContainer().getBoundingClientRect();
+          const at = map.unproject([e.clientX - box.left, e.clientY - box.top]);
+          addPoint.current([at.lng, at.lat]);
+          return;
+        }
         setPierShown(i);
         // In pier mode, clicking an existing pier calls there again (a loop or a return visit).
-        if (latest.current.mode === "pier")
-          setDoc((d) => ({ ...d, calls: [...d.calls, { pier: i, via: [] }] }));
+        setDoc((d) => ({ ...d, calls: [...d.calls, { pier: i, via: [] }] }));
       });
       const mk = new Marker({ element: el, draggable: true }).setLngLat(p.lonlat).addTo(map);
+      mk.on("dragstart", () => {
+        dragged = true;
+      });
       mk.on("dragend", () => {
+        // The click that ends the drag comes straight after; a later click is a click again.
+        setTimeout(() => {
+          dragged = false;
+        }, 0);
         const q = mk.getLngLat();
         setDoc((d) => ({
           ...d,
@@ -312,10 +334,11 @@ export function WaterRouteEditor({
 
   const latest = useRef({ mode, leg, otherStops });
   latest.current = { mode, leg, otherStops };
+  // A click on the map, or in via and zone mode on a pier marker: a new pier, a via point or a zone corner.
+  const addPoint = useRef<(p: LonLat) => void>(() => {});
   useEffect(() => {
     if (!map) return;
-    const onClick = (e: MapMouseEvent) => {
-      const p: LonLat = [e.lngLat.lng, e.lngLat.lat];
+    addPoint.current = (p: LonLat) => {
       const { mode, leg } = latest.current;
       if (mode === "pier")
         setDoc((d) => {
@@ -347,6 +370,7 @@ export function WaterRouteEditor({
         });
       else setDraft((z) => [...z, p]);
     };
+    const onClick = (e: MapMouseEvent) => addPoint.current([e.lngLat.lng, e.lngLat.lat]);
     map.on("click", onClick);
     return () => {
       map.off("click", onClick);

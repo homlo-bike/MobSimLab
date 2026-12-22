@@ -1228,6 +1228,8 @@ export const editorsZu = {
   "schematic.row.level": "Izinga",
   "schematic.row.elevationLoading": "Kulayishwa ukuphakama komhlabathi…",
   "schematic.row.elevationNone": "Ukuphakama komhlabathi akutholakali lapha.",
+  "schematic.row.elevationWater":
+    "Ulayini uhamba phezu kwamanzi yonke indlela, ngakho awukho umhlabathi ongaboniswa.",
   "schematic.timeNote":
     "Imizuzu ngaphezu komugqa: isikhathi esilinganisiwe sokushayela phakathi kwezitobhi, ngaphandle kwesikhathi sokuma.",
   "schematic.openStrip": "Vula imephu yomugqa {line}",

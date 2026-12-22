@@ -1197,6 +1197,7 @@ export const editorsKk = {
   "schematic.row.level": "Деңгейі",
   "schematic.row.elevationLoading": "Жер биіктіктері жүктелуде…",
   "schematic.row.elevationNone": "Мұнда жер биіктіктері қолжетімсіз.",
+  "schematic.row.elevationWater": "Желі бүкіл жолы бойы су үстімен жүреді, сондықтан көрсететін жер жоқ.",
   "schematic.timeNote":
     "Желі үстіндегі минуттар: аялдамалар арасындағы болжамды жүру уақыты, тұрақ уақытынсыз.",
   "schematic.openStrip": "{line} желі сызбасын ашу",
