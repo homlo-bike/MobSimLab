@@ -52,6 +52,27 @@
   checked_via: search-snippet
   kind: primary
   note: Floor height read from a search-result extract of the document, 2026-11-16.
+- id: alstom-irish-transport-minister-applauds-succes
+  title: Irish Transport Minister applauds successful tram extension programme
+  publisher: Alstom
+  url: https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: The added 10 m module is stated in a search-result extract, 2026-12-22; the module count is from Commons
+    photos (File:Citadis 401 LUAS red line n°4003.jpg, File:Luas tram 4008 at The Point.jpg).
+- id: alstom-transport-citadis-in-dublin
+  title: CITADIS in Dublin
+  publisher: Alstom Transport (2003 product sheet)
+  url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Dimensioned side and plan diagram of the 40 m version, read 2026-12-22.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com

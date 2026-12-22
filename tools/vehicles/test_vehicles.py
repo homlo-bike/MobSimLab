@@ -182,6 +182,7 @@ SCHEMATIC = {
 def test_schematic_must_exist_and_match(repo: Path) -> None:
     f = first(repo)
     svg = f"vehicles/_schematics/{f.stem}.svg"
+    (repo / svg).unlink(missing_ok=True)  # the catalogue may already ship a drawing for this vehicle
     edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg}))
     assert any("does not exist" in p for p in check.check(repo))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)

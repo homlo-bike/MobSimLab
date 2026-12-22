@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29850 3530">
+<title>Siemens Combino (D2 class)</title>
+<defs>
+<clipPath id="siemens_combino-d2-melbourne-c0"><path d="M250,3280 L60,2830 L0,2430 C80,1230 270,700 900,300 L7000,300 L7000,3280 Z"/></clipPath>
+<clipPath id="siemens_combino-d2-melbourne-c1"><path d="M7400,3280 L7400,300 L11500,300 L11500,3280 Z"/></clipPath>
+<clipPath id="siemens_combino-d2-melbourne-c2"><path d="M11900,3280 L11900,300 L17950,300 L17950,3280 Z"/></clipPath>
+<clipPath id="siemens_combino-d2-melbourne-c3"><path d="M18350,3280 L18350,300 L22450,300 L22450,3280 Z"/></clipPath>
+<clipPath id="siemens_combino-d2-melbourne-c4"><path d="M22850,3280 L22850,300 L28950,300 C29580,700 29770,1230 29850,2430 L29790,2830 L29600,3280 Z"/></clipPath>
+</defs>
+<rect x="2800" y="2830" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3200" cy="3230" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="3200" cy="3230" r="111" fill="#8a8a8a"/>
+<circle cx="5000" cy="3230" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="5000" cy="3230" r="111" fill="#8a8a8a"/>
+<rect x="13625" y="2830" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="14025" cy="3230" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="14025" cy="3230" r="111" fill="#8a8a8a"/>
+<circle cx="15825" cy="3230" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="15825" cy="3230" r="111" fill="#8a8a8a"/>
+<rect x="25550" y="2830" width="2600" height="560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="25950" cy="3230" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="25950" cy="3230" r="111" fill="#8a8a8a"/>
+<circle cx="27750" cy="3230" r="285" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="27750" cy="3230" r="111" fill="#8a8a8a"/>
+<rect x="7000" y="450" width="400" height="2630" fill="#444444"/>
+<line x1="7000" y1="3080" x2="7000" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7080" y1="3080" x2="7080" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7160" y1="3080" x2="7160" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7240" y1="3080" x2="7240" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7320" y1="3080" x2="7320" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="7400" y1="3080" x2="7400" y2="450" stroke="#222222" stroke-width="18"/>
+<rect x="11500" y="450" width="400" height="2630" fill="#444444"/>
+<line x1="11500" y1="3080" x2="11500" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="11580" y1="3080" x2="11580" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="11660" y1="3080" x2="11660" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="11740" y1="3080" x2="11740" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="11820" y1="3080" x2="11820" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="11900" y1="3080" x2="11900" y2="450" stroke="#222222" stroke-width="18"/>
+<rect x="17950" y="450" width="400" height="2630" fill="#444444"/>
+<line x1="17950" y1="3080" x2="17950" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="18030" y1="3080" x2="18030" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="18110" y1="3080" x2="18110" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="18190" y1="3080" x2="18190" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="18270" y1="3080" x2="18270" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="18350" y1="3080" x2="18350" y2="450" stroke="#222222" stroke-width="18"/>
+<rect x="22450" y="450" width="400" height="2630" fill="#444444"/>
+<line x1="22450" y1="3080" x2="22450" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="22530" y1="3080" x2="22530" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="22610" y1="3080" x2="22610" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="22690" y1="3080" x2="22690" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="22770" y1="3080" x2="22770" y2="450" stroke="#222222" stroke-width="18"/>
+<line x1="22850" y1="3080" x2="22850" y2="450" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#siemens_combino-d2-melbourne-c0)">
+<rect x="-100" y="300" width="7200" height="3080" class="line-colour" fill="#FFFFFF"/>
+<rect x="-100" y="2830" width="7200" height="450" fill="#00843D"/>
+<rect x="2350" y="900" width="4400" height="1380" rx="80" fill="#1f2a36"/>
+<line x1="3817" y1="900" x2="3817" y2="2280" class="line-colour-stroke" stroke="#FFFFFF" stroke-width="70"/>
+<line x1="5283" y1="900" x2="5283" y2="2280" class="line-colour-stroke" stroke="#FFFFFF" stroke-width="70"/>
+<path d="M-50,2380 C60,1230 250,650 1000,450 L1250,450 L1250,2380 Z" fill="#1f2a36"/>
+<rect x="-100" y="3080" width="7200" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M250,3280 L60,2830 L0,2430 C80,1230 270,700 900,300 L7000,300 L7000,3280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="1500" y="1180" width="800" height="2050" fill="#3a4656"/>
+<rect x="1540" y="1220" width="720" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1440" y="3190" width="920" height="40" fill="#e8b400"/>
+<g clip-path="url(#siemens_combino-d2-melbourne-c1)">
+<rect x="7300" y="300" width="4300" height="3080" class="line-colour" fill="#FFFFFF"/>
+<rect x="7300" y="2830" width="4300" height="450" fill="#00843D"/>
+<rect x="7650" y="900" width="1300" height="1380" rx="80" fill="#1f2a36"/>
+<rect x="10350" y="900" width="900" height="1380" rx="80" fill="#1f2a36"/>
+<rect x="7300" y="3080" width="4300" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M7400,3280 L7400,300 L11500,300 L11500,3280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="8800" y="1180" width="1300" height="2050" fill="#3a4656"/>
+<rect x="8840" y="1220" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9490" y="1220" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="9450" y1="3230" x2="9450" y2="1180" stroke="#111111" stroke-width="25"/>
+<rect x="8740" y="3190" width="1420" height="40" fill="#e8b400"/>
+<g clip-path="url(#siemens_combino-d2-melbourne-c2)">
+<rect x="11800" y="300" width="6250" height="3080" class="line-colour" fill="#FFFFFF"/>
+<rect x="11800" y="2830" width="6250" height="450" fill="#00843D"/>
+<rect x="12150" y="900" width="5550" height="1380" rx="80" fill="#1f2a36"/>
+<line x1="14000" y1="900" x2="14000" y2="2280" class="line-colour-stroke" stroke="#FFFFFF" stroke-width="70"/>
+<line x1="15850" y1="900" x2="15850" y2="2280" class="line-colour-stroke" stroke="#FFFFFF" stroke-width="70"/>
+<rect x="11800" y="3080" width="6250" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M11900,3280 L11900,300 L17950,300 L17950,3280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="14025" y="180" width="1800" height="120" fill="#9aa0a6"/>
+<path d="M14325,180 L15925,120 L14725,40 M13925,30 L16225,30" fill="none" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#siemens_combino-d2-melbourne-c3)">
+<rect x="18250" y="300" width="4300" height="3080" class="line-colour" fill="#FFFFFF"/>
+<rect x="18250" y="2830" width="4300" height="450" fill="#00843D"/>
+<rect x="18600" y="900" width="1300" height="1380" rx="80" fill="#1f2a36"/>
+<rect x="21300" y="900" width="900" height="1380" rx="80" fill="#1f2a36"/>
+<rect x="18250" y="3080" width="4300" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M18350,3280 L18350,300 L22450,300 L22450,3280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="19750" y="1180" width="1300" height="2050" fill="#3a4656"/>
+<rect x="19790" y="1220" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="20440" y="1220" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="20400" y1="3230" x2="20400" y2="1180" stroke="#111111" stroke-width="25"/>
+<rect x="19690" y="3190" width="1420" height="40" fill="#e8b400"/>
+<g clip-path="url(#siemens_combino-d2-melbourne-c4)">
+<rect x="22750" y="300" width="7200" height="3080" class="line-colour" fill="#FFFFFF"/>
+<rect x="22750" y="2830" width="7200" height="450" fill="#00843D"/>
+<rect x="23100" y="900" width="1050" height="1380" rx="80" fill="#1f2a36"/>
+<rect x="25550" y="900" width="2950" height="1380" rx="80" fill="#1f2a36"/>
+<line x1="27025" y1="900" x2="27025" y2="2280" class="line-colour-stroke" stroke="#FFFFFF" stroke-width="70"/>
+<path d="M29900,2380 C29790,1230 29600,650 28850,450 L28600,450 L28600,2380 Z" fill="#1f2a36"/>
+<rect x="22750" y="3080" width="7200" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+</g>
+<path d="M22850,3280 L22850,300 L28950,300 C29580,700 29770,1230 29850,2430 L29790,2830 L29600,3280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="26150" y="160" width="2100" height="140" rx="100" fill="#9aa0a6"/>
+<rect x="24000" y="1180" width="1300" height="2050" fill="#3a4656"/>
+<rect x="24040" y="1220" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="24690" y="1220" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="24650" y1="3230" x2="24650" y2="1180" stroke="#111111" stroke-width="25"/>
+<rect x="23940" y="3190" width="1420" height="40" fill="#e8b400"/>
+</svg>

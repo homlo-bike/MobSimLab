@@ -14,6 +14,33 @@ alexander-dennis-enviro500ev-hong-kong:
     result: approved
     date: '2026-12-22'
     rounds: 1
+alstom-citadis-401-luas:
+  file: vehicles/_schematics/alstom_citadis-401-luas.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to Alstom''s dimensioned side diagram of the 40 m Citadis for Dublin: bogie centres at 4.94, 14.82, 25.98 and
+    35.87 m (1 800 mm motor and 1 600 mm trailer wheelbases), 830 mm bellows, 3.90 m short bogie modules, a 1.92 m cab, 800
+    mm single and 1 300 mm double doors, height 3 270 mm to the roof. Distinguishing features drawn: five bodies between bellows
+    (two long end bodies, each a cab module and a suspended module joined at a seam, two short bogie modules and a central
+    suspended module); a low rounded nose with a raked windscreen under a short roof visor and a raked cab side window; on
+    each end body a single door behind the cab, two windows over the motor bogie above the stepped Citadis skirt, then double
+    door, window, double door; two windows and a plain rounded skirt on each short module; window, central double door, window
+    in the middle; top-hung vent panes where the diagram shows them; the Luas dark band and thin yellow line under the roof
+    edge and the yellow waist stripe round the nose. The single folded pantograph is on the second short module, as in the
+    diagram. Assumed: the viewBox height is the 3 600 mm default (the catalogue has no height; Alstom''s 3 270 mm is to the
+    roof, and the pantograph sits above it); the Red Line cars, extended in 2007, are taken to match the 40 m diagram, which
+    their photos confirm.'
+  references:
+  - https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+  - https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605
+  - https://www.tii.ie/public-transport/luas/trams-and-depots/
+  - https://commons.wikimedia.org/wiki/File:Luas_tram_4008_at_The_Point.jpg
+  - https://commons.wikimedia.org/wiki/File:Citadis_401_LUAS_red_line_n%C2%B04003.jpg
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 alstom-metropolis-amsterdam-m5-6-car:
   file: vehicles/_schematics/alstom_metropolis-amsterdam-m5-6-car.svg
   author: MobSimLab contributors
@@ -73,6 +100,36 @@ alstom-regiolis-b85000-6-car:
     for it.'
   references:
   - https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+bombardier-flexity-berlin-gt8-08zr:
+  file: vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Module lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed; the
+    door count (5 per side) is not published. Four running gears under alternate modules, as in the published Bo'2'Bo'Bo'
+    arrangement. Items 3 to 8 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Flexity_Berlin
+  - https://de.wikipedia.org/wiki/Flexity_Berlin
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+bombardier-flexity-outlook-toronto:
+  file: vehicles/_schematics/bombardier_flexity-outlook-toronto.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Single-ended with its doors on the right only, so drawn from the door side, facing right (single door at each end,
+    double doors in the middle, as published). Section lengths, door, bogie and window positions, the cab shape and the pantograph's
+    place are assumed. Floor height not published, 360 mm assumed; where the livery colours go is assumed. Items 1 and 3 to
+    9 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Flexity_Outlook_(Toronto)
   review:
     result: approved
     date: '2026-12-22'
@@ -732,6 +789,21 @@ otokar-kent-c-18-75:
     result: approved
     date: '2026-12-22'
     rounds: 1
+pesa-swing-120na-warsaw:
+  file: vehicles/_schematics/pesa_swing-120na-warsaw.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Single-ended with doors on one side, so drawn from the door side, facing right. Single doors at the front and rear
+    and double doors between them, as described for the Swing; their positions, the door count (5), section lengths, the bogies
+    under alternate sections, the cab shape and the pantograph's place are assumed. Neutral colours, as the catalogue has
+    no livery. Items 1 and 3 to 8 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Pesa_Swing
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
 scania-citywide-lf-12-cng-zvolen:
   file: vehicles/_schematics/scania_citywide-lf-12-cng-zvolen.svg
   author: MobSimLab contributors
@@ -759,6 +831,22 @@ setra-s-531-dt:
     result: approved
     date: '2026-12-22'
     rounds: 1
+siemens-avenio-munich-4-car:
+  file: vehicles/_schematics/siemens_avenio-munich-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Single-ended with its 8 double doors on one side (Siemens data sheet), so drawn from the door side, facing right.
+    Module lengths, door and window positions, the cab shape and the pantograph's place are assumed; each module rides on
+    its own central bogie, as published. Height not given for this batch, 3 600 mm default used; neutral colours, as the catalogue
+    has no livery. Items 1 and 3 to 9 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:b4ea4abe-9746-423e-a005-a4516bb92def/siemens-mobility-avenio-muenchentz-datenblatt-de.pdf
+  - https://de.wikipedia.org/wiki/Siemens_Avenio
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 siemens-class-185:
   file: vehicles/_schematics/siemens_class-185.svg
   author: MobSimLab contributors
@@ -793,6 +881,51 @@ siemens-class-717:
     result: approved
     date: '2026-12-22'
     rounds: 2
+siemens-combino-d1-melbourne:
+  file: vehicles/_schematics/siemens_combino-d1-melbourne.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; doors are
+    drawn as half of the published total (1 single and 2 double per side). Where the livery colours go is assumed. Items 3
+    to 9 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/D-class_Melbourne_tram
+  - https://en.wikipedia.org/wiki/Siemens_Combino
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+siemens-combino-d2-melbourne:
+  file: vehicles/_schematics/siemens_combino-d2-melbourne.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section lengths, door, bogie and window positions, the cab shape and the pantograph's place are assumed; doors are
+    drawn as half of the published total (1 single and 3 double per side). Where the livery colours go is assumed. Items 3
+    to 9 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/D-class_Melbourne_tram
+  - https://en.wikipedia.org/wiki/Siemens_Combino
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+siemens-combino-supra-budapest:
+  file: vehicles/_schematics/siemens_combino-supra-budapest.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door, bogie and window positions, the cab shape and the pantograph's place are assumed; the 8 double doors are drawn
+    on the side shown and equal module lengths are assumed. Items 2 to 9 of the visual review were checked against text only
+    (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Siemens_Combino
+  - https://en.wikipedia.org/wiki/Trams_in_Budapest
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 siemens-desiro-hc-rrx-4-car:
   file: vehicles/_schematics/siemens_desiro-hc-rrx-4-car.svg
   author: MobSimLab contributors
@@ -865,6 +998,90 @@ siemens-mireo-rhine-neckar-3-car:
     result: approved
     date: '2026-12-22'
     rounds: 2
+siemens-s70-twin-cities:
+  file: vehicles/_schematics/siemens_s70-twin-cities.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Siemens'' Twin Cities S70 data sheet, scaled to its 28 742 mm length over couplers
+    (1 900 mm power-truck and 1 800 mm centre-truck wheelbases, 356 mm door threshold, 3 870 mm with the pantograph locked
+    down); one vehicle (lines set how many run coupled). Distinguishing features drawn: each car has two long high-floor end
+    sections on power trucks and a short centre section on its own truck, with bellows between; a rounded cab with a raked
+    face, a big roof radius and a D-shaped cab side window; on each end section a two-pane window over the truck, then double
+    door, two-pane window, double door and a narrow window by the bellows (four doors a side); one two-pane window on the
+    centre section; full skirts over the trucks; low roof equipment covers, a low item on the centre section and the folded
+    single-arm pantograph on end section B, as in the elevation; Metro Transit livery from the cover photos: blue cabs, a
+    blue window belt the full length of the car, a yellow roof cap and a yellow lower nose panel. Assumed: the exact roof
+    cover heights.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+siemens-s70-ultra-short-salt-lake-city:
+  file: vehicles/_schematics/siemens_s70-ultra-short-salt-lake-city.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Siemens'' Salt Lake City S70 Ultra Short data sheet, scaled to its 24 810 mm length
+    over couplers, with the 3 750 mm locked-down height from the same sheet; livery from the sheet''s cover photo of car 1155.
+    Distinguishing features drawn: the short 24.8 m three-section S70 Ultra Short body (two end sections on power trucks and
+    a short centre section on its own truck); the S70 face, nearly upright with a small rake, a large roof radius and a stepped
+    bumper over an exposed coupler; a D-shaped cab side window; two windows over each power truck, then double door, window,
+    double door on each end section; one wide window with a destination sign on the centre section; a dark rain strip over
+    the windows; one HVAC unit over each end section, a low roof box behind the A cab and a folded pantograph over the centre
+    section, all where the sheet draws them; UTA''s red cab ends with a raked rear edge and two white pinstripes on a light
+    body. Height of the folded pantograph head is lowered by about 0.1 m to stay within the catalogue height.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+  - https://commons.wikimedia.org/wiki/Category:Siemens_S70_(Salt_Lake_City)
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+siemens-s700-minneapolis:
+  file: vehicles/_schematics/siemens_s700-minneapolis.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Siemens'' Minneapolis/St. Paul S700 data sheet, scaled to its 28 742 mm length over
+    couplers (1 900 mm power-truck and 1 800 mm centre-truck wheelbases, 356 mm door threshold, 3 870 mm with the pantograph
+    locked down); one vehicle (lines set how many run coupled). Distinguishing features drawn: the S700 cab face raked back
+    in one sweep from a low, full-width plough (unlike the S70''s stepped bumper), a large roof radius and a D-shaped cab
+    side window; two long end sections on power trucks and a short centre section on its own truck, with bellows; on each
+    end section a two-pane window set higher over the truck, then double door, two-pane window, double door and a narrow window
+    by the bellows (four doors a side); one two-pane window on the centre section; long low roof covers and the folded pantograph
+    over the centre section (its place is assumed: the data sheet elevation does not show it clearly); Metro Transit livery
+    from the cover photo: blue cab, a blue window belt the full length, the yellow roof cap sweeping into a yellow upper panel
+    behind the cab, and a deep yellow lower panel from the nose to about 5 m. The elevation in the data sheet is a small raster,
+    so positions are read to about ±100 mm. Assumed: the roof cover heights.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+siemens-s700-san-diego:
+  file: vehicles/_schematics/siemens_s700-san-diego.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Siemens'' San Diego S700 data sheet, scaled to its 24 800 mm length over couplers
+    (1 900 mm power-truck and 1 800 mm centre-truck wheelbases, 356 mm door threshold, 3 755 mm with the pantograph locked
+    down); one vehicle (lines set how many run coupled). Distinguishing features drawn: the short S700 body (shorter end sections
+    than the 28.7 m Minneapolis cars), a raked cab with a curved roof cap, a narrow wrap-round windscreen corner and a tall
+    cab side window, an exposed coupler under a stepped bumper; on each end section a two-pane window over the power truck,
+    then double door, window, double door and a narrow window by the bellows; one two-pane window on the short centre section
+    on its own truck; a 3 m HVAC unit on each end section next to the bellows and the folded pantograph over the centre section;
+    the all-red MTS livery with a dark roof edge and dark lower skirt, as in the data sheet''s cover photo.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 siemens-velaro-e-renfe-s103:
   file: vehicles/_schematics/siemens_velaro-e-renfe-s103.svg
   author: MobSimLab contributors
@@ -905,6 +1122,32 @@ siemens-venture-via-rail:
     result: approved
     date: '2026-12-22'
     rounds: 2
+skoda-10t-portland:
+  file: vehicles/_schematics/skoda_10t-portland.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: three body sections, a long low-floor middle section hung between two short end sections;
+    raked, rounded cab ends with a wrap-round windscreen, a separate tall cab side window, a small mirror and a white bumper
+    strip; on each side one single-leaf door just behind one cab (diagonally opposite on the other side, so the other end
+    shows a narrow window in its place), and two double doors at the ends of the middle section with two windows between;
+    two large windows over each end bogie; wide concertina bellows; skirts almost to rail level that hide the bogies (one
+    bogie under each end section, four axles); low roof equipment covers, a single-arm pantograph on end section A and an
+    HVAC unit over cab B; a light stripe at bumper height. No dimensioned drawing was found (searched Škoda Group, its document
+    host and Czech sources, Portland Streetcar and Sound Transit, and the trade press; Škoda''s archived 10 T type sheet could
+    not be reached). Škoda gives 20 130 x 3 440 mm, three sections with the centre one suspended, roof-mounted equipment containers
+    and a 350 mm entrance. Section, door and window positions are measured from side-on photos of Tacoma Link 1003 and Portland
+    Streetcar 001. Assumed: the door thresholds all at the catalogue''s 350 mm (the end-section doors may have a step inside),
+    the bogie positions (read from where the wheels show below the skirts) and the stripe''s tint.'
+  references:
+  - https://www.skodagroup.com/reference/tramcar-elektra-portland
+  - https://commons.wikimedia.org/wiki/File:Tacoma_Link_crosses_S_15th_Street.jpg
+  - https://commons.wikimedia.org/wiki/File:Portland_Streetcar_%C5%A0koda-Inekon_10T_car_001_in_2019.jpg
+  - https://en.wikipedia.org/wiki/%C5%A0koda_10_T
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 skoda-15t-forcity-prague:
   file: vehicles/_schematics/skoda_15t-forcity-prague.svg
   author: MobSimLab contributors
@@ -1059,6 +1302,155 @@ stadler-bvg-j-4-car:
     result: approved
     date: '2026-12-22'
     rounds: 2
+stadler-citylink-avg:
+  file: vehicles/_schematics/stadler_citylink-avg.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery.
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://en.wikipedia.org/wiki/Stadler_Citylink
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+stadler-citylink-mav-szeged:
+  file: vehicles/_schematics/stadler_citylink-mav-szeged.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Stadler''s MÁV-START Citylink data sheet (CTTMAV0421e), scaled to its 37 200 mm length
+    and 3 800 mm height. Distinguishing features drawn: the first-generation Citylink (Vossloh-designed) body in three sections,
+    Bo''2''2''Bo'', with a long doorless centre section on two trailer trucks and an underfloor box between them; the older
+    Citylink cab with a raised cab roof, a raked windscreen and a large cab side window at cab A, the crew door at cab B as
+    on this side of the elevation; on each end section two double doors at two levels, one low door and one higher door over
+    a retractable step box for the 550/300 mm platforms; five windows on the centre section, three with hoppers; destination
+    displays over the windows between the doors; the bi-mode roof: diesel power pack, cooling and HVAC boxes along both end
+    sections and one folded pantograph over the centre section. No operator livery: the body takes the line colour.'
+  references:
+  - https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+stadler-citylink-rsb-neckar-alb:
+  file: vehicles/_schematics/stadler_citylink-rsb-neckar-alb.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door thresholds at 550
+    mm, the platform height in Stadler's VDV TramTrain table.
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
+stadler-citylink-saarbahn:
+  file: vehicles/_schematics/stadler_citylink-saarbahn.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Stadler''s Citylink VDV TramTrain data sheet, which shows the Saarbahn car, scaled
+    to its 37 200 mm length over couplers (700 mm wheels, 3 900 mm height); livery from Commons photos of cars 2002 and 2004.
+    Distinguishing features drawn: the three-section VDV TramTrain body with a long centre section on two trailer trucks and
+    no doors (Bo''2''2''Bo''), and two end sections on power trucks, each with two double doors; the new Stadler cab, a tall
+    raked windscreen over a deep, stepped lower nose with the coupler flap open at cab A; the cab roof raised above the body
+    roof; on cab A''s side a large cab window, on cab B''s side the crew door, as on this side of the elevation; seven windows
+    on the centre section, two with hoppers; destination displays above the first window behind each cab; the long row of
+    roof boxes (converters, brake resistors, HVAC) and two folded pantographs over the centre section for 750 V DC and 15
+    kV AC; Saarbahn livery: white body, blue roof band, a blue cab-frame stripe down behind each cab window and along under
+    it to the nose, blue-grey skirt.'
+  references:
+  - https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf
+  - https://commons.wikimedia.org/wiki/File:Saarbahn_Citylink,_Berlin_(IMG_2469).jpg
+  - https://commons.wikimedia.org/wiki/File:20260511Saarbahn1.jpg
+  - https://commons.wikimedia.org/wiki/File:L04_964_Innotrans_2024,_ET_2002_(Citylink_Saarbahn).jpg
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+stadler-citylink-salzburg:
+  file: vehicles/_schematics/stadler_citylink-salzburg.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Floor height not published,
+    380 mm assumed.
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+stadler-citylink-schiene-ooe:
+  file: vehicles/_schematics/stadler_citylink-schiene-ooe.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door thresholds at 550
+    mm, the platform height in Stadler's VDV TramTrain table.
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
+stadler-citylink-vbk:
+  file: vehicles/_schematics/stadler_citylink-vbk.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Single-ended with doors
+    on one side (Stadler's table), so drawn from the door side, facing right, with a plain rear end; the fifth door is assumed
+    to sit in the middle section. Door thresholds at 340 mm, the platform height in Stadler's VDV TramTrain table. Items 4
+    and 6 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://en.wikipedia.org/wiki/Stadler_Citylink
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 3
+stadler-dt8-16-stuttgart-2car:
+  file: vehicles/_schematics/stadler_dt8-16-stuttgart-2car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door, bogie and window positions, the cab shape and where the yellow goes are assumed; the pantograph is on the first
+    car of each unit, as published. Items 3 to 6, 8 and 9 of the visual review were checked against text only (no photo could
+    be opened).
+  references:
+  - https://de.wikipedia.org/wiki/SSB_DT_8
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+stadler-dt8-16-stuttgart-4car:
+  file: vehicles/_schematics/stadler_dt8-16-stuttgart-4car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door, bogie and window positions, the cab shape and where the yellow goes are assumed; the pantograph is on the first
+    car of each unit, as published. Items 3 to 6, 8 and 9 of the visual review were checked against text only (no photo could
+    be opened).
+  references:
+  - https://de.wikipedia.org/wiki/SSB_DT_8
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 stadler-flirt-akku-nah-sh:
   file: vehicles/_schematics/stadler_flirt-akku-nah-sh.svg
   author: MobSimLab contributors
@@ -1171,6 +1563,35 @@ stadler-smile-giruno-sbb:
     result: approved
     date: '2026-12-22'
     rounds: 2
+stadler-tramlink-blt-basel:
+  file: vehicles/_schematics/stadler_tramlink-blt-basel.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed (wheeled
+    modules joined by suspended modules, as published for the type). Neutral colours, as the catalogue has no livery. Items
+    3 to 8 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Stadler_Tramlink
+  - https://de.wikipedia.org/wiki/Waldenburgerbahn
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
+stadler-variobahn-london-tramlink:
+  file: vehicles/_schematics/stadler_variobahn-london-tramlink.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Module lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed (wheeled
+    modules 1, 3 and 5, suspended modules 2 and 4). Neutral colours, as the catalogue has no livery. Items 3 to 8 of the visual
+    review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/Stadler_Variobahn
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 1
 talgo-avril-renfe-106:
   file: vehicles/_schematics/talgo_avril-renfe-106.svg
   author: MobSimLab contributors
@@ -1206,6 +1627,89 @@ van-hool-exquicity-24-hybrid:
     result: approved
     date: '2026-12-22'
     rounds: 3
+vossloh-citylink-chemnitz:
+  file: vehicles/_schematics/vossloh_citylink-chemnitz.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn to the side elevation in Vossloh Kiepe''s Hybrid Tram Train Citylink data sheet for Chemnitz, scaled to its
+    37.2 m body; the catalogue''s 37.93 m over couplers puts the body 365 mm in from each end. Distinguishing features drawn:
+    the first-generation Citylink in three sections, Bo''2''2''Bo'', with a long doorless centre section on two trailer trucks;
+    the original Vossloh cab with a raised cab roof, a raked windscreen and a big rounded cab side window at cab A, and the
+    crew door at cab B as on this side of the elevation; on each end section one low double door and one raised double door
+    with a step plate, a window under each destination display, hopper windows at the cab ends; five windows on the centre
+    section, hoppers in the outer two; the bi-mode roof: a diesel generator set and coolers over each end section, smaller
+    boxes on the centre section and one folded pantograph at its A end. No operator livery: the body takes the line colour.'
+  references:
+  - https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf
+  - https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/
+vossloh-citylink-class-399:
+  file: vehicles/_schematics/vossloh_citylink-class-399.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Items 3 to 7 of the visual
+    review were checked against text only (no photo could be opened).
+  references:
+  - https://en.wikipedia.org/wiki/British_Rail_Class_399
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+vossloh-citylink-fgv-4100:
+  file: vehicles/_schematics/vossloh_citylink-fgv-4100.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Door count (4 per side,
+    as on most Citylinks), floor height (380 mm) and height (3 600 mm default) are not published and assumed. Items 4, 6,
+    7 and 9 of the visual review were checked against text only (no photo could be opened).
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://en.wikipedia.org/wiki/Stadler_Citylink
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+vossloh-citylink-net-2012:
+  file: vehicles/_schematics/vossloh_citylink-net-2012.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Single-ended (with a shunting
+    cab at the rear) and doors on one side, as for the VBK Citylink, so drawn from the door side, facing right; the fifth
+    door is assumed to sit in the middle section. Items 3 to 7 of the visual review were checked against text only (no photo
+    could be opened).
+  references:
+  - https://de.wikipedia.org/wiki/NET_2012
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
+vossloh-citylink-sfm-mallorca:
+  file: vehicles/_schematics/vossloh_citylink-sfm-mallorca.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Section, door and bogie positions read off the published Stadler and City-Bahn Chemnitz side views (one bogie under
+    the outer end of each end section, two under the middle section, two double doors per end section); window bays, the cab
+    shape and the pantograph's place are assumed; neutral colours, as the catalogue has no livery. Items 6 and 7 of the visual
+    review were checked against text only (no photo could be opened).
+  references:
+  - https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  - https://en.wikipedia.org/wiki/Stadler_Citylink
+  review:
+    result: approved
+    date: '2026-12-22'
+    rounds: 2
 yutong-e12:
   file: vehicles/_schematics/yutong_e12.svg
   author: MobSimLab contributors

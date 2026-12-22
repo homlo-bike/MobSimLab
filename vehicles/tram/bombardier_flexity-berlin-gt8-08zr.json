@@ -187,6 +187,22 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Module lengths, door, running gear and window positions, the cab shape and the pantograph's place are assumed; the door count (5 per side) is not published. Four running gears under alternate modules, as in the published Bo'2'Bo'Bo' arrangement. Items 3 to 8 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Flexity_Berlin",
+      "https://de.wikipedia.org/wiki/Flexity_Berlin"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Seven-module 100% low-floor tram, bidirectional version (ZR); the unidirectional GT8-08 has 88 seats/151 standing and 50.1 t. Capacity total is seated + standing (75 + 165); standing density not stated. Traction power 12 x 50 kW = 600 kW. 600 V DC in Berlin (750 V DC at Strausberg). Bogie/module layout, doors per side, minimum curve radius, acceleration and deceleration not found.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

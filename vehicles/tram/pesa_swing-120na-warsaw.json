@@ -162,6 +162,21 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/pesa_swing-120na-warsaw.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Single-ended with doors on one side, so drawn from the door side, facing right. Single doors at the front and rear and double doors between them, as described for the Swing; their positions, the door count (5), section lengths, the bogies under alternate sections, the cab shape and the pantograph's place are assumed. Neutral colours, as the catalogue has no livery. Items 1 and 3 to 8 of the visual review were checked against text only (no photo could be opened).",
+    "references": [
+      "https://en.wikipedia.org/wiki/Pesa_Swing"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
+  },
   "notes": "Five-section, 100 % low-floor Swing 120Na of the 2010 Warsaw order (180 + 6 Duo units). Length 30.12 m (Polish Wikipedia 120Na entry; same as the English infobox). Capacity 40 seated + 161 standing = 201 and power 4 × 105 kW are family figures from the English infobox that match this 30.12 m version; the Polish article lists 40 + 4 seats for the 120Na and no standing figure. Standing density, doors, weight and supply voltage not stated.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
