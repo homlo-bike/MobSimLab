@@ -219,8 +219,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: short, upright rounded nose: a steeply raked windscreen over a near-vertical front and a rounded lower nose with a separate light bumper cap; front cap (the stripe colour here; the catalogue has no livery) that wraps over the windscreen and runs back along the roof edge as a dark roof band; small square cab side window and a crew door right behind the cab; dark window band with individual windows set low, following the low-floor body; articulated train: Jacobs bogies under all ten joints and one bogie under each cab; one mid-car single door per car at low-floor height (two on cars 6 and 8, none on dining car 7); pantographs on cars 2, 4, 6 and 8. Door, bogie and window positions, the nose shape and the neutral colours are assumed; the catalogue has no livery for it.",
+    "note": "Distinguishing features drawn: long, low nose with a slanted windscreen strip along its upper edge, a cab side window in a long frame, a crew door with handrails behind it and an A-pillar line sloping back to the skirt; eleven cars on twelve bogies: Jacobs bogies under all ten joints, motor bogies 5.5 m behind each nose; low-floor (760 mm entry) single-leaf doors: one per car, two on cars 4 and 6, a service door on the dining car (car 5), whose kitchen side has no windows; rows of individual windows, deeper in the low-floor sections and shallower over the bogies; roof recessed toward each joint, roof equipment grilles near the joints and two pantographs over the joints either side of car 8. Car lengths, doors, windows, bogies, pantographs and the nose measured from the side elevation in the Stadler data sheet. The catalogue has no livery for it, so the colours are neutral.",
     "references": [
+      "https://www.stadlerrail.com/api/docs/x/a56791c29b/smile_sbb_en.pdf",
       "https://en.wikipedia.org/wiki/SBB_RABe_501",
       "https://de.wikipedia.org/wiki/SBB_RABe_501"
     ],

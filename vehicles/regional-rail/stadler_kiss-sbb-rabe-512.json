@@ -160,10 +160,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: six double-deck cars (151.88 m) on conventional bogies, two per car (Bo'Bo'+2'2'x4+Bo'Bo'), full 4.6 m double-deck height along the whole train; underframe dropped between the bogies for the 443 mm lower deck, raised over the bogies; two 1300 mm double doors per car at the ends of the lowered section, at the 495 mm entrance floor; two rows of windows between the doors (lower and upper deck), a single mid-level window in each end section over the bogies; KISS cab: roof falling forward to a strongly raked windscreen, upright lower face with a protruding coupler, large cab side window high up and a small window below the roof slope; a recessed roof section with the pantograph behind each cab. Car lengths, door count and positions, bogie and window positions, the deck heights, the cab shape, the pantograph cars and the neutral colours are assumed; the catalogue has no livery for it.",
+    "note": "Distinguishing features drawn: six double-deck cars on conventional bogies (two per car, Bo'Bo'+2'2'x4+Bo'Bo'), roof at full 4.6 m height over the double-deck part and lower over the car ends; underframe dropped between the doors for the 443 mm lower deck, raised over the bogies; two 1400 mm double doors per car at both ends of the lowered section, with a small upper-deck window above each door; lower-deck and upper-deck window rows between the doors, mid-level windows in the end sections; KISS cab: rounded front rising to the roof, two cab side windows, a louvred machine-room panel behind the cab; pantograph on the lowered roof at the inner end of each cab car. Car lengths, doors, windows, bogies, pantographs and the cab measured from the side elevation in the Stadler data sheet. The catalogue has no livery for it, so the colours are neutral.",
     "references": [
-      "https://stadlerrail.com/solutions/references/kiss-sbb-ir",
       "https://stadlerrail.com/api/docs/x/1e89320dda/kiss_sbb-ir-2021_en.pdf",
+      "https://stadlerrail.com/solutions/references/kiss-sbb-ir",
       "https://de.wikipedia.org/wiki/SBB_RABe_512",
       "https://en.wikipedia.org/wiki/Stadler_KISS"
     ],

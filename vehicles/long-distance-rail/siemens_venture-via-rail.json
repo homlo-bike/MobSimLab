@@ -262,8 +262,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: Charger locomotive: tall boxy body with a short raked cab front (windscreen on the slope), a vertical pilot with coupler below, cab door behind the cab, dark lower body side, large fuel tank between the two bogies, roof radiator/exhaust housing towards the rear; yellow band framing the cab front and running along the top of every coach; coaches: dark window band with individual windows, grey lower body, single doors near both ends; cab car at the rear with the same raked nose as the Charger (its cab is identical). Livery from the catalogue: grey (#8A8D8F) body, yellow (#FFD100) secondary. Height is the coach height. Door, bogie and window positions, the cab shapes and the locomotive details are assumed; colours from the catalogue livery.",
+    "note": "Distinguishing features drawn: Charger locomotive: tall boxy body with a short raked cab front (windscreen on the slope), a vertical pilot with coupler below, cab door behind the cab, dark lower body side, large fuel tank between the two bogies, roof radiator/exhaust housing towards the rear; yellow band framing the cab front and running along the top of every coach; coaches: dark window band with individual windows, grey lower body, single doors near both ends; cab car at the rear with the same raked nose as the Charger (its cab is identical). Livery from the catalogue: grey (#8A8D8F) body, yellow (#FFD100) secondary. Car length, truck centres, floor height and door width from the Siemens Venture data sheet; window positions and the locomotive details are approximate.",
     "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
       "https://en.wikipedia.org/wiki/Siemens_Venture",
       "https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html"
     ],
