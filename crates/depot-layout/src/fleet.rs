@@ -12,8 +12,13 @@
 //! 4. **energy**: battery vehicles need a charging slot they fit (again unless not laid out yet);
 //! 5. **capacity**: the depot still has room once the vehicles already placed have their slots.
 //!
-//! Among the depots left, a group goes where its dead running is shortest (straight distance from the
-//! depot's nearest exit gate to the nearest of the group's terminals) and stays together: the whole group
+//! Among the depots left, a group goes where its dead running is shortest and stays together. The dead run
+//! is the shortest way on the streets from the depot's exit gates to one of the group's terminals, as the
+//! street line tool routes it for the line's vehicle (`dead_runs`); a depot it has none for (off the
+//! streets loaded, added since, or a group without a line) counts the straight distance from its nearest
+//! exit to the nearest terminal, made as much longer as the group's streets run longer than straight lines
+//! to its other depots (the median of their ratios; none known: straight). So a depot that looks near but is
+//! far by road (across a river, round a one-way system) is not picked. The group stays together: the whole group
 //! goes to the nearest depot that holds all of it, and is split over depots only when none does, nearest
 //! first. Groups that already have a depot keep it while it passes every check and has room (vehicles are
 //! moved only when there is no room); a group the planner fixed to a depot stays there. New groups are placed
@@ -26,6 +31,7 @@ use crate::capacity::{assign, fits, Assignment};
 use crate::model::{FleetGroup, Layout, LonLat, ZoneKind};
 use crate::vehicle::VehicleSpec;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 /// A depot as the assignment sees it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -68,6 +74,10 @@ pub struct VehicleGroup {
     /// The planner chose `current` themselves: the group stays there even when a check fails.
     #[serde(default)]
     pub fixed: bool,
+    /// The dead run on the streets from each depot it was routed from, m, by depot id (the street line
+    /// tool's shortest pull-out to one of the line's terminals); depots missing: not known.
+    #[serde(default)]
+    pub dead_runs: BTreeMap<String, f64>,
 }
 
 /// The input of [`assign_fleet`].
@@ -108,8 +118,8 @@ pub struct Part {
     pub first: u32,
     /// Vehicles.
     pub count: u32,
-    /// Straight distance from the depot's nearest exit to the group's nearest terminal, m (0 without
-    /// terminals).
+    /// The dead run from the depot to the group's nearest terminal, m: on the streets, or estimated from
+    /// the straight distance (see the module); 0 without terminals.
     pub dead_run_m: f64,
 }
 
@@ -175,8 +185,31 @@ fn distance_m(a: LonLat, b: LonLat) -> f64 {
     2.0 * r * h.sqrt().min(1.0).asin()
 }
 
-/// Purpose: the dead run of a group from a depot: nearest exit to nearest terminal, m.
-fn dead_run(d: &FleetDepot, g: &VehicleGroup) -> f64 {
+/// Purpose: the dead run of a group from a depot, m: on the streets where known, else the straight distance
+/// made longer by the group's ratio of street to straight distance at its other depots (see the module).
+fn dead_run(d: &FleetDepot, g: &VehicleGroup, depots: &[FleetDepot]) -> f64 {
+    if let Some(&m) = g.dead_runs.get(&d.id) {
+        return m;
+    }
+    let mut ratios: Vec<f64> = depots
+        .iter()
+        .filter_map(|o| {
+            let street = *g.dead_runs.get(&o.id)?;
+            let straight = straight_run(o, g);
+            (straight > 1.0).then(|| (street / straight).max(1.0))
+        })
+        .collect();
+    ratios.sort_by(f64::total_cmp);
+    let ratio = match ratios.len() {
+        0 => 1.0,
+        k if k % 2 == 1 => ratios[k / 2],
+        k => (ratios[k / 2 - 1] + ratios[k / 2]) / 2.0,
+    };
+    straight_run(d, g) * ratio
+}
+
+/// Purpose: straight distance from a depot's nearest exit to a group's nearest terminal, m (0 without).
+fn straight_run(d: &FleetDepot, g: &VehicleGroup) -> f64 {
     let mut best = f64::INFINITY;
     for &e in &d.exits {
         for &t in &g.ends {
@@ -297,7 +330,7 @@ pub fn assign_fleet(input: &FleetInput) -> FleetHomes {
         let mut worst = Layer::NoDepot;
         for (i, d) in input.depots.iter().enumerate() {
             match check(d, g, v) {
-                None => ok.push((i, dead_run(d, g))),
+                None => ok.push((i, dead_run(d, g, &input.depots))),
                 Some(l) => worst = worst.max(l),
             }
         }
@@ -355,7 +388,7 @@ pub fn assign_fleet(input: &FleetInput) -> FleetHomes {
                     depot: input.depots[i].id.clone(),
                     first,
                     count: take,
-                    dead_run_m: dead_run(&input.depots[i], g),
+                    dead_run_m: dead_run(&input.depots[i], g, &input.depots),
                 });
                 *left -= take;
             };
@@ -374,7 +407,7 @@ pub fn assign_fleet(input: &FleetInput) -> FleetHomes {
                     depot: input.depots[i].id.clone(),
                     first: 1,
                     count: left,
-                    dead_run_m: dead_run(&input.depots[i], g),
+                    dead_run_m: dead_run(&input.depots[i], g, &input.depots),
                 });
                 left = 0;
             } else {

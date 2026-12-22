@@ -2531,6 +2531,8 @@ async function streetLineChangeIn(
   if (reroute) {
     line.view = await routeOnStreets(line, api);
     delete line.routedWith;
+    // Measured to the old route's end stops: the depot step estimates until the line is next opened.
+    delete line.deadRuns;
   }
   const t = fullTiming(line.timing);
   const s = lineStats(line.view, t);

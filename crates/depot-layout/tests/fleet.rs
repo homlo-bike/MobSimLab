@@ -78,6 +78,7 @@ fn line(id: &str, count: u32, end: LonLat) -> VehicleGroup {
         ends: vec![end],
         current: None,
         fixed: false,
+        dead_runs: Default::default(),
     }
 }
 
@@ -156,6 +157,47 @@ fn a_line_goes_whole_to_the_nearest_depot_with_room() {
     assert_eq!(out.groups[0].parts[0].depot, "w");
     assert_eq!(out.groups[1].parts[0].depot, "e");
     invariants(&i);
+}
+
+#[test]
+fn a_depot_near_in_a_straight_line_but_far_by_road_is_not_picked() {
+    // Line 0 ends 750 m from the west depot and 6.7 km from the east one, but the west depot is across
+    // a river: 9 km by road.
+    let mut l = line("street:0", 4, [8.51, 47.37]);
+    l.dead_runs = [("w".to_string(), 9_000.0), ("e".to_string(), 7_000.0)].into();
+    let i = input(
+        vec![
+            depot("w", WEST, 2, 5, 12.5, false),
+            depot("e", EAST, 2, 5, 12.5, false),
+        ],
+        vec![l],
+    );
+    let out = assign_fleet(&i);
+    assert_eq!(out.groups[0].depot.as_deref(), Some("e"));
+    assert_eq!(out.groups[0].parts[0].dead_run_m, 7_000.0);
+    invariants(&i);
+}
+
+#[test]
+fn a_depot_without_a_street_dead_run_is_estimated_by_the_line_s_detour() {
+    // Known on the streets from the east depot only: 1.5 times its straight distance (6.7 km). The west
+    // depot (750 m straight) counts as 1.1 km, still the nearer one.
+    let mut l = line("street:0", 4, [8.51, 47.37]);
+    let i0 = input(
+        vec![
+            depot("w", WEST, 2, 5, 12.5, false),
+            depot("e", EAST, 2, 5, 12.5, false),
+        ],
+        vec![l.clone()],
+    );
+    let straight_e = assign_fleet(&i0).groups[0].parts[0].dead_run_m; // to the west depot, straight
+    assert!(straight_e > 700.0 && straight_e < 800.0);
+    l.dead_runs = [("e".to_string(), 1.5 * 6_700.0)].into();
+    let i = input(i0.depots.clone(), vec![l]);
+    let out = assign_fleet(&i);
+    assert_eq!(out.groups[0].depot.as_deref(), Some("w"));
+    let w = out.groups[0].parts[0].dead_run_m;
+    assert!((w / straight_e - 1.5).abs() < 0.02, "{w} vs {straight_e}");
 }
 
 #[test]
