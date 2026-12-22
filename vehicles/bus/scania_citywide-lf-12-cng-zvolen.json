@@ -176,6 +176,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/scania_citywide-lf-12-cng-zvolen.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tall CNG tank housing covering the roof from just behind the windscreen to beyond the middle door, then a lower sloped fairing over the rear; sharp roof edge overhanging the flat windscreen; flush black glazing band from the roof edge down to a straight window line; doors in the front overhang, in the second half of the wheelbase and behind the rear axle; plain body-colour lower side. Door and axle positions from the 2-2-2 door-layout side view in the official Scania Citywide LF brochure.",
+    "references": [
+      "https://www.scania.com/content/dam/www/market/master/products/buses-and-coaches/pdfs/product-brochure-scania-citywide-lf.pdf",
+      "https://imhd.sk/zv/popis-typu-vozidla/1067/Scania-Citywide-LF-12M-CNG"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "4 buses delivered 2023 (in service from November 2023). Scania OC09 104 Euro 6 CNG engine, 206 kW, ZF 6-speed automatic. Empty weight given as approximate (~12,820 kg). Capacity excludes the driver. imhd.sk: Citywide presented 2011, production of Scania complete buses in Słupsk ended at the end of 2023. Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

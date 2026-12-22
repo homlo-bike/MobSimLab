@@ -126,6 +126,22 @@
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/king-long_xmq6127.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: high-floor 12 m coach with a deep rounded front cap above a big windscreen that drops low over the bumper; glazing band from about 1.85 m up to a curved roof edge; tall body-colour skirt with luggage-bay flaps between the axles; door 1 ahead of the front axle and a centre door between the axles; long rear overhang with an engine grille and a short rear corner pane. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://www.chinabuses.com/english/spotlight/kinglong005.htm",
+      "https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6127"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "2005 specification: seats 51+1+1 (passengers + driver + guide), Cummins 335 Euro III engine, fuel consumption 24 L/100 km, wheelbase 6000 mm, max gradeability 30%. Later XMQ6127 versions differ.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

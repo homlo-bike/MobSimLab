@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 3066">
+<title>Iveco Urbanway 12M (diesel, 3 doors (DPB Bratislava))</title>
+<g transform="translate(12000 3066) scale(-1 1)">
+<defs><clipPath id="iveco_urbanway-12m-bratislava-c0"><path d="M120,-300 L30,-420 L0,-620 L0,-2700 C0,-2860 80,-2910 300,-2910 L11700,-2910 C11900,-2900 12000,-2820 12000,-2650 L12000,-450 L11930,-300 Z"/></clipPath></defs>
+<path d="M2500,-2910 L2600,-3066 L6200,-3066 L6300,-2910 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="9700" y="-2990" width="1300" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#iveco_urbanway-12m-bratislava-c0)">
+<rect x="-50" y="-3000" width="12100" height="2800" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1120 L250,-1120 L250,-1250 L11950,-1250 L11950,-400 L12100,-400 L12100,-2830 L-50,-2830 Z" fill="#1f2a36"/>
+<rect x="-50" y="-620" width="12100" height="320" fill="#5b6670"/>
+</g>
+<line x1="3350" x2="3350" y1="-2830" y2="-1250" stroke="#111111" stroke-width="40"/>
+<line x1="4870" x2="4870" y1="-2830" y2="-1250" stroke="#111111" stroke-width="40"/>
+<line x1="8040" x2="8040" y1="-2830" y2="-1250" stroke="#111111" stroke-width="40"/>
+<line x1="11800" x2="11800" y1="-2830" y2="-1250" stroke="#111111" stroke-width="40"/>
+<line x1="-50" x2="12000" y1="-2350" y2="-2350" stroke="#111111" stroke-width="25"/>
+<path d="M120,-300 L30,-420 L0,-620 L0,-2700 C0,-2860 80,-2910 300,-2910 L11700,-2910 C11900,-2900 12000,-2820 12000,-2650 L12000,-450 L11930,-300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="30" y="-840" width="160" height="110" rx="40" fill="#cfd4d9"/>
+<path d="M2030,-480 A560,560 0 0 1 3150,-480 Z" fill="#1b1b1b"/>
+<circle cx="2590" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2590" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2590" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8210,-480 A560,560 0 0 1 9330,-480 Z" fill="#1b1b1b"/>
+<circle cx="8770" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8770" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8770" cy="-480" r="96" fill="#3a3a3a"/>
+<rect x="225" y="-2700" width="1400" height="2380" fill="#3a4656"/>
+<rect x="265" y="-2660" width="640" height="2300" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="325" y="-2600" width="520" height="1352" fill="#1f2a36"/>
+<rect x="945" y="-2660" width="640" height="2300" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1005" y="-2600" width="520" height="1352" fill="#1f2a36"/>
+<line x1="925" x2="925" y1="-2700" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="165" y="-320" width="1520" height="40" fill="#e8b400"/>
+<rect x="5690" y="-2700" width="1400" height="2380" fill="#3a4656"/>
+<rect x="5730" y="-2660" width="640" height="2300" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5790" y="-2600" width="520" height="1352" fill="#1f2a36"/>
+<rect x="6410" y="-2660" width="640" height="2300" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6470" y="-2600" width="520" height="1352" fill="#1f2a36"/>
+<line x1="6390" x2="6390" y1="-2700" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="5630" y="-320" width="1520" height="40" fill="#e8b400"/>
+<rect x="9580" y="-2700" width="1400" height="2380" fill="#3a4656"/>
+<rect x="9620" y="-2660" width="640" height="2300" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9680" y="-2600" width="520" height="1352" fill="#1f2a36"/>
+<rect x="10300" y="-2660" width="640" height="2300" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10360" y="-2600" width="520" height="1352" fill="#1f2a36"/>
+<line x1="10280" x2="10280" y1="-2700" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="9520" y="-320" width="1520" height="40" fill="#e8b400"/>
+</g>
+</svg>

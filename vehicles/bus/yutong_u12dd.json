@@ -158,6 +158,24 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_u12dd.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: three-axle double-decker with tandem rear axles; upright front with a big upper-deck screen above a destination band and a large lower windscreen; upper-deck glazing band with a rounded front corner; deep body-colour band between decks; lower-deck glazing band; two doors as on all Singapore kerb-side photos: front door ahead of the front axle and centre door just ahead of the tandem axles; vent grille on the upper rear corner; Singapore \"Lush Green\" body colour (catalogue livery). No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://landtransportguru.net/yutong-e12dd/",
+      "https://landtransportguru.net/news-lush-green-chosen-for-the-singapore-bus/",
+      "https://en.yutong.com/products/U12DD.shtml",
+      "https://commons.wikimedia.org/wiki/Category:Yutong_buses_in_Singapore"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Successor name of the E12DD. Seated 74 = 55 upper + 19 lower deck seats as stated on the manufacturer page; 117 passengers total. Battery: the specification table gives 528 kWh, while the page text describes a 580 kWh standard and 621 kWh optional pack (670 km SORT2 range for 621 kWh); 528 kWh kept, range left empty. Turning circle is the published minimum turning diameter. Singapore operators listed ran the earlier E12DD (12 m, 422 kWh).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

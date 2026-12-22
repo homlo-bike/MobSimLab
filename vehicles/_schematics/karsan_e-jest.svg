@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5845 2800">
+<title>Karsan e-JEST (88 kWh, Class A (M2), layout 1)</title>
+<g transform="translate(5845 2800) scale(-1 1)">
+<defs><clipPath id="karsan_e-jest-c0"><path d="M60,-300 L0,-420 L0,-800 C20,-950 150,-1050 350,-1100 L520,-1200 L900,-2400 C980,-2600 1150,-2680 1400,-2680 L5550,-2680 C5750,-2670 5845,-2560 5845,-2350 L5845,-420 L5780,-300 Z"/></clipPath></defs>
+<path d="M3600,-2680 C3600,-2760 3650,-2800 3750,-2800 L5100,-2800 C5200,-2800 5250,-2760 5250,-2680 Z" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<g clip-path="url(#karsan_e-jest-c0)">
+<rect x="-50" y="-2800" width="5950" height="2550" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-300 L-50,-900 L500,-900 L500,-420 L5900,-420 L5900,-300 Z" fill="#9aa0a6"/>
+</g>
+<path d="M560,-1260 L930,-2380 L1100,-2380 L1100,-1500 Z" fill="#1f2a36"/>
+<path d="M1150,-1350 L1150,-2400 L1650,-2400 L1650,-1350 Z" fill="#1f2a36"/>
+<rect x="3250" y="-2450" width="920" height="1150" rx="120" fill="#1f2a36"/>
+<rect x="4300" y="-2450" width="1150" height="1150" rx="120" fill="#1f2a36"/>
+<path d="M60,-300 L0,-420 L0,-800 C20,-950 150,-1050 350,-1100 L520,-1200 L900,-2400 C980,-2600 1150,-2680 1400,-2680 L5550,-2680 C5750,-2670 5845,-2560 5845,-2350 L5845,-420 L5780,-300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M60,-1000 L420,-1060 L420,-960 L60,-920 Z" fill="#cfd4d9"/>
+<path d="M790,-330 A410,410 0 0 1 1610,-330 Z" fill="#1b1b1b"/>
+<circle cx="1200" cy="-330" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1200" cy="-330" r="182" fill="#8a8a8a"/>
+<circle cx="1200" cy="-330" r="66" fill="#3a3a3a"/>
+<path d="M4540,-330 A410,410 0 0 1 5360,-330 Z" fill="#1b1b1b"/>
+<circle cx="4950" cy="-330" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4950" cy="-330" r="182" fill="#8a8a8a"/>
+<circle cx="4950" cy="-330" r="66" fill="#3a3a3a"/>
+<rect x="1770" y="-2450" width="1385" height="2110" fill="#3a4656"/>
+<rect x="1810" y="-2410" width="632" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1870" y="-2350" width="512" height="1184" fill="#1f2a36"/>
+<rect x="2482" y="-2410" width="632" height="2030" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="2542" y="-2350" width="512" height="1184" fill="#1f2a36"/>
+<line x1="2462" x2="2462" y1="-2450" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="1710" y="-340" width="1505" height="40" fill="#e8b400"/>
+</g>
+</svg>

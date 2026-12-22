@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12160 3400">
+<title>Irizar ie tram (12 m, 3 doors (L'Aixpress, Aix-en-Provence))</title>
+<g transform="translate(12160 3400) scale(-1 1)">
+<defs><clipPath id="irizar_ie-tram-12-aixpress-c0"><path d="M350,-320 C150,-330 40,-450 20,-700 C-10,-1300 -10,-2300 120,-2850 C230,-3250 600,-3380 1100,-3390 L11500,-3390 C11900,-3380 12100,-3200 12150,-2850 L12160,-700 C12150,-450 12030,-330 11850,-320 Z"/></clipPath></defs>
+<g clip-path="url(#irizar_ie-tram-12-aixpress-c0)">
+<rect x="-50" y="-3450" width="12260" height="3150" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1000 L330,-1000 L330,-1150 L12210,-1150 L12210,-2800 C12000,-3000 11800,-3050 11500,-3050 L1300,-3050 C800,-3080 500,-3250 400,-3450 L-50,-3450 Z" fill="#1f2a36"/>
+<path d="M-50,-3450 L380,-3450 C500,-3200 800,-3020 1300,-3000 L1300,-3100 C850,-3120 600,-3260 520,-3450 Z" fill="#cfd4d9"/>
+<rect x="-50" y="-620" width="12260" height="300" fill="#5b6670"/>
+</g>
+<line x1="1700" x2="1700" y1="-3050" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="3800" x2="3800" y1="-3050" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="6600" x2="6600" y1="-3050" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="8000" x2="8000" y1="-3050" y2="-1160" stroke="#111111" stroke-width="40"/>
+<line x1="11950" x2="11950" y1="-3050" y2="-1160" stroke="#111111" stroke-width="40"/>
+<path d="M100,-880 C200,-860 380,-860 420,-820 L420,-760 C300,-780 160,-790 100,-800 Z" fill="#cfd4d9"/>
+<path d="M2245,-480 A560,560 0 0 1 3365,-480 Z" fill="#1b1b1b"/>
+<circle cx="2805" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2805" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2805" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8200,-480 A560,560 0 0 1 9320,-480 Z" fill="#1b1b1b"/>
+<circle cx="8760" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8760" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8760" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M350,-320 C150,-330 40,-450 20,-700 C-10,-1300 -10,-2300 120,-2850 C230,-3250 600,-3380 1100,-3390 L11500,-3390 C11900,-3380 12100,-3200 12150,-2850 L12160,-700 C12150,-450 12030,-330 11850,-320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="450" y="-2800" width="1200" height="2480" fill="#3a4656"/>
+<rect x="490" y="-2760" width="540" height="2400" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="550" y="-2700" width="420" height="1414" fill="#1f2a36"/>
+<rect x="1070" y="-2760" width="540" height="2400" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1130" y="-2700" width="420" height="1414" fill="#1f2a36"/>
+<line x1="1050" x2="1050" y1="-2800" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="390" y="-320" width="1320" height="40" fill="#e8b400"/>
+<rect x="5000" y="-2800" width="1300" height="2480" fill="#3a4656"/>
+<rect x="5040" y="-2760" width="590" height="2400" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5100" y="-2700" width="470" height="1414" fill="#1f2a36"/>
+<rect x="5670" y="-2760" width="590" height="2400" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5730" y="-2700" width="470" height="1414" fill="#1f2a36"/>
+<line x1="5650" x2="5650" y1="-2800" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="4940" y="-320" width="1420" height="40" fill="#e8b400"/>
+<rect x="9600" y="-2800" width="1200" height="2480" fill="#3a4656"/>
+<rect x="9640" y="-2760" width="540" height="2400" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9700" y="-2700" width="420" height="1414" fill="#1f2a36"/>
+<rect x="10220" y="-2760" width="540" height="2400" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10280" y="-2700" width="420" height="1414" fill="#1f2a36"/>
+<line x1="10200" x2="10200" y1="-2800" y2="-320" stroke="#111111" stroke-width="25"/>
+<rect x="9540" y="-320" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

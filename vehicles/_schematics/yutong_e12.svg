@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12170 3300">
+<title>Yutong E12 (ZK6128BEVG)</title>
+<g transform="translate(12170 3300) scale(-1 1)">
+<defs><clipPath id="yutong_e12-c0"><path d="M120,-340 L30,-470 L0,-700 L0,-2950 C0,-3020 60,-3050 200,-3050 L11950,-3050 C12110,-3040 12170,-2970 12170,-2830 L12170,-470 L12100,-340 Z"/></clipPath></defs>
+<path d="M1600,-3050 L1700,-3300 L5500,-3300 L5500,-3050 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<line x1="2100" x2="2100" y1="-3250" y2="-3100" stroke="#222222" stroke-width="40"/>
+<line x1="2350" x2="2350" y1="-3250" y2="-3100" stroke="#222222" stroke-width="40"/>
+<line x1="2600" x2="2600" y1="-3250" y2="-3100" stroke="#222222" stroke-width="40"/>
+<path d="M5500,-3050 L5500,-3200 L9100,-3200 L9250,-3050 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#yutong_e12-c0)">
+<rect x="-50" y="-3150" width="12270" height="2850" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1200 L330,-1200 L330,-1550 L12220,-1550 L12220,-2930 L-50,-2930 Z" fill="#1f2a36"/>
+<rect x="-50" y="-1200" width="12270" height="550" fill="#5b6670"/>
+</g>
+<line x1="1650" x2="1650" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="4000" x2="4000" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="6300" x2="6300" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="7500" x2="7500" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="9000" x2="9000" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="10400" x2="10400" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="11800" x2="11800" y1="-2930" y2="-1560" stroke="#111111" stroke-width="40"/>
+<line x1="11300" x2="11900" y1="-800" y2="-800" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-900" y2="-900" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-1000" y2="-1000" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-1100" y2="-1100" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="11300" x2="11900" y1="-1200" y2="-1200" stroke="#3a3a3a" stroke-width="35"/>
+<path d="M120,-340 L30,-470 L0,-700 L0,-2950 C0,-3020 60,-3050 200,-3050 L11950,-3050 C12110,-3040 12170,-2970 12170,-2830 L12170,-470 L12100,-340 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M30,-880 L330,-840 L330,-740 L30,-760 Z" fill="#cfd4d9"/>
+<path d="M2140,-480 A560,560 0 0 1 3260,-480 Z" fill="#1b1b1b"/>
+<circle cx="2700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2700" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="2700" cy="-480" r="96" fill="#3a3a3a"/>
+<path d="M8140,-480 A560,560 0 0 1 9260,-480 Z" fill="#1b1b1b"/>
+<circle cx="8700" cy="-480" r="465" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8700" cy="-480" r="264" fill="#8a8a8a"/>
+<circle cx="8700" cy="-480" r="96" fill="#3a3a3a"/>
+<rect x="380" y="-2800" width="1200" height="2460" fill="#3a4656"/>
+<rect x="420" y="-2760" width="540" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="480" y="-2700" width="420" height="1401" fill="#1f2a36"/>
+<rect x="1000" y="-2760" width="540" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1060" y="-2700" width="420" height="1401" fill="#1f2a36"/>
+<line x1="980" x2="980" y1="-2800" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="320" y="-340" width="1320" height="40" fill="#e8b400"/>
+<rect x="5100" y="-2800" width="1200" height="2460" fill="#3a4656"/>
+<rect x="5140" y="-2760" width="540" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5200" y="-2700" width="420" height="1401" fill="#1f2a36"/>
+<rect x="5720" y="-2760" width="540" height="2380" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5780" y="-2700" width="420" height="1401" fill="#1f2a36"/>
+<line x1="5700" x2="5700" y1="-2800" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="5040" y="-340" width="1320" height="40" fill="#e8b400"/>
+</g>
+</svg>

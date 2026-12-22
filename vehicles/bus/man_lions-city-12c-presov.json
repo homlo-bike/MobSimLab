@@ -134,6 +134,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/man_lions-city-12c-presov.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: current-generation Lion's City with flush black glazing reaching right up to a thin body-colour roof edge; the black band runs low (about 1 m) along the whole side, leaving only body-colour arch surrounds that bulge up into it and the skirt; tall windscreen with an integrated destination display and a dark lower front; rounded roof visor over the windscreen; door 1 in the front overhang, door 2 ahead of the rear axle, door 3 behind it; flat roof with a fairing over the rear end only. Door, axle and pillar positions from the Lion's City 12 E side view (same body) in the official MAN brochure.",
+    "references": [
+      "https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf",
+      "https://imhd.sk/po/popis-typu-vozidla/1142/MAN-Lion-s-City-12C"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "MAN 12C Lion's City NL330 EfficientHybrid (built 2020), leased by DPMP in 2026. MAN D1556 LOH Euro 6 diesel, 243 kW, Voith DIWA 6-speed. Height with air conditioning. Wheelbase 6,005 mm. The source gives seats 31 + 2, standing 67 and total 100; the two extra seats (driver/folding) are not split out, so total is left to seated + standing (98). Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -202,6 +202,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/skoda_27-tra-solaris.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: New Urbino 18 trolleybus body with the black glazed fin over door 1; a large equipment fairing over the front section that rises towards the joint and ends at the joint; a rounded housing just behind the joint carrying the trolley-pole bases; the poles lying back over the rear section to the hooks on a roof rack above the rear end; door 1 in the front overhang, door 2 ahead of the middle axle, a window then the wide joint, a window then door 3 ahead of the rear axle, door 4 behind the rear axle. Door, axle, joint and roof-equipment positions from the side view in the official Škoda 27Tr product sheet, scaled to the catalogue length.",
+    "references": [
+      "https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_27tr_18M_jeden_motor_Produktovy-list_Skoda_A4_CZ_01_PREVIEW.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/1032/%C5%A0koda-27-Tr-Solaris"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "27 Tr prototype 2009; New Urbino body from 2017. Figures for the 23 Bratislava 27 TrA built 2023. Two LTO traction battery boxes (Škoda TBS 5.5) give at least 12 km off-wire (rangeKm is this minimum off-wire range); battery kWh not published. Converter input 600/750 V DC. Wheelbases 5900/6000 mm. Floor 320 mm (250 mm kneeling). Capacity excludes the driver.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

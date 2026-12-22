@@ -152,6 +152,22 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/mercedes-benz_citaro-c2-k-poprad.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: short C2 body with the 4.4 m wheelbase and long rear overhang, raised roof caps front and rear, flush glazing almost to the roof, window line rising over the arches, two double doors (front overhang and just ahead of the rear axle), three panes behind the rear axle; neutral colours (no livery in the catalogue). Door and axle positions from the dimensioned Citaro K side view in the official Mercedes-Benz Citaro facts sheet.",
+    "references": [
+      "https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/1015/Mercedes-Benz-Citaro-C2-K"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "SAD Poprad, 8 vehicles (2021-2022). OM 936 h Euro 6e diesel, 220 kW. Height 3,120 mm with air conditioning (3,095 mm without). Wheelbase 4,398 mm. Capacity excludes the driver (+1). Livery not described by the source.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

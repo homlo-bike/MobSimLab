@@ -173,6 +173,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/mercedes-benz_citaro-c2-poprad.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: raised white roof cap over the front (A/C) and over the engine at the rear, flush black glazing reaching almost to the roof between them, the C2 window line rising over each wheel arch, white arch surrounds breaking the blue lower body, tall upright windscreen, three double doors (front overhang, mid-wheelbase, rear overhang) and a short rear pane. Door and axle positions from the dimensioned side view in the official Mercedes-Benz Citaro facts sheet.",
+    "references": [
+      "https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/954/Mercedes-Benz-Citaro-C2"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "SAD Poprad series 1 (2020, 6 vehicles): Mercedes-Benz OM 936 h Euro 6D diesel with recuperation module, 220 kW, ZF EcoLife 6-speed. Height 3,120 mm with air conditioning (3,095 mm without). Wheelbase 5,900 mm. Capacity given by the source as approximate (seats 32 + 1, standing ~74, total ~106 + 1). imhd.sk states the second Citaro generation was presented in 2011.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
