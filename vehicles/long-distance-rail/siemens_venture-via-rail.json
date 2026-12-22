@@ -257,6 +257,23 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_venture-via-rail.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: Charger locomotive: tall boxy body with a short raked cab front (windscreen on the slope), a vertical pilot with coupler below, cab door behind the cab, dark lower body side, large fuel tank between the two bogies, roof radiator/exhaust housing towards the rear; yellow band framing the cab front and running along the top of every coach; coaches: dark window band with individual windows, grey lower body, single doors near both ends (one door, at the inner end, on the cab car); cab car at the rear with the same raked nose as the Charger (its cab is identical). Livery from the catalogue: grey (#8A8D8F) body, yellow (#FFD100) secondary. Car length, truck centres, floor height and door width from the Siemens Venture data sheet; window positions and the locomotive details are approximate.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
+      "https://en.wikipedia.org/wiki/Siemens_Venture",
+      "https://www.mobility.siemens.com/us/en/portfolio/rolling-stock/venture-trainsets.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Standard configuration per the Siemens sheet: four coaches, one cab car and one locomotive (flexible). Length derived: Charger 21.793 m (Wikipedia) + 5 × 25.908 m passenger cars (Siemens). Width/height are passenger-car values. Seats 281 = 194 economy + 87 business. total = seats (no standing figure published). Maximum operational speed 201 km/h; Canadian track class currently limits passenger trains to 160 km/h. tractionPowerKw = 4,200 hp diesel engine rating (3,100 kW per Wikipedia). Trainset weight 524.9 t is published for the standard configuration but not stated as empty or loaded, so it is left empty. Wheelchair spaces = mobility aid spaces. Platform heights: level boarding at 1,219 mm, step boarding from 203 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

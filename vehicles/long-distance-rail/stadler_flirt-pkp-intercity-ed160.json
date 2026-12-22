@@ -183,6 +183,24 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-pkp-intercity-ed160.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: FLIRT cab: front cap rising above the roof line, windscreen corner and square cab side window, a large window behind the cab, protruding coupler and skirt; two articulated 4-car halves: Jacobs bogies under joints 1/2, 2/3, 3/4, 5/6, 6/7 and 7/8, a plain coupling between cars 4 and 5 with a bogie either side, motor bogies 5.4 m behind each nose; one 940 mm single-leaf door per car at the measured positions (none paired), steps behind it; a long row of equal windows at one sill height along the whole train; roof equipment boxes on every car and two pantographs, over the joints 1/2 and 7/8. Car lengths, doors, windows, bogies, pantographs and the cab measured from the side elevation in the Stadler data sheet. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://www.stadlerrail.com/api/docs/x/c7781cb689/flirt_pkp-intercity_en.pdf",
+      "https://en.wikipedia.org/wiki/Stadler_FLIRT",
+      "https://ftp.funet.fi/pub/pics/railways/Poland/intercity/index.html",
+      "https://en.wikipedia.org/wiki/PKP_Intercity"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "First batch (20 units, commissioning 2015). Seats 354 = 60 first + 294 second class; 8 bistro benches and 6 tip-up seats not counted. total = seats (no standing figure published). cars = 8 read from the axle arrangement Bo'2'2'2'2'+2'2'2'2'Bo'. tractionPowerKw = maximum output at wheel (continuous 2,000 kW). Entrance width 940 mm; eight doors per side.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

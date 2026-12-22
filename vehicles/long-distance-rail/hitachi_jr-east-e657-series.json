@@ -207,6 +207,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_jr-east-e657-series.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: short, domed \"bonnet\" front: the roof rolls down over about 3 m into a near-vertical face, with a large dark mask that holds the windscreen and the headlights; separate lower front skirt (coupler housing) that juts forward below the white body; crew door and passenger door close behind the cab; one large ribbon window per car with slim mullions and the stripe right below it; one single door per car, at the end away from car 1 (car 1 also at its inner end; from photos); bulky roof equipment boxes on every car, pantographs on cars 2, 6 and 8; lower body skirt band, bolsterless bogies. Livery from the catalogue: white body (#F6EEF0), stripe (#B03A5B). Formation (ten cars, one door per car with two on car 1, pantographs on cars 2, 6 and 8, roof units) checked against JR East's official car formation drawing; no dimensioned drawing found (searched JR East press releases and media site), so lengths come from the catalogue and door and window positions from that drawing and photographs.",
+    "references": [
+      "https://media.jreast.co.jp/articles/4458",
+      "https://www.jreast.co.jp/press/2025/20250610_ho03.pdf",
+      "https://en.wikipedia.org/wiki/E657_series",
+      "https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Length derived from car lengths (2 end cars × 21.1 m + 8 × 20.0 m = 202.2 m); weight derived as the sum of the ten published car weights (380.3 t). Seats 600 (30 Green, 570 standard). total = seats (no standing figure published). doorsPerSide derived: 1 per side per car, 2 on end cars. Also runs on 20 kV 50 Hz AC, which the project supply-system list does not include. Cape gauge 1,067 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

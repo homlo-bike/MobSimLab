@@ -809,6 +809,16 @@
   kind: primary
   date: '2020'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: siemens-mobility-desiro-hc-double-deck-electrical-multipl
+  title: Desiro HC double-deck electrical multiple units for Israel Railways (data sheet)
+  publisher: Siemens Mobility
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Car body width / height 2,820 mm / 4,640 mm; the Egypt Desiro HC sheet gives the same.
 - id: siemens-mobility-desiro-hc-rrx-electrical-multiple-units
   title: Desiro HC RRX – Electrical multiple units and maintenance for the Rhine-Ruhr Express
   publisher: Siemens Mobility
@@ -819,6 +829,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: siemens-mobility-mireo-plus-b-ortenau-data-sheet
+  title: Mireo Plus B Ortenau (data sheet)
+  publisher: Siemens Mobility
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Measured from the side elevation on page 2, 2026-12-22.
 - id: siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt
   title: Mireo Plus B Ortenau – for SFBW, Baden-Württemberg, Germany
   publisher: Siemens Mobility
@@ -839,6 +859,16 @@
   checked_via: direct
   kind: primary
   note: Read from the data sheet, 2026-12-22.
+- id: siemens-mobility-nie-mireo-plus-h-heidekrautbahn-datenblatt
+  title: Mireo Plus H Heidekrautbahn (Datenblatt)
+  publisher: Siemens Mobility / Niederbarnimer Eisenbahn
+  url: https://www.neb.de/fileadmin/redakteure/Presse/Datenblatt_MireoPlusH_Heidekrautbahn_de.PDF
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Länge (über Kupplung) 46.560 mm, read 2026-12-22.
 - id: siemens-mobility-s70-low-floor-light-rail-vehicle-minneap
   title: S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)
   publisher: Siemens Mobility

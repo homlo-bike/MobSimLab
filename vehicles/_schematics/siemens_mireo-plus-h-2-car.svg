@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46560 4250">
+<title>Siemens Mireo Plus H (2-car)</title>
+<rect x="22800" y="850" width="940" height="2300" fill="#444444"/>
+<g>
+<clipPath id="siemens_mireo-plus-h-2-car-c1"><path d="M90,3270 L90,2870 L210,2410 L550,1720 L1130,1030 L1700,510 L2050,320 L3200,340 L3220,650 L22840,650 Q23040,650 23040,850 L23040,3100 L20450,3100 L20150,3530 L11570,3530 L11270,3100 L3000,3100 L2850,3560 L900,3690 Z"/></clipPath>
+<g clip-path="url(#siemens_mireo-plus-h-2-car-c1)">
+<rect x="0" y="0" width="23090" height="4250" fill="#e8eaed" class="line-colour"/>
+<polygon points="1500,830 3300,830 23090,830 23090,1030 3300,1030 1700,1190 1300,1100" fill="#5b6670"/>
+<polygon points="0,2500 560,2500 1350,1600 1900,920 1550,690 900,1050 0,1850" fill="#1f2a36"/>
+<rect x="0" y="3310" width="23090" height="940" fill="#3d434a"/>
+</g>
+<path d="M90,3270 L90,2870 L210,2410 L550,1720 L1130,1030 L1700,510 L2050,320 L3200,340 L3220,650 L22840,650 Q23040,650 23040,850 L23040,3100 L20450,3100 L20150,3530 L11570,3530 L11270,3100 L3000,3100 L2850,3560 L900,3690 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="2930" width="500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<polygon points="850,3950 1600,3950 1700,3560 900,3560" fill="#5b6670"/>
+<rect x="2290" y="950" width="630" height="2000" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2510" y="1200" width="300" height="630" fill="#1f2a36" rx="60"/>
+<rect x="3800" y="1490" width="1530" height="730" fill="#1f2a36" rx="140"/>
+<rect x="5730" y="1490" width="1540" height="730" fill="#1f2a36" rx="140"/>
+<rect x="7710" y="1490" width="1550" height="730" fill="#1f2a36" rx="140"/>
+<rect x="9640" y="1490" width="1460" height="730" fill="#1f2a36" rx="140"/>
+<rect x="14030" y="1780" width="1950" height="760" fill="#1f2a36" rx="140"/>
+<rect x="16450" y="1780" width="1400" height="760" fill="#1f2a36" rx="140"/>
+<rect x="18250" y="1780" width="1380" height="760" fill="#1f2a36" rx="140"/>
+<rect x="20600" y="1490" width="1700" height="730" fill="#1f2a36" rx="140"/>
+<rect x="11670" y="910" width="1730" height="2540" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="12535" y1="3450" x2="12535" y2="910" stroke="#111111" stroke-width="30"/>
+<rect x="11980" y="1400" width="420" height="1100" fill="#1f2a36" rx="120"/>
+<rect x="12670" y="1400" width="420" height="1100" fill="#1f2a36" rx="120"/>
+<rect x="11670" y="3450" width="1730" height="40" fill="#e8b400"/>
+<rect x="7600" y="3250" width="3400" height="650" fill="#4a4f55" stroke="#2b2f33" stroke-width="20"/>
+<rect x="13800" y="3730" width="2900" height="140" fill="#4a4f55"/>
+<rect x="3160" y="20" width="5440" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="8600" y="20" width="5100" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="13700" y="20" width="4600" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="18300" y="20" width="4740" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<defs><g id="siemens_mireo-plus-h-2-car-bogie1">
+<rect x="-425" y="3565" width="850" height="320" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="-450" y="3100" width="900" height="445" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1405,3355 L-795,3355 L-485,3525 L485,3525 L795,3355 L1405,3355 L1405,3635 L835,3635 L485,3935 L-485,3935 L-835,3635 L-1405,3635 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<circle cx="-1125" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="-1125" cy="3825" r="128" fill="#8a8a8a"/>
+<circle cx="1125" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1125" cy="3825" r="128" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_mireo-plus-h-2-car-bogie1" x="5340"/>
+</g>
+<g transform="matrix(-1 0 0 1 46560 0)">
+<clipPath id="siemens_mireo-plus-h-2-car-c2"><path d="M90,3270 L90,2870 L210,2410 L550,1720 L1130,1030 L1700,510 L2050,320 L3200,340 L3220,650 L22840,650 Q23040,650 23040,850 L23040,3100 L20450,3100 L20150,3530 L11570,3530 L11270,3100 L3000,3100 L2850,3560 L900,3690 Z"/></clipPath>
+<g clip-path="url(#siemens_mireo-plus-h-2-car-c2)">
+<rect x="0" y="0" width="23090" height="4250" fill="#e8eaed" class="line-colour"/>
+<polygon points="1500,830 3300,830 23090,830 23090,1030 3300,1030 1700,1190 1300,1100" fill="#5b6670"/>
+<polygon points="0,2500 560,2500 1350,1600 1900,920 1550,690 900,1050 0,1850" fill="#1f2a36"/>
+<rect x="0" y="3310" width="23090" height="940" fill="#3d434a"/>
+</g>
+<path d="M90,3270 L90,2870 L210,2410 L550,1720 L1130,1030 L1700,510 L2050,320 L3200,340 L3220,650 L22840,650 Q23040,650 23040,850 L23040,3100 L20450,3100 L20150,3530 L11570,3530 L11270,3100 L3000,3100 L2850,3560 L900,3690 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="0" y="2930" width="500" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="20"/>
+<polygon points="850,3950 1600,3950 1700,3560 900,3560" fill="#5b6670"/>
+<rect x="2290" y="950" width="630" height="2000" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2510" y="1200" width="300" height="630" fill="#1f2a36" rx="60"/>
+<rect x="3800" y="1490" width="1530" height="730" fill="#1f2a36" rx="140"/>
+<rect x="5730" y="1490" width="1540" height="730" fill="#1f2a36" rx="140"/>
+<rect x="7710" y="1490" width="1550" height="730" fill="#1f2a36" rx="140"/>
+<rect x="9640" y="1490" width="1460" height="730" fill="#1f2a36" rx="140"/>
+<rect x="14030" y="1780" width="1950" height="760" fill="#1f2a36" rx="140"/>
+<rect x="16450" y="1780" width="1400" height="760" fill="#1f2a36" rx="140"/>
+<rect x="20600" y="1490" width="1700" height="730" fill="#1f2a36" rx="140"/>
+<rect x="11670" y="910" width="1730" height="2540" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="12535" y1="3450" x2="12535" y2="910" stroke="#111111" stroke-width="30"/>
+<rect x="11980" y="1400" width="420" height="1100" fill="#1f2a36" rx="120"/>
+<rect x="12670" y="1400" width="420" height="1100" fill="#1f2a36" rx="120"/>
+<rect x="11670" y="3450" width="1730" height="40" fill="#e8b400"/>
+<rect x="18550" y="910" width="1610" height="2540" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="19355" y1="3450" x2="19355" y2="910" stroke="#111111" stroke-width="30"/>
+<rect x="18800" y="1400" width="420" height="1100" fill="#1f2a36" rx="120"/>
+<rect x="19490" y="1400" width="420" height="1100" fill="#1f2a36" rx="120"/>
+<rect x="18550" y="3450" width="1610" height="40" fill="#e8b400"/>
+<rect x="7600" y="3250" width="3400" height="650" fill="#4a4f55" stroke="#2b2f33" stroke-width="20"/>
+<rect x="13800" y="3730" width="2900" height="140" fill="#4a4f55"/>
+<rect x="3160" y="20" width="5440" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="8600" y="20" width="5100" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="13700" y="20" width="4600" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<rect x="18300" y="20" width="4740" height="630" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<use href="#siemens_mireo-plus-h-2-car-bogie1" x="5340"/>
+</g>
+<defs><g id="siemens_mireo-plus-h-2-car-bogie2">
+<rect x="-450" y="3100" width="900" height="445" rx="140" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1580,3355 L-970,3355 L-660,3525 L660,3525 L970,3355 L1580,3355 L1580,3635 L1010,3635 L660,3935 L-660,3935 L-1010,3635 L-1580,3635 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<circle cx="-1300" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="-1300" cy="3825" r="128" fill="#8a8a8a"/>
+<circle cx="1300" cy="3825" r="410" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="3825" r="128" fill="#8a8a8a"/>
+</g></defs>
+<use href="#siemens_mireo-plus-h-2-car-bogie2" x="23270"/>
+</svg>

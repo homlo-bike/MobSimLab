@@ -193,6 +193,23 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-akku-nah-sh.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: two-car articulated unit on three bogies: a Jacobs bogie under the joint and a motor bogie 5.45 m behind each nose; FLIRT cab: rounded front cap rising to the roof, cab side window and a crew door right behind the cab; one 1300 mm double door per car, 12.4 m from each nose, with the low floor (780 mm) on the inner side and the high-floor section with higher windows between door and cab; between cab and door three windows and a blank panel on car A, four windows on car B; five between door and joint, in two sill heights; body side low and straight along the whole car with arched cut-outs over the bogies; roof covered with equipment and battery fairings, lower at the inner ends, and a single pantograph at the inner end of car 1. Car lengths, doors, windows, bogies, roof equipment and the cab measured from the side elevation in the Stadler data sheet. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf",
+      "https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh",
+      "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Battery bi-mode EMU: 15 kV catenary plus lithium-ion traction battery for catenary-free sections, charged under the wire and at electrified terminals; braking energy stored in the batteries. Seats 105 + 18 flap seats = 123; standing 123 at 4 pers./m², 93 when the flap seats are occupied; the sheet gives 216 passengers in total (123 seated + 93 standing). tractionPowerKw derived from \"Drive 2 × 500 kW\". Battery capacity and battery range are not published in this sheet, so left empty. Floor height is low floor (high floor 1,145 mm).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

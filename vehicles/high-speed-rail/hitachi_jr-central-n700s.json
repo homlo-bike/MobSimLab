@@ -190,6 +190,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_jr-central-n700s.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: 10.7 m \"dual supreme wing\" nose: long low snout rising in a concave sweep to a raised cockpit canopy with a small curved windscreen, then down to the roof; headlight on the side of the snout; blue waist line below the windows that tapers up the nose towards the canopy; small individual windows, one per seat row (~1 m pitch), the Shinkansen look; one narrow plug door at each end of the middle cars, one door at the inner end of the end cars; long body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Car lengths (27.35 m end cars, 25.0 m middle cars) and heights from JR Central's N700S page; no dimensioned side drawing found (searched JR Central and the Japan Aluminium Association presentation); door, bogie and window positions from photographs.",
+    "references": [
+      "https://railway.jr-central.co.jp/train/shinkansen/n700s/",
+      "https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf",
+      "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
+      "https://en.wikipedia.org/wiki/N700_Series_Shinkansen"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Length derived from car lengths: 2 end cars × 27.35 m + 14 × 25 m = 404.7 m. Seats 1,323 (200 Green + 1,123 ordinary). total = seats (no standing figure published). Maximum service speed 300 km/h on the San'yō Shinkansen, 285 km/h on the Tōkaidō; design speed 360 km/h. Supply 25 kV 60 Hz AC, which the project supply-system list does not include, so supplySystems is empty. Height excludes rooftop equipment.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
