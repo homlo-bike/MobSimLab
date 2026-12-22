@@ -456,3 +456,16 @@ siemens-mireo-plus-h-2-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+siemens-desiro-hc-rrx-4-car:
+- field: height
+  value: 4.64
+  unit: m
+  basis: documented
+  rationale: "Car body height of the Desiro HC platform from Siemens data sheets for other Desiro HC fleets; the RRX sheet gives no height and its side elevation scales to the same height."
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf
+    title: "Desiro HC double-deck electrical multiple units for Israel Railways (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-22'
+    kind: primary
+    note: "Car body width / height 2,820 mm / 4,640 mm; the Egypt Desiro HC sheet gives the same."
