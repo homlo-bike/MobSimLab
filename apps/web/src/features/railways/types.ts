@@ -148,6 +148,13 @@ export interface Track {
   lead_end_m: number;
   radius_start_m?: number | null;
   radius_end_m?: number | null;
+  /**
+   * How far the track keeps the curve of the curved station it starts at before easing out of it, m: a station
+   * placed on a curve, where the track's curve carries on past the station's end. Part of the start lead.
+   */
+  station_curve_start_m?: number | null;
+  /** The same into the curved station at the end, m. Part of the end lead. */
+  station_curve_end_m?: number | null;
   directions?: ("forward" | "back" | "both")[];
   /** Railway system; absent = that of the station or switch it starts from, else the network's. */
   mode?: RailMode | null;

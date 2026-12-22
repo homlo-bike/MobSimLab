@@ -2786,6 +2786,8 @@ mod tests {
             lead_end_m: 30.0,
             radius_start_m: None,
             radius_end_m: None,
+            station_curve_start_m: None,
+            station_curve_end_m: None,
             directions: vec![],
             mode,
             storage_role: None,
@@ -4279,6 +4281,56 @@ mod tests {
         for t in net.tracks.iter().filter(|t| attached(&t.start)) {
             assert_eq!(d.track(t.id).unwrap().centre[0].k, 0.0);
         }
+    }
+
+    #[test]
+    fn a_line_track_keeps_a_curved_stations_curve_before_easing_out() {
+        let mut net = crate::sample::sample(RailMode::Metro, 36.3, 33.5);
+        let st = net.stations[0].id;
+        net.stations[0].curve_radius_m = Some(500.0);
+        let attached = |a: &Anchor| matches!(a, Anchor::Station { station, .. } if *station == st);
+        let id = net.tracks.iter().find(|t| attached(&t.start)).unwrap().id;
+        let plain = build(&net, None);
+        let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
+        t.lead_start_m = 150.0;
+        t.station_curve_start_m = Some(80.0);
+        let d = build(&net, None);
+        let g = d.track(id).unwrap();
+        // The station's curvature for the first 80 m, then the transition down to straight, all smooth.
+        let k0 = g.centre[0].k;
+        for q in g.centre.iter().take_while(|q| q.s <= 80.0) {
+            assert!((q.k - k0).abs() < 1e-9, "curvature {} at {} m", q.k, q.s);
+        }
+        let pi = std::f64::consts::PI;
+        for w in g.centre.windows(2) {
+            let dh = (w[1].h - w[0].h + pi).rem_euclid(2.0 * pi) - pi;
+            assert!(dh.abs() < 0.02, "heading jumps by {dh} at {} m", w[0].s);
+            assert!(
+                (w[1].k - w[0].k).abs() < 1e-3,
+                "curvature jumps at {} m",
+                w[0].s
+            );
+        }
+        // One curve from the station: its transition is the easing's, and it turns by the arc and half the
+        // transition, more than the easing alone did.
+        let c = g.curves.first().unwrap();
+        assert_eq!(c.kind, crate::alignment::VertexKind::Start);
+        let eased = plain.track(id).unwrap().curves.first().unwrap();
+        assert!((c.transition - eased.transition).abs() < 1e-6);
+        assert!((c.s1 - c.s0 - 80.0 - c.transition).abs() < 0.01);
+        assert!((c.deflection - k0 * (80.0 + c.transition / 2.0)).abs() < 1e-6);
+        assert!(!d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.alignment.no_room_to_ease"));
+        // A lead too short for the arc and the transition keeps the arc and cuts the transition short.
+        let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
+        t.lead_start_m = 90.0;
+        let d = build(&net, None);
+        assert!(d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.alignment.no_room_to_ease"));
     }
 
     #[test]

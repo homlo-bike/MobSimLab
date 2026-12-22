@@ -610,6 +610,7 @@ export const editorsMr = {
   "rail.edit.splitInSwitch": "सांधा किंवा क्रॉसओव्हरच्या 5 मी आत रूळ विभागता येत नाही.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "क्लिकजवळ स्थानकासाठी पुरेसा लांब सरळ भाग किंवा स्थिर वक्र नाही.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "एकेरी रूळ भागाच्या 5 मी आत रूळ विभागता येत नाही.",

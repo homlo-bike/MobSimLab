@@ -662,6 +662,8 @@ export const editorsRu = {
   "rail.edit.splitInSwitch": "Путь нельзя разделить ближе 5 м к стрелке или съезду.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Рядом с местом щелчка нет прямой или кривой постоянного радиуса достаточной длины для станции.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Путь нельзя разделить ближе 5 м к однопутному участку.",

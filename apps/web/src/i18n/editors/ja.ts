@@ -592,6 +592,8 @@ export const editorsJa = {
   "rail.edit.splitInSwitch": "分岐器や渡り線から5 m以内では線路を分割できません。",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "クリック位置の近くに、駅が入るだけの長さの直線または一定半径の曲線がありません。",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "単線区間から5 m以内では線路を分割できません。",

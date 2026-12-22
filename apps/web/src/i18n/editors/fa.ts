@@ -594,6 +594,8 @@ export const editorsFa = {
   "rail.edit.splitInSwitch": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از سوزن یا خط ارتباطی تقسیم کرد.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "نزدیک محل کلیک هیچ بخش مستقیم یا قوس ثابتی به اندازه کافی برای ایستگاه طولانی نیست.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از بخش تک‌خطه تقسیم کرد.",

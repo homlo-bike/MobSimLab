@@ -596,6 +596,7 @@ export const editorsVi = {
   "rail.edit.splitInSwitch": "Không thể tách đường ray trong phạm vi 5 m quanh ghi hoặc ghi chuyển tuyến.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "Gần chỗ nhấp không có đoạn thẳng hay đoạn cong đều nào đủ dài cho nhà ga.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Không thể tách đường ray trong phạm vi 5 m quanh đoạn đường đơn.",

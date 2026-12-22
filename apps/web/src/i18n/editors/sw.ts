@@ -617,6 +617,8 @@ export const editorsSw = {
   "rail.edit.splitInSwitch": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa swichi au kivuko.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Karibu na ulipobofya hakuna sehemu iliyonyooka au mkunjo thabiti mrefu wa kutosha kwa kituo.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa sehemu ya njia moja.",

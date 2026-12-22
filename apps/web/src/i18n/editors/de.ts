@@ -639,6 +639,8 @@ export const editorsDe = {
     "Ein Gleis kann nicht innerhalb von 5 m an einer Weiche oder einem Gleiswechsel geteilt werden.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "In der Nähe des Klicks ist keine Gerade und kein gleichmäßiger Bogen lang genug für die Station.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":

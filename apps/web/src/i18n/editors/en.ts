@@ -644,6 +644,7 @@ export const editorsEn = {
     "A track that starts or ends at a switch cannot be made into two single tracks.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "No straight or constant curve near the click is long enough for the station.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.singlesStationEnd":

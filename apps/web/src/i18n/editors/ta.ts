@@ -639,6 +639,8 @@ export const editorsTa = {
     "சந்திப்பு மாற்றி அல்லது கடவுப் பாதையிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "கிளிக் செய்த இடத்தின் அருகே நிலையத்துக்குப் போதுமான நீளமுள்ள நேர்ப்பகுதியோ நிலையான வளைவோ இல்லை.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "ஒற்றைத் தடப் பகுதியிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",

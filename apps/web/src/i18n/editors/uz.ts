@@ -625,6 +625,8 @@ export const editorsUz = {
   "rail.edit.splitInSwitch": "Strelka yoki o'tish yo'lidan 5 m ichida yo'lni bo'lib bo'lmaydi.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Bosilgan joy yaqinida bekat uchun yetarlicha uzun to‘g‘ri qism yoki doimiy egri yo‘q.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Yakka yo'lli qismdan 5 m ichida yo'lni bo'lib bo'lmaydi.",

@@ -611,6 +611,7 @@ export const editorsBn = {
   "rail.edit.splitInSwitch": "পয়েন্ট বা ক্রসওভারের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "ক্লিকের কাছে স্টেশনের জন্য যথেষ্ট লম্বা সোজা অংশ বা স্থির বাঁক নেই।",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "একক লাইনের অংশের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",

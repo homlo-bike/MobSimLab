@@ -620,6 +620,8 @@ export const editorsTe = {
   "rail.edit.splitInSwitch": "పాయింట్ లేదా క్రాస్‌ఓవర్ నుండి 5 మీ లోపు ట్రాక్‌ను విభజించలేరు.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "క్లిక్ చేసిన చోటు దగ్గర స్టేషన్‌కు సరిపడా పొడవైన నేరు భాగం లేదా స్థిర వంపు లేదు.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "సింగిల్ ట్రాక్ భాగం నుండి 5 మీ లోపు ట్రాక్‌ను విభజించలేరు.",

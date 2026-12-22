@@ -583,6 +583,7 @@ export const editorsKo = {
   "rail.edit.splitInSwitch": "분기기나 건넘선에서 5 m 이내에서는 선로를 분할할 수 없습니다.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "클릭한 곳 근처에 역이 들어갈 만큼 긴 직선이나 일정한 곡선이 없습니다.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "단선 구간에서 5 m 이내에서는 선로를 분할할 수 없습니다.",

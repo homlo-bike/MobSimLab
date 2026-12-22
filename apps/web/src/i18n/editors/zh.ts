@@ -565,6 +565,7 @@ export const editorsZh = {
   "rail.edit.splitInSwitch": "不能在道岔或渡线 5 m 范围内拆分线路。",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "点击处附近没有足够长的直线段或等半径曲线来放置车站。",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "不能在单线区段 5 m 范围内拆分线路。",
