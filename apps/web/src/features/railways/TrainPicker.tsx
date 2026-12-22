@@ -55,13 +55,16 @@ export function TrainPicker({
   const fitting = fits.all.filter((f) => !f.reasons.length);
   const hidden = fits.all.filter((f) => f.reasons.length);
   const unchecked = fitting.filter((f) => f.unchecked.length);
-  // The chosen train, judged even when it is turned off in Project preferences.
+  // The chosen train, judged too when it is of another mode than the line's.
   const current = useMemo(() => {
     if (!train) return null;
-    return fits.all.find((f) => f.train.id === train.id) ?? null;
-  }, [fits, train]);
+    return (
+      fits.all.find((f) => f.train.id === train.id) ??
+      trainFits(doc, l, [train], infra, (m) => accessRules(designValues, m), view.stations)[0]!
+    );
+  }, [fits, train, doc, l, infra, designValues, view.stations]);
   const currentMisfit = current && current.reasons.length ? current : null;
-  const listed = currentMisfit ? [currentMisfit, ...fitting] : fitting;
+  const listed = current && !fitting.includes(current) ? [current, ...fitting] : fitting;
 
   return (
     <>
@@ -74,11 +77,6 @@ export function TrainPicker({
           className={`${field} min-w-0 max-w-56`}
         >
           {!train && <option value="">{t("rail.line.chooseTrain")}</option>}
-          {train && !current && (
-            <option key={train.id} value={train.id}>
-              {train.name}
-            </option>
-          )}
           {listed.map((f) => (
             <option key={f.train.id} value={f.train.id}>
               {f.reasons.length ? `⚠ ${f.train.name}` : f.train.name}
