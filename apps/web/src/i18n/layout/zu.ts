@@ -33,4 +33,6 @@ export const layoutZu: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "Ukuthenga",
   "layout.acc.cat.leisure": "Ukuzilibazisa",
   "layout.acc.cat.other": "Okunye",
+  "layout.sheet.grow": "Bonisa okwengeziwe kwephaneli",
+  "layout.sheet.shrink": "Bonisa okwengeziwe kwemephu",
 };

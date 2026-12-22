@@ -6,7 +6,6 @@ import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { fetchStreetTile } from "../street-lines/engine";
-import { DEFAULT_LEVEL_COLORS } from "../../workspace/preferences";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import {
@@ -18,21 +17,12 @@ import {
   isEmptyDrawing,
   newTrack,
   stationPlaces,
-  kindOf,
   type LeadRule,
   type LocalConnection,
 } from "./doc";
-import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
-import { shapeZooms, stationMarks } from "./stationMarks";
-import {
-  drawServiceLines,
-  type LinePaths,
-  removeServiceLines,
-  serviceLinePaths,
-  serviceLineStops,
-} from "./linePaths";
+import { type LinePaths } from "./linePaths";
 import {
   type Cursor,
   type Dragging,
@@ -40,12 +30,10 @@ import {
   type EditorState,
   sameAnchor,
   type Selection,
-  sigs,
   type Branch,
   branching,
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
-import { straightNeeds } from "./straightNeeds";
 import {
   editorEngineInPage,
   keepEngine,
@@ -56,21 +44,7 @@ import {
 } from "./editorEngine";
 import { STATION_GROUPING_M } from "../naming/names";
 import { publishPlaces } from "../naming/registry";
-import {
-  drawRail,
-  drawStorageLabels,
-  drawTrackEnds,
-  drawStationMarks,
-  drawNeeds,
-  NEEDS_LAYER,
-  ensureRailLayers,
-  setLevelColors,
-  zoomNeedsRedraw,
-  STATION_MARKS,
-  removeRailLayers,
-  showConnections,
-} from "./mapLayers";
-import { storageLabels } from "./storage";
+import { drawTrackEnds } from "./mapLayers";
 import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
 import { mergeAtFreeEnds, mergeTurnout } from "./merges";
 import { RAIL_MODES } from "./modes";
@@ -117,8 +91,6 @@ import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText } from "../../i18n/engine";
 import { type ConsoleKind, useConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
-import { RAIL_TOOL_CURSOR } from "./railCursor";
-import { useMapCursor } from "../../map/mapCursor";
 import {
   HINTS,
   inHand,
@@ -134,6 +106,7 @@ import {
 import { RailConsoleMessages } from "./RailConsoleMessages";
 import { useRailPanelActions } from "./useRailPanelActions";
 import { useRailTakeover } from "./useRailTakeover";
+import { useRailMapLayers } from "./useRailMapLayers";
 import { fitBox } from "./railMapMoves";
 import { useRailPublish } from "./useRailPublish";
 
@@ -689,61 +662,24 @@ export function RailwayEditor({
     [leadMin],
   );
 
-  // Layers.
   const lat = doc?.origin[1] ?? 50;
-  useEffect(() => {
-    if (!map) return;
-    ensureRailLayers(map, lat);
-    return () => removeRailLayers(map);
-  }, [map, lat]);
-  // The level colours, on the layers just made (the effect above runs first) and when the project changes them.
-  useEffect(() => {
-    if (map) setLevelColors(map, levelColors ?? DEFAULT_LEVEL_COLORS);
-  }, [map, levelColors]);
-  const selection: FeatureCollection = useMemo(() => {
-    const features = [
-      ...(view?.layers.tracks.features ?? []),
-      ...(view?.layers.signals.features ?? []).filter((f) => f.geometry.type === "LineString"),
-      ...(view?.layers.markers.features ?? []).filter((f) => f.properties.kind === "changeover"),
-    ].filter((f) => sel && (f.properties.ref === sel.id || !!sel.more?.includes(f.properties.ref as number)));
-    return { type: "FeatureCollection", features };
-  }, [view, sel]);
-  useEffect(() => {
-    if (map && view && engine.current && map.getSource("rd-tracks"))
-      drawRail(map, engine.current.layers, view, selection);
-  }, [map, view, selection]);
-  // Rails, masts and wires are handed to the map only once it is zoomed in far enough to show them: zooming in
-  // that far draws them.
-  const drawnWith = useRef({ view, selection });
-  drawnWith.current = { view, selection };
-  useEffect(() => {
-    if (!map) return;
-    let before = map.getZoom();
-    const onZoom = () => {
-      const now = map.getZoom();
-      const { view: v, selection: s } = drawnWith.current;
-      if (zoomNeedsRedraw(before, now) && v && engine.current && map.getSource("rd-tracks"))
-        drawRail(map, engine.current.layers, v, s);
-      before = now;
-    };
-    map.on("zoomend", onZoom);
-    return () => void map.off("zoomend", onZoom);
-  }, [map]);
-  // The selected element is shown to the others in the project, outlined on their maps (10 §1.2 presence).
-  const shared = useMemo(() => {
-    if (!sel || !doc || !view) return null;
-    const kind = kindOf(doc, sel.id, sigs(view));
-    // Changeover points are not among the objects others see or comment on.
-    if (!kind || kind === "changeover") return null;
-    const ids = new Set([sel.id, ...(sel.more ?? [])]);
-    const features = (["tracks", "platforms", "signals"] as const).flatMap((l) =>
-      view.layers[l].features.filter((f) => ids.has(f.properties.ref as number)),
-    );
-    const shape = features.length ? fitShape({ type: "FeatureCollection", features } as Shape) : null;
-    const object = { type: kind, id: String(sel.id) };
-    return { selected: { object, shape }, key: `${kind}:${sel.id}:${JSON.stringify(shape)}` };
-  }, [sel, doc, view]);
-  useShareSelection(shared?.selected ?? null, shared?.key ?? "");
+  const dragging = useRef<Dragging>(null);
+  useRailMapLayers({
+    map,
+    engine,
+    doc,
+    view,
+    sel,
+    shown,
+    tool,
+    dragging,
+    lat,
+    levelColors,
+    published,
+    linesStale,
+    otherStops,
+    stationGroupingM,
+  });
   // Someone else's railway waits while a track is half drawn.
   const busyTold = useRef(onBusy);
   busyTold.current = onBusy;
@@ -751,78 +687,6 @@ export function RailwayEditor({
     busyTold.current?.(draft !== null);
   }, [draft]);
   useEffect(() => () => busyTold.current?.(false), []);
-  useEffect(() => {
-    if (!map || !view || !doc || !map.getSource("rd-tracks")) return;
-    drawStorageLabels(
-      map,
-      storageLabels(doc, view, (role, n) =>
-        t("rail.storageLabel", { role: t(role ? `rail.storageRole.${role}` : "rail.storage"), n }),
-      ),
-    );
-  }, [map, view, doc, t]);
-  // What the track drawn or selected needs room for, with the lengths: the straight out of a station or turnout,
-  // the turnouts and the ramps (Homlo asked why turnouts and station exits need such long straights).
-  useEffect(() => {
-    if (!map || !view || !shown || !map.getSource(NEEDS_LAYER)) return;
-    const ids =
-      shown.draftId !== null
-        ? [shown.draftId]
-        : sel && kindOf(shown.doc, sel.id) === "track"
-          ? [sel.id, ...(sel.more ?? [])]
-          : [];
-    drawNeeds(
-      map,
-      straightNeeds(shown.doc, view, ids, (kind, m) => t(`rail.need.${kind}`, { m })),
-    );
-  }, [map, view, shown, sel, t]);
-  useEffect(() => {
-    if (map) showConnections(map, tool === "track" || dragging.current?.kind === "end");
-  }, [map, tool, view]);
-  // The service lines on the map, like street lines: the tracks each line's trains use (from the last
-  // publication, faded once the drawing changed) and its stops numbered in calling order.
-  const linePaths = useMemo(
-    () =>
-      doc && view && published?.result
-        ? serviceLinePaths(doc, view, published.result.section_trains ?? [], published.topology ?? null)
-        : null,
-    [doc, view, published],
-  );
-  const marks = useMemo(
-    () =>
-      view && doc
-        ? stationMarks(
-            view.stations,
-            doc.lines ?? [],
-            otherStops,
-            stationGroupingM,
-            sel?.id ?? null,
-            doc.stations,
-          )
-        : null,
-    [view, doc, otherStops, stationGroupingM, sel],
-  );
-  const lineStops = useMemo(
-    () =>
-      doc && view
-        ? serviceLineStops(doc, view, shapeZooms(marks))
-        : { type: "FeatureCollection" as const, features: [] },
-    [doc, view, marks],
-  );
-  useEffect(() => {
-    if (map && map.getSource("rd-tracks")) drawServiceLines(map, linePaths, lineStops, linesStale);
-  }, [map, linePaths, lineStops, linesStale]);
-  useEffect(() => {
-    if (!map) return;
-    return () => {
-      if (map.getStyle?.()) removeServiceLines(map);
-    };
-  }, [map]);
-  useEffect(() => {
-    if (!map) return;
-    map.doubleClickZoom.disable();
-    return () => map.doubleClickZoom.enable();
-  }, [map]);
-  useMapCursor(map, "tool", RAIL_TOOL_CURSOR[tool]);
 
   // Other tools see these stations, so a bus stop placed next to one takes its name.
   useEffect(() => {
@@ -1027,7 +891,6 @@ export function RailwayEditor({
     const next = remapSlips(d, before, view.crossings, local);
     if (next !== d) setDoc(next);
   }, [view, local, setDoc]);
-  const dragging = useRef<Dragging>(null);
   // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
   const branchOf = useRef<Branch | null>(null);
 
@@ -1147,12 +1010,6 @@ export function RailwayEditor({
     minLead,
   });
 
-  // Stations as dots, symbols and markers with their names, by class (map/stopRules): names are map labels
-  // that appear by zoom and never overlap.
-  useEffect(() => {
-    if (map && marks && map.getSource(STATION_MARKS)) drawStationMarks(map, marks);
-  }, [map, marks]);
-
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
   // The tracks selected, for Split and Join.
@@ -1190,6 +1047,7 @@ export function RailwayEditor({
       empty: true,
       vehiclesOff,
       electrification: view?.params.electrification,
+      view,
     });
     setDoc(d);
     setDraft(null);

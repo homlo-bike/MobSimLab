@@ -37,6 +37,12 @@
    "url": "https://bathtrams.uk/?p=6821",
    "access": "free"
   },
+  "boeing-walk-circuity-2019": {
+   "title": "Boeing, G. (2019). The Morphology and Circuity of Walkable and Drivable Street Networks. In: D'Acci, L. (ed.), The Mathematics of Urban Morphology. Birkhäuser. doi:10.31235/osf.io/edj2s",
+   "publisher": "Birkhäuser (preprint on arXiv, 1708.00836)",
+   "url": "https://arxiv.org/abs/1708.00836",
+   "access": "free"
+  },
   "bostrab": {
    "title": "Verordnung über den Bau und Betrieb der Straßenbahnen (BOStrab), Germany",
    "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
@@ -13480,12 +13486,12 @@
    ],
    "entries": [
     {
-     "basis": "educated-guess",
-     "check": "unverified",
+     "basis": "documented",
+     "check": "read",
      "sources": [
-      "mobsimlab-derivation"
+      "boeing-walk-circuity-2019"
      ],
-     "rationale": "Stand-in until walks are routed on the walk graph: street networks make a walk roughly 20–50 % longer than the straight line (lower in dense grids, higher with rivers, rail lines and cul-de-sacs). 1.3 is the planning value used by the journey planner (ADR-0034); replace with a cited circuity study."
+     "rationale": "Used where a walk is not routed on the streets: the benefit estimate, the accessibility measure, and the journey planner when the streets round A and B cannot be loaded (otherwise its walks follow the streets). Boeing (2019, Table 1) routed 50,000 random walks on the OpenStreetMap walking network of each of 40 US cities: the mean walking circuity (network over straight-line distance) is 1.14 (Manhattan) to 1.49 (Salem, MA), with a median city of 1.26 and a mean of 1.27; grids such as Manhattan, Chicago and Detroit stay under 1.18, curvilinear suburbs such as Sugar Land and Redmond reach 1.40. 1.3 is that typical city rounded up, as those routes average several kilometres and the walks here are shorter; low and high (1.2 and 1.5) round the range from the 10th-percentile city (1.18) to the most circuitous one (1.49). The cities are all in the US, so a project elsewhere may differ."
     }
    ],
    "modes": {

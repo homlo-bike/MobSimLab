@@ -58,6 +58,7 @@ import { pluginTabs } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   CargoBikeIcon,
+  ChevronDownIcon,
   CloseIcon,
   GearIcon,
   LayersIcon,
@@ -234,8 +235,13 @@ export function Workspace({
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
-  // On a phone the side panel is behind the menu button in the top bar; Escape closes it.
+  // On a phone the side panel is a sheet from the bottom, behind the panel button in the top bar; Escape closes it.
+  // It opens at half height, so the map above it stays in view and can be edited, and can be pulled up to the top.
   const [panelShown, setPanelShown] = useState(false);
+  const [sheetFull, setSheetFull] = useState(false);
+  const sheetPull = useRef<{ y: number } | null>(null);
+  // However it was closed, the sheet opens again at half height.
+  if (!panelShown && sheetFull) setSheetFull(false);
   useEffect(() => {
     if (!panelShown) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelShown(false);
@@ -1392,21 +1398,48 @@ export function Workspace({
           </p>
         )}
 
-        {hasPanel && panelShown && (
-          <div
-            className="fixed inset-0 z-40 bg-slate-900/30 md:hidden"
-            aria-hidden="true"
-            onClick={() => setPanelShown(false)}
-          />
-        )}
         {hasPanel && (
           <aside
             id="side-panel"
             aria-label={panelLabel}
             data-tour="panel"
-            className={`${panelShown ? "flex" : "hidden"} fixed inset-y-0 end-0 z-50 w-[min(24rem,88vw)] flex-col overflow-hidden border-s border-slate-200 bg-white shadow-[-4px_0_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:shrink-0 md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-96 lg:w-[26rem]" : "md:w-80 lg:w-96"}`}
+            data-sheet={sheetFull ? "full" : "half"}
+            className={`${panelShown ? "flex" : "hidden"} fixed inset-x-0 bottom-0 z-50 ${sheetFull ? "top-14" : "h-[55dvh]"} flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:h-auto md:shrink-0 md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-96 lg:w-[26rem]" : "md:w-80 lg:w-96"}`}
           >
-            <div className="flex shrink-0 justify-end p-1 md:hidden">
+            {/* The sheet's top edge: pull it up or down, or use the buttons. */}
+            <div
+              className="flex shrink-0 touch-none items-center gap-1 p-1 md:hidden"
+              data-testid="sheet-handle"
+              onPointerDown={(e) => {
+                if (e.target instanceof Element && e.target.closest("button")) return;
+                sheetPull.current = { y: e.clientY };
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+              }}
+              onPointerUp={(e) => {
+                const from = sheetPull.current;
+                sheetPull.current = null;
+                if (!from) return;
+                const dy = e.clientY - from.y;
+                if (dy < -40) setSheetFull(true);
+                else if (dy > 40) {
+                  if (sheetFull) setSheetFull(false);
+                  else setPanelShown(false);
+                }
+              }}
+              onPointerCancel={() => (sheetPull.current = null)}
+            >
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={sheetFull ? t("layout.sheet.shrink") : t("layout.sheet.grow")}
+                aria-pressed={sheetFull}
+                onClick={() => setSheetFull((v) => !v)}
+              >
+                <span className={sheetFull ? "" : "rotate-180"}>
+                  <ChevronDownIcon />
+                </span>
+              </button>
+              <span className="mx-auto h-1.5 w-10 rounded-full bg-slate-300" aria-hidden="true" />
               <button
                 type="button"
                 className="icon-btn"

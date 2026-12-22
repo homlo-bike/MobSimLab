@@ -1154,6 +1154,35 @@ describe("project workspace, as a whole", () => {
     expect(menu.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("shows the phone panel as a half-height sheet that grows, shrinks and closes by pulling its top edge", async () => {
+    stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: {} } });
+    window.history.replaceState(null, "", `/projects/${P1}/create`);
+    render(<App />);
+    const panel = await screen.findByRole("complementary", { name: "Rail route" }, { timeout: 5000 });
+    const menu = document.querySelector<HTMLButtonElement>('button[aria-controls="side-panel"]')!;
+    fireEvent.click(menu);
+    expect(panel.dataset.sheet).toBe("half");
+    fireEvent.click(within(panel).getByRole("button", { name: "Expand panel" }));
+    expect(panel.dataset.sheet).toBe("full");
+    fireEvent.click(within(panel).getByRole("button", { name: "Shrink panel" }));
+    expect(panel.dataset.sheet).toBe("half");
+    // Closed at full height, it opens again at half height.
+    fireEvent.click(within(panel).getByRole("button", { name: "Expand panel" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.click(menu);
+    expect(panel.dataset.sheet).toBe("half");
+    const edge = within(panel).getByTestId("sheet-handle");
+    fireEvent.pointerDown(edge, { clientY: 400, pointerId: 1 });
+    fireEvent.pointerUp(edge, { clientY: 300, pointerId: 1 });
+    expect(panel.dataset.sheet).toBe("full");
+    fireEvent.pointerDown(edge, { clientY: 100, pointerId: 1 });
+    fireEvent.pointerUp(edge, { clientY: 200, pointerId: 1 });
+    expect(panel.dataset.sheet).toBe("half");
+    fireEvent.pointerDown(edge, { clientY: 400, pointerId: 1 });
+    fireEvent.pointerUp(edge, { clientY: 500, pointerId: 1 });
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("starts a new project's Create tab on the chooser", async () => {
     stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
     window.history.replaceState(null, "", `/projects/${NEW}/create?new=1`);

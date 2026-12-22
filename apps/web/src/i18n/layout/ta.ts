@@ -33,4 +33,6 @@ export const layoutTa: Record<keyof typeof layoutEn, string> = {
   "layout.acc.cat.shopping": "கடைவீதி",
   "layout.acc.cat.leisure": "ஓய்வு",
   "layout.acc.cat.other": "பிற",
+  "layout.sheet.grow": "பலகத்தை மேலும் காட்டு",
+  "layout.sheet.shrink": "வரைபடத்தை மேலும் காட்டு",
 };
