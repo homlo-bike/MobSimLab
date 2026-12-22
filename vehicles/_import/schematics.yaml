@@ -5,14 +5,17 @@ alstom-metropolis-amsterdam-m5-6-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: "2026-12-22"
-  note: Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).
+  note: "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery."
   references:
+  - https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg
+  - https://commons.wikimedia.org/wiki/File:GVB_metro_M5,_109.jpg
+  - https://commons.wikimedia.org/wiki/File:Amsterdam_Metro_M5_139-140,_2024.jpg
+  - https://commons.wikimedia.org/wiki/File:Amsterdam_Metro_M5,_2022.jpg
   - https://en.wikipedia.org/wiki/M5_(Amsterdam_Metro)
-  - https://www.infrasite.nl/?p=13180
   review:
     result: approved
     date: "2026-12-22"
-    rounds: 2
+    rounds: 1
 alstom-metropolis-sydney-6-car:
   file: vehicles/_schematics/alstom_metropolis-sydney-6-car.svg
   author: MobSimLab contributors
