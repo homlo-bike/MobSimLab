@@ -231,7 +231,9 @@ impl<'a> Planner<'a> {
                         // Reuse a train already out of the morning stabling first; then a new
                         // one by way of an end-station siding, where it waits for its trip after
                         // coming out early; then one straight from its overnight track.
+                        // A run against the lines' trains last among alike options.
                         let c = fp.cost
+                            + self.depot_against_m(&fp)
                             + match (back, s.layover, has) {
                                 (true, _, _) => 0.0,
                                 (false, true, _) => 0.5e5,
@@ -564,6 +566,7 @@ impl<'a> Planner<'a> {
                     let in_platform = self.m.tracks[s.track].usage == TrackUse::Running
                         || self.m.platforms.iter().any(|p| p.track == s.track);
                     let c = fp.cost
+                        + self.depot_against_m(&fp)
                         + if s.layover { 1.0e5 } else { 0.0 }
                         + if in_platform { 1.0e6 } else { 0.0 };
                     opts.push((c, si, fp, *d));

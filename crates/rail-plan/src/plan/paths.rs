@@ -11,7 +11,9 @@ use rail_model::{Dir, PieceId, PlatformId, RouteId};
 
 use super::Planner;
 use crate::blocking::{route_steps, TrainRun};
-use crate::path::{departure_routes, find_path_costed, stop_at, Candidate, FoundPath, Place};
+use crate::path::{
+    departure_routes, find_path, find_path_costed, stop_at, Candidate, FoundPath, Place,
+};
 
 /// How much more a metre of empty run against the way the lines run costs than one with it.
 const AGAINST_FACTOR: f64 = 2.0;
@@ -223,11 +225,13 @@ impl<'a> Planner<'a> {
         })
     }
 
-    /// Purpose: the extra cost of a route for an empty run: the track it runs on against the way
-    /// the lines' trains run there (pieces they pass only the other way), m, times
-    /// [`AGAINST_FACTOR`].
+    /// Purpose: the extra cost of a route for an empty run: the track between stations it runs on
+    /// against the way the lines' trains run there (pieces they pass only the other way), m, times
+    /// [`AGAINST_FACTOR`]. Station tracks are left out: a run into or out of a terminal platform
+    /// crosses to the other track there whichever way it comes.
     pub(super) fn against_cost(&self) -> impl Fn(RouteId) -> f64 + '_ {
         let ways: HashSet<(PieceId, Dir)> = self.heads.values().flatten().copied().collect();
+        let stations: HashSet<usize> = self.m.platforms.iter().map(|p| p.track).collect();
         move |r: RouteId| -> f64 {
             self.m.routes[r as usize]
                 .steps
@@ -236,13 +240,27 @@ impl<'a> Planner<'a> {
                     ways.contains(&(st.piece, st.dir.reverse()))
                         && !ways.contains(&(st.piece, st.dir))
                 })
-                .map(|st| self.m.pieces[st.piece as usize].length_m())
+                .map(|st| &self.m.pieces[st.piece as usize])
+                .filter(|pc| !stations.contains(&pc.track))
+                .map(|pc| pc.length_m())
                 .sum::<f64>()
                 * AGAINST_FACTOR
         }
     }
 
-    /// Purpose: [`Planner::depot_path`] without the kept answers.
+    /// Purpose: the extra cost of a depot run's path for the track it runs against the lines'
+    /// trains ([`Planner::against_cost`]), m. Inputs: the path. Output: the cost, to add to its
+    /// length where depot runs are ranked.
+    pub(super) fn depot_against_m(&self, fp: &FoundPath) -> f64 {
+        let extra = self.against_cost();
+        fp.routes.iter().map(|&r| extra(r)).sum()
+    }
+
+    /// Purpose: [`Planner::depot_path`] without the kept answers. A path is chosen keeping off the
+    /// track the lines' trains run the other way ([`Planner::against_cost`]), as long as it is not
+    /// much longer than the shortest; its cost is its length and penalties without that extra cost
+    /// (callers compare it with distances such as `MAX_EMPTY_RUN_M`, and add [`Planner::depot_against_m`]
+    /// where they rank).
     pub(super) fn find_depot_path(
         &self,
         line: usize,
@@ -252,12 +270,21 @@ impl<'a> Planner<'a> {
         to_terminal: bool,
     ) -> Option<FoundPath> {
         let extra = self.against_cost();
-        let shortest = find_path_costed(self.m, start, &[end.to_vec()], self.p.max_routes, &extra)?;
+        let real = |mut fp: FoundPath| -> FoundPath {
+            fp.cost -= fp.routes.iter().map(|&r| extra(r)).sum::<f64>();
+            fp
+        };
+        let shortest = find_path(self.m, start, &[end.to_vec()], self.p.max_routes)?;
+        let limit = shortest.cost * 1.5 + 1000.0;
+        let way = |calls: &[Vec<Candidate>]| -> Option<FoundPath> {
+            find_path_costed(self.m, start, calls, self.p.max_routes, &extra)
+                .map(&real)
+                .filter(|fp| fp.cost <= limit)
+        };
         let last = self.cands[line][e as usize].len() - 1;
         let via: Vec<Place> = (1..last)
             .filter_map(|i| self.memory.get(&(line, e, i)).map(|&p| Place::Platform(p)))
             .collect();
-        let limit = shortest.cost * 1.5 + 1000.0;
         // The longest stretch of the line first.
         for k in (1..=via.len()).rev() {
             let part = if to_terminal {
@@ -267,13 +294,13 @@ impl<'a> Planner<'a> {
             };
             let mut calls: Vec<Vec<Candidate>> = part.iter().map(|&p| vec![(p, 0.0)]).collect();
             calls.push(end.to_vec());
-            if let Some(fp) = find_path_costed(self.m, start, &calls, self.p.max_routes, &extra) {
-                if fp.cost <= limit {
-                    return Some(fp);
-                }
+            if let Some(fp) = way(&calls) {
+                return Some(fp);
             }
         }
-        Some(shortest)
+        // A detour of no more than half again keeps off the other direction's track; a longer one
+        // holds the track longer than waiting for a gap would.
+        Some(way(&[end.to_vec()]).unwrap_or(shortest))
     }
 
     /// Purpose: the runs a depot run can make along its path: straight through first, then stopping at
