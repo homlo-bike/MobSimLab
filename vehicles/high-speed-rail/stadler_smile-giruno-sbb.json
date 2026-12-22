@@ -77,90 +77,59 @@
         {
           "length": 22.025,
           "wheels": [
-            4.125,
-            6.875,
-            20.9
+            5.5
           ],
-          "joint": "coupler"
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.05,
-          "wheels": [
-            1.125,
-            15.925
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 22.025,
           "wheels": [
-            1.125,
-            15.15,
-            17.9
+            16.525
           ]
         }
       ],

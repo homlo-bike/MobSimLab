@@ -236,12 +236,18 @@ def _merge(spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
 def _bogies(wheels: list[float], frames: list[tuple[float, float]]) -> list[float]:
     """Group rail wheels into bogies (by drawn frame, else in pairs) and return their centres."""
     groups: dict[tuple[float, float], list[float]] = {}
-    loose: list[list[float]] = []
     for w in wheels:
         around = [f for f in frames if f[0] <= w <= f[1]]
         if around:
             groups.setdefault(min(around, key=lambda f: f[1] - f[0]), []).append(w)
-        elif loose and len(loose[-1]) == 1 and w - loose[-1][0] < BOGIE_WHEELBASE_MAX_MM:
+    # A frame around a single wheel is an axle box, not a bogie frame: pair those wheels instead.
+    framed = {w for g in groups.values() if len(g) > 1 for w in g}
+    groups = {f: g for f, g in groups.items() if len(g) > 1}
+    loose: list[list[float]] = []
+    for w in wheels:
+        if w in framed:
+            continue
+        if loose and len(loose[-1]) == 1 and w - loose[-1][0] < BOGIE_WHEELBASE_MAX_MM:
             loose[-1].append(w)
         else:
             loose.append([w])

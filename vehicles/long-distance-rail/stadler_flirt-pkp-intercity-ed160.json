@@ -67,68 +67,48 @@
         {
           "length": 22.7,
           "wheels": [
-            4.15,
-            6.65,
-            21.55
+            5.4
           ],
-          "joint": "coupler"
+          "joint": "jacobs"
         },
         {
           "length": 16.7,
-          "wheels": [
-            1.15,
-            15.55
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 17.2,
-          "wheels": [
-            1.15,
-            16.05
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 18.45,
           "wheels": [
-            1.15,
-            13.75,
-            16.25
+            15.0
           ],
           "joint": "coupler"
         },
         {
           "length": 18.4,
           "wheels": [
-            1.95,
-            4.45,
-            17.25
+            3.2
           ],
-          "joint": "coupler"
+          "joint": "jacobs"
         },
         {
           "length": 17.0,
-          "wheels": [
-            1.15,
-            15.85
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 16.8,
-          "wheels": [
-            1.15,
-            15.65
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 22.85,
           "wheels": [
-            1.15,
-            16.2,
-            18.7
+            17.45
           ]
         }
       ],

@@ -58,26 +58,19 @@
         {
           "length": 21.02,
           "wheels": [
-            4.4,
-            6.9,
-            19.94
+            5.65
           ],
-          "joint": "coupler"
+          "joint": "jacobs"
         },
         {
           "length": 8.38,
-          "wheels": [
-            1.08,
-            7.3
-          ],
-          "joint": "coupler"
+          "wheels": [],
+          "joint": "jacobs"
         },
         {
           "length": 21.02,
           "wheels": [
-            1.08,
-            14.12,
-            16.62
+            15.37
           ]
         }
       ],

@@ -206,3 +206,13 @@ def test_a_clip_over_the_whole_view_is_not_a_section(tmp_path: Path) -> None:
     )
     view = read_side_view(svg(tmp_path, 30500, body), road=False)
     assert view.sections == [(0, 15000), (15500, 30500)]
+
+
+def test_axle_box_frames_still_pair_into_bogies(tmp_path: Path) -> None:
+    def boxed(x: float) -> str:
+        box = f'<rect x="{x - 230}" y="2900" width="460" height="400" fill="#3a3a3a" stroke="#888"/>'
+        return box + wheel(x)
+
+    body = section("a", 0, 20000) + boxed(2000) + boxed(4500) + boxed(15500) + boxed(18000)
+    view = read_side_view(svg(tmp_path, 20000, body), road=False)
+    assert view.wheels == [3250, 16750]
