@@ -327,6 +327,8 @@ export type ProjectsApi = ReturnType<typeof projectsApi>;
 
 /** How often the app asks how opening a file is going, ms. */
 const IMPORT_POLL_MS = 3000;
+/** How often the app asks whether a `.mslab` file being saved is ready, ms. */
+const MSLAB_POLL_MS = 2000;
 
 /**
  * Purpose: wait for an import the server goes on with after answering. A failed request while waiting (the
@@ -427,25 +429,64 @@ async function importMslab(
   };
 }
 
+/** What a save of a `.mslab` file gives: a link the browser downloads, or the file itself. */
+export type PreparedMslab = { url: string } | { blob: Blob; name: string };
+
 /**
- * Purpose: fetch a saved `.mslab` file (`mslabUrl`), so a failure can be shown before anything is downloaded.
- * Inputs: the file's URL and a signal that stops the request. Output: the file and its name from the server's
- * Content-Disposition (`project.mslab` without one). Throws with the server's message (and its message key, for
- * the app language) when the server refuses or fails, and with the HTTP status when the answer is not JSON (a
- * reverse proxy's timeout page).
+ * Purpose: have the server make a `.mslab` file (`mslabUrl`) and wait until it is ready, so a failure can be
+ * shown before anything is downloaded. The server answers at once and makes the file after (with map data it
+ * takes minutes, longer than a reverse proxy waits); a failed request while waiting (dropped connection, proxy
+ * timeout) is tried again. Inputs: the file's URL and a signal that stops the wait.
+ * Output: the link to download the finished file from (the browser saves it to disk itself), or, from a server
+ * that made the file in its first answer, the file. Throws with the server's message (and its message key, for
+ * the app language), or with the HTTP status when the answer is not JSON.
  */
-export async function fetchMslab(url: string, signal?: AbortSignal): Promise<{ blob: Blob; name: string }> {
-  const res = await fetch(url, { credentials: "same-origin", signal });
-  if (!res.ok) {
-    const body = (await res.json().catch(() => ({}))) as { message?: string | string[] };
+export async function prepareMslab(url: string, signal?: AbortSignal): Promise<PreparedMslab> {
+  const res = await fetch(url, { credentials: "same-origin", headers: { Prefer: "respond-async" }, signal });
+  const fail = (body: { message?: string | string[] }, status: number) => {
     const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
-    throw withApiMsg(new Error(m ?? `HTTP ${res.status}`), body);
+    return withApiMsg(new Error(m ?? `HTTP ${status}`), body);
+  };
+  if (!res.ok) throw fail((await res.json().catch(() => ({}))) as { message?: string }, res.status);
+  if (res.status !== 202)
+    return { blob: await res.blob(), name: mslabFileName(res.headers.get("content-disposition")) };
+  const { job } = (await res.json()) as { job: string };
+  const jobUrl = `${url.split("?")[0]}/jobs/${encodeURIComponent(job)}`;
+  let misses = 0;
+  for (;;) {
+    await new Promise<void>((ok, no) => {
+      if (signal?.aborted) return no(signal.reason);
+      const stop = () => {
+        clearTimeout(timer);
+        no(signal!.reason);
+      };
+      const timer = setTimeout(() => {
+        signal?.removeEventListener("abort", stop);
+        ok();
+      }, MSLAB_POLL_MS);
+      signal?.addEventListener("abort", stop, { once: true });
+    });
+    const r = await fetch(jobUrl, { credentials: "same-origin", signal, ...backgroundHeaders() }).catch(
+      (e) => {
+        if (signal?.aborted) throw e;
+        return null;
+      },
+    );
+    if (!r || r.status >= 500) {
+      // About ten minutes without an answer: the server is gone.
+      if (++misses > 300) throw new Error(`HTTP ${r?.status ?? 0}`);
+      continue;
+    }
+    misses = 0;
+    const b = (await r.json().catch(() => ({}))) as { state?: string; statusCode?: number; message?: string };
+    if (!r.ok) throw fail(b, r.status);
+    if (b.state === "done") return { url: `${jobUrl}/file` };
+    if (b.state === "failed") throw fail(b, b.statusCode ?? 500);
   }
-  return { blob: await res.blob(), name: mslabFileName(res.headers.get("content-disposition")) };
 }
 
 /** Purpose: the file name in a Content-Disposition header (`filename*` first, then `filename`). */
-export function mslabFileName(disposition: string | null): string {
+function mslabFileName(disposition: string | null): string {
   const star = /filename\*=UTF-8''([^;]+)/i.exec(disposition ?? "")?.[1];
   if (star) {
     try {

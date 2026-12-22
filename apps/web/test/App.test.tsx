@@ -301,12 +301,30 @@ describe("projects home", () => {
 
   it("saves a project as a .mslab file, with its runs when asked", async () => {
     const calls = stubApi(owner);
+    const fetchStub = globalThis.fetch;
+    const job = "0b7c3a52-7f6e-4d1a-9c55-2f0d3c9d4e11";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === `/api/projects/${P1}/mslab?runs=true`) {
+          calls.push({
+            url,
+            method: "GET",
+            body: undefined,
+            headers: (init?.headers as Record<string, string>) ?? {},
+          });
+          return new Response(JSON.stringify({ job }), { status: 202 });
+        }
+        if (url === `/api/projects/${P1}/mslab/jobs/${job}`)
+          return new Response(JSON.stringify({ state: "done", bytes: 1234, fileName: "lakeside.mslab" }));
+        return fetchStub(url, init);
+      }),
+    );
     render(<App />);
     fireEvent.contextMenu(await screen.findByText("Lakeside network"));
     fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
     const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
     fireEvent.click(within(dlg).getByLabelText(/Include saved simulation runs/));
-    Object.assign(URL, { createObjectURL: vi.fn(() => "blob:mslab"), revokeObjectURL: vi.fn() });
     const clicked: HTMLAnchorElement[] = [];
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
       this: HTMLAnchorElement,
@@ -314,13 +332,18 @@ describe("projects home", () => {
       clicked.push(this);
     });
     fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
-    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull());
+    // While the file is made, the dialog says so and a click beside it does not close it.
+    expect(within(dlg).getByRole("status").textContent).toBe("Saving the file…");
+    fireEvent.keyDown(dlg, { key: "Escape" });
+    expect(screen.getByRole("dialog", { name: "Save as .mslab file" })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull(), {
+      timeout: 5000,
+    });
     click.mockRestore();
-    expect(calls.filter((c) => c.url.includes("/mslab")).map((c) => c.url)).toEqual([
-      `/api/projects/${P1}/mslab?runs=true`,
-    ]);
-    expect(clicked.map((a) => [a.getAttribute("href"), a.getAttribute("download")])).toEqual([
-      ["blob:mslab", "project.mslab"],
+    const asked = calls.find((c) => c.url.includes("/mslab?"));
+    expect(asked?.headers.Prefer).toBe("respond-async");
+    expect(clicked.map((a) => [a.getAttribute("href"), a.hasAttribute("download")])).toEqual([
+      [`/api/projects/${P1}/mslab/jobs/${job}/file`, true],
     ]);
   });
 
@@ -330,7 +353,7 @@ describe("projects home", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) =>
-        url.includes("/mslab?")
+        /\/mslab(\?|$)/.test(url)
           ? new Response(
               JSON.stringify({
                 statusCode: 502,

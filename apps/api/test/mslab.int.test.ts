@@ -870,6 +870,46 @@ describe("mslab project files", () => {
     expect(failed.message).toMatch(/^This file cannot be opened: the file is not a ZIP file/);
   });
 
+  it("makes a file after answering when asked to, and hands it over once it is ready", async () => {
+    // Beirut test, bug 3: a save with map data took minutes and, when it failed, the app showed nothing.
+    const start = (sub: string, path = `/api/projects/${source}/mslab`) =>
+      as(sub).get(path).set("Prefer", "respond-async");
+    const outcome = async (sub: string, job: string) => {
+      for (let i = 0; i < 200; i++) {
+        const r = await as(sub).get(`/api/projects/${source}/mslab/jobs/${job}`);
+        expect(r.status).toBe(200);
+        if (r.body.state !== "running") return r.body as Record<string, unknown>;
+        await new Promise((ok) => setTimeout(ok, 100));
+      }
+      throw new Error("the save did not end");
+    };
+    const res = await start("alice");
+    expect(res.status).toBe(202);
+    const job = res.body.job as string;
+    // Another person's job is not found, nor the job under another project.
+    expect((await as("bob").get(`/api/projects/${source}/mslab/jobs/${job}`)).status).toBe(404);
+    const done = await outcome("alice", job);
+    expect(done).toMatchObject({ state: "done", fileName: expect.stringMatching(/\.mslab$/) });
+    expect((await as("bob").download(`/api/projects/${source}/mslab/jobs/${job}/file`)).status).toBe(404);
+    const file = await as("alice").download(`/api/projects/${source}/mslab/jobs/${job}/file`);
+    expect(file.status).toBe(200);
+    expect(file.headers["content-disposition"]).toMatch(/^attachment; filename=/);
+    expect((file.body as Buffer).length).toBe(done.bytes);
+    expect((file.body as Buffer).subarray(0, 2).toString()).toBe("PK");
+
+    // A save that cannot be made says why, as the plain request would have.
+    const refused = await start("bob");
+    expect(refused.status).toBe(202);
+    const failed = await outcome("bob", refused.body.job as string);
+    expect(failed).toMatchObject({ state: "failed", statusCode: 404 });
+
+    // A new save drops the person's earlier file.
+    const again = await start("alice");
+    expect(again.status).toBe(202);
+    await outcome("alice", again.body.job as string);
+    expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${job}`)).status).toBe(404);
+  });
+
   it("says how large a file it opens", async () => {
     const r = await as("bob").get("/api/projects/import/limits");
     expect(r.status).toBe(200);

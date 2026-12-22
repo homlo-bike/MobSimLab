@@ -9,7 +9,7 @@ import { LinkIcon } from "../shell/icons";
 import { initials } from "../shell/UserMenu";
 import { download } from "../features/schematic/export";
 import {
-  fetchMslab,
+  prepareMslab,
   type Member,
   type MemberSuggestion,
   type Mode,
@@ -753,8 +753,9 @@ export function SaveMslabDialog({
   // The save under way: stopped when the dialog closes (Cancel, Escape), so the server is not asked for nothing.
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
-  // The file is fetched before it is handed to the browser, so a failure (OpenStreetMap unavailable while the
-  // map data is made, a proxy timeout) keeps the dialog open with the reason instead of a cancelled download.
+  // The server makes the file first and the app waits for it, so a failure (OpenStreetMap unavailable while the
+  // map data is made) keeps the dialog open with the reason instead of ending in a cancelled download. The
+  // finished file is then downloaded by the browser itself.
   const save = async () => {
     setError(null);
     setSaving(true);
@@ -773,8 +774,16 @@ export function SaveMslabDialog({
             ? kinds
             : {},
       });
-      const { blob, name } = await fetchMslab(url, abort.signal);
-      download(blob, name);
+      const ready = await prepareMslab(url, abort.signal);
+      if ("blob" in ready) download(ready.blob, ready.name);
+      else {
+        const a = document.createElement("a");
+        a.href = ready.url;
+        a.download = "";
+        document.body.append(a);
+        a.click();
+        a.remove();
+      }
       onClose();
     } catch (e) {
       if (abort.signal.aborted) return;
@@ -799,7 +808,9 @@ export function SaveMslabDialog({
   return (
     <Dialog
       title={t("menu.saveMslab")}
-      onClose={onClose}
+      // While the file is made, only Cancel stops it: a stray click beside the dialog or Escape does not throw
+      // away a save that can take minutes.
+      onClose={saving ? () => {} : onClose}
       width="max-w-md"
       footer={
         <>
