@@ -62,6 +62,8 @@ export interface CalendarInput {
   cannotRun: string[];
   /** The railway editor's topology export, for where a train is on the map; null without rail. */
   topology: string | null;
+  /** The drawn railway was built, and had no errors (it is not built without a service line ready). */
+  railBuilt: boolean;
 }
 
 /**
@@ -247,7 +249,14 @@ export function useCalendarPlan({
       months ? weatherPlan(weather, base) : undefined,
       dayLines,
     );
-    return { network, plan, params: { ...projectRunSettings(prefs), ...base }, cannotRun, topology };
+    return {
+      network,
+      plan,
+      params: { ...projectRunSettings(prefs), ...base },
+      cannotRun,
+      topology,
+      railBuilt: network !== null,
+    };
   };
 
   return { periods, figures, months, rail, prepare };

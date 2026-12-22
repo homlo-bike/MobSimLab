@@ -707,7 +707,7 @@ export function estimate(input: EstimateInput): Estimate {
         mode,
         color: l.color,
         lengthKm,
-        inService: own,
+        inService: r.trains,
         fleet: fleet[1] * units,
         hoursPerYear: trainHours[1],
         kmPerYear: trainKm[1],

@@ -38,6 +38,11 @@ export interface CheckItem {
   advice?: string;
   /** Changes that mend it (only while its tool is open). */
   fixes?: CheckFix[];
+  /**
+   * A finding of building the drawing itself (the railway's design checks), which a run that builds the drawing
+   * finds again: its errors are what `useReportChecks` replaces.
+   */
+  drawing?: boolean;
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -110,9 +115,10 @@ export function ChecksProvider({
       if (i >= 0 && gs[i]!.live) return gs;
       // The build's errors take the place of the errors the tool had when it closed; its warnings, information
       // and accepted findings stay as they were.
+      // Other findings of the tool (its network check, an engine message) are not the build's: they stay.
       const items = [
-        ...errors.map((x) => ({ ...x, onShow: undefined, fixes: undefined })),
-        ...(i >= 0 ? gs[i]!.items.filter((x) => x.severity !== "error") : []),
+        ...errors.map((x) => ({ ...x, onShow: undefined, fixes: undefined, drawing: true })),
+        ...(i >= 0 ? gs[i]!.items.filter((x) => !(x.drawing && x.severity === "error")) : []),
       ];
       if (!items.length) return i < 0 ? gs : gs.filter((_, k) => k !== i);
       const next = { ...(i >= 0 ? gs[i]! : {}), source, label, items, live: false };

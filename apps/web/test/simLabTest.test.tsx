@@ -279,6 +279,41 @@ describe("a railway drawing with errors", () => {
     expect(rail?.items.map((i) => [i.severity, i.text, i.rule])).toEqual([["error", ERROR.text, undefined]]);
   });
 
+  it("leaves the railway tool's errors when a run does not build the railway (no line ready, code review)", async () => {
+    const api = fakeApi();
+    let groups: ReturnType<typeof useCheckGroups> = [];
+    function Probe() {
+      groups = useCheckGroups();
+      return null;
+    }
+    function Tool() {
+      usePublishChecks("rail", "Railway", [{ severity: "error", text: "old error", drawing: true }]);
+      return null;
+    }
+    const tree = (tool: boolean) => (
+      <ChecksProvider>
+        <Probe />
+        {tool && <Tool />}
+        <SimLabTest
+          api={api}
+          canRun
+          railway={{ ...RAILWAY, lines: [] }}
+          preferences={PREFS}
+          tables={TABLES}
+          currency={null}
+          streetLines={[LINE]}
+          today={TODAY}
+        />
+      </ChecksProvider>
+    );
+    const { rerender } = render(tree(true));
+    rerender(tree(false));
+    fireEvent.click(screen.getByLabelText("Simulate street peaks"));
+    fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
+    await waitFor(() => expect(api.sent).toHaveLength(1));
+    expect(groups.find((g) => g.source === "rail")?.items.map((i) => i.text)).toEqual(["old error"]);
+  });
+
   it("keeps the tool's last warnings, and takes the errors back once a run builds without them (code review)", async () => {
     const warning = {
       severity: "warning" as const,
@@ -292,7 +327,11 @@ describe("a railway drawing with errors", () => {
       return null;
     }
     function Tool() {
-      usePublishChecks("rail", "Railway", [{ severity: "error", text: "old error" }, warning]);
+      usePublishChecks("rail", "Railway", [
+        { severity: "error", text: "old error", drawing: true },
+        { severity: "error", text: "network check error" },
+        warning,
+      ]);
       return null;
     }
     const { rerender } = render(
@@ -310,10 +349,14 @@ describe("a railway drawing with errors", () => {
     act(() => report("rail", "Railway", [{ severity: "error", text: ERROR.text }]));
     expect(groups.find((g) => g.source === "rail")?.items.map((i) => i.text)).toEqual([
       ERROR.text,
+      "network check error",
       warning.text,
     ]);
     act(() => report("rail", "Railway", []));
-    expect(groups.find((g) => g.source === "rail")?.items.map((i) => i.text)).toEqual([warning.text]);
+    expect(groups.find((g) => g.source === "rail")?.items.map((i) => i.text)).toEqual([
+      "network check error",
+      warning.text,
+    ]);
   });
 });
 

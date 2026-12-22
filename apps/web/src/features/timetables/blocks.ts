@@ -156,8 +156,9 @@ function layoverSeconds(b: VehicleBlock): number {
     const next = b.runs[i]!;
     // Between a pull-in and the next pull-out the vehicle is in the depot.
     if (prev.kind === "pull_in" && next.kind === "pull_out") continue;
-    // Waits next to another line's run are that line's.
-    if (prev.other || next.other) continue;
+    // A wait belongs to the run after it: to that trip's line, or a depot run's line (the train's own), so each
+    // wait of a shared train counts in one line.
+    if (next.other) continue;
     s += Math.max(0, next.departS - prev.arriveS);
   }
   return s;

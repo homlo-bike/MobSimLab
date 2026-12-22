@@ -396,7 +396,7 @@ export function SimLabTest({
         return;
       }
       // Built without errors: errors reported by an earlier run, or left from the railway tool, are gone.
-      if (railway?.tracks.length) reportChecks("rail", t("checks.railway"), []);
+      if (input.railBuilt) reportChecks("rail", t("checks.railway"), []);
       setCannotRun(input.cannotRun);
       let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in

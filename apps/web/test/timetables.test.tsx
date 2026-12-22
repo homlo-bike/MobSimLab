@@ -301,7 +301,11 @@ describe("vehicle blocks", () => {
       serviceKm: 10,
       emptyKm: 5,
     });
-    expect(fleetRow("M1", "metro", m1, 0.15).vehicleHours).toBeCloseTo(600 / 3600);
+    // Each wait goes to the run after it, so the two lines' hours add up to the train's day (07:00 to 10:10).
+    expect(fleetRow("M1", "metro", m1, 0.15).vehicleHours).toBeCloseTo(1);
+    expect(
+      fleetRow("M1", "metro", m1, 0.15).vehicleHours + fleetRow("M2", "metro", m2, 0.15).vehicleHours,
+    ).toBeCloseTo(11400 / 3600);
   });
 });
 
