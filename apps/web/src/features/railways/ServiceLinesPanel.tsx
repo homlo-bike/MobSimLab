@@ -26,6 +26,7 @@ import {
   turnStations,
   withReversal,
 } from "./serviceLines";
+import { tripName } from "./timeDistance";
 import { shiftText, TimeDistanceGraph } from "./TimeDistanceGraph";
 import { TrainPicker } from "./TrainPicker";
 import {
@@ -406,12 +407,12 @@ function PublishConflicts({ result, lines }: { result: ServicePublication; lines
                   <li key={`u-${u.trip}`} className="text-red-800">
                     {u.blocked_by
                       ? t("rail.tdg.unplacedBy", {
-                          trip: u.trip,
+                          trip: tripName(engineText, u.trip, u.name, u.name_msg),
                           reason: engineText({ text: u.reason, msg: u.reason_msg }),
-                          other: u.blocked_by,
+                          other: tripName(engineText, u.blocked_by, u.blocked_by_name, u.blocked_by_msg),
                         })
                       : t("rail.tdg.unplaced", {
-                          trip: u.trip,
+                          trip: tripName(engineText, u.trip, u.name, u.name_msg),
                           reason: engineText({ text: u.reason, msg: u.reason_msg }),
                         })}
                   </li>
@@ -421,7 +422,7 @@ function PublishConflicts({ result, lines }: { result: ServicePublication; lines
                   return (
                     <li key={`s-${x.trip}`}>
                       {t("rail.tdg.shiftedRow", {
-                        trip: x.trip,
+                        trip: tripName(engineText, x.trip, x.name, x.name_msg),
                         time: at === undefined ? "—" : hhmm(at / 60),
                         by: shiftText(x.by_s),
                       })}

@@ -154,6 +154,7 @@ fn closures_of_trains_close_together_are_merged_and_far_apart_are_kept() {
         vehicles: 3,
         stabling_start: Default::default(),
         stabling_end: Default::default(),
+        trip_starts: Default::default(),
     };
     let out = level_crossing_closures(&m, &plan, &BlockingParams::default(), 10.0).unwrap();
     assert_eq!(out.schema, "mobsimlab.level-crossing-closures/1");

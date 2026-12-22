@@ -428,9 +428,32 @@ export interface LineReport {
   /** The distance its trips run along the track, summed over the day, km (absent from older reports). */
   train_km?: number;
   /** Trips moved from their clock-face departure to keep clear of other trains. */
-  shifted: { trip: string; by_s: number }[];
+  shifted: ShiftedTrip[];
   /** Trips that could not run, with the reason and, for a conflict, the trip in the way. */
-  unplaced: { trip: string; reason: string; reason_msg?: EngineMsg; blocked_by: string | null }[];
+  unplaced: UnplacedTrip[];
+}
+
+/**
+ * A trip the planner moved (Rust `rail_plan::ShiftedTrip`). `name` is the trip as people name it ("T1 06:12"),
+ * absent in timetables published before trips had names.
+ */
+export interface ShiftedTrip {
+  trip: string;
+  name?: string;
+  name_msg?: EngineMsg;
+  by_s: number;
+}
+
+/** A trip the planner could not run (Rust `rail_plan::UnplacedTrip`); names as in {@link ShiftedTrip}. */
+export interface UnplacedTrip {
+  trip: string;
+  name?: string;
+  name_msg?: EngineMsg;
+  reason: string;
+  reason_msg?: EngineMsg;
+  blocked_by: string | null;
+  blocked_by_name?: string | null;
+  blocked_by_msg?: EngineMsg | null;
 }
 
 /** A station of a line and its distance from the first terminal along the track (Rust `rail_plan::StationKm`). */

@@ -156,7 +156,7 @@ impl<'a> Planner<'a> {
                 Some(
                     self.runs
                         .get(r)
-                        .map_or("a train being brought out of stabling".into(), |x| {
+                        .map_or(crate::trip_names::PULL_OUT_UNDER_WAY.into(), |x| {
                             x.name.clone()
                         }),
                 ),

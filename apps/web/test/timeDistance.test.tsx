@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { inWindow, timeDistance, windowRange } from "../src/features/railways/timeDistance";
+import { fillEngineMsg } from "../src/i18n/engine";
+import { inWindow, timeDistance, tripName, windowRange } from "../src/features/railways/timeDistance";
 import type { ServicePublication } from "../src/features/railways/types";
 
 const st = (stop_id: string, seq: number, arr: number, dep = arr) => ({
@@ -121,6 +122,24 @@ describe("time-distance graph", () => {
     expect(g.trains.find((t) => t.trip === "A-0-001")!.shifted_s).toBe(0);
     expect(g.shifted).toEqual([{ trip: "A-1-001", by_s: 120, depart_s: 26000 }]);
     expect(g.unplaced[0]!.blocked_by).toBe("B-0-009");
+  });
+
+  it("names trips by line and departure, and by id in timetables published before names", () => {
+    const de: Record<string, string> = {
+      "rail.plan.trip_name_from": "{line} {time} ab {from}",
+      "rail.plan.run_to_trip": "die Leerfahrt zu {trip}",
+    };
+    const show = (f: { text: string; msg?: Parameters<typeof fillEngineMsg>[1] | null }) =>
+      (f.msg && fillEngineMsg(de, f.msg)) ?? f.text;
+    const name = { key: "rail.plan.trip_name_from", args: { line: "T1", time: "06:12", from: "Mezzeh" } };
+    expect(tripName(show, "line2-1-003", "T1 06:12 from Mezzeh", name)).toBe("T1 06:12 ab Mezzeh");
+    expect(
+      tripName(show, "line2-1-003-po", "the empty run to T1 06:12 from Mezzeh", {
+        key: "rail.plan.run_to_trip",
+        args: { trip: name },
+      }),
+    ).toBe("die Leerfahrt zu T1 06:12 ab Mezzeh");
+    expect(tripName(show, "line2-1-003")).toBe("line2-1-003");
   });
 
   it("picks the time window", () => {

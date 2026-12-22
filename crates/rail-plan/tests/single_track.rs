@@ -128,5 +128,21 @@ fn trips_that_cannot_run_are_an_error_of_the_timetable() {
             .contains(&format!("{} of {planned}", r.unplaced.len())),
         "{}",
         errors[0].text
-    );
+    ); // Trips are named by line and clock-face departure ("T1 06:12"), not by the planner's ids
+       // (Damascus test: "line4-0-001 is in the way").
+       // "T1 06:12", or "T1 06:12 from Riverside" where both directions leave in the same minute.
+    let name = |n: &str| n.starts_with("T1 ") && n.get(5..6) == Some(":");
+    for u in &r.unplaced {
+        assert!(name(&u.name), "{}", u.name);
+        if let Some(b) = &u.blocked_by_name {
+            assert!(!b.contains("T1-"), "{b}");
+        }
+    }
+    let not_run = r
+        .issues
+        .iter()
+        .find(|i| i.contains("could not run"))
+        .unwrap();
+    assert!(!not_run.contains("T1-"), "{not_run}");
+    assert!(name(&not_run["Trip ".len()..14]), "{not_run}");
 }

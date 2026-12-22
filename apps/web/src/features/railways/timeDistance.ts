@@ -1,5 +1,5 @@
-import type { EngineMsg } from "../../i18n/engine";
-import type { ServicePublication, StationKm } from "./types";
+import type { EngineMsg, EngineText } from "../../i18n/engine";
+import type { ServicePublication, ShiftedTrip, StationKm, UnplacedTrip } from "./types";
 
 /** One point of a train's path in the graph: time (s after midnight) and distance from the first terminal (km). */
 export type TdPoint = [number, number];
@@ -23,8 +23,21 @@ export interface TdTrain {
 export interface TdGraph {
   stations: StationKm[];
   trains: TdTrain[];
-  shifted: { trip: string; by_s: number; depart_s: number | null }[];
-  unplaced: { trip: string; reason: string; reason_msg?: EngineMsg; blocked_by: string | null }[];
+  shifted: (ShiftedTrip & { depart_s: number | null })[];
+  unplaced: UnplacedTrip[];
+}
+
+/**
+ * Purpose: a trip of the planner's report as people name it ("T1 06:12"), in the language `show` gives.
+ * Output: its id for a timetable published before trips had names.
+ */
+export function tripName(
+  show: (finding: EngineText) => string,
+  id: string,
+  name?: string | null,
+  msg?: EngineMsg | null,
+): string {
+  return name ? show({ text: name, msg }) : id;
 }
 
 /** Time windows of the graph, s after midnight; the peaks match the planner's default peaks. */

@@ -37,6 +37,7 @@ pub mod plan;
 pub mod published;
 pub mod report;
 pub mod service;
+pub mod trip_names;
 
 pub use blocking::{
     route_steps, run_timing, timetable_timing, Blocking, BlockingParams, RunTiming, TrainRun,
@@ -51,7 +52,7 @@ pub use journeys::{journey_timetable, JourneyTimetable, RouteInfo};
 pub use line::{resolve, Call, Chain, LineSpec, Pick, Short, ShortTrips};
 pub use network::{check_lines, plan_findings, Finding};
 pub use path::{find_path, reached_stations, FoundPath, Place};
-pub use plan::{plan, CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind};
+pub use plan::{plan, CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind, TripStart};
 pub use published::{gtfs_time, publish, Published, StopRow, StopTimeRow, TripRow};
 pub use report::{report, HourCapacity, MaxCapacity, Report};
 pub use service::{

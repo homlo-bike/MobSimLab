@@ -65,6 +65,7 @@ import {
 } from "../features/railways/takeover";
 import { publishedLinePaths } from "../features/railways/linePaths";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
+import { tripName } from "../features/railways/timeDistance";
 import type { StreetTileFetcher } from "../features/railways/streetsUnder";
 import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../features/timetables/railPublish";
 import { calendarFrom, DAY_TYPES } from "../workspace/calendar";
@@ -1656,7 +1657,7 @@ export async function railwayPublishing(
         length_km: l.length_km ?? null,
         issues: l.issues.map((text, i) => engineTextNow({ text, msg: l.issue_msgs?.[i] })),
         trips_not_run: l.unplaced.map((u) => ({
-          trip: u.trip,
+          trip: tripName(engineTextNow, u.trip, u.name, u.name_msg),
           reason: engineTextNow({ text: u.reason, msg: u.reason_msg }),
         })),
       })),
