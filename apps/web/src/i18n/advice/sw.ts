@@ -81,4 +81,7 @@ export const adviceSw = {
   "advice.road.spot.junction": "Kusimama, {place}: jumla dak {min} zimepotea ({lines})",
   "advice.road.spot.junctionFix":
     "Magari husimama ndani ya makutano haya, yakisubiri kugeuka au njia ya kutoka iwe wazi. Njia maalum hadi hapo, au awamu tofauti ya kugeuka kwenye taa zake, husaidia.",
+  "advice.road.spot.level_crossing": "Kusubiri treni kwenye {place}: jumla dakika {min} zimepotea ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Laini husubiri hapa wakati vizuizi vimeshushwa kwa ajili ya treni. Daraja au njia ya chini kwa barabara au reli, au njia kupitia barabara nyingine, huepusha kusubiri.",
 } satisfies AdviceMessages;

@@ -122,6 +122,28 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse(bad({ ...sec, extra: 1 })).success).toBe(false);
   });
 
+  it("takes the railway's level crossings with their closures, and refuses odd ones", () => {
+    const lc = {
+      id: "lc1-111-0",
+      way: 111,
+      street: "Main Street",
+      lonlat: [8.54, 47.37],
+      protection: "barriers",
+      closures: [
+        [25200, 25260],
+        [25800, 25860],
+      ],
+    };
+    expect(roadScenario.safeParse({ ...scenario(), level_crossings: [lc] }).success).toBe(true);
+    expect(
+      roadScenario.safeParse({ ...scenario(), level_crossings: [{ ...lc, protection: "path_gates" }] })
+        .success,
+    ).toBe(false);
+    expect(
+      roadScenario.safeParse({ ...scenario(), level_crossings: [{ ...lc, closures: [[-1, 60]] }] }).success,
+    ).toBe(false);
+  });
+
   it("takes the cars' emission class and the conflict limits, and refuses others", () => {
     const ok = { ...scenario(), car_emission_class: "HBEFA4/PC_diesel_Euro-6d" };
     expect(roadScenario.safeParse(ok).success).toBe(true);

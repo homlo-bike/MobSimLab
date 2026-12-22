@@ -261,4 +261,12 @@ export const roadYo = {
     "GEH ń fi ọkọ̀ tí a kà àti tí a fara wé ní wákàtí wé ara wọn kí a lè ṣe ìdájọ́ ìṣàn kékeré àti ńlá bákan náà. TAG M3.1 béèrè GEH tí kò tó 5 ní ohun tó ju 85% kíka.",
   "road.note.matrixCut": "Matrix béèrè ju ọkọ̀ {max} lọ, nítorí náà a pa {share}% ìrìn rẹ̀ mọ́.",
   "road.note.countsNotFound": "Kò rí àwọn ìkà: {n}",
+  "road.levelCrossings": "Àwọn ìkọjá ojú-irin",
+  "road.levelCrossings.row": "ìtìpa {closures}, títì fún ìṣẹ́jú {min}, tó ọkọ̀ {queue} ń dúró.",
+  "road.levelCrossings.lost": "àwọn ìlà dúró {min}",
+  "road.levelCrossings.note":
+    "Wọ́n ń ti òpópónà kọ̀ọ̀kan bí irinṣẹ́ ojú-irin ṣe rò fún ìkọjá náà (ọkọ̀ ojú-irin ní wákàtí nígbà ìkọ́jọpọ̀ àti lẹ́yìn rẹ̀), àwọn ọkọ̀ ojú-irin ní àlàfo kan náà.",
+  "road.levelCrossings.unnamed": "Ìkọjá ojú-irin",
+  "road.note.levelCrossings":
+    "Àwọn ìkọjá ojú-irin: ibi {n} tí ọkọ̀ ojú-irin ń ti òpópónà, a fi {skipped} sílẹ̀ (kò sí lórí òpópónà ìṣàfihàn).",
 } satisfies RoadMessages;

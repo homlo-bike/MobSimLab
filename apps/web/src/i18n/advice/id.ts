@@ -80,4 +80,7 @@ export const adviceId = {
   "advice.road.spot.junction": "Berhenti di {place}: total {min} mnt hilang ({lines})",
   "advice.road.spot.junctionFix":
     "Kendaraan berhenti di dalam persimpangan ini, menunggu belok atau jalan keluar kosong. Lajur khusus hingga ke sana, atau fase belok terpisah pada lampunya, membantu.",
+  "advice.road.spot.level_crossing": "Menunggu kereta di {place}: total {min} menit hilang ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Jalur menunggu di sini selama palang turun untuk kereta. Jembatan atau terowongan untuk jalan atau rel, atau rute lewat jalan lain, menghindari penantian.",
 } satisfies AdviceMessages;

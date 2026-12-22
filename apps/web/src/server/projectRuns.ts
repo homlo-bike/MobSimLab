@@ -420,6 +420,52 @@ export interface RoadRunBuilt {
   unknownLines: string[];
   /** Why the dwells from passengers are left out, when they are. */
   dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
+}
+
+/**
+ * Purpose: the railway's track topology with its level crossings, for a road run: built with the streets under
+ * it, as the Simulator tab's run builds it, so the trains close the streets at the crossings in the road run.
+ * Inputs: the project's railway and preference values; the API's heights and street tiles.
+ * Output: the topology (JSON text, or null without a railway) and a note when some or all crossings are missing.
+ */
+async function roadRailTopology(
+  railway: Network | null,
+  prefs: PreferencesDoc | null,
+  api: Pick<CostApi, "heights"> & StreetTileApi,
+): Promise<{ topology: string | null; note: string | null }> {
+  if (drawnProblem(railway) !== null) return { topology: null, note: null };
+  const missing: string[] = [];
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    const built = await buildDrawnNetwork(
+      railway,
+      loadRailEngine,
+      (points) => api.heights(points),
+      prefs?.values,
+      undefined,
+      { fetch: (x, y) => api.streetTile(x, y), failed: (why) => missing.push(why) },
+    );
+    if (typeof built === "string")
+      return {
+        topology: null,
+        note: built === "errors" ? "the railway drawing has errors: no level crossings" : null,
+      };
+    return {
+      topology: built.topology,
+      note: missing.length
+        ? `the run has no level crossings where some streets did not load (${missing[0]})`
+        : null,
+    };
+  } catch (e) {
+    return { topology: null, note: `the railway could not be built (${errorText(e)}): no level crossings` };
+  } finally {
+    setProjectRailRules(null);
+  }
 }
 
 /** Purpose: the open project's service day, own vehicles and plugins, set for one build and reset after. */
@@ -491,10 +537,13 @@ export async function roadRun(
   plugins: readonly ProjectPlugin[],
   demandRun: DemandRunIn | null,
   ask: RoadRunAsk,
-  api: BenefitsApi,
+  api: BenefitsApi & Pick<CostApi, "heights"> & StreetTileApi,
 ): Promise<RoadRunBuilt> {
   if (!depotReady) throw new Error("the depot engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const rail = await inProject(prefs, docs.fleet, plugins, () =>
+    roadRailTopology((docs.railway ?? null) as Network | null, prefs, api),
+  );
   return inProject(prefs, docs.fleet, plugins, async () => {
     const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
       []) as SavedStreetLine[];
@@ -557,6 +606,7 @@ export async function roadRun(
       picked,
       engine,
       stopDwells,
+      railTopology: rail.topology,
     });
     return {
       params: {
@@ -571,6 +621,7 @@ export async function roadRun(
       noDepot: built.noDepot,
       unknownLines,
       dwellNote,
+      crossingsNote: rail.note,
     };
   });
 }

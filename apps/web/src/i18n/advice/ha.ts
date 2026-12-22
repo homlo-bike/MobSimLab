@@ -81,4 +81,7 @@ export const adviceHa = {
   "advice.road.spot.junction": "Tsayawa, {place}: jimillar minti {min} sun ɓace ({lines})",
   "advice.road.spot.junctionFix":
     "Motoci suna tsaye a cikin wannan mahaɗa, suna jiran juyawa ko hanyar fita ta buɗe. Layi na musamman har zuwa can, ko matakin juyawa na daban a fitilunta, zai taimaka.",
+  "advice.road.spot.level_crossing": "Jiran jiragen ƙasa a {place}: jimillar minti {min} ta ɓace ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Layuka suna jira a nan yayin da shingaye suke a sauke saboda jiragen ƙasa. Gada ko hanyar ƙarƙashi don titi ko layin dogo, ko hanya ta wani titi, na kauce wa jira.",
 } satisfies AdviceMessages;

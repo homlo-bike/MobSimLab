@@ -78,4 +78,7 @@ export const adviceFa = {
   "advice.road.spot.junction": "ایستادن در {place}: در مجموع {min} دقیقه از دست رفته ({lines})",
   "advice.road.spot.junctionFix":
     "وسایل داخل این تقاطع می‌ایستند و منتظر گردش یا باز شدن خروجی‌اند. یک خط ویژه تا آن، یا فاز گردش جداگانه در چراغ‌هایش، کمک می‌کند.",
+  "advice.road.spot.level_crossing": "انتظار برای قطار در {place}: روی هم {min} دقیقه از دست رفته ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "خطوط اینجا منتظر می‌مانند تا راه‌بندها برای قطارها پایین است. پل یا زیرگذر برای خیابان یا راه‌آهن، یا مسیری از خیابانی دیگر، انتظار را از بین می‌برد.",
 } satisfies AdviceMessages;

@@ -82,4 +82,7 @@ export const adviceUz = {
   "advice.road.spot.junction": "Turib qolish, {place}: jami {min} daq yo‘qotildi ({lines})",
   "advice.road.spot.junctionFix":
     "Transportlar burilishni yoki chiqish yo‘li bo‘shashini kutib, bu chorraha ichida turib qoladi. U yergacha ajratilgan bo‘lak yoki svetoforda alohida burilish fazasi yordam beradi.",
+  "advice.road.spot.level_crossing": "{place} da poyezd kutish: jami {min} daq yo'qotildi ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Poyezdlar uchun to'siqlar tushirilganda liniyalar shu yerda kutadi. Ko'cha yoki temir yo'l uchun ko'prik yoki yer osti o'tish joyi, yoki boshqa ko'cha orqali yo'nalish kutishning oldini oladi.",
 } satisfies AdviceMessages;

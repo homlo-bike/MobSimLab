@@ -81,4 +81,7 @@ export const adviceTr = {
   "advice.road.spot.junction": "Bekleme, {place}: toplam {min} dk kayıp ({lines})",
   "advice.road.spot.junctionFix":
     "Araçlar bu kavşağın içinde dönmek ya da çıkışın açılması için bekliyor. Kavşağa kadar ayrılmış bir şerit ya da ışıklarda ayrı bir dönüş fazı yardımcı olur.",
+  "advice.road.spot.level_crossing": "{place} geçidinde tren beklemesi: toplam {min} dk kayıp ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Hatlar burada bariyerler trenler için kapalıyken bekler. Sokak ya da demiryolu için bir köprü veya alt geçit, ya da başka bir sokaktan güzergâh beklemeyi önler.",
 } satisfies AdviceMessages;

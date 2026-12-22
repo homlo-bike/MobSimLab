@@ -83,4 +83,7 @@ export const adviceDe = {
   "advice.road.spot.junction": "Stehen in {place}: insgesamt {min} min verloren ({lines})",
   "advice.road.spot.junctionFix":
     "Die Fahrzeuge stehen in dieser Kreuzung und warten aufs Abbiegen oder darauf, dass die Ausfahrt frei wird. Eine eigene Spur bis dorthin oder eine eigene Abbiegephase an ihrer Ampel hilft.",
+  "advice.road.spot.level_crossing": "Warten auf Züge an {place}: insgesamt {min} min verloren ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Die Linien warten hier, während die Schranken für Züge geschlossen sind. Eine Brücke oder Unterführung für die Straße oder die Bahn oder ein Weg über eine andere Straße vermeidet das Warten.",
 } satisfies AdviceMessages;

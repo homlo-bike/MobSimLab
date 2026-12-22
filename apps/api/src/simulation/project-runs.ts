@@ -84,6 +84,8 @@ export interface RoadRunBuilt {
   noDepot: { index: number; name: string }[];
   unknownLines: string[];
   dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
 }
 
 /** A street line change (apps/web/src/server/projectRuns.ts `StreetLineAsk`). */
@@ -338,6 +340,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
 
 /** Drawing kinds a road run reads. */
 const ROAD_DOCS = [
+  "railway",
   "street-lines",
   "depots",
   "street-setups",

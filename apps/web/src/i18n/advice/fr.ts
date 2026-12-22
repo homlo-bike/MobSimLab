@@ -84,4 +84,7 @@ export const adviceFr = {
   "advice.road.spot.junction": "Arrêt dans {place} : {min} min perdues au total ({lines})",
   "advice.road.spot.junctionFix":
     "Les véhicules restent arrêtés dans ce carrefour, en attendant de tourner ou que la sortie se libère. Une voie réservée jusqu’au carrefour, ou une phase de feu séparée pour tourner, aide.",
+  "advice.road.spot.level_crossing": "Attente des trains à {place} : {min} min perdues au total ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Les lignes attendent ici pendant que les barrières sont baissées pour les trains. Un pont ou un passage inférieur pour la rue ou la voie ferrée, ou un itinéraire par une autre rue, évite l'attente.",
 } satisfies AdviceMessages;

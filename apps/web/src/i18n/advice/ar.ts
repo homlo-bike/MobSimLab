@@ -77,4 +77,7 @@ export const adviceAr = {
   "advice.road.spot.junction": "الوقوف في {place}: ضاع {min} دقيقة إجمالًا ({lines})",
   "advice.road.spot.junctionFix":
     "تقف المركبات داخل هذا التقاطع منتظرة الانعطاف أو خلوّ المخرج. يفيد مسار خاص حتى التقاطع، أو طور انعطاف منفصل في إشاراته.",
+  "advice.road.spot.level_crossing": "انتظار القطارات عند {place}: {min} دقيقة ضائعة إجمالًا ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "تنتظر الخطوط هنا بينما الحواجز مغلقة للقطارات. جسر أو نفق للشارع أو للسكة، أو مسار عبر شارع آخر، يجنب الانتظار.",
 } satisfies AdviceMessages;

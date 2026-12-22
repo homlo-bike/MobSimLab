@@ -27,6 +27,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.network import sumo_binary
 from mobsim_worker.jobs.road.service import LinePlan, TransitVehicle
 
@@ -103,6 +104,10 @@ class Hotspot:
     """Seconds lost there by all street line vehicles together."""
     lines: set[int] = field(default_factory=set)
     """The lines whose vehicles lost time there."""
+    period_lost_s: float = 0.0
+    """The part of ``lost_s`` in the reported period (``run_sumo``'s ``period``)."""
+    period_lines: set[int] = field(default_factory=set)
+    """The lines whose vehicles lost time there in the reported period."""
 
 
 @dataclass
@@ -156,6 +161,7 @@ def run_sumo(
     should_stop: Callable[[], bool],
     conflicts: ConflictLimits | None = None,
     each_step: Callable[[Any, float, float], None] | None = None,
+    period: tuple[float, float] | None = None,
 ) -> SimOutcome:
     """Run SUMO from ``begin`` until every street line vehicle has arrived, or ``end``.
 
@@ -171,6 +177,8 @@ def run_sumo(
         conflicts: The limits below which an encounter of two vehicles is a conflict; with ``files["ssm"]``
             SUMO's SSM device writes them there. None: conflicts are not looked for.
         each_step: Called after each step with libsumo, the time and the step length (the junction report).
+        period: The period the results report (from, to), s; the hotspots also add up the time lost in it.
+            None: the whole run.
 
     Returns:
         What happened.
@@ -293,12 +301,13 @@ def run_sumo(
                 at_stop = bool(libsumo.vehicle.getStopState(vid) & 1)
                 if speed < STANDING_MPS and not at_stop:
                     tls = libsumo.vehicle.getNextTLS(vid)
-                    red = bool(tls) and tls[0][2] <= SIGNAL_NEAR_M and tls[0][3] not in ("G", "g")
+                    red = _held_by_light(libsumo, vid, tls)
                     if red:
                         w.lost_signals_s += step_s
                     else:
                         w.lost_traffic_s += step_s
-                    _lose(libsumo, hotspots, vid, w, step_s, str(tls[0][0]) if red else None)
+                    in_period = period is None or period[0] <= t < period[1]
+                    _lose(libsumo, hotspots, vid, w, step_s, str(tls[0][0]) if red else None, in_period)
                     if w.stood_since is None:
                         w.stood_since = t
                     elif not w.gridlocked and not red and t - w.stood_since >= GRIDLOCK_S:
@@ -392,14 +401,22 @@ def run_sumo(
 
 
 def _lose(
-    libsumo: Any, hotspots: dict[str, Hotspot], vid: str, w: Watch, step_s: float, signal: str | None
+    libsumo: Any,
+    hotspots: dict[str, Hotspot],
+    vid: str,
+    w: Watch,
+    step_s: float,
+    signal: str | None,
+    in_period: bool = True,
 ) -> None:
     """Add a step that a street line vehicle stood outside its stops to the place where it stood.
 
-    ``signal`` is the red traffic light it waits at, None when it stands in traffic.
+    ``signal`` is the red traffic light it waits at, None when it stands in traffic; ``in_period`` whether the
+    step is in the reported period.
     """
     if signal is not None:
-        key, kind, ref = f"signal:{signal}", "signal", signal
+        kind = "level_crossing" if is_crossing_light(signal) else "signal"
+        key, ref = f"signal:{signal}", signal
     else:
         ref = str(libsumo.vehicle.getRoadID(vid))
         kind = "junction" if ref.startswith(":") else "street"
@@ -413,6 +430,9 @@ def _lose(
         h = hotspots[key] = Hotspot(kind=kind, ref=ref, name=name, lonlat=(round(lon, 6), round(lat, 6)))
     h.lost_s += step_s
     h.lines.add(w.vehicle.line)
+    if in_period:
+        h.period_lost_s += step_s
+        h.period_lines.add(w.vehicle.line)
 
 
 def hotspot_list(hotspots: Mapping[str, Hotspot]) -> list[dict[str, Any]]:
@@ -431,13 +451,68 @@ def hotspot_list(hotspots: Mapping[str, Hotspot]) -> list[dict[str, Any]]:
     ]
 
 
+#: How far back from a closed level crossing a queue still waits for the train, m (beyond ``SIGNAL_NEAR_M``).
+CROSSING_QUEUE_M = 1000.0
+
+#: Largest gap to the vehicle ahead for two standing vehicles to be in one queue, m.
+QUEUE_GAP_M = 10.0
+
+#: A background car queued at a closed level crossing is taken out after standing this long, s: it waits for
+#: the train, but closures run together (trains close behind one another) must not pile cars up without end.
+CROSSING_STUCK_S = 900.0
+
+
+def _held_by_light(libsumo: Any, vid: str, tls: Sequence[Any]) -> bool:
+    """Whether a standing vehicle waits for the light ahead (``tls`` is its ``getNextTLS``).
+
+    That is a red light close by, or a closed level crossing whose queue reaches back to the vehicle: each
+    vehicle ahead of it up to the crossing stands, bumper to bumper, and waits for the same light.
+    """
+    if not tls:
+        return False
+    tl, dist, state = str(tls[0][0]), float(tls[0][2]), str(tls[0][3])
+    if state in ("G", "g"):
+        return False
+    if dist <= SIGNAL_NEAR_M:
+        return True
+    if not is_crossing_light(tl) or dist > CROSSING_QUEUE_M:
+        return False
+    cur = vid
+    for _ in range(int(CROSSING_QUEUE_M / 5)):
+        lead = libsumo.vehicle.getLeader(cur, dist)
+        if not lead or not lead[0] or float(lead[1]) > QUEUE_GAP_M:
+            return False
+        cur = str(lead[0])
+        if float(libsumo.vehicle.getSpeed(cur)) >= STANDING_MPS:
+            return False
+        ahead = libsumo.vehicle.getNextTLS(cur)
+        if not ahead or str(ahead[0][0]) != tl:
+            return False
+        dist = float(ahead[0][2])
+        if dist <= SIGNAL_NEAR_M:
+            return True
+    return False
+
+
 def _clear_stuck_cars(libsumo: Any, watches: Mapping[str, Watch]) -> int:
-    """Take out the background cars that have stood for ``CAR_STUCK_S``; return how many."""
+    """Take out the background cars that have stood for ``CAR_STUCK_S``; return how many.
+
+    Cars queued at a closed level crossing are waiting for the train, not stuck: they stay up to
+    ``CROSSING_STUCK_S``.
+    """
     n = 0
     for vid in libsumo.vehicle.getIDList():
-        if vid not in watches and float(libsumo.vehicle.getWaitingTime(vid)) >= CAR_STUCK_S:
-            libsumo.vehicle.remove(vid)
-            n += 1
+        if vid in watches:
+            continue
+        waited = float(libsumo.vehicle.getWaitingTime(vid))
+        if waited < CAR_STUCK_S:
+            continue
+        if waited < CROSSING_STUCK_S:
+            nxt = libsumo.vehicle.getNextTLS(vid)
+            if nxt and is_crossing_light(str(nxt[0][0])) and _held_by_light(libsumo, vid, nxt):
+                continue
+        libsumo.vehicle.remove(vid)
+        n += 1
     return n
 
 

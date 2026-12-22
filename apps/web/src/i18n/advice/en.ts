@@ -80,6 +80,9 @@ export const adviceEn = {
   "advice.road.spot.junction": "Standing in {place}: {min} min lost in all ({lines})",
   "advice.road.spot.junctionFix":
     "Vehicles stand inside this junction, waiting to turn or for the way out to clear. A lane of their own up to it, or a separate turn phase at its lights, helps.",
+  "advice.road.spot.level_crossing": "Waiting for trains at {place}: {min} min lost in all ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "The lines wait here while the barriers are down for trains. A bridge or underpass for the street or the railway, or a route over another street, avoids the wait.",
 };
 
 /** A language's advice messages: every key of the English ones. */

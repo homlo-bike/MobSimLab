@@ -548,7 +548,9 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
             ...started(r),
             ...(built.skipped.length ? { lines_left_out: built.skipped } : {}),
             ...(built.noDepot.length ? { lines_without_a_depot: built.noDepot } : {}),
-            ...(built.dwellNote ? { note: built.dwellNote } : {}),
+            ...(built.dwellNote || built.crossingsNote
+              ? { note: [built.dwellNote, built.crossingsNote].filter(Boolean).join("; ") }
+              : {}),
           };
         },
       ),

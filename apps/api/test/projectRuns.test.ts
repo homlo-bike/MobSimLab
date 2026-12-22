@@ -42,9 +42,10 @@ function exampleDocs(): Record<string, unknown> {
 
 const ASK = { from_s: 7 * 3600, to_s: 9 * 3600, warmup_s: 1800, seed: 1, conflicts: false };
 
-/** Data calls answered without a network: nobody lives anywhere, no buildings, no places. */
-const offline = (calls: string[]) => async (name: string) => {
+/** Data calls answered without a network: flat ground, nobody lives anywhere, no buildings, places or streets. */
+const offline = (calls: string[]) => async (name: string, args: unknown[]) => {
   calls.push(name);
+  if (name === "heights") return (args[0] as unknown[]).map(() => 400);
   if (name === "population") return { year: 2020, populations: {}, failed: 0, reasons: [], source: "test" };
   if (name === "indicators") return null;
   return [];
@@ -69,8 +70,11 @@ describe.skipIf(!projectRunsBuilt())(
       expect(r.skipped).toEqual([]);
       expect(roadParams.safeParse(r.params).success).toBe(true);
       expect(roadScenario.safeParse(r.scenario).success).toBe(true);
-      // The station catchments of the ridership estimate: buildings, places and population, as the page asks.
-      expect(new Set(calls)).toEqual(new Set(["buildingTile", "placeTile", "population"]));
+      // The station catchments of the ridership estimate: buildings, places and population, as the page asks;
+      // and the railway built over its streets (ground heights and street tiles) for its level crossings.
+      expect(new Set(calls)).toEqual(
+        new Set(["buildingTile", "placeTile", "population", "heights", "streetTile"]),
+      );
     }, 120_000);
 
     it("runs only the lines asked for, and names the ones the project does not have", async () => {

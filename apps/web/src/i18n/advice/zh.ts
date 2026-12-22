@@ -71,4 +71,7 @@ export const adviceZh = {
   "advice.road.spot.junction": "停滞（{place}）：共损失 {min} 分钟（{lines}）",
   "advice.road.spot.junctionFix":
     "车辆停在这个路口内，等待转弯或出口放行。设置通往路口的专用车道，或在信号灯上单设转向相位，会有帮助。",
+  "advice.road.spot.level_crossing": "在 {place} 等候列车：共损失 {min} 分钟（{lines}）",
+  "advice.road.spot.level_crossingFix":
+    "列车通过、栏杆放下时线路在此等候。为街道或铁路修建桥梁或地道，或改走其他街道，可避免等候。",
 } satisfies AdviceMessages;

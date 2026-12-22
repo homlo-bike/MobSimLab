@@ -267,4 +267,12 @@ export const roadUk = {
     "GEH порівнює підраховані й змодельовані авто за годину так, щоб малі й великі потоки оцінювалися однаково. TAG M3.1 вимагає GEH нижче 5 у понад 85% підрахунків.",
   "road.note.matrixCut": "Матриця вимагає понад {max} авто, тож збережено {share}% її поїздок.",
   "road.note.countsNotFound": "Підрахунки не знайдено: {n}",
+  "road.levelCrossings": "Залізничні переїзди",
+  "road.levelCrossings.row": "{closures} закриттів, закрито {min} хв, до {queue} машин у черзі.",
+  "road.levelCrossings.lost": "лінії чекали {min}",
+  "road.levelCrossings.note":
+    "Кожну вулицю закривають так часто, як інструмент залізниці припускає для переїзду (поїздів на годину в пік і поза ним), поїзди йдуть рівномірно.",
+  "road.levelCrossings.unnamed": "Переїзд",
+  "road.note.levelCrossings":
+    "Переїзди: {n} місць, де поїзди перекривають вулицю, {skipped} пропущено (не на вулиці моделювання).",
 } satisfies RoadMessages;

@@ -78,4 +78,7 @@ export const adviceIg = {
   "advice.road.spot.junction": "Ịkwụ ọtọ, {place}: nkeji {min} furu efu na mkpokọta ({lines})",
   "advice.road.spot.junctionFix":
     "Ụgbọala na-akwụ n'ime nkwụsị ụzọ a, na-eche ịtụgharị ma ọ bụ ka ụzọ ọpụpụ mepee. Ụzọ nke ha ruo ebe ahụ, ma ọ bụ usoro ntụgharị dị iche n'ọkụ ya, na-enyere aka.",
+  "advice.road.spot.level_crossing": "Ichere ụgbọ oloko na {place}: nkeji {min} furu efu n'ozuzu ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Ahịrị na-eche ebe a mgbe e wedara ihe mgbochi maka ụgbọ oloko. Àkwà mmiri ma ọ bụ ụzọ okpuru maka okporo ụzọ ma ọ bụ ụzọ ụgbọ oloko, ma ọ bụ ụzọ site n'okporo ụzọ ọzọ, na-egbochi nchere.",
 } satisfies AdviceMessages;

@@ -77,4 +77,7 @@ export const adviceJa = {
   "advice.road.spot.junction": "停止（{place}）：合計 {min} 分の損失（{lines}）",
   "advice.road.spot.junctionFix":
     "車両がこの交差点内で、右左折待ちや出口が空くのを待って止まっています。交差点までの専用レーンや、信号での右左折専用現示が有効です。",
+  "advice.road.spot.level_crossing": "{place} で列車待ち：合計 {min} 分の損失（{lines}）",
+  "advice.road.spot.level_crossingFix":
+    "列車のために遮断機が下りている間、路線はここで待ちます。道路または鉄道の立体交差（橋・アンダーパス）や別の道路を通るルートで待ちを避けられます。",
 } satisfies AdviceMessages;

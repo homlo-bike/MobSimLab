@@ -80,4 +80,7 @@ export const advicePt = {
   "advice.road.spot.junction": "Parados em {place}: {min} min perdidos no total ({lines})",
   "advice.road.spot.junctionFix":
     "Os veículos ficam parados dentro deste cruzamento, à espera de virar ou que a saída fique livre. Ajuda uma faixa própria até ele, ou uma fase de viragem separada nos seus semáforos.",
+  "advice.road.spot.level_crossing": "Esperando trens em {place}: {min} min perdidos no total ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "As linhas esperam aqui enquanto as cancelas estão baixadas para os trens. Uma ponte ou passagem inferior para a rua ou a ferrovia, ou uma rota por outra rua, evita a espera.",
 } satisfies AdviceMessages;

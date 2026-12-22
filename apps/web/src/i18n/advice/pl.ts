@@ -80,4 +80,7 @@ export const advicePl = {
   "advice.road.spot.junction": "Postój: {place}: łącznie {min} min straty ({lines})",
   "advice.road.spot.junctionFix":
     "Pojazdy stoją wewnątrz tego skrzyżowania, czekając na skręt albo na zwolnienie wyjazdu. Pomaga własny pas aż do niego albo osobna faza skrętu na sygnalizacji.",
+  "advice.road.spot.level_crossing": "Czekanie na pociągi przy {place}: łącznie {min} min straty ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Linie czekają tu, gdy rogatki są opuszczone dla pociągów. Wiadukt lub przejazd pod torami dla ulicy albo kolei, lub trasa inną ulicą, usuwa to czekanie.",
 } satisfies AdviceMessages;

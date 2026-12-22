@@ -161,6 +161,7 @@ def netconvert(
     should_stop: Callable[[], bool] | None = None,
     elevation: bool = False,
     node_types: Mapping[int, str] | None = None,
+    lights: Mapping[int, str] | None = None,
 ) -> list[str]:
     """Build the SUMO network from the OSM file.
 
@@ -175,6 +176,8 @@ def netconvert(
             and trolleybus energy climb and regenerate on them); every node must then have one.
         node_types: SUMO junction type by OSM node (``priority_stop``, ``allway_stop``;
             ``osm.junction_controls``). Joined junctions take the type their nodes share.
+        lights: Traffic lights of their own by OSM node: the light's id (level crossings, ``crossings``).
+            Such a node is neither joined with junctions nearby nor its light with their lights.
 
     Returns:
         netconvert's warnings (the first few, for the run's notes).
@@ -214,14 +217,21 @@ def netconvert(
         with open(keep_file, "w", encoding="utf-8") as f:
             f.write("\n".join(keep))
         args += ["--geometry.remove.keep-edges.input-file", keep_file]
-    if node_types:
+    own = dict(lights or {})
+    if node_types or own:
         nod_file = os.path.join(cwd, "controls.nod.xml")
         with open(nod_file, "w", encoding="utf-8") as f:
             f.write("<nodes>\n")
-            for n, t in sorted(node_types.items()):
-                f.write(f"    <node id={quoteattr(str(int(n)))} type={quoteattr(t)}/>\n")
+            for n, t in sorted((node_types or {}).items()):
+                if n not in own:
+                    f.write(f"    <node id={quoteattr(str(int(n)))} type={quoteattr(t)}/>\n")
+            for n, tl in sorted(own.items()):
+                f.write(f'    <node id={quoteattr(str(int(n)))} type="traffic_light" tl={quoteattr(tl)}/>\n')
             f.write("</nodes>\n")
         args += ["--node-files", nod_file]
+    if own:
+        args += ["--junctions.join-exclude", ",".join(str(int(n)) for n in sorted(own))]
+        args += ["--tls.join-exclude", ",".join(sorted(own.values()))]
     out = run_tool(args, cwd, should_stop=should_stop)
     return [ln for ln in out.splitlines() if ln.startswith("Warning")][:20]
 

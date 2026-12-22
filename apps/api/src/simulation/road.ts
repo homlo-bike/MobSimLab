@@ -381,6 +381,25 @@ export const roadScenario = z.object({
         .max(50),
     })
     .optional(),
+  /**
+   * Places where the planned railway crosses a street (the railway tool's level crossings): the street's OSM
+   * way, the crossing point and when its trains close the street, s after midnight.
+   */
+  level_crossings: z
+    .array(
+      z.strictObject({
+        id,
+        way: z.number().int(),
+        street: text(300),
+        lonlat,
+        protection: z.enum(["barriers", "traffic_signals"]),
+        closures: z
+          .array(z.tuple([z.number().finite().min(0).max(DAY), z.number().finite().min(0).max(DAY)]))
+          .max(5000),
+      }),
+    )
+    .max(500)
+    .optional(),
   /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
   second: z.object({ lines: z.array(line).max(200) }).optional(),
 });
