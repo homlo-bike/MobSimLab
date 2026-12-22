@@ -303,8 +303,8 @@ def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
     assert result["steps_done"][0] == "ridership"
     # The result keeps the summary; the whole demand model result is a part of its own.
     assert result["ridership"] == {"totals": {"by_mode": {"transit": 1234.0}}}
-    assert "ridership" in result["parts"]
-    assert len(json.loads(gzip.decompress(parts["ridership"]))["lines"]) == 50
+    assert "ridership-result" in result["parts"]
+    assert len(json.loads(gzip.decompress(parts["ridership-result"]))["lines"]) == 50
     assert len(calls) == 1
     # The demand model's own progress shows inside the simulation's first step.
     assert any(s.get("key") == "ridership" and s.get("detail") == {"step": "skims"} for s in reporter.steps)
@@ -353,3 +353,27 @@ def test_a_refused_demand_model_input_leaves_the_rest_of_the_simulation_to_run()
     assert result["ridership"] is None
     assert result["ridership_note"] == "zones: more than 5000"
     assert len(result["steps_done"]) == len(result["steps"])
+
+
+def test_every_part_name_is_one_the_database_takes() -> None:
+    """The database refuses a part whose name does not match its check (#819 saved ``ridership``)."""
+    from mobsim_worker.jobs.simulation import PART_NAME, RIDERSHIP_PART
+
+    road, parts = Road(), {}
+
+    def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
+        return "done", {"zones_count": 1}
+
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: parts.__setitem__(name, data),
+        road,
+        {"lines": []},
+        ["tile"],
+        ridership=ridership,
+    )
+    assert RIDERSHIP_PART in parts
+    assert parts and all(PART_NAME.match(name) for name in parts), sorted(parts)
