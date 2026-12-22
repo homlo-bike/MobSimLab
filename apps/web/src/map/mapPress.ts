@@ -6,8 +6,11 @@ import type { Map as MapLibreMap, MapMouseEvent, MapTouchEvent } from "maplibre-
  */
 export type MapPress = MapMouseEvent | MapTouchEvent;
 
-/** Half the side of the box a finger hits on the map, px: a 44 px target (WCAG 2.5.5). */
-export const TOUCH_HIT_PX = 22;
+/**
+ * Half the side of the box a finger hits on the map, px. With the street lines' 24 px wide hit layer on touch screens
+ * (12 px either side), a finger reaches a line within 22 px: a 44 px target (WCAG 2.5.5), padded once.
+ */
+export const TOUCH_HIT_PX = 10;
 
 /** Purpose: whether the press or click came from a finger. Inputs: a MapLibre mouse or touch event. */
 export function byTouch(ev: { originalEvent?: Event }): boolean {

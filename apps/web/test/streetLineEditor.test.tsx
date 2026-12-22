@@ -411,11 +411,11 @@ describe("Street line editor", () => {
           preventDefault,
         }),
       );
-    // A tap: no via point, and the line is hit within 22 px of the finger.
+    // A tap: no via point, and the line is hit 10 px either side of the finger (the hit layer adds 12).
     touch("touchstart", 10, 1);
     expect(boxes.at(-1)).toEqual([
-      [-12, -12],
-      [32, 32],
+      [0, 0],
+      [20, 20],
     ]);
     expect(preventDefault).toHaveBeenCalled();
     expect(dragPan.disable).toHaveBeenCalled();

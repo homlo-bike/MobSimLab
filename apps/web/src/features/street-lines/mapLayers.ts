@@ -273,9 +273,9 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
       "circle-stroke-width": 1.5,
     },
   });
-  // Wide, invisible targets: 16 px with a mouse, 44 px on touch screens (a fingertip, WCAG 2.5.5).
+  // Wide, invisible targets: 16 px with a mouse, 24 px on touch screens.
   const hitWidth =
-    typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches ? 44 : 16;
+    typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches ? 24 : 16;
   map.addLayer({
     id: OTHERS_HIT_LAYER,
     type: "line",
