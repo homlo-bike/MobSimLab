@@ -1,0 +1,578 @@
+//! Street running with the road simulation (ADR-0007, amended 2026-12-22): the kernel's side of
+//! the co-simulation.
+//!
+//! A **street stretch** is track that runs along a street (the topology export's
+//! `street_running`). The tram keeps its place in the kernel the whole way, so the interlocking
+//! still locks its routes, its sections stay occupied and level crossings are triggered as on its
+//! own track. What changes on a stretch is who moves it:
+//!
+//! - **Hand out.** When its head reaches the stretch (the portal), the tram is *out*: from then
+//!   on the road simulation drives it among the traffic and reports, each step, how far it went,
+//!   its speed and whether it stands at a tram stop ([`NetworkSim::drive_on_street`]). The kernel
+//!   takes that motion instead of its own, never past the end of the tram's authority. A tram the
+//!   road simulation does not report on drives itself, as without co-simulation.
+//! - **Entry.** The road simulation says whether there is room at each end of a stretch
+//!   ([`NetworkSim::set_entry_open`]); a tram whose way enters a stretch with no room stops at
+//!   the portal.
+//! - **Take back.** When its head leaves the stretch, the kernel drives it again. The road
+//!   simulation stops it before the end of its authority, which [`NetworkSim::street_trains`]
+//!   gives, so a tram goes back onto its own track only once its route there is set.
+//! - **Stops.** At a tram stop on the street, the road simulation holds the tram for the dwell
+//!   and until the planned departure; the kernel records the call when the road simulation says
+//!   it stands at the stop, and the departure when it moves the tram on.
+//!
+//! - **Waiting for the road.** A tram standing at a portal with no room, or in the street's
+//!   traffic, waits for the road: the kernel's deadlock check does not count it as stuck.
+//!
+//! [`NetworkSim::street_events`] says when each tram was handed out and taken back.
+
+use engine_msg::{msg, Msg};
+use rail_model::{Dir, Model, PieceId};
+use serde::{Deserialize, Serialize};
+
+use super::{NetworkSim, Status, Train};
+
+/// A tram reported at a stop this close to the kernel's stop point is put on it, m (the road
+/// network's lanes are a little shorter or longer than the track).
+const STOP_SNAP_M: f64 = 15.0;
+/// Parts of one stretch closer than this on a train's path are one stretch, m.
+const JOIN_M: f64 = 1.0;
+/// How far ahead [`NetworkSim::street_trains`] lists a tram that has not reached a stretch, m.
+const AHEAD_M: f64 = 500.0;
+
+/// A street stretch on the compiled network.
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+pub struct Stretch {
+    /// Id from the topology export (`sr{track}-{way}-{n}`).
+    pub id: String,
+    /// Which line of the alignment (0, and 1 for the second track of a double track).
+    pub line: u32,
+    /// The track along the street, in order: (model track id, from, to), m along the track
+    /// (`from` > `to` where the track runs against the stretch).
+    pub parts: Vec<(String, f64, f64)>,
+}
+
+/// A piece of a stretch.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct StretchPiece {
+    piece: PieceId,
+    /// Chainage on the piece's track it covers.
+    c0: f64,
+    c1: f64,
+    /// Where the part's `from` end is along the stretch, m; and the part's `from` chainage.
+    offset: f64,
+    from: f64,
+    /// Whether the track's chainage grows along the stretch.
+    up: bool,
+}
+
+impl StretchPiece {
+    /// Purpose: how far along the stretch a point of the piece is, m.
+    fn along(&self, ch: f64) -> f64 {
+        self.offset
+            + if self.up {
+                ch - self.from
+            } else {
+                self.from - ch
+            }
+    }
+}
+
+/// What the road simulation reports about a tram it drives.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Driven {
+    /// Distance driven in the step, m.
+    ds: f64,
+    /// Speed at the end of the step, m/s.
+    v: f64,
+    /// Whether it stands at a tram stop.
+    at_stop: bool,
+}
+
+/// A stretch on a train's path: (start, end) in path coordinates, stretch index, end it enters.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct OnPath {
+    s0: f64,
+    s1: f64,
+    stretch: usize,
+    end: u8,
+}
+
+/// Per train: the stretches on its current path, whether it is out, and the street's report.
+#[derive(Clone, Debug, Default)]
+pub(super) struct TrainStreet {
+    /// Stretches on the path, worked out when first needed for this path.
+    on_path: Option<Vec<OnPath>>,
+    /// The stretch it is out on.
+    out: Option<OnPath>,
+    /// The road simulation's report for the next step.
+    pub(super) driven: Option<Driven>,
+    /// Standing at a portal because the street has no room.
+    pub(super) held: bool,
+}
+
+impl TrainStreet {
+    /// Purpose: the train has a new path (its next run): the stretches on it are worked out again.
+    pub(super) fn new_path(&mut self) {
+        self.on_path = None;
+        self.driven = None;
+    }
+}
+
+/// The kernel's street stretches.
+#[derive(Clone, Debug, Default)]
+pub(super) struct Street {
+    stretches: Vec<Stretch>,
+    /// Pieces of each stretch.
+    pieces: Vec<Vec<StretchPiece>>,
+    /// Room at each end of each stretch.
+    open: Vec<[bool; 2]>,
+    events: Vec<StreetEvent>,
+}
+
+/// A tram moving between the kernel and the road simulation.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub enum StreetEvent {
+    /// The tram's head reached the stretch: the road simulation drives it.
+    HandedOut {
+        /// Time, s.
+        t: f64,
+        /// Vehicle.
+        train: usize,
+        /// Stretch index.
+        stretch: usize,
+        /// End of the stretch it entered (0 its start, 1 its end).
+        end: u8,
+        /// Speed, m/s.
+        speed_mps: f64,
+    },
+    /// The tram's head left the stretch: the kernel drives it.
+    TakenBack {
+        /// Time, s.
+        t: f64,
+        /// Vehicle.
+        train: usize,
+        /// Stretch index.
+        stretch: usize,
+        /// Speed, m/s.
+        speed_mps: f64,
+    },
+}
+
+/// A tram on or approaching a stretch, for the road simulation.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct StreetTrain {
+    /// Vehicle.
+    pub train: usize,
+    /// Stretch index.
+    pub stretch: usize,
+    /// End of the stretch it enters (0 its start, 1 its end).
+    pub end: u8,
+    /// Whether the road simulation drives it now.
+    pub out: bool,
+    /// Its head from the portal it enters through, m (negative before it).
+    pub head_m: f64,
+    /// Length of the stretch on its way, m.
+    pub length_m: f64,
+    /// The end of its authority from the portal, m: the road simulation stops it before.
+    pub authority_m: f64,
+    /// Speed, m/s.
+    pub speed_mps: f64,
+    /// Highest speed the kernel permits at its head, m/s.
+    pub max_speed_mps: f64,
+    /// Train length, m.
+    pub length_train_m: f64,
+    /// Its stops on the stretch still ahead: from the portal, m; least dwell, s; planned
+    /// departure, s (for the end of its run on the street: no dwell, the planned arrival). The
+    /// road simulation holds it at each stop for the dwell and until the planned departure: the
+    /// kernel lets it go when the road simulation moves it on.
+    pub stops: Vec<(f64, f64, f64)>,
+}
+
+/// Purpose: the street stretches of a topology export on the network compiled from it.
+/// Inputs: the export (JSON text) and the model.
+/// Output: the stretches with their track in model terms. A stretch whose sections are not in
+/// the model (left out by the import) is left out.
+pub fn stretches_from_topology(json: &str, m: &Model) -> Result<Vec<Stretch>, Msg> {
+    #[derive(Deserialize)]
+    struct Source {
+        #[serde(rename = "ref")]
+        reference: u32,
+        #[serde(default)]
+        index: u32,
+        #[serde(default)]
+        chainage_m: Option<[f64; 2]>,
+    }
+    #[derive(Deserialize)]
+    struct Section {
+        id: String,
+        source: Source,
+        length_m: f64,
+    }
+    #[derive(Deserialize)]
+    struct Run {
+        id: String,
+        track: u32,
+        from_m: f64,
+        to_m: f64,
+        sections: Vec<String>,
+    }
+    #[derive(Deserialize)]
+    struct Topo {
+        sections: Vec<Section>,
+        #[serde(default)]
+        street_running: Vec<Run>,
+    }
+    let t: Topo = serde_json::from_str(json)
+        .map_err(|e| msg!("rail.model.topology_unreadable", error = e.to_string()))?;
+    let mut out = Vec::new();
+    for r in &t.street_running {
+        // Each line of a double track is a stretch of its own.
+        let mut lines: std::collections::BTreeMap<u32, Vec<(f64, String, f64, f64)>> =
+            Default::default();
+        for sid in &r.sections {
+            let Some(s) = t.sections.iter().find(|s| &s.id == sid) else {
+                continue;
+            };
+            let Some([a, b]) = s.source.chainage_m else {
+                continue;
+            };
+            if s.source.reference != r.track || (b - a).abs() < 1e-9 {
+                continue;
+            }
+            // The stretch on the section, in the section's own metres.
+            let k = s.length_m / (b - a).abs();
+            let at = |c: f64| ((c - a) * (b - a).signum() * k).clamp(0.0, s.length_m);
+            let (x0, x1) = (at(r.from_m).min(at(r.to_m)), at(r.from_m).max(at(r.to_m)));
+            if x1 - x0 < 1e-6 {
+                continue;
+            }
+            // The import splits a section into tracks `id/0`, `id/1`… one after the other.
+            let subs: Vec<&rail_model::TrackSpec> = match m.tracks.iter().find(|x| x.id == s.id) {
+                Some(x) => vec![x],
+                None => (0..)
+                    .map_while(|k| m.tracks.iter().find(|x| x.id == format!("{}/{k}", s.id)))
+                    .collect(),
+            };
+            let mut from = 0.0;
+            for sub in subs {
+                let to = from + sub.length_m;
+                let (u0, u1) = (x0.max(from), x1.min(to));
+                if u1 - u0 > 1e-6 {
+                    // Order along the stretch: its chainage at the part's start.
+                    // Parts go the way of the alignment's chainage: a section drawn the other way
+                    // is run from its end.
+                    let c = a + (b - a).signum() * (u0.min(u1) / k);
+                    let c = c.min(a + (b - a).signum() * (u1 / k));
+                    let (p0, p1) = if b > a {
+                        (u0 - from, u1 - from)
+                    } else {
+                        (u1 - from, u0 - from)
+                    };
+                    lines
+                        .entry(s.source.index)
+                        .or_default()
+                        .push((c, sub.id.clone(), p0, p1));
+                }
+                from = to;
+            }
+        }
+        for (line, mut parts) in lines {
+            parts.sort_by(|x, y| x.0.total_cmp(&y.0));
+            out.push(Stretch {
+                id: r.id.clone(),
+                line,
+                parts: parts.into_iter().map(|(_, id, a, b)| (id, a, b)).collect(),
+            });
+        }
+    }
+    Ok(out)
+}
+
+impl NetworkSim<'_> {
+    /// Purpose: set the street stretches the road simulation drives trams on.
+    /// Inputs: the stretches, their tracks in model terms (a track not in the model is left out).
+    pub fn set_street(&mut self, stretches: Vec<Stretch>) {
+        let m = self.m;
+        let mut pieces = Vec::with_capacity(stretches.len());
+        for st in &stretches {
+            let mut ps = Vec::new();
+            let mut offset = 0.0;
+            for (id, from, to) in &st.parts {
+                let Some(ti) = m.tracks.iter().position(|t| &t.id == id) else {
+                    continue;
+                };
+                let (a, b) = (from.min(*to), from.max(*to));
+                for (pi, pc) in m.pieces.iter().enumerate() {
+                    if pc.track == ti && pc.to_m > a + 1e-9 && pc.from_m < b - 1e-9 {
+                        ps.push(StretchPiece {
+                            piece: pi as PieceId,
+                            c0: pc.from_m.max(a),
+                            c1: pc.to_m.min(b),
+                            offset,
+                            from: *from,
+                            up: to >= from,
+                        });
+                    }
+                }
+                offset += b - a;
+            }
+            pieces.push(ps);
+        }
+        self.street = super::cosim::Street {
+            open: vec![[true; 2]; stretches.len()],
+            stretches,
+            pieces,
+            events: Vec::new(),
+        };
+        for tr in &mut self.trains {
+            tr.street = TrainStreet::default();
+        }
+    }
+
+    /// Purpose: the street stretches set.
+    pub fn stretches(&self) -> &[Stretch] {
+        &self.street.stretches
+    }
+
+    /// Purpose: say whether the street has room for a tram entering a stretch at one end.
+    /// Inputs: stretch index, end (0 its start, 1 its end), whether there is room.
+    pub fn set_entry_open(&mut self, stretch: usize, end: u8, open: bool) {
+        if let Some(o) = self.street.open.get_mut(stretch) {
+            o[usize::from(end.min(1))] = open;
+        }
+    }
+
+    /// Purpose: report the road simulation's step of a tram it drives, for the kernel's next step.
+    /// Inputs: vehicle, distance driven, m; speed, m/s; whether it stands at a tram stop.
+    /// Output: false if the tram is not out on the street (the report is not used).
+    pub fn drive_on_street(&mut self, train: usize, ds: f64, v: f64, at_stop: bool) -> bool {
+        let Some(tr) = self.trains.iter_mut().find(|t| t.vehicle == train) else {
+            return false;
+        };
+        if tr.street.out.is_none() || tr.status == Status::Done {
+            return false;
+        }
+        tr.street.driven = Some(Driven {
+            ds: ds.max(0.0),
+            v: v.max(0.0),
+            at_stop,
+        });
+        true
+    }
+
+    /// Purpose: the trams on a stretch, or within reach of one, for the road simulation.
+    pub fn street_trains(&mut self) -> Vec<StreetTrain> {
+        let mut out = Vec::new();
+        for ti in 0..self.trains.len() {
+            if self.trains[ti].status == Status::Done {
+                continue;
+            }
+            ensure_on_path(self, ti);
+            let tr = &self.trains[ti];
+            let on_path = tr.street.on_path.as_deref().unwrap_or(&[]);
+            let here = tr.street.out.or_else(|| {
+                on_path
+                    .iter()
+                    .find(|o| o.s1 > tr.s && o.s0 - tr.s <= AHEAD_M)
+                    .copied()
+            });
+            let Some(o) = here else { continue };
+            let run = &tr.runs[tr.k];
+            let on = |x: f64| x >= o.s0 - 1e-6 && x <= o.s1 + 1e-6;
+            let mut stops: Vec<(f64, f64, f64)> = run.stops[tr.next_stop.min(run.stops.len())..]
+                .iter()
+                .filter(|x| on(x.0))
+                .map(|x| (x.0 - o.s0, x.1, x.3))
+                .collect();
+            // A run that ends on the street ends at a stop there (a terminus in the street).
+            if on(run.end_m) {
+                stops.push((run.end_m - o.s0, 0.0, run.timing.time_at(run.end_m, 0.0)));
+            }
+            out.push(StreetTrain {
+                train: tr.vehicle,
+                stretch: o.stretch,
+                end: o.end,
+                out: tr.street.out.is_some(),
+                head_m: tr.s - o.s0,
+                length_m: o.s1 - o.s0,
+                authority_m: tr.last_eoa - self.p.eoa_margin_m - o.s0,
+                speed_mps: tr.v,
+                max_speed_mps: self.static_speed(tr, tr.params.service_decel_mps2),
+                length_train_m: tr.params.length_m,
+                stops,
+            });
+        }
+        out
+    }
+
+    /// Purpose: take the trams handed out and taken back since the last call.
+    pub fn street_events(&mut self) -> Vec<StreetEvent> {
+        std::mem::take(&mut self.street.events)
+    }
+}
+
+/// Purpose: work out the stretches on a train's current path, once per path.
+fn ensure_on_path(sim: &mut NetworkSim, ti: usize) {
+    if sim.trains[ti].street.on_path.is_some() || sim.street.stretches.is_empty() {
+        return;
+    }
+    let found = on_path(sim.m, &sim.street, &sim.trains[ti]);
+    sim.trains[ti].street.on_path = Some(found);
+}
+
+fn on_path(m: &Model, st: &Street, tr: &Train) -> Vec<OnPath> {
+    let path = &tr.path;
+    // (on path, where it enters and leaves along the stretch).
+    let mut found: Vec<(OnPath, f64, f64)> = Vec::new();
+    for (i, step) in path.steps.iter().enumerate() {
+        let pc = &m.pieces[step.piece as usize];
+        for (k, ps) in st.pieces.iter().enumerate() {
+            for sp in ps.iter().filter(|sp| sp.piece == step.piece) {
+                let (u0, u1, in_ch, out_ch) = match step.dir {
+                    Dir::Up => (sp.c0 - pc.from_m, sp.c1 - pc.from_m, sp.c0, sp.c1),
+                    Dir::Down => (pc.to_m - sp.c1, pc.to_m - sp.c0, sp.c1, sp.c0),
+                };
+                let (s0, s1) = (path.start[i] + u0, path.start[i] + u1);
+                let (a0, a1) = (sp.along(in_ch), sp.along(out_ch));
+                match found.last_mut() {
+                    Some((l, _, out)) if l.stretch == k && (s0 - l.s1).abs() < JOIN_M => {
+                        l.s1 = s1;
+                        *out = a1;
+                    }
+                    _ => found.push((
+                        OnPath {
+                            s0,
+                            s1,
+                            stretch: k,
+                            end: 0,
+                        },
+                        a0,
+                        a1,
+                    )),
+                }
+            }
+        }
+    }
+    // It enters by the stretch's end when it runs against the stretch.
+    found
+        .into_iter()
+        .map(|(mut o, a0, a1)| {
+            o.end = u8::from(a1 < a0);
+            o
+        })
+        .collect()
+}
+
+/// Purpose: the end of a train's authority with the street's room: a train whose way enters a
+/// stretch with no room stops at its portal.
+pub(super) fn entry_limit(sim: &NetworkSim, ti: usize, eoa: f64) -> f64 {
+    let tr = &sim.trains[ti];
+    let Some(on_path) = tr.street.on_path.as_deref() else {
+        return eoa;
+    };
+    for o in on_path {
+        if o.s0 < tr.s - 1e-6 || o.s0 > eoa {
+            continue;
+        }
+        if !sim.street.open[o.stretch][usize::from(o.end)] && tr.street.out != Some(*o) {
+            return eoa.min(o.s0 + sim.p.eoa_margin_m).max(tr.s.min(eoa));
+        }
+        break;
+    }
+    eoa
+}
+
+/// Purpose: the step of a tram the road simulation drives: its distance (never past the end of
+/// its authority) and speed. At its next stop (`stop`: the kernel's stop point), a tram the road
+/// simulation stands at the stop, or drives past it, is put on the stop point: a call is never
+/// missed, and the departure follows when the road simulation moves it on.
+/// Output: (distance, speed).
+pub(super) fn driven_motion(d: &Driven, s: f64, stop: Option<f64>, eoa: f64) -> (f64, f64) {
+    let room = (eoa - s).max(0.0);
+    let ds = d.ds.min(room);
+    let v = if ds < d.ds { 0.0 } else { d.v };
+    if let Some(x) = stop.filter(|x| *x >= s - 1e-9 && *x - s <= room) {
+        let at = s + ds;
+        if at >= x || (d.at_stop && (x - at).abs() <= STOP_SNAP_M) {
+            return ((x - s).max(0.0), 0.0);
+        }
+    }
+    (ds, v)
+}
+
+/// Purpose: for a tram dwelling at a street stop that the road simulation drives, whether it
+/// leaves now: when the road simulation moves it on (None when it does not report on it).
+pub(super) fn street_departs(tr: &Train) -> Option<bool> {
+    tr.street.out?;
+    tr.street.driven.map(|d| d.ds > 1e-6)
+}
+
+/// Purpose: whether the road simulation drives the train this step (the kernel does not supervise
+/// a speed it did not choose).
+pub(super) fn driven(tr: &Train) -> bool {
+    tr.street.out.is_some() && tr.street.driven.is_some()
+}
+
+/// Purpose: the train has a new path (its next run): work out the stretches on it.
+pub(super) fn path_changed(sim: &mut NetworkSim, ti: usize) {
+    sim.trains[ti].street.new_path();
+    ensure_on_path(sim, ti);
+}
+
+/// Purpose: after a train's step, hand it out at a portal or take it back at the far end.
+pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
+    sim.trains[ti].street.driven = None;
+    sim.trains[ti].street.held = false;
+    if sim.street.stretches.is_empty() {
+        return;
+    }
+    ensure_on_path(sim, ti);
+    let t = sim.t + sim.p.step_s;
+    let margin = sim.p.eoa_margin_m;
+    let tr = &mut sim.trains[ti];
+    let on_path = tr.street.on_path.as_deref().unwrap_or(&[]);
+    // Standing because of the road: at a portal with no room, or in the street's traffic.
+    let standing = tr.v == 0.0 && matches!(tr.status, Status::Running);
+    tr.street.held = standing
+        && (tr.street.out.is_some()
+            || on_path.iter().any(|o| {
+                (o.s0 - tr.s).abs() <= margin + 1.0
+                    && !sim.street.open[o.stretch][usize::from(o.end)]
+            }));
+    let inside = on_path
+        .iter()
+        .find(|o| tr.s > o.s0 + 1e-6 && tr.s < o.s1 - 1e-6)
+        .copied();
+    // Out while it runs on the stretch; a run that ends there gives it back (the next one, the
+    // other way, is handed out again when it leaves).
+    let moving = matches!(tr.status, Status::Running | Status::Dwelling { .. });
+    match (tr.street.out, inside) {
+        (Some(o), now) if now != Some(o) || !moving => {
+            tr.street.out = None;
+            sim.street.events.push(StreetEvent::TakenBack {
+                t,
+                train: tr.vehicle,
+                stretch: o.stretch,
+                speed_mps: tr.v,
+            });
+        }
+        (None, Some(o)) if moving => {
+            tr.street.out = Some(o);
+            sim.street.events.push(StreetEvent::HandedOut {
+                t,
+                train: tr.vehicle,
+                stretch: o.stretch,
+                end: o.end,
+                speed_mps: tr.v,
+            });
+        }
+        _ => {}
+    }
+}
+
+/// Purpose: whether the train stands because of the road (at a portal with no room, or in the
+/// street's traffic): it waits for the road, not for another train.
+pub(super) fn road_holds(tr: &Train) -> bool {
+    tr.street.held
+}

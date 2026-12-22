@@ -10,7 +10,8 @@
 //! `docs/spikes/`. The [`network`] module is the network kernel of ADR-0032
 //! §4: planned days on the compiled network, under the `rail-interlocking`
 //! interlocking, with automatic route setting, train protection and a
-//! driver model. The [`capacity`] module is the simulator tab's capacity run:
+//! driver model; its [`network::cosim`] module lets the road simulation drive trams on
+//! street-running stretches (ADR-0007). The [`capacity`] module is the simulator tab's capacity run:
 //! UIC 406 capacity, a run through the kernel and a stability test with
 //! seeded primary delays, for one period and a sweep of frequencies; its
 //! inputs are read by [`capacity_input`].
