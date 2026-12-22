@@ -1,6 +1,7 @@
 //! The planner's changes on top of the generated signal plan, how they are assessed, and the
 //! signals in export form.
 
+use super::{area_at, replaced_by, speed_at, waiting_train};
 use super::{generate_signals, to_section, Area, Generated};
 use crate::design::Design;
 use crate::topology::{
@@ -62,11 +63,7 @@ pub(in crate::topology) fn signal_plan(
         platforms,
     );
     let planner: Vec<&crate::signal::Signal> = net.signals.iter().flatten().collect();
-    let replaced = |d: &crate::signal::Signal| {
-        planner
-            .iter()
-            .any(|p| crate::signal::same_signal(&p.at, p.facing, &d.at, d.facing))
-    };
+    let replaced = |d: &crate::signal::Signal| replaced_by(&planner, d);
     let removed = |d: &crate::signal::Signal| {
         net.signals_removed
             .iter()
@@ -118,11 +115,7 @@ pub(in crate::topology) fn signal_plan(
         .map(|(seg, x, to, kind, id, speed_kmh)| {
             let (seg, x, to, kind, id, speed_kmh) = (*seg, *x, *to, *kind, id.clone(), *speed_kmh);
             let p = dz.params_for(segs[seg].mode);
-            let kmh = sections[seg]
-                .speed_kmh
-                .iter()
-                .find(|r| x >= r.from_m - 1e-6 && x <= r.to_m + 1e-6)
-                .map_or(p.design_speed_kmh, |r| r.value);
+            let kmh = speed_at(&sections[seg], x).unwrap_or(p.design_speed_kmh);
             SignalOut {
                 id,
                 section: segs[seg].id.clone(),
@@ -178,11 +171,7 @@ fn assess_signals(
     let mut out = Vec::new();
     let at = |a: &crate::signal::SignalAt| crate::signal::locate(dz, a).map(|x| x.0);
     let speed = |seg: usize, x: f64| {
-        sections[seg]
-            .speed_kmh
-            .iter()
-            .find(|r| x >= r.from_m - 1e-6 && x <= r.to_m + 1e-6)
-            .map_or(dz.params_for(segs[seg].mode).design_speed_kmh, |r| r.value)
+        speed_at(&sections[seg], x).unwrap_or(dz.params_for(segs[seg].mode).design_speed_kmh)
     };
     // The next signal of the plan for the same direction on the section, ahead or behind.
     let next = |seg: usize, x: f64, to: bool, ahead: bool| -> Option<f64> {
@@ -196,11 +185,7 @@ fn assess_signals(
             .fold(f64::INFINITY, f64::min);
         d.is_finite().then_some(d)
     };
-    let replaced = |d: &crate::signal::Signal| {
-        planner
-            .iter()
-            .any(|p| same_signal(&p.at, p.facing, &d.at, d.facing))
-    };
+    let replaced = |d: &crate::signal::Signal| replaced_by(planner, d);
 
     // Removed generated signals.
     for (g, doc) in &gen.signals {
@@ -253,10 +238,7 @@ fn assess_signals(
             d.as_ref()
                 .is_some_and(|d| same_signal(&sg.at, sg.facing, &d.at, d.facing))
         });
-        if let Some(a) = gen.areas[seg]
-            .iter()
-            .find(|(a, b, _)| x > a + 0.5 && x < b - 0.5)
-        {
+        if let Some(a) = area_at(&gen.areas[seg], x) {
             out.push(Issue::error(
                 msg!(
                     "rail.signal.inside_area",
@@ -269,11 +251,7 @@ fn assess_signals(
             continue;
         }
         let train = dz.train_length_for(segs[seg].mode);
-        let (lo, hi) = if to {
-            (x - train, x - 0.5)
-        } else {
-            (x + 0.5, x + train)
-        };
+        let (lo, hi) = waiting_train(x, to, train);
         if let Some(a) = gen.areas[seg].iter().find(|(a, b, _)| *a < hi && *b > lo) {
             out.push(Issue::warning(
                 msg!(
