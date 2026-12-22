@@ -39,7 +39,7 @@ import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 import { WAITING_TOOLS, agentToolSlots } from "./tool-slots";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.66.0";
+export const TOOLS_VERSION = "0.67.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -118,7 +118,7 @@ const demandPoints = z
   .max(20_000)
   .optional()
   .describe(
-    "weighted demand points, e.g. residents per building or grid cell; without them walkable street length is the stand-in",
+    "weighted demand points, e.g. residents per building or grid cell; without them the residents of the linked project's primary population layer, else walkable street length",
   );
 
 /**
