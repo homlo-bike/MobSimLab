@@ -51,6 +51,18 @@ window count, nose length), then draw it yourself. Do not trace, import or embed
 manufacturer drawing: the drawings are published with the catalogue under CC BY 4.0, and most photos
 are CC BY-SA or all rights reserved.
 
+## One vehicle at a time
+
+Each drawing is made **individually** for its vehicle, from its catalogue data, published dimensioned
+drawings and data sheets, and photos used as reference. No shared templates, generators or a common body
+with swapped numbers: two vehicles of the same mode must look as different as the real ones do.
+
+The test is **recognition**: someone who knows the vehicle should identify it from the side view alone.
+Before drawing, list the vehicle's distinguishing features (nose or front profile, windscreen shape,
+window rhythm and sizes, door types and spacing, car-body joints, roof line and roof equipment, skirts,
+bogie or axle layout, double-deck or articulated parts, lights) and draw each one. The `note` names those
+features, so the reviewer can check them.
+
 ## Style
 
 Flat, simplified side elevation, like a fleet diagram. Same look for every vehicle:
@@ -118,8 +130,9 @@ person, or a separate Claude session or subagent given only the files below, not
    | 8 | Roof and power equipment: pantograph(s), trolley poles, roof batteries or tanks, exhaust, as the energy source needs |
    | 9 | Floor height: door thresholds at `floorHeight`; low-floor vs high-floor look |
    | 10 | Style: spec colours, `line-colour` on the body, no text, reads well on both panels |
+| 11 | Recognisable: every distinguishing feature listed in the note is drawn and matches the references; the drawing is not a generic or template shape, and a person who knows the vehicle would name it from the side view |
 
-4. **Decide.** Approve only when every item passes. Any fail: write what is wrong, redraw, render again and
+4. **Decide.** Approve only when every item passes (accuracy matters more than speed). Any fail: write what is wrong, redraw, render again and
    review again. After three rounds without approval, stop and ask Homlo instead of registering it.
 5. **Record.** Add `references` and `review` (`result: approved`, the date, the number of rounds) to the
    `schematic` record. `check.py` fails a drawing without them.
