@@ -87,26 +87,26 @@
     "sections": {
       "value": [
         {
-          "length": 23.534,
+          "length": 23.535,
           "wheels": [
-            3.5,
-            20.034
+            5.2,
+            20.235
           ],
           "joint": "coupler"
         },
         {
-          "length": 23.309,
+          "length": 23.306,
           "wheels": [
-            3.5,
-            19.809
+            3.3,
+            20.006
           ],
           "joint": "coupler"
         },
         {
-          "length": 23.534,
+          "length": 23.535,
           "wheels": [
-            3.5,
-            20.034
+            3.3,
+            18.335
           ]
         }
       ],
@@ -114,9 +114,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "railmagazine-com-reference-for-the-siemens-class-185-3-ca"
+        "eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
     }
   },
   "seats": {
@@ -235,8 +235,11 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: Desiro UK cab: an upright front with a strongly rounded roof edge, a deep wrap-round windscreen, statutory warning-yellow front panel, a lower front with coupler and skirt; narrow crew door with a tall window right behind the cab; two pairs of sliding-plug double doors per car side at about 0.30 and 0.70 of the car; large individual windows with rounded corners, wider between the doors; one diesel power pack raft under every car and a roof exhaust/cooler housing on each car, no pantograph; secondary-colour band along the lower body. Livery from the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. Livery from the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. Livery from the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. Door, bogie and window positions, the cab shape and the exhaust positions are assumed; colours from the catalogue livery.",
+    "note": "Distinguishing features drawn: Desiro UK cab: a rounded nose under a strongly curved roof edge, a deep wrap-round windscreen and a statutory warning-yellow front, with the coupler and a dark lower front below; narrow crew door with a tall window right behind the cab; two pairs of sliding-plug double doors per car, placed asymmetrically: 4.7 m from the inner car end and 7.6 m from the cab (the other car end on the middle car); five windows between the doors, two at the inner car ends, one or two next to the cab (the DMCL has its accessible toilet there); a long dark underframe raft for the diesel power pack between the bogies and a cooler housing on the roof of every car, no pantograph; bogies 5.2 m behind the nose and 3.3 m from the inner car ends; secondary-colour band along the lower body. Livery from the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. No dimensioned drawing found (searched Siemens Mobility, Eversholt Rail, TransPennine Express and Global Railway Review). Door, window, bogie and roof-equipment positions measured from a broadside photograph; door order from the TPE seating plan; wheelbase from Global Railway Review. The catalogue length is kept; Eversholt Rail gives 23.7 / 23.75 / 23.7 m.",
     "references": [
+      "https://eversholtrail.co.uk/fleet/class-185/",
+      "https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf",
+      "https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/",
       "https://en.wikipedia.org/wiki/British_Rail_Class_185",
       "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
     ],

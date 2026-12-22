@@ -56,7 +56,7 @@
     "sections": {
       "value": [
         {
-          "length": 25.6,
+          "length": 25.35,
           "wheels": [
             6.2,
             22.2
@@ -64,34 +64,34 @@
           "joint": "coupler"
         },
         {
-          "length": 25.5,
+          "length": 25.0,
           "wheels": [
-            4.0,
-            21.5
+            3.75,
+            21.25
           ],
           "joint": "coupler"
         },
         {
-          "length": 25.5,
+          "length": 25.0,
           "wheels": [
-            4.0,
-            21.5
+            3.75,
+            21.25
           ],
           "joint": "coupler"
         },
         {
-          "length": 25.5,
+          "length": 25.0,
           "wheels": [
-            4.0,
-            21.5
+            3.75,
+            21.25
           ],
           "joint": "coupler"
         },
         {
-          "length": 25.6,
+          "length": 25.35,
           "wheels": [
-            3.4,
-            19.4
+            3.15,
+            19.15
           ]
         }
       ],
@@ -99,9 +99,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-com-reference-for-the-hitachi-class-800-0-5"
+        "hitachihyoron-com-reference-for-the-hitachi-class-800-0-5"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://dawlishtrains.com/class-800.html."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/, https://www.wikipedia.com/wiki/BR_Class_800, https://dawlishtrains.com/class-800.html."
     }
   },
   "doorsPerSide": {
@@ -229,8 +229,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: long, sharply pointed wedge nose: a straight raked upper face with the windscreen set high, a pointed lower tip and a deep cut-in under the nose with the coupler cover; statutory UK warning-yellow front panel round the nose tip; eye-shaped cab side window, crew door just behind it, then the first passenger door; single-leaf passenger doors near both ends of every car (10 per side); individual square-cornered windows at seat-bay pitch; skirt-less underframe: outside-frame bogies, diesel generator units under cars 2, 3 and 4 with roof exhausts there, pantograph on the inner half of each driving car. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox, body drawn to its published 3.7 m height. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox, body drawn to its published 3.7 m height. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox, body drawn to its published 3.7 m height. Height is the 4,000 mm default, as the catalogue has none. Car lengths, floor height, door, bogie and window positions, the nose shape and the equipment boxes are assumed; colours from the catalogue livery.",
+    "note": "Distinguishing features drawn: long, sharply pointed wedge nose: a straight raked upper face with the windscreen set high, a pointed lower tip and a deep cut-in under the nose with the coupler cover; statutory UK warning-yellow front panel round the nose tip; eye-shaped cab side window, crew door just behind it, then the first passenger door 7.95 m behind the nose tip; single-leaf passenger doors near both ends of every car (10 per side): about 2.9 m from the ends of the intermediate cars and 2.0 m from the inner end of the driving cars; individual square-cornered windows at seat-bay pitch; skirt-less underframe: outside-frame bogies, diesel generator units under cars 2, 3 and 4 with roof exhausts there, pantograph on the inner half of each driving car. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox, body drawn to its published 3.7 m height. Car body lengths and door positions from the dimensioned formation plan in Hitachi Review 2014-09; cab, nose and windows from photographs; bogie centres approximate. The catalogue has no height, so the view box is 4000 mm high and the body is drawn to its published 3.7 m.",
     "references": [
+      "https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf",
+      "https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/",
       "https://en.wikipedia.org/wiki/British_Rail_Class_800",
       "https://www.wikipedia.com/wiki/BR_Class_800",
       "https://dawlishtrains.com/class-800.html"

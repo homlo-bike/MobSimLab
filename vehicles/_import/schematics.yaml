@@ -105,6 +105,7 @@ alstom-regiolis-b85000-6-car:
     the cab shape, the roof diesel packs, the pantograph car and the neutral colours are assumed; the catalogue has no livery
     for it.'
   references:
+  - https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/
   - https://fr.wikipedia.org/wiki/Coradia_Polyvalent
   review:
     result: approved
@@ -326,9 +327,12 @@ crrc-cr400af-8-car:
     into a swoosh under the cab side window and wraps the windscreen; small dark triangular cab side window between windscreen
     and window band; continuous dark window band along every car with the stripe directly beneath it; one single plug door
     at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts; leading bogie set well back
-    from the nose; low pantograph fairings on the pantograph cars. Floor height, door count and positions, bogie and window
-    positions, the nose length, the pantograph cars and the neutral colours are assumed; the catalogue has no livery for it.'
+    from the nose; low pantograph fairings on the pantograph cars. Car lengths over couplers, bogie centres (17.8 m), wheelbase
+    and the pantograph cars from the china-emu.cn data table; no manufacturer drawing found; door and window positions from
+    photographs. The catalogue has no livery for it, so the colours are neutral.'
   references:
+  - https://china-emu.cn/Trains/Model/CR400AF-0/
+  - https://china-emu.cn/Trains/Model/CR400AF-A/
   - https://en.wikipedia.org/wiki/China_Railway_CR400AF
   - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
   review:
@@ -345,9 +349,12 @@ crrc-cr400af-a-16-car:
     into a swoosh under the cab side window and wraps the windscreen; small dark triangular cab side window between windscreen
     and window band; continuous dark window band along every car with the stripe directly beneath it; one single plug door
     at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts; leading bogie set well back
-    from the nose; low pantograph fairings on the pantograph cars. End and middle car lengths are taken from the 8-car CR400AF.
-    Floor height, door count and positions, bogie and window positions, the nose length and the neutral colours are assumed.'
+    from the nose; low pantograph fairings on the pantograph cars. Car lengths over couplers, bogie centres (17.8 m), wheelbase
+    and the pantograph cars from the china-emu.cn data table; no manufacturer drawing found; door and window positions from
+    photographs. The catalogue has no livery for it, so the colours are neutral.'
   references:
+  - https://china-emu.cn/Trains/Model/CR400AF-0/
+  - https://china-emu.cn/Trains/Model/CR400AF-A/
   - https://en.wikipedia.org/wiki/China_Railway_CR400AF
   - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
   review:
@@ -365,9 +372,10 @@ crrc-cr400bf-8-car:
     triangular cab side window ("eye") behind the windscreen; window band on the cab car starting behind the first door, separated
     from the cab window by plain body; one single plug door at each end of the middle cars; on the cab cars one door behind
     the cab; deep plain skirts, leading bogie well back from the nose; low pantograph fairings on cars 3 and 6. Car lengths
-    are the end and middle car lengths from the vehicle notes. Floor height, door count and positions, bogie and window positions,
-    the nose length, the pantograph cars and the neutral colours are assumed.'
+    over couplers, bogie centres (17.8 m), wheelbase and the pantograph cars from the china-emu.cn data table; no manufacturer
+    drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.'
   references:
+  - https://china-emu.cn/Trains/Model/CR400BF-0/
   - https://en.wikipedia.org/wiki/China_Railway_CR400BF
   - https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
   review:
@@ -384,9 +392,11 @@ crrc-crh380a-8-car:
     line; dark tapered cab side window below and behind the canopy; thin twin stripes below the windows that run forward and
     sweep down along the nose; individual small passenger windows at seat pitch (no continuous band); one single plug door
     behind the cab on the cab cars and one at each end of the middle cars; lower body skirt set in, low pantograph fairings
-    on cars 4 and 6. Car lengths, floor height, door count and positions, bogie and window positions, the nose length and
-    the neutral colours are assumed.'
+    on cars 4 and 6. Car lengths, bogie centres (17.5 m), wheelbase and the pantograph cars from the china-emu.cn data table;
+    no manufacturer drawing found (searched CRRC and china-emu.cn); door and window positions from photographs. The catalogue
+    has no livery for it, so the colours are neutral.'
   references:
+  - https://china-emu.cn/Trains/Model/CRH380A/
   - https://en.wikipedia.org/wiki/China_Railway_CRH380A
   review:
     result: approved
@@ -401,10 +411,11 @@ crrc-crh6a-8-car:
     it a rounded, bullet-shaped lower nose cone that protrudes furthest forward at about buffer height; slanted parallelogram
     cab side window behind the windscreen, with a chevron stripe in front of the window band; continuous dark window band
     along every car with a thin stripe below it; two double doors per car side (commuter layout), set in from the car ends
-    (positions estimated from photos); conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths are
-    scaled to the catalogue length. Floor height, door count and positions, bogie and window positions, the nose shape and
-    the neutral colours are assumed.'
+    (positions estimated from photos); conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths and
+    bogie centres (17.5 m) from the china-emu.cn data table for the CRH6A-A, scaled to the catalogue length; no manufacturer
+    drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.'
   references:
+  - https://china-emu.cn/Trains/Model/CRH6A-A-2.0/
   - https://en.wikipedia.org/wiki/China_Railway_CRH6
   review:
     result: approved
@@ -437,16 +448,17 @@ hitachi-class-800-0:
   created: '2026-12-22'
   note: 'Distinguishing features drawn: long, sharply pointed wedge nose: a straight raked upper face with the windscreen
     set high, a pointed lower tip and a deep cut-in under the nose with the coupler cover; statutory UK warning-yellow front
-    panel round the nose tip; eye-shaped cab side window, crew door just behind it, then the first passenger door; single-leaf
-    passenger doors near both ends of every car (10 per side); individual square-cornered windows at seat-bay pitch; skirt-less
-    underframe: outside-frame bogies, diesel generator units under cars 2, 3 and 4 with roof exhausts there, pantograph on
-    the inner half of each driving car. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox,
-    body drawn to its published 3.7 m height. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm
-    viewBox, body drawn to its published 3.7 m height. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height:
-    4000 mm viewBox, body drawn to its published 3.7 m height. Height is the 4,000 mm default, as the catalogue has none.
-    Car lengths, floor height, door, bogie and window positions, the nose shape and the equipment boxes are assumed; colours
-    from the catalogue livery.'
+    panel round the nose tip; eye-shaped cab side window, crew door just behind it, then the first passenger door 7.95 m behind
+    the nose tip; single-leaf passenger doors near both ends of every car (10 per side): about 2.9 m from the ends of the
+    intermediate cars and 2.0 m from the inner end of the driving cars; individual square-cornered windows at seat-bay pitch;
+    skirt-less underframe: outside-frame bogies, diesel generator units under cars 2, 3 and 4 with roof exhausts there, pantograph
+    on the inner half of each driving car. Livery from the catalogue: GWR green (#0B3D2E). No catalogue height: 4000 mm viewBox,
+    body drawn to its published 3.7 m height. Car body lengths and door positions from the dimensioned formation plan in Hitachi
+    Review 2014-09; cab, nose and windows from photographs; bogie centres approximate. The catalogue has no height, so the
+    view box is 4000 mm high and the body is drawn to its published 3.7 m.'
   references:
+  - https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf
+  - https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/
   - https://en.wikipedia.org/wiki/British_Rail_Class_800
   - https://www.wikipedia.com/wiki/BR_Class_800
   - https://dawlishtrains.com/class-800.html
@@ -459,20 +471,23 @@ hitachi-frecciarossa-1000:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: 'Distinguishing features drawn: short, blunt nose: the roof drops in a smooth convex curve to a large, steep windscreen,
-    below it a near-vertical face ending in a rounded silver bumper cap that wraps the nose tip; swept headlight cluster on
-    the nose side under the windscreen; narrow upright cab side window behind the windscreen; grey stripe along the top of
-    the window band that sweeps down the cab side to the headlights; dark window band with individual windows; silver lower
-    body (skirt band) along every car; single plug doors at the car ends (pairs across each gangway); cab cars only at the
-    inner end; 14 per side; low roof fairings with pantographs on cars 2, 4, 5 and 7. Livery from the catalogue: red body
-    (#D2001E), silver/grey secondary (#B1B3B6). Livery from the catalogue: red body (#D2001E), silver/grey secondary (#B1B3B6).
-    Livery from the catalogue: red body (#D2001E), silver/grey secondary (#B1B3B6). Car lengths, door count and positions,
-    bogie and window positions and the nose length are assumed; colours from the catalogue livery.'
+  note: 'Distinguishing features drawn: long, low nose (about 6.3 m) rising in one smooth convex line from a low, rounded
+    tip to the roof; black windscreen strip along the upper nose, a black sweep that starts low near the nose tip and rises
+    along the cab side into the dark window band, a thin silver line above it; red upper body and red stripe under the window
+    band, silver lower body that rises over the nose tip; grey roof fairing along every car; small cab side window and crew
+    door outline behind the cab; one silver door panel at each car end (cab cars only at the inner end), car 3 (bistro) with
+    a door about two thirds along instead of at its far end: 14 doors per side; nine large windows per middle car, five in
+    the business part of car 3; bogie centres about 3.9 m from the car ends; folded pantographs over the outer bogies of cars
+    2 and 4 and the inner bogies of cars 5 and 7. Measured from Trenitalia''s official car-by-car side views (CIFI congress
+    paper, 2015): door, window, bogie and pantograph positions as fractions of each car, nose profile and livery bands. Those
+    views draw every car the same length, so the 202 m train is split into eight equal car slots; door width (900 mm), bogie
+    wheelbase (2850 mm), height and 14 doors per side from Hitachi Rail''s technical outline. Colours from the catalogue livery.'
   references:
-  - https://en.wikipedia.org/wiki/Frecciarossa_1000
-  - https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html
   - https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf
   - https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/
+  - https://www.cifi.it/UplDocumenti/AV_Freccia1000/ANSALDOBREDA%20Il%20Frecciarossa%201000.pdf
+  - https://en.wikipedia.org/wiki/Frecciarossa_1000
+  - https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html
   - https://www.ferrovie.it/portale/articoli/782/pdf
   - https://www.ferrovie.it/portale/articoli/2996/pdf
   - https://www.cifi.it/UplDocumenti/Padova17032017/6.%20Canetta_Bombardier.pdf
@@ -624,10 +639,12 @@ jr-central-n700s:
     cockpit canopy with a small curved windscreen, then down to the roof; headlight on the side of the snout; blue waist line
     below the windows that tapers up the nose towards the canopy; small individual windows, one per seat row (~1 m pitch),
     the Shinkansen look; one narrow plug door at each end of the middle cars, one door at the inner end of the end cars; long
-    body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Floor height, door
-    count and positions, bogie and window positions and the nose length are assumed; pantographs on cars 5 and 12 as on the
-    N700; colours from the catalogue livery.'
+    body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Car lengths (27.35
+    m end cars, 25.0 m middle cars) and heights from JR Central''s N700S page; no dimensioned side drawing found (searched
+    JR Central and the Japan Aluminium Association presentation); door, bogie and window positions from photographs.'
   references:
+  - https://railway.jr-central.co.jp/train/shinkansen/n700s/
+  - https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf
   - https://en.wikipedia.org/wiki/N700S_Series_Shinkansen
   - https://en.wikipedia.org/wiki/N700_Series_Shinkansen
   review:
@@ -644,10 +661,13 @@ jr-east-e657-series:
     that juts forward below the white body; crew door and passenger door close behind the cab; one large ribbon window per
     car with slim mullions and the stripe right below it; one single door per car, at the end away from car 1 (car 1 also
     at its inner end; from photos); bulky roof equipment boxes on every car, pantographs on cars 2, 6 and 8; lower body skirt
-    band, bolsterless bogies. Livery from the catalogue: white body (#F6EEF0), stripe (#B03A5B). Livery from the catalogue:
-    white body (#F6EEF0), stripe (#B03A5B). Livery from the catalogue: white body (#F6EEF0), stripe (#B03A5B). Floor height,
-    door, bogie and window positions and the nose shape are assumed; colours from the catalogue livery.'
+    band, bolsterless bogies. Livery from the catalogue: white body (#F6EEF0), stripe (#B03A5B). Formation (ten cars, one
+    door per car with two on car 1, pantographs on cars 2, 6 and 8, roof units) checked against JR East''s official car formation
+    drawing; no dimensioned drawing found (searched JR East press releases and media site), so lengths come from the catalogue
+    and door and window positions from that drawing and photographs.'
   references:
+  - https://media.jreast.co.jp/articles/4458
+  - https://www.jreast.co.jp/press/2025/20250610_ho03.pdf
   - https://en.wikipedia.org/wiki/E657_series
   - https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A
   review:
@@ -987,15 +1007,21 @@ siemens-class-185:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: '2026-12-22'
-  note: 'Distinguishing features drawn: Desiro UK cab: an upright front with a strongly rounded roof edge, a deep wrap-round
-    windscreen, statutory warning-yellow front panel, a lower front with coupler and skirt; narrow crew door with a tall window
-    right behind the cab; two pairs of sliding-plug double doors per car side at about 0.30 and 0.70 of the car; large individual
-    windows with rounded corners, wider between the doors; one diesel power pack raft under every car and a roof exhaust/cooler
-    housing on each car, no pantograph; secondary-colour band along the lower body. Livery from the catalogue: blue (#1F3C88)
-    body, purple (#5B2C83) secondary. Livery from the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. Livery from
-    the catalogue: blue (#1F3C88) body, purple (#5B2C83) secondary. Door, bogie and window positions, the cab shape and the
-    exhaust positions are assumed; colours from the catalogue livery.'
+  note: 'Distinguishing features drawn: Desiro UK cab: a rounded nose under a strongly curved roof edge, a deep wrap-round
+    windscreen and a statutory warning-yellow front, with the coupler and a dark lower front below; narrow crew door with
+    a tall window right behind the cab; two pairs of sliding-plug double doors per car, placed asymmetrically: 4.7 m from
+    the inner car end and 7.6 m from the cab (the other car end on the middle car); five windows between the doors, two at
+    the inner car ends, one or two next to the cab (the DMCL has its accessible toilet there); a long dark underframe raft
+    for the diesel power pack between the bogies and a cooler housing on the roof of every car, no pantograph; bogies 5.2
+    m behind the nose and 3.3 m from the inner car ends; secondary-colour band along the lower body. Livery from the catalogue:
+    blue (#1F3C88) body, purple (#5B2C83) secondary. No dimensioned drawing found (searched Siemens Mobility, Eversholt Rail,
+    TransPennine Express and Global Railway Review). Door, window, bogie and roof-equipment positions measured from a broadside
+    photograph; door order from the TPE seating plan; wheelbase from Global Railway Review. The catalogue length is kept;
+    Eversholt Rail gives 23.7 / 23.75 / 23.7 m.'
   references:
+  - https://eversholtrail.co.uk/fleet/class-185/
+  - https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf
+  - https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/
   - https://en.wikipedia.org/wiki/British_Rail_Class_185
   - https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines
   review:

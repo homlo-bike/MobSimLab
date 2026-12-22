@@ -436,20 +436,20 @@ hitachi-frecciarossa-1000:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf, https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.ferrovie.it/portale/articoli/782/pdf."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/, https://www.cifi.it/UplDocumenti/AV_Freccia1000/ANSALDOBREDA%20Il%20Frecciarossa%201000.pdf, https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html."
   value:
-  - {length: 26.537, wheels: [5.6, 23.1], joint: coupler}
-  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
-  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
-  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
-  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
-  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
-  - {length: 24.238, wheels: [3.369, 20.869], joint: coupler}
-  - {length: 26.537, wheels: [3.437, 20.937]}
+  - {length: 24.95, wheels: [5.235, 21.582], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.65, wheels: [3.653, 20.961], joint: coupler}
+  - {length: 24.95, wheels: [3.368, 19.715]}
   source:
-    url: "https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html"
+    url: "https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf"
     title: "Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view"
-    publisher: "fsitaliane.it"
+    publisher: "cifi.it"
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
@@ -524,15 +524,15 @@ siemens-class-185:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.tpexpress.co.uk/-/media/PDFs/Accessibility/TPE-Rolling-Stock-Accessibility-Information-April-2024.pdf, https://www.globalrailwayreview.com/article/2729/the-bogies-for-desiro-dmu-uk-class-185/, https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines."
   value:
-  - {length: 23.534, wheels: [3.5, 20.034], joint: coupler}
-  - {length: 23.309, wheels: [3.5, 19.809], joint: coupler}
-  - {length: 23.534, wheels: [3.5, 20.034]}
+  - {length: 23.535, wheels: [5.2, 20.235], joint: coupler}
+  - {length: 23.306, wheels: [3.3, 20.006], joint: coupler}
+  - {length: 23.535, wheels: [3.3, 18.335]}
   source:
-    url: "https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines"
+    url: "https://eversholtrail.co.uk/fleet/class-185/"
     title: "Reference for the Siemens Class 185 (3-car) side view"
-    publisher: "railmagazine.com"
+    publisher: "eversholtrail.co.uk"
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
@@ -747,6 +747,37 @@ siemens-desiro-hc-rrx-4-car:
     accessed: '2026-10-26'
     kind: primary
     checked_via: none
+- field: height
+  value: 4.64
+  unit: m
+  basis: documented
+  rationale: "Car body height of the Desiro HC platform from Siemens data sheets for other Desiro HC fleets; the RRX sheet gives no height and its side elevation scales to the same height."
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf
+    title: "Desiro HC double-deck electrical multiple units for Israel Railways (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-22'
+    kind: primary
+    note: "Car body width / height 2,820 mm / 4,640 mm; the Egypt Desiro HC sheet gives the same."
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 89
+  low: 73
+  high: 169
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 489 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 105.252 m, minus 400 seats. The two middle cars are double-deck,
+    so the single-deck reference is likely low.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf
+    title: Desiro HC RRX – Electrical multiple units and maintenance for the Rhine-Ruhr Express
+    publisher: Siemens Mobility
+    accessed: '2026-10-26'
+    kind: primary
+    checked_via: none
 - field: consist.sections
   unit: m
   basis: documented
@@ -850,6 +881,24 @@ alstom-regiolis-b85000-6-car:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 242
+  low: 225
+  high: 326
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 511 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 109.98 m, minus 269 seats.
+  source:
+    url: https://fr.wikipedia.org/wiki/Coradia_Polyvalent
+    title: Coradia Polyvalent
+    publisher: Wikipédia (French)
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
 - field: consist.sections
   unit: m
   basis: documented
@@ -862,14 +911,32 @@ alstom-regiolis-b85000-6-car:
   - {length: 16.343, wheels: [], joint: jacobs}
   - {length: 21.179, wheels: [18.179]}
   source:
-    url: "https://fr.wikipedia.org/wiki/Coradia_Polyvalent"
+    url: "https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/"
     title: "Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view"
-    publisher: "fr.wikipedia.org"
+    publisher: "railway-technology.com"
     accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "none"
+    kind: "primary"
+    checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 caf-class-195-0:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 99
+  low: 92
+  high: 136
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 223 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 48.05 m, minus 124 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
 - field: totalCapacityQuoted
   remove: true
   rationale: The import copied the seat count; no source states a total.
@@ -922,6 +989,24 @@ caf-class-195-1:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 128
+  low: 117
+  high: 182
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 332 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 71.4 m, minus 204 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_195
+    title: British Rail Class 195
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
 - field: consist.sections
   unit: m
   basis: documented
@@ -939,6 +1024,24 @@ caf-class-195-1:
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 caf-class-331-1:
+- field: totalCapacityQuoted
+  remove: true
+  rationale: The import copied the seat count; no source states a total.
+- field: standingQuoted
+  value: 181
+  low: 165
+  high: 253
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 441 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2,
+    FLIRT Akku and LINT 41 in the catalogue) x 94.75 m, minus 260 seats.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
+    title: British Rail Class 331
+    publisher: Wikipedia
+    accessed: '2026-10-26'
+    kind: secondary
+    checked_via: none
 - field: totalCapacityQuoted
   remove: true
   rationale: The import copied the seat count; no source states a total.
@@ -1177,18 +1280,18 @@ crrc-cr400af-8-car:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/Trains/Model/CR400AF-A/, https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
   value:
-  - {length: 27.564, wheels: [6.9, 24.4], joint: coupler}
-  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
-  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
-  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
-  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
-  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
-  - {length: 25.062, wheels: [3.781, 21.281], joint: coupler}
-  - {length: 27.564, wheels: [3.164, 20.664]}
+  - {length: 26.966, wheels: [6.9, 24.7], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 25.086, wheels: [3.643, 21.443], joint: coupler}
+  - {length: 26.966, wheels: [2.266, 20.066]}
   source:
-    url: "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    url: "https://china-emu.cn/Trains/Model/CR400AF-0/"
     title: "Reference for the CRRC CR400AF (8-car (4M4T)) side view"
     publisher: "china-emu.cn"
     accessed: "2026-12-22"
@@ -1199,26 +1302,26 @@ crrc-cr400af-a-16-car:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/Trains/Model/CR400AF-A/, https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
   value:
-  - {length: 27.664, wheels: [6.9, 24.4], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 25.084, wheels: [3.792, 21.292], joint: coupler}
-  - {length: 27.664, wheels: [3.264, 20.764]}
+  - {length: 26.908, wheels: [6.9, 24.7], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 25.031, wheels: [3.616, 21.416], joint: coupler}
+  - {length: 26.908, wheels: [2.208, 20.008]}
   source:
-    url: "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    url: "https://china-emu.cn/Trains/Model/CR400AF-0/"
     title: "Reference for the CRRC CR400AF-A (16-car (8M8T)) side view"
     publisher: "china-emu.cn"
     accessed: "2026-12-22"
@@ -1229,18 +1332,18 @@ crrc-cr400bf-8-car:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html."
   value:
-  - {length: 27.413, wheels: [6.4, 23.9], joint: coupler}
-  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
-  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
-  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
-  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
-  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
-  - {length: 25.112, wheels: [3.806, 21.306], joint: coupler}
-  - {length: 27.413, wheels: [3.513, 21.013]}
+  - {length: 27.007, wheels: [6.4, 24.2], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 25.073, wheels: [3.636, 21.436], joint: coupler}
+  - {length: 27.007, wheels: [2.807, 20.607]}
   source:
-    url: "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    url: "https://china-emu.cn/Trains/Model/CR400BF-0/"
     title: "Reference for the CRRC CR400BF (8-car (4M4T)) side view"
     publisher: "china-emu.cn"
     accessed: "2026-12-22"
@@ -1262,12 +1365,12 @@ crrc-crh380a-8-car:
   - {length: 24.562, wheels: [3.531, 21.031], joint: coupler}
   - {length: 26.065, wheels: [0.565, 18.065]}
   source:
-    url: "https://en.wikipedia.org/wiki/China_Railway_CRH380A"
+    url: "https://china-emu.cn/Trains/Model/CRH380A/"
     title: "Reference for the CRRC CRH380A (8-car (6M2T)) side view"
-    publisher: "en.wikipedia.org"
+    publisher: "china-emu.cn"
     accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "none"
+    kind: "primary"
+    checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 crrc-crh6a-8-car:
 - field: consist.sections
@@ -1275,37 +1378,37 @@ crrc-crh6a-8-car:
   basis: documented
   rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
   value:
-  - {length: 24.95, wheels: [4.8, 20.3], joint: coupler}
-  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
-  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
-  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
-  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
-  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
-  - {length: 24.725, wheels: [3.613, 21.113], joint: coupler}
-  - {length: 24.95, wheels: [4.65, 20.15]}
+  - {length: 24.989, wheels: [4.8, 22.3], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.654, wheels: [3.577, 21.077], joint: coupler}
+  - {length: 24.989, wheels: [2.689, 20.189]}
   source:
-    url: "https://en.wikipedia.org/wiki/China_Railway_CRH6"
+    url: "https://china-emu.cn/Trains/Model/CRH6A-A-2.0/"
     title: "Reference for the CRRC CRH6A (8-car (4M4T)) side view"
-    publisher: "en.wikipedia.org"
+    publisher: "china-emu.cn"
     accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "none"
+    kind: "primary"
+    checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 hitachi-class-800-0:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://dawlishtrains.com/class-800.html."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.hitachirail.com/products-and-solutions/rolling-stock/intercity-trains/class-800-series-800-810/, https://www.wikipedia.com/wiki/BR_Class_800, https://dawlishtrains.com/class-800.html."
   value:
-  - {length: 25.6, wheels: [6.2, 22.2], joint: coupler}
-  - {length: 25.5, wheels: [4.0, 21.5], joint: coupler}
-  - {length: 25.5, wheels: [4.0, 21.5], joint: coupler}
-  - {length: 25.5, wheels: [4.0, 21.5], joint: coupler}
-  - {length: 25.6, wheels: [3.4, 19.4]}
+  - {length: 25.35, wheels: [6.2, 22.2], joint: coupler}
+  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
+  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
+  - {length: 25.0, wheels: [3.75, 21.25], joint: coupler}
+  - {length: 25.35, wheels: [3.15, 19.15]}
   source:
-    url: "https://www.wikipedia.com/wiki/BR_Class_800"
+    url: "https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf"
     title: "Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view"
-    publisher: "wikipedia.com"
+    publisher: "hitachihyoron.com"
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "direct"
@@ -1402,7 +1505,7 @@ jr-central-n700s:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/N700_Series_Shinkansen."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf."
   value:
   - {length: 27.1, wheels: [3.7, 24.2], joint: coupler}
   - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
@@ -1421,18 +1524,18 @@ jr-central-n700s:
   - {length: 24.5, wheels: [2.9, 21.6], joint: coupler}
   - {length: 27.1, wheels: [2.9, 23.4]}
   source:
-    url: "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+    url: "https://railway.jr-central.co.jp/train/shinkansen/n700s/"
     title: "Reference for the Hitachi N700S Shinkansen (16-car) side view"
-    publisher: "en.wikipedia.org"
+    publisher: "railway.jr-central.co.jp"
     accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "none"
+    kind: "primary"
+    checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 jr-east-e657-series:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://ja.wikipedia.org/wiki/E657%E7%B3%BB%E9%9B%BB%E8%BB%8A."
+  rationale: "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.jreast.co.jp/press/2025/20250610_ho03.pdf."
   value:
   - {length: 20.875, wheels: [3.7, 17.5], joint: coupler}
   - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
@@ -1445,12 +1548,12 @@ jr-east-e657-series:
   - {length: 19.55, wheels: [2.875, 16.675], joint: coupler}
   - {length: 20.875, wheels: [3.375, 17.175]}
   source:
-    url: "https://en.wikipedia.org/wiki/E657_series"
+    url: "https://media.jreast.co.jp/articles/4458"
     title: "Reference for the Hitachi E657 series (10-car limited express) side view"
-    publisher: "en.wikipedia.org"
+    publisher: "media.jreast.co.jp"
     accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "none"
+    kind: "primary"
+    checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 karsan-atak-poprad:
 - field: consist.sections

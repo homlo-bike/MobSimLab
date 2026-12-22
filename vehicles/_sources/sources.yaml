@@ -188,7 +188,37 @@
 - id: china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4
   title: Reference for the CRRC CR400AF (8-car (4M4T)) side view
   publisher: china-emu.cn
-  url: https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html
+  url: https://china-emu.cn/Trains/Model/CR400AF-0/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: china-emu-cn-reference-for-the-crrc-cr400bf-8-car-4m4
+  title: Reference for the CRRC CR400BF (8-car (4M4T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CR400BF-0/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: china-emu-cn-reference-for-the-crrc-crh380a-8-car-6m2
+  title: Reference for the CRRC CRH380A (8-car (6M2T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CRH380A/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: china-emu-cn-reference-for-the-crrc-crh6a-8-car-4m4t
+  title: Reference for the CRRC CRH6A (8-car (4M4T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CRH6A-A-2.0/
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-22'
@@ -206,6 +236,16 @@
   kind: secondary
   date: '2005-04-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: cifi-it-reference-for-the-hitachi-frecciarossa-1
+  title: Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view
+  publisher: cifi.it
+  url: https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: city-bahn-chemnitz-citylink-dual-system-vehicle
   title: Citylink – dual-system vehicle
   publisher: City-Bahn Chemnitz
@@ -297,26 +337,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: en-wikipedia-org-reference-for-the-crrc-crh380a-8-car-6m2
-  title: Reference for the CRRC CRH380A (8-car (6M2T)) side view
-  publisher: en.wikipedia.org
-  url: https://en.wikipedia.org/wiki/China_Railway_CRH380A
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: none
-  kind: secondary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
-- id: en-wikipedia-org-reference-for-the-crrc-crh6a-8-car-4m4t
-  title: Reference for the CRRC CRH6A (8-car (4M4T)) side view
-  publisher: en.wikipedia.org
-  url: https://en.wikipedia.org/wiki/China_Railway_CRH6
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: none
-  kind: secondary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: en-wikipedia-org-yarra-trams-melbourne
   title: Yarra Trams (Melbourne)
   publisher: en.wikipedia.org
@@ -349,6 +369,16 @@
   kind: primary
   date: '2026-08-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca
+  title: Reference for the Siemens Class 185 (3-car) side view
+  publisher: eversholtrail.co.uk
+  url: https://eversholtrail.co.uk/fleet/class-185/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: expats-cz-portland-streetcar
   title: Portland Streetcar
   publisher: expats.cz
@@ -379,16 +409,6 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
-- id: fsitaliane-it-reference-for-the-hitachi-frecciarossa-1
-  title: Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view
-  publisher: fsitaliane.it
-  url: https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: higer-ireland-azure-12
   title: Azure 12
   publisher: Higer Ireland (distributor)
@@ -399,6 +419,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: hitachihyoron-com-reference-for-the-hitachi-class-800-0-5
+  title: Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view
+  publisher: hitachihyoron.com
+  url: https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: imhd-sk-iveco-crossway-le-12m-vehicle-type-descr
   title: Iveco Crossway LE 12M – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -854,6 +884,16 @@
   checked_via: direct
   kind: primary
   note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
+- id: media-jreast-co-jp-reference-for-the-hitachi-e657-series-10
+  title: Reference for the Hitachi E657 series (10-car limited express) side view
+  publisher: media.jreast.co.jp
+  url: https://media.jreast.co.jp/articles/4458
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: mercedes-benz-buses-the-ecitaro-technical-data-and-equipment
   title: The eCitaro. Technical data and equipment at a glance.
   publisher: Mercedes-Benz Buses (Daimler Buses)
@@ -916,16 +956,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: railmagazine-com-reference-for-the-siemens-class-185-3-ca
-  title: Reference for the Siemens Class 185 (3-car) side view
-  publisher: railmagazine.com
-  url: https://www.railmagazine.com/trains/new-trains/can-185s-conquer-the-pennines
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: railway-gazette-inte-crrc-rolls-out-tram-equipped-with-automa
   title: CRRC rolls out tram equipped with automatic train control
   publisher: Railway Gazette International
@@ -991,6 +1021,16 @@
   kind: secondary
   date: '2014-09-04'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: railway-jr-central-c-reference-for-the-hitachi-n700s-shinkans
+  title: Reference for the Hitachi N700S Shinkansen (16-car) side view
+  publisher: railway.jr-central.co.jp
+  url: https://railway.jr-central.co.jp/train/shinkansen/n700s/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: railway-news-com-honolulu-skyline-dts
   title: Honolulu Skyline (DTS)
   publisher: railway-news.com
@@ -1011,6 +1051,16 @@
   checked_via: none
   kind: secondary
   note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- id: railway-technology-c-reference-for-the-alstom-coradia-polyval
+  title: Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view
+  publisher: railway-technology.com
+  url: https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: runwaygirlnetwork-co-eurostar
   title: Eurostar
   publisher: runwaygirlnetwork.com
@@ -1644,16 +1694,6 @@
   checked_via: direct
   kind: secondary
   note: Read from the document, 2026-12-22.
-- id: wikipedia-com-reference-for-the-hitachi-class-800-0-5
-  title: Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view
-  publisher: wikipedia.com
-  url: https://www.wikipedia.com/wiki/BR_Class_800
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: wikipedia-coradia-polyvalent
   title: Coradia Polyvalent
   publisher: Wikipédia (French)

@@ -77,66 +77,66 @@
     "sections": {
       "value": [
         {
-          "length": 24.95,
+          "length": 24.989,
           "wheels": [
             4.8,
-            20.3
+            22.3
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.725,
+          "length": 24.654,
           "wheels": [
-            3.613,
-            21.113
+            3.577,
+            21.077
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.725,
+          "length": 24.654,
           "wheels": [
-            3.613,
-            21.113
+            3.577,
+            21.077
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.725,
+          "length": 24.654,
           "wheels": [
-            3.613,
-            21.113
+            3.577,
+            21.077
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.725,
+          "length": 24.654,
           "wheels": [
-            3.613,
-            21.113
+            3.577,
+            21.077
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.725,
+          "length": 24.654,
           "wheels": [
-            3.613,
-            21.113
+            3.577,
+            21.077
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.725,
+          "length": 24.654,
           "wheels": [
-            3.613,
-            21.113
+            3.577,
+            21.077
           ],
           "joint": "coupler"
         },
         {
-          "length": 24.95,
+          "length": 24.989,
           "wheels": [
-            4.65,
-            20.15
+            2.689,
+            20.189
           ]
         }
       ],
@@ -144,7 +144,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "en-wikipedia-org-reference-for-the-crrc-crh6a-8-car-4m4t"
+        "china-emu-cn-reference-for-the-crrc-crh6a-8-car-4m4t"
       ],
       "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
@@ -258,8 +258,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: short nose: a raked windscreen in a dark surround set on the upper slope, and below it a rounded, bullet-shaped lower nose cone that protrudes furthest forward at about buffer height; slanted parallelogram cab side window behind the windscreen, with a chevron stripe in front of the window band; continuous dark window band along every car with a thin stripe below it; two double doors per car side (commuter layout), set in from the car ends (positions estimated from photos); conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths are scaled to the catalogue length. Floor height, door count and positions, bogie and window positions, the nose shape and the neutral colours are assumed.",
+    "note": "Distinguishing features drawn: short nose: a raked windscreen in a dark surround set on the upper slope, and below it a rounded, bullet-shaped lower nose cone that protrudes furthest forward at about buffer height; slanted parallelogram cab side window behind the windscreen, with a chevron stripe in front of the window band; continuous dark window band along every car with a thin stripe below it; two double doors per car side (commuter layout), set in from the car ends (positions estimated from photos); conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths and bogie centres (17.5 m) from the china-emu.cn data table for the CRH6A-A, scaled to the catalogue length; no manufacturer drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
     "references": [
+      "https://china-emu.cn/Trains/Model/CRH6A-A-2.0/",
       "https://en.wikipedia.org/wiki/China_Railway_CRH6"
     ],
     "review": {

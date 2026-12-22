@@ -216,9 +216,9 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wp-n700s-series-shinkansen"
+        "railway-jr-central-c-reference-for-the-hitachi-n700s-shinkans"
       ],
-      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://en.wikipedia.org/wiki/N700_Series_Shinkansen."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf."
     }
   },
   "seats": {
@@ -333,8 +333,10 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: 10.7 m \"dual supreme wing\" nose: long low snout rising in a concave sweep to a raised cockpit canopy with a small curved windscreen, then down to the roof; headlight on the side of the snout; blue waist line below the windows that tapers up the nose towards the canopy; small individual windows, one per seat row (~1 m pitch), the Shinkansen look; one narrow plug door at each end of the middle cars, one door at the inner end of the end cars; long body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Floor height, door count and positions, bogie and window positions and the nose length are assumed; pantographs on cars 5 and 12 as on the N700; colours from the catalogue livery.",
+    "note": "Distinguishing features drawn: 10.7 m \"dual supreme wing\" nose: long low snout rising in a concave sweep to a raised cockpit canopy with a small curved windscreen, then down to the roof; headlight on the side of the snout; blue waist line below the windows that tapers up the nose towards the canopy; small individual windows, one per seat row (~1 m pitch), the Shinkansen look; one narrow plug door at each end of the middle cars, one door at the inner end of the end cars; long body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Car lengths (27.35 m end cars, 25.0 m middle cars) and heights from JR Central's N700S page; no dimensioned side drawing found (searched JR Central and the Japan Aluminium Association presentation); door, bogie and window positions from photographs.",
     "references": [
+      "https://railway.jr-central.co.jp/train/shinkansen/n700s/",
+      "https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf",
       "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
       "https://en.wikipedia.org/wiki/N700_Series_Shinkansen"
     ],
