@@ -253,15 +253,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Section lengths, door, truck and window positions, the cab shape and the pantograph's place are assumed from the published Bo'+2'+Bo' layout (power trucks under the high-floor ends, centre truck under the short middle section); where the livery colours go is assumed. Items 4 to 8 of the visual review were checked against text only (no photo could be opened).",
+    "note": "Drawn to the side elevation in Siemens' Minneapolis/St. Paul S700 data sheet, scaled to its 28 742 mm length over couplers (1 900 mm power-truck and 1 800 mm centre-truck wheelbases, 356 mm door threshold, 3 870 mm with the pantograph locked down); four such cars coupled. Distinguishing features drawn: the S700 cab face raked back in one sweep from a low, full-width plough (unlike the S70's stepped bumper), a large roof radius and a D-shaped cab side window; two long end sections on power trucks and a short centre section on its own truck, with bellows; on each end section a two-pane window set higher over the truck, then double door, two-pane window, double door and a narrow window by the bellows (four doors a side); one two-pane window on the centre section; long low roof covers and the folded pantograph over the centre section (its place is assumed: the data sheet elevation does not show it clearly); Metro Transit livery from the cover photo: blue cab, a blue window belt the full length, the yellow roof cap sweeping into a yellow upper panel behind the cab, and a deep yellow lower panel from the nose to about 5 m. The elevation in the data sheet is a small raster, so positions are read to about ±100 mm. Assumed: the roof cover heights.",
     "references": [
-      "https://en.wikipedia.org/wiki/Siemens_S700_and_S70",
-      "https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf"
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf"
     ],
     "review": {
       "result": "approved",
       "date": "2026-12-22",
-      "rounds": 1
+      "rounds": 2
     }
   },
   "notes": "Describes a consist of 4 coupled S700 vehicles. Per-vehicle figures (Siemens data sheet): length over coupler 28.742 m, empty weight 46.5 t, 61 seats, approx. 235 total passengers at 6 p/m2, 4 doors per side, 4 wheelchair spaces, traction 4 x 130 kW, maximum operational speed 88 km/h, service acceleration and deceleration 1.34 m/s2, emergency braking 2.18-2.2 m/s2, minimum turning radius 25 m. Consist totals (length, weight, seats, total, doors, wheelchair spaces, power) are per-vehicle values multiplied by 4 (marked derived); width, height, speeds and rates are per vehicle. Capacity is per consist; per vehicle it is 235. The data sheet says the vehicles can run in multiple-unit consists of up to four. Each vehicle is double-articulated (three sections, Bo'+2'+Bo'). Floor height 396 mm is the low-floor centre (356 mm threshold, 670 mm high-floor section over the trucks). Maximum allowable speed 95 km/h. A four-vehicle consist is the maximum the data sheet names.",

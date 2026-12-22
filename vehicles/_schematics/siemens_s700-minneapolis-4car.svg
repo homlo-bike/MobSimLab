@@ -1,347 +1,392 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114968 3870">
 <title>Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist)</title>
+<g transform="translate(0 3870)">
 <defs>
-<clipPath id="siemens_s700-minneapolis-4car-c0"><path d="M470,3570 L350,3070 L350,2570 C410,1570 868,410 1500,330 L11871,330 L11871,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c1"><path d="M12271,3570 L12271,330 L16471,330 L16471,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c2"><path d="M16871,3570 L16871,330 L27242,330 C27874,410 28332,1570 28392,2570 L28392,3070 L28272,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c3"><path d="M29212,3570 L29092,3070 L29092,2570 C29152,1570 29610,410 30242,330 L40613,330 L40613,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c4"><path d="M41013,3570 L41013,330 L45213,330 L45213,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c5"><path d="M45613,3570 L45613,330 L55984,330 C56616,410 57074,1570 57134,2570 L57134,3070 L57014,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c6"><path d="M57954,3570 L57834,3070 L57834,2570 C57894,1570 58352,410 58984,330 L69355,330 L69355,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c7"><path d="M69755,3570 L69755,330 L73955,330 L73955,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c8"><path d="M74355,3570 L74355,330 L84726,330 C85358,410 85816,1570 85876,2570 L85876,3070 L85756,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c9"><path d="M86696,3570 L86576,3070 L86576,2570 C86636,1570 87094,410 87726,330 L98097,330 L98097,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c10"><path d="M98497,3570 L98497,330 L102697,330 L102697,3570 Z"/></clipPath>
-<clipPath id="siemens_s700-minneapolis-4car-c11"><path d="M103097,3570 L103097,330 L113468,330 C114100,410 114558,1570 114618,2570 L114618,3070 L114498,3570 Z"/></clipPath>
+<clipPath id="siemens_s700-minneapolis-4car-e"><path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z"/></clipPath>
+<clipPath id="siemens_s700-minneapolis-4car-m"><path d="M12589,-200 L12589,-3558 L16153,-3558 L16153,-200 Z"/></clipPath>
 </defs>
-<rect x="11871" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="11871" y1="3370" x2="11871" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="11951" y1="3370" x2="11951" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12031" y1="3370" x2="12031" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12111" y1="3370" x2="12111" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12191" y1="3370" x2="12191" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="12271" y1="3370" x2="12271" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="16471" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="16471" y1="3370" x2="16471" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="16551" y1="3370" x2="16551" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="16631" y1="3370" x2="16631" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="16711" y1="3370" x2="16711" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="16791" y1="3370" x2="16791" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="16871" y1="3370" x2="16871" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="28292" y="2950" width="550" height="220" fill="#3a3a3a"/>
-<rect x="40613" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="40613" y1="3370" x2="40613" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="40693" y1="3370" x2="40693" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="40773" y1="3370" x2="40773" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="40853" y1="3370" x2="40853" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="40933" y1="3370" x2="40933" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="41013" y1="3370" x2="41013" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="45213" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="45213" y1="3370" x2="45213" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="45293" y1="3370" x2="45293" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="45373" y1="3370" x2="45373" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="45453" y1="3370" x2="45453" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="45533" y1="3370" x2="45533" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="45613" y1="3370" x2="45613" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="28642" y="2950" width="550" height="220" fill="#3a3a3a"/>
-<rect x="57034" y="2950" width="550" height="220" fill="#3a3a3a"/>
-<rect x="69355" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="69355" y1="3370" x2="69355" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="69435" y1="3370" x2="69435" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="69515" y1="3370" x2="69515" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="69595" y1="3370" x2="69595" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="69675" y1="3370" x2="69675" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="69755" y1="3370" x2="69755" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="73955" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="73955" y1="3370" x2="73955" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="74035" y1="3370" x2="74035" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="74115" y1="3370" x2="74115" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="74195" y1="3370" x2="74195" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="74275" y1="3370" x2="74275" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="74355" y1="3370" x2="74355" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="57384" y="2950" width="550" height="220" fill="#3a3a3a"/>
-<rect x="85776" y="2950" width="550" height="220" fill="#3a3a3a"/>
-<rect x="98097" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="98097" y1="3370" x2="98097" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="98177" y1="3370" x2="98177" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="98257" y1="3370" x2="98257" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="98337" y1="3370" x2="98337" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="98417" y1="3370" x2="98417" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="98497" y1="3370" x2="98497" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="102697" y="480" width="400" height="2890" fill="#444444"/>
-<line x1="102697" y1="3370" x2="102697" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="102777" y1="3370" x2="102777" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="102857" y1="3370" x2="102857" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="102937" y1="3370" x2="102937" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="103017" y1="3370" x2="103017" y2="480" stroke="#222222" stroke-width="18"/>
-<line x1="103097" y1="3370" x2="103097" y2="480" stroke="#222222" stroke-width="18"/>
-<rect x="86126" y="2950" width="550" height="220" fill="#3a3a3a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c0)">
-<rect x="250" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="250" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="1950" y="880" width="4221" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="4060" y1="880" x2="4060" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="7571" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<path d="M370,2720 C420,1570 868,480 1560,480 L1760,480 L1760,2720 Z" fill="#1f2a36"/>
-<rect x="250" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g transform="translate(0 0)">
+<rect x="2900.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3350.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3350.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="5250.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5250.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="13021.0" y="-760" width="2700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="13471.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="13471.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="15271.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15271.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="23042.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23492.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23492.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="25392.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="25392.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="11996" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M12081,-3480V-360M12166,-3480V-360M12251,-3480V-360M12336,-3480V-360M12421,-3480V-360M12506,-3480V-360" stroke="#222222" stroke-width="18"/>
+<rect x="16153" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M16238,-3480V-360M16323,-3480V-360M16408,-3480V-360M16493,-3480V-360M16578,-3480V-360M16663,-3480V-360" stroke="#222222" stroke-width="18"/>
+<g>
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
 </g>
-<path d="M470,3570 L350,3070 L350,2570 C410,1570 868,410 1500,330 L11871,330 L11871,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="3350" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="6221" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="6261" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="6911" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="6871" y1="3474" x2="6871" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="6161" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="9821" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="9861" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="10511" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="10471" y1="3474" x2="10471" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="9761" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="1670" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2100" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="2100" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="4000" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="4000" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c1)">
-<rect x="12171" y="330" width="4400" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="12171" y="2870" width="4400" height="700" fill="#FFD200"/>
-<rect x="12521" y="880" width="3700" height="1740" rx="80" fill="#1f2a36"/>
-<line x1="14371" y1="880" x2="14371" y2="2620" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="12171" y="3370" width="4400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 </g>
-<path d="M12271,3570 L12271,330 L16471,330 L16471,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="13471" y="210" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M13771,210 L15371,120 L14171,40 M13371,30 L15671,30" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="13041" y="3110" width="2660" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="13471" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="13471" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="15271" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="15271" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c2)">
-<rect x="16771" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="16771" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="19171" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<rect x="22771" y="880" width="4021" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="24782" y1="880" x2="24782" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<path d="M28372,2720 C28322,1570 27874,480 27182,480 L26982,480 L26982,2720 Z" fill="#1f2a36"/>
-<rect x="16771" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g transform="translate(28742 0) scale(-1 1)">
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
 </g>
-<path d="M16871,3570 L16871,330 L27242,330 C27874,410 28332,1570 28392,2570 L28392,3070 L28272,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="17671" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="17621" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="17661" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="18311" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="18271" y1="3474" x2="18271" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="17561" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="21221" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="21261" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="21911" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="21871" y1="3474" x2="21871" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="21161" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="24312" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="24742" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="24742" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="26642" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="26642" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c3)">
-<rect x="28992" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="28992" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="30692" y="880" width="4221" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="32802" y1="880" x2="32802" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="36313" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<path d="M29112,2720 C29162,1570 29610,480 30302,480 L30502,480 L30502,2720 Z" fill="#1f2a36"/>
-<rect x="28992" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 </g>
-<path d="M29212,3570 L29092,3070 L29092,2570 C29152,1570 29610,410 30242,330 L40613,330 L40613,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="32092" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="34963" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="35003" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="35653" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="35613" y1="3474" x2="35613" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="34903" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="38563" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="38603" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="39253" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="39213" y1="3474" x2="39213" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="38503" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="30412" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="30842" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="30842" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="32742" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="32742" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c4)">
-<rect x="40913" y="330" width="4400" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="40913" y="2870" width="4400" height="700" fill="#FFD200"/>
-<rect x="41263" y="880" width="3700" height="1740" rx="80" fill="#1f2a36"/>
-<line x1="43113" y1="880" x2="43113" y2="2620" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="40913" y="3370" width="4400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#siemens_s700-minneapolis-4car-m)">
+<rect x="12500" y="-3700" width="3800" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="12500" y="-2750" width="3800" height="1700" fill="#0053a0"/>
+<rect x="12500" y="-480" width="3800" height="280" fill="#3a3a3a"/>
 </g>
-<path d="M41013,3570 L41013,330 L45213,330 L45213,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="42213" y="210" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M42513,210 L44113,120 L42913,40 M42113,30 L44413,30" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="41783" y="3110" width="2660" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="42213" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="42213" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="44013" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="44013" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c5)">
-<rect x="45513" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="45513" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="47913" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<rect x="51513" y="880" width="4021" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="53524" y1="880" x2="53524" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<path d="M57114,2720 C57064,1570 56616,480 55924,480 L55724,480 L55724,2720 Z" fill="#1f2a36"/>
-<rect x="45513" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="12813" y="-2559" width="3116" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="14371" x2="14371" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<path d="M12589,-200 L12589,-3558 L16153,-3558 L16153,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2900" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="16950" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="13500" y="-3630" width="2450" height="72" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M15750,-3630 L13800,-3720 L15700,-3780" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="15100" y="-3820" width="900" height="40" fill="#222222"/>
 </g>
-<path d="M45613,3570 L45613,330 L55984,330 C56616,410 57074,1570 57134,2570 L57134,3070 L57014,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="46413" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="46363" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="46403" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="47053" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="47013" y1="3474" x2="47013" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="46303" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="49963" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="50003" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="50653" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="50613" y1="3474" x2="50613" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="49903" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="53054" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="53484" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="53484" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="55384" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="55384" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c6)">
-<rect x="57734" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="57734" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="59434" y="880" width="4221" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="61544" y1="880" x2="61544" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="65055" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<path d="M57854,2720 C57904,1570 58352,480 59044,480 L59244,480 L59244,2720 Z" fill="#1f2a36"/>
-<rect x="57734" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g transform="translate(28742 0)">
+<rect x="2900.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3350.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3350.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="5250.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5250.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="13021.0" y="-760" width="2700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="13471.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="13471.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="15271.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15271.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="23042.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23492.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23492.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="25392.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="25392.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="11996" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M12081,-3480V-360M12166,-3480V-360M12251,-3480V-360M12336,-3480V-360M12421,-3480V-360M12506,-3480V-360" stroke="#222222" stroke-width="18"/>
+<rect x="16153" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M16238,-3480V-360M16323,-3480V-360M16408,-3480V-360M16493,-3480V-360M16578,-3480V-360M16663,-3480V-360" stroke="#222222" stroke-width="18"/>
+<g>
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
 </g>
-<path d="M57954,3570 L57834,3070 L57834,2570 C57894,1570 58352,410 58984,330 L69355,330 L69355,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="60834" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="63705" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="63745" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="64395" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="64355" y1="3474" x2="64355" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="63645" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="67305" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="67345" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="67995" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="67955" y1="3474" x2="67955" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="67245" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="59154" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="59584" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="59584" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="61484" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="61484" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c7)">
-<rect x="69655" y="330" width="4400" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="69655" y="2870" width="4400" height="700" fill="#FFD200"/>
-<rect x="70005" y="880" width="3700" height="1740" rx="80" fill="#1f2a36"/>
-<line x1="71855" y1="880" x2="71855" y2="2620" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="69655" y="3370" width="4400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 </g>
-<path d="M69755,3570 L69755,330 L73955,330 L73955,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="70955" y="210" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M71255,210 L72855,120 L71655,40 M70855,30 L73155,30" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="70525" y="3110" width="2660" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="70955" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="70955" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="72755" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="72755" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c8)">
-<rect x="74255" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="74255" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="76655" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<rect x="80255" y="880" width="4021" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="82266" y1="880" x2="82266" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<path d="M85856,2720 C85806,1570 85358,480 84666,480 L84466,480 L84466,2720 Z" fill="#1f2a36"/>
-<rect x="74255" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g transform="translate(28742 0) scale(-1 1)">
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
 </g>
-<path d="M74355,3570 L74355,330 L84726,330 C85358,410 85816,1570 85876,2570 L85876,3070 L85756,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="75155" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="75105" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="75145" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="75795" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="75755" y1="3474" x2="75755" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="75045" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="78705" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="78745" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="79395" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="79355" y1="3474" x2="79355" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="78645" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="81796" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="82226" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="82226" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="84126" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="84126" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c9)">
-<rect x="86476" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="86476" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="88176" y="880" width="4221" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="90286" y1="880" x2="90286" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="93797" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<path d="M86596,2720 C86646,1570 87094,480 87786,480 L87986,480 L87986,2720 Z" fill="#1f2a36"/>
-<rect x="86476" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 </g>
-<path d="M86696,3570 L86576,3070 L86576,2570 C86636,1570 87094,410 87726,330 L98097,330 L98097,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="89576" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="92447" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="92487" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="93137" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="93097" y1="3474" x2="93097" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="92387" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="96047" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="96087" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="96737" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="96697" y1="3474" x2="96697" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="95987" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="87896" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="88326" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="88326" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="90226" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="90226" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c10)">
-<rect x="98397" y="330" width="4400" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="98397" y="2870" width="4400" height="700" fill="#FFD200"/>
-<rect x="98747" y="880" width="3700" height="1740" rx="80" fill="#1f2a36"/>
-<line x1="100597" y1="880" x2="100597" y2="2620" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<rect x="98397" y="3370" width="4400" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#siemens_s700-minneapolis-4car-m)">
+<rect x="12500" y="-3700" width="3800" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="12500" y="-2750" width="3800" height="1700" fill="#0053a0"/>
+<rect x="12500" y="-480" width="3800" height="280" fill="#3a3a3a"/>
 </g>
-<path d="M98497,3570 L98497,330 L102697,330 L102697,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="99697" y="210" width="1800" height="120" fill="#9aa0a6"/>
-<path d="M99997,210 L101597,120 L100397,40 M99597,30 L101897,30" fill="none" stroke="#222222" stroke-width="50"/>
-<rect x="99267" y="3110" width="2660" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="99697" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="99697" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="101497" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="101497" cy="3540" r="122" fill="#8a8a8a"/>
-<g clip-path="url(#siemens_s700-minneapolis-4car-c11)">
-<rect x="102997" y="330" width="11721" height="3340" class="line-colour" fill="#D0D3D4"/>
-<rect x="102997" y="2870" width="11721" height="700" fill="#FFD200"/>
-<rect x="105397" y="880" width="2200" height="1740" rx="80" fill="#1f2a36"/>
-<rect x="108997" y="880" width="4021" height="1440" rx="80" fill="#1f2a36"/>
-<line x1="111008" y1="880" x2="111008" y2="2320" class="line-colour-stroke" stroke="#D0D3D4" stroke-width="70"/>
-<path d="M114598,2720 C114548,1570 114100,480 113408,480 L113208,480 L113208,2720 Z" fill="#1f2a36"/>
-<rect x="102997" y="3370" width="11721" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="12813" y="-2559" width="3116" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="14371" x2="14371" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<path d="M12589,-200 L12589,-3558 L16153,-3558 L16153,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2900" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="16950" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="13500" y="-3630" width="2450" height="72" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M15750,-3630 L13800,-3720 L15700,-3780" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="15100" y="-3820" width="900" height="40" fill="#222222"/>
 </g>
-<path d="M103097,3570 L103097,330 L113468,330 C114100,410 114558,1570 114618,2570 L114618,3070 L114498,3570 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="103897" y="190" width="7721" height="140" rx="100" fill="#9aa0a6"/>
-<rect x="103847" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="103887" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="104537" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="104497" y1="3474" x2="104497" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="103787" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="107447" y="1424" width="1300" height="2050" fill="#3a4656"/>
-<rect x="107487" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="108137" y="1464" width="570" height="1970" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="108097" y1="3474" x2="108097" y2="1424" stroke="#111111" stroke-width="25"/>
-<rect x="107387" y="3434" width="1420" height="40" fill="#e8b400"/>
-<rect x="110538" y="3110" width="2760" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="110968" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="110968" cy="3540" r="122" fill="#8a8a8a"/>
-<circle cx="112868" cy="3540" r="315" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
-<circle cx="112868" cy="3540" r="122" fill="#8a8a8a"/>
-</svg>
+<g transform="translate(57484 0)">
+<rect x="2900.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3350.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3350.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="5250.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5250.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="13021.0" y="-760" width="2700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="13471.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="13471.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="15271.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15271.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="23042.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23492.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23492.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="25392.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="25392.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="11996" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M12081,-3480V-360M12166,-3480V-360M12251,-3480V-360M12336,-3480V-360M12421,-3480V-360M12506,-3480V-360" stroke="#222222" stroke-width="18"/>
+<rect x="16153" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M16238,-3480V-360M16323,-3480V-360M16408,-3480V-360M16493,-3480V-360M16578,-3480V-360M16663,-3480V-360" stroke="#222222" stroke-width="18"/>
+<g>
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
+</g>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</g>
+<g transform="translate(28742 0) scale(-1 1)">
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
+</g>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</g>
+<g clip-path="url(#siemens_s700-minneapolis-4car-m)">
+<rect x="12500" y="-3700" width="3800" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="12500" y="-2750" width="3800" height="1700" fill="#0053a0"/>
+<rect x="12500" y="-480" width="3800" height="280" fill="#3a3a3a"/>
+</g>
+<rect x="12813" y="-2559" width="3116" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="14371" x2="14371" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<path d="M12589,-200 L12589,-3558 L16153,-3558 L16153,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2900" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="16950" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="13500" y="-3630" width="2450" height="72" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M15750,-3630 L13800,-3720 L15700,-3780" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="15100" y="-3820" width="900" height="40" fill="#222222"/>
+</g>
+<g transform="translate(86226 0)">
+<rect x="2900.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3350.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3350.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="5250.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5250.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="13021.0" y="-760" width="2700" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="13471.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="13471.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="15271.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15271.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="23042.0" y="-760" width="2800" height="520" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23492.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23492.0" cy="-330" r="120" fill="#8a8a8a"/>
+<circle cx="25392.0" cy="-330" r="330" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="25392.0" cy="-330" r="120" fill="#8a8a8a"/>
+<rect x="11996" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M12081,-3480V-360M12166,-3480V-360M12251,-3480V-360M12336,-3480V-360M12421,-3480V-360M12506,-3480V-360" stroke="#222222" stroke-width="18"/>
+<rect x="16153" y="-3480" width="593" height="3120" fill="#444444"/>
+<path d="M16238,-3480V-360M16323,-3480V-360M16408,-3480V-360M16493,-3480V-360M16578,-3480V-360M16663,-3480V-360" stroke="#222222" stroke-width="18"/>
+<g>
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
+</g>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</g>
+<g transform="translate(28742 0) scale(-1 1)">
+<g clip-path="url(#siemens_s700-minneapolis-4car-e)">
+<rect x="0" y="-3700" width="12100" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="0" y="-2750" width="12100" height="1700" fill="#0053a0"/>
+<rect x="0" y="-3700" width="2384" height="3600" fill="#0053a0"/>
+<path d="M0,-3700 H3400 C3050,-3470 2700,-3330 2200,-3250 L0,-3250 Z" fill="#ffd200"/>
+<rect x="0" y="-1050" width="5000" height="570" fill="#ffd200"/>
+<path d="M2384,-3558 H5900 V-2750 H2384 Z" fill="#ffd200"/>
+<rect x="0" y="-480" width="12100" height="280" fill="#3a3a3a"/>
+<path d="M1560,-1570 C1420,-1950 1480,-2600 1760,-2853 L2200,-2853 L2200,-1570 Z" fill="#1f2a36"/>
+</g>
+<line x1="2384" x2="2384" y1="-3558" y2="-200" stroke="#1f2933" stroke-width="20"/>
+<path d="M480,-400 L0,-400 L0,-560 L480,-560" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2909" y="-2559" width="2440" height="1037" rx="50" fill="#1f2a36"/>
+<line x1="4241" x2="4241" y1="-2559" y2="-1522" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="5953" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="5973" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6143" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="6736.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6906.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="6736.5" x2="6736.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="5953" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="7643" y="-2559" width="1768" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="8527" x2="8527" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<rect x="9489" y="-2570" width="1567" height="2214" fill="#3a4656"/>
+<rect x="9509" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9679" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<rect x="10272.5" y="-2550" width="763.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10442.5" y="-2380" width="423.5" height="1250" rx="40" fill="#1f2a36"/>
+<line x1="10272.5" x2="10272.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
+<rect x="9489" y="-396" width="1567" height="40" fill="#e8b400"/>
+<rect x="11112" y="-2559" width="660" height="1406" rx="50" fill="#1f2a36"/>
+<path d="M820,-200 L480,-400 L480,-900 L650,-1290 C800,-2300 900,-2950 1100,-3245 C1450,-3500 1850,-3558 2384,-3558 L11996,-3558 L11996,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</g>
+<g clip-path="url(#siemens_s700-minneapolis-4car-m)">
+<rect x="12500" y="-3700" width="3800" height="3600" class="line-colour" fill="#d0d3d4"/>
+<rect x="12500" y="-2750" width="3800" height="1700" fill="#0053a0"/>
+<rect x="12500" y="-480" width="3800" height="280" fill="#3a3a3a"/>
+</g>
+<rect x="12813" y="-2559" width="3116" height="1406" rx="50" fill="#1f2a36"/>
+<line x1="14371" x2="14371" y1="-2559" y2="-1153" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
+<path d="M12589,-200 L12589,-3558 L16153,-3558 L16153,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2900" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="16950" y="-3640" width="8900" height="82" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="13500" y="-3630" width="2450" height="72" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<path d="M15750,-3630 L13800,-3720 L15700,-3780" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="15100" y="-3820" width="900" height="40" fill="#222222"/>
+</g>
+</g></svg>
