@@ -323,10 +323,10 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     const h = await openWith(api, drafts);
     act(() => h.result.current.takeTheirs());
     await waitFor(() => expect(h.result.current.discarded).toHaveLength(1));
-    expect(drafts.dropped.get("discarded:p1/railway")).toMatchObject({ doc: { stations: ["mine"] } });
+    expect([...drafts.dropped.values()]).toMatchObject([{ kind: "railway", doc: { stations: ["mine"] } }]);
     expect(h.result.current.status).toBe("saved");
 
-    act(() => h.result.current.bringBack("railway"));
+    act(() => h.result.current.bringBack(h.result.current.discarded[0]!));
     expect(h.result.current.doc("railway")).toEqual({ stations: ["mine"] });
     expect(h.result.current.discarded).toHaveLength(0);
     await waitFor(() => expect(store.railway).toMatchObject({ version: 7, doc: { stations: ["mine"] } }));
@@ -342,7 +342,7 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     await drafts.putDiscarded("p1", { kind: "depots", doc: {}, at: Date.now() - 3600 * 1000 });
     const h = await openWith(api, drafts);
     await waitFor(() => expect(h.result.current.discarded.map((d) => d.kind)).toEqual(["depots"]));
-    expect(drafts.dropped.has("discarded:p1/railway")).toBe(false);
+    expect([...drafts.dropped.values()].map((d) => d.kind)).toEqual(["depots"]);
   });
 
   it("leaves another open tab's changes alone, and keeps its own apart", async () => {
@@ -383,12 +383,25 @@ describe("unsaved changes kept on this device (#136.2)", () => {
       tab: "tab-1",
     });
     await drafts.put("p1", { kind: "railway", doc: { stations: ["new"] }, baseVersion: 4, at: now - 1000 });
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: ["oldest"] },
+      baseVersion: 4,
+      at: now - 20 * 24 * 3600 * 1000,
+      tab: "tab-0",
+    });
+    // Dropped with Use theirs earlier: kept beside the others.
+    await drafts.putDiscarded("p1", { kind: "railway", doc: { stations: ["dropped"] }, at: now - 3600_000 });
     const h = await openWith(api, drafts);
     expect(h.result.current.restored).toBe(1);
     expect(h.result.current.doc("railway")).toEqual({ stations: ["new"] });
     await waitFor(() => expect(store.railway?.doc).toEqual({ stations: ["new"] }));
-    await waitFor(() => expect(h.result.current.discarded).toHaveLength(1));
-    expect(h.result.current.discarded[0]).toMatchObject({ doc: { stations: ["old"] } });
+    await waitFor(() => expect(h.result.current.discarded).toHaveLength(3));
+    expect(h.result.current.discarded.map((d) => (d.doc as { stations: string[] }).stations[0])).toEqual([
+      "old",
+      "oldest",
+      "dropped",
+    ]);
     await waitFor(() => expect(drafts.all.size).toBe(0));
   });
 
@@ -424,5 +437,34 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     await act(() => vi.advanceTimersByTimeAsync(3000));
     expect(h.result.current.status).toBe("saved");
     expect(h.result.current.keptOnDevice).toBe(true);
+  });
+
+  it("without Web Locks, takes over another tab's changes only once they are 10 minutes old", async () => {
+    const { api } = fakeApi({
+      railway: drawing("railway", { stations: [] }, 4),
+      depots: drawing("depots", { depots: [] }, 2),
+    });
+    const drafts = memoryDrafts("tab-2");
+    drafts.others = null;
+    const now = Date.now();
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: [1] },
+      baseVersion: 4,
+      at: now - 1000,
+      tab: "tab-1",
+    });
+    await drafts.put("p1", {
+      kind: "depots",
+      doc: { depots: [1] },
+      baseVersion: 2,
+      at: now - 3600_000,
+      tab: "tab-0",
+    });
+    const h = await openWith(api, drafts);
+    expect(h.result.current.restored).toBe(1);
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    expect(h.result.current.doc("depots")).toEqual({ depots: [1] });
+    expect(drafts.all.has("p1/railway@tab-1")).toBe(true);
   });
 });

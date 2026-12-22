@@ -288,14 +288,15 @@ describe("the save symbol", () => {
 
   it("offers to bring back changes dropped with Use theirs", () => {
     const at = new Date(2026, 11, 22, 9, 15).getTime();
-    const drawings = fakeDrawings({ discarded: [{ kind: "railway", doc: {}, at }] });
+    const dropped = { kind: "railway" as const, doc: {}, at };
+    const drawings = fakeDrawings({ discarded: [dropped] });
     render(
       <SaveStatus drawings={drawings} link="up" downSince={null} online onRetry={() => {}} pulse={null} />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Saved" }));
     const back = screen.getByRole("menuitem", { name: /^Bring back: railway \(/ });
     fireEvent.click(back);
-    expect(drawings.bringBack).toHaveBeenCalledWith("railway");
+    expect(drawings.bringBack).toHaveBeenCalledWith(dropped);
     expect(screen.queryByTestId("save-details")).toBeNull();
   });
 

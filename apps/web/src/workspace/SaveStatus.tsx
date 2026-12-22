@@ -191,7 +191,7 @@ export function SaveStatus({
                 time: savedWhen(new Date(d.at).toISOString(), language),
               }),
               run: () => {
-                drawings.bringBack(d.kind);
+                drawings.bringBack(d);
                 setAt(null);
               },
             }))}
@@ -297,8 +297,14 @@ function SaveDetails({
           <div id="save-discarded" className="caps px-3 pt-2 pb-1 text-sm">
             {t("save.discarded")}
           </div>
-          {discarded.map((d) => (
-            <button key={d.label} type="button" role="menuitem" className="menu-item" onClick={d.run}>
+          {discarded.map((d, i) => (
+            <button
+              key={`${i}:${d.label}`}
+              type="button"
+              role="menuitem"
+              className="menu-item"
+              onClick={d.run}
+            >
               {d.label}
             </button>
           ))}

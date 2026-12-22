@@ -564,12 +564,6 @@ export function useDrawings(
             store?.remove(projectId, draft.kind, draft.tab).catch(() => undefined);
             continue;
           }
-          // A draft of a tab that is gone becomes this tab's: kept under this tab before the other is removed.
-          if (store && draft.tab !== store.tab)
-            void store
-              .put(projectId, { ...draft, tab: store.tab })
-              .then(() => store.remove(projectId, draft.kind, draft.tab))
-              .catch(() => undefined);
           back++;
           const server = all[draft.kind];
           if ((server?.version ?? null) === draft.baseVersion) {
@@ -738,14 +732,14 @@ export function useDrawings(
      * Purpose: bring back the changes of a kind dropped with Use theirs: they replace the drawing (as a change that
      * can be undone, and the version they replace stays in the version history) and are forgotten on this device.
      */
-    bringBack: (kind: DrawingKind) => {
-      const d = discarded.find((x) => x.kind === kind);
-      if (!d || !live.current.editable || entries.current.get(kind)?.clash !== undefined) return;
+    bringBack: (d: DiscardedDraft) => {
+      const kind = d.kind;
+      if (!live.current.editable || entries.current.get(kind)?.clash !== undefined) return;
       if (UNDOABLE.has(kind)) record(kind, d.doc);
       apply(kind, d.doc);
       entry(kind).generation++;
-      setDiscarded((all) => all.filter((x) => x.kind !== kind));
-      live.current.drafts?.removeDiscarded(projectId, kind).catch(() => undefined);
+      setDiscarded((all) => all.filter((x) => x !== d));
+      live.current.drafts?.removeDiscarded(projectId, d).catch(() => undefined);
       tick();
     },
     /** Whether this tab's unsaved changes are kept on this device (false: the device refused them, or has no room). */
@@ -772,7 +766,7 @@ export function useDrawings(
         const d: DiscardedDraft = { kind, doc: e.doc, at: Date.now() };
         const mine = session.current;
         store.putDiscarded(projectId, d).then(
-          () => session.current === mine && setDiscarded((all) => [...all.filter((x) => x.kind !== kind), d]),
+          () => session.current === mine && setDiscarded((all) => [...all, d]),
           () => undefined,
         );
       }
@@ -793,35 +787,64 @@ export function useDrawings(
 
 export type Drawings = ReturnType<typeof useDrawings>;
 
+/** Without Web Locks, another tab's draft counts as left only once it is this old, ms (10 minutes). */
+const LEFT_WITHOUT_LOCKS_MS = 10 * 60 * 1000;
+/** At most this many dropped changes of one kind are kept. */
+const MAX_DISCARDED_PER_KIND = 3;
+
 /**
- * Purpose: the drafts of a project this tab should bring back: its own, and those of tabs that are closed (or
- * crashed). Drafts of another open tab are left to it. When closed tabs left more than one draft of a kind, the
- * newest comes back and the others are kept as discarded changes, to bring back by hand.
+ * Purpose: the drafts of a project this tab brings back: its own, and those of tabs that are closed (or crashed),
+ * which it takes over (kept under this tab, then removed from the closed one) while no other tab does the same.
+ * Drafts of another open tab are left to it. When closed tabs left more than one draft of a kind, the newest comes
+ * back and the others are kept as dropped changes, to bring back by hand. Without Web Locks, another tab's draft
+ * counts as left once it is 10 minutes old.
  */
 async function leftDrafts(store: DraftStore, projectId: string): Promise<LocalDraft[]> {
-  const [all, open] = await Promise.all([store.list(projectId), store.openTabs()]);
-  const left = all.filter((d) => d.tab === store.tab || !d.tab || !open?.has(d.tab));
-  const newest = new Map<DrawingKind, LocalDraft>();
-  for (const d of [...left].sort((a, b) => b.at - a.at)) {
-    if (!newest.has(d.kind)) {
-      newest.set(d.kind, d);
-      continue;
+  return store.exclusive(projectId, async () => {
+    const [all, open] = await Promise.all([store.list(projectId), store.openTabs()]);
+    const now = Date.now();
+    const left = all.filter(
+      (d) => d.tab === store.tab || !d.tab || (open ? !open.has(d.tab) : now - d.at > LEFT_WITHOUT_LOCKS_MS),
+    );
+    const newest = new Map<DrawingKind, LocalDraft>();
+    // A draft is removed only once its copy is kept: a device that refuses the copy keeps the draft as it was.
+    let shift = 0;
+    for (const d of [...left].sort((a, b) => b.at - a.at)) {
+      if (!newest.has(d.kind)) {
+        const mine = { ...d, tab: store.tab };
+        const taken =
+          d.tab === store.tab ||
+          (await store.put(projectId, mine).then(
+            () => store.remove(projectId, d.kind, d.tab).then(() => true),
+            () => false,
+          ));
+        newest.set(d.kind, taken ? mine : d);
+        continue;
+      }
+      // Kept as of now (with a different ms each, as the key needs), for the 7 days dropped changes are kept.
+      await store
+        .putDiscarded(projectId, { kind: d.kind, doc: d.doc, at: now - shift++ })
+        .then(() => store.remove(projectId, d.kind, d.tab))
+        .catch(() => undefined);
     }
-    await store
-      .putDiscarded(projectId, { kind: d.kind, doc: d.doc, at: d.at })
-      .then(() => store.remove(projectId, d.kind, d.tab))
-      .catch(() => undefined);
-  }
-  return [...newest.values()];
+    return [...newest.values()];
+  });
 }
 
-/** Purpose: the changes dropped with Use theirs that are still kept; older ones are forgotten. */
+/** Purpose: the dropped changes still kept; those older than 7 days, and beyond 3 of a kind, are forgotten. */
 async function keptDiscarded(store: DraftStore, projectId: string): Promise<DiscardedDraft[]> {
-  const all = await store.discarded(projectId);
+  const all = [...(await store.discarded(projectId))].sort((a, b) => b.at - a.at);
   const now = Date.now();
-  for (const d of all)
-    if (now - d.at > DISCARDED_MAX_AGE_MS) store.removeDiscarded(projectId, d.kind).catch(() => undefined);
-  return all.filter((d) => now - d.at <= DISCARDED_MAX_AGE_MS);
+  const perKind = new Map<DrawingKind, number>();
+  const kept: DiscardedDraft[] = [];
+  for (const d of all) {
+    const n = (perKind.get(d.kind) ?? 0) + 1;
+    perKind.set(d.kind, n);
+    if (now - d.at > DISCARDED_MAX_AGE_MS || n > MAX_DISCARDED_PER_KIND)
+      store.removeDiscarded(projectId, d).catch(() => undefined);
+    else kept.push(d);
+  }
+  return kept;
 }
 
 /** The device's draft store, opened once. */
