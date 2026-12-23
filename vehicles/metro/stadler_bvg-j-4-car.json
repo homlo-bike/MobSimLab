@@ -43,6 +43,20 @@
       "wp-bvg-class-j"
     ]
   },
+  "weightEmpty": {
+    "value": 106.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle's 64.2 m; the range uses the lowest and highest of them.",
+    "low": 88.8,
+    "central": 106.4,
+    "high": 126.8,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 950,
     "unit": "mm",
@@ -129,6 +143,20 @@
     ],
     "rationale": "110 seats plus 353 standing places."
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -139,13 +167,28 @@
     ]
   },
   "power": {
-    "value": 1200,
+    "value": 1320,
     "unit": "kW",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-bvg-class-j"
-    ]
+      "stadler-rail-ag-metro-j-for-bvg-data-sheet"
+    ],
+    "rationale": "Traction motor power 1,320 kW for the four-car unit (660 kW for the two-car); replaces the 1,200 kW from Wikipedia."
+  },
+  "maxAcceleration": {
+    "value": 1.14,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14)) 1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore MRT)) 1.0); the range is the lowest and highest of them.",
+    "low": 0.89,
+    "central": 1.14,
+    "high": 1.35,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "third-rail",
@@ -182,13 +225,26 @@
       "wp-bvg-class-j"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Framework agreement for up to 1,500 Berlin U-Bahn cars (J large-profile and JK small-profile) incl. spares",
+      "value": 3000000000,
+      "currency": "EUR",
+      "priceBaseYear": 2020,
+      "region": "Germany",
+      "note": "Nominal framework value announced 20 March 2020, covering up to 1,500 cars of both series plus spares supply over 32 years; not a firm order and not specific to the 4-car J units. BVG and Berlin Senate pages with call-off values were unreachable (bvg.de, berlin.de blocked); a later third call-off of 166 J cars for EUR 313m is reported on Wikipedia but not verified at a primary source.",
+      "sources": [
+        "railway-gazette-inte-stadler-wins-3bn-berlin-u-bahn-car-order"
+      ]
+    }
+  ],
   "livery": {
     "operator": "BVG",
     "primary": "#F0D722",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "stadlerrail-com-bvg"
+      "stadler-rail-ag-metro-j-for-bvg-data-sheet"
     ],
     "rationale": "approximation of BVG yellow as on the photo in Stadler's BVG J type sheet"
   },

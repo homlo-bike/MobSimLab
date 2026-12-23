@@ -52,6 +52,20 @@
       "wp-new-taipei-metro-c610"
     ]
   },
+  "floorHeight": {
+    "value": 1100,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1100,
+    "high": 1200,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -139,6 +153,20 @@
     "sources": [
       "wp-new-taipei-metro-c610"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 90,
