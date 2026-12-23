@@ -144,6 +144,91 @@ export class SharedDataStore {
     void this.sweep();
   }
 
+  /**
+   * Purpose: change answers kept for this project alone: `update` gets the project's copies for `keys` (absent where
+   * it has none) and returns what to keep. Each is stored under a key no tool asks for (`project/<id>/<key>`, as an
+   * imported file's are `file/<id>/<key>`), so `adopt` never hands it to another project, and the copy it replaces
+   * is removed once nothing points at it, so an answer kept again and again leaves one copy, not one a time. The
+   * read and the write are one transaction under a lock on the project and kind, so two changes at once (in this
+   * process or another) both keep theirs. Output: whether they were kept; a failing store changes nothing.
+   */
+  async keepOwn(
+    projectId: string,
+    kind: ProjectSharedKind,
+    keys: readonly string[],
+    update: (now: Map<string, string>) => [string, string][],
+  ): Promise<boolean> {
+    if (!this.db || keys.length === 0) return false;
+    const own = `project/${projectId}/`;
+    const file = `file/${projectId}/`;
+    const all = [...new Set(keys)];
+    try {
+      await this.db.transaction().execute(async (tx) => {
+        await sql`SELECT pg_advisory_xact_lock(hashtext(${`keep-own:${kind}:${projectId}`}))`.execute(tx);
+        const before: { id: string; key: string; body: Buffer }[] = [];
+        for (let i = 0; i < all.length; i += ARRAY_BATCH) {
+          const part = all.slice(i, i + ARRAY_BATCH);
+          const rows = await sql<{ id: string; key: string; body: Buffer }>`
+            SELECT u.shared_id AS id, u.key, s.body
+            FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+            WHERE u.project_id = ${projectId}::uuid AND u.kind = ${kind} AND u.key = any(${part}::text[])`.execute(
+            tx,
+          );
+          before.push(...rows.rows);
+        }
+        // Once, with every copy read: what it returns is all that is written.
+        const entries = [
+          ...new Map(update(new Map(before.map((r) => [r.key, r.body.toString("utf8")])))).entries(),
+        ];
+        for (let i = 0; i < entries.length; i += ARRAY_BATCH) {
+          const part = entries.slice(i, i + ARRAY_BATCH);
+          const rows = await sql<{ id: string; key: string }>`
+            INSERT INTO geo.shared_data (kind, key, body)
+            SELECT ${kind}, ${own} || e.key, convert_to(e.body, 'UTF8')
+            FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
+            RETURNING id, key`.execute(tx);
+          await this.point(
+            projectId,
+            kind,
+            rows.rows.map((r) => [r.key.slice(own.length), r.id]),
+            tx,
+          );
+        }
+        // The copies replaced: only this project's own, and only once nothing points at them any more.
+        const written = new Set(entries.map(([k]) => k));
+        const replaced = before.filter((r) => written.has(r.key)).map((r) => r.id);
+        for (let i = 0; i < replaced.length; i += ARRAY_BATCH)
+          await sql`
+            DELETE FROM geo.shared_data s
+            WHERE s.id = any(${replaced.slice(i, i + ARRAY_BATCH)}::bigint[])
+              AND (left(s.key, ${own.length}) = ${own} OR left(s.key, ${file.length}) = ${file})
+              AND NOT EXISTS (SELECT 1 FROM project.data_use u WHERE u.shared_id = s.id)`.execute(tx);
+      });
+    } catch {
+      // Not kept this time; the tool fetches it again next time.
+      return false;
+    }
+    void this.sweep();
+    return true;
+  }
+
+  /**
+   * Purpose: stop the project pointing at its copies for `keys` (answers it now keeps another way). Copies nothing
+   * points at any more are removed by the hourly sweep. Side effects: deletes `project.data_use` rows.
+   */
+  async forget(projectId: string, kind: ProjectSharedKind, keys: readonly string[]): Promise<void> {
+    if (!this.db || keys.length === 0) return;
+    try {
+      for (let i = 0; i < keys.length; i += ARRAY_BATCH)
+        await sql`
+          DELETE FROM project.data_use
+          WHERE project_id = ${projectId}::uuid AND kind = ${kind}
+            AND key = any(${keys.slice(i, i + ARRAY_BATCH)}::text[])`.execute(this.db);
+    } catch {
+      // Left as they are: still read, and forgotten next time.
+    }
+  }
+
   /** Purpose: the GLO-30 byte ranges as a store for the Copernicus client; held for every project. */
   glo30(): RangeStore {
     return {
@@ -179,15 +264,20 @@ export class SharedDataStore {
     };
   }
 
-  private async point(projectId: string, kind: ProjectSharedKind, ids: [string, string][]): Promise<void> {
-    if (!this.db || ids.length === 0) return;
+  private async point(
+    projectId: string,
+    kind: ProjectSharedKind,
+    ids: [string, string][],
+    db: Database | undefined = this.db,
+  ): Promise<void> {
+    if (!db || ids.length === 0) return;
     for (let i = 0; i < ids.length; i += ARRAY_BATCH) {
       const part = ids.slice(i, i + ARRAY_BATCH);
       await sql`
         INSERT INTO project.data_use (project_id, kind, key, shared_id)
         SELECT ${projectId}::uuid, ${kind}, e.key, e.shared_id
         FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, id]) => id)}::bigint[]) AS e (key, shared_id)
-        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id`.execute(this.db);
+        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id`.execute(db);
     }
   }
 
