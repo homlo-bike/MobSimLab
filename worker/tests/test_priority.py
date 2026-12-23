@@ -252,7 +252,9 @@ def test_every_tram_in_the_streets_calls_unless_the_junction_is_off() -> None:
     s.next["tram:4:0"] = ("J", 0, 90.0, "G")
     s.next["L0v0"] = ("J", 0, 90.0, "G")  # A bus of a line without priority does not call.
     p.step(s, 25.0, 0.5)
-    assert p.lights["J"].stats.calls == 1 and p.lights["J"].stats.extended == 1
+    # Kept apart from the lines' counts, which the lines' results compare with and without priority.
+    assert p.lights["J"].tram_stats.calls == 1 and p.lights["J"].tram_stats.extended == 1
+    assert p.stats() == {} and set(p.tram_stats()) == {"J"}
     # A tram taken out of the run (the railway took it back) is forgotten.
 
     class Gone(Exception):
@@ -264,7 +266,7 @@ def test_every_tram_in_the_streets_calls_unless_the_junction_is_off() -> None:
     s.TraCIException = Gone  # type: ignore[attr-defined]
     s.vehicle = SimpleNamespace(getNextTLS=gone)
     p.step(s, 25.5, 0.5)
-    assert not p.active
+    assert not p.active and "tram:4:0" not in p.rules
     # A junction set to off refuses the trams too.
     p = Priority([plan()], {}, {"J": Override(off=True)}, PriorityValues(), trams=True)
     s = FakeSumo()

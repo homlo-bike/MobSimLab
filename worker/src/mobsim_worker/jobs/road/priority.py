@@ -126,6 +126,8 @@ class _Light:
     resume: tuple[int, float] | None = None
     last_insert: float = -math.inf
     stats: LightStats = field(default_factory=LightStats)
+    #: What it did for the railway's trams, kept apart: the lines' results compare only the lines' priority.
+    tram_stats: LightStats = field(default_factory=LightStats)
 
 
 def _green(c: str) -> bool:
@@ -178,6 +180,10 @@ class Priority:
     def stats(self) -> dict[str, LightStats]:
         """What each light did, by traffic light id (only lights that were called)."""
         return {tl: lt.stats for tl, lt in self.lights.items() if lt.stats.calls}
+
+    def tram_stats(self) -> dict[str, LightStats]:
+        """What each light did for the railway's trams, by traffic light id (only lights they called)."""
+        return {tl: lt.tram_stats for tl, lt in self.lights.items() if lt.tram_stats.calls}
 
     def _light(self, libsumo: Any, tl: str) -> _Light:
         lt = self.lights.get(tl)
@@ -234,8 +240,10 @@ class Priority:
             try:
                 nxt = libsumo.vehicle.getNextTLS(vid)
             except libsumo.TraCIException:
-                self.active.discard(vid)  # Taken out of the run (a tram the railway took back).
+                # Taken out of the run (a tram the railway took back): removed vehicles never arrive.
+                self.active.discard(vid)
                 self._calling.pop(vid, None)
+                self.rules.pop(vid, None)
                 continue
             if not nxt:
                 continue
@@ -250,14 +258,23 @@ class Priority:
             if line.late_only and self._late(libsumo, vid) < self.values.late_s:
                 continue
             lt = self._light(libsumo, tl)
+            stats = lt.tram_stats if str(vid).startswith(TRAM_PREFIX) else lt.stats
             if self._calling.get(vid) != tl:
                 self._calling[vid] = tl
-                lt.stats.calls += 1
+                stats.calls += 1
             speed = max(2.0, float(libsumo.vehicle.getSpeed(vid)))
-            self._answer(libsumo, tl, lt, int(link), float(dist) / speed, rule.actions, t)
+            self._answer(libsumo, tl, lt, int(link), float(dist) / speed, rule.actions, t, stats)
 
     def _answer(
-        self, libsumo: Any, tl: str, lt: _Light, link: int, eta: float, actions: Iterable[str], t: float
+        self,
+        libsumo: Any,
+        tl: str,
+        lt: _Light,
+        link: int,
+        eta: float,
+        actions: Iterable[str],
+        t: float,
+        stats: LightStats,
     ) -> None:
         if lt.segments or lt.resume is not None:
             return
@@ -276,9 +293,9 @@ class Priority:
                 add = min(need, room)
                 libsumo.trafficlight.setPhaseDuration(tl, left + add)
                 if lt.extended_s == 0.0:
-                    lt.stats.extended += 1
+                    stats.extended += 1
                 lt.extended_s += add
-                lt.stats.extended_s += add
+                stats.extended_s += add
             return
         if state[link] in "yY" or not any(_green(c) for c in state):
             return
@@ -304,7 +321,7 @@ class Priority:
                 if keep < left - 0.5:
                     libsumo.trafficlight.setPhaseDuration(tl, keep)
                     lt.cut = True
-                    lt.stats.early += 1
+                    stats.early += 1
             return
         if "insert" in actions and t - lt.last_insert >= lt.cycle_s and "y" not in state:
             spent = float(libsumo.trafficlight.getSpentDuration(tl))
@@ -321,7 +338,7 @@ class Priority:
             lt.segments.append((back, t + 2 * y + self.values.insert_green_s))
             lt.resume = (phase, max(1.0, left))
             lt.last_insert = t
-            lt.stats.inserted += 1
+            stats.inserted += 1
             libsumo.trafficlight.setRedYellowGreenState(tl, yellow)
 
     def _advance(self, libsumo: Any, tl: str, lt: _Light, t: float) -> None:
