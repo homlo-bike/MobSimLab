@@ -3,17 +3,18 @@ import { giveWay } from "../src/give-way";
 
 describe("giving way on the API's thread", () => {
   it("lets other work through once the slice has passed, and not before", async () => {
-    const pause = giveWay(5);
+    // A slice far longer than the test needs, so a slow runner cannot pass it by accident.
+    const pause = giveWay(60_000);
     let ran = false;
     setImmediate(() => (ran = true));
-    // Within the slice: no turn of the event loop.
     await pause();
     expect(ran).toBe(false);
+    const soon = giveWay(5);
     const start = performance.now();
     while (performance.now() - start < 10) {
       // busy, as a long loop is
     }
-    await pause();
+    await soon();
     expect(ran).toBe(true);
   });
 
