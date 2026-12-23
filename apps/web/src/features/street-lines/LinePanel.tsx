@@ -3,7 +3,6 @@ import { streetCheckFix } from "./streetFixes";
 import { useEngineText } from "../../i18n/engine";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useState } from "react";
-import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/features";
 import { DayTypeChoice } from "../timetables/DayTypeChoice";
 import {
   type DayService,
@@ -38,13 +37,8 @@ import type { BrtLayout } from "./saved";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
 import type { LineView, LonLat, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
 import { AUTO_DEPOT, type FitProblem } from "../depots/model";
-import { withUnit } from "../../i18n/units";
-
-const KINDS: { id: PointKind; label: MessageKey; title: MessageKey }[] = [
-  { id: "via", label: "street.kind.via", title: "street.kind.viaTitle" },
-  { id: "stop", label: "street.kind.stop", title: "street.kind.stopTitle" },
-  { id: "end_stop", label: "street.kind.end_stop", title: "street.kind.endTitle" },
-];
+import { LinePoints } from "./LinePoints";
+import { clock, NumberField, Reliability, Section, seconds } from "./panelParts";
 
 const CHIP: Record<Severity, string> = {
   ok: "bg-emerald-700 text-white",
@@ -117,20 +111,6 @@ const SOURCE: Record<"timetable" | "assumed" | "mixed", MessageKey> = {
 /** Purpose: the label of a severity chip in the current language. */
 const sevLabel = (t: Translate, s: Severity) => t(s === "warn" ? "severity.warning" : `severity.${s}`);
 
-/** Purpose: seconds with one decimal under a minute, else whole minutes and seconds. */
-function seconds(s: number): string {
-  if (s < 60) return withUnit(s.toFixed(1), "s");
-  const m = Math.floor(s / 60);
-  return `${withUnit(m, "min")} ${withUnit(Math.round(s - m * 60), "s")}`;
-}
-
-/** Purpose: clock time of seconds after midnight, "08:00". */
-function clock(s: number): string {
-  const h = Math.floor(s / 3600) % 24;
-  const m = Math.floor((s % 3600) / 60);
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-}
-
 interface Props {
   lineName: string;
   /** The saved line's id, for its scenarios; absent while the line is not saved yet. */
@@ -184,112 +164,6 @@ interface Props {
   stopAreas?: Record<number, number>;
   /** Loading areas of a stop the planner gave none (`street.stop_loading_areas`). */
   defaultAreas?: number;
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-2 border-t border-slate-200 pt-3">
-      <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{title}</h3>
-      {children}
-    </section>
-  );
-}
-
-/**
- * Purpose: how much of the circuit runs in main-road traffic or in bus lanes, and the delay that adds to
- * the running time (street setups from the GIS tab change it), and how direct each direction is (route length
- * over the straight distance between its end stops).
- */
-function Reliability({ view }: { view: LineView }) {
-  const { t } = useI18n();
-  const mixed = view.mixed_traffic_m ?? 0;
-  const lanes = view.bus_lane_m ?? 0;
-  const delayMin = (view.traffic_delay_s ?? 0) / 60;
-  const streets = (view.mixed_streets ?? []).filter((m) => m.name).slice(0, 4);
-  // Lights, stop signs and zebras on the circuit, and the wait they add to the running time.
-  const jw = view.junction_waits;
-  const junctionMin = (jw?.wait_s ?? 0) / 60;
-  const junctionParts = jw
-    ? (
-        [
-          ["street.junctionSignals", jw.signals],
-          ["street.junctionStops", jw.stops],
-          ["street.junctionAllWay", jw.all_way_stops],
-          ["street.junctionZebras", jw.zebras],
-        ] as const
-      )
-        .filter(([, n]) => n > 0)
-        .map(([key, n]) => t(key, { count: n }))
-    : [];
-  // Route length over the straight distance between the end stops, per direction (circular and short lines have none).
-  const stopName = (id: number | undefined) => view.points.find((p) => p.id === id)?.name ?? "";
-  const directness = (view.directions ?? []).flatMap((d) =>
-    d.directness == null
-      ? []
-      : [`${d.directness.toFixed(2)}× ${stopName(d.stops[0])} → ${stopName(d.stops[d.stops.length - 1])}`],
-  );
-  return (
-    <section
-      aria-label={t("street.reliability")}
-      className="flex flex-col gap-1 rounded-md bg-slate-50 p-2 text-xs text-slate-700"
-    >
-      <p>
-        <b className="font-semibold">{t("street.reliability")}:</b>{" "}
-        {t("street.reliabilityFacts", { mixed: formatLength(mixed), lanes: formatLength(lanes) })}
-        {delayMin >= 0.05 ? ` · ${t("street.reliabilityDelay", { min: delayMin.toFixed(1) })}` : ""}.
-      </p>
-      {junctionParts.length > 0 && (
-        <p>
-          <b className="font-semibold">{t("street.junctionWaits")}:</b> {junctionParts.join(" · ")}
-          {junctionMin >= 0.05 ? ` · ${t("street.junctionWaitMin", { min: junctionMin.toFixed(1) })}` : ""}.
-        </p>
-      )}
-      {mixed > 0 && (
-        <p className="text-slate-600">
-          {streets.length
-            ? `${t("street.inTrafficOn", { streets: streets.map((m) => m.name).join(", ") })} `
-            : ""}
-          {t("street.giveBusLane")}
-        </p>
-      )}
-      {directness.length > 0 && (
-        <p>
-          <b className="font-semibold">{t("street.directness")}:</b> {directness.join(" · ")}
-        </p>
-      )}
-    </section>
-  );
-}
-
-function NumberField({
-  label,
-  value,
-  unit,
-  onChange,
-  step = 1,
-}: {
-  label: string;
-  value: number;
-  unit: string;
-  onChange: (v: number) => void;
-  step?: number;
-}) {
-  return (
-    <label className="flex items-center justify-between gap-2">
-      <span>{label}</span>
-      <span className="flex items-center gap-1">
-        <input
-          type="number"
-          min={0}
-          step={step}
-          value={value}
-          onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
-          className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
-        />
-        <span className="w-6 text-slate-500">{unit}</span>
-      </span>
-    </label>
-  );
 }
 
 /** A new service band: 23:00 to 05:00, every 30 min (the night). */
@@ -726,207 +600,16 @@ export function LinePanel(props: Props) {
 
       {props.routeNotice}
 
-      <Section title={t("street.points")}>
-        {view.points.length === 0 && <p className="text-slate-600">{t("street.noPoints")}</p>}
-        <ol className="flex flex-col">
-          {view.points.map((p) => {
-            const leg = view.legs[p.seq];
-            const sel = p.id === selected;
-            return (
-              <li
-                key={p.id}
-                className={`rounded px-1 py-1 ${sel ? "bg-amber-50 ring-1 ring-amber-400" : ""}`}
-              >
-                <div
-                  className="flex cursor-pointer items-center gap-2"
-                  onClick={() => a.select(sel ? null : p.id)}
-                >
-                  {p.kind === "via" ? (
-                    <span className="flex h-5 w-5 items-center justify-center">
-                      <span
-                        className="h-3 w-3 rounded-full border-2"
-                        style={{ borderColor: p.status === "error" ? "#dc2626" : mode.color }}
-                      />
-                    </span>
-                  ) : (
-                    <span
-                      className="flex h-5 w-5 items-center justify-center rounded text-xs font-bold text-white"
-                      style={{ background: p.status === "error" ? "#dc2626" : mode.color }}
-                    >
-                      {p.seq + 1}
-                    </span>
-                  )}
-                  <span className={`flex-1 truncate ${p.kind === "via" ? "text-slate-500" : ""}`}>
-                    {p.kind === "via" ? t("street.viaN", { n: p.seq + 1 }) : p.name}
-                  </span>
-                  {p.kind === "end_stop" && (
-                    <span className="rounded-full border border-slate-300 px-1.5 text-xs text-slate-500">
-                      {t("street.end")}
-                    </span>
-                  )}
-                  {leg && (
-                    <span
-                      className="font-mono text-xs"
-                      style={{
-                        color:
-                          leg.status === "ok" ? "#64748b" : leg.status === "warning" ? "#d97706" : "#dc2626",
-                      }}
-                    >
-                      → {formatLength(leg.length_m)}
-                    </span>
-                  )}
-                </div>
-                {p.status === "error" && p.message && (
-                  <p className="ps-7 text-xs text-red-700" role="note">
-                    {engineText({ text: p.message, msg: p.message_msg })}
-                  </p>
-                )}
-                {p.status === "warning" && p.message && (
-                  <p className="ps-7 text-xs text-amber-700" role="note">
-                    {engineText({ text: p.message, msg: p.message_msg })}
-                  </p>
-                )}
-                {leg?.status === "warning" && leg.setup_detour && leg.message && (
-                  <p className="ps-7 text-xs text-amber-700" role="note">
-                    {engineText({ text: leg.message, msg: leg.message_msg })}
-                  </p>
-                )}
-                {leg?.status === "error" && leg.message && (
-                  <p className="ps-7 text-xs text-red-700" role="note">
-                    {engineText({ text: leg.message, msg: leg.message_msg })}
-                  </p>
-                )}
-                {sel && (
-                  <div className="mt-1 flex flex-col gap-1 ps-7">
-                    {p.kind !== "via" && (
-                      <input
-                        aria-label={t("street.pointName", { n: p.seq + 1 })}
-                        className="rounded border border-slate-300 px-1 py-0.5"
-                        defaultValue={p.name}
-                        key={p.name}
-                        onBlur={(e) => e.target.value !== p.name && a.setPointName(p.id, e.target.value)}
-                      />
-                    )}
-                    {p.kind !== "via" && (
-                      <SymbolPicker
-                        options={STATION_FEATURES}
-                        value={cleanFeatures(props.stopFeatures?.[p.id])}
-                        label={t("station.features")}
-                        onChange={(f) => a.setPointFeatures(p.id, f)}
-                        t={t}
-                      />
-                    )}
-                    {p.kind !== "via" && <StopSide id={p.id} actions={a} t={t} />}
-                    {p.kind !== "via" && (
-                      <label className="flex items-center gap-2 text-xs text-slate-600">
-                        {t("street.stopDesign")}
-                        <select
-                          className="rounded border border-slate-300 bg-white p-0.5"
-                          value={p.design ?? "curbside"}
-                          onChange={(e) => a.setDesign(p.id, e.target.value as StopDesign)}
-                        >
-                          <option value="curbside">{t("street.stopDesign.curbside")}</option>
-                          <option value="bay">{t("street.stopDesign.bay")}</option>
-                        </select>
-                      </label>
-                    )}
-                    {p.kind !== "via" && (
-                      <label className="flex items-center gap-2 text-xs text-slate-600">
-                        {t("street.loadingAreas")}
-                        <input
-                          type="number"
-                          min={1}
-                          max={9}
-                          step={1}
-                          className="w-14 rounded border border-slate-300 px-1 py-0.5"
-                          placeholder={String(props.defaultAreas ?? 1)}
-                          title={t("street.loadingAreasHelp")}
-                          defaultValue={props.stopAreas?.[p.id] ?? ""}
-                          key={`${p.id}:${props.stopAreas?.[p.id] ?? ""}`}
-                          onBlur={(e) => {
-                            const n = Math.round(Number(e.target.value));
-                            a.setPointAreas(p.id, e.target.value !== "" && n >= 1 ? Math.min(9, n) : null);
-                          }}
-                        />
-                      </label>
-                    )}
-                    {p.kind !== "via" && (
-                      <StopBuildField
-                        id={p.id}
-                        field="length_m"
-                        label={t("street.stopLength")}
-                        help={t("street.stopLengthHelp")}
-                        max={200}
-                        value={props.stopBuild?.[p.id]?.length_m}
-                        actions={a}
-                      />
-                    )}
-                    {p.kind !== "via" && (
-                      <StopBuildField
-                        id={p.id}
-                        field="kerb_height_mm"
-                        label={t("street.kerbHeight")}
-                        help={t("street.kerbHeightHelp")}
-                        max={1500}
-                        value={props.stopBuild?.[p.id]?.kerb_height_mm}
-                        actions={a}
-                      />
-                    )}
-                    <div className="flex items-center gap-1">
-                      <span
-                        role="group"
-                        aria-label={t("street.pointKind", { n: p.seq + 1 })}
-                        className="flex"
-                      >
-                        {KINDS.map((k) => (
-                          <button
-                            key={k.id}
-                            type="button"
-                            title={t(k.title)}
-                            aria-pressed={p.kind === k.id}
-                            onClick={() => a.setKind(p.id, k.id)}
-                            className={`border border-slate-300 px-1.5 py-0.5 text-xs first:rounded-s last:rounded-e ${p.kind === k.id ? "bg-slate-800 text-white" : "bg-white"}`}
-                          >
-                            {t(k.label)}
-                          </button>
-                        ))}
-                      </span>
-                      <button
-                        type="button"
-                        aria-label={t("street.deletePoint", { n: p.seq + 1 })}
-                        className="ms-auto text-xs text-slate-500 hover:text-red-700"
-                        onClick={() => a.deletePoint(p.id)}
-                      >
-                        {t("street.delete")}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-        {view.points.length > 1 && <p className="ps-7 text-xs text-slate-500">↺ {t("street.backTo1")}</p>}
-        <div className="flex gap-2">
-          <button
-            type="button"
-            className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100 disabled:opacity-40"
-            disabled={view.points.length < 2}
-            onClick={a.optimise}
-            title={t("street.optimiseTitle")}
-          >
-            {t("street.optimise")}
-          </button>
-          <button
-            type="button"
-            className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100 disabled:opacity-40"
-            disabled={view.points.length === 0}
-            onClick={a.clear}
-          >
-            {t("street.clearLine")}
-          </button>
-        </div>
-      </Section>
+      <LinePoints
+        view={view}
+        selected={selected}
+        color={mode.color}
+        actions={a}
+        stopFeatures={props.stopFeatures}
+        stopBuild={props.stopBuild}
+        stopAreas={props.stopAreas}
+        defaultAreas={props.defaultAreas}
+      />
 
       {!checksElsewhere && (
         <Section title={t("rail.checks")}>
@@ -1289,71 +972,8 @@ export function LinePanel(props: Props) {
   );
 }
 
-/**
- * Purpose: the sidewalk a stop is served from: what serving it from the other one would add or save, and a
- * button to switch (a stop on the far kerb of a side street can force a loop round the block).
- */
-function StopSide({ id, actions: a, t }: { id: number; actions: PanelActions; t: Translate }) {
-  const cost = a.sideCost(id);
-  return (
-    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-      {cost !== null && Math.abs(cost) >= 5 && (
-        <span className={cost < 0 ? "text-amber-800" : ""}>
-          {t(cost < 0 ? "street.sideSaves" : "street.sideAdds", { length: formatLength(Math.abs(cost)) })}
-        </span>
-      )}
-      <button
-        type="button"
-        className="rounded border border-slate-300 bg-white px-1.5 py-0.5"
-        onClick={() => a.switchSide(id)}
-      >
-        {t("street.sideSwitch")}
-      </button>
-    </div>
-  );
-}
-
 /** A stop's length and kerb height as the planner set them (`SavedPoint.length_m`, `kerb_height_mm`). */
 export interface StopBuild {
   length_m?: number;
   kerb_height_mm?: number;
-}
-
-/** Purpose: a number field for a stop's length or kerb height; empty clears it. */
-function StopBuildField({
-  id,
-  field,
-  label,
-  help,
-  max,
-  value,
-  actions,
-}: {
-  id: number;
-  field: keyof StopBuild;
-  label: string;
-  help: string;
-  max: number;
-  value: number | undefined;
-  actions: PanelActions;
-}) {
-  return (
-    <label className="flex items-center gap-2 text-xs text-slate-600">
-      {label}
-      <input
-        type="number"
-        min={0}
-        max={max}
-        step={1}
-        className="w-16 rounded border border-slate-300 px-1 py-0.5"
-        title={help}
-        defaultValue={value ?? ""}
-        key={`${id}:${value ?? ""}`}
-        onBlur={(e) => {
-          const n = Math.round(Number(e.target.value));
-          actions.setPointBuild(id, field, e.target.value !== "" && n >= 0 ? Math.min(max, n) : null);
-        }}
-      />
-    </label>
-  );
 }
