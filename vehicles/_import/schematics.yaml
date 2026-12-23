@@ -20,7 +20,7 @@ alstom-citadis-401-luas:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: "2026-12-22"
-  note: 'Drawn to Alstom''s dimensioned side diagram of the 40 m Citadis for Dublin: bogie centres at 4.94, 14.82, 25.98 and 35.87 m (1 800 mm motor and 1 600 mm trailer wheelbases), 830 mm bellows, 3.90 m short bogie modules, a 1.92 m cab, 800 mm single and 1 300 mm double doors, height 3 270 mm to the roof. Distinguishing features drawn: five bodies between bellows (two long end bodies, each a cab module and a suspended module joined at a seam, two short bogie modules and a central suspended module); a low rounded nose with a raked windscreen under a short roof visor and a raked cab side window; on each end body a single door behind the cab, two windows over the motor bogie above the stepped Citadis skirt, then double door, window, double door; two windows and a plain rounded skirt on each short module; window, central double door, window in the middle; top-hung vent panes where the diagram shows them; the Luas dark band and thin yellow line under the roof edge and the yellow waist stripe round the nose. The single folded pantograph is on the second short module, as in the diagram. Assumed: the viewBox height is the 3 600 mm default (the catalogue has no height; Alstom''s 3 270 mm is to the roof, and the pantograph sits above it); the Red Line cars, extended in 2007, are taken to match the 40 m diagram, which their photos confirm.'
+  note: 'Drawn to Alstom''s dimensioned side diagram of the 40 m Citadis for Dublin: bogie centres at 4.94, 14.82, 25.98 and 35.87 m (1 800 mm motor and 1 600 mm trailer wheelbases), 830 mm bellows, 3.90 m short bogie modules, a 1.92 m cab, 800 mm single and 1 300 mm double doors, height 3 270 mm to the roof. Distinguishing features drawn: five bodies between bellows (two long end bodies, each a cab module and a suspended module joined at a seam, two short bogie modules and a central suspended module); a low rounded nose with a raked windscreen under a short roof visor and a raked cab side window; on each end body a single door behind the cab, two windows over the motor bogie above the stepped Citadis skirt, then double door, window, double door; two windows and a plain rounded skirt on each short module; window, central double door, window in the middle; top-hung vent panes where the diagram shows them; the Luas dark band and thin yellow line under the roof edge and the yellow waist stripe round the nose. The single folded pantograph is on the second short module, as in the diagram. Assumed: the viewBox height is the catalogue''s 3 270 mm; as the folded pantograph must stay inside it, the roof is drawn at 3 140 mm, 130 mm below Alstom''s 3 270 mm, and the pantograph is flattened onto it; the Red Line cars, extended in 2007, are taken to match the 40 m diagram, which their photos confirm.'
   references:
   - https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
   - https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605
@@ -161,8 +161,8 @@ bombardier-london-s8-stock-8-car:
     1,968 mm from the tube ends and at the car centre, the DM''s first door with narrower leaf windows; 1,300 mm saloon windows
     (one 1,001 mm on the MS car) and 500 mm end windows, 874 to 1,700 mm above the floor; bogie centres; shoes on the DM and
     MS cars only; roof equipment housings, side destination displays and underframe boxes. From photos: red cab, white body,
-    blue band, grey roof. The 3,686 mm roof height is drawn within the 3,700 mm metro default frame as the catalogue has no
-    height. The narrower 1,210 mm first door set on each DM car is measured from the TfL S8 Stock DM car drawing.'
+    blue band, grey roof. The frame is TfL''s 3,682 mm car height, reached by the roof equipment housings; the roof line is
+    about 3,630 mm. The narrower 1,210 mm first door set on each DM car is measured from the TfL S8 Stock DM car drawing.'
   references:
   - https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
   - https://commons.wikimedia.org/wiki/File:Amersham_Bombardier_S8_Surface_Stock_Metropolitan_line_1.jpg
@@ -430,8 +430,8 @@ hitachi-honolulu-skyline-4-car:
     axles powered) with third-rail shoes. White and green are the catalogue''s approximate livery; the rainbow stripe is not
     drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could
     not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated
-    from photos against the 78,200 mm length Hitachi gives. Height not in the catalogue, so the 3,700 mm metro default is
-    used; floor height 1,100 mm is assumed (no figure found).'
+    from photos against the 78,200 mm length Hitachi gives. The frame is the catalogue''s estimated 3,534 mm height (mean
+    of same-type metro trains), reached by the roof air-conditioning units; floor height 1,100 mm is assumed (no figure found).'
   references:
   - https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/
   - https://railway-news.com/hitachi-unveil-honolulu-metro-cars/
@@ -454,8 +454,9 @@ hyundai-rotem-canada-line-2-car:
     large flat air-conditioning housings on each roof near the car ends; open bogies with collector shoes and separate underframe
     boxes, no skirts. Three doors per side per car are counted on photos (the earlier drawing had two). No dimensioned drawing
     or data sheet found (searched Hyundai Rotem, TransLink, Railway Gazette, Progressive Railroading), so door, window, bogie
-    and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. Height not
-    in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found). Railway Gazette's
+    and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. The frame
+    is the catalogue's estimated 3,534 mm height (mean of same-type metro trains), reached by the roof air-conditioning
+    housings; floor height 1,100 mm is assumed (no figure found). Railway Gazette's
     contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is
     corrected.
   references:
@@ -819,7 +820,7 @@ siemens-avenio-munich-4-car:
   author: MobSimLab contributors
   licence: CC-BY-4.0
   created: "2026-12-22"
-  note: 'Drawn to the side elevation of the four-section car in Siemens'' data sheet for the Munich Avenio TZ (MORS-B10017-01), which shows the left side, without doors; the car runs one way with doors on the right only, so the drawing shows the right side, mirrored, with the driving cab at the right. The door side is checked against the door-side elevation in Siemens'' sheet for the first eight Munich cars (same body and length) and photos of 2803. Distinguishing features drawn: four sections, each on one central truck behind a rounded frame, the frame panel over each truck cut up; a wide centre bellows and two narrower ones; eight double doors, two per section either side of the truck, each leaf with a tall upper pane and a low pane in a rounded frame; two windows with top-hung vents over each truck; the raked Avenio cab at both ends (driving cab with the sliding side window at the front, the auxiliary cab at the rear), with the large rounded cab side window; the TZ roof equipment, with the fairings that hang over the side wall on three sections, and the single-arm pantograph at the rear end of the second section, drawn folded within the 3 600 mm default height. No operator livery: the body takes the line colour. Assumed: the tow coupler pin at the front, which the elevation shows beyond the nose, is left out (36.85 m is taken nose to nose).'
+  note: 'Drawn to the side elevation of the four-section car in Siemens'' data sheet for the Munich Avenio TZ (MORS-B10017-01), which shows the left side, without doors; the car runs one way with doors on the right only, so the drawing shows the right side, mirrored, with the driving cab at the right. The door side is checked against the door-side elevation in Siemens'' sheet for the first eight Munich cars (same body and length) and photos of 2803. Distinguishing features drawn: four sections, each on one central truck behind a rounded frame, the frame panel over each truck cut up; a wide centre bellows and two narrower ones; eight double doors, two per section either side of the truck, each leaf with a tall upper pane and a low pane in a rounded frame; two windows with top-hung vents over each truck; the raked Avenio cab at both ends (driving cab with the sliding side window at the front, the auxiliary cab at the rear), with the large rounded cab side window; the TZ roof equipment, with the fairings that hang over the side wall on three sections, and the single-arm pantograph at the rear end of the second section, drawn folded within the catalogue''s 3 550 mm height (Siemens sheet for the first eight cars), which the pantograph reaches; the roof line is about 3 500 mm. No operator livery: the body takes the line colour. Assumed: the tow coupler pin at the front, which the elevation shows beyond the nose, is left out (36.85 m is taken nose to nose).'
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:cc8e5045-622e-415a-b009-9c2ddc927c4a/siemens-mobility-avenio-munichtz-datasheet-en.pdf
   - https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf
@@ -950,8 +951,8 @@ siemens-inspiro-warsaw-6-car:
     lengths, door count and width (4 x 1,400 mm per car side), floor height (1,130 mm), wheel diameter (850 mm) and the Mc-T-M-M-T-Mc
     formation are from the Siemens Inspiro and Warsaw brochures, which have no side drawing; nose, window, door-glazing and
     roof-unit shapes were read off the brochure photos and a Wikimedia Commons platform photo. Bogie and door positions within
-    each car, the third-rail shoe shape, underframe boxes, the height (3,700 mm metro default) and the neutral colours are
-    assumed.'
+    each car, the third-rail shoe shape, underframe boxes, and the neutral colours are assumed; the frame is the catalogue''s 3,645 mm height (German
+    Wikipedia, uncited there), reached by the roof units.'
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:68efc7133287d03bf86a2acc6a3637d9b540ffad/metro-warsaw-en.pdf
   - https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf

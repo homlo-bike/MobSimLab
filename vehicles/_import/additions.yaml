@@ -468,6 +468,19 @@ alstom-citadis-401-luas:
     kind: secondary
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- field: height
+  value: 3.27
+  unit: m
+  basis: cited
+  rationale: Alstom gives 3.27 m for both the 30 m Line A trams and the 40.8 m Line B trams; the 4000 class comprises the
+    14 original 40 m trams and the 26 Red Line trams lengthened from 30 m (same body cross-section).
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin (data sheet, 2003)
+    publisher: Alstom Transport
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
 caf-urbos-3-budapest-9-module:
 - field: seats
   value: 81
@@ -802,6 +815,19 @@ vossloh-citylink-fgv-4100:
     kind: primary
     checked_via: direct
     note: Read from the document, 2026-12-22.
+- field: height
+  value: 3.67
+  unit: m
+  basis: documented
+  rationale: 'Sister variant: Vossloh Citylink Mallorca, described as largely the Alicante 4100 design (same 37 m, metre gauge,
+    6 x 140 kW); no Alicante figure published.'
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
 # Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
 # Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
 # single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
@@ -3665,3 +3691,94 @@ siemens-s700-san-diego:
     kind: primary
     checked_via: direct
     note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+bombardier-london-s8-stock-8-car:
+- field: height
+  value: 3.682
+  unit: m
+  basis: cited
+  rationale: Car height 3,682 mm for all car types (also in the July 2010 S Stock sheet).
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
+    title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
+    publisher: London Underground / Transport for London
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+siemens-inspiro-warsaw-6-car:
+- field: height
+  value: 3.645
+  unit: m
+  basis: cited
+  rationale: No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox value,
+    uncited there.
+  source:
+    url: https://de.wikipedia.org/wiki/Inspiro_Warschau
+    title: Inspiro Warschau
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+hyundai-rotem-canada-line-2-car:
+- field: height
+  value: 3.534
+  unit: m
+  basis: educated-guess
+  low: 2.642
+  high: 3.8
+  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis
+    Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train
+    (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car
+    set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro
+    17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27,
+    Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC
+    13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki
+    C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and
+    highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+hitachi-honolulu-skyline-4-car:
+- field: height
+  value: 3.534
+  unit: m
+  basis: educated-guess
+  low: 2.642
+  high: 3.8
+  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis
+    Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train
+    (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car
+    set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro
+    17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27,
+    Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC
+    13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki
+    C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and
+    highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+siemens-avenio-munich-4-car:
+- field: height
+  value: 3.55
+  unit: m
+  basis: documented
+  rationale: 'Sister batch: the Siemens sheet for the first eight Munich four-section Avenios (same 36.85 m length and platform)
+    gives 3,550 mm; the sheet for the 2019 option gives no height.'
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf
+    title: Avenio Tram – Munich, Germany (eight four-section vehicles, data sheet)
+    publisher: Siemens AG
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct

@@ -33,6 +33,16 @@
       "transport-infrastruc-trams-and-depots"
     ]
   },
+  "height": {
+    "value": 3.27,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-transport-citadis-in-dublin"
+    ],
+    "rationale": "Alstom gives 3.27 m for both the 30 m Line A trams and the 40.8 m Line B trams; the 4000 class comprises the 14 original 40 m trams and the 26 Red Line trams lengthened from 30 m (same body cross-section)."
+  },
   "floorHeight": {
     "value": 350,
     "unit": "mm",
@@ -195,7 +205,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn to Alstom's dimensioned side diagram of the 40 m Citadis for Dublin: bogie centres at 4.94, 14.82, 25.98 and 35.87 m (1 800 mm motor and 1 600 mm trailer wheelbases), 830 mm bellows, 3.90 m short bogie modules, a 1.92 m cab, 800 mm single and 1 300 mm double doors, height 3 270 mm to the roof. Distinguishing features drawn: five bodies between bellows (two long end bodies, each a cab module and a suspended module joined at a seam, two short bogie modules and a central suspended module); a low rounded nose with a raked windscreen under a short roof visor and a raked cab side window; on each end body a single door behind the cab, two windows over the motor bogie above the stepped Citadis skirt, then double door, window, double door; two windows and a plain rounded skirt on each short module; window, central double door, window in the middle; top-hung vent panes where the diagram shows them; the Luas dark band and thin yellow line under the roof edge and the yellow waist stripe round the nose. The single folded pantograph is on the second short module, as in the diagram. Assumed: the viewBox height is the 3 600 mm default (the catalogue has no height; Alstom's 3 270 mm is to the roof, and the pantograph sits above it); the Red Line cars, extended in 2007, are taken to match the 40 m diagram, which their photos confirm.",
+    "note": "Drawn to Alstom's dimensioned side diagram of the 40 m Citadis for Dublin: bogie centres at 4.94, 14.82, 25.98 and 35.87 m (1 800 mm motor and 1 600 mm trailer wheelbases), 830 mm bellows, 3.90 m short bogie modules, a 1.92 m cab, 800 mm single and 1 300 mm double doors, height 3 270 mm to the roof. Distinguishing features drawn: five bodies between bellows (two long end bodies, each a cab module and a suspended module joined at a seam, two short bogie modules and a central suspended module); a low rounded nose with a raked windscreen under a short roof visor and a raked cab side window; on each end body a single door behind the cab, two windows over the motor bogie above the stepped Citadis skirt, then double door, window, double door; two windows and a plain rounded skirt on each short module; window, central double door, window in the middle; top-hung vent panes where the diagram shows them; the Luas dark band and thin yellow line under the roof edge and the yellow waist stripe round the nose. The single folded pantograph is on the second short module, as in the diagram. Assumed: the viewBox height is the catalogue's 3 270 mm; as the folded pantograph must stay inside it, the roof is drawn at 3 140 mm, 130 mm below Alstom's 3 270 mm, and the pantograph is flattened onto it; the Red Line cars, extended in 2007, are taken to match the 40 m diagram, which their photos confirm.",
     "references": [
       "https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf",
       "https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605",

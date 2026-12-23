@@ -795,6 +795,16 @@
   kind: primary
   date: '2002-12-04'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: london-underground-t-london-underground-rolling-stock-informa
+  title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
+  publisher: London Underground / Transport for London
+  url: https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: magdeburger-verkehrs-typenblatter-gelenkbusse-2024
   title: Typenblätter Gelenkbusse 2024
   publisher: Magdeburger Verkehrsbetriebe GmbH & Co. KG (MVB)
@@ -1679,6 +1689,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wikipedia-inspiro-warschau
+  title: Inspiro Warschau
+  publisher: Wikipedia (de)
+  url: https://de.wikipedia.org/wiki/Inspiro_Warschau
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: wikipedia-pesa-swing
   title: Pesa Swing
   publisher: Wikipedia (Polish)

@@ -34,6 +34,20 @@
       "wp-skytrain-vancouver-rolling-stock"
     ]
   },
+  "height": {
+    "value": 3.534,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.",
+    "low": 2.642,
+    "central": 3.534,
+    "high": 3.8,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -163,7 +177,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn by hand for this vehicle. Distinguishing features drawn are a flat-sided boxy body with a small-radius roof edge; cab ends where the roof rolls down in a large curve onto an almost upright face, with the dark windscreen mask wrapping round the corner; three double doors per car side with a tall window in each leaf; tall portrait-format windows, one narrow window behind each cab, pairs between the doors and one at the inner car end; two cars joined by a short gangway; two large flat air-conditioning housings on each roof near the car ends; open bogies with collector shoes and separate underframe boxes, no skirts. Three doors per side per car are counted on photos (the earlier drawing had two). No dimensioned drawing or data sheet found (searched Hyundai Rotem, TransLink, Railway Gazette, Progressive Railroading), so door, window, bogie and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found). Railway Gazette's contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is corrected.",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn are a flat-sided boxy body with a small-radius roof edge; cab ends where the roof rolls down in a large curve onto an almost upright face, with the dark windscreen mask wrapping round the corner; three double doors per car side with a tall window in each leaf; tall portrait-format windows, one narrow window behind each cab, pairs between the doors and one at the inner car end; two cars joined by a short gangway; two large flat air-conditioning housings on each roof near the car ends; open bogies with collector shoes and separate underframe boxes, no skirts. Three doors per side per car are counted on photos (the earlier drawing had two). No dimensioned drawing or data sheet found (searched Hyundai Rotem, TransLink, Railway Gazette, Progressive Railroading), so door, window, bogie and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. The frame is the catalogue's estimated 3,534 mm height (mean of same-type metro trains), reached by the roof air-conditioning housings; floor height 1,100 mm is assumed (no figure found). Railway Gazette's contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is corrected.",
     "references": [
       "https://www.railwaygazette.com/canada-line-cars-ordered/25489.article",
       "https://www.progressiverailroading.com/mechanical/news/British-Columbias-Canada-Line-receives-first-trainsets--9752",
