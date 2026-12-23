@@ -691,6 +691,28 @@
     ],
     "out": { "built": "railwayExisting" }
   },
+  "railwayPins": {
+    "threads": [
+      {
+        "fn": "railwayPins",
+        "args": [
+          {
+            "railway": { "note": "the railway to save, not the saved one" },
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          {}
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "railwayPins" }
+  },
   "railwayChecks": {
     "threads": [
       {
