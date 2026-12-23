@@ -244,10 +244,17 @@ export function ObjectComments({
           object={{ type, id: objectId }}
           label={t("comments.new")}
           submit={t("comments.post")}
-          onSubmit={(body, mentions) =>
+          onSubmit={(body, mentions, requestKey) =>
             ctx.run((a) =>
               a
-                .add({ objectType: type, objectId, body, ...withMentions(mentions), ...(place ?? {}) })
+                .add({
+                  objectType: type,
+                  objectId,
+                  body,
+                  ...withMentions(mentions),
+                  ...(place ?? {}),
+                  requestKey,
+                })
                 .then((c) => onAdded?.(c)),
             )
           }
@@ -335,9 +342,9 @@ export function Thread({ root }: { root: ProjectComment }) {
           submit={t("comments.reply")}
           autoFocus
           onCancel={() => setReplying(false)}
-          onSubmit={async (body, mentions) => {
+          onSubmit={async (body, mentions, requestKey) => {
             const ok = await ctx.run((a) =>
-              a.add({ ...target(root), body, parentId: root.id, ...withMentions(mentions) }),
+              a.add({ ...target(root), body, parentId: root.id, ...withMentions(mentions), requestKey }),
             );
             if (ok) setReplying(false);
             return ok;
@@ -501,14 +508,18 @@ function Composer({
   submit: string;
   initial?: string;
   autoFocus?: boolean;
-  /** Told the text and who it @-mentions ("@Name" of a member or agent session in it). */
-  onSubmit: (body: string, mentions: CommentMentions) => Promise<boolean>;
+  /**
+   * Told the text, who it @-mentions ("@Name" of a member or agent session in it) and the draft's key, which stays
+   * the same until the draft is sent, so a resend after a lost answer is not saved twice.
+   */
+  onSubmit: (body: string, mentions: CommentMentions, requestKey: string) => Promise<boolean>;
   onCancel?: () => void;
 }) {
   const { t } = useI18n();
   const ctx = useContext(Ctx);
   const [text, setText] = useState(initial);
   const [busy, setBusy] = useState(false);
+  const [draftKey, setDraftKey] = useState(() => crypto.randomUUID());
   const box = useRef<HTMLTextAreaElement>(null);
   const people = useMemo(() => mentionables(ctx?.participants ?? NO_PARTICIPANTS), [ctx?.participants]);
   const { stopsOf } = useContext(StopCtx);
@@ -542,8 +553,9 @@ function Composer({
         e.preventDefault();
         if (!body || busy) return;
         setBusy(true);
-        const ok = await onSubmit(body, mentionsIn(body, people));
+        const ok = await onSubmit(body, mentionsIn(body, people), draftKey);
         setBusy(false);
+        if (ok) setDraftKey(crypto.randomUUID());
         if (ok && !initial) setText("");
       }}
     >

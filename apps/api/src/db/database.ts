@@ -512,6 +512,8 @@ export interface DB {
     lng: Generated<number | null>;
     lat: Generated<number | null>;
     object_label: Generated<string | null>;
+    /** The key of the draft it was sent from, so a resend gives it back (db/migrations/0057_comment_request_key.sql). */
+    request_key: Generated<string | null>;
   };
   /** Comments a person has read, for the notices of new comments (db/migrations/0026_comment_read.sql). */
   "collab.comment_read": {
