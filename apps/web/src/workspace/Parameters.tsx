@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useId, useState } from "react";
 import { useI18n } from "../i18n/i18n";
-import { isolate, paramLabel, paramUnit } from "../i18n/params";
+import { isolate, paramUnit } from "../i18n/params";
+import { useParamLabel } from "./dayTypeLabel";
 import type { MessageKey } from "../i18n/messages";
 import { RAIL_MODES } from "../features/railways/modes";
 import { MODE_ORDER, MODES } from "../features/street-lines/modes";
@@ -109,6 +110,7 @@ export function ParametersSection({
 }) {
   const { search, searchText } = useContext(ParamSearch);
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const groupId = useId();
   const modeId = useId();
   const plugins = activePlugins();
@@ -131,7 +133,7 @@ export function ParametersSection({
   const params = shown.filter((p) => p.group === group);
   // Every parameter's name and id, so the page's search finds parameters of the groups not shown (Syria test,
   // B086: "Terminal wait" under Operations was not found), and the group of the first one found is shown.
-  const terms = (p: LibraryParam) => `${paramLabel(language, p.id, p.label)} ${p.id}`;
+  const terms = (p: LibraryParam) => `${paramName(p.id, p.label)} ${p.id}`;
   const found = search ? shown.find((p) => holdsWords(searchText(terms(p)), search)) : undefined;
   useEffect(() => {
     if (found && !params.some((p) => holdsWords(searchText(terms(p)), search))) setGroup(found.group);
@@ -237,6 +239,7 @@ export function ParamField({
   onPreferences: (doc: PreferencesDoc) => void;
 }) {
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const id = useId();
   // What the planner is typing; the saved value shows again once the field is left.
   const [text, setText] = useState<string | null>(null);
@@ -251,7 +254,7 @@ export function ParamField({
         ? prefValue(preferences, allId)
         : choiceValue(preferences, allId)
       : undefined;
-  const name = paramLabel(language, p.id, p.label);
+  const name = paramName(p.id, p.label);
   const unit = paramUnit(language, p.unit);
   const label = traction
     ? `${name} · ${TRACTION_LABEL[traction] ? t(TRACTION_LABEL[traction]) : traction}`

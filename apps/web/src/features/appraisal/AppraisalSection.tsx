@@ -4,7 +4,8 @@ import { useAppraisal } from "./away";
 import { engineErrorText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
-import { paramLabel, paramUnit } from "../../i18n/params";
+import { paramUnit } from "../../i18n/params";
+import { useParamLabel } from "../../workspace/dayTypeLabel";
 import type { Estimate as BenefitEstimate } from "../benefits/model";
 import type { Triple } from "../benefits/params";
 import { useTip } from "../costs/charts";
@@ -855,11 +856,10 @@ function Tornado({
   perUsd: number;
 }) {
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const { show, hide, bubble } = useTip();
   const label = (b: TornadoBar) =>
-    hasMessage(`apr.in.${b.name}`)
-      ? t(`apr.in.${b.name}` as MessageKey)
-      : paramLabel(language, b.name, b.label);
+    hasMessage(`apr.in.${b.name}`) ? t(`apr.in.${b.name}` as MessageKey) : paramName(b.name, b.label);
   const bars = a.tornado.slice(0, 12);
   const lo = Math.min(base, ...bars.map((b) => Math.min(b.low, b.high)));
   const hi = Math.max(base, ...bars.map((b) => Math.max(b.low, b.high)));
@@ -1502,9 +1502,10 @@ function SettingRow({
   setValue: (id: string, v: number | null) => void;
 }) {
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const modeLabel = useModeLabel();
   const p = PARAMS[k]!;
-  const label = paramLabel(language, k, p.label);
+  const label = paramName(k, p.label);
   const money = p.unit.startsWith("US$");
   const share = p.unit.startsWith("share");
   // European money is at purchasing power parity; carbon values are in US$ at the exchange rate.
@@ -1708,12 +1709,11 @@ const CONF_LABEL: Record<ConfidenceOf, MessageKey> = {
  * of its uncertainty that rests on unchecked values, with the unchecked inputs that weigh most on it.
  */
 function ConfidenceTable({ c, demand }: { c: Record<ConfidenceOf, Confidence | null>; demand: boolean }) {
-  const { t, language } = useI18n();
+  const { t } = useI18n();
+  const paramName = useParamLabel();
   const go = useContext(TablesGo);
   const label = (i: { name: string; label: string }) =>
-    hasMessage(`apr.in.${i.name}`)
-      ? t(`apr.in.${i.name}` as MessageKey)
-      : paramLabel(language, i.name, i.label);
+    hasMessage(`apr.in.${i.name}`) ? t(`apr.in.${i.name}` as MessageKey) : paramName(i.name, i.label);
   // Each input links to where its values are (in the Tables tab only).
   const input = (i: { name: string; label: string }) => {
     if (!go) return label(i);

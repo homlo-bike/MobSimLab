@@ -9,6 +9,7 @@
 import sourcesData from "../workspace/assumptions-report.generated.json";
 import { otherChoices, type ReportSources, reportRows } from "../workspace/assumptionsReport";
 import type { PreferencesDoc } from "../workspace/preferences";
+import { calendarFrom, englishParamLabel, weekendOf } from "../workspace/calendar";
 import { chosenCurrency, RATE_PREF } from "../features/costs/currency";
 import { pluginsOfProject, type ProjectPlugin } from "../plugins/registry";
 import { TRAINS } from "../features/railways/trains";
@@ -60,9 +61,10 @@ export function projectReport(
 ) {
   const doc = (preferences ?? null) as PreferencesDoc | null;
   const rows = reportRows(SOURCES, doc, modes, pluginsOfProject(plugins));
+  const weekend = weekendOf(calendarFrom(doc));
   const lines: ReportLine[] = rows.map((r) => ({
     param: r.param.id,
-    label: r.param.label,
+    label: englishParamLabel(r.param.id, r.param.label, weekend),
     group: r.param.group,
     unit: r.param.unit,
     mode: r.mode,

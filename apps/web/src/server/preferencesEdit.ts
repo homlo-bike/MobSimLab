@@ -16,7 +16,14 @@ import {
   withChoice,
   withPref,
 } from "../workspace/preferences";
-import { MAX_YEARS, type Holiday, type ServiceCalendar } from "../workspace/calendar";
+import {
+  calendarFrom,
+  englishParamLabel,
+  MAX_YEARS,
+  type Holiday,
+  type ServiceCalendar,
+  weekendOf,
+} from "../workspace/calendar";
 import { SAVED_DATA_IDS, type SavedDataId } from "../workspace/savedFiles";
 import {
   CHECK_SETTINGS,
@@ -125,7 +132,8 @@ function readParam(p: LibraryParam, doc: PreferencesDoc | null): ParamRead {
   }
   return {
     key: p.id,
-    label: p.label,
+    // Named after the project's weekend days where they move a weekend day type (the ridership shares).
+    label: englishParamLabel(p.id, p.label, weekendOf(calendarFrom(doc))),
     group: p.group,
     unit: p.unit,
     kind: p.kind,
@@ -178,7 +186,13 @@ export function preferencesChange(saved: PreferencesDoc | null, ask: Preferences
     const q = ask.search?.trim().toLowerCase();
     let list = ask.keys?.length ? ask.keys.map((k) => BY_KEY.get(k)!) : LIBRARY_PARAMS;
     if (ask.group) list = list.filter((p) => p.group === ask.group);
-    if (q) list = list.filter((p) => p.id.toLowerCase().includes(q) || p.label.toLowerCase().includes(q));
+    const weekend = weekendOf(calendarFrom(saved));
+    if (q)
+      list = list.filter(
+        (p) =>
+          p.id.toLowerCase().includes(q) ||
+          englishParamLabel(p.id, p.label, weekend).toLowerCase().includes(q),
+      );
     let params = list.map((p) => readParam(p, saved));
     if (ask.changed_only) params = params.filter((p) => Object.keys(p.project).length);
     return {
