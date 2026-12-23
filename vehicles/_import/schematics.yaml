@@ -454,6 +454,21 @@ crrc-crh6f-8-car:
     result: approved
     date: "2026-12-23"
     rounds: 4
+deutsche-bundesbahn-n-wagen-class-218-4-coach:
+  file: vehicles/_schematics/deutsche-bundesbahn_n-wagen-class-218-4-coach.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this set. Distinguishing features drawn: class 218 with two raked cab ends, cab side windows and cab doors, louvred engine-room grilles, roof fan housing and exhaust in the middle, B''B'' bogies 8.6 m apart; n-Wagen with rounded (Korbbogen) roof ends, plain stainless sides with a brushed lower panel, grey roof with one ventilator per seat bay, two double folding doors near the bogies at about the third points, a small toilet window and three windows at each end and six between the doors (1.2 m windows at 1.67 m pitch), the ABnrz with five wider first-class windows between the doors under a yellow first-class stripe, bogies 19.0 m apart. No dimensioned drawing found; searched DB and wagon-builder documents, loco-info.com and German Wikipedia. Lengths, pivots, bogie wheelbases and the seat-bay pitch are published; door and window positions were read off photos; the 218''s grille layout is simplified.'
+  references:
+  - https://loco-info.com/view.aspx?id=15189
+  - https://de.wikipedia.org/wiki/N-Wagen
+  - https://de.wikipedia.org/wiki/DB-Baureihe_218
+  - https://commons.wikimedia.org/wiki/File:Bn-Wendezug.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 higer-azure-12:
   file: vehicles/_schematics/higer_azure-12.svg
   author: MobSimLab contributors
@@ -575,6 +590,20 @@ icf-memu-3-phase-8-car:
     result: approved
     date: "2026-12-23"
     rounds: 2
+indian-railways-lhb-wdm-3a-15-coach:
+  file: vehicles/_schematics/indian-railways_lhb-wdm-3a-15-coach.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this train. Distinguishing features drawn: WDM-3A (ALCO DL560C) hood unit on a frame with walkway handrails, low short hood leading, raised cab with side window and door, long hood with engine-room doors, radiator grilles and fan at its end, exhaust stack, fuel tank between two three-axle trimount bogies; LHB shells with rounded roof ends, grey lower body and cantrail band, roof-mounted AC packages at both ends, one hinged door at each end of each side with a small toilet window beside it, 10 windows on the executive chair car and 12 on the chair cars, FIAT bogies 14.9 m apart; end-on-generation power cars at both ends with louvred generator panels, a roller-shutter luggage door and guard''s door. No dimensioned drawing found for the coach side; searched IRIMEE, RDSO (not reachable) and Indian Railways pages. Lengths, pivots, axle spacings and the door layout are published; window counts and positions were estimated from photos, and the WDM-3A hood details are simplified. Livery: Shatabdi blue and grey, approximate.'
+  references:
+  - https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf
+  - https://en.wikipedia.org/wiki/LHB_coach
+  - https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-3A
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 1
 irizar-ie-tram-12-aixpress:
   file: vehicles/_schematics/irizar_ie-tram-12-aixpress.svg
   author: MobSimLab contributors
@@ -776,6 +805,22 @@ kinki-sharyo-tokyo-metro-17000-8-car:
     result: approved
     date: '2026-12-23'
     rounds: 1
+macosa-renfe-592:
+  file: vehicles/_schematics/macosa_renfe-592.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this unit. Distinguishing features drawn: flat, near-vertical cab ends with a rounded top corner, red cab end and a red stripe sweeping up into it, cab side window and cab door; a broad dark-grey roof hood with the camello humps: a louvred air-conditioning box over each door with a fairing about 4.5 m long; an exhaust outlet on each motor car; two narrow single-leaf plug doors per side on every car, splitting it into three saloons of three windows; steps below the doors; thin red line under the roof and the red and magenta stripe low on the side (Cercanias livery); Scharfenberg couplers. No dimensioned drawing found; searched Renfe, Via Libre, listadotren (blocked) and loco-info.com. Car lengths are published; door, window, hump and bogie positions were estimated from side photos (railpictures.net 564383 and Wikimedia Commons) and are good to about 0.5 m.'
+  references:
+  - https://loco-info.com/view.aspx?id=14548
+  - https://www.railpictures.net/photo/564383/
+  - https://es.wikipedia.org/wiki/Serie_592_de_Renfe
+  - https://en.wikipedia.org/wiki/Renfe_Class_592
+  - https://commons.wikimedia.org/wiki/File:J29_454_Bf_San_G%C3%A1briel,_9_592_010.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 man-lions-city-12c-presov:
   file: vehicles/_schematics/man_lions-city-12c-presov.svg
   author: MobSimLab contributors
@@ -882,6 +927,21 @@ metrovagonmash-ra2-3-car:
     result: approved
     date: "2026-12-23"
     rounds: 3
+metrovagonmash-ra3-2-car:
+  file: vehicles/_schematics/metrovagonmash_ra3-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this unit. Distinguishing features drawn: strongly raked nose with a large wraparound windscreen under a blue cab cap that runs back into the roof band; orange lower body, black window band and light-blue roof band (factory livery); cab side window and a crew door behind it; one central double sliding plug door per car with oval leaf windows; three wide windows on the cab side of the door and five narrower ones behind it; engine cooling block and roof boxes over the cab half and an HVAC unit at the inner end; exhaust stack; underfloor power pack; bogies 15.0 m apart. No dimensioned drawing found; searched Metrovagonmash and Transmashholding pages, Railvolution and Russian Wikipedia. Car length, height, floor and bogie dimensions are published; door, window, roof equipment and bogie positions were read off a side-on photo of car RA3-01801 and are good to about 0.3 m.'
+  references:
+  - https://www.railvolution.net/news/a-three-car-class-ra3-authorised
+  - https://ru.wikipedia.org/wiki/%D0%A0%D0%903
+  - https://commons.wikimedia.org/wiki/File:RA3-01801.jpg
+  - https://commons.wikimedia.org/wiki/File:RA3-00501.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 1
 nippon-sharyo-kiha-35-pnr-2-car:
   file: vehicles/_schematics/nippon-sharyo_kiha-35-pnr-2-car.svg
   author: MobSimLab contributors
