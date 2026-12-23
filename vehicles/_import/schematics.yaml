@@ -92,6 +92,29 @@ alstom-metropolis-sydney-6-car:
     result: approved
     date: '2026-12-23'
     rounds: 2
+alstom-mp14-paris-8-car:
+  file: vehicles/_schematics/alstom_mp14-paris-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the MP 14''s vertical black front, eight 15 m cars joined by full-width
+    open gangways (the "boa" train), three 1.6 m double doors per car side with one large window between each pair
+    and windows at the car ends, rubber-tyred bogies with third-rail collector shoes, and the catalogue livery (white
+    body with a grey band low on the body and a thin grey roof line). The sky-blue roof line and door bands of the
+    real livery are left out because they are not in the catalogue livery. No dimensioned drawing found; searched
+    Alstom, RATP and Île-de-France Mobilités documents and the trade press. Estimates: car lengths rounded from
+    15.04 m to 15.0 m to match the 120 m train; door, window and bogie positions (2.85 m from the car ends), door
+    width and tyre size are taken from photos.'
+  references:
+  - https://alstom.com/sites/alstom.com/files/2024/06/24/20240624_PR_Metro_Line_14_Extension_FR.pdf
+  - https://fr.wikipedia.org/wiki/MP_14
+  - https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)
+  - https://commons.wikimedia.org/wiki/File:MP14_RATP_Ligne_14.jpg
+  - https://commons.wikimedia.org/wiki/Category:MP_14_CA_(L14)
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 alstom-regiolis-b85000-6-car:
   file: vehicles/_schematics/alstom_regiolis-b85000-6-car.svg
   author: MobSimLab contributors
@@ -105,6 +128,29 @@ alstom-regiolis-b85000-6-car:
     result: approved
     date: "2026-12-22"
     rounds: 1
+bombardier-art-mark-ii-2-car:
+  file: vehicles/_schematics/bombardier_art-mark-ii-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the Mark II''s rounded cab end with a large raked windscreen, a window behind
+    the cab, three 2.0 m double doors per car side with a window between each pair and a narrow window at the inner
+    end, a gangway between the married pair, small-wheeled steerable bogies with the linear induction motor between
+    the wheelsets and a third-rail collector shoe on each bogie, and a flat roof with no pantograph, in the catalogue
+    livery (blue body, grey stripe; the real second-generation livery has a dark grey upper body over blue, which the
+    catalogue livery record does not have). Car lengths are from Wikipedia. No dimensioned drawing found; searched
+    Bombardier and TransLink pages and the trade press (the Innovia ART 200 EPD, barp.ca and buzzer.translink.ca
+    could not be opened from here). Estimates: door, window and bogie positions (bogie centres 3.4 m from the car
+    ends) and the wheel size are taken from side photos of cars 309 and 323.'
+  references:
+  - https://www.railpictures.net/photo/34493/
+  - https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+  - https://commons.wikimedia.org/wiki/File:Mark_II_Expo_Line_train,_March_2019.jpg
+  - https://commons.wikimedia.org/wiki/Category:Vancouver_SkyTrain_Mk_II
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 bombardier-flexity-berlin-gt8-08zr:
   file: vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg
   author: MobSimLab contributors
@@ -293,6 +339,29 @@ caf-class-331-1:
     result: approved
     date: "2026-12-22"
     rounds: 1
+crrc-changchun-mtr-kwun-tong-8-car:
+  file: vehicles/_schematics/crrc_changchun-mtr-kwun-tong-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the C-Train''s rounded cab end with a black front mask over the windscreen,
+    a cab side door directly behind the cab, next to the first passenger door, five 1.4 m double sliding doors per
+    side on every car with thresholds at 1.1 m, one large saloon window between each pair of doors above a dark
+    stripe (the red stripe in neutral colours), low air-conditioning units at both ends of each car''s roof, and a
+    lowered single-arm pantograph on each of the three C cars. Car lengths, car types, floor height, door count and
+    heights are from the Wikipedia infobox and car table. No dimensioned drawing found; searched the manufacturer,
+    operator and trade press (mtr.com.hk and railwaygazette.com could not be opened from here). Estimates: the car
+    order A-C-B-C-B-C-B-A (only the car types are documented), the pantograph and roof-unit positions, door and window
+    positions and the bogie positions (15 m centres) are taken from photos.'
+  references:
+  - https://www.railpictures.net/photo/777089/
+  - https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+  - https://commons.wikimedia.org/wiki/File:CNR_Changchun_C6554_EMU.jpg
+  - https://commons.wikimedia.org/wiki/Category:C-stocks_(MTR)
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 crrc-cr400af-8-car:
   file: vehicles/_schematics/crrc_cr400af-8-car.svg
   author: MobSimLab contributors
@@ -365,6 +434,26 @@ crrc-crh6a-8-car:
     result: approved
     date: "2026-12-22"
     rounds: 2
+crrc-crh6f-8-car:
+  file: vehicles/_schematics/crrc_crh6f-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the CRH6 short nose with a raked windscreen strip and wedge cab side window,
+    three 1.3 m double doors per side on every car with thresholds at 1.25 m, a level saloon window band, two lowered
+    single-arm pantographs with long roof covers on cars 3 and 6, and 8 cars of 25.7 / 24.5 m on bogies 17.5 m apart.
+    Car lengths, bogie spacing, wheel size and door count are from the china-emu formation table; the floor height is
+    taken as the 1,250 mm CRH6 platform height. The nose is drawn from dimensions read off side photos (tip height,
+    windscreen slope, the point where it meets the roof), with a CRH6A line-scan photo as a reference only, not traced. Estimates: door and window positions, pantograph positions
+    and window proportions are taken from CRH6F photos, not from a dimensioned drawing.'
+  references:
+  - https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
+  - https://en.wikipedia.org/wiki/China_Railway_CRH6
+  - https://commons.wikimedia.org/wiki/File:CRH6A_4137_line_scan_photo_in_Guangzhou_dllu.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 4
 deutsche-bundesbahn-n-wagen-class-218-4-coach:
   file: vehicles/_schematics/deutsche-bundesbahn_n-wagen-class-218-4-coach.svg
   author: MobSimLab contributors
@@ -1125,6 +1214,43 @@ siemens-s700-san-diego:
     result: approved
     date: "2026-12-22"
     rounds: 2
+siemens-val-208-2-car:
+  file: vehicles/_schematics/siemens_val-208-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the VAL''s short sloping front with the guide-wheel frame below it, a narrow
+    window behind the front, three 1.3 m double doors per car side spaced evenly with large windows between, no
+    gangway between the two cars, one rubber-tyred axle under the end window at each car end, about 1.45 m from the
+    car ends, lateral-rail collector shoes beside the tyres, and a flat roof with no roof equipment or pantograph.
+    Car length, height, door count and width and the A''A'' + A''A'' axle layout are from the French Wikipedia
+    article; the Siemens CDGVAL data sheet confirms the married-pair consist. No dimensioned drawing found; searched
+    the manufacturer and operators. Estimates: door, window and axle positions and the tyre size are taken from
+    side photos of Lille cars.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:d29eb250-9e67-4085-8d0a-ff3b982cbfe5/val-paris-datasheet.pdf
+  - https://fr.wikipedia.org/wiki/VAL_208
+  - https://commons.wikimedia.org/wiki/File:Lille_VAL_208.jpg
+  - https://commons.wikimedia.org/wiki/Category:VAL_208_of_Lille
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+siemens-velaro-d-db-class-407:
+  file: vehicles/_schematics/siemens_velaro-d-db-class-407.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Car lengths (25.735 m end cars, 24.175 m middle cars), 17.375 m bogie centres, 2.5 m wheelbase, 1240 mm floor and 4343 mm height from the class 407 data; door, window-band, roof-well and pantograph positions read off a full-train side diagram per car and scaled to the catalogue''s 200 m. Siemens publishes no side drawing. Distinguishing features drawn: 8 cars with gangway bellows, the end cars longer; long ICE 3-family nose rising smoothly to the roof with a narrow windscreen strip along its top and a cab side window with a pointed front; low roof over the front of each end car ending in the rounded front of the high-roof fairing that runs over the rest of the train; shallow roof wells holding four lowered single-arm pantographs on cars 2, 4, 5 and 7; one continuous black window band per car; ten single-leaf plug doors with a small window (behind the cab on the end cars, two in the converter cars 3 and 6, one at a car end in the others); a stripe that sweeps down on the nose; two bogies per car, motor bogies on cars 1, 3, 6 and 8; underfloor skirts between the bogies. The catalogue has no livery for it, so the colours are neutral.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:2f82dc92-66be-40b7-be36-78bd0f1bd0b1/high-speed-train-velaro-d-data-sheet-en.pdf
+  - https://de.wikipedia.org/wiki/DB-Baureihe_407
+  - https://commons.wikimedia.org/wiki/File:Deutsche_Bahn_Class_407_w-pantograph.png
+  - https://commons.wikimedia.org/wiki/File:ICE_407_717_Stuttgart_Hbf_Endwagen_2.JPG
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 siemens-velaro-e-renfe-s103:
   file: vehicles/_schematics/siemens_velaro-e-renfe-s103.svg
   author: MobSimLab contributors
@@ -1540,6 +1666,22 @@ stadler-glasgow-subway-4-car:
     result: approved
     date: '2026-12-23'
     rounds: 1
+stadler-gtw-2-6-akiem:
+  file: vehicles/_schematics/stadler_gtw-2-6-akiem.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages); the 40.9 m length (40.89 m over couplers), 2.1 m wheelbases, wheel sizes and 830/996 mm floors are from the Akiem data sheet and the German Wikipedia table, and the section split, door, window and bogie positions were estimated from side photos of Dutch 4th-generation GTW 2/6 units against that length. Distinguishing features drawn: two low-floor end cars resting on a short central power module (2''Bo2''), bellows at both module joints; per end car one 1.3 m double sliding door, two windows between door and cab reaching the door top and five shorter saloon windows between door and module; D-shaped cab side window over the trailer bogie; long raked 4th-generation nose with a windscreen band, low headlight, anticlimber blocks and Scharfenberg coupler; body bottom raised over the trailer bogies (high floor) and a low skirt between; power module with fixed two-axle drive, a maintenance door, a low and a high cooling grille and the diesel cooler box with two exhaust stacks on its roof; an air-conditioning unit on each end car roof. The catalogue has no livery for this fleet, so the colours are neutral; the catalogue height (4.154 m) is itself an estimate.'
+  references:
+  - https://www.akiem.com/wp-content/uploads/2020/09/GTW-MU-Technical-Data-Sheet-V2_EN.pdf
+  - https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation
+  - https://commons.wikimedia.org/wiki/File:Arriva_301-III.JPG
+  - https://commons.wikimedia.org/wiki/File:VeoliaGTW-Valkenburg(NL)-20090701B.JPG
+  - https://commons.wikimedia.org/wiki/File:19.05.13_Arnhem_10264_(9018841667).jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 stadler-kiss-mav-6-car:
   file: vehicles/_schematics/stadler_kiss-mav-6-car.svg
   author: MobSimLab contributors

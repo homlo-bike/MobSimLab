@@ -2330,6 +2330,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec
+  title: DB-Baureihe 407 (Aufbau der Triebzüge, technical data)
+  publisher: Wikipedia (de)
+  url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: wikipedia-etr-1000
   title: ETR 1000
   publisher: Wikipedia (Italian)
@@ -2627,16 +2637,6 @@
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
-- id: wp-db-baureihe-407-german-wikipedia
-  title: DB-Baureihe 407 (German Wikipedia)
-  publisher: Wikipedia
-  url: https://de.wikipedia.org/wiki/DB-Baureihe_407
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
