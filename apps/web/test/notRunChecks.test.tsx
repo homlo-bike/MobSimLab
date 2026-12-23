@@ -100,9 +100,13 @@ describe("trips of a system test that could not run", () => {
     const g = groups.find((x) => x.source === "system-test")!;
     expect(g.label).toBe("Test the system");
     expect(g.items).toEqual([
-      { severity: "error", text: "S1: 9 of 23 planned trips could not run. The line's report says why." },
+      {
+        severity: "error",
+        text: "S1: 9 of 23 planned trips could not run. The line's report says why.",
+        serviceLine: "S1",
+      },
       // A run saved before the trips that ran were counted.
-      { severity: "error", text: "T9: 2 trips don't fit" },
+      { severity: "error", text: "T9: 2 trips don't fit", serviceLine: "T9" },
     ]);
     rerender(
       <ChecksProvider>

@@ -554,6 +554,8 @@ export interface NetworkFinding {
   msg?: EngineMsg | null;
   /** Document id of the station or track it is about. */
   ref_id: number | null;
+  /** Id of the service line it is about (a line whose trips could not all run). */
+  line?: string;
 }
 
 /** A service line as the engine takes it (Rust `rail_plan::ServiceLine`). */
@@ -608,6 +610,8 @@ export interface IssueView {
   accepted?: string;
   /** A finding of the network check: its layer (2 operation of the lines, 3 capacity). */
   layer?: 2 | 3;
+  /** Id of the service line it is about, which choosing the check opens. */
+  line?: string;
 }
 
 export interface ConnectionView {
