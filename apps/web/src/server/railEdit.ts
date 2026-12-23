@@ -481,10 +481,6 @@ async function buildIt(
 }
 
 /**
- * Purpose: the engine, refusing a railway it cannot read with the element named (a station or track point
- * without its x, ...), not only the reader's position in the JSON text, so an agent can fix the document.
- */
-/**
  * Purpose: refuse a switch aimed at an abandoned track. Abandoned tracks are drawn only, so the nearest track in use
  * was taken instead, up to 30 m away (Syria, 23 Dec: two turnouts meant for abandoned track 688 went onto track 966).
  * Inputs: the engine after a build, the point, the track in use found there, and how the point is named.
@@ -499,6 +495,10 @@ function notAbandoned(e: RailEngine, at: LonLat, hit: TrackHit | null, what: str
   );
 }
 
+/**
+ * Purpose: the engine, refusing a railway it cannot read with the element named (a station or track point
+ * without its x, ...), not only the reader's position in the JSON text, so an agent can fix the document.
+ */
 function naming(e: RailEngine): RailEngine {
   const build = e.build.bind(e);
   e.build = (doc, draft) => {
