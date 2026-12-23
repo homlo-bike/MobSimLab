@@ -1,0 +1,16 @@
+{
+  "name": "damascus-gtfs.zip",
+  "type": "application/zip",
+  "data": {
+    "agency.txt": "b0ace730cdbe2518",
+    "calendar_dates.txt": "7bc9e16db14a4433",
+    "calendar.txt": "3cfbe03f743ecd55",
+    "feed_info.txt": "c56f4fcce940189b",
+    "frequencies.txt": "f4142711c5611e1e",
+    "routes.txt": "d5c7ecb4980bf4d0",
+    "stop_times.txt": "bf7aa95ca17329dd",
+    "stops.txt": "68f9ca3e7248c4aa",
+    "trips.txt": "6328cf58075d373b"
+  },
+  "note": null
+}
