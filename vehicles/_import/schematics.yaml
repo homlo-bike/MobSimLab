@@ -47,6 +47,51 @@ alstom-coradia-lint-41-erixx:
     result: approved
     date: "2026-12-22"
     rounds: 2
+alstom-metropolis-amsterdam-m5-6-car:
+  file: vehicles/_schematics/alstom_metropolis-amsterdam-m5-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn individually from photos used as reference. Distinguishing features drawn: double doors with a window in each
+    leaf, four per car side (drawn in the spec door colour #3a4656; on the real train they are red), the first right behind
+    the cab; a tall glazing band between the doors over plain lower panels in the body colour; the roof in roof-equipment
+    grey above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it;
+    open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window
+    sizes and the bogie positions are estimated from the photos; body colours are the catalogue''s approximate livery. No
+    dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents and Railway
+    Gazette. Alstom confirms eight doors per car (four per side) and open gangways.'
+  references:
+  - https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam
+  - https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg
+  - https://commons.wikimedia.org/wiki/File:GVB_metro_M5,_109.jpg
+  - https://commons.wikimedia.org/wiki/File:Amsterdam_Metro_M5_139-140,_2024.jpg
+  - https://commons.wikimedia.org/wiki/File:Amsterdam_Metro_M5,_2022.jpg
+  - https://en.wikipedia.org/wiki/M5_(Amsterdam_Metro)
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
+alstom-metropolis-sydney-6-car:
+  file: vehicles/_schematics/alstom_metropolis-sydney-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn individually from photos used as reference. Distinguishing features drawn: long raked cab ends with a raked
+    side windscreen and a small cab-side window; paired windows between the doors and single windows at the car ends; three
+    double doors per car side, glazed above; a roof in roof-equipment grey (#9aa0a6) with air-conditioning units; lowered
+    pantographs on the two MPC cars (2 and 5). The catalogue has no livery record, so the body is the neutral #e8eaed with
+    #5b6670 stripes (roof edge and lower body); the operator''s turquoise and dark-grey colours are not drawn. Height not
+    in the catalogue, so the 3,700 mm metro default is used. Door and window spacing and bogie positions are estimated from
+    the photo. No dimensioned drawing found; searched Alstom, Sydney Metro and Transport for NSW standards. The Sydney Metro
+    train fact sheet confirms the double doors and the walk-through train.'
+  references:
+  - https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf
+  - https://commons.wikimedia.org/wiki/File:0402_Chatswood,_2019_(01).jpg
+  - https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
 alstom-regiolis-b85000-6-car:
   file: vehicles/_schematics/alstom_regiolis-b85000-6-car.svg
   author: MobSimLab contributors
@@ -86,6 +131,95 @@ bombardier-flexity-outlook-toronto:
   review:
     result: approved
     date: "2026-12-22"
+    rounds: 2
+bombardier-london-2009-stock-8-car:
+  file: vehicles/_schematics/bombardier_london-2009-stock-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Car, panel, window, door and bogie positions, floor height and wheel size are measured from the TfL 2009 Tube Stock
+    data sheet (A car and B/C/D car drawings): car pitch 16,882.5 mm (A) and 16,585 mm (B/C/D), bogie centres 10,095 mm, 2
+    double and 2 single doorways per car side, floor 735 mm, shoe gear on the A and D cars only. Door leaf widths, door top,
+    cab windscreen shape, shoe-gear and underframe detail and the livery colours are assumed.'
+  references:
+  - https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+  - https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
+  - https://commons.wikimedia.org/wiki/File:Bombardier_2009_Stock_EMU_-_Victoria_Line.jpg
+  - https://en.wikipedia.org/wiki/London_Underground_2009_Stock
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 3
+bombardier-london-s8-stock-8-car:
+  file: vehicles/_schematics/bombardier_london-s8-stock-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn individually from the dimensioned DM, M1/M2 and MS side elevations in the TfL S Stock information sheet (July
+    2010), with photos for the livery. From the drawings: formation DM-M1-M2-MS-MS-M2-M1-DM; body lengths 17,439 and 15,434
+    mm with 800 mm bellows between body ends; cab nose profile and cab door with drop window; three double doors per car at
+    1,968 mm from the tube ends and at the car centre, the DM''s first door with narrower leaf windows; 1,300 mm saloon windows
+    (one 1,001 mm on the MS car) and 500 mm end windows, 874 to 1,700 mm above the floor; bogie centres; shoes on the DM and
+    MS cars only; roof equipment housings, side destination displays and underframe boxes. From photos: red cab, white body,
+    blue band, grey roof. The 3,686 mm roof height is drawn within the 3,700 mm metro default frame as the catalogue has no
+    height. The narrower 1,210 mm first door set on each DM car is measured from the TfL S8 Stock DM car drawing.'
+  references:
+  - https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
+  - https://commons.wikimedia.org/wiki/File:Amersham_Bombardier_S8_Surface_Stock_Metropolitan_line_1.jpg
+  - https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 3
+bombardier-toronto-rocket-4-car:
+  file: vehicles/_schematics/bombardier_toronto-rocket-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: the cab''s long convex sweep from roof to anticlimber with the black mask wrapping
+    round the front corner, a cab door with a small square drop window and a long grab recess, one wide rounded window per
+    bay between doors, two tall narrow windows in each double door, a low fluted roof fairing that stops short of the cab,
+    flat full-width rubber gangways, dipped bogie frames with paddle shoes behind them, and separate underframe boxes and
+    an air tank instead of skirts. Wheel diameter (711 mm), wheelbase, height, floor height (1,105 mm) and car lengths are
+    from published Toronto Rocket data; the nose, window, cab-door and roof-fairing shapes and the cab-car door positions
+    were read off Wikimedia Commons side photos (no dimensioned drawing found; transittoronto.ca and ttc.ca could not be opened
+    from here). Underframe box sizes, the gangway-end window and the colours (the catalogue''s approximate stainless livery)
+    are assumed.'
+  references:
+  - https://commons.wikimedia.org/wiki/File:Toronto_Rocket_Front.JPG
+  - https://commons.wikimedia.org/wiki/File:Davisville_Yard_south_track_Rocket_5581.JPG
+  - https://commons.wikimedia.org/wiki/File:Toronto_Rocket_train_at_Highway_407_Station.jpg
+  - https://commons.wikimedia.org/wiki/File:Bombardier_(Alstom)_Toronto_Rocket.jpg
+  - https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains
+  - https://en.wikipedia.org/wiki/Toronto_Rocket
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
+bombardier-toronto-rocket-6-car:
+  file: vehicles/_schematics/bombardier_toronto-rocket-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: the cab''s long convex sweep from roof to anticlimber with the black mask wrapping
+    round the front corner, a cab door with a small square drop window and a long grab recess, one wide rounded window per
+    bay between doors, two tall narrow windows in each double door, a low fluted roof fairing that stops short of the cab,
+    flat full-width rubber gangways, dipped bogie frames with paddle shoes behind them, and separate underframe boxes and
+    an air tank instead of skirts. Wheel diameter (711 mm), wheelbase, height, floor height (1,105 mm) and car lengths are
+    from published Toronto Rocket data; the nose, window, cab-door and roof-fairing shapes and the cab-car door positions
+    were read off Wikimedia Commons side photos (no dimensioned drawing found; transittoronto.ca and ttc.ca could not be opened
+    from here). Underframe box sizes, the gangway-end window and the colours (the catalogue''s approximate stainless livery)
+    are assumed.'
+  references:
+  - https://commons.wikimedia.org/wiki/File:Toronto_Rocket_Front.JPG
+  - https://commons.wikimedia.org/wiki/File:Davisville_Yard_south_track_Rocket_5581.JPG
+  - https://commons.wikimedia.org/wiki/File:Toronto_Rocket_train_at_Highway_407_Station.jpg
+  - https://commons.wikimedia.org/wiki/File:Bombardier_(Alstom)_Toronto_Rocket.jpg
+  - https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains
+  - https://en.wikipedia.org/wiki/Toronto_Rocket
+  review:
+    result: approved
+    date: '2026-12-23'
     rounds: 2
 byd-k8-japan:
   file: vehicles/_schematics/byd_k8-japan.svg
@@ -281,6 +415,58 @@ hitachi-frecciarossa-1000:
     result: approved
     date: "2026-12-22"
     rounds: 1
+hitachi-honolulu-skyline-4-car:
+  file: vehicles/_schematics/hitachi_honolulu-skyline-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn by hand for this vehicle. Distinguishing features drawn: blunt cab ends with an upright face, a large-radius
+    roof edge and a white bumper block with a black grille band protruding at the bottom; a large black glazed area wrapping
+    from the windscreen back about 3.3 m along the cab side; the green band low along the whole train, rising into a broad
+    green block under the cab glazing and stepping down behind it; three double doors per car side (Hitachi Rail''s Honolulu
+    page), each leaf with a tall window; one continuous black glazed band per car running from the cab glazing to each car
+    end, with the paired windows (single at the car ends) and the doors set into it and the green band below; black full-height
+    gangway covers between the four cars; two air-conditioning units on each roof and two powered bogies per car (HART: all
+    axles powered) with third-rail shoes. White and green are the catalogue''s approximate livery; the rainbow stripe is not
+    drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could
+    not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated
+    from photos against the 78,200 mm length Hitachi gives. Height not in the catalogue, so the 3,700 mm metro default is
+    used; floor height 1,100 mm is assumed (no figure found).'
+  references:
+  - https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/
+  - https://railway-news.com/hitachi-unveil-honolulu-metro-cars/
+  - https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf
+  - https://commons.wikimedia.org/wiki/File:Skyline_(06)_Arriving_at_Ahua_Station_westbound_2025-11-24.jpg
+  - https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
+hyundai-rotem-canada-line-2-car:
+  file: vehicles/_schematics/hyundai-rotem_canada-line-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Drawn by hand for this vehicle. Distinguishing features drawn are a flat-sided boxy body with a small-radius roof
+    edge; cab ends where the roof rolls down in a large curve onto an almost upright face, with the dark windscreen mask wrapping
+    round the corner; three double doors per car side with a tall window in each leaf; tall portrait-format windows, one narrow
+    window behind each cab, pairs between the doors and one at the inner car end; two cars joined by a short gangway; two
+    large flat air-conditioning housings on each roof near the car ends; open bogies with collector shoes and separate underframe
+    boxes, no skirts. Three doors per side per car are counted on photos (the earlier drawing had two). No dimensioned drawing
+    or data sheet found (searched Hyundai Rotem, TransLink, Railway Gazette, Progressive Railroading), so door, window, bogie
+    and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. Height not
+    in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found). Railway Gazette's
+    contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is
+    corrected.
+  references:
+  - https://www.railwaygazette.com/canada-line-cars-ordered/25489.article
+  - https://www.progressiverailroading.com/mechanical/news/British-Columbias-Canada-Line-receives-first-trainsets--9752
+  - https://commons.wikimedia.org/wiki/File:Canada_Line_Hyundai_Rotem_EMU_(101-201)_entering_Capstan_Station,_Vancouver_SkyTrain_20250927.jpg
+  - https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 1
 irizar-ie-tram-12-aixpress:
   file: vehicles/_schematics/irizar_ie-tram-12-aixpress.svg
   author: MobSimLab contributors
@@ -425,6 +611,31 @@ king-long-xmq6127:
   review:
     result: approved
     date: "2026-12-22"
+    rounds: 1
+kinki-sharyo-tokyo-metro-17000-8-car:
+  file: vehicles/_schematics/kinki-sharyo_tokyo-metro-17000-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Drawn by hand for this vehicle. Distinguishing features drawn are eight 20 m stainless cars (20.47 m cab cars) with
+    four 1,300 mm double doors per car side at the Japanese 4,820 mm door pitch, each leaf with a tall window; two tall panes
+    between each pair of doors and a single window at the car ends; an almost upright cab front with rounded top corners,
+    a black mask wrapping round the corner, a narrow crew door with a window right behind the cab and a silver lower front
+    over the coupler; a gold cantrail stripe and a gold waist stripe that drops behind the cab; an air-conditioning unit on
+    every roof; folded single-arm pantographs on the four M cars (2, 4, 5 and 7, from the formation table); bogies at 13,800
+    mm centres and dense underfloor equipment. Car lengths, height 3,635 mm, floor height 1,140 mm and four doors per side
+    per car are from the catalogue; door pitch and bogie centres are the Japanese 20 m commuter-car standard and the window,
+    crew-door and stripe details are estimated from photos (no dimensioned drawing found; Tokyo Metro's 17000 series specification
+    page could not be opened from here, as tokyometro.jp refused). Silver and gold are the catalogue's approximate livery;
+    the orange-brown front panel and the second, brown stripe are not drawn.
+  references:
+  - https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/yur-fuk_17000/index.html
+  - https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17188.jpg
+  - https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_17105.jpg
+  - https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series
+  review:
+    result: approved
+    date: '2026-12-23'
     rounds: 1
 man-lions-city-12c-presov:
   file: vehicles/_schematics/man_lions-city-12c-presov.svg
@@ -633,6 +844,23 @@ siemens-class-185:
     result: approved
     date: "2026-12-22"
     rounds: 1
+siemens-class-717:
+  file: vehicles/_schematics/siemens_class-717.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: Door, window, bogie and pantograph positions scaled from the Siemens Desiro City Class 717 data sheet side view against
+    the 121,674 mm unit length (front doors about 6.6 m and 14.5 m from the nose, intermediate doors at about 30 % and 70
+    % of the car, pantograph at the car-4 end of car 5 in a roof well); near-vertical cab with the Moorgate front egress door.
+    Car-body split, cab and roof-equipment detail, underframe and neutral colours are assumed, and the height is the 4,000
+    mm train default.
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf
+  - https://en.wikipedia.org/wiki/British_Rail_Class_717
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 1
 siemens-combino-d1-melbourne:
   file: vehicles/_schematics/siemens_combino-d1-melbourne.svg
   author: MobSimLab contributors
@@ -709,6 +937,30 @@ siemens-ice-4-13-car:
     result: approved
     date: "2026-12-22"
     rounds: 1
+siemens-inspiro-warsaw-6-car:
+  file: vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: the near-upright cab face leaning back about 200 mm with a tight rounded roof corner
+    and a proud anticlimber block, the large tapered cab-side window wrapping round the corner, a dark window band (Warsaw''s
+    black band, shown in the neutral stripe colour) with one large rounded window per bay and plain end bays, fully glazed
+    door leaves split at waist height, a compact HVAC unit with intake grille near one car end, a short valance skirt with
+    separate equipment boxes, high-set bogie frames with motor housings on powered bogies, and rounded gangway bellows. Car
+    lengths, door count and width (4 x 1,400 mm per car side), floor height (1,130 mm), wheel diameter (850 mm) and the Mc-T-M-M-T-Mc
+    formation are from the Siemens Inspiro and Warsaw brochures, which have no side drawing; nose, window, door-glazing and
+    roof-unit shapes were read off the brochure photos and a Wikimedia Commons platform photo. Bogie and door positions within
+    each car, the third-rail shoe shape, underframe boxes, the height (3,700 mm metro default) and the neutral colours are
+    assumed.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:68efc7133287d03bf86a2acc6a3637d9b540ffad/metro-warsaw-en.pdf
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf
+  - https://commons.wikimedia.org/wiki/File:Siemens_Inspiro,_C15_Dworzec_Wileński,_Otwarcie_M2,_2015-03-08.jpg
+  - https://en.wikipedia.org/wiki/Siemens_Inspiro
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
 siemens-mireo-plus-b-ortenau:
   file: vehicles/_schematics/siemens_mireo-plus-b-ortenau.svg
   author: MobSimLab contributors
@@ -740,6 +992,25 @@ siemens-mireo-plus-h-2-car:
   review:
     result: approved
     date: "2026-12-22"
+    rounds: 2
+siemens-mireo-rhine-neckar-3-car:
+  file: vehicles/_schematics/siemens_mireo-rhine-neckar-3-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: the rounded Mireo nose with its raised cab hood stepping down to the roof, the row
+    of tall roof fairings on all three cars (four boxes and a long run on car 1, one long fairing on the middle car, five
+    on car 3) with small boxes by the joints, the lowered pantograph on the middle car next to car 3, double doors, the paired
+    window in the middle car and Jacobs bogies under both joints. Car lengths, door, window, bogie, joint, fairing and pantograph
+    positions, and the 3.57 m body roof, are scaled from the side view on the Siemens Mireo S-Bahn Rhein-Neckar data sheet
+    against the 69,860 mm length; the roof equipment reaches the catalogue height of 4.208 m. Fairing heights other than the
+    tallest, nose detail, underframe and the neutral colours are assumed.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
+  - https://en.wikipedia.org/wiki/Siemens_Mireo
+  review:
+    result: approved
+    date: '2026-12-23'
     rounds: 2
 siemens-s70-twin-cities:
   file: vehicles/_schematics/siemens_s70-twin-cities.svg
@@ -964,6 +1235,24 @@ sor-tns-12:
     result: approved
     date: "2026-12-22"
     rounds: 2
+stadler-bvg-j-4-car:
+  file: vehicles/_schematics/stadler_bvg-j-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: the flat, near-vertical cab front rounding into the roof, a narrow cab side door with
+    its window just behind the front, three double doors per car with one large window between each pair and none at the car
+    ends, two flat roof units per car, two bogies per car, collector shoes and BVG yellow. Door, bogie, window, cab door and
+    roof unit positions are scaled from the 4-car side view on Stadler''s BVG J type sheet (64,200 mm over couplers, 16,050
+    mm per car), with door width (1,300 mm) and wheelbase (1,800 mm) from its data. The coupler is not drawn, so the front
+    sits at the viewBox edge; the corner radius and roof unit height are assumed.'
+  references:
+  - https://stadlerrail.com/api/docs/x/3ba2a9bbf5/metro_j_bvg_en.pdf
+  - https://en.wikipedia.org/wiki/BVG_Class_J
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
 stadler-citylink-avg:
   file: vehicles/_schematics/stadler_citylink-avg.svg
   author: MobSimLab contributors
@@ -1131,6 +1420,25 @@ stadler-flirt-h2-sbcta:
     result: approved
     date: "2026-12-22"
     rounds: 2
+stadler-flirt-ns-4-car:
+  file: vehicles/_schematics/stadler_flirt-ns-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Distinguishing features drawn: the raked FLIRT 3 nose with its narrow windscreen edge and a separate cab side window,
+    the cab door behind it, the cab-end roof raised about 0.3 m and ramping down at about 12.5 m, two pantographs on car 2
+    (one next to each joint), double doors, Jacobs bogies under the three joints and the NS Sprinter livery (white body, blue
+    window band and lower band). Door, window, bogie, joint, cab door and pantograph positions and the nose profile are scaled
+    from the 4-car side view on Stadler''s FLIRT NS type sheet (80,700 mm taken as coupler to coupler); the wheelbases (2,500
+    motor, 2,700 Jacobs) and door width come from its data table. The coupler is not drawn, so the nose sits about 0.4 m inside
+    the viewBox edge; the smaller roof equipment and exact livery proportions are assumed.'
+  references:
+  - https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf
+  - https://en.wikipedia.org/wiki/Stadler_FLIRT
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 2
 stadler-flirt-pkp-intercity-ed160:
   file: vehicles/_schematics/stadler_flirt-pkp-intercity-ed160.svg
   author: MobSimLab contributors
@@ -1146,6 +1454,29 @@ stadler-flirt-pkp-intercity-ed160:
     result: approved
     date: "2026-12-22"
     rounds: 2
+stadler-glasgow-subway-4-car:
+  file: vehicles/_schematics/stadler_glasgow-subway-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: '2026-12-22'
+  note: 'Drawn by hand for this vehicle. Distinguishing features drawn: very low small-profile body (2,642 mm) with a flat
+    roof; cab ends with the roof curving down about 420 mm onto an almost upright face, the edge of the large full-width windscreen
+    showing at the nose, and a small square cab-side window; four short cars (about 11.7, 7.4, 7.4 and 11.7 m) joined by open-gangway
+    bellows; six 1,200 mm double doors per side, each leaf with a tall narrow window, and each door standing directly over
+    a bogie (Bo''Bo'' motor bogies under the doors of the end cars, a single 2'' trailer bogie under the one door of each
+    middle car); three large rounded windows between the doors of the end cars, two in each middle car; end panels dropping
+    below the solebar at the gangways; collector shoes on the motor bogies and underframe boxes as on the sheet. Car, door,
+    window, bogie and gangway positions are read off the side elevation in the Stadler data sheet (scaled to its 39,510 mm
+    length; the sheet gives no individual dimensions for them), height 2,642 mm, floor 695 mm, 540 mm wheels and 1,650 mm
+    bogie wheelbase from the same sheet. The catalogue has no livery for it, so the colours are the neutral fallback.'
+  references:
+  - https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf
+  - https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article
+  - https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock
+  review:
+    result: approved
+    date: '2026-12-23'
+    rounds: 1
 stadler-kiss-sbb-rabe-512:
   file: vehicles/_schematics/stadler_kiss-sbb-rabe-512.svg
   author: MobSimLab contributors

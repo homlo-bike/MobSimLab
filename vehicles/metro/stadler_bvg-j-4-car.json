@@ -182,10 +182,36 @@
       "wp-bvg-class-j"
     ]
   },
+  "livery": {
+    "operator": "BVG",
+    "primary": "#F0D722",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "stadlerrail-com-bvg"
+    ],
+    "rationale": "approximation of BVG yellow as on the photo in Stadler's BVG J type sheet"
+  },
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/BVG_Class_J",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_bvg-j-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the flat, near-vertical cab front rounding into the roof, a narrow cab side door with its window just behind the front, three double doors per car with one large window between each pair and none at the car ends, two flat roof units per car, two bogies per car, collector shoes and BVG yellow. Door, bogie, window, cab door and roof unit positions are scaled from the 4-car side view on Stadler's BVG J type sheet (64,200 mm over couplers, 16,050 mm per car), with door width (1,300 mm) and wheelbase (1,800 mm) from its data. The coupler is not drawn, so the front sits at the viewBox edge; the corner radius and roof unit height are assumed.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/3ba2a9bbf5/metro_j_bvg_en.pdf",
+      "https://en.wikipedia.org/wiki/BVG_Class_J"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Four-car (DM–M–M–DM) large-profile J unit built by Stadler in Berlin-Pankow; entered service 30 April 2026. total = 110 seats + 353 standing = 463 (derived sum; standing density not stated). The article gives 38 seats / 177 standing for the 2-car unit, which does not double to the 4-car figure; values copied as published. Doors: 3 sliding plug doors per side per car, × 4 cars = 12 per side (derived). Power 12 × 100 kW. 750 V DC third rail; regenerative braking.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
