@@ -1,0 +1,91 @@
+{
+  "id": "indian-railways-lhb-wdm-3a-15-coach",
+  "mode": "long_distance_rail",
+  "category": "loco_hauled_set",
+  "name": "LHB coaches with WDM-3A",
+  "variant": "AC chair car day train, 15 coaches",
+  "family": "LHB coach",
+  "producer": "Indian Railways (LHB coaches by RCF Kapurthala, ICF Chennai and MCF Raebareli; WDM-3A by BLW Varanasi)",
+  "manufacturerCountry": "India",
+  "yearIntroduced": 2000,
+  "dimensions": {
+    "lengthM": 377.132,
+    "widthM": 3.24,
+    "heightM": 4.185,
+    "floorHeightMm": 1320
+  },
+  "consist": {
+    "cars": 16
+  },
+  "capacity": {
+    "seated": 992
+  },
+  "performance": {
+    "maxSpeedKmh": 120
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 5000
+  },
+  "infrastructure": {
+    "gaugeMm": 1676
+  },
+  "operators": [
+    "Indian Railways",
+    "Bangladesh Railway (LHB coaches)",
+    "Mozambique Ports and Railways (Cape-gauge LHB coaches)"
+  ],
+  "sources": [
+    {
+      "url": "https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf",
+      "title": "LHB coach salient features",
+      "publisher": "Indian Railways Institute of Mechanical and Electrical Engineering (IRIMEE)",
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read directly, 2026-12-23: length over body 23,540 mm, max tare 40.287 t, 78 passengers (2nd AC chair car), 56 (executive AC chair car), 4 body side doors, power car (WLRRM) 53 t and 0 passengers.",
+      "fields": [
+        "capacity.seated"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/LHB_coach",
+      "title": "LHB coach",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23: 24 m coupler to coupler, width 3.24 m, height 4.039 m, floor 1,320 mm, 14.9 m bogie centres; exports to Bangladesh and Mozambique.",
+      "fields": [
+        "dimensions.widthM",
+        "dimensions.floorHeightMm",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-3A",
+      "title": "Indian locomotive class WDM-3A",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23: 17,132 mm over couplers, 2,900 mm wide, 4,185 mm high, 112.8 t, 120 km/h, 3,100 hp max, fuel 5,000 l, pivot centres 10,516 mm.",
+      "fields": [
+        "dimensions.heightM",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.fuelL"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "A representative Indian day-train formation on a non-electrified line: one WDM-3A diesel-electric locomotive (17.132 m over couplers), two LHB power cars (end-on generation, WLRRM), one executive AC chair car (56 seats) and twelve AC chair cars (78 seats each); 17.132 + 15 x 24.0 = 377.132 m. Seats 56 + 12 x 78 = 992. Each passenger coach has two hinged doors per side, one at each end; the power cars have none for passengers. Width and floor are the coaches'; height is the locomotive's (the chair cars are 4,039 mm). Top speed is the WDM-3A's 120 km/h; the LHB coaches are designed for 160 km/h. The WDP-4D (135 km/h) is the newer choice of locomotive, but its dimensioned diagram book could not be reached. LHB coaches have been exported to Bangladesh (120 coaches, a further 200 ordered) and Mozambique (Cape gauge).",
+  "livery": {
+    "operator": "Indian Railways (Shatabdi chair cars)",
+    "primary": "#2E4E8F",
+    "secondary": "#C9CDD3",
+    "windows": null,
+    "sourceUrl": "https://en.wikipedia.org/wiki/LHB_coach",
+    "description": "approximation of the blue and grey Shatabdi livery of LHB chair cars"
+  }
+}
