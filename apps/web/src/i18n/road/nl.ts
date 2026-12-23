@@ -280,4 +280,8 @@ export const roadNl = {
   "road.levelCrossings.unnamed": "Overweg",
   "road.note.levelCrossings":
     "Overwegen: {n} plaatsen waar treinen de straat sluiten, {skipped} weggelaten (niet op een straat van de run).",
+  "road.note.trams":
+    "Trams: {matched} van {stretches} straatbaanvakken in het verkeer gereden ({edges} straatdelen met tramstrook); elders volgen trams alleen de spoorsimulatie.",
+  "road.note.tramsLeftOut": "Trams zitten niet in deze run: {why}.",
+  "road.note.tramsStopped": "Trams: het spoor kon niet verder ({why}); de run ging zonder hen verder.",
 } satisfies RoadMessages;

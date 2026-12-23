@@ -278,4 +278,9 @@ export const roadRu = {
   "road.levelCrossings.unnamed": "Переезд",
   "road.note.levelCrossings":
     "Переезды: {n} мест, где поезда перекрывают улицу, {skipped} пропущено (не на улице моделирования).",
+  "road.note.trams":
+    "Трамваи: {matched} из {stretches} уличных участков пройдены в потоке ({edges} участков улиц получили трамвайную полосу); в остальных местах трамваи следуют только железнодорожной модели.",
+  "road.note.tramsLeftOut": "Трамваев нет в этом прогоне: {why}.",
+  "road.note.tramsStopped":
+    "Трамваи: железная дорога не смогла продолжить ({why}); прогон продолжился без них.",
 } satisfies RoadMessages;

@@ -264,4 +264,8 @@ export const roadAm = {
   "road.levelCrossings.unnamed": "የባቡር መሻገሪያ",
   "road.note.levelCrossings":
     "የባቡር መሻገሪያዎች፦ ባቡሮች መንገዱን የሚዘጉባቸው {n} ቦታዎች፣ {skipped} ቀርተዋል (በሩጫው መንገድ ላይ አይደሉም)።",
+  "road.note.trams":
+    "ትራሞች፦ ከ{stretches} የመንገድ ክፍሎች {matched} በትራፊክ ውስጥ ተነዱ ({edges} የመንገድ ጠርዞች የትራም መስመር ተሰጣቸው)፤ በሌላ ቦታ ትራሞች የባቡር ማስመሰያውን ብቻ ይከተላሉ።",
+  "road.note.tramsLeftOut": "በዚህ ሩጫ ውስጥ ትራሞች የሉም፦ {why}።",
+  "road.note.tramsStopped": "ትራሞች፦ ባቡሩ መቀጠል አልቻለም ({why})፤ ሩጫው ያለ እነሱ ቀጠለ።",
 } satisfies RoadMessages;

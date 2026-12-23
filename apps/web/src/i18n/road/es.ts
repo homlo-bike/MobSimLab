@@ -280,4 +280,9 @@ export const roadEs = {
   "road.levelCrossings.unnamed": "Paso a nivel",
   "road.note.levelCrossings":
     "Pasos a nivel: {n} lugares donde los trenes cierran la calle, {skipped} omitidos (no están en una calle de la simulación).",
+  "road.note.trams":
+    "Tranvías: {matched} de {stretches} tramos en calle circulan con el tráfico ({edges} tramos de calle con carril de tranvía); en otros lugares los tranvías siguen solo la simulación ferroviaria.",
+  "road.note.tramsLeftOut": "Los tranvías no están en esta simulación: {why}.",
+  "road.note.tramsStopped":
+    "Tranvías: el ferrocarril no pudo continuar ({why}); la simulación siguió sin ellos.",
 } satisfies RoadMessages;

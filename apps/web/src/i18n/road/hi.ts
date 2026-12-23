@@ -274,4 +274,8 @@ export const roadHi = {
   "road.levelCrossings.unnamed": "रेलवे फाटक",
   "road.note.levelCrossings":
     "रेलवे फाटक: {n} जगहें जहाँ ट्रेनें सड़क बंद करती हैं, {skipped} छोड़े गए (रन की किसी सड़क पर नहीं)।",
+  "road.note.trams":
+    "ट्राम: {stretches} सड़क-खंडों में से {matched} यातायात में चलाए गए ({edges} सड़क किनारों को ट्राम लेन दी गई); अन्य जगह ट्राम केवल रेल सिमुलेशन का पालन करती हैं।",
+  "road.note.tramsLeftOut": "इस रन में ट्राम नहीं हैं: {why}।",
+  "road.note.tramsStopped": "ट्राम: रेलवे आगे नहीं चल सका ({why}); रन उनके बिना जारी रहा।",
 } satisfies RoadMessages;

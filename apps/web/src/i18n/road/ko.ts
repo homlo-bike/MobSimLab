@@ -271,4 +271,8 @@ export const roadKo = {
     "각 도로는 철도 도구가 건널목에 가정하는 빈도(첨두 시와 그 외 시간당 열차 수)로 차단되며, 열차는 일정한 간격입니다.",
   "road.levelCrossings.unnamed": "건널목",
   "road.note.levelCrossings": "건널목: 열차가 도로를 막는 {n}곳, {skipped}곳 제외(실행 도로에 없음).",
+  "road.note.trams":
+    "트램: 도로 병용 구간 {stretches}개 중 {matched}개를 교통 속에서 운행({edges}개 도로 구간에 트램 차로 추가). 다른 곳에서는 트램이 철도 시뮬레이션만 따릅니다.",
+  "road.note.tramsLeftOut": "이번 실행에는 트램이 없습니다: {why}.",
+  "road.note.tramsStopped": "트램: 철도가 계속할 수 없었습니다({why}). 실행은 트램 없이 계속되었습니다.",
 } satisfies RoadMessages;

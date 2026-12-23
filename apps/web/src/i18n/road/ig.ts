@@ -274,4 +274,9 @@ export const roadIg = {
   "road.levelCrossings.unnamed": "Ebe ngafe ụgbọ oloko",
   "road.note.levelCrossings":
     "Ebe ngafe ụgbọ oloko: ebe {n} ụgbọ oloko na-emechi okporo ụzọ, ahapụrụ {skipped} (ọ nọghị n'okporo ụzọ nke ịgba ọsọ).",
+  "road.note.trams":
+    "Tram: {matched} n'ime akụkụ okporo ụzọ {stretches} ka a nyara n'ime okporo ụzọ ({edges} ọnụ okporo ụzọ nwetara ụzọ tram); n'ebe ndị ọzọ tram na-agbaso naanị ịme ụgbọ oloko.",
+  "road.note.tramsLeftOut": "Tram adịghị na ịgba ọsọ a: {why}.",
+  "road.note.tramsStopped":
+    "Tram: ụgbọ oloko enweghị ike ịga n'ihu ({why}); ịgba ọsọ ahụ gara n'ihu na-enweghị ha.",
 } satisfies RoadMessages;
