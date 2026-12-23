@@ -6,20 +6,8 @@ import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
 import { LinePanel, type PanelActions, type StopBuild } from "./LinePanel";
-import {
-  drawLine,
-  drawOtherLines,
-  drawRoads,
-  drawStopNames,
-  drawSwept,
-  ensureLayers,
-  HIT_LAYER,
-  OTHERS_HIT_LAYER,
-  removeLayers,
-  setLineColor,
-} from "./mapLayers";
+import { drawSwept, HIT_LAYER, OTHERS_HIT_LAYER } from "./mapLayers";
 import { depotElement, pointElement } from "./markers";
-import { sidedLegs } from "./geojson";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
 import { byTouch, hitBox, type MapPress, onMapPress } from "../../map/mapPress";
@@ -36,7 +24,6 @@ import {
   routesMore,
   type BrtLayout,
   type SavedStreetLine,
-  streetLineColor,
   unroutedParts,
 } from "./saved";
 import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
@@ -78,10 +65,10 @@ import {
   NO_SETUPS,
   NO_SURROUNDINGS,
   numbered,
-  OPEN_LINE,
   stopPlaces,
 } from "./streetEditorDefaults";
 import { StreetConsoleMessages } from "./StreetConsoleMessages";
+import { useStreetMapLayers } from "./useStreetMapLayers";
 import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
@@ -877,51 +864,21 @@ export function StreetLineEditor({
     s !== undefined && terminals.includes(s) ? s : nearestTerminal(view.depot_trips, kind);
   const shownDepot = { out: pick(depotStops.out, "pull_out"), in: pick(depotStops.in, "pull_in") };
 
-  // Layers live as long as the editor, the map and the driving side.
-  useEffect(() => {
-    if (!map || !rules) return;
-    ensureLayers(map, MODES.bus.color, rules.traffic_side);
-    return () => removeLayers(map);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the driving side of the rules is read
-  }, [map, rules?.traffic_side]);
-
-  useEffect(() => {
-    if (map && map.getSource("sl-legs")) setLineColor(map, color);
-  }, [map, color, rules?.traffic_side]);
-
-  // The line and the others, side by side where they share a lane.
-  const sided = useMemo(
-    () =>
-      sidedLegs([
-        { id: OPEN_LINE, view },
-        ...otherLines.map((l, i) => ({ id: l.id ?? `other-${i}`, view: l.view })),
-      ]),
-    [view, otherLines],
-  );
-
-  useEffect(() => {
-    if (map && map.getSource("sl-legs"))
-      drawLine(map, view, showDepot ? shownDepot : null, sided.get(OPEN_LINE));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `shownDepot` is compared by its two stops
-  }, [map, view, sided, showDepot, shownDepot.out, shownDepot.in, rules?.traffic_side]);
-
-  useEffect(() => {
-    if (map && map.getSource("sl-others"))
-      drawOtherLines(
-        map,
-        otherLines.map((l, i) => ({
-          view: l.view,
-          color: streetLineColor(l),
-          id: l.id,
-          legs: sided.get(l.id ?? `other-${i}`),
-        })),
-      );
-  }, [map, otherLines, sided, rules?.traffic_side]);
-
-  useEffect(() => {
-    if (map && map.getSource("sl-roads"))
-      drawRoads(map, showRoads && engine.current ? engine.current.usableRoads() : null);
-  }, [map, profile, ready, showRoads, rules?.traffic_side]);
+  // The line, the other lines, the usable roads and the stop names on the map.
+  useStreetMapLayers({
+    map,
+    rules,
+    color,
+    view,
+    otherLines,
+    showDepot,
+    shownDepot,
+    showRoads,
+    engine,
+    profile,
+    ready,
+    selected,
+  });
 
   // The swept path of the line's vehicle at its turns and stops (#292), worked out by the lane engine on the street
   // tiles under the route when the planner turns it on, and again shortly after the line changes.
@@ -1128,21 +1085,6 @@ export function StreetLineEditor({
   }, [map, run, setNote, hoverOwner]);
 
   useMapCursor(map, "tool", tool === "add" || tool === "depot" ? MAP_CURSOR.pin : null);
-
-  // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
-  useEffect(() => {
-    if (!map || !map.getSource("sl-stop-names")) return;
-    const firstOfGroup = new Map<number, string>();
-    for (const g of view.station_groups) if (g.stops[0] !== undefined) firstOfGroup.set(g.stops[0], g.name);
-    const grouped = new Set(view.station_groups.flatMap((g) => g.stops));
-    drawStopNames(
-      map,
-      view.points.flatMap((p) => {
-        const name = p.kind === "via" ? null : grouped.has(p.id) ? firstOfGroup.get(p.id) : p.name;
-        return name ? [{ lonlat: p.lonlat, name, selected: p.id === selected }] : [];
-      }),
-    );
-  }, [map, view, selected]);
 
   // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
   const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
