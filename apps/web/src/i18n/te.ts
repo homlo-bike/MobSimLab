@@ -36,6 +36,7 @@ import { otherProjectsTe } from "./other-projects/te";
 import { storyTe } from "./story/te";
 import { layoutTe } from "./layout/te";
 import { simlabTe } from "./simlab/te";
+import { replayVehicleTe } from "./replay-vehicle/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -684,6 +685,7 @@ export const te: Messages = {
   ...storyTe,
   ...layoutTe,
   ...simlabTe,
+  ...replayVehicleTe,
   ...demandSimpleTe,
   ...scenariosUiTe,
   ...prefsPagesTe,

@@ -36,6 +36,7 @@ import { otherProjectsKk } from "./other-projects/kk";
 import { storyKk } from "./story/kk";
 import { layoutKk } from "./layout/kk";
 import { simlabKk } from "./simlab/kk";
+import { replayVehicleKk } from "./replay-vehicle/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
 import type { Messages } from "./en";
@@ -686,6 +687,7 @@ export const kk: Messages = {
   ...storyKk,
   ...layoutKk,
   ...simlabKk,
+  ...replayVehicleKk,
   ...demandSimpleKk,
   ...scenariosUiKk,
   ...prefsPagesKk,

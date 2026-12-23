@@ -1,0 +1,36 @@
+import { replayVehicleEn } from "./en";
+
+/** ru messages of the vehicle pop-up on the replay map; see ./en.ts. */
+export const replayVehicleRu: Record<keyof typeof replayVehicleEn, string> = {
+  "rv.in": "через {wait}",
+  "rv.charge": "Заряд",
+  "rv.coupled": "Сцеплено единиц: {units}",
+  "rv.crowding": "Заполненность",
+  "rv.crowding.full": "Полный",
+  "rv.crowding.seats_free": "Есть свободные сиденья",
+  "rv.crowding.standing": "Только стоячие места",
+  "rv.depot": "Снова в депо",
+  "rv.early": "раньше на {min} мин",
+  "rv.endOfService": "Конец работы",
+  "rv.endStation": "Конечная: {stop}",
+  "rv.estimated": "оценка",
+  "rv.follow": "Следить",
+  "rv.here": "сейчас на остановке",
+  "rv.late": "опаздывает на {min} мин",
+  "rv.nextArrival": "Следующее прибытие",
+  "rv.nextStops": "Следующие остановки",
+  "rv.noModel":
+    "В этом воспроизведении нет модели транспортного средства. Запустите симуляцию заново, чтобы увидеть её.",
+  "rv.onTime": "по расписанию",
+  "rv.places": "Всего мест: {n}",
+  "rv.platform": "{stop}, платформа {platform}",
+  "rv.rerun": "Запустите симуляцию заново, чтобы увидеть названия остановок.",
+  "rv.seats": "Сидячих мест: {n}",
+  "rv.specs": "длина {length}, макс. скорость {speed}",
+  "rv.speed": "Скорость",
+  "rv.statusDelay": "{status}, {delay}",
+  "rv.status.inService": "На линии",
+  "rv.status.parked": "На стоянке",
+  "rv.status.toDepot": "Возвращается в депо",
+  "rv.status.toService": "Едет на линию",
+};

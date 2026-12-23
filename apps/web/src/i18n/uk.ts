@@ -36,6 +36,7 @@ import { otherProjectsUk } from "./other-projects/uk";
 import { storyUk } from "./story/uk";
 import { layoutUk } from "./layout/uk";
 import { simlabUk } from "./simlab/uk";
+import { replayVehicleUk } from "./replay-vehicle/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
 import type { Messages } from "./en";
@@ -689,6 +690,7 @@ export const uk: Messages = {
   ...storyUk,
   ...layoutUk,
   ...simlabUk,
+  ...replayVehicleUk,
   ...demandSimpleUk,
   ...scenariosUiUk,
   ...prefsPagesUk,

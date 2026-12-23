@@ -36,6 +36,7 @@ import { otherProjectsId } from "./other-projects/id";
 import { storyId } from "./story/id";
 import { layoutId } from "./layout/id";
 import { simlabId } from "./simlab/id";
+import { replayVehicleId } from "./replay-vehicle/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
 import type { Messages } from "./en";
@@ -688,6 +689,7 @@ export const id: Messages = {
   ...storyId,
   ...layoutId,
   ...simlabId,
+  ...replayVehicleId,
   ...demandSimpleId,
   ...scenariosUiId,
   ...prefsPagesId,

@@ -36,6 +36,7 @@ import { otherProjectsAr } from "./other-projects/ar";
 import { storyAr } from "./story/ar";
 import { layoutAr } from "./layout/ar";
 import { simlabAr } from "./simlab/ar";
+import { replayVehicleAr } from "./replay-vehicle/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
 import type { Messages } from "./en";
@@ -671,6 +672,7 @@ export const ar: Messages = {
   ...storyAr,
   ...layoutAr,
   ...simlabAr,
+  ...replayVehicleAr,
   ...demandSimpleAr,
   ...scenariosUiAr,
   ...prefsPagesAr,

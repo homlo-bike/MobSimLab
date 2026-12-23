@@ -1,0 +1,36 @@
+import { replayVehicleEn } from "./en";
+
+/** ja messages of the vehicle pop-up on the replay map; see ./en.ts. */
+export const replayVehicleJa: Record<keyof typeof replayVehicleEn, string> = {
+  "rv.in": "{wait}後",
+  "rv.charge": "充電",
+  "rv.coupled": "{units} 両編成で連結",
+  "rv.crowding": "混雑度",
+  "rv.crowding.full": "満員",
+  "rv.crowding.seats_free": "空席あり",
+  "rv.crowding.standing": "立ち席のみ",
+  "rv.depot": "車庫に戻った",
+  "rv.early": "{min} 分早着",
+  "rv.endOfService": "運行終了",
+  "rv.endStation": "終点：{stop}",
+  "rv.estimated": "推定",
+  "rv.follow": "追跡",
+  "rv.here": "停留所に停車中",
+  "rv.late": "{min} 分遅れ",
+  "rv.nextArrival": "次の到着",
+  "rv.nextStops": "次の停留所",
+  "rv.noModel":
+    "この再生には車両モデルが記録されていません。表示するにはシミュレーションを再実行してください。",
+  "rv.onTime": "定刻",
+  "rv.places": "合計 {n} 人分",
+  "rv.platform": "{stop}、{platform} 番線",
+  "rv.rerun": "停留所名を表示するにはシミュレーションを再実行してください。",
+  "rv.seats": "座席 {n}",
+  "rv.specs": "全長 {length}、最高速度 {speed}",
+  "rv.speed": "速度",
+  "rv.statusDelay": "{status}、{delay}",
+  "rv.status.inService": "営業運転中",
+  "rv.status.parked": "留置中",
+  "rv.status.toDepot": "車庫へ回送中",
+  "rv.status.toService": "営業へ回送中",
+};

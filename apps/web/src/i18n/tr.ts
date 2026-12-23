@@ -36,6 +36,7 @@ import { otherProjectsTr } from "./other-projects/tr";
 import { storyTr } from "./story/tr";
 import { layoutTr } from "./layout/tr";
 import { simlabTr } from "./simlab/tr";
+import { replayVehicleTr } from "./replay-vehicle/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -686,6 +687,7 @@ export const tr: Messages = {
   ...storyTr,
   ...layoutTr,
   ...simlabTr,
+  ...replayVehicleTr,
   ...demandSimpleTr,
   ...scenariosUiTr,
   ...prefsPagesTr,

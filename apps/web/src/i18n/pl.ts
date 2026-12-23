@@ -36,6 +36,7 @@ import { otherProjectsPl } from "./other-projects/pl";
 import { storyPl } from "./story/pl";
 import { layoutPl } from "./layout/pl";
 import { simlabPl } from "./simlab/pl";
+import { replayVehiclePl } from "./replay-vehicle/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
 import type { Messages } from "./en";
@@ -688,6 +689,7 @@ export const pl: Messages = {
   ...storyPl,
   ...layoutPl,
   ...simlabPl,
+  ...replayVehiclePl,
   ...demandSimplePl,
   ...scenariosUiPl,
   ...prefsPagesPl,

@@ -36,6 +36,7 @@ import { otherProjectsUz } from "./other-projects/uz";
 import { storyUz } from "./story/uz";
 import { layoutUz } from "./layout/uz";
 import { simlabUz } from "./simlab/uz";
+import { replayVehicleUz } from "./replay-vehicle/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
 import type { Messages } from "./en";
@@ -692,6 +693,7 @@ export const uz: Messages = {
   ...storyUz,
   ...layoutUz,
   ...simlabUz,
+  ...replayVehicleUz,
   ...demandSimpleUz,
   ...scenariosUiUz,
   ...prefsPagesUz,
