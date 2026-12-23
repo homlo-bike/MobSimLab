@@ -70,6 +70,8 @@ New catalogue folders `vehicles/cable-car/`, `vehicles/aerial-tramway/` and `veh
 - **Ropeway cabin:** `ropewaySystem`, `cabinSeats`, `cabinStanding`, `grip` (detachable or fixed), `lineSpeedMax`, `stationSpeed`, `wheelchairSpaces`, `bicycleSpaces`, `windLimitSlow`, `windLimitStop`.
 - **Vessel:** `vesselType`, `lengthOverall`, `beam`, `draught`, `airDraught`, `serviceSpeedKn`, `maxSpeedKn`, `passengerCapacity` (as certified), `seats`, `bicycleSpaces`, `wheelchairSpaces`, `gangwaysPerSide`, `regulatoryClass` (for example EU class C/D or HSC), `waveLimitHs`, `minCrew`, plus the existing energy group (battery, charging power, consumption per nautical mile).
 
+**Implemented (2026-12-23, ferries).** `vehicles/ferry/` has five vessels from builders' data sheets and dimensioned profiles (Damen Ferry 1806, Waterbus 2907 E3 Electric, Fast Ferry 3612 Electric and Fast Ferry 4212; Candela P-12 Shuttle), each with a side view. The schema reuses `length` and `width` for length overall and beam and adds `vesselType`, `draught`, `airDraught`, `serviceSpeedKn`, `maxSpeedKn`, `passengerCapacity`, `minCrew`, `regulatoryClass`, `waveLimitHs` and `chargingPower`; a ferry needs no `topSpeed`. `gangwaysPerSide` is left out, because the pier sets the gangways. The ferry tool offers the catalogue vessels of the line's vessel type; a picked vessel's service speed, passengers, draught and air draught replace the plugin's values, and the tables count its passengers (vehicles/README.md, Ferries). Cable car cabins are not in the catalogue yet.
+
 ### 5. Operations, timetables and simulation
 
 | Topic | Cable car | Aerial tramway | Ferry |

@@ -217,6 +217,7 @@ jobs:
       - run: uv run --no-project --with jsonschema --with pyyaml python tools/vehicles/check.py
       - run: python tools/vehicles/rail_trains.py --check
       - run: python tools/vehicles/street_vehicles.py --check
+      - run: python tools/vehicles/ferry_vessels.py --check
       - run: python tools/vehicles/vehicle_bodies.py --check
       - run: uv run --no-project --with jsonschema --with pyyaml --with pytest pytest -q tools/vehicles
 

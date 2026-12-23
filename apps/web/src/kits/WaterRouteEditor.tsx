@@ -11,6 +11,8 @@ import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { loadKits } from "./engine";
+import { catalogueVessel, catalogueVessels } from "./vesselCatalogue";
+import { VehicleSideView } from "../features/fleet/VehicleSideView";
 import { type WaterDoc, waterSaved, waterSettingsOf } from "./lineSave";
 import { fmtDur, fmtInt, fmtLen } from "./format";
 import { waterIssueFixes } from "./kitFixes";
@@ -153,6 +155,8 @@ export function WaterRouteEditor({
 
   const found = findMode(doc.mode) ?? findMode(tool.modes[0] ?? "");
   const color = found?.mode.colour ?? "#0e7490";
+  // The catalogue vessel the line runs, if the planner picked one of the vessel type.
+  const picked = catalogueVessel(doc.vesselId, doc.vessel);
   const values = useMemo(
     () => projectValues(doc.mode, doc.vessel, preferences),
     [doc.mode, doc.vessel, preferences],
@@ -448,7 +452,7 @@ export function WaterRouteEditor({
           value={`${doc.mode}|${doc.vessel}`}
           onChange={(e) => {
             const [m, v] = e.target.value.split("|");
-            setDoc({ ...doc, mode: m!, vessel: v!, speedKn: null, paxPerCall: null });
+            setDoc({ ...doc, mode: m!, vessel: v!, speedKn: null, paxPerCall: null, vesselId: null });
           }}
         >
           {modes.flatMap((md) =>
@@ -460,6 +464,44 @@ export function WaterRouteEditor({
           )}
         </select>
       </label>
+      {catalogueVessels(doc.vessel).length > 0 && (
+        <label className="flex flex-col gap-1">
+          <span className="text-xs font-medium text-slate-600">{t("ferry.vesselModel")}</span>
+          <select
+            className="rounded-lg border border-slate-300 px-2 py-1.5"
+            value={picked?.id ?? ""}
+            onChange={(e) =>
+              setDoc({ ...doc, vesselId: e.target.value || null, speedKn: null, paxPerCall: null })
+            }
+          >
+            <option value="">{t("ferry.vesselTypical")}</option>
+            {catalogueVessels(doc.vessel).map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {picked && (
+        <>
+          <p className="text-xs text-slate-600">
+            {t("ferry.vesselFacts", {
+              pax: fmtInt(picked.passengers),
+              kn: picked.service_speed_kn,
+            })}
+            {picked.draught_m != null && picked.air_draft_m != null && (
+              <> {t("ferry.vesselDepth", { draught: picked.draught_m, air: picked.air_draft_m })}</>
+            )}
+          </p>
+          <VehicleSideView
+            vehicleId={picked.id}
+            name={picked.name}
+            lengthM={picked.length_m}
+            colour={color}
+          />
+        </>
+      )}
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1">
           <span className="text-xs font-medium text-slate-600">{t("ferry.every")}</span>
