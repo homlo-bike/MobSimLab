@@ -1,4 +1,4 @@
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const fixes = vi.hoisted(() => ({ calls: 0 }));
@@ -17,6 +17,7 @@ import { emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { RailPanel } from "../src/features/railways/RailPanel";
 import type { RailPanelActions, RailPanelProps } from "../src/features/railways/railPanelTypes";
 import type { IssueView, Network, RailView } from "../src/features/railways/types";
+import { useRailPublish } from "../src/features/railways/useRailPublish";
 
 afterEach(cleanup);
 
@@ -64,19 +65,38 @@ describe("railway panel checks", () => {
         sel: { id: doc.tracks[0]!.id },
         draft: null,
         actions: new Proxy({ local } as unknown as RailPanelActions, {
-          get: (o, k) => (k in o ? (o as Record<string | symbol, unknown>)[k] : () => undefined),
+          get: (o, k) => (k in o ? (o as unknown as Record<string | symbol, unknown>)[k] : () => undefined),
         }),
         ...over,
       }) as unknown as RailPanelProps;
-    const { rerender } = render(<RailPanel {...props()} />);
+    // As the editor gives them: the network checks of `useRailPublish`, a list made on its render.
+    const { result: publish, rerender: renderPublish } = renderHook(() =>
+      useRailPublish({
+        engine: { current: null },
+        doc,
+        post: () => undefined,
+        source: "rail",
+      } as unknown as Parameters<typeof useRailPublish>[0]),
+    );
+    const extra = () => {
+      renderPublish();
+      return { extraIssues: publish.current.networkIssues } as Partial<RailPanelProps>;
+    };
+    const { rerender } = render(<RailPanel {...props(extra())} />);
     const first = fixes.calls;
     expect(first).toBeGreaterThanOrEqual(issues.length);
     // Re-rendered with the same findings and drawing (new actions object, as the editor makes on every render).
-    rerender(<RailPanel {...props()} />);
-    rerender(<RailPanel {...props({ sel: { id: doc.tracks[0]!.id, pi: 0 } } as Partial<RailPanelProps>)} />);
+    rerender(<RailPanel {...props(extra())} />);
+    rerender(
+      <RailPanel
+        {...props({ ...extra(), sel: { id: doc.tracks[0]!.id, pi: 0 } } as Partial<RailPanelProps>)}
+      />,
+    );
     expect(fixes.calls).toBe(first);
     // New findings: worked out again.
-    rerender(<RailPanel {...props({ view: { ...view, issues: issues.slice(1) } as RailView })} />);
+    rerender(
+      <RailPanel {...props({ ...extra(), view: { ...view, issues: issues.slice(1) } as RailView })} />,
+    );
     expect(fixes.calls).toBeGreaterThan(first);
   });
 });
