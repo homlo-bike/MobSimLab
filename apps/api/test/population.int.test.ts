@@ -575,6 +575,8 @@ describe("population layers", () => {
     try {
       const before = worldpopEntries;
       const first = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      // The first has reached WorldPop before the second is asked for.
+      for (let i = 0; i < 50 && worldpopEntries === before; i++) await new Promise((r) => setTimeout(r, 100));
       const second = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
       expect(first.status).toBe(201);
       expect(second.status).toBe(201);

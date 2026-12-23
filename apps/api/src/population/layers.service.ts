@@ -705,10 +705,14 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
    * the step `waiting`; a layer deleted meanwhile is left alone. Output: whether the import ran.
    */
   private async inTurn(id: string, run: () => Promise<void>): Promise<boolean> {
-    if (this.importing >= this.importsAtOnce) {
+    // The place in line is taken before anything is awaited: an import that ends while this one notes that it waits
+    // must find it in line, or its turn would never come.
+    if (this.importing < this.importsAtOnce) this.importing++;
+    else {
+      const turn = new Promise<void>((go) => this.waitingTurn.push(go));
       await this.progress(id, { step: "waiting" }).catch(() => undefined);
-      await new Promise<void>((go) => this.waitingTurn.push(go));
-    } else this.importing++;
+      await turn;
+    }
     try {
       const still = await this.db
         .selectFrom("geo.population_layer")
