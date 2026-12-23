@@ -233,7 +233,10 @@ export class SharedDataStore {
    * Purpose: up to `limit` heights that the first project after `after` (by ID; from the first when null) still
    * keeps a point at a time (key `lon,lat`, from before heights were kept a tile at a time, #829), for them to be
    * moved into its tiles. The projects are walked one at a time through project.project and each one's rows
-   * through the primary key of project.data_use, so no statement reads the whole table. Output: that project and
+   * through the primary key of project.data_use, so no statement reads the whole table: the rows come in key order,
+   * as the key gives them. Without the order Postgres scanned the table for the first rows of a project instead (it
+   * expects them spread through it, but they lie together): 12 to 18 s on the Webtop's 22 million rows, beyond
+   * the 20 s limit on a cold cache (23 Dec 2026), against 0.2 s through the key. Output: that project and
    * its points with their bodies (none when it has no points left), or null when no project comes after `after`.
    * Throws when the store cannot be read, so the caller tries again later instead of taking it as done.
    */
@@ -253,6 +256,7 @@ export class SharedDataStore {
       const rows = await sql<{ key: string; body: Buffer }>`
         SELECT u.key, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
         WHERE u.project_id = ${projectId}::uuid AND u.kind = 'height' AND u.key ~ ${HEIGHT_POINT_KEY}
+        ORDER BY u.key
         LIMIT ${limit}`.execute(tx);
       return {
         projectId,

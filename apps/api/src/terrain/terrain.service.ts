@@ -181,8 +181,12 @@ export function mainSource(sources: HeightSource[]): HeightSource {
   return best ?? TERRAIN_SOURCE;
 }
 
-/** Heights kept a point at a time that one move takes into their tiles (`movePoints`). */
-const MOVE_POINTS_BATCH = 20_000;
+/**
+ * Heights kept a point at a time that one move takes into their tiles (`movePoints`). Small enough that each of
+ * its statements stays well within the 20 s limit while the database is busy with other work (20,000 took 18 s
+ * during an import on the Webtop, 23 Dec 2026).
+ */
+const MOVE_POINTS_BATCH = 5_000;
 /** Longest one round of moving keeps starting new batches, ms; the next round starts a minute later. */
 const MOVE_POINTS_BUDGET_MS = 5_000;
 const MOVE_POINTS_AGAIN_MS = 60_000;
