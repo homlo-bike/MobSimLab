@@ -189,6 +189,8 @@ export const kk: Messages = {
   "home.emptyCreate": "Бағыттар салып, оларды сынауды бастау үшін жоба жасаңыз.",
   "home.emptyViewer": "Сізге ортақ жобалар осында көрінеді.",
   "home.duplicated": "Көшірме жасалды: {name}",
+  "home.copying": "{name} көшірілуде…",
+  "home.copyFailed": "{name} көшірілмеді: {reason}",
   "home.archivedNotice": "{name} мұрағатталды. Оны Мұрағатталған бөлімінен табыңыз.",
   "home.deletedNotice": "{name} себетке жылжытылды.",
 

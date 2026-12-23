@@ -1269,6 +1269,7 @@ Body (JSON):
 | `mentions` | object | no |  |
 | `at` | any[] | no |  |
 | `label` | string | no |  |
+| `requestKey` | string | no |  |
 
 Answer `201` (application/json): OK.
 
@@ -2755,6 +2756,8 @@ Answer `201` (application/json): OK.
 
 Copy into a new project the caller owns
 
+With the header `Prefer: respond-async` the answer is 202 `{ job }` at once and the copy is made after; ask `GET /api/projects/{id}/duplicate/jobs/{job}` how it is going.
+
 Who may call it: Owners, Admins and Users.
 
 | Parameter | In | Type | Required | About |
@@ -2768,6 +2771,21 @@ Body (JSON):
 | `name` | string | no |  |
 
 Answer `201` (application/json): OK.
+
+### `GET /api/projects/{id}/duplicate/jobs/{job}`
+
+How copying a project is going
+
+For a copy started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `job` | path | string | yes |  |
+
+Answer `200` (application/json): `{ state: "running", seconds }`, `{ state: "done", project }` or `{ state: "failed", statusCode, message, msg }`.
 
 ### `GET /api/projects/{id}/member-suggestions`
 

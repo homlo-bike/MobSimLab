@@ -95,6 +95,8 @@ export function projectComments(projectId: string, csrf: string) {
       /** A new map pin, street or junction thread: where it is (a pin's id is made by the server). */
       at?: CommentPoint;
       label?: string;
+      /** The draft's key: sending it again with the same key gives back the comment already saved. */
+      requestKey?: string;
     }) => send<{ comment: ProjectComment }>("POST", base, csrf, body).then((r) => r.comment),
     edit: (id: string, body: string, mentions?: CommentMentions) =>
       send<{ comment: ProjectComment }>("PATCH", one(id), csrf, {

@@ -90,6 +90,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-d-class-melbourne-tram-2"
+    ],
+    "rationale": "No manufacturer or operator figure found; Wikipedia lists 2 single and 4 double doors for the bidirectional D1, i.e. 1 single + 2 double per side assuming the symmetric layout of a double-ended tram."
+  },
   "seats": {
     "value": 32,
     "unit": "count",
@@ -132,6 +142,20 @@
       "wp-siemens-combino"
     ],
     "rationale": "32 seats plus 90 standing places."
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul) 4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 70,

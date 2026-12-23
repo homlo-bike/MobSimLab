@@ -41,7 +41,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from catalogue import MODE_FOLDERS, core_gaps  # noqa: E402
 
 SUPPLY_SYSTEMS = "assumptions/supply-systems.yaml"
-# sources.yaml is rewritten by convert.py; hand-written vehicles (ferries) keep theirs in hand-written.yaml.
+# sources.yaml is rewritten by convert.py; hand-written vehicles (ferries, cable cars) keep theirs in
+# hand-written.yaml.
 REGISTERS = (
     "vehicles/_sources/sources.yaml",
     "vehicles/_sources/hand-written.yaml",

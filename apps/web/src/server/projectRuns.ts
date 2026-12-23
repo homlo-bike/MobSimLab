@@ -209,7 +209,9 @@ import {
   type StreetLayoutRead,
 } from "./streetLayout";
 import {
+  type FindingsPage,
   MAX_FINDINGS,
+  pageFindings,
   type RailArea,
   type RailEditAsk,
   type RailEditDone,
@@ -2773,24 +2775,45 @@ export async function depotEdit(
 export async function railwayChecks(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  ask: Pick<StageAsk, "scenario">,
+  ask: Pick<StageAsk, "scenario"> & { findings?: FindingsPage },
   api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
-): Promise<Awaited<ReturnType<typeof railwayCheck>>> {
+): Promise<RailwayChecksDone> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   const where = stageOf(docs.scenarios, { scenario: ask.scenario });
-  return withRailRules(docs, () =>
+  const r = await withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayCheck(
         railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base),
         prefs,
         railHeights(api),
-        MAX_FINDINGS,
+        // Asked for in pieces or filtered: every finding, so the piece and the totals are of all of them.
+        ask.findings ? Infinity : MAX_FINDINGS,
         api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
       ),
     ),
   );
+  if (!r || !ask.findings) return r;
+  const page = pageFindings(r.findings, ask.findings);
+  const rest = { ...r };
+  delete rest.truncated;
+  return {
+    ...rest,
+    findings: page.findings,
+    findings_page: {
+      total: page.total,
+      from: page.from,
+      ...(page.next_from !== undefined ? { next_from: page.next_from } : {}),
+    },
+  };
 }
+
+/** The railway's checks for an agent, with where its findings' piece is when they were asked for in pieces. */
+export type RailwayChecksDone =
+  | (NonNullable<Awaited<ReturnType<typeof railwayCheck>>> & {
+      findings_page?: { total: number; from: number; next_from?: number };
+    })
+  | null;
 
 /**
  * Purpose: publish the railway's timetable as the railway tool's Publish does, for an agent (`railEdit.ts`), with
