@@ -134,6 +134,17 @@ describe("terrain requests", () => {
       await vi.runAllTimersAsync();
       expect((await got).elevationsM).toEqual([7]);
       expect(fetchImpl).toHaveBeenCalledTimes(3);
+      // The write rate limit (429) refills within seconds: asked again too.
+      let m = 0;
+      const limited = vi.fn(async () =>
+        ++m < 2
+          ? new Response("{}", { status: 429 })
+          : new Response(JSON.stringify({ elevationsM: [8], source: {} }), { status: 200 }),
+      );
+      const again = fetchElevations([[7.7, 50.7]], limited as unknown as typeof fetch);
+      await vi.runAllTimersAsync();
+      expect((await again).elevationsM).toEqual([8]);
+      expect(limited).toHaveBeenCalledTimes(2);
       // A refusal is not asked again.
       const bad = vi.fn(async () => new Response("{}", { status: 400 }));
       await expect(fetchElevations([[7.6, 50.6]], bad as unknown as typeof fetch)).rejects.toThrow(/400/);

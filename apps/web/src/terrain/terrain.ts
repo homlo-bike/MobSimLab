@@ -63,8 +63,12 @@ export interface ProfileOptions {
   fetchImpl?: typeof fetch;
 }
 
-/** Answers that are worth asking again, and the pauses before each new try, ms. */
-const RETRY_STATUS = new Set([502, 503, 504]);
+/**
+ * Answers that are worth asking again, and the pauses before each new try, ms. 429 is the API's write rate limit:
+ * heights are a POST, and a national railway reloaded on a phone had 29 of them refused in one second, each tile
+ * then left flat (phone crash, 23 Dec 2026); the limit refills within a second, so they come on the next try.
+ */
+const RETRY_STATUS = new Set([429, 502, 503, 504]);
 const RETRY_PAUSES_MS = [2_000, 6_000];
 
 const cache = new Map<string, Promise<unknown>>();
