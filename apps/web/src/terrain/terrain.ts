@@ -63,13 +63,24 @@ export interface ProfileOptions {
   fetchImpl?: typeof fetch;
 }
 
-/**
- * Answers that are worth asking again, and the pauses before each new try, ms. 429 is the API's write rate limit:
- * heights are a POST, and a national railway reloaded on a phone had 29 of them refused in one second, each tile
- * then left flat (phone crash, 23 Dec 2026); the limit refills within a second, so they come on the next try.
- */
-const RETRY_STATUS = new Set([429, 502, 503, 504]);
+/** Answers of a gateway or a busy terrain source that are worth asking again, and the pauses before each try, ms. */
+const RETRY_STATUS = new Set([502, 503, 504]);
 const RETRY_PAUSES_MS = [2_000, 6_000];
+
+/**
+ * How long heights refused by the API's rate limit (429) are asked again, ms. The per-user bucket refills at
+ * writesPerMinute / 60 a second (2 by default), so a burst can take many seconds to get through: a national
+ * railway reloaded on a phone had 29 refused in one second, and each tile was left flat (23 Dec 2026).
+ */
+export const RATE_LIMIT_RETRY_MS = 30_000;
+
+/** Purpose: the pause before asking again after a 429: its Retry-After (1 s if absent), plus up to 1 s at random. */
+function rateLimitPause(res: Response): number {
+  const after = Number(res.headers.get("retry-after"));
+  const base = Number.isFinite(after) && after > 0 ? Math.min(after, 10) * 1000 : 1000;
+  // Spread out, or every request refused in the same second would ask again in the same second.
+  return base + Math.random() * 1000;
+}
 
 const cache = new Map<string, Promise<unknown>>();
 const CACHE_SIZE = 64;
@@ -90,6 +101,13 @@ async function post<T>(path: string, body: unknown, fetchImpl: typeof fetch): Pr
     // A gateway that timed out or a busy terrain source answers 502, 503 or 504: asked again after a pause, the
     // heights usually come (Syria test, B085: the first Publish failed with 504 and the next one worked).
     let res = await send();
+    let waited = 0;
+    while (res.status === 429 && waited < RATE_LIMIT_RETRY_MS) {
+      const pause = rateLimitPause(res);
+      waited += pause;
+      await new Promise((r) => setTimeout(r, pause));
+      res = await send();
+    }
     for (const pause of RETRY_PAUSES_MS) {
       if (!RETRY_STATUS.has(res.status)) break;
       await new Promise((r) => setTimeout(r, pause));

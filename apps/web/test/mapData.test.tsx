@@ -134,17 +134,25 @@ describe("terrain requests", () => {
       await vi.runAllTimersAsync();
       expect((await got).elevationsM).toEqual([7]);
       expect(fetchImpl).toHaveBeenCalledTimes(3);
-      // The write rate limit (429) refills within seconds: asked again too.
+      // Refused by the rate limit (429): asked again after its Retry-After, for up to half a minute.
       let m = 0;
       const limited = vi.fn(async () =>
-        ++m < 2
-          ? new Response("{}", { status: 429 })
+        ++m < 6
+          ? new Response("{}", { status: 429, headers: { "Retry-After": "1" } })
           : new Response(JSON.stringify({ elevationsM: [8], source: {} }), { status: 200 }),
       );
       const again = fetchElevations([[7.7, 50.7]], limited as unknown as typeof fetch);
       await vi.runAllTimersAsync();
       expect((await again).elevationsM).toEqual([8]);
-      expect(limited).toHaveBeenCalledTimes(2);
+      expect(limited).toHaveBeenCalledTimes(6);
+      // ... and then given up.
+      const always = vi.fn(async () => new Response("{}", { status: 429, headers: { "Retry-After": "1" } }));
+      const refused = fetchElevations([[7.8, 50.8]], always as unknown as typeof fetch);
+      const caught = refused.catch((e: unknown) => e);
+      await vi.runAllTimersAsync();
+      expect(String(await caught)).toMatch(/429/);
+      expect(always.mock.calls.length).toBeGreaterThanOrEqual(16);
+      expect(always.mock.calls.length).toBeLessThanOrEqual(31);
       // A refusal is not asked again.
       const bad = vi.fn(async () => new Response("{}", { status: 400 }));
       await expect(fetchElevations([[7.6, 50.6]], bad as unknown as typeof fetch)).rejects.toThrow(/400/);

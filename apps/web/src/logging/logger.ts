@@ -316,7 +316,7 @@ function notePageStart(): void {
           previousPath: typeof b.path === "string" ? b.path.slice(0, 200) : null,
           previousOpenedAt: typeof b.since === "number" ? new Date(b.since).toISOString() : null,
         },
-        "the page before this one in this tab ended without closing (a crash, or the browser discarded it)",
+        "the page before this one in this tab ended without closing (a crash, the browser discarded it, or the tab was duplicated)",
       );
     }
   } catch {

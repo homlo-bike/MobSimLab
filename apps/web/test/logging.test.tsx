@@ -111,7 +111,7 @@ describe("browser logs", () => {
     expect(warned[0]).toMatchObject({
       level: "warn",
       message:
-        "the page before this one in this tab ended without closing (a crash, or the browser discarded it)",
+        "the page before this one in this tab ended without closing (a crash, the browser discarded it, or the tab was duplicated)",
       context: { previousPath: "/projects/p1/create", previousOpenedAt: "2026-12-23T00:37:00.000Z" },
     });
     // This page is now the open one, until it closes.
