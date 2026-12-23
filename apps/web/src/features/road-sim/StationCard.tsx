@@ -2,7 +2,9 @@
  * What the replay's pop-up shows of a station (the body of ReplayPopup): the parts it is merged from, its
  * facilities and special statuses, its next three departures (line, destination, platform or stop, clock time
  * with how long until then, and the delay in the project's punctuality colours) and the lines that call there.
- * It follows the replay's clock while the replay plays (`useReplayClock`). A replay made before stops were
+ * It follows the replay's clock while the replay plays (`useReplayClock`). When the Sim Lab gives the run's
+ * passenger figures (`replayRiders.ts`), it shows the station's average passengers a day too: on a weekday, a
+ * weekend day and a holiday, in all and for each mode, and where the numbers come from. A replay made before stops were
  * recorded cannot tell which vehicle calls where: the departures show a dash and ask to re-run the simulation.
  */
 import { useContext, useId, useMemo } from "react";
@@ -17,6 +19,7 @@ import type { SavedStreetLine } from "../street-lines/saved";
 import type { PreferencesDoc, VehicleVisuals } from "../../workspace/preferences";
 import type { ReplayDeck } from "./replayDeck";
 import { ReplayNetwork, type ReplayStation } from "./replayNetwork";
+import { type ReplayPassengers, stationPassengers } from "./replayRiders";
 import {
   type Departure,
   destinationsOf,
@@ -58,12 +61,15 @@ export function StationCard({
   replay,
   station,
   visuals,
+  passengers,
 }: {
   deck: ReplayDeck;
   /** The replay with its stops grouped into the network's stations (`replayStops.ts` `withStations`). */
   replay: Replay;
   station: ReplayStation;
   visuals: VehicleVisuals;
+  /** The run's passenger figures, once worked out; absent without them (no passengers row). */
+  passengers?: ReplayPassengers;
 }) {
   const { t, tn, language } = useI18n();
   const now = useReplayClock(deck);
@@ -76,6 +82,14 @@ export function StationCard({
     return stationSymbols(station.stopIds, net, streetLines, statuses);
   }, [railway, streetLines, prefs, statuses, station.stopIds]);
   const destinations = useMemo(() => destinationsFor(timetable), [timetable]);
+  const daily = useMemo(
+    () =>
+      passengers
+        ? stationPassengers(timetable, station.stopIds, passengers.boardings, passengers.shares)
+        : null,
+    [passengers, timetable, station.stopIds],
+  );
+  const passengersId = useId();
   const departures = useMemo(
     () => (now === null ? [] : stationDepartures(replay, station.id, now, destinations)),
     [replay, station.id, now, destinations],
@@ -86,6 +100,8 @@ export function StationCard({
     return hasMessage(key) ? t(key) : mode.replace(/_/g, " ");
   };
   const noStops = !replay.stops?.length;
+  const count = (n: number) =>
+    new Intl.NumberFormat(language, { maximumSignificantDigits: n >= 1000 ? 3 : 2 }).format(Math.round(n));
   const listOf = (items: string[]) =>
     new Intl.ListFormat(language, { style: "short", type: "unit" }).format(items);
   const lineOf = (i: number) => replay.lines.find((l) => l.index === i);
@@ -134,6 +150,54 @@ export function StationCard({
             </li>
           ))}
         </ul>
+      )}
+
+      {daily && (
+        <section aria-labelledby={passengersId}>
+          <h3 id={passengersId} className="caps mb-1">
+            {t("road.replay.station.passengers")}
+          </h3>
+          <table aria-labelledby={passengersId} className="w-full border-collapse text-xs">
+            <thead>
+              <tr className="text-slate-600">
+                <td />
+                <th scope="col" className="px-1 text-end font-normal">
+                  {t("cal.day.weekday")}
+                </th>
+                <th scope="col" className="px-1 text-end font-normal">
+                  {t("road.replay.station.weekendDay")}
+                </th>
+                <th scope="col" className="ps-1 text-end font-normal">
+                  {t("cal.day.holiday")}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums">
+              {[
+                { key: "", label: t("road.replay.station.total"), day: daily.total, strong: true },
+                ...(daily.parts.length > 1
+                  ? daily.parts.map((p) => ({ key: p.mode, label: modeName(p.mode), day: p, strong: false }))
+                  : []),
+              ].map((r) => (
+                <tr key={r.key} className={r.strong ? "font-semibold" : "text-slate-700"}>
+                  <th scope="row" className="pe-1 text-start font-[inherit]">
+                    {r.label}
+                  </th>
+                  <td className="px-1 text-end">{count(r.day.weekday)}</td>
+                  <td className="px-1 text-end">{count(r.day.weekend)}</td>
+                  <td className="ps-1 text-end">{count(r.day.holiday)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="m-0 mt-1 text-xs text-slate-600">
+            {t("road.replay.station.source", {
+              list: new Intl.ListFormat(language, { type: "conjunction" }).format(
+                daily.sources.map((x) => t(`road.replay.station.source.${x}`)),
+              ),
+            })}
+          </p>
+        </section>
       )}
 
       <section aria-labelledby={headingId}>

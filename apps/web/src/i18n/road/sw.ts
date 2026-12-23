@@ -318,4 +318,11 @@ export const roadSw = {
   "road.replay.station.rerun": "Endesha uigaji upya ili kuona majina ya vituo.",
   "road.replay.station.none": "Hakuna safari zaidi katika uchezaji huu.",
   "road.replay.station.lines": "Njia hapa",
+  "road.replay.station.passengers": "Wastani wa abiria kwa siku",
+  "road.replay.station.total": "Wote",
+  "road.replay.station.weekendDay": "Siku ya wikendi",
+  "road.replay.station.source": "Kutoka {list}",
+  "road.replay.station.source.own": "takwimu yako mwenyewe",
+  "road.replay.station.source.demand": "modeli ya mahitaji",
+  "road.replay.station.source.estimate": "makadirio ya kichupo cha Majedwali",
 } satisfies RoadMessages;

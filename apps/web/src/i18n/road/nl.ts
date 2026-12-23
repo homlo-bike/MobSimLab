@@ -317,4 +317,11 @@ export const roadNl = {
   "road.replay.station.rerun": "Voer de simulatie opnieuw uit om de haltenamen te zien.",
   "road.replay.station.none": "Geen vertrekken meer in deze weergave.",
   "road.replay.station.lines": "Lijnen hier",
+  "road.replay.station.passengers": "Gemiddeld aantal reizigers per dag",
+  "road.replay.station.total": "Totaal",
+  "road.replay.station.weekendDay": "Weekenddag",
+  "road.replay.station.source": "Uit {list}",
+  "road.replay.station.source.own": "uw eigen getal",
+  "road.replay.station.source.demand": "het vraagmodel",
+  "road.replay.station.source.estimate": "de schatting op het tabblad Tabellen",
 } satisfies RoadMessages;

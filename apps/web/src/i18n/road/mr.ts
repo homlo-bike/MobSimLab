@@ -312,4 +312,11 @@ export const roadMr = {
   "road.replay.station.rerun": "थांब्यांची नावे पाहण्यासाठी सिम्युलेशन पुन्हा चालवा.",
   "road.replay.station.none": "या रिप्लेमध्ये आणखी सुटणाऱ्या गाड्या नाहीत.",
   "road.replay.station.lines": "येथील मार्ग",
+  "road.replay.station.passengers": "दररोज सरासरी प्रवासी",
+  "road.replay.station.total": "एकूण",
+  "road.replay.station.weekendDay": "आठवड्याच्या शेवटचा दिवस",
+  "road.replay.station.source": "स्रोत: {list}",
+  "road.replay.station.source.own": "तुमची स्वतःची संख्या",
+  "road.replay.station.source.demand": "मागणी मॉडेल",
+  "road.replay.station.source.estimate": "तक्ते टॅबचा अंदाज",
 } satisfies RoadMessages;

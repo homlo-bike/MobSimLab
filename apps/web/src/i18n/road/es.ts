@@ -318,4 +318,11 @@ export const roadEs = {
   "road.replay.station.rerun": "Vuelva a ejecutar la simulación para ver los nombres de las paradas.",
   "road.replay.station.none": "No hay más salidas en esta reproducción.",
   "road.replay.station.lines": "Líneas aquí",
+  "road.replay.station.passengers": "Pasajeros medios al día",
+  "road.replay.station.total": "Total",
+  "road.replay.station.weekendDay": "Día de fin de semana",
+  "road.replay.station.source": "Según {list}",
+  "road.replay.station.source.own": "su propia cifra",
+  "road.replay.station.source.demand": "el modelo de demanda",
+  "road.replay.station.source.estimate": "la estimación de la pestaña Tablas",
 } satisfies RoadMessages;

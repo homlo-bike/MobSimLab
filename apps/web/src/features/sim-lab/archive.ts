@@ -34,6 +34,7 @@ import {
 import type { Network } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { paramNumber, sameNameStationM } from "../../workspace/preferences";
+import type { LineStopBoardings } from "../road-sim/replayRiders";
 import type { SimulationDetail } from "./api";
 
 /** What the summary is worked out from, besides the simulation. */
@@ -237,6 +238,30 @@ export async function simulationDwellPlan(
     day: { first_s: day.firstS, last_s: day.lastS, peaks: day.peaks },
     lines,
   };
+}
+
+/**
+ * Purpose: each line's weekday boardings at each of its stops, as the passenger loads count them (the planner's
+ * own number shared among the lines that call there, else the latest full simulation's demand model, else the
+ * Tables tab's estimate), with where each comes from. For the replay's station pop-up.
+ * Output: by line key (`rail:<id>`, `street:<index>`, the network timetable's route ids), by stop name.
+ */
+export async function simulationBoardings(
+  input: ArchiveInputs,
+): Promise<Record<string, Record<string, LineStopBoardings>>> {
+  const { plans, boardingsOf } = await ridersOf(input, []);
+  const own = new Set(Object.keys(input.ownBoardings ?? {}).map(normName));
+  const demand = new Set(Object.keys(input.demandRidership?.stops ?? {}).map(normName));
+  const out: Record<string, Record<string, LineStopBoardings>> = {};
+  for (const p of plans) {
+    const line: Record<string, LineStopBoardings> = {};
+    for (const [name, weekday] of Object.entries(boardingsOf(p))) {
+      const n = normName(name);
+      line[name] = { weekday, source: own.has(n) ? "own" : demand.has(n) ? "demand" : "estimate" };
+    }
+    out[p.key] = line;
+  }
+  return out;
 }
 
 const normName = (s: string) =>

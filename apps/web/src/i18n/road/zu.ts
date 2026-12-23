@@ -322,4 +322,11 @@ export const roadZu = {
   "road.replay.station.rerun": "Phinda usebenzise ukulingisa ukuze ubone amagama ezitobhi.",
   "road.replay.station.none": "Akusekho okuhambayo kulokhu kudlalwa kabusha.",
   "road.replay.station.lines": "Imigqa lapha",
+  "road.replay.station.passengers": "Isilinganiso sabagibeli ngosuku",
+  "road.replay.station.total": "Konke",
+  "road.replay.station.weekendDay": "Usuku lwempelasonto",
+  "road.replay.station.source": "Kusuka ku-{list}",
+  "road.replay.station.source.own": "inombolo yakho",
+  "road.replay.station.source.demand": "imodeli yesidingo",
+  "road.replay.station.source.estimate": "isilinganiso sethebhu yamaThebula",
 } satisfies RoadMessages;
