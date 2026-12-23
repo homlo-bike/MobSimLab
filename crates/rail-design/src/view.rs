@@ -109,6 +109,8 @@ struct Layers<'a> {
     /// The features of each layer as JSON text, one per line (JSON text has no line breaks).
     out: BTreeMap<String, String>,
     cache: &'a mut ViewCache,
+    /// Only the layers a full build adds from its checks ([`CHECK_LAYERS`]): see [`view_parts_checks`].
+    checks_only: bool,
 }
 
 impl Layers<'_> {
@@ -131,6 +133,9 @@ impl Layers<'_> {
     }
     /// Purpose: [`Layers::push`] with the properties already written as JSON text.
     fn push_text(&mut self, layer: &str, kind: &str, coordinates: &str, props: &str) {
+        if self.checks_only && !CHECK_LAYERS.contains(&layer) {
+            return;
+        }
         let fc = match self.out.get_mut(layer) {
             Some(fc) => fc,
             None => self.out.entry(layer.to_string()).or_default(),
@@ -452,15 +457,41 @@ pub fn view_json(dz: &Design, cache: &mut ViewCache) -> String {
     view_parts(dz, cache).json()
 }
 
+/// The map layers a full build adds to the quick build's, from its checks: the signals, level crossings and
+/// crossings of tracks, street running and the existing railways joined. Every other layer is the same in a
+/// quick build (with the streets). The railway editor's `CHECK_LAYERS` (railEdit.worker.ts) lists the same.
+pub const CHECK_LAYERS: [&str; 4] = ["existing", "level_crossings", "signals", "street_running"];
+
 /// Purpose: [`view_json`] with the map layers apart from the rest (see [`ViewParts`]).
 pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
+    parts(dz, cache, false)
+}
+
+/// Purpose: [`view_parts`] with only the layers of [`CHECK_LAYERS`], the rest of the view whole. The railway
+/// editor draws the other layers from the quick build of its geometry worker and kept only these of its checks
+/// worker's full build: making and sending every layer there took seconds on a national network (Syria, SYR-2).
+pub fn view_parts_checks(dz: &Design, cache: &mut ViewCache) -> ViewParts {
+    parts(dz, cache, true)
+}
+
+/// Purpose: the view in parts, with every layer or only those of the checks (`checks_only`).
+fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
     let net = &dz.network;
     cache.begin(dz.proj);
     let mut ly = Layers {
         proj: dz.proj,
         out: BTreeMap::new(),
         cache,
+        checks_only,
     };
+    // The elements the geometry layers are drawn from: none when only the checks' layers are made.
+    fn drawn<T>(checks_only: bool, all: &[T]) -> &[T] {
+        if checks_only {
+            &[]
+        } else {
+            all
+        }
+    }
     for k in [
         "structures",
         "edges",
@@ -478,12 +509,14 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         "connections",
         "abandoned",
     ] {
-        ly.out.insert(k.into(), String::new());
+        if !checks_only || CHECK_LAYERS.contains(&k) {
+            ly.out.insert(k.into(), String::new());
+        }
     }
     let mut pieces: Vec<(Vec<Sample>, Value)> = Vec::new();
 
     // Stations.
-    for (st, doc) in dz.stations.iter().zip(&net.stations) {
+    for (st, doc) in drawn(checks_only, &dz.stations).iter().zip(&net.stations) {
         let z = st.level.order();
         let sm = dz.station_mode(doc);
         let sp = dz.params_for(sm);
@@ -635,13 +668,13 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
 
     // Coarse cells: only the masts ask, a few metres round each, and each cell made is an allocation.
     let mut grid = Grid::new(100.0);
-    for g in &dz.tracks {
+    for g in drawn(checks_only, &dz.tracks) {
         for l in &g.lines {
             grid.add(g.id, l);
         }
     }
     // Tracks.
-    for g in &dz.tracks {
+    for g in drawn(checks_only, &dz.tracks) {
         let Some(t) = dz.doc_track(g.id) else {
             continue;
         };
@@ -899,7 +932,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     }
 
     // Switch paths.
-    for sw in &dz.switches {
+    for sw in drawn(checks_only, &dz.switches) {
         let Some(g) = dz.track(sw.track) else {
             continue;
         };
@@ -1131,7 +1164,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         .map(|s| (s.track, s.s0 - 4.0, s.s1 + 4.0))
         .collect();
     // Slip curves in diamond crossings, drawn as track.
-    for sl in dz.slips.iter().filter(|s| s.ok) {
+    for sl in drawn(checks_only, &dz.slips).iter().filter(|s| s.ok) {
         let (Some(t), Some(g)) = (dz.doc_track(sl.tracks[0]), dz.track(sl.tracks[0])) else {
             continue;
         };
@@ -1251,7 +1284,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     }
 
     // Abandoned tracks: their centre line only.
-    for (_, g) in &dz.abandoned {
+    for (_, g) in drawn(checks_only, &dz.abandoned) {
         if g.length >= 0.1 {
             ly.line(
                 "abandoned",
@@ -1752,6 +1785,33 @@ mod tests {
     use crate::design::build;
     use crate::params::RailMode;
     use crate::sample::sample;
+
+    #[test]
+    fn the_checks_view_has_the_checks_layers_and_the_rest_of_the_whole_view() {
+        // SYR-2: the editor's checks worker makes only the layers it sends; they and the rest of the view must be
+        // those of the whole view.
+        let mut signals = 0;
+        for mode in RailMode::ALL {
+            let d = build(&sample(mode, 7.0, 50.9), None);
+            let whole = view_parts(&d, &mut ViewCache::default());
+            let checks = view_parts_checks(&d, &mut ViewCache::default());
+            assert_eq!(whole.head, checks.head, "{mode:?}");
+            assert_eq!(whole.tail, checks.tail, "{mode:?}");
+            let of_checks: Vec<_> = whole
+                .layers
+                .iter()
+                .filter(|(k, _)| CHECK_LAYERS.contains(&k.as_str()))
+                .cloned()
+                .collect();
+            assert_eq!(of_checks, checks.layers, "{mode:?}");
+            signals += checks
+                .layers
+                .iter()
+                .filter(|(k, f)| k == "signals" && !f.is_empty())
+                .count();
+        }
+        assert!(signals > 0, "the samples have signals to draw");
+    }
 
     #[test]
     fn a_view_drawn_with_the_cache_of_the_build_before_is_the_view_drawn_anew() {

@@ -120,17 +120,27 @@ export type RailEditorEngineLoader = () => Promise<RailEditorEngine>;
 /** Numbers of the calls to the workers, unique across the editor's two workers. */
 let nextCallId = 0;
 
-/** Calls the editor's geometry worker answers: what is under the pointer, on the geometry of the last edit. */
+/**
+ * Calls the editor's geometry worker answers: what is under the pointer, on the geometry of the last edit. The snap
+ * to an existing railway too: in the checks worker it waited behind the whole network's checks, seconds per pointer
+ * move on a national drawing (Syria, SYR-2).
+ */
 const GEOMETRY_CALLS: ReadonlySet<EditCall["method"]> = new Set([
   "nearest_track",
   "chainage",
   "signal_anchor",
+  "existing_snap",
 ]);
 
-/** Settings both workers build on: the streets bend tram curves at corners, the rest shape every build. */
+/**
+ * Settings both workers build on: the streets bend tram curves at corners, the rest shape every build. The existing
+ * railways are held by both, so the geometry worker answers the snap to them.
+ */
 const SHARED_CALLS: ReadonlySet<EditCall["method"]> = new Set([
   "add_street_tile",
   "clear_streets",
+  "add_rail_tile",
+  "clear_rails",
   "set_street_setups",
   "set_values",
   "set_switch_choice",
