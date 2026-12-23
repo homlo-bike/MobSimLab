@@ -163,15 +163,17 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; two doors per side per car are from the Wikipedia article. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened). Railway Gazette's contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is corrected. No maker or operator drawing could be found.",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn are a flat-sided boxy body with a small-radius roof edge; cab ends where the roof rolls down in a large curve onto an almost upright face, with the dark windscreen mask wrapping round the corner; three double doors per car side with a tall window in each leaf; tall portrait-format windows, one narrow window behind each cab, pairs between the doors and one at the inner car end; two cars joined by a short gangway; two large flat air-conditioning housings on each roof near the car ends; open bogies with collector shoes and separate underframe boxes, no skirts. Three doors per side per car are counted on photos (the earlier drawing had two). No dimensioned drawing or data sheet found (searched Hyundai Rotem, TransLink, Railway Gazette, Progressive Railroading), so door, window, bogie and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found). Railway Gazette's contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is corrected.",
     "references": [
       "https://www.railwaygazette.com/canada-line-cars-ordered/25489.article",
+      "https://www.progressiverailroading.com/mechanical/news/British-Columbias-Canada-Line-receives-first-trainsets--9752",
+      "https://commons.wikimedia.org/wiki/File:Canada_Line_Hyundai_Rotem_EMU_(101-201)_entering_Capstan_Station,_Vancouver_SkyTrain_20250927.jpg",
       "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 2
+      "date": "2026-12-23",
+      "rounds": 1
     }
   },
   "notes": "Cars are stated as 3 m wide and 20 m long; train lengthM = 2 x 20 m (derived). Capacity 334 is the normal load at 4 persons/m2 with 88 seats; crush load is stated as 400. maxSpeedKmh 90 is the catch-up mode speed; normal operation is 80 km/h. Runs driverless under SelTrac automatic train control; no GoA grade stated, so automationGrade is empty. Figures from Wikipedia (secondary).",

@@ -160,16 +160,18 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; three doors per side per car are from Hitachi Rail's Honolulu page; car lengths are equal shares. Review items 4, 5, 6, 7, 8, 9 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn: blunt cab ends with an upright face, a large-radius roof edge and a white bumper block with a black grille band protruding at the bottom; a large black glazed area wrapping from the windscreen back about 3.3 m along the cab side; the green band low along the whole train, rising into a broad green block under the cab glazing and stepping down behind it; three double doors per car side (Hitachi Rail's Honolulu page), each leaf with a tall window; one continuous black glazed band per car running from the cab glazing to each car end, with the paired windows (single at the car ends) and the doors set into it and the green band below; black full-height gangway covers between the four cars; two air-conditioning units on each roof and two powered bogies per car (HART: all axles powered) with third-rail shoes. White and green are the catalogue's approximate livery; the rainbow stripe is not drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated from photos against the 78,200 mm length Hitachi gives. Height not in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found).",
     "references": [
-      "https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro",
       "https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/",
-      "https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf"
+      "https://railway-news.com/hitachi-unveil-honolulu-metro-cars/",
+      "https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf",
+      "https://commons.wikimedia.org/wiki/File:Skyline_(06)_Arriving_at_Ahua_Station_westbound_2025-11-24.jpg",
+      "https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 3
+      "date": "2026-12-23",
+      "rounds": 2
     }
   },
   "notes": "Capacity = 4 cars x 195 people (36 seated) per car as listed for each car (derived); the article also says \"nearly 800 passengers\" per train. No density basis stated. Length 78.2 m and width 3.05 m from the Driverless Metro systems table (the Skyline article gives 256 ft / 64 ft per car). Top contact third rail. Driverless operation; no GoA grade stated. Figures from Wikipedia (secondary).",

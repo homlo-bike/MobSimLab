@@ -203,16 +203,16 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Car lengths are estimated; the middle cars' single bogies are drawn at mid-car from the Bo'Bo'+2'+2'+Bo'Bo' axle arrangement. Review items 5, 6, 7 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn: very low small-profile body (2,642 mm) with a flat roof; cab ends with the roof curving down about 420 mm onto an almost upright face, the edge of the large full-width windscreen showing at the nose, and a small square cab-side window; four short cars (about 11.7, 7.4, 7.4 and 11.7 m) joined by open-gangway bellows; six 1,200 mm double doors per side, each leaf with a tall narrow window, and each door standing directly over a bogie (Bo'Bo' motor bogies under the doors of the end cars, a single 2' trailer bogie under the one door of each middle car); three large rounded windows between the doors of the end cars, two in each middle car; end panels dropping below the solebar at the gangways; collector shoes on the motor bogies and underframe boxes as on the sheet. Car, door, window, bogie and gangway positions are read off the side elevation in the Stadler data sheet (scaled to its 39,510 mm length; the sheet gives no individual dimensions for them), height 2,642 mm, floor 695 mm, 540 mm wheels and 1,650 mm bogie wheelbase from the same sheet. The catalogue has no livery for it, so the colours are the neutral fallback.",
     "references": [
-      "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
+      "https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf",
       "https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article",
-      "https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf"
+      "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 2
+      "date": "2026-12-23",
+      "rounds": 1
     }
   },
   "notes": "Fully automatic, unattended small-profile train (17 units; in service from 11 December 2023). cars = 4 read from the axle arrangement Bo'Bo'+2'+2'+Bo'Bo' (derived). total = 104 seats + 200 standing at 6 persons/m² = 304 (derived; 6 tip-up seats not counted). tractionPowerKw is the maximum output at wheel (820 kW; continuous 520 kW). automationGrade GoA4 from the sheet's 'fully automatically, without drivers'. 600 V DC third rail; 1,220 mm gauge.",

@@ -1,83 +1,139 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40000 3700">
 <title>Hyundai Rotem Canada Line EMU (2-car articulated unit)</title>
-<defs>
-<clipPath id="hyundai-rotem_canada-line-2-car-c0"><path d="M150,2800 L20,2550 L0,1900 C250,524 450,180 1250,180 L19550,180 Q19850,180 19850,480 L19850,2800 Z"/></clipPath>
-<clipPath id="hyundai-rotem_canada-line-2-car-c1"><path d="M20150,2800 L20150,480 Q20150,180 20450,180 L38750,180 C39550,180 39750,524 40000,1900 L39980,2550 L39850,2800 Z"/></clipPath>
-</defs>
-<rect x="1900" y="2800" width="3000" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="2350" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="2350" cy="3280" r="151" fill="#8a8a8a"/>
-<circle cx="4450" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4450" cy="3280" r="151" fill="#8a8a8a"/>
-<rect x="4910" y="3540" width="320" height="90" fill="#3a3a3a"/>
-<rect x="15500" y="2800" width="3000" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="15950" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15950" cy="3280" r="151" fill="#8a8a8a"/>
-<circle cx="18050" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="18050" cy="3280" r="151" fill="#8a8a8a"/>
-<rect x="18510" y="3540" width="320" height="90" fill="#3a3a3a"/>
-<rect x="21500" y="2800" width="3000" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="21950" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="21950" cy="3280" r="151" fill="#8a8a8a"/>
-<circle cx="24050" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="24050" cy="3280" r="151" fill="#8a8a8a"/>
-<rect x="24510" y="3540" width="320" height="90" fill="#3a3a3a"/>
-<rect x="35100" y="2800" width="3000" height="630" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<circle cx="35550" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="35550" cy="3280" r="151" fill="#8a8a8a"/>
-<circle cx="37650" cy="3280" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="37650" cy="3280" r="151" fill="#8a8a8a"/>
-<rect x="38110" y="3540" width="320" height="90" fill="#3a3a3a"/>
-<rect x="5350" y="2800" width="9700" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="24950" y="2800" width="9700" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
-<rect x="19810" y="430" width="380" height="2270" fill="#444444"/>
-<line x1="19850" x2="19850" y1="430" y2="2700" stroke="#222222" stroke-width="18"/>
-<line x1="19925" x2="19925" y1="430" y2="2700" stroke="#222222" stroke-width="18"/>
-<line x1="20000" x2="20000" y1="430" y2="2700" stroke="#222222" stroke-width="18"/>
-<line x1="20075" x2="20075" y1="430" y2="2700" stroke="#222222" stroke-width="18"/>
-<line x1="20150" x2="20150" y1="430" y2="2700" stroke="#222222" stroke-width="18"/>
+<defs><clipPath id="hyundai-rotem_canada-line-2-car-c0"><path d="M700,3060 L0,3060 L0,2650 L90,2550 L130,1500 C160,800 500,260 1500,260 L19600,260 Q19800,260 19800,460 L19800,2980 L1700,2980 L1700,3060 Z"/></clipPath><clipPath id="hyundai-rotem_canada-line-2-car-c1"><path d="M39300,3060 L40000,3060 L40000,2650 L39910,2550 L39870,1500 C39840,800 39500,260 38500,260 L20400,260 Q20200,260 20200,460 L20200,2980 L38300,2980 L38300,3060 Z"/></clipPath></defs>
+<rect x="1600" y="3010" width="2800" height="360" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3000" cy="3200" r="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1950" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="1950" cy="3335" r="120" fill="#8a8a8a"/>
+<circle cx="4050" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4050" cy="3335" r="120" fill="#8a8a8a"/>
+<rect x="4450" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="1210" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15300" y="3010" width="2800" height="360" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="16700" cy="3200" r="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="15650" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15650" cy="3335" r="120" fill="#8a8a8a"/>
+<circle cx="17750" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="17750" cy="3335" r="120" fill="#8a8a8a"/>
+<rect x="18150" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="14910" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="21900" y="3010" width="2800" height="360" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23300" cy="3200" r="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="22250" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="22250" cy="3335" r="120" fill="#8a8a8a"/>
+<circle cx="24350" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="24350" cy="3335" r="120" fill="#8a8a8a"/>
+<rect x="24750" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="21510" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="35600" y="3010" width="2800" height="360" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="37000" cy="3200" r="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="35950" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="35950" cy="3335" r="120" fill="#8a8a8a"/>
+<circle cx="38050" cy="3335" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="38050" cy="3335" r="120" fill="#8a8a8a"/>
+<rect x="38450" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="35210" y="3520" width="340" height="70" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4800" y="2980" width="2600" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="32600" y="2980" width="2600" height="380" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="7700" y="2980" width="1800" height="300" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="30500" y="2980" width="1800" height="300" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="9800" y="2980" width="3000" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="27200" y="2980" width="3000" height="420" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="13100" y="2980" width="1600" height="260" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="25300" y="2980" width="1600" height="260" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="19740" y="520" width="520" height="2380" fill="#444444"/>
+<line x1="19840" x2="19840" y1="520" y2="2900" stroke="#222222" stroke-width="18"/>
+<line x1="19950" x2="19950" y1="520" y2="2900" stroke="#222222" stroke-width="18"/>
+<line x1="20050" x2="20050" y1="520" y2="2900" stroke="#222222" stroke-width="18"/>
+<line x1="20160" x2="20160" y1="520" y2="2900" stroke="#222222" stroke-width="18"/>
 <g clip-path="url(#hyundai-rotem_canada-line-2-car-c0)">
-<rect x="-50" y="180" width="19950" height="2620" class="line-colour" fill="#e8eaed"/>
-<rect x="-50" y="2250" width="19950" height="550" fill="#5b6670"/>
-<rect x="-50" y="2640" width="19950" height="160" fill="#3a3a3a"/>
-<path fill="#1f2a36" d="M-50,1780 C200,560 400,460 1250,460 L1650,460 L1650,1780 Z"/>
+<rect x="0" y="0" width="19800" height="3700" class="line-colour" fill="#e8eaed"/>
+<rect x="0" y="2720" width="19800" height="200" fill="#5b6670"/>
+<path d="M0,2150 L100,2150 L140,1300 C180,700 480,380 1350,380 L1350,780 C900,780 700,900 680,1400 L650,2150 L0,2250 Z" fill="#1f2a36"/>
+<rect x="1750" y="700" width="700" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="6200" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="7220" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="12200" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="13220" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="18350" y="700" width="750" height="1280" rx="120" fill="#1f2a36"/>
 </g>
-<path d="M150,2800 L20,2550 L0,1900 C250,524 450,180 1250,180 L19550,180 Q19850,180 19850,480 L19850,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="2200" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="4066" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="7612" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="9298" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="10985" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="12672" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="16038" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="17904" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="6062" y="650" width="1300" height="1950" fill="#3a4656"/>
-<rect x="6102" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="6752" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="6712" x2="6712" y1="650" y2="2600" stroke="#111111" stroke-width="25"/>
-<rect x="6002" y="2600" width="1420" height="40" fill="#e8b400"/>
-<rect x="14488" y="650" width="1300" height="1950" fill="#3a4656"/>
-<rect x="14528" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="15178" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="15138" x2="15138" y1="650" y2="2600" stroke="#111111" stroke-width="25"/>
-<rect x="14428" y="2600" width="1420" height="40" fill="#e8b400"/>
-<rect x="8325" y="20" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<path d="M700,3060 L0,3060 L0,2650 L90,2550 L130,1500 C160,800 500,260 1500,260 L19600,260 Q19800,260 19800,460 L19800,2980 L1700,2980 L1700,3060 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2600" y="60" width="3400" height="220" fill="#9aa0a6"/>
+<line x1="3040" x2="3040" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="3460" x2="3460" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="3880" x2="3880" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="4300" x2="4300" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="4720" x2="4720" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="5140" x2="5140" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="5560" x2="5560" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<rect x="13900" y="60" width="3400" height="220" fill="#9aa0a6"/>
+<line x1="14340" x2="14340" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="14760" x2="14760" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="15180" x2="15180" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="15600" x2="15600" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="16020" x2="16020" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="16440" x2="16440" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="16860" x2="16860" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<rect x="3420" y="560" width="1360" height="2040" fill="#3a4656"/>
+<rect x="3450" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4130" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3630" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<rect x="4260" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<line x1="4100" x2="4100" y1="560" y2="2600" stroke="#111111" stroke-width="25"/>
+<rect x="3380" y="2600" width="1440" height="40" fill="#e8b400"/>
+<rect x="9420" y="560" width="1360" height="2040" fill="#3a4656"/>
+<rect x="9450" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10130" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9630" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<rect x="10260" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<line x1="10100" x2="10100" y1="560" y2="2600" stroke="#111111" stroke-width="25"/>
+<rect x="9380" y="2600" width="1440" height="40" fill="#e8b400"/>
+<rect x="15420" y="560" width="1360" height="2040" fill="#3a4656"/>
+<rect x="15450" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="16130" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="15630" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<rect x="16260" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<line x1="16100" x2="16100" y1="560" y2="2600" stroke="#111111" stroke-width="25"/>
+<rect x="15380" y="2600" width="1440" height="40" fill="#e8b400"/>
 <g clip-path="url(#hyundai-rotem_canada-line-2-car-c1)">
-<rect x="20100" y="180" width="19950" height="2620" class="line-colour" fill="#e8eaed"/>
-<rect x="20100" y="2250" width="19950" height="550" fill="#5b6670"/>
-<rect x="20100" y="2640" width="19950" height="160" fill="#3a3a3a"/>
-<path fill="#1f2a36" d="M40050,1780 C39800,560 39600,460 38750,460 L38350,460 L38350,1780 Z"/>
+<rect x="20200" y="0" width="19800" height="3700" class="line-colour" fill="#e8eaed"/>
+<rect x="20200" y="2720" width="19800" height="200" fill="#5b6670"/>
+<path d="M40000,2150 L39900,2150 L39860,1300 C39820,700 39520,380 38650,380 L38650,780 C39100,780 39300,900 39320,1400 L39350,2150 L40000,2250 Z" fill="#1f2a36"/>
+<rect x="37550" y="700" width="700" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="33020" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="32000" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="27020" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="26000" y="700" width="780" height="1280" rx="120" fill="#1f2a36"/>
+<rect x="20900" y="700" width="750" height="1280" rx="120" fill="#1f2a36"/>
 </g>
-<path d="M20150,2800 L20150,480 Q20150,180 20450,180 L38750,180 C39550,180 39750,524 40000,1900 L39980,2550 L39850,2800 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
-<rect x="20350" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="22216" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="25762" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="27448" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="29135" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="30822" y="750" width="1566" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="34188" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="36054" y="750" width="1746" height="1000" rx="80" fill="#1f2a36"/>
-<rect x="24212" y="650" width="1300" height="1950" fill="#3a4656"/>
-<rect x="24252" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="24902" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="24862" x2="24862" y1="650" y2="2600" stroke="#111111" stroke-width="25"/>
-<rect x="24152" y="2600" width="1420" height="40" fill="#e8b400"/>
-<rect x="32638" y="650" width="1300" height="1950" fill="#3a4656"/>
-<rect x="32678" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<rect x="33328" y="690" width="570" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
-<line x1="33288" x2="33288" y1="650" y2="2600" stroke="#111111" stroke-width="25"/>
-<rect x="32578" y="2600" width="1420" height="40" fill="#e8b400"/>
-<rect x="28475" y="20" width="3200" height="180" rx="60" fill="#9aa0a6"/>
+<path d="M39300,3060 L40000,3060 L40000,2650 L39910,2550 L39870,1500 C39840,800 39500,260 38500,260 L20400,260 Q20200,260 20200,460 L20200,2980 L38300,2980 L38300,3060 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="34000" y="60" width="3400" height="220" fill="#9aa0a6"/>
+<line x1="34440" x2="34440" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="34860" x2="34860" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="35280" x2="35280" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="35700" x2="35700" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="36120" x2="36120" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="36540" x2="36540" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="36960" x2="36960" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<rect x="22700" y="60" width="3400" height="220" fill="#9aa0a6"/>
+<line x1="23140" x2="23140" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="23560" x2="23560" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="23980" x2="23980" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="24400" x2="24400" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="24820" x2="24820" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="25240" x2="25240" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<line x1="25660" x2="25660" y1="90" y2="250" stroke="#222222" stroke-width="50"/>
+<rect x="35220" y="560" width="1360" height="2040" fill="#3a4656"/>
+<rect x="35250" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="35930" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="35430" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<rect x="36060" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<line x1="35900" x2="35900" y1="560" y2="2600" stroke="#111111" stroke-width="25"/>
+<rect x="35180" y="2600" width="1440" height="40" fill="#e8b400"/>
+<rect x="29220" y="560" width="1360" height="2040" fill="#3a4656"/>
+<rect x="29250" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29930" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29430" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<rect x="30060" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<line x1="29900" x2="29900" y1="560" y2="2600" stroke="#111111" stroke-width="25"/>
+<rect x="29180" y="2600" width="1440" height="40" fill="#e8b400"/>
+<rect x="23220" y="560" width="1360" height="2040" fill="#3a4656"/>
+<rect x="23250" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="23930" y="590" width="620" height="1980" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="23430" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<rect x="24060" y="780" width="310" height="1150" rx="80" fill="#1f2a36"/>
+<line x1="23900" x2="23900" y1="560" y2="2600" stroke="#111111" stroke-width="25"/>
+<rect x="23180" y="2600" width="1440" height="40" fill="#e8b400"/>
 </svg>
