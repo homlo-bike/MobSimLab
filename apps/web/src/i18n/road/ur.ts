@@ -274,6 +274,18 @@ export const roadUr = {
   "road.levelCrossings.note":
     "ہر سڑک اتنی بار بند ہوتی ہے جتنا ریلوے ٹول پھاٹک کے لیے فرض کرتا ہے (رش اور غیر رش میں فی گھنٹہ ٹرینیں)، ٹرینیں برابر وقفے سے۔",
   "road.levelCrossings.unnamed": "ریلوے پھاٹک",
+  "road.tramLines": "سڑک کی ٹرام",
+  "road.tramLines.trams.one": "{count} ٹرام",
+  "road.tramLines.trams.other": "{count} ٹرامیں",
+  "road.tramLines.onTime": "{on}% وقت پر",
+  "road.tramLines.late": "{late} تاخیر",
+  "road.tramLines.signals": "سگنل پر {signals}",
+  "road.tramLines.traffic": "ٹریفک میں {traffic}",
+  "road.tramLines.conflicts.one": "{count} ٹکراؤ",
+  "road.tramLines.conflicts.other": "{count} ٹکراؤ",
+  "road.tramLines.note":
+    "صرف سڑکوں پر، رپورٹ کی مدت میں؛ ضائع وقت فی ٹرام۔ وقت پر: منصوبے سے زیادہ سے زیادہ 2 منٹ بعد اسٹاپ سے روانہ ہوئی۔",
+  "road.tramLines.legend": "سڑک کی ٹرام",
   "road.note.levelCrossings":
     "ریلوے پھاٹک: {n} جگہیں جہاں ٹرینیں سڑک بند کرتی ہیں، {skipped} چھوڑ دیے گئے (رن کی کسی سڑک پر نہیں)۔",
   "road.note.trams":

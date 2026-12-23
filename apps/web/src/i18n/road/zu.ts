@@ -284,6 +284,18 @@ export const roadZu = {
   "road.levelCrossings.note":
     "Umgwaqo ngamunye uvalwa njalo njengoba ithuluzi lesitimela licabanga ngesiphambano (izitimela ngehora ngesikhathi sokuminyana nangaphandle kwaso), izitimela zihlukaniswe ngokulinganayo.",
   "road.levelCrossings.unnamed": "Isiphambano sesitimela",
+  "road.tramLines": "Amathilamu omgwaqo",
+  "road.tramLines.trams.one": "ithilamu elingu-{count}",
+  "road.tramLines.trams.other": "amathilamu angu-{count}",
+  "road.tramLines.onTime": "{on}% ngesikhathi",
+  "road.tramLines.late": "kubambezeleke {late}",
+  "road.tramLines.signals": "{signals} emarobhothini",
+  "road.tramLines.traffic": "{traffic} ethrafikini",
+  "road.tramLines.conflicts.one": "ukungqubuzana okungu-{count}",
+  "road.tramLines.conflicts.other": "ukungqubuzana okungu-{count}",
+  "road.tramLines.note":
+    "Emigwaqweni kuphela, esikhathini sombiko; isikhathi esilahlekile singesethilamu ngayinye. Ngesikhathi: ishiye isitobhi kungakapheli imizuzu engu-2 ngemuva kohlelo.",
+  "road.tramLines.legend": "Ithilamu lomgwaqo",
   "road.note.levelCrossings":
     "Iziphambano zesitimela: izindawo ezingu-{n} lapho izitimela zivala khona umgwaqo, ezingu-{skipped} zishiyiwe (azikho emgwaqweni wokugijima).",
   "road.note.trams":

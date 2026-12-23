@@ -16,6 +16,7 @@ import type {
   Replay,
   RoadConflicts,
   RoadCrossingResult,
+  RoadTramLineResult,
   RoadEmissions,
   RoadEvent,
   RoadLineResult,
@@ -170,6 +171,7 @@ export function Results({
       {result.level_crossings && result.level_crossings.length > 0 && (
         <LevelCrossingsTable crossings={result.level_crossings} names={names} onShow={show} />
       )}
+      {result.tram_lines && result.tram_lines.length > 0 && <TramLinesTable lines={result.tram_lines} />}
       {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
       {result.emissions && result.emissions.total.car_km > 0 && (
         <CarEmissionsTable emissions={result.emissions} />
@@ -318,6 +320,49 @@ export function LevelCrossingsTable({
         ))}
       </ul>
       <p className="mt-1 text-xs text-slate-500">{t("road.levelCrossings.note")}</p>
+    </section>
+  );
+}
+
+/**
+ * Purpose: the railway's tram lines on the run's streets: how many trams, how punctual they left their stops
+ * there, the time they lost at lights and in traffic, and the conflicts they were in.
+ */
+export function TramLinesTable({ lines }: { lines: readonly RoadTramLineResult[] }) {
+  const { t, tn } = useI18n();
+  return (
+    <section className="rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm">
+      <h3 className="caps mb-1">{t("road.tramLines")}</h3>
+      <ul className="space-y-0.5 text-xs">
+        {lines.map((l) => (
+          <li key={l.line} className="border-t border-slate-100 py-0.5">
+            <bdi className="font-medium">{l.line}</bdi>
+            {" · "}
+            {tn("road.tramLines.trams", l.trams)}
+            {l.punctuality !== null && l.mean_delay_s !== null && (
+              <>
+                {" · "}
+                {t("road.tramLines.onTime", { on: Math.round(l.punctuality * 100) })}
+                {", "}
+                {t("road.tramLines.late", { late: mins(l.mean_delay_s) })}
+              </>
+            )}
+            <span className="text-slate-500">
+              {" · "}
+              {t("road.tramLines.signals", { signals: mins(l.lost_signals_s) })}
+              {", "}
+              {t("road.tramLines.traffic", { traffic: mins(l.lost_traffic_s) })}
+              {l.conflicts !== undefined && (
+                <>
+                  {" · "}
+                  {tn("road.tramLines.conflicts", l.conflicts)}
+                </>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-xs text-slate-500">{t("road.tramLines.note")}</p>
     </section>
   );
 }

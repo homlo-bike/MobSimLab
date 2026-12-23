@@ -279,6 +279,18 @@ export const roadPt = {
   "road.levelCrossings.note":
     "Cada rua é fechada tantas vezes quanto a ferramenta ferroviária supõe para a passagem (trens por hora no pico e fora dele), com os trens espaçados de forma regular.",
   "road.levelCrossings.unnamed": "Passagem de nível",
+  "road.tramLines": "Elétricos de rua",
+  "road.tramLines.trams.one": "{count} elétrico",
+  "road.tramLines.trams.other": "{count} elétricos",
+  "road.tramLines.onTime": "{on}% pontuais",
+  "road.tramLines.late": "{late} de atraso",
+  "road.tramLines.signals": "{signals} nos semáforos",
+  "road.tramLines.traffic": "{traffic} no trânsito",
+  "road.tramLines.conflicts.one": "{count} conflito",
+  "road.tramLines.conflicts.other": "{count} conflitos",
+  "road.tramLines.note":
+    "Só nas ruas, no período analisado; tempo perdido por elétrico. Pontual: saiu da paragem no máximo 2 min após o horário.",
+  "road.tramLines.legend": "Elétrico de rua",
   "road.note.levelCrossings":
     "Passagens de nível: {n} locais onde os trens fecham a rua, {skipped} deixadas de fora (não estão numa rua da simulação).",
   "road.note.trams":

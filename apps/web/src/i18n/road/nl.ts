@@ -280,6 +280,18 @@ export const roadNl = {
   "road.levelCrossings.note":
     "Elke straat gaat zo vaak dicht als het spoorwerktuig voor de overweg aanneemt (treinen per uur in en buiten de spits), met de treinen gelijkmatig verdeeld.",
   "road.levelCrossings.unnamed": "Overweg",
+  "road.tramLines": "Straattrams",
+  "road.tramLines.trams.one": "{count} tram",
+  "road.tramLines.trams.other": "{count} trams",
+  "road.tramLines.onTime": "{on}% op tijd",
+  "road.tramLines.late": "{late} te laat",
+  "road.tramLines.signals": "{signals} bij lichten",
+  "road.tramLines.traffic": "{traffic} in verkeer",
+  "road.tramLines.conflicts.one": "{count} conflict",
+  "road.tramLines.conflicts.other": "{count} conflicten",
+  "road.tramLines.note":
+    "Alleen op straat, in de gemeten periode; verloren tijd per tram. Op tijd: hooguit 2 min na de dienstregeling van de halte vertrokken.",
+  "road.tramLines.legend": "Straattram",
   "road.note.levelCrossings":
     "Overwegen: {n} plaatsen waar treinen de straat sluiten, {skipped} weggelaten (niet op een straat van de run).",
   "road.note.trams":

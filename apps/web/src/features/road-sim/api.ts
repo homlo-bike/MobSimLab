@@ -2,6 +2,7 @@
 import { get, send } from "../../session/api";
 import type { RunStatus } from "../capacity/server";
 import type { Replay, RoadParams, RoadResult, RoadScenario, RoadStep } from "./types";
+import { withTrams } from "./replay";
 
 /** One saved road run in the project's list. */
 export interface RoadRun {
@@ -58,7 +59,7 @@ export function projectRoadRuns(projectId: string, csrf: string): RoadRunsApi {
       await send<{ ok: true }>("DELETE", one(id), csrf);
     },
     // Sent gzipped with Content-Encoding: the browser unpacks it.
-    replay: (id) => get<Replay>(`${one(id)}/replay`),
+    replay: (id) => get<Replay>(`${one(id)}/replay`).then(withTrams),
     scenario: (id) => get<RoadScenario>(`${one(id)}/scenario`),
   };
 }

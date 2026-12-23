@@ -278,6 +278,16 @@ export const roadTr = {
   "road.levelCrossings.note":
     "Her sokak, demiryolu aracının geçit için varsaydığı sıklıkta kapanır (zirve içinde ve dışında saatte tren sayısı), trenler eşit aralıklıdır.",
   "road.levelCrossings.unnamed": "Hemzemin geçit",
+  "road.tramLines": "Sokak tramvayları",
+  "road.tramLines.trams.other": "{count} tramvay",
+  "road.tramLines.onTime": "%{on} zamanında",
+  "road.tramLines.late": "{late} gecikme",
+  "road.tramLines.signals": "ışıklarda {signals}",
+  "road.tramLines.traffic": "trafikte {traffic}",
+  "road.tramLines.conflicts.other": "{count} çakışma",
+  "road.tramLines.note":
+    "Yalnızca sokaklarda, raporlanan dönemde; kayıp süre tramvay başına. Zamanında: duraktan plandan en çok 2 dk sonra ayrıldı.",
+  "road.tramLines.legend": "Sokak tramvayı",
   "road.note.levelCrossings":
     "Hemzemin geçitler: trenlerin sokağı kapattığı {n} yer, {skipped} dışarıda bırakıldı (çalıştırmanın bir sokağında değil).",
   "road.note.trams":

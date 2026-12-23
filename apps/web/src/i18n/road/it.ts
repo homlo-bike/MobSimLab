@@ -282,6 +282,18 @@ export const roadIt = {
   "road.levelCrossings.note":
     "Ogni strada viene chiusa tante volte quante lo strumento ferroviario ipotizza per il passaggio (treni all'ora nelle punte e fuori), con i treni distribuiti in modo regolare.",
   "road.levelCrossings.unnamed": "Passaggio a livello",
+  "road.tramLines": "Tram stradali",
+  "road.tramLines.trams.one": "{count} tram",
+  "road.tramLines.trams.other": "{count} tram",
+  "road.tramLines.onTime": "{on}% in orario",
+  "road.tramLines.late": "{late} di ritardo",
+  "road.tramLines.signals": "{signals} ai semafori",
+  "road.tramLines.traffic": "{traffic} nel traffico",
+  "road.tramLines.conflicts.one": "{count} conflitto",
+  "road.tramLines.conflicts.other": "{count} conflitti",
+  "road.tramLines.note":
+    "Solo nelle strade, nel periodo analizzato; tempo perso per tram. In orario: partito dalla fermata al massimo 2 min dopo l’orario.",
+  "road.tramLines.legend": "Tram stradale",
   "road.note.levelCrossings":
     "Passaggi a livello: {n} punti in cui i treni chiudono la strada, {skipped} esclusi (non su una strada della simulazione).",
   "road.note.trams":
