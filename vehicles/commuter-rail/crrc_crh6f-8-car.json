@@ -37,13 +37,14 @@
     ]
   },
   "height": {
-    "value": 3.86,
+    "value": 4.748,
     "unit": "m",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-zh-crh6"
-    ]
+      "china-emu-cn-crh6f-technical-parameters-and-formation"
+    ],
+    "rationale": "Height over the lowered DSA200 pantograph (\"落弓高度 4748 mm\"), the vehicle's overall height; the car body itself is 3,860 mm high (\"车体高度\"), the figure Wikipedia gives as the height."
   },
   "weightEmpty": {
     "value": 356.7,
@@ -60,18 +61,14 @@
     "distribution": "triangular"
   },
   "floorHeight": {
-    "value": 780,
+    "value": 1250,
     "unit": "mm",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "documented",
     "sources": [
-      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+      "wp-china-railway-crh6"
     ],
-    "rationale": "Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
-    "low": 440,
-    "central": 780,
-    "high": 1247,
-    "distribution": "triangular"
+    "rationale": "Level boarding from the 1,250 mm high platforms the CRH6 family is built for (the infobox gives a platform height of 1,250 mm); side photos show the door thresholds flush with those platforms. No CRRC figure for the floor itself was found, so the floor is taken as the platform height."
   },
   "consist": {
     "cars": {
