@@ -264,9 +264,9 @@ apply_db_settings() {
   local kv v
   # The memory settings that need no restart, as compose.yaml starts PostgreSQL with them (MOBSIMLAB_PG_* in .env).
   local settings=("${DB_SETTINGS[@]}")
-  v="$(env_value MOBSIMLAB_PG_EFFECTIVE_CACHE_SIZE)"; settings+=("effective_cache_size=${v:-4GB}")
-  v="$(env_value MOBSIMLAB_PG_WORK_MEM)"; settings+=("work_mem=${v:-16MB}")
-  v="$(env_value MOBSIMLAB_PG_MAINTENANCE_WORK_MEM)"; settings+=("maintenance_work_mem=${v:-512MB}")
+  settings+=("effective_cache_size=$(db_memory MOBSIMLAB_PG_EFFECTIVE_CACHE_SIZE 4GB)")
+  settings+=("work_mem=$(db_memory MOBSIMLAB_PG_WORK_MEM 16MB)")
+  settings+=("maintenance_work_mem=$(db_memory MOBSIMLAB_PG_MAINTENANCE_WORK_MEM 512MB)")
   # One statement per line on standard input: ALTER SYSTEM may not run inside the one transaction of psql -c.
   for kv in "${settings[@]}"; do printf "ALTER SYSTEM SET %s = '%s';\n" "${kv%%=*}" "${kv#*=}"; done \
     | { cat; echo "SELECT pg_reload_conf();"; } \
@@ -363,6 +363,18 @@ prune_images() {
 }
 
 env_value() { sed -n "s/^$1=//p" .env | tail -1; }
+
+# A memory size from .env for PostgreSQL (64MB, 1GB, 512kB), without the quotes or a comment after it that Compose
+# accepts; the default when it is unset or not a size, so a value written another way cannot make ALTER SYSTEM, and
+# with it every later update, fail.
+db_memory() {
+  local v; v="$(env_value "$1")"
+  v="${v%%#*}"; v="${v//[\"\' ]/}"
+  if [ -z "$v" ]; then echo "$2"; return; fi
+  if [[ "$v" =~ ^[0-9]+(kB|MB|GB|TB)?$ ]]; then echo "$v"; return; fi
+  echo "Note: $1=$v in .env is not a size such as 64MB or 1GB; using $2." >&2
+  echo "$2"
+}
 
 set_env() {
   cp .env "data/updates/env-before-$(date -u +%Y%m%dT%H%M%SZ)"

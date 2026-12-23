@@ -92,9 +92,15 @@ export class ProjectDataCache {
     return this.shared.keepOwn(projectId, kind, keys, update);
   }
 
-  /** Purpose: up to `limit` heights one project still keeps a point at a time (`SharedDataStore.heightPoints`). */
-  async heightPoints(limit: number): Promise<{ projectId: string; points: [string, string][] } | null> {
-    return this.shared.heightPoints(limit);
+  /**
+   * Purpose: up to `limit` heights the first project after `after` still keeps a point at a time, or null when no
+   * project is left (`SharedDataStore.heightPoints`). Throws when the store cannot be read.
+   */
+  async heightPoints(
+    after: string | null,
+    limit: number,
+  ): Promise<{ projectId: string; points: [string, string][] } | null> {
+    return this.shared.heightPoints(after, limit);
   }
 
   /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */
