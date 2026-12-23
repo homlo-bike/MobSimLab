@@ -697,7 +697,7 @@
         "fn": "railwayPins",
         "args": [
           {
-            "railway": "<railway doc>",
+            "railway": { "note": "the railway to save, not the saved one" },
             "preferences": "<preferences doc>",
             "fleet": null,
             "scenarios": null
