@@ -36,6 +36,7 @@ import { otherProjectsAm } from "./other-projects/am";
 import { storyAm } from "./story/am";
 import { layoutAm } from "./layout/am";
 import { simlabAm } from "./simlab/am";
+import { replayVehicleAm } from "./replay-vehicle/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -666,6 +667,7 @@ export const am: Messages = {
   ...storyAm,
   ...layoutAm,
   ...simlabAm,
+  ...replayVehicleAm,
   ...demandSimpleAm,
   ...scenariosUiAm,
   ...prefsPagesAm,

@@ -36,6 +36,7 @@ import { otherProjectsIg } from "./other-projects/ig";
 import { storyIg } from "./story/ig";
 import { layoutIg } from "./layout/ig";
 import { simlabIg } from "./simlab/ig";
+import { replayVehicleIg } from "./replay-vehicle/ig";
 import { streetPhotosIg } from "./street-photos/ig";
 import { pluginAdminIg } from "./plugin-admin/ig";
 import type { Messages } from "./en";
@@ -686,6 +687,7 @@ export const ig: Messages = {
   ...storyIg,
   ...layoutIg,
   ...simlabIg,
+  ...replayVehicleIg,
   ...demandSimpleIg,
   ...scenariosUiIg,
   ...prefsPagesIg,

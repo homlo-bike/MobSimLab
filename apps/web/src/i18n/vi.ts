@@ -36,6 +36,7 @@ import { otherProjectsVi } from "./other-projects/vi";
 import { storyVi } from "./story/vi";
 import { layoutVi } from "./layout/vi";
 import { simlabVi } from "./simlab/vi";
+import { replayVehicleVi } from "./replay-vehicle/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
 import type { Messages } from "./en";
@@ -681,6 +682,7 @@ export const vi: Messages = {
   ...storyVi,
   ...layoutVi,
   ...simlabVi,
+  ...replayVehicleVi,
   ...demandSimpleVi,
   ...scenariosUiVi,
   ...prefsPagesVi,

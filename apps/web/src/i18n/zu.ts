@@ -36,6 +36,7 @@ import { otherProjectsZu } from "./other-projects/zu";
 import { storyZu } from "./story/zu";
 import { layoutZu } from "./layout/zu";
 import { simlabZu } from "./simlab/zu";
+import { replayVehicleZu } from "./replay-vehicle/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
 import type { Messages } from "./en";
@@ -694,6 +695,7 @@ export const zu: Messages = {
   ...storyZu,
   ...layoutZu,
   ...simlabZu,
+  ...replayVehicleZu,
   ...demandSimpleZu,
   ...scenariosUiZu,
   ...prefsPagesZu,

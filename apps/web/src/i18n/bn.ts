@@ -36,6 +36,7 @@ import { otherProjectsBn } from "./other-projects/bn";
 import { storyBn } from "./story/bn";
 import { layoutBn } from "./layout/bn";
 import { simlabBn } from "./simlab/bn";
+import { replayVehicleBn } from "./replay-vehicle/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -680,6 +681,7 @@ export const bn: Messages = {
   ...storyBn,
   ...layoutBn,
   ...simlabBn,
+  ...replayVehicleBn,
   ...demandSimpleBn,
   ...scenariosUiBn,
   ...prefsPagesBn,

@@ -36,6 +36,7 @@ import { otherProjectsHi } from "./other-projects/hi";
 import { storyHi } from "./story/hi";
 import { layoutHi } from "./layout/hi";
 import { simlabHi } from "./simlab/hi";
+import { replayVehicleHi } from "./replay-vehicle/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
 import type { Messages } from "./en";
@@ -684,6 +685,7 @@ export const hi: Messages = {
   ...storyHi,
   ...layoutHi,
   ...simlabHi,
+  ...replayVehicleHi,
   ...demandSimpleHi,
   ...scenariosUiHi,
   ...prefsPagesHi,

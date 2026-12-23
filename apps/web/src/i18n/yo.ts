@@ -36,6 +36,7 @@ import { otherProjectsYo } from "./other-projects/yo";
 import { storyYo } from "./story/yo";
 import { layoutYo } from "./layout/yo";
 import { simlabYo } from "./simlab/yo";
+import { replayVehicleYo } from "./replay-vehicle/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -684,6 +685,7 @@ export const yo: Messages = {
   ...storyYo,
   ...layoutYo,
   ...simlabYo,
+  ...replayVehicleYo,
   ...demandSimpleYo,
   ...scenariosUiYo,
   ...prefsPagesYo,

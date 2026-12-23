@@ -1,0 +1,36 @@
+import { replayVehicleEn } from "./en";
+
+/** de messages of the vehicle pop-up on the replay map; see ./en.ts. */
+export const replayVehicleDe: Record<keyof typeof replayVehicleEn, string> = {
+  "rv.in": "in {wait}",
+  "rv.charge": "Ladung",
+  "rv.coupled": "{units} Einheiten gekuppelt",
+  "rv.crowding": "Auslastung",
+  "rv.crowding.full": "Voll",
+  "rv.crowding.seats_free": "Sitzplätze frei",
+  "rv.crowding.standing": "Nur Stehplätze",
+  "rv.depot": "Zurück im Depot",
+  "rv.early": "{min} Min. zu früh",
+  "rv.endOfService": "Betriebsende",
+  "rv.endStation": "Endhalt: {stop}",
+  "rv.estimated": "geschätzt",
+  "rv.follow": "Folgen",
+  "rv.here": "jetzt an der Haltestelle",
+  "rv.late": "{min} Min. verspätet",
+  "rv.nextArrival": "Nächste Ankunft",
+  "rv.nextStops": "Nächste Halte",
+  "rv.noModel":
+    "Diese Wiedergabe enthält das Fahrzeugmodell nicht. Simulation erneut ausführen, um es zu sehen.",
+  "rv.onTime": "pünktlich",
+  "rv.places": "{n} Plätze insgesamt",
+  "rv.platform": "{stop}, Gleis {platform}",
+  "rv.rerun": "Simulation erneut ausführen, um die Haltestellennamen zu sehen.",
+  "rv.seats": "{n} Sitzplätze",
+  "rv.specs": "{length} lang, Höchstgeschwindigkeit {speed}",
+  "rv.speed": "Geschwindigkeit",
+  "rv.statusDelay": "{status}, {delay}",
+  "rv.status.inService": "Im Einsatz",
+  "rv.status.parked": "Abgestellt",
+  "rv.status.toDepot": "Fährt ins Depot",
+  "rv.status.toService": "Fährt zum Einsatz",
+};

@@ -36,6 +36,7 @@ import { otherProjectsUr } from "./other-projects/ur";
 import { storyUr } from "./story/ur";
 import { layoutUr } from "./layout/ur";
 import { simlabUr } from "./simlab/ur";
+import { replayVehicleUr } from "./replay-vehicle/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
 import type { Messages } from "./en";
@@ -687,6 +688,7 @@ export const ur: Messages = {
   ...storyUr,
   ...layoutUr,
   ...simlabUr,
+  ...replayVehicleUr,
   ...demandSimpleUr,
   ...scenariosUiUr,
   ...prefsPagesUr,

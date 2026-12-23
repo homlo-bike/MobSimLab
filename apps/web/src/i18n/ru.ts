@@ -36,6 +36,7 @@ import { otherProjectsRu } from "./other-projects/ru";
 import { storyRu } from "./story/ru";
 import { layoutRu } from "./layout/ru";
 import { simlabRu } from "./simlab/ru";
+import { replayVehicleRu } from "./replay-vehicle/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
 import type { Messages } from "./en";
@@ -689,6 +690,7 @@ export const ru: Messages = {
   ...storyRu,
   ...layoutRu,
   ...simlabRu,
+  ...replayVehicleRu,
   ...demandSimpleRu,
   ...scenariosUiRu,
   ...prefsPagesRu,

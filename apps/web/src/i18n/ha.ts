@@ -36,6 +36,7 @@ import { otherProjectsHa } from "./other-projects/ha";
 import { storyHa } from "./story/ha";
 import { layoutHa } from "./layout/ha";
 import { simlabHa } from "./simlab/ha";
+import { replayVehicleHa } from "./replay-vehicle/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
 import type { Messages } from "./en";
@@ -687,6 +688,7 @@ export const ha: Messages = {
   ...storyHa,
   ...layoutHa,
   ...simlabHa,
+  ...replayVehicleHa,
   ...demandSimpleHa,
   ...scenariosUiHa,
   ...prefsPagesHa,

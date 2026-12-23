@@ -17,6 +17,7 @@ import { ReplayPopup } from "./ReplayPopup";
 import { withNetworkStops, withStations } from "./replayStops";
 import { StationCard } from "./StationCard";
 import type { Replay } from "./types";
+import { VehicleCard } from "./VehicleCard";
 
 const NO_STREET_LINES: never[] = [];
 
@@ -142,6 +143,16 @@ export function ReplayPicks({
         onClose={() => close(true)}
       >
         {station && <StationCard deck={deck} replay={replay} station={station} visuals={visuals} />}
+        {selection.kind === "vehicle" && (
+          <VehicleCard
+            key={selection.id}
+            replay={replay}
+            deck={deck}
+            map={map}
+            id={selection.id}
+            visuals={visuals}
+          />
+        )}
       </ReplayPopup>
     );
   if (choosing)

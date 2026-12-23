@@ -36,6 +36,7 @@ import { otherProjectsZh } from "./other-projects/zh";
 import { storyZh } from "./story/zh";
 import { layoutZh } from "./layout/zh";
 import { simlabZh } from "./simlab/zh";
+import { replayVehicleZh } from "./replay-vehicle/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
 import type { Messages } from "./en";
@@ -658,6 +659,7 @@ export const zh: Messages = {
   ...storyZh,
   ...layoutZh,
   ...simlabZh,
+  ...replayVehicleZh,
   ...demandSimpleZh,
   ...scenariosUiZh,
   ...prefsPagesZh,

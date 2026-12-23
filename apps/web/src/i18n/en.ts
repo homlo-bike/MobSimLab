@@ -38,6 +38,7 @@ import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
 import { layoutEn } from "./layout/en";
 import { simlabEn } from "./simlab/en";
+import { replayVehicleEn } from "./replay-vehicle/en";
 
 /** English: the source language. Every other language must have every key (the type checker enforces it). */
 export const en = {
@@ -680,6 +681,7 @@ export const en = {
   ...pluginAdminEn,
   ...layoutEn,
   ...simlabEn,
+  ...replayVehicleEn,
 } as const;
 
 export type MessageKey = keyof typeof en;
