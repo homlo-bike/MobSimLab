@@ -408,11 +408,12 @@ export class MslabController implements OnModuleDestroy {
       job.readers--;
       if (job.readers === 0 && !this.exportJobs.has(jobId)) void saved.done();
     });
-    // Downloaded in full: the file has done its work. A download that broke off may be tried again. Told by the
-    // whole file having been read into the answer when it closes: `finish` alone did not always come (CI, the
-    // client closing as it read the last byte), which kept the file until the job expired.
+    // Downloaded in full: the file has done its work. A download that broke off may be tried again. Told by every
+    // byte of the file having been handed to the answer when it closes: `finish`, and even the file stream's end,
+    // can come after a client that had all the bytes closed the connection (CI), which kept the file until the
+    // job expired.
     res.on("close", () => {
-      if (res.writableFinished || stream.readableEnded) job.drop();
+      if (res.writableFinished || stream.bytesRead >= saved.bytes) job.drop();
     });
     return new StreamableFile(stream);
   }
