@@ -74,6 +74,8 @@ const discardedKey = (projectId: string, d: DiscardedDraft) =>
 /** Every key that starts with `prefix`. */
 const startingWith = (prefix: string) => IDBKeyRange.bound(prefix, `${prefix}\uffff`);
 
+/** How long a reloaded tab waits for the page it replaced to let go of its tab id, ms. */
+const RELOAD_WAIT_MS = 2000;
 /** How long a tab waits for another to finish taking over drafts, ms. */
 const EXCLUSIVE_WAIT_MS = 5000;
 /** The name of the lock a tab holds while it is open. */
@@ -108,12 +110,20 @@ function storeTabId(tab: string): void {
   }
 }
 
+/** Purpose: a signal that aborts after `ms` (AbortSignal.timeout, or a timer where the browser lacks it). */
+function timeoutSignal(ms: number): AbortSignal {
+  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
+  const c = new AbortController();
+  setTimeout(() => c.abort(new DOMException("Timed out", "TimeoutError")), ms);
+  return c.signal;
+}
+
 /** What this page needs of the browser's Web Locks. */
 interface Locks {
   request<T>(name: string, cb: () => Promise<T>): Promise<T>;
   request<T>(name: string, opts: { signal?: AbortSignal }, cb: () => Promise<T>): Promise<T>;
   request<T>(name: string, opts: { ifAvailable: true }, cb: (lock: unknown) => Promise<T>): Promise<T>;
-  query(): Promise<{ held?: { name?: string }[] }>;
+  query(): Promise<{ held?: { name?: string }[]; pending?: { name?: string }[] }>;
 }
 const locksOf = (): Locks | null => {
   const n = typeof navigator === "undefined" ? undefined : (navigator as { locks?: Locks });
@@ -130,18 +140,23 @@ const locksOf = (): Locks | null => {
  */
 function holdTabLock(): Promise<void> {
   const locks = locksOf();
-  if (!locks || !thisTab) return Promise.resolve();
+  const tab = thisTab;
+  if (!locks || !tab) return Promise.resolve();
   return new Promise<void>((settled) => {
+    const hold = async () => {
+      settled();
+      await new Promise<void>(() => undefined);
+    };
     locks
-      .request(LOCK_PREFIX + thisTab, { ifAvailable: true }, async (lock) => {
-        if (!lock) {
+      .request(LOCK_PREFIX + tab, { ifAvailable: true }, async (lock) => {
+        if (lock) return hold();
+        // Taken: either the page this one reloaded has not let go of it yet, or this is a duplicated tab whose
+        // original is still open. Wait a moment for the first; past that, it is a copy and takes an id of its own.
+        locks.request(LOCK_PREFIX + tab, { signal: timeoutSignal(RELOAD_WAIT_MS) }, hold).catch(() => {
           thisTab = newTabId();
           storeTabId(thisTab);
           void holdTabLock().then(settled);
-          return;
-        }
-        settled();
-        await new Promise<void>(() => undefined);
+        });
       })
       .catch(() => settled());
   });
@@ -153,9 +168,10 @@ async function openTabsByLocks(projectId: string): Promise<Set<string> | null> {
   if (!locks) return null;
   const prefix = `${IN_PREFIX}${projectId}|`;
   try {
-    const { held = [] } = await locks.query();
+    const { held = [], pending = [] } = await locks.query();
+    // A tab still waiting for its lock is opening the project too.
     return new Set(
-      held
+      [...held, ...pending]
         .map((l) => l.name ?? "")
         .filter((n) => n.startsWith(prefix))
         .map((n) => n.slice(prefix.length)),
@@ -244,13 +260,16 @@ export function indexedDbDrafts(): DraftStore | null {
       if (!locks) return fn();
       // A tab whose storage hangs while it holds the lock must not keep every other tab from opening the project:
       // after 5 s of waiting, this tab goes on without the lock.
-      const signal =
-        typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(EXCLUSIVE_WAIT_MS) : undefined;
+      const signal = timeoutSignal(EXCLUSIVE_WAIT_MS);
+      let started = false;
       try {
-        return await locks.request(`mobsimlab-drafts:${projectId}`, { signal }, fn);
+        return await locks.request(`mobsimlab-drafts:${projectId}`, { signal }, () => {
+          started = true;
+          return fn();
+        });
       } catch (err) {
-        // Only the wait timing out runs `fn` without the lock, not an error `fn` threw itself.
-        if (signal?.aborted) return fn();
+        // Only the wait timing out runs `fn` without the lock: never once `fn` has run, whatever it threw.
+        if (!started && signal?.aborted) return fn();
         throw err;
       }
     },

@@ -544,6 +544,57 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     expect(names.filter((n) => n?.startsWith("dropped"))).toEqual(["dropped1", "dropped2", "dropped3"]);
   });
 
+  it("brings drafts back once the project may be edited, when it first opened before that was known", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const drafts = memoryDrafts();
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: [7] },
+      baseVersion: 4,
+      at: Date.now(),
+      tab: "tab-1",
+    });
+    const h = renderHook(({ editable }) => useDrawings(api, "p1", editable, drafts), {
+      initialProps: { editable: false },
+    });
+    await waitFor(() => expect(h.result.current.loaded).toBe(true));
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    h.rerender({ editable: true });
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [7] }));
+    expect(h.result.current.restored).toBe(1);
+  });
+
+  it("keeps this tab's older draft before a closed tab's newer one takes its key, or leaves both", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    api.saveDrawing.mockRejectedValue(new DrawingSaveError("no connection to the server", true));
+    const drafts = memoryDrafts("tab-2");
+    const now = Date.now();
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: ["mine"] },
+      baseVersion: 4,
+      at: now - 60_000,
+      tab: "tab-2",
+    });
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: ["closed"] },
+      baseVersion: 4,
+      at: now - 1000,
+      tab: "tab-1",
+    });
+    const put = drafts.putDiscarded;
+    drafts.putDiscarded = vi.fn(async () => {
+      throw new Error("the device said no");
+    });
+    const h = await openWith(api, drafts);
+    expect(h.result.current.doc("railway")).toEqual({ stations: ["closed"] });
+    // Neither copy is lost: this tab's stays under its key, the closed tab's under its own.
+    expect(drafts.all.get("p1/railway@tab-2")).toMatchObject({ doc: { stations: ["mine"] } });
+    expect(drafts.all.get("p1/railway@tab-1")).toMatchObject({ doc: { stations: ["closed"] } });
+    drafts.putDiscarded = put;
+  });
+
   it("offers Use theirs' dropped changes while the page is open even when the device refuses them", async () => {
     const { api } = fakeApi({ railway: drawing("railway", { stations: ["theirs"] }, 6) });
     const drafts = memoryDrafts();

@@ -31,7 +31,7 @@ function fakeLocks() {
       release(name);
     }
   };
-  return { held, request, query: async () => ({ held: [...held].map((name) => ({ name })) }) };
+  return { held, release, request, query: async () => ({ held: [...held].map((name) => ({ name })) }) };
 }
 
 /** A fresh page: the draft store module loaded anew, as on a reload. */
@@ -79,6 +79,43 @@ describe("which tab a draft belongs to", () => {
     expect(await store.openTabs("p2")).toEqual(new Set());
     leave();
     await vi.waitFor(async () => expect(await store.openTabs("p1")).toEqual(new Set()));
+  });
+
+  it("keeps the tab's id after a reload even when the old page lets go of its lock a moment late", async () => {
+    const first = (await load()).tab;
+    // The old page still holds its lock as the new one starts; it lets go shortly after.
+    setTimeout(() => locks.release(`mobsimlab-tab:${first}`), 50);
+    const again = await load();
+    expect(again.tab).toBe(first);
+  });
+
+  it("does not run the work again without the lock when it fails after the wait would have timed out", async () => {
+    // The wait's timeout on this page's (fake) clock.
+    const timeout = AbortSignal.timeout;
+    Object.defineProperty(AbortSignal, "timeout", {
+      configurable: true,
+      value: (ms: number) => {
+        const c = new AbortController();
+        setTimeout(() => c.abort(new DOMException("Timed out", "TimeoutError")), ms);
+        return c.signal;
+      },
+    });
+    vi.useFakeTimers();
+    try {
+      const store = await load();
+      const fn = vi.fn(async () => {
+        await new Promise((ok) => setTimeout(ok, 6000));
+        throw new Error("failed late");
+      });
+      const run = store.exclusive("p1", fn);
+      const settled = expect(run).rejects.toThrow("failed late");
+      await vi.advanceTimersByTimeAsync(7000);
+      await settled;
+      expect(fn).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+      Object.defineProperty(AbortSignal, "timeout", { value: timeout, configurable: true });
+    }
   });
 
   it("does not run the work again without the lock when the work itself fails with AbortError", async () => {

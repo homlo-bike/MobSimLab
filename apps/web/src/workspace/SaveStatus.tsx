@@ -190,6 +190,7 @@ export function SaveStatus({
                 drawing: t(`drawing.${d.kind}` as MessageKey),
                 time: savedWhen(new Date(d.at).toISOString(), language),
               }),
+              disabled: !drawings.canBringBack(d),
               run: () => {
                 drawings.bringBack(d);
                 setAt(null);
@@ -241,8 +242,11 @@ function SaveDetails({
   connection: string | null;
   changes: string;
   kept: string | null;
-  /** Changes dropped with Use theirs that can be brought back, as their button labels and actions. */
-  discarded: { label: string; run: () => void }[];
+  /**
+   * Changes dropped with Use theirs that can be brought back, as their button labels and actions (disabled while
+   * their drawing has a clash to settle first).
+   */
+  discarded: { label: string; disabled: boolean; run: () => void }[];
   clash: string | null;
   onKeepMine: () => void;
   onTakeTheirs: () => void;
@@ -303,6 +307,7 @@ function SaveDetails({
               type="button"
               role="menuitem"
               className="menu-item"
+              disabled={d.disabled}
               onClick={d.run}
             >
               {d.label}

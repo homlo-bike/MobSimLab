@@ -168,6 +168,7 @@ function fakeDrawings(over: Partial<Drawings> = {}): Drawings {
     discarded: [],
     keptOnDevice: true,
     bringBack: vi.fn(),
+    canBringBack: () => true,
     ...over,
   } as unknown as Drawings;
 }
@@ -298,6 +299,19 @@ describe("the save symbol", () => {
     fireEvent.click(back);
     expect(drawings.bringBack).toHaveBeenCalledWith(dropped);
     expect(screen.queryByTestId("save-details")).toBeNull();
+  });
+
+  it("does not offer to bring back dropped changes while their drawing has a clash", () => {
+    const dropped = { kind: "railway" as const, doc: {}, at: Date.now() };
+    const drawings = fakeDrawings({ discarded: [dropped], canBringBack: () => false });
+    render(
+      <SaveStatus drawings={drawings} link="up" downSince={null} online onRetry={() => {}} pulse={null} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+    expect(screen.getByRole("menuitem", { name: /^Bring back: railway \(/ })).toHaveProperty(
+      "disabled",
+      true,
+    );
   });
 
   it("sends a refused save again from its details", () => {
