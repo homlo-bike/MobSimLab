@@ -261,6 +261,46 @@ describe("what follows the polygons", () => {
     expect(polygonsCover([], [big])).toBe(false);
   });
 
+  it("checks the largest area against an import quickly once it was edited (review of PR 869)", () => {
+    // 50 polygons of 2,000 corners, each changed a little after the import: every corner is tested.
+    const wavy = (cx: number, cy: number, r: number): [number, number][] => {
+      const out: [number, number][] = [];
+      for (let i = 0; i < 2000; i++) {
+        const t = (2 * Math.PI * i) / 2000;
+        const rr = r * (1 + 0.04 * Math.sin(t * 41));
+        out.push([cx + rr * Math.cos(t), cy + rr * Math.sin(t)]);
+      }
+      out.push(out[0]!);
+      return out;
+    };
+    const earlier = Array.from({ length: 50 }, (_, i) => ({
+      ring: wavy(30 + (i % 10), 30 + Math.floor(i / 10), 0.45),
+    }));
+    // Each polygon drawn again a little smaller round its centre: inside the import, but not the same ring.
+    const now = earlier.map((p, i) => {
+      const cx = 30 + (i % 10);
+      const cy = 30 + Math.floor(i / 10);
+      return {
+        ring: p.ring.map(([x, y]) => [cx + (x - cx) * 0.98, cy + (y - cy) * 0.98] as [number, number]),
+      };
+    });
+    const t0 = performance.now();
+    expect(polygonsCover(earlier, now)).toBe(true);
+    // One polygon moved out by more than the waves: no longer covered.
+    const moved = [
+      ...now.slice(0, 49),
+      { ring: now[49]!.ring.map(([x, y]) => [x + 0.1, y] as [number, number]) },
+    ];
+    expect(polygonsCover(earlier, moved)).toBe(false);
+    // Plain corner-by-edge testing took 67 s here.
+    expect(performance.now() - t0).toBeLessThan(2000);
+    // The same answer as testing every edge, corner by corner, for a sample.
+    for (const c of moved[49]!.ring.slice(0, 200))
+      expect(earlier.some((e) => pointInRing(c, e.ring))).toBe(
+        polygonsCover(earlier, [{ ring: [c, [c[0] + 1e-9, c[1]], [c[0], c[1] + 1e-9], c] }]),
+      );
+  });
+
   it("writes the polygons as the GeoJSON osmium cuts with", () => {
     const g = JSON.parse(polygonsGeoJson([{ ring: square(0, 0, 1) }, { ring: square(3, 3, 1) }]));
     expect(g.features[0].geometry.type).toBe("MultiPolygon");

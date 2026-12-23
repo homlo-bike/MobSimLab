@@ -585,7 +585,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         projectId,
         "project.population_imported",
         null,
-        { layer: row.id, ...options, source: req.source },
+        // The polygons' count, not their corners: the audit record says what was imported, the layer keeps where.
+        { layer: row.id, ...options, polygons: options.polygons.length, source: req.source },
         tx,
       );
       return row.id;
