@@ -18,6 +18,17 @@ export const simlabAr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "السعة، {period}",
   "simlab.step.road": "ذروة الشارع، {peak}",
   "simlab.step.ridership": "عدد الركاب",
+  "simlab.step.ferry": "العبّارات، {period}",
+  "simlab.ferry.roundTrip": "الرحلة الكاملة ذهابًا وإيابًا",
+  "simlab.ferry.trips": "{n} رحلة في الفترة",
+  "simlab.ferry.vessels": "السفن",
+  "simlab.ferry.berthWaits": "انتظار المرسى",
+  "simlab.ferry.berthWaitsHint": "لكل تشغيل، {min} دقيقة إجمالًا",
+  "simlab.ferry.pierWaits": "{pier}: {waits} انتظار لكل تشغيل، {min} دقيقة إجمالًا (المراسي: {berths}).",
+  "simlab.ferry.left":
+    "بعد الفترة لا تزال السفن متأخرة {min} دقيقة في المتوسط: التوقف في الطرفين أقصر من أن يعوّض التأخير.",
+  "simlab.ferry.method":
+    "شُغّل كل خط عبّارات {runs} مرات مع الانطلاقات المتأخرة لاختبار السكك؛ يُعدّ الانطلاق متأخرًا إذا تجاوز {late}. تنتظر السفينة قبالة الرصيف ما دامت كل مراسيه مشغولة. لكل خط يشترك في رصيف مراسي ذلك الرصيف.",
   "simlab.ridership.full": "{trips} رحلة يوميًا، منها {transit} بالنقل العام ({zones} منطقة).",
   "simlab.ridership.quick":
     "تقدير سريع: {trips} رحلة يوميًا، منها {transit} بالنقل العام ({zones} منطقة، مجمّعة لتسريع التشغيل).",

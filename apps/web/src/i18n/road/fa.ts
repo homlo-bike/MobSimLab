@@ -136,6 +136,8 @@ export const roadFa = {
     "این اجرا پیش از ثبت زمان‌های سرویس ذخیره شده، پس وسایل آن رنگ خطشان را دارند. برای دیدن آن‌ها بر پایهٔ وقت‌شناسی دوباره اجرا کنید.",
   "road.step.streets": "در حال بارگذاری خیابان‌ها: {done}/{of}…",
   "road.note.junctionSetup": "تقاطع‌ها: {on} با چراغ، {off} بدون چراغ.",
+  "road.note.lightsJoined":
+    "چراغ‌ها: {set} تقاطع تنظیم‌شده، {net} در مدل (تقاطع‌های با فاصلهٔ چند متر یکی می‌شوند).",
   "road.note.stopSigns": "علائم ایست: {planner} را شما گذاشتید، {osm} از OpenStreetMap.",
   "road.note.priorityCrossings": "گذرگاه‌های دارای حق تقدم: {junctions} تقاطع، {people} عابر در ساعت.",
   "road.note.gateOffStreet": "دپوی {depot}: دروازه نزدیک خیابان اتوبوس نیست.",
@@ -275,4 +277,8 @@ export const roadFa = {
   "road.levelCrossings.unnamed": "گذرگاه هم‌سطح",
   "road.note.levelCrossings":
     "گذرگاه‌های هم‌سطح: {n} جایی که قطارها خیابان را می‌بندند، {skipped} کنار گذاشته شد (روی خیابانی از اجرا نیست).",
+  "road.note.trams":
+    "تراموا: {matched} از {stretches} بخش خیابانی در ترافیک رانده شد ({edges} لبهٔ خیابان خط تراموا گرفت)؛ در جاهای دیگر تراموا فقط از شبیه‌سازی ریلی پیروی می‌کند.",
+  "road.note.tramsLeftOut": "تراموا در این اجرا نیست: {why}.",
+  "road.note.tramsStopped": "تراموا: راه‌آهن نتوانست ادامه دهد ({why})؛ اجرا بدون آن‌ها ادامه یافت.",
 } satisfies RoadMessages;

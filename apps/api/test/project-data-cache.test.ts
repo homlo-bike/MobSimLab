@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { countryShares, samplePoints } from "../src/projects/area-facts";
-import { type CacheKind, ProjectDataCache } from "../src/projects/data-cache";
+import { type CacheKind, factKey, keptCountryFact, ProjectDataCache } from "../src/projects/data-cache";
 import { StreetNetworkService } from "../src/street-network/street-network.service";
 import { MAX_TILE_HEIGHTS, TerrainService } from "../src/terrain/terrain.service";
 
@@ -156,6 +156,67 @@ describe("project data cache (#140 step 4)", () => {
     expect(rows.has(`${P}|height|7.20000,50.20000`)).toBe(false);
   });
 
+  /** The store's view of the points kept one by one: by project in ID order, after `after`. */
+  const pointsOf =
+    (rows: Map<string, string>, projects: string[]) => async (after: string | null, limit: number) => {
+      const projectId = projects.find((p) => after === null || p > after);
+      if (!projectId) return null;
+      const points = [...rows]
+        .filter(([key]) => key.startsWith(`${projectId}|height|`))
+        .map(([key, body]) => [key.split("|")[2]!, body] as [string, string])
+        .filter(([key]) => /^-?\d+\.\d{5},-?\d+\.\d{5}$/.test(key))
+        .slice(0, limit);
+      return { projectId, points };
+    };
+
+  it("moves heights kept a point at a time into their tiles in the background, without reading them live", async () => {
+    const dem = { elevation: vi.fn(async () => 1) };
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${P}|height|7.10500,50.10500`, "72");
+    rows.set(`${P}|height|7.20000,50.20000`, "");
+    rows.set(`${P}|height|7.30000,50.30000`, "not a height");
+    c.heightPoints = pointsOf(rows, ["00000000-0000-4000-8000-000000000000", P]);
+    const terrain = new TerrainService(dem as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("done");
+    expect(dem.elevation).not.toHaveBeenCalled();
+    expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({
+      "7.10000,50.10000": 71,
+      "7.10500,50.10500": 72,
+    });
+    expect(JSON.parse(rows.get(`${P}|height|t:720,5020`)!)).toEqual({ "7.20000,50.20000": null });
+    // Every point kept one by one is gone, the unreadable one too (read live when asked for again).
+    expect([...rows.keys()].filter((k) => !k.includes("|t:"))).toEqual([]);
+  });
+
+  it("passes over a project whose tiles cannot be written, moves the others, and tries it again later", async () => {
+    const Q = "22222222-2222-4222-8222-222222222222";
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${Q}|height|8.10000,51.10000`, "81");
+    c.heightPoints = pointsOf(rows, [P, Q]);
+    const changeOwn = c.changeOwn.bind(c);
+    c.changeOwn = async (p, kind, keys, update) => (p === P ? false : changeOwn(p, kind, keys, update));
+    const terrain = new TerrainService({} as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("stuck");
+    expect(rows.get(`${P}|height|7.10000,50.10000`)).toBe("71");
+    expect(rows.has(`${Q}|height|8.10000,51.10000`)).toBe(false);
+    expect(JSON.parse(rows.get(`${Q}|height|t:810,5110`)!)).toEqual({ "8.10000,51.10000": 81 });
+    // The next pass starts from the first project again: once its tiles can be written, it is moved too.
+    c.changeOwn = changeOwn;
+    expect(await terrain.movePoints(60_000)).toBe("done");
+    expect(rows.has(`${P}|height|7.10000,50.10000`)).toBe(false);
+  });
+
+  it("throws when the store cannot be read, so the move is tried again instead of taken as done", async () => {
+    const { c } = memoryCache();
+    c.heightPoints = async () => {
+      throw new Error("canceling statement due to statement timeout");
+    };
+    const terrain = new TerrainService({} as never, {} as never, undefined, undefined, c);
+    await expect(terrain.movePoints(60_000)).rejects.toThrow("statement timeout");
+  });
+
   it("fetches without a project, and keeps nothing", async () => {
     const { c, rows } = memoryCache();
     const fetch = vi.fn(async () => "x");
@@ -195,5 +256,57 @@ describe("area facts (#140 step 3)", () => {
       { ...tr, share: 0.25 },
     ]);
     expect(countryShares([sea])).toEqual([]);
+  });
+});
+
+describe("a country's figures kept under either of its codes (MSL-1)", () => {
+  const SYRIA = JSON.stringify({ country: { iso3: "SYR", iso2: "SY" }, fx: { year: 2022, value: 2505.7 } });
+
+  it("reads figures kept under the alpha-3 code when asked with the alpha-2 one, without asking live", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(
+      `${P}|facts|${factKey.economyCountries}`,
+      JSON.stringify([{ iso3: "SYR", iso2: "SY", name: "Syria" }]),
+    );
+    rows.set(`${P}|facts|${factKey.economy("SYR", 2023)}`, SYRIA);
+    const live = vi.fn(async () => {
+      throw new Error("World Bank data is unavailable right now");
+    });
+    const got = await keptCountryFact(c, P, "SY", (x) => factKey.economy(x, 2023), live);
+    expect(got).toEqual(JSON.parse(SYRIA));
+    expect(live).not.toHaveBeenCalled();
+    // And the other way round.
+    rows.set(`${P}|facts|${factKey.benefitIndicators("SY")}`, '{"gdp":1}');
+    expect(await keptCountryFact(c, P, "syr", factKey.benefitIndicators, live)).toEqual({ gdp: 1 });
+  });
+
+  it("finds the other code in the area's countries when the World Bank list is not kept", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(
+      `${P}|facts|${factKey.areaCountries}`,
+      JSON.stringify({
+        bbox: [36, 33, 37, 34],
+        main: { iso3: "SYR", iso2: "SY", name: "Syria", share: 1 },
+        countries: [],
+      }),
+    );
+    rows.set(`${P}|facts|${factKey.economy("SYR", 2023)}`, SYRIA);
+    const live = vi.fn(async () => ({}));
+    expect(await keptCountryFact(c, P, "SY", (x) => factKey.economy(x, 2023), live)).toEqual(
+      JSON.parse(SYRIA),
+    );
+    expect(live).not.toHaveBeenCalled();
+  });
+
+  it("asks live and keeps the answer under the code asked with when neither is kept", async () => {
+    const { c, rows } = memoryCache();
+    const live = vi.fn(async () => ({ ok: true }));
+    expect(await keptCountryFact(c, P, "SY", factKey.appraisalFacts, live)).toEqual({ ok: true });
+    expect(rows.get(`${P}|facts|${factKey.appraisalFacts("SY")}`)).toBe('{"ok":true}');
+    expect(await keptCountryFact(c, P, "SY", factKey.appraisalFacts, live)).toEqual({ ok: true });
+    expect(live).toHaveBeenCalledTimes(1);
+    // Without a project, always live.
+    await keptCountryFact(c, null, "SY", factKey.appraisalFacts, live);
+    expect(live).toHaveBeenCalledTimes(2);
   });
 });

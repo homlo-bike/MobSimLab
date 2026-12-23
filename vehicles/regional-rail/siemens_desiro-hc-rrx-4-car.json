@@ -87,6 +87,20 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 8,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 13 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.119, Siemens Class 717 (6-car) 0.099, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.086, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 0.099, Alstom Coradia LINT 41 (erixx (2-car)) 0.048, CAF Class 195/0 (2-car) 0.083, CAF Class 195/1 (3-car) 0.084, CAF Class 331/1 (4-car) 0.084, CRRC CRH6A (8-car (4M4T)) 0.079, Stadler FLIRT Akku (NAH.SH 2-car) 0.044, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 0.077) times this vehicle's 105.252 m; the range uses the lowest and highest of them.",
+    "low": 5,
+    "central": 8,
+    "high": 13,
+    "distribution": "triangular"
+  },
   "seats": {
     "value": 400,
     "unit": "count",
@@ -122,6 +136,20 @@
     "low": 14.8,
     "central": 22.2,
     "high": 29.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "topSpeed": {
@@ -178,6 +206,19 @@
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ]
   },
+  "costRecords": [
+    {
+      "item": "82 four-car Desiro HC EMUs for the Rhein-Ruhr-Express plus 32 years of maintenance",
+      "value": 1700000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Germany",
+      "note": "Contract volume EUR 1.7 billion for the whole fleet of 82 trains including service and maintenance over 32 years (Dortmund-Eving depot); awarded March 2015. Not a per-train or vehicle-only price.",
+      "sources": [
+        "siemens-mobility-gmb-siemens-mobility-press-release-pr2018120"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
     "scope": "family",

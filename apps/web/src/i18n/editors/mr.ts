@@ -1931,6 +1931,8 @@ export const editorsMr = {
   "capacity.eachWay": "प्रत्येक दिशेने {n} गाड्या/तास",
   "capacity.used": "वापरलेली क्षमता",
   "capacity.usedHint": "मार्ग {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 % पेक्षा जास्त: नियोजित गाड्यांना मार्गाकडे एका तासात असलेल्यापेक्षा जास्त ट्रॅक-वेळ लागतो.",
   "capacity.terminal": "टर्मिनल",
   "capacity.room": "जागा (अंदाज)",
   "capacity.roomValue": "{n} गाड्या/तास",

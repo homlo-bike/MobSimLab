@@ -138,6 +138,8 @@ export const roadNl = {
     "Deze run is opgeslagen voordat dienstijden werden vastgelegd; de voertuigen houden de kleur van hun lijn. Voer hem opnieuw uit om ze op stiptheid te zien.",
   "road.step.streets": "Straten laden: {done}/{of}…",
   "road.note.junctionSetup": "Kruispunten: {on} met lichten, {off} zonder.",
+  "road.note.lightsJoined":
+    "Lichten: {set} kruispunten ingesteld, {net} in het model (kruispunten op een paar meter worden samengevoegd).",
   "road.note.stopSigns": "Stopborden: {planner} door u gezet, {osm} uit OpenStreetMap.",
   "road.note.priorityCrossings":
     "Voorrangsoversteken: {junctions} kruispunten, {people} voetgangers per uur.",
@@ -280,4 +282,8 @@ export const roadNl = {
   "road.levelCrossings.unnamed": "Overweg",
   "road.note.levelCrossings":
     "Overwegen: {n} plaatsen waar treinen de straat sluiten, {skipped} weggelaten (niet op een straat van de run).",
+  "road.note.trams":
+    "Trams: {matched} van {stretches} straatbaanvakken in het verkeer gereden ({edges} straatdelen met tramstrook); elders volgen trams alleen de spoorsimulatie.",
+  "road.note.tramsLeftOut": "Trams zitten niet in deze run: {why}.",
+  "road.note.tramsStopped": "Trams: het spoor kon niet verder ({why}); de run ging zonder hen verder.",
 } satisfies RoadMessages;

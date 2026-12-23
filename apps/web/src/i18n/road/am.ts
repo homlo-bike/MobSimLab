@@ -132,6 +132,7 @@ export const roadAm = {
     "ይህ ሩጫ የአገልግሎት ሰዓቶች ከመመዝገባቸው በፊት ተቀምጧል፤ ተሽከርካሪዎቹ የመስመራቸውን ቀለም ይዘዋል። በሰዓት አክባሪነት ለማየት እንደገና ያሂዱት።",
   "road.step.streets": "መንገዶችን በመጫን ላይ፦ {done}/{of}…",
   "road.note.junctionSetup": "መገናኛዎች፦ {on} ከመብራት ጋር፣ {off} ያለ መብራት።",
+  "road.note.lightsJoined": "መብራቶች፦ {set} መገናኛዎች ተቀምጠዋል፣ በሞዴሉ ውስጥ {net} (ጥቂት ሜትሮች የሚራራቁ መገናኛዎች አንድ ይሆናሉ)።",
   "road.note.stopSigns": "የማቆሚያ ምልክቶች፦ {planner} በእርስዎ የተዘጋጁ፣ {osm} ከOpenStreetMap።",
   "road.note.priorityCrossings": "ቅድሚያ ያላቸው መሻገሪያዎች፦ {junctions} መገናኛዎች፣ በሰዓት {people} እግረኞች።",
   "road.note.gateOffStreet": "ዴፖ {depot}፦ በሩ ከአውቶቡስ መንገድ አጠገብ አይደለም።",
@@ -264,4 +265,8 @@ export const roadAm = {
   "road.levelCrossings.unnamed": "የባቡር መሻገሪያ",
   "road.note.levelCrossings":
     "የባቡር መሻገሪያዎች፦ ባቡሮች መንገዱን የሚዘጉባቸው {n} ቦታዎች፣ {skipped} ቀርተዋል (በሩጫው መንገድ ላይ አይደሉም)።",
+  "road.note.trams":
+    "ትራሞች፦ ከ{stretches} የመንገድ ክፍሎች {matched} በትራፊክ ውስጥ ተነዱ ({edges} የመንገድ ጠርዞች የትራም መስመር ተሰጣቸው)፤ በሌላ ቦታ ትራሞች የባቡር ማስመሰያውን ብቻ ይከተላሉ።",
+  "road.note.tramsLeftOut": "በዚህ ሩጫ ውስጥ ትራሞች የሉም፦ {why}።",
+  "road.note.tramsStopped": "ትራሞች፦ ባቡሩ መቀጠል አልቻለም ({why})፤ ሩጫው ያለ እነሱ ቀጠለ።",
 } satisfies RoadMessages;

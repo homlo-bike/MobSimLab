@@ -140,6 +140,8 @@ export const roadDe = {
     "Dieser Lauf wurde gespeichert, bevor Betriebszeiten erfasst wurden; seine Fahrzeuge behalten die Farbe ihrer Linie. Starten Sie ihn erneut, um sie nach Pünktlichkeit zu sehen.",
   "road.step.streets": "Straßen werden geladen: {done}/{of}…",
   "road.note.junctionSetup": "Knoten: {on} mit Ampeln, {off} ohne.",
+  "road.note.lightsJoined":
+    "Ampeln: {set} Knoten gesetzt, {net} im Modell (Knoten wenige Meter auseinander werden zu einem).",
   "road.note.stopSigns": "Stoppschilder: {planner} von Ihnen gesetzt, {osm} aus OpenStreetMap.",
   "road.note.priorityCrossings": "Vorrangquerungen: {junctions} Knoten, {people} Fußgänger pro Stunde.",
   "road.note.gateOffStreet": "Depot {depot}: Tor nicht nahe einer Busstraße.",
@@ -283,4 +285,9 @@ export const roadDe = {
   "road.levelCrossings.unnamed": "Bahnübergang",
   "road.note.levelCrossings":
     "Bahnübergänge: {n} Stellen, an denen Züge die Straße schließen, {skipped} ausgelassen (nicht an einer Straße des Laufs).",
+  "road.note.trams":
+    "Straßenbahnen: {matched} von {stretches} straßenbündigen Abschnitten im Verkehr gefahren ({edges} Straßenkanten mit Straßenbahnspur); anderswo folgen die Bahnen allein der Bahnsimulation.",
+  "road.note.tramsLeftOut": "Straßenbahnen sind nicht in diesem Lauf: {why}.",
+  "road.note.tramsStopped":
+    "Straßenbahnen: die Bahn konnte nicht weiterfahren ({why}); der Lauf ging ohne sie weiter.",
 } satisfies RoadMessages;

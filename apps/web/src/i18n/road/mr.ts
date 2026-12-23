@@ -138,6 +138,8 @@ export const roadMr = {
     "ही रन सेवा वेळा नोंदवण्यापूर्वी जतन झाली, त्यामुळे वाहने आपल्या मार्गाच्या रंगात आहेत. वक्तशीरपणानुसार पाहण्यासाठी ती पुन्हा चालवा.",
   "road.step.streets": "रस्ते लोड होत आहेत: {done}/{of}…",
   "road.note.junctionSetup": "जंक्शन: {on} सिग्नलसह, {off} शिवाय.",
+  "road.note.lightsJoined":
+    "सिग्नल: {set} जंक्शन सेट, मॉडेलमध्ये {net} (काही मीटर अंतरावरील जंक्शन एकत्र जोडले जातात).",
   "road.note.stopSigns": "थांबा चिन्हे: {planner} तुम्ही ठरवलेली, {osm} OpenStreetMap वरून.",
   "road.note.priorityCrossings": "प्राधान्य क्रॉसिंग: {junctions} जंक्शन, तासाला {people} पादचारी.",
   "road.note.gateOffStreet": "डेपो {depot}: गेट बस रस्त्याजवळ नाही.",
@@ -275,4 +277,8 @@ export const roadMr = {
   "road.levelCrossings.unnamed": "रेल्वे फाटक",
   "road.note.levelCrossings":
     "रेल्वे फाटक: {n} ठिकाणी गाड्या रस्ता बंद करतात, {skipped} वगळले (रनच्या रस्त्यावर नाहीत).",
+  "road.note.trams":
+    "ट्राम: {stretches} रस्ते-भागांपैकी {matched} वाहतुकीत चालवले ({edges} रस्त्याच्या भागांना ट्राम लेन दिली); इतरत्र ट्राम फक्त रेल्वे सिम्युलेशनचे अनुसरण करतात.",
+  "road.note.tramsLeftOut": "या रनमध्ये ट्राम नाहीत: {why}.",
+  "road.note.tramsStopped": "ट्राम: रेल्वे पुढे जाऊ शकली नाही ({why}); रन त्यांच्याशिवाय सुरू राहिला.",
 } satisfies RoadMessages;

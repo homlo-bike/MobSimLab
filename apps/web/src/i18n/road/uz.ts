@@ -141,6 +141,8 @@ export const roadUz = {
     "Bu ishga tushirish xizmat vaqtlari yozilishidan oldin saqlangan, shuning uchun transport o‘z liniyasi rangida. Aniqlik bo‘yicha ko‘rish uchun qayta ishga tushiring.",
   "road.step.streets": "Ko‘chalar yuklanmoqda: {done}/{of}…",
   "road.note.junctionSetup": "Chorrahalar: svetoforli {on}, svetoforsiz {off}.",
+  "road.note.lightsJoined":
+    "Svetoforlar: {set} chorraha belgilandi, modelda {net} (bir necha metr oraliqdagi chorrahalar bittaga birlashadi).",
   "road.note.stopSigns": "To‘xtash belgilari: siz qo‘ygan {planner}, OpenStreetMap dan {osm}.",
   "road.note.priorityCrossings": "Ustuvor o‘tish joylari: {junctions} chorraha, soatiga {people} piyoda.",
   "road.note.gateOffStreet": "Depo {depot}: darvoza avtobus ko‘chasi yaqinida emas.",
@@ -284,4 +286,9 @@ export const roadUz = {
   "road.levelCrossings.unnamed": "Temir yo'l kesishmasi",
   "road.note.levelCrossings":
     "Temir yo'l kesishmalari: poyezdlar ko'chani yopadigan {n} joy, {skipped} chiqarib tashlandi (ishga tushirish ko'chasida emas).",
+  "road.note.trams":
+    "Tramvaylar: {stretches} ta ko‘cha qismidan {matched} tasi transport oqimida yurdi ({edges} ta ko‘cha qismiga tramvay yo‘lagi berildi); boshqa joylarda tramvaylar faqat temir yo‘l modeliga amal qiladi.",
+  "road.note.tramsLeftOut": "Bu ishga tushirishda tramvaylar yo‘q: {why}.",
+  "road.note.tramsStopped":
+    "Tramvaylar: temir yo‘l davom eta olmadi ({why}); ishga tushirish ularsiz davom etdi.",
 } satisfies RoadMessages;

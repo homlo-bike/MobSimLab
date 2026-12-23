@@ -607,6 +607,25 @@ class RoadNet:
         x, y = self.net.convertLonLat2XY(p[0], p[1])
         return float(x), float(y)
 
+    def light_junctions_of(self, junctions: Sequence[Sequence[int]]) -> list[str | None]:
+        """Return the junction with lights of the network that holds each junction's OSM nodes, else None.
+
+        A junction of the network keeps its OSM node's id; junctions netconvert joined into one
+        (``--junctions.join``) are ``cluster_<id>_<id>…``, so two junctions given lights can get the same one.
+        A junction whose nodes are not in a junction with lights (dropped, or in a long cluster whose id
+        netconvert shortened) gets None.
+        """
+        holder: dict[int, str] = {}
+        for n in self.net.getNodes():
+            if not n.getType().startswith("traffic_light"):
+                continue
+            nid = n.getID()
+            parts = nid[len("cluster_") :].split("_") if nid.startswith("cluster_") else [nid]
+            for part in parts:
+                if part.isdigit():
+                    holder[int(part)] = nid
+        return [next((holder[n] for n in nodes if n in holder), None) for nodes in junctions]
+
     def lonlat(self, x: float, y: float) -> LonLat:
         """Return ``[lon, lat]`` of network coordinates."""
         lon, lat = self.net.convertXY2LonLat(x, y)

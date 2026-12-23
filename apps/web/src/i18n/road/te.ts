@@ -137,6 +137,8 @@ export const roadTe = {
     "సేవా సమయాలు నమోదు కాకముందే ఈ రన్ సేవ్ అయింది, కాబట్టి వాహనాలు తమ లైన్ రంగులో ఉంటాయి. సమయపాలన ప్రకారం చూడటానికి మళ్లీ నడపండి.",
   "road.step.streets": "వీధులు లోడ్ అవుతున్నాయి: {done}/{of}…",
   "road.note.junctionSetup": "జంక్షన్లు: సిగ్నళ్లతో {on}, లేకుండా {off}.",
+  "road.note.lightsJoined":
+    "సిగ్నళ్లు: సెట్ చేసిన జంక్షన్లు {set}, మోడల్‌లో {net} (కొన్ని మీటర్ల దూరంలోని జంక్షన్లు ఒక్కటిగా కలుస్తాయి).",
   "road.note.stopSigns": "స్టాప్ సంకేతాలు: మీరు పెట్టినవి {planner}, OpenStreetMap నుండి {osm}.",
   "road.note.priorityCrossings": "ప్రాధాన్య క్రాసింగ్‌లు: {junctions} జంక్షన్లు, గంటకు {people} పాదచారులు.",
   "road.note.gateOffStreet": "డిపో {depot}: గేటు బస్సు వీధికి దగ్గరగా లేదు.",
@@ -276,4 +278,8 @@ export const roadTe = {
   "road.levelCrossings.unnamed": "లెవెల్ క్రాసింగ్",
   "road.note.levelCrossings":
     "లెవెల్ క్రాసింగ్‌లు: రైళ్లు వీధిని మూసే {n} చోట్లు, {skipped} వదిలివేయబడ్డాయి (రన్ వీధిపై లేవు).",
+  "road.note.trams":
+    "ట్రామ్‌లు: {stretches} వీధి భాగాలలో {matched} ట్రాఫిక్‌లో నడిచాయి ({edges} వీధి అంచులకు ట్రామ్ లేన్ ఇవ్వబడింది); ఇతర చోట్ల ట్రామ్‌లు రైల్వే సిమ్యులేషన్‌ను మాత్రమే అనుసరిస్తాయి.",
+  "road.note.tramsLeftOut": "ఈ రన్‌లో ట్రామ్‌లు లేవు: {why}.",
+  "road.note.tramsStopped": "ట్రామ్‌లు: రైల్వే కొనసాగలేకపోయింది ({why}); రన్ అవి లేకుండా కొనసాగింది.",
 } satisfies RoadMessages;

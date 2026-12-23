@@ -1,5 +1,6 @@
 import { trackStep } from "../../projects/calcProgress";
 import { useEffect, useState } from "react";
+import { useHeldWhileHidden } from "../../shell/usePageVisible";
 import { canBuildAway, loadRailEngine, nextTask } from "../railways/engine";
 import { withBuiltAway } from "../railways/railAway";
 import { buildRailway } from "../tables/railBuild";
@@ -167,6 +168,10 @@ export function useRailPublications(
   const lines = railway ? DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const) : [];
   const key = JSON.stringify([railway, lines, options]);
   const none = !railway || !railway.tracks.length || !lines.some(([, l]) => l.length);
+  // While the page is in the background, the railway is not built and planned again for each change made in
+  // another tab (a Simulator tab built it on the server after every save, Syria 22 Dec): once, when it is shown.
+  const shownKey = useHeldWhileHidden(key);
+  const shownNone = useHeldWhileHidden(none);
   useEffect(() => {
     if (none) return;
     let live = true;
@@ -221,11 +226,12 @@ export function useRailPublications(
     return () => {
       live = false;
     };
-    // The key holds every input.
+    // The key holds every input. While hidden it is held, so the effect runs again only once shown, when the held
+    // key and `none` are again those of the inputs it reads.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the key holds every input
-  }, [key, none, loadRail, fetchHeights]);
-  if (none) return { publications: NONE, view: null, busy: false, error: null, designErrors: null };
-  const current = state?.key === key ? state : null;
+  }, [shownKey, shownNone, loadRail, fetchHeights]);
+  if (shownNone) return { publications: NONE, view: null, busy: false, error: null, designErrors: null };
+  const current = state?.key === shownKey ? state : null;
   return {
     publications: current?.publications ?? NONE,
     view: current?.view ?? null,

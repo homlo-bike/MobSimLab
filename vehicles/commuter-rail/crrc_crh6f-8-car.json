@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7058-a538-d6515dce6af7",
+  "legacyId": "crrc-crh6f-8-car",
+  "name": "CRRC CRH6F (8-car (4M4T))",
+  "manufacturer": "CRRC",
+  "builder": "CRRC Qingdao Sifang / CRRC Nanjing Puzhen / CRRC Guangdong",
+  "model": "CRH6F",
+  "variant": "8-car (4M4T)",
+  "family": "CRH6",
+  "manufacturerCountry": "China",
+  "type": "emu",
+  "mode": "commuter_rail",
+  "yearIntroduced": 2015,
+  "operators": [
+    "Guangdong Intercity (Guangzhou–Zhaoqing, Guangzhou–Huizhou)",
+    "China Railway Shanghai Group (Ningbo–Yuyao)",
+    "Beijing Suburban Railway"
+  ],
+  "length": {
+    "value": 201.4,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "width": {
+    "value": 3.3,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "height": {
+    "value": 3.86,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "weightEmpty": {
+    "value": 356.7,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 5 catalogue commuter and regional trains with the same kind of power supply (Siemens Class 717 (6-car) 1.68, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 1.60, CAF Class 331/1 (4-car) 1.66, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 1.90, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 2.01) times this vehicle's 201.4 m; the range uses the lowest and highest of them.",
+    "low": 322.9,
+    "central": 356.7,
+    "high": 405.7,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 780,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
+    "low": 440,
+    "central": 780,
+    "high": 1247,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "cars": {
+      "value": 8,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-zh-crh6"
+      ]
+    }
+  },
+  "doorsPerSide": {
+    "value": 24,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-crh6f-technical-parameters-and-formation"
+    ],
+    "rationale": "Each car has three 1,300 mm double sliding-plug doors per side; 3 x 8 cars = 24 per side."
+  },
+  "seats": {
+    "value": 432,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-crh6f-technical-parameters-and-formation"
+    ],
+    "rationale": "No CRRC or operator figure found. Standard 8-car CRH6F layout: 432 fixed second-class seats (cars 48+56x6+48) plus 80 folding/longitudinal seats not counted; about 1000 standing. A four-toilet sub-batch has 480 places incl. folding seats."
+  },
+  "standingQuoted": {
+    "value": 1070,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-crh6f-technical-parameters-and-formation",
+      "wp-zh-crh6"
+    ],
+    "rationale": "Total 1502 minus 432 seats."
+  },
+  "standingArea": {
+    "value": 267.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "china-emu-cn-crh6f-technical-parameters-and-formation",
+      "wp-zh-crh6"
+    ],
+    "rationale": "1070 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 178.3,
+    "central": 267.5,
+    "high": 356.7,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 1502,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 160,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "power": {
+    "value": 5152,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.8,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-ac",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6",
+      "wp-china-railway-crh6"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-50hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6",
+      "wp-china-railway-crh6"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-zh-crh6",
+      "wp-china-railway-crh6"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/CRH6",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Chinese Wikipedia: rated capacity (定员) 1502, crush load (超员) 1998 (the table lists 1998). Operating speed 160 km/h, test 180 km/h; starting acceleration >=0.8 m/s²; traction power 5,152 kW. Seated count not given. Entered service 11 July 2015.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

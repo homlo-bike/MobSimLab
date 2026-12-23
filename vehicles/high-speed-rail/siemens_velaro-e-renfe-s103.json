@@ -53,6 +53,20 @@
       "wp-renfe-class-103"
     ]
   },
+  "floorHeight": {
+    "value": 1220,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1220,
+    "high": 1240,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -82,14 +96,29 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 12,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 4 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 200.0 m; the range uses the lowest and highest of them.",
+    "low": 10,
+    "central": 12,
+    "high": 14,
+    "distribution": "triangular"
+  },
   "seats": {
-    "value": 404,
+    "value": 405,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-renfe-class-103"
-    ]
+      "siemens-mobility-gmb-high-speed-trainset-velaro-e-for-spanish"
+    ],
+    "rationale": "Maker's data sheet: 405 seats (38 Club, 103 Preferente, 264 Turista); replaces 404 from Wikipedia."
   },
   "standingQuoted": {
     "value": 0,
@@ -97,9 +126,9 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wp-renfe-class-103"
+      "siemens-mobility-gmb-high-speed-trainset-velaro-e-for-spanish"
     ],
-    "rationale": "Total 404 minus 404 seats."
+    "rationale": "The data sheet quotes seats only; the all-reserved high-speed train has no standing places."
   },
   "standingArea": {
     "value": 0.0,
@@ -107,7 +136,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wp-renfe-class-103"
+      "siemens-mobility-gmb-high-speed-trainset-velaro-e-for-spanish"
     ],
     "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 0.0,
@@ -115,14 +144,15 @@
     "high": 0.0,
     "distribution": "triangular"
   },
-  "totalCapacityQuoted": {
-    "value": 404,
+  "wheelchairSpaces": {
+    "value": 2,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-renfe-class-103"
-    ]
+      "wp-serie-103-de-renfe-spanish-wikipedia"
+    ],
+    "rationale": "Two places for wheelchair users in addition to 404 seats (406 total). No manufacturer or operator figure found (renfe.com blocked; the Siemens Velaro E data sheet mentions wheelchair areas without a number)."
   },
   "topSpeed": {
     "value": 300,
@@ -141,6 +171,20 @@
     "sources": [
       "wp-renfe-class-103"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.53,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 7 catalogue high-speed trains (CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the range is the lowest and highest of them.",
+    "low": 0.39,
+    "central": 0.53,
+    "high": 0.7,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead-ac",

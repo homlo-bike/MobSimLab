@@ -138,6 +138,8 @@ export const roadEs = {
     "Esta simulación se guardó antes de registrar los horarios de servicio, así que sus vehículos mantienen el color de su línea. Vuelva a ejecutarla para verlos por puntualidad.",
   "road.step.streets": "Cargando calles: {done}/{of}…",
   "road.note.junctionSetup": "Cruces: {on} con semáforos, {off} sin ellos.",
+  "road.note.lightsJoined":
+    "Semáforos: {set} cruces fijados, {net} en el modelo (los cruces a pocos metros se unen en uno).",
   "road.note.stopSigns": "Señales de stop: {planner} fijadas por usted, {osm} de OpenStreetMap.",
   "road.note.priorityCrossings": "Pasos con prioridad: {junctions} cruces, {people} peatones por hora.",
   "road.note.gateOffStreet": "Cochera {depot}: la puerta no está cerca de una calle de autobuses.",
@@ -280,4 +282,9 @@ export const roadEs = {
   "road.levelCrossings.unnamed": "Paso a nivel",
   "road.note.levelCrossings":
     "Pasos a nivel: {n} lugares donde los trenes cierran la calle, {skipped} omitidos (no están en una calle de la simulación).",
+  "road.note.trams":
+    "Tranvías: {matched} de {stretches} tramos en calle circulan con el tráfico ({edges} tramos de calle con carril de tranvía); en otros lugares los tranvías siguen solo la simulación ferroviaria.",
+  "road.note.tramsLeftOut": "Los tranvías no están en esta simulación: {why}.",
+  "road.note.tramsStopped":
+    "Tranvías: el ferrocarril no pudo continuar ({why}); la simulación siguió sin ellos.",
 } satisfies RoadMessages;

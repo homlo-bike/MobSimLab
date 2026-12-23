@@ -139,6 +139,8 @@ export const roadSw = {
     "Uendeshaji huu ulihifadhiwa kabla nyakati za huduma kurekodiwa, kwa hivyo magari yana rangi ya laini yao. Uendeshe tena kuyaona kwa ushikaji wakati.",
   "road.step.streets": "Inapakia barabara: {done}/{of}…",
   "road.note.junctionSetup": "Makutano: {on} yenye taa, {off} bila.",
+  "road.note.lightsJoined":
+    "Taa: makutano {set} yaliyowekwa, {net} kwenye modeli (makutano yaliyo mita chache kando huunganishwa kuwa moja).",
   "road.note.stopSigns": "Alama za kusimama: {planner} ulizoweka, {osm} kutoka OpenStreetMap.",
   "road.note.priorityCrossings": "Vivuko vyenye kipaumbele: makutano {junctions}, watembea {people} kwa saa.",
   "road.note.gateOffStreet": "Karakana {depot}: lango haliko karibu na barabara ya mabasi.",
@@ -281,4 +283,8 @@ export const roadSw = {
   "road.levelCrossings.unnamed": "Kivuko cha reli",
   "road.note.levelCrossings":
     "Vivuko vya reli: sehemu {n} ambapo treni hufunga barabara, {skipped} zimeachwa (haziko kwenye barabara ya uigaji).",
+  "road.note.trams":
+    "Tramu: sehemu {matched} kati ya {stretches} za barabarani ziliendeshwa ndani ya msongamano ({edges} kingo za barabara zilipewa njia ya tramu); kwingineko tramu hufuata uigaji wa reli pekee.",
+  "road.note.tramsLeftOut": "Tramu hazimo katika uendeshaji huu: {why}.",
+  "road.note.tramsStopped": "Tramu: reli haikuweza kuendelea ({why}); uendeshaji uliendelea bila hizo.",
 } satisfies RoadMessages;

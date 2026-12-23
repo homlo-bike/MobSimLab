@@ -137,6 +137,8 @@ export const roadEn = {
     "This run was saved before service times were recorded, so its vehicles keep their line's colour. Run it again to see them by punctuality.",
   "road.step.streets": "Loading streets: {done}/{of}…",
   "road.note.junctionSetup": "Junctions: {on} with lights, {off} without.",
+  "road.note.lightsJoined":
+    "Lights: {set} junctions set, {net} in the model (junctions a few metres apart are joined into one).",
   "road.note.stopSigns": "Stop signs: {planner} set by you, {osm} from OpenStreetMap.",
   "road.note.priorityCrossings": "Priority crossings: {junctions} junctions, {people} walkers an hour.",
   "road.note.gateOffStreet": "Depot {depot}: gate not near a bus street.",
@@ -277,6 +279,10 @@ export const roadEn = {
   "road.levelCrossings.unnamed": "Level crossing",
   "road.note.levelCrossings":
     "Level crossings: {n} places where trains close the street, {skipped} left out (not on a street of the run).",
+  "road.note.trams":
+    "Trams: {matched} of {stretches} street-running stretches driven in the traffic ({edges} street edges given tram lanes); trams elsewhere follow the railway alone.",
+  "road.note.tramsLeftOut": "Trams are not in this run: {why}.",
+  "road.note.tramsStopped": "Trams: the railway could not go on ({why}); the run went on without them.",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

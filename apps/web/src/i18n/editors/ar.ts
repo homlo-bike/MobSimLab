@@ -1972,6 +1972,7 @@ export const editorsAr = {
   "capacity.eachWay": "{n} قطار/س في كل اتجاه",
   "capacity.used": "السعة المستخدمة",
   "capacity.usedHint": "الخط {line}، {terminal} {share}",
+  "capacity.usedOver": "أكثر من 100 %: تحتاج القطارات المخططة وقتًا على السكة أكثر مما يتيحه الخط في الساعة.",
   "capacity.terminal": "المحطة الطرفية",
   "capacity.room": "يتسع لـ (تقدير)",
   "capacity.roomValue": "{n} قطار/س",

@@ -17,11 +17,14 @@ Same inputs, seed and SUMO version give the same result (NFR-ACC-02): every rand
 
 from __future__ import annotations
 
+import dataclasses
+import json
 import math
 import os
+import subprocess  # noqa: S404 (only for netconvert's timeout error)
 import tempfile
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal, Protocol
 
@@ -37,6 +40,7 @@ from mobsim_worker.jobs.road import (
     service,
     sim,
     traffic,
+    trams,
 )
 from mobsim_worker.jobs.road import (
     crossings as level_crossings,
@@ -308,6 +312,7 @@ def run_road(
         scenario.get("junctions", []),
         float(scenario.get("crossing_pedestrians_per_hour", DEFAULT_CROSSING_PEOPLE)),
     )
+    lit_here = osm.lit_junctions(data, scenario.get("junctions", []))
     lights_on, lights_off = osm.apply_junction_setup(data, scenario.get("junctions", []))
     if lights_on or lights_off:
         result["notes"].append(
@@ -401,6 +406,12 @@ def run_road(
                 people=people,
             )
         )
+    try:
+        make_trams = _tram_streets(
+            scenario.get("trams"), net_file, workdir, p, left, result, reporter.should_stop
+        )
+    except Stopped:
+        return "stopped", result, None
     net = RoadNet(net_file)
     net.vehicle_states = crossings.vehicle_states
     edges = [e for e in net.net.getEdges() if e.getFunction() == ""]
@@ -416,6 +427,23 @@ def run_road(
         "osm_signals": osm_signals,
         "warnings": len(warnings),
     }
+    # Junctions only a few metres apart become one junction in the network (``--junctions.join``), so the
+    # network can hold fewer junctions with lights than were given lights (Damascus: 20 set, 19 in it).
+    # Junctions not found among the network's lights are left out of the count, not taken as joined.
+    served = [j for j in (net.light_junctions_of(lit_here) if lit_here else []) if j is not None]
+    joined = len(served) - len(set(served))
+    lit_in_net = len(lit_here) - joined
+    if joined > 0:
+        result["notes"].append(
+            note(
+                f"Traffic lights: the {len(lit_here):,} junctions you gave lights are {lit_in_net:,} "
+                "junctions in the traffic model, because junctions only a few metres apart are joined "
+                "into one.",
+                "road.note.lightsJoined",
+                set=len(lit_here),
+                net=lit_in_net,
+            )
+        )
     if osm_signals == 0 and lights_on == 0:
         result["notes"].append(
             note(
@@ -426,7 +454,7 @@ def run_road(
             )
         )
 
-    built = _Built(net, net_file, data, depot_ways, wired, crossings, started, level)
+    built = _Built(net, net_file, data, depot_ways, wired, crossings, started, level, make_trams)
     outcome, replay = _run_period(
         built, scenario, lines_of(scenario), p, from_s, to_s, workdir, reporter, result
     )
@@ -471,6 +499,8 @@ class _Built:
     crossings: Any
     started: float
     level_crossings: list[level_crossings.Crossing] = field(default_factory=list)
+    #: A fresh rail kernel with its trams for each run (None: no trams in the run).
+    make_trams: Callable[[float], trams.Trams] | None = None
 
 
 @dataclass
@@ -490,6 +520,94 @@ def _kept_by_corridor(corridors: list[corridor.Corridor], kept: list[str]) -> li
         if n:
             out.append((c.name, n))
     return out
+
+
+def _no_step(libsumo: Any, t: float, s: float) -> None:
+    """A hook that does nothing (a hook that is off)."""
+
+
+def _tram_streets(
+    asked: Any,
+    net_file: str,
+    workdir: str,
+    p: Mapping[str, Any],
+    left_hand: bool,
+    result: dict[str, Any],
+    should_stop: Callable[[], bool],
+) -> Callable[[float], trams.Trams] | None:
+    """Put the railway's street-running trams on the road network (``trams``); return how to start them.
+
+    ``asked`` is the scenario's ``trams``: the railway's ``topology`` (JSON text), its service ``lines`` (JSON
+    text) and the rail run's ``params`` (JSON). Trams are left out, with a note, when the worker has no rail
+    kernel, the run's step is not the kernel's, or the railway cannot be planned.
+
+    Raises:
+        Stopped: The run was stopped while the network was changed.
+    """
+    if not isinstance(asked, Mapping) or not asked.get("topology") or not asked.get("lines"):
+        return None
+    topology, lines_json = str(asked["topology"]), str(asked["lines"])
+    params = json.dumps(asked.get("params") or {})
+    why = ""
+    kernels: Any = None
+    if abs(float(p.get("step_s", 0.5)) - trams.KERNEL_STEP_S) > 1e-9:
+        why = f"the run's step must be {trams.KERNEL_STEP_S} s"
+    else:
+        try:
+            import mobsim_kernels  # noqa: PLC0415 (the Rust module is only in the image and in local builds)
+
+            kernels = mobsim_kernels
+        except ImportError:
+            why = "this worker has no rail kernel"
+    first: Any = None
+    if not why:
+        try:
+            first = kernels.StreetCoSim(topology, lines_json, params)
+        except ValueError as e:
+            why = str(e)
+    if why:
+        result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
+        return None
+    try:
+        streets = trams.streets_of(topology, json.loads(first.stretches()))
+    except (KeyError, TypeError, ValueError, IndexError) as e:
+        why = f"the railway's street stretches cannot be read ({e!r})"
+        result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
+        return None
+    if not streets:
+        return None
+    import sumolib  # noqa: PLC0415
+
+    trams.match(sumolib.net.readNet(net_file, withInternal=False), streets)
+    try:
+        changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+        why = str(e)
+        result["notes"].append(note(f"Trams are not in this run: {why}.", "road.note.tramsLeftOut", why=why))
+        return None
+    if should_stop():
+        raise Stopped
+    matched = sum(1 for s in streets if s.paths)
+    result["notes"].append(
+        note(
+            f"Trams: {matched:,} of {len(streets):,} street-running stretches driven in the traffic "
+            f"({changed:,} street edges given tram lanes); trams elsewhere follow the railway alone",
+            "road.note.trams",
+            matched=matched,
+            stretches=len(streets),
+            edges=changed,
+        )
+    )
+    spare = [first]
+
+    def make(begin: float) -> trams.Trams:
+        kernel = spare.pop() if spare else kernels.StreetCoSim(topology, lines_json, params)
+        fresh = [dataclasses.replace(s, trams=0, portal_wait_s=0.0, unmatched=0) for s in streets]
+        t = trams.Trams(kernel=kernel, streets=fresh, begin=begin)
+        t.start()
+        return t
+
+    return make
 
 
 def _run_period(
@@ -708,9 +826,11 @@ def _run_period(
     )
     barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
     depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
+    street_trams = built.make_trams(begin) if built.make_trams is not None else None
     hooks = [
         h
         for h, on in (
+            (street_trams.step if street_trams else _no_step, street_trams is not None),
             (depot_runs.step, depot_runs.on),
             (barriers.step, barriers.on),
             (sampler.step, bool(report_junctions)),
@@ -782,6 +902,17 @@ def _run_period(
             if h.kind == "level_crossing"
         }
         result["level_crossings"] = barriers.results(lost)
+    if street_trams is not None:
+        result["trams"] = street_trams.results()
+        if street_trams.error:
+            result["notes"].append(
+                note(
+                    f"Trams: the railway could not go on ({street_trams.error}); "
+                    "the run went on without them",
+                    "road.note.tramsStopped",
+                    why=street_trams.error,
+                )
+            )
     if isinstance(tr, matrix.MatrixTraffic) and counts:
         result["counts"] = matrix.count_report(
             counts,
@@ -890,9 +1021,11 @@ def _run_period(
         base_paths = corridor.Paths(corridors, lines_of, from_s)
         base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
         base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
+        base_trams = built.make_trams(begin) if built.make_trams is not None else None
         base_hooks = [
             h
             for h, on in (
+                (base_trams.step if base_trams else _no_step, base_trams is not None),
                 (base_depot_runs.step, base_depot_runs.on),
                 (base_barriers.step, base_barriers.on),
                 (base_sampler.step, bool(report_junctions)),
