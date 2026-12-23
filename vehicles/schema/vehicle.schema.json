@@ -47,7 +47,8 @@
         "regional_rail",
         "long_distance_rail",
         "high_speed_rail",
-        "ferry"
+        "ferry",
+        "cable_car"
       ]
     },
     "yearIntroduced": { "type": "integer", "minimum": 1800, "maximum": 2100 },
@@ -102,6 +103,7 @@
     "serviceDeceleration": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "m/s2" } } },
 
     "energySource": {
+      "description": "rope: hauled by a haul rope driven from a station (cable car cabins).",
       "$ref": "#/$defs/quantity",
       "properties": {
         "value": {
@@ -119,6 +121,7 @@
             "supercapacitor",
             "third-rail",
             "dual",
+            "rope",
             "unknown"
           ]
         }
@@ -200,6 +203,21 @@
       "description": "Battery vessels: highest charging power, kW.",
       "$ref": "#/$defs/quantity",
       "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kW" } }
+    },
+
+    "ropewaySystem": {
+      "description": "Cable cars: the ropeway system the cabin is built for, the aerial-lift plugin's ropeway_system context (mgd = monocable detachable gondola; 2s, 3s = bicable, tricable; funitel; pulsed; reversible = aerial tramway).",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "enum": ["mgd", "2s", "3s", "funitel", "pulsed", "reversible"] } }
+    },
+    "cabinCapacity": {
+      "description": "Cable cars: places per cabin, seated plus standing, as the maker publishes them (seats and standingQuoted give the split). The cable car tool's ropeway.cabin_capacity.",
+      "$ref": "#/$defs/count"
+    },
+    "maxLineSpeed": {
+      "description": "Cable cars: highest rope (line) speed of the ropeway system the cabin runs on, as the maker publishes it, m/s. The cable car tool's ropeway.line_speed_ms.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "m/s" } }
     },
 
     "trackGauge": { "$ref": "#/$defs/millimetres" },
@@ -298,7 +316,14 @@
   "allOf": [
     {
       "if": { "properties": { "mode": { "const": "ferry" } } },
-      "then": { "required": ["vesselType", "passengerCapacity", "serviceSpeedKn", "width"] },
+      "then": { "required": ["vesselType", "passengerCapacity", "serviceSpeedKn", "width"] }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "cable_car" } } },
+      "then": { "required": ["ropewaySystem", "cabinCapacity", "maxLineSpeed", "width", "height"] }
+    },
+    {
+      "if": { "properties": { "mode": { "enum": ["ferry", "cable_car"] } } },
       "else": { "required": ["topSpeed"] }
     }
   ],

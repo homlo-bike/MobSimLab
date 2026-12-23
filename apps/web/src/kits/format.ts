@@ -1,4 +1,4 @@
-import { formatInt, tNow } from "../i18n/i18n";
+import { formatDecimal, formatInt, tNow } from "../i18n/i18n";
 
 /** Purpose: metres as "850 m" or "2.4 km". */
 export const fmtLen = (m: number) =>
@@ -14,3 +14,6 @@ export function fmtDur(s: number): string {
 
 /** Purpose: a whole number with thousands separators. */
 export const fmtInt = (n: number) => formatInt(n);
+
+/** Purpose: a number with up to one decimal in the language's style, such as "7" or "6,5". */
+export const fmtDec = (n: number) => formatDecimal(n, 1);

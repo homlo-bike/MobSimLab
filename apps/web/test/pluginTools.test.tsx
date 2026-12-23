@@ -209,6 +209,40 @@ describe("editors", () => {
     expect(saved.maxSpan).toBe(200);
   });
 
+  it("cable car editor runs the catalogue cabin picked in the list, and the typical cabin again when it is cleared", async () => {
+    const doc: SpanDoc = {
+      name: "Cabin",
+      mode: "cable_car",
+      system: "mgd",
+      stations: [
+        { name: "A", lonlat: east(0), kind: "terminal", boarding: false, elevation_m: 0 },
+        { name: "B", lonlat: east(800), kind: "terminal", boarding: false, elevation_m: 0 },
+      ],
+      towers: [null],
+      lineSpeed: null,
+      interval: null,
+    };
+    localStorage.setItem("k-cabin", JSON.stringify(doc));
+    const noTerrain: TerrainLoader = () => Promise.reject(new Error("offline"));
+    // A project line speed above the cabin's highest one, so picking the cabin caps it.
+    render(
+      <SpanLineEditor
+        map={null}
+        tool={cableTool}
+        storageKey="k-cabin"
+        loadTerrain={noTerrain}
+        preferences={{ "ropeway.line_speed_ms": 8 }}
+      />,
+    );
+    const speed = async () => ((await screen.findByLabelText("Line speed (m/s)")) as HTMLInputElement).value;
+    expect(await speed()).toBe("8");
+    fireEvent.change(screen.getByLabelText("Cabin"), { target: { value: "poma_pure" } });
+    expect(await speed()).toBe("7");
+    expect((JSON.parse(localStorage.getItem("k-cabin")!) as SpanDoc).cabinId).toBe("poma_pure");
+    fireEvent.change(screen.getByLabelText("Cabin"), { target: { value: "" } });
+    expect(await speed()).toBe("8");
+  });
+
   it("cable car editor stands stations on the terrain and checks clearance over buildings", async () => {
     const doc: SpanDoc = {
       name: "Valley",

@@ -16,8 +16,9 @@ const RULER_M = 10;
 const metres = (m: number) => withUnit(Math.round(m * 10) / 10, "m");
 
 /**
- * Purpose: the drawing at `pxPerM`, `units` times one behind the other, with a ground line under the wheels and
- * the 10 m ruler at the bottom left. Inputs: the image, one unit's length, the scale. Output: the markup.
+ * Purpose: the drawing at `pxPerM`, `units` times one behind the other, with a ground line under the wheels
+ * (none for a hanging cabin) and the 10 m ruler at the bottom left. Inputs: the image, one unit's length, the
+ * scale, whether to draw the ground. Output: the markup.
  */
 function ScaledDrawing(props: {
   src: string;
@@ -25,6 +26,7 @@ function ScaledDrawing(props: {
   lengthM: number;
   units: number;
   pxPerM: number;
+  ground: boolean;
 }) {
   const width = Math.round(props.lengthM * props.pxPerM);
   const all = width * props.units;
@@ -43,7 +45,7 @@ function ScaledDrawing(props: {
           />
         ))}
       </div>
-      <div aria-hidden="true" className="h-px bg-slate-400" style={{ width: all }} />
+      {props.ground && <div aria-hidden="true" className="h-px bg-slate-400" style={{ width: all }} />}
       <div
         aria-hidden="true"
         className="mt-1.5 flex items-end gap-1.5 text-[10px] leading-none text-slate-600"
@@ -73,6 +75,8 @@ export function VehicleSideView(props: {
   colour: string;
   /** Units coupled on the line; the larger view shows the whole train. Default 1. */
   units?: number;
+  /** Draw the ground line under the wheels; false for a cable car cabin, which hangs. Default true. */
+  ground?: boolean;
 }) {
   const { t } = useI18n();
   const { vehicleId, colour } = props;
@@ -153,6 +157,7 @@ export function VehicleSideView(props: {
             lengthM={props.lengthM}
             units={1}
             pxPerM={SIDE_VIEW_PX_PER_M}
+            ground={props.ground ?? true}
           />
         </button>
       </div>
@@ -186,6 +191,7 @@ export function VehicleSideView(props: {
               lengthM={props.lengthM}
               units={units}
               pxPerM={LARGE_VIEW_PX_PER_M}
+              ground={props.ground ?? true}
             />
           </div>
         </Dialog>

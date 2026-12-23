@@ -8,6 +8,8 @@ export interface SpanNoiseShape {
   mode: string;
   /** Ropeway system (the mode's context, such as `mgd` or `3s`). */
   system: string;
+  /** Catalogue cabin the line runs (vehicles/cable-car/), when the planner picked one. */
+  cabin_id?: string;
   /** Rope or train runs all the time (gondolas) or back and forth (aerial tramways, shuttles). */
   operation: "continuous" | "reversible";
   /** Seconds between departures in each direction. */

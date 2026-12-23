@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "019b4b2c-3e10-7a41-9c2d-5f7e8a1b4c03",
+  "name": "POMA PURE (10 places)",
+  "manufacturer": "POMA",
+  "builder": "POMA",
+  "model": "PURE",
+  "variant": "10 places",
+  "family": "LIFE",
+  "manufacturerCountry": "France",
+  "type": "gondola-cabin",
+  "mode": "cable_car",
+  "ropewaySystem": {
+    "value": "mgd",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "poma-pure-page",
+      "poma-pure-book",
+      "poma-urban-ropeways-brochure"
+    ],
+    "rationale": "POMA presents PURE as a gondola cabin of its LIFE range for mountain, urban and tourist lines, configured for 10 passengers; POMA's monocable detachable system carries cabins of up to 12 passengers. Also offered for bicable (2S) lines; the default monocable system is used."
+  },
+  "length": {
+    "value": 2.37,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "poma-pure-book"
+    ],
+    "rationale": "Width of the door-side view in the book's overall dimensions (2370 mm). The doors face the platform, so this is the length along the rope."
+  },
+  "width": {
+    "value": 2.72,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "poma-pure-book"
+    ],
+    "rationale": "Width of the end view in the book's overall dimensions (2720 mm), across the rope."
+  },
+  "height": {
+    "value": 2.912,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "poma-pure-book"
+    ],
+    "rationale": "Overall dimensions: 2912 mm from the underside of the cabin to the top of the roof; the hanger and grip above the roof are not dimensioned and not included."
+  },
+  "cabinCapacity": {
+    "value": 10,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "poma-pure-book"
+    ],
+    "rationale": "\"Configured for 10, by design.\" The book gives the certified maximum as 15 passengers in English and 12 in French."
+  },
+  "doorClearWidth": {
+    "value": 900,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "poma-pure-book"
+    ]
+  },
+  "maxLineSpeed": {
+    "value": 7,
+    "unit": "m/s",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "poma-urban-ropeways-brochure"
+    ],
+    "rationale": "POMA's monocable (detachable gondola) system: up to 7 m/s."
+  },
+  "energySource": {
+    "value": "rope",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "poma-urban-ropeways-brochure"
+    ],
+    "rationale": "Monocable system: a single rope acts as both track and haul rope; the cabin has no drive of its own."
+  },
+  "notes": "Premium gondola cabin of POMA's LIFE range, unveiled at Mountain Planet 2026: an oval, almost all-glass shell under an overhanging roof cap, with a centre-opening sliding door.",
+  "schematic": {
+    "file": "vehicles/_schematics/poma_pure.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Door side, travel to the right. Oval shell widest at mid-height with rounded shoulders and underbody, panoramic glazing round the sides, overhanging lens-shaped roof cap, a centred door portal with two centre-opening sliding leaves (glazed above, solid lower panels), floor step with the threshold 235 mm above the underside, side bumpers at hand-rail height. Positions read off POMA's dimensioned door-side view against its 2370 mm width and 2912 mm height. The bottom edge is the cabin's underside and the top edge its roof, as the maker dimensions it, so the hanger, grip and rope above the roof are not drawn (only the hanger foot); the bumpers, which stick out past 2370 mm on the sheet, are drawn inside the frame. The livery is the neutral default.",
+    "references": [
+      "https://www.poma.net/wp-content/uploads/2026/04/PURE-book.pdf",
+      "https://www.poma.net/en/poma-carriers/the-pure-cabin/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "trademarkNotice": "Manufacturer, model and cabin names are trademarks of their owners and are used for identification only."
+}

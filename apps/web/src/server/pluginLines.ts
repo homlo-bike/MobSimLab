@@ -38,6 +38,7 @@ import type {
 } from "../kits/types";
 import { depthKey, surroundingsBox } from "../kits/waterSurroundings";
 import { catalogueVessel } from "../kits/vesselCatalogue";
+import { catalogueCabin } from "../kits/cabinCatalogue";
 import type { WaterBox } from "../features/schematic/water";
 import { findMode, type PluginMode, type PluginTool } from "../plugins/registry";
 import type { TerrainProfiles } from "../terrain/terrain";
@@ -326,6 +327,7 @@ function spanOut(key: string, tool: string, doc: SpanDoc, built: Awaited<ReturnT
     name: doc.name,
     mode: doc.mode,
     system: doc.system,
+    catalogue_cabin: catalogueCabin(doc.cabinId, doc.system)?.name ?? null,
     terrain: built.terrain,
     stations: doc.stations.map((s, i) => ({
       name: s.name,
@@ -589,6 +591,8 @@ export async function pluginLineChange(
       maxSpan: override(ask.max_span_m, cur?.maxSpan, "max_span_m", 50, 5000),
       ...((ask.terrain ?? cur?.terrain) === false ? { terrain: false } : {}),
     };
+    // Keep the catalogue cabin the planner picked while the line keeps its ropeway system.
+    if (cur?.cabinId && cur.system === doc.system) doc.cabinId = cur.cabinId;
     const built = await buildSpan(doc, fns, notes);
     const line = spanSaved(doc, built.view, built.system, mode.colour ?? SPAN_COLOR, key);
     all[key] = line;

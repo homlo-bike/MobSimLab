@@ -53,6 +53,13 @@ function facts(rec) {
           ["Passengers", value(rec.passengerCapacity) ?? "—"],
         ]
       : []),
+    ...(rec.mode === "cable_car"
+      ? [
+          ["Ropeway system", value(rec.ropewaySystem) ?? "—"],
+          ["Places per cabin", value(rec.cabinCapacity) ?? "—"],
+          ["Line speed", rec.maxLineSpeed ? `${value(rec.maxLineSpeed)} m/s (highest)` : "—"],
+        ]
+      : []),
     ["Supply", value(rec.supplySystems)?.join(", ") ?? "—"],
     ["Operators", (rec.operators ?? []).map((o) => o.name ?? o).join(", ") || "—"],
     ["Wikipedia", rec.wikipedia?.url ?? "—"],

@@ -78,3 +78,31 @@
   retrieved: '2026-12-23'
   checked_via: direct
   kind: primary
+- id: poma-pure-book
+  title: PURE book (PURE cabin presentation with overall dimensions)
+  publisher: POMA
+  url: https://www.poma.net/wp-content/uploads/2026/04/PURE-book.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Bilingual (French and English) book; page 24 has the dimensioned end, door-side, door-opening and interior views.
+- id: poma-pure-page
+  title: The PURE Cabin
+  publisher: POMA
+  url: https://www.poma.net/en/poma-carriers/the-pure-cabin/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+- id: poma-urban-ropeways-brochure
+  title: Urban transport brochure (monocable and multicable systems)
+  publisher: POMA
+  url: https://www.poma.net/wp-content/uploads/2022/06/Brochure-urbaine-EN.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
