@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** kk messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleKk: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "шамамен {time}",
-  "rv.at": "{time}, {wait} кейін",
+  "rv.in": "{wait} кейін",
   "rv.charge": "Заряд",
   "rv.coupled": "{units} бірлік тіркелген",
   "rv.crowding": "Толу деңгейі",

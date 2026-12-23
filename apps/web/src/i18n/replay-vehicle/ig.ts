@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** ig messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleIg: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "ihe dị ka {time}",
-  "rv.at": "{time}, n'ime {wait}",
+  "rv.in": "n'ime {wait}",
   "rv.charge": "Chaja",
   "rv.coupled": "Akụkụ {units} jikọrọ ọnụ",
   "rv.crowding": "Otú o si jupụta",

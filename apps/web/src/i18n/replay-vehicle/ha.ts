@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** ha messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleHa: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "kusan {time}",
-  "rv.at": "{time}, cikin {wait}",
+  "rv.in": "cikin {wait}",
   "rv.charge": "Caji",
   "rv.coupled": "Raka'o'i {units} a haɗe",
   "rv.crowding": "Yawan cunkoso",

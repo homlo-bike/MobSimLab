@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** uz messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleUz: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "taxminan {time}",
-  "rv.at": "{time}, {wait} dan keyin",
+  "rv.in": "{wait} dan keyin",
   "rv.charge": "Zaryad",
   "rv.coupled": "{units} birlik ulangan",
   "rv.crowding": "Bandlik",

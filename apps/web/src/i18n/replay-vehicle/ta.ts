@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** ta messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleTa: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "சுமார் {time}",
-  "rv.at": "{time}, {wait} இல்",
+  "rv.in": "{wait} இல்",
   "rv.charge": "சார்ஜ்",
   "rv.coupled": "{units} அலகுகள் இணைக்கப்பட்டவை",
   "rv.crowding": "எவ்வளவு நிரம்பியது",

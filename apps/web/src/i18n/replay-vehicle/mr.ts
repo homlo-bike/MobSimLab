@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** mr messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleMr: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "सुमारे {time}",
-  "rv.at": "{time}, {wait} मध्ये",
+  "rv.in": "{wait} मध्ये",
   "rv.charge": "चार्ज",
   "rv.coupled": "{units} युनिट जोडलेले",
   "rv.crowding": "किती भरलेले",

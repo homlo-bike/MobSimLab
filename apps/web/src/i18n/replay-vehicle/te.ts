@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** te messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleTe: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "సుమారు {time}",
-  "rv.at": "{time}, {wait} లో",
+  "rv.in": "{wait} లో",
   "rv.charge": "ఛార్జ్",
   "rv.coupled": "{units} యూనిట్లు జతచేయబడ్డాయి",
   "rv.crowding": "ఎంత నిండింది",

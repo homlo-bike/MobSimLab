@@ -4,8 +4,7 @@
  * own file next to this one.
  */
 export const replayVehicleEn = {
-  "rv.about": "about {time}",
-  "rv.at": "{time}, in {wait}",
+  "rv.in": "in {wait}",
   "rv.charge": "Charge",
   "rv.coupled": "{units} units coupled",
   "rv.crowding": "How full",

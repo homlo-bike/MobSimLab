@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** vi messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleVi: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "khoảng {time}",
-  "rv.at": "{time}, sau {wait}",
+  "rv.in": "sau {wait}",
   "rv.charge": "Mức pin",
   "rv.coupled": "{units} toa ghép",
   "rv.crowding": "Mức đông",

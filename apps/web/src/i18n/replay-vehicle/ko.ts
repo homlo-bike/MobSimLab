@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** ko messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleKo: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "약 {time}",
-  "rv.at": "{time}, {wait} 후",
+  "rv.in": "{wait} 후",
   "rv.charge": "충전",
   "rv.coupled": "{units}개 편성 연결",
   "rv.crowding": "혼잡도",

@@ -10,7 +10,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/en";
 import { withUnit } from "../../i18n/units";
-import { clock, duration } from "../journey-planner/format";
+import { duration } from "../journey-planner/format";
 import { RETIRED_CONSISTS, trainById } from "../railways/serviceLines";
 import { vehicleById } from "../street-lines/service";
 import { useModeLabel } from "../schematic/common";
@@ -236,13 +236,10 @@ export function VehicleCard({
     const name = `\u2068${st.name}\u2069`;
     return st.platform ? t("rv.platform", { stop: name, platform: st.platform }) : name;
   };
-  const when = (at: number, inS: number, estimated: boolean) => {
-    const text = t("rv.at", { time: clock(at), wait: duration(Math.max(0, inS)) });
-    return estimated ? t("rv.about", { time: text }) : text;
-  };
-  const callWhen = (c: NextCall) =>
-    c.here ? t("rv.here") : c.arrive_at !== null ? when(c.arrive_at, c.arrive_in ?? 0, c.estimated) : "—";
-  const aheadText = (a: Ahead) => when(a.at, a.in_s, a.estimated);
+  // How long until then, without the clock time: the replay's clock is on the player.
+  const when = (inS: number) => t("rv.in", { wait: duration(Math.max(0, inS)) });
+  const callWhen = (c: NextCall) => (c.here ? t("rv.here") : c.arrive_in !== null ? when(c.arrive_in) : "—");
+  const aheadText = (a: Ahead) => when(a.in_s);
 
   const row = "flex items-baseline justify-between gap-3 border-t border-slate-100 py-1.5";
   const timeRows: [MessageKey, Ahead | null][] = [

@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** zu messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleZu: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "cishe ngo-{time}",
-  "rv.at": "{time}, ngemva kuka-{wait}",
+  "rv.in": "ngemva kuka-{wait}",
   "rv.charge": "Ishaja",
   "rv.coupled": "Amayunithi angu-{units} axhunyiwe",
   "rv.crowding": "Igcwele kangakanani",

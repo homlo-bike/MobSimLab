@@ -194,15 +194,15 @@ describe("the vehicle card", () => {
     const rows = screen.getAllByRole("listitem").map((li) => plain(li.textContent));
     expect(rows).toEqual([
       // Not reached in the replay: estimated from its planned departure and the delay now.
-      "Gamma, platform 1about 08:07, in 2 min",
-      "Deltaabout 08:08, in 4 min",
+      "Gamma, platform 1in 2 min",
+      "Deltain 4 min",
       // The end of the trip once, after the stops before it.
-      "End station: Epsilonabout 08:12, in 7 min",
+      "End station: Epsilonin 7 min",
     ]);
     expect(screen.getByText("Next arrival")).toBeTruthy();
     expect(screen.getByText("End of service")).toBeTruthy();
     // Parked in its slot after its track ends at 08:13:10.
-    expect(screen.getByText("Back at depot").nextSibling?.textContent).toBe("08:13, in 9 min");
+    expect(screen.getByText("Back at depot").nextSibling?.textContent).toBe("in 9 min");
     // No riders saved with the run yet: no crowding row.
     expect(screen.queryByTestId("vehicle-crowding")).toBeNull();
     expect(screen.queryByText(/Re-run the simulation/)).toBeNull();
@@ -234,7 +234,7 @@ describe("the vehicle card", () => {
     const old = metro({ vehicles: [bare] });
     delete old.stops;
     card(old, 29090);
-    expect(plain(screen.getAllByRole("listitem")[0]!.textContent)).toBe("—about 08:07, in 2 min");
+    expect(plain(screen.getAllByRole("listitem")[0]!.textContent)).toBe("—in 2 min");
     expect(screen.getByText("Re-run the simulation to see stop names.")).toBeTruthy();
     expect(screen.getByText(/does not record the vehicle model/)).toBeTruthy();
   });
@@ -292,9 +292,7 @@ describe("the vehicle card", () => {
       act(() => draws.forEach((f) => f()));
       act(() => draws.forEach((f) => f()));
       act(() => vi.advanceTimersByTime(250));
-      expect(plain(screen.getAllByRole("listitem")[0]!.textContent)).toBe(
-        "Gamma, platform 1about 08:07, in 20 s",
-      );
+      expect(plain(screen.getAllByRole("listitem")[0]!.textContent)).toBe("Gamma, platform 1in 20 s");
     } finally {
       vi.useRealTimers();
     }

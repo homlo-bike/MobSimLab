@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** zh messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleZh: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "约 {time}",
-  "rv.at": "{time}，{wait}后",
+  "rv.in": "{wait}后",
   "rv.charge": "电量",
   "rv.coupled": "{units} 节编组",
   "rv.crowding": "拥挤程度",

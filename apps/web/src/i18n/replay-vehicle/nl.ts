@@ -2,8 +2,7 @@ import { replayVehicleEn } from "./en";
 
 /** nl messages of the vehicle pop-up on the replay map; see ./en.ts. */
 export const replayVehicleNl: Record<keyof typeof replayVehicleEn, string> = {
-  "rv.about": "rond {time}",
-  "rv.at": "{time}, over {wait}",
+  "rv.in": "over {wait}",
   "rv.charge": "Lading",
   "rv.coupled": "{units} eenheden gekoppeld",
   "rv.crowding": "Bezetting",
