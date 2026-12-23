@@ -108,7 +108,7 @@ alstom-mp14-paris-8-car:
   references:
   - https://alstom.com/sites/alstom.com/files/2024/06/24/20240624_PR_Metro_Line_14_Extension_FR.pdf
   - https://fr.wikipedia.org/wiki/MP_14
-  - https://en.wikipedia.org/wiki/MP_14_(Paris_M%C3%A9tro)
+  - https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)
   - https://commons.wikimedia.org/wiki/File:MP14_RATP_Ligne_14.jpg
   - https://commons.wikimedia.org/wiki/Category:MP_14_CA_(L14)
   review:
@@ -442,8 +442,9 @@ crrc-crh6f-8-car:
   note: 'Distinguishing features drawn: the CRH6 short nose with a raked windscreen strip and wedge cab side window,
     three 1.3 m double doors per side on every car with thresholds at 1.25 m, a level saloon window band, two lowered
     single-arm pantographs with long roof covers on cars 3 and 6, and 8 cars of 25.7 / 24.5 m on bogies 17.5 m apart.
-    Car lengths, bogie spacing, wheel size, door count and floor height are from the china-emu formation table; the
-    nose profile is traced from a CRH6A line-scan photo. Estimates: door and window positions, pantograph positions
+    Car lengths, bogie spacing, wheel size and door count are from the china-emu formation table; the floor height is
+    taken as the 1,250 mm CRH6 platform height. The nose is drawn from dimensions read off side photos (tip height,
+    windscreen slope, the point where it meets the roof), with a CRH6A line-scan photo as a reference only, not traced. Estimates: door and window positions, pantograph positions
     and window proportions are taken from CRH6F photos, not from a dimensioned drawing.'
   references:
   - https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
@@ -452,7 +453,7 @@ crrc-crh6f-8-car:
   review:
     result: approved
     date: "2026-12-23"
-    rounds: 3
+    rounds: 4
 higer-azure-12:
   file: vehicles/_schematics/higer_azure-12.svg
   author: MobSimLab contributors

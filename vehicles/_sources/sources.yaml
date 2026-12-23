@@ -2347,7 +2347,7 @@
   note: Looked up for the catalogue import, 2026-10-27.
 - id: wikipedia-val-208
   title: VAL 208
-  publisher: Wikipédia
+  publisher: Wikipedia (fr)
   url: https://fr.wikipedia.org/wiki/VAL_208
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
@@ -2785,16 +2785,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-mp-14-paris-metro-2
-  title: MP 14 (Paris Métro)
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/MP_14_(Paris_M%C3%A9tro)
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: wp-mtr-cnr-changchun-emu
   title: MTR CNR Changchun EMU
   publisher: Wikipedia

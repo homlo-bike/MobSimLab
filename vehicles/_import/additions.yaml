@@ -1445,8 +1445,8 @@ alstom-mp14-paris-8-car:
   - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
   - {length: 15.0, wheels: [2.85, 12.15]}
   source:
-    url: https://en.wikipedia.org/wiki/MP_14_(Paris_M%C3%A9tro)
-    title: MP 14 (Paris Métro)
+    url: https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)
+    title: MP 14 (Paris Metro)
     publisher: Wikipedia
     accessed: '2026-12-23'
     kind: secondary
@@ -2296,7 +2296,7 @@ siemens-val-208-2-car:
   source:
     url: https://fr.wikipedia.org/wiki/VAL_208
     title: VAL 208
-    publisher: Wikipédia
+    publisher: Wikipedia (fr)
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct

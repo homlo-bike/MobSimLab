@@ -156,7 +156,7 @@
       "assumed": true,
       "basis": "educated-guess",
       "sources": [
-        "wp-mp-14-paris-metro-2"
+        "wp-mp-14-paris-metro"
       ],
       "rationale": "Eight cars with full-width open gangways (\"intercirculation intégrale\"); English Wikipedia gives a car length of 15.04 m, here rounded to 15.0 m so the cars add up to the 120 m train. No dimensioned drawing was found; the two bogies of each car are placed 2.85 m from the car ends (9.3 m apart), an estimate from photos."
     }
@@ -340,7 +340,7 @@
     "references": [
       "https://alstom.com/sites/alstom.com/files/2024/06/24/20240624_PR_Metro_Line_14_Extension_FR.pdf",
       "https://fr.wikipedia.org/wiki/MP_14",
-      "https://en.wikipedia.org/wiki/MP_14_(Paris_M%C3%A9tro)",
+      "https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)",
       "https://commons.wikimedia.org/wiki/File:MP14_RATP_Ligne_14.jpg",
       "https://commons.wikimedia.org/wiki/Category:MP_14_CA_(L14)"
     ],
