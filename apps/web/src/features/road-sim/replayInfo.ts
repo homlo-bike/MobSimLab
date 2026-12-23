@@ -57,19 +57,36 @@ export function readCalls(st: readonly number[] | undefined, stride: 4 | 5 = 4):
   return out;
 }
 
+/**
+ * Purpose: the calls the vehicle has passed without a recorded stop by time `t`: calls it did not get to in the
+ * replay (no arrival) while a later call already has an arrival at or before `t`. The worker writes no times for a
+ * stop missing from its stop log, so such a call can sit in the middle of a run.
+ */
+export function skippedCalls(calls: readonly Call[], t: number): Set<number> {
+  const out = new Set<number>();
+  let later = false;
+  for (let i = calls.length - 1; i >= 0; i--) {
+    const c = calls[i]!;
+    if (later && c.arrive_s === null) out.add(c.index);
+    if (c.arrive_s !== null && c.arrive_s <= t) later = true;
+  }
+  return out;
+}
+
 /** What a vehicle is doing. */
 export type VehicleStatus = "parked" | "to_service" | "in_service" | "to_depot";
 
 /**
- * Purpose: the frames of a vehicle's track as clock times: when it starts moving out of its depot slot (one frame
- * before its first, where it has a slot), when its track ends, and when it stands parked again (one frame after,
- * where it has a slot to park in). `reaches_end` says the track runs to the end of the replay, so the vehicle
+ * Purpose: the frames of a vehicle's track as clock times, as the map moves it (`replay.ts` `vehiclesAt`): when it
+ * starts moving out of its depot slot (one frame before its first, where it has a slot), when its track ends, and
+ * when it stands parked in its slot again (one frame after; null without a slot to park in, where the map leaves
+ * it standing where its track ends). `reaches_end` says the track runs to the end of the replay, so the vehicle
  * may not be back yet. Null for a vehicle that never left.
  */
 export function trackTimes(
   r: Replay,
   v: ReplayVehicle,
-): { out_s: number; first_s: number; last_s: number; parked_s: number; reaches_end: boolean } | null {
+): { out_s: number; first_s: number; last_s: number; parked_s: number | null; reaches_end: boolean } | null {
   const n = Math.floor(v.s.length / 5);
   if (v.f0 < 0 || n === 0) return null;
   const at = (f: number) => r.begin + f * r.frame_s;
@@ -78,15 +95,16 @@ export function trackTimes(
     out_s: at(v.slot_out ? v.f0 - 1 : v.f0),
     first_s: at(v.f0),
     last_s: at(last),
-    parked_s: at(v.slot_in ? last + 1 : last),
+    parked_s: v.slot_in ? at(last + 1) : null,
     reaches_end: last >= r.frames - 1,
   };
 }
 
 /**
- * Purpose: what a vehicle is doing at time `t`. It is parked before it starts out of its depot and once it
- * stands still again after its track ends (in its slot, or where its track ends when it has none and the
- * replay goes on). In between it is in service from reaching its first call until it leaves the call that ends
+ * Purpose: what a vehicle is doing at time `t`. It is parked when the map draws it parked (`replay.ts`
+ * `vehiclesAt`): never out, in its depot slot until it starts out (or, without a slot, until its first frame),
+ * and back in its slot after its track ends. A vehicle without a slot to park in stays where its track ends, out
+ * of service, as on the map. Otherwise it is in service from reaching its first call until it leaves the call that ends
  * its service, as the map's colours have it (`replay.ts` `serviceAt`); before that it is on its way to service,
  * after that returning to the depot. Null while it moves in a replay without stop times.
  */
@@ -97,8 +115,9 @@ export function vehicleStatus(
   calls: readonly Call[] = readCalls(v.st),
 ): VehicleStatus | null {
   const track = trackTimes(r, v);
-  if (!track || t < track.out_s) return "parked";
-  if (t >= track.parked_s && !(track.reaches_end && !v.slot_in)) return "parked";
+  if (!track) return "parked";
+  if (v.slot_out ? t <= track.out_s : t < track.first_s) return "parked";
+  if (track.parked_s !== null && !track.reaches_end && t >= track.parked_s) return "parked";
   if (calls.length === 0) return null;
   const start = calls[0]!.arrive_s;
   if (start === null || t < start) return "to_service";
@@ -110,11 +129,14 @@ export function vehicleStatus(
 /**
  * Purpose: how late the vehicle is at time `t`, s (negative: early), as the map's colours have it (`replay.ts`
  * `serviceAt`): the delay of its last departure, or, once the planned departure of the call it is heading to or
- * standing at has passed, the time since then if that is more. 0 before its first departure.
+ * standing at has passed, the time since then if that is more. Calls it passed without a recorded stop
+ * (`skippedCalls`) do not count. 0 before its first departure.
  */
 export function delayAt(calls: readonly Call[], t: number): number {
+  const skipped = skippedCalls(calls, t);
   let delay = 0;
   for (const c of calls) {
+    if (skipped.has(c.index)) continue;
     if (c.depart_s !== null && c.depart_s <= t) delay = c.depart_s - c.planned_s;
     else {
       delay = Math.max(delay, t - c.planned_s);
@@ -142,13 +164,15 @@ export interface NextCall extends Call {
 /**
  * Purpose: the vehicle's next `count` calls at time `t`, in plan order: the call it is standing at, if any,
  * then the calls it has not reached. A call it did not get to within the replay counts as not reached, with an
- * estimated arrival. Empty once it has left its last call.
+ * estimated arrival, unless a later call has been reached (`skippedCalls`). Empty once it has left its last call.
  */
 export function nextCalls(calls: readonly Call[], t: number, count = 3): NextCall[] {
   const out: NextCall[] = [];
   const delay = delayAt(calls, t);
+  const skipped = skippedCalls(calls, t);
   for (const c of calls) {
     if (out.length >= count) break;
+    if (skipped.has(c.index)) continue;
     if (c.depart_s !== null && c.depart_s <= t) continue;
     if (c.arrive_s !== null && c.arrive_s <= t) {
       out.push({ ...c, here: true, arrive_at: null, arrive_in: null, estimated: false });
@@ -189,8 +213,8 @@ export interface VehicleTimes {
 /**
  * Purpose: how long until the vehicle's next arrival, the end of its service and its return to the depot, at
  * time `t`. Times come from the replay where the vehicle got there; a call it did not reach within the replay
- * is estimated from its planned departure and the delay now. The depot time is when its track ends (and, with
- * a slot, one frame later, parked); unknown when the track runs to the end of the replay.
+ * is estimated from its planned departure and the delay now. The depot time is when it stands parked in its
+ * slot again; unknown without a slot to park in, or when the track runs to the end of the replay.
  */
 export function vehicleTimes(
   r: Replay,
@@ -217,7 +241,7 @@ export function vehicleTimes(
   }
   let depot: Ahead | null = null;
   const track = trackTimes(r, v);
-  if (track && status !== "parked" && !track.reaches_end && track.parked_s > t)
+  if (track && track.parked_s !== null && status !== "parked" && !track.reaches_end && track.parked_s > t)
     depot = ahead(track.parked_s, false);
   return { next_arrival, end_of_service, depot };
 }
@@ -225,9 +249,12 @@ export function vehicleTimes(
 /**
  * Purpose: the stretch the vehicle is on at time `t`, between two of its calls: from the call it last left to
  * the next it has not left; when it stands at a call, from that call to the next (the riders already aboard).
- * Null before it has reached its first call or after it has left its last.
+ * Calls it passed without a recorded stop (`skippedCalls`) are left out. Null before it has reached its first
+ * call, when it stands at its last, or after it has left its last.
  */
-export function currentLeg(calls: readonly Call[], t: number): { from: Call; to: Call } | null {
+export function currentLeg(all: readonly Call[], t: number): { from: Call; to: Call } | null {
+  const skipped = skippedCalls(all, t);
+  const calls = all.filter((c) => !skipped.has(c.index));
   for (let i = 0; i + 1 < calls.length; i++) {
     const a = calls[i]!;
     const b = calls[i + 1]!;
@@ -266,14 +293,14 @@ export type Crowding = "seats_free" | "standing" | "full";
 
 /**
  * Purpose: how full a vehicle is with `riders` on board: seats free while fewer than its seats, standing while
- * fewer than all its places, full from there. Null when it cannot be told: no places, or no seats and fewer
- * riders than places (seats free and standing cannot be told apart).
+ * fewer than all its places, full from there. Null when it cannot be told: no places, or no seats and some
+ * riders but fewer than places (seats free and standing cannot be told apart).
  */
 export function crowding(riders: number, places: Places): Crowding | null {
   if (!(places.places > 0)) return null;
   if (riders >= places.places) return "full";
   const seats = places.seats != null && places.seats > 0 ? places.seats : null;
-  if (seats === null) return null;
+  if (seats === null) return riders <= 0 ? "seats_free" : null;
   return riders < seats ? "seats_free" : "standing";
 }
 
@@ -321,7 +348,8 @@ export function ridersPerVehicle(link: HourLink, places: Places, hourS: number):
 /**
  * Purpose: the estimated riders on board a vehicle at time `t`: on the leg it is on (`currentLeg`), the riders
  * of that link in the hour over the vehicles that ran it. None (zero riders) on its way to service or back to
- * the depot, or between two trips (heading to the first stop of the next). Null when it cannot be estimated:
+ * the depot, standing at its last call, or between two trips (heading to the first stop of the next, or on a
+ * leg from a stop to the same stop). Null when it cannot be estimated:
  * parked, a replay without stop references, or no riders saved for that link and hour.
  */
 export function ridersOnBoard(
@@ -336,8 +364,15 @@ export function ridersOnBoard(
   if (status === "to_service" || status === "to_depot") return empty;
   if (status !== "in_service") return null;
   const leg = currentLeg(calls, t);
-  if (!leg) return null;
+  if (!leg) {
+    // Standing at its last call: everyone has got off.
+    const last = calls.at(-1);
+    return last?.arrive_s != null && last.arrive_s <= t ? empty : null;
+  }
+  // Heading to the first stop of its next trip, or a leg from a stop to itself (the rail engine marks no first
+  // stops, so a train turning at its terminus shows this way): between two trips, empty.
   if (leg.to.kind === CALL_FIRST) return empty;
+  if (leg.from.stop !== null && leg.from.stop === leg.to.stop) return empty;
   if (leg.from.stop === null || leg.to.stop === null) return null;
   const link = riders(hour, leg.from.stop, leg.to.stop);
   return link ? ridersPerVehicle(link, places, hour) : null;

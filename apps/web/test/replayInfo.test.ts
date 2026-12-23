@@ -1,6 +1,6 @@
 /** What the replay pop-ups compute about a vehicle at a moment (road-sim/replayInfo.ts). */
 import { describe, expect, it } from "vitest";
-import { serviceAt } from "../src/features/road-sim/replay";
+import { serviceAt, vehiclesAt } from "../src/features/road-sim/replay";
 import {
   CALL_FIRST,
   crowding,
@@ -12,6 +12,7 @@ import {
   readCalls,
   ridersOnBoard,
   ridersPerVehicle,
+  skippedCalls,
   trackTimes,
   vehicleStatus,
   vehicleTimes,
@@ -98,7 +99,7 @@ describe("trackTimes", () => {
   it("without slots starts and stops on the track, and is null for a vehicle that never left", () => {
     const v = vehicle({ slot_out: null, slot_in: null });
     const t = trackTimes(replay(v), v)!;
-    expect([t.out_s, t.parked_s]).toEqual([28900, 29490]);
+    expect([t.out_s, t.parked_s]).toEqual([28900, null]);
     expect(trackTimes(replay(vehicle({ f0: -1 })), vehicle({ f0: -1 }))).toBeNull();
   });
 });
@@ -109,7 +110,8 @@ describe("vehicleStatus", () => {
   it.each([
     [28800, "parked"],
     [28889, "parked"],
-    [28890, "to_service"],
+    [28890, "parked"],
+    [28891, "to_service"],
     [28949, "to_service"],
     [28950, "in_service"],
     [29200, "in_service"],
@@ -122,6 +124,21 @@ describe("vehicleStatus", () => {
     expect(vehicleStatus(r, v, t)).toBe(status);
   });
 
+  it("is parked exactly when the map draws it parked, with and without depot slots", () => {
+    const cases = [
+      vehicle(),
+      vehicle({ slot_out: null }),
+      vehicle({ slot_in: null }),
+      vehicle({ slot_out: null, slot_in: null }),
+      vehicle({ f0: 40 }),
+    ];
+    for (const v2 of cases) {
+      const r2 = replay(v2);
+      for (let t = BEGIN; t <= 29790; t += 5)
+        expect(vehicleStatus(r2, v2, t) === "parked", `t ${t}`).toBe(vehiclesAt(r2, t)[0]!.parked);
+    }
+  });
+
   it("agrees with the map's in-service colour at every second of the track", () => {
     for (let t = 28890; t < 29500; t++)
       expect(vehicleStatus(r, v, t) === "in_service").toBe(serviceAt(ST, t)!.in_service);
@@ -132,6 +149,12 @@ describe("vehicleStatus", () => {
     const old = vehicle({ st: undefined });
     expect(vehicleStatus(replay(old), old, 29000)).toBeNull();
     expect(vehicleStatus(replay(old), old, 28800)).toBe("parked");
+  });
+
+  it("leaves a vehicle without a slot to park in out of service where its track ends, as the map does", () => {
+    const v2 = vehicle({ slot_in: null });
+    expect(vehicleStatus(replay(v2), v2, 29700)).toBe("to_depot");
+    expect(vehicleTimes(replay(v2), v2, 29450).depot).toBeNull();
   });
 
   it("does not park a vehicle without a slot whose track runs to the end of the replay", () => {
@@ -147,7 +170,30 @@ describe("vehicleStatus", () => {
   });
 });
 
+/** The calls of ST with the second call missing from the stop log. */
+const SKIPPED = [
+  [28950, 28950, 28960, 1],
+  [29050, -1, -1, 0],
+  [29150, 29170, 29180, 0],
+  [29250, 29250, 29260, 1],
+  [29350, 29380, 29400, 2],
+].flat();
+
+describe("skippedCalls", () => {
+  it("counts a call without times as passed once a later call is reached", () => {
+    const calls = readCalls(SKIPPED);
+    expect([...skippedCalls(calls, 29100)]).toEqual([]);
+    expect([...skippedCalls(calls, 29170)]).toEqual([1]);
+  });
+});
+
 describe("delayAt", () => {
+  it("leaves out a call passed without a recorded stop, as the map does", () => {
+    const calls = readCalls(SKIPPED);
+    expect(delayAt(calls, 29175)).toBe(25);
+    expect(serviceAt(SKIPPED, 29175)!.delay_s).toBe(25);
+  });
+
   it("matches the map's delay at every second", () => {
     const calls = readCalls(ST);
     for (let t = 28800; t < 29500; t += 7) {
@@ -165,6 +211,14 @@ describe("nextCalls", () => {
     expect(n.map((c) => c.index)).toEqual([1, 2, 3]);
     expect(n.map((c) => c.arrive_in)).toEqual([70, 170, 250]);
     expect(n.every((c) => !c.here && !c.estimated)).toBe(true);
+  });
+
+  it("leaves out a call passed without a recorded stop", () => {
+    const n = nextCalls(readCalls(SKIPPED), 29175);
+    expect(n.map((c) => c.index)).toEqual([2, 3, 4]);
+    expect(n[0]!.here).toBe(true);
+    // Before a later call is reached the missing call is still ahead, estimated.
+    expect(nextCalls(readCalls(SKIPPED), 29000)[0]).toMatchObject({ index: 1, estimated: true });
   });
 
   it("puts the call it stands at first", () => {
@@ -258,6 +312,13 @@ describe("currentLeg", () => {
     expect(leg(29390)).toBeNull();
   });
 
+  it("goes past a call passed without a recorded stop", () => {
+    const l = currentLeg(readCalls(SKIPPED), 29100);
+    expect(l && [l.from.index, l.to.index]).toEqual([0, 1]);
+    const l2 = currentLeg(readCalls(SKIPPED), 29175);
+    expect(l2 && [l2.from.index, l2.to.index]).toEqual([2, 3]);
+  });
+
   it("is null before the first call and after the last", () => {
     expect(leg(28900)).toBeNull();
     expect(leg(29400)).toBeNull();
@@ -280,6 +341,7 @@ describe("crowding", () => {
   it("tells only full without seats, and nothing without places", () => {
     expect(crowding(80, { places: 80 })).toBe("full");
     expect(crowding(10, { places: 80, seats: null })).toBeNull();
+    expect(crowding(0, { places: 80 })).toBe("seats_free");
     expect(crowding(10, { places: 0, seats: 30 })).toBeNull();
   });
 });
@@ -342,6 +404,33 @@ describe("ridersOnBoard", () => {
     expect(ridersOnBoard(withStops, 29450, "to_depot", lookup, places)!.riders).toBe(0);
     expect(currentLeg(withStops, 29200)!.to.kind).toBe(CALL_FIRST);
     expect(ridersOnBoard(withStops, 29200, "in_service", lookup, places)!.riders).toBe(0);
+  });
+
+  it("is zero standing at its last call", () => {
+    expect(ridersOnBoard(withStops, 29390, "in_service", lookup, places)!.riders).toBe(0);
+  });
+
+  it("is zero for a train turning at its terminus (no first-stop marks, a leg from a stop to itself)", () => {
+    const rail = readCalls(
+      [
+        [28950, 28950, 28960, 0, 10],
+        [29050, 29070, 29080, 0, 11],
+        [29150, 29170, 29200, 0, 11],
+        [29250, 29260, 29270, 0, 10],
+        [29350, 29380, 29400, 2, 10],
+      ].flat(),
+      5,
+    );
+    const any: HourLinkRiders = () => ({ riders: 300, vehicles: 6 });
+    expect(ridersOnBoard(rail, 29000, "in_service", any, places)!.riders).toBe(50);
+    expect(ridersOnBoard(rail, 29120, "in_service", any, places)!.riders).toBe(0);
+  });
+
+  it("has no level without places", () => {
+    expect(ridersOnBoard(withStops, 29000, "in_service", lookup, { places: 0 })).toMatchObject({
+      level: null,
+      share_of_places: null,
+    });
   });
 
   it("has no estimate parked, without stop references, or without riders for the link", () => {
