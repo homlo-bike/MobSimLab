@@ -15,6 +15,9 @@ the actions its line or junction allows (TCRP Report 118, chapter 7):
   interrupted phase resumes with the time it had left. At most once per cycle at each light, so the cross
   traffic is not starved.
 
+The railway's trams in the streets (``trams``) call at every light on their way, with every action, unless
+the junction is off or sets its own.
+
 A vehicle late by ``late_s`` or more counts as late (its last stop's departure against the plan). The
 controller counts per light the calls and what it gave, for the results.
 """
@@ -28,6 +31,7 @@ from typing import Any
 
 from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.service import LinePlan
+from mobsim_worker.jobs.road.sim import TRAM_PREFIX
 
 ACTIONS = ("extend", "early", "insert")
 
@@ -71,6 +75,10 @@ class LineRule:
 
     actions: frozenset[str]
     late_only: bool
+
+
+#: The trams' priority: every tram, every action (the junction's own setting still applies).
+TRAM_RULE = LineRule(frozenset(ACTIONS), late_only=False)
 
 
 def line_rule(line: Mapping[str, Any]) -> LineRule | None:
@@ -118,6 +126,8 @@ class _Light:
     resume: tuple[int, float] | None = None
     last_insert: float = -math.inf
     stats: LightStats = field(default_factory=LightStats)
+    #: What it did for the railway's trams, kept apart: the lines' results compare only the lines' priority.
+    tram_stats: LightStats = field(default_factory=LightStats)
 
 
 def _green(c: str) -> bool:
@@ -133,9 +143,14 @@ class Priority:
         rules: Mapping[int, LineRule],
         overrides: Mapping[str, Override],
         values: PriorityValues,
+        trams: bool = False,
     ) -> None:
-        """Watch the vehicles of lines with a rule (by line index); ``overrides`` by traffic light id."""
+        """Watch the vehicles of lines with a rule (by line index); ``overrides`` by traffic light id.
+
+        ``trams``: the railway's trams in the streets call too.
+        """
         self.values = values
+        self.trams = trams
         self.overrides = overrides
         self.rules: dict[str, LineRule] = {}
         #: Planned departure of each stop by the SUMO stop's trip id, per vehicle (for lateness).
@@ -150,6 +165,8 @@ class Priority:
                     f"{v.line}:{s.trip}:{'end' if s.kind == 'last' else s.point}": s.planned_dep
                     for s in v.stops
                 }
+        #: Whether any street line asks for priority (the trams aside).
+        self.for_lines = bool(self.rules)
         self.lights: dict[str, _Light] = {}
         self.active: set[str] = set()
         #: The light each vehicle is calling now, so it counts once each time it comes to a light.
@@ -157,12 +174,16 @@ class Priority:
 
     @property
     def on(self) -> bool:
-        """True when any line asks for priority."""
-        return bool(self.rules)
+        """True when any line asks for priority, or the trams do."""
+        return bool(self.rules) or self.trams
 
     def stats(self) -> dict[str, LightStats]:
         """What each light did, by traffic light id (only lights that were called)."""
         return {tl: lt.stats for tl, lt in self.lights.items() if lt.stats.calls}
+
+    def tram_stats(self) -> dict[str, LightStats]:
+        """What each light did for the railway's trams, by traffic light id (only lights they called)."""
+        return {tl: lt.tram_stats for tl, lt in self.lights.items() if lt.tram_stats.calls}
 
     def _light(self, libsumo: Any, tl: str) -> _Light:
         lt = self.lights.get(tl)
@@ -203,16 +224,27 @@ class Priority:
     def step(self, libsumo: Any, t: float, step_s: float) -> None:
         """Advance insertions, then hear the vehicles near their next light and answer them."""
         for vid in libsumo.simulation.getDepartedIDList():
+            if self.trams and str(vid).startswith(TRAM_PREFIX):
+                self.rules[vid] = TRAM_RULE
             if vid in self.rules:
                 self.active.add(vid)
         for vid in libsumo.simulation.getArrivedIDList():
             self.active.discard(vid)
             self._calling.pop(vid, None)
+            if str(vid).startswith(TRAM_PREFIX):
+                self.rules.pop(vid, None)
         for tl, lt in self.lights.items():
             if lt.segments or lt.resume is not None:
                 self._advance(libsumo, tl, lt, t)
-        for vid in self.active:
-            nxt = libsumo.vehicle.getNextTLS(vid)
+        for vid in list(self.active):
+            try:
+                nxt = libsumo.vehicle.getNextTLS(vid)
+            except libsumo.TraCIException:
+                # Taken out of the run (a tram the railway took back): removed vehicles never arrive.
+                self.active.discard(vid)
+                self._calling.pop(vid, None)
+                self.rules.pop(vid, None)
+                continue
             if not nxt:
                 continue
             tl, link, dist, _ = nxt[0]
@@ -226,14 +258,23 @@ class Priority:
             if line.late_only and self._late(libsumo, vid) < self.values.late_s:
                 continue
             lt = self._light(libsumo, tl)
+            stats = lt.tram_stats if str(vid).startswith(TRAM_PREFIX) else lt.stats
             if self._calling.get(vid) != tl:
                 self._calling[vid] = tl
-                lt.stats.calls += 1
+                stats.calls += 1
             speed = max(2.0, float(libsumo.vehicle.getSpeed(vid)))
-            self._answer(libsumo, tl, lt, int(link), float(dist) / speed, rule.actions, t)
+            self._answer(libsumo, tl, lt, int(link), float(dist) / speed, rule.actions, t, stats)
 
     def _answer(
-        self, libsumo: Any, tl: str, lt: _Light, link: int, eta: float, actions: Iterable[str], t: float
+        self,
+        libsumo: Any,
+        tl: str,
+        lt: _Light,
+        link: int,
+        eta: float,
+        actions: Iterable[str],
+        t: float,
+        stats: LightStats,
     ) -> None:
         if lt.segments or lt.resume is not None:
             return
@@ -252,9 +293,9 @@ class Priority:
                 add = min(need, room)
                 libsumo.trafficlight.setPhaseDuration(tl, left + add)
                 if lt.extended_s == 0.0:
-                    lt.stats.extended += 1
+                    stats.extended += 1
                 lt.extended_s += add
-                lt.stats.extended_s += add
+                stats.extended_s += add
             return
         if state[link] in "yY" or not any(_green(c) for c in state):
             return
@@ -280,7 +321,7 @@ class Priority:
                 if keep < left - 0.5:
                     libsumo.trafficlight.setPhaseDuration(tl, keep)
                     lt.cut = True
-                    lt.stats.early += 1
+                    stats.early += 1
             return
         if "insert" in actions and t - lt.last_insert >= lt.cycle_s and "y" not in state:
             spent = float(libsumo.trafficlight.getSpentDuration(tl))
@@ -297,7 +338,7 @@ class Priority:
             lt.segments.append((back, t + 2 * y + self.values.insert_green_s))
             lt.resume = (phase, max(1.0, left))
             lt.last_insert = t
-            lt.stats.inserted += 1
+            stats.inserted += 1
             libsumo.trafficlight.setRedYellowGreenState(tl, yellow)
 
     def _advance(self, libsumo: Any, tl: str, lt: _Light, t: float) -> None:
