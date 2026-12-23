@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cacheHashedAssets } from "../src/static-cache";
+import { cacheHashedAssets, spaFallback } from "../src/static-cache";
 
 function headers(path: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -28,5 +28,31 @@ describe("cacheHashedAssets", () => {
       "/app/web/assets/logo.svg",
     ])
       expect(headers(p)["Cache-Control"], p).toBeUndefined();
+  });
+});
+
+describe("spaFallback", () => {
+  function answer(method: string, path: string): string {
+    let out = "";
+    spaFallback(
+      { method, path },
+      { status: (c) => ({ end: () => (out = `status ${c}`) }), sendFile: (f) => (out = `file ${f}`) },
+      () => (out = "next"),
+      "/web/index.html",
+    );
+    return out;
+  }
+
+  it("answers a file of an earlier build with 404, not the web app's page", () => {
+    expect(answer("GET", "/assets/Workspace-D9sNWyMb.js")).toBe("status 404");
+    expect(answer("GET", "/assets/index-DqXBjYk4.css")).toBe("status 404");
+  });
+
+  it("gives the web app's page for its own routes, and leaves the API and other methods alone", () => {
+    expect(answer("GET", "/")).toBe("file /web/index.html");
+    expect(answer("GET", "/projects/f6e40371")).toBe("file /web/index.html");
+    for (const p of ["/api/health", "/mcp", "/oauth/token", "/.well-known/openid-configuration"])
+      expect(answer("GET", p), p).toBe("next");
+    expect(answer("POST", "/projects")).toBe("next");
   });
 });
