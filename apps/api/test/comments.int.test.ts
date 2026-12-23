@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -408,6 +409,44 @@ describe("comments", () => {
     expect(list.find((c) => c.id === pin.body.comment.id)?.at).toEqual([36.29, 33.51]);
     // Other comments have no point.
     expect(list.find((c) => c.objectType === "depot")).toMatchObject({ at: null, label: null });
+  });
+
+  it("answers a draft sent again with the comment already saved instead of saving it twice", async () => {
+    const before = (await as("bob").get(url())).body.comments.length as number;
+    const key = randomUUID();
+    const pin = {
+      objectType: "map-pin",
+      objectId: "new",
+      body: "Bridge needed here",
+      at: [36.4, 33.6],
+      requestKey: key,
+    };
+    // The phone gave up waiting and sends the same draft again, twice at once: one pin comes back each time.
+    const [first, again] = await Promise.all([as("bob").post(url(), pin), as("bob").post(url(), pin)]);
+    expect([first.status, again.status]).toEqual([201, 201]);
+    expect(again.body.comment.id).toBe(first.body.comment.id);
+    expect((await as("bob").post(url(), pin)).body.comment.id).toBe(first.body.comment.id);
+    // A reply sent twice from its draft is one reply.
+    const reply = {
+      objectType: "map-pin",
+      objectId: "x",
+      body: "Agreed",
+      parentId: first.body.comment.id,
+      requestKey: randomUUID(),
+    };
+    const r1 = await as("bob").post(url(), reply);
+    expect((await as("bob").post(url(), reply)).body.comment.id).toBe(r1.body.comment.id);
+    // The same words from another draft, or without a key, are a new comment; so is another person's draft.
+    const others = [
+      await as("bob").post(url(), { ...reply, requestKey: randomUUID() }),
+      await as("bob").post(url(), { ...reply, requestKey: undefined }),
+      await as("alice").post(url(), pin),
+    ];
+    for (const o of others) expect(o.status).toBe(201);
+    const ids = new Set([first.body.comment.id, r1.body.comment.id, ...others.map((o) => o.body.comment.id)]);
+    expect(ids.size).toBe(5);
+    expect((await as("bob").get(url())).body.comments.length).toBe(before + 5);
+    expect((await as("bob").post(url(), { ...pin, requestKey: "not-a-key" })).status).toBe(400);
   });
 
   it("lets an agent delete only the comments it wrote itself", async () => {
