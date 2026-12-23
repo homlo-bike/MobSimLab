@@ -611,6 +611,26 @@ impl RailDesigner {
         best.map_or("null".into(), |b| b.1.to_string())
     }
 
+    /// Purpose: the abandoned track nearest to a map position within `max_m` metres, as JSON
+    /// `{track, distance}`, or `null`. Abandoned tracks are drawn only and are not in the design's
+    /// tracks, so [`Self::nearest_track`] never finds them: an edit aimed at one would otherwise
+    /// land on the nearest track in use (Syria, 23 Dec: two turnouts meant for abandoned track 688
+    /// were put on track 966).
+    pub fn nearest_abandoned(&self, lon: f64, lat: f64, max_m: f64) -> String {
+        let Some(d) = &self.design else {
+            return "null".into();
+        };
+        let q = d.proj.to_xy(lon, lat);
+        d.abandoned
+            .iter()
+            .filter_map(|(_, g)| nearest(&g.centre, q).map(|r| (r.d, g.id)))
+            .filter(|(dist, _)| *dist <= max_m)
+            .min_by(|a, b| a.0.total_cmp(&b.0))
+            .map_or("null".into(), |(dist, id)| {
+                serde_json::json!({"track": id, "distance": dist}).to_string()
+            })
+    }
+
     /// Purpose: the track topology of the last build for railway operations, as JSON
     /// (`contracts/rail-topology.schema.json`); "null" before the first build.
     pub fn topology(&self) -> String {
