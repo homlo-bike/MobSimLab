@@ -442,7 +442,7 @@ export const editorsFr = {
   "rail.hint.turnout":
     "Cliquez sur une voie pour placer un aiguillage (double bifurcation sur voie double), puis dessinez la branche.",
   "rail.hint.branch":
-    "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour placer un autre aiguillage ; Échap garde l'aiguillage sans branche.",
+    "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour y placer l'aiguillage à la place ; Échap le retire.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -510,6 +510,7 @@ export const editorsFr = {
   "rail.say.missedStationEnd":
     "Cliquez exactement sur une extrémité de gare pour y raccorder la voie. Zoomez si les extrémités sont difficiles à atteindre.",
   "rail.say.trackFinished": "La voie tracée jusqu'ici a été enregistrée, car un autre outil a été choisi.",
+  "rail.say.turnoutRemoved": "Le nouvel aiguillage a été retiré, car sa branche n'a pas été dessinée.",
   "rail.say.clickTrackSignal":
     "Cliquez sur une voie, une voie de station ou une branche d’aiguillage pour placer un signal.",
   "rail.signalsReset": "Signaux remis à ceux générés à partir du projet.",
@@ -524,9 +525,9 @@ export const editorsFr = {
   "rail.handle.bend": "Courber",
   "rail.handle.bendHint": "Glisser de côté. Double appui redresse.",
   "rail.handle.endParallel": "Extrémité : parallèle",
-  "rail.handle.endParallelHint": "Appuyer pour resserrer",
+  "rail.handle.endParallelHint": "Glisser pour resserrer",
   "rail.handle.endTaper": "Extrémité : resserrée",
-  "rail.handle.endTaperHint": "Appuyer pour parallèle. Glisser pour la longueur.",
+  "rail.handle.endTaperHint": "Glisser pour la longueur",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Resserrement {length} m",
   "rail.shape": "Forme",
@@ -645,7 +646,10 @@ export const editorsFr = {
     "Une voie ne peut pas être coupée à moins de 5 m d'un aiguillage ou d'une communication.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Près du clic, aucune ligne droite ni courbe constante n’est assez longue pour la gare.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Placée à {m} m du clic, là où la gare tient.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Une voie ne peut pas être coupée à moins de 5 m d'un tronçon à voie unique.",
   "rail.edit.joinNoEnds": "Ces voies ne se rejoignent pas bout à bout.",
@@ -1233,6 +1237,7 @@ export const editorsFr = {
   "schematic.row.level": "Circule",
   "schematic.row.elevationLoading": "Chargement des altitudes…",
   "schematic.row.elevationNone": "Les altitudes du sol ne sont pas disponibles ici.",
+  "schematic.row.elevationWater": "La ligne circule sur l’eau tout le long : il n’y a pas de sol à montrer.",
   "schematic.timeNote":
     "Minutes au-dessus de la ligne : temps de parcours estimé entre arrêts, sans le temps d’arrêt.",
   "schematic.openStrip": "Ouvrir le plan de ligne de {line}",
@@ -1566,6 +1571,9 @@ export const editorsFr = {
   "cable.lineSpeed": "Vitesse du câble (m/s)",
   "cable.longestSpan": "Portée la plus longue (m)",
   "cable.cabinInterval": "Intervalle entre cabines (s)",
+  "cable.cabinModel": "Cabine",
+  "cable.cabinTypical": "Cabine type de ce système",
+  "cable.cabinFacts": "{places} places · vitesse du câble jusqu’à {speed} m/s",
   "cable.departureEvery": "Départ toutes les",
   "cable.cabinEvery": "Cabine toutes les",
   "cable.cabins": "Cabines",
@@ -1675,6 +1683,10 @@ export const editorsFr = {
   "ferry.finishZone": "Terminer la zone",
   "ferry.cancel": "Annuler",
   "ferry.vessel": "Type de bateau",
+  "ferry.vesselModel": "Navire",
+  "ferry.vesselTypical": "Navire type de cette catégorie",
+  "ferry.vesselFacts": "{pax} passagers · {kn} nœuds",
+  "ferry.vesselDepth": "tirant d’eau {draught} m · tirant d’air {air} m",
   "ferry.every": "Toutes les (min)",
   "ferry.speed": "Vitesse de service (nd)",
   "ferry.layover": "Battement aux terminus (min)",
@@ -1998,6 +2010,8 @@ export const editorsFr = {
   "capacity.eachWay": "{n} trains/h par sens",
   "capacity.used": "Capacité utilisée",
   "capacity.usedHint": "ligne {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Plus de 100 % : les trains prévus demandent plus de temps de voie que la ligne n'en a en une heure.",
   "capacity.terminal": "terminus",
   "capacity.room": "Place pour (estimation)",
   "capacity.roomValue": "{n} trains/h",
@@ -2144,8 +2158,10 @@ export const editorsFr = {
   "suggest.computing": "Esquisse des lignes…",
   "suggest.fromDemand":
     "D'après le calcul de demande du {date} : déplacements entre zones mal desservis par les transports publics.",
+  "suggest.fromSimulation":
+    "D'après la simulation du {date} : déplacements entre zones mal desservis par les transports publics.",
   "suggest.fromEstimate":
-    "Estimation non calibrée : aucun calcul de demande terminé n'a de centres de zones, les déplacements sont donc répartis à partir des lieux de résidence dans {area}. Un calcul de demande (section Demande) donne de meilleures esquisses.",
+    "Estimation non calibrée : aucune simulation complète ni calcul de demande n'a de centres de zones, les déplacements sont donc répartis à partir des lieux de résidence dans {area}. Une simulation complète avec « Fréquentation » donne de meilleures esquisses.",
   "suggest.areaProject": "la zone du projet",
   "suggest.areaView": "la vue de la carte",
   "suggest.noArea": "Il n'y a pas de zone à examiner : tracez la zone du projet ou déplacez la carte.",

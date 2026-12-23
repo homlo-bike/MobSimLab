@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { benefitsApi } from "../features/benefits/data";
 import { terrainVersion } from "../features/geodata/api";
 import { preloadRailEngine } from "../features/railways/engine";
-import { hasFullSimulation } from "../features/sim-lab/api";
+import { hasFullSimulation, type Simulation } from "../features/sim-lab/api";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import type { Project, ProjectsApi } from "../projects/api";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
+
+const NO_SIMULATIONS: readonly Simulation[] = [];
 
 /**
  * Purpose: the client one project gets from `make`, or null while the project is not open or when the server
@@ -20,8 +22,8 @@ function offered<T>(make: ((id: string) => T) | undefined, projectKey: string | 
  * simulations, demand runs, line designs and population layers.
  * Inputs: the projects API, the project's id, the project once loaded (null before) and whether the person may
  * change it.
- * Output: the clients (null where the server has none or the project has not loaded), whether a full simulation
- * has finished (with its setter), `setPopulationVersion` to say the population layer in use changed, and the
+ * Output: the clients (null where the server has none or the project has not loaded), the saved simulations as
+ * last read (with their setter) and whether a full one has finished, `setPopulationVersion` to say the population layer in use changed, and the
  * population and benefits readers that follow it.
  * Side effects: names the project whose imported map data the map tools read; keeps the project's saved answers
  * for the long calculations (while rendering, before the tabs' effects ask) and loads the rail engine ahead;
@@ -77,15 +79,17 @@ export function useProjectServices(
     // The right to save follows `editable` from the call above while rendering.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the right to save follows `editable` from the call above while rendering
   }, [answersApi, projectId]);
-  // Whether a full simulation has finished, which the Journey view needs.
-  const [fullSim, setFullSim] = useState(false);
+  // The project's saved simulations as last read: whether a full one has finished, which the Journey view needs,
+  // and which one the project's riders come from.
+  const [simulationList, setSimulations] = useState<readonly Simulation[]>(NO_SIMULATIONS);
+  const fullSim = hasFullSimulation(simulationList);
   const simulations = useMemo(() => offered(api.simulations, projectKey), [api, projectKey]);
   useEffect(() => {
-    setFullSim(false);
+    setSimulations(NO_SIMULATIONS);
     if (!simulations) return;
     let live = true;
     void simulations.list().then(
-      (l) => live && setFullSim(hasFullSimulation(l)),
+      (l) => live && setSimulations(l),
       () => undefined,
     );
     return () => {
@@ -114,8 +118,9 @@ export function useProjectServices(
     noticesApi,
     results,
     simulations,
+    simulationList,
     fullSim,
-    setFullSim,
+    setSimulations,
     demandRuns,
     lineDesigns,
     population,

@@ -179,6 +179,11 @@ export function formatInt(n: number): string {
   return Math.round(n).toLocaleString(active, { numberingSystem: "latn" });
 }
 
+/** Purpose: a number with up to `digits` decimals in the active language's style, in Latin digits. */
+export function formatDecimal(n: number, digits = 1): string {
+  return n.toLocaleString(active, { numberingSystem: "latn", maximumFractionDigits: digits });
+}
+
 /** Purpose: the language the page shows now, outside React (such as in map handlers). */
 export function activeLanguage(): Language {
   return active;

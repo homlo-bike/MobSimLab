@@ -359,6 +359,11 @@ pub fn taper_bounds(p: &ModeParams, delta: f64) -> (f64, f64) {
     )
 }
 
+/// The most side platforms a station has: one along each outer edge.
+pub const MAX_SIDE_PLATFORMS: u8 = 2;
+/// The most island platforms a station is laid out with (the editors offer no more).
+pub const MAX_ISLAND_PLATFORMS: u8 = 10;
+
 enum El {
     Platform { w: f64, island: bool },
     Track,
@@ -367,7 +372,10 @@ enum El {
 /// Purpose: lay out a station's platforms and tracks from the mode's dimensions.
 /// Inputs: the station and the mode's design values. Output: the geometry (no side effects).
 pub fn layout(st: &Station, p: &ModeParams) -> StationGeo {
-    let (mut sides, islands) = (st.side_platforms.min(2), st.island_platforms.min(3));
+    let (mut sides, islands) = (
+        st.side_platforms.min(MAX_SIDE_PLATFORMS),
+        st.island_platforms.min(MAX_ISLAND_PLATFORMS),
+    );
     if sides + islands == 0 {
         sides = 1;
     }
@@ -613,6 +621,22 @@ mod tests {
         // the two middle tracks share no platform with each other: one track spacing apart?
         // No: track 1 and 2 face the island on both sides.
         assert!(g.tracks[1].platform_left && g.tracks[2].platform_right);
+    }
+
+    #[test]
+    fn a_big_station_takes_up_to_ten_islands() {
+        // Homlo, 22 Dec 2026: island platforms stopped at three.
+        let g = layout(&station(2, 6), defaults().mode(RailMode::RegionalRail));
+        assert_eq!((g.tracks.len(), g.platforms.len()), (14, 8));
+        assert!(g.tracks.windows(2).all(|w| w[1].n > w[0].n));
+        let g = layout(&station(0, 40), metro());
+        assert_eq!(g.tracks.len(), 2 * usize::from(MAX_ISLAND_PLATFORMS));
+    }
+
+    #[test]
+    fn a_station_with_no_platforms_gets_one_side_platform() {
+        let g = layout(&station(0, 0), metro());
+        assert_eq!((g.tracks.len(), g.platforms.len()), (1, 1));
     }
 
     fn metro() -> &'static ModeParams {

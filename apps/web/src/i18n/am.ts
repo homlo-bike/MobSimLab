@@ -36,6 +36,7 @@ import { otherProjectsAm } from "./other-projects/am";
 import { storyAm } from "./story/am";
 import { layoutAm } from "./layout/am";
 import { simlabAm } from "./simlab/am";
+import { replayVehicleAm } from "./replay-vehicle/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -186,6 +187,8 @@ export const am: Messages = {
   "home.emptyCreate": "መስመሮችን መሳል እና መፈተን ለመጀመር ፕሮጀክት ይፍጠሩ።",
   "home.emptyViewer": "ከእርስዎ ጋር የተጋሩ ፕሮጀክቶች እዚህ ይታያሉ።",
   "home.duplicated": "ቅጂ ተሰርቷል፦ {name}",
+  "home.copying": "{name} በመቅዳት ላይ…",
+  "home.copyFailed": "{name} መቅዳት አልተቻለም፦ {reason}",
   "home.archivedNotice": "{name} በማህደር ተቀምጧል። በማህደር የተቀመጡ ስር ያግኙት።",
   "home.deletedNotice": "{name} ወደ መጣያ ተወስዷል።",
 
@@ -277,6 +280,8 @@ export const am: Messages = {
   "project.publicNote": "የሕዝብ ፕሮጀክት። የካርታ ውሂብ © የOpenStreetMap አበርካቾች፣ ODbL።",
   "project.notFound": "ፕሮጀክቱ አልተገኘም",
   "project.notFoundHint": "ተሰርዞ ሊሆን ይችላል፣ ወይም ከእንግዲህ መዳረሻ የለዎትም።",
+  "create.phone.title": "ትልቅ ስክሪን ያስፈልጋል",
+  "create.phone.hint": "በስልክ ላይ መሳል እና ማስተካከል አይገኙም። ፍጠርን ለመጠቀም ይህን ፕሮጀክት በታብሌት ወይም በኮምፒውተር ይክፈቱ።",
   "project.toHome": "ወደ ፕሮጀክቶች ተመለስ",
 
   "save.saved": "ተቀምጧል",
@@ -285,6 +290,8 @@ export const am: Messages = {
   "save.failed": "አልተቀመጠም፦ {error}",
   "session.staleToken": "ይህ ገጽ ክፍት ሆኖ ሳለ አገልጋዩ እንደገና ስለጀመረ ለውጦችዎ ከአሁን በኋላ አይቀመጡም። መስራት ለመቀጠል ገጹን እንደገና ይጫኑ።",
   "session.reload": "ገጹን እንደገና ጫን",
+  "update.ready": "ይህ ገጽ ክፍት እያለ MobSimLab ተዘምኗል። አዲሱን ስሪት ለመጠቀም ገጹን እንደገና ይጫኑ።",
+  "update.later": "በኋላ",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ?",
   "save.someone": "ሌላ ሰው",
@@ -326,7 +333,7 @@ export const am: Messages = {
   "create.noArea":
     "ገና የጥናት አካባቢ የለም። ለመስመር እቅድ እና ለተሳፋሪ ግምቶች መጀመሪያ መንገዶችን እና የሕዝብ ብዛትን ከ OpenStreetMap ያስገቡ።",
   "create.setArea": "አካባቢውን በ GIS ያዘጋጁ",
-  "create.chooseFirst": "ለመጀመር የመንገድ መስመር ወይም የሐዲድ መስመር ይምረጡ።",
+  "create.chooseFirst": "ለመጀመር ምን እንደሚሳሉ ይምረጡ።",
   "create.readOnlyTitle": "ለማየት ብቻ",
   "create.readOnly": "ይህን ፕሮጀክት ማየት ይችላሉ ነገር ግን መቀየር አይችሉም። ከባለቤቱ የአርታዒ መዳረሻ ይጠይቁ።",
 
@@ -660,6 +667,7 @@ export const am: Messages = {
   ...storyAm,
   ...layoutAm,
   ...simlabAm,
+  ...replayVehicleAm,
   ...demandSimpleAm,
   ...scenariosUiAm,
   ...prefsPagesAm,

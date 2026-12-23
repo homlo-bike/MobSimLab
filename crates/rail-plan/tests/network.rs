@@ -50,6 +50,8 @@ fn double(id: u32, a: (u32, Vec<usize>), b: (u32, Vec<usize>)) -> Track {
         lead_end_m: 30.0,
         radius_start_m: None,
         radius_end_m: None,
+        station_curve_start_m: None,
+        station_curve_end_m: None,
         directions: vec![],
         mode: None,
         storage_role: None,
@@ -76,6 +78,7 @@ fn crossover(id: u32, track: u32, s: f64) -> Switch {
         side: 1,
         direction: 1,
         flip: false,
+        pin: None,
     }
 }
 

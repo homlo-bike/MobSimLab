@@ -1,6 +1,5 @@
 import { outsideDrawings } from "../area/outside";
 import { type Map as MapLibreMap } from "maplibre-gl";
-import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { type MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
@@ -8,14 +7,7 @@ import type { MessageKey } from "../../i18n/messages";
 import { fetchStreetTile } from "../street-lines/engine";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
-import {
-  autoLeads,
-  turnoutFacingBranch,
-  newTrack,
-  stationPlaces,
-  type LeadRule,
-  type LocalConnection,
-} from "./doc";
+import { stationPlaces, type LeadRule, type LocalConnection } from "./doc";
 import { useKeptOpts } from "./keptOpts";
 import { type LinePaths } from "./linePaths";
 import {
@@ -25,53 +17,38 @@ import {
   type EditorState,
   sameAnchor,
   type Selection,
-  type Branch,
   branching,
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
 import { STATION_GROUPING_M } from "../naming/names";
 import { publishPlaces } from "../naming/registry";
-import { joinAtFreeEnds } from "./trackEnds";
-import { mergeAtFreeEnds, mergeTurnout } from "./merges";
-import {
-  RailPanel,
-  type NewStationOpts,
-  type NewSwitchOpts,
-  type NewTrackOpts,
-  type RailTool,
-} from "./RailPanel";
+import { RailPanel, type NewStationOpts, type NewSwitchOpts, type NewTrackOpts } from "./RailPanel";
 import { RailToolPalette } from "./RailToolPalette";
-import { addLine, removeLine, withLineTrains } from "./serviceLines";
+import { withLineTrains } from "./serviceLines";
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type {
   Anchor,
-  CrossingView,
   FeatureCollection,
-  IssueView,
   LonLat,
   Network,
   RailEngineLoader,
-  RailMode,
+  RailView,
   SwitchChoice,
-  Track,
   Level,
 } from "./types";
-import { editViewOf, joinSelected, remapSlips, type TrackEditResult } from "./trackEdit";
 import { markChecked } from "./takeover";
 import { OsmChangesSection } from "./OsmChangesSection";
 import { TakeoverPanel } from "./TakeoverPanel";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
-import { parallelCorners } from "./parallelBranch";
 import { useMapEditing } from "./useMapEditing";
-import { IssuePopover, useSelectCursor } from "./IssuePopover";
+import { IssuePopover } from "./IssuePopover";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights } from "./useTerrainHeights";
 import { type ConsoleKind, useConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
 import {
   HINTS,
-  inHand,
   likeLastTrack,
   NEW_STATION,
   NEW_SWITCH,
@@ -85,8 +62,10 @@ import { useRailTakeover } from "./useRailTakeover";
 import { useRailMapLayers } from "./useRailMapLayers";
 import { useRailPicking } from "./useRailPicking";
 import { useRailPublish } from "./useRailPublish";
+import { pinSwitches } from "./switchPins";
 import { useRailBuild, useRailEngine } from "./useRailBuild";
 import { useRailDrawing, useRailDrawingSaves } from "./useRailDrawing";
+import { useRailTools, useToolInHand } from "./useRailTools";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -164,8 +143,6 @@ interface Props {
   onBusy?: (busy: boolean) => void;
 }
 
-export type { Selection } from "./editorState";
-
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line
  * and track drawing mockup. The planner places stations, draws tracks between their connection
@@ -205,43 +182,23 @@ export function RailwayEditor({
   onBusy,
 }: Props) {
   const { t } = useI18n();
-  // Catalogue trains the project does not use (Project preferences → Vehicles).
-  const vehiclesOff = useVehiclesOff();
-  const { doc, setDoc, draft, setDraft, latestRef, pendingStub, planned, plannedRail, newMode } =
-    useRailDrawing({
-      initial,
-    });
-  const [cursor, setCursor] = useState<Cursor | null>(null);
-  // The tool opens with Select and move in hand, as every Create tool does, so a stray click on the map places
-  // nothing (Syria test, B075).
-  const [tool, setTool] = useState<RailTool>(() => {
-    // Split is used once, so it does not come back with the editor.
-    const kept = optsKey ? inHand.get(optsKey)?.tool : undefined;
-    return kept && kept !== "split" ? kept : "select";
+  const {
+    doc,
+    setDoc,
+    draft,
+    setDraft,
+    latestRef,
+    pendingStub,
+    pendingTurnout,
+    turnoutsDropped,
+    planned,
+    plannedRail,
+    newMode,
+  } = useRailDrawing({
+    initial,
   });
-  // Whether this editor takes over from one just closed by undo or redo (see `inHand`).
-  const resumed = useRef(!!optsKey && inHand.has(optsKey));
-  useEffect(() => {
-    if (!optsKey) return;
-    const kept: { tool: RailTool; open: number; mode?: RailMode } = inHand.get(optsKey) ?? {
-      tool: "select",
-      open: 0,
-    };
-    kept.open++;
-    inHand.set(optsKey, kept);
-    return () => {
-      kept.open--;
-      // Undo closes this editor and opens the next in one go; only a drawing nobody shows any more is forgotten.
-      setTimeout(() => {
-        if (kept.open === 0 && inHand.get(optsKey) === kept) inHand.delete(optsKey);
-      }, 0);
-    };
-  }, [optsKey]);
-  useEffect(() => {
-    const kept = optsKey ? inHand.get(optsKey) : undefined;
-    // The line tool works on the line being picked, which the next editor does not know.
-    if (kept) kept.tool = tool === "line" ? "select" : tool;
-  }, [optsKey, tool]);
+  const [cursor, setCursor] = useState<Cursor | null>(null);
+  const { tool, setTool, resumed } = useToolInHand(optsKey);
   const [sel, setSel] = useState<Selection | null>(null);
   // Remembered per project in this browser, so tracks drawn after a reload are like those before it.
   // Where this browser remembers nothing yet, new tracks are electrified like the track drawn last: in a
@@ -254,10 +211,6 @@ export function RailwayEditor({
     NEW_STATION,
   );
   const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
-  // The errors and warnings whose marker was clicked, and where.
-  const [issuesAt, setIssuesAt] = useState<{ issues: IssueView[]; at: { x: number; y: number } } | null>(
-    null,
-  );
   const [error, setError] = useState<string | null>(null);
   // What the tool says (how a station was named, what to do next) goes to the message console.
   const { post } = useMessageConsole();
@@ -273,6 +226,10 @@ export function RailwayEditor({
   useEffect(() => {
     if (afterHint) setNote(afterHint.text);
   }, [afterHint, setNote]);
+  // A new turnout removed because its branch was not drawn says so, after the hint of the tool that comes next.
+  useEffect(() => {
+    if (turnoutsDropped) setAfterHint({ text: tNow("rail.say.turnoutRemoved") });
+  }, [turnoutsDropped]);
   const [picking, setPicking] = useState<string | null>(null);
 
   const { engine, ready, loadedTiles } = useRailEngine({ loadEngine, optsKey, setError });
@@ -293,7 +250,7 @@ export function RailwayEditor({
     tiles: loadedTiles,
   });
 
-  const { holding, released, hold } = useRailDrawingSaves({
+  const { holding, released, hold, keepQuiet } = useRailDrawingSaves({
     map,
     doc,
     draft,
@@ -341,6 +298,22 @@ export function RailwayEditor({
     return { doc: { ...withTrains, tracks: [...doc.tracks, { ...draft, end }] }, draftId: draft.id };
   }, [doc, withTrains, draft, cursor]);
 
+  // Each switch pinned where the full build put it, so that a later change to its track's curves leaves it there
+  // (switchPins.ts); only when the build is of the drawing as it stands, and saved with the next change.
+  const pinBuilt = useCallback(
+    (built: Network, v: RailView) => {
+      const now = latestRef.current?.doc;
+      if (!now || latestRef.current?.draft || holding.current) return;
+      if (built.switches !== now.switches || built.tracks !== now.tracks || built.stations !== now.stations)
+        return;
+      const pinned = pinSwitches(now, v);
+      if (pinned === now) return;
+      setDoc(pinned);
+      // What `setDoc` keeps (it may give the ids anew) is what is not saved for this alone.
+      if (latestRef.current?.doc) keepQuiet(latestRef.current.doc);
+    },
+    [latestRef, holding, keepQuiet, setDoc],
+  );
   const { view, checking, lastView, drawnView, loadAllTerrain } = useRailBuild({
     map,
     engine,
@@ -359,6 +332,7 @@ export function RailwayEditor({
     initial,
     resumed,
     onTopologyChange,
+    onFullBuild: pinBuilt,
   });
 
   const { published, publication, linesStale, networkIssues, networkCheck, publish } = useRailPublish({
@@ -462,100 +436,43 @@ export function RailwayEditor({
     stationGroupingM,
   };
   const latest = latestRef as MutableRefObject<EditorState>;
-  // Slips name the crossing they sit in, and a crossing's id names its tracks: after a split, a join or two single
-  // tracks, each slip goes to the crossing at its place once the next build is back.
-  const slipsBefore = useRef<CrossingView[] | null>(null);
-  const editTracks = useCallback(
-    (r: TrackEditResult, done: (ids: number[]) => string) => {
-      if ("error" in r) return say(tNow(r.error));
-      const v = latest.current.view;
-      if (r.doc.slips?.length && v) slipsBefore.current = v.crossings;
-      setDoc(r.doc);
-      setSel({ id: r.ids[0]! });
-      setNote(done(r.ids), "tool");
-    },
-    [say, setDoc, setNote, latest],
-  );
-  useEffect(() => {
-    const before = slipsBefore.current;
-    const d = latest.current.doc;
-    if (!before || !view || !d) return;
-    slipsBefore.current = null;
-    const next = remapSlips(d, before, view.crossings, local);
-    if (next !== d) setDoc(next);
-  }, [view, local, setDoc, latest]);
-  // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
-  const branchOf = useRef<Branch | null>(null);
-
-  const startDraft = useCallback(
-    (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
-      const o = latest.current.trackOpts;
-      setDraft(newTrack(d, start, { ...o, level, tracks }));
-      setCursor(null);
-      setSel(null);
-    },
-    [setDraft, latest],
-  );
-
-  const finishDraft = useCallback(
-    (end: Anchor | null): number | null => {
-      const { draft: dr, doc: d } = latest.current;
-      if (!dr || !d) return null;
-      // A track from a connection straight back to itself has no length: keep drawing instead (a click near a
-      // new turnout ended its branch on the leg it had just started from; Syria test run, B037).
-      if (end && end.type !== "free" && dr.points.length === 0 && sameAnchor(end, dr.start)) return null;
-      let t: Track = { ...dr, end };
-      if (!end) {
-        const last = t.points[t.points.length - 1];
-        if (!last) {
-          setDraft(null);
-          return null;
-        }
-        t = {
-          ...t,
-          points: t.points.slice(0, -1),
-          end: { type: "free", x: last.x, y: last.y, level: last.level ?? t.level },
-        };
-      }
-      // A branch from a turnout to a station keeps beside the main line where it curves (O65).
-      if (!t.points.length)
-        t = {
-          ...t,
-          points: parallelCorners(d, t, (a) => (a.type === "free" ? [a.x, a.y] : (connLocal(a)?.p ?? null))),
-        };
-      const endC = t.end && t.end.type !== "free" ? connLocal(t.end) : null;
-      // A new turnout faces the way its branch goes.
-      const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
-      t = autoLeads(t, startC, endC, null, minLead);
-      // Snapped to the free end of a drawn track: the two become one connected track, or, with the other number
-      // of tracks, meet in a merge.
-      const [joined, id] = joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
-        anchorAt: (a) => connLocal(a)?.p ?? null,
-        radiusM: lastView.current?.params.recommended_radius_m ?? 0,
-      });
-      // The track is drawn: its station stub stays.
-      pendingStub.current = null;
-      setDoc(mergeAtFreeEnds(joined, id, (x) => mergeTurnout(lastView.current, x, joined)));
-      setDraft(null);
-      setCursor(null);
-      // Stay in the track tool, ready for the next track.
-      setSel(null);
-      return id;
-    },
-    [connLocal, minLead, setDoc, setDraft, lastView, latest, pendingStub],
-  );
-
-  const showIssues = useCallback(
-    (ns: number[], at: { x: number; y: number }) => {
-      const all = latest.current.view?.issues ?? [];
-      const issues = ns.flatMap((n) => (all[n] ? [all[n]] : []));
-      setIssuesAt(issues.length ? { issues, at } : null);
-    },
-    [latest],
-  );
-  const closeIssues = useCallback(() => setIssuesAt(null), []);
-  useEffect(() => setIssuesAt(null), [tool]);
-  useSelectCursor(map, tool === "select");
+  const {
+    editTracks,
+    branchOf,
+    startDraft,
+    finishDraft,
+    showIssues,
+    issuesAt,
+    closeIssues,
+    selectedTracks,
+    joinTracksSelected,
+    changeTool,
+    toolChange,
+    finishLine,
+    pickFor,
+  } = useRailTools({
+    map,
+    tool,
+    setTool,
+    doc,
+    view,
+    sel,
+    picking,
+    setPicking,
+    latest,
+    local,
+    lastView,
+    connLocal,
+    minLead,
+    setDoc,
+    setDraft,
+    setSel,
+    setCursor,
+    setNote,
+    say,
+    pendingStub,
+    setAfterHint,
+  });
 
   useMapEditing({
     map,
@@ -582,6 +499,7 @@ export function RailwayEditor({
     pxToM,
     showIssues,
     branchOf,
+    pendingTurnout,
     editTracks,
     local,
   });
@@ -605,79 +523,6 @@ export function RailwayEditor({
 
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
-  // The tracks selected, for Split and Join.
-  const selectedTracks =
-    sel && doc ? [sel.id, ...(sel.more ?? [])].filter((id) => doc.tracks.some((x) => x.id === id)) : [];
-  /** Purpose: Join: merge the selected tracks connected end to end into one track (one track: with its neighbours). */
-  const joinTracksSelected = () => {
-    const now = latest.current;
-    if (!now.doc || !now.view || !selectedTracks.length) return;
-    editTracks(joinSelected(now.doc, editViewOf(now.view), selectedTracks, local), ([a]) =>
-      tNow("layout.rail.joined", { a: a! }),
-    );
-  };
-  const changeTool = (t: RailTool) => {
-    // Leaving the track tool keeps what was drawn: the track ends at its last point (a click on the tool
-    // palette while drawing used to drop it without a word). Escape is the way to discard it.
-    if (t !== "track") {
-      // Said, so a click meant for the map under the palette does not end the track unnoticed.
-      // After the new tool's hint, as the newest line in Messages: posted at once, it sat under the hint and was
-      // missed (retest 14 Dec, O03).
-      if (latest.current.draft?.points.length) setAfterHint({ text: tNow("rail.say.trackFinished") });
-      finishDraft(null);
-    }
-    // A tool that places something shows its own settings, not the element selected before.
-    if (t !== "select" && t !== "split" && t !== tool) setSel(null);
-    if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
-    if (t !== "line" && dropEmptyLine()) setNote(tNow("rail.line.notKept"));
-    setTool(t);
-  };
-  /** Purpose: start a new line with its stops still to pick, and the line tool to pick them. */
-  const newLine = () => {
-    const d0 = latest.current.doc;
-    if (!d0) return;
-    const [d, id] = addLine(d0, (view?.params.platform_length_m ?? 120) - 5, {
-      empty: true,
-      vehiclesOff,
-      electrification: view?.params.electrification,
-      view,
-    });
-    setDoc(d);
-    setDraft(null);
-    setCursor(null);
-    setPicking(id);
-    setSel(null);
-    setNote(tNow("rail.pick.start"), "tool");
-    setTool("line");
-  };
-  /**
-   * Purpose: stop picking; a line left with fewer than two stops is not kept (a line needs two stations, Homlo
-   * 14 Dec). Output: whether a line with one stop was dropped, for the note that says so.
-   */
-  const dropEmptyLine = (): boolean => {
-    const { doc: d, picking: id } = latest.current;
-    const line = id ? d?.lines?.find((l) => l.id === id) : null;
-    setPicking(null);
-    if (!d || !line || line.stations.length >= 2) return false;
-    setDoc(removeLine(d, line.id));
-    return line.stations.length === 1;
-  };
-  const toolChange = useRef(changeTool);
-  toolChange.current = changeTool;
-  /** Purpose: stop picking stops; the line stays open in the panel. */
-  const finishLine = () => {
-    setNote(dropEmptyLine() ? tNow("rail.line.notKept") : null);
-    setTool("select");
-  };
-  /** Purpose: pick more stops for an existing line (they are added after its last stop). */
-  const pickFor = (id: string | null) => {
-    if (!id) return finishLine();
-    setDraft(null);
-    setCursor(null);
-    setPicking(id);
-    setTool("line");
-  };
-
   useEditorKeys({
     latest,
     setDoc,
@@ -690,6 +535,7 @@ export function RailwayEditor({
     anchorAt,
     toolChange,
     branchOf,
+    pendingTurnout,
   });
 
   const panelActions = useRailPanelActions({

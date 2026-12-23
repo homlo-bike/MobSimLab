@@ -3,7 +3,8 @@ import { get, send } from "../../session/api";
 /**
  * Objects a comment can be on (apps/api/src/comments/comments.service.ts). The last three are placed on the map:
  * a map pin, an OpenStreetMap street (id: the way id) and a junction (id: its OSM node ids, smallest first, joined
- * by commas); their threads keep the point they are at.
+ * by commas); their threads keep the point they are at. A simulation of the Sim Lab (`simulation-run`, the run's
+ * id) has its threads on its page; they are deleted with the run.
  */
 export type CommentObjectType =
   | "station"
@@ -15,7 +16,8 @@ export type CommentObjectType =
   | "depot"
   | "map-pin"
   | "street"
-  | "junction";
+  | "junction"
+  | "simulation-run";
 
 /** Objects placed on the map: a new thread on one sends the point it is at. */
 export const PLACED_TYPES: readonly CommentObjectType[] = ["map-pin", "street", "junction"];
@@ -95,6 +97,8 @@ export function projectComments(projectId: string, csrf: string) {
       /** A new map pin, street or junction thread: where it is (a pin's id is made by the server). */
       at?: CommentPoint;
       label?: string;
+      /** The draft's key: sending it again with the same key gives back the comment already saved. */
+      requestKey?: string;
     }) => send<{ comment: ProjectComment }>("POST", base, csrf, body).then((r) => r.comment),
     edit: (id: string, body: string, mentions?: CommentMentions) =>
       send<{ comment: ProjectComment }>("PATCH", one(id), csrf, {

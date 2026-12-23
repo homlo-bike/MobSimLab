@@ -34,6 +34,26 @@
       "wp-de-siemens-mireo"
     ]
   },
+  "height": {
+    "value": 4.22,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-mireo-plus-b-ortenau-data-sheet"
+    ],
+    "rationale": "Scaled from the side elevation in the Siemens data sheet against its 46,560 mm length over couplers: top of the roof battery and equipment housings 4.22 m above rail (body roof 3.57 m). The sheet gives no height in figures."
+  },
+  "weightEmpty": {
+    "value": 93,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-siemens-mireo"
+    ],
+    "rationale": "No manufacturer or operator figure found; German Wikipedia infobox gives 93 t empty mass for the two-car Mireo Plus B (Siemens sheets give only axle load < 20 t)."
+  },
   "floorHeight": {
     "value": 610,
     "unit": "mm",
@@ -62,6 +82,20 @@
     "sources": [
       "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
     ]
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 13 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.119, Siemens Class 717 (6-car) 0.099, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.086, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 0.099, Alstom Coradia LINT 41 (erixx (2-car)) 0.048, CAF Class 195/0 (2-car) 0.083, CAF Class 195/1 (3-car) 0.084, CAF Class 331/1 (4-car) 0.084, CRRC CRH6A (8-car (4M4T)) 0.079, Stadler FLIRT Akku (NAH.SH 2-car) 0.044, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 0.077) times this vehicle's 46.56 m; the range uses the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 6,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 120,
@@ -98,6 +132,20 @@
     "low": 16.2,
     "central": 24.2,
     "high": 32.3,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "topSpeed": {
@@ -180,10 +228,41 @@
       "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
     ]
   },
+  "costRecords": [
+    {
+      "item": "20 two-car Mireo Plus B battery EMUs for the Ortenau network (SFBW)",
+      "value": 77000000,
+      "currency": "EUR",
+      "priceBaseYear": 2020,
+      "region": "Germany",
+      "note": "About EUR 77 million for the March 2020 order of 20 trains, including energy costs and 29.5 years of maintenance by Siemens; seven more units were called off later (27 in total). Not a per-train price. No manufacturer figure found: Siemens sheets and releases (assets.new.siemens.com) confirm 20 then 27 trains but give no value.",
+      "sources": [
+        "wp-de-siemens-mireo"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_mireo-plus-b-ortenau.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: Mireo cab: tall, rounded nose that bulges forward at the coupler and leans back in one convex curve to a cab roof level with the roof housings; large dark windscreen wrapping round the nose; crew door with a window right behind each cab; two-car articulated unit on a Jacobs bogie (Bo'2'Bo'), gangway bellows over it; raised floor over the bogies with the side windows set higher there, low floor (610 mm) between, with the body's lower edge dropping between the bogies; three double sliding doors per side: one on car 1, two on car 2; long battery and equipment housings along the roof, single-arm pantograph over the Jacobs bogie end of car 1; underfloor equipment boxes under the raised-floor ends. Measured from the side elevation in Siemens Mobility's Mireo Plus B Ortenau data sheet against its 46,560 mm length over couplers: car division at the Jacobs bogie, bogie positions, doors, windows, floor levels, nose profile, roof housings and pantograph. Height 4.22 m is the top of the roof housings on that elevation. Wheelbases are rounded from the elevation. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0a451202-2be4-485d-a736-974d74263e63/siemens-mobility-mireo-plus-b-mireo-plus-h-en.pdf",
+      "https://de.wikipedia.org/wiki/Siemens_Mireo",
+      "https://www.flickr.com/search/?text=Mireo%20Plus%20B%20563"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Battery-electric two-car EMU (Bo'2'Bo'), 15 kV AC plus LTO traction battery. Entrance height 610 mm; max. axle load given as below 20 t. Range: up to 80 km per the Siemens platform sheet; up to 120 km quoted elsewhere. Width 2.808 m is the Mireo platform value. No standing places are published, so the vehicle stays a draft.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

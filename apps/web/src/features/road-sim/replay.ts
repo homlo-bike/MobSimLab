@@ -6,7 +6,8 @@
  * or parked in its depot. Between two frames the position is interpolated, through the points it passed (`via`)
  * where the replay has them; a vehicle not yet out stands at its
  * depot slot, and one back in the depot at the slot it parked in, and it drives between the slot and its track,
- * so no vehicle appears or disappears on the map. Background cars are not in the replay.
+ * so no vehicle appears or disappears on the map, except the railway's trams, which come onto the streets from
+ * their own track and go back to it (`withTrams`). Background cars are not in the replay.
  * Replays of runs made before the stops were recorded have no service times: their vehicles keep their line's
  * colour.
  */
@@ -102,22 +103,39 @@ export interface VehicleAt {
 const STOP_LAST = 2;
 
 /**
- * Purpose: whether a vehicle is in service at time `t`, and how late it is, from its stops (`st`): in service
- * from reaching the first stop of its first trip until leaving the first stop after its last trip. The delay is
- * that of its last departure, or, once the planned departure of the stop it is heading to or standing at has
- * passed, the time since then if that is more. Null without stops.
+ * Purpose: how many numbers each call takes in the replay's vehicles' `st`: five in a replay with a stop table
+ * (the fifth is the call's stop), four in a replay made before stops were recorded.
  */
-export function serviceAt(st: readonly number[] | undefined, t: number): VehicleAt["service"] {
-  const n = st ? Math.floor(st.length / 4) : 0;
+export function callStride(r: Pick<Replay, "stops">): 4 | 5 {
+  return Array.isArray(r.stops) ? 5 : 4;
+}
+
+/**
+ * Purpose: whether a vehicle is in service at time `t`, and how late it is, from its stops (`st`, `stride`
+ * numbers per stop: `callStride`): in service from reaching the first stop of its first trip until leaving the
+ * first stop after its last trip. The delay is that of its last departure, or, once the planned departure of the
+ * stop it is heading to or standing at has passed, the time since then if that is more. A stop it has no times
+ * for while a later stop has been reached (missing from the stop log) does not count. Null without stops.
+ */
+export function serviceAt(
+  st: readonly number[] | undefined,
+  t: number,
+  stride: 4 | 5 = 4,
+): VehicleAt["service"] {
+  const n = st ? Math.floor(st.length / stride) : 0;
   if (!st || n === 0) return null;
   const start = st[1]!;
   if (start < 0 || t < start) return { in_service: false, delay_s: 0 };
+  let reached = -1;
+  for (let i = 0; i < n; i++) if (st[i * stride + 1]! >= 0 && st[i * stride + 1]! <= t) reached = i;
   let delay = 0;
   for (let i = 0; i < n; i++) {
-    const planned = st[i * 4]!;
-    const left = st[i * 4 + 2]!;
+    const o = i * stride;
+    const planned = st[o]!;
+    const left = st[o + 2]!;
+    if (left < 0 && st[o + 1]! < 0 && i < reached) continue;
     if (left >= 0 && left <= t) {
-      if (st[i * 4 + 3] === STOP_LAST) return { in_service: false, delay_s: 0 };
+      if (st[o + 3] === STOP_LAST) return { in_service: false, delay_s: 0 };
       delay = left - planned;
     } else {
       delay = Math.max(delay, t - planned);
@@ -171,6 +189,53 @@ function alongCorners(flat: readonly number[], w: number): { at: LonLat; heading
   return null;
 }
 
+/** Colour of the railway's trams in the replay (the railway's lines have no colour in the road run). */
+export const TRAM_COLOR = "#7c3aed";
+
+/**
+ * Purpose: the replay with the railway's trams on the streets (`trams`) as lines and vehicles like the street
+ * lines', so the map, the pop-ups and the picks treat them alike. Each tram line is a line of mode `tram` after
+ * the street lines; each stay of a tram on a street is a vehicle drawn only while there (`only_on_track`): it
+ * comes from the railway's own track and goes back to it, so a tram's number counts its stays on streets, not
+ * the trams (one tram on two stretches has two numbers). The result has no `trams` left, so it is applied once.
+ * A replay without trams is returned as it is.
+ */
+export function withTrams(r: Replay): Replay {
+  if (!r.trams?.length) return r;
+  const { trams, ...rest } = r;
+  const first = r.lines.reduce((m, l) => Math.max(m, l.index + 1), 0);
+  const names = [...new Set(r.trams.map((x) => x.line))];
+  const index = new Map(names.map((n, i) => [n, first + i]));
+  const count = new Map<string, number>();
+  return {
+    ...rest,
+    lines: [
+      ...r.lines,
+      ...names.map((name) => ({ index: index.get(name)!, name, color: TRAM_COLOR, mode: "tram" })),
+    ],
+    vehicles: [
+      ...r.vehicles,
+      ...trams.map((x, i) => {
+        const number = (count.get(x.line) ?? 0) + 1;
+        count.set(x.line, number);
+        const s: number[] = [];
+        for (let k = 0; k + 3 < x.s.length; k += 4)
+          s.push(x.s[k]!, x.s[k + 1]!, x.s[k + 2]!, x.s[k + 3]!, -1);
+        return {
+          id: `tram:${i}`,
+          line: index.get(x.line)!,
+          number,
+          slot_out: null,
+          slot_in: null,
+          f0: x.f0,
+          s,
+          only_on_track: true,
+        };
+      }),
+    ],
+  };
+}
+
 /** Purpose: the first and last second the replay covers. */
 export function replaySpan(r: Replay): [number, number] {
   return [r.begin, r.begin + Math.max(0, r.frames - 1) * r.frame_s];
@@ -186,9 +251,10 @@ export function replaySpan(r: Replay): [number, number] {
 export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
   const out: VehicleAt[] = [];
   const f = (t - r.begin) / r.frame_s;
+  const stride = callStride(r);
   for (const v of r.vehicles) {
     const n = Math.floor(v.s.length / 5);
-    const base = { id: v.id, line: v.line, number: v.number, service: serviceAt(v.st, t) };
+    const base = { id: v.id, line: v.line, number: v.number, service: serviceAt(v.st, t, stride) };
     const s = v.s;
     /** The vehicle's place at sample i (from its first frame), standing. */
     const still = (i: number, parked: boolean): VehicleAt => ({
@@ -220,6 +286,8 @@ export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
       if (v.slot_out) out.push(atSlot(v.slot_out, null));
       continue;
     }
+    // A tram on a street is there only while on its track.
+    if (v.only_on_track && (f < v.f0 || f > v.f0 + n - 1)) continue;
     if (f < v.f0) {
       // Not out yet: parked at its slot, and out of it over the frame before its first.
       if (!v.slot_out) out.push(still(0, true));

@@ -474,7 +474,7 @@ export const editorsRu = {
   "rail.hint.turnout":
     "Нажмите на путь, чтобы поставить стрелку (двойное ответвление на двухпутном участке), затем нарисуйте ответвление.",
   "rail.hint.branch":
-    "Теперь нарисуйте ответвление новой стрелки: щёлкайте, куда оно идёт, двойной щелчок завершает. Щелчок по тому же пути ставит ещё одну стрелку; Esc оставляет стрелку без ответвления.",
+    "Теперь нарисуйте ответвление новой стрелки: щёлкайте, куда оно идёт, двойной щелчок завершает. Щелчок по тому же пути переносит стрелку туда; Esc убирает стрелку.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -538,6 +538,7 @@ export const editorsRu = {
   "rail.say.missedStationEnd":
     "Нажмите точно на конец станции, чтобы присоединить к нему путь. Приблизьте карту, если в концы трудно попасть.",
   "rail.say.trackFinished": "Нарисованный до сих пор путь сохранён, так как выбран другой инструмент.",
+  "rail.say.turnoutRemoved": "Новая стрелка убрана, так как её ответвление не нарисовано.",
   "rail.say.clickTrackSignal":
     "Нажмите на путь, станционный путь или ветвь стрелки, чтобы поставить светофор.",
   "rail.signalsReset": "Светофоры возвращены к созданным по проекту.",
@@ -551,9 +552,9 @@ export const editorsRu = {
   "rail.handle.bend": "Изгиб",
   "rail.handle.bendHint": "Тяните вбок. Двойное касание выпрямляет.",
   "rail.handle.endParallel": "Конец: параллельный",
-  "rail.handle.endParallelHint": "Коснитесь, чтобы сузить",
+  "rail.handle.endParallelHint": "Тяните, чтобы сузить",
   "rail.handle.endTaper": "Конец: сужен",
-  "rail.handle.endTaperHint": "Коснитесь для параллельного. Тяните для длины.",
+  "rail.handle.endTaperHint": "Тяните для длины",
   "rail.grip.radius": "R {radius} м",
   "rail.grip.taper": "Сужение {length} м",
   "rail.shape": "Форма",
@@ -669,7 +670,10 @@ export const editorsRu = {
   "rail.edit.splitInSwitch": "Путь нельзя разделить ближе 5 м к стрелке или съезду.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Рядом с местом щелчка нет прямой или кривой постоянного радиуса достаточной длины для станции.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Станция размещена в {m} м от места щелчка, где она помещается.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Путь нельзя разделить ближе 5 м к однопутному участку.",
   "rail.edit.joinNoEnds": "Эти пути не сходятся концами.",
@@ -1260,6 +1264,7 @@ export const editorsRu = {
   "schematic.row.level": "Уровень",
   "schematic.row.elevationLoading": "Загрузка высот рельефа…",
   "schematic.row.elevationNone": "Высоты рельефа здесь недоступны.",
+  "schematic.row.elevationWater": "Линия на всём пути идёт по воде, поэтому рельеф не показывается.",
   "schematic.timeNote": "Минуты над линией: расчётное время в пути между остановками, без стоянки.",
   "schematic.openStrip": "Открыть схему линии {line}",
   "schematic.popup.stops": "Остановки",
@@ -1592,6 +1597,9 @@ export const editorsRu = {
   "cable.lineSpeed": "Скорость каната (м/с)",
   "cable.longestSpan": "Наибольший пролёт (м)",
   "cable.cabinInterval": "Интервал кабин (с)",
+  "cable.cabinModel": "Кабина",
+  "cable.cabinTypical": "Типовая кабина этой системы",
+  "cable.cabinFacts": "{places} мест · скорость каната до {speed} м/с",
   "cable.departureEvery": "Отправление каждые",
   "cable.cabinEvery": "Кабина каждые",
   "cable.cabins": "Кабины",
@@ -1704,6 +1712,10 @@ export const editorsRu = {
   "ferry.finishZone": "Завершить зону",
   "ferry.cancel": "Отмена",
   "ferry.vessel": "Тип судна",
+  "ferry.vesselModel": "Судно",
+  "ferry.vesselTypical": "Типовое судно этого типа",
+  "ferry.vesselFacts": "{pax} пасс. · {kn} уз",
+  "ferry.vesselDepth": "осадка {draught} м · высота над водой {air} м",
   "ferry.every": "Каждые (мин)",
   "ferry.speed": "Эксплуатационная скорость (уз)",
   "ferry.layover": "Стоянка на конечных (мин)",
@@ -2022,6 +2034,8 @@ export const editorsRu = {
   "capacity.eachWay": "{n} поездов/ч в каждую сторону",
   "capacity.used": "Занятая пропускная способность",
   "capacity.usedHint": "перегон {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Больше 100 %: запланированным поездам нужно больше путевого времени, чем есть у линии за час.",
   "capacity.terminal": "конечная",
   "capacity.room": "Место для (оценка)",
   "capacity.roomValue": "{n} поездов/ч",
@@ -2169,8 +2183,10 @@ export const editorsRu = {
   "suggest.computing": "Набросок линий…",
   "suggest.fromDemand":
     "По расчёту спроса от {date}: поездки между зонами, которые общественный транспорт обслуживает плохо.",
+  "suggest.fromSimulation":
+    "По моделированию от {date}: поездки между зонами, которые общественный транспорт обслуживает плохо.",
   "suggest.fromEstimate":
-    "Оценка, без калибровки: нет завершённого расчёта спроса с центрами зон, поэтому поездки распределяются по местам проживания в пределах {area}. Расчёт спроса (раздел «Спрос») даёт лучшие наброски.",
+    "Оценка, без калибровки: нет ни полного моделирования, ни расчёта спроса с центрами зон, поэтому поездки распределяются по местам проживания в пределах {area}. Полное моделирование с шагом «Пассажиропоток» даёт лучшие наброски.",
   "suggest.areaProject": "района проекта",
   "suggest.areaView": "вида карты",
   "suggest.noArea": "Нет района для анализа: нарисуйте район проекта или сдвиньте карту.",

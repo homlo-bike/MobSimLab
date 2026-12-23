@@ -432,7 +432,7 @@ export const editorsSw = {
   "rail.hint.turnout":
     "Bofya kwenye reli kuweka swichi (makutano mawili kwenye reli mbili), kisha chora tawi.",
   "rail.hint.branch":
-    "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha kingine; Esc huacha kibadilisha bila tawi.",
+    "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha hapo badala yake; Esc hukiondoa.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -493,6 +493,7 @@ export const editorsSw = {
   "rail.say.missedStationEnd":
     "Bofya hasa kwenye mwisho wa stesheni ili kuunganisha reli hapo. Kuza ramani ikiwa ni vigumu kugusa ncha.",
   "rail.say.trackFinished": "Njia iliyochorwa hadi sasa imehifadhiwa, kwa sababu zana nyingine imechaguliwa.",
+  "rail.say.turnoutRemoved": "Kibadilisha njia kipya kimeondolewa, kwa sababu tawi lake halikuchorwa.",
   "rail.say.clickTrackSignal": "Bofya kwenye reli, reli ya stesheni au tawi la swichi kuweka ishara.",
   "rail.signalsReset": "Ishara zimerudishwa kwa zile zilizotengenezwa kutoka kwenye usanifu.",
   "rail.noiseFlows": "Treni kwa saa kwenye kila reli (huduma ya mfano hadi njia za reli zichorwe)",
@@ -505,9 +506,9 @@ export const editorsSw = {
   "rail.handle.bend": "Pinda",
   "rail.handle.bendHint": "Buruta pembeni. Gusa mara mbili kunyoosha.",
   "rail.handle.endParallel": "Mwisho: sambamba",
-  "rail.handle.endParallelHint": "Gusa kupunguza upana",
+  "rail.handle.endParallelHint": "Buruta kupunguza upana",
   "rail.handle.endTaper": "Mwisho: umepunguzwa",
-  "rail.handle.endTaperHint": "Gusa kwa sambamba. Buruta kwa urefu.",
+  "rail.handle.endTaperHint": "Buruta kwa urefu",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Upunguzaji {length} m",
   "rail.shape": "Umbo",
@@ -624,7 +625,10 @@ export const editorsSw = {
   "rail.edit.splitInSwitch": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa swichi au kivuko.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Karibu na ulipobofya hakuna sehemu iliyonyooka au mkunjo thabiti mrefu wa kutosha kwa kituo.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Kituo kimewekwa mita {m} kutoka ulipobofya, mahali kinapotosha.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa sehemu ya njia moja.",
   "rail.edit.joinNoEnds": "Njia hizi hazikutani ncha kwa ncha.",
@@ -1210,6 +1214,8 @@ export const editorsSw = {
   "schematic.row.level": "Kiwango",
   "schematic.row.elevationLoading": "Inapakia vimo vya ardhi…",
   "schematic.row.elevationNone": "Vimo vya ardhi havipatikani hapa.",
+  "schematic.row.elevationWater":
+    "Njia hii inapita juu ya maji njia yote, kwa hiyo hakuna ardhi ya kuonyesha.",
   "schematic.timeNote":
     "Dakika juu ya mstari: muda unaokadiriwa wa safari kati ya vituo, bila muda wa kusimama.",
   "schematic.openStrip": "Fungua ramani ya mstari {line}",
@@ -1537,6 +1543,9 @@ export const editorsSw = {
   "cable.lineSpeed": "Kasi ya kamba (m/s)",
   "cable.longestSpan": "Upana mrefu zaidi kati ya minara (m)",
   "cable.cabinInterval": "Muda kati ya vyumba (s)",
+  "cable.cabinModel": "Chumba",
+  "cable.cabinTypical": "Chumba cha kawaida cha mfumo huu",
+  "cable.cabinFacts": "Abiria {places} · kasi ya kamba hadi {speed} m/s",
   "cable.departureEvery": "Kuondoka kila",
   "cable.cabinEvery": "Chumba kila",
   "cable.cabins": "Vyumba",
@@ -1644,6 +1653,10 @@ export const editorsSw = {
   "ferry.finishZone": "Maliza eneo",
   "ferry.cancel": "Ghairi",
   "ferry.vessel": "Aina ya chombo",
+  "ferry.vesselModel": "Chombo",
+  "ferry.vesselTypical": "Chombo cha kawaida cha aina hii",
+  "ferry.vesselFacts": "Abiria {pax} · {kn} kn",
+  "ferry.vesselDepth": "kina cha kuzama {draught} m · urefu juu ya maji {air} m",
   "ferry.every": "Kila (dak)",
   "ferry.speed": "Kasi ya huduma (knoti)",
   "ferry.layover": "Mapumziko mwisho (dak)",
@@ -1960,6 +1973,8 @@ export const editorsSw = {
   "capacity.eachWay": "treni {n}/saa kila upande",
   "capacity.used": "Uwezo uliotumika",
   "capacity.usedHint": "njia {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Zaidi ya 100 %: treni zilizopangwa zinahitaji muda wa reli zaidi ya ule njia inao kwa saa moja.",
   "capacity.terminal": "kituo cha mwisho",
   "capacity.room": "Nafasi ya (makadirio)",
   "capacity.roomValue": "treni {n}/saa",
@@ -2107,8 +2122,10 @@ export const editorsSw = {
   "suggest.computing": "Inachora rasimu za njia…",
   "suggest.fromDemand":
     "Kutoka uendeshaji wa mahitaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
+  "suggest.fromSimulation":
+    "Kutoka uigaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
   "suggest.fromEstimate":
-    "Makadirio, hayajasawazishwa: hakuna uendeshaji wa mahitaji uliokamilika wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uendeshaji wa mahitaji (sehemu ya Mahitaji) hutoa rasimu bora zaidi.",
+    'Makadirio, hayajasawazishwa: hakuna uigaji kamili wala uendeshaji wa mahitaji wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uigaji kamili na "Idadi ya abiria" hutoa rasimu bora zaidi.',
   "suggest.areaProject": "eneo la mradi",
   "suggest.areaView": "mwonekano wa ramani",
   "suggest.noArea": "Hakuna eneo la kuangalia: chora eneo la mradi au sogeza ramani.",

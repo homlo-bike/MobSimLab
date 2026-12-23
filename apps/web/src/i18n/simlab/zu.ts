@@ -19,6 +19,18 @@ export const simlabZu: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Umthamo, {period}",
   "simlab.step.road": "Isikhathi esiphezulu somgwaqo, {peak}",
   "simlab.step.ridership": "Inani yabagibeli",
+  "simlab.step.ferry": "Izikebhe, {period}",
+  "simlab.ferry.roundTrip": "Umjikelezo ophelele",
+  "simlab.ferry.trips": "Uhambo olu-{n} esikhathini",
+  "simlab.ferry.vessels": "Imikhumbi",
+  "simlab.ferry.berthWaits": "Ukulinda indawo yokumisa",
+  "simlab.ferry.berthWaitsHint": "ngokugijima ngakunye, imizuzu engu-{min} isiyonke",
+  "simlab.ferry.pierWaits":
+    "{pier}: ukulinda okungu-{waits} ngokugijima ngakunye, imizuzu engu-{min} isiyonke (izindawo zokumisa: {berths}).",
+  "simlab.ferry.left":
+    "Ngemuva kwesikhathi, imikhumbi isephuze ngemizuzu engu-{min} ngokwesilinganiso: ukuma emaphethelweni kufushane kakhulu ukuthi ibambe.",
+  "simlab.ferry.method":
+    "Umzila ngamunye wesikebhe wagijimiswa izikhathi ezingu-{runs} nokusuka okwephuzile kokuhlolwa kwesitimela; ukusuka okwephuze ngaphezu kuka-{late} kubalwa njengokwephuzile. Umkhumbi ulinda ngaphandle uma zonke izindawo zokumisa zigcwele. Imizila eyabelana ngechweba ngayinye inezindawo zalo.",
   "simlab.ridership.full":
     "Uhambo olu-{trips} ngosuku, olu-{transit} kulo ngezokuthutha zomphakathi (izindawo ezingu-{zones}).",
   "simlab.ridership.quick":
@@ -31,6 +43,9 @@ export const simlabZu: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Qhubeka",
   "simlab.saved": "Ukulingisa okugciniwe",
   "simlab.none": "Akukho kulingisa okugciniwe okwamanje.",
+  "simlab.tag": "Isimo: {name}",
+  "simlab.tagHidden":
+    "Imephu ayikwazi ukushintshela esimweni salokhu kulingisa, {name}: sigcinwe kumqulu noma sisusiwe.",
   "simlab.status.paused": "Kumiswe okwesikhashana",
   "simlab.stopFirst": "Kumise kuqala",
   "simlab.replay": "Ukudlala futhi",

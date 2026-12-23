@@ -36,6 +36,7 @@ import { otherProjectsUz } from "./other-projects/uz";
 import { storyUz } from "./story/uz";
 import { layoutUz } from "./layout/uz";
 import { simlabUz } from "./simlab/uz";
+import { replayVehicleUz } from "./replay-vehicle/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
 import type { Messages } from "./en";
@@ -191,6 +192,8 @@ export const uz: Messages = {
   "home.emptyCreate": "Yoʻnalishlar chizish va ularni sinashni boshlash uchun loyiha yarating.",
   "home.emptyViewer": "Siz bilan ulashilgan loyihalar shu yerda koʻrinadi.",
   "home.duplicated": "Nusxa yaratildi: {name}",
+  "home.copying": "{name} nusxalanmoqda…",
+  "home.copyFailed": "{name} nusxalanmadi: {reason}",
   "home.archivedNotice": "{name} arxivlandi. Uni Arxivlangan boʻlimida toping.",
   "home.deletedNotice": "{name} savatga koʻchirildi.",
 
@@ -286,6 +289,9 @@ export const uz: Messages = {
   "project.publicNote": "Ommaviy loyiha. Xarita maʼlumotlari © OpenStreetMap hissadorlari, ODbL.",
   "project.notFound": "Loyiha topilmadi",
   "project.notFoundHint": "U oʻchirilgan boʻlishi yoki sizda endi kirish huquqi yoʻq boʻlishi mumkin.",
+  "create.phone.title": "Kattaroq ekran kerak",
+  "create.phone.hint":
+    "Telefonlarda chizish va tahrirlash mavjud emas. Yaratishdan foydalanish uchun bu loyihani planshet yoki kompyuterda oching.",
   "project.toHome": "Loyihalarga qaytish",
 
   "save.saved": "Saqlandi",
@@ -295,6 +301,9 @@ export const uz: Messages = {
   "session.staleToken":
     "Bu sahifa ochiq turganda server qayta ishga tushgani uchun o‘zgarishlaringiz endi saqlanmayapti. Ishni davom ettirish uchun sahifani qayta yuklang.",
   "session.reload": "Sahifani qayta yuklash",
+  "update.ready":
+    "Bu sahifa ochiq turganda MobSimLab yangilandi. Yangi versiyadan foydalanish uchun sahifani qayta yuklang.",
+  "update.later": "Keyinroq",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "Siz {drawing} ni oʻzgartirayotganingizda {who} uni saqladi. Loyihada qaysi biri qolsin?",
   "save.someone": "Boshqa kishi",
@@ -336,7 +345,7 @@ export const uz: Messages = {
   "create.noArea":
     "Hali oʻrganish hududi yoʻq. Yoʻnalish qurish va yoʻlovchilarni baholash uchun avval OpenStreetMap dan koʻchalar va aholini import qiling.",
   "create.setArea": "GIS da hududni belgilash",
-  "create.chooseFirst": "Boshlash uchun koʻcha yoki relsli yoʻnalishni tanlang.",
+  "create.chooseFirst": "Boshlash uchun nima chizishni tanlang.",
   "create.readOnlyTitle": "Faqat koʻrish",
   "create.readOnly":
     "Bu loyihani koʻra olasiz, lekin oʻzgartira olmaysiz. Egasidan muharrir huquqini soʻrang.",
@@ -684,6 +693,7 @@ export const uz: Messages = {
   ...storyUz,
   ...layoutUz,
   ...simlabUz,
+  ...replayVehicleUz,
   ...demandSimpleUz,
   ...scenariosUiUz,
   ...prefsPagesUz,

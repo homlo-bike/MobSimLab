@@ -431,7 +431,7 @@ export const editorsHa = {
     "Danna wurin haɗi ko taswira don farawa, danna don ƙara wurare, danna wurin haɗi ko danna sau biyu don gamawa. + / − yana canza mataki.",
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
   "rail.hint.branch":
-    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
+    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka mai sauya hanyar a can maimakon nan; Esc yana cire shi.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -493,6 +493,7 @@ export const editorsHa = {
   "rail.say.missedStationEnd":
     "Danna daidai a ƙarshen tasha don haɗa dogo da shi. Ka zuƙo idan yana da wuya a taɓa ƙarshen.",
   "rail.say.trackFinished": "An adana layin da aka zana zuwa yanzu, saboda an zaɓi wani kayan aiki.",
+  "rail.say.turnoutRemoved": "An cire sabon mai sauya hanya, saboda ba a zana reshensa ba.",
   "rail.say.clickTrackSignal": "Danna dogo, dogon tasha ko reshen makunni don sanya alama.",
   "rail.signalsReset": "An mayar da alamomi zuwa waɗanda aka samar daga tsarin.",
   "rail.noiseFlows":
@@ -506,9 +507,9 @@ export const editorsHa = {
   "rail.handle.bend": "Lanƙwasa",
   "rail.handle.bendHint": "Ja gefe. Taɓa sau biyu don miƙewa.",
   "rail.handle.endParallel": "Ƙarshe: a layi ɗaya",
-  "rail.handle.endParallelHint": "Taɓa don taƙaitawa",
+  "rail.handle.endParallelHint": "Ja don taƙaitawa",
   "rail.handle.endTaper": "Ƙarshe: an taƙaita",
-  "rail.handle.endTaperHint": "Taɓa don layi ɗaya. Ja don tsawo.",
+  "rail.handle.endTaperHint": "Ja don tsawo",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Taƙaitawa {length} m",
   "rail.shape": "Sifa",
@@ -622,7 +623,10 @@ export const editorsHa = {
   "rail.edit.splitInSwitch": "Ba za a iya raba layi cikin m 5 daga sauyin hanya ko mahaɗar ketarewa ba.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Babu madaidaiciyar hanya ko lanƙwasa mai daidaito da ya isa tsawon tashar kusa da inda aka danna.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "An sanya tashar mita {m} daga inda aka danna, inda ta dace.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Ba za a iya raba layi cikin m 5 daga sashen layi ɗaya ba.",
   "rail.edit.joinNoEnds": "Waɗannan layuka ba su haɗu ƙarshe da ƙarshe ba.",
@@ -1202,6 +1206,7 @@ export const editorsHa = {
   "schematic.row.level": "Mataki",
   "schematic.row.elevationLoading": "Ana loda tsayin ƙasa…",
   "schematic.row.elevationNone": "Babu tsayin ƙasa a nan.",
+  "schematic.row.elevationWater": "Layin yana tafiya a kan ruwa gaba ɗaya, don haka babu ƙasa da za a nuna.",
   "schematic.timeNote":
     "Mintuna a saman layi: kimanin lokacin tuƙi tsakanin tashoshi, ba tare da lokacin tsayawa ba.",
   "schematic.openStrip": "Buɗe taswirar layin {line}",
@@ -1529,6 +1534,9 @@ export const editorsHa = {
   "cable.lineSpeed": "Gudun waya (m/s)",
   "cable.longestSpan": "Mafi tsawon tazara tsakanin hasumiyoyi (m)",
   "cable.cabinInterval": "Tazarar ɗakuna (s)",
+  "cable.cabinModel": "Ɗaki",
+  "cable.cabinTypical": "Ɗakin da aka saba na wannan tsari",
+  "cable.cabinFacts": "Fasinjoji {places} · gudun waya har zuwa {speed} m/s",
   "cable.departureEvery": "Tashi kowane",
   "cable.cabinEvery": "Ɗaki kowane",
   "cable.cabins": "Ɗakuna",
@@ -1637,6 +1645,10 @@ export const editorsHa = {
   "ferry.finishZone": "Gama yanki",
   "ferry.cancel": "Soke",
   "ferry.vessel": "Nau'in jirgi",
+  "ferry.vesselModel": "Jirgin ruwa",
+  "ferry.vesselTypical": "Jirgin ruwa na wannan nau'i",
+  "ferry.vesselFacts": "Fasinjoji {pax} · {kn} kn",
+  "ferry.vesselDepth": "zurfin ruwa {draught} m · tsayi sama da ruwa {air} m",
   "ferry.every": "Kowane (min)",
   "ferry.speed": "Gudun sabis (knot)",
   "ferry.layover": "Hutu a ƙarshe (min)",
@@ -1953,6 +1965,8 @@ export const editorsHa = {
   "capacity.eachWay": "jirage {n}/awa kowace hanya",
   "capacity.used": "Ƙarfin da aka yi amfani da shi",
   "capacity.usedHint": "layi {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Sama da 100 %: jiragen da aka tsara suna buƙatar lokacin hanya fiye da abin da layin yake da shi a cikin awa ɗaya.",
   "capacity.terminal": "tasha ta ƙarshe",
   "capacity.room": "Wuri don (ƙiyasi)",
   "capacity.roomValue": "jirage {n}/awa",
@@ -2100,8 +2114,10 @@ export const editorsHa = {
   "suggest.computing": "Ana zana zanen hanyoyi…",
   "suggest.fromDemand":
     "Daga aikin buƙata na {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
+  "suggest.fromSimulation":
+    "Daga kwaikwayon {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
   "suggest.fromEstimate":
-    "Kiyasi, ba a daidaita ba: babu kammalallen aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Aikin buƙata (sashen Buƙata) yana ba da kyawawan zane.",
+    'Kiyasi, ba a daidaita ba: babu cikakken kwaikwayo ko aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Cikakken kwaikwayo tare da "Yawan fasinjoji" yana ba da kyawawan zane.',
   "suggest.areaProject": "yankin aikin",
   "suggest.areaView": "kallon taswira",
   "suggest.noArea": "Babu yankin da za a duba: zana yankin aikin ko matsar da taswira.",

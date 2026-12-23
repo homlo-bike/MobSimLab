@@ -14,6 +14,12 @@ export const saveStatusPl = {
   "save.conflictShort": "Konflikt zapisu",
   "save.kept.one": "{count} rysunek pozostaje na tym urządzeniu do czasu zapisania.",
   "save.kept.other": "Rysunki ({count}) pozostają na tym urządzeniu do czasu zapisania.",
+  "save.notKept.one":
+    "{count} rysunek nie jest przechowywany na tym urządzeniu: nie zamykaj strony do czasu zapisania.",
+  "save.notKept.other":
+    "Rysunki ({count}) nie są przechowywane na tym urządzeniu: nie zamykaj strony do czasu zapisania.",
+  "save.discarded": "Odrzucone zmiany (Weź tamtą)",
+  "save.bringBack": "Przywróć: {drawing} ({time})",
   "save.details": "Zapis i połączenie",
   "save.connection": "Połączenie",
   "save.changes": "Zmiany",

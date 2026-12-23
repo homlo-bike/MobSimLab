@@ -36,6 +36,7 @@ import { otherProjectsTe } from "./other-projects/te";
 import { storyTe } from "./story/te";
 import { layoutTe } from "./layout/te";
 import { simlabTe } from "./simlab/te";
+import { replayVehicleTe } from "./replay-vehicle/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const te: Messages = {
   "home.emptyCreate": "మార్గాలు గీయడం మరియు వాటిని పరీక్షించడం ప్రారంభించడానికి ఒక ప్రాజెక్టు సృష్టించండి.",
   "home.emptyViewer": "మీతో పంచుకున్న ప్రాజెక్టులు ఇక్కడ కనిపిస్తాయి.",
   "home.duplicated": "కాపీ సృష్టించబడింది: {name}",
+  "home.copying": "{name} కాపీ అవుతోంది…",
+  "home.copyFailed": "{name} కాపీ చేయలేకపోయాం: {reason}",
   "home.archivedNotice": "{name} ఆర్కైవ్ చేయబడింది. దాన్ని ఆర్కైవ్ చేసినవిలో కనుగొనండి.",
   "home.deletedNotice": "{name} చెత్తబుట్టకు తరలించబడింది.",
 
@@ -285,6 +288,9 @@ export const te: Messages = {
   "project.publicNote": "పబ్లిక్ ప్రాజెక్ట్. మ్యాప్ డేటా © OpenStreetMap సహకారులు, ODbL.",
   "project.notFound": "ప్రాజెక్టు కనుగొనబడలేదు",
   "project.notFoundHint": "ఇది తొలగించబడి ఉండవచ్చు, లేదా మీకు ఇక ప్రవేశం లేకపోవచ్చు.",
+  "create.phone.title": "పెద్ద స్క్రీన్ అవసరం",
+  "create.phone.hint":
+    "ఫోన్‌లలో గీయడం మరియు సవరించడం అందుబాటులో లేవు. సృష్టించండి ఉపయోగించడానికి ఈ ప్రాజెక్ట్‌ను టాబ్లెట్ లేదా కంప్యూటర్‌లో తెరవండి.",
   "project.toHome": "ప్రాజెక్టులకు తిరిగి",
 
   "save.saved": "సేవ్ అయింది",
@@ -294,6 +300,9 @@ export const te: Messages = {
   "session.staleToken":
     "ఈ పేజీ తెరిచి ఉండగా సర్వర్ మళ్లీ ప్రారంభమైనందున మీ మార్పులు ఇకపై సేవ్ కావడం లేదు. పని కొనసాగించడానికి పేజీని మళ్లీ లోడ్ చేయండి.",
   "session.reload": "పేజీని మళ్లీ లోడ్ చేయండి",
+  "update.ready":
+    "ఈ పేజీ తెరిచి ఉండగా MobSimLab నవీకరించబడింది. కొత్త వెర్షన్‌ను ఉపయోగించడానికి పేజీని మళ్లీ లోడ్ చేయండి.",
+  "update.later": "తర్వాత",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "మీరు {drawing} మారుస్తున్నప్పుడు {who} దాన్ని సేవ్ చేశారు. ప్రాజెక్టు ఏది ఉంచాలి?",
   "save.someone": "మరొకరు",
@@ -335,7 +344,7 @@ export const te: Messages = {
   "create.noArea":
     "ఇంకా అధ్యయన ప్రాంతం లేదు. మార్గనిర్ణయం మరియు ప్రయాణికుల అంచనాల కోసం ముందుగా OpenStreetMap నుండి వీధులు మరియు జనాభాను దిగుమతి చేయండి.",
   "create.setArea": "GIS లో ప్రాంతాన్ని నిర్ణయించండి",
-  "create.chooseFirst": "ప్రారంభించడానికి వీధి మార్గం లేదా రైలు మార్గాన్ని ఎంచుకోండి.",
+  "create.chooseFirst": "ప్రారంభించడానికి ఏమి గీయాలో ఎంచుకోండి.",
   "create.readOnlyTitle": "చూడటానికి మాత్రమే",
   "create.readOnly": "మీరు ఈ ప్రాజెక్టును చూడగలరు కానీ మార్చలేరు. యజమానిని సంపాదకుడి ప్రవేశం అడగండి.",
 
@@ -676,6 +685,7 @@ export const te: Messages = {
   ...storyTe,
   ...layoutTe,
   ...simlabTe,
+  ...replayVehicleTe,
   ...demandSimpleTe,
   ...scenariosUiTe,
   ...prefsPagesTe,

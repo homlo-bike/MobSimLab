@@ -36,6 +36,7 @@ import { otherProjectsFr } from "./other-projects/fr";
 import { storyFr } from "./story/fr";
 import { layoutFr } from "./layout/fr";
 import { simlabFr } from "./simlab/fr";
+import { replayVehicleFr } from "./replay-vehicle/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -191,6 +192,8 @@ export const fr: Messages = {
   "home.emptyCreate": "Créez un projet pour commencer à tracer des lignes et à les tester.",
   "home.emptyViewer": "Les projets partagés avec vous apparaîtront ici.",
   "home.duplicated": "Copie créée : {name}",
+  "home.copying": "Copie de {name}…",
+  "home.copyFailed": "Impossible de copier {name} : {reason}",
   "home.archivedNotice": "{name} archivé. Vous le trouverez dans Archivés.",
   "home.deletedNotice": "{name} placé dans la corbeille.",
 
@@ -286,6 +289,9 @@ export const fr: Messages = {
   "project.publicNote": "Projet public. Données cartographiques © contributeurs OpenStreetMap, ODbL.",
   "project.notFound": "Projet introuvable",
   "project.notFoundHint": "Il a peut-être été supprimé, ou vous n’y avez plus accès.",
+  "create.phone.title": "Écran plus grand requis",
+  "create.phone.hint":
+    "Le dessin et la modification ne sont pas disponibles sur téléphone. Ouvrez ce projet sur une tablette ou un ordinateur pour utiliser Créer.",
   "project.toHome": "Retour aux projets",
 
   "save.saved": "Enregistré",
@@ -295,6 +301,9 @@ export const fr: Messages = {
   "session.staleToken":
     "Vos modifications ne sont plus enregistrées, car le serveur a redémarré pendant que cette page était ouverte. Rechargez la page pour continuer.",
   "session.reload": "Recharger la page",
+  "update.ready":
+    "MobSimLab a été mis à jour pendant que cette page était ouverte. Rechargez la page pour utiliser la nouvelle version.",
+  "update.later": "Plus tard",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} a enregistré {drawing} pendant que vous le modifiiez. Quelle version le projet doit-il garder ?",
@@ -337,7 +346,7 @@ export const fr: Messages = {
   "create.noArea":
     "Pas encore de zone d’étude. Importez d’abord les rues et la population depuis OpenStreetMap pour le tracé et l’estimation des voyageurs.",
   "create.setArea": "Définir la zone dans SIG",
-  "create.chooseFirst": "Choisissez une ligne routière ou ferroviaire pour commencer.",
+  "create.chooseFirst": "Choisissez ce que vous voulez dessiner pour commencer.",
   "create.readOnlyTitle": "Lecture seule",
   "create.readOnly":
     "Vous pouvez consulter ce projet mais pas le modifier. Demandez un accès éditeur au propriétaire.",
@@ -686,6 +695,7 @@ export const fr: Messages = {
   ...storyFr,
   ...layoutFr,
   ...simlabFr,
+  ...replayVehicleFr,
   ...demandSimpleFr,
   ...scenariosUiFr,
   ...prefsPagesFr,

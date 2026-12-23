@@ -83,6 +83,7 @@ export const API_MESSAGES: Record<string, string> = {
     "send the .mslab file as the request body (application/octet-stream)",
   "api.comments.reply_first_comment_thread": "reply to the first comment of the thread",
   "api.comments.project_too_many_comments": "this project has too many comments",
+  "api.comments.no_such_run": "the project has no such simulation run",
   "api.comments.only_edit_own_comments": "you can only edit your own comments",
   "api.comments.only_whole_thread_resolved": "only a whole thread can be resolved",
   "api.comments.only_whole_thread_status": "only a whole thread has a status",
@@ -94,6 +95,7 @@ export const API_MESSAGES: Record<string, string> = {
   "api.setup.setup_already_finished": "setup is already finished",
   "api.simulation.demand_model_input_not_json": "the demand model input is not JSON",
   "api.simulation.run_not_found": "run not found",
+  "api.simulation.no_such_scenario": "the project has no such scenario",
   "api.simulation.run_still_going_stop_wait": "the run is still going; stop it or wait for it to finish",
   "api.simulation.file_not_found": "file not found",
   "api.simulation.run_no_replay": "this run has no replay",
@@ -108,6 +110,11 @@ export const API_MESSAGES: Record<string, string> = {
   "api.simulation.no_such_demand_run": "no such demand run in this project",
   "api.simulation.demand_run_not_finished_design":
     "the demand run has not finished; lines are designed from its trips",
+  "api.simulation.no_such_design_basis": "no such demand run or simulation in this project",
+  "api.simulation.simulation_not_finished_design":
+    "the simulation has not finished; lines are designed from its trips",
+  "api.simulation.simulation_no_trips_design":
+    "the simulation kept no demand model trips: run a full simulation with Ridership on again",
   "api.simulation.demand_run_not_finished_matrix":
     "the demand run has not finished; the car matrix comes from its trips",
   "api.simulation.demand_model_input_no_zones": "the demand model input has no zones",
@@ -140,6 +147,10 @@ export const API_MESSAGES: Record<string, string> = {
   "api.projects.version_preview_railway_only": "only railway versions can be previewed on the map",
   "api.projects.already_archived": "project is already archived",
   "api.projects.not_archived": "project is not archived",
+  "api.projects.copy_not_found": "copy not found",
+  "api.projects.copies_limit": "you already have 2 projects being copied; wait until one is done",
+  "api.projects.duplicate_running":
+    "a copy of this project is already being made; it shows in your projects when it is done",
   "api.street_network.bbox_water": "bbox must be west,south,east,north and at most {max}° on a side",
   "api.population.draw_area_import":
     "Draw the project area first (Project preferences, Project area): the import covers it",
@@ -166,6 +177,9 @@ export const API_MESSAGES: Record<string, string> = {
     "the map data of the project area is larger than {mb} MB; make the project area smaller or save without map data",
   "api.mslab.osm_unavailable":
     "OpenStreetMap is unavailable right now, so the map data cannot be saved; try again",
+  "api.mslab.save_not_found": "save not found",
+  "api.mslab.save_took_too_long":
+    "Making the project file took more than 30 minutes; try again, or save it without map data",
   "api.simulation.road_area_too_large":
     "The street lines and depots cover too large an area for one road run ({tiles} street tiles, at most {max}).",
   "api.simulation.demand_area_too_large":

@@ -84,10 +84,13 @@ interface EngineLine {
   }[];
 }
 
-/** Purpose: each rail line's train length (all its units) and width, m, and top speed, km/h, by line id. */
+/**
+ * Purpose: each rail line's train length (all its units) and width, m, top speed, km/h, sections and catalogue
+ * train, by line id.
+ */
 export function railLineFacts(
   linesText: string | undefined,
-): Record<string, { size: [number, number]; topKmh?: number; sections: LayoutSection[] }> {
+): Record<string, { size: [number, number]; topKmh?: number; sections: LayoutSection[]; vehicle?: string }> {
   if (!linesText) return {};
   let lines: EngineLine[];
   try {
@@ -96,7 +99,10 @@ export function railLineFacts(
   } catch {
     return {};
   }
-  const out: Record<string, { size: [number, number]; topKmh?: number; sections: LayoutSection[] }> = {};
+  const out: Record<
+    string,
+    { size: [number, number]; topKmh?: number; sections: LayoutSection[]; vehicle?: string }
+  > = {};
   for (const l of lines) {
     // A mixed fleet: drawn as its longest and widest train, at the slowest type's top speed.
     const { longestM, topKmh } = engineTrains(l);
@@ -115,6 +121,8 @@ export function railLineFacts(
         width_m: train?.width_m || TRAIN_WIDTH_M,
       }).sections,
       ...(topKmh ? { topKmh } : {}),
+      // The catalogue train (the longest of a mixed fleet), for the replay's vehicles.
+      ...(longest.vehicle.id ? { vehicle: longest.vehicle.id } : {}),
     };
   }
   return out;
@@ -156,7 +164,10 @@ function buildWithVehicles(input: ReplayInput, runRail?: RailReplayer): ReplayOu
     if (replay && locate) {
       const sizes = Object.fromEntries(Object.entries(facts).map(([id, f]) => [id, f.size]));
       const sections = Object.fromEntries(Object.entries(facts).map(([id, f]) => [id, f.sections]));
-      rail = { replay, locate, colors: input.rail.colors, sizes, sections };
+      const catalogues = Object.fromEntries(
+        Object.entries(facts).flatMap(([id, f]) => (f.vehicle ? [[id, f.vehicle]] : [])),
+      );
+      rail = { replay, locate, colors: input.rail.colors, sizes, sections, catalogues };
     }
   }
   const slots = new Map((input.parking ?? []).map(([l, v, p]) => [`${l}|${v}`, p]));

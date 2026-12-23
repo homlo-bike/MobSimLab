@@ -1,0 +1,119 @@
+{
+  "id": "yutong-zk5120c",
+  "mode": "trolleybus",
+  "category": "trolleybus",
+  "name": "ZK5120C",
+  "variant": "Mexico City (STE)",
+  "producer": "Yutong",
+  "manufacturerCountry": "China",
+  "yearIntroduced": 2019,
+  "dimensions": {
+    "lengthM": 12.07,
+    "widthM": 2.55,
+    "heightM": 3.77,
+    "grossWeightT": 18.4
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "doors": {
+    "doorsPerSide": 2
+  },
+  "capacity": {
+    "seated": 28,
+    "total": 85
+  },
+  "performance": {
+    "maxSpeedKmh": 60,
+    "tractionPowerKw": 215
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_600"
+    ],
+    "onboard": "battery",
+    "batteryKwh": 127.51,
+    "rangeKm": 70
+  },
+  "operators": [
+    "Servicio de Transportes Eléctricos de la Ciudad de México"
+  ],
+  "sources": [
+    {
+      "url": "https://www.yutong.mx/products/ZK5120C-param.shtml",
+      "title": "ZK5120C – especificaciones",
+      "publisher": "Yutong México",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: 12,070 x 2,550 x 3,770 mm, wheelbase 6,100 mm, 295/80R22.5 tyres, 60 km/h, 28+1 seats, up to 85 passengers, 18,400 kg gross (6,550/11,850 kg axles), low floor, 127.51 kWh traction battery, 215 kW rated power, 2 passenger doors, wheelchair area and ramp.",
+      "fields": [
+        "dimensions",
+        "consist",
+        "doors",
+        "capacity",
+        "performance",
+        "energy.batteryKwh",
+        "energy.onboard",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://www.urban-transport-magazine.com/en/first-new-yutong-trolleybus-for-mexico-city-officially-presented/",
+      "title": "First new Yutong trolleybus for Mexico City officially presented",
+      "publisher": "Urban Transport Magazine",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: 12 m, 84-90 passengers (28 seated, 56-62 standing), 70 km/h, LFP batteries with a catenary-free range of 70 km.",
+      "fields": [
+        "energy.rangeKm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Trolleybuses_in_Mexico_City",
+      "title": "Trolleybuses in Mexico City",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: network electrified with parallel overhead lines at 600 V DC; Yutong ZK5120C in the fleet.",
+      "fields": [
+        "energy.supplySystems"
+      ]
+    }
+  ],
+  "quality": {
+    "dimensions": {
+      "kind": "published",
+      "confidence": 0.8
+    },
+    "consist": {
+      "kind": "published",
+      "confidence": 0.9
+    },
+    "doors": {
+      "kind": "published",
+      "confidence": 0.8
+    },
+    "capacity": {
+      "kind": "published",
+      "confidence": 0.8
+    },
+    "performance": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "energy": {
+      "kind": "published",
+      "confidence": 0.7
+    }
+  },
+  "notes": "12 m two-axle low-floor battery trolleybus (In Motion Charging) on the platform of Yutong's battery buses; Mexico City's STE ordered 63 from 2019, followed by larger orders. Maker's sheet: 28 seats plus the driver and up to 85 passengers in all (standing places derived as 85 - 28, no density stated); a trade report gives 84-90 passengers and 70 km/h. Two passenger doors. 127.51 kWh LFP battery, about 70 km off wire. Bought new; the trade report puts the contract at 290 million MXN (about 13.4 million EUR) and gives about 334,000 EUR per trolleybus, which matches 40 vehicles; spread over the 63 the order later grew to, it is about 213,000 EUR, so the price per trolleybus is about 213,000-334,000 EUR.",
+  "livery": null
+}

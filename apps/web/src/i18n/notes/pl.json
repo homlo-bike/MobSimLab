@@ -359,7 +359,8 @@
     "1a185e53": "kontrola dojścia przy przesiadce",
     "b6150b53": "kontrola peronów na łukach lub spadkach",
     "cc693d4f": "kontrola długości przystanku",
-    "e0851404": "kontrola wsiadania bez stopni"
+    "e0851404": "kontrola wsiadania bez stopni",
+    "76d82bd6": "przyspieszanie w symulacji drogowej"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1317,6 +1318,7 @@
     "3453908d": "Przyklękający autobus niskopodłogowy obniża drzwi o około 70 mm; z podwyższonym krawężnikiem około 160–180 mm pozostały stopień pokonuje krótka rampa.",
     "742ffc18": "BRT Standard zakłada wsiadanie z poziomu peronu: peron na wysokości podłogi autobusu, tylko z małą szczeliną.",
     "6797b117": "Istniejąca linia kolejowa odnowiona w tym samym standardzie: nowe szyny, podkłady i podsypka na istniejącym podtorzu; podtorze, zasilanie i sterowanie ruchem pozostają. Network Rail odnawiał tor szlakowy za około 0,91 mln £ na km toru (2013/14), a Trafikverket podaje około 7,6 mln SEK na km toru (1999–2016): około 2–3,5 mln US$ na km linii dwutorowej przy PSN 2023.",
-    "1f47842e": "Istniejąca linia kolejowa zmodernizowana na poziomie terenu: podtorze wzmocnione, odwodnienie odnowione, łuki złagodzone, przejazdy kolejowe zlikwidowane. Nowy tor, zasilanie i sterowanie ruchem liczone są jako systemy kolejowe. Razem z nimi około 11 mln US$ na km linii, ten sam rząd co modernizacja Warszawa–Gdynia (E65, około 7,7 mln € na km linii w 2008)."
+    "1f47842e": "Istniejąca linia kolejowa zmodernizowana na poziomie terenu: podtorze wzmocnione, odwodnienie odnowione, łuki złagodzone, przejazdy kolejowe zlikwidowane. Nowy tor, zasilanie i sterowanie ruchem liczone są jako systemy kolejowe. Razem z nimi około 11 mln US$ na km linii, ten sam rząd co modernizacja Warszawa–Gdynia (E65, około 7,7 mln € na km linii w 2008).",
+    "5ae13ef2": "Straty w skrzyni biegów lub falowniku i silniku, osi i urządzeniach pomocniczych zabierają podczas przyspieszania około 10–20 % mocy znamionowej autobusu miejskiego. Wraz z masą eksploatacyjną udział ten ogranicza przyspieszenie powyżej prędkości pieszego: a = min(przyspieszenie przy ruszaniu, udział × moc / (masa × prędkość))."
   }
 }

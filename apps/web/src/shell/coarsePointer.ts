@@ -14,3 +14,14 @@ export function coarsePointer(): boolean {
 export function largerTargetsOn(setting: boolean | undefined): boolean {
   return setting ?? coarsePointer();
 }
+
+/**
+ * Purpose: whether the device is a phone: a touch screen whose shorter side is at most 600 CSS pixels. Tablets
+ * and computers are not phones. Create is hidden on phones, because its two railway editor engines need more
+ * memory than a phone browser gives one tab (the Syria network crashed an iPhone, 23 Dec 2026).
+ * Outputs: false where `screen` or matchMedia is missing (tests).
+ */
+export function isPhone(): boolean {
+  if (!coarsePointer() || typeof screen === "undefined") return false;
+  return Math.min(screen.width, screen.height) <= 600;
+}

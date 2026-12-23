@@ -803,3 +803,43 @@ fn each_train_of_a_mixed_fleet_runs_with_its_own_figures() {
         }
     }
 }
+
+#[test]
+fn a_train_shared_by_two_lines_is_in_one_line_s_fleet() {
+    // Two lines on the same stations: the planner may run trips of both with one train. Each train
+    // belongs to one line (the one it runs longest), so the lines' fleets add up to the trains of
+    // the day; `trains` still counts every train that runs a line's trips (DAM-N3: the trams shared by
+    // T1, T2 and T3 were bought once per line).
+    let a = shuttle();
+    let mut b = shuttle();
+    b.id = "M8".into();
+    b.name = "M8".into();
+    b.first_s = 6.5 * 3600.0;
+    let out = publish_service(&topology(), &[a, b], "weekday").unwrap();
+    let with_trips: Vec<_> = out
+        .blocks
+        .iter()
+        .filter(|b| b.runs.iter().any(|r| r.kind == "service"))
+        .collect();
+    let fleet: usize = out.lines.iter().map(|l| l.fleet_trains).sum();
+    assert_eq!(fleet, with_trips.len());
+    for b in &with_trips {
+        assert!(
+            b.runs
+                .iter()
+                .any(|r| r.kind == "service" && r.line == b.line),
+            "block {} belongs to {}, which it does not run",
+            b.vehicle,
+            b.line
+        );
+    }
+    for l in &out.lines {
+        assert!(
+            l.fleet_trains <= l.trains,
+            "{}: {} > {}",
+            l.id,
+            l.fleet_trains,
+            l.trains
+        );
+    }
+}

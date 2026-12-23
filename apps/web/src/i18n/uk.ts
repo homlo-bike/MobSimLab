@@ -36,6 +36,7 @@ import { otherProjectsUk } from "./other-projects/uk";
 import { storyUk } from "./story/uk";
 import { layoutUk } from "./layout/uk";
 import { simlabUk } from "./simlab/uk";
+import { replayVehicleUk } from "./replay-vehicle/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const uk: Messages = {
   "home.emptyCreate": "Створіть проєкт, щоб почати малювати лінії й тестувати їх.",
   "home.emptyViewer": "Тут з'являться проєкти, до яких вам нададуть доступ.",
   "home.duplicated": "Створено копію: {name}",
+  "home.copying": "Копіювання {name}…",
+  "home.copyFailed": "Не вдалося скопіювати {name}: {reason}",
   "home.archivedNotice": "Заархівовано: {name}. Шукайте в розділі «В архіві».",
   "home.deletedNotice": "Переміщено до кошика: {name}.",
 
@@ -285,6 +288,9 @@ export const uk: Messages = {
   "project.publicNote": "Публічний проєкт. Дані карти © учасники OpenStreetMap, ODbL.",
   "project.notFound": "Проєкт не знайдено",
   "project.notFoundHint": "Можливо, його видалено або у вас більше немає доступу.",
+  "create.phone.title": "Потрібен більший екран",
+  "create.phone.hint":
+    "Малювання та редагування недоступні на телефонах. Відкрийте цей проєкт на планшеті або комп’ютері, щоб відкрити «Створення».",
   "project.toHome": "Назад до проєктів",
 
   "save.saved": "Збережено",
@@ -294,6 +300,9 @@ export const uk: Messages = {
   "session.staleToken":
     "Ваші зміни більше не зберігаються, бо сервер перезапустився, поки ця сторінка була відкрита. Перезавантажте сторінку, щоб продовжити роботу.",
   "session.reload": "Перезавантажити сторінку",
+  "update.ready":
+    "MobSimLab оновився, поки ця сторінка була відкрита. Перезавантажте сторінку, щоб користуватися новою версією.",
+  "update.later": "Пізніше",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} зберіг(ла) зміни, поки ви змінювали {drawing}. Яку версію залишити?",
   "save.someone": "Хтось інший",
@@ -335,7 +344,7 @@ export const uk: Messages = {
   "create.noArea":
     "Ще немає території дослідження. Спочатку імпортуйте вулиці й населення з OpenStreetMap, щоб стали доступні маршрутизація та оцінки пасажиропотоку.",
   "create.setArea": "Задати територію в ГІС",
-  "create.chooseFirst": "Виберіть вуличні або рейкові лінії, щоб почати.",
+  "create.chooseFirst": "Щоб почати, виберіть, що малювати.",
   "create.readOnlyTitle": "Лише перегляд",
   "create.readOnly":
     "Ви можете переглядати цей проєкт, але не змінювати. Попросіть власника про роль редактора.",
@@ -681,6 +690,7 @@ export const uk: Messages = {
   ...storyUk,
   ...layoutUk,
   ...simlabUk,
+  ...replayVehicleUk,
   ...demandSimpleUk,
   ...scenariosUiUk,
   ...prefsPagesUk,

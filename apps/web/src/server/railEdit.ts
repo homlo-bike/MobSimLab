@@ -4,12 +4,15 @@
  * and its engine, which places a track's connections at a station end and works out its leads. Each edit builds
  * the railway with its terrain heights and gives the tool's findings, as its Checks list shows them.
  */
+import { needsPins, pinSwitches } from "../features/railways/switchPins";
 import { tNow } from "../i18n/i18n";
 import { ruleOfMessage } from "../workspace/checkRules";
 import { engineTextNow, type EngineText } from "../i18n/engine";
 import { pickConnection } from "../features/railways/connectionPick";
 import {
   acceptFinding,
+  acceptFindings,
+  addChangeover,
   addSignal,
   addStation,
   addSwitch,
@@ -26,6 +29,7 @@ import {
   resetSignals,
   turnoutFacingBranch,
   update,
+  updateChangeover,
   updateSignal,
   withdrawFinding,
 } from "../features/railways/doc";
@@ -46,6 +50,7 @@ import { MAX_LINE_TYPES } from "../features/railways/lineFleet";
 import { type NightBand, validNight } from "../features/street-lines/serviceBands";
 import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
 import { freeTrackEnds, joinAtFreeEnds } from "../features/railways/trackEnds";
+import { editViewOf, stationOnTrack, trackHeadingDeg } from "../features/railways/trackEdit";
 import {
   mergeAtFreeEnds,
   mergeLengthM,
@@ -66,6 +71,7 @@ import {
 } from "../features/railways/takeover";
 import { publishedLinePaths } from "../features/railways/linePaths";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
+import { tripName } from "../features/railways/timeDistance";
 import type { StreetTileFetcher } from "../features/railways/streetsUnder";
 import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../features/timetables/railPublish";
 import { calendarFrom, DAY_TYPES } from "../workspace/calendar";
@@ -95,10 +101,12 @@ import type {
   SwitchKind,
   TakeoverLine,
   Track,
+  TrackHit,
   TrackUse,
   TunnelMethod,
   Yard,
 } from "../features/railways/types";
+import type { Changeover } from "../features/railways/types";
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
 
 /** One end of a track an agent draws: a station (the end facing the track), or a point on the map. */
@@ -238,6 +246,16 @@ export type RailEditAsk =
   | { action: "remove_yard"; yard: number }
   | { action: "set_slip"; crossing: string; element: string | null; side?: number }
   | { action: "accept_finding"; finding: AcceptAt; reason: string }
+  | { action: "accept_findings"; findings: (AcceptAt & { reason: string })[] }
+  | { action: "add_changeover"; near: LonLat; name?: string; modes?: RailMode[]; vehicles?: string[] }
+  | {
+      action: "change_changeover";
+      changeover: number;
+      near?: LonLat;
+      name?: string;
+      modes?: RailMode[];
+      vehicles?: string[];
+    }
   | { action: "withdraw_finding"; finding: AcceptAt }
   | ({ action: "add_line" } & LineProps)
   | ({ action: "change_line"; line: string } & LineProps)
@@ -306,6 +324,48 @@ export interface RailFinding {
   accept?: AcceptAt;
   /** The design rule it belongs to (checkRules.ts), when it is one: the project can turn it off in Checks. */
   rule?: string;
+}
+
+/** Which of a railway's findings to give, and from where (check_railway's findings in pieces). */
+export interface FindingsPage {
+  /** Position of the first finding to give, in the order errors, warnings, information (default 0). */
+  from?: number;
+  /** How many to give (default MAX_FINDINGS). */
+  count?: number;
+  /** Only findings about these stations, tracks or switches. */
+  elements?: number[];
+  /** Only findings of these severities. */
+  severity?: string[];
+  /** Only findings within this box: [west, south, east, north] in degrees. */
+  within?: [number, number, number, number];
+}
+
+/**
+ * Purpose: the findings an agent asked for, from all of a railway's findings (errors first): those about the given
+ * elements, of the given severities and within the box, from position `from`, `count` of them.
+ * Output: the findings, how many match, and where the next piece starts (absent at the end).
+ */
+export function pageFindings(
+  all: readonly RailFinding[],
+  p: FindingsPage,
+): { findings: RailFinding[]; total: number; from: number; next_from?: number } {
+  const elements = p.elements?.length ? new Set(p.elements) : null;
+  const severity = p.severity?.length ? new Set(p.severity) : null;
+  const box = p.within;
+  const match = all.filter(
+    (f) =>
+      (!elements || (f.element !== null && elements.has(f.element))) &&
+      (!severity || severity.has(f.severity)) &&
+      (!box || (!!f.at && f.at[0] >= box[0] && f.at[1] >= box[1] && f.at[0] <= box[2] && f.at[1] <= box[3])),
+  );
+  const from = p.from ?? 0;
+  const end = Math.min(match.length, from + (p.count ?? MAX_FINDINGS));
+  return {
+    findings: match.slice(from, end),
+    total: match.length,
+    from,
+    ...(end < match.length ? { next_from: end } : {}),
+  };
 }
 
 /** What a railway change gives: the whole new document to save and the railway tool's view of it. */
@@ -436,6 +496,22 @@ export async function railwayExisting(
 /** Most findings given back. */
 export const MAX_FINDINGS = 60;
 
+/**
+ * A new station this close to a drawn track's centre line goes on it, m: about the editor's 10 px snap, and inside
+ * half a double track's station, so a station of another line beside the track is not taken onto it.
+ */
+export const STATION_ON_TRACK_M = 10;
+/** A new station this close to a drawn track, and not on it, is turned along it when no rotation_deg is given, m. */
+export const STATION_NEAR_TRACK_M = 30;
+/** A rotation_deg within this of a track's direction (either way along it) is along the track, degrees. */
+const ALONG_TRACK_DEG = 15;
+
+/** Purpose: the angle between two directions as lines (a station turned 180° lies along the same line), 0–90°. */
+function lineAngleDeg(a: number, b: number): number {
+  const d = (((a - b) % 180) + 180) % 180;
+  return Math.min(d, 180 - d);
+}
+
 /** Purpose: whether the findings list a build's issue (accepted ones and passes are left out). */
 const listed = (i: RailView["issues"][number]) => !i.accepted && i.severity !== "ok";
 
@@ -480,6 +556,21 @@ async function buildIt(
       streets: null,
     };
   }
+}
+
+/**
+ * Purpose: refuse a switch aimed at an abandoned track. Abandoned tracks are drawn only, so the nearest track in use
+ * was taken instead, up to 30 m away (Syria, 23 Dec: two turnouts meant for abandoned track 688 went onto track 966).
+ * Inputs: the engine after a build, the point, the track in use found there, and how the point is named.
+ * Side effects: throws when an abandoned track is nearer to the point than the track in use, or the only one.
+ */
+function notAbandoned(e: RailEngine, at: LonLat, hit: TrackHit | null, what: string): void {
+  const gone = e.nearestAbandoned?.(at, 30);
+  if (!gone || (hit && hit.distance <= gone.distance)) return;
+  throw new Error(
+    `${what} is on abandoned track ${gone.track}, which is drawn only and takes no switches: ` +
+      `change its construction (change_rail_track) first, or give a point on a track in use`,
+  );
 }
 
 /**
@@ -611,6 +702,29 @@ const pickKeys = <K extends string>(ask: Partial<Record<K, unknown>>, keys: read
   Object.fromEntries(keys.filter((k) => ask[k] !== undefined).map((k) => [k, ask[k]]));
 
 /**
+ * Purpose: a system changeover point with the name, systems and vehicles an agent gave; an empty list clears the
+ * systems or vehicles (then those of the tracks that join there may pass).
+ */
+function changeoverProps(
+  c: Changeover,
+  ask: { name?: string; modes?: RailMode[]; vehicles?: string[] },
+): Changeover {
+  const out: Changeover = { ...c, ...(ask.name !== undefined ? { name: ask.name.trim() } : {}) };
+  if (ask.modes !== undefined) {
+    if (ask.modes.length) out.modes = [...new Set(ask.modes)];
+    else delete out.modes;
+  }
+  if (ask.vehicles !== undefined) {
+    for (const v of ask.vehicles)
+      if (!trainById(v))
+        throw new Error(`no train "${v}" in the catalogue; check_railway's builds_with lists them`);
+    if (ask.vehicles.length) out.vehicles = [...new Set(ask.vehicles)];
+    else delete out.vehicles;
+  }
+  return out;
+}
+
+/**
  * Purpose: change the project's railway as the railway tool does, for an agent: add or change a station (placed
  * by its map position), draw a track between stations or map points (the tool picks the station end and the
  * station tracks that face it, and works out the straight leads), change a track's properties or corner points,
@@ -665,6 +779,10 @@ export async function railwayChange(
               first,
             );
     } else doc = structuredClone(railway);
+    // The switches pinned where they are now, before the change: a change to a track's curves (its mode, a
+    // radius, a point) then leaves the switches on it where they were (switchPins.ts).
+    // From the same build as the tool's findings (terrain heights, streets), as the editor builds it.
+    if (needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
     const before = railway;
     const local = (ll: LonLat): [number, number] => e.toLocal(doc.origin, ll);
     const station = (id: number): Station => {
@@ -695,6 +813,14 @@ export async function railwayChange(
           `the railway has no service line "${key}"; its lines are: ${lines.map((x) => `${x.name} (${x.id})`).join(", ") || "none"}`,
         );
       return l;
+    };
+    // A station needs a platform: refused rather than built with one the agent did not ask for.
+    const checkPlatforms = (id: number) => {
+      const s = station(id);
+      if (s.side_platforms + s.island_platforms === 0)
+        throw new Error(
+          "a station needs at least one platform: give it side_platforms (1 or 2) or island_platforms (1 or more)",
+        );
     };
     const checkLine = (l: ServiceLine) => {
       if (l.stations.length < 2)
@@ -774,6 +900,38 @@ export async function railwayChange(
         });
         doc = update(d, "stations", id, (s) => setProps(s, pickKeys(ask, STATION_KEYS) as Partial<Station>));
         made = id;
+        checkPlatforms(id);
+        // On a drawn track: on its line, turned along it, and the track runs through it, as a station dropped on a
+        // track in the editor (B059 / O53). Without this an agent's station stayed at 0° beside the track and took
+        // a second save to turn (Syria, 23 Dec 2026). Only a point on the track itself, and not with a rotation_deg
+        // across it: a station of another line beside the track or crossing it (an interchange, a parallel
+        // corridor) stays its own (review of PR 941). Near a track but not on it, or where it cannot go on it (near
+        // its end, in a switch), it is at least turned along the track, unless the agent gave rotation_deg.
+        const hit = e.nearestTrack(ask.lonlat, STATION_NEAR_TRACK_M);
+        if (hit && doc.tracks.some((t) => t.id === hit.track)) {
+          const ev = editViewOf(view);
+          const heading = trackHeadingDeg(ev, hit.track, hit.s, local);
+          const along =
+            ask.rotation_deg === undefined ||
+            (heading !== null && lineAngleDeg(ask.rotation_deg, heading) <= ALONG_TRACK_DEG);
+          let on = false;
+          if (hit.distance <= STATION_ON_TRACK_M && along) {
+            // The track gives the station its direction and curve: a radius asked for is the track's there.
+            const plain = update(doc, "stations", id, (s) => {
+              const out = { ...s };
+              delete out.curve_radius_m;
+              return out;
+            });
+            const r = stationOnTrack(plain, ev, id, hit.track, hit.s, local);
+            if ("doc" in r) {
+              doc = r.doc;
+              madeIds = r.ids;
+              on = true;
+            }
+          }
+          if (!on && ask.rotation_deg === undefined && heading !== null)
+            doc = update(doc, "stations", id, (s) => ({ ...s, rotation_deg: heading }));
+        }
         break;
       }
       case "change_station": {
@@ -784,6 +942,7 @@ export async function railwayChange(
           ...(at ? { x: at[0], y: at[1] } : {}),
         }));
         made = ask.station;
+        checkPlatforms(ask.station);
         break;
       }
       case "add_track": {
@@ -1073,7 +1232,8 @@ export async function railwayChange(
       case "remove": {
         const view = e.build(doc, null);
         const kind = kindOf(doc, ask.id, view.signals);
-        if (!kind) throw new Error(`the railway has no station, track, switch or signal ${ask.id}`);
+        if (!kind)
+          throw new Error(`the railway has no station, track, switch, signal or changeover point ${ask.id}`);
         const at = (a: Anchor): [number, number] | null => {
           const c = view.connections.find((x) => sameAnchor(x.anchor, a));
           return c ? local(c.lonlat) : null;
@@ -1084,6 +1244,7 @@ export async function railwayChange(
       case "add_switch": {
         const view = e.build(doc, null);
         const hit = e.nearestTrack(ask.near, 30);
+        notAbandoned(e, ask.near, hit, "near");
         if (!hit || !doc.tracks.some((t) => t.id === hit.track))
           throw new Error("no track within 30 m of near: give a point on a drawn track");
         const crossover = ask.kind === "crossover" || ask.kind === "scissors";
@@ -1140,6 +1301,7 @@ export async function railwayChange(
         const view = e.build(doc, null);
         const hits = ask.near.map((p, i) => {
           const hit = e.nearestTrack(p, 30);
+          notAbandoned(e, p, hit, `near[${i}]`);
           if (!hit || !doc.tracks.some((t) => t.id === hit.track))
             throw new Error(`no track within 30 m of near[${i}]: give a point on a drawn track`);
           if (hit.tracks !== 1)
@@ -1350,6 +1512,46 @@ export async function railwayChange(
       case "withdraw_finding":
         doc = withdrawFinding(doc, ask.finding);
         break;
+      case "accept_findings": {
+        // Many findings in one save: one version instead of one for each (Syria, 23 Dec 2026: about 2,000 curves).
+        if (!ask.findings.length) throw new Error("give at least one finding to accept");
+        const tracks = new Set(doc.tracks.map((t) => t.id));
+        const missing = [...new Set(ask.findings.map((f) => f.track).filter((t) => !tracks.has(t)))];
+        if (missing.length)
+          throw new Error(
+            `the railway has no track ${missing.slice(0, 20).join(", ")}${missing.length > 20 ? ` (and ${missing.length - 20} more)` : ""}; nothing was accepted`,
+          );
+        doc = acceptFindings(
+          doc,
+          ask.findings.map((f) => {
+            const reason = f.reason.trim();
+            if (!reason) throw new Error("say why each finding is accepted: a reason is empty");
+            return { kind: f.kind, track: f.track, x: f.x, y: f.y, reason };
+          }),
+        );
+        break;
+      }
+      case "add_changeover": {
+        const [x, y] = local(ask.near);
+        const [d, id] = addChangeover(doc, x, y);
+        doc = updateChangeover(d, id, (c) => changeoverProps(c, ask));
+        made = id;
+        break;
+      }
+      case "change_changeover": {
+        const c = doc.changeovers?.find((o) => o.id === ask.changeover);
+        if (!c)
+          throw new Error(
+            `the railway has no system changeover point ${ask.changeover}; its changeover points are: ${(doc.changeovers ?? []).map((o) => `${o.id}${o.name ? ` ${o.name}` : ""}`).join(", ") || "none"}`,
+          );
+        const at = ask.near ? local(ask.near) : null;
+        doc = updateChangeover(doc, c.id, (o) => ({
+          ...changeoverProps(o, ask),
+          ...(at ? { x: at[0], y: at[1] } : {}),
+        }));
+        made = c.id;
+        break;
+      }
       case "add_line": {
         const view = e.build(doc, null);
         const [d, id] = addLine(doc, (view.params.platform_length_m ?? 120) - 5, {
@@ -1424,6 +1626,9 @@ export async function railwayChange(
     }
     doc = rememberIds(before, doc);
     const { view, terrain } = await buildIt(e, doc, heights);
+    // Switches the change placed or moved pinned where they were built, and pinned ones at the chainage a
+    // reshaped track gives them now, so the saved chainages match the build.
+    doc = pinSwitches(doc, view);
     // A line's stops checked as the tool checks each stop picked: whether trains can get from one to the next.
     const changed = typeof made === "string" ? doc.lines?.find((l) => l.id === made) : undefined;
     const out = done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);
@@ -1596,6 +1801,27 @@ export async function railwayCheck(
   }
 }
 
+/**
+ * Purpose: the railway with each switch pinned where it is built (`switchPins.ts`), for a railway saved whole or
+ * patched by hand (an agent's edit_project_data), which the railway tools and the editor would otherwise leave
+ * unpinned, so its switches drift when their tracks' curves change (Syria, 23 Dec 2026). Built as the railway
+ * tool builds it. Output: the pinned railway, or null when every switch is pinned already (or there is none).
+ */
+export async function railwayPinned(
+  railway: Network | null,
+  heights: HeightsSource,
+  streetTile?: StreetTileFetcher,
+): Promise<Network | null> {
+  if (!railway || !needsPins(railway)) return null;
+  const e = naming(await loadRailEngine());
+  try {
+    const pinned = pinSwitches(railway, (await buildIt(e, railway, heights, streetTile)).view);
+    return pinned === railway ? null : pinned;
+  } finally {
+    e.dispose();
+  }
+}
+
 /** What publishing the railway's timetable gives. */
 export interface RailPublishDone {
   /** The published trains to save as the project's `rail-timetable`; null when publishing failed. */
@@ -1664,7 +1890,7 @@ export async function railwayPublishing(
         length_km: l.length_km ?? null,
         issues: l.issues.map((text, i) => engineTextNow({ text, msg: l.issue_msgs?.[i] })),
         trips_not_run: l.unplaced.map((u) => ({
-          trip: u.trip,
+          trip: tripName(engineTextNow, u.trip, u.name, u.name_msg),
           reason: engineTextNow({ text: u.reason, msg: u.reason_msg }),
         })),
       })),

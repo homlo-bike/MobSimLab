@@ -108,15 +108,18 @@ export class LogsController {
   })
   @HttpCode(204)
   @Requires("session.own")
-  ingest(@Body() body: unknown): void {
+  ingest(@Body() body: unknown, @Req() req: MslRequest): void {
     const parsed = batchSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException(parsed.error.issues.map((i) => i.message).join("; "));
+    // Which browser and device sent them: a crash on a phone could not be told apart in the logs (23 Dec 2026).
+    const userAgent = req.header("user-agent")?.slice(0, 300) || undefined;
     for (const e of parsed.data.entries) {
       this.logger.log(e.level, e.message, {
         origin: "frontend",
         module: e.module ?? "web",
         projectId: e.projectId,
         clientTime: e.time === undefined ? undefined : new Date(e.time).toISOString(),
+        userAgent,
         // Kept under its own key, so a browser cannot set the user, request or origin of an entry.
         details: e.context,
       });

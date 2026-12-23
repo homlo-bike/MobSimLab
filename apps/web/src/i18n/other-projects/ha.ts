@@ -17,9 +17,13 @@ export const otherProjectsHa: OtherProjectsMessages = {
   "otherProjects.full": "Ana iya nuna wasu ayyuka {n} a mafi yawa.",
   "otherProjects.snapshot": "Hoton {date}:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "Layi {count}",
   "otherProjects.count.lines.other": "Layuka {count}",
+  "otherProjects.count.stops.one": "tasha {count}",
   "otherProjects.count.stops.other": "tasha {count}",
+  "otherProjects.count.stations.one": "tashar jirgi {count}",
   "otherProjects.count.stations.other": "tashoshin jirgi {count}",
+  "otherProjects.count.depots.one": "gareji {count}",
   "otherProjects.count.depots.other": "garejoji {count}",
   "otherProjects.readOnly":
     "Karatu kawai. Danna layi, tasha, tashar jirgi, gareji ko dogo don ganin menene. Sababbin tashoshi suna manne wa tashoshinsa.",

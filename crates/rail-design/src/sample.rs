@@ -41,6 +41,8 @@ fn track(id: u32, start: Anchor, end: Option<Anchor>, level: Level) -> Track {
         lead_end_m: 30.0,
         radius_start_m: None,
         radius_end_m: None,
+        station_curve_start_m: None,
+        station_curve_end_m: None,
         directions: vec![],
         mode: None,
         storage_role: None,
@@ -134,6 +136,7 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
                 side: 1,
                 direction: 1,
                 flip: false,
+                pin: None,
             });
         }
         // Turnout on the outer side, to a stabling siding.
@@ -149,6 +152,7 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
                 side,
                 direction: 1,
                 flip: false,
+                pin: None,
             });
             let g2 = build(&net, None);
             if let Some(leg) = g2.switch(5).and_then(|s| s.anchors.first().copied()) {

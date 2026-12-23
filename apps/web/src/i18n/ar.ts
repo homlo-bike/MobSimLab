@@ -36,6 +36,7 @@ import { otherProjectsAr } from "./other-projects/ar";
 import { storyAr } from "./story/ar";
 import { layoutAr } from "./layout/ar";
 import { simlabAr } from "./simlab/ar";
+import { replayVehicleAr } from "./replay-vehicle/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
 import type { Messages } from "./en";
@@ -186,6 +187,8 @@ export const ar: Messages = {
   "home.emptyCreate": "أنشئ مشروعًا لتبدأ برسم الخطوط واختبارها.",
   "home.emptyViewer": "ستظهر هنا المشاريع المشتركة معك.",
   "home.duplicated": "تم إنشاء نسخة: {name}",
+  "home.copying": "جارٍ نسخ {name}…",
+  "home.copyFailed": "تعذّر نسخ {name}: {reason}",
   "home.archivedNotice": "تمت أرشفة {name}. تجده ضمن المؤرشفة.",
   "home.deletedNotice": "تم نقل {name} إلى سلة المهملات.",
 
@@ -277,6 +280,9 @@ export const ar: Messages = {
   "project.publicNote": "مشروع عام. بيانات الخريطة © مساهمو OpenStreetMap، ‏ODbL.",
   "project.notFound": "المشروع غير موجود",
   "project.notFoundHint": "ربما تم حذفه، أو لم يعد لديك وصول إليه.",
+  "create.phone.title": "يلزم شاشة أكبر",
+  "create.phone.hint":
+    "الرسم والتحرير غير متاحين على الهواتف. افتح هذا المشروع على جهاز لوحي أو حاسوب لاستخدام «إنشاء».",
   "project.toHome": "العودة إلى المشاريع",
 
   "save.saved": "تم الحفظ",
@@ -286,6 +292,8 @@ export const ar: Messages = {
   "session.staleToken":
     "لم تعد تغييراتك تُحفظ لأن الخادم أُعيد تشغيله بينما كانت هذه الصفحة مفتوحة. أعد تحميل الصفحة لمتابعة العمل.",
   "session.reload": "إعادة تحميل الصفحة",
+  "update.ready": "تم تحديث MobSimLab أثناء فتح هذه الصفحة. أعد تحميل الصفحة لاستخدام الإصدار الجديد.",
+  "update.later": "لاحقًا",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "حفظ {who} {drawing} بينما كنت تغيّره. أيّ نسخة يجب أن يحتفظ بها المشروع؟",
   "save.someone": "شخص آخر",
@@ -327,7 +335,7 @@ export const ar: Messages = {
   "create.noArea":
     "لا توجد منطقة دراسة بعد. استورد الشوارع والسكان من OpenStreetMap أولًا لحساب المسارات وتقدير أعداد الركاب.",
   "create.setArea": "تحديد المنطقة في GIS",
-  "create.chooseFirst": "اختر خطًا على الشوارع أو خطًا سككيًا للبدء.",
+  "create.chooseFirst": "اختر ما تريد رسمه للبدء.",
   "create.readOnlyTitle": "عرض فقط",
   "create.readOnly": "يمكنك الاطلاع على هذا المشروع دون تغييره. اطلب من المالك صلاحية المحرّر.",
 
@@ -664,6 +672,7 @@ export const ar: Messages = {
   ...storyAr,
   ...layoutAr,
   ...simlabAr,
+  ...replayVehicleAr,
   ...demandSimpleAr,
   ...scenariosUiAr,
   ...prefsPagesAr,

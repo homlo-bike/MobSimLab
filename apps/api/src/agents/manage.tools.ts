@@ -323,7 +323,8 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
           "Start a comment thread on a station, track, switch, signal, street line, service line or depot of a " +
           "project, on an OpenStreetMap street (object_id: the way id), on a junction (object_id: its OSM node " +
           "ids, smallest first, joined by commas) or as a new " +
-          "map pin (object_type map-pin; its id is made for it), or reply to one (parent_id: the thread's first comment), as the Comments panel does. It is " +
+          "map pin (object_type map-pin; its id is made for it), on a simulation of the Sim Lab (object_type " +
+          "simulation-run, object_id: the run's id), or reply to one (parent_id: the thread's first comment), as the Comments panel does. It is " +
           "written for your person and shown as yours, and the project's members are told; @-mention members " +
           "and agent sessions with mention_people and mention_agents. Owners, Editors and Commenters (and " +
           "Viewers when the project lets them comment).",

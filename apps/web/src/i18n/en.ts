@@ -38,6 +38,7 @@ import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
 import { layoutEn } from "./layout/en";
 import { simlabEn } from "./simlab/en";
+import { replayVehicleEn } from "./replay-vehicle/en";
 
 /** English: the source language. Every other language must have every key (the type checker enforces it). */
 export const en = {
@@ -188,6 +189,8 @@ export const en = {
   "home.emptyCreate": "Create a project to start drawing lines and testing them.",
   "home.emptyViewer": "Projects shared with you will show here.",
   "home.duplicated": "Made a copy: {name}",
+  "home.copying": "Copying {name}…",
+  "home.copyFailed": "Could not copy {name}: {reason}",
   "home.archivedNotice": "Archived {name}. Find it under Archived.",
   "home.deletedNotice": "Moved {name} to the bin.",
 
@@ -279,6 +282,9 @@ export const en = {
   "project.publicNote": "Public project. Map data © OpenStreetMap contributors, ODbL.",
   "project.notFound": "Project not found",
   "project.notFoundHint": "It may have been deleted, or you no longer have access.",
+  "create.phone.title": "Larger screen needed",
+  "create.phone.hint":
+    "Drawing and editing are not available on phones. Open this project on a tablet or computer to use Create.",
   "project.toHome": "Back to projects",
 
   "save.saved": "Saved",
@@ -288,6 +294,8 @@ export const en = {
   "session.staleToken":
     "Your changes are no longer being saved because the server restarted while this page was open. Reload the page to keep working.",
   "session.reload": "Reload page",
+  "update.ready": "MobSimLab was updated while this page was open. Reload the page to use the new version.",
+  "update.later": "Later",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} saved the {drawing} while you were changing it. Which one should the project keep?",
   "save.someone": "Someone else",
@@ -328,7 +336,7 @@ export const en = {
   "create.noArea":
     "No study area yet. Import streets and population from OpenStreetMap first for routing and passenger estimates.",
   "create.setArea": "Set area in GIS",
-  "create.chooseFirst": "Choose a street route or a rail route to start.",
+  "create.chooseFirst": "Choose what to draw to start.",
   "create.readOnlyTitle": "View only",
   "create.readOnly": "You can look at this project but not change it. Ask the owner for Editor access.",
 
@@ -673,6 +681,7 @@ export const en = {
   ...pluginAdminEn,
   ...layoutEn,
   ...simlabEn,
+  ...replayVehicleEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

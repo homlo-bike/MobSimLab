@@ -412,7 +412,7 @@ export const editorsVi = {
     "Nhấp vào điểm nối hoặc bản đồ để bắt đầu, nhấp để thêm điểm, nhấp vào điểm nối hoặc nhấp đúp để kết thúc. + / − đổi cao độ.",
   "rail.hint.turnout": "Nhấp vào đường ray để đặt rẽ nhánh (hoặc nút rẽ nhánh đường đôi) và vẽ nhánh.",
   "rail.hint.branch":
-    "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt thêm một ghi; Esc giữ ghi mà không có nhánh.",
+    "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt ghi ở đó thay vào đây; Esc gỡ bỏ ghi.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -475,6 +475,7 @@ export const editorsVi = {
   "rail.say.missedStationEnd":
     "Nhấp đúng vào một đầu ga để nối đường ray vào đó. Phóng to nếu khó nhấp trúng các đầu ga.",
   "rail.say.trackFinished": "Đoạn đường ray đã vẽ được lưu lại vì bạn đã chọn công cụ khác.",
+  "rail.say.turnoutRemoved": "Ghi mới đã bị gỡ bỏ vì nhánh của nó chưa được vẽ.",
   "rail.say.clickTrackSignal":
     "Nhấp vào đường ray, đường ray trong ga hoặc nhánh rẽ của ghi để đặt tín hiệu.",
   "rail.signalsReset": "Tín hiệu đã được khôi phục về bản tạo từ thiết kế.",
@@ -488,9 +489,9 @@ export const editorsVi = {
   "rail.handle.bend": "Uốn cong",
   "rail.handle.bendHint": "Kéo ngang. Chạm hai lần để làm thẳng.",
   "rail.handle.endParallel": "Đầu: song song",
-  "rail.handle.endParallelHint": "Chạm để thu hẹp",
+  "rail.handle.endParallelHint": "Kéo để thu hẹp",
   "rail.handle.endTaper": "Đầu: thu hẹp",
-  "rail.handle.endTaperHint": "Chạm để song song. Kéo để chỉnh độ dài.",
+  "rail.handle.endTaperHint": "Kéo để chỉnh độ dài",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Thu hẹp {length} m",
   "rail.shape": "Hình dạng",
@@ -603,7 +604,9 @@ export const editorsVi = {
   "rail.edit.splitInSwitch": "Không thể tách đường ray trong phạm vi 5 m quanh ghi hoặc ghi chuyển tuyến.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "Gần chỗ nhấp không có đoạn thẳng hay đoạn cong đều nào đủ dài cho nhà ga.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Đã đặt cách chỗ nhấp {m} m, nơi nhà ga vừa.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Không thể tách đường ray trong phạm vi 5 m quanh đoạn đường đơn.",
   "rail.edit.joinNoEnds": "Các đường ray này không nối đầu với nhau.",
@@ -1180,6 +1183,8 @@ export const editorsVi = {
   "schematic.row.level": "Cao độ",
   "schematic.row.elevationLoading": "Đang tải độ cao mặt đất…",
   "schematic.row.elevationNone": "Không có dữ liệu độ cao mặt đất ở đây.",
+  "schematic.row.elevationWater":
+    "Tuyến chạy trên mặt nước suốt hành trình nên không có mặt đất để hiển thị.",
   "schematic.timeNote":
     "Số phút trên tuyến: thời gian chạy ước tính giữa các điểm dừng, không tính thời gian dừng.",
   "schematic.openStrip": "Mở sơ đồ tuyến {line}",
@@ -1499,6 +1504,9 @@ export const editorsVi = {
   "cable.lineSpeed": "Tốc độ cáp (m/s)",
   "cable.longestSpan": "Nhịp dài nhất (m)",
   "cable.cabinInterval": "Khoảng cách cabin (giây)",
+  "cable.cabinModel": "Cabin",
+  "cable.cabinTypical": "Cabin điển hình của hệ thống này",
+  "cable.cabinFacts": "{places} hành khách · tốc độ cáp tới {speed} m/s",
   "cable.departureEvery": "Khởi hành mỗi",
   "cable.cabinEvery": "Cabin mỗi",
   "cable.cabins": "Cabin",
@@ -1602,6 +1610,10 @@ export const editorsVi = {
   "ferry.finishZone": "Hoàn tất vùng",
   "ferry.cancel": "Hủy",
   "ferry.vessel": "Tàu",
+  "ferry.vesselModel": "Tàu",
+  "ferry.vesselTypical": "Tàu điển hình của loại này",
+  "ferry.vesselFacts": "{pax} hành khách · {kn} hải lý/giờ",
+  "ferry.vesselDepth": "mớn nước {draught} m · chiều cao trên mặt nước {air} m",
   "ferry.every": "Mỗi (phút)",
   "ferry.speed": "Tốc độ hành trình (hải lý/giờ)",
   "ferry.layover": "Quay đầu ở bến cuối (phút)",
@@ -1912,6 +1924,8 @@ export const editorsVi = {
   "capacity.eachWay": "{n} tàu/giờ mỗi chiều",
   "capacity.used": "Năng lực đã dùng",
   "capacity.usedHint": "tuyến {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Trên 100 %: các đoàn tàu theo kế hoạch cần nhiều thời gian đường ray hơn tuyến có trong một giờ.",
   "capacity.terminal": "ga cuối",
   "capacity.room": "Còn chỗ cho (ước tính)",
   "capacity.roomValue": "{n} tàu/giờ",
@@ -2055,8 +2069,10 @@ export const editorsVi = {
   "suggest.computing": "Đang phác thảo tuyến…",
   "suggest.fromDemand":
     "Từ lần chạy nhu cầu ngày {date}: các chuyến đi giữa các vùng mà giao thông công cộng phục vụ kém.",
+  "suggest.fromSimulation":
+    "Từ mô phỏng lúc {date}: các chuyến đi giữa các vùng mà giao thông công cộng phục vụ kém.",
   "suggest.fromEstimate":
-    "Ước tính, chưa hiệu chỉnh: không có lần chạy nhu cầu hoàn tất nào có tâm vùng, nên chuyến đi được phân bổ từ nơi người dân sống trong {area}. Một lần chạy nhu cầu (mục Nhu cầu) cho phác thảo tốt hơn.",
+    "Ước tính, chưa hiệu chỉnh: không có mô phỏng đầy đủ hay lần chạy nhu cầu nào có tâm vùng, nên chuyến đi được phân bổ từ nơi người dân sống trong {area}. Một mô phỏng đầy đủ có bật “Lượng hành khách” cho phác thảo tốt hơn.",
   "suggest.areaProject": "khu vực dự án",
   "suggest.areaView": "khung nhìn bản đồ",
   "suggest.noArea": "Không có khu vực để xem: hãy vẽ khu vực dự án hoặc di chuyển bản đồ.",

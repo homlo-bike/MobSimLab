@@ -78,4 +78,8 @@ export const adviceYo = {
   "advice.road.spot.junction": "Ìdúró, {place}: ìṣẹ́jú {min} ló sọnù lápapọ̀ ({lines})",
   "advice.road.spot.junctionFix":
     "Àwọn ọkọ̀ ń dúró nínú ìkóríta yìí, wọ́n ń dúró láti yíkọ̀ tàbí kí ọ̀nà àbájáde ṣí. Ọ̀nà àdáni títí dé ibẹ̀, tàbí ìpele ìyíkọ̀ ọ̀tọ̀ ní iná rẹ̀, ń ràn lọ́wọ́.",
+  "advice.road.spot.level_crossing":
+    "Dídúró de ọkọ̀ ojú-irin ní {place}: ìṣẹ́jú {min} ló sọnù lápapọ̀ ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Àwọn ìlà ń dúró níbí nígbà tí àwọn ìdènà wà nílẹ̀ fún ọkọ̀ ojú-irin. Afárá tàbí ọ̀nà abẹ́lẹ̀ fún òpópónà tàbí ojú-irin, tàbí ọ̀nà gba òpópónà mìíràn, máa yẹra fún dídúró.",
 } satisfies AdviceMessages;

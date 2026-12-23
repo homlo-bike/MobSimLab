@@ -19,6 +19,18 @@ export const simlabTa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "கொள்ளளவு, {period}",
   "simlab.step.road": "சாலை உச்சம், {peak}",
   "simlab.step.ridership": "பயணிகள் எண்ணிக்கை",
+  "simlab.step.ferry": "படகுகள், {period}",
+  "simlab.ferry.roundTrip": "முழு சுற்று",
+  "simlab.ferry.trips": "காலத்தில் {n} பயணங்கள்",
+  "simlab.ferry.vessels": "கப்பல்கள்",
+  "simlab.ferry.berthWaits": "துறை இடக் காத்திருப்பு",
+  "simlab.ferry.berthWaitsHint": "ஒரு ஓட்டத்துக்கு, மொத்தம் {min} நிமி",
+  "simlab.ferry.pierWaits":
+    "{pier}: ஒரு ஓட்டத்துக்கு {waits} காத்திருப்புகள், மொத்தம் {min} நிமி (இடங்கள்: {berths}).",
+  "simlab.ferry.left":
+    "காலத்துக்குப் பின்னும் கப்பல்கள் சராசரியாக {min} நிமி தாமதம்: முனைகளில் நிறுத்தம் ஈடுகட்டப் போதாது.",
+  "simlab.ferry.method":
+    "ஒவ்வொரு படகு வழியும் ரயில் சோதனையின் தாமதப் புறப்பாடுகளுடன் {runs} முறை ஓட்டப்பட்டது; {late}க்கு மேல் தாமதமான புறப்பாடு தாமதமாகக் கணக்கிடப்படும். துறையின் எல்லா இடங்களும் நிரம்பியிருக்கும் வரை கப்பல் வெளியே காத்திருக்கும். ஒரு துறையைப் பகிரும் வழிகள் ஒவ்வொன்றுக்கும் அதன் இடங்கள் உண்டு.",
   "simlab.ridership.full":
     "நாளொன்றுக்கு {trips} பயணங்கள், அவற்றில் {transit} பொதுப் போக்குவரத்தில் ({zones} மண்டலங்கள்).",
   "simlab.ridership.quick":
@@ -31,6 +43,9 @@ export const simlabTa: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "தொடர்",
   "simlab.saved": "சேமித்த உருவகப்படுத்தல்கள்",
   "simlab.none": "சேமித்த உருவகப்படுத்தல்கள் இன்னும் இல்லை.",
+  "simlab.tag": "சூழ்நிலை: {name}",
+  "simlab.tagHidden":
+    "இந்த ஓட்டத்தின் சூழ்நிலை {name}-க்கு வரைபடம் மாற முடியாது: அது காப்பகப்படுத்தப்பட்டது அல்லது நீக்கப்பட்டது.",
   "simlab.status.paused": "இடைநிறுத்தப்பட்டது",
   "simlab.stopFirst": "முதலில் நிறுத்தவும்",
   "simlab.replay": "மறுஒளிபரப்பு",

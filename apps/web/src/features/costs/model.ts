@@ -690,10 +690,15 @@ export function estimate(input: EstimateInput): Estimate {
         continue;
       }
       const spare = v("mode.spare_share", mode);
-      // A mixed fleet: each type its own trains, and its part of the train-km by its part of the trains.
-      const types = fleetCounts(l, r).filter((f) => f.count > 0);
+      // A train that also runs other lines' trips is bought once, with the line it runs most (DAM-N3: the trams
+      // shared by T1, T2 and T3 were in each line's fleet), as the Vehicle blocks table counts it.
+      const own = r.fleet_trains ?? r.trains;
+      // A mixed fleet: each type its own trains, and its part of the train-km by its part of the trains. With trains
+      // shared with other lines, the line's own trains are given out over its types as the planner does.
+      const types = fleetCounts(l, own === r.trains ? r : { trains: own }).filter((f) => f.count > 0);
+      // A small tolerance keeps 20 × 1.15 at 23, not 24, as the Vehicle blocks table rounds.
       const fleetOf = (trains: number): Triple =>
-        [trains * (1 + spare[0]), trains * (1 + spare[1]), trains * (1 + spare[2])].map(Math.ceil) as Triple;
+        spare.map((s) => Math.ceil(trains * (1 + s) - 1e-9)) as Triple;
       // The trips' own time and distance: short trips count as short (older reports: whole trips).
       const serviceS = railServiceS(r);
       const trainHours: Triple = mul(days, serviceS / 3600);

@@ -1,13 +1,8 @@
-import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { z } from "zod";
-import { type AccessService, type DestinationInput } from "./access.service";
-import { type AnalysisService, type DemandPoint, PRESETS } from "./analysis.service";
-import { DESTINATION_CATEGORIES, DESTINATION_LIST_VERSION } from "./destinations";
-import { exportGtfs } from "./gtfs-export";
-import DEFAULTS from "./defaults.json";
-import { values, withValues } from "./values";
-import { KPI_CATALOGUE_VERSION, KPIS } from "./kpis";
+import { type AccessService } from "./access.service";
+import { type AnalysisService } from "./analysis.service";
+import { withValues } from "./values";
 import { NetworkError } from "./network.service";
 import { registerPluginTools, type PluginToolDeps } from "./plugin.tools";
 import { registerImportTools, type ImportToolDeps } from "./import.tools";
@@ -17,29 +12,33 @@ import { registerProjectTools, type ProjectToolDeps } from "./project.tools";
 import { Raw } from "./raw";
 import { registerRunTools, type RunToolDeps } from "./run.tools";
 import { registerExtraTools } from "./extras.tools";
+import { ToolRefusal } from "./mcp.host";
+import { registerScenarioTools } from "./scenario.tools";
+
+export { diff } from "./scenario.tools";
+
+import { registerAnalysisTools } from "./analysis.tools";
+import { registerBenchmarkTools } from "./benchmark.tools";
 import type { AgentPrincipal } from "./oauth.service";
 import { loggedTool } from "./tool-log";
 import type { AppLogger } from "../logging/logger";
 import type { Scope } from "./oauth";
-import {
-  ChangeError,
-  changeSchema,
-  clockS,
-  LIMITS,
-  lonLat,
-  type ScenarioDoc,
-  summarise,
-  validate,
-} from "./scenario";
+import { ChangeError } from "./scenario";
 import { ScenarioError, type ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
 import { HttpException } from "@nestjs/common";
-import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
+import {
+  CallerGoneError,
+  OTHER_PROJECT,
+  type ProposedPart,
+  proposedParts,
+  whileAnswering,
+} from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
-import { WAITING_TOOLS, agentToolSlots } from "./tool-slots";
+import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./tool-slots";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.66.0";
+export const TOOLS_VERSION = "0.68.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -86,9 +85,6 @@ export const MAKES_PROJECTS: ReadonlySet<string> = new Set([
   "import_project_file",
 ]);
 
-/** A tool refused for missing scope or a bad request; shown to the agent as a tool error. */
-class ToolRefusal extends Error {}
-
 /** Purpose: the message of a refused request (Nest's HttpException), as one line for the agent. */
 function httpMessage(e: HttpException): string {
   const r = e.getResponse();
@@ -111,15 +107,6 @@ export function replyText(v: unknown): string {
 const json = (v: unknown): CallToolResult => ({
   content: [{ type: "text", text: replyText(v) }],
 });
-
-const scenarioId = z.string().uuid().describe("scenario id from list_scenarios or create_scenario");
-const demandPoints = z
-  .array(z.object({ lon: z.number(), lat: z.number(), weight: z.number().min(0).optional() }))
-  .max(20_000)
-  .optional()
-  .describe(
-    "weighted demand points, e.g. residents per building or grid cell; without them walkable street length is the stand-in",
-  );
 
 /**
  * Purpose: an MCP server with MobSimLab's tools, resources and prompts for one authenticated agent call.
@@ -194,8 +181,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "version, send a JSON Patch or the whole document), and its bus-type street lines with add_street_line, " +
         "change_street_line and remove_street_line, routed on the streets as the street line tool routes them, and its " +
         "railway with add_rail_station, change_rail_station, add_rail_track, change_rail_track, remove_rail_element, " +
-        "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, reset_rail_signals, set_ and remove_rail_yard, " +
-        "set_rail_slip, accept_ and withdraw_rail_finding, add_, change_ and remove_rail_service_line, and " +
+        "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, add_ and change_rail_changeover, reset_rail_signals, set_ and remove_rail_yard, " +
+        "set_rail_slip, accept_rail_finding, accept_rail_findings (many in one save) and withdraw_rail_finding, add_, change_ and remove_rail_service_line, and " +
         "take_over_existing_railways (existing railways of its OpenStreetMap import as tracks; list_existing_railways " +
         "lists them and what a refreshed import changed under tracks taken over before), made by the " +
         "railway tool and answered with its findings (check_railway gives them for the saved railway, with the " +
@@ -319,8 +306,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       return inner(...a.slice(0, -1), guarded);
     };
   }
-  // Agents take turns (tool-slots.ts), so the pages people have open keep the API's time and connections. A tool
-  // that mostly waits (for runs, for chat messages) does not take a turn.
+  // Agents take turns (tool-slots.ts), so the pages people have open keep the API's time and connections: one
+  // line for quick reads (QUICK_READS) and one for every other tool, each taking the agents in turn. A tool that mostly waits (for
+  // runs, for chat messages) does not take a turn.
   {
     const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
     (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
@@ -328,8 +316,12 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
     ) => {
       const handler = a[a.length - 1];
       if (typeof handler !== "function" || WAITING_TOOLS.has(a[0] as string)) return inner(...a);
+      const config =
+        a.length > 2 ? (a[1] as { annotations?: { readOnlyHint?: boolean } } | undefined) : undefined;
+      const quick = QUICK_READS.has(a[0] as string) && config?.annotations?.readOnlyHint === true;
+      const line = quick ? agentReadSlots : agentToolSlots;
       const slotted = (...x: unknown[]) =>
-        agentToolSlots.run(async () => (handler as (...y: unknown[]) => unknown)(...x));
+        line.run(async () => (handler as (...y: unknown[]) => unknown)(...x), p.connectionId);
       const s = scopeOf.get(handler);
       if (s) scopeOf.set(slotted, s);
       return inner(...a.slice(0, -1), slotted);
@@ -370,7 +362,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         need(scope);
         const before = proposedParts().length;
         // Each call has its own values: the library's, or those of the project a scenario it loads is linked to.
-        const v = await withValues(() => fn(args));
+        // A change is saved only while the agent still waits for the answer (agent-call.ts whileAnswering).
+        const v = await whileAnswering(() => withValues(() => fn(args)));
         if (v instanceof Raw) return { content: v.content };
         return json(asProposed(v, proposedParts().slice(before)));
       } catch (e) {
@@ -379,7 +372,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
           e instanceof ScenarioError ||
           e instanceof ChangeError ||
           e instanceof NetworkError ||
-          e instanceof WasmMissingError
+          e instanceof WasmMissingError ||
+          e instanceof CallerGoneError
         )
           return { content: [{ type: "text", text: e.message }], isError: true };
         // Refusals of the shared services (not found, role, conflict, run limit, queue down) go to the agent.
@@ -397,787 +391,25 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
     return { ...s, doc: await d.scenarios.withProject(actor(tool), s) };
   };
   const doc = async (id: string) => (await scenario(id, "read")).doc;
-  const read = { readOnlyHint: true, openWorldHint: false } as const;
 
-  // ---- Discover -------------------------------------------------------------------------------
-  server.registerTool(
-    "list_scenarios",
-    {
-      title: "List scenarios",
-      description:
-        "The scenarios in the user's MobSimLab workspace, newest change first, with who made them.",
-      annotations: read,
-    },
-    run("project:read", async () => ({
-      scenarios: (await d.scenarios.list(p.userId)).map((s) => ({
-        id: s.id,
-        name: s.name,
-        description: s.description,
-        origin: s.origin,
-        made_by: s.client_name,
-        parent_id: s.parent_id,
-        version: s.version,
-        updated_at: s.updated_at,
-      })),
-    })),
-  );
-
-  server.registerTool(
-    "get_scenario",
-    {
-      title: "Get scenario",
-      description:
-        "Stops, lines, headways and routing summary of a scenario. Set full to include stop coordinates and route geometry.",
-      inputSchema: { scenario_id: scenarioId, full: z.boolean().default(false) },
-      annotations: read,
-    },
-    run("project:read", async ({ scenario_id, full }: { scenario_id: string; full: boolean }) => {
-      const s = await d.scenarios.get(p.userId, scenario_id);
-      return {
-        id: s.id,
-        name: s.name,
-        description: s.description,
-        origin: s.origin,
-        made_by: s.client_name,
-        version: s.version,
-        project_id: s.doc.project_id ?? null,
-        summary: summarise(s.doc),
-        ...(full
-          ? { stops: s.doc.stops, lines: s.doc.lines, routed: s.doc.routed }
-          : { stops: s.doc.stops.map((x) => ({ id: x.id, name: x.name, lon: x.lon, lat: x.lat })) }),
-      };
-    }),
-  );
-
-  server.registerTool(
-    "get_assumptions",
-    {
-      title: "Assumptions used by the analyses",
-      description:
-        "Values per mode (speed, dwell, catchment, stop spacing guidance, recovery, layover, spares) and walk settings, with their assumption-library keys: the library's, or with scenario_id those the scenario's analyses use (its project's, when it is linked to one).",
-      inputSchema: { scenario_id: scenarioId.optional() },
-      annotations: read,
-    },
-    run("project:read", async ({ scenario_id }: { scenario_id?: string }) => {
-      if (!scenario_id) return DEFAULTS;
-      const s = await scenario(scenario_id, "get_assumptions");
-      return { project_id: s.doc.project_id ?? null, ...values() };
-    }),
-  );
-
-  // ---- Scenarios ------------------------------------------------------------------------------
-  server.registerTool(
-    "create_scenario",
-    {
-      title: "Create scenario",
-      description:
-        "Create an agent scenario, empty or as a copy of another scenario. It shows an Agent badge in MobSimLab; a person decides what to adopt.",
-      inputSchema: {
-        name: z.string().trim().min(1).max(200),
-        description: z.string().max(4000).default(""),
-        parent_scenario_id: scenarioId.optional().describe("copy this scenario"),
-        project_id: z
-          .uuid()
-          .optional()
-          .describe(
-            "link to a project from list_projects: the analyses then use its values (Project preferences) instead of the assumption library's",
-          ),
-      },
-      annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    },
-    run(
-      "scenario:write",
-      async (a: { name: string; description: string; parent_scenario_id?: string; project_id?: string }) => {
-        const s = await d.scenarios.create(
-          actor("create_scenario"),
-          a.name,
-          a.description,
-          a.parent_scenario_id,
-          a.project_id,
-        );
-        return {
-          id: s.id,
-          version: s.version,
-          project_id: s.doc.project_id ?? null,
-          summary: summarise(s.doc),
-        };
-      },
-    ),
-  );
-
-  server.registerTool(
-    "apply_changes",
-    {
-      title: "Apply changes",
-      description:
-        "Apply a batch of changes to a scenario atomically (all or nothing): add_stop, move_stop, rename_stop, " +
-        "remove_stop, add_line, update_line, remove_line, set_study_area, set_project. Changed lines are routed again. Returns " +
-        `the validation findings a planner would see. Limits: ${LIMITS.stops} stops, ${LIMITS.lines} lines.`,
-      inputSchema: {
-        scenario_id: scenarioId,
-        changes: z.array(changeSchema).min(1).max(500),
-        expected_version: z
-          .number()
-          .int()
-          .optional()
-          .describe("refuse if the scenario moved past this version"),
-      },
-      annotations: { destructiveHint: true, idempotentHint: false, openWorldHint: true },
-    },
-    run(
-      "scenario:write",
-      async (a: {
-        scenario_id: string;
-        changes: z.infer<typeof changeSchema>[];
-        expected_version?: number;
-      }) => {
-        const s = await d.scenarios.apply(
-          actor("apply_changes"),
-          a.scenario_id,
-          a.changes,
-          a.expected_version,
-        );
-        return { version: s.version, summary: summarise(s.doc), findings: validate(s.doc) };
-      },
-    ),
-  );
-
-  server.registerTool(
-    "validate_scenario",
-    {
-      title: "Validate scenario",
-      description:
-        "The checks the editors show: unused stops, missing service, spacing outliers, routing problems.",
-      inputSchema: { scenario_id: scenarioId },
-      annotations: read,
-    },
-    run("project:read", async ({ scenario_id }: { scenario_id: string }) => ({
-      findings: validate(await doc(scenario_id)),
-    })),
-  );
-
-  server.registerTool(
-    "diff_scenarios",
-    {
-      title: "Compare two scenarios' contents",
-      description: "Stops and lines added, removed or changed from scenario a to scenario b.",
-      inputSchema: { a: scenarioId, b: scenarioId },
-      annotations: read,
-    },
-    run("project:read", async ({ a, b }: { a: string; b: string }) => diff(await doc(a), await doc(b))),
-  );
-
-  server.registerTool(
-    "delete_agent_scenario",
-    {
-      title: "Delete agent scenario",
-      description:
-        "Delete a scenario this same agent connection created. Other scenarios cannot be deleted by agents.",
-      inputSchema: { scenario_id: scenarioId },
-      annotations: { destructiveHint: true, idempotentHint: true, openWorldHint: false },
-    },
-    run("scenario:write", async ({ scenario_id }: { scenario_id: string }) => {
-      await d.scenarios.remove(actor("delete_agent_scenario"), scenario_id);
-      return { deleted: scenario_id };
-    }),
-  );
-
-  // ---- Analysis -------------------------------------------------------------------------------
-  const analysisRead = { readOnlyHint: true, openWorldHint: true } as const;
-  server.registerTool(
-    "measure_stop_spacing",
-    {
-      title: "Measure stop spacing",
-      description:
-        "Distance between consecutive stops along each line's route and on foot along the street network, with statistics, a histogram and segments flagged against the mode's guidance range (mode.stop_spacing_m).",
-      inputSchema: {
-        scenario_id: scenarioId,
-        line_id: z.string().optional(),
-        on_foot: z
-          .boolean()
-          .default(true)
-          .describe("also measure the walking distance between neighbouring stops"),
-      },
-      annotations: analysisRead,
-    },
-    run("analysis:run", async (a: { scenario_id: string; line_id?: string; on_foot: boolean }) =>
-      d.analysis.spacing(await doc(a.scenario_id), a.line_id, a.on_foot),
-    ),
-  );
-
-  const coverageInput = {
-    scenario_id: scenarioId,
-    preset: z
-      .enum(PRESETS)
-      .default("walk_minutes")
-      .describe(
-        "walk_minutes: walk time to the nearest stop (headline, 15 min); sdg_11_2_1: 500 m bus/tram or 1000 m rail; catchment_by_mode: mode.catchment_m; frequent_only: walk_minutes counting only frequent stops",
-      ),
-    minutes: z
-      .number()
-      .min(1)
-      .max(60)
-      .optional()
-      .describe(`default ${DEFAULTS.walk_rule_minutes} (analysis.walk_rule_minutes)`),
-    period: z.enum(["peak", "off_peak"]).default("peak"),
-    max_headway_min: z.number().min(1).max(120).optional().describe("frequent_only threshold"),
-    step_free: z.boolean().default(false).describe("leave out steps (wheelchair, pram)"),
-    demand_points: demandPoints,
+  // ---- Discover and scenarios (scenario.tools.ts) ------------------------------------------------
+  const host = {
+    server,
+    userId: p.userId,
+    role: p.role,
+    connectionId: p.connectionId,
+    clientName: p.clientName,
+    requestId: d.requestId ?? null,
+    run,
+    actor,
+    scenario,
+    doc,
   };
-  type CoverageArgs = {
-    scenario_id: string;
-    preset: (typeof PRESETS)[number];
-    minutes?: number;
-    period: "peak" | "off_peak";
-    max_headway_min?: number;
-    step_free: boolean;
-    demand_points?: DemandPoint[];
-  };
-  const coverageOpts = (a: CoverageArgs) => ({
-    preset: a.preset,
-    minutes: a.minutes,
-    period: a.period,
-    maxHeadwayMin: a.max_headway_min,
-    stepFree: a.step_free,
-    demand: a.demand_points,
-  });
-
-  server.registerTool(
-    "coverage_report",
-    {
-      title: "Walk coverage report",
-      description:
-        "How much demand lies within the rule's walk of a stop, measured along the street network (never circles; a crow-flies figure is given for comparison). The headline is the 15-minute walk to the nearest stop or station.",
-      inputSchema: {
-        ...coverageInput,
-        preset: z
-          .enum([...PRESETS, "ptal"])
-          .default("walk_minutes")
-          .describe(
-            "walk_minutes: walk time to the nearest stop (headline, 15 min); sdg_11_2_1: 500 m bus/tram or 1000 m rail; catchment_by_mode: mode.catchment_m; frequent_only: walk_minutes counting only frequent stops; ptal: TfL Public Transport Accessibility Level, bands 0 to 6b from walk to each line plus half its headway",
-          ),
-        list_points: z
-          .number()
-          .int()
-          .min(0)
-          .max(3000)
-          .default(0)
-          .describe("ptal: also return up to this many graded points as GeoJSON"),
-      },
-      annotations: analysisRead,
-    },
-    run(
-      "analysis:run",
-      async (
-        a: Omit<CoverageArgs, "preset"> & { preset: CoverageArgs["preset"] | "ptal"; list_points: number },
-      ) => {
-        if (a.preset === "ptal")
-          return d.access.ptal(await doc(a.scenario_id), {
-            period: a.period,
-            demand: a.demand_points,
-            listPoints: a.list_points,
-          });
-        const { raw, ...r } = await d.analysis.coverage(
-          await doc(a.scenario_id),
-          coverageOpts({ ...a, preset: a.preset }),
-        );
-        void raw;
-        return r;
-      },
-    ),
-  );
-
-  server.registerTool(
-    "find_coverage_gaps",
-    {
-      title: "Find coverage gaps",
-      description:
-        "Uncovered places with the most demand, largest first, as GeoJSON points with the walk to the nearest stop.",
-      inputSchema: { ...coverageInput, limit: z.number().int().min(1).max(200).default(25) },
-      annotations: analysisRead,
-    },
-    run("analysis:run", async (a: CoverageArgs & { limit: number }) =>
-      d.analysis.gaps(await doc(a.scenario_id), coverageOpts(a), a.limit),
-    ),
-  );
-
-  server.registerTool(
-    "walk_catchment",
-    {
-      title: "Walk catchment",
-      description:
-        "The street network within the walk limit of the stops, each street segment with the minutes to its nearest stop, as GeoJSON (capped at 3000 segments).",
-      inputSchema: {
-        scenario_id: scenarioId,
-        minutes: z
-          .number()
-          .min(1)
-          .max(30)
-          .optional()
-          .describe(
-            `default ${DEFAULTS.walk_rule_minutes} (analysis.walk_rule_minutes), or the linked project's`,
-          ),
-        stop_ids: z.array(z.string()).max(500).optional(),
-        step_free: z.boolean().default(false),
-      },
-      annotations: analysisRead,
-    },
-    run(
-      "analysis:run",
-      async (a: { scenario_id: string; minutes?: number; stop_ids?: string[]; step_free: boolean }) => {
-        const sd = await doc(a.scenario_id);
-        const gj = await d.analysis.catchment(sd, a.minutes ?? values().walk_rule_minutes, {
-          stepFree: a.step_free,
-          stopIds: a.stop_ids,
-        });
-        const n = gj.features.length;
-        return {
-          segments: n,
-          truncated: n > 3000,
-          geojson: { ...gj, features: gj.features.slice(0, 3000) },
-        };
-      },
-    ),
-  );
-
-  server.registerTool(
-    "suggest_stop_locations",
-    {
-      title: "Suggest stop locations",
-      description:
-        "Where k new stops along the scenario's routes would bring the most uncovered demand within the walk limit: the maximal covering location problem, solved exactly with HiGHS (mixed-integer programme) from a greedy start, within a time limit. Says whether the choice is proved optimal. Each suggestion is scored against the stop spacing design rule as Checks would find it once added (gaps to the stops either side against the mode's range, the linked project's own where set, shown as its rule setting wants). Deterministic, not AI.",
-      inputSchema: {
-        scenario_id: scenarioId,
-        k: z.number().int().min(1).max(20).default(3),
-        line_id: z.string().optional(),
-        minutes: z.number().min(1).max(30).optional(),
-        demand_points: demandPoints,
-        exact: z
-          .boolean()
-          .default(true)
-          .describe("solve exactly with HiGHS; false gives the quick greedy choice only"),
-        time_limit_s: z
-          .number()
-          .min(1)
-          .max(60)
-          .default(10)
-          .describe("longest time the exact solver may take"),
-      },
-      annotations: analysisRead,
-    },
-    run(
-      "analysis:run",
-      async (a: {
-        scenario_id: string;
-        k: number;
-        line_id?: string;
-        minutes?: number;
-        demand_points?: DemandPoint[];
-        exact: boolean;
-        time_limit_s: number;
-      }) => {
-        const opts = { lineId: a.line_id, minutes: a.minutes, demand: a.demand_points };
-        if (a.exact)
-          return d.access.suggestStopsExact(await doc(a.scenario_id), a.k, {
-            ...opts,
-            timeLimitS: a.time_limit_s,
-          });
-        const { instance, suggestions_raw, context, ...r } = await d.analysis.suggestStops(
-          await doc(a.scenario_id),
-          a.k,
-          opts,
-        );
-        void instance;
-        void suggestions_raw;
-        void context;
-        return { ...r, solver: "greedy only (exact: false)" };
-      },
-    ),
-  );
-
-  server.registerTool(
-    "accessibility_to_destinations",
-    {
-      title: "15-minute city: daily needs within reach",
-      description: `How many food shops, primary schools, GPs or clinics, pharmacies, parks and workplaces each place reaches within N minutes (default 15) on foot, by bicycle, or on foot and the scenario's public transport. Reports the share of demand that reaches at least one of each category and the share that reaches every category, with the places missing the most. Destinations come from OpenStreetMap (list ${DESTINATION_LIST_VERSION}) unless you give your own.`,
-      inputSchema: {
-        scenario_id: scenarioId,
-        mode: z
-          .enum(["walk", "cycle", "walk_transit"])
-          .default("walk")
-          .describe("walk; cycle (analysis.cycle_speed_kmh); walk_transit: on foot and the scenario's lines"),
-        minutes: z.number().min(1).max(60).optional().describe(`default ${DEFAULTS.walk_rule_minutes}`),
-        categories: z
-          .array(z.string())
-          .max(20)
-          .optional()
-          .describe(
-            `subset of ${DESTINATION_CATEGORIES.map((c) => c.id).join(", ")} (or of your own categories)`,
-          ),
-        destinations: z
-          .array(
-            z.object({
-              category: z.string().min(1).max(40),
-              lon: z.number(),
-              lat: z.number(),
-              name: z.string().max(200).optional(),
-            }),
-          )
-          .max(20_000)
-          .optional()
-          .describe(
-            "your own destinations instead of OpenStreetMap, e.g. jobs or services from a local register",
-          ),
-        demand_points: demandPoints,
-        window: z
-          .tuple([z.string().regex(/^\d{1,2}:\d{2}$/), z.string().regex(/^\d{1,2}:\d{2}$/)])
-          .default(["07:00", "09:00"])
-          .describe("walk_transit: departures from … to …, median over them"),
-        step_min: z
-          .number()
-          .int()
-          .min(1)
-          .max(60)
-          .default(10)
-          .describe("walk_transit: minutes between departures"),
-        list_gaps: z.number().int().min(0).max(200).default(25),
-      },
-      annotations: analysisRead,
-    },
-    run(
-      "analysis:run",
-      async (a: {
-        scenario_id: string;
-        mode: "walk" | "cycle" | "walk_transit";
-        minutes?: number;
-        categories?: string[];
-        destinations?: DestinationInput[];
-        demand_points?: DemandPoint[];
-        window: [string, string];
-        step_min: number;
-        list_gaps: number;
-      }) =>
-        d.access.destinations(await doc(a.scenario_id), {
-          mode: a.mode,
-          minutes: a.minutes,
-          categories: a.categories,
-          destinations: a.destinations,
-          demand: a.demand_points,
-          window: [clockS(a.window[0]), clockS(a.window[1])],
-          stepMin: a.step_min,
-          listGaps: a.list_gaps,
-        }),
-    ),
-  );
-
-  server.registerTool(
-    "plan_journey",
-    {
-      title: "Plan a journey",
-      description:
-        "Door-to-door journey A → B on the scenario's lines with the journey planner (walk, wait, ride, change). Lines run at their headways; rail running times come from the mode's speed and acceleration until published rail timetables exist.",
-      inputSchema: {
-        scenario_id: scenarioId,
-        from: lonLat.describe("[lon, lat]"),
-        to: lonLat.describe("[lon, lat]"),
-        time: z
-          .string()
-          .regex(/^\d{1,2}:\d{2}$/)
-          .default("08:00"),
-        arrive_by: z.boolean().default(false),
-      },
-      annotations: read,
-    },
-    run(
-      "analysis:run",
-      async (a: {
-        scenario_id: string;
-        from: [number, number];
-        to: [number, number];
-        time: string;
-        arrive_by: boolean;
-      }) => ({
-        journeys: await d.analysis.planJourney(
-          await doc(a.scenario_id),
-          a.from,
-          a.to,
-          clockS(a.time),
-          a.arrive_by ? "arrive_by" : "depart_at",
-        ),
-        note: "Walks to and from stops are estimated as straight line × journey.walk_detour_factor.",
-      }),
-    ),
-  );
-
-  server.registerTool(
-    "benchmark_scenarios",
-    {
-      title: "Benchmark scenarios",
-      description:
-        "One table of KPIs (from the KPI catalogue) for each scenario: size, peak vehicles, fleet, vehicle-km and -hours, median stop spacing, 15-minute walk coverage, SDG 11.2.1 and, with od_pairs, median journey time. Results are deterministic: the same scenarios give the same numbers.",
-      inputSchema: {
-        scenario_ids: z.array(scenarioId).min(1).max(8),
-        od_pairs: z
-          .array(z.tuple([lonLat, lonLat]))
-          .max(50)
-          .optional()
-          .describe("[[from], [to]] pairs for journey times"),
-        depart_at: z
-          .string()
-          .regex(/^\d{1,2}:\d{2}$/)
-          .default("08:00"),
-        demand_points: demandPoints,
-      },
-      annotations: analysisRead,
-    },
-    run(
-      "analysis:run",
-      async (a: {
-        scenario_ids: string[];
-        od_pairs?: [[number, number], [number, number]][];
-        depart_at: string;
-        demand_points?: DemandPoint[];
-      }) => {
-        const rows = [];
-        for (const id of a.scenario_ids) {
-          // Each scenario with its own project's values (or the library's).
-          const s = await scenario(id, "benchmark_scenarios");
-          rows.push({
-            scenario: { id: s.id, name: s.name, version: s.version, project_id: s.doc.project_id ?? null },
-            ...(await d.analysis.benchmark(s.doc, {
-              odPairs: a.od_pairs,
-              departS: clockS(a.depart_at),
-              demand: a.demand_points,
-            })),
-          });
-        }
-        return {
-          kpi_catalogue: KPI_CATALOGUE_VERSION,
-          kpis: KPIS.map((k) => ({ id: k.id, unit: k.unit, better: k.better })),
-          rows,
-        };
-      },
-    ),
-  );
-
-  // ---- Export ---------------------------------------------------------------------------------
-  const ymd = /^\d{8}$/;
-  server.registerTool(
-    "export_gtfs",
-    {
-      title: "Export as GTFS",
-      description:
-        "The scenario's stops and lines as a GTFS Schedule feed (zip): agency, stops, routes, a weekday calendar, trips with frequencies, stop_times and feed_info, from the same timetable plan_journey rides. Returns the zip as an embedded file and the row count of each file.",
-      inputSchema: {
-        scenario_id: scenarioId,
-        agency_timezone: z
-          .string()
-          .min(1)
-          .max(64)
-          .regex(/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)*$/)
-          .describe("IANA time zone of the service area, e.g. Europe/Berlin"),
-        agency_name: z.string().min(1).max(200).optional().describe("default: the scenario name"),
-        agency_url: z
-          .url({ protocol: /^https?$/ })
-          .optional()
-          .describe("default: this MobSimLab instance"),
-        lang: z.string().min(2).max(12).default("en"),
-        start_date: z.string().regex(ymd).optional().describe("YYYYMMDD, default today"),
-        end_date: z.string().regex(ymd).optional().describe("YYYYMMDD, default one year after the start"),
-        include_text: z
-          .boolean()
-          .default(false)
-          .describe("also return the text of each file (for small scenarios)"),
-      },
-      annotations: read,
-    },
-    run(
-      "project:read",
-      async (a: {
-        scenario_id: string;
-        agency_timezone: string;
-        agency_name?: string;
-        agency_url?: string;
-        lang: string;
-        start_date?: string;
-        end_date?: string;
-        include_text: boolean;
-      }) => {
-        const s = await scenario(a.scenario_id, "export_gtfs");
-        const day = (t: Date) => t.toISOString().slice(0, 10).replaceAll("-", "");
-        const start = a.start_date ?? day(new Date());
-        const startT = Date.UTC(+start.slice(0, 4), +start.slice(4, 6) - 1, +start.slice(6, 8));
-        const end = a.end_date ?? day(new Date(startT + 365 * 86_400_000));
-        if (end < start) throw new ToolRefusal("end_date is before start_date");
-        const feed = exportGtfs(s.doc, d.analysis, {
-          agencyName: a.agency_name ?? s.name,
-          agencyUrl: a.agency_url ?? d.instanceUrl ?? "https://mobsimlab.org",
-          timezone: a.agency_timezone,
-          lang: a.lang,
-          startDate: start,
-          endDate: end,
-        });
-        const name = `${s.name.replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "scenario"}-gtfs.zip`;
-        const summary = {
-          file_name: name,
-          bytes: feed.zip.length,
-          rows: feed.rows,
-          service: `weekdays ${start}–${end}, lines at their headways (frequencies.txt)`,
-          note: "Generated by MobSimLab from an agent scenario; not checked with the MobilityData GTFS Validator.",
-          ...(a.include_text ? { files: feed.files } : {}),
-        };
-        return new Raw([
-          { type: "text", text: JSON.stringify(summary, null, 1) },
-          {
-            type: "resource",
-            resource: {
-              uri: `mobsimlab://scenarios/${s.id}/gtfs.zip`,
-              mimeType: "application/zip",
-              blob: feed.zip.toString("base64"),
-            },
-          },
-        ]);
-      },
-    ),
-  );
-
-  // ---- Resources ------------------------------------------------------------------------------
-  server.registerResource(
-    "kpi-catalogue",
-    "mobsimlab://kpis",
-    {
-      title: "KPI catalogue",
-      description: "Every benchmark figure with unit, formula and source",
-      mimeType: "application/json",
-    },
-    async (uri) => ({
-      contents: [
-        {
-          uri: uri.href,
-          mimeType: "application/json",
-          text: JSON.stringify({ version: KPI_CATALOGUE_VERSION, kpis: KPIS }),
-        },
-      ],
-    }),
-  );
-  server.registerResource(
-    "assumptions",
-    "mobsimlab://assumptions/agent-defaults",
-    {
-      title: "Assumptions",
-      description: "Defaults the analyses use, with assumption-library keys",
-      mimeType: "application/json",
-    },
-    async (uri) => ({
-      contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(DEFAULTS) }],
-    }),
-  );
-  server.registerResource(
-    "change-schema",
-    "mobsimlab://schemas/changes",
-    {
-      title: "Change commands",
-      description: "JSON Schema of the apply_changes commands",
-      mimeType: "application/schema+json",
-    },
-    async (uri) => ({
-      contents: [
-        {
-          uri: uri.href,
-          mimeType: "application/schema+json",
-          text: JSON.stringify(z.toJSONSchema(changeSchema)),
-        },
-      ],
-    }),
-  );
-  if (p.scopes.includes("project:read"))
-    server.registerResource(
-      "scenario",
-      new ResourceTemplate("mobsimlab://scenarios/{id}", {
-        list: async () => ({
-          resources: (await d.scenarios.list(p.userId)).map((s) => ({
-            uri: `mobsimlab://scenarios/${s.id}`,
-            name: s.name,
-            mimeType: "application/json",
-          })),
-        }),
-      }),
-      { title: "Scenario", description: "A scenario document", mimeType: "application/json" },
-      async (uri, { id }) => {
-        const s = await d.scenarios.get(p.userId, String(id));
-        return { contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(s.doc) }] };
-      },
-    );
-
-  // ---- Prompts --------------------------------------------------------------------------------
-  server.registerPrompt(
-    "benchmark_scenarios",
-    {
-      title: "Benchmark these scenarios",
-      description: "Compare scenarios on the KPI catalogue and explain the trade-offs",
-      argsSchema: { scenario_ids: z.string().describe("comma-separated scenario ids") },
-    },
-    ({ scenario_ids }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text:
-              `Run benchmark_scenarios on ${scenario_ids}. Present one table, KPI by scenario, with units. Say which ` +
-              "scenario is better on each KPI using the catalogue's direction, quote the basis of the coverage figures, " +
-              "and name the trade-offs (for example coverage against peak vehicles).",
-          },
-        },
-      ],
-    }),
-  );
-  server.registerPrompt(
-    "check_walk_coverage",
-    {
-      title: "Check walk coverage and stop spacing",
-      description: "Report the 15-minute walk coverage, SDG 11.2.1 and stop spacing of a scenario",
-      argsSchema: { scenario_id: z.string() },
-    },
-    ({ scenario_id }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text:
-              `For scenario ${scenario_id}: run coverage_report (walk_minutes, then sdg_11_2_1), measure_stop_spacing and ` +
-              "find_coverage_gaps. Lead with the 15-minute walk coverage and its basis sentence, list lines with stops " +
-              "too close or too far apart, and show the five largest gaps.",
-          },
-        },
-      ],
-    }),
-  );
-  server.registerPrompt(
-    "reach_coverage_target",
-    {
-      title: "Find the cheapest change that reaches a coverage target",
-      description:
-        "Add or move stops until the 15-minute walk coverage reaches a target, in a copy of the scenario",
-      argsSchema: { scenario_id: z.string(), target_pct: z.string().describe("e.g. 90") },
-    },
-    ({ scenario_id, target_pct }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text:
-              `Copy scenario ${scenario_id} with create_scenario (parent_scenario_id). Then repeat: coverage_report, ` +
-              `suggest_stop_locations with k = 1, apply the suggestion, until the 15-minute walk coverage reaches ${target_pct} % ` +
-              "or no suggestion gains anything. Keep stop spacing inside the guidance range. Finish with benchmark_scenarios " +
-              "on the original and the copy, and list every stop you added.",
-          },
-        },
-      ],
-    }),
-  );
+  registerScenarioTools(host, d);
+  // ---- Analysis (analysis.tools.ts) ------------------------------------------------------------
+  registerAnalysisTools(host, d);
+  // ---- Benchmarks, GTFS export, resources and prompts (benchmark.tools.ts) ------------------------
+  registerBenchmarkTools(host, { ...d, scopes: p.scopes });
   // ---- Simulation runs and sweeps (run.tools.ts) -------------------------------------------------
   if (d.simulation)
     registerRunTools(
@@ -1280,31 +512,4 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
     );
 
   return server;
-}
-
-/** Purpose: what changed from scenario a to scenario b. */
-export function diff(a: ScenarioDoc, b: ScenarioDoc) {
-  const ids = <T extends { id: string }>(x: T[]) => new Map(x.map((v) => [v.id, v]));
-  const as = ids(a.stops);
-  const bs = ids(b.stops);
-  const al = ids(a.lines);
-  const bl = ids(b.lines);
-  const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y);
-  return {
-    stops_added: [...bs.keys()].filter((k) => !as.has(k)),
-    stops_removed: [...as.keys()].filter((k) => !bs.has(k)),
-    stops_changed: [...bs.keys()].filter((k) => as.has(k) && !same(as.get(k), bs.get(k))),
-    lines_added: [...bl.keys()].filter((k) => !al.has(k)),
-    lines_removed: [...al.keys()].filter((k) => !bl.has(k)),
-    lines_changed: [...bl.keys()]
-      .filter((k) => al.has(k) && !same(al.get(k), bl.get(k)))
-      .map((k) => {
-        const x = al.get(k)!;
-        const y = bl.get(k)!;
-        return {
-          line: k,
-          fields: (Object.keys({ ...x, ...y }) as (keyof typeof x)[]).filter((f) => !same(x[f], y[f])),
-        };
-      }),
-  };
 }

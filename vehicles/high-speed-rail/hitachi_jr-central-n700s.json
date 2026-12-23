@@ -46,6 +46,34 @@
       "wp-n700s-series-shinkansen"
     ]
   },
+  "weightEmpty": {
+    "value": 827.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 10 catalogue high-speed trains with the same kind of power supply (CRRC CR400AF (8-car (4M4T)) 2.09, CRRC CR400AF-A (16-car (8M8T)) 2.09, CRRC CR400BF (8-car (4M4T)) 2.13, CRRC CRH380A (8-car (6M2T)) 2.03, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2.25, Siemens ICE 4 (13-car (class 412, XXL)) 1.97, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2.27, Siemens Velaro E (AVE S-103) (8-car) 2.12, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 1.88, Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61) times this vehicle's 404.7 m; the range uses the lowest and highest of them.",
+    "low": 651.8,
+    "central": 827.4,
+    "high": 918.7,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1220,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1220,
+    "high": 1240,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -82,6 +110,20 @@
         "wp-n700s-series-shinkansen"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 25,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 4 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 404.7 m; the range uses the lowest and highest of them.",
+    "low": 20,
+    "central": 25,
+    "high": 28,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 1323,
@@ -126,6 +168,20 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412, XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car) 2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 300,
     "unit": "km/h",
@@ -135,6 +191,34 @@
       "wp-n700s-series-shinkansen"
     ]
   },
+  "power": {
+    "value": 17504,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 10 catalogue high-speed trains with the same kind of power supply (CRRC CR400AF (8-car (4M4T)) 49.76, CRRC CR400AF-A (16-car (8M8T)) 50.24, CRRC CR400BF (8-car (4M4T)) 48.52, CRRC CRH380A (8-car (6M2T)) 47.29, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 48.51, Siemens ICE 4 (13-car (class 412, XXL)) 30.88, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 40.00, Siemens Velaro E (AVE S-103) (8-car) 44.00, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70, Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61) times this vehicle's 404.7 m; the range uses the lowest and highest of them.",
+    "low": 12021,
+    "central": 17504,
+    "high": 20333,
+    "distribution": "triangular"
+  },
+  "maxAcceleration": {
+    "value": 0.53,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 7 catalogue high-speed trains (CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the range is the lowest and highest of them.",
+    "low": 0.39,
+    "central": 0.53,
+    "high": 0.7,
+    "distribution": "triangular"
+  },
   "energySource": {
     "value": "overhead",
     "assumed": false,
@@ -143,6 +227,17 @@
       "wp-n700s-series-shinkansen"
     ],
     "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-60hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-n700s-series-shinkansen"
+    ],
+    "rationale": "The N700S runs on the Tokaido and Sanyo Shinkansen, electrified at 25 kV 60 Hz AC overhead."
   },
   "regenerativeBraking": {
     "value": true,
@@ -189,6 +284,24 @@
     "url": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_jr-central-n700s.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: 10.7 m \"dual supreme wing\" nose: long low snout rising in a concave sweep to a raised cockpit canopy with a small curved windscreen, then down to the roof; headlight on the side of the snout; blue waist line below the windows that tapers up the nose towards the canopy; small individual windows, one per seat row (~1 m pitch), the Shinkansen look; one narrow plug door at each end of the middle cars, one door at the inner end of the end cars; long body side skirts that hide most of the bogie frames; pantographs with side shields on cars 5 and 12. Car lengths (27.35 m end cars, 25.0 m middle cars) and heights from JR Central's N700S page; no dimensioned side drawing found (searched JR Central and the Japan Aluminium Association presentation); door, bogie and window positions from photographs.",
+    "references": [
+      "https://railway.jr-central.co.jp/train/shinkansen/n700s/",
+      "https://www.aluminum.or.jp/railway_vehicle/meeting/18/files/18_03.pdf",
+      "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
+      "https://en.wikipedia.org/wiki/N700_Series_Shinkansen"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Length derived from car lengths: 2 end cars × 27.35 m + 14 × 25 m = 404.7 m. Seats 1,323 (200 Green + 1,123 ordinary). total = seats (no standing figure published). Maximum service speed 300 km/h on the San'yō Shinkansen, 285 km/h on the Tōkaidō; design speed 360 km/h. Supply 25 kV 60 Hz AC, which the project supply-system list does not include, so supplySystems is empty. Height excludes rooftop equipment.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

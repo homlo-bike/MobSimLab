@@ -23,6 +23,7 @@ const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
  * lines, the railway tool's service lines and the depots. Ids are the ids those editors give their objects.
  * Placed on the map (migration 0039): a map pin (its id made by the server), an OpenStreetMap street (the way's
  * id) and a junction (its OSM node ids, smallest first, joined by commas). These keep a point, so they show where they were whatever the map data says now.
+ * A simulation of the Sim Lab (`simulation-run`, the run's id): its threads are deleted with the run.
  */
 /** Refusal to an agent deleting a thread that others replied to (the replies would go with it). */
 export const OTHERS_REPLIED =
@@ -39,6 +40,7 @@ export const COMMENT_OBJECT_TYPES = [
   "map-pin",
   "street",
   "junction",
+  "simulation-run",
 ] as const;
 export type CommentObjectType = (typeof COMMENT_OBJECT_TYPES)[number];
 
@@ -50,6 +52,12 @@ const PLACED_ID: Partial<Record<CommentObjectType, RegExp>> = {
   street: /^[1-9][0-9]{0,18}$/,
   junction: /^[1-9][0-9]{0,18}(,[1-9][0-9]{0,18})*$/,
 };
+
+/** Ids a simulation run has: the run's uuid. */
+const RUN_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** Refusal of a comment on a simulation run the project does not have. */
+export const NO_SUCH_RUN = "the project has no such simulation run";
 
 /** Refusal of a new pin, street or junction thread without its point, or an id that is not OSM's. */
 export const NEEDS_POINT = "a map pin, street or junction comment needs the point it is at";
@@ -187,7 +195,8 @@ export class CommentsService {
   /**
    * Purpose: add a comment: a new thread on an object, or a reply to a thread (`parentId`, its first comment).
    * Owners, Editors and Commenters. A reply takes the object of its thread. A new thread on a map pin, street or
-   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.
+   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.  A draft sent
+   * again with the same `requestKey` (a retry after a lost answer) gives back the comment already saved.
    * Audit `comment.added`.
    */
   async add(
@@ -201,9 +210,11 @@ export class CommentsService {
       mentions?: CommentMentions;
       at?: CommentPoint;
       label?: string;
+      /** The key of the draft it is sent from: the same key again gives back the comment already saved. */
+      requestKey?: string;
     },
   ): Promise<ProjectComment> {
-    const id = await this.db.transaction().execute(async (tx) => {
+    const added = await this.db.transaction().execute(async (tx) => {
       await this.projects.commentAccess(actor, projectId, tx, true);
       const mentions = await this.checkMentions(tx, projectId, input.mentions);
       let objectType = input.objectType;
@@ -221,6 +232,36 @@ export class CommentsService {
         if (objectType === "map-pin") objectId = randomUUID();
         const label = input.label?.trim().slice(0, 200);
         place = { lng: input.at[0], lat: input.at[1], object_label: label || null };
+      } else if (objectType === "simulation-run") {
+        // A thread on a run is about a simulation the project has: its comments go when the run is deleted.
+        const run = RUN_ID.test(objectId)
+          ? await tx
+              .selectFrom("simulation.run")
+              .select("id")
+              .where("project_id", "=", projectId)
+              .where("id", "=", objectId)
+              .where("kind", "=", "simulation")
+              // Holds the run until the comment is saved: a delete of the run waits, and then takes its threads.
+              .forKeyShare()
+              .executeTakeFirst()
+          : undefined;
+        if (!run) throw new BadRequestException(NO_SUCH_RUN);
+      }
+      // A phone on a slow link can give up on a comment the server already saved, and the person then sends the
+      // same draft again (two identical map pins, 23 Dec 2026). A draft's key makes that resend give back the
+      // comment already saved. The lock makes a second copy sent at once wait for the first.
+      if (input.requestKey) {
+        await sql`SELECT pg_advisory_xact_lock(hashtext(${`comment-add:${projectId}:${actor.userId}:${input.requestKey}`}))`.execute(
+          tx,
+        );
+        const resent = await tx
+          .selectFrom("collab.comment")
+          .select("id")
+          .where("project_id", "=", projectId)
+          .where("author_id", "=", actor.userId)
+          .where("request_key", "=", input.requestKey)
+          .executeTakeFirst();
+        if (resent) return { id: resent.id, resent: true };
       }
       const count = await tx
         .selectFrom("collab.comment")
@@ -245,6 +286,7 @@ export class CommentsService {
           agent_name: actor.agent ? actor.agent.client.slice(0, 200) || "agent" : null,
           mention_users: mentions.people,
           mention_agents: mentions.agents,
+          request_key: input.requestKey ?? null,
           ...(place ?? {}),
         })
         .returning("id")
@@ -264,10 +306,10 @@ export class CommentsService {
         },
         tx,
       );
-      return c.id;
+      return { id: c.id, resent: false };
     });
-    this.changed(projectId);
-    return this.one(projectId, id, actor);
+    if (!added.resent) this.changed(projectId);
+    return this.one(projectId, added.id, actor);
   }
 
   /**

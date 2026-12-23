@@ -80,6 +80,8 @@ export const commentsDe = {
   "comments.group.street": "Straßen",
   "comments.kind.junction": "Knotenpunkt",
   "comments.group.junction": "Knotenpunkte",
+  "comments.kind.simulation-run": "Simulationslauf",
+  "comments.group.simulation-run": "Simulationsläufe",
   "comments.pin.new": "Neue Kommentarnadel",
   "comments.pin.close": "Schließen",
   "comments.pin.add": "Kommentarnadel setzen",

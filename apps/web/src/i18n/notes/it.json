@@ -359,7 +359,8 @@
     "1a185e53": "controllo del percorso di interscambio",
     "b6150b53": "controllo dei marciapiedi in curva o in pendenza",
     "cc693d4f": "controllo della lunghezza della fermata",
-    "e0851404": "controllo della salita senza gradino"
+    "e0851404": "controllo della salita senza gradino",
+    "76d82bd6": "accelerazione nella simulazione stradale"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1317,6 +1318,7 @@
     "3453908d": "Un autobus a pianale ribassato con inginocchiamento abbassa la porta di circa 70 mm; con un cordolo rialzato di circa 160–180 mm il gradino rimanente si supera con una breve pedana.",
     "742ffc18": "Il BRT Standard prevede l'imbarco a raso: la banchina all'altezza del pianale dell'autobus, con solo un piccolo spazio.",
     "6797b117": "Una ferrovia esistente rinnovata a pari prestazioni: rotaie, traverse e ballast nuovi sulla piattaforma esistente; piattaforma, alimentazione e segnalamento restano. Network Rail ha rinnovato binari di linea per circa 0,91 milioni di £ per km di binario (2013/14) e Trafikverket indica circa 7,6 milioni di SEK per km di binario (1999–2016): circa 2–3,5 milioni di US$ per km di linea a doppio binario a PPA 2023.",
-    "1f47842e": "Una ferrovia esistente potenziata a raso: piattaforma rinforzata, drenaggio rinnovato, curve addolcite e passaggi a livello soppressi. Binario, alimentazione e segnalamento nuovi sono stimati come sistemi ferroviari. Con essi circa 11 milioni di US$ per km di linea, dello stesso ordine del potenziamento Varsavia–Gdynia (E65, circa 7,7 milioni di € per km di linea nel 2008)."
+    "1f47842e": "Una ferrovia esistente potenziata a raso: piattaforma rinforzata, drenaggio rinnovato, curve addolcite e passaggi a livello soppressi. Binario, alimentazione e segnalamento nuovi sono stimati come sistemi ferroviari. Con essi circa 11 milioni di US$ per km di linea, dello stesso ordine del potenziamento Varsavia–Gdynia (E65, circa 7,7 milioni di € per km di linea nel 2008).",
+    "5ae13ef2": "Le perdite nel cambio o nell'inverter e nel motore, nell'asse e negli ausiliari sottraggono circa il 10–20 % della potenza nominale di un autobus urbano mentre accelera. Con la massa in servizio limita l'accelerazione oltre il passo d'uomo: a = min(accelerazione di spunto, quota × potenza / (massa × velocità))."
   }
 }

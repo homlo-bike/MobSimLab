@@ -412,6 +412,7 @@ fn crossover_day() -> (Model, Plan) {
         vehicles: 2,
         stabling_start: Default::default(),
         stabling_end: Default::default(),
+        trip_starts: Default::default(),
     };
     (m, p)
 }

@@ -4,6 +4,8 @@ import type { PluginMode } from "../plugins/registry";
 import { sectionGround, type TerrainProfiles } from "../terrain/terrain";
 import { spanSystem, vesselType } from "./engine";
 import type { SavedPluginLine } from "./saved";
+import { catalogueVessel } from "./vesselCatalogue";
+import { catalogueCabin } from "./cabinCatalogue";
 import type {
   GroundSample,
   Pier,
@@ -37,6 +39,8 @@ export interface SpanDoc {
   maxSpan?: number | null;
   /** Ground from the terrain model and OpenStreetMap buildings (default); false for typed heights only. */
   terrain?: boolean;
+  /** Catalogue cabin (vehicles/cable-car/) the line runs, or null for the plugin's values of the system. */
+  cabinId?: string | null;
 }
 
 /** A station of the drawing: `elevation_typed` marks a height the planner typed over the terrain's. */
@@ -55,6 +59,8 @@ export interface WaterDoc {
   layoverS: number | null;
   paxPerCall: number | null;
   speedKn: number | null;
+  /** Catalogue vessel (vehicles/ferry/) the line runs, or null for the plugin's values of the vessel type. */
+  vesselId?: string | null;
 }
 
 /** Terrain spacing along a cable car section: ropeway spans are short, so closer than the 50 m default. */
@@ -88,24 +94,35 @@ export function withTerrain(
 }
 
 /**
- * Purpose: the straight spans system of a drawing: the plugin's values for its mode and system, with the
- * planner's line speed, cabin interval and longest span on top.
+ * Purpose: the straight spans system of a drawing: the plugin's values for its mode and system, then the
+ * catalogue cabin's places when the line runs one (its highest line speed caps the plugin's line speed, so a
+ * faster cabin never speeds the line up), with the planner's line speed, cabin interval and longest span on top.
  */
 export function spanSystemOf(
   doc: SpanDoc,
   values: Record<string, number>,
   mode: PluginMode | undefined,
 ): SpanSystem {
+  const operation = mode?.operation === "shuttle" ? "reversible" : "continuous";
+  const prefix = mode?.parameterPrefix ?? "ropeway";
+  const picked = catalogueCabin(doc.cabinId, doc.system);
+  const plain = spanSystem(doc.system, operation, values, {}, prefix);
   return spanSystem(
     doc.system,
-    mode?.operation === "shuttle" ? "reversible" : "continuous",
+    operation,
     values,
     {
+      ...(picked
+        ? {
+            cabin_capacity: picked.places,
+            line_speed_ms: Math.min(plain.line_speed_ms, picked.max_line_speed_ms),
+          }
+        : {}),
       ...(doc.lineSpeed ? { line_speed_ms: doc.lineSpeed } : {}),
       ...(doc.interval ? { cabin_interval_s: doc.interval } : {}),
       ...(doc.maxSpan ? { max_span_m: doc.maxSpan } : {}),
     },
-    mode?.parameterPrefix ?? "ropeway",
+    prefix,
   );
 }
 
@@ -154,6 +171,7 @@ export function spanSaved(
             kit: "straight-spans",
             mode: doc.mode,
             system: doc.system,
+            ...(catalogueCabin(doc.cabinId, doc.system) ? { cabin_id: doc.cabinId! } : {}),
             operation: system.operation,
             headway_s: view.headway_s,
             trip_time_s: view.trip_time_s,
@@ -169,13 +187,24 @@ export function spanSaved(
 
 /**
  * Purpose: the vessel, layover and passengers per call of a ferry drawing: the plugin's values for its mode
- * and vessel, with the planner's speed, layover and passengers on top.
+ * and vessel type, then the catalogue vessel's speed, passengers, draught and air draught when the line runs
+ * one, with the planner's speed, layover and passengers on top.
  */
 export function waterSettingsOf(
   doc: WaterDoc,
   values: Record<string, number>,
 ): { vessel: VesselType; layover: number; pax: number } {
-  const vessel = vesselType(doc.vessel, values, doc.speedKn ? { service_speed_kn: doc.speedKn } : {});
+  const picked = catalogueVessel(doc.vesselId, doc.vessel);
+  const over: Partial<VesselType> = picked
+    ? {
+        service_speed_kn: picked.service_speed_kn,
+        capacity: picked.passengers,
+        ...(picked.draught_m != null ? { draught_m: picked.draught_m } : {}),
+        ...(picked.air_draft_m != null ? { air_draft_m: picked.air_draft_m } : {}),
+      }
+    : {};
+  if (doc.speedKn) over.service_speed_kn = doc.speedKn;
+  const vessel = vesselType(doc.vessel, values, over);
   const layover = doc.layoverS ?? values["ferry.layover_s"] ?? 300;
   const pax = doc.paxPerCall ?? Math.round(vessel.capacity * (values["ferry.pax_per_call_share"] ?? 0.5));
   return { vessel, layover, pax };
@@ -233,6 +262,7 @@ export function waterSaved(doc: WaterDoc, view: WaterView, color: string, id: st
             kit: "water-route",
             mode: doc.mode,
             vessel: doc.vessel,
+            ...(catalogueVessel(doc.vesselId, doc.vessel) ? { vessel_id: doc.vesselId! } : {}),
             headway_s: doc.headwayMin * 60,
             legs: view.legs.map((l) => ({ path: l.path, length_m: l.length_m, time_s: l.time_s })),
             berths: doc.piers.map((p, i) => ({

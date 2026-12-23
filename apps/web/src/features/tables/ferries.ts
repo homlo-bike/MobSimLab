@@ -8,6 +8,7 @@ import { projectServiceDay, type PluginLineInput, type ServiceDay } from "../jou
 import type { SavedPluginLine } from "../../kits/saved";
 import { activePlugins, findMode, type Plugin } from "../../plugins/registry";
 import { ropewayValue } from "./ropeways";
+import { catalogueVessel } from "../../kits/vesselCatalogue";
 
 /** One ferry line with its service on a day. */
 export interface FerryLine {
@@ -94,7 +95,9 @@ export function ferryLines(
       lastS: day.lastS,
       inService,
       fleet,
-      placesPerVessel: central("passenger_capacity", 250),
+      // The catalogue vessel's passengers when the line runs one, else the vessel type's parameter.
+      placesPerVessel:
+        catalogueVessel(x.vessel_id, x.vessel)?.passengers ?? central("passenger_capacity", 250),
       tripsPerDay,
       vesselHoursPerDay: (inService * serviceS) / 3600,
       vesselKmPerDay: (tripsPerDay * lengthM) / 1000,

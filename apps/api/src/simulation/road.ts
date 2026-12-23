@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { calendarParams } from "./calendar";
 import { TILE_ZOOM } from "../street-network/street-network.service";
 
 /**
@@ -63,6 +64,12 @@ const vehicle = z.object({
   energy: z.enum(["battery", "trolleybus", "other"]),
   battery_kwh: z.number().finite().min(0).max(2000).nullable(),
   hvac_kw: z.number().finite().min(0).max(200),
+  /** Starting acceleration, m/s²; absent: SUMO's 1.0 (runs saved before it was sent). */
+  accel_ms2: z.number().finite().min(0.1).max(3).optional(),
+  /** Service braking, m/s²; absent: 1.5. */
+  decel_ms2: z.number().finite().min(0.1).max(5).optional(),
+  /** Power at the wheels when speeding up, kW; null or absent: acceleration is not limited by power. */
+  wheel_power_kw: z.number().finite().min(1).max(2000).nullable().optional(),
   /** The vehicle's sections, front to back, for the replay to draw it bending at its joints. */
   sections: z.array(vehicleSection).min(1).max(12).optional(),
 });
@@ -374,6 +381,49 @@ export const roadScenario = z.object({
         )
         .max(50),
     })
+    .optional(),
+  /**
+   * Places where the planned railway crosses a street (the railway tool's level crossings): the street's OSM
+   * way, the crossing point and when its trains close the street, s after midnight.
+   */
+  level_crossings: z
+    .array(
+      z.strictObject({
+        id,
+        way: z.number().int(),
+        street: text(300),
+        lonlat,
+        protection: z.enum(["barriers", "traffic_signals"]),
+        closures: z
+          .array(z.tuple([z.number().finite().min(0).max(DAY), z.number().finite().min(0).max(DAY)]))
+          .max(5000),
+      }),
+    )
+    .max(500)
+    .optional(),
+  /**
+   * The railway, when its trams run along the run's streets (the topology's `street_running`): the worker's rail
+   * kernel runs its day and hands the trams to the road run on those streets (ADR-0007). The texts are checked
+   * by the kernel; here only their size.
+   */
+  trams: z
+    .union([
+      z.strictObject({
+        topology: z
+          .string()
+          .min(2)
+          .max(8 * 1024 * 1024),
+        lines: z
+          .string()
+          .min(2)
+          .max(8 * 1024 * 1024),
+        // The rail run's settings, bounded as every rail run's are.
+        params: calendarParams,
+      }),
+      // In a simulation of the Sim Lab: the simulation's own railway (its network, its lines with the
+      // Ridership step's dwells, its settings), so it is not sent twice and its trams keep its timetable.
+      z.strictObject({ from_rail: z.literal(true) }),
+    ])
     .optional(),
   /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
   second: z.object({ lines: z.array(line).max(200) }).optional(),

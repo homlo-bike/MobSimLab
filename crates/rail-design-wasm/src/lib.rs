@@ -81,6 +81,13 @@ pub struct RailDesigner {
     street_list: Vec<Street>,
     rails: BTreeMap<i64, ExistingRail>,
     rail_list: Vec<ExistingRail>,
+    /// Each held railway's box in degrees `[west, south, east, north]`, in the order of `rail_list`.
+    rail_boxes: Vec<[f64; 4]>,
+    /// Streets or railways were added since their lists were made: made again before they are used
+    /// (`refresh_lists`), not after every tile. Making them after each tile made loading the tiles under a
+    /// national drawing take minutes, each tile longer than the one before (Syria, SYR-2).
+    streets_stale: bool,
+    rails_stale: bool,
     /// Stations, platforms and switches of the railway tiles, for taking them over.
     osm_features: rail_design::takeover_plan::OsmFeatures,
     values: BTreeMap<String, f64>,
@@ -117,6 +124,9 @@ impl RailDesigner {
             street_list: Vec::new(),
             rails: BTreeMap::new(),
             rail_list: Vec::new(),
+            rail_boxes: Vec::new(),
+            streets_stale: false,
+            rails_stale: false,
             osm_features: Default::default(),
             values: BTreeMap::new(),
             switch_choice: SwitchChoice::default(),
@@ -177,6 +187,14 @@ impl RailDesigner {
         self.parts(doc, draft, false)
     }
 
+    /// Purpose: [`RailDesigner::build_parts`] with only the map layers a full build adds from its checks
+    /// (`rail_design::view::CHECK_LAYERS`), the rest of the view whole: what the railway editor's checks worker
+    /// sends, whose other layers come from the quick build of its geometry worker.
+    pub fn build_parts_checks(&mut self, doc: &str, draft: u32) -> Result<Vec<String>, JsError> {
+        let v = self.build_design(doc, draft, false, true, true)?;
+        Ok(Self::flat(v))
+    }
+
     /// Purpose: [`RailDesigner::build_parts`] of a quick build ([`RailDesigner::build_quick`]).
     pub fn build_parts_quick(&mut self, doc: &str, draft: u32) -> Result<Vec<String>, JsError> {
         self.parts(doc, draft, true)
@@ -186,7 +204,7 @@ impl RailDesigner {
     /// while a track is drawn or something is dragged), without keeping it: the queries go on
     /// answering on the last whole build.
     pub fn build_part_quick(&mut self, doc: &str, draft: u32) -> Result<Vec<String>, JsError> {
-        let v = self.build_view(doc, draft, true, false)?;
+        let v = self.build_design(doc, draft, true, false, false)?;
         Ok(Self::flat(v))
     }
 }
@@ -217,6 +235,19 @@ impl RailDesigner {
         quick: bool,
         keep: bool,
     ) -> Result<rail_design::view::ViewParts, JsError> {
+        self.build_design(doc, draft, quick, keep, false)
+    }
+
+    /// Purpose: [`RailDesigner::build_view`], with only the checks' map layers when `checks_only`.
+    fn build_design(
+        &mut self,
+        doc: &str,
+        draft: u32,
+        quick: bool,
+        keep: bool,
+        checks_only: bool,
+    ) -> Result<rail_design::view::ViewParts, JsError> {
+        self.refresh_lists();
         let net: Network = serde_json::from_str(doc).map_err(js)?;
         let draft = (draft != 0).then_some(draft);
         let d = if quick {
@@ -244,7 +275,11 @@ impl RailDesigner {
         } else {
             &mut self.part_cache
         };
-        let v = rail_design::view::view_parts(&d, cache);
+        let v = if checks_only {
+            rail_design::view::view_parts_checks(&d, cache)
+        } else {
+            rail_design::view::view_parts(&d, cache)
+        };
         if keep {
             self.design = Some(d);
             self.topology_json = OnceCell::new();
@@ -320,7 +355,7 @@ impl RailDesigner {
                 self.streets.insert(w.id, (w.tags.clone(), coords));
             }
         }
-        self.refresh_streets();
+        self.streets_stale = true;
         Ok(self.streets.len() as u32)
     }
 
@@ -328,7 +363,7 @@ impl RailDesigner {
     /// `street_routing::StreetSetup`). Side effects: the next build uses them.
     pub fn set_street_setups(&mut self, json: &str) -> Result<(), JsError> {
         self.setups = serde_json::from_str(json).map_err(js)?;
-        self.refresh_streets();
+        self.streets_stale = true;
         Ok(())
     }
 
@@ -336,6 +371,7 @@ impl RailDesigner {
     pub fn clear_streets(&mut self) {
         self.streets.clear();
         self.street_list.clear();
+        self.streets_stale = false;
     }
 
     /// Purpose: add the existing railways of one OSM XML railway tile. A way already known is kept
@@ -351,7 +387,7 @@ impl RailDesigner {
                 self.rails.insert(r.way, r);
             }
         }
-        self.rail_list = self.rails.values().cloned().collect();
+        self.rails_stale = true;
         Ok(self.rails.len() as u32)
     }
 
@@ -361,12 +397,13 @@ impl RailDesigner {
     /// `{statuses, kinds, ways}`. Output: JSON array of lines in the drawing's local metres, each
     /// with `osm_lonlat`, its OSM line in degrees for the map.
     pub fn takeover_lines(
-        &self,
+        &mut self,
         origin_lon: f64,
         origin_lat: f64,
         area: &str,
         filter: &str,
     ) -> Result<String, JsValue> {
+        self.refresh_lists();
         let tm = LocalTm::new(origin_lon, origin_lat);
         let polys: Vec<Vec<[f64; 2]>> = serde_json::from_str(area).map_err(js)?;
         let area: Vec<Vec<rail_design::geom::P2>> = polys
@@ -402,11 +439,12 @@ impl RailDesigner {
     /// (as `takeover_lines` gave them, read with `through`). Output: JSON
     /// `{tracks, stations, switches, slips, stations_left_out}` in the drawing's local metres.
     pub fn takeover_plan(
-        &self,
+        &mut self,
         origin_lon: f64,
         origin_lat: f64,
         lines: &str,
     ) -> Result<String, JsValue> {
+        self.refresh_lists();
         let tm = LocalTm::new(origin_lon, origin_lat);
         let lines: Vec<rail_design::takeover_plan::PlanLine> =
             serde_json::from_str(lines).map_err(js)?;
@@ -432,20 +470,44 @@ impl RailDesigner {
     pub fn clear_rails(&mut self) {
         self.rails.clear();
         self.rail_list.clear();
+        self.rail_boxes.clear();
+        self.rails_stale = false;
         self.osm_features.clear();
     }
 
     /// Purpose: the nearest point on an existing railway within `max_m` metres, to snap a track
     /// point onto (also a disused or abandoned line, whose formation a reopened line follows), as JSON `{lonlat, heading_deg (anticlockwise from east), way, name,
     /// railway}`, or `null`. Needs a build first (for the local frame).
-    pub fn existing_snap(&self, lon: f64, lat: f64, max_m: f64) -> String {
-        let Some(d) = &self.design else {
+    pub fn existing_snap(&mut self, lon: f64, lat: f64, max_m: f64) -> String {
+        let Some(proj) = self.design.as_ref().map(|d| d.proj) else {
             return "null".into();
         };
-        let q = d.proj.to_xy(lon, lat);
+        self.refresh_lists();
+        let d = self.design.as_ref().expect("built above");
+        // From the railways held, not the last full build's: a quick build (the editor's geometry worker,
+        // which answers what is under the pointer) has none, and the snap waited behind the whole network's
+        // checks in the other worker, seconds on a national drawing (Syria, SYR-2). Ways taken over as tracks
+        // are the tracks now, as for the build (`rail_design::existing::locate`).
+        let taken: std::collections::BTreeSet<i64> = d
+            .network
+            .tracks
+            .iter()
+            .flat_map(|t| t.osm_ways.iter().copied())
+            .collect();
+        // Only railways whose box comes within `max_m` (in degrees, a little wide) are looked at.
+        let dlat = max_m / 111_000.0 + 1e-6;
+        let dlon = dlat / lat.to_radians().cos().max(0.01);
+        let q = proj.to_xy(lon, lat);
         let mut best: Option<(f64, serde_json::Value)> = None;
-        for e in &d.existing {
-            let Some((dist, p, dir, _)) = nearest_on(&e.pts, q) else {
+        for (r, b) in self.rail_list.iter().zip(&self.rail_boxes) {
+            if lon < b[0] - dlon || lon > b[2] + dlon || lat < b[1] - dlat || lat > b[3] + dlat {
+                continue;
+            }
+            if taken.contains(&r.way) {
+                continue;
+            }
+            let pts: Vec<P2> = r.coords.iter().map(|c| proj.to_xy(c[0], c[1])).collect();
+            let Some((dist, p, dir, _)) = nearest_on(&pts, q) else {
                 continue;
             };
             if dist > max_m || best.as_ref().is_some_and(|b| dist >= b.0) {
@@ -453,11 +515,45 @@ impl RailDesigner {
             }
             best = Some((
                 dist,
-                serde_json::json!({"lonlat": d.proj.to_lonlat(p), "heading_deg": dir.heading().to_degrees(),
-                                   "way": e.rail.way, "name": e.rail.name, "railway": e.rail.kind}),
+                serde_json::json!({"lonlat": proj.to_lonlat(p), "heading_deg": dir.heading().to_degrees(),
+                                   "way": r.way, "name": r.name, "railway": r.kind}),
             ));
         }
         best.map_or("null".into(), |b| b.1.to_string())
+    }
+
+    /// Purpose: make the street and railway lists again from what is held, where something was added since.
+    fn refresh_lists(&mut self) {
+        if self.streets_stale {
+            self.refresh_streets();
+            self.streets_stale = false;
+        }
+        if self.rails_stale {
+            self.rail_list = self.rails.values().cloned().collect();
+            self.rail_boxes = self
+                .rail_list
+                .iter()
+                .map(|r| {
+                    r.coords.iter().fold(
+                        [
+                            f64::INFINITY,
+                            f64::INFINITY,
+                            f64::NEG_INFINITY,
+                            f64::NEG_INFINITY,
+                        ],
+                        |b, c| {
+                            [
+                                b[0].min(c[0]),
+                                b[1].min(c[1]),
+                                b[2].max(c[0]),
+                                b[3].max(c[1]),
+                            ]
+                        },
+                    )
+                })
+                .collect();
+            self.rails_stale = false;
+        }
     }
 
     /// Purpose: rebuild the street list from the loaded ways with the setups applied.
@@ -515,6 +611,26 @@ impl RailDesigner {
         best.map_or("null".into(), |b| b.1.to_string())
     }
 
+    /// Purpose: the abandoned track nearest to a map position within `max_m` metres, as JSON
+    /// `{track, distance}`, or `null`. Abandoned tracks are drawn only and are not in the design's
+    /// tracks, so [`Self::nearest_track`] never finds them: an edit aimed at one would otherwise
+    /// land on the nearest track in use (Syria, 23 Dec: two turnouts meant for abandoned track 688
+    /// were put on track 966).
+    pub fn nearest_abandoned(&self, lon: f64, lat: f64, max_m: f64) -> String {
+        let Some(d) = &self.design else {
+            return "null".into();
+        };
+        let q = d.proj.to_xy(lon, lat);
+        d.abandoned
+            .iter()
+            .filter_map(|(_, g)| nearest(&g.centre, q).map(|r| (r.d, g.id)))
+            .filter(|(dist, _)| *dist <= max_m)
+            .min_by(|a, b| a.0.total_cmp(&b.0))
+            .map_or("null".into(), |(dist, id)| {
+                serde_json::json!({"track": id, "distance": dist}).to_string()
+            })
+    }
+
     /// Purpose: the track topology of the last build for railway operations, as JSON
     /// (`contracts/rail-topology.schema.json`); "null" before the first build.
     pub fn topology(&self) -> String {
@@ -529,7 +645,7 @@ impl RailDesigner {
         if let Some(t) = self.topology_json.get() {
             return Ok(t);
         }
-        let t = serde_json::to_string(&rail_design::topology::topology(d)).map_err(js)?;
+        let t = serde_json::to_string(&*rail_design::topology::built_topology(d)).map_err(js)?;
         Ok(self.topology_json.get_or_init(|| t))
     }
 
@@ -670,7 +786,7 @@ impl RailDesigner {
     /// signals, ids continuing the document's), for "Generate signals". "[]" before a build.
     pub fn generate_signals(&self) -> String {
         self.design.as_ref().map_or("[]".into(), |d| {
-            serde_json::to_string(&rail_design::topology::topology(d).generated)
+            serde_json::to_string(&rail_design::topology::built_topology(d).generated)
                 .unwrap_or_else(|_| "[]".into())
         })
     }
@@ -718,5 +834,84 @@ impl RailDesigner {
     /// Purpose: an example line for a mode around a position (document JSON).
     pub fn sample(m: &str, lon: f64, lat: f64) -> Result<String, JsError> {
         serde_json::to_string(&rail_design::sample::sample(mode(m)?, lon, lat)).map_err(js)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An OSM tile with one railway way along `lat`, from `lon0` to `lon1`.
+    fn rail_tile(way: i64, lat: f64, lon0: f64, lon1: f64) -> String {
+        format!(
+            "<osm version=\"0.6\"><node id=\"{a}\" lat=\"{lat}\" lon=\"{lon0}\"/><node id=\"{b}\" lat=\"{lat}\" lon=\"{lon1}\"/>\
+             <way id=\"{way}\"><nd ref=\"{a}\"/><nd ref=\"{b}\"/><tag k=\"railway\" v=\"rail\"/><tag k=\"name\" v=\"Old line\"/></way></osm>",
+            a = way * 10,
+            b = way * 10 + 1
+        )
+    }
+
+    #[test]
+    fn existing_snap_answers_from_the_railways_held_after_a_quick_build() {
+        // SYR-2: the editor asks its geometry worker, which only makes quick builds.
+        let net = rail_design::sample::sample(RailMode::RegionalRail, 7.0, 50.9);
+        let doc = serde_json::to_string(&net).unwrap();
+        let mut d = RailDesigner::new();
+        d.add_rail_tile(&rail_tile(7, 50.95, 6.9, 7.1)).unwrap();
+        // Before any build there is no local frame.
+        assert_eq!(d.existing_snap(7.0, 50.9501, 50.0), "null");
+        d.build_quick(&doc, 0).unwrap();
+        let near: serde_json::Value =
+            serde_json::from_str(&d.existing_snap(7.0, 50.9501, 50.0)).unwrap();
+        assert_eq!(near["way"], 7);
+        assert_eq!(near["name"], "Old line");
+        assert!((near["lonlat"][1].as_f64().unwrap() - 50.95).abs() < 1e-4);
+        // Too far, and a railway added later is found without a build in between.
+        assert_eq!(d.existing_snap(7.0, 50.96, 50.0), "null");
+        d.add_rail_tile(&rail_tile(8, 50.96, 6.9, 7.1)).unwrap();
+        let later: serde_json::Value =
+            serde_json::from_str(&d.existing_snap(7.0, 50.9601, 50.0)).unwrap();
+        assert_eq!(later["way"], 8);
+        // The same answer after a full build.
+        let quick = d.existing_snap(7.0, 50.9501, 50.0);
+        d.build(&doc, 0).unwrap();
+        assert_eq!(d.existing_snap(7.0, 50.9501, 50.0), quick);
+        // A way taken over as a track is that track now.
+        let mut taken = net.clone();
+        taken.tracks[0].osm_ways = vec![7];
+        d.build_quick(&serde_json::to_string(&taken).unwrap(), 0)
+            .unwrap();
+        assert_eq!(d.existing_snap(7.0, 50.9501, 50.0), "null");
+        d.clear_rails();
+        d.build_quick(&doc, 0).unwrap();
+        assert_eq!(d.existing_snap(7.0, 50.9601, 50.0), "null");
+    }
+
+    #[test]
+    fn streets_and_railways_added_tile_by_tile_are_all_built_with() {
+        let doc =
+            serde_json::to_string(&rail_design::sample::sample(RailMode::Tram, 7.0, 50.9)).unwrap();
+        let mut d = RailDesigner::new();
+        d.build(&doc, 0).unwrap();
+        for (i, lat) in [50.90, 50.91, 50.92].into_iter().enumerate() {
+            let way = 100 + i as i64;
+            d.add_street_tile(&format!(
+                "<osm version=\"0.6\"><node id=\"{a}\" lat=\"{lat}\" lon=\"6.9\"/><node id=\"{b}\" lat=\"{lat}\" lon=\"7.1\"/>\
+                 <way id=\"{way}\"><nd ref=\"{a}\"/><nd ref=\"{b}\"/><tag k=\"highway\" v=\"residential\"/></way></osm>",
+                a = way * 10,
+                b = way * 10 + 1
+            ))
+            .unwrap();
+            d.add_rail_tile(&rail_tile(200 + i as i64, lat + 0.005, 6.9, 7.1))
+                .unwrap();
+        }
+        d.build(&doc, 0).unwrap();
+        assert_eq!(d.street_list.len(), 3);
+        assert_eq!(d.rail_list.len(), 3);
+        assert_eq!(d.rail_boxes.len(), 3);
+        assert_eq!(d.design.as_ref().unwrap().existing.len(), 3);
+        d.clear_streets();
+        d.build(&doc, 0).unwrap();
+        assert!(d.street_list.is_empty());
     }
 }

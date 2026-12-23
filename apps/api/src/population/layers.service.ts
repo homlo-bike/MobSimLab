@@ -39,7 +39,8 @@ import {
   WorldPopError,
 } from "../gateway/worldpop.client";
 import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polygons";
-import { coarsenMain } from "./coarsen";
+import { CellCollector } from "./coarsen";
+import { giveWay } from "../give-way";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { dataLimits } from "../config/data-limits";
@@ -251,6 +252,56 @@ export function boxAreaKm2(b: Bbox): number {
   );
 }
 
+/** Most lattice cells `latticePoints` reads at once (about 1,000 × 1,000). */
+const MAX_FINE_CELLS = 1_000_000;
+
+/**
+ * Purpose: the people of a lattice over a box as weighted points. The lattice is read once at 3 arc seconds (a
+ * whole multiple larger when the box would hold more than a million cells); when that gives more than `max`
+ * cells with people, square blocks of cells are merged, each block's point at the people-weighted centre of its
+ * cells, so a point stays where people live rather than at a block centre in a park or a river. Points are kept
+ * inside the box (an edge cell's centre may lie just past it).
+ * Inputs: the box, the most points, and the lattice at a cell size in degrees. Output: the size in metres of a
+ * cell or block, and the points. Side effects: those of `latticeAt`.
+ */
+export async function latticePoints(
+  bbox: Bbox,
+  max: number,
+  latticeAt: (d: number) => Promise<Lattice>,
+): Promise<{ cellM: number; points: { lon: number; lat: number; weight: number }[] }> {
+  const base = 3 / 3600;
+  const cells = (Math.max(0, bbox[2] - bbox[0]) / base) * (Math.max(0, bbox[3] - bbox[1]) / base);
+  const l = await latticeAt(base * Math.max(1, Math.ceil(Math.sqrt(cells / MAX_FINE_CELLS))));
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  for (let block = 1; ; block *= 2) {
+    const bx = Math.ceil(l.nx / block);
+    const sums = new Map<number, [number, number, number]>();
+    for (let r = 0; r < l.ny; r++)
+      for (let c = 0; c < l.nx; c++) {
+        const people = l.people[r * l.nx + c]!;
+        if (!(people > 0)) continue;
+        const k = Math.floor(r / block) * bx + Math.floor(c / block);
+        const s = sums.get(k) ?? [0, 0, 0];
+        s[0] += people;
+        s[1] += people * (l.x0 + (c + 0.5) * l.dx);
+        s[2] += people * (l.y0 + (r + 0.5) * l.dy);
+        sums.set(k, s);
+      }
+    if (sums.size <= max)
+      return {
+        cellM: Math.round(l.dx * block * 3600 * ARC_SECOND_M),
+        points: [...sums.values()].map(([w, x, y]) => ({
+          lon: clamp(x / w, bbox[0], bbox[2]),
+          lat: clamp(y / w, bbox[1], bbox[3]),
+          weight: w,
+        })),
+      };
+  }
+}
+
+/** Most points `primaryPoints` gives: the agent tools' own limit on demand points. */
+export const MAX_DEMAND_POINTS = 20_000;
+
 /** Purpose: a cell size in metres as degrees: whole multiples of 3 arc seconds, at least 3. */
 export function cellDegrees(cellM: number): number {
   return (Math.max(1, Math.round(cellM / ARC_SECOND_M / 3)) * 3) / 3600;
@@ -341,6 +392,32 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
       .where("status", "=", "ready")
       .executeTakeFirst();
     return row ? this.view(row as LayerRow) : null;
+  }
+
+  /**
+   * Purpose: the project's primary population layer as weighted points over a box, for the agents' walk analyses
+   * (coverage, PTAL, the 15-minute city, stop suggestions), weighted by residents (`latticePoints`). The caller
+   * checks that the person may read the project.
+   * Output: the layer's name, the cell size in metres, the points, and whether the box reaches past the area the
+   * layer covers (nobody is counted there); null when the project has no ready primary layer.
+   * Side effects: reads the layer's features in the box.
+   */
+  async primaryPoints(
+    projectId: string,
+    bbox: Bbox,
+    max = MAX_DEMAND_POINTS,
+  ): Promise<{
+    name: string;
+    cellM: number;
+    points: { lon: number; lat: number; weight: number }[];
+    partial: boolean;
+  } | null> {
+    const layer = await this.primary(projectId);
+    if (!layer) return null;
+    const r = await latticePoints(bbox, max, (d) => layerLattice(this.db, layer.id, bbox, d));
+    const c = layer.coverage;
+    const partial = !!c && (bbox[0] < c[0] || bbox[1] < c[1] || bbox[2] > c[2] || bbox[3] > c[3]);
+    return { name: layer.name, ...r, partial };
   }
 
   /**
@@ -509,7 +586,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         projectId,
         "project.population_imported",
         null,
-        { layer: row.id, ...options, source: req.source },
+        // The polygons' count, not their corners: the audit record says what was imported, the layer keeps where.
+        { layer: row.id, ...options, polygons: options.polygons.length, source: req.source },
         tx,
       );
       return row.id;
@@ -1054,26 +1132,23 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     await this.progress(id, { step: "store" });
     const grid = emptyGrid(bbox);
     for (const f of files) await this.worldpop.addTo(grid, f);
-    const w: number[] = [];
-    const s: number[] = [];
-    const p: number[] = [];
-    for (let j = 0; j < grid.ny; j++)
+    // Cells in "Main roads and railways only" polygons are summed to about 1 km as they are read, and the limit
+    // counts the cells kept, not the 100 m cells read.
+    const cells = new CellCollector(polygons, this.settings.maxFeatures, () => this.tooManyCells());
+    // A row at a time, letting requests through in between: the grid of a large area has millions of cells.
+    const pause = giveWay();
+    for (let j = 0; j < grid.ny; j++) {
       for (let i = 0; i < grid.nx; i++) {
         const v = grid.people[j * grid.nx + i]!;
         if (!(v > 0)) continue;
         if (!inside.contains(grid.x0 + (i + 0.5) * CELL_DEG, grid.y0 + (j + 0.5) * CELL_DEG)) continue;
-        w.push(grid.x0 + i * CELL_DEG);
-        s.push(grid.y0 + j * CELL_DEG);
-        p.push(v);
+        const x = grid.x0 + i * CELL_DEG;
+        const y = grid.y0 + j * CELL_DEG;
+        cells.add(x, y, x + CELL_DEG, y + CELL_DEG, v);
       }
-    if (p.length > this.settings.maxFeatures)
-      throw new Error(
-        `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people`,
-      );
-    const kept = coarsenMain(
-      { w, s, e: w.map((x) => x + CELL_DEG), n: s.map((y) => y + CELL_DEG), p },
-      polygons,
-    );
+      await pause();
+    }
+    const kept = cells.cells();
     await this.insertCells(id, kept.w, kept.s, kept.e, kept.n, kept.p);
     const citation = entries.map((e) => e.citation).filter(Boolean)[0] ?? "";
     await this.db.transaction().execute(async (tx) => {
@@ -1086,6 +1161,15 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         entries[0]!.year !== year ? [`WorldPop has no ${year}; ${entries[0]!.year} was used.`] : [];
       await this.finish(tx, id, { countries: entries.map((e) => e.iso3) }, notes);
     });
+  }
+
+  /** Purpose: the error of an import whose area has more cells to store than the limit. */
+  private tooManyCells(): Error {
+    return new Error(
+      `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people to store; ` +
+        'set long corridors to "Main roads and railways only" (their people are kept per km²), make the area smaller, ' +
+        "or ask the administrator to raise MOBSIMLAB_POPULATION_MAX_FEATURES",
+    );
   }
 
   /**
@@ -1172,14 +1256,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   ): Promise<void> {
     const inside = new AreaIndex(polygons);
     const urls = this.ghsl.urls(bbox, epoch, res);
-    const w: number[] = [];
-    const s: number[] = [];
-    const e: number[] = [];
-    const n: number[] = [];
-    const p: number[] = [];
-    const tooMany = new Error(
-      `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people`,
-    );
+    // As in the WorldPop import: "Main" cells summed as they are read, the limit on the cells kept.
+    const cells = new CellCollector(polygons, this.settings.maxFeatures, () => this.tooManyCells());
     const got = await this.withProgress(
       id,
       "download",
@@ -1189,18 +1267,13 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         const cx = (cw + ce) / 2;
         const cy = (cs + cn) / 2;
         if (!inside.contains(cx, cy)) return;
-        if (p.length >= this.settings.maxFeatures) throw tooMany;
-        w.push(cw);
-        s.push(cs);
-        e.push(ce);
-        n.push(cn);
-        p.push(people);
+        cells.add(cw, cs, ce, cn, people);
       }),
     );
     // An area GHSL has no tile for at all would be a layer with nobody in it, not a stand-in for WorldPop.
     if (instead && !got.tiles.length) throw new Error("GHSL has no tile for the project area");
     await this.progress(id, { step: "store" });
-    const kept = coarsenMain({ w, s, e, n, p }, polygons);
+    const kept = cells.cells();
     await this.insertCells(id, kept.w, kept.s, kept.e, kept.n, kept.p);
     const notes = got.missing.length
       ? [`GHSL has no tile ${got.missing.join(", ")} (open sea); it counts as nobody.`]

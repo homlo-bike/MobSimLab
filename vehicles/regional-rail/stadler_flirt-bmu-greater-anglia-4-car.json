@@ -34,6 +34,20 @@
       "stadler-elektrischer-triebzug-flirt-mit-bimodale"
     ]
   },
+  "weightEmpty": {
+    "value": 157.0,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 5 catalogue commuter and regional trains with the same kind of power supply (CAF Class 195/0 (2-car) 1.82, CAF Class 195/1 (3-car) 1.80, Siemens Class 185 (3-car) 2.36, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 2.00, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 1.75) times this vehicle's 80.7 m; the range uses the lowest and highest of them.",
+    "low": 141.3,
+    "central": 157.0,
+    "high": 190.8,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 960,
     "unit": "mm",
@@ -53,6 +67,20 @@
         "wp-british-rail-class-755"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 13 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.119, Siemens Class 717 (6-car) 0.099, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.086, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 0.099, Alstom Coradia LINT 41 (erixx (2-car)) 0.048, CAF Class 195/0 (2-car) 0.083, CAF Class 195/1 (3-car) 0.084, CAF Class 331/1 (4-car) 0.084, CRRC CRH6A (8-car (4M4T)) 0.079, Stadler FLIRT Akku (NAH.SH 2-car) 0.044, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 0.077) times this vehicle's 80.7 m; the range uses the lowest and highest of them.",
+    "low": 4,
+    "central": 6,
+    "high": 10,
+    "distribution": "triangular"
   },
   "doorClearWidth": {
     "value": 1300,
@@ -98,6 +126,20 @@
     "low": 29.0,
     "central": 43.5,
     "high": 58.0,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "topSpeed": {
@@ -166,6 +208,24 @@
     "url": "https://en.wikipedia.org/wiki/British_Rail_Class_755",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-bmu-greater-anglia-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: FLIRT UK cab: a short nose leaning back in one curve from the bumper to the cab roof, a narrow forward side window and a crew door with window behind the cab; four articulated cars on Jacobs bogies, the short PowerPack (diesel generator sets) in the middle on its own two bogies, with large louvred side panels and small oval windows at each end; one double sliding door per car, 9.9 m behind the coupler face on the end cars and next to the middle of cars 2 and 3; low floor (960 mm) at the doors; large rounded windows, smaller ones over the motor bogies; a windowless toilet section on car 2; two pantographs, at the outer ends of cars 2 and 3 over the Jacobs bogies 1/2 and 3/4; roof equipment covers along every car; deep skirts under the PowerPack between its bogies. Measured from the side elevation in Stadler's Greater Anglia BMU data sheet against its 80,700 mm length over couplers: bogie positions, PowerPack, doors, windows, cab, roof equipment and pantographs. Wheelbase, wheel sizes and floor height from the sheet's data table. Height is the 4,000 mm default, as the catalogue has none; the roof equipment scales to 3.71 m on the elevation. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/b3f84a8738/flirt_greater-anglia_bmu_de.pdf",
+      "https://www.stadlerrail.com/solutions/references/flirt-greater-anglia-bmu",
+      "https://en.wikipedia.org/wiki/British_Rail_Class_755",
+      "https://www.flickr.com/search/?text=class%20755%20greater%20anglia"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Bi-mode FLIRT: 25 kV AC overhead plus four diesel generator sets (1920 kW in total) in a central power pack, not counted as a passenger car. Seats 202 plus 27 folding seats. The data sheet gives no standing places, so the vehicle stays a draft. Top speed 100 mph (160 km/h). Mean acceleration 0-40 mph 1.1 m/s2 electric, 0.9 m/s2 diesel. Passenger cars 2720 mm wide, power pack 2822 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

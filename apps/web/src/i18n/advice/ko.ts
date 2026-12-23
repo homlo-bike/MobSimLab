@@ -77,4 +77,7 @@ export const adviceKo = {
   "advice.road.spot.junction": "정지({place}): 총 {min}분 손실({lines})",
   "advice.road.spot.junctionFix":
     "차량이 이 교차로 안에서 회전하거나 출구가 비기를 기다리며 서 있습니다. 교차로까지의 전용 차로나 신호의 별도 회전 현시가 도움이 됩니다.",
+  "advice.road.spot.level_crossing": "{place}에서 열차 대기: 총 {min}분 손실({lines})",
+  "advice.road.spot.level_crossingFix":
+    "열차 때문에 차단기가 내려와 있는 동안 노선이 여기서 기다립니다. 도로나 철도의 교량·지하차도 또는 다른 도로로 가는 경로가 대기를 없앱니다.",
 } satisfies AdviceMessages;

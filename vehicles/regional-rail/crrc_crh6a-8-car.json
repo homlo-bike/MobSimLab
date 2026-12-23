@@ -46,6 +46,34 @@
       "wp-zh-crh6"
     ]
   },
+  "weightEmpty": {
+    "value": 356.7,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 5 catalogue commuter and regional trains with the same kind of power supply (Siemens Class 717 (6-car) 1.68, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 1.60, CAF Class 331/1 (4-car) 1.66, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 1.90, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 2.01) times this vehicle's 201.4 m; the range uses the lowest and highest of them.",
+    "low": 322.9,
+    "central": 356.7,
+    "high": 405.7,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 780,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
+    "low": 440,
+    "central": 780,
+    "high": 1247,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -74,6 +102,16 @@
         "wp-zh-crh6"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 16,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-crh6a-first-generation-technical-paramet"
+    ],
+    "rationale": "No CRRC or operator figure found. The series CRH6A is the \"two-door version\" (双门版), i.e. two doors per car and side (three-door prototypes 4002/4502 excepted); 2 x 8 = 16."
   },
   "seats": {
     "value": 557,
@@ -116,6 +154,20 @@
     "sources": [
       "wp-zh-crh6"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 200,
@@ -178,6 +230,24 @@
     "url": "https://en.wikipedia.org/wiki/CRH6",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_crh6a-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: short nose: a raked windscreen in a dark surround set on the upper slope, and below it a rounded, bullet-shaped lower nose cone that protrudes furthest forward at about buffer height; slanted parallelogram cab side window behind the windscreen, with a chevron stripe in front of the window band; continuous dark window band along every car with a thin stripe below it; two single-leaf plug doors per car side, set in from the car ends (positions estimated from photos), and a narrow crew door behind the chevron on the cab cars; low roof equipment fairings, a long one behind the cab; conventional bogies under the car ends; pantographs on cars 4 and 6. Car lengths and bogie centres (17.5 m) from the china-emu.cn data table for the CRH6A-A, scaled to the catalogue length; no manufacturer drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://china-emu.cn/Trains/Model/CRH6A-A-2.0/",
+      "https://en.wikipedia.org/wiki/China_Railway_CRH6",
+      "https://china-emu.cn/EN/Trains/Model/Detail-26003-201-S.html",
+      "https://china-emu.cn/Trains/Model/FN-26003-201-6.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Chinese Wikipedia specification table: rated capacity 1488 (standard version; 613 for the 'high-spec' version), 557 seats. Operating speed 200 km/h, test 220 km/h. Starting acceleration >=0.65 m/s². Car length 24,500 mm is a single table value applied to every car; the English article gives 199.5 m for the train. Standing places not stated separately. Livery: units carry a blue or orange band; base colour not stated, so no livery is set.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

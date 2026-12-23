@@ -76,4 +76,7 @@ export const adviceBn = {
   "advice.road.spot.junction": "থেমে থাকা, {place}: মোট {min} মিনিট হারানো ({lines})",
   "advice.road.spot.junctionFix":
     "যানগুলো এই মোড়ের ভেতরে বাঁক নেওয়া বা বের হওয়ার পথ খোলার অপেক্ষায় দাঁড়িয়ে থাকে। সেখান পর্যন্ত আলাদা লেন, বা বাতিতে আলাদা বাঁকের পর্ব, সাহায্য করে।",
+  "advice.road.spot.level_crossing": "{place}-এ ট্রেনের অপেক্ষা: মোট {min} মিনিট নষ্ট ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "ট্রেনের জন্য ব্যারিয়ার নামানো থাকলে লাইনগুলো এখানে অপেক্ষা করে। রাস্তা বা রেলের জন্য সেতু বা আন্ডারপাস, অথবা অন্য রাস্তা দিয়ে রুট, অপেক্ষা এড়ায়।",
 } satisfies AdviceMessages;

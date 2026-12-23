@@ -36,6 +36,7 @@ import { otherProjectsZu } from "./other-projects/zu";
 import { storyZu } from "./story/zu";
 import { layoutZu } from "./layout/zu";
 import { simlabZu } from "./simlab/zu";
+import { replayVehicleZu } from "./replay-vehicle/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const zu: Messages = {
   "home.emptyCreate": "Dala iphrojekthi ukuze uqale ukudweba imigqa futhi uyihlole.",
   "home.emptyViewer": "Amaphrojekthi abelwe wena azovela lapha.",
   "home.duplicated": "Kwenziwe ikhophi: {name}",
+  "home.copying": "Kukopishwa i-{name}…",
+  "home.copyFailed": "Akukwazekanga ukukopisha i-{name}: {reason}",
   "home.archivedNotice":
     "I-{name} igcinwe kungobo yomlando. Yithole ngaphansi kokuthi Kugcinwe kungobo yomlando.",
   "home.deletedNotice": "I-{name} iyiswe kumgqomo.",
@@ -286,6 +289,9 @@ export const zu: Messages = {
   "project.publicNote": "Iphrojekthi yomphakathi. Idatha yemephu © abanikeli be-OpenStreetMap, ODbL.",
   "project.notFound": "Iphrojekthi ayitholakalanga",
   "project.notFoundHint": "Kungenzeka isusiwe, noma awusenakho ukufinyelela.",
+  "create.phone.title": "Kudingeka isikrini esikhudlwana",
+  "create.phone.hint":
+    "Ukudweba nokuhlela akutholakali kumafoni. Vula le phrojekthi kuthebhulethi noma kukhompyutha ukuze usebenzise Dala.",
   "project.toHome": "Buyela kumaphrojekthi",
 
   "save.saved": "Kugciniwe",
@@ -295,6 +301,9 @@ export const zu: Messages = {
   "session.staleToken":
     "Izinguquko zakho azisalondolozwa ngoba iseva iqale kabusha ngesikhathi leli khasi livuliwe. Layisha kabusha ikhasi ukuze uqhubeke nomsebenzi.",
   "session.reload": "Layisha kabusha ikhasi",
+  "update.ready":
+    "I-MobSimLab ibuyekeziwe ngesikhathi leli khasi livuliwe. Layisha kabusha ikhasi ukuze usebenzise inguqulo entsha.",
+  "update.later": "Kamuva",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "U-{who} ugcine i-{drawing} ngesikhathi uyishintsha. Iyiphi okufanele iphrojekthi iyigcine?",
@@ -337,7 +346,7 @@ export const zu: Messages = {
   "create.noArea":
     "Ayikho indawo yokufunda okwamanje. Qala ngokungenisa imigwaqo nenani labantu kusuka ku-OpenStreetMap ukuze uhlele imizila futhi ulinganise abagibeli.",
   "create.setArea": "Setha indawo ku-GIS",
-  "create.chooseFirst": "Khetha umzila womgwaqo noma umzila kajantshi ukuze uqale.",
+  "create.chooseFirst": "Khetha ozokudweba ukuze uqale.",
   "create.readOnlyTitle": "Ukubuka kuphela",
   "create.readOnly":
     "Ungayibuka le phrojekthi kodwa awukwazi ukuyishintsha. Cela umnikazi ukufinyelela koMhleli.",
@@ -686,6 +695,7 @@ export const zu: Messages = {
   ...storyZu,
   ...layoutZu,
   ...simlabZu,
+  ...replayVehicleZu,
   ...demandSimpleZu,
   ...scenariosUiZu,
   ...prefsPagesZu,

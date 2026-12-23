@@ -4,7 +4,7 @@ import { useEngineText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { ruleRange } from "../../workspace/preferences";
-import { update, updateSignal } from "./doc";
+import { platformCounts, update, updateSignal } from "./doc";
 import { fmtM } from "./modes";
 import {
   field,
@@ -210,10 +210,7 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
           min={st.island_platforms > 0 ? 0 : 1}
           value={st.side_platforms}
           onChange={(v) =>
-            set((s) => ({
-              ...s,
-              side_platforms: Math.max(s.island_platforms > 0 ? 0 : 1, Math.min(2, Math.round(v))),
-            }))
+            set((s) => ({ ...s, side_platforms: platformCounts(v, s.island_platforms).sides }))
           }
         />
       </Row>
@@ -224,13 +221,9 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
           value={st.island_platforms}
           onChange={(v) =>
             set((s) => {
-              const island = Math.min(3, Math.round(v));
               // Taking the last island away leaves a side platform, never 0 + 0.
-              return {
-                ...s,
-                island_platforms: island,
-                side_platforms: island > 0 ? s.side_platforms : Math.max(1, s.side_platforms),
-              };
+              const { sides, islands } = platformCounts(s.side_platforms, v);
+              return { ...s, island_platforms: islands, side_platforms: sides };
             })
           }
         />

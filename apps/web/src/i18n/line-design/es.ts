@@ -6,11 +6,11 @@ export const lineDesignEs = {
   "console.run.lineDesign": "Diseño de líneas",
   "ld.title": "Diseñar líneas y frecuencias",
   "ld.intro":
-    "Propone líneas de tipo autobús por las calles y sus intervalos a partir de los viajes de una ejecución de demanda terminada, dentro de un límite de flota o de coste de operación. Cada opción se puntúa por tiempo de viaje, transbordos, cobertura y coste de operación con los pesos de abajo; las mejores se pueden guardar como escenarios.",
+    "Propone líneas de tipo autobús por las calles y sus intervalos a partir de los viajes del modelo de demanda de la última simulación completa, dentro de un límite de flota o de coste de operación. Cada opción se puntúa por tiempo de viaje, transbordos, cobertura y coste de operación con los pesos de abajo; las mejores se pueden guardar como escenarios.",
   "ld.needDemand":
-    "Ejecute primero el modelo de demanda: el diseño usa los viajes de una ejecución de demanda terminada.",
-  "ld.demandRun": "Ejecución de demanda",
-  "ld.runOption": "{date} · {zones} zonas",
+    "Ejecute primero una simulación completa con «Demanda de viajeros»: el diseño usa los viajes de su modelo de demanda.",
+  "ld.fromSimulation": "Viajes de la simulación del {date}.",
+  "ld.fromDemandRun": "Viajes de la ejecución de demanda del {date}.",
   "ld.mode": "Modo de las nuevas líneas",
   "ld.existing": "Líneas de calle ya dibujadas",
   "ld.keep": "Mantenerlas y añadir líneas nuevas",

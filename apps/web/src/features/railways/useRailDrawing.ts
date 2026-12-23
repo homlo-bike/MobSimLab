@@ -10,10 +10,10 @@ import {
 } from "react";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import { emptyNetwork, isEmptyDrawing, rememberIds, repairAnchors } from "./doc";
-import type { EditorState } from "./editorState";
+import { type EditorState, withoutBranchless } from "./editorState";
 import { RAIL_MODES } from "./modes";
 import { inHand, withNewMode } from "./railEditorDefaults";
-import { savable } from "./serviceLines";
+import { savable, upgradeLines } from "./serviceLines";
 import type { Network, RailMode, Track } from "./types";
 
 /**
@@ -22,7 +22,11 @@ import type { Network, RailMode, Track } from "./types";
  */
 export function useRailDrawing({ initial }: { initial: Network | null }) {
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
-  const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
+  // A drawing saved with tracks that point at a deleted station is repaired as it opens, and its lines move off
+  // catalogue entries that were whole coupled trains (serviceLines.ts, RETIRED_CONSISTS).
+  const [doc, setDocState] = useState<Network | null>(() =>
+    initial ? upgradeLines(repairAnchors(initial)) : initial,
+  );
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
   const planned = usePlannedModes();
   const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);
@@ -44,6 +48,12 @@ export function useRailDrawing({ initial }: { initial: Network | null }) {
   // A station stub drawn for the track being drawn from a station's two-track point (Homlo, 18 Dec 2026): it goes
   // again when the track is not drawn after all.
   const pendingStub = useRef<{ draft: number; track: number } | null>(null);
+  // A turnout placed for the track being drawn as its branch: it goes again when the branch is not drawn after all
+  // (Escape, Cancel, another tool, no point drawn), as a turnout without a diverging track leads nowhere (Syria
+  // test, turnout 12 on track 9; Homlo, 22 Dec 2026). `turnoutsDropped` counts the turnouts removed, for the
+  // message that says so.
+  const pendingTurnout = useRef<{ draft: number; switch: number } | null>(null);
+  const [turnoutsDropped, setTurnoutsDropped] = useState(0);
   const setDraft = useCallback<Dispatch<SetStateAction<Track | null>>>((next) => {
     const before = latestRef.current?.draft ?? null;
     const value = typeof next === "function" ? next(before) : next;
@@ -62,11 +72,37 @@ export function useRailDrawing({ initial }: { initial: Network | null }) {
         setDocState(doc2);
       }
     }
+    // The branch of a new turnout was dropped: the turnout goes too, unless a track was drawn from it after all.
+    const turnout = pendingTurnout.current;
+    if (turnout && before?.id === turnout.draft && value?.id !== turnout.draft) {
+      pendingTurnout.current = null;
+      const d = latestRef.current?.doc ?? null;
+      const d2 = d && withoutBranchless(d, turnout.switch);
+      if (d && d2 && d2 !== d) {
+        // The id of the removed turnout is not given again.
+        const kept = rememberIds(d, d2);
+        latestRef.current!.doc = kept;
+        setDocState(kept);
+        setTurnoutsDropped((n) => n + 1);
+      }
+    }
     if (latestRef.current) latestRef.current.draft = value;
     setDraftState(value);
   }, []);
 
-  return { doc, setDoc, draft, setDraft, latestRef, pendingStub, planned, plannedRail, newMode };
+  return {
+    doc,
+    setDoc,
+    draft,
+    setDraft,
+    latestRef,
+    pendingStub,
+    pendingTurnout,
+    turnoutsDropped,
+    planned,
+    plannedRail,
+    newMode,
+  };
 }
 
 /**
@@ -185,5 +221,10 @@ export function useRailDrawingSaves({
     if (drawn.current && doc !== quiet.current)
       docChanged.current?.(savable(doc, latestRef.current!.picking));
   }, [doc, released, latestRef]);
-  return { holding, released, hold };
+  // A change the editor makes of itself, such as the switches pinned where a build put them (switchPins.ts): saved
+  // with the next change, not for that alone.
+  const keepQuiet = useCallback((d: Network) => {
+    quiet.current = d;
+  }, []);
+  return { holding, released, hold, keepQuiet };
 }

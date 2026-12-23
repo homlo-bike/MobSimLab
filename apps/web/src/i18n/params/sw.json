@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli moja",
     "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi",
     "road.passenger_load_share": "Uigaji wa barabara: sehemu ya nafasi za gari zinazojaa kwa wastani, kwa uzito wake wa kusafiri",
+    "road.traction_efficiency": "Uigaji wa barabara: sehemu ya nguvu iliyokadiriwa ya gari inayofika magurudumu inapoongeza kasi",
     "road.passenger_mass_kg": "Uigaji wa barabara: uzito wa abiria mmoja",
     "analysis.suggest_speed_kmh": "Mapendekezo ya njia: kasi ya basi la rasimu kati ya vituo",
     "analysis.suggest_detour": "Mapendekezo ya njia: urefu wa barabarani wa njia ya rasimu ukilinganishwa na urefu wake wa mstari ulionyooka",
