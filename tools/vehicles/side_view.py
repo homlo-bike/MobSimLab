@@ -30,7 +30,6 @@ JACOBS_WHEELBASE_MAX_MM = (
 VIEWPORT_SHARE = 0.95  # a clip this wide (of the drawing) frames the whole view
 WHEEL_ZONE = 0.6  # wheels are circles centred in the bottom 40 % of the drawing
 TOLERANCE_M = 0.15  # how far a drawing may sit from consist.sections (README, Sections)
-_PAIR = re.compile(r"(-?\d+(?:\.\d+)?(?:e-?\d+)?)[ ,]+(-?\d+(?:\.\d+)?(?:e-?\d+)?)")
 _SKIP = {"defs", "clipPath", "symbol", "title", "mask", "pattern"}
 
 
@@ -191,7 +190,7 @@ def read_side_view(svg: Path, road: bool) -> SideView:
     width, view_height = (float(v) for v in (root.get("viewBox") or "0 0 0 0").replace(",", " ").split()[2:4])
     bodies: set[tuple[float, float]] = set()  # unclipped body rects
 
-    def walk(el: ET.Element, m: Affine, clipped: bool = False) -> None:
+    def walk(el: ET.Element, m: Affine, clipped: bool = False, using: tuple[int, ...] = ()) -> None:
         tag = el.tag.removeprefix(SVG)
         if tag in _SKIP:
             return
@@ -223,10 +222,13 @@ def read_side_view(svg: Path, road: bool) -> SideView:
         elif tag == "use":
             target = ids.get((el.get("href") or el.get(XLINK_HREF) or "#")[1:])
             if target is not None:
-                walk(target, _then(m, (1.0, float(el.get("x", 0)), 1.0, float(el.get("y", 0)))), clipped)
+                if id(target) in using:
+                    raise ValueError(f"<use> of #{target.get('id')} refers back to itself")
+                at = _then(m, (1.0, float(el.get("x", 0)), 1.0, float(el.get("y", 0))))
+                walk(target, at, clipped, (*using, id(target)))
             return
         for child in el:
-            walk(child, m, clipped)
+            walk(child, m, clipped, (*using, id(el)))
 
     walk(root, IDENTITY)
     spans = {sp for sp in sections | bodies if sp[1] - sp[0] > 1500}

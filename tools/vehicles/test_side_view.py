@@ -237,3 +237,9 @@ def test_single_axles_of_two_cars_stay_apart_but_an_unframed_jacobs_pairs(tmp_pa
         section("a", 0, 9300) + section("b", 9800, 19100) + "".join(map(wheel, (2500, 8750, 10350, 16600)))
     )
     assert read_side_view(svg(tmp_path, 19100, jacobs), road=False).wheels == [2500, 9550, 16600]
+
+
+def test_a_use_that_refers_back_to_itself_is_reported(tmp_path: Path) -> None:
+    body = section("a", 0, 12000) + '<g id="loop"><use href="#loop" x="100"/></g>'
+    with pytest.raises(ValueError, match="refers back"):
+        read_side_view(svg(tmp_path, 12000, body), road=False)
