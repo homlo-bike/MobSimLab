@@ -14,6 +14,7 @@ import {
   writePartInfo,
 } from "./partial-download";
 import { TryAgain, withRetries } from "./retry";
+import { type BandedRing, bandRing, inBandedRing } from "../shared/rings";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -60,62 +61,6 @@ interface IndexFeature {
   geometry: { type: "Polygon"; coordinates: Ring[] } | { type: "MultiPolygon"; coordinates: Ring[][] } | null;
 }
 type GeofabrikIndex = { features?: IndexFeature[] };
-
-/**
- * A ring ready for many point tests: its box, and its edges sorted into bands of latitude, so a point is tested
- * against the few edges of its own band instead of every edge. Geofabrik's region outlines have thousands of
- * corners: testing each point of a project area against every edge of every region froze the server for up to
- * 117 s (Syria, 48 polygons, 22 Dec 2026).
- */
-interface BandedRing {
-  ring: Ring;
-  minX: number;
-  minY: number;
-  maxX: number;
-  maxY: number;
-  bandH: number;
-  /** For each band, the indexes `i` of the edges from corner `i - 1` (or the last corner) to corner `i`. */
-  bands: number[][];
-}
-
-/** Purpose: a ring's box and its edges by band of latitude (`BandedRing`). */
-function bandRing(ring: Ring): BandedRing {
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const [x, y] of ring) {
-    if (x < minX) minX = x;
-    if (x > maxX) maxX = x;
-    if (y < minY) minY = y;
-    if (y > maxY) maxY = y;
-  }
-  const count = Math.max(1, Math.min(4096, Math.ceil(ring.length / 4)));
-  const bandH = (maxY - minY) / count || 1;
-  const bands: number[][] = Array.from({ length: count }, () => []);
-  const band = (y: number) => Math.min(count - 1, Math.max(0, Math.floor((y - minY) / bandH)));
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i]![1];
-    const b = ring[j]![1];
-    for (let k = band(Math.min(a, b)), end = band(Math.max(a, b)); k <= end; k++) bands[k]!.push(i);
-  }
-  return { ring, minX, minY, maxX, maxY, bandH, bands };
-}
-
-/** Purpose: whether a point is inside a ring (even-odd), testing only the edges of the point's band. */
-function inRing(r: BandedRing, x: number, y: number): boolean {
-  if (x < r.minX || x > r.maxX || y < r.minY || y > r.maxY) return false;
-  const k = Math.min(r.bands.length - 1, Math.max(0, Math.floor((y - r.minY) / r.bandH)));
-  const ring = r.ring;
-  let inside = false;
-  for (const i of r.bands[k]!) {
-    const j = i === 0 ? ring.length - 1 : i - 1;
-    const [xi, yi] = ring[i]!;
-    const [xj, yj] = ring[j]!;
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
 
 /** A region of the index with its box worked out once, and its rings banded on first use. */
 interface PreparedRegion {
@@ -178,7 +123,9 @@ function inRegion(p: PreparedRegion, x: number, y: number): boolean {
       .filter((rings) => rings.length > 0)
       .map((rings) => ({ outer: bandRing(rings[0]!), holes: rings.slice(1).map(bandRing) }));
   }
-  return p.polys.some(({ outer, holes }) => inRing(outer, x, y) && !holes.some((h) => inRing(h, x, y)));
+  return p.polys.some(
+    ({ outer, holes }) => inBandedRing(outer, x, y) && !holes.some((h) => inBandedRing(h, x, y)),
+  );
 }
 
 /**

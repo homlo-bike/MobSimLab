@@ -181,7 +181,9 @@ export function railwayUnchanged(
   saved: unknown,
 ): boolean {
   if (ask.action === "join_ends" && !done.joined?.joined && !done.joined?.switches) return true;
-  return sameJson(doc, DRAWING_KINDS.railway.schema.parse(saved));
+  // A saved document the schema no longer reads is not the same as the new one: it is saved.
+  const was = DRAWING_KINDS.railway.schema.safeParse(saved);
+  return was.success && sameJson(doc, was.data);
 }
 
 /** A railway change as saved. */
