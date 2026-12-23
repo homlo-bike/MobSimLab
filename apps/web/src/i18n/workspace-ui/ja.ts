@@ -48,6 +48,8 @@ export const workspaceUiJa = {
   "fix.removeCall": "停車を削除",
   "fix.setFleet": "車両数を{count}に設定",
   "checks.lastOpened": "最後に開いたときの状態",
+  "checks.fixNext": "次に直す",
+  "checks.tripsLost": "失われた便：{count}",
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
   "checkRule.stop_near_junction": "交差点直前の停留所",

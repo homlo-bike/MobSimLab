@@ -49,6 +49,8 @@ export const workspaceUiZu = {
   "fix.removeCall": "Susa ukumisa",
   "fix.setFleet": "Setha ifilidi libe ngu-{count}",
   "checks.lastOpened": "njengoba bekunjalo ekuvulweni kokugcina",
+  "checks.fixNext": "Lungisa lokhu kuqala",
+  "checks.tripsLost": "Uhambo olulahlekile: {count}",
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
   "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",

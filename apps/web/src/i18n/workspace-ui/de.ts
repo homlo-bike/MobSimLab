@@ -50,6 +50,8 @@ export const workspaceUiDe = {
   "fix.removeCall": "Halt entfernen",
   "fix.setFleet": "Flotte auf {count} setzen",
   "checks.lastOpened": "Stand beim letzten Öffnen",
+  "checks.fixNext": "Als Nächstes beheben",
+  "checks.tripsLost": "Verlorene Fahrten: {count}",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",

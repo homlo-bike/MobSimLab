@@ -104,9 +104,10 @@ describe("trips of a system test that could not run", () => {
         severity: "error",
         text: "S1: 9 of 23 planned trips could not run. The line's report says why.",
         serviceLine: "S1",
+        tripsLost: 9,
       },
       // A run saved before the trips that ran were counted.
-      { severity: "error", text: "T9: 2 trips don't fit", serviceLine: "T9" },
+      { severity: "error", text: "T9: 2 trips don't fit", serviceLine: "T9", tripsLost: 2 },
     ]);
     rerender(
       <ChecksProvider>

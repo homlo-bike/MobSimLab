@@ -48,6 +48,8 @@ export const workspaceUiPt = {
   "fix.removeCall": "Remover paragem",
   "fix.setFleet": "Definir a frota em {count}",
   "checks.lastOpened": "como na última abertura",
+  "checks.fixNext": "Corrigir primeiro",
+  "checks.tripsLost": "Viagens perdidas: {count}",
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
   "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",

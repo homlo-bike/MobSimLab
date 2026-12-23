@@ -48,6 +48,8 @@ export const workspaceUiHa = {
   "fix.removeCall": "Cire tsayawa",
   "fix.setFleet": "Saita rundunar motoci zuwa {count}",
   "checks.lastOpened": "kamar yadda yake lokacin buɗewa ta ƙarshe",
+  "checks.fixNext": "Gyara wannan da farko",
+  "checks.tripsLost": "Tafiye-tafiyen da aka rasa: {count}",
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",
   "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",

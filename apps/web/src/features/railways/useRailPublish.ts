@@ -203,6 +203,7 @@ export function useRailPublish({
       ref_id: f.ref_id,
       layer: f.layer,
       ...(f.line !== undefined ? { line: f.line } : {}),
+      ...(f.trips_lost !== undefined ? { trips_lost: f.trips_lost } : {}),
     }));
     // The two turnouts made for an OSM three-way switch, for the planner to check.
     for (const w of switches ?? [])

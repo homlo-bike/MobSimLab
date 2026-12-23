@@ -47,6 +47,8 @@ export const workspaceUiAr = {
   "fix.removeCall": "أزل التوقف",
   "fix.setFleet": "اضبط الأسطول على {count}",
   "checks.lastOpened": "كما كانت عند آخر فتح",
+  "checks.fixNext": "أصلح أولاً",
+  "checks.tripsLost": "الرحلات المفقودة: {count}",
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",

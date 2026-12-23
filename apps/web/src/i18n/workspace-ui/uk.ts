@@ -48,6 +48,8 @@ export const workspaceUiUk = {
   "fix.removeCall": "Видалити заїзд",
   "fix.setFleet": "Задати парк {count}",
   "checks.lastOpened": "станом на останнє відкриття",
+  "checks.fixNext": "Виправити насамперед",
+  "checks.tripsLost": "Втрачені рейси: {count}",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
   "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",

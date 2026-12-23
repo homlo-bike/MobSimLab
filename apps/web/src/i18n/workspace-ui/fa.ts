@@ -48,6 +48,8 @@ export const workspaceUiFa = {
   "fix.removeCall": "حذف توقف",
   "fix.setFleet": "ناوگان را روی {count} بگذار",
   "checks.lastOpened": "مانند آخرین باز شدن",
+  "checks.fixNext": "اول این را رفع کنید",
+  "checks.tripsLost": "سفرهای ازدست‌رفته: {count}",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
   "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",

@@ -48,6 +48,8 @@ export const workspaceUiEs = {
   "fix.removeCall": "Quitar parada",
   "fix.setFleet": "Fijar la flota en {count}",
   "checks.lastOpened": "según la última vez abierto",
+  "checks.fixNext": "Corregir primero",
+  "checks.tripsLost": "Viajes perdidos: {count}",
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",
   "checkRule.stop_near_junction": "Parada justo antes de un cruce",

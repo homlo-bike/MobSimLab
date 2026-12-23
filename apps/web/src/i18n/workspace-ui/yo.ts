@@ -47,6 +47,8 @@ export const workspaceUiYo = {
   "fix.removeCall": "Yọ ìdúró kúrò",
   "fix.setFleet": "Ṣètò àwọn ọkọ̀ sí {count}",
   "checks.lastOpened": "bí ó ṣe wà nígbà tí a ṣí i kẹ́yìn",
+  "checks.fixNext": "Ṣàtúnṣe èyí kọ́kọ́",
+  "checks.tripsLost": "Ìrìn-àjò tó sọnù: {count}",
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
   "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",

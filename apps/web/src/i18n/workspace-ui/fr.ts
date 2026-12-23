@@ -48,6 +48,8 @@ export const workspaceUiFr = {
   "fix.removeCall": "Supprimer la desserte",
   "fix.setFleet": "Fixer la flotte à {count}",
   "checks.lastOpened": "état à la dernière ouverture",
+  "checks.fixNext": "À corriger d'abord",
+  "checks.tripsLost": "Trajets perdus : {count}",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
   "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",

@@ -48,6 +48,8 @@ export const workspaceUiUz = {
   "fix.removeCall": "To‘xtashni olib tashlash",
   "fix.setFleet": "Parkni {count} qilib o‘rnatish",
   "checks.lastOpened": "oxirgi marta ochilgandagidek",
+  "checks.fixNext": "Avval tuzatish",
+  "checks.tripsLost": "Yo'qotilgan reyslar: {count}",
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",

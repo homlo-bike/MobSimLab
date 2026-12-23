@@ -48,6 +48,8 @@ export const workspaceUiPl = {
   "fix.removeCall": "Usuń postój",
   "fix.setFleet": "Ustaw tabor na {count}",
   "checks.lastOpened": "stan z ostatniego otwarcia",
+  "checks.fixNext": "Napraw najpierw",
+  "checks.tripsLost": "Utracone kursy: {count}",
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",

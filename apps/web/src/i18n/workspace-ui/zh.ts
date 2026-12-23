@@ -47,6 +47,8 @@ export const workspaceUiZh = {
   "fix.removeCall": "删除停靠",
   "fix.setFleet": "将车队设为{count}",
   "checks.lastOpened": "上次打开时的状态",
+  "checks.fixNext": "优先修复",
+  "checks.tripsLost": "损失的班次：{count}",
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
   "checkRule.stop_near_junction": "站点紧邻前方路口",
