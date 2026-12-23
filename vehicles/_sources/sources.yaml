@@ -2248,16 +2248,16 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
-- id: wikimedia-commons-tramcars-2501-and-2432-type-gt6-of-the-r
-  title: Tramcars 2501 and 2432 (type GT6) of the Rheinbahn in Düsseldorf-Heerdt
-  publisher: Wikimedia Commons (Stefan Kunzmann)
-  url: https://commons.wikimedia.org/wiki/File:Gt6-rheinbahn.jpg
+- id: wikimedia-commons-duwag-gt6-in-dusseldorf
+  title: Düwag GT6 in Düsseldorf
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/Category:Düwag_GT6_in_Düsseldorf
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-23'
   checked_via: direct
   kind: secondary
-  note: Photo, 2007, used as reference for the door and window layout of the front section.
+  note: Photos of the cars, used for the door and window layout.
 - id: wikipedia-17000-tokyo-metro-17000-series
   title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
   publisher: Wikipedia (Japanese)

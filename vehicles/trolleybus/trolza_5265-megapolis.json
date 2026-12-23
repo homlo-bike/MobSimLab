@@ -199,6 +199,24 @@
     ],
     "rationale": "The Russian Wikipedia infobox gives an operating voltage of 550 V, the nominal of Russian and Ukrainian trolleybus networks, which are fed at 600 V DC; recorded as the 600 V DC twin-wire system."
   },
+  "schematic": {
+    "file": "vehicles/_schematics/trolza_5265-megapolis.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: fully low-floor two-axle body with three double doors (2-2-2: ahead of the front axle, between the axles, behind the rear axle); a continuous dark glazing band from the rear to the large, slightly raked, rounded windscreen; a full-length flat roof shroud with a rounded front cap, as on the Engels photo, carrying the pole base, and two poles laid back to rear retainers; wheel arches over the 5.9 m wheelbase; a dark skirt. Facing right. Door and axle places checked against a door-side photo of Novosibirsk car 1305 (transphoto.org); some builds, such as that car, have exposed equipment at the front of the roof instead of the full shroud. Assumed: no dimensioned drawing found (searched Russian Wikipedia, Commons, transphoto.org); overhangs, door and window positions estimated from photos; floor height (330 mm) estimated; neutral colours.",
+    "references": [
+      "https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265",
+      "https://dic.academic.ru/dic.nsf/ruwiki/1339176",
+      "https://commons.wikimedia.org/wiki/File:Trolza_Megapolis_5265,_Engels_Russia.jpg",
+      "https://transphoto.org/photo/2043043/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Russia's first fully low-floor trolleybus, two axles and three double doors, built by ZAO Trolza in Engels; the 5265.00 was built 2006-2017 and later Megapolis 2.0 versions (5265.02/.03/.08, longer, 28-34 seats, off-wire batteries) until 2019; 1,077 of the family in all, exported to Ukraine and Argentina. Dimensions are the 5265.00's from the earlier article version (11.7 x 2.5 x 3.41 m); the current infobox (12.66 x 2.55 x 3.47 m) covers the longer Megapolis 2.0 as well. Capacity: 22 seats and a nominal 85 places at 5 pers/m2 (100 at 8 pers/m2). Supply voltage not stated in the sources read; the 600 V DC of Russian trolleybus networks is assumed.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

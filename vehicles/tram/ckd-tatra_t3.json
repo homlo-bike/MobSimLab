@@ -208,6 +208,24 @@
       "wp-tatra-t3"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/ckd-tatra_t3.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: one rigid 14.0 m body with strongly rounded ends and roof corners; a raked, rounded front windscreen wrapping back over the cab side, and a single headlamp low on the nose; three four-leaf folding doors (front door right behind the cab, one in the middle, one near the rear), drawn 1 343 mm wide; two large side windows between the rear and middle doors and three between the middle and front doors, each with a top sliding pane; a narrow rear window wrapping round the rounded rear; a band under the windows and a lower skirt band; two bogies 6.4 m apart with 1.9 m wheelbases, centred on the body; a small roof box over the cab and a folded diamond pantograph over the front half. Facing right, drawn from the door side of this single-ended car. Assumed: no dimensioned drawing found (searched Wikipedia EN/DE, Commons); door, window and pantograph positions estimated from photos; the floor height (900 mm) is an estimate; the roof is drawn at 2 850 mm so the folded pantograph stays inside the 3 050 mm height; neutral colours, no livery record.",
+    "references": [
+      "https://de.wikipedia.org/wiki/Tatra_T3",
+      "https://en.wikipedia.org/wiki/Tatra_T3",
+      "https://commons.wikimedia.org/wiki/Category:Tatra_T3",
+      "https://www.railpictures.net/photoexif/498132"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Four-axle single-ended high-floor tram built by ČKD Tatra (Prague-Smíchov) from 1960, about 14,000 motor cars; still widely run and resold second-hand within Central and Eastern Europe, Russia, Ukraine and Central Asia, often after modernisation (T3R.P, T3M and others). Figures are for the Czechoslovak standard T3 (three doors): 14.0 m body (15.2 m over couplers), 25 seats and 75 standing places (Wikipedia gives no density; the German article's infobox gives 21 seats and 87 standing places instead, and the Soviet T3SU has 34 seats with two doors or fewer seats with three). Four 40 kW TE 022 motors (the English article's text says 44 kW). Bogie centres 6.4 m, bogie wheelbase 1.9 m. Runs in multiple of up to three cars.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

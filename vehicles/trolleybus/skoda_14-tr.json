@@ -186,6 +186,24 @@
       "imhd-sk-skoda-14-tr-vehicle-type-description"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/skoda_14-tr.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: boxy two-axle high-floor body with a flat, upright front and rear; three twin-leaf folding doors (at the front corner ahead of the front axle, between the axles and in the rear overhang) reaching down to the steps; separate square windows with top sliding panes, the rear window reaching round the corner; deep wheel arches with large 22.5 in wheels 5.42 m apart; a waist band and a dark skirt; a low equipment platform along the middle of the roof with a raised box on it and the trolley-pole base at its front end, two poles laid back to retainers on the rear of the roof. Facing right (door side, right-hand traffic). Assumed: no dimensioned drawing found (searched imhd.sk, Wikipedia EN/DE/CS, Commons); overhangs, door and window positions estimated from photos; neutral colours.",
+    "references": [
+      "https://imhd.sk/ba/vehicle-type-description/33/Skoda-14-Tr",
+      "https://en.wikipedia.org/wiki/%C5%A0koda_14Tr",
+      "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0koda_14Tr08_6_%C4%8D._3231.jpg",
+      "https://commons.wikimedia.org/wiki/File:Side_elevation,_%C5%A0koda_14Tr_trolleybus.png"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Two-axle high-floor trolleybus, the most numerous Czechoslovak type (over 3,200 built), widely resold second-hand to Eastern European, Balkan and former Soviet cities. Figures for the Bratislava 14 Tr 08/6 batch: 28 seats plus the driver and 52 standing places, quoted without a density; unladen mass given as 10,000 kg and 10,400 kg (higher used). Height 3,410 mm with the poles down. Wheelbase 5,420 mm; rigid LIAZ front axle and driven RÁBA rear axle. Some later 14 Tr and 14TrM cars take 750 V.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

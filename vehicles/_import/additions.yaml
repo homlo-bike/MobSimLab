@@ -1102,23 +1102,20 @@ duewag-gt6-duesseldorf:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: doorsPerSide
-  value: 4
+  value: 3
   unit: count
-  basis: educated-guess
-  low: 3
-  high: 4
-  rationale: 'Estimate: not stated in the sources read. Photos of Düsseldorf GT6 cars show a door behind the cab
-    and a double folding door ahead of the joint on the front section; the single-ended Duewag layout repeats
-    a door behind the joint and one at the rear. Some single-ended Duewag cars have three doors, hence the
-    range.'
+  basis: documented
+  rationale: Counted on a door-side photo of Düsseldorf GT6 car 2432 in this Commons category, which shows three
+    double folding doors per side, one behind the cab, one ahead of the joint and one behind the joint, and none
+    at the rear end.
   source:
-    url: https://commons.wikimedia.org/wiki/File:Gt6-rheinbahn.jpg
-    title: Tramcars 2501 and 2432 (type GT6) of the Rheinbahn in Düsseldorf-Heerdt
-    publisher: Wikimedia Commons (Stefan Kunzmann)
+    url: https://commons.wikimedia.org/wiki/Category:Düwag_GT6_in_Düsseldorf
+    title: Düwag GT6 in Düsseldorf
+    publisher: Wikimedia Commons
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
-    note: Photo, 2007, used as reference for the door and window layout of the front section.
+    note: Photos of the cars, used for the door and window layout.
 - field: consist.sections
   unit: m
   basis: documented

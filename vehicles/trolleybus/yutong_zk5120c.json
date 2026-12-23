@@ -216,6 +216,23 @@
       "urban-transport-maga-first-new-yutong-trolleybus-for-mexico-c"
     ]
   },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_zk5120c.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: modern 12 m two-axle low-floor body with two double doors (ahead of the front axle and between the axles); a large rounded windscreen reaching down to the glazing line, with a rounded front roof cap; a continuous dark glazing band with a pillar behind the rear window; a full-length body-coloured roof fairing (covering the traction batteries) with the pole base on it and two poles laid back to rear retainers; wheel arches over the 6.1 m wheelbase; a dark skirt. Facing right. Assumed: no dimensioned drawing found (searched Yutong México, Commons); overhangs and door positions estimated from photos; floor height (330 mm) estimated; the batteries are hidden under the roof fairing; neutral colours.",
+    "references": [
+      "https://www.yutong.mx/products/ZK5120C-param.shtml",
+      "https://www.urban-transport-magazine.com/en/first-new-yutong-trolleybus-for-mexico-city-officially-presented/",
+      "https://commons.wikimedia.org/wiki/File:Troleb%C3%BAs_circulando_en_Avenida_Balderas.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "12 m two-axle low-floor battery trolleybus (In Motion Charging) on the platform of Yutong's battery buses; Mexico City's STE ordered 63 from 2019, followed by larger orders. Maker's sheet: 28 seats plus the driver and up to 85 passengers in all (standing places derived as 85 - 28, no density stated); a trade report gives 84-90 passengers and 70 km/h. Two passenger doors. 127.51 kWh LFP battery, about 70 km off wire. Bought new; the trade report puts the first contract at 290 million MXN, about 334,000 EUR per trolleybus.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
