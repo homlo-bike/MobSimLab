@@ -60,16 +60,16 @@
     "distribution": "triangular"
   },
   "floorHeight": {
-    "value": 783,
+    "value": 780,
     "unit": "mm",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
+    "rationale": "Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
     "low": 440,
-    "central": 783,
+    "central": 780,
     "high": 1247,
     "distribution": "triangular"
   },

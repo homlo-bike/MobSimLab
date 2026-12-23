@@ -68,16 +68,16 @@
     "distribution": "triangular"
   },
   "floorHeight": {
-    "value": 1104,
+    "value": 1220,
     "unit": "mm",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean floor height of 9 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 1250, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 1296, Stadler FLIRT ED160 (PKP Intercity 8-car) 1180, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 810); the range is the lowest and highest of them.",
+    "rationale": "Estimate: median floor height of 9 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 1250, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 1296, Stadler FLIRT ED160 (PKP Intercity 8-car) 1180, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 810); the range is the lowest and highest of them.",
     "low": 760,
-    "central": 1104,
+    "central": 1220,
     "high": 1296,
     "distribution": "triangular"
   },

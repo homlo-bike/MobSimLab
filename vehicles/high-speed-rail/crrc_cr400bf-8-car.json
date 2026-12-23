@@ -53,16 +53,16 @@
     "rationale": "Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
   },
   "floorHeight": {
-    "value": 1080,
+    "value": 1220,
     "unit": "mm",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "rationale": "Estimate: median floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
     "low": 760,
-    "central": 1080,
+    "central": 1220,
     "high": 1240,
     "distribution": "triangular"
   },
