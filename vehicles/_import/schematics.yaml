@@ -339,6 +339,21 @@ caf-class-331-1:
     result: approved
     date: "2026-12-22"
     rounds: 1
+ckd-tatra-t3:
+  file: vehicles/_schematics/ckd-tatra_t3.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: one rigid 14.0 m body with strongly rounded ends and roof corners; a raked, rounded front windscreen wrapping back over the cab side, and a single headlamp low on the nose; three four-leaf folding doors (front door right behind the cab, one in the middle, one near the rear), drawn 1 343 mm wide; two large side windows between the rear and middle doors and three between the middle and front doors, each with a top sliding pane; a narrow rear window wrapping round the rounded rear; a band under the windows and a lower skirt band; two bogies 6.4 m apart with 1.9 m wheelbases, centred on the body; a small roof box over the cab and a folded diamond pantograph over the front half. Facing right, drawn from the door side of this single-ended car. Assumed: no dimensioned drawing found (searched Wikipedia EN/DE, Commons); door, window and pantograph positions estimated from photos; the floor height (900 mm) is an estimate; the roof is drawn at 2 850 mm so the folded pantograph stays inside the 3 050 mm height; neutral colours, no livery record.'
+  references:
+  - https://de.wikipedia.org/wiki/Tatra_T3
+  - https://en.wikipedia.org/wiki/Tatra_T3
+  - https://commons.wikimedia.org/wiki/Category:Tatra_T3
+  - https://www.railpictures.net/photoexif/498132
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 crrc-changchun-mtr-kwun-tong-8-car:
   file: vehicles/_schematics/crrc_changchun-mtr-kwun-tong-8-car.svg
   author: MobSimLab contributors
@@ -465,6 +480,22 @@ deutsche-bundesbahn-n-wagen-class-218-4-coach:
   - https://de.wikipedia.org/wiki/N-Wagen
   - https://de.wikipedia.org/wiki/DB-Baureihe_218
   - https://commons.wikimedia.org/wiki/File:Bn-Wendezug.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+duewag-gt6-duesseldorf:
+  file: vehicles/_schematics/duewag_gt6-duesseldorf.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: two 9.3 m bodies joined by bellows over a shared trailer bogie (B''2''B''), with a motor bogie under each outer end; single-ended: the classic Duewag front with a raked PCC-style windscreen wrapping back over the cab side, a route-number box on the front of the roof and a door right behind the cab, and a rounded rear with wrap-round rear glazing; three two-leaf folding doors on the right side (behind the cab, ahead of the joint, behind the joint) and none at the rear, as on the door-side photo of car 2432; three large windows with top hoppers in each body; a waist band and a lower skirt band; folded scissor pantograph over the front door and a low roof cover along the front body. Facing right. Assumed: no dimensioned drawing found (searched German Wikipedia, Commons); bogie positions, door and window places and the 3.3 m height are estimated from photos; neutral colours, no livery record.'
+  references:
+  - https://de.wikipedia.org/wiki/Rheinbahn_GT6
+  - https://de.wikipedia.org/wiki/Duewag-Gelenkwagen
+  - https://commons.wikimedia.org/wiki/File:Gt6-rheinbahn.jpg
+  - https://commons.wikimedia.org/wiki/Category:D%C3%BCwag_GT6_in_D%C3%BCsseldorf
+  - https://en.sporvognsrejser.dk/tram/dusseldorf-articulated-tram-2501
   review:
     result: approved
     date: "2026-12-23"
@@ -1373,6 +1404,21 @@ skoda-10t-portland:
     result: approved
     date: "2026-12-22"
     rounds: 1
+skoda-14-tr:
+  file: vehicles/_schematics/skoda_14-tr.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: boxy two-axle high-floor body with a flat, upright front and rear; three twin-leaf folding doors (at the front corner ahead of the front axle, between the axles and in the rear overhang) reaching down to the steps; separate square windows with top sliding panes, the rear window reaching round the corner; deep wheel arches with large 22.5 in wheels 5.42 m apart; a waist band and a dark skirt; a low equipment platform along the middle of the roof with a raised box on it and the trolley-pole base at its front end, two poles laid back to retainers on the rear of the roof. Facing right (door side, right-hand traffic). Assumed: no dimensioned drawing found (searched imhd.sk, Wikipedia EN/DE/CS, Commons); overhangs, door and window positions estimated from photos; neutral colours.'
+  references:
+  - https://imhd.sk/ba/vehicle-type-description/33/Skoda-14-Tr
+  - https://en.wikipedia.org/wiki/%C5%A0koda_14Tr
+  - https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0koda_14Tr08_6_%C4%8D._3231.jpg
+  - https://commons.wikimedia.org/wiki/File:Side_elevation,_%C5%A0koda_14Tr_trolleybus.png
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 skoda-15t-forcity-prague:
   file: vehicles/_schematics/skoda_15t-forcity-prague.svg
   author: MobSimLab contributors
@@ -1855,6 +1901,21 @@ tokyu-car-205-series-krl-12-car:
     result: approved
     date: "2026-12-23"
     rounds: 1
+trolza-5265-megapolis:
+  file: vehicles/_schematics/trolza_5265-megapolis.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: fully low-floor two-axle body with three double doors (2-2-2: ahead of the front axle, between the axles, behind the rear axle); a continuous dark glazing band from the rear to the large, slightly raked, rounded windscreen; a full-length flat roof shroud with a rounded front cap, as on the Engels photo, carrying the pole base, and two poles laid back to rear retainers; wheel arches over the 5.9 m wheelbase; a dark skirt. Facing right. Door and axle places checked against a door-side photo of Novosibirsk car 1305 (transphoto.org); some builds, such as that car, have exposed equipment at the front of the roof instead of the full shroud. Assumed: no dimensioned drawing found (searched Russian Wikipedia, Commons, transphoto.org); overhangs, door and window positions estimated from photos; floor height (330 mm) estimated; neutral colours.'
+  references:
+  - https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+  - https://dic.academic.ru/dic.nsf/ruwiki/1339176
+  - https://commons.wikimedia.org/wiki/File:Trolza_Megapolis_5265,_Engels_Russia.jpg
+  - https://transphoto.org/photo/2043043/
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 van-hool-exquicity-24-hybrid:
   file: vehicles/_schematics/van-hool_exquicity-24-hybrid.svg
   author: MobSimLab contributors
@@ -2017,6 +2078,20 @@ yutong-v6-14-seat:
   references:
   - https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
   - https://en.yutong.com/products/qkv6.shtml
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+yutong-zk5120c:
+  file: vehicles/_schematics/yutong_zk5120c.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: modern 12 m two-axle low-floor body with two double doors (ahead of the front axle and between the axles); a large rounded windscreen reaching down to the glazing line, with a rounded front roof cap; a continuous dark glazing band with a pillar behind the rear window; a full-length body-coloured roof fairing (covering the traction batteries) with the pole base on it and two poles laid back to rear retainers; wheel arches over the 6.1 m wheelbase; a dark skirt. Facing right. Assumed: no dimensioned drawing found (searched Yutong México, Commons); overhangs and door positions estimated from photos; floor height (330 mm) estimated; the batteries are hidden under the roof fairing; neutral colours.'
+  references:
+  - https://www.yutong.mx/products/ZK5120C-param.shtml
+  - https://www.urban-transport-magazine.com/en/first-new-yutong-trolleybus-for-mexico-city-officially-presented/
+  - https://commons.wikimedia.org/wiki/File:Troleb%C3%BAs_circulando_en_Avenida_Balderas.jpg
   review:
     result: approved
     date: "2026-12-23"

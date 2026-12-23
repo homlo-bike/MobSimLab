@@ -639,6 +639,196 @@ alstom-citadis-401-luas:
     accessed: '2026-12-22'
     kind: primary
     checked_via: direct
+ckd-tatra-t3:
+- field: floorHeight
+  value: 900
+  unit: mm
+  basis: educated-guess
+  low: 850
+  high: 970
+  rationale: 'Estimate: not published. The T3 is a high-floor car entered by two steps; the catalogue''s high-floor
+    trams have floors of 880 mm (Duewag GT6, Düsseldorf) and 970 mm (Stadler DT 8); the range runs from a little
+    below the GT6 to the DT 8.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: One 14.0 m body on two bogies 6.4 m apart (German Wikipedia), centred on the body as photos of the
+    car show, so the bogie centres sit 3.8 m and 10.2 m from the front.
+  value:
+  - {length: 14.0, wheels: [3.8, 10.2]}
+  source:
+    url: https://de.wikipedia.org/wiki/Tatra_T3
+    title: Tatra T3
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+duewag-gt6-duesseldorf:
+- field: height
+  value: 3.3
+  unit: m
+  basis: educated-guess
+  low: 3.05
+  high: 3.45
+  rationale: 'Estimate: not published. Roof height with the pantograph lowered of a 1950s high-floor articulated
+    tram, between the catalogue''s ČKD Tatra T3 (3.05 m) and Bombardier Flexity Berlin (3.45 m).'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: doorsPerSide
+  value: 3
+  unit: count
+  basis: documented
+  rationale: Counted on a door-side photo of Düsseldorf GT6 car 2432 in this Commons category, which shows three
+    double folding doors per side, one behind the cab, one ahead of the joint and one behind the joint, and none
+    at the rear end.
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Düwag_GT6_in_Düsseldorf
+    title: Düwag GT6 in Düsseldorf
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of the cars, used for the door and window layout.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: B'2'B' (German Wikipedia) means a motor bogie under each end and a trailer bogie shared by both
+    sections under the joint. The 19.1 m length split into two equal 9.3 m bodies with a 0.5 m joint; the
+    motor bogie centres are estimated at 2.5 m from each end from photos, as no drawing was found.
+  value:
+  - {length: 9.3, wheels: [2.5], joint: jacobs}
+  - {length: 9.3, wheels: [6.8]}
+  source:
+    url: https://de.wikipedia.org/wiki/Rheinbahn_GT6
+    title: Rheinbahn GT6
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+skoda-14-tr:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 5.42 m apart (imhd.sk); the front overhang of about 2.6 m, which leaves room for the front
+    door ahead of the front axle, is read off side photos against the 11.34 m length, giving a 3.32 m rear
+    overhang.
+  value:
+  - {length: 11.34, wheels: [2.6, 8.02]}
+  source:
+    url: https://imhd.sk/ba/vehicle-type-description/33/Skoda-14-Tr
+    title: Škoda 14 Tr – vehicle type description
+    publisher: imhd.sk (Bratislava public transport information site)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+trolza-5265-megapolis:
+- field: supplySystems
+  value:
+  - trolley-600v-dc
+  basis: documented
+  rationale: The Russian Wikipedia infobox gives an operating voltage of 550 V, the nominal of Russian and Ukrainian
+    trolleybus networks, which are fed at 600 V DC; recorded as the 600 V DC twin-wire system.
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+    title: Тролза-5265 «Мегаполис»
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 330
+  unit: mm
+  basis: educated-guess
+  low: 320
+  high: 360
+  rationale: 'Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The source says only that the floor is low and step-free along the whole saloon.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 5.9 m apart (Russian Wikipedia); the 2.65 m front overhang, with the front door ahead of the
+    front axle and the rear door behind the rear axle, is read off side photos against the 11.7 m length.
+  value:
+  - {length: 11.7, wheels: [2.65, 8.55]}
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+    title: Тролза-5265 «Мегаполис»
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+yutong-zk5120c:
+- field: floorHeight
+  value: 330
+  unit: mm
+  basis: educated-guess
+  low: 320
+  high: 360
+  rationale: 'Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The maker''s sheet says only low floor.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 6.1 m apart (maker's sheet); the 2.6 m front overhang with the front door ahead of the front
+    axle is read off side photos of the Mexico City cars against the 12.07 m length.
+  value:
+  - {length: 12.07, wheels: [2.6, 8.7]}
+  source:
+    url: https://www.yutong.mx/products/ZK5120C-param.shtml
+    title: ZK5120C – especificaciones
+    publisher: Yutong México
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: weightEmpty
+  value: 12.4
+  low: 12.0
+  high: 12.9
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: Yutong publishes no empty weight, only the 18,400 kg maximum total mass (axles 6,550 + 11,850
+    kg) for 85 passengers. Gross minus a full load of 85 at 70 kg each (5.95 t) gives 12.45 t; at 65 to 75 kg a passenger
+    it is 12.9 to 12.0 t. This is close to the catalogue''s 12 m battery buses (12.35 to 14.0 t).'
+  source:
+    url: https://www.yutong.mx/products/ZK5120C-param.shtml
+    title: ZK5120C – especificaciones
+    publisher: Yutong México
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: The 2025 specification sheet linked there (Descargas) gives the same 18,400 kg and no empty weight.
 alstom-mp14-paris-8-car:
 - field: consist.sections
   unit: m
