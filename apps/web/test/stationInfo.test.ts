@@ -181,6 +181,57 @@ describe("the next departures from a station", () => {
     expect(d.map((x) => x.destination)).toEqual(["Zoo", "Hauptbahnhof"]);
   });
 
+  it("takes the destination of the vehicle's own line where lines share stops", () => {
+    const stop = (id: string, station: string) => ({ id, name: id, station, at: null });
+    const r: Replay = {
+      ...REPLAY,
+      stops: [stop("A", "a"), stop("B", "b"), stop("C", "c"), stop("D", "d")],
+      vehicles: [
+        {
+          ...REPLAY.vehicles[0]!,
+          id: "street:2:0",
+          st: [
+            [T7, -1, T7, 1, 0],
+            [T7 + M, -1, T7 + M, 0, 1],
+            [T7 + 2 * M, -1, T7 + 2 * M, 0, 3],
+            [T7 + 3 * M, -1, -1, 2, 3],
+          ].flat(),
+        },
+      ],
+    };
+    const tt = (route: string, ids: string[]) => ({
+      trip_id: route,
+      route_id: route,
+      stop_times: ids.map((stop_id, i) => ({
+        stop_id,
+        stop_sequence: i,
+        arrival_time: 0,
+        departure_time: 0,
+      })),
+    });
+    const net = destinationsOf({
+      ...TIMETABLE,
+      stops: ["A", "B", "C", "D"].map((id) => ({ stop_id: id, stop_name: id, stop_lat: 0, stop_lon: 0 })),
+      trips: [tt("r1", ["A", "B", "C"]), tt("r2", ["A", "B", "D"])],
+      frequency_patterns: [],
+    });
+    expect(stationDepartures(r, "a", T7 - M, net).map((x) => x.destination)).toEqual(["D"]);
+  });
+
+  it("leaves out calls a vehicle will not reach once its track has ended, or when it never left", () => {
+    // Its track (frames 0 to 9) ends at 7:01:30 and it never got to Bellevue at 7:30.
+    const stuck = {
+      ...REPLAY.vehicles[0]!,
+      f0: 0,
+      s: Array.from({ length: 10 }, () => [0, 0, 0, 0, -1]).flat(),
+    };
+    expect(
+      stationDepartures({ ...REPLAY, vehicles: [stuck] }, "B", T7 + 25 * M, destinationsOf(TIMETABLE)),
+    ).toEqual([]);
+    const never = { ...REPLAY.vehicles[0]!, f0: -1 };
+    expect(stationDepartures({ ...REPLAY, vehicles: [never] }, "B", T7 + 25 * M)).toEqual([]);
+  });
+
   it("has none in a replay without stop references, or for a station no stop is part of", () => {
     const old: Replay = {
       ...REPLAY,

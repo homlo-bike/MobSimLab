@@ -65,7 +65,7 @@ export function StationCard({
   station: ReplayStation;
   visuals: VehicleVisuals;
 }) {
-  const { t, tn } = useI18n();
+  const { t, tn, language } = useI18n();
   const now = useReplayClock(deck);
   const { timetable, streetLines = NO_LINES, railway = null, prefs, statuses } = useContext(ReplayNetwork);
   const headingId = useId();
@@ -86,6 +86,8 @@ export function StationCard({
     return hasMessage(key) ? t(key) : mode.replace(/_/g, " ");
   };
   const noStops = !replay.stops?.length;
+  const listOf = (items: string[]) =>
+    new Intl.ListFormat(language, { style: "short", type: "unit" }).format(items);
   const lineOf = (i: number) => replay.lines.find((l) => l.index === i);
 
   const where = (d: Departure) => {
@@ -113,7 +115,7 @@ export function StationCard({
               <span className="font-semibold text-slate-800">{modeName(p.mode)}</span>
               {": "}
               {p.platforms.length
-                ? tn("road.replay.station.platforms", p.platforms.length, { list: p.platforms.join(", ") })
+                ? tn("road.replay.station.platforms", p.platforms.length, { list: listOf(p.platforms) })
                 : tn("road.replay.station.stops", p.stops)}
             </li>
           ))}
@@ -122,7 +124,7 @@ export function StationCard({
 
       {symbols.features.length + symbols.statuses.length > 0 && (
         <ul
-          className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1.5 p-0"
+          className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1.5 p-0 text-xs"
           aria-label={t("road.replay.station.facilities")}
         >
           {[...symbols.statuses, ...symbols.features].map((s) => (

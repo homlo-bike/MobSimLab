@@ -13,7 +13,15 @@ import type { SchematicNetwork } from "../schematic/lines";
 import { cleanFeatures, type StationFeature, type StationStatus } from "../stations/features";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { VehicleState, VehicleVisuals } from "../../workspace/preferences";
-import { CALL_FIRST, CALL_LAST, type Call, delayAt, skippedCalls, vehicleCalls } from "./replayInfo";
+import {
+  CALL_FIRST,
+  CALL_LAST,
+  type Call,
+  delayAt,
+  skippedCalls,
+  trackTimes,
+  vehicleCalls,
+} from "./replayInfo";
 import type { Replay, ReplayStop } from "./types";
 
 /** One departure from a station. */
@@ -37,17 +45,18 @@ export interface Departure {
   delay_s: number;
 }
 
-/** Where a trip ends (its last stop's id and name), by any two consecutive stops of it. */
-export type Destinations = ReadonlyMap<string, { id: string; name: string }>;
+/** Where the trips through two consecutive stops end (each last stop's id and name, each once), by the pair. */
+export type Destinations = ReadonlyMap<string, readonly { id: string; name: string }[]>;
 
 const pair = (a: string, b: string) => `${a}\u0000${b}`;
 
 /**
- * Purpose: where a trip ends, by any two consecutive stops of it: for each pair of consecutive stops of the
- * timetable's trips and frequency patterns, the last stop. The first trip or pattern listed wins.
+ * Purpose: where trips end, by any two consecutive stops of them: for each pair of consecutive stops of the
+ * timetable's trips and frequency patterns, the last stops of the trips and patterns through it, in the order
+ * they are listed. Lines that share stops (a corridor, a trunk with branches, a short turn) give a pair several.
  */
 export function destinationsOf(tt: Timetable | null): Destinations {
-  const out = new Map<string, { id: string; name: string }>();
+  const out = new Map<string, { id: string; name: string }[]>();
   if (!tt) return out;
   const names = new Map(tt.stops.map((s) => [s.stop_id, s.stop_name]));
   const add = (ids: readonly string[]) => {
@@ -56,7 +65,9 @@ export function destinationsOf(tt: Timetable | null): Destinations {
     const last = { id, name: names.get(id) || id };
     for (let i = 0; i + 1 < ids.length; i++) {
       const k = pair(ids[i]!, ids[i + 1]!);
-      if (!out.has(k)) out.set(k, last);
+      const l = out.get(k);
+      if (!l) out.set(k, [last]);
+      else if (!l.some((x) => x.id === id)) l.push(last);
     }
   };
   for (const tr of tt.trips)
@@ -77,13 +88,13 @@ function endsTrip(calls: readonly Call[], i: number): boolean {
   return c.stop !== null && next.stop === c.stop;
 }
 
-/** Purpose: the stop a trip ends at, from call `i` on, by the replay alone: the call that ends the trip. */
-function tripEnd(calls: readonly Call[], i: number): Call | null {
+/** Purpose: the index of the call that ends the trip of call `i`, by the replay alone; -1 when none does. */
+function tripEnd(calls: readonly Call[], i: number): number {
   for (let j = i + 1; j < calls.length; j++) {
     const c = calls[j]!;
-    if (c.kind === CALL_FIRST || endsTrip(calls, j)) return c;
+    if (c.kind === CALL_FIRST || endsTrip(calls, j)) return j;
   }
-  return null;
+  return -1;
 }
 
 /** The vehicles that call at each station, with their calls, read once per replay (the card reads them each tick). */
@@ -101,7 +112,11 @@ function callingAt(r: Replay, stationId: string): { v: Replay["vehicles"][number
         const st = c.stop !== null ? r.stops?.[c.stop]?.station : undefined;
         if (st !== undefined) at.add(st);
       }
-      for (const st of at) byStation.set(st, [...(byStation.get(st) ?? []), { v, calls }]);
+      for (const st of at) {
+        const l = byStation.get(st);
+        if (l) l.push({ v, calls });
+        else byStation.set(st, [{ v, calls }]);
+      }
     }
     calling.set(r, byStation);
   }
@@ -112,9 +127,11 @@ function callingAt(r: Replay, stationId: string): { v: Replay["vehicles"][number
  * Purpose: the next `count` departures from a station at time `t`, soonest first: each call of a vehicle at one
  * of the station's stops that it has not left yet, and where it does not end its trip. A call it did not reach
  * within the replay leaves at its planned departure plus the vehicle's delay now (`estimated`); calls it passed
- * without a recorded stop are left out. The destination is the last stop of the network's trip through this
- * stop and the next (`destinations`), else the stop where the replay's trip ends. Empty in a replay without
- * stop references. A stop is named as the replay names it, else as the network does.
+ * without a recorded stop are left out, and so are those it has not reached once its track has ended (or when
+ * it never left), as it will not get there. The destination is the last stop of a network trip through this
+ * stop and the next (`destinations`) that the vehicle itself calls at before its trip ends (lines sharing stops
+ * have several), else the stop where the replay's trip ends. Empty in a replay without stop references. A stop
+ * is named as the replay names it, else as the network does.
  */
 export function stationDepartures(
   r: Replay,
@@ -135,18 +152,29 @@ export function stationDepartures(
   for (const { v, calls } of callingAt(r, stationId)) {
     const skipped = skippedCalls(calls, t);
     const delay = Math.max(0, delayAt(calls, t));
+    const track = trackTimes(r, v);
+    const gone = v.f0 < 0 || (track !== null && !track.reaches_end && t > track.last_s);
     calls.forEach((c, i) => {
       if (c.stop === null || !here.has(c.stop) || skipped.has(c.index)) return;
       if (c.depart_s !== null && c.depart_s <= t) return;
       if (endsTrip(calls, i)) return;
       const stop = stops[c.stop]!;
       const estimated = c.depart_s === null;
+      if (estimated && gone) return;
       const depart = c.depart_s ?? Math.max(t, c.planned_s + delay);
       const next = calls[i + 1];
       const nextStop = next?.stop != null ? stops[next.stop] : undefined;
-      const via = nextStop ? destinations.get(pair(stop.id, nextStop.id)) : undefined;
       const end = tripEnd(calls, i);
-      const endStop = end?.stop != null ? stops[end.stop] : undefined;
+      const ahead = new Set(
+        calls
+          .slice(i + 1, end < 0 ? undefined : end + 1)
+          .flatMap((x) => (x.stop !== null ? [stops[x.stop]!.id] : [])),
+      );
+      const via = nextStop
+        ? destinations.get(pair(stop.id, nextStop.id))?.find((x) => ahead.has(x.id))
+        : undefined;
+      const endCall = end >= 0 ? calls[end]! : undefined;
+      const endStop = endCall?.stop != null ? stops[endCall.stop] : undefined;
       out.push({
         vehicle: v.id,
         line: v.line,
