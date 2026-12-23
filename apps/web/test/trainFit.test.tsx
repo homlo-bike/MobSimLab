@@ -327,8 +327,11 @@ describe("TrainPicker", () => {
     expect(out.length).toBeGreaterThan(0);
     expect(options.indexOf(out[0]!)).toBe(fit.length);
     expect(screen.getByText(`Don't fit (${out.length})`)).toBeTruthy();
-    // Each option names its four checks for screen readers.
-    expect(fit[0]!.textContent).toMatch(/Track gauge: Fits.*Power supply: Fits.*Platform length: Fits/);
+    // Each option names its four checks for screen readers. A catalogue train whose supply the catalogue does not
+    // state (such as the ART Mark II on linear-motor rails) still fits, with its supply "Not checked"; check one
+    // whose supply is known.
+    const checked = fit.find((o) => !/Not checked/.test(o.textContent ?? ""));
+    expect(checked!.textContent).toMatch(/Track gauge: Fits.*Power supply: Fits.*Platform length: Fits/);
     expect(out[0]!.textContent).toMatch(/Platform length: Does not fit/);
     // A train left out cannot be chosen; its reasons show at the foot of the list.
     fireEvent.click(out[0]!);
