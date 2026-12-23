@@ -284,6 +284,8 @@ export const zh: Messages = {
   "save.failed": "未保存：{error}",
   "session.staleToken": "此页面打开期间服务器已重启，您的更改不再被保存。请重新加载页面以继续工作。",
   "session.reload": "重新加载页面",
+  "update.ready": "此页面打开期间 MobSimLab 已更新。请重新加载页面以使用新版本。",
+  "update.later": "稍后",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "在你修改{drawing}时，{who}保存了它。项目应保留哪一个版本？",
   "save.someone": "其他人",

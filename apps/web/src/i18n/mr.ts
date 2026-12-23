@@ -292,6 +292,8 @@ export const mr: Messages = {
   "session.staleToken":
     "हे पान उघडे असताना सर्व्हर पुन्हा सुरू झाल्याने तुमचे बदल आता जतन होत नाहीत. काम सुरू ठेवण्यासाठी पान पुन्हा लोड करा.",
   "session.reload": "पान पुन्हा लोड करा",
+  "update.ready": "हे पान उघडे असताना MobSimLab अद्ययावत झाले. नवीन आवृत्ती वापरण्यासाठी पान पुन्हा लोड करा.",
+  "update.later": "नंतर",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "तुम्ही {drawing} बदलत असताना {who} ने ते जतन केले. प्रकल्पाने कोणते ठेवावे?",
   "save.someone": "दुसऱ्या कोणी",

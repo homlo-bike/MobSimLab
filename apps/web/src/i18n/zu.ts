@@ -295,6 +295,9 @@ export const zu: Messages = {
   "session.staleToken":
     "Izinguquko zakho azisalondolozwa ngoba iseva iqale kabusha ngesikhathi leli khasi livuliwe. Layisha kabusha ikhasi ukuze uqhubeke nomsebenzi.",
   "session.reload": "Layisha kabusha ikhasi",
+  "update.ready":
+    "I-MobSimLab ibuyekeziwe ngesikhathi leli khasi livuliwe. Layisha kabusha ikhasi ukuze usebenzise inguqulo entsha.",
+  "update.later": "Kamuva",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "U-{who} ugcine i-{drawing} ngesikhathi uyishintsha. Iyiphi okufanele iphrojekthi iyigcine?",

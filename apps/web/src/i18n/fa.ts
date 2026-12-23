@@ -290,6 +290,9 @@ export const fa: Messages = {
   "session.staleToken":
     "تغییرات شما دیگر ذخیره نمی‌شوند، چون سرور در حالی که این صفحه باز بود دوباره راه‌اندازی شد. برای ادامهٔ کار صفحه را دوباره بارگیری کنید.",
   "session.reload": "بارگیری دوبارهٔ صفحه",
+  "update.ready":
+    "MobSimLab در زمانی که این صفحه باز بود به‌روز شد. برای استفاده از نسخهٔ جدید، صفحه را دوباره بارگذاری کنید.",
+  "update.later": "بعداً",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} هنگامی که شما {drawing} را تغییر می‌دادید ذخیره کرد. کدام را نگه داریم؟",
   "save.someone": "شخص دیگری",

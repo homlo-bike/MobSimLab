@@ -295,6 +295,9 @@ export const uz: Messages = {
   "session.staleToken":
     "Bu sahifa ochiq turganda server qayta ishga tushgani uchun o‘zgarishlaringiz endi saqlanmayapti. Ishni davom ettirish uchun sahifani qayta yuklang.",
   "session.reload": "Sahifani qayta yuklash",
+  "update.ready":
+    "Bu sahifa ochiq turganda MobSimLab yangilandi. Yangi versiyadan foydalanish uchun sahifani qayta yuklang.",
+  "update.later": "Keyinroq",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "Siz {drawing} ni oʻzgartirayotganingizda {who} uni saqladi. Loyihada qaysi biri qolsin?",
   "save.someone": "Boshqa kishi",

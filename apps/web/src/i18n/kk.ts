@@ -292,6 +292,9 @@ export const kk: Messages = {
   "session.staleToken":
     "Бұл бет ашық тұрғанда сервер қайта іске қосылғандықтан, өзгерістеріңіз енді сақталмайды. Жұмысты жалғастыру үшін бетті қайта жүктеңіз.",
   "session.reload": "Бетті қайта жүктеу",
+  "update.ready":
+    "Бұл бет ашық тұрғанда MobSimLab жаңартылды. Жаңа нұсқаны пайдалану үшін бетті қайта жүктеңіз.",
+  "update.later": "Кейінірек",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "Сіз {drawing} өзгертіп жатқанда {who} оны сақтады. Жобада қайсысы қалсын?",
   "save.someone": "Басқа біреу",

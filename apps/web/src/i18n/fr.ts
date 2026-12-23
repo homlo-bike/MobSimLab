@@ -295,6 +295,9 @@ export const fr: Messages = {
   "session.staleToken":
     "Vos modifications ne sont plus enregistrées, car le serveur a redémarré pendant que cette page était ouverte. Rechargez la page pour continuer.",
   "session.reload": "Recharger la page",
+  "update.ready":
+    "MobSimLab a été mis à jour pendant que cette page était ouverte. Rechargez la page pour utiliser la nouvelle version.",
+  "update.later": "Plus tard",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} a enregistré {drawing} pendant que vous le modifiiez. Quelle version le projet doit-il garder ?",

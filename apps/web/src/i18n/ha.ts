@@ -293,6 +293,9 @@ export const ha: Messages = {
   "session.staleToken":
     "Ba a ƙara adana canje-canjenku saboda sabar ta sake farawa yayin da wannan shafi ke buɗe. Sake loda shafin don ci gaba da aiki.",
   "session.reload": "Sake loda shafi",
+  "update.ready":
+    "An sabunta MobSimLab yayin da wannan shafin yake buɗe. Sake loda shafin don amfani da sabon sigar.",
+  "update.later": "Daga baya",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} ya adana {drawing} yayin da kake canza shi. Wanne ne aikin zai riƙe?",
   "save.someone": "Wani daban",

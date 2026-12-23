@@ -293,6 +293,9 @@ export const ur: Messages = {
   "session.staleToken":
     "آپ کی تبدیلیاں اب محفوظ نہیں ہو رہیں کیونکہ یہ صفحہ کھلا ہونے کے دوران سرور دوبارہ شروع ہوا۔ کام جاری رکھنے کے لیے صفحہ دوبارہ لوڈ کریں۔",
   "session.reload": "صفحہ دوبارہ لوڈ کریں",
+  "update.ready":
+    "یہ صفحہ کھلا ہونے کے دوران MobSimLab اپ ڈیٹ ہو گیا۔ نیا ورژن استعمال کرنے کے لیے صفحہ دوبارہ لوڈ کریں۔",
+  "update.later": "بعد میں",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} نے {drawing} محفوظ کر دیا جب آپ اسے بدل رہے تھے۔ منصوبہ کون سا رکھے؟",
   "save.someone": "کسی اور",
