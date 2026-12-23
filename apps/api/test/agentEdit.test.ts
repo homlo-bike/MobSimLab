@@ -87,6 +87,9 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     }),
   };
   const projectRuns = {
+    railwayPins: vi.fn(async (...args: [unknown, string, unknown]): Promise<unknown> =>
+      args.length ? null : null,
+    ),
     railwayEdit: vi.fn(async (_a: unknown, id: string, ask: { action: string }, base: number | null) => {
       known(id);
       // Base 3 or 4 against an open proposal at 5 whose project's own railway is at 4.
@@ -415,6 +418,36 @@ describe("edit_project_data", () => {
       agent: { connectionId: "c1", client: "Claude", tool: "edit_project_data" },
     });
     expect(base).toBe(7);
+  });
+
+  it("saves a railway with its switches pinned where they are built, or as it is when that fails", async () => {
+    const { call, store, projectRuns } = await connect(["project:write"]);
+    // The bundle gives the railway back pinned (marked here by a name, as the mock has no switches).
+    projectRuns.railwayPins.mockImplementationOnce(async (_a, id, railway) => {
+      expect(id).toBe(PROJECT);
+      const doc = structuredClone(railway) as typeof RAILWAY;
+      expect(doc.stations[0]!.name).toBe("Main");
+      doc.stations[1]!.name = "Pinned";
+      return doc;
+    });
+    const r = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/stations/0/name", value: "Main" }],
+    });
+    expect(r.isError).toBe(false);
+    expect((store.railway!.doc as typeof RAILWAY).stations.map((x) => x.name)).toEqual(["Main", "Pinned"]);
+    // A build that fails does not stop the save.
+    projectRuns.railwayPins.mockRejectedValueOnce(new Error("the rail engine was not loaded"));
+    const again = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 8,
+      patch: [{ op: "replace", path: "/stations/0/name", value: "Again" }],
+    });
+    expect(again.isError).toBe(false);
+    expect((store.railway!.doc as typeof RAILWAY).stations.map((x) => x.name)).toEqual(["Again", "Pinned"]);
   });
 
   it("saves a whole document for a part never saved", async () => {

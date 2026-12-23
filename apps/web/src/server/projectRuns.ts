@@ -220,6 +220,7 @@ import {
   railwayChange,
   railwayExisting as existingRailways,
   railwayCheck,
+  railwayPinned,
   railwayPublishing,
 } from "./railEdit";
 import { railwayIn, type StageAsk, type StageDone, stageOf, stageResult } from "./railStages";
@@ -2809,6 +2810,31 @@ export async function railwayChecks(
 }
 
 /** The railway's checks for an agent, with where its findings' piece is when they were asked for in pieces. */
+/**
+ * Purpose: the project's railway with its switches pinned where they are built (`railEdit.ts` `railwayPinned`), for
+ * a railway an agent saves whole or patched (edit_project_data), with the project's rail rules, vehicles and
+ * plugins in force. Output: the pinned railway, or null when nothing needed pinning. Throws when the rail engine
+ * was not loaded.
+ */
+export async function railwayPins(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  _ask: Record<string, never>,
+  api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
+): Promise<Network | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      railwayPinned(
+        (docs.railway ?? null) as Network | null,
+        railHeights(api),
+        api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
+      ),
+    ),
+  );
+}
+
 export type RailwayChecksDone =
   | (NonNullable<Awaited<ReturnType<typeof railwayCheck>>> & {
       findings_page?: { total: number; from: number; next_from?: number };

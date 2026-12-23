@@ -609,7 +609,21 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
               "change stations and tracks with add_rail_station, change_rail_station, add_rail_track and " +
               "change_rail_track, which place them by lonlat and check them",
           );
-        const bytes = Buffer.byteLength(JSON.stringify(checked.data));
+        // Switches pinned where they are built, as the railway tools and the editor save them: unpinned, they slide
+        // along their tracks when the tracks' curves change (Syria, 23 Dec 2026). A build that fails saves the
+        // railway as it is; the next railway tool change or editor build pins it.
+        let data = checked.data;
+        if (a.kind === "railway" && d.projectRuns) {
+          let pinned: unknown;
+          try {
+            pinned = await d.projectRuns.railwayPins(actor, a.project_id, data);
+          } catch {
+            pinned = null;
+          }
+          const fits = pinned ? DRAWING_KINDS.railway.schema.safeParse(pinned) : null;
+          if (fits?.success) data = fits.data;
+        }
+        const bytes = Buffer.byteLength(JSON.stringify(data));
         if (bytes > MAX_DRAWING_BYTES)
           throw new ProjectToolError(
             `the ${a.kind} document would be ${bytes} bytes, more than the ${MAX_DRAWING_BYTES} a part may hold`,
@@ -623,7 +637,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
             },
             a.project_id,
             a.kind,
-            checked.data,
+            data,
             a.base_version,
           );
         } catch (e) {

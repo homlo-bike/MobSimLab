@@ -1986,6 +1986,21 @@ export class ProjectRunsService {
   }
 
   /**
+   * Purpose: a railway about to be saved by hand (edit_project_data) with its switches pinned where they are built,
+   * as the railway tools and the editor save them (the bundle's `railwayPins`), so they stay put when their tracks'
+   * curves change. Inputs: the caller, the project (its other drawings and plugins) and the railway to save.
+   * Output: the pinned railway, or null when nothing needed pinning. Throws: the projects service's refusal; the
+   * build's failure (the caller saves the railway as it is); 503 when the bundle is missing.
+   */
+  async railwayPins(actor: ProjectActor, projectId: string, railway: unknown): Promise<unknown> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    docs.railway = railway as (typeof docs)[string];
+    const plugins = await this.plugins.forProject(actor, projectId);
+    return buildInThread<unknown>("railwayPins", [docs, plugins, {}], this.data(projectId));
+  }
+
+  /**
    * Purpose: the Checks panel for an agent (the bundle's `designChecks`): the street line, railway and depot tools'
    * findings of the saved drawings, each with its design rule, shown as the project's rule settings want them.
    * Inputs: the caller (any member), the project, and what to check (parts, one street line, swept paths, rules
