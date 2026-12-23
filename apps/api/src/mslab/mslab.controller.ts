@@ -171,7 +171,7 @@ export class MslabController implements OnModuleDestroy {
     const pid = uuid.safeParse(id);
     if (!q.success || !pid.success) throw new BadRequestException("not a valid request");
     const actor = this.actor(req);
-    const make = () =>
+    const make = (signal: AbortSignal) =>
       this.mslab.export(
         actor,
         pid.data,
@@ -191,10 +191,35 @@ export class MslabController implements OnModuleDestroy {
           uploads: q.data.uploads !== "false",
           osm: q.data.osm !== "false",
         },
+        signal,
       );
     if (/\brespond-async\b/i.test(String(req.headers["prefer"] ?? "")))
       return this.startExport(actor.userId, pid.data, make, res);
-    const saved = await make();
+    // A caller that hangs up (a reverse proxy giving up after 90 s) stops the save; before, each retry left a full
+    // save running and its file behind in /tmp, which is memory in the container (Webtop, 2026-12-23).
+    const hungUp = new AbortController();
+    const onClose = () => {
+      if (!res.writableFinished) hungUp.abort();
+    };
+    res.on("close", onClose);
+    let saved: SavedMslab;
+    try {
+      saved = await make(hungUp.signal);
+    } catch (e) {
+      res.off("close", onClose);
+      if (hungUp.signal.aborted) {
+        this.log.warn(`export of ${pid.data} stopped: the caller hung up`);
+        return;
+      }
+      throw e;
+    }
+    res.off("close", onClose);
+    if (hungUp.signal.aborted || res.destroyed) {
+      // Hung up as the file was finished: nobody will read it.
+      this.log.warn(`export of ${pid.data} not sent: the caller hung up`);
+      await saved.done();
+      return;
+    }
     // Sent from disk; the file is removed once the answer is finished or the download stopped.
     const stream = sendSaved(saved, res);
     stream.on("close", () => void saved.done());
@@ -204,14 +229,14 @@ export class MslabController implements OnModuleDestroy {
   /**
    * Purpose: make the file after the request is answered (202 `{ job }`). With map data a file takes minutes,
    * longer than a reverse proxy waits (504), and a failure must reach the app as a message, not as a broken
-   * download (Beirut test, bug 3). A save cancelled in the app is removed with DELETE `…/jobs/:job`; it runs on
-   * in the background, but its file is removed. A person may wait for at most EXPORTS_PER_USER saves at a time,
+   * download (Beirut test, bug 3). A save cancelled in the app with DELETE `…/jobs/:job`, or that timed out, is
+   * stopped at its next step and its file removed. A person may wait for at most EXPORTS_PER_USER saves at a time,
    * and at most EXPORTS_RUNNING_PER_USER files are made for them, cancelled saves included (429).
    */
   private startExport(
     userId: string,
     projectId: string,
-    make: () => Promise<SavedMslab>,
+    make: (signal: AbortSignal) => Promise<SavedMslab>,
     res: Response,
   ): { job: string } {
     if (
@@ -228,6 +253,7 @@ export class MslabController implements OnModuleDestroy {
       );
     }
     const id = randomUUID();
+    const stop = new AbortController();
     let dropped = false;
     let waited = true;
     let keep: NodeJS.Timeout | undefined;
@@ -252,6 +278,7 @@ export class MslabController implements OnModuleDestroy {
       drop: () => {
         if (dropped) return;
         dropped = true;
+        stop.abort();
         stopWaiting();
         if (keep) clearTimeout(keep);
         this.exportJobs.delete(id);
@@ -273,6 +300,7 @@ export class MslabController implements OnModuleDestroy {
         "",
       );
       this.log.warn(`save ${id}: still not made after ${took()} s; reported as failed`);
+      stop.abort();
       stopWaiting();
       keepFor();
     }, EXPORT_JOB_MAX_MS).unref();
@@ -280,7 +308,7 @@ export class MslabController implements OnModuleDestroy {
     bump(this.waiting, 1);
     bump(this.making, 1);
     const took = () => Math.round((Date.now() - job.startedAt) / 1000);
-    void make()
+    void make(stop.signal)
       .then(
         (saved) => {
           // Cancelled, timed out, or the API is stopping: nobody will download it.
@@ -290,7 +318,8 @@ export class MslabController implements OnModuleDestroy {
           this.log.log(`save ${id}: ${Math.round(saved.bytes / 1024 / 1024)} MB made in ${took()} s`);
         },
         (e: unknown) => {
-          if (job.state !== "running") return;
+          // Cancelled: stopped on purpose, and nobody asks how it went.
+          if (dropped || job.state !== "running") return;
           job.state = "failed";
           job.error = jobError(e, "The project file could not be made");
           if (e instanceof HttpException)
@@ -371,8 +400,13 @@ export class MslabController implements OnModuleDestroy {
       job.readers--;
       if (job.readers === 0 && !this.exportJobs.has(jobId)) void saved.done();
     });
-    // Downloaded in full: the file has done its work. A download that broke off may be tried again.
-    res.on("finish", () => job.drop());
+    // Downloaded in full: the file has done its work. A download that broke off may be tried again. Told by every
+    // byte of the file having been handed to the answer when it closes: `finish`, and even the file stream's end,
+    // can come after a client that had all the bytes closed the connection (CI), which kept the file until the
+    // job expired.
+    res.on("close", () => {
+      if (res.writableFinished || stream.bytesRead >= saved.bytes) job.drop();
+    });
     return new StreamableFile(stream);
   }
 
