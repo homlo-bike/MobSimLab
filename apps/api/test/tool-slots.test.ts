@@ -1,5 +1,41 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ToolSlots } from "../src/agents/tool-slots";
+import { QUICK_READS, ToolSlots } from "../src/agents/tool-slots";
+
+describe("the quick reads' line", () => {
+  // The tool list as agents see it, pinned by agentToolsContract.test.ts.
+  const tools = (
+    JSON.parse(readFileSync(join(__dirname, "__snapshots__/agent-tools-contract.json"), "utf8")) as {
+      tools: { name: string; annotations?: { readOnlyHint?: boolean } }[];
+    }
+  ).tools;
+
+  it("takes only tools that exist and are read-only", () => {
+    const readOnly = new Set(tools.filter((t) => t.annotations?.readOnlyHint === true).map((t) => t.name));
+    expect([...QUICK_READS].filter((n) => !readOnly.has(n))).toEqual([]);
+  });
+
+  it("leaves exports, analyses, maps and the bundle's reads in the main line", () => {
+    const heavy = tools
+      .map((t) => t.name)
+      .filter((n) =>
+        /^(export_|benchmark_|view_map|write_report|plan_journey|accessibility_|coverage_|run_plugin_)/.test(
+          n,
+        ),
+      );
+    expect(heavy.length).toBeGreaterThan(5);
+    for (const n of [
+      ...heavy,
+      "read_schematic",
+      "read_depots",
+      "read_fleet",
+      "get_appraisal",
+      "get_cost_tables",
+    ])
+      expect(QUICK_READS.has(n)).toBe(false);
+  });
+});
 
 describe("ToolSlots", () => {
   it("runs at most its size at once, the others in order", async () => {
@@ -70,5 +106,45 @@ describe("ToolSlots", () => {
       slots.run(busy),
     ]);
     expect(most).toBe(1);
+  });
+
+  it("takes the waiting callers in turn, so one agent's many calls do not hold up another's (23 Dec)", async () => {
+    const slots = new ToolSlots(1);
+    const order: string[] = [];
+    let release!: () => void;
+    const first = slots.run(() => new Promise<void>((r) => (release = r)), "a");
+    // Agent a queues four calls, then agent b one: b's runs after a's first waiting call, not after all four.
+    const calls = [
+      ...[1, 2, 3, 4].map((n) => slots.run(async () => void order.push(`a${n}`), "a")),
+      slots.run(async () => void order.push("b1"), "b"),
+    ];
+    expect(slots.waiting).toBe(5);
+    await new Promise((r) => setTimeout(r, 1));
+    release();
+    await first;
+    await Promise.all(calls);
+    expect(order).toEqual(["a1", "b1", "a2", "a3", "a4"]);
+    expect(slots.waiting).toBe(0);
+  });
+
+  it("keeps a caller's own calls in order and gives a slot back to the same caller after a download", async () => {
+    const slots = new ToolSlots(1);
+    const order: string[] = [];
+    let release!: () => void;
+    const download = new Promise<void>((r) => (release = r));
+    const importing = slots.run(async () => {
+      await slots.outside(() => download);
+      order.push("a import saves");
+    }, "a");
+    await new Promise((r) => setTimeout(r, 5));
+    let hold!: () => void;
+    const b = slots.run(() => new Promise<void>((r) => (hold = r)), "b");
+    const c = slots.run(async () => void order.push("c"), "c");
+    release();
+    await new Promise((r) => setTimeout(r, 5));
+    hold();
+    await Promise.all([importing, b, c]);
+    // a went back into the line behind c, which was waiting first.
+    expect(order).toEqual(["c", "a import saves"]);
   });
 });
