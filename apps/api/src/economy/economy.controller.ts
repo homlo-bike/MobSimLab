@@ -1,7 +1,7 @@
 import { Controller, Get, HttpException, Optional, Query, Req } from "@nestjs/common";
 import type { MslRequest } from "../auth/session.service";
 import { ProjectGate } from "../geodata/project-gate";
-import { factKey, keptFact, ProjectDataCache } from "../projects/data-cache";
+import { factKey, keptCountryFact, keptFact, ProjectDataCache } from "../projects/data-cache";
 import { z } from "zod";
 import { OverpassError } from "../gateway/overpass.client";
 import { WorldBankError } from "../gateway/worldbank.client";
@@ -102,9 +102,14 @@ export class EconomyController {
   @Requires("instance.read")
   async indicators(@Query() q: unknown, @Req() req: MslRequest) {
     const { code, base, project } = parse(economyQuery, q);
-    // Kept for the project (`?project=`), so the cost tables read the same figures every time.
-    return keptFact(this.gate, this.kept, req, project, factKey.economy(code, base), () =>
-      upstream(() => this.economy.economy(code, base)),
+    // Kept for the project (`?project=`), so the cost tables read the same figures every time, whichever of
+    // the country's codes they ask with.
+    return keptCountryFact(
+      this.kept,
+      await this.gate?.readable(req, project),
+      code,
+      (c) => factKey.economy(c, base),
+      () => upstream(() => this.economy.economy(code, base)),
     );
   }
 
@@ -124,8 +129,12 @@ export class EconomyController {
   @Requires("instance.read")
   async appraisal(@Query() q: unknown, @Req() req: MslRequest) {
     const { code, project } = parse(codeQuery, q);
-    return keptFact(this.gate, this.kept, req, project, factKey.appraisalFacts(code), () =>
-      upstream(() => this.economy.appraisalFacts(code)),
+    return keptCountryFact(
+      this.kept,
+      await this.gate?.readable(req, project),
+      code,
+      factKey.appraisalFacts,
+      () => upstream(() => this.economy.appraisalFacts(code)),
     );
   }
 }

@@ -140,6 +140,8 @@ export const roadZu = {
     "Lokhu kusebenza kwagcinwa ngaphambi kokuba kuqoshwe izikhathi zomsebenzi, ngakho izimoto zinombala womugqa wazo. Kuqalise futhi ukuze uzibone ngokufika ngesikhathi.",
   "road.step.streets": "Iyalayisha imigwaqo: {done}/{of}…",
   "road.note.junctionSetup": "Izimpambano: {on} ezinamarobhothi, {off} ezingenawo.",
+  "road.note.lightsJoined":
+    "Amarobhothi: izimpambano ezisethiwe {set}, {net} kumodeli (izimpambano eziqhelelene ngamamitha ambalwa zihlanganiswa zibe yinye).",
   "road.note.stopSigns": "Izimpawu zokuma: {planner} owazibekile, {osm} ezivela ku-OpenStreetMap.",
   "road.note.priorityCrossings":
     "Izindawo zokuwela ezinokuqala: izimpambano ezingu-{junctions}, abahambi ngezinyawo abangu-{people} ngehora.",
@@ -284,4 +286,9 @@ export const roadZu = {
   "road.levelCrossings.unnamed": "Isiphambano sesitimela",
   "road.note.levelCrossings":
     "Iziphambano zesitimela: izindawo ezingu-{n} lapho izitimela zivala khona umgwaqo, ezingu-{skipped} zishiyiwe (azikho emgwaqweni wokugijima).",
+  "road.note.trams":
+    "Amathilamu: izingxenye ezingu-{matched} kwezingu-{stretches} zasemgwaqweni zihanjwe phakathi kwethrafikhi (imiphetho yomgwaqo engu-{edges} inikezwe umzila wethilamu); kwezinye izindawo amathilamu alandela ukulingisa kwesitimela kuphela.",
+  "road.note.tramsLeftOut": "Amathilamu awekho kulokhu kusebenza: {why}.",
+  "road.note.tramsStopped":
+    "Amathilamu: isitimela asikwazanga ukuqhubeka ({why}); ukusebenza kuqhubekile ngaphandle kwawo.",
 } satisfies RoadMessages;

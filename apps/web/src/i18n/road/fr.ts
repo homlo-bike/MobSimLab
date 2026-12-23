@@ -139,6 +139,8 @@ export const roadFr = {
     "Ce calcul a été enregistré avant l'enregistrement des horaires de service : ses véhicules gardent la couleur de leur ligne. Relancez-le pour les voir selon leur ponctualité.",
   "road.step.streets": "Chargement des rues : {done}/{of}…",
   "road.note.junctionSetup": "Carrefours : {on} avec feux, {off} sans.",
+  "road.note.lightsJoined":
+    "Feux : {set} carrefours réglés, {net} dans le modèle (les carrefours à quelques mètres sont fusionnés).",
   "road.note.stopSigns": "Stops : {planner} posés par vous, {osm} d’OpenStreetMap.",
   "road.note.priorityCrossings":
     "Traversées prioritaires : {junctions} carrefours, {people} piétons par heure.",
@@ -282,4 +284,9 @@ export const roadFr = {
   "road.levelCrossings.unnamed": "Passage à niveau",
   "road.note.levelCrossings":
     "Passages à niveau : {n} endroits où les trains ferment la rue, {skipped} écartés (pas sur une rue de la simulation).",
+  "road.note.trams":
+    "Tramways : {matched} des {stretches} tronçons sur rue circulent dans le trafic ({edges} tronçons de rue dotés d'une voie de tram) ; ailleurs, les trams suivent seuls la simulation ferroviaire.",
+  "road.note.tramsLeftOut": "Les tramways ne sont pas dans cette simulation : {why}.",
+  "road.note.tramsStopped":
+    "Tramways : le réseau ferré n'a pas pu continuer ({why}) ; la simulation a continué sans eux.",
 } satisfies RoadMessages;

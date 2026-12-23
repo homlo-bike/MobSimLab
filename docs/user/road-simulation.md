@@ -54,7 +54,7 @@ Vehicles never jump ahead: a vehicle stuck in a jam stays stuck (no SUMO telepor
 
 ## Results
 
-**Run** sums up the whole run: vehicles back in their depot at the end, teleports (should be 0), gridlocks, background cars, the street network's length and its junctions with traffic lights (lights closer than 20 m apart run as one, but count as separate junctions), and how much faster than real time it ran.
+**Run** sums up the whole run: vehicles back in their depot at the end, teleports (should be 0), gridlocks, background cars, the street network's length and its junctions with traffic lights (lights closer than 20 m apart run as one, but count as separate junctions; junctions only a few metres apart are joined into one junction, and the run then says how many of the junctions you gave lights are in the model), and how much faster than real time it ran.
 
 Each line shows, for the period:
 

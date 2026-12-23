@@ -136,6 +136,8 @@ export const roadUr = {
     "یہ رن سروس اوقات ریکارڈ ہونے سے پہلے محفوظ ہوا، اس لیے گاڑیاں اپنی لائن کے رنگ میں ہیں۔ پابندیِ وقت کے مطابق دیکھنے کے لیے اسے دوبارہ چلائیں۔",
   "road.step.streets": "سڑکیں لوڈ ہو رہی ہیں: {done}/{of}…",
   "road.note.junctionSetup": "جنکشن: {on} سگنل کے ساتھ، {off} بغیر۔",
+  "road.note.lightsJoined":
+    "سگنل: {set} جنکشن مقرر، ماڈل میں {net} (چند میٹر کے فاصلے والے جنکشن ایک میں مل جاتے ہیں)۔",
   "road.note.stopSigns": "اسٹاپ سائن: {planner} آپ کے مقرر کردہ، {osm} OpenStreetMap سے۔",
   "road.note.priorityCrossings": "ترجیحی کراسنگ: {junctions} جنکشن، فی گھنٹہ {people} پیدل۔",
   "road.note.gateOffStreet": "ڈپو {depot}: گیٹ بس سڑک کے قریب نہیں۔",
@@ -274,4 +276,8 @@ export const roadUr = {
   "road.levelCrossings.unnamed": "ریلوے پھاٹک",
   "road.note.levelCrossings":
     "ریلوے پھاٹک: {n} جگہیں جہاں ٹرینیں سڑک بند کرتی ہیں، {skipped} چھوڑ دیے گئے (رن کی کسی سڑک پر نہیں)۔",
+  "road.note.trams":
+    "ٹرام: {stretches} سڑکی حصوں میں سے {matched} ٹریفک میں چلائے گئے ({edges} سڑک کناروں کو ٹرام لین دی گئی)؛ دیگر جگہوں پر ٹرام صرف ریلوے سمولیشن کی پیروی کرتی ہیں۔",
+  "road.note.tramsLeftOut": "اس رن میں ٹرام شامل نہیں: {why}۔",
+  "road.note.tramsStopped": "ٹرام: ریلوے آگے نہ چل سکی ({why})؛ رن ان کے بغیر جاری رہا۔",
 } satisfies RoadMessages;

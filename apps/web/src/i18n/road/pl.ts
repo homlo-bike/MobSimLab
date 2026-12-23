@@ -137,6 +137,8 @@ export const roadPl = {
     "Ten przebieg zapisano, zanim rejestrowano czasy służby, więc pojazdy mają kolor swojej linii. Uruchom go ponownie, aby zobaczyć punktualność.",
   "road.step.streets": "Wczytywanie ulic: {done}/{of}…",
   "road.note.junctionSetup": "Skrzyżowania: {on} z sygnalizacją, {off} bez.",
+  "road.note.lightsJoined":
+    "Sygnalizacja: {set} skrzyżowań ustawionych, {net} w modelu (skrzyżowania o kilka metrów od siebie łączą się w jedno).",
   "road.note.stopSigns": "Znaki STOP: {planner} ustawionych przez Ciebie, {osm} z OpenStreetMap.",
   "road.note.priorityCrossings":
     "Przejścia z pierwszeństwem: {junctions} skrzyżowań, {people} pieszych na godzinę.",
@@ -277,4 +279,8 @@ export const roadPl = {
   "road.levelCrossings.unnamed": "Przejazd kolejowy",
   "road.note.levelCrossings":
     "Przejazdy kolejowe: {n} miejsc, gdzie pociągi zamykają ulicę, {skipped} pominięto (nie leżą na ulicy symulacji).",
+  "road.note.trams":
+    "Tramwaje: {matched} z {stretches} odcinków ulicznych przejechane w ruchu ({edges} odcinków ulic z pasem tramwajowym); gdzie indziej tramwaje podążają tylko za symulacją kolejową.",
+  "road.note.tramsLeftOut": "Tramwaje nie biorą udziału w tym przebiegu: {why}.",
+  "road.note.tramsStopped": "Tramwaje: kolej nie mogła jechać dalej ({why}); przebieg trwał bez nich.",
 } satisfies RoadMessages;

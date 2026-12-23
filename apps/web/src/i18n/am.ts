@@ -328,7 +328,7 @@ export const am: Messages = {
   "create.noArea":
     "ገና የጥናት አካባቢ የለም። ለመስመር እቅድ እና ለተሳፋሪ ግምቶች መጀመሪያ መንገዶችን እና የሕዝብ ብዛትን ከ OpenStreetMap ያስገቡ።",
   "create.setArea": "አካባቢውን በ GIS ያዘጋጁ",
-  "create.chooseFirst": "ለመጀመር የመንገድ መስመር ወይም የሐዲድ መስመር ይምረጡ።",
+  "create.chooseFirst": "ለመጀመር ምን እንደሚሳሉ ይምረጡ።",
   "create.readOnlyTitle": "ለማየት ብቻ",
   "create.readOnly": "ይህን ፕሮጀክት ማየት ይችላሉ ነገር ግን መቀየር አይችሉም። ከባለቤቱ የአርታዒ መዳረሻ ይጠይቁ።",
 

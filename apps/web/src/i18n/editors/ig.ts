@@ -1911,6 +1911,8 @@ export const editorsIg = {
   "capacity.eachWay": "ụgbọ {n}/elekere n’ụzọ ọ bụla",
   "capacity.used": "Ike ejiri",
   "capacity.usedHint": "ụzọ {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Karịa 100 %: ụgbọ oloko ndị a haziri chọrọ oge ụzọ karịa nke ahịrị ahụ nwere n'otu awa.",
   "capacity.terminal": "njedebe",
   "capacity.room": "Ohere maka (atụmatụ)",
   "capacity.roomValue": "ụgbọ {n}/elekere",

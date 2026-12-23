@@ -42,6 +42,8 @@ GRIDLOCK_S = 300.0
 
 #: A background car standing this long (``getWaitingTime``) is taken out of the run, s.
 CAR_STUCK_S = 180.0
+#: Prefix of the trams the rail kernel hands to SUMO (``trams.PREFIX``).
+TRAM_PREFIX = "tram:"
 
 #: Simulated seconds between looks for stuck background cars.
 CAR_CHECK_EVERY_S = 30.0
@@ -264,7 +266,7 @@ def run_sumo(
                 if vid in watches:
                     # A vehicle parked in its depot slot is watched once it leaves it (depot_parking).
                     (parked if watches[vid].vehicle.parks else active).add(vid)
-                else:
+                elif not vid.startswith(TRAM_PREFIX):
                     inserted_bg += 1
             for vid in list(parked):
                 if t >= watches[vid].vehicle.depart and not libsumo.vehicle.getStopState(vid) & 1:
@@ -502,8 +504,8 @@ def _clear_stuck_cars(libsumo: Any, watches: Mapping[str, Watch]) -> int:
     """
     n = 0
     for vid in libsumo.vehicle.getIDList():
-        if vid in watches:
-            continue
+        if vid in watches or vid.startswith(TRAM_PREFIX):
+            continue  # The rail kernel follows its trams (``trams``).
         waited = float(libsumo.vehicle.getWaitingTime(vid))
         if waited < CAR_STUCK_S:
             continue

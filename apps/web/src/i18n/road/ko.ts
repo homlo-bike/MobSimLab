@@ -135,6 +135,8 @@ export const roadKo = {
     "이 실행은 운행 시각이 기록되기 전에 저장되어 차량이 노선 색상으로 표시됩니다. 정시성으로 보려면 다시 실행하세요.",
   "road.step.streets": "도로 불러오는 중: {done}/{of}…",
   "road.note.junctionSetup": "교차로: 신호 있음 {on}, 없음 {off}.",
+  "road.note.lightsJoined":
+    "신호: 설정한 교차로 {set}, 모델 내 {net} (몇 미터 떨어진 교차로는 하나로 합쳐집니다).",
   "road.note.stopSigns": "정지 표지: 직접 설정 {planner}, OpenStreetMap {osm}.",
   "road.note.priorityCrossings": "우선 횡단: 교차로 {junctions}곳, 시간당 보행자 {people}명.",
   "road.note.gateOffStreet": "차고지 {depot}: 출입문이 버스 도로 근처에 없습니다.",
@@ -271,4 +273,8 @@ export const roadKo = {
     "각 도로는 철도 도구가 건널목에 가정하는 빈도(첨두 시와 그 외 시간당 열차 수)로 차단되며, 열차는 일정한 간격입니다.",
   "road.levelCrossings.unnamed": "건널목",
   "road.note.levelCrossings": "건널목: 열차가 도로를 막는 {n}곳, {skipped}곳 제외(실행 도로에 없음).",
+  "road.note.trams":
+    "트램: 도로 병용 구간 {stretches}개 중 {matched}개를 교통 속에서 운행({edges}개 도로 구간에 트램 차로 추가). 다른 곳에서는 트램이 철도 시뮬레이션만 따릅니다.",
+  "road.note.tramsLeftOut": "이번 실행에는 트램이 없습니다: {why}.",
+  "road.note.tramsStopped": "트램: 철도가 계속할 수 없었습니다({why}). 실행은 트램 없이 계속되었습니다.",
 } satisfies RoadMessages;

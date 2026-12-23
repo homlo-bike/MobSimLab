@@ -135,6 +135,8 @@ export const roadIg = {
     "Edebere ọsọ a tupu e dekọọ oge ọrụ, ya mere ụgbọala ya nwere agba ahịrị ha. Megharịa ya ka ị hụ ha site n'idebe oge.",
   "road.step.streets": "Na-ebu okporo ụzọ: {done}/{of}…",
   "road.note.junctionSetup": "Nkwụsị ụzọ: {on} nwere ọkụ, {off} enweghị.",
+  "road.note.lightsJoined":
+    "Ọkụ: nkwụsị ụzọ {set} edobere, {net} n'ime ụdị ahụ (nkwụsị ụzọ dị mita ole na ole n'etiti na-ejikọ ọnụ).",
   "road.note.stopSigns": "Akara nkwụsị: {planner} i setịrị, {osm} site na OpenStreetMap.",
   "road.note.priorityCrossings":
     "Ebe a na-agafe nwere ihe mbụ: nkwụsị ụzọ {junctions}, ndị na-eje ije {people} n'awa.",
@@ -274,4 +276,9 @@ export const roadIg = {
   "road.levelCrossings.unnamed": "Ebe ngafe ụgbọ oloko",
   "road.note.levelCrossings":
     "Ebe ngafe ụgbọ oloko: ebe {n} ụgbọ oloko na-emechi okporo ụzọ, ahapụrụ {skipped} (ọ nọghị n'okporo ụzọ nke ịgba ọsọ).",
+  "road.note.trams":
+    "Tram: {matched} n'ime akụkụ okporo ụzọ {stretches} ka a nyara n'ime okporo ụzọ ({edges} ọnụ okporo ụzọ nwetara ụzọ tram); n'ebe ndị ọzọ tram na-agbaso naanị ịme ụgbọ oloko.",
+  "road.note.tramsLeftOut": "Tram adịghị na ịgba ọsọ a: {why}.",
+  "road.note.tramsStopped":
+    "Tram: ụgbọ oloko enweghị ike ịga n'ihu ({why}); ịgba ọsọ ahụ gara n'ihu na-enweghị ha.",
 } satisfies RoadMessages;

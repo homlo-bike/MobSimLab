@@ -1876,6 +1876,7 @@ export const editorsKo = {
   "capacity.eachWay": "방향별 시간당 {n}회",
   "capacity.used": "사용 용량",
   "capacity.usedHint": "구간 {line}, {terminal} {share}",
+  "capacity.usedOver": "100 % 초과: 계획한 열차에 노선이 한 시간에 가진 것보다 많은 선로 시간이 필요합니다.",
   "capacity.terminal": "종단",
   "capacity.room": "여유(추정)",
   "capacity.roomValue": "시간당 {n}회",

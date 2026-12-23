@@ -137,6 +137,8 @@ export const roadRu = {
     "Этот прогон сохранён до записи времени работы на линии, поэтому ТС окрашены в цвет своей линии. Запустите его снова, чтобы увидеть пунктуальность.",
   "road.step.streets": "Загрузка улиц: {done}/{of}…",
   "road.note.junctionSetup": "Перекрёстки: {on} со светофорами, {off} без.",
+  "road.note.lightsJoined":
+    "Светофоры: задано {set} перекрёстков, в модели {net} (перекрёстки в нескольких метрах друг от друга объединяются).",
   "road.note.stopSigns": "Знаки «Стоп»: {planner} задано вами, {osm} из OpenStreetMap.",
   "road.note.priorityCrossings": "Приоритетные переходы: {junctions} перекрёстков, {people} пешеходов в час.",
   "road.note.gateOffStreet": "Депо {depot}: ворота не рядом с автобусной улицей.",
@@ -278,4 +280,9 @@ export const roadRu = {
   "road.levelCrossings.unnamed": "Переезд",
   "road.note.levelCrossings":
     "Переезды: {n} мест, где поезда перекрывают улицу, {skipped} пропущено (не на улице моделирования).",
+  "road.note.trams":
+    "Трамваи: {matched} из {stretches} уличных участков пройдены в потоке ({edges} участков улиц получили трамвайную полосу); в остальных местах трамваи следуют только железнодорожной модели.",
+  "road.note.tramsLeftOut": "Трамваев нет в этом прогоне: {why}.",
+  "road.note.tramsStopped":
+    "Трамваи: железная дорога не смогла продолжить ({why}); прогон продолжился без них.",
 } satisfies RoadMessages;

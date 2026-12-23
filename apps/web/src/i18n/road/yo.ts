@@ -135,6 +135,8 @@ export const roadYo = {
     "A fi ìṣiṣẹ́ yìí pamọ́ kí a tó máa kọ àkókò iṣẹ́ sílẹ̀, nítorí náà àwọn ọkọ̀ rẹ̀ ní àwọ̀ ìlà wọn. Tún un ṣe láti rí wọn gẹ́gẹ́ bí wọ́n ṣe ń dé lásìkò.",
   "road.step.streets": "Ń gbé àwọn òpópónà wọlé: {done}/{of}…",
   "road.note.junctionSetup": "Àwọn oríta: {on} pẹ̀lú iná, {off} láìsí.",
+  "road.note.lightsJoined":
+    "Iná: oríta {set} tí a ṣètò, {net} nínú àwòṣe (àwọn oríta tí ó jìnà sí ara wọn ní mítà díẹ̀ ni a dàpọ̀ sí ọ̀kan).",
   "road.note.stopSigns": "Àwọn àmì ìdúró: {planner} tí o ṣètò, {osm} láti OpenStreetMap.",
   "road.note.priorityCrossings":
     "Àwọn ìkọjá tó ní àkọ́kọ́: oríta {junctions}, àwọn arìnrìn-àjò {people} ní wákàtí.",
@@ -273,4 +275,8 @@ export const roadYo = {
   "road.levelCrossings.unnamed": "Ìkọjá ojú-irin",
   "road.note.levelCrossings":
     "Àwọn ìkọjá ojú-irin: ibi {n} tí ọkọ̀ ojú-irin ń ti òpópónà, a fi {skipped} sílẹ̀ (kò sí lórí òpópónà ìṣàfihàn).",
+  "road.note.trams":
+    "Tram: {matched} nínú {stretches} apá òpópónà ni a wakọ̀ nínú ọkọ̀ ({edges} etí òpópónà gba ọ̀nà tram); níbòmíràn tram ń tẹ̀lé àfarawé ojú-irin nìkan.",
+  "road.note.tramsLeftOut": "Kò sí tram nínú ìṣiṣẹ́ yìí: {why}.",
+  "road.note.tramsStopped": "Tram: ojú-irin kò lè tẹ̀síwájú ({why}); ìṣiṣẹ́ náà tẹ̀síwájú láìsí wọn.",
 } satisfies RoadMessages;

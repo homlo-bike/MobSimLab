@@ -40,7 +40,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "siemens-mobility-desiro-city-for-moorgate-services-class"
+      "siemens-mobility-gmb-desiro-city-class-717-for-govia-thamesli"
     ],
     "rationale": "Measured from the side elevation on page 2 of the Siemens Desiro City Moorgate data sheet: cars 1-3 (half the 121,674 mm unit) span 946 px, so 64.3 mm per px; rail to top of roof equipment is 59 px (3,794 mm), rail to body roof line 57 px (3,666 mm). Raster at 150 ppi, so about ±1 px (±65 mm) at each end. The sheet gives no height in figures.",
     "low": 3.7,
@@ -150,14 +150,29 @@
     "high": 68.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
-    "value": 137,
+    "value": 136,
     "unit": "km/h",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-british-rail-class-717"
-    ]
+      "siemens-mobility-gmb-desiro-city-class-717-for-govia-thamesli"
+    ],
+    "rationale": "Maximum speed 136 km/h (85 mph) on the maker's data sheet; replaces 137."
   },
   "power": {
     "value": 1200,
@@ -188,13 +203,14 @@
   "supplySystems": {
     "value": [
       "ocl-25kv-50hz",
-      "ocl-750v-dc"
+      "third-rail-750v-dc"
     ],
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
-      "wp-british-rail-class-717"
-    ]
+      "siemens-mobility-gmb-desiro-city-class-717-for-govia-thamesli"
+    ],
+    "rationale": "The data sheet gives the power supply as AC 25 kV 50 Hz and DC 750 V and lists a third-rail camera; the 750 V DC on the Northern City Line is third rail, not overhead."
   },
   "trackGauge": {
     "value": 1435,
@@ -205,6 +221,19 @@
       "wp-british-rail-class-717"
     ]
   },
+  "costRecords": [
+    {
+      "item": "25 six-car Class 717 Desiro City EMUs for Great Northern (Moorgate services)",
+      "value": 200000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "Order finalised February 2016, described as a \"GBP 200m-plus\" deal for the whole 25-unit (150-car) fleet, financed by Rock Rail Moorgate; not per unit. Rail magazine later quoted a GBP 240 million financing deal. No manufacturer or operator page reachable (news.siemens.co.uk blocked); Wikipedia cites the Siemens UK release \"GTR strikes £200m-plus deal for new train fleet serving City of London\" (18 Feb 2016). Value is a lower bound.",
+      "sources": [
+        "wp-british-rail-class-717"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
     "scope": "model",

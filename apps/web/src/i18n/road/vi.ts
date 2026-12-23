@@ -136,6 +136,8 @@ export const roadVi = {
     "Lần chạy này được lưu trước khi ghi lại giờ phục vụ, nên phương tiện giữ màu tuyến. Chạy lại để xem theo mức đúng giờ.",
   "road.step.streets": "Đang tải đường phố: {done}/{of}…",
   "road.note.junctionSetup": "Nút giao: {on} có đèn, {off} không.",
+  "road.note.lightsJoined":
+    "Đèn: {set} nút giao đã đặt, {net} trong mô hình (các nút giao cách nhau vài mét được gộp làm một).",
   "road.note.stopSigns": "Biển dừng: {planner} do bạn đặt, {osm} từ OpenStreetMap.",
   "road.note.priorityCrossings": "Lối qua ưu tiên: {junctions} nút giao, {people} người đi bộ mỗi giờ.",
   "road.note.gateOffStreet": "Depot {depot}: cổng không gần đường xe buýt.",
@@ -274,4 +276,9 @@ export const roadVi = {
   "road.levelCrossings.unnamed": "Giao cắt đồng mức",
   "road.note.levelCrossings":
     "Giao cắt đồng mức: {n} nơi tàu đóng đường, {skipped} bị bỏ qua (không nằm trên đường của lần chạy).",
+  "road.note.trams":
+    "Tàu điện: {matched}/{stretches} đoạn chạy trên phố được chạy trong dòng xe ({edges} đoạn phố được thêm làn tàu điện); ở nơi khác tàu điện chỉ theo mô phỏng đường sắt.",
+  "road.note.tramsLeftOut": "Lần chạy này không có tàu điện: {why}.",
+  "road.note.tramsStopped":
+    "Tàu điện: đường sắt không thể tiếp tục ({why}); lần chạy tiếp tục mà không có chúng.",
 } satisfies RoadMessages;

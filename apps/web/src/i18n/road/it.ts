@@ -140,6 +140,8 @@ export const roadIt = {
     "Questa simulazione è stata salvata prima che si registrassero gli orari di servizio: i suoi veicoli mantengono il colore della linea. Eseguila di nuovo per vederli per puntualità.",
   "road.step.streets": "Caricamento delle strade: {done}/{of}…",
   "road.note.junctionSetup": "Incroci: {on} con semafori, {off} senza.",
+  "road.note.lightsJoined":
+    "Semafori: {set} incroci impostati, {net} nel modello (gli incroci a pochi metri vengono uniti in uno).",
   "road.note.stopSigns": "Stop: {planner} impostati da te, {osm} da OpenStreetMap.",
   "road.note.priorityCrossings": "Attraversamenti prioritari: {junctions} incroci, {people} pedoni all’ora.",
   "road.note.gateOffStreet": "Deposito {depot}: cancello non vicino a una strada per bus.",
@@ -282,4 +284,9 @@ export const roadIt = {
   "road.levelCrossings.unnamed": "Passaggio a livello",
   "road.note.levelCrossings":
     "Passaggi a livello: {n} punti in cui i treni chiudono la strada, {skipped} esclusi (non su una strada della simulazione).",
+  "road.note.trams":
+    "Tram: {matched} di {stretches} tratte su strada percorse nel traffico ({edges} tratti di strada con corsia tram); altrove i tram seguono solo la simulazione ferroviaria.",
+  "road.note.tramsLeftOut": "I tram non sono in questa simulazione: {why}.",
+  "road.note.tramsStopped":
+    "Tram: la ferrovia non ha potuto proseguire ({why}); la simulazione è continuata senza di essi.",
 } satisfies RoadMessages;

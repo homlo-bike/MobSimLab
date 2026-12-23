@@ -137,6 +137,8 @@ export const roadHa = {
     "An ajiye wannan gudu kafin a fara rubuta lokutan aiki, don haka motocinsa suna da launin layinsu. Sake gudanar da shi don ganin su bisa kiyaye lokaci.",
   "road.step.streets": "Ana ɗora tituna: {done}/{of}…",
   "road.note.junctionSetup": "Mahaɗai: {on} da fitilu, {off} ba tare ba.",
+  "road.note.lightsJoined":
+    "Fitilu: mahaɗai {set} da aka saita, {net} a cikin samfurin (mahaɗai masu nisan mita kaɗan suna haɗuwa ɗaya).",
   "road.note.stopSigns": "Alamomin tsayawa: {planner} da kuka saita, {osm} daga OpenStreetMap.",
   "road.note.priorityCrossings": "Mararrabar fifiko: mahaɗai {junctions}, masu tafiya {people} a awa.",
   "road.note.gateOffStreet": "Wurin ajiye {depot}: ƙofa ba ta kusa da titin bas ba.",
@@ -278,4 +280,8 @@ export const roadHa = {
   "road.levelCrossings.unnamed": "Mahaɗar dogo da titi",
   "road.note.levelCrossings":
     "Mahaɗar dogo da titi: wurare {n} da jiragen ƙasa ke rufe titi, an bar {skipped} (ba a kan titin gudanarwa ba).",
+  "road.note.trams":
+    "Tram: {matched} daga cikin sassan titi {stretches} an tuka su cikin cunkoso ({edges} gefunan titi sun sami layin tram); a wasu wurare tram na bin kwaikwayon layin dogo kaɗai.",
+  "road.note.tramsLeftOut": "Babu tram a wannan gudu: {why}.",
+  "road.note.tramsStopped": "Tram: layin dogo bai iya ci gaba ba ({why}); gudun ya ci gaba ba tare da su ba.",
 } satisfies RoadMessages;

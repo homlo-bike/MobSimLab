@@ -1998,6 +1998,8 @@ export const editorsDe = {
   "capacity.eachWay": "{n} Züge/h je Richtung",
   "capacity.used": "Belegte Kapazität",
   "capacity.usedHint": "Strecke {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Über 100 %: Die geplanten Züge brauchen mehr Gleiszeit, als die Strecke in der Stunde hat.",
   "capacity.terminal": "Endstation",
   "capacity.room": "Platz für (Schätzung)",
   "capacity.roomValue": "{n} Züge/h",

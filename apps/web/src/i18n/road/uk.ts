@@ -137,6 +137,8 @@ export const roadUk = {
     "Цей прогін збережено до запису часу роботи на лінії, тож ТЗ мають колір своєї лінії. Запустіть його знову, щоб побачити пунктуальність.",
   "road.step.streets": "Завантаження вулиць: {done}/{of}…",
   "road.note.junctionSetup": "Перехрестя: {on} зі світлофорами, {off} без.",
+  "road.note.lightsJoined":
+    "Світлофори: задано {set} перехресть, у моделі {net} (перехрестя за кілька метрів одне від одного об'єднуються).",
   "road.note.stopSigns": "Знаки «Стоп»: {planner} задано вами, {osm} з OpenStreetMap.",
   "road.note.priorityCrossings":
     "Пріоритетні переходи: {junctions} перехресть, {people} пішоходів на годину.",
@@ -279,4 +281,8 @@ export const roadUk = {
   "road.levelCrossings.unnamed": "Переїзд",
   "road.note.levelCrossings":
     "Переїзди: {n} місць, де поїзди перекривають вулицю, {skipped} пропущено (не на вулиці моделювання).",
+  "road.note.trams":
+    "Трамваї: {matched} з {stretches} вуличних ділянок пройдено в потоці ({edges} ділянок вулиць отримали трамвайну смугу); деінде трамваї слідують лише залізничній моделі.",
+  "road.note.tramsLeftOut": "Трамваїв немає в цьому прогоні: {why}.",
+  "road.note.tramsStopped": "Трамваї: залізниця не змогла продовжити ({why}); прогін тривав без них.",
 } satisfies RoadMessages;

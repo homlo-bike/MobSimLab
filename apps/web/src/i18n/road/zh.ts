@@ -131,6 +131,7 @@ export const roadZh = {
   "road.replay.noService": "此运行保存于记录运营时间之前，其车辆保持线路颜色。重新运行即可按准点情况查看。",
   "road.step.streets": "正在加载街道：{done}/{of}…",
   "road.note.junctionSetup": "路口：有信号灯 {on} 个，无信号灯 {off} 个。",
+  "road.note.lightsJoined": "信号灯：设置的路口 {set} 个，模型中 {net} 个（相距几米的路口会合并为一个）。",
   "road.note.stopSigns": "停车让行标志：您设置 {planner} 个，来自 OpenStreetMap {osm} 个。",
   "road.note.priorityCrossings": "优先过街：{junctions} 个路口，每小时 {people} 名行人。",
   "road.note.gateOffStreet": "车场 {depot}：大门不靠近公交街道。",
@@ -261,4 +262,8 @@ export const roadZh = {
     "每条街道按铁路工具为该道口假定的频率关闭（高峰和非高峰每小时列车数），列车均匀间隔。",
   "road.levelCrossings.unnamed": "平交道口",
   "road.note.levelCrossings": "平交道口：{n} 处列车会封闭街道，{skipped} 处未纳入（不在本次运行的街道上）。",
+  "road.note.trams":
+    "有轨电车：{stretches} 段街面路段中有 {matched} 段在交通中运行（{edges} 条街道边增加了电车车道）；其他地方的电车仅按铁路模拟运行。",
+  "road.note.tramsLeftOut": "本次运行不含有轨电车：{why}。",
+  "road.note.tramsStopped": "有轨电车：铁路无法继续运行（{why}）；本次运行在没有电车的情况下继续。",
 } satisfies RoadMessages;

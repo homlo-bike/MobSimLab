@@ -92,6 +92,17 @@ export class ProjectDataCache {
     return this.shared.keepOwn(projectId, kind, keys, update);
   }
 
+  /**
+   * Purpose: up to `limit` heights the first project after `after` still keeps a point at a time, or null when no
+   * project is left (`SharedDataStore.heightPoints`). Throws when the store cannot be read.
+   */
+  async heightPoints(
+    after: string | null,
+    limit: number,
+  ): Promise<{ projectId: string; points: [string, string][] } | null> {
+    return this.shared.heightPoints(after, limit);
+  }
+
   /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */
   async forget(projectId: string, kind: ProjectSharedKind, keys: readonly string[]): Promise<void> {
     return this.shared.forget(projectId, kind, keys);
@@ -193,5 +204,59 @@ export async function keptFact<T>(
   const projectId = await gate?.readable(req, project);
   if (!projectId || !kept) return live();
   const r = await kept.through(projectId, "facts", key, async () => JSON.stringify(await live()));
+  return JSON.parse(r.body) as T;
+}
+
+/**
+ * Purpose: the other ISO code of a country (alpha-3 for alpha-2 and back), from what the project keeps: the World
+ * Bank's country list, else the countries of its area; null when neither names the code. Reads nothing live.
+ */
+async function otherCountryCode(
+  kept: ProjectDataCache,
+  projectId: string,
+  code: string,
+): Promise<string | null> {
+  const c = code.toUpperCase();
+  const lists = await kept.getMany(projectId, "facts", [factKey.economyCountries, factKey.areaCountries]);
+  const named = (body: string | undefined): { iso3?: string | null; iso2?: string | null }[] => {
+    if (!body) return [];
+    try {
+      const v = JSON.parse(body) as unknown;
+      if (Array.isArray(v)) return v as { iso3?: string; iso2?: string }[];
+      const area = v as { main?: { iso3?: string; iso2?: string } | null; countries?: unknown };
+      return [...(area.main ? [area.main] : []), ...(Array.isArray(area.countries) ? area.countries : [])];
+    } catch {
+      return [];
+    }
+  };
+  for (const body of [lists.get(factKey.economyCountries), lists.get(factKey.areaCountries)]) {
+    const hit = named(body).find((x) => x?.iso3 === c || x?.iso2 === c);
+    const other = hit ? (hit.iso3 === c ? hit.iso2 : hit.iso3) : null;
+    if (other && other !== c) return other;
+  }
+  return null;
+}
+
+/**
+ * Purpose: a country's figure kept for the project under either of its ISO codes, else read live and kept under
+ * the code asked with. The project's area look-up keeps a country's figures under its alpha-3 code while a tool
+ * may ask with the alpha-2 one (Calendar and years), and the other way round: without this, a project opened
+ * from a `.mslab` file asked the provider again for figures it already held, and showed US$ when the World Bank
+ * could not be reached (MSL-1). Inputs: the project (null: read live), the code, the key of a code, the live read.
+ */
+export async function keptCountryFact<T>(
+  kept: ProjectDataCache | undefined,
+  projectId: string | null | undefined,
+  code: string,
+  keyOf: (code: string) => string,
+  live: () => Promise<T>,
+): Promise<T> {
+  if (!projectId || !kept) return live();
+  const own = await kept.get(projectId, "facts", keyOf(code));
+  if (own !== null) return JSON.parse(own) as T;
+  const other = await otherCountryCode(kept, projectId, code);
+  const theirs = other ? await kept.get(projectId, "facts", keyOf(other)) : null;
+  if (theirs !== null) return JSON.parse(theirs) as T;
+  const r = await kept.through(projectId, "facts", keyOf(code), async () => JSON.stringify(await live()));
   return JSON.parse(r.body) as T;
 }

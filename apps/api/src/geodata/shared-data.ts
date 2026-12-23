@@ -229,6 +229,38 @@ export class SharedDataStore {
     }
   }
 
+  /**
+   * Purpose: up to `limit` heights that the first project after `after` (by ID; from the first when null) still
+   * keeps a point at a time (key `lon,lat`, from before heights were kept a tile at a time, #829), for them to be
+   * moved into its tiles. The projects are walked one at a time through project.project and each one's rows
+   * through the primary key of project.data_use, so no statement reads the whole table. Output: that project and
+   * its points with their bodies (none when it has no points left), or null when no project comes after `after`.
+   * Throws when the store cannot be read, so the caller tries again later instead of taking it as done.
+   */
+  async heightPoints(
+    after: string | null,
+    limit: number,
+  ): Promise<{ projectId: string; points: [string, string][] } | null> {
+    if (!this.db) return null;
+    return this.db.transaction().execute(async (tx) => {
+      await guard(tx);
+      const next = await sql<{ id: string }>`
+        SELECT id FROM project.project
+        WHERE ${after}::uuid IS NULL OR id > ${after}::uuid
+        ORDER BY id LIMIT 1`.execute(tx);
+      const projectId = next.rows[0]?.id;
+      if (!projectId) return null;
+      const rows = await sql<{ key: string; body: Buffer }>`
+        SELECT u.key, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+        WHERE u.project_id = ${projectId}::uuid AND u.kind = 'height' AND u.key ~ ${HEIGHT_POINT_KEY}
+        LIMIT ${limit}`.execute(tx);
+      return {
+        projectId,
+        points: rows.rows.map((r) => [r.key, r.body.toString("utf8")] as [string, string]),
+      };
+    });
+  }
+
   /** Purpose: the GLO-30 byte ranges as a store for the Copernicus client; held for every project. */
   glo30(): RangeStore {
     return {
@@ -371,6 +403,9 @@ export class SharedDataStore {
 
 /** Longest one clean-up statement may run, s: a batch takes well under a second. */
 const SWEEP_STATEMENT_S = 20;
+
+/** The key of a height kept a point at a time: lon,lat to 5 decimals (terrain.service.ts `heightKey`). */
+const HEIGHT_POINT_KEY = "^-?[0-9]+\\.[0-9]{5},-?[0-9]+\\.[0-9]{5}$";
 
 /**
  * Purpose: hold a clean-up transaction to a time limit and to lookups through the indexes, a row at a time: a
