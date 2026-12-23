@@ -447,3 +447,41 @@ def test_every_part_name_is_one_the_database_takes() -> None:
     assert RIDERSHIP_PART in parts
     assert "ridership-cars" in parts
     assert all(PART_NAME.match(name) for name in parts), sorted(parts)
+
+
+def test_the_street_peaks_trams_run_the_rail_steps_railway() -> None:
+    """A scenario's ``trams`` asks for this run's railway: its topology, its lines now and its settings."""
+    road = Road()
+    lines = {"now": '{"lines": [{"id": "T1", "dwell": "page"}]}'}
+    run_simulation(
+        Factory(),
+        '{"street_running": []}',
+        settings(max_capacity=False),
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [], "trams": {"from_rail": True}},
+        ["tile"],
+        rail_lines=lambda: lines["now"],
+    )
+    trams = road.calls[0][1]["trams"]
+    assert trams == {
+        "topology": '{"street_running": []}',
+        "lines": lines["now"],
+        "params": {"stability_runs": 1},
+    }
+
+
+def test_without_rail_the_street_peaks_have_no_trams() -> None:
+    road = Road()
+    run_simulation(
+        None,
+        None,
+        settings(max_capacity=False),
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [], "trams": {"from_rail": True}},
+        ["tile"],
+    )
+    assert "trams" not in road.calls[0][1]

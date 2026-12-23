@@ -105,6 +105,12 @@ describe("level crossings of a road run", () => {
     const run = buildScenario({ ...base, railTopology: street, railLines: lines, railParams: params });
     expect(run.scenario.trams).toEqual({ topology: street, lines, params });
     expect(buildScenario({ ...base, railTopology: street }).scenario.trams).toBeUndefined();
+    // The drawn railway's own service lines count too.
+    const drawn = JSON.stringify({ service_lines: [{ id: "line1" }] });
+    expect(scenarioTrams(street, drawn, params)?.lines).toBe(drawn);
+    // A simulation sends the railway itself: its road scenario only asks for the trams.
+    const sim = buildScenario({ ...base, railTopology: street, railLines: lines, tramsFromRail: true });
+    expect(sim.scenario.trams).toEqual({ from_rail: true });
   });
 
   it("lists each crossing's closures, queue and the lines' wait with a button to the map", () => {

@@ -154,9 +154,10 @@ export interface RoadScenario {
   level_crossings?: RoadLevelCrossing[];
   /**
    * The railway, when its trams run along the run's streets (`street_running` in its topology): the rail
-   * kernel runs its day and hands its trams to the road run on those streets (ADR-0007).
+   * kernel runs its day and hands its trams to the road run on those streets (ADR-0007). In a simulation of the
+   * Sim Lab, `{ from_rail: true }`: the worker uses the simulation's own railway (sent once, with its dwells).
    */
-  trams?: RoadTrams;
+  trams?: RoadTrams | { from_rail: true };
   /** The second peak of a run of both peaks: its lines with their departures in that peak. */
   second?: { lines: RoadLine[] };
 }

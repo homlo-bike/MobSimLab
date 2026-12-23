@@ -177,6 +177,7 @@ def run_simulation(
     before: Mapping[str, Any] | None = None,
     ridership: RidershipRunner | None = None,
     load_part: LoadPart | None = None,
+    rail_lines: Callable[[], str] | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run a simulation, or go on with a paused one.
 
@@ -197,6 +198,10 @@ def run_simulation(
         ridership: Runs the demand model for the Ridership step; None without a demand model input. Its car
             trips are the street peaks' background traffic when the scenario has no car matrix of its own.
         load_part: Reads a saved part, for the car trips of a Ridership step done before the run was paused.
+        rail_lines: The rail lines the kernels run now (with the Ridership step's dwells once it has run), for
+            the trams of a street peak: a scenario's ``trams`` of ``{"from_rail": true}`` becomes this run's
+            railway (``network``, these lines and ``params``), so the street peaks' trams run the same
+            timetable as the rail steps. Without rail, the trams are left out.
 
     Returns:
         ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
@@ -322,6 +327,12 @@ def run_simulation(
             if cars is not None and not traffic.get("matrix"):
                 # The street peaks drive the Ridership step's car trips (cars an hour between its zones).
                 wanted["traffic"] = {**traffic, "matrix": cars}
+            asked = wanted.get("trams")
+            if isinstance(asked, Mapping) and asked.get("from_rail"):
+                if has_rail and rail_lines is not None and rail_lines():
+                    wanted["trams"] = {"topology": network, "lines": rail_lines(), "params": params}
+                else:
+                    wanted.pop("trams", None)
             if checks.get("conflicts"):
                 wanted["conflicts"] = wanted.get("conflicts") or {}
             else:

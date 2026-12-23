@@ -383,6 +383,11 @@ export function buildScenario(input: {
   railLines?: string | null;
   railParams?: Record<string, unknown>;
   /**
+   * A simulation of the Sim Lab, which sends the railway itself: the scenario only asks for its trams
+   * (`{ from_rail: true }`), and the worker gives them the simulation's railway.
+   */
+  tramsFromRail?: boolean;
+  /**
    * The dwell at each stop of a line in each hour of the run from the people boarding and alighting
    * (`dwells.ts`), or null to keep the line's dwell; absent: every line keeps its dwell.
    */
@@ -487,7 +492,7 @@ export function buildScenario(input: {
       ...signalPlan(input.corridors ?? [], input.lines, prefs),
       ...(second.length ? { second: { lines: second } } : {}),
       ...(levelCrossings.length ? { level_crossings: levelCrossings } : {}),
-      ...(trams ? { trams } : {}),
+      ...(trams ? { trams: input.tramsFromRail ? { from_rail: true as const } : trams } : {}),
       ...(input.conflicts
         ? {
             conflicts: {

@@ -149,6 +149,16 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse({ ...scenario(), trams }).success).toBe(true);
     expect(roadScenario.safeParse({ ...scenario(), trams: { ...trams, lines: "" } }).success).toBe(false);
     expect(roadScenario.safeParse({ ...scenario(), trams: { ...trams, extra: 1 } }).success).toBe(false);
+    // The rail settings are bounded as in every rail run.
+    expect(
+      roadScenario.safeParse({ ...scenario(), trams: { ...trams, params: { min_buffer_s: 1e300 } } }).success,
+    ).toBe(false);
+    expect(
+      roadScenario.safeParse({ ...scenario(), trams: { ...trams, params: { not_a_setting: 1 } } }).success,
+    ).toBe(false);
+    // A simulation's road scenario asks for its own railway.
+    expect(roadScenario.safeParse({ ...scenario(), trams: { from_rail: true } }).success).toBe(true);
+    expect(roadScenario.safeParse({ ...scenario(), trams: { from_rail: false } }).success).toBe(false);
     const big = "x".repeat(8 * 1024 * 1024 + 1);
     expect(roadScenario.safeParse({ ...scenario(), trams: { ...trams, topology: big } }).success).toBe(false);
   });

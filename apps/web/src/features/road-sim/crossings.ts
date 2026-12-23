@@ -116,7 +116,8 @@ export function scenarioCrossings(
 
 /**
  * Purpose: the railway for a road run with trams in its streets.
- * Inputs: the topology and the service lines (JSON texts; empty without a railway), the rail run's settings.
+ * Inputs: the topology and the service lines (JSON texts; null, undefined or empty without a railway), the
+ * rail run's settings.
  * Output: the three together when the topology runs trams along streets and the railway has service lines;
  * otherwise null (or when either cannot be read).
  */
@@ -128,8 +129,9 @@ export function scenarioTrams(
   if (!topology || !lines) return null;
   try {
     const t = JSON.parse(topology) as { street_running?: unknown[] };
-    const l = JSON.parse(lines) as { lines?: unknown[] };
-    if (!t.street_running?.length || !l.lines?.length) return null;
+    // The drawn railway's service lines (`service_lines`), or lines as a rail run takes them (`lines`).
+    const l = JSON.parse(lines) as { lines?: unknown[]; service_lines?: unknown[] };
+    if (!t.street_running?.length || !(l.service_lines?.length || l.lines?.length)) return null;
   } catch {
     return null;
   }
