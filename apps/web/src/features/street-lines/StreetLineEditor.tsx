@@ -6,7 +6,7 @@ import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
 import { LinePanel, type PanelActions, type StopBuild } from "./LinePanel";
-import { drawSwept, HIT_LAYER, OTHERS_HIT_LAYER } from "./mapLayers";
+import { HIT_LAYER, OTHERS_HIT_LAYER } from "./mapLayers";
 import { depotElement, pointElement } from "./markers";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
@@ -27,14 +27,7 @@ import {
   unroutedParts,
 } from "./saved";
 import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
-import { sweptChecks, sweptFeatures, sweptInput, sweptTiles } from "./swept";
-import {
-  type LaneEngine,
-  type LaneEngineLoader,
-  loadLaneEngine,
-  type SweptOutput,
-} from "../street-setup/lanes";
-import { sharedTile } from "../street-layout/cache";
+import { type LaneEngineLoader, loadLaneEngine } from "../street-setup/lanes";
 
 import type { StreetLineInput } from "../journey-planner/network";
 import {
@@ -42,7 +35,6 @@ import {
   closestDepot,
   depotFit,
   depotGates,
-  depotRules,
   type FitProblem,
   lineVehicle,
 } from "../depots/model";
@@ -69,6 +61,7 @@ import {
 } from "./streetEditorDefaults";
 import { StreetConsoleMessages } from "./StreetConsoleMessages";
 import { useStreetMapLayers } from "./useStreetMapLayers";
+import { useStreetChecks } from "./useStreetChecks";
 import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
@@ -85,8 +78,7 @@ import type {
   TileFetcher,
   VehicleProfile,
 } from "./types";
-import { type Check, nearestTerminal } from "./summary";
-import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
+import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine, type ConsoleKind, useMessageConsole } from "../../shell/messageConsole";
 import { typingKey } from "../../shell/typing";
@@ -880,85 +872,22 @@ export function StreetLineEditor({
     selected,
   });
 
-  // The swept path of the line's vehicle at its turns and stops (#292), worked out by the lane engine on the street
-  // tiles under the route when the planner turns it on, and again shortly after the line changes.
-  const [swept, setSwept] = useState<{ out: SweptOutput | null; busy: boolean; error: string | null }>({
-    out: null,
-    busy: false,
-    error: null,
+  // The swept path check (#292) and what the last simulation replay found, as checks of the line.
+  const { swept, sweptList, simulationList } = useStreetChecks({
+    map,
+    showSwept,
+    profile,
+    vehicle,
+    view,
+    prefs,
+    trafficSide: rules?.traffic_side,
+    streetSetups,
+    setupsJson,
+    fetchTile,
+    loadLanes,
+    ready,
+    lineId: initial?.id,
   });
-  const lanes = useRef<Promise<LaneEngine | null> | null>(null);
-  const laneTiles = useRef(new Set<string>());
-  useEffect(
-    () => () => {
-      void lanes.current?.then((e) => e?.dispose()).catch(() => {});
-    },
-    [],
-  );
-  const sweptJob = useMemo(() => {
-    if (!showSwept || !profile || view.legs.length === 0) return null;
-    const input = sweptInput(view, lineVehicle({ profile, vehicle }), depotRules(prefs));
-    return { input, tiles: sweptTiles(view), key: JSON.stringify(input) };
-  }, [showSwept, profile, vehicle, view, prefs]);
-  const sweptKey = sweptJob?.key ?? null;
-  const side = rules?.traffic_side ?? "right";
-  useEffect(() => {
-    if (!sweptJob) {
-      setSwept({ out: null, busy: false, error: null });
-      return;
-    }
-    let alive = true;
-    setSwept((s) => ({ ...s, busy: true, error: null }));
-    const timer = setTimeout(() => {
-      void (async () => {
-        try {
-          lanes.current ??= loadLanes();
-          const e = await lanes.current;
-          if (!e) throw new Error("this browser cannot run the lane engine");
-          await Promise.all(
-            sweptJob.tiles
-              .filter((k) => !laneTiles.current.has(k))
-              .map(async (k) => {
-                const [x, y] = k.split("/").map(Number);
-                e.addTile(k, await sharedTile(fetchTile, x!, y!));
-                laneTiles.current.add(k);
-              }),
-          );
-          const out = await e.swept(sweptJob.tiles, streetSetups, side, sweptJob.input);
-          if (alive) setSwept({ out, busy: false, error: null });
-        } catch (err) {
-          if (alive) setSwept({ out: null, busy: false, error: engineErrorText(err) });
-        }
-      })();
-    }, 300);
-    return () => {
-      alive = false;
-      clearTimeout(timer);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `sweptKey` stands for the job; the setups by their JSON
-  }, [sweptKey, setupsJson, side, fetchTile, loadLanes]);
-  // What the last simulation replay found about this line (by its saved id), as warnings of the plan.
-  const findings = useSimulationFindings();
-  const simulationList = useMemo<Check[]>(
-    () =>
-      initial?.id
-        ? planFindings(findings, `street:${initial.id}`, t).map((f) => ({
-            sev: "warn",
-            text: f.text,
-            detail: f.detail,
-            ...(f.at ? { at: f.at } : {}),
-          }))
-        : [],
-    [findings, initial?.id, t],
-  );
-  const sweptList = useMemo(
-    () => (swept.out ? sweptChecks(swept.out, view, t) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the stop names of the view
-    [swept.out, view.points, t],
-  );
-  useEffect(() => {
-    if (map && map.getSource("sl-swept")) drawSwept(map, swept.out ? sweptFeatures(swept.out) : null);
-  }, [map, swept.out, ready, rules?.traffic_side]);
 
   // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
   const latestDepots = useRef({
