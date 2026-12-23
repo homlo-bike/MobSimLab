@@ -21,7 +21,7 @@ import {
   spanSystemOf,
   withTerrain,
 } from "./lineSave";
-import { fmtDur, fmtInt, fmtLen } from "./format";
+import { fmtDec, fmtDur, fmtInt, fmtLen } from "./format";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
 import { spanIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
@@ -425,13 +425,17 @@ export function SpanLineEditor({
       {picked && (
         <>
           <p className="text-xs text-slate-600">
-            {t("cable.cabinFacts", { places: fmtInt(picked.places), speed: picked.max_line_speed_ms })}
+            {t("cable.cabinFacts", {
+              places: fmtInt(picked.places),
+              speed: fmtDec(picked.max_line_speed_ms),
+            })}
           </p>
           <VehicleSideView
             vehicleId={picked.id}
             name={picked.name}
             lengthM={picked.length_m}
             colour={color}
+            ground={false}
           />
         </>
       )}
