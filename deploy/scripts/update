@@ -168,10 +168,11 @@ main() {
   # A table locked by something else (a migration under way) stops the backup after two minutes with a reason,
   # instead of waiting for the lock without end.
   # pg_dump runs under its own limit in the database container: stopping only `docker compose exec` here would
-  # leave it running there, holding its locks.
+  # leave it running there, holding its locks. Its input is /dev/null, not the terminal or loop the update was
+  # started from, as on the Webtop's checkout, where this was first fixed by hand.
   run_timeout "$((backup_minutes + 2))" docker compose exec -T postgres \
     sh -c "timeout -s KILL $((backup_minutes * 60)) pg_dump -U \"\$POSTGRES_USER\" --lock-wait-timeout=120s -Fc mobsimlab" \
-    > "$backup.partial" \
+    < /dev/null > "$backup.partial" \
     || fail "the database backup failed or took longer than $backup_minutes min (a table may be locked: see above)"
   umask "$old_umask"
   [ -s "$backup.partial" ] || fail "the database backup is empty"
@@ -276,10 +277,10 @@ apply_db_settings() {
   # recreated with it, the view cannot be read yet: say how, and carry on.
   run_timeout 2 docker compose exec -T postgres sh -c \
     'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d mobsimlab -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"' \
-    > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
+    < /dev/null > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
   local loaded
   loaded="$(run_timeout 2 docker compose exec -T postgres sh -c \
-    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' 2>/dev/null || true)"
+    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' < /dev/null 2>/dev/null || true)"
   case "$loaded" in
     *pg_stat_statements*) ;;
     *) echo "Note: PostgreSQL still runs with its old memory settings (shared_buffers) and without query statistics." \
