@@ -287,4 +287,7 @@ export const roadSw = {
     "Tramu: sehemu {matched} kati ya {stretches} za barabarani ziliendeshwa ndani ya msongamano ({edges} kingo za barabara zilipewa njia ya tramu); kwingineko tramu hufuata uigaji wa reli pekee.",
   "road.note.tramsLeftOut": "Tramu hazimo katika uendeshaji huu: {why}.",
   "road.note.tramsStopped": "Tramu: reli haikuweza kuendelea ({why}); uendeshaji uliendelea bila hizo.",
+  "road.replay.pick.vehicle": "Gari",
+  "road.replay.pick.station": "Kituo",
+  "road.replay.pick.choose": "Kipi?",
 } satisfies RoadMessages;

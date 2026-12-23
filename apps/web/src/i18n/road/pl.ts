@@ -283,4 +283,7 @@ export const roadPl = {
     "Tramwaje: {matched} z {stretches} odcinków ulicznych przejechane w ruchu ({edges} odcinków ulic z pasem tramwajowym); gdzie indziej tramwaje podążają tylko za symulacją kolejową.",
   "road.note.tramsLeftOut": "Tramwaje nie biorą udziału w tym przebiegu: {why}.",
   "road.note.tramsStopped": "Tramwaje: kolej nie mogła jechać dalej ({why}); przebieg trwał bez nich.",
+  "road.replay.pick.vehicle": "Pojazd",
+  "road.replay.pick.station": "Stacja",
+  "road.replay.pick.choose": "Który?",
 } satisfies RoadMessages;

@@ -4,6 +4,9 @@
  * its line and number close up, and a fading trail behind it along the way it came (deck.gl `TripsLayer`). The
  * graphics card draws them, so a large fleet plays smoothly. Every vehicle of the replay is drawn at every moment:
  * the trails only show where it came from, never decide whether it is there.
+ *
+ * A click picks what is under it (a vehicle, or a station of the network through an invisible layer of station
+ * points) and tells the player (`onPick`), which opens its pop-up; the chosen one gets a ring.
  */
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { MapboxOverlay } from "@deck.gl/mapbox";
@@ -15,12 +18,26 @@ import { isStreetBodyMode, type LayoutSection, vehicleLayout } from "../fleet/ve
 import { replaySize, TO_SCALE_ZOOM, vehicleShape, vehicleState, vehiclesAt, type VehicleAt } from "./replay";
 import { layoutLength, LocalFrame, pathRuns, placeAt, placeRail, placeRoad, sectionRing } from "./sections";
 import type { Replay } from "./types";
+import type { ReplayStation } from "./replayNetwork";
+import type { ReplaySelection } from "./replayPick";
+import { coarsePointer } from "../../shell/coarsePointer";
 
 /** How long the trail behind a moving vehicle is, s of replay time. */
 export const TRAIL_S = 180;
 
 /** From this zoom each vehicle shows its line and number. */
 const LABEL_ZOOM = 15;
+
+/** The layers a click picks from, each with what its objects are. */
+const PICKED = {
+  "replay-dots": "vehicle",
+  "replay-shapes": "vehicle",
+  "replay-stations": "station",
+} as const;
+
+/** The selection ring: a white halo under a dark ring, px. */
+const RING_PX = 3;
+const HALO_PX = 7;
 
 /** One vehicle's way through the replay for its trail: points and when it was there, s after the replay's start. */
 export interface ReplayTrip {
@@ -82,6 +99,7 @@ export function rgb(hex: string, alpha = 255): [number, number, number, number] 
 /** One vehicle as drawn at a moment. */
 interface Drawn {
   id: string;
+  line: number;
   lonlat: LonLat;
   /** The outline of each of its sections, to scale (only where it is drawn to scale and in view). */
   rings: LonLat[][];
@@ -131,7 +149,32 @@ export class ReplayDeck {
   private readonly frame: LocalFrame;
   private readonly colours = new Map<string, [number, number, number, number]>();
   private last: { t: number; visuals: VehicleVisuals } | null = null;
-  private readonly onMove = () => this.last && this.setTime(this.last.t, this.last.visuals);
+  private readonly onMove = () => this.redraw();
+  private stations: ReplayStation[] = [];
+  private readonly drawListeners = new Set<() => void>();
+  private selection: ReplaySelection | null = null;
+  /** Where the selection is at the moment drawn last; null when nothing is selected or it is not in the replay. */
+  private selectedPoint: LonLat | null = null;
+  /** Hears each click on the map with what is under it, top first (nothing: a click on empty map). */
+  onPick: ((hits: ReplaySelection[], point: { x: number; y: number }) => void) | null = null;
+  private readonly onClick = (e: { point: { x: number; y: number } }) => {
+    if (!this.onPick) return;
+    const radius = coarsePointer() ? 10 : 4;
+    const picked = this.overlay.pickMultipleObjects?.({
+      x: e.point.x,
+      y: e.point.y,
+      radius,
+      depth: 12,
+      layerIds: Object.keys(PICKED),
+    });
+    const hits: ReplaySelection[] = [];
+    for (const info of picked ?? []) {
+      const kind = PICKED[info.layer?.id as keyof typeof PICKED];
+      const id = (info.object as { id?: unknown } | null)?.id;
+      if (kind && typeof id === "string") hits.push({ kind, id });
+    }
+    this.onPick(hits, e.point);
+  };
 
   constructor(
     private readonly map: MapLibreMap,
@@ -163,6 +206,35 @@ export class ReplayDeck {
     map.addControl(this.overlay);
     // Dots turn into shapes, and labels show, as the map zooms past their zoom; shapes come into view as it pans.
     map.on("moveend", this.onMove);
+    map.on("click", this.onClick);
+  }
+
+  /** Purpose: hear each time the replay is drawn (a pop-up follows its vehicle); gives back how to stop. */
+  onDraw(listener: () => void): () => void {
+    this.drawListeners.add(listener);
+    return () => this.drawListeners.delete(listener);
+  }
+
+  /** Purpose: the stations a click can pick, from the project's network (none: only vehicles are picked). */
+  setStations(stations: ReplayStation[]) {
+    this.stations = stations;
+    this.redraw();
+  }
+
+  /** Purpose: ring the chosen vehicle or station, or none. */
+  select(selection: ReplaySelection | null) {
+    this.selection = selection;
+    this.redraw();
+  }
+
+  /** Purpose: where the chosen vehicle or station is at the moment drawn last, for its pop-up; null when none. */
+  selectedAt(): LonLat | null {
+    return this.selectedPoint;
+  }
+
+  /** Purpose: draw again at the moment drawn last (after a pan or zoom, new stations or a new selection). */
+  private redraw() {
+    if (this.last) this.setTime(this.last.t, this.last.visuals);
   }
 
   /** Purpose: draw the vehicles and their trails at time `t` (s after midnight), coloured by `visuals`. */
@@ -180,6 +252,7 @@ export class ReplayDeck {
       const line = this.lineOf.get(v.line);
       return {
         id: v.id,
+        line: v.line,
         lonlat: v.lonlat,
         // The outline only where it is drawn: zoomed out every vehicle is a dot, and off screen nothing.
         rings: inView(v.lonlat, line ? layoutLength(line.sections) : 0) ? this.rings(v, now) : [],
@@ -189,6 +262,21 @@ export class ReplayDeck {
         label: labels ? `${line?.name ?? ""} ${v.number}`.trim() : "",
       };
     });
+    const dotPx = Math.max(3, Math.min(12, 3 + (zoom - 12)));
+    const sel = this.selection;
+    const selVehicle = sel?.kind === "vehicle" ? drawn.find((d) => d.id === sel.id) : undefined;
+    const selStation = sel?.kind === "station" ? this.stations.find((s) => s.id === sel.id) : undefined;
+    this.selectedPoint = selVehicle?.lonlat ?? selStation?.at ?? null;
+    // To scale, the ring goes round the whole vehicle; zoomed out, round its dot or the station.
+    const selLine = selVehicle ? this.lineOf.get(selVehicle.line) : undefined;
+    const ringM = toScale && selLine ? layoutLength(selLine.sections) / 2 + 3 : 0;
+    const ringMinPx = selStation ? 12 : dotPx + 5;
+    const ring = this.selectedPoint
+      ? [
+          { at: this.selectedPoint, color: [255, 255, 255, 230] as const, width: HALO_PX },
+          { at: this.selectedPoint, color: [15, 23, 42, 255] as const, width: RING_PX },
+        ]
+      : [];
     const shapes: DrawnSection[] = toScale
       ? drawn.flatMap((d) => d.rings.map((ring) => ({ id: d.id, ring, color: d.color })))
       : [];
@@ -208,12 +296,24 @@ export class ReplayDeck {
           widthUnits: "pixels",
           getWidth: 3,
         }),
+        // The stations a click picks, drawn invisibly: the network map below shows them.
+        new ScatterplotLayer<ReplayStation>({
+          id: "replay-stations",
+          data: this.stations,
+          pickable: true,
+          getPosition: (d) => d.at,
+          getFillColor: [0, 0, 0, 0],
+          stroked: false,
+          radiusUnits: "pixels",
+          getRadius: coarsePointer() ? 16 : 10,
+        }),
         // The layer not shown at this zoom gets no vehicles: deck.gl rebuilds a hidden layer's buffers too, and
         // cutting the outlines of thousands of vehicles into triangles every frame is what slowed a large replay.
         new ScatterplotLayer<Drawn>({
           id: "replay-dots",
           data: toScale ? [] : drawn,
           visible: !toScale,
+          pickable: true,
           getPosition: (d) => d.lonlat,
           getFillColor: (d) => d.color,
           getLineColor: [255, 255, 255, 255],
@@ -222,19 +322,34 @@ export class ReplayDeck {
           getLineWidth: 1.5,
           radiusUnits: "pixels",
           // As the old dots: 3 px at zoom 12, 7 px at 16.
-          getRadius: Math.max(3, Math.min(12, 3 + (zoom - 12))),
+          getRadius: dotPx,
           updateTriggers: { getRadius: zoom },
         }),
         new PolygonLayer<DrawnSection>({
           id: "replay-shapes",
           data: shapes,
           visible: toScale,
+          pickable: true,
           getPolygon: (d) => d.ring,
           getFillColor: (d) => d.color,
           getLineColor: [255, 255, 255, 255],
           stroked: true,
           lineWidthUnits: "pixels",
           getLineWidth: 1,
+        }),
+        new ScatterplotLayer<(typeof ring)[number]>({
+          id: "replay-selection",
+          data: ring,
+          getPosition: (d) => d.at,
+          filled: false,
+          stroked: true,
+          getLineColor: (d) => [...d.color],
+          lineWidthUnits: "pixels",
+          getLineWidth: (d) => d.width,
+          radiusUnits: "meters",
+          getRadius: ringM,
+          radiusMinPixels: ringMinPx,
+          updateTriggers: { getRadius: ringM },
         }),
         new TextLayer<Drawn>({
           id: "replay-labels",
@@ -253,6 +368,7 @@ export class ReplayDeck {
         }),
       ],
     });
+    for (const f of this.drawListeners) f();
   }
 
   /** Purpose: a colour as deck.gl takes it, read once per colour instead of once per vehicle and frame. */
@@ -308,6 +424,7 @@ export class ReplayDeck {
   /** Purpose: take the replay off the map. */
   remove() {
     this.map.off("moveend", this.onMove);
+    this.map.off("click", this.onClick);
     this.map.removeControl(this.overlay);
   }
 }

@@ -284,4 +284,7 @@ export const roadHa = {
     "Tram: {matched} daga cikin sassan titi {stretches} an tuka su cikin cunkoso ({edges} gefunan titi sun sami layin tram); a wasu wurare tram na bin kwaikwayon layin dogo kaɗai.",
   "road.note.tramsLeftOut": "Babu tram a wannan gudu: {why}.",
   "road.note.tramsStopped": "Tram: layin dogo bai iya ci gaba ba ({why}); gudun ya ci gaba ba tare da su ba.",
+  "road.replay.pick.vehicle": "Abin hawa",
+  "road.replay.pick.station": "Tasha",
+  "road.replay.pick.choose": "Wanne?",
 } satisfies RoadMessages;

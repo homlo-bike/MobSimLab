@@ -281,4 +281,7 @@ export const roadVi = {
   "road.note.tramsLeftOut": "Lần chạy này không có tàu điện: {why}.",
   "road.note.tramsStopped":
     "Tàu điện: đường sắt không thể tiếp tục ({why}); lần chạy tiếp tục mà không có chúng.",
+  "road.replay.pick.vehicle": "Phương tiện",
+  "road.replay.pick.station": "Ga",
+  "road.replay.pick.choose": "Cái nào?",
 } satisfies RoadMessages;
