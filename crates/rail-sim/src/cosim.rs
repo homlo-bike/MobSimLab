@@ -176,6 +176,8 @@ pub enum StreetEvent {
 pub struct StreetTrain {
     /// Vehicle.
     pub train: usize,
+    /// Index of the line of its current run (in the planned lines).
+    pub line: usize,
     /// Stretch index.
     pub stretch: usize,
     /// End of the stretch it enters (0 its start, 1 its end).
@@ -403,6 +405,7 @@ impl NetworkSim<'_> {
             }
             out.push(StreetTrain {
                 train: tr.vehicle,
+                line: run.line,
                 stretch: o.stretch,
                 end: o.end,
                 out: tr.street.out.is_some(),

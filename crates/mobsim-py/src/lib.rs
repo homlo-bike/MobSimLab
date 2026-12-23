@@ -247,6 +247,8 @@ struct PyStreetCoSim {
     // Boxed, never moved or changed while `sim` lives.
     _model: Box<Model>,
     notes: Vec<engine_msg::Msg>,
+    /// The planned lines' names, by line index.
+    line_names: Vec<String>,
 }
 
 fn kernel_err(e: engine_msg::Msg) -> PyErr {
@@ -275,6 +277,7 @@ impl PyStreetCoSim {
                 min_buffer_s: p.min_buffer_s,
                 ..rail_plan::PlanParams::default()
             });
+            let line_names = lines.iter().map(|l| l.name.clone()).collect();
             let pl =
                 rail_plan::plan(m, &lines, &pp).map_err(|e| PyValueError::new_err(e.english()))?;
             let np = p.signalling.net(NetParams {
@@ -292,6 +295,7 @@ impl PyStreetCoSim {
                 sim,
                 _model: model,
                 notes,
+                line_names,
             })
         })
     }
@@ -341,6 +345,11 @@ impl PyStreetCoSim {
     /// Purpose: the trams handed out and taken back since the last call, as JSON (`StreetEvent`).
     fn street_events(&mut self) -> PyResult<String> {
         serde_json::to_string(&self.sim.street_events()).map_err(json_err)
+    }
+
+    /// Purpose: the planned lines' names, as JSON (a list; `line` in `street_trains` indexes it).
+    fn line_names(&self) -> PyResult<String> {
+        serde_json::to_string(&self.line_names).map_err(json_err)
     }
 
     /// Purpose: each level crossing's state now, as JSON (`CrossingView`: `id`, and `state`

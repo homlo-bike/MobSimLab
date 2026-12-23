@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import sys
@@ -118,6 +119,10 @@ def _topology() -> str:
     return json.dumps({"origin": list(lonlat(0, 2)), "sections": [section], "street_running": [run]})
 
 
+#: Planned departure from the tram stop on the street, s.
+PLANNED_DEP = 7 * H + 90.0
+
+
 class FakeKernel:
     """One tram, eastbound along the stretch from 7:01; the kernel's side of ``StreetCoSim``."""
 
@@ -137,6 +142,9 @@ class FakeKernel:
 
     def stretches(self) -> str:
         return json.dumps([{"id": "sr3", "line": 0, "parts": []}])
+
+    def line_names(self) -> str:
+        return json.dumps(["T1"])
 
     def run_until(self, t: float) -> None:
         self.t = t
@@ -183,6 +191,7 @@ class FakeKernel:
             return "[]"
         view = {
             "train": 7,
+            "line": 0,
             "stretch": 0,
             "end": 0,
             "out": self.out,
@@ -193,7 +202,8 @@ class FakeKernel:
             "max_speed_mps": 14.0,
             "length_train_m": 30.0,
             # A stop right at the portal, already behind the tram when it is handed out.
-            "stops": [[0.0, 20.0, 0.0], [STOP_M, 20.0, 0.0], [STRETCH_M, 0.0, 0.0]],
+            # The stop on the street is planned to be left at 7:01:30.
+            "stops": [[0.0, 20.0, 0.0], [STOP_M, 20.0, PLANNED_DEP], [STRETCH_M, 0.0, 0.0]],
         }
         return json.dumps([view])
 
@@ -217,9 +227,10 @@ def test_the_kernel_s_tram_runs_along_the_street_in_the_traffic(
         "lines": [line(0, "battery")],
         "depots": [depot()],
         "trams": {"topology": _topology(), "lines": "{}", "params": {}},
+        "conflicts": {},
     }
     settings = {"params": {"from_s": 7 * H, "to_s": 7.25 * H, "warmup_s": 0, "seed": 1}}
-    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    outcome, result, replay = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
     assert outcome == "done"
     assert result["run"]["teleports"] == 0
     (n,) = [n for n in result["notes"] if n["msg"]["key"] == "road.note.trams"]
@@ -237,6 +248,17 @@ def test_the_kernel_s_tram_runs_along_the_street_in_the_traffic(
     assert k.max_head_held <= HOLD_AT_M + 2.0
     # The tram is not counted among the cars.
     assert all(not str(v).startswith(trams.PREFIX) for v in result.get("vehicles", []))
+    # Its line's measures on the street: one tram, one departure from its stop (not before the plan), the
+    # time it stood held short of its authority, and the conflicts it was in.
+    (tl,) = result["tram_lines"]
+    assert tl["line"] == "T1" and tl["trams"] == 1 and tl["departures"] == 1
+    assert tl["mean_delay_s"] >= 0.0 and tl["punctuality"] in (0.0, 1.0)
+    assert tl["lost_signals_s"] + tl["lost_traffic_s"] > 0.0
+    assert "conflicts" in tl and tl["conflicts"] >= 0
+    # And its track in the replay, at the replay's frames.
+    doc = json.loads(gzip.decompress(replay))
+    (track,) = doc["trams"]
+    assert track["line"] == "T1" and track["f0"] >= 0 and len(track["s"]) % 4 == 0 and track["s"]
 
 
 def test_without_a_rail_kernel_the_run_goes_on_without_trams(

@@ -101,6 +101,8 @@ fn trams_on_the_street_are_driven_by_the_road_simulation_and_come_back() {
         road_step(&mut s, 6.0, 0.5);
         s.step().unwrap();
         events.extend(s.street_events());
+        // Each tram names its line (the example's one line, M1).
+        assert!(s.street_trains().iter().all(|t| t.line == 0));
     }
     let out = events
         .iter()

@@ -753,6 +753,11 @@ def test_conflicts_are_counted_once_by_kind_and_place(tmp_path: Path) -> None:
     assert street["kind"] == "street" and street["n"] == 1 and street["merging"] == 1
     assert street["lines"] == []
     assert sim.read_conflicts(str(tmp_path / "missing.xml"), sim.ConflictLimits(), locate, {}) is None
+    assert "by_tram_line" not in got
+    # The railway's trams: counted by their line, once per encounter (car4 and car2 are trams here).
+    trams = {"car4": "T1", "car2": "T2", "car3": "T2"}
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0}, None, trams)
+    assert got is not None and got["by_tram_line"] == {"T1": 1, "T2": 1}
 
 
 def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_path: Path) -> None:
