@@ -7,6 +7,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { doneCommentFocus, pendingCommentFocus } from "../src/features/comments/focus";
 import { NotRunChecks } from "../src/features/capacity/NotRunChecks";
 import type { LineState } from "../src/features/capacity/CapacityResults";
+import { placeOfElement } from "../src/features/railways/railMapMoves";
+import type { RailView } from "../src/features/railways/types";
 import { FIX_NEXT_MAX, rankByTripsLost } from "../src/shell/CheckList";
 import { type CheckGroup, type CheckItem, ChecksProvider, usePublishChecks } from "../src/shell/checks";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
@@ -124,5 +126,53 @@ describe("Fix next in the Checks tab", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Checks/ }));
     expect(screen.queryByRole("region", { name: "Fix next" })).toBeNull();
     expect(screen.getByText("Open track end.")).toBeTruthy();
+  });
+});
+
+describe("Fix next of a closed tool", () => {
+  it("says the check is as when the tool was last open", () => {
+    function Closing({ open }: { open: boolean }) {
+      return open ? (
+        <Tool source="Railway" items={[{ severity: "error", text: "T1 lost", tripsLost: 3 }]} />
+      ) : null;
+    }
+    const tree = (open: boolean) => (
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <ChecksProvider>
+          <Closing open={open} />
+          <MessageConsole />
+        </ChecksProvider>
+      </MessageConsoleProvider>
+    );
+    const { rerender } = render(tree(true));
+    fireEvent.click(screen.getByRole("tab", { name: /Checks/ }));
+    expect(
+      within(screen.getByRole("region", { name: "Fix next" })).getByRole("listitem").textContent,
+    ).not.toContain("as when last open");
+    rerender(tree(false));
+    expect(
+      within(screen.getByRole("region", { name: "Fix next" })).getByRole("listitem").textContent,
+    ).toContain("as when last open");
+  });
+});
+
+describe("showing a check about a switch", () => {
+  it("finds the switch's place on its track when the check has none", () => {
+    const view = {
+      stations: [],
+      tracks: [
+        {
+          id: 1,
+          centre: [
+            [36.0, 33.0],
+            [36.01, 33.0],
+          ],
+        },
+      ],
+      switches: [{ id: 7, track: 1, s0: 0 }],
+    } as unknown as RailView;
+    expect(placeOfElement(view, 7)).toEqual([36.0, 33.0]);
+    expect(placeOfElement(view, 1)).toEqual([36.01, 33.0]);
+    expect(placeOfElement(view, 99)).toBeNull();
   });
 });

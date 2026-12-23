@@ -182,7 +182,17 @@ export function CheckList({
           <h3 className="caps px-3 pt-3 pb-1">{t("checks.fixNext")}</h3>
           <ul className="m-0 flex list-none flex-col p-0" aria-label={t("checks.fixNext")}>
             {fixNext.map(({ group, item }, k) =>
-              row(group, { ...item, detail: [group.label, item.detail].filter(Boolean).join(" · ") }, k),
+              row(
+                group,
+                {
+                  ...item,
+                  // Which tool it comes from, and that it is as when the tool was last open when it is closed.
+                  detail: [group.label, group.live ? null : t("checks.lastOpened"), item.detail]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+                k,
+              ),
             )}
           </ul>
         </section>
