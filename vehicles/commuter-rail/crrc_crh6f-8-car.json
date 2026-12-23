@@ -79,6 +79,80 @@
       "sources": [
         "wp-zh-crh6"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 25.7,
+          "wheels": [
+            4.7,
+            22.2
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.5,
+          "wheels": [
+            3.5,
+            21.0
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.7,
+          "wheels": [
+            3.5,
+            21.0
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "china-emu-cn-crh6f-technical-parameters-and-formation"
+      ],
+      "rationale": "Head cars 25.7 m and middle cars 24.5 m long (body), bogie centres 17.5 m apart (2.5 m wheelbase); the middle cars' bogies sit symmetrically 3.5 m in from the car ends and the head cars' rear bogie 3.5 m from the inner end. Seven equal joints of 0.43 m make up the 201.4 m train."
     }
   },
   "doorsPerSide": {
@@ -211,6 +285,23 @@
     "url": "https://en.wikipedia.org/wiki/CRH6",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_crh6f-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: the CRH6 short nose with a raked windscreen strip and wedge cab side window, three 1.3 m double doors per side on every car with thresholds at 1.25 m, a level saloon window band, two lowered single-arm pantographs with long roof covers on cars 3 and 6, and 8 cars of 25.7 / 24.5 m on bogies 17.5 m apart. Car lengths, bogie spacing, wheel size, door count and floor height are from the china-emu formation table; the nose profile is traced from a CRH6A line-scan photo. Estimates: door and window positions, pantograph positions and window proportions are taken from CRH6F photos, not from a dimensioned drawing.",
+    "references": [
+      "https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html",
+      "https://en.wikipedia.org/wiki/China_Railway_CRH6",
+      "https://commons.wikimedia.org/wiki/File:CRH6A_4137_line_scan_photo_in_Guangzhou_dllu.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
   },
   "notes": "Chinese Wikipedia: rated capacity (定员) 1502, crush load (超员) 1998 (the table lists 1998). Operating speed 160 km/h, test 180 km/h; starting acceleration >=0.8 m/s²; traction power 5,152 kW. Seated count not given. Entered service 11 July 2015.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

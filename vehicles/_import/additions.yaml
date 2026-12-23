@@ -2300,6 +2300,28 @@ siemens-val-208-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 crrc-crh6f-8-car:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: Head cars 25.7 m and middle cars 24.5 m long (body), bogie centres 17.5 m apart (2.5 m wheelbase); the
+    middle cars' bogies sit symmetrically 3.5 m in from the car ends and the head cars' rear bogie 3.5 m from the
+    inner end. Seven equal joints of 0.43 m make up the 201.4 m train.
+  value:
+  - {length: 25.7, wheels: [4.7, 22.2], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 25.7, wheels: [3.5, 21.0]}
+  source:
+    url: https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
+    title: CRH6F – technical parameters and formation
+    publisher: china-emu.cn (enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: seats
   value: 432
   unit: count

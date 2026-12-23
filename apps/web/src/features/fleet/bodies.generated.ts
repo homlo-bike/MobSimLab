@@ -28,7 +28,7 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "crrc_cr400bf-8-car": {"cars": 8},
   "crrc_crh380a-8-car": {"cars": 8},
   "crrc_crh6a-8-car": {"cars": 8, "car_lengths_m": [24.5, 24.5, 24.5, 24.5, 24.5, 24.5, 24.5, 24.5]},
-  "crrc_crh6f-8-car": {"cars": 8},
+  "crrc_crh6f-8-car": {"cars": 8, "sections": [{"length": 25.7, "wheels": [4.7, 22.2], "joint": "coupler"}, {"length": 24.5, "wheels": [3.5, 21.0], "joint": "coupler"}, {"length": 24.5, "wheels": [3.5, 21.0], "joint": "coupler"}, {"length": 24.5, "wheels": [3.5, 21.0], "joint": "coupler"}, {"length": 24.5, "wheels": [3.5, 21.0], "joint": "coupler"}, {"length": 24.5, "wheels": [3.5, 21.0], "joint": "coupler"}, {"length": 24.5, "wheels": [3.5, 21.0], "joint": "coupler"}, {"length": 25.7, "wheels": [3.5, 21.0]}]},
   "higer_azure-12": {"cars": 1, "articulations": 0},
   "hitachi_class-800-0": {"cars": 5},
   "hitachi_frecciarossa-1000": {"cars": 8},
