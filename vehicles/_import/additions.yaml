@@ -11129,3 +11129,21 @@ jr-central-n700s:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+duewag-db-class-628-4:
+- field: standingQuoted
+  value: 92
+  low: 84
+  high: 127
+  unit: count
+  basis: educated-guess
+  rationale: Not published. 4.65 passenger places per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku
+    and LINT 41 in the catalogue) x 46.4 m = 216, minus 124 seats.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_628
+    title: DB-Baureihe 628
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Infobox read directly, 2026-12-23; its 628.4 dimensions, masses, seats and floor height cite the TU Darmstadt
+      rail vehicle lecture notes (Siemens, 2020).

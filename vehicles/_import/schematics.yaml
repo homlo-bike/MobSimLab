@@ -105,6 +105,21 @@ alstom-regiolis-b85000-6-car:
     result: approved
     date: "2026-12-22"
     rounds: 1
+belkommunmash-aksm-321:
+  file: vehicles/_schematics/belkommunmash_aksm-321.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle from the kerb side, front at the right. Distinguishing features drawn: two-axle low-floor trolleybus with a continuous flush black glazing band; three double doors (2-2-2): door 1 in the front overhang right behind the windscreen, door 2 ahead of the rear wheel arch, door 3 just behind the rear axle; raked windscreen with a rounded roof corner; full-length roof fairing with the trolley-pole bases just behind the front axle and the poles lying back onto a rack over the rear end. Length, height and the 5,900 mm wheelbase from Russian Wikipedia. Estimated from angled photos of Gomel and Babruysk cars (about 0.3 to 0.5 m): the overhangs, door, window-pillar and roof positions. Assumed: the floor height at the doors (about 340 mm; the source only says 100 % low floor). The catalogue has no livery for it, so the colours are neutral.'
+  references:
+  - https://transphoto.org/city/62/
+  - https://ru.wikipedia.org/wiki/%D0%90%D0%9A%D0%A1%D0%9C-321
+  - https://commons.wikimedia.org/wiki/File:Gomel_AKSM-321_trolleybus_1769_in_white_and_blue_livery_in_2016.jpg
+  - https://commons.wikimedia.org/wiki/File:Babruysk_AKSM-321_trolleybus_155_in_2014.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 bombardier-flexity-berlin-gt8-08zr:
   file: vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg
   author: MobSimLab contributors
@@ -293,6 +308,22 @@ caf-class-331-1:
     result: approved
     date: "2026-12-22"
     rounds: 1
+ckd-tatra-kt4d:
+  file: vehicles/_schematics/ckd-tatra_kt4d.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle from the door (right) side, cab at the right, in the ivory and red colours most KT4D were delivered in. Distinguishing features drawn: short articulated high-floor tram of two body halves on one bogie each (no bogie under the joint), bellows in the middle; four double folding doors, each half with a door near the joint and one at its outer end, a narrow window between each joint-side door and the bellows, two windows between the doors of each half, two windows between door 1 and the slightly raked windscreen; folded pantograph over the middle of the front half; roof boxes at the joint end of each half and over the cab. Body 18,110 mm, width and height from Wikipedia; bogie centres 8,900 mm and 1,900 mm wheelbase from German Wikipedia. Estimated from angled photos (about 0.3 to 0.5 m): door, window and roof-box positions. Assumed: the floor height at the doors (880 mm, not published) and that the 3,100 mm height is to the roof, so the folded pantograph is flattened onto the roof to stay inside the frame.'
+  references:
+  - https://www.berliner-zeitung.de/mensch-metropole/abschied-fuer-immer-am-freitag-rollen-zum-letzten-mal-tatra-bahnen-durch-berlin-li.156711
+  - https://de.wikipedia.org/wiki/Tatra_KT4
+  - https://en.wikipedia.org/wiki/Tatra_KT4
+  - https://commons.wikimedia.org/wiki/File:Th%C3%BCringerwaldbahn_KT4D_tram_nr_302,_,_Waltershausen,_DDR_Aug_1989.jpg
+  - https://commons.wikimedia.org/wiki/File:Berlin,_Tatra_KT4.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 crrc-cr400af-8-car:
   file: vehicles/_schematics/crrc_cr400af-8-car.svg
   author: MobSimLab contributors
@@ -364,6 +395,34 @@ crrc-crh6a-8-car:
   review:
     result: approved
     date: "2026-12-22"
+    rounds: 2
+crrc-madaraka-express-df11-25g:
+  file: vehicles/_schematics/crrc_madaraka-express-df11-25g.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle in Kenya Railways white with the orange band, dark red roof and yellow, orange and red lower stripes. Distinguishing features drawn: Kenyan DF11 single-cab locomotive leading at the left (raked cab, dark roof cap, yellow lower front; from the cab back: crew door, small window, louvre panel with the orange radiator grille above it, small window, louvre panel, two small windows, a block of three louvre panels, rear crew door; Co''Co'' bogies); KD25G generator car with louvres and two genset exhaust stacks; 2 RZ25G first-class coaches (9 windows) and 8 YZ25G economy coaches (11 windows), each with single-leaf doors at both ends, roof air-conditioning units and gangways. Lengths from Wikipedia (locomotive 20.15 m, coaches 26.6 m over couplers, 25.5 m body); coach height 4,433 mm and locomotive 4,736 mm. Estimated from photos: the locomotive side layout (from a photo of a model of the Kenyan DF11), coach window counts and the 18 m coach bogie centres. Checked against text only: seats and the 120 km/h line speed.'
+  references:
+  - https://nation.africa/kenya/news/madaraka-express-adds-coaches-to-cater-for-easter-rush-155570
+  - https://en.wikipedia.org/wiki/China_Railways_25G_rolling_stock
+  - https://en.wikipedia.org/wiki/China_Railways_DF11
+  - https://en.wikipedia.org/wiki/Mombasa%E2%80%93Nairobi_Standard_Gauge_Railway
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+duewag-db-class-628-4:
+  file: vehicles/_schematics/duewag_db-class-628-4.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Measured from the side views in Deutsche Bahn''s rescue data sheet for class 628/928 (about 82.5 px/m against the 46.4 m length): bogie centres 4.4, 19.5, 26.9 and 42.0 m (15.1 m apart, 1.9 m wheelbase, 770 mm wheels), doors, window bays, grilles and underfloor equipment. Distinguishing features drawn: VS 928 driving trailer (cab A, left) and VT 628 power car joined by a full-height gangway; raked front with the long sloping cab roof; a single-leaf cab door at each outer end and a double door at the coupled end of the VS only (the doors are diagonally opposite, so the VT coupled end shows none on this side); window bays VS 1+8, VT narrow+8+1; radiator grilles in the VT side wall, the underfloor power pack and tank on the VT, exhaust box on the VT roof, roof hatches and rods; buffers and ploughs. Assumed: the catalogue has no height for the 628.4, so the viewBox uses the 4,000 mm default (the body top at 3.76 m is from the data sheet drawing); the catalogue has no livery, so the colours are neutral. Checked against text only: floor height (1,210 mm) and seats.'
+  references:
+  - https://www.deutschebahn.com/resource/blob/12724102/fefc746d8c9a0c570d9c30e7a59bf5c3/DB-628_928____2014-04-data.pdf
+  - https://de.wikipedia.org/wiki/DB-Baureihe_628
+  review:
+    result: approved
+    date: "2026-12-23"
     rounds: 2
 higer-azure-12:
   file: vehicles/_schematics/higer_azure-12.svg
@@ -731,6 +790,20 @@ mercedes-benz-sprinter-416-cdi-minibus:
     result: approved
     date: "2026-12-22"
     rounds: 1
+niigata-kiha-40-2000:
+  file: vehicles/_schematics/niigata_kiha-40-2000.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle in Myanma Railways cream over orange. Distinguishing features drawn: single-car double-cab railcar with flat gangway ends and headlights on the roof corners; from each cab end a narrow driver''s window, a tall narrow window over the door pocket, then the single-leaf sliding door with its step; a small toilet window inboard of the right-hand door; ten two-piece rising windows; the exhaust stack just inboard of one roof headlight with the long radiator box running inboard from it, three roof ventilators; underfloor engine, transmission and fuel tank; two bogies with 2.1 m wheelbase. Length, width, height (4,055 mm over the roof equipment, roof 3,650 mm) and floor height (1,240 mm) from the Japanese Wikipedia specification table. Estimated from photos of KiHa 40 2091, 2133, 2123 and Myanma RBE 3044: door, window and roof equipment positions, and the 14.3 m bogie centre distance.'
+  references:
+  - https://www.jreast.co.jp/press/2015/20150717.pdf
+  - https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F40%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A_(2%E4%BB%A3)
+  - https://commons.wikimedia.org/wiki/File:Train_in_yangon_Circular_Railway.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 obb-railjet:
   file: vehicles/_schematics/siemens_obb-railjet.svg
   author: MobSimLab contributors

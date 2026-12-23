@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7a0d-b022-4812fc56a887",
+  "legacyId": "crrc-sri-lanka-s14",
+  "name": "CRRC SFD19 (Sri Lanka Railways class S14) (10-car set: 2 power cars + 8 coaches (broad gauge))",
+  "manufacturer": "CRRC",
+  "builder": "CRRC Qingdao Sifang",
+  "model": "SFD19 (Sri Lanka Railways class S14)",
+  "variant": "10-car set: 2 power cars + 8 coaches (broad gauge)",
+  "manufacturerCountry": "China",
+  "type": "power-car-set",
+  "mode": "long_distance_rail",
+  "yearIntroduced": 2019,
+  "operators": [
+    "Sri Lanka Railways (Main Line, Colombo Fort–Kandy–Badulla)"
+  ],
+  "length": {
+    "value": 163.83,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-sfd19-s14"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "china-emu-cn-sfd19-s14",
+        "railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank",
+        "qingdao-news-"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "carLengths": {
+      "value": [
+        16.383,
+        16.383,
+        16.383,
+        16.383,
+        16.383,
+        16.383,
+        16.383,
+        16.383,
+        16.383,
+        16.383
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "china-emu-cn-sfd19-s14"
+      ]
+    },
+    "cars": {
+      "value": 10,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "china-emu-cn-sfd19-s14",
+        "qingdao-news-"
+      ]
+    }
+  },
+  "seats": {
+    "value": 400,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank"
+    ]
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank"
+    ]
+  },
+  "power": {
+    "value": 2900,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-sfd19-s14"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank"
+    ]
+  },
+  "trackGauge": {
+    "value": 1676,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-sfd19-s14"
+    ]
+  },
+  "costRecords": [
+    {
+      "item": "9 S14 diesel trainsets for Sri Lanka Railways (Chinese sovereign loan)",
+      "value": 79800000,
+      "currency": "USD",
+      "priceBaseYear": 2019,
+      "region": "Sri Lanka",
+      "note": "Loan amount for the order of nine trainsets.",
+      "sources": [
+        "railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank"
+      ]
+    }
+  ],
+  "livery": {
+    "operator": "Sri Lanka Railways",
+    "primary": "#2b4c9b",
+    "secondary": "#e5007e",
+    "windows": "#1a1a1a",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "en-wikipedia-org-sri-lanka-railways"
+    ],
+    "rationale": "approximation of the pink, blue and white livery"
+  },
+  "notes": "Diesel-electric trainset with locomotive-like Bo-Bo power cars at both ends (74 t, MTU 12V 4000 R41, 1,450 kW / 1,950 hp each, so about 2,900 kW per set) and 8 unpowered coaches, built by CRRC Qingdao Sifang 2019-2020 for Sri Lanka's broad-gauge (1,676 mm) Main Line, financed by a Chinese loan (nine sets for US$79.8m). Capacity 400 in the seven passenger coaches (2 first class AC 88, 2 second class 96, 3 third class 216); the eighth coach is an economy coach with a buffet whose seats are not counted. Third class is unreserved and often carries standees, but no standing figure is published. Width and height are not published in any source found (searched the maker, Sri Lanka Railways, Railway Gazette, Chinese press and china-emu.cn), so width is left empty and the train stays a draft.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
+  "draftReason": "Core fields not sourced: width, standingQuoted"
+}

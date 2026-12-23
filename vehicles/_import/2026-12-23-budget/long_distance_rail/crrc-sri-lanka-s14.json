@@ -1,0 +1,106 @@
+{
+  "id": "crrc-sri-lanka-s14",
+  "mode": "long_distance_rail",
+  "category": "power_car_set",
+  "name": "SFD19 (Sri Lanka Railways class S14)",
+  "variant": "10-car set: 2 power cars + 8 coaches (broad gauge)",
+  "producer": "CRRC Qingdao Sifang",
+  "manufacturerCountry": "China",
+  "yearIntroduced": 2019,
+  "dimensions": {
+    "lengthM": 163.83
+  },
+  "consist": {
+    "cars": 10,
+    "carLengthsM": [16.383, 16.383, 16.383, 16.383, 16.383, 16.383, 16.383, 16.383, 16.383, 16.383],
+    "bidirectional": true
+  },
+  "capacity": {
+    "seated": 400
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 2900
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "infrastructure": {
+    "gaugeMm": 1676
+  },
+  "costs": [
+    {
+      "item": "9 S14 diesel trainsets for Sri Lanka Railways (Chinese sovereign loan)",
+      "amount": 79800000,
+      "currency": "USD",
+      "year": 2019,
+      "region": "Sri Lanka",
+      "url": "https://www.railwaygazette.com/traction-and-rolling-stock/crrc-trainset-enters-service-in-sri-lanka/55373.article",
+      "note": "Loan amount for the order of nine trainsets."
+    }
+  ],
+  "operators": [
+    "Sri Lanka Railways (Main Line, Colombo Fort–Kandy–Badulla)"
+  ],
+  "sources": [
+    {
+      "url": "https://china-emu.cn/Trains/UrbanRails/Model/Detail-248-T.html",
+      "title": "SFD19(S14)",
+      "publisher": "china-emu.cn",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly, 2026-12-23: 10 cars (2 power cars, 8 trailers), 163.83 m long, cars 16,383 mm over couplers and 15,240 mm body, 1,676 mm gauge, 140 km/h design and 120 km/h service speed, MTU 12V 4000 R41 of 1,450 kW per power car, 18 t axle load on power cars, bogie wheelbase 2,200 mm, wheels 915 mm, minimum curve 70 m.",
+      "fields": [
+        "dimensions.lengthM",
+        "consist.cars",
+        "consist.carLengthsM",
+        "performance.tractionPowerKw",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://www.railwaygazette.com/traction-and-rolling-stock/crrc-trainset-enters-service-in-sri-lanka/55373.article",
+      "title": "CRRC trainset enters service in Sri Lanka",
+      "publisher": "Railway Gazette International",
+      "date": "2019-12-24",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly, 2026-12-23: two 74 t Bo-Bo power cars with a 1,950 hp MTU 12V 4000 R41 each; 120 km/h; 2 first-class cars for 88, 2 second-class cars for 96 and 3 third-class cars for 216 passengers; US$79.8m loan for nine sets.",
+      "fields": [
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "costs"
+      ]
+    },
+    {
+      "url": "https://www.qingdaonews.com/app/content/2019-07/13/content_20531746.htm",
+      "title": "青岛造列车将穿行斯里兰卡“最美茶园火车线”",
+      "publisher": "Qingdao News",
+      "date": "2019-07-13",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly, 2026-12-23: 120 km/h, 10 cars (2 power, 8 trailers): power cars, air-conditioned coaches, business coaches, economy coaches and an economy coach with a buffet.",
+      "fields": [
+        "consist.cars",
+        "yearIntroduced",
+        "operators"
+      ]
+    }
+  ],
+  "quality": {
+    "capacity": {"kind": "derived", "confidence": 0.6}
+  },
+  "notes": "Diesel-electric trainset with locomotive-like Bo-Bo power cars at both ends (74 t, MTU 12V 4000 R41, 1,450 kW / 1,950 hp each, so about 2,900 kW per set) and 8 unpowered coaches, built by CRRC Qingdao Sifang 2019-2020 for Sri Lanka's broad-gauge (1,676 mm) Main Line, financed by a Chinese loan (nine sets for US$79.8m). Capacity 400 in the seven passenger coaches (2 first class AC 88, 2 second class 96, 3 third class 216); the eighth coach is an economy coach with a buffet whose seats are not counted. Third class is unreserved and often carries standees, but no standing figure is published. Width and height are not published in any source found (searched the maker, Sri Lanka Railways, Railway Gazette, Chinese press and china-emu.cn), so width is left empty and the train stays a draft.",
+  "livery": {
+    "operator": "Sri Lanka Railways",
+    "primary": "#2b4c9b",
+    "secondary": "#e5007e",
+    "windows": "#1a1a1a",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sri_Lanka_Railways_S14",
+    "description": "approximation of the pink, blue and white livery"
+  }
+}

@@ -311,6 +311,18 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: china-emu-cn-sfd19-s14
+  title: SFD19(S14)
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/UrbanRails/Model/Detail-248-T.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Read directly, 2026-12-23: 10 cars (2 power cars, 8 trailers), 163.83 m long, cars 16,383 mm over couplers
+    and 15,240 mm body, 1,676 mm gauge, 140 km/h design and 120 km/h service speed, MTU 12V 4000 R41 of 1,450 kW
+    per power car, 18 t axle load on power cars, bogie wheelbase 2,200 mm, wheels 915 mm, minimum curve 70 m.'
 - id: chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon
   title: XMQ6127 to be launched in the U.K soon
   publisher: ChinaBuses.com
@@ -332,6 +344,39 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: commons-wikimedia-or-kenya-railways
+  title: Kenya Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:2022NairobiTerminus.jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: commons-wikimedia-or-myanma-railways
+  title: Myanma Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:Train_in_yangon_Circular_Railway.jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: daily-nation-madaraka-express-adds-coaches-to-cater-f
+  title: Madaraka Express adds coaches to cater for Easter rush
+  publisher: Daily Nation (Nation Media Group)
+  url: https://nation.africa/kenya/news/madaraka-express-adds-coaches-to-cater-for-easter-rush-155570
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  date: '2019-04-06'
+  note: 'Read directly, 2026-12-23: the train was pulling nine economy coaches (1,062 passengers, so 118 per coach)
+    and two first-class coaches (138 passengers); each train can take up to 15 economy and 3 first-class coaches
+    (1,260 passengers).'
 - id: daimler-buses-merced-capacity-capacity-l-technische-daten
   title: CapaCity & CapaCity L – Technische Daten
   publisher: Daimler Buses / Mercedes-Benz Bus Österreich
@@ -383,6 +428,19 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge
+  title: 'Einsatzmerkblatt für Eisenbahnfahrzeuge: Diesel-Triebzug Baureihen 628 / 629 / 928'
+  publisher: Deutsche Bahn AG
+  url: https://www.deutschebahn.com/resource/blob/12724102/fefc746d8c9a0c570d9c30e7a59bf5c3/DB-628_928____2014-04-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  date: 2014-04
+  note: 'Rescue data sheet read directly, 2026-12-23: two-car set (VT 628 + VS 928), swing-plug doors at both cab
+    ends on both sides and one door per car at the short-coupled end on one side only, diagonally opposite; 960
+    l diesel tank (plus 240 l heating oil).'
 - id: deutsche-bahn-ag-sie-billion-euro-project-finished-on-time-ic
   title: 'Billion-euro project finished on time: ICE 4 fleet now complete (press release, 19 March 2024)'
   publisher: Deutsche Bahn AG / Siemens Mobility GmbH
@@ -429,6 +487,16 @@
   title: Great Western Railway
   publisher: en.wikipedia.org
   url: https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: en-wikipedia-org-sri-lanka-railways
+  title: Sri Lanka Railways
+  publisher: en.wikipedia.org
+  url: https://en.wikipedia.org/wiki/Sri_Lanka_Railways_S14
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: null
@@ -845,6 +913,18 @@
   kind: primary
   note: 'snippet: floor height 1,142 mm; front/middle door access height 344/344 mm; door widths 800/1200 mm; length
     12 097 mm (12 m). Host blocked.'
+- id: jr-east-kiha-40-and-kiha-48-cars-to-myanma-railw
+  title: ミャンマー国鉄への車両譲渡について (KiHa 40 and KiHa 48 cars to Myanma Railways)
+  publisher: JR East
+  url: https://www.jreast.co.jp/press/2015/20150717.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: none
+  kind: primary
+  date: '2015-07-17'
+  note: Press release on the transfer of 13 KiHa 40 and 6 KiHa 48 cars to Myanmar; title and figures as given in
+    search results, not re-read here.
 - id: jreast-co-jp-jr-east
   title: JR East
   publisher: jreast.co.jp
@@ -1168,6 +1248,18 @@
   checked_via: direct
   kind: secondary
   note: 'quote: ''Length/width/height (mm.) 8940/2420/3140'''
+- id: qingdao-news-
+  title: 青岛造列车将穿行斯里兰卡“最美茶园火车线”
+  publisher: Qingdao News
+  url: https://www.qingdaonews.com/app/content/2019-07/13/content_20531746.htm
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  date: '2019-07-13'
+  note: 'Read directly, 2026-12-23: 120 km/h, 10 cars (2 power, 8 trailers): power cars, air-conditioned coaches,
+    business coaches, economy coaches and an economy coach with a buffet.'
 - id: railway-gazette-inte-amsterdam-orders-23-metro-trains
   title: Amsterdam orders 23 metro trains
   publisher: Railway Gazette International
@@ -1219,6 +1311,19 @@
   kind: secondary
   date: '2017-08-08'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank
+  title: CRRC trainset enters service in Sri Lanka
+  publisher: Railway Gazette International
+  url: https://www.railwaygazette.com/traction-and-rolling-stock/crrc-trainset-enters-service-in-sri-lanka/55373.article
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  date: '2019-12-24'
+  note: 'Read directly, 2026-12-23: two 74 t Bo-Bo power cars with a 1,950 hp MTU 12V 4000 R41 each; 120 km/h; 2
+    first-class cars for 88, 2 second-class cars for 96 and 3 third-class cars for 216 passengers; US$79.8m loan
+    for nine sets.'
 - id: railway-gazette-inte-foshan-tram-line-extended
   title: Foshan tram line extended
   publisher: Railway Gazette International (Metro Report International)
@@ -2235,16 +2340,6 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
-- id: wikipedia-17000-tokyo-metro-17000-series
-  title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
-  publisher: Wikipedia (Japanese)
-  url: https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: wikipedia-british-rail-class-399
   title: British Rail Class 399
   publisher: Wikipedia (en)
@@ -2535,6 +2630,29 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-china-railways-25g-rolling-stock
+  title: China Railways 25G rolling stock
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/China_Railways_25G_rolling_stock
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: 25.5 m body, 26.6 m over couplers, width 3,105 mm, height 4,433 mm,
+    120 km/h service speed, 4 doors per car, 118 seats (hard seat) and 72 seats (soft seat); exported to the Mombasa–Nairobi
+    SGR.'
+- id: wp-china-railways-df11
+  title: China Railways DF11
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/China_Railways_DF11
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: length 20.15 m, width 3.304 m, height 4.736 m, 138 t, Co''Co'', 3,040
+    kW at rail, 6,000 l fuel, built by CRRC Qishuyan.'
 - id: wp-d-class-melbourne-tram
   title: D-class Melbourne tram
   publisher: Wikipedia
@@ -2575,6 +2693,17 @@
   checked_via: direct
   kind: secondary
   note: LINT 41 infobox read directly, 2026-12-22.
+- id: wp-de-db-baureihe-628
+  title: DB-Baureihe 628
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/DB-Baureihe_628
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox read directly, 2026-12-23; its 628.4 dimensions, masses, seats and floor height cite the TU Darmstadt
+    rail vehicle lecture notes (Siemens, 2020).
 - id: wp-de-ice-4
   title: ICE 4
   publisher: Wikipedia (German)
@@ -2605,6 +2734,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-de-tatra-kt4
+  title: Tatra KT4
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/Tatra_KT4
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the KT4D, livery and second-hand sections read directly, 2026-12-23.
 - id: wp-e657-series
   title: E657 series
   publisher: Wikipedia
@@ -2715,6 +2854,27 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-ja-17000-tokyo-metro-17000-series
+  title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-10-26'
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-ja-jnr-kiha-40-series-40-2
+  title: JNR KiHa 40 series (国鉄キハ40系気動車 (2代))
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F40%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A_(2%E4%BB%A3)
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Specification table (キハ40系気動車諸元表, column キハ40 2000番台) and the Myanmar and Thailand sections read directly,
+    2026-12-23.
 - id: wp-kawasaki-heavy-industries-crrc-qingdao-s
   title: Kawasaki Heavy Industries & CRRC Qingdao Sifang C151C
   publisher: Wikipedia
@@ -2725,6 +2885,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-kiha-40-series
+  title: KiHa 40 series
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/KiHa_40_series
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox read directly, 2026-12-23.
 - id: wp-line-1-nanhai-tram
   title: Line 1 (Nanhai Tram)
   publisher: Wikipedia
@@ -2775,6 +2945,17 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-mombasanairobi-standard-gauge-railway
+  title: Mombasa–Nairobi Standard Gauge Railway
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Mombasa%E2%80%93Nairobi_Standard_Gauge_Railway
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Rolling stock table read directly, 2026-12-23: 5 DF11 passenger locomotives (CRRC Qishuyan) and 25G passenger
+    coaches and support cars (CRRC Nanjing Puzhen); 120 km/h passenger line speed; standard gauge.'
 - id: wp-mp-14-paris-metro
   title: MP 14 (Paris Metro)
   publisher: Wikipedia
@@ -2865,6 +3046,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-ru-aksm-321-321
+  title: AKSM-321 (АКСМ-321)
+  publisher: Wikipedia (Russian)
+  url: https://ru.wikipedia.org/wiki/%D0%90%D0%9A%D0%A1%D0%9C-321
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the description and deliveries sections read directly, 2026-12-23.
 - id: wp-sbb-rabe-501
   title: SBB RABe 501
   publisher: Wikipedia
@@ -3045,6 +3236,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-tatra-kt4
+  title: Tatra KT4
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Tatra_KT4
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the KT4D delivery table read directly, 2026-12-23.
 - id: wp-tokyo-metro-17000-series
   title: Tokyo Metro 17000 series
   publisher: Wikipedia
