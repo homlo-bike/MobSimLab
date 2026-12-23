@@ -1,7 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
+import { begin } from "./activity";
 import { logContextOf } from "./context";
 import type { AppLogger } from "./logger";
-import { recordRequest, requestTiming } from "./timing";
+import { recordRequest, requestTiming, routeKey } from "./timing";
 
 /** What the request log reads from a request: the guard has filled these in by the time the answer is sent. */
 type Logged = Request & { requestId?: string; session?: { actor?: { userId?: string } } };
@@ -74,9 +75,12 @@ export function requestLog(logger: AppLogger) {
       ? Number.POSITIVE_INFINITY
       : SLOW_REQUEST_MS;
     inFlight.set(key, { method: req.method, path, req, start });
+    // Named by route, without IDs, in what a block of the API's thread lists as under way (activity.ts).
+    const ended = begin(routeKey(req.method, path));
     let written = false;
     const write = (aborted: boolean) => {
       inFlight.delete(key);
+      ended();
       if (written) return;
       written = true;
       const durationMs = Math.round(Number(process.hrtime.bigint() - start) / 1e5) / 10;
