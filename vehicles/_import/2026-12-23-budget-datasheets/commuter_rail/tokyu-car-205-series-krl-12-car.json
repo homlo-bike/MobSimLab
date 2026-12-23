@@ -1,0 +1,98 @@
+{
+  "id": "tokyu-car-205-series-krl-12-car",
+  "mode": "commuter_rail",
+  "category": "emu",
+  "simulatorCategory": "Electric Multiple Unit",
+  "name": "205 series",
+  "variant": "KAI Commuter (Jakarta) 12-car, ex-JR East 205-0",
+  "family": "205 series",
+  "producer": "Tokyu Car (also Kawasaki, Hitachi, Kinki Sharyo, Nippon Sharyo, JR East Ofuna)",
+  "manufacturerCountry": "Japan",
+  "yearIntroduced": 1985,
+  "dimensions": {
+    "lengthM": 240.0,
+    "widthM": 2.8,
+    "heightM": 4.14,
+    "floorHeightMm": 1180
+  },
+  "consist": {
+    "cars": 12,
+    "bidirectional": true,
+    "gangway": true
+  },
+  "doors": {
+    "doorsPerSide": 48,
+    "doorWidthMm": 1300
+  },
+  "capacity": {
+    "seated": 636,
+    "standing": 1076
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "accelerationMs2": 0.47,
+    "decelerationMs2": 1.0
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_1500"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1067
+  },
+  "operators": [
+    "KAI Commuter"
+  ],
+  "livery": {
+    "operator": "KAI Commuter",
+    "primary": "#C9CDD1",
+    "secondary": "#E2231A",
+    "windows": "#1A1A1A",
+    "sourceUrl": "https://en.wikipedia.org/wiki/205_series",
+    "description": "approximation of bare stainless steel with KAI Commuter red and yellow bands"
+  },
+  "sources": [
+    {
+      "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "title": "国鉄205系電車",
+      "publisher": "Wikipedia (Japanese)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly 2026-12-23: car 20,000 mm over couplers, body 2,800 mm wide, 4,086 mm high (4,140 mm over the lowered pantograph), floor 1,180 mm, 1,500 V DC overhead, 1,067 mm gauge, design speed 100 km/h; 205-0 capacity: end car 48 seats + 88 standing, intermediate car 54 seats + 90 standing. 12-car: 2 x 48 + 10 x 54 = 636 seats, 2 x 88 + 10 x 90 = 1,076 standing.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.floorHeightMm",
+        "capacity.seated",
+        "capacity.standing",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/205_series",
+      "title": "205 series",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly 2026-12-23: 4 door pairs per side, 8/10/12-car sets in Jakarta (KAI Commuter, 788 cars in 2026), acceleration 1.7 km/h/s, deceleration 3.6 km/h/s.",
+      "fields": [
+        "consist.cars",
+        "doors.doorsPerSide",
+        "performance.accelerationMs2",
+        "performance.decelerationMs2"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Ex-JR East commuter EMU sent to Jakarta from 2013 to 2020 and run by KAI Commuter in 8, 10 and 12-car sets; this is a 12-car set of 4-door cars (2 driving trailers + 10 intermediate cars). Doors 1,300 mm wide double sliding (JNR 20 m 4-door standard). Height is over the lowered pantograph. Stainless steel body; the JNR design speed is 100 km/h."
+}

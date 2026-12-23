@@ -1,0 +1,112 @@
+{
+  "id": "ckd-tatra-t3",
+  "mode": "tram",
+  "category": "tram_high_floor",
+  "name": "T3",
+  "variant": "Czechoslovak standard, second-hand",
+  "family": "Tatra T3",
+  "producer": "ČKD Tatra",
+  "manufacturerCountry": "Czech Republic",
+  "yearIntroduced": 1960,
+  "dimensions": {
+    "lengthM": 14.0,
+    "widthM": 2.5,
+    "heightM": 3.05,
+    "emptyWeightT": 16.0
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0,
+    "bidirectional": false
+  },
+  "doors": {
+    "doorsPerSide": 3,
+    "doorWidthMm": 1343
+  },
+  "capacity": {
+    "seated": 25,
+    "standing": 75
+  },
+  "performance": {
+    "maxSpeedKmh": 65,
+    "tractionPowerKw": 160
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_600"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Dopravní podnik hl. m. Prahy (historical)",
+    "Czech, Slovak and former Soviet tram operators (second-hand market)"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Tatra_T3",
+      "title": "Tatra T3",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: infobox (car length 14,000 mm, width 2,500 mm, height 3,050 mm, 16,000 kg, 65 km/h, 4 x 40 kW, 600 V DC overhead, gauges) and text (25 seats and 75 standing places, three four-part folding doors up to 1,343 mm wide, 15,200 mm over couplers).",
+      "fields": [
+        "dimensions",
+        "consist",
+        "doors",
+        "capacity",
+        "performance",
+        "energy",
+        "infrastructure"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Tatra_T3",
+      "title": "Tatra T3",
+      "publisher": "Wikipedia (German)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: 14,000 mm, 2,500 mm, 3,050 mm, bogie wheelbase 1,900 mm, bogie centres 6,400 mm, 4 x 40 kW (160 kW), 13,991 motor cars built 1960-1990; T3D cars resold from Chemnitz to Vladikavkaz, Ufa and Almaty.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "performance.tractionPowerKw"
+      ]
+    }
+  ],
+  "quality": {
+    "dimensions": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "consist": {
+      "kind": "published",
+      "confidence": 0.8
+    },
+    "doors": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "capacity": {
+      "kind": "published",
+      "confidence": 0.6
+    },
+    "performance": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "energy": {
+      "kind": "published",
+      "confidence": 0.8
+    }
+  },
+  "notes": "Four-axle single-ended high-floor tram built by ČKD Tatra (Prague-Smíchov) from 1960, about 14,000 motor cars; still widely run and resold second-hand within Central and Eastern Europe, Russia, Ukraine and Central Asia, often after modernisation (T3R.P, T3M and others). Figures are for the Czechoslovak standard T3 (three doors): 14.0 m body (15.2 m over couplers), 25 seats and 75 standing places (Wikipedia gives no density; the German article's infobox gives 21 seats and 87 standing places instead, and the Soviet T3SU has 34 seats with two doors or fewer seats with three). Four 40 kW TE 022 motors (the English article's text says 44 kW). Bogie centres 6.4 m, bogie wheelbase 1.9 m. Runs in multiple of up to three cars.",
+  "livery": null
+}
