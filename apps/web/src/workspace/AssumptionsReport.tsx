@@ -1,7 +1,8 @@
 import { createContext, type ReactNode, useContext, useEffect, useId, useMemo, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useI18n } from "../i18n/i18n";
-import { isolate, paramLabel, paramUnit } from "../i18n/params";
+import { isolate, paramUnit } from "../i18n/params";
+import { useParamLabel } from "./dayTypeLabel";
 import { loadNoteTexts, rationaleText, usedByText } from "../i18n/notes";
 import type { MessageKey } from "../i18n/messages";
 import { RATE_PREF } from "../features/costs/currency";
@@ -82,6 +83,7 @@ export function AssumptionsReportSection({
   loadHistory?: () => Promise<readonly ValueHistoryEntry[]>;
 }) {
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const groupId = useId();
   const [data, setData] = useState<ReportSources | "loading" | "error">("loading");
   const [group, setGroup] = useState<string>(PARAM_GROUPS[0] ?? "Modes");
@@ -177,7 +179,7 @@ export function AssumptionsReportSection({
       const lib = Array.isArray(r.library) ? r.library : ["", r.library, ""];
       lines.push([
         groupName(r.param.group),
-        paramLabel(language, r.param.id, r.param.label),
+        paramName(r.param.id, r.param.label),
         r.param.id,
         scope(r),
         r.value,
@@ -364,6 +366,7 @@ function ReportLine({
   children: ReactNode;
 }) {
   const { t, language } = useI18n();
+  const paramName = useParamLabel();
   const sources = useContext(SourcesContext);
   const unit = paramUnit(language, r.param.unit);
   const lib = r.library;
@@ -388,8 +391,7 @@ function ReportLine({
     <li className="break-inside-avoid border-t border-slate-100 py-2.5 first:border-t-0">
       <div className="flex flex-wrap items-baseline gap-x-3">
         <span className="min-w-48 flex-1 font-semibold">
-          {paramLabel(language, r.param.id, r.param.label)}{" "}
-          <span className="font-normal text-slate-500">· {scope}</span>
+          {paramName(r.param.id, r.param.label)} <span className="font-normal text-slate-500">· {scope}</span>
         </span>
         <span className="tabular-nums">
           <bdi>{children}</bdi> <bdi>{unit}</bdi>
