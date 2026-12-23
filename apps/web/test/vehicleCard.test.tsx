@@ -202,7 +202,7 @@ describe("the vehicle card", () => {
     expect(screen.getByText("Next arrival")).toBeTruthy();
     expect(screen.getByText("End of service")).toBeTruthy();
     // Parked in its slot after its track ends at 08:13:10.
-    expect(screen.getByText("Back in the depot").nextSibling?.textContent).toBe("08:13, in 9 min");
+    expect(screen.getByText("Back at depot").nextSibling?.textContent).toBe("08:13, in 9 min");
     // No riders saved with the run yet: no crowding row.
     expect(screen.queryByTestId("vehicle-crowding")).toBeNull();
     expect(screen.queryByText(/Re-run the simulation/)).toBeNull();
