@@ -14,7 +14,7 @@ import {
   type ToolDeps,
 } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
-import { outline, pick } from "../src/agents/project.tools";
+import { MAX_RESULT_TEXT, outline, pick } from "../src/agents/project.tools";
 import { MAX_FULL_RESULT_CHARS } from "../src/agents/run.tools";
 import { wasmDir } from "../src/agents/wasm";
 
@@ -138,7 +138,11 @@ async function connect(
           }
         : kind === "stop-spacing"
           ? { body: gzipSync(Buffer.from("not json")), inputs: "", computedAt: new Date(0) }
-          : null,
+          : kind === "benefit-access"
+            ? { body: Buffer.from("not gzip"), inputs: "", computedAt: new Date(0) }
+            : kind === "cost-quantities"
+              ? { body: gzipSync(Buffer.alloc(MAX_RESULT_TEXT + 1, 32)), inputs: "", computedAt: new Date(0) }
+              : null,
     ),
   };
   const contents = {
@@ -522,6 +526,17 @@ describe("project tools", () => {
     expect(bad.isError).toBe(true);
   });
 
+  it("refuse a damaged or too large result", async () => {
+    const { call } = await connect(["project:read"]);
+    const damaged = await call("read_project_result", { project_id: PROJECT, kind: "benefit-access" });
+    expect(damaged).toMatchObject({ isError: true, text: "the benefit-access result is damaged" });
+    const large = await call("read_project_result", { project_id: PROJECT, kind: "cost-quantities" });
+    expect(large).toMatchObject({
+      isError: true,
+      text: `the cost-quantities result is larger than ${MAX_RESULT_TEXT} bytes of JSON; open it in MobSimLab`,
+    });
+  });
+
   it("give the value history, with the file's history after the project's own", async () => {
     const { call } = await connect(["project:read"]);
     const r = await call("get_value_history", { project_id: PROJECT });
@@ -832,6 +847,14 @@ describe("pick and outline", () => {
 
   it("size each key", () => {
     expect(outline({ a: [1, 2], b: "xy" })).toEqual({ a: { list_length: 2, chars: 5 }, b: { chars: 4 } });
+    expect(outline([{ a: 1 }, 2])).toEqual({ list_length: 2, first_item_chars: 7 });
+    expect(outline([])).toEqual({ list_length: 0, first_item_chars: 0 });
+    expect(outline("long text")).toEqual({ chars: 11 });
+  });
+
+  it("say what is at a path that has no parts", () => {
+    expect(() => pick({ a: {} }, ["a", "b"])).toThrow('nothing at ["a","b"]: ["a"] is an empty object');
+    expect(() => pick({ a: null }, ["a", "b"])).toThrow('["a"] is null, which has no parts');
   });
 });
 
