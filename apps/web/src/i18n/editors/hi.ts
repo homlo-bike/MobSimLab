@@ -1195,6 +1195,7 @@ export const editorsHi = {
   "schematic.row.level": "स्तर",
   "schematic.row.elevationLoading": "ज़मीन की ऊँचाई लोड हो रही है…",
   "schematic.row.elevationNone": "यहाँ ज़मीन की ऊँचाई उपलब्ध नहीं है।",
+  "schematic.row.elevationWater": "यह लाइन पूरे रास्ते पानी पर चलती है, इसलिए दिखाने को ज़मीन नहीं है।",
   "schematic.timeNote": "लाइन के ऊपर मिनट: पड़ावों के बीच अनुमानित चलने का समय, रुकने का समय छोड़कर।",
   "schematic.openStrip": "{line} का स्ट्रिप मैप खोलें",
   "schematic.popup.stops": "पड़ाव",

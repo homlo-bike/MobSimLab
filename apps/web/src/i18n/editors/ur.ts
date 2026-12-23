@@ -1192,6 +1192,7 @@ export const editorsUr = {
   "schematic.row.level": "سطح",
   "schematic.row.elevationLoading": "زمین کی بلندیاں لوڈ ہو رہی ہیں…",
   "schematic.row.elevationNone": "یہاں زمین کی بلندیاں دستیاب نہیں ہیں۔",
+  "schematic.row.elevationWater": "یہ لائن پورے راستے پانی پر چلتی ہے، اس لیے دکھانے کو زمین نہیں ہے۔",
   "schematic.timeNote": "لائن کے اوپر منٹ: اسٹاپ پر رکنے کے بغیر اسٹاپوں کے درمیان اندازاً چلنے کا وقت۔",
   "schematic.openStrip": "{line} کا اسٹرپ نقشہ کھولیں",
   "schematic.popup.stops": "اسٹاپ",
