@@ -195,6 +195,7 @@ main() {
       || fail "the database backup cannot be read back"
     mv "$backup.partial" "$backup"
     echo "Backup: $backup ($(du -h "$backup" | cut -f1))"
+    BACKUP="$backup"
   fi
 
   step "Switching to $image"
@@ -261,7 +262,11 @@ roll_back() {
   fi
   echo "Going back to $PREV_IMAGE" >&2
   if MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
-    echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is in ${MOBSIMLAB_BACKUP_DIR:-data/backups}." >&2
+    if [ -n "${BACKUP:-}" ]; then
+      echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is $BACKUP." >&2
+    else
+      echo "MobSimLab runs $PREV_IMAGE again. The new version brought no migrations, so no backup was needed." >&2
+    fi
   else
     echo "MobSimLab did not come back on $PREV_IMAGE either: see docker compose logs mobsimlab." >&2
   fi
@@ -354,8 +359,12 @@ backup_reason() {
        'psql -Atq -U "$POSTGRES_USER" -d mobsimlab -c "SELECT name FROM meta.migration"' < /dev/null 2>/dev/null)"; then
     echo "the database's applied migrations could not be read"; return
   fi
-  pending="$(git ls-tree --name-only "$sha" db/migrations/ | sed -n 's#^db/migrations/\([0-9]\{4\}_[a-z0-9_]*\.sql\)$#\1#p' \
-    | grep -vxF -f <(printf '%s\n' "$applied") | tr '\n' ' ' || true)"
+  local listed
+  listed="$(git ls-tree --name-only "$sha" db/migrations/ 2>/dev/null \
+    | sed -n 's#^db/migrations/\([0-9]\{4\}_[a-z0-9_]*\.sql\)$#\1#p' || true)"
+  # No migrations listed means the commit could not be read or they moved: back up rather than guess.
+  if [ -z "$listed" ]; then echo "the commit's migrations could not be listed"; return; fi
+  pending="$(printf '%s\n' "$listed" | grep -vxF -f <(printf '%s\n' "$applied") | tr '\n' ' ' || true)"
   if [ -n "$pending" ]; then echo "it brings new migrations: ${pending% }"; return; fi
   newest="$(ls -1t -- "$dir"/mobsimlab-before-*.dump 2>/dev/null | head -1 || true)"
   if [ -z "$newest" ]; then echo "there is no backup yet"; return; fi
