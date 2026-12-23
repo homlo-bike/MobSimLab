@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34700 3534">
+<title>Bombardier ART Mark II (2nd generation, 2-car train)</title>
+<defs><clipPath id="bombardier_art-mark-ii-2-car-c0"><path d="M17200,2834 L500,2834 C250,2834 150,2634 130,2334 L150,1784 C250,1034 500,384 900,134 Q1150,15 1700,15 L17050,15 Q17200,15 17200,165 Z"/></clipPath><clipPath id="bombardier_art-mark-ii-2-car-c1"><path d="M17500,2834 L34200,2834 C34450,2834 34550,2634 34570,2334 L34550,1784 C34450,1034 34200,384 33800,134 Q33550,15 33000,15 L17650,15 Q17500,15 17500,165 Z"/></clipPath></defs>
+<rect x="2150" y="2834" width="2500" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2700" y="3204" width="1400" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="2450" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="2450" cy="3154" r="110" fill="#8a8a8a"/>
+<circle cx="4350" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4350" cy="3154" r="110" fill="#8a8a8a"/>
+<rect x="12700" y="2834" width="2500" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="13250" y="3204" width="1400" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="13000" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="13000" cy="3154" r="110" fill="#8a8a8a"/>
+<circle cx="14900" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="14900" cy="3154" r="110" fill="#8a8a8a"/>
+<rect x="4640" y="2914" width="60" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4520" y="3114" width="300" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15190" y="2914" width="60" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15070" y="3114" width="300" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15" y="2534" width="700" height="220" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="30050" y="2834" width="2500" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="30600" y="3204" width="1400" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="30350" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="30350" cy="3154" r="110" fill="#8a8a8a"/>
+<circle cx="32250" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="32250" cy="3154" r="110" fill="#8a8a8a"/>
+<rect x="19500" y="2834" width="2500" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="20050" y="3204" width="1400" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="19800" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="19800" cy="3154" r="110" fill="#8a8a8a"/>
+<circle cx="21700" cy="3154" r="365" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="21700" cy="3154" r="110" fill="#8a8a8a"/>
+<rect x="30000" y="2914" width="60" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="29880" y="3114" width="300" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="19450" y="2914" width="60" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="19330" y="3114" width="300" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="33985" y="2534" width="700" height="220" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="17180" y="2534" width="340" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="17190" y="234" width="320" height="2200" fill="#444444"/>
+<line x1="17297" x2="17297" y1="234" y2="2434" stroke="#222222" stroke-width="18"/>
+<line x1="17403" x2="17403" y1="234" y2="2434" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#bombardier_art-mark-ii-2-car-c0)">
+<rect x="0" y="0" width="17200" height="3534" class="line-colour" fill="#00539F"/>
+<rect x="0" y="1784" width="17200" height="110" fill="#A7A9AC"/>
+<path d="M0,1584 L0,234 L1250,234 C800,484 500,984 420,1584 Z" fill="#1f2a36"/>
+</g>
+<path d="M17200,2834 L500,2834 C250,2834 150,2634 130,2334 L150,1784 C250,1034 500,384 900,134 Q1150,15 1700,15 L17050,15 Q17200,15 17200,165 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2450" y="684" width="1650" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="6750" y="684" width="1650" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="11150" y="684" width="1650" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="15650" y="684" width="900" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="4400" y="534" width="2000" height="1900" fill="#3a4656"/>
+<rect x="4440" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4660" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<rect x="5420" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5640" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<line x1="5400" x2="5400" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
+<rect x="4370" y="2434" width="2060" height="40" fill="#e8b400"/>
+<rect x="8800" y="534" width="2000" height="1900" fill="#3a4656"/>
+<rect x="8840" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9060" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<rect x="9820" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10040" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<line x1="9800" x2="9800" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
+<rect x="8770" y="2434" width="2060" height="40" fill="#e8b400"/>
+<rect x="13200" y="534" width="2000" height="1900" fill="#3a4656"/>
+<rect x="13240" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="13460" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<rect x="14220" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="14440" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<line x1="14200" x2="14200" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
+<rect x="13170" y="2434" width="2060" height="40" fill="#e8b400"/>
+<rect x="600" y="1784" width="16600" height="110" fill="#A7A9AC"/>
+<g clip-path="url(#bombardier_art-mark-ii-2-car-c1)">
+<rect x="17500" y="0" width="17200" height="3534" class="line-colour" fill="#00539F"/>
+<rect x="17500" y="1784" width="17200" height="110" fill="#A7A9AC"/>
+<path d="M34700,1584 L34700,234 L33450,234 C33900,484 34200,984 34280,1584 Z" fill="#1f2a36"/>
+</g>
+<path d="M17500,2834 L34200,2834 C34450,2834 34550,2634 34570,2334 L34550,1784 C34450,1034 34200,384 33800,134 Q33550,15 33000,15 L17650,15 Q17500,15 17500,165 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="30600" y="684" width="1650" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="26300" y="684" width="1650" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="21900" y="684" width="1650" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="18150" y="684" width="900" height="1000" rx="140" fill="#1f2a36"/>
+<rect x="28300" y="534" width="2000" height="1900" fill="#3a4656"/>
+<rect x="28340" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="28560" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<rect x="29320" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29540" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<line x1="29300" x2="29300" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
+<rect x="28270" y="2434" width="2060" height="40" fill="#e8b400"/>
+<rect x="23900" y="534" width="2000" height="1900" fill="#3a4656"/>
+<rect x="23940" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="24160" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<rect x="24920" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="25140" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<line x1="24900" x2="24900" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
+<rect x="23870" y="2434" width="2060" height="40" fill="#e8b400"/>
+<rect x="19500" y="534" width="2000" height="1900" fill="#3a4656"/>
+<rect x="19540" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19760" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<rect x="20520" y="574" width="940" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="20740" y="684" width="500" height="1000" rx="70" fill="#1f2a36"/>
+<line x1="20500" x2="20500" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
+<rect x="19470" y="2434" width="2060" height="40" fill="#e8b400"/>
+<rect x="17500" y="1784" width="16600" height="110" fill="#A7A9AC"/>
+</svg>

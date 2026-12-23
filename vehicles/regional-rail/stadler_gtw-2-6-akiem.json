@@ -73,6 +73,37 @@
       "sources": [
         "akiem-stadler-gtw-mu-technical-data-sheet-non"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 18.4,
+          "wheels": [
+            5.8
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.5,
+          "wheels": [
+            1.75
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 18.4,
+          "wheels": [
+            12.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-stadler-gtw-4-generation-technical-table"
+      ],
+      "rationale": "No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages). The 40.89 m over couplers and the 2.1 m wheelbase are from the German Wikipedia table; the split into two end cars and a short power module was read off side photos of Dutch 4th-generation GTW 2/6 units (Arriva 301, Veolia 501, Arriva Spurt) against that length, taking the five equal saloon windows as a perspective scale. End cars include the coupler head; the trailer bogie sits under the cab side window and the module runs on two fixed driven axles."
     }
   },
   "doorsPerSide": {
@@ -205,6 +236,25 @@
     "url": "https://en.wikipedia.org/wiki/Stadler_GTW",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_gtw-2-6-akiem.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages); the 40.9 m length (40.89 m over couplers), 2.1 m wheelbases, wheel sizes and 830/996 mm floors are from the Akiem data sheet and the German Wikipedia table, and the section split, door, window and bogie positions were estimated from side photos of Dutch 4th-generation GTW 2/6 units against that length. Distinguishing features drawn: two low-floor end cars resting on a short central power module (2'Bo2'), bellows at both module joints; per end car one 1.3 m double sliding door, two windows between door and cab reaching the door top and five shorter saloon windows between door and module; D-shaped cab side window over the trailer bogie; long raked 4th-generation nose with a windscreen band, low headlight, anticlimber blocks and Scharfenberg coupler; body bottom raised over the trailer bogies (high floor) and a low skirt between; power module with fixed two-axle drive, a maintenance door, a low and a high cooling grille and the diesel cooler box with two exhaust stacks on its roof; an air-conditioning unit on each end car roof. The catalogue has no livery for this fleet, so the colours are neutral; the catalogue height (4.154 m) is itself an estimate.",
+    "references": [
+      "https://www.akiem.com/wp-content/uploads/2020/09/GTW-MU-Technical-Data-Sheet-V2_EN.pdf",
+      "https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation",
+      "https://commons.wikimedia.org/wiki/File:Arriva_301-III.JPG",
+      "https://commons.wikimedia.org/wiki/File:VeoliaGTW-Valkenburg(NL)-20090701B.JPG",
+      "https://commons.wikimedia.org/wiki/File:19.05.13_Arnhem_10264_(9018841667).jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Data sheet column GTW 2/6 (year of construction 2007, authorisation NL); the lessor marks the sheet non-binding. Seated = 93 standard + 16 first class; 14 folding seats not counted. total = seats (no standing figure published). tractionPowerKw = installed diesel engine power 2 × 380 kW (engine output, not power at wheel). Floor height is the low-floor value (high floor 996 mm). Sheet gives 2 doors per vehicle (not per side), so doorsPerSide is left empty. Configuration given by the sheet as \"2 car\".",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

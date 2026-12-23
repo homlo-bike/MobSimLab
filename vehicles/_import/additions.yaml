@@ -1429,6 +1429,28 @@ crrc-tangshan-porto-ct:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 alstom-mp14-paris-8-car:
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Eight cars with full-width open gangways ("intercirculation intégrale"); English Wikipedia gives a car
+    length of 15.04 m, here rounded to 15.0 m so the cars add up to the 120 m train. No dimensioned drawing was found;
+    the two bogies of each car are placed 2.85 m from the car ends (9.3 m apart), an estimate from photos.
+  value:
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15], joint: coupler}
+  - {length: 15.0, wheels: [2.85, 12.15]}
+  source:
+    url: https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)
+    title: MP 14 (Paris Metro)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: seats
   value: 184
   unit: count
@@ -1542,6 +1564,22 @@ alstom-mp14-paris-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 bombardier-art-mark-ii-2-car:
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Two cars of 17.35 m (cited) forming a married pair. No dimensioned drawing was found; the two bogies of
+    each car are placed 3.4 m from the cab end and 3.4 m from the coupled end (10.55 m apart), estimated from side
+    photos of Mark II cars.
+  value:
+  - {length: 17.35, wheels: [3.4, 13.95], joint: coupler}
+  - {length: 17.35, wheels: [3.4, 13.95]}
+  source:
+    url: https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+    title: SkyTrain (Vancouver) rolling stock
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: supplySystems
   value:
   - third-rail-650v-dc
@@ -1717,6 +1755,42 @@ bombardier-art-mark-ii-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 crrc-changchun-mtr-kwun-tong-8-car:
+- field: height
+  value: 3.7275
+  unit: m
+  basis: cited
+  rationale: Overall height with the pantograph and air conditioners (3,727.5 mm); the 3,698 mm figure used before
+    is the height without them. The catalogue gives the overall height, as for the other trains.
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Car lengths of 23.09 m (A control cars) and 21.6 m (B and C motor cars) are cited and add up to the
+    175.78 m train, so the sections have no gaps between them. Bogie positions are an estimate, as no drawing was
+    found - 15 m bogie centres on every car, placed 3.3 m from the car ends on the B and C cars and 4.8 m from the
+    cab end on the A cars, whose cab end overhangs further.
+  value:
+  - {length: 23.09, wheels: [4.8, 19.8], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 23.09, wheels: [3.29, 18.29]}
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: standingDensityQuoted
   value: 6
   unit: pers/m2
@@ -2210,6 +2284,22 @@ siemens-crrc-zhuzhou-guangzhou-b1-3-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 siemens-val-208-2-car:
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Two cars of 13.07 m (cited) coupled without a gangway, each running on two single rubber-tyred axles
+    (A'A' + A'A'). No dimensioned drawing was found; the axles sit under the end windows, about 1.45 m from the cab
+    end and 1.52 m from the coupled end, estimated from side photos of Lille VAL 208 cars.
+  value:
+  - {length: 13.07, wheels: [1.45, 11.55], joint: coupler}
+  - {length: 13.07, wheels: [1.52, 11.62]}
+  source:
+    url: https://fr.wikipedia.org/wiki/VAL_208
+    title: VAL 208
+    publisher: Wikipedia (fr)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: seats
   value: 30
   unit: count
@@ -2300,6 +2390,28 @@ siemens-val-208-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 crrc-crh6f-8-car:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: Head cars 25.7 m and middle cars 24.5 m long (body), bogie centres 17.5 m apart (2.5 m wheelbase); the
+    middle cars' bogies sit symmetrically 3.5 m in from the car ends and the head cars' rear bogie 3.5 m from the
+    inner end. Seven equal joints of 0.43 m make up the 201.4 m train.
+  value:
+  - {length: 25.7, wheels: [4.7, 22.2], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 24.5, wheels: [3.5, 21.0], joint: coupler}
+  - {length: 25.7, wheels: [3.5, 21.0]}
+  source:
+    url: https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
+    title: CRH6F – technical parameters and formation
+    publisher: china-emu.cn (enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: seats
   value: 432
   unit: count
@@ -2347,28 +2459,32 @@ crrc-crh6f-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: floorHeight
-  value: 780
+  value: 1250
   unit: mm
-  basis: educated-guess
-  low: 440
-  high: 1247
-  rationale: 'Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car)
-    1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom
-    Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car)
-    730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH
-    2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode
-    (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem
-    lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS
-    (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.'
+  basis: documented
+  rationale: Level boarding from the 1,250 mm high platforms the CRH6 family is built for (the infobox gives a platform
+    height of 1,250 mm); side photos show the door thresholds flush with those platforms. No CRRC figure for the floor
+    itself was found, so the floor is taken as the platform height.
   source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
+    url: https://en.wikipedia.org/wiki/CRH6
+    title: China Railway CRH6 (infobox, platform height)
+    publisher: Wikipedia (en)
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
+- field: height
+  value: 4.748
+  unit: m
+  basis: cited
+  rationale: Height over the lowered DSA200 pantograph ("落弓高度 4748 mm"), the vehicle's overall height; the car body
+    itself is 3,860 mm high ("车体高度"), the figure Wikipedia gives as the height.
+  source:
+    url: https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
+    title: CRH6F – technical parameters and formation
+    publisher: china-emu.cn (enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: wheelchairSpaces
   value: 2
   unit: count
@@ -2388,6 +2504,25 @@ crrc-crh6f-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 stadler-gtw-2-6-akiem:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages). The 40.89 m over
+    couplers and the 2.1 m wheelbase are from the German Wikipedia table; the split into two end cars and a short
+    power module was read off side photos of Dutch 4th-generation GTW 2/6 units (Arriva 301, Veolia 501, Arriva
+    Spurt) against that length, taking the five equal saloon windows as a perspective scale. End cars include the
+    coupler head; the trailer bogie sits under the cab side window and the module runs on two fixed driven axles.
+  value:
+  - {length: 18.4, wheels: [5.8], joint: articulation}
+  - {length: 3.5, wheels: [1.75], joint: articulation}
+  - {length: 18.4, wheels: [12.6]}
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation
+    title: Stadler GTW 4. Generation (technical table, Arriva Spurt / Veolia GTW)
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: doorsPerSide
   value: 2
   unit: count
@@ -10047,6 +10182,28 @@ siemens-ice-4-13-car:
     kind: primary
     checked_via: direct
 siemens-velaro-d-db-class-407:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: End cars 25.735 m and middle cars 24.175 m long, bogie centres 17.375 m apart in every car (2.5 m
+    wheelbase); the middle cars' bogies sit symmetrically 3.4 m in from the car ends and the end cars' rear bogie
+    3.4 m from the inner end. The cars plus seven equal joints fill the catalogue's 200 m (200.72 m over couplers).
+  value:
+  - {length: 25.735, wheels: [4.96, 22.335], joint: coupler}
+  - {length: 24.175, wheels: [3.4, 20.775], joint: coupler}
+  - {length: 24.175, wheels: [3.4, 20.775], joint: coupler}
+  - {length: 24.175, wheels: [3.4, 20.775], joint: coupler}
+  - {length: 24.175, wheels: [3.4, 20.775], joint: coupler}
+  - {length: 24.175, wheels: [3.4, 20.775], joint: coupler}
+  - {length: 24.175, wheels: [3.4, 20.775], joint: coupler}
+  - {length: 25.735, wheels: [3.4, 20.775]}
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (Aufbau der Triebzüge, technical data)
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: width
   value: 2.924
   unit: m
