@@ -497,3 +497,41 @@ fn lineside_lines_get_distant_and_speed_signals() {
         )));
     }
 }
+
+#[test]
+fn the_topology_kept_from_the_build_is_the_one_worked_out_again() {
+    // SYR-2: the topology is kept from the full build instead of worked out once more; it must be the same,
+    // with the errors of the finished design, also where the design has errors.
+    let mut with_errors = 0;
+    for m in RailMode::ALL {
+        let ok = sample(m, 7.0, 50.9);
+        let mut broken = ok.clone();
+        if let Some(sw) = broken.switches.first_mut() {
+            sw.element = "no-such-element".into();
+        }
+        for net in [ok, broken] {
+            let d = build(&net, None);
+            assert!(
+                d.topology.is_some(),
+                "{m:?}: a full build keeps its topology"
+            );
+            let kept = serde_json::to_value(&*built_topology(&d)).unwrap();
+            let again = serde_json::to_value(topology(&d)).unwrap();
+            assert_eq!(kept, again, "{m:?}");
+            with_errors += usize::from(kept["valid"] == false);
+        }
+    }
+    assert!(with_errors > 0, "the broken switches make design errors");
+    let quick = crate::design::build_geometry(
+        &sample(RailMode::Tram, 7.0, 50.9),
+        None,
+        &[],
+        &Default::default(),
+        &Default::default(),
+        &crate::terrain::Terrain::new(),
+    );
+    assert!(
+        quick.topology.is_none(),
+        "a quick build has no topology to keep"
+    );
+}

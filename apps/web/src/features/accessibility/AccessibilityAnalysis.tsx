@@ -10,7 +10,7 @@ import { estimateZones } from "../demand/bundle";
 import { centreTile, loadZoneData } from "../demand/load";
 import { demandValue } from "../demand/params";
 import { activeZones, type DemandDoc, hexZones, linePoints } from "../demand/zones";
-import { feedTimetable } from "../gtfs/toLines";
+import { feedTimetable } from "../gtfs/timetable";
 import type { GtfsFeed } from "../gtfs/types";
 import { loadWasmReach } from "../journey-planner/engine";
 import { mergeTimetables, prefixTimetable } from "../journey-planner/network";

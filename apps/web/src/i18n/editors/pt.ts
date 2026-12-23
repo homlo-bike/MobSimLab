@@ -625,7 +625,10 @@ export const editorsPt = {
     "Uma via não pode ser dividida a menos de 5 m de um aparelho de mudança de via ou travessão.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Perto do clique não há reta nem curva constante longa o suficiente para a estação.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Colocada a {m} m do clique, onde a estação cabe.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Uma via não pode ser dividida a menos de 5 m de um troço de via única.",
   "rail.edit.joinNoEnds": "Estas vias não se encontram ponta com ponta.",

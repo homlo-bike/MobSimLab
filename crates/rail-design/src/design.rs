@@ -108,6 +108,10 @@ pub struct Design {
     pub heights: crate::terrain::Heights,
     /// The effective signal plan: generated from this design, with the planner's changes.
     pub signals: Vec<crate::signal::PlanSignal>,
+    /// The topology a full build made for its signal plan, with the design errors of the finished build: kept
+    /// so asking for it again does not work out the whole network once more (`topology::built_topology`). A
+    /// national network took seconds each time (Syria, SYR-2). None for a quick build.
+    pub topology: Option<std::sync::Arc<crate::topology::Topology>>,
     /// The document it was built from.
     pub network: Network,
     /// The project's choice from the switches and crossings catalogue.
@@ -967,6 +971,7 @@ fn build_used(
         issues: switch_errors,
         heights: Default::default(),
         signals: vec![],
+        topology: None,
         network: net.clone(),
         switch_choice: choice.clone(),
     };
@@ -990,10 +995,14 @@ fn build_used(
     join_levels(&mut design);
     crate::signal::check(&mut design);
     // Signals follow the design: generated on every build, with the planner's changes on top.
-    let t = crate::topology::topology(&design);
-    design.signals = t.plan;
-    design.issues.extend(t.signal_issues);
+    let mut t = crate::topology::topology(&design);
+    design.signals = t.plan.clone();
+    design.issues.extend(t.signal_issues.iter().cloned());
     finish_issues(&mut design);
+    // The topology as the finished design gives it: only its errors change with the findings added since.
+    t.errors = crate::topology::design_errors(&design);
+    t.valid = t.errors.is_empty();
+    design.topology = Some(std::sync::Arc::new(t));
     design
 }
 
@@ -2786,6 +2795,8 @@ mod tests {
             lead_end_m: 30.0,
             radius_start_m: None,
             radius_end_m: None,
+            station_curve_start_m: None,
+            station_curve_end_m: None,
             directions: vec![],
             mode,
             storage_role: None,
@@ -4278,6 +4289,71 @@ mod tests {
         let d = build(&net, None);
         for t in net.tracks.iter().filter(|t| attached(&t.start)) {
             assert_eq!(d.track(t.id).unwrap().centre[0].k, 0.0);
+        }
+    }
+
+    #[test]
+    fn a_line_track_keeps_a_curved_stations_curve_before_easing_out() {
+        let mut net = crate::sample::sample(RailMode::Metro, 36.3, 33.5);
+        let st = net.stations[0].id;
+        net.stations[0].curve_radius_m = Some(500.0);
+        let attached = |a: &Anchor| matches!(a, Anchor::Station { station, .. } if *station == st);
+        let id = net.tracks.iter().find(|t| attached(&t.start)).unwrap().id;
+        let plain = build(&net, None);
+        let natural = plain.track(id).unwrap().curves.first().unwrap().transition;
+        let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
+        t.lead_start_m = 80.0 + natural + 1.0;
+        t.station_curve_start_m = Some(80.0);
+        let d = build(&net, None);
+        let g = d.track(id).unwrap();
+        // The station's curvature for the first 80 m, then the transition down to straight, all smooth.
+        let k0 = g.centre[0].k;
+        for q in g.centre.iter().take_while(|q| q.s <= 80.0) {
+            assert!((q.k - k0).abs() < 1e-9, "curvature {} at {} m", q.k, q.s);
+        }
+        let pi = std::f64::consts::PI;
+        let eased = 80.0 + natural;
+        for w in g.centre.windows(2).take_while(|w| w[1].s <= eased + 1e-6) {
+            let dh = (w[1].h - w[0].h + pi).rem_euclid(2.0 * pi) - pi;
+            assert!(dh.abs() < 0.02, "heading jumps by {dh} at {} m", w[0].s);
+            assert!(
+                (w[1].k - w[0].k).abs() < 1e-3,
+                "curvature jumps at {} m",
+                w[0].s
+            );
+        }
+        let end = g.centre.iter().find(|q| q.s >= eased - 1e-6).unwrap();
+        assert!(
+            end.k.abs() < 1e-9,
+            "curvature {} where the easing ends",
+            end.k
+        );
+        // One curve from the station: the transition takes the rest of the lead but a metre, and the curve turns
+        // by the arc and half the transition.
+        let c = g.curves.first().unwrap();
+        assert_eq!(c.kind, crate::alignment::VertexKind::Start);
+        assert!((c.transition - natural).abs() < 1e-6);
+        assert!((c.s1 - c.s0 - 80.0 - c.transition).abs() < 0.01);
+        assert!((c.deflection - k0 * (80.0 + c.transition / 2.0)).abs() < 1e-6);
+        let no_room = |d: &Design| {
+            d.issues
+                .iter()
+                .any(|i| i.msg.key == "rail.alignment.no_room_to_ease")
+        };
+        assert!(!no_room(&d));
+        // The curve's own transition, shorter than the one its radius needs (the planner's), or none: as given,
+        // with nothing to say.
+        for ls in [20.0, 0.0] {
+            let t = net.tracks.iter_mut().find(|t| t.id == id).unwrap();
+            t.lead_start_m = 80.0 + ls + 1.0;
+            let d = build(&net, None);
+            let c = d.track(id).unwrap().curves.first().unwrap().clone();
+            assert!(
+                (c.s1 - c.s0 - 80.0 - ls).abs() < 0.01,
+                "{ls}: {} m",
+                c.s1 - c.s0
+            );
+            assert!(!no_room(&d), "{ls}");
         }
     }
 

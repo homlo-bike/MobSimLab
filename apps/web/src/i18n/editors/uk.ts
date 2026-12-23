@@ -659,7 +659,10 @@ export const editorsUk = {
   "rail.edit.splitInSwitch": "Колію не можна розділити ближче ніж за 5 м від стрілки або з'їзду.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Поблизу місця клацання немає прямої чи кривої сталого радіуса, достатньо довгої для станції.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Станцію розміщено за {m} м від місця клацання, де вона вміщується.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Колію не можна розділити ближче ніж за 5 м від одноколійної ділянки.",
   "rail.edit.joinNoEnds": "Ці колії не сходяться кінцями.",

@@ -615,7 +615,10 @@ export const editorsKk = {
   "rail.edit.splitInSwitch": "Бағыттамадан немесе өткелден 5 м ішінде жолды бөлуге болмайды.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Басқан жердің жанында бекетке жететін ұзындықтағы түзу немесе тұрақты қисық жоқ.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Бекет басқан жерден {m} м қашықтықта, сыятын жерге қойылды.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Бір жолды бөліктен 5 м ішінде жолды бөлуге болмайды.",
   "rail.edit.joinNoEnds": "Бұл жолдар ұшы ұшына түйіспейді.",

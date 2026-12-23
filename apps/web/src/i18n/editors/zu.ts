@@ -639,7 +639,10 @@ export const editorsZu = {
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka kuswishi noma ekuweleni.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Eduze kwalapho uchofoze khona akukho ngxenye eqondile noma ijika elingaguquki elide ngokwanele lesiteshi.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Isiteshi sibekwe ku-{m} m ukusuka lapho uchofoze khona, lapho singena khona.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka engxenyeni kajantshi oyedwa.",

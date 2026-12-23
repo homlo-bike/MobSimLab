@@ -13,14 +13,6 @@ export type DataSource = "import" | "cache" | "live";
 /** Most keys read or written in one statement. */
 const BATCH = 500;
 
-/**
- * Terrain heights kept in memory, for every project together. A railway check asks for the same heights again and
- * again (up to 20,000 a tile), and each ask read them through the project's pointers: the most frequent slow query
- * on the Webtop (842 an hour, 0.3 s each, 22 Dec). A height never changes once kept, so it can be served from
- * memory; about 100 bytes each.
- */
-const HEIGHTS_KEPT = 600_000;
-
 /** Whether a kind is held once for the instance (geodata/shared-data.ts) rather than per project. */
 const isShared = (kind: CacheKind): kind is ProjectSharedKind => kind === "osm" || kind === "height";
 
@@ -36,9 +28,6 @@ const isShared = (kind: CacheKind): kind is ProjectSharedKind => kind === "osm" 
 @Injectable()
 export class ProjectDataCache {
   private readonly shared: SharedDataStore;
-  /** Heights in memory, by project, the project used last at the end (see HEIGHTS_KEPT). */
-  private readonly heights = new Map<string, Map<string, string>>();
-  private heightCount = 0;
 
   constructor(
     @Optional() @Inject(DATABASE) private readonly db?: Database,
@@ -56,14 +45,10 @@ export class ProjectDataCache {
   async getMany(projectId: string, kind: CacheKind, keys: readonly string[]): Promise<Map<string, string>> {
     if (isShared(kind)) {
       const store = this.shared;
-      const known = kind === "height" ? this.knownHeights(projectId, keys) : new Map<string, string>();
-      const ask = known.size ? keys.filter((k) => !known.has(k)) : keys;
       // The copies the project used, then the copies the instance holds for the rest.
-      const out = await store.used(projectId, kind, ask);
-      const rest = ask.filter((k) => !out.has(k));
+      const out = await store.used(projectId, kind, keys);
+      const rest = keys.filter((k) => !out.has(k));
       for (const [k, v] of await store.adopt(projectId, kind, rest)) out.set(k, v);
-      if (kind === "height") this.rememberHeights(projectId, out);
-      for (const [k, v] of known) out.set(k, v);
       return out;
     }
     const out = new Map<string, string>();
@@ -85,38 +70,31 @@ export class ProjectDataCache {
     return out;
   }
 
-  /** Purpose: the heights among `keys` held in memory for the project. */
-  private knownHeights(projectId: string, keys: readonly string[]): Map<string, string> {
-    const out = new Map<string, string>();
-    const mine = this.heights.get(projectId);
-    if (!mine) return out;
-    this.heights.delete(projectId);
-    this.heights.set(projectId, mine);
-    for (const k of keys) {
-      const v = mine.get(k);
-      if (v !== undefined) out.set(k, v);
-    }
-    return out;
+  /** Purpose: the answers among `keys` kept for this project alone by `changeOwn` (or brought in with its file). */
+  async getOwn(
+    projectId: string,
+    kind: ProjectSharedKind,
+    keys: readonly string[],
+  ): Promise<Map<string, string>> {
+    return this.shared.used(projectId, kind, keys);
   }
 
-  /** Purpose: hold heights in memory; the projects used longest ago are let go above HEIGHTS_KEPT. */
-  private rememberHeights(projectId: string, entries: Iterable<readonly [string, string]>): void {
-    let mine = this.heights.get(projectId);
-    if (!mine) this.heights.set(projectId, (mine = new Map()));
-    for (const [k, v] of entries) {
-      if (!mine.has(k)) this.heightCount++;
-      mine.set(k, v);
-    }
-    for (const [id, held] of this.heights) {
-      if (this.heightCount <= HEIGHTS_KEPT || id === projectId) break;
-      this.heights.delete(id);
-      this.heightCount -= held.size;
-    }
-    // One project alone above the limit starts again.
-    if (mine.size > HEIGHTS_KEPT) {
-      this.heightCount -= mine.size;
-      mine.clear();
-    }
+  /**
+   * Purpose: change answers kept for this project alone, never handed to another project: `update` gets its
+   * answers for `keys` and returns what to keep (`SharedDataStore.keepOwn`). Output: whether they were kept.
+   */
+  async changeOwn(
+    projectId: string,
+    kind: ProjectSharedKind,
+    keys: readonly string[],
+    update: (now: Map<string, string>) => [string, string][],
+  ): Promise<boolean> {
+    return this.shared.keepOwn(projectId, kind, keys, update);
+  }
+
+  /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */
+  async forget(projectId: string, kind: ProjectSharedKind, keys: readonly string[]): Promise<void> {
+    return this.shared.forget(projectId, kind, keys);
   }
 
   /** Purpose: keep an answer for the project (replacing an older one). */
@@ -126,11 +104,7 @@ export class ProjectDataCache {
 
   /** Purpose: keep several answers for the project. */
   async putMany(projectId: string, kind: CacheKind, entries: readonly [string, string][]): Promise<void> {
-    if (isShared(kind)) {
-      await this.shared.keep(projectId, kind, entries);
-      if (kind === "height") this.rememberHeights(projectId, entries);
-      return;
-    }
+    if (isShared(kind)) return this.shared.keep(projectId, kind, entries);
     if (!this.db || entries.length === 0) return;
     try {
       for (let i = 0; i < entries.length; i += BATCH) {

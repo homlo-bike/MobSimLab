@@ -615,7 +615,10 @@ export const editorsHa = {
   "rail.edit.splitInSwitch": "Ba za a iya raba layi cikin m 5 daga sauyin hanya ko mahaɗar ketarewa ba.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Babu madaidaiciyar hanya ko lanƙwasa mai daidaito da ya isa tsawon tashar kusa da inda aka danna.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "An sanya tashar mita {m} daga inda aka danna, inda ta dace.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Ba za a iya raba layi cikin m 5 daga sashen layi ɗaya ba.",
   "rail.edit.joinNoEnds": "Waɗannan layuka ba su haɗu ƙarshe da ƙarshe ba.",

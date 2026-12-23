@@ -60,7 +60,7 @@ mod types;
 use pattern::{better_service, line_service, periodic_pattern, ranked_counts, Pattern};
 use repair::repair;
 use stabling::{Stack, Vehicle};
-pub use types::{CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind};
+pub use types::{CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind, TripStart};
 
 #[derive(Clone, Debug)]
 struct Trip {
@@ -340,6 +340,26 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
         });
     }
     let name = |t: usize| m.tracks[t].id.clone();
+    let trip_starts = trips
+        .iter()
+        .map(|t| {
+            let from = base.cands[t.line][t.dir as usize]
+                .first()
+                .and_then(|c| c.first())
+                .map(|&pf| {
+                    m.stations[m.platforms[pf as usize].station as usize]
+                        .name
+                        .clone()
+                })
+                .unwrap_or_default();
+            let start = TripStart {
+                line: t.line,
+                depart_s: t.dep,
+                from,
+            };
+            (t.name.clone(), start)
+        })
+        .collect();
     Ok(Plan {
         vehicles: pl.vehicles.len(),
         stabling_start: pl
@@ -354,6 +374,7 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
             .collect(),
         runs: pl.runs,
         issues: pl.issues,
+        trip_starts,
     })
 }
 

@@ -42,6 +42,7 @@ export type BuildLayers = "all" | "geometry" | "checks";
 /**
  * Layers only a full build makes, from its checks: the signals, level crossings and crossings of tracks, street
  * running and the existing railways joined. Every other layer is the same in a quick build (with the streets).
+ * The engine's `CHECK_LAYERS` (crates/rail-design/src/view.rs) lists the same: `build_parts_checks` makes only these.
  */
 export const CHECK_LAYERS: ReadonlySet<string> = new Set([
   "signals",
@@ -77,8 +78,14 @@ function build(
   quick = false,
   layers: BuildLayers = "all",
 ): BuildAnswer {
-  // The view's text before and after its layers, then each layer's name and features (one per line).
-  const parts = quick ? d.build_parts_quick(doc, draft) : d.build_parts(doc, draft);
+  // The view's text before and after its layers, then each layer's name and features (one per line). A full
+  // build that sends only the checks' layers makes only those: making every layer took seconds on a national
+  // network, and all but these were thrown away here (Syria, SYR-2).
+  const parts = quick
+    ? d.build_parts_quick(doc, draft)
+    : layers === "checks"
+      ? d.build_parts_checks(doc, draft)
+      : d.build_parts(doc, draft);
   const send = quick && layers === "all" ? "geometry" : layers;
   const patches: LayerPatch[] = [];
   for (let i = 2; i + 1 < parts.length; i += 2) {

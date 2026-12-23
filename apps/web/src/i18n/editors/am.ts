@@ -590,7 +590,9 @@ export const editorsAm = {
   "rail.edit.splitInSwitch": "ሐዲድ ከመቀየሪያ ወይም ከመሻገሪያ በ5 ሜ ውስጥ ሊከፈል አይችልም።",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "ከጠቅታው አጠገብ ለጣቢያው የሚበቃ ቀጥተኛ ክፍል ወይም ቋሚ ኩርባ የለም።",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "ጣቢያው ከጠቅታው {m} ሜ ርቆ በሚገባበት ቦታ ተቀምጧል።",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "ሐዲድ ከነጠላ ሐዲድ ክፍል በ5 ሜ ውስጥ ሊከፈል አይችልም።",
   "rail.edit.joinNoEnds": "እነዚህ ሐዲዶች ጫፍ ለጫፍ አይገናኙም።",

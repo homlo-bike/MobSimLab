@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { Controller, Get, Header, HttpException, Module, UseInterceptors } from "@nestjs/common";
+import { HttpAdapterHost, NestFactory } from "@nestjs/core";
+import request from "supertest";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { ApiMessageFilter } from "../src/i18n/api-message.filter";
+import { NoStoreOnError } from "../src/street-network/no-store-on-error";
 
 /**
  * An error answer is never kept by the browser and always says it is JSON. A route that declares
@@ -160,5 +165,36 @@ describe("error answers are never cached", () => {
   it("every route listed as unable to fail is still there", () => {
     const keys = new Set(all.flatMap((f) => f.found.map((x) => x.key)));
     for (const k of Object.keys(CANNOT_FAIL)) expect(keys, k).toContain(k);
+  });
+});
+
+/** A route declared as the street tiles are: XML, kept for a day. */
+@Controller("tiles")
+@UseInterceptors(NoStoreOnError)
+class XmlTiles {
+  @Get("down")
+  @Header("Content-Type", "application/xml; charset=utf-8")
+  @Header("Cache-Control", "private, max-age=86400")
+  down(): string {
+    throw new HttpException("OpenStreetMap streets are unavailable right now", 502);
+  }
+}
+@Module({ controllers: [XmlTiles] })
+class XmlTilesModule {}
+
+describe("an XML route's error answer", () => {
+  it("goes out as JSON and is not kept (bug log API-1)", async () => {
+    const app = await NestFactory.create(XmlTilesModule, { logger: false });
+    app.useGlobalFilters(new ApiMessageFilter(app.get(HttpAdapterHost).httpAdapter));
+    await app.init();
+    try {
+      const r = await request(app.getHttpServer()).get("/tiles/down");
+      expect(r.status).toBe(502);
+      expect(r.headers["content-type"]).toBe("application/json; charset=utf-8");
+      expect(r.headers["cache-control"]).toBe("no-store");
+      expect(r.body.message).toBe("OpenStreetMap streets are unavailable right now");
+    } finally {
+      await app.close();
+    }
   });
 });
