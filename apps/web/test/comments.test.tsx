@@ -142,7 +142,12 @@ describe("comments on objects", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Comment" }));
     await screen.findByText("Needs a lift");
-    expect(api.add).toHaveBeenCalledWith({ objectType: "station", objectId: "7", body: "Needs a lift" });
+    expect(api.add).toHaveBeenCalledWith({
+      objectType: "station",
+      objectId: "7",
+      body: "Needs a lift",
+      requestKey: expect.any(String),
+    });
 
     fireEvent.click(screen.getByRole("button", { name: "Reply" }));
     fireEvent.change(screen.getByPlaceholderText("Write a reply…"), { target: { value: "Agreed" } });
@@ -153,6 +158,7 @@ describe("comments on objects", () => {
       objectId: "7",
       body: "Agreed",
       parentId: "new1",
+      requestKey: expect.any(String),
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Resolve" }));
@@ -199,6 +205,28 @@ describe("comments on objects", () => {
     expect(api.setStatus).toHaveBeenLastCalledWith("c1", "archived");
   });
 
+  it("sends a draft again with the same key after a lost answer, and a new draft with a new key", async () => {
+    const api = fakeApi([]);
+    setup(api);
+    await screen.findByText("No comments yet.");
+    const box = screen.getByPlaceholderText("Write a comment…");
+    fireEvent.change(box, { target: { value: "Needs a lift" } });
+    const add = vi.mocked(api.add);
+    add.mockRejectedValueOnce(new Error("Load failed"));
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() => expect(api.add).toHaveBeenCalledTimes(1));
+    // The text stays, and sending it again uses the same key, so the server gives back what it may have saved.
+    await waitFor(() => expect((box as HTMLTextAreaElement).value).toBe("Needs a lift"));
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() => expect((box as HTMLTextAreaElement).value).toBe(""));
+    fireEvent.change(box, { target: { value: "Needs a lift" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() => expect(api.add).toHaveBeenCalledTimes(3));
+    const keys = add.mock.calls.map((c) => c[0].requestKey);
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
+  });
+
   it("suggests people and agents after @ and sends who is mentioned", async () => {
     const api = fakeApi([]);
     setup(api);
@@ -215,6 +243,7 @@ describe("comments on objects", () => {
         objectId: "7",
         body: "Please check @Claude and @Carol",
         mentions: { people: ["u2"], agents: ["a1"] },
+        requestKey: expect.any(String),
       }),
     );
   });
@@ -296,7 +325,12 @@ describe("comments panel for Commenters and Viewers", () => {
     fireEvent.change(screen.getByPlaceholderText("Write a comment…"), { target: { value: "Add a shelter" } });
     fireEvent.click(screen.getByRole("button", { name: "Comment" }));
     await waitFor(() =>
-      expect(api.add).toHaveBeenCalledWith({ objectType: "station", objectId: "1", body: "Add a shelter" }),
+      expect(api.add).toHaveBeenCalledWith({
+        objectType: "station",
+        objectId: "1",
+        body: "Add a shelter",
+        requestKey: expect.any(String),
+      }),
     );
   });
 });
