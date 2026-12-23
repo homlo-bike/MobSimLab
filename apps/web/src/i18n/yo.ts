@@ -284,6 +284,9 @@ export const yo: Messages = {
   "project.publicNote": "Iṣẹ́ àkànṣe gbogbo ènìyàn. Dátà máàpù © àwọn olùkópa OpenStreetMap, ODbL.",
   "project.notFound": "A kò rí iṣẹ́ àkànṣe náà",
   "project.notFoundHint": "Ó lè jẹ́ pé a ti pa á rẹ́, tàbí o kò ní ààyè mọ́.",
+  "create.phone.title": "Iboju to tobi ju nilo",
+  "create.phone.hint":
+    "Yiya ati ṣiṣatunkọ ko si lori foonu. Ṣii iṣẹ akanṣe yii lori tabulẹti tabi kọmputa lati lo Ṣẹ̀dá.",
   "project.toHome": "Padà sí àwọn iṣẹ́ àkànṣe",
 
   "save.saved": "A ti tọ́jú",

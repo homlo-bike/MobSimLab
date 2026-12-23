@@ -278,6 +278,8 @@ export const zh: Messages = {
   "project.publicNote": "公开项目。地图数据 © OpenStreetMap 贡献者，ODbL。",
   "project.notFound": "找不到项目",
   "project.notFoundHint": "它可能已被删除，或者你已不再拥有访问权限。",
+  "create.phone.title": "需要更大的屏幕",
+  "create.phone.hint": "手机上无法绘制和编辑。请在平板电脑或计算机上打开此项目以使用“创建”。",
   "project.toHome": "返回项目",
 
   "save.saved": "已保存",

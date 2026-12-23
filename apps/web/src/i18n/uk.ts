@@ -287,6 +287,9 @@ export const uk: Messages = {
   "project.publicNote": "Публічний проєкт. Дані карти © учасники OpenStreetMap, ODbL.",
   "project.notFound": "Проєкт не знайдено",
   "project.notFoundHint": "Можливо, його видалено або у вас більше немає доступу.",
+  "create.phone.title": "Потрібен більший екран",
+  "create.phone.hint":
+    "Малювання та редагування недоступні на телефонах. Відкрийте цей проєкт на планшеті або комп’ютері, щоб відкрити «Створення».",
   "project.toHome": "Назад до проєктів",
 
   "save.saved": "Збережено",

@@ -279,6 +279,8 @@ export const am: Messages = {
   "project.publicNote": "የሕዝብ ፕሮጀክት። የካርታ ውሂብ © የOpenStreetMap አበርካቾች፣ ODbL።",
   "project.notFound": "ፕሮጀክቱ አልተገኘም",
   "project.notFoundHint": "ተሰርዞ ሊሆን ይችላል፣ ወይም ከእንግዲህ መዳረሻ የለዎትም።",
+  "create.phone.title": "ትልቅ ስክሪን ያስፈልጋል",
+  "create.phone.hint": "በስልክ ላይ መሳል እና ማስተካከል አይገኙም። ፍጠርን ለመጠቀም ይህን ፕሮጀክት በታብሌት ወይም በኮምፒውተር ይክፈቱ።",
   "project.toHome": "ወደ ፕሮጀክቶች ተመለስ",
 
   "save.saved": "ተቀምጧል",

@@ -288,6 +288,9 @@ export const nl: Messages = {
   "project.publicNote": "Openbaar project. Kaartgegevens © OpenStreetMap-bijdragers, ODbL.",
   "project.notFound": "Project niet gevonden",
   "project.notFoundHint": "Het is misschien verwijderd, of je hebt geen toegang meer.",
+  "create.phone.title": "Groter scherm nodig",
+  "create.phone.hint":
+    "Tekenen en bewerken zijn niet beschikbaar op telefoons. Open dit project op een tablet of computer om Maken te gebruiken.",
   "project.toHome": "Terug naar projecten",
 
   "save.saved": "Opgeslagen",
