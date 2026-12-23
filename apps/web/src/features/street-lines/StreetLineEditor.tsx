@@ -1,4 +1,4 @@
-import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { activeLanguage, tNow, useI18n } from "../../i18n/i18n";
@@ -6,11 +6,6 @@ import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
 import { LinePanel, type PanelActions, type StopBuild } from "./LinePanel";
-import { HIT_LAYER, OTHERS_HIT_LAYER } from "./mapLayers";
-import { depotElement, pointElement } from "./markers";
-import { STOP_RULES } from "../../map/stopRules";
-import { useZoomAtLeast } from "../../map/useZoomAtLeast";
-import { byTouch, hitBox, type MapPress, onMapPress } from "../../map/mapPress";
 import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
@@ -30,7 +25,7 @@ import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
 import { type LaneEngineLoader, loadLaneEngine } from "../street-setup/lanes";
 
 import type { StreetLineInput } from "../journey-planner/network";
-import { AUTO_DEPOT, depotGates, type FitProblem, lineVehicle } from "../depots/model";
+import { AUTO_DEPOT, depotGates, lineVehicle } from "../depots/model";
 import type { SavedDepot } from "../depots/types";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { DEFAULT_DELAYS } from "../street-setup/model";
@@ -38,7 +33,6 @@ import { publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
 import {
   buildOf,
-  DEPOT_HIT_LAYER,
   EMPTY_VIEW,
   HINTS,
   MAIN_BATCH,
@@ -55,7 +49,7 @@ import { useStreetMapLayers } from "./useStreetMapLayers";
 import { useStreetChecks } from "./useStreetChecks";
 import { depotProblem, useStreetDepots } from "./useStreetDepots";
 import { useStreetStops } from "./useStreetStops";
-import { snappedOr } from "../other-projects/snap";
+import { useStreetPicking } from "./useStreetPicking";
 import type {
   CorridorTiles,
   DelayShares,
@@ -64,7 +58,6 @@ import type {
   JunctionTiming,
   JunctionWaits,
   LineView,
-  LonLat,
   RoutingRules,
   StreetEngine,
   TileFetcher,
@@ -73,8 +66,7 @@ import type {
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine, type ConsoleKind, useMessageConsole } from "../../shell/messageConsole";
-import { typingKey } from "../../shell/typing";
-import { MAP_CURSOR, setMapCursor, useCursorOwner, useMapCursor } from "../../map/mapCursor";
+import { useCursorOwner } from "../../map/mapCursor";
 
 interface Props {
   /** The map to draw on; `null` until the map has loaded. */
@@ -807,187 +799,29 @@ export function StreetLineEditor({
     lineId: initial?.id,
   });
 
-  // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
-  const depotLookup = {
-    find: (id: string) => depots.find((d) => d.id === id),
-    fit: (d: SavedDepot): FitProblem => depotProblem(d, profile, vehicle),
-  };
-  const latestDepots = useRef(depotLookup);
-  latestDepots.current = depotLookup;
-
-  const pickLine = useRef(onPickLine);
-  pickLine.current = onPickLine;
-
-  // Map clicks: add or insert a point, place the depot, or clear the selection.
-  useEffect(() => {
-    if (!map) return;
-    const onClick = (ev: MapMouseEvent) => {
-      const { tool: t, view: v } = latest.current;
-      if (!engine.current) return;
-      const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
-      // A click on one of the project's depots (with the select or add tool) makes it the line's depot, when the
-      // line's vehicle fits it.
-      if ((t === "select" || t === "add") && map.getLayer(DEPOT_HIT_LAYER)) {
-        const { x, y } = ev.point;
-        const hit = map.queryRenderedFeatures(
-          [
-            [x - 2, y - 2],
-            [x + 2, y + 2],
-          ],
-          { layers: [DEPOT_HIT_LAYER] },
-        )[0]?.properties?.depot;
-        const d = typeof hit === "string" ? latestDepots.current.find(hit) : undefined;
-        if (d) {
-          const problem = latestDepots.current.fit(d);
-          if (problem) setNote(`${d.name}: ${tNow(problem)}`, "warning");
-          else {
-            setDepotAuto(false);
-            setDepotId(d.id);
-            setNote(`${tNow("depot.line.depot")}: ${d.name}`);
-          }
-          return;
-        }
-      }
-      if (t === "depot") {
-        // A depot gate placed on the map is the line's own depot, in place of a shared one.
-        setDepotAuto(false);
-        setDepotId(null);
-        run((e) => e.setDepot(at));
-        setTool("select");
-      } else if (t === "add") {
-        const box = hitBox(ev, 6);
-        const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
-        const hit = hits[0]?.properties?.index;
-        const seq = hit === undefined ? v.points.length : Number(hit) + 1;
-        // Close to a stop or station of another project shown on the map: onto it.
-        const placed = snappedOr(map, at);
-        run((e) => e.insertPoint(seq, placed, "via"));
-      } else if (t === "select") {
-        // Another line under the click: edit that one.
-        const box = hitBox(ev, 4);
-        const other = map.getLayer(OTHERS_HIT_LAYER)
-          ? map.queryRenderedFeatures(box, { layers: [OTHERS_HIT_LAYER] })[0]?.properties?.line
-          : null;
-        if (typeof other === "string" && pickLine.current) pickLine.current(other);
-        else setSelected(null);
-      }
-    };
-    // Select: press on the line and drag to pull a new via point out of it (the map does not pan meanwhile), with
-    // a mouse or a finger.
-    let pull: { seq: number; x: number; y: number; touch: boolean } | null = null;
-    const onDown = (ev: MapPress) => {
-      if (latest.current.tool !== "select" || !map.getLayer(HIT_LAYER)) return;
-      // A press on a point's marker drags that point. Every point sits on the line, so without this the release
-      // would also pull a new via point out of the leg under it (or out of a leg on the other carriageway).
-      const target = ev.originalEvent?.target;
-      if (target instanceof Element && target.closest(".maplibregl-marker")) return;
-      const hit = map.queryRenderedFeatures(hitBox(ev, 3), { layers: [HIT_LAYER] })[0]?.properties?.index;
-      if (hit === undefined) return;
-      const touch = byTouch(ev);
-      pull = { seq: Number(hit) + 1, x: ev.point.x, y: ev.point.y, touch };
-      map.dragPan.disable();
-      // A finger's pan has already been offered the press: this keeps it from starting.
-      if (touch) ev.preventDefault();
-    };
-    const endPull = () => {
-      pull = null;
-      map.dragPan.enable();
-    };
-    const onUp = (ev: MapPress) => {
-      if (!pull) return;
-      const p = pull;
-      endPull();
-      // A finger wobbles more than a mouse: a shorter move than this is a tap, which selects as a click does.
-      if (Math.hypot(ev.point.x - p.x, ev.point.y - p.y) < (p.touch ? 10 : 5)) return;
-      run((e) => e.insertPoint(p.seq, [ev.lngLat.lng, ev.lngLat.lat], "via"));
-    };
-    // Lines that can be clicked or pulled show a pointer.
-    const onHover = (ev: MapMouseEvent) => {
-      if (pull) return;
-      if (latest.current.tool !== "select") return setMapCursor(map, hoverOwner, "hover", null);
-      const layers = [HIT_LAYER, OTHERS_HIT_LAYER].filter((l) => map.getLayer(l));
-      const { x, y } = ev.point;
-      const over = layers.length
-        ? map.queryRenderedFeatures(
-            [
-              [x - 3, y - 3],
-              [x + 3, y + 3],
-            ],
-            { layers },
-          ).length > 0
-        : false;
-      setMapCursor(map, hoverOwner, "hover", over ? MAP_CURSOR.pointer : null);
-    };
-    map.on("click", onClick);
-    const stopPress = onMapPress(map, { down: onDown, up: onUp, cancel: () => pull && endPull() });
-    map.on("mousemove", onHover);
-    return () => {
-      map.off("click", onClick);
-      stopPress();
-      map.off("mousemove", onHover);
-      setMapCursor(map, hoverOwner, "hover", null);
-    };
-  }, [map, run, setNote, hoverOwner]);
-
-  useMapCursor(map, "tool", tool === "add" || tool === "depot" ? MAP_CURSOR.pin : null);
-
-  // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
-  const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
-  useEffect(() => {
-    if (!map) return;
-    const draggable = tool === "select" || tool === "add";
-    const markers: Marker[] = view.points.map((p) => {
-      const el = pointElement(p, color, p.id === selected, !full && p.id !== selected);
-      el.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        setSelected(p.id);
-      });
-      const m = new Marker({ element: el, draggable }).setLngLat(p.lonlat).addTo(map);
-      m.on("dragend", () => {
-        const { lng, lat } = m.getLngLat();
-        // A stop dropped close to a stop or station of another project shown on the map goes onto it.
-        const to: LonLat = p.kind === "via" ? [lng, lat] : snappedOr(map, [lng, lat]);
-        run((e) => e.movePoint(p.id, to));
-        setSelected(p.id);
-      });
-      return m;
-    });
-    if (view.depot) {
-      // A shared depot's gates move in the depot tool only.
-      const m = new Marker({ element: depotElement(), draggable: draggable && !depotId })
-        .setLngLat(view.depot)
-        .addTo(map);
-      m.on("dragend", () => {
-        const { lng, lat } = m.getLngLat();
-        run((e) => e.setDepot([lng, lat]));
-      });
-      markers.push(m);
-    }
-    return () => markers.forEach((m) => m.remove());
-  }, [map, view, selected, color, tool, run, depotId, full]);
-
-  // Keyboard: V, P and D pick tools; Delete removes the selected point; Escape stops what is going on.
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (typingKey(ev)) return;
-      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-      const sel = latest.current.selected;
-      const key = ev.key.toLowerCase();
-      if (key === "v") setTool("select");
-      else if (key === "p") setTool("add");
-      else if (key === "d") pickTool("depot");
-      else if ((ev.key === "Delete" || ev.key === "Backspace") && sel !== null) {
-        run((e) => e.deletePoint(sel));
-        setSelected(null);
-      } else if (ev.key === "Escape") {
-        // First stop what is going on (adding points, placing the depot), then clear the selection.
-        if (latest.current.tool !== "select") setTool("select");
-        else setSelected(null);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [run, pickTool]);
+  // Map clicks, pulling a via point out of the line, the pointer, the point and depot markers, and the keyboard.
+  useStreetPicking({
+    map,
+    engine,
+    latest,
+    run,
+    setNote,
+    hoverOwner,
+    tool,
+    setTool,
+    pickTool,
+    view,
+    selected,
+    setSelected,
+    color,
+    depots,
+    profile,
+    vehicle,
+    depotId,
+    setDepotId,
+    setDepotAuto,
+    onPickLine,
+  });
 
   // Other tools see this line's stops, so a station drawn next to one takes its name.
   useEffect(() => publishPlaces("street", stopPlaces(view)), [view]);
