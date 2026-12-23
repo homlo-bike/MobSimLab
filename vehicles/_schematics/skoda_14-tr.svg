@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11340 3410">
+<title>Škoda 14 Tr (14 Tr 08/6, second-hand)</title>
+<defs><clipPath id="skoda_14-tr-c0"><path d="M90,3060 L0,2960 L0,600 C0,480 60,420 200,420 L11120,420 C11260,430 11320,500 11330,620 L11340,2960 L11260,3060 Z"/></clipPath></defs>
+<rect x="3900" y="360" width="6400" height="60" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="6100" y="300" width="2700" height="60" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="5600" y="280" width="400" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="200" y="240" width="250" height="180" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<line x1="5800" y1="280" x2="120" y2="150" stroke="#222222" stroke-width="90"/>
+<line x1="5800" y1="280" x2="120" y2="150" stroke="#9aa0a6" stroke-width="45"/>
+<line x1="5800" y1="240" x2="120" y2="70" stroke="#222222" stroke-width="90"/>
+<line x1="5800" y1="240" x2="120" y2="70" stroke="#9aa0a6" stroke-width="45"/>
+<rect x="40" y="40" width="200" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<g clip-path="url(#skoda_14-tr-c0)">
+<rect x="-50" y="380" width="11440" height="2730" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="1700" width="11440" height="100" fill="#5b6670"/>
+<rect x="-50" y="2880" width="11440" height="180" fill="#5b6670"/>
+<rect x="11150" y="560" width="250" height="1100" fill="#1f2a36"/>
+<rect x="-50" y="600" width="200" height="1000" fill="#1f2a36"/>
+</g>
+<path d="M2720,3060 A600,600 0 0 1 3920,3060 Z" fill="#1b1b1b"/>
+<path d="M8140,3060 A600,600 0 0 1 9340,3060 Z" fill="#1b1b1b"/>
+<circle cx="3320" cy="2890" r="510" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="3320" cy="2890" r="280" fill="#8a8a8a"/>
+<circle cx="3320" cy="2890" r="100" fill="#3a3a3a"/>
+<circle cx="8740" cy="2890" r="510" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8740" cy="2890" r="280" fill="#8a8a8a"/>
+<circle cx="8740" cy="2890" r="100" fill="#3a3a3a"/>
+<rect x="2450" y="610" width="1300" height="1050" fill="#1f2a36"/>
+<rect x="3900" y="610" width="1250" height="1050" fill="#1f2a36"/>
+<rect x="6650" y="610" width="1300" height="1050" fill="#1f2a36"/>
+<rect x="8100" y="610" width="1550" height="1050" fill="#1f2a36"/>
+<rect x="300" y="610" width="650" height="1050" fill="#1f2a36"/>
+<path d="M2450,900 L3750,900 M3900,900 L5150,900 M6650,900 L7950,900 M8100,900 L9650,900 M300,900 L950,900" fill="none" stroke="#e8eaed" stroke-width="50" class="line-colour-stroke"/>
+<rect x="1100" y="560" width="1200" height="2500" fill="#3a4656"/>
+<rect x="1120" y="580" width="560" height="2460" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1720" y="580" width="560" height="2460" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1180" y="640" width="440" height="1000" fill="#1f2a36"/>
+<rect x="1780" y="640" width="440" height="1000" fill="#1f2a36"/>
+<line x1="1700" y1="560" x2="1700" y2="3060" stroke="#111111" stroke-width="25"/>
+<rect x="1100" y="2660" width="1200" height="40" fill="#e8b400"/>
+<rect x="5300" y="560" width="1200" height="2500" fill="#3a4656"/>
+<rect x="5320" y="580" width="560" height="2460" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5920" y="580" width="560" height="2460" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5380" y="640" width="440" height="1000" fill="#1f2a36"/>
+<rect x="5980" y="640" width="440" height="1000" fill="#1f2a36"/>
+<line x1="5900" y1="560" x2="5900" y2="3060" stroke="#111111" stroke-width="25"/>
+<rect x="5300" y="2660" width="1200" height="40" fill="#e8b400"/>
+<rect x="9800" y="560" width="1200" height="2500" fill="#3a4656"/>
+<rect x="9820" y="580" width="560" height="2460" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10420" y="580" width="560" height="2460" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9880" y="640" width="440" height="1000" fill="#1f2a36"/>
+<rect x="10480" y="640" width="440" height="1000" fill="#1f2a36"/>
+<line x1="10400" y1="560" x2="10400" y2="3060" stroke="#111111" stroke-width="25"/>
+<rect x="9800" y="2660" width="1200" height="40" fill="#e8b400"/>
+<rect x="11230" y="2550" width="110" height="180" fill="#cfd4d9"/>
+<path d="M90,3060 L0,2960 L0,600 C0,480 60,420 200,420 L11120,420 C11260,430 11320,500 11330,620 L11340,2960 L11260,3060 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</svg>

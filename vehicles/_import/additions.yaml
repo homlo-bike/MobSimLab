@@ -1050,68 +1050,16 @@ alstom-citadis-502-luas:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-crrc-sifang-foshan-low-floor-tram:
-- field: seats
-  value: 60
-  unit: count
-  basis: educated-guess
-  low: 45
-  high: 75
-  rationale: No published figure; estimated for a 35.2 m low-floor tram with 380 places.
-  source: *id001
-- field: energySource
-  value: supercapacitor
-  basis: educated-guess
-  source: *id001
-  rationale: Foshan's CRRC trams are reported to run catenary-free on supercapacitors charged at stops; not confirmed
-    for this vehicle.
-- field: onboardEnergy
-  value: supercapacitor
-  basis: educated-guess
-  source: *id001
-  rationale: Supercapacitor energy storage charged at stops (opportunity charging).
-- field: consist.cars
-  value: 3
-  unit: count
-  basis: documented
-  rationale: The Foshan Nanhai line is operated by 16 three-section, 35.2 m CRRC Sifang trams, matching the 35.2
-    m x 2.65 m ATC tram rolled out in 2017 for Foshan; the 2017 report itself gives no section count.
-  source:
-    url: https://www.railwaygazette.com/urban-rail/foshan-tram-line-extended/63076.article
-    title: Foshan tram line extended
-    publisher: Railway Gazette International (Metro Report International)
-    accessed: '2026-12-22'
-    kind: secondary
-    checked_via: direct
-- field: trackGauge
-  value: 1435
+ckd-tatra-t3:
+- field: floorHeight
+  value: 900
   unit: mm
-  basis: documented
-  rationale: No manufacturer or operator figure found; standard gauge of the Nanhai Tram Line 1 on which the 35.2
-    m Sifang trams run.
-  source:
-    url: https://en.wikipedia.org/wiki/Line_1_(Nanhai_Tram)
-    title: Line 1 (Nanhai Tram)
-    publisher: Wikipedia
-    accessed: '2026-12-22'
-    kind: secondary
-    checked_via: direct
-- field: weightEmpty
-  value: 53.3
-  unit: t
   basis: educated-guess
-  low: 41.6
-  high: 67.2
-  rationale: 'Estimate: mean empty mass per metre of length of 19 catalogue trams and light rail vehicles (Bombardier
-    Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 1.60,
-    Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29, Siemens Combino (D2 class) 1.18, Siemens
-    Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar / Tacoma Link) 1.43, Škoda 15T ForCity Alfa
-    (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28, Vossloh Citylink (VBK NET 2012) 1.56, Siemens
-    S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra Short (UTA TRAX) 1.76, Siemens S700 (Metro
-    Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley) 1.77, Stadler Citylink (MÁV Szeged–Hódmezővásárhely
-    (electric/diesel)) 1.91, Vossloh Citylink (Chemnitz (electric/diesel)) 1.79, Vossloh Citylink (Sheffield Class
-    399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro do Porto) 1.49) times this vehicle''s
-    35.2 m; the range uses the lowest and highest of them.'
+  low: 850
+  high: 970
+  rationale: 'Estimate: not published. The T3 is a high-floor car entered by two steps; the catalogue''s high-floor
+    trams have floors of 880 mm (Duewag GT6, Düsseldorf) and 970 mm (Stadler DT 8); the range runs from a little
+    below the GT6 to the DT 8.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1121,27 +1069,29 @@ crrc-sifang-foshan-low-floor-tram:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: power
-  value: 647
-  unit: kW
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: One 14.0 m body on two bogies 6.4 m apart (German Wikipedia), centred on the body as photos of the
+    car show, so the bogie centres sit 3.8 m and 10.2 m from the front.
+  value:
+  - {length: 14.0, wheels: [3.8, 10.2]}
+  source:
+    url: https://de.wikipedia.org/wiki/Tatra_T3
+    title: Tatra T3
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+duewag-gt6-duesseldorf:
+- field: height
+  value: 3.3
+  unit: m
   basis: educated-guess
-  low: 391
-  high: 936
-  rationale: 'Estimate: mean traction power per metre of length of 29 catalogue trams and light rail vehicles (Bombardier
-    Flexity Berlin (GT8-08ZR (long, bidirectional)) 14.80, PESA Swing (120Na Warsaw) 13.94, Siemens Avenio (Munich
-    TZ 4-car) 16.28, Siemens Combino (D1 class) 19.96, Siemens Combino (D2 class) 13.40, Siemens Combino Supra (NF12B
-    Budapest) 14.82, Škoda 10 T (Portland Streetcar / Tacoma Link) 17.88, Škoda 15T ForCity Alfa (Prague) 23.75,
-    Stadler Citylink (VBK (VDV TramTrain, 3-car)) 13.44, Stadler Tramlink (BLT Basel 7-section) 13.58, Stadler Variobahn
-    (London Tramlink (Croydon)) 11.12, Vossloh Citylink (VBK NET 2012) 13.44, Siemens S70 (Metro Transit Minneapolis/St.
-    Paul) 18.09, Siemens S70 Ultra Short (UTA TRAX) 20.96, Siemens S700 (Metro Transit Minneapolis/St. Paul) 18.09,
-    Siemens S700 (San Diego MTS Trolley) 20.97, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 20.16, Stadler Citylink
-    (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 15.59, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV
-    TramTrain, 3-car)) 20.16, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 20.16, Stadler Citylink (Schiene
-    Salzburg (VDV TramTrain, 3-car)) 20.16, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 20.16, Stadler
-    DT 8 (DT 8.16) 26.59, Stadler DT 8 (DT 8.16 double traction (2 units)) 26.59, Vossloh Citylink (Chemnitz (electric/diesel))
-    15.29, Vossloh Citylink (Sheffield Class 399) 23.39, Vossloh Citylink (FGV Alicante 4100 series) 22.70, Vossloh
-    Citylink (SFM Mallorca) 22.70, CAF Urbos 3 (Budapest 9-module) 15.00) times this vehicle''s 35.2 m; the range
-    uses the lowest and highest of them.'
+  low: 3.05
+  high: 3.45
+  rationale: 'Estimate: not published. Roof height with the pantograph lowered of a 1950s high-floor articulated
+    tram, between the catalogue''s ČKD Tatra T3 (3.05 m) and Bombardier Flexity Berlin (3.45 m).'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1152,54 +1102,73 @@ crrc-sifang-foshan-low-floor-tram:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: doorsPerSide
-  value: 5
+  value: 3
   unit: count
-  basis: educated-guess
-  low: 4
-  high: 8
-  rationale: 'Estimate: mean doors per side per metre of length of 29 catalogue trams and light rail vehicles (Alstom
-    Citadis 401 (Luas Red Line (4000 class)) 0.172, Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.123,
-    Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 0.132, Siemens Avenio (Munich TZ 4-car) 0.217, Siemens Combino
-    (D1 class) 0.150, Siemens Combino (D2 class) 0.134, Siemens Combino Supra (NF12B Budapest) 0.148, Škoda 10 T
-    (Portland Streetcar / Tacoma Link) 0.149, Škoda 15T ForCity Alfa (Prague) 0.191, Stadler Citylink (VBK (VDV
-    TramTrain, 3-car)) 0.134, Stadler Tramlink (BLT Basel 7-section) 0.158, Stadler Variobahn (London Tramlink (Croydon))
-    0.124, Vossloh Citylink (VBK NET 2012) 0.134, Siemens S70 (Metro Transit Minneapolis/St. Paul) 0.139, Siemens
-    S70 Ultra Short (UTA TRAX) 0.161, Siemens S700 (Metro Transit Minneapolis/St. Paul) 0.139, Siemens S700 (San
-    Diego MTS Trolley) 0.161, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (MÁV Szeged–Hódmezővásárhely
-    (electric/diesel)) 0.108, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 0.108, Stadler
-    Citylink (Saarbahn (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car))
-    0.108, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 0.108, Stadler DT 8 (DT 8.16) 0.102, Stadler DT
-    8 (DT 8.16 double traction (2 units)) 0.102, Vossloh Citylink (Chemnitz (electric/diesel)) 0.105, Vossloh Citylink
-    (Sheffield Class 399) 0.108, Vossloh Citylink (SFM Mallorca) 0.108, CRRC Class CT (Metro do Porto) 0.200) times
-    this vehicle''s 35.2 m; the range uses the lowest and highest of them.'
+  basis: documented
+  rationale: Counted on a door-side photo of Düsseldorf GT6 car 2432 in this Commons category, which shows three
+    double folding doors per side, one behind the cab, one ahead of the joint and one behind the joint, and none
+    at the rear end.
   source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
+    url: https://commons.wikimedia.org/wiki/Category:Düwag_GT6_in_Düsseldorf
+    title: Düwag GT6 in Düsseldorf
+    publisher: Wikimedia Commons
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
+    note: Photos of the cars, used for the door and window layout.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: B'2'B' (German Wikipedia) means a motor bogie under each end and a trailer bogie shared by both
+    sections under the joint. The 19.1 m length split into two equal 9.3 m bodies with a 0.5 m joint; the
+    motor bogie centres are estimated at 2.5 m from each end from photos, as no drawing was found.
+  value:
+  - {length: 9.3, wheels: [2.5], joint: jacobs}
+  - {length: 9.3, wheels: [6.8]}
+  source:
+    url: https://de.wikipedia.org/wiki/Rheinbahn_GT6
+    title: Rheinbahn GT6
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+skoda-14-tr:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 5.42 m apart (imhd.sk); the front overhang of about 2.6 m, which leaves room for the front
+    door ahead of the front axle, is read off side photos against the 11.34 m length, giving a 3.32 m rear
+    overhang.
+  value:
+  - {length: 11.34, wheels: [2.6, 8.02]}
+  source:
+    url: https://imhd.sk/ba/vehicle-type-description/33/Skoda-14-Tr
+    title: Škoda 14 Tr – vehicle type description
+    publisher: imhd.sk (Bratislava public transport information site)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+trolza-5265-megapolis:
+- field: supplySystems
+  value:
+  - trolley-600v-dc
+  basis: documented
+  rationale: The Russian Wikipedia infobox gives an operating voltage of 550 V, the nominal of Russian and Ukrainian
+    trolleybus networks, which are fed at 600 V DC; recorded as the 600 V DC twin-wire system.
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+    title: Тролза-5265 «Мегаполис»
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: floorHeight
-  value: 356
+  value: 330
   unit: mm
   basis: educated-guess
-  low: 300
-  high: 970
-  rationale: 'Estimate: median floor height of 27 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas
-    Red Line (4000 class)) 350, Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 355, PESA Swing (120Na
-    Warsaw) 350, Siemens Avenio (Munich TZ 4-car) 300, Siemens Combino (D1 class) 300, Siemens Combino (D2 class)
-    300, Siemens Combino Supra (NF12B Budapest) 350, Škoda 10 T (Portland Streetcar / Tacoma Link) 350, Škoda 15T
-    ForCity Alfa (Prague) 350, Stadler Citylink (VBK (VDV TramTrain, 3-car)) 400, Stadler Tramlink (BLT Basel 7-section)
-    400, Stadler Variobahn (London Tramlink (Croydon)) 385, Vossloh Citylink (VBK NET 2012) 345, Siemens S70 (Metro
-    Transit Minneapolis/St. Paul) 356, Siemens S70 Ultra Short (UTA TRAX) 356, Siemens S700 (Metro Transit Minneapolis/St.
-    Paul) 356, Siemens S700 (San Diego MTS Trolley) 356, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 550, Stadler
-    Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 600, Stadler Citylink (Saarbahn (VDV TramTrain,
-    3-car)) 380, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) 400, Stadler Citylink (Schiene OÖ (VDV
-    TramTrain, 3-car)) 600, Stadler DT 8 (DT 8.16) 970, Stadler DT 8 (DT 8.16 double traction (2 units)) 970, Vossloh
-    Citylink (Chemnitz (electric/diesel)) 435, Vossloh Citylink (Sheffield Class 399) 425, Vossloh Citylink (SFM
-    Mallorca) 360); the range is the lowest and highest of them.'
+  low: 320
+  high: 360
+  rationale: 'Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The source says only that the floor is low and step-free along the whole saloon.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1209,25 +1178,28 @@ crrc-sifang-foshan-low-floor-tram:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: height
-  value: 3.713
+- field: consist.sections
   unit: m
+  basis: documented
+  rationale: Two axles 5.9 m apart (Russian Wikipedia); the 2.65 m front overhang, with the front door ahead of the
+    front axle and the rear door behind the rear axle, is read off side photos against the 11.7 m length.
+  value:
+  - {length: 11.7, wheels: [2.65, 8.55]}
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+    title: Тролза-5265 «Мегаполис»
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+yutong-zk5120c:
+- field: floorHeight
+  value: 330
+  unit: mm
   basis: educated-guess
-  low: 3.4
-  high: 3.9
-  rationale: 'Estimate: mean height of 27 catalogue trams and light rail vehicles (Bombardier Flexity Berlin (GT8-08ZR
-    (long, bidirectional)) 3.45, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 3.84, PESA Swing (120Na Warsaw)
-    3.4, Siemens Combino (D1 class) 3.65, Siemens Combino (D2 class) 3.53, Siemens Combino Supra (NF12B Budapest)
-    3.562, Škoda 10 T (Portland Streetcar / Tacoma Link) 3.44, Škoda 15T ForCity Alfa (Prague) 3.6, Stadler Citylink
-    (VBK (VDV TramTrain, 3-car)) 3.9, Stadler Tramlink (BLT Basel 7-section) 3.61, Stadler Variobahn (London Tramlink
-    (Croydon)) 3.535, Vossloh Citylink (VBK NET 2012) 3.655, Siemens S70 (Metro Transit Minneapolis/St. Paul) 3.87,
-    Siemens S70 Ultra Short (UTA TRAX) 3.75, Siemens S700 (Metro Transit Minneapolis/St. Paul) 3.87, Siemens S700
-    (San Diego MTS Trolley) 3.755, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (MÁV Szeged–Hódmezővásárhely
-    (electric/diesel)) 3.8, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 3.9, Stadler
-    Citylink (Saarbahn (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) 3.9,
-    Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 3.9, Stadler DT 8 (DT 8.16) 3.715, Stadler DT 8 (DT 8.16
-    double traction (2 units)) 3.715, Vossloh Citylink (Chemnitz (electric/diesel)) 3.845, Vossloh Citylink (Sheffield
-    Class 399) 3.6, Vossloh Citylink (SFM Mallorca) 3.67); the range is the lowest and highest of them.'
+  low: 320
+  high: 360
+  rationale: 'Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The maker''s sheet says only low floor.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1237,48 +1209,37 @@ crrc-sifang-foshan-low-floor-tram:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: maxAcceleration
-  value: 1.16
-  unit: m/s2
-  basis: educated-guess
-  low: 0.6
-  high: 1.34
-  rationale: 'Estimate: mean starting acceleration of 10 catalogue trams and light rail vehicles (Bombardier Flexity
-    Berlin (GT8-08ZR (long, bidirectional)) 0.65, Siemens Combino (D1 class) 1.3, Siemens Combino (D2 class) 1.3,
-    Vossloh Citylink (VBK NET 2012) 0.6, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.34, Siemens S70 Ultra
-    Short (UTA TRAX) 1.34, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.34, Siemens S700 (San Diego MTS Trolley)
-    1.34, Vossloh Citylink (Sheffield Class 399) 1.15, Vossloh Citylink (SFM Mallorca) 1.2); the range is the lowest
-    and highest of them.'
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 6.1 m apart (maker's sheet); the 2.6 m front overhang with the front door ahead of the front
+    axle is read off side photos of the Mexico City cars against the 12.07 m length.
+  value:
+  - {length: 12.07, wheels: [2.6, 8.7]}
   source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
+    url: https://www.yutong.mx/products/ZK5120C-param.shtml
+    title: ZK5120C – especificaciones
+    publisher: Yutong México
     accessed: '2026-12-23'
-    kind: secondary
+    kind: primary
     checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
-- field: wheelchairSpaces
-  value: 2
-  unit: count
+- field: weightEmpty
+  value: 12.4
+  low: 12.0
+  high: 12.9
+  unit: t
   basis: educated-guess
-  low: 2
-  high: 4
-  rationale: 'Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis
-    401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra
-    (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul)
-    4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San
-    Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz
-    (electric/diesel)) 2); the range is the lowest and highest of them.'
+  rationale: 'Estimate: Yutong publishes no empty weight, only the 18,400 kg maximum total mass (axles 6,550 + 11,850
+    kg) for 85 passengers. Gross minus a full load of 85 at 70 kg each (5.95 t) gives 12.45 t; at 65 to 75 kg a passenger
+    it is 12.9 to 12.0 t. This is close to the catalogue''s 12 m battery buses (12.35 to 14.0 t).'
   source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
+    url: https://www.yutong.mx/products/ZK5120C-param.shtml
+    title: ZK5120C – especificaciones
+    publisher: Yutong México
     accessed: '2026-12-23'
-    kind: secondary
+    kind: primary
     checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
+    note: The 2025 specification sheet linked there (Descargas) gives the same 18,400 kg and no empty weight.
 crrc-tangshan-porto-ct:
 - field: width
   value: 2.65
