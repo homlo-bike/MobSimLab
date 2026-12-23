@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "その種類の結果はありません。",
   "api.projects.nobody_with_email": "その確認済みメールアドレスでこの MobSimLab にサインインした人はまだいません。メールアドレスを確認するプロバイダーで一度サインインしてもらう必要があります。",
   "api.projects.not_archived": "プロジェクトはアーカイブされていません。",
+  "api.projects.duplicate_running": "このプロジェクトのコピーはすでに作成中です。完了するとプロジェクト一覧に表示されます。",
   "api.projects.nothing_saved": "何も保存されていません。",
   "api.projects.only_members_see_who_access": "アクセスできる人を見られるのはメンバーだけです。",
   "api.projects.owner_cannot_removed": "所有者は削除できません。",

@@ -143,5 +143,16 @@ async function apiError(res: Response, what: string): Promise<Error> {
   } catch {
     // not JSON
   }
-  return new Error(`${what} failed: ${res.status}`);
+  // No JSON answer: most often a reverse proxy's 502/504 page. The status tells callers that the server may still be
+  // working on the request.
+  return Object.assign(new Error(`${what} failed: ${res.status}`), { status: res.status });
+}
+
+/**
+ * Purpose: whether an error is a reverse proxy giving up on a slow request (502, 503 or 504 without the API's
+ * JSON), after which the server may still finish the request.
+ */
+export function proxyGaveUp(err: unknown): boolean {
+  const status = (err as { status?: unknown } | null)?.status;
+  return status === 502 || status === 503 || status === 504;
 }

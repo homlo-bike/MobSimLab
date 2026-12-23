@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "چنین نوع نتیجه‌ای وجود ندارد",
   "api.projects.nobody_with_email": "هنوز کسی با آن نشانی ایمیل تأییدشده وارد این MobSimLab نشده است؛ آن شخص باید یک بار با ارائه‌دهنده‌ای که نشانی ایمیل را تأیید می‌کند وارد شود",
   "api.projects.not_archived": "پروژه بایگانی نشده است",
+  "api.projects.duplicate_running": "یک نسخه از این پروژه در حال ساخت است؛ وقتی آماده شد در پروژه‌های شما نمایش داده می‌شود",
   "api.projects.nothing_saved": "چیزی ذخیره نشد",
   "api.projects.only_members_see_who_access": "فقط اعضا می‌بینند چه کسی دسترسی دارد",
   "api.projects.owner_cannot_removed": "مالک را نمی‌توان حذف کرد",

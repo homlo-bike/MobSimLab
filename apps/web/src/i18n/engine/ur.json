@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "اس قسم کا کوئی نتیجہ نہیں",
   "api.projects.nobody_with_email": "اس تصدیق شدہ ای میل والے کسی شخص نے ابھی تک اس MobSimLab میں سائن اِن نہیں کیا؛ انہیں ایک بار ایسے فراہم کنندہ سے سائن اِن کرنا ہوگا جو ای میل پتوں کی تصدیق کرتا ہو",
   "api.projects.not_archived": "منصوبہ محفوظ شدہ نہیں",
+  "api.projects.duplicate_running": "اس منصوبے کی ایک نقل پہلے ہی بن رہی ہے؛ مکمل ہونے پر یہ آپ کے منصوبوں میں نظر آئے گی",
   "api.projects.nothing_saved": "کچھ محفوظ نہیں ہوا",
   "api.projects.only_members_see_who_access": "صرف اراکین دیکھ سکتے ہیں کہ کس کو رسائی ہے",
   "api.projects.owner_cannot_removed": "مالک کو ہٹایا نہیں جا سکتا",

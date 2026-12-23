@@ -145,6 +145,8 @@ export const API_MESSAGES: Record<string, string> = {
   "api.projects.version_preview_railway_only": "only railway versions can be previewed on the map",
   "api.projects.already_archived": "project is already archived",
   "api.projects.not_archived": "project is not archived",
+  "api.projects.duplicate_running":
+    "a copy of this project is already being made; it shows in your projects when it is done",
   "api.street_network.bbox_water": "bbox must be west,south,east,north and at most {max}° on a side",
   "api.population.draw_area_import":
     "Draw the project area first (Project preferences, Project area): the import covers it",

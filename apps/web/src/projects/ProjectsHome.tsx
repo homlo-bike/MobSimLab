@@ -136,6 +136,8 @@ export function ProjectsHome({
   const [dialog, setDialog] = useState<Dialogs | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
+  /** Projects being copied from this page (see the Duplicate entry). */
+  const copying = useRef(new Set<string>());
   const fileInput = useRef<HTMLInputElement>(null);
 
   /** Open a `.mslab` file as a new project (ADR-0021) and say what, if anything, was left out. */
@@ -296,9 +298,16 @@ export function ProjectsHome({
           "menu.duplicate",
           () =>
             void act(async () => {
-              const copy = await api.duplicate(p.id);
-              setProjects((ps) => [copy, ...(ps ?? [])]);
-              setNotice(t("home.duplicated", { name: copy.name }));
+              // A second click while a large project is still being copied would make a second copy.
+              if (copying.current.has(p.id)) return;
+              copying.current.add(p.id);
+              try {
+                const copy = await api.duplicate(p.id);
+                setProjects((ps) => (ps?.some((x) => x.id === copy.id) ? ps : [copy, ...(ps ?? [])]));
+                setNotice(t("home.duplicated", { name: copy.name }));
+              } finally {
+                copying.current.delete(p.id);
+              }
             }),
         ),
       !p.viaPublic && item("menu.saveMslab", () => setDialog({ kind: "mslab", project: p })),
