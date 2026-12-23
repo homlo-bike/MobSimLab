@@ -307,4 +307,11 @@ export const roadJa = {
   "road.replay.station.rerun": "停留所名を表示するにはシミュレーションを再実行してください。",
   "road.replay.station.none": "この再生ではこれ以上の発車はありません。",
   "road.replay.station.lines": "この駅の路線",
+  "road.replay.station.passengers": "1日の平均乗客数",
+  "road.replay.station.total": "合計",
+  "road.replay.station.weekendDay": "週末の1日",
+  "road.replay.station.source": "出典: {list}",
+  "road.replay.station.source.own": "ご自身の数値",
+  "road.replay.station.source.demand": "需要モデル",
+  "road.replay.station.source.estimate": "表タブの推計",
 } satisfies RoadMessages;

@@ -322,4 +322,11 @@ export const roadUz = {
   "road.replay.station.rerun": "Bekat nomlarini ko‘rish uchun simulyatsiyani qayta ishga tushiring.",
   "road.replay.station.none": "Bu takrorlashda boshqa jo‘nash yo‘q.",
   "road.replay.station.lines": "Bu yerdagi yo‘nalishlar",
+  "road.replay.station.passengers": "Kuniga o‘rtacha yo‘lovchilar",
+  "road.replay.station.total": "Jami",
+  "road.replay.station.weekendDay": "Dam olish kuni",
+  "road.replay.station.source": "Manba: {list}",
+  "road.replay.station.source.own": "o‘zingizning raqamingiz",
+  "road.replay.station.source.demand": "talab modeli",
+  "road.replay.station.source.estimate": "Jadvallar yorlig‘i bahosi",
 } satisfies RoadMessages;

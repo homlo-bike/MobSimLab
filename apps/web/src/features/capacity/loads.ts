@@ -60,6 +60,16 @@ export interface LinkLoad {
   per_trip?: number;
 }
 
+/** Riders on every link of a line in one hour, and how many of the line's vehicles ran each link then. */
+export interface HourLinks {
+  /** Start of the hour, s after midnight. */
+  hour_s: number;
+  /** Vehicles per hour on each link, in one direction. */
+  vehicles: number;
+  /** Each link, both directions: its first stop, its next stop and the riders on it in the hour. */
+  links: [from: string, to: string, riders: number][];
+}
+
 export interface LineLoad {
   id: string;
   name: string;
@@ -76,6 +86,11 @@ export interface LineLoad {
    * and riders over places (at most 10), for the crowding benefit (#304). Absent in older results.
    */
   period_links?: [number, number][];
+  /**
+   * Every link in every hour of the period by its stops, with the vehicles of the hour, for the replay's riders
+   * on board (`road-sim/replayRiders.ts`). Worked out with the loads, never saved; absent in older results.
+   */
+  hours?: HourLinks[];
   /** Links of a vehicle's circuit: both directions, or once round a loop (absent: older results). */
   circuit_links?: number;
   /** Stops without any boardings (no estimate and no number of the planner's). */
@@ -219,6 +234,7 @@ export function lineLoad(
   let busiestLinks: LinkLoad[] = [];
   let leftBehind = 0;
   const periodLinks: [number, number][] = [];
+  const hours: HourLinks[] = [];
   for (let h = Math.floor(fromS / 3600) * 3600; h < toS; h += 3600) {
     const part = (Math.min(toS, h + 3600) - Math.max(fromS, h)) / 3600;
     const f = hourFlows(line, hourBoardings(line, h, shares, day));
@@ -254,6 +270,11 @@ export function lineLoad(
           };
       });
     });
+    hours.push({
+      hour_s: h,
+      vehicles: line.perHour(h),
+      links: hourLinks.map((l) => [l.from, l.to, l.riders]),
+    });
     if (best) {
       const b = best as HourLoad;
       leftBehind += b.left_behind * part;
@@ -272,6 +293,7 @@ export function lineLoad(
     missing,
     links: busiestLinks,
     period_links: periodLinks,
+    hours,
     circuit_links: circuitLinks(line.sequences, line.loop),
   };
 }
@@ -343,6 +365,7 @@ export function demandLineLoad(
   let busiestLinks: LinkLoad[] = [];
   let leftBehind = 0;
   const periodLinks: [number, number][] = [];
+  const hours: HourLinks[] = [];
   for (let h = Math.floor(fromS / 3600) * 3600; h < toS; h += 3600) {
     const part = (Math.min(toS, h + 3600) - Math.max(fromS, h)) / 3600;
     const vehicles = line.perHour(h);
@@ -363,6 +386,7 @@ export function demandLineLoad(
       if (!best || occupancy > best.occupancy)
         best = { hour_s: h, from, to, riders, places, occupancy, left_behind: Math.max(0, riders - places) };
     }
+    hours.push({ hour_s: h, vehicles, links: hourLinks.map((l) => [l.from, l.to, l.riders]) });
     if (best) {
       const b = best as HourLoad;
       leftBehind += b.left_behind * part;
@@ -381,6 +405,7 @@ export function demandLineLoad(
     missing: [],
     links: busiestLinks,
     period_links: periodLinks,
+    hours,
     ...(line.sequences ? { circuit_links: circuitLinks(line.sequences, line.loop ?? false) } : {}),
     source: "demand",
   };

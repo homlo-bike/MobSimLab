@@ -311,4 +311,11 @@ export const roadUr = {
   "road.replay.station.rerun": "اسٹاپ کے نام دیکھنے کے لیے سمولیشن دوبارہ چلائیں۔",
   "road.replay.station.none": "اس ری پلے میں مزید کوئی روانگی نہیں۔",
   "road.replay.station.lines": "یہاں کی لائنیں",
+  "road.replay.station.passengers": "روزانہ اوسط مسافر",
+  "road.replay.station.total": "کل",
+  "road.replay.station.weekendDay": "ہفتہ وار تعطیل کا دن",
+  "road.replay.station.source": "ماخذ: {list}",
+  "road.replay.station.source.own": "آپ کا اپنا عدد",
+  "road.replay.station.source.demand": "طلب ماڈل",
+  "road.replay.station.source.estimate": "ٹیبلز ٹیب کا اندازہ",
 } satisfies RoadMessages;

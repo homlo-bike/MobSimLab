@@ -4,7 +4,7 @@
  * with Pause and Stop, the project's saved simulations, and the panel of a saved simulation with its results and
  * the replay of any time of any day of the simulation years.
  */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLiveChange } from "../../collab/live";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
@@ -41,6 +41,8 @@ import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { ReplayPlayer } from "../road-sim/ReplayPlayer";
+import { ReplayRiders } from "../road-sim/replayRiders";
+import { forDayType, useReplayRidersSource } from "./replayRidersSource";
 import { ParquetDownload, Results as RoadResults } from "../road-sim/RoadResults";
 import { analysedDepots, buildScenario } from "../road-sim/scenario";
 import type { Replay, RoadScenario } from "../road-sim/types";
@@ -902,6 +904,8 @@ function SimulationPanel({
   ]);
   // The period whose crowding shows on the map: the first with loads, until the user picks another or none.
   const [crowdKey, setCrowdKey] = useState<string | null | undefined>(undefined);
+  // The riders on board and the stations' passengers in the replays' pop-ups, worked out as the loads above are.
+  const replayRiders = useReplayRidersSource(sim, riders, preferences);
   const shownCrowd = crowdKey === undefined ? (Object.keys(periodLoads)[0] ?? null) : crowdKey;
   // One loader per street peak, so the player does not load the replay again each time the page draws (O30).
   const loaders = useRef(new Map<string, () => Promise<Replay>>());
@@ -1045,17 +1049,19 @@ function SimulationPanel({
         <p className="text-sm text-slate-600">{t("simlab.ridership.note", { note: r.ridership_note })}</p>
       )}
       {r?.parts.some((p) => p.startsWith("movement-")) && (
-        <MovementReplay
-          sim={sim}
-          api={api}
-          map={map}
-          railway={railway}
-          preferences={preferences}
-          streetLines={streetLines}
-          buildDrawn={buildDrawn}
-          today={today}
-          parking={parking}
-        />
+        <ReplayRiders.Provider value={replayRiders}>
+          <MovementReplay
+            sim={sim}
+            api={api}
+            map={map}
+            railway={railway}
+            preferences={preferences}
+            streetLines={streetLines}
+            buildDrawn={buildDrawn}
+            today={today}
+            parking={parking}
+          />
+        </ReplayRiders.Provider>
       )}
       {r?.calendar && (
         <CalendarResults
@@ -1099,12 +1105,14 @@ function SimulationPanel({
             />
           )}
           {r?.parts.includes(`road-${peak}`) && (
-            <ReplayPlayer
-              load={peakLoader(peak)}
-              map={map}
-              visuals={vehicleVisualsFrom({ values: {}, visuals: preferences?.visuals })}
-              title={t("simlab.replay")}
-            />
+            <ReplayRiders.Provider value={replayRiders}>
+              <ReplayPlayer
+                load={peakLoader(peak)}
+                map={map}
+                visuals={vehicleVisualsFrom({ values: {}, visuals: preferences?.visuals })}
+                title={t("simlab.replay")}
+              />
+            </ReplayRiders.Provider>
           )}
         </section>
       ))}
@@ -1202,6 +1210,12 @@ function MovementReplay({
     return dayTypeOf(day, cal, holidaysFor(cal, year));
   }, [test, day, cal]);
   const part = dayType && parts.includes(`movement-${dayType}`) ? `movement-${dayType}` : null;
+  // The replay's riders are the day type's share of a weekday's.
+  const allRiders = useContext(ReplayRiders);
+  const dayRiders = useMemo(
+    () => forDayType(allRiders, dayType, preferences),
+    [allRiders, dayType, preferences],
+  );
   const [hh, mm] = time.split(":").map(Number);
   const at = Number.isFinite(hh) && Number.isFinite(mm) ? hh! * H + mm! * 60 : undefined;
   const visuals = useMemo(
@@ -1295,11 +1309,13 @@ function MovementReplay({
       </div>
       <ReplayChecks problems={part ? problems : []} map={map} />
       {part && (
-        <ReplayPlayer key={`${part}-${at ?? ""}`} load={load} map={map} visuals={visuals} startAt={at}>
-          {stopped && (
-            <p className="text-xs text-amber-900">{t("capacity.replay.stopped", { why: tx(stopped) })}</p>
-          )}
-        </ReplayPlayer>
+        <ReplayRiders.Provider value={dayRiders}>
+          <ReplayPlayer key={`${part}-${at ?? ""}`} load={load} map={map} visuals={visuals} startAt={at}>
+            {stopped && (
+              <p className="text-xs text-amber-900">{t("capacity.replay.stopped", { why: tx(stopped) })}</p>
+            )}
+          </ReplayPlayer>
+        </ReplayRiders.Provider>
       )}
     </section>
   );

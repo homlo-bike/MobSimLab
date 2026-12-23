@@ -300,4 +300,11 @@ export const roadAm = {
   "road.replay.station.rerun": "የፌርማታ ስሞችን ለማየት ማስመሰሉን እንደገና ያሂዱ።",
   "road.replay.station.none": "በዚህ ድጋሚ ማጫወት ተጨማሪ መነሻ የለም።",
   "road.replay.station.lines": "እዚህ ያሉ መስመሮች",
+  "road.replay.station.passengers": "በቀን አማካይ ተሳፋሪዎች",
+  "road.replay.station.total": "ሁሉም",
+  "road.replay.station.weekendDay": "የሳምንቱ መጨረሻ ቀን",
+  "road.replay.station.source": "ምንጭ፦ {list}",
+  "road.replay.station.source.own": "የራስዎ ቁጥር",
+  "road.replay.station.source.demand": "የፍላጎት ሞዴሉ",
+  "road.replay.station.source.estimate": "የሰንጠረዦች ትር ግምት",
 } satisfies RoadMessages;

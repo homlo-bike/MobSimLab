@@ -315,4 +315,11 @@ export const roadKk = {
   "road.replay.station.rerun": "Аялдама атауларын көру үшін модельдеуді қайта іске қосыңыз.",
   "road.replay.station.none": "Бұл көрсетілімде басқа жөнелтілім жоқ.",
   "road.replay.station.lines": "Осындағы желілер",
+  "road.replay.station.passengers": "Күніне орташа жолаушылар",
+  "road.replay.station.total": "Барлығы",
+  "road.replay.station.weekendDay": "Демалыс күні",
+  "road.replay.station.source": "Дереккөз: {list}",
+  "road.replay.station.source.own": "өз санаңыз",
+  "road.replay.station.source.demand": "сұраныс моделі",
+  "road.replay.station.source.estimate": "Кестелер қойындысының бағалауы",
 } satisfies RoadMessages;

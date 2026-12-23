@@ -320,4 +320,11 @@ export const roadUk = {
   "road.replay.station.rerun": "Запустіть моделювання знову, щоб побачити назви зупинок.",
   "road.replay.station.none": "У цьому відтворенні більше немає відправлень.",
   "road.replay.station.lines": "Лінії тут",
+  "road.replay.station.passengers": "Пасажирів у середньому за день",
+  "road.replay.station.total": "Усього",
+  "road.replay.station.weekendDay": "Вихідний день",
+  "road.replay.station.source": "Джерело: {list}",
+  "road.replay.station.source.own": "ваше власне число",
+  "road.replay.station.source.demand": "модель попиту",
+  "road.replay.station.source.estimate": "оцінка вкладки «Таблиці»",
 } satisfies RoadMessages;

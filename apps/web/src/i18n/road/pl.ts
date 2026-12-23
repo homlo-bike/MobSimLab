@@ -318,4 +318,11 @@ export const roadPl = {
   "road.replay.station.rerun": "Uruchom symulację ponownie, aby zobaczyć nazwy przystanków.",
   "road.replay.station.none": "Brak kolejnych odjazdów w tym odtworzeniu.",
   "road.replay.station.lines": "Linie tutaj",
+  "road.replay.station.passengers": "Średnia liczba pasażerów dziennie",
+  "road.replay.station.total": "Razem",
+  "road.replay.station.weekendDay": "Dzień weekendowy",
+  "road.replay.station.source": "Źródło: {list}",
+  "road.replay.station.source.own": "Twoja własna liczba",
+  "road.replay.station.source.demand": "model popytu",
+  "road.replay.station.source.estimate": "szacunek z karty Tabele",
 } satisfies RoadMessages;

@@ -310,4 +310,11 @@ export const roadFa = {
   "road.replay.station.rerun": "برای دیدن نام ایستگاه‌ها شبیه‌سازی را دوباره اجرا کنید.",
   "road.replay.station.none": "در این بازپخش حرکت دیگری نیست.",
   "road.replay.station.lines": "خطوط این‌جا",
+  "road.replay.station.passengers": "میانگین مسافران روزانه",
+  "road.replay.station.total": "همه",
+  "road.replay.station.weekendDay": "روز آخر هفته",
+  "road.replay.station.source": "منبع: {list}",
+  "road.replay.station.source.own": "عدد خودتان",
+  "road.replay.station.source.demand": "مدل تقاضا",
+  "road.replay.station.source.estimate": "برآورد زبانه جدول‌ها",
 } satisfies RoadMessages;

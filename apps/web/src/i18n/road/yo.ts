@@ -308,4 +308,11 @@ export const roadYo = {
   "road.replay.station.rerun": "Tún ìṣàfarawé ṣe láti rí orúkọ àwọn ibùdó.",
   "road.replay.station.none": "Kò sí ìlọ mìíràn nínú àtúnṣe yìí.",
   "road.replay.station.lines": "Àwọn ìlà níbí",
+  "road.replay.station.passengers": "Àròpin èrò lójoojúmọ́",
+  "road.replay.station.total": "Gbogbo",
+  "road.replay.station.weekendDay": "Ọjọ́ òpin ọ̀sẹ̀",
+  "road.replay.station.source": "Láti {list}",
+  "road.replay.station.source.own": "nọ́mbà tìrẹ",
+  "road.replay.station.source.demand": "àwòṣe ìbéèrè",
+  "road.replay.station.source.estimate": "ìṣirò táàbù Tábìlì",
 } satisfies RoadMessages;

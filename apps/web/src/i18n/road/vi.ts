@@ -310,4 +310,11 @@ export const roadVi = {
   "road.replay.station.rerun": "Chạy lại mô phỏng để xem tên điểm dừng.",
   "road.replay.station.none": "Không còn chuyến khởi hành nào trong bản phát lại này.",
   "road.replay.station.lines": "Các tuyến tại đây",
+  "road.replay.station.passengers": "Hành khách trung bình mỗi ngày",
+  "road.replay.station.total": "Tất cả",
+  "road.replay.station.weekendDay": "Ngày cuối tuần",
+  "road.replay.station.source": "Từ {list}",
+  "road.replay.station.source.own": "số liệu của bạn",
+  "road.replay.station.source.demand": "mô hình nhu cầu",
+  "road.replay.station.source.estimate": "ước tính của thẻ Bảng",
 } satisfies RoadMessages;

@@ -294,4 +294,11 @@ export const roadZh = {
   "road.replay.station.rerun": "重新运行模拟即可看到站点名称。",
   "road.replay.station.none": "此回放中没有更多发车。",
   "road.replay.station.lines": "途经线路",
+  "road.replay.station.passengers": "日均乘客",
+  "road.replay.station.total": "合计",
+  "road.replay.station.weekendDay": "周末日",
+  "road.replay.station.source": "来源：{list}",
+  "road.replay.station.source.own": "您自己的数字",
+  "road.replay.station.source.demand": "需求模型",
+  "road.replay.station.source.estimate": "表格选项卡的估算",
 } satisfies RoadMessages;

@@ -312,4 +312,11 @@ export const roadAr = {
   "road.replay.station.rerun": "أعد تشغيل المحاكاة لرؤية أسماء محطات التوقف.",
   "road.replay.station.none": "لا توجد مغادرات أخرى في هذا العرض.",
   "road.replay.station.lines": "الخطوط هنا",
+  "road.replay.station.passengers": "متوسط الركاب يوميًا",
+  "road.replay.station.total": "الكل",
+  "road.replay.station.weekendDay": "يوم عطلة نهاية الأسبوع",
+  "road.replay.station.source": "المصدر: {list}",
+  "road.replay.station.source.own": "رقمك الخاص",
+  "road.replay.station.source.demand": "نموذج الطلب",
+  "road.replay.station.source.estimate": "تقدير تبويب الجداول",
 } satisfies RoadMessages;

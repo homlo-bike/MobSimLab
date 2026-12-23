@@ -312,4 +312,11 @@ export const roadId = {
   "road.replay.station.rerun": "Jalankan ulang simulasi untuk melihat nama halte.",
   "road.replay.station.none": "Tidak ada keberangkatan lagi dalam putaran ulang ini.",
   "road.replay.station.lines": "Jalur di sini",
+  "road.replay.station.passengers": "Rata-rata penumpang per hari",
+  "road.replay.station.total": "Semua",
+  "road.replay.station.weekendDay": "Hari akhir pekan",
+  "road.replay.station.source": "Dari {list}",
+  "road.replay.station.source.own": "angka Anda sendiri",
+  "road.replay.station.source.demand": "model permintaan",
+  "road.replay.station.source.estimate": "perkiraan tab Tabel",
 } satisfies RoadMessages;

@@ -315,4 +315,11 @@ export const roadHa = {
   "road.replay.station.rerun": "Sake gudanar da kwaikwayon don ganin sunayen tashoshi.",
   "road.replay.station.none": "Babu sauran tashi a wannan maimaitawa.",
   "road.replay.station.lines": "Layuka a nan",
+  "road.replay.station.passengers": "Matsakaicin fasinjoji a rana",
+  "road.replay.station.total": "Duka",
+  "road.replay.station.weekendDay": "Ranar karshen mako",
+  "road.replay.station.source": "Daga {list}",
+  "road.replay.station.source.own": "lambar ku",
+  "road.replay.station.source.demand": "samfurin buƙata",
+  "road.replay.station.source.estimate": "ƙiyasin shafin Tebur",
 } satisfies RoadMessages;

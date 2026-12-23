@@ -320,4 +320,11 @@ export const roadFr = {
   "road.replay.station.rerun": "Relancez la simulation pour voir les noms des arrêts.",
   "road.replay.station.none": "Plus aucun départ dans cette relecture.",
   "road.replay.station.lines": "Lignes ici",
+  "road.replay.station.passengers": "Voyageurs moyens par jour",
+  "road.replay.station.total": "Total",
+  "road.replay.station.weekendDay": "Jour de week-end",
+  "road.replay.station.source": "D’après {list}",
+  "road.replay.station.source.own": "votre propre chiffre",
+  "road.replay.station.source.demand": "le modèle de demande",
+  "road.replay.station.source.estimate": "l’estimation de l’onglet Tableaux",
 } satisfies RoadMessages;

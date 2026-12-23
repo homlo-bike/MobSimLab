@@ -310,4 +310,11 @@ export const roadIg = {
   "road.replay.station.rerun": "Megharịa ịme ihe atụ ka ị hụ aha ebe nkwụsị.",
   "road.replay.station.none": "Enweghị ọpụpụ ọzọ na nlọghachi a.",
   "road.replay.station.lines": "Ụzọ ndị dị ebe a",
+  "road.replay.station.passengers": "Nkezi ndị njem kwa ụbọchị",
+  "road.replay.station.total": "Ha niile",
+  "road.replay.station.weekendDay": "Ụbọchị ngwụcha izu",
+  "road.replay.station.source": "Site na {list}",
+  "road.replay.station.source.own": "ọnụọgụ nke gị",
+  "road.replay.station.source.demand": "ụdị ihe a chọrọ",
+  "road.replay.station.source.estimate": "atụmatụ taabụ Tebụl",
 } satisfies RoadMessages;

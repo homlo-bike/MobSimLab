@@ -313,4 +313,11 @@ export const roadTr = {
   "road.replay.station.rerun": "Durak adlarını görmek için simülasyonu yeniden çalıştırın.",
   "road.replay.station.none": "Bu oynatmada başka kalkış yok.",
   "road.replay.station.lines": "Buradaki hatlar",
+  "road.replay.station.passengers": "Günlük ortalama yolcu",
+  "road.replay.station.total": "Toplam",
+  "road.replay.station.weekendDay": "Hafta sonu günü",
+  "road.replay.station.source": "Kaynak: {list}",
+  "road.replay.station.source.own": "kendi rakamınız",
+  "road.replay.station.source.demand": "talep modeli",
+  "road.replay.station.source.estimate": "Tablolar sekmesinin tahmini",
 } satisfies RoadMessages;

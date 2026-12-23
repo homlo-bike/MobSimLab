@@ -311,4 +311,11 @@ export const roadHi = {
   "road.replay.station.rerun": "स्टॉप के नाम देखने के लिए सिमुलेशन फिर से चलाएँ।",
   "road.replay.station.none": "इस रीप्ले में और कोई प्रस्थान नहीं।",
   "road.replay.station.lines": "यहाँ की लाइनें",
+  "road.replay.station.passengers": "प्रतिदिन औसत यात्री",
+  "road.replay.station.total": "कुल",
+  "road.replay.station.weekendDay": "सप्ताहांत का दिन",
+  "road.replay.station.source": "स्रोत: {list}",
+  "road.replay.station.source.own": "आपकी अपनी संख्या",
+  "road.replay.station.source.demand": "माँग मॉडल",
+  "road.replay.station.source.estimate": "तालिकाएँ टैब का अनुमान",
 } satisfies RoadMessages;

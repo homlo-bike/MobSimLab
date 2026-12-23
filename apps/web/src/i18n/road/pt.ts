@@ -317,4 +317,11 @@ export const roadPt = {
   "road.replay.station.rerun": "Execute de novo a simulação para ver os nomes das paragens.",
   "road.replay.station.none": "Não há mais partidas nesta reprodução.",
   "road.replay.station.lines": "Linhas aqui",
+  "road.replay.station.passengers": "Média de passageiros por dia",
+  "road.replay.station.total": "Total",
+  "road.replay.station.weekendDay": "Dia de fim de semana",
+  "road.replay.station.source": "De {list}",
+  "road.replay.station.source.own": "o seu próprio número",
+  "road.replay.station.source.demand": "o modelo de procura",
+  "road.replay.station.source.estimate": "a estimativa do separador Tabelas",
 } satisfies RoadMessages;

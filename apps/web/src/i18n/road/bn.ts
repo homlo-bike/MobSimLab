@@ -310,4 +310,11 @@ export const roadBn = {
   "road.replay.station.rerun": "স্টপের নাম দেখতে সিমুলেশন আবার চালান।",
   "road.replay.station.none": "এই রিপ্লেতে আর কোনো প্রস্থান নেই।",
   "road.replay.station.lines": "এখানের লাইন",
+  "road.replay.station.passengers": "দৈনিক গড় যাত্রী",
+  "road.replay.station.total": "সব",
+  "road.replay.station.weekendDay": "সাপ্তাহিক ছুটির দিন",
+  "road.replay.station.source": "উৎস: {list}",
+  "road.replay.station.source.own": "আপনার নিজের সংখ্যা",
+  "road.replay.station.source.demand": "চাহিদা মডেল",
+  "road.replay.station.source.estimate": "টেবিল ট্যাবের অনুমান",
 } satisfies RoadMessages;
