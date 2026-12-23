@@ -2,7 +2,7 @@ import { Inject, Injectable, Optional } from "@nestjs/common";
 import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { ProjectDataCache } from "../projects/data-cache";
-import { type DemTile, covers, decodeValues, sample, tileBounds } from "./dem-tiles";
+import { type DemTile, decodeValuesAsync, sample, tileBounds } from "./dem-tiles";
 import { boxMeetsPolygons } from "../projects/area-polygons";
 import { GeodataService, importPolygons, type ImportRun } from "./geodata.service";
 import type { Box } from "./osm-tools";
@@ -219,19 +219,85 @@ export const TILE_FILTERS = {
 } as const;
 
 const TILE_MAX_BYTES = 256 * 1024 * 1024;
-const DEM_TILE_CACHE = 64;
+/**
+ * Most heights kept unpacked in memory, bytes (4 per height): about 1,000 tiles of 256 × 256. Only 64 tiles were
+ * kept before, so the heights of a long railway were read from the database and unpacked again and again (Webtop,
+ * 23 Dec: 2,032 tile reads in 70 minutes, a median of 817 ms each).
+ */
+const DEM_CACHE_BYTES = 256 * 1024 * 1024;
 /** Grids read together in one query by `heights`. */
 const DEM_READ_BATCH = 16;
-
-/** The one-degree cell a point lies in, as the DEM index keys its grids. */
-function cellKey(lon: number, lat: number): string {
-  return `${Math.floor(lon)},${Math.floor(lat)}`;
-}
 
 interface DemIndexEntry extends Omit<DemTile, "values"> {
   id: string;
   priority: number;
   importId: string;
+}
+
+/** Points worked through by `heights` before it lets other work on the API's thread run. */
+const HEIGHTS_SLICE = 20_000;
+
+/**
+ * Where a project's grids lie: each grid tile under every index cell it overlaps, in priority order, and the
+ * tiles' edges. A cell is about one tile across (GLO-30: 256 pixels of 1″, 0.071°), so a point's cell lists the
+ * few tiles near it. Cells were one degree before, so each listed some 200 GLO-30 tiles, tried one after another
+ * for every point: a railway's terrain held the API's thread for 15 of every 30 seconds (Webtop, 23 Dec).
+ */
+export interface DemIndex {
+  /** Size of a cell, degrees: a power of two. */
+  cell: number;
+  /** The tiles under each cell (`demCellKey`), by their position in `tiles`, highest priority first. */
+  cells: Map<number, number[]>;
+  /** Each tile's outer edges, four numbers a tile: west, south, east, north. */
+  edges: Float64Array;
+}
+
+/** Purpose: the key of the index cell `(x, y)`: a number, so finding a point's cell makes no string. */
+function demCellKey(x: number, y: number): number {
+  return (x + 2 ** 22) * 2 ** 23 + (y + 2 ** 22);
+}
+
+/**
+ * Purpose: index grid tiles (`tiles` in priority order) by where they lie, in cells about the size of the median
+ * tile (a power of two of a degree, from 1/4096° to 1°). Output: the index.
+ */
+export function demIndexOf(tiles: Omit<DemTile, "values">[]): DemIndex {
+  const edges = new Float64Array(tiles.length * 4);
+  const spans: number[] = [];
+  for (const [k, t] of tiles.entries()) {
+    const [w, s, e, n] = tileBounds(t);
+    edges.set([w, s, e, n], k * 4);
+    spans.push(Math.max(e - w, n - s));
+  }
+  spans.sort((a, b) => a - b);
+  const median = spans[Math.floor(spans.length / 2)] ?? 1;
+  const cell = 2 ** Math.min(0, Math.max(-12, Math.floor(Math.log2(median))));
+  const cells = new Map<number, number[]>();
+  for (let k = 0; k < tiles.length; k++) {
+    const x0 = Math.floor(edges[k * 4]! / cell);
+    const x1 = Math.floor(edges[k * 4 + 2]! / cell);
+    const y0 = Math.floor(edges[k * 4 + 1]! / cell);
+    const y1 = Math.floor(edges[k * 4 + 3]! / cell);
+    for (let x = x0; x <= x1; x++)
+      for (let y = y0; y <= y1; y++) {
+        const key = demCellKey(x, y);
+        const list = cells.get(key);
+        if (list) list.push(k);
+        else cells.set(key, [k]);
+      }
+  }
+  return { cell, cells, edges };
+}
+
+/** Purpose: the tiles of the index cell a point lies in, highest priority first (they may not all cover it). */
+export function demTilesNear(idx: DemIndex, lon: number, lat: number): readonly number[] {
+  return idx.cells.get(demCellKey(Math.floor(lon / idx.cell), Math.floor(lat / idx.cell))) ?? [];
+}
+
+/** Purpose: whether tile `k` of the index covers a point (inside its outer edges). */
+function demCovers(idx: DemIndex, k: number, lon: number, lat: number): boolean {
+  const e = idx.edges;
+  return lon >= e[k * 4]! && lon <= e[k * 4 + 2]! && lat >= e[k * 4 + 1]! && lat <= e[k * 4 + 3]!;
 }
 
 /** Heights at points from imported grids: value per point (undefined where none covers it) and the sources used. */
@@ -247,10 +313,12 @@ export class GeodataReader {
     Promise<{
       tiles: DemIndexEntry[];
       sources: Map<string, Record<string, unknown>>;
-      cells: Map<string, number[]>;
+      index: DemIndex;
     }>
   >();
   private readonly demData = new Map<string, Promise<Float32Array>>();
+  /** The size of each kept grid's heights, bytes, for DEM_CACHE_BYTES. */
+  private readonly demBytes = new Map<string, number>();
   private readonly osmRun = new Map<string, Promise<ImportRun | null>>();
 
   constructor(
@@ -482,19 +550,20 @@ export class GeodataReader {
     // Each point tries the grids over it in priority order until one has a value, as before; but the points are
     // grouped by the grid they need next, and the grids missing from memory are read a batch at a time (a long
     // railway asked for hundreds of single reads, one after another: 195 s on the Webtop, 18 Dec). The grids over
-    // a point are found through a one-degree index, not by trying every grid.
-    const tried = new Array<number>(points.length).fill(0);
-    const over = (i: number): number[] => {
-      const [lon, lat] = points[i]!;
-      return idx.cells.get(cellKey(lon, lat)) ?? [];
-    };
+    // a point are found through an index of cells about a tile across (`demIndexOf`), not by trying every grid.
+    // The work is done a slice of points at a time, letting the API's other requests run in between.
+    const { index } = idx;
+    const tried = new Uint32Array(points.length);
     let pending = points.map((_, i) => i);
+    let done = 0;
+    const breather = () => new Promise((r) => setImmediate(r));
     while (pending.length) {
       const byTile = new Map<number, number[]>();
       for (const i of pending) {
         const [lon, lat] = points[i]!;
-        const list = over(i);
-        while (tried[i]! < list.length && !covers(idx.tiles[list[tried[i]!]!]!, lon, lat)) tried[i]!++;
+        const list = demTilesNear(index, lon, lat);
+        while (tried[i]! < list.length && !demCovers(index, list[tried[i]!]!, lon, lat)) tried[i]!++;
+        if (++done % HEIGHTS_SLICE === 0) await breather();
         if (tried[i]! >= list.length) continue;
         const t = list[tried[i]!]!;
         const group = byTile.get(t);
@@ -509,15 +578,16 @@ export class GeodataReader {
         const data = await this.tilesValues(chunk.map((t) => idx.tiles[t]!));
         for (const [k, t] of chunk.entries()) {
           const tile = { ...idx.tiles[t]!, values: data[k]! };
+          used.add(tile.importId);
           for (const i of byTile.get(t)!) {
             const [lon, lat] = points[i]!;
             const v = sample(tile, lon, lat);
             values[i] = v;
-            used.add(tile.importId);
             if (v === null) {
               tried[i]!++;
               next.push(i);
             }
+            if (++done % HEIGHTS_SLICE === 0) await breather();
           }
         }
       }
@@ -560,19 +630,7 @@ export class GeodataReader {
           stepLon: r.step_lon,
           stepLat: r.step_lat,
         }));
-        // Each grid under every one-degree cell it overlaps, in priority order.
-        const cells = new Map<string, number[]>();
-        for (const [k, t] of tiles.entries()) {
-          const [w, s, e, n] = tileBounds(t);
-          for (let x = Math.floor(w); x <= Math.floor(e); x++)
-            for (let y = Math.floor(s); y <= Math.floor(n); y++) {
-              const key = `${x},${y}`;
-              const list = cells.get(key);
-              if (list) list.push(k);
-              else cells.set(key, [k]);
-            }
-        }
-        return { tiles, sources, cells };
+        return { tiles, sources, index: demIndexOf(tiles) };
       })();
       p.catch(() => this.demIndex.delete(projectId));
       this.demIndex.set(projectId, p);
@@ -582,7 +640,7 @@ export class GeodataReader {
 
   /**
    * Purpose: the values of several grids, from memory or read together in one query.
-   * Side effects: keeps the last DEM_TILE_CACHE grids read in memory.
+   * Side effects: keeps the grids read last in memory, up to DEM_CACHE_BYTES.
    */
   private async tilesValues(ts: DemIndexEntry[]): Promise<Float32Array[]> {
     const missing = ts.filter((t) => !this.demData.has(t.id));
@@ -595,10 +653,14 @@ export class GeodataReader {
         const p = read.then((rows) => {
           const data = rows.get(t.id);
           if (!data) throw new Error("DEM tile was removed");
-          return decodeValues(data, t.width, t.height);
+          return decodeValuesAsync(data, t.width, t.height);
         });
-        p.catch(() => this.demData.delete(t.id));
+        p.catch(() => {
+          this.demData.delete(t.id);
+          this.demBytes.delete(t.id);
+        });
         this.demData.set(t.id, p);
+        this.demBytes.set(t.id, t.width * t.height * 4);
       }
     }
     const out = await Promise.all(
@@ -609,8 +671,15 @@ export class GeodataReader {
         return p;
       }),
     );
-    while (this.demData.size > DEM_TILE_CACHE)
-      this.demData.delete(this.demData.keys().next().value as string);
+    // Oldest first, until the kept heights fit DEM_CACHE_BYTES; the tiles just read stay.
+    let bytes = 0;
+    for (const id of this.demData.keys()) bytes += this.demBytes.get(id) ?? 0;
+    for (const id of this.demData.keys()) {
+      if (bytes <= DEM_CACHE_BYTES || this.demData.size <= ts.length) break;
+      bytes -= this.demBytes.get(id) ?? 0;
+      this.demData.delete(id);
+      this.demBytes.delete(id);
+    }
     return out;
   }
 }

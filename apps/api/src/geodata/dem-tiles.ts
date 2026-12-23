@@ -1,5 +1,8 @@
-import { deflateSync, inflateSync } from "node:zlib";
+import { promisify } from "node:util";
+import { deflateSync, inflate, inflateSync } from "node:zlib";
 import type { DemWindow } from "../gateway/copernicus-dem.client";
+
+const inflateAsync = promisify(inflate);
 
 /**
  * Elevation grids stored per project (06-gis §4, db/migrations/0017): a grid is cut into tiles of at most
@@ -85,10 +88,33 @@ export function decodeValues(data: Uint8Array, width: number, height: number): F
   return out;
 }
 
+/**
+ * Purpose: tile values from storage, unpacked on libuv's thread pool rather than the API's own thread: a national
+ * railway's heights read thousands of tiles (Webtop, 23 Dec: 2,032 tile reads in 70 minutes). Output: as
+ * `decodeValues`. Throws when the data does not hold width × height values.
+ */
+export async function decodeValuesAsync(
+  data: Uint8Array,
+  width: number,
+  height: number,
+): Promise<Float32Array> {
+  const raw = await inflateAsync(data, { maxOutputLength: width * height * 4 + 1 });
+  if (raw.byteLength !== width * height * 4) throw new Error("DEM tile has the wrong size");
+  const out = new Float32Array(width * height);
+  const view = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  for (let i = 0; i < out.length; i++) out[i] = view.getFloat32(i * 4, true);
+  return out;
+}
+
 /** Purpose: whether a point falls on a tile (inside its outer edges). */
 export function covers(t: Omit<DemTile, "values">, lon: number, lat: number): boolean {
-  const [w, s, e, n] = tileBounds(t);
-  return lon >= w && lon <= e && lat >= s && lat <= n;
+  // The edges of tileBounds, worked out here without making an array: this runs for every height asked for.
+  return (
+    lon >= t.originLon - t.stepLon / 2 &&
+    lon <= t.originLon + (t.width - 0.5) * t.stepLon &&
+    lat >= t.originLat - (t.height - 0.5) * t.stepLat &&
+    lat <= t.originLat + t.stepLat / 2
+  );
 }
 
 /**
@@ -106,21 +132,20 @@ export function sample(t: DemTile, lon: number, lat: number): number | null {
   const y1 = Math.min(y0 + 1, t.height - 1);
   const tx = fx - x0;
   const ty = fy - y0;
-  const px = (x: number, y: number) => t.values[y * t.width + x]!;
-  const ws: Array<[number, number]> = [
-    [px(x0, y0), (1 - tx) * (1 - ty)],
-    [px(x1, y0), tx * (1 - ty)],
-    [px(x0, y1), (1 - tx) * ty],
-    [px(x1, y1), tx * ty],
-  ];
+  const v = t.values;
+  // The four neighbours and their weights, in the same order as before, without arrays: this runs for every height.
   let sum = 0;
   let wsum = 0;
-  for (const [v, wt] of ws) {
-    if (!Number.isNaN(v) && wt > 0) {
-      sum += v * wt;
+  const add = (z: number, wt: number) => {
+    if (!Number.isNaN(z) && wt > 0) {
+      sum += z * wt;
       wsum += wt;
     }
-  }
+  };
+  add(v[y0 * t.width + x0]!, (1 - tx) * (1 - ty));
+  add(v[y0 * t.width + x1]!, tx * (1 - ty));
+  add(v[y1 * t.width + x0]!, (1 - tx) * ty);
+  add(v[y1 * t.width + x1]!, tx * ty);
   if (wsum > 0) return Math.round((sum / wsum) * 100) / 100;
   return null;
 }
