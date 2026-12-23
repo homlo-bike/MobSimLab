@@ -2809,7 +2809,6 @@ export async function railwayChecks(
   };
 }
 
-/** The railway's checks for an agent, with where its findings' piece is when they were asked for in pieces. */
 /**
  * Purpose: the project's railway with its switches pinned where they are built (`railEdit.ts` `railwayPinned`), for
  * a railway an agent saves whole or patched (edit_project_data), with the project's rail rules, vehicles and
@@ -2835,6 +2834,7 @@ export async function railwayPins(
   );
 }
 
+/** The railway's checks for an agent, with where its findings' piece is when they were asked for in pieces. */
 export type RailwayChecksDone =
   | (NonNullable<Awaited<ReturnType<typeof railwayCheck>>> & {
       findings_page?: { total: number; from: number; next_from?: number };

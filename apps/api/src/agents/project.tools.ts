@@ -4,7 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { z } from "zod";
 import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
-import { ConflictException } from "@nestjs/common";
+import { ConflictException, Logger } from "@nestjs/common";
 import { DRAWING_KINDS, MAX_DRAWING_BYTES, type DrawingKind } from "../projects/drawings";
 import { savedByName } from "../projects/drawing-rows";
 import { savedSince, type ProjectActor, type ProjectsService } from "../projects/projects.service";
@@ -136,6 +136,9 @@ export const RESULT_TEXT: Record<ResultKind, string> = {
 export const MAX_RESULT_TEXT = 16 * 1024 * 1024;
 
 const projectId = z.uuid().describe("project id from list_projects");
+/** Where a railway saved by hand without its switch pins is told of (edit_project_data). */
+const pinLog = new Logger("edit_project_data");
+
 const drawingKinds = Object.keys(DRAWING_KINDS) as [DrawingKind, ...DrawingKind[]];
 const path = z
   .array(z.union([z.string().max(200), z.number().int().min(0)]))
@@ -617,7 +620,12 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           let pinned: unknown;
           try {
             pinned = await d.projectRuns.railwayPins(actor, a.project_id, data);
-          } catch {
+          } catch (e) {
+            // Saved unpinned, but not unseen: a missing run build or failing builds would leave every bulk save so.
+            pinLog.warn(
+              `edit_project_data saved the railway of project ${a.project_id} without switch pins: ` +
+                (e instanceof Error ? e.message : String(e)),
+            );
             pinned = null;
           }
           const fits = pinned ? DRAWING_KINDS.railway.schema.safeParse(pinned) : null;

@@ -87,9 +87,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     }),
   };
   const projectRuns = {
-    railwayPins: vi.fn(async (...args: [unknown, string, unknown]): Promise<unknown> =>
-      args.length ? null : null,
-    ),
+    railwayPins: vi.fn<(a: unknown, id: string, railway: unknown) => Promise<unknown>>(async () => null),
     railwayEdit: vi.fn(async (_a: unknown, id: string, ask: { action: string }, base: number | null) => {
       known(id);
       // Base 3 or 4 against an open proposal at 5 whose project's own railway is at 4.
