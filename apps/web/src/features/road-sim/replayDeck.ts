@@ -151,6 +151,8 @@ export class ReplayDeck {
   private last: { t: number; visuals: VehicleVisuals } | null = null;
   private readonly onMove = () => this.redraw();
   private stations: ReplayStation[] = [];
+  /** A finger rather than a mouse: larger targets to pick (read once, not every frame). */
+  private readonly coarse = coarsePointer();
   private readonly drawListeners = new Set<() => void>();
   private selection: ReplaySelection | null = null;
   /** Where the selection is at the moment drawn last; null when nothing is selected or it is not in the replay. */
@@ -159,7 +161,7 @@ export class ReplayDeck {
   onPick: ((hits: ReplaySelection[], point: { x: number; y: number }) => void) | null = null;
   private readonly onClick = (e: { point: { x: number; y: number } }) => {
     if (!this.onPick) return;
-    const radius = coarsePointer() ? 10 : 4;
+    const radius = this.coarse ? 10 : 4;
     const picked = this.overlay.pickMultipleObjects?.({
       x: e.point.x,
       y: e.point.y,
@@ -305,7 +307,7 @@ export class ReplayDeck {
           getFillColor: [0, 0, 0, 0],
           stroked: false,
           radiusUnits: "pixels",
-          getRadius: coarsePointer() ? 16 : 10,
+          getRadius: this.coarse ? 16 : 10,
         }),
         // The layer not shown at this zoom gets no vehicles: deck.gl rebuilds a hidden layer's buffers too, and
         // cutting the outlines of thousands of vehicles into triangles every frame is what slowed a large replay.

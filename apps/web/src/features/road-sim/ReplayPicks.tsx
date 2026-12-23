@@ -43,16 +43,25 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
   const [choosing, setChoosing] = useState<{ choices: ReplaySelection[]; at: LonLat } | null>(null);
 
   useEffect(() => deck.setStations(stations), [deck, stations]);
-  useEffect(() => deck.select(selection), [deck, selection]);
+  // Rung on the map before the card renders, so the card finds where it goes the first time it opens (and can
+  // take the keyboard focus, which a card not yet placed and still hidden cannot).
+  const choose = useCallback(
+    (s: ReplaySelection | null) => {
+      deck.select(s);
+      setSelection(s);
+    },
+    [deck],
+  );
+  useEffect(() => () => deck.select(null), [deck]);
 
   const close = useCallback(
     (refocus: boolean) => {
-      setSelection(null);
+      choose(null);
       setChoosing(null);
       // Back to the map, where the keyboard was before the pop-up took it.
       if (refocus) map.getCanvas?.()?.focus({ preventScroll: true });
     },
-    [map],
+    [map, choose],
   );
 
   useEffect(() => {
@@ -60,28 +69,33 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
       const o = clickOutcome(hits);
       if (o.kind === "select") {
         setChoosing(null);
-        setSelection(o.selection);
+        choose(o.selection);
       } else if (o.kind === "choose") {
-        setSelection(null);
+        choose(null);
         setChoosing({ choices: o.choices, at: map.unproject([point.x, point.y]).toArray() as LonLat });
       } else close(false);
     };
     return () => {
       deck.onPick = null;
     };
-  }, [deck, map, close]);
+  }, [deck, map, close, choose]);
 
   const open = selection !== null || choosing !== null;
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
+      // Only an Esc meant for the pop-up or the map: not one typed in the side panel or closing a dialog.
+      const at = document.activeElement;
+      const inPopup = Boolean(at?.closest?.("[data-replay-popup]"));
+      const onMap = at === document.body || at === null || map.getContainer().contains(at);
+      if (!inPopup && !onMap) return;
       e.preventDefault();
-      close(true);
+      close(inPopup);
     };
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
-  }, [open, close]);
+  }, [open, close, map]);
 
   const subscribe = useCallback((place: () => void) => deck.onDraw(place), [deck]);
   const kindText = (k: Named["kind"]) =>
@@ -122,7 +136,7 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
                   className="flex min-h-9 w-full items-center gap-2 rounded-md px-2 py-1.5 text-start hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-slate-900"
                   onClick={() => {
                     setChoosing(null);
-                    setSelection(c);
+                    choose(c);
                   }}
                 >
                   <span

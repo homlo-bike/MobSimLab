@@ -85,8 +85,18 @@ export function ReplayPopup({
       const p = map.project(at);
       const box = map.getContainer().getBoundingClientRect();
       const [w, h] = [el.offsetWidth, el.offsetHeight];
-      const right = p.x + GAP;
-      const left = right + w <= box.width - EDGE ? right : Math.max(EDGE, p.x - GAP - w);
+      // On the side text starts from (left in Arabic), else the other side when there is no room.
+      const after = p.x + GAP;
+      const before = p.x - GAP - w;
+      const rtl = getComputedStyle(el).direction === "rtl";
+      const fitsAfter = after + w <= box.width - EDGE;
+      const left = rtl
+        ? before >= EDGE || !fitsAfter
+          ? Math.max(EDGE, before)
+          : after
+        : fitsAfter
+          ? after
+          : Math.max(EDGE, before);
       const top = Math.min(Math.max(EDGE, p.y - 28), Math.max(EDGE, box.height - EDGE - h));
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;

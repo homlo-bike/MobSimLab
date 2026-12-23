@@ -232,6 +232,8 @@ describe("the pop-up", () => {
     expect(card.textContent).toContain("Vehicle");
     // On the map, beside the vehicle, and the keyboard in it.
     expect(map.container.contains(card)).toBe(true);
+    // Placed (and so shown) on the first click, not only after the next frame.
+    expect(card.style.visibility).toBe("visible");
     expect(document.activeElement).toBe(card);
     expect((layer("replay-selection")!.props.data as unknown[]).length).toBe(2);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
@@ -246,6 +248,14 @@ describe("the pop-up", () => {
     picks = [{ layer: { id: "replay-stations" }, object: { id: hbf.id } }];
     click(map);
     expect(screen.getByRole("dialog", { name: "Hauptbahnhof" }).textContent).toContain("Station");
+    // An Esc typed in a field of the side panel is not for the pop-up.
+    const field = document.createElement("input");
+    document.body.appendChild(field);
+    field.focus();
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    field.remove();
+    screen.getByRole("dialog").focus();
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
 
