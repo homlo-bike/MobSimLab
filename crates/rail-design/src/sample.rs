@@ -136,6 +136,7 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
                 side: 1,
                 direction: 1,
                 flip: false,
+                pin: None,
             });
         }
         // Turnout on the outer side, to a stabling siding.
@@ -151,6 +152,7 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
                 side,
                 direction: 1,
                 flip: false,
+                pin: None,
             });
             let g2 = build(&net, None);
             if let Some(leg) = g2.switch(5).and_then(|s| s.anchors.first().copied()) {

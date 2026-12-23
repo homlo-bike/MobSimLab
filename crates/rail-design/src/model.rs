@@ -718,6 +718,28 @@ pub struct Switch {
     /// Crossovers: mirror (from the left track to the right one instead).
     #[serde(default)]
     pub flip: bool,
+    /// Where the switch start lies on the map, so it stays there when its track's curves change (a mode
+    /// change, a new radius, a station at the track's start): see [`SwitchPin`]. `None`: placed by `s` alone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pin: Option<SwitchPin>,
+}
+
+/// Where a switch start lies on the map, m east and north, with the chainage `s` it had there.
+///
+/// A switch's chainage is measured along its track as built, so anything that changes the track's curves
+/// moved every switch on it, the further along the more (Syria test, 23 Dec 2026: up to 466 m on a 300 km
+/// line after a mode change). The build puts a pinned switch at the point of its track nearest the pin
+/// instead. The pin holds only while the switch's `s` is the one it was taken with: a change of `s` (the
+/// switch moved on purpose, by a tool that does not know the pin) places the switch by `s` again, until the
+/// next save pins it anew.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct SwitchPin {
+    /// m east.
+    pub x: f64,
+    /// m north.
+    pub y: f64,
+    /// The switch's chainage when the pin was taken, m.
+    pub s: f64,
 }
 
 fn one() -> i8 {
