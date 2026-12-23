@@ -118,7 +118,7 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
         onClose={() => close(true)}
       >
         {selection.kind === "vehicle" && (
-          <VehicleCard replay={replay} deck={deck} map={map} id={selection.id} />
+          <VehicleCard key={selection.id} replay={replay} deck={deck} map={map} id={selection.id} />
         )}
       </ReplayPopup>
     );

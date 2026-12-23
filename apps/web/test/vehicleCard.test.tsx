@@ -5,11 +5,19 @@
  */
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+// deck.gl draws with WebGL, which the tests do not have: the overlay only keeps its layers.
+vi.mock("@deck.gl/mapbox", () => ({
+  MapboxOverlay: class {
+    setProps() {}
+  },
+}));
+
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { setOwnVehicles } from "../src/features/fleet/registry";
 import { vehicleSeats } from "../src/features/fleet/seats";
 import type { OwnVehicle } from "../src/features/fleet/model";
-import type { ReplayDeck } from "../src/features/road-sim/replayDeck";
+import { ReplayDeck } from "../src/features/road-sim/replayDeck";
 import { CALL_FIRST, CALL_LAST, readCalls, type HourLinkRiders } from "../src/features/road-sim/replayInfo";
 import { statusState, tripEnd, VehicleCard, vehicleModel } from "../src/features/road-sim/VehicleCard";
 import type { Replay } from "../src/features/road-sim/types";
@@ -151,6 +159,12 @@ describe("what the vehicle card works out", () => {
     delete bare.catalogue;
     expect(vehicleModel(r, bare)).toBeNull();
     expect(vehicleModel(r, { ...bare, catalogue: "no-such-vehicle" })).toBeNull();
+    // An old coupled-train id: its unit, three of them by the train's length.
+    const s70 = metro({
+      lines: [{ index: 0, name: "Blue", color: "#0055aa", mode: "light_rail", length_m: 86.22 }],
+      vehicles: [{ ...r.vehicles[0]!, catalogue: "siemens_s70-twin-cities-3car" }],
+    });
+    expect(vehicleModel(s70, s70.vehicles[0]!)).toMatchObject({ id: "siemens_s70-twin-cities", units: 3 });
     // A replay without the line's length: one unit.
     const short = metro({ lines: [{ index: 0, name: "M14", color: "#62259d", mode: "metro" }] });
     expect(vehicleModel(short, short.vehicles[0]!)!.units).toBe(1);
@@ -225,6 +239,23 @@ describe("the vehicle card", () => {
     expect(screen.getByText(/does not record the vehicle model/)).toBeTruthy();
   });
 
+  it("keeps the end of the trip when its terminus was passed without a recorded stop", () => {
+    const r = metro();
+    // Delta has no times while Epsilon, later, was reached: Epsilon still ends the trip, Delta is left out.
+    const st = [
+      [28850, 28850, 28860, 0, 0],
+      [28950, 29070, 29080, 0, 1],
+      [29100, -1, -1, 0, 2],
+      [29200, -1, -1, 0, 3],
+      [29300, -1, -1, 0, 3],
+      [29400, -1, -1, CALL_FIRST, 4],
+    ].flat();
+    card(metro({ vehicles: [{ ...r.vehicles[0]!, st }] }), 29090);
+    const rows = screen.getAllByRole("listitem").map((li) => plain(li.textContent));
+    expect(rows.at(-1)).toMatch(/^End station: Delta/);
+    expect(rows.some((x) => x.startsWith("Epsilon"))).toBe(false);
+  });
+
   it("follows the vehicle with the map until the map is dragged", () => {
     const { map, draws } = card(metro(), 29090);
     const follow = screen.getByRole("button", { name: "Follow" });
@@ -261,9 +292,39 @@ describe("the vehicle card", () => {
       act(() => draws.forEach((f) => f()));
       act(() => draws.forEach((f) => f()));
       act(() => vi.advanceTimersByTime(250));
-      expect(plain(screen.getAllByRole("listitem")[0]!.textContent)).toBe("Gamma, platform 1about 08:07, in 20 s");
+      expect(plain(screen.getAllByRole("listitem")[0]!.textContent)).toBe(
+        "Gamma, platform 1about 08:07, in 20 s",
+      );
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("the replay overlay while a pop-up follows its vehicle", () => {
+  it("does not draw the replay a second time for the map move a draw listener makes", () => {
+    const handlers = new Map<string, Set<() => void>>();
+    const fire = (e: string) => handlers.get(e)?.forEach((f) => f());
+    const map = {
+      getZoom: () => 10,
+      addControl: vi.fn(),
+      removeControl: vi.fn(),
+      getCenter: () => ({ toArray: () => [7, 50] }),
+      getBounds: () => ({ getWest: () => 6, getEast: () => 8, getSouth: () => 49, getNorth: () => 51 }),
+      on: (e: string, f: () => void) => handlers.set(e, (handlers.get(e) ?? new Set()).add(f)),
+      off: (e: string, f: () => void) => handlers.get(e)?.delete(f),
+    };
+    const deck = new ReplayDeck(map as unknown as MapLibreMap, metro());
+    const drawn = vi.fn();
+    deck.onDraw(drawn);
+    // The listener moves the map, which ends its move at once (a jump).
+    deck.onDraw(() => fire("moveend"));
+    deck.setTime(29090, visuals);
+    expect(drawn).toHaveBeenCalledTimes(1);
+    expect(deck.time()).toBe(29090);
+    expect(deck.visuals()).toBe(visuals);
+    // A move of the person's own still draws again.
+    fire("moveend");
+    expect(drawn).toHaveBeenCalledTimes(2);
   });
 });

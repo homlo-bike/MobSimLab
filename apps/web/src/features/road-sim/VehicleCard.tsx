@@ -11,7 +11,7 @@ import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/en";
 import { withUnit } from "../../i18n/units";
 import { clock, duration } from "../journey-planner/format";
-import { trainById } from "../railways/serviceLines";
+import { RETIRED_CONSISTS, trainById } from "../railways/serviceLines";
 import { vehicleById } from "../street-lines/service";
 import { useModeLabel } from "../schematic/common";
 import { VehicleSideView } from "../fleet/VehicleSideView";
@@ -63,8 +63,10 @@ export interface VehicleModel {
  */
 export function vehicleModel(r: Replay, v: ReplayVehicle): VehicleModel | null {
   if (!v.catalogue) return null;
-  const street = vehicleById(v.catalogue);
-  const train = street ? null : trainById(v.catalogue);
+  // An old coupled-train id: its unit, so its seats and side view are found (the units come from the length).
+  const id = RETIRED_CONSISTS[v.catalogue]?.[0] ?? v.catalogue;
+  const street = vehicleById(id);
+  const train = street ? null : trainById(id);
   const c = street ?? train;
   if (!c || !(c.length_m > 0)) return null;
   const line = r.lines.find((l) => l.index === v.line);
@@ -86,7 +88,7 @@ export function vehicleModel(r: Replay, v: ReplayVehicle): VehicleModel | null {
  * stop (`CALL_FIRST`), the call that ends its service (`CALL_LAST`), a call followed by the same stop (a train
  * turning at its terminus: the rail engine marks no first stops) or its last call.
  */
-export function tripEnd(calls: readonly Call[], from: number): Call | null {
+export function tripEnd<C extends Call>(calls: readonly C[], from: number): C | null {
   for (let i = Math.max(0, from); i < calls.length; i++) {
     const c = calls[i]!;
     const n = calls[i + 1];
@@ -198,8 +200,8 @@ export function VehicleCard({
   const times = vehicleTimes(replay, v, time, calls);
   const moving = status === "to_service" || status === "in_service";
   const ahead = moving ? nextCalls(calls, time, calls.length) : [];
-  const endCall = ahead.length ? tripEnd(calls, ahead[0]!.index) : null;
-  const end = endCall ? (ahead.find((c) => c.index === endCall.index) ?? null) : null;
+  // Over the calls ahead only, so a stop passed without a recorded stop cannot hide the end of the trip.
+  const end = tripEnd(ahead, 0);
   // The next three stops before the end of this trip; the end station follows them.
   const shown = ahead.filter((c) => !end || c.index < end.index).slice(0, 3);
   const noStops = !Array.isArray(replay.stops) && calls.length > 0;

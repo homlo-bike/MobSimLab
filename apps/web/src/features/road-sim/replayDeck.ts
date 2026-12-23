@@ -149,7 +149,11 @@ export class ReplayDeck {
   private readonly frame: LocalFrame;
   private readonly colours = new Map<string, [number, number, number, number]>();
   private last: { t: number; visuals: VehicleVisuals } | null = null;
-  private readonly onMove = () => this.redraw();
+  /** Telling the draw listeners: a map move they make (a pop-up following its vehicle) needs no second draw. */
+  private notifying = false;
+  private readonly onMove = () => {
+    if (!this.notifying) this.redraw();
+  };
   private stations: ReplayStation[] = [];
   /** A finger rather than a mouse: larger targets to pick (read once, not every frame). */
   private readonly coarse = coarsePointer();
@@ -380,7 +384,12 @@ export class ReplayDeck {
         }),
       ],
     });
-    for (const f of this.drawListeners) f();
+    this.notifying = true;
+    try {
+      for (const f of this.drawListeners) f();
+    } finally {
+      this.notifying = false;
+    }
   }
 
   /** Purpose: a colour as deck.gl takes it, read once per colour instead of once per vehicle and frame. */
