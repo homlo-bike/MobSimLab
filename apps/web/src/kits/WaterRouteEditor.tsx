@@ -164,7 +164,7 @@ export function WaterRouteEditor({
   const { vessel, layover, pax } = useMemo(
     () => waterSettingsOf(doc, values),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the settings follow these fields of the drawing only
-    [doc.vessel, doc.speedKn, doc.layoverS, doc.paxPerCall, values],
+    [doc.vessel, doc.vesselId, doc.speedKn, doc.layoverS, doc.paxPerCall, values],
   );
 
   // The route checks' surroundings: OpenStreetMap water, bridges and locks around the piers and via points,
