@@ -8314,7 +8314,7 @@
           "Projects"
         ],
         "summary": "Copy into a new project the caller owns",
-        "description": "Who may call it: Owners, Admins and Users.",
+        "description": "With the header `Prefer: respond-async` the answer is 202 `{ job }` at once and the copy is made after; ask `GET /api/projects/{id}/duplicate/jobs/{job}` how it is going.\n\nWho may call it: Owners, Admins and Users.",
         "x-mobsimlab-action": "projects.create",
         "parameters": [
           {
@@ -8373,6 +8373,59 @@
           {
             "session": [],
             "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/duplicate/jobs/{job}": {
+      "get": {
+        "operationId": "Projects_duplicateJob",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "How copying a project is going",
+        "description": "For a copy started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.\n\nWho may call it: Owners, Admins and Users.",
+        "x-mobsimlab-action": "projects.create",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ state: \"running\", seconds }`, `{ state: \"done\", project }` or `{ state: \"failed\", statusCode, message, msg }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
           }
         ]
       }

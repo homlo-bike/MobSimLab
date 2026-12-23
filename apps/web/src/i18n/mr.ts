@@ -190,6 +190,8 @@ export const mr: Messages = {
   "home.emptyCreate": "मार्ग काढणे आणि त्यांची चाचणी सुरू करण्यासाठी एक प्रकल्प तयार करा.",
   "home.emptyViewer": "तुमच्यासोबत शेअर केलेले प्रकल्प इथे दिसतील.",
   "home.duplicated": "प्रत तयार केली: {name}",
+  "home.copying": "{name} ची प्रत तयार होत आहे…",
+  "home.copyFailed": "{name} ची प्रत तयार करता आली नाही: {reason}",
   "home.archivedNotice": "{name} संग्रहित केला. तो संग्रहित मध्ये शोधा.",
   "home.deletedNotice": "{name} कचरापेटीत हलवला.",
 

@@ -187,6 +187,8 @@ export const fa: Messages = {
   "home.emptyCreate": "یک پروژه بسازید تا ترسیم خطوط و آزمایش آن‌ها را شروع کنید.",
   "home.emptyViewer": "پروژه‌هایی که با شما به اشتراک گذاشته شوند اینجا نمایش داده می‌شوند.",
   "home.duplicated": "رونوشت ساخته شد: {name}",
+  "home.copying": "در حال کپی {name}…",
+  "home.copyFailed": "کپی {name} ممکن نشد: {reason}",
   "home.archivedNotice": "{name} بایگانی شد. آن را در بایگانی‌شده پیدا کنید.",
   "home.deletedNotice": "{name} به سطل زباله منتقل شد.",
 

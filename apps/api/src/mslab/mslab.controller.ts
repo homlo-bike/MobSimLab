@@ -31,6 +31,7 @@ import { MSLAB_MEDIA_TYPE, MSLAB_ZIP_LIMITS } from "./format.mts";
 import { MslabContentsService } from "./contents";
 import { type ImportOutcome, MslabService, type SavedMslab } from "./mslab.service";
 import { withMsg } from "../i18n/api-message.filter";
+import { jobError } from "../http/job-error";
 import { MslabUpload, mslabMaxBytes } from "./upload";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
@@ -75,15 +76,6 @@ interface ExportJob {
   readers: number;
   /** Removes the job, and its file once it is made and no download reads it. */
   drop: () => void;
-}
-
-/** Purpose: the error answer a request would have had, for a job that ended with `e`. */
-function jobError(e: unknown, fallback: string): { statusCode: number; message: string; msg?: unknown } {
-  if (!(e instanceof HttpException)) return { statusCode: 500, message: fallback };
-  const r = withMsg(e).getResponse();
-  const b = (typeof r === "string" ? { message: r } : r) as { message?: unknown; msg?: unknown };
-  const m = Array.isArray(b.message) ? b.message.join("; ") : String(b.message ?? e.message);
-  return { statusCode: e.getStatus(), message: m, ...(b.msg ? { msg: b.msg } : {}) };
 }
 
 /** Purpose: send a saved `.mslab` file as an attachment, from disk. Side effect: opens the file at once. */

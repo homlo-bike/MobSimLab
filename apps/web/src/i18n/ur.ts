@@ -190,6 +190,8 @@ export const ur: Messages = {
   "home.emptyCreate": "لائنیں بنانا اور انہیں جانچنا شروع کرنے کے لیے ایک منصوبہ بنائیں۔",
   "home.emptyViewer": "آپ کے ساتھ شیئر کیے گئے منصوبے یہاں دکھائی دیں گے۔",
   "home.duplicated": "نقل بنائی گئی: {name}",
+  "home.copying": "{name} کی نقل بن رہی ہے…",
+  "home.copyFailed": "{name} کی نقل نہیں بن سکی: {reason}",
   "home.archivedNotice": "{name} محفوظ کر دیا گیا۔ اسے محفوظ شدہ میں تلاش کریں۔",
   "home.deletedNotice": "{name} کوڑے دان میں منتقل کر دیا گیا۔",
 

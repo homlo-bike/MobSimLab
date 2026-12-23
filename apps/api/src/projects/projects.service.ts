@@ -4,6 +4,7 @@ import {
   ForbiddenException,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
   Optional,
 } from "@nestjs/common";
@@ -284,6 +285,7 @@ export interface ProjectsCore {
 /** Projects, their memberships and the actions on the projects home (rename, share, duplicate, archive, delete). */
 @Injectable()
 export class ProjectsService {
+  private readonly logger = new Logger("ProjectsService");
   private readonly memberService: ProjectMembersService;
   private readonly proposalService: ProjectProposalsService;
   private readonly drawingService: ProjectDrawingsService;
@@ -466,73 +468,92 @@ export class ProjectsService {
    */
   async duplicate(actor: ProjectActor, id: string, name?: string): Promise<ProjectSummary> {
     let extracts: [string, string][] = [];
-    const newId = await this.db.transaction().execute(async (tx) => {
-      const { row, viaPublic } = await this.load(actor, id, "read", tx);
-      if (viaPublic) throw new ForbiddenException("public projects are read-only; ask the owner for access");
-      const copyName = name ?? `${row.name} (copy)`.slice(0, 200);
-      // The area's polygons come along, and the imports below.
-      const area = await tx
-        .selectFrom("project.project")
-        .select("area_polygons")
-        .where("id", "=", id)
-        .executeTakeFirstOrThrow();
-      const p = await tx
-        .insertInto("project.project")
-        .values({
-          name: copyName,
-          description: row.description,
-          area_name: row.area_name,
-          modes: row.modes,
-          area_polygons: JSON.stringify(area.area_polygons ?? []),
-          copied_from: id,
-          updated_at: new Date(),
-          archived_at: null,
-          deleted_at: null,
-        })
-        .returning("id")
-        .executeTakeFirstOrThrow();
-      await tx
-        .insertInto("project.member")
-        .values({ project_id: p.id, user_id: actor.userId, role: "owner", added_by: actor.userId })
-        .execute();
-      await sql`
+    // REPEATABLE READ: saves to the project no longer wait for the copy, so every statement below reads the project
+    // as it was when the copy started, not drawings from before a save and plugins or imports from after it.
+    const newId = await this.db
+      .transaction()
+      .setIsolationLevel("repeatable read")
+      .execute(async (tx) => {
+        const { row, viaPublic } = await this.load(actor, id, "read", tx);
+        if (viaPublic)
+          throw new ForbiddenException("public projects are read-only; ask the owner for access");
+        // One copy of a project per person at a time. Copying a large project (Syria: its map data imports) takes
+        // longer than a reverse proxy waits, so the page got a 504 while the copy went on, and the second click made a
+        // second copy. Held until the transaction ends.
+        const { rows: free } = await sql<{ ok: boolean }>`
+        SELECT pg_try_advisory_xact_lock(hashtext(${`project-duplicate:${actor.userId}:${id}`})) AS ok`.execute(
+          tx,
+        );
+        if (!free[0]?.ok) throw new ConflictException(DUPLICATE_RUNNING);
+        const copyName = name ?? `${row.name} (copy)`.slice(0, 200);
+        // The area's polygons come along, and the imports below.
+        const area = await tx
+          .selectFrom("project.project")
+          .select("area_polygons")
+          .where("id", "=", id)
+          .executeTakeFirstOrThrow();
+        const p = await tx
+          .insertInto("project.project")
+          .values({
+            name: copyName,
+            description: row.description,
+            area_name: row.area_name,
+            modes: row.modes,
+            area_polygons: JSON.stringify(area.area_polygons ?? []),
+            copied_from: id,
+            updated_at: new Date(),
+            archived_at: null,
+            deleted_at: null,
+          })
+          .returning("id")
+          .executeTakeFirstOrThrow();
+        await tx
+          .insertInto("project.member")
+          .values({ project_id: p.id, user_id: actor.userId, role: "owner", added_by: actor.userId })
+          .execute();
+        await sql`
         INSERT INTO project.drawing (project_id, kind, schema_version, doc, version, updated_by, updated_at)
         SELECT ${p.id}::uuid, kind, schema_version, doc, 1, ${actor.userId}::uuid, now()
         FROM project.drawing WHERE project_id = ${id}::uuid`.execute(tx);
-      // The copy is the caller's own: it keeps only the snapshots of other projects they may open.
-      const other = await tx
-        .selectFrom("project.drawing")
-        .select("doc")
-        .where("project_id", "=", p.id)
-        .where("kind", "=", OTHER_PROJECTS_KIND)
-        .executeTakeFirst();
-      if (other) {
-        const seen = await this.otherProjectsAsSeenBy(actor, OTHER_PROJECTS_KIND, other.doc, true);
-        if (seen !== other.doc)
-          await tx
-            .updateTable("project.drawing")
-            .set({ doc: JSON.stringify(seen) })
-            .where("project_id", "=", p.id)
-            .where("kind", "=", OTHER_PROJECTS_KIND)
-            .execute();
-      }
-      await sql`
+        // The copy is the caller's own: it keeps only the snapshots of other projects they may open.
+        const other = await tx
+          .selectFrom("project.drawing")
+          .select("doc")
+          .where("project_id", "=", p.id)
+          .where("kind", "=", OTHER_PROJECTS_KIND)
+          .executeTakeFirst();
+        if (other) {
+          const seen = await this.otherProjectsAsSeenBy(actor, OTHER_PROJECTS_KIND, other.doc, true);
+          if (seen !== other.doc)
+            await tx
+              .updateTable("project.drawing")
+              .set({ doc: JSON.stringify(seen) })
+              .where("project_id", "=", p.id)
+              .where("kind", "=", OTHER_PROJECTS_KIND)
+              .execute();
+        }
+        await sql`
         INSERT INTO project.plugin (project_id, plugin_id, enabled, version, updated_by, updated_at)
         SELECT ${p.id}::uuid, plugin_id, enabled, version, ${actor.userId}::uuid, now()
         FROM project.plugin WHERE project_id = ${id}::uuid`.execute(tx);
-      const copies = await copyImports(tx, id, p.id);
-      // Taken-over railways remember the OSM import they came from: point them at its copy, so the copy does not
-      // see a refreshed import.
-      for (const [from, to] of copies)
-        await sql`UPDATE project.drawing SET doc = replace(doc::text, ${from}, ${to})::jsonb
+        const copies = await copyImports(tx, id, p.id);
+        // Taken-over railways remember the OSM import they came from: point them at its copy, so the copy does not
+        // see a refreshed import.
+        for (const [from, to] of copies)
+          await sql`UPDATE project.drawing SET doc = replace(doc::text, ${from}, ${to})::jsonb
           WHERE project_id = ${p.id}::uuid`.execute(tx);
-      extracts = copies.filter((c) => c[2] === "osm").map((c) => [c[0], c[1]]);
-      await this.log(actor, id, "project.duplicated", null, { copyId: p.id }, tx);
-      await this.log(actor, p.id, "project.created", null, { name: copyName, copiedFrom: id }, tx);
-      await grantMadeProject(tx, p.id);
-      await grantTokenProject(tx, p.id);
-      return p.id;
-    });
+        extracts = copies.filter((c) => c[2] === "osm").map((c) => [c[0], c[1]]);
+        await this.log(actor, p.id, "project.created", null, { name: copyName, copiedFrom: id }, tx);
+        await grantMadeProject(tx, p.id);
+        await grantTokenProject(tx, p.id);
+        return p.id;
+      });
+    // On the source's audit chain in a transaction of its own: under REPEATABLE READ, appending to a chain head that
+    // a save to the source moved while the copy ran fails with "could not serialize access" and rolls the copy back.
+    // The copy exists by now: a failed record must not make it look failed, or a retry makes a second copy.
+    await this.log(actor, id, "project.duplicated", null, { copyId: newId }, this.db).catch((e: unknown) =>
+      this.logger.error(`copy ${newId} of ${id}: the copy's audit record failed: ${(e as Error).message}`),
+    );
     const dirs = geodataDirs(geodataSettings());
     for (const [from, to] of extracts) {
       try {
@@ -950,7 +971,10 @@ export class ProjectsService {
       )
       .select("me.role as my_role")
       .where("p.id", "=", id);
-    if (lock) q = q.forUpdate("p");
+    // FOR NO KEY UPDATE, not FOR UPDATE: it still serialises changes to one project, but does not wait for rows that
+    // only point at it (a copy being made inserts rows that reference the project and holds a key-share lock on it
+    // until the copy is done; FOR UPDATE stalled every save to the project for the copy's 1-2 minutes).
+    if (lock) q = q.forNoKeyUpdate("p");
     const row = await q.executeTakeFirst();
     if (!row) throw new NotFoundException("project not found");
     const viaPublic = !row.my_role && row.visibility === "public";
@@ -1069,6 +1093,10 @@ const IMPORT_TABLES = [
  * Purpose: copy a project's finished map data imports, with the rows each brought, to another project.
  * Output: per import, its id, the copy's id and its kind.
  */
+/** The answer to a second copy of the same project while the first is still being made (API_MESSAGES). */
+export const DUPLICATE_RUNNING =
+  "a copy of this project is already being made; it shows in your projects when it is done";
+
 async function copyImports(tx: Database, from: string, to: string): Promise<[string, string, string][]> {
   const { rows: imports } = await sql<{ id: string; kind: string }>`
     SELECT id::text AS id, kind FROM geo.import WHERE project_id = ${from}::uuid AND status = 'done'

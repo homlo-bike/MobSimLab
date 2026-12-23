@@ -191,6 +191,8 @@ export const uz: Messages = {
   "home.emptyCreate": "Yoʻnalishlar chizish va ularni sinashni boshlash uchun loyiha yarating.",
   "home.emptyViewer": "Siz bilan ulashilgan loyihalar shu yerda koʻrinadi.",
   "home.duplicated": "Nusxa yaratildi: {name}",
+  "home.copying": "{name} nusxalanmoqda…",
+  "home.copyFailed": "{name} nusxalanmadi: {reason}",
   "home.archivedNotice": "{name} arxivlandi. Uni Arxivlangan boʻlimida toping.",
   "home.deletedNotice": "{name} savatga koʻchirildi.",
 

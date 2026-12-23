@@ -189,6 +189,8 @@ export const vi: Messages = {
   "home.emptyCreate": "Tạo dự án để bắt đầu vẽ tuyến và kiểm tra chúng.",
   "home.emptyViewer": "Các dự án được chia sẻ với bạn sẽ hiện ở đây.",
   "home.duplicated": "Đã tạo bản sao: {name}",
+  "home.copying": "Đang sao chép {name}…",
+  "home.copyFailed": "Không thể sao chép {name}: {reason}",
   "home.archivedNotice": "Đã lưu trữ {name}. Tìm trong mục Đã lưu trữ.",
   "home.deletedNotice": "Đã chuyển {name} vào thùng rác.",
 

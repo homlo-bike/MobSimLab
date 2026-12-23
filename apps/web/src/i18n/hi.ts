@@ -190,6 +190,8 @@ export const hi: Messages = {
   "home.emptyCreate": "लाइनें बनाना और उन्हें परखना शुरू करने के लिए एक प्रोजेक्ट बनाएँ।",
   "home.emptyViewer": "आपके साथ साझा किए गए प्रोजेक्ट यहाँ दिखेंगे।",
   "home.duplicated": "प्रतिलिपि बनाई गई: {name}",
+  "home.copying": "{name} की प्रति बन रही है…",
+  "home.copyFailed": "{name} की प्रति नहीं बन सकी: {reason}",
   "home.archivedNotice": "{name} संग्रहीत किया गया। इसे संग्रहीत में देखें।",
   "home.deletedNotice": "{name} को रीसायकल बिन में भेजा गया।",
 

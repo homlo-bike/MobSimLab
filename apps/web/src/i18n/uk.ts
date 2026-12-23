@@ -190,6 +190,8 @@ export const uk: Messages = {
   "home.emptyCreate": "Створіть проєкт, щоб почати малювати лінії й тестувати їх.",
   "home.emptyViewer": "Тут з'являться проєкти, до яких вам нададуть доступ.",
   "home.duplicated": "Створено копію: {name}",
+  "home.copying": "Копіювання {name}…",
+  "home.copyFailed": "Не вдалося скопіювати {name}: {reason}",
   "home.archivedNotice": "Заархівовано: {name}. Шукайте в розділі «В архіві».",
   "home.deletedNotice": "Переміщено до кошика: {name}.",
 

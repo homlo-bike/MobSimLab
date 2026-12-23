@@ -441,4 +441,121 @@ describe("projects service", () => {
     // Without an agent the answer is empty before any access check, even for a project the caller cannot read.
     expect(await projects.agentProposals(actor("carol"), pid)).toEqual([]);
   });
+
+  it("refuses a second copy while one is being made, and edits to the project do not wait for the copy", async () => {
+    const src = (await projects.create(alice(), { name: "Copied slowly" })).id;
+    // Stand in for a copy that is still running: its lock, and the key-share lock its rows that point at the
+    // project hold until it commits.
+    const other = await db.superuser();
+    try {
+      await other.query("BEGIN");
+      await other.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
+        `project-duplicate:${users.alice!.id}:${src}`,
+      ]);
+      await other.query("SELECT id FROM project.project WHERE id = $1 FOR KEY SHARE", [src]);
+      expect(await status(projects.duplicate(alice(), src))).toBe(409);
+      // Another person's copy is theirs to make.
+      await projects.addMember(alice(), src, "bob@example.org", "editor");
+      const bobs = await projects.duplicate(bob(), src);
+      expect(bobs.name).toBe("Copied slowly (copy)");
+      // A rename locks the project row; it used to wait until the copy committed.
+      const renamed = await Promise.race([
+        projects.update(alice(), src, { name: "Renamed meanwhile" }).then((p) => p.name),
+        new Promise<string>((resolve) => setTimeout(() => resolve("still waiting"), 5_000)),
+      ]);
+      expect(renamed).toBe("Renamed meanwhile");
+      await other.query("COMMIT");
+    } finally {
+      await other.end();
+    }
+    // Once the first copy is done, the next one goes through.
+    expect((await projects.duplicate(alice(), src)).name).toBe("Renamed meanwhile (copy)");
+  });
+
+  it("finishes a copy when the project is saved while it is being made", async () => {
+    const src = (await projects.create(alice(), { name: "Saved during copy" })).id;
+    // Hold the copy at its plugin rows, after it has read the project, and save to the project meanwhile: the save
+    // moves the head of the project's audit chain after the copy's snapshot.
+    const other = await db.superuser();
+    try {
+      await other.query("BEGIN");
+      await other.query("LOCK TABLE project.plugin IN EXCLUSIVE MODE");
+      const copy = projects.duplicate(alice(), src);
+      for (let i = 0; i < 100; i++) {
+        const { rows } = await other.query(
+          "SELECT count(*)::int AS n FROM pg_stat_activity WHERE wait_event_type = 'Lock' AND query ILIKE '%project.plugin%'",
+        );
+        if (rows[0].n > 0) break;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      await projects.update(alice(), src, { name: "Saved while copying" });
+      await other.query("COMMIT");
+      // The copy shows the project as it was when the copy started.
+      expect((await copy).name).toBe("Saved during copy (copy)");
+    } finally {
+      await other.end();
+    }
+    expect(await actions(src)).toEqual(["project.created", "project.updated", "project.duplicated"]);
+  });
+
+  it("copies in the background when asked to, and tells how it goes", async () => {
+    const src = (await projects.create(alice(), { name: "Copied in the background" })).id;
+    const b = users.alice!;
+    const server = app.getHttpServer();
+    const start = () =>
+      request(server)
+        .post(`/api/projects/${src}/duplicate`)
+        .set("Cookie", b.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", b.csrf)
+        .set("Prefer", "respond-async")
+        .send({});
+    const first = await start();
+    expect(first.status).toBe(202);
+    const job = first.body.job as string;
+    const read = (sub: string, path = `/api/projects/${src}/duplicate/jobs/${job}`) =>
+      request(server).get(path).set("Cookie", users[sub]!.cookie);
+    let answer = (await read("alice")).body;
+    for (let i = 0; i < 100 && answer.state === "running"; i++) {
+      await new Promise((r) => setTimeout(r, 50));
+      answer = (await read("alice")).body;
+    }
+    expect(answer.state).toBe("done");
+    expect(answer.project.name).toBe("Copied in the background (copy)");
+    // Only the person who started it reads it, and only under its own project.
+    expect((await read("bob")).status).toBe(404);
+    expect((await read("alice", `/api/projects/${answer.project.id}/duplicate/jobs/${job}`)).status).toBe(
+      404,
+    );
+  });
+
+  it("lets one person run two background copies at a time", async () => {
+    const ids = [];
+    for (const n of ["One", "Two", "Three"]) ids.push((await projects.create(alice(), { name: n })).id);
+    const b = users.alice!;
+    const start = (id: string) =>
+      request(app.getHttpServer())
+        .post(`/api/projects/${id}/duplicate`)
+        .set("Cookie", b.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", b.csrf)
+        .set("Prefer", "respond-async")
+        .send({});
+    // Hold the copies mid-way so they are still running when the next one asks.
+    const other = await db.superuser();
+    try {
+      await other.query("BEGIN");
+      await other.query("LOCK TABLE project.plugin IN EXCLUSIVE MODE");
+      expect((await start(ids[0]!)).status).toBe(202);
+      expect((await start(ids[1]!)).status).toBe(202);
+      // The same project again, and a third project: both refused while two run.
+      expect((await start(ids[0]!)).status).toBe(409);
+      const third = await start(ids[2]!);
+      expect(third.status).toBe(409);
+      expect(third.body.msg?.key).toBe("api.projects.copies_limit");
+      await other.query("COMMIT");
+    } finally {
+      await other.end();
+    }
+  });
 });

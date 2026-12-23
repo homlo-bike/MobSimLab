@@ -194,6 +194,8 @@ export const de: Messages = {
   "home.emptyCreate": "Legen Sie ein Projekt an, um Linien zu zeichnen und zu testen.",
   "home.emptyViewer": "Projekte, die mit Ihnen geteilt werden, erscheinen hier.",
   "home.duplicated": "Kopie erstellt: {name}",
+  "home.copying": "{name} wird kopiert…",
+  "home.copyFailed": "{name} konnte nicht kopiert werden: {reason}",
   "home.archivedNotice": "{name} archiviert. Sie finden es unter Archiviert.",
   "home.deletedNotice": "{name} in den Papierkorb verschoben.",
 

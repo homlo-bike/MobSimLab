@@ -190,6 +190,8 @@ export const tr: Messages = {
   "home.emptyCreate": "Hat çizmeye ve test etmeye başlamak için bir proje oluşturun.",
   "home.emptyViewer": "Sizinle paylaşılan projeler burada görünür.",
   "home.duplicated": "Kopya oluşturuldu: {name}",
+  "home.copying": "{name} kopyalanıyor…",
+  "home.copyFailed": "{name} kopyalanamadı: {reason}",
   "home.archivedNotice": "{name} arşivlendi. Arşivlenenler'de bulabilirsiniz.",
   "home.deletedNotice": "{name} çöp kutusuna taşındı.",
 

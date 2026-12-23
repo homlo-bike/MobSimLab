@@ -190,6 +190,8 @@ export const ta: Messages = {
   "home.emptyCreate": "வழித்தடங்களை வரைந்து சோதிக்கத் தொடங்க ஒரு திட்டத்தை உருவாக்குங்கள்.",
   "home.emptyViewer": "உங்களுடன் பகிரப்பட்ட திட்டங்கள் இங்கே தோன்றும்.",
   "home.duplicated": "நகல் உருவாக்கப்பட்டது: {name}",
+  "home.copying": "{name} நகலெடுக்கப்படுகிறது…",
+  "home.copyFailed": "{name} நகலெடுக்க முடியவில்லை: {reason}",
   "home.archivedNotice": "{name} காப்பகப்படுத்தப்பட்டது. அதைக் காப்பகப்படுத்தப்பட்டவை பகுதியில் காணலாம்.",
   "home.deletedNotice": "{name} குப்பைத்தொட்டிக்கு நகர்த்தப்பட்டது.",
 

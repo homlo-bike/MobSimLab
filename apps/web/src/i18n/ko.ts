@@ -188,6 +188,8 @@ export const ko: Messages = {
   "home.emptyCreate": "프로젝트를 만들어 노선을 그리고 검증을 시작하세요.",
   "home.emptyViewer": "나와 공유된 프로젝트가 여기에 표시됩니다.",
   "home.duplicated": "사본을 만들었습니다: {name}",
+  "home.copying": "{name} 복사 중…",
+  "home.copyFailed": "{name}을(를) 복사하지 못했습니다: {reason}",
   "home.archivedNotice": "{name}을(를) 보관했습니다. '보관됨'에서 찾을 수 있습니다.",
   "home.deletedNotice": "{name}을(를) 휴지통으로 옮겼습니다.",
 

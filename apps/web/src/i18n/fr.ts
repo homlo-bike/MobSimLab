@@ -191,6 +191,8 @@ export const fr: Messages = {
   "home.emptyCreate": "Créez un projet pour commencer à tracer des lignes et à les tester.",
   "home.emptyViewer": "Les projets partagés avec vous apparaîtront ici.",
   "home.duplicated": "Copie créée : {name}",
+  "home.copying": "Copie de {name}…",
+  "home.copyFailed": "Impossible de copier {name} : {reason}",
   "home.archivedNotice": "{name} archivé. Vous le trouverez dans Archivés.",
   "home.deletedNotice": "{name} placé dans la corbeille.",
 

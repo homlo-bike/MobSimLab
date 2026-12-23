@@ -190,6 +190,8 @@ export const nl: Messages = {
   "home.emptyCreate": "Maak een project om lijnen te tekenen en te testen.",
   "home.emptyViewer": "Projecten die met je gedeeld worden, verschijnen hier.",
   "home.duplicated": "Kopie gemaakt: {name}",
+  "home.copying": "{name} wordt gekopieerd…",
+  "home.copyFailed": "{name} kon niet worden gekopieerd: {reason}",
   "home.archivedNotice": "{name} gearchiveerd. Je vindt het onder Gearchiveerd.",
   "home.deletedNotice": "{name} naar de prullenbak verplaatst.",
 

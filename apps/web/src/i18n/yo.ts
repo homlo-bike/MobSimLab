@@ -188,6 +188,8 @@ export const yo: Messages = {
   "home.emptyCreate": "Ṣẹ̀dá iṣẹ́ àkànṣe láti bẹ̀rẹ̀ sí ní ya àwọn ìlà kí o sì dán wọn wò.",
   "home.emptyViewer": "Àwọn iṣẹ́ àkànṣe tí a pín fún ọ yóò hàn níbí.",
   "home.duplicated": "A ṣe ẹ̀dà kan: {name}",
+  "home.copying": "A ń ṣe ẹ̀dà {name}…",
+  "home.copyFailed": "A kò lè ṣe ẹ̀dà {name}: {reason}",
   "home.archivedNotice": "A pa {name} mọ́. Wá a lábẹ́ Tí a pamọ́.",
   "home.deletedNotice": "A gbé {name} lọ sínú àpò ìdọ̀tí.",
 

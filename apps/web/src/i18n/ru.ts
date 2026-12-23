@@ -189,6 +189,8 @@ export const ru: Messages = {
   "home.emptyCreate": "Создайте проект, чтобы рисовать линии и проверять их.",
   "home.emptyViewer": "Здесь появятся проекты, к которым вам дали доступ.",
   "home.duplicated": "Создана копия: {name}",
+  "home.copying": "Копирование {name}…",
+  "home.copyFailed": "Не удалось скопировать {name}: {reason}",
   "home.archivedNotice": "«{name}» перемещён в архив. Он находится в разделе «В архиве».",
   "home.deletedNotice": "«{name}» перемещён в корзину.",
 

@@ -190,6 +190,8 @@ export const pt: Messages = {
   "home.emptyCreate": "Crie um projeto para começar a desenhar linhas e testá-las.",
   "home.emptyViewer": "Os projetos compartilhados com você aparecerão aqui.",
   "home.duplicated": "Cópia criada: {name}",
+  "home.copying": "A copiar {name}…",
+  "home.copyFailed": "Não foi possível copiar {name}: {reason}",
   "home.archivedNotice": "{name} foi arquivado. Ele está em Arquivados.",
   "home.deletedNotice": "{name} foi movido para a lixeira.",
 
