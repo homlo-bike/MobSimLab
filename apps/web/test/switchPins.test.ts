@@ -5,7 +5,7 @@ import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { needsPins, pinSwitches } from "../src/features/railways/switchPins";
 import { editViewOf, splitTrack } from "../src/features/railways/trackEdit";
-import { railwayChange } from "../src/server/railEdit";
+import { railwayChange, railwayPinned } from "../src/server/railEdit";
 import type { Network, RailEngine, RailView } from "../src/features/railways/types";
 
 beforeAll(async () => {
@@ -131,6 +131,14 @@ describe("switch pins", () => {
     expect(w.pin!.s).toBe(w.s);
     expect(built.s0).toBeCloseTo(w.s, 6);
     expect(needsPins(r.doc)).toBe(false);
+  });
+
+  it("pins a railway saved by hand, and gives nothing when it is pinned already", async () => {
+    const heights = async (pts: [number, number][]) => pts.map(() => 100);
+    const pinned = await railwayPinned(line(), heights);
+    expect(pinned!.switches[0]).toMatchObject({ s: 18000, pin: { s: 18000 } });
+    expect(await railwayPinned(pinned, heights)).toBeNull();
+    expect(await railwayPinned(null, heights)).toBeNull();
   });
 
   it("leaves switches on abandoned tracks unpinned and does not ask for pins for them", () => {
