@@ -430,8 +430,9 @@ hitachi-honolulu-skyline-4-car:
     axles powered) with third-rail shoes. White and green are the catalogue''s approximate livery; the rainbow stripe is not
     drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could
     not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated
-    from photos against the 78,200 mm length Hitachi gives. The frame is the catalogue''s estimated 3,534 mm height (mean
-    of same-type metro trains), reached by the roof air-conditioning units; floor height 1,100 mm is assumed (no figure found).'
+    from photos against the 78,200 mm length Hitachi gives. The frame is the 4,100 mm height stated in a 2012 HART technical
+    presentation (AnsaldoBreda stage; no drawing found to check it), reached by the roof air-conditioning units; doors and windows
+    keep their drawn heights and the extra height is in the white band above the windows and the roof; floor height 1,100 mm is assumed (no figure found).'
   references:
   - https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/
   - https://railway-news.com/hitachi-unveil-honolulu-metro-cars/
@@ -456,7 +457,8 @@ hyundai-rotem-canada-line-2-car:
     or data sheet found (searched Hyundai Rotem, TransLink, Railway Gazette, Progressive Railroading), so door, window, bogie
     and roof-unit positions are estimated from photos. Neutral colours, as the catalogue has no livery for it. The frame
     is the catalogue's estimated 3,534 mm height (mean of same-type metro trains), reached by the roof air-conditioning
-    housings; floor height 1,100 mm is assumed (no figure found). Railway Gazette's
+    housings (no drawing or stated height found in Hyundai Rotem, TransLink, BC government or trade-press sources); floor height
+    1,100 mm is assumed (no figure found). Railway Gazette's
     contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is
     corrected.
   references:

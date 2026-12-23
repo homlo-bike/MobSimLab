@@ -1292,6 +1292,16 @@
   kind: primary
   note: 'quote: ''Vnější obrysový poloměr 22 800 mm; Vnitřní obrysový poloměr 8 000 mm''; also ''Jmenovitý výkon:
     250 kW'', ''Výška nástupní hrany u všech dveří 320 mm'''
+- id: slideshare-honolulu-rail-transit-engineering-honolu
+  title: 'Honolulu Rail Transit - Engineering (Honolulu Authority for Rapid Transportation: The Technical Aspects)'
+  publisher: SlideShare (uploaded 2012-02-26)
+  url: https://www.slideshare.net/slideshow/honolulu-rail-transit-engineering/11762877
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: solaris-bus-coach-solaris-urbino-18-electric-technical-dat
   title: Solaris Urbino 18 electric – technical data (Omnibusspiegel 2024)
   publisher: Solaris Bus & Coach
