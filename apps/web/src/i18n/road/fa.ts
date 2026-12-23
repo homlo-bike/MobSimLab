@@ -281,4 +281,7 @@ export const roadFa = {
     "تراموا: {matched} از {stretches} بخش خیابانی در ترافیک رانده شد ({edges} لبهٔ خیابان خط تراموا گرفت)؛ در جاهای دیگر تراموا فقط از شبیه‌سازی ریلی پیروی می‌کند.",
   "road.note.tramsLeftOut": "تراموا در این اجرا نیست: {why}.",
   "road.note.tramsStopped": "تراموا: راه‌آهن نتوانست ادامه دهد ({why})؛ اجرا بدون آن‌ها ادامه یافت.",
+  "road.replay.pick.vehicle": "وسیله نقلیه",
+  "road.replay.pick.station": "ایستگاه",
+  "road.replay.pick.choose": "کدام؟",
 } satisfies RoadMessages;

@@ -279,4 +279,7 @@ export const roadBn = {
     "ট্রাম: {stretches}টি রাস্তার অংশের মধ্যে {matched}টি যানবাহনের মধ্যে চালানো হয়েছে ({edges}টি রাস্তার অংশে ট্রাম লেন দেওয়া হয়েছে); অন্যত্র ট্রাম শুধু রেল সিমুলেশন অনুসরণ করে।",
   "road.note.tramsLeftOut": "এই রানে ট্রাম নেই: {why}।",
   "road.note.tramsStopped": "ট্রাম: রেলপথ চালিয়ে যেতে পারেনি ({why}); রান তাদের ছাড়াই চলেছে।",
+  "road.replay.pick.vehicle": "যান",
+  "road.replay.pick.station": "স্টেশন",
+  "road.replay.pick.choose": "কোনটি?",
 } satisfies RoadMessages;

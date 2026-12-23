@@ -289,4 +289,7 @@ export const roadIt = {
   "road.note.tramsLeftOut": "I tram non sono in questa simulazione: {why}.",
   "road.note.tramsStopped":
     "Tram: la ferrovia non ha potuto proseguire ({why}); la simulazione è continuata senza di essi.",
+  "road.replay.pick.vehicle": "Veicolo",
+  "road.replay.pick.station": "Stazione",
+  "road.replay.pick.choose": "Quale?",
 } satisfies RoadMessages;

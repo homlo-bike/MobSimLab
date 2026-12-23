@@ -281,4 +281,7 @@ export const roadMr = {
     "ट्राम: {stretches} रस्ते-भागांपैकी {matched} वाहतुकीत चालवले ({edges} रस्त्याच्या भागांना ट्राम लेन दिली); इतरत्र ट्राम फक्त रेल्वे सिम्युलेशनचे अनुसरण करतात.",
   "road.note.tramsLeftOut": "या रनमध्ये ट्राम नाहीत: {why}.",
   "road.note.tramsStopped": "ट्राम: रेल्वे पुढे जाऊ शकली नाही ({why}); रन त्यांच्याशिवाय सुरू राहिला.",
+  "road.replay.pick.vehicle": "वाहन",
+  "road.replay.pick.station": "स्थानक",
+  "road.replay.pick.choose": "कोणते?",
 } satisfies RoadMessages;

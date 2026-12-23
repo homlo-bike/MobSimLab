@@ -283,6 +283,9 @@ export const roadEn = {
     "Trams: {matched} of {stretches} street-running stretches driven in the traffic ({edges} street edges given tram lanes); trams elsewhere follow the railway alone.",
   "road.note.tramsLeftOut": "Trams are not in this run: {why}.",
   "road.note.tramsStopped": "Trams: the railway could not go on ({why}); the run went on without them.",
+  "road.replay.pick.vehicle": "Vehicle",
+  "road.replay.pick.station": "Station",
+  "road.replay.pick.choose": "Which one?",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

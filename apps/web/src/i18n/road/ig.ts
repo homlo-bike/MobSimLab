@@ -281,4 +281,7 @@ export const roadIg = {
   "road.note.tramsLeftOut": "Tram adịghị na ịgba ọsọ a: {why}.",
   "road.note.tramsStopped":
     "Tram: ụgbọ oloko enweghị ike ịga n'ihu ({why}); ịgba ọsọ ahụ gara n'ihu na-enweghị ha.",
+  "road.replay.pick.vehicle": "Ụgbọ",
+  "road.replay.pick.station": "Ọdụ",
+  "road.replay.pick.choose": "Kedu nke?",
 } satisfies RoadMessages;

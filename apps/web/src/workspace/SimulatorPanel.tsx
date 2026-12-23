@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { DemandDoc } from "../features/demand/zones";
 import type { ZoneCentre } from "../features/traffic-counts/csv";
-import { type ComponentProps, type ElementType, useEffect } from "react";
-import type { PreferencesDoc } from "./preferences";
+import { type ComponentProps, type ElementType, useEffect, useMemo } from "react";
+import { type PreferencesDoc, sameNameStationM } from "./preferences";
 import type { Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import type { Drawings } from "./useDrawings";
 import type { DemandRidership } from "../features/demand/ridership";
 import type { Boardings, RidershipInput } from "../features/capacity/ridership";
+import { ReplayNetwork } from "../features/road-sim/replayNetwork";
 
 const loadTest = () => import("../features/sim-lab/SimLabTest");
 const loadJourney = () => import("../features/journey-planner/JourneyPlanner");
@@ -127,42 +128,47 @@ export function SimulatorPanel({
   costCurrency,
 }: SimulatorPanelProps) {
   usePrefetchViews();
+  // The stations a click on a replay opens.
+  const sameNameM = sameNameStationM(preferences?.values);
+  const network = useMemo(() => ({ timetable: networkTimetable, sameNameM }), [networkTimetable, sameNameM]);
   if (sim !== "test") return null;
   return (
     <LoadingScreen>
-      <SimLabTest
-        api={simulations}
-        {...(onSimulations ? { onSaved: onSimulations } : {})}
-        canRun={editable}
-        map={map}
-        railway={railway}
-        preferences={preferences}
-        tables={tableFigures}
-        currency={costCurrency}
-        onOpenPreferences={() => onTab("preferences")}
-        streetLines={streetLines?.lines}
-        pluginLines={pluginLines}
-        depots={depotsDoc?.depots}
-        setups={setups}
-        junctions={junctionSetups}
-        corridors={corridors}
-        results={results}
-        fleet={fleet}
-        loads={{
-          ridership:
-            project && drawings.loaded
-              ? {
-                  timetable: networkTimetable,
-                  regions,
-                  prefs: preferences?.values,
-                  doc: benefitsDoc,
-                  country: drawings.doc<{ country?: string | null }>("costs")?.country ?? null,
-                }
-              : null,
-          demandRidership: usedRidership,
-          ownBoardings: benefitsDoc?.boardings,
-        }}
-      />
+      <ReplayNetwork.Provider value={network}>
+        <SimLabTest
+          api={simulations}
+          {...(onSimulations ? { onSaved: onSimulations } : {})}
+          canRun={editable}
+          map={map}
+          railway={railway}
+          preferences={preferences}
+          tables={tableFigures}
+          currency={costCurrency}
+          onOpenPreferences={() => onTab("preferences")}
+          streetLines={streetLines?.lines}
+          pluginLines={pluginLines}
+          depots={depotsDoc?.depots}
+          setups={setups}
+          junctions={junctionSetups}
+          corridors={corridors}
+          results={results}
+          fleet={fleet}
+          loads={{
+            ridership:
+              project && drawings.loaded
+                ? {
+                    timetable: networkTimetable,
+                    regions,
+                    prefs: preferences?.values,
+                    doc: benefitsDoc,
+                    country: drawings.doc<{ country?: string | null }>("costs")?.country ?? null,
+                  }
+                : null,
+            demandRidership: usedRidership,
+            ownBoardings: benefitsDoc?.boardings,
+          }}
+        />
+      </ReplayNetwork.Provider>
     </LoadingScreen>
   );
 }

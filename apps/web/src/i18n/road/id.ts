@@ -283,4 +283,7 @@ export const roadId = {
     "Trem: {matched} dari {stretches} ruas jalan dijalankan dalam lalu lintas ({edges} ruas jalan diberi lajur trem); di tempat lain trem hanya mengikuti simulasi rel.",
   "road.note.tramsLeftOut": "Trem tidak ada dalam simulasi ini: {why}.",
   "road.note.tramsStopped": "Trem: rel tidak dapat melanjutkan ({why}); simulasi berlanjut tanpa trem.",
+  "road.replay.pick.vehicle": "Kendaraan",
+  "road.replay.pick.station": "Stasiun",
+  "road.replay.pick.choose": "Yang mana?",
 } satisfies RoadMessages;

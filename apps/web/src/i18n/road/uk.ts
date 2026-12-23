@@ -285,4 +285,7 @@ export const roadUk = {
     "Трамваї: {matched} з {stretches} вуличних ділянок пройдено в потоці ({edges} ділянок вулиць отримали трамвайну смугу); деінде трамваї слідують лише залізничній моделі.",
   "road.note.tramsLeftOut": "Трамваїв немає в цьому прогоні: {why}.",
   "road.note.tramsStopped": "Трамваї: залізниця не змогла продовжити ({why}); прогін тривав без них.",
+  "road.replay.pick.vehicle": "Транспортний засіб",
+  "road.replay.pick.station": "Станція",
+  "road.replay.pick.choose": "Який?",
 } satisfies RoadMessages;

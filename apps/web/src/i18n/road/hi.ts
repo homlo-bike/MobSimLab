@@ -280,4 +280,7 @@ export const roadHi = {
     "ट्राम: {stretches} सड़क-खंडों में से {matched} यातायात में चलाए गए ({edges} सड़क किनारों को ट्राम लेन दी गई); अन्य जगह ट्राम केवल रेल सिमुलेशन का पालन करती हैं।",
   "road.note.tramsLeftOut": "इस रन में ट्राम नहीं हैं: {why}।",
   "road.note.tramsStopped": "ट्राम: रेलवे आगे नहीं चल सका ({why}); रन उनके बिना जारी रहा।",
+  "road.replay.pick.vehicle": "वाहन",
+  "road.replay.pick.station": "स्टेशन",
+  "road.replay.pick.choose": "कौन सा?",
 } satisfies RoadMessages;

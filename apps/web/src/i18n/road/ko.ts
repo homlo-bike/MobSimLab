@@ -277,4 +277,7 @@ export const roadKo = {
     "트램: 도로 병용 구간 {stretches}개 중 {matched}개를 교통 속에서 운행({edges}개 도로 구간에 트램 차로 추가). 다른 곳에서는 트램이 철도 시뮬레이션만 따릅니다.",
   "road.note.tramsLeftOut": "이번 실행에는 트램이 없습니다: {why}.",
   "road.note.tramsStopped": "트램: 철도가 계속할 수 없었습니다({why}). 실행은 트램 없이 계속되었습니다.",
+  "road.replay.pick.vehicle": "차량",
+  "road.replay.pick.station": "역",
+  "road.replay.pick.choose": "어느 것인가요?",
 } satisfies RoadMessages;

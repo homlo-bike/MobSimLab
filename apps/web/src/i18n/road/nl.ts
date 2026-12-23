@@ -286,4 +286,7 @@ export const roadNl = {
     "Trams: {matched} van {stretches} straatbaanvakken in het verkeer gereden ({edges} straatdelen met tramstrook); elders volgen trams alleen de spoorsimulatie.",
   "road.note.tramsLeftOut": "Trams zitten niet in deze run: {why}.",
   "road.note.tramsStopped": "Trams: het spoor kon niet verder ({why}); de run ging zonder hen verder.",
+  "road.replay.pick.vehicle": "Voertuig",
+  "road.replay.pick.station": "Station",
+  "road.replay.pick.choose": "Welke?",
 } satisfies RoadMessages;

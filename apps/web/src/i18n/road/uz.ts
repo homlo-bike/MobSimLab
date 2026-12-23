@@ -291,4 +291,7 @@ export const roadUz = {
   "road.note.tramsLeftOut": "Bu ishga tushirishda tramvaylar yo‘q: {why}.",
   "road.note.tramsStopped":
     "Tramvaylar: temir yo‘l davom eta olmadi ({why}); ishga tushirish ularsiz davom etdi.",
+  "road.replay.pick.vehicle": "Transport vositasi",
+  "road.replay.pick.station": "Bekat",
+  "road.replay.pick.choose": "Qaysi biri?",
 } satisfies RoadMessages;
