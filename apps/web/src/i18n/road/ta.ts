@@ -321,4 +321,11 @@ export const roadTa = {
   "road.replay.station.rerun": "நிறுத்தப் பெயர்களைக் காண உருவகப்படுத்தலை மீண்டும் இயக்கவும்.",
   "road.replay.station.none": "இந்த மறுஒளிபரப்பில் மேலும் புறப்பாடுகள் இல்லை.",
   "road.replay.station.lines": "இங்குள்ள வழித்தடங்கள்",
+  "road.replay.station.passengers": "நாளொன்றுக்குச் சராசரி பயணிகள்",
+  "road.replay.station.total": "மொத்தம்",
+  "road.replay.station.weekendDay": "வார இறுதி நாள்",
+  "road.replay.station.source": "மூலம்: {list}",
+  "road.replay.station.source.own": "உங்கள் சொந்த எண்",
+  "road.replay.station.source.demand": "தேவை மாதிரி",
+  "road.replay.station.source.estimate": "அட்டவணைகள் தாவலின் மதிப்பீடு",
 } satisfies RoadMessages;

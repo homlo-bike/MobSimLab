@@ -321,4 +321,11 @@ export const roadDe = {
   "road.replay.station.rerun": "Starten Sie die Simulation neu, um die Haltestellennamen zu sehen.",
   "road.replay.station.none": "In dieser Wiedergabe gibt es keine weiteren Abfahrten.",
   "road.replay.station.lines": "Linien hier",
+  "road.replay.station.passengers": "Durchschnittliche Fahrgäste pro Tag",
+  "road.replay.station.total": "Gesamt",
+  "road.replay.station.weekendDay": "Wochenendtag",
+  "road.replay.station.source": "Aus {list}",
+  "road.replay.station.source.own": "Ihrer eigenen Zahl",
+  "road.replay.station.source.demand": "dem Nachfragemodell",
+  "road.replay.station.source.estimate": "der Schätzung im Tabellen-Tab",
 } satisfies RoadMessages;

@@ -314,6 +314,13 @@ export const roadEn = {
   "road.replay.station.rerun": "Re-run the simulation to see stop names.",
   "road.replay.station.none": "No more departures in this replay.",
   "road.replay.station.lines": "Lines here",
+  "road.replay.station.passengers": "Average daily passengers",
+  "road.replay.station.total": "All",
+  "road.replay.station.weekendDay": "Weekend day",
+  "road.replay.station.source": "From {list}",
+  "road.replay.station.source.own": "your own figure",
+  "road.replay.station.source.demand": "the demand model",
+  "road.replay.station.source.estimate": "the Tables estimate",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

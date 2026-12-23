@@ -306,4 +306,11 @@ export const roadKo = {
   "road.replay.station.rerun": "정류장 이름을 보려면 시뮬레이션을 다시 실행하세요.",
   "road.replay.station.none": "이 재생에는 더 이상 출발이 없습니다.",
   "road.replay.station.lines": "경유 노선",
+  "road.replay.station.passengers": "하루 평균 승객",
+  "road.replay.station.total": "전체",
+  "road.replay.station.weekendDay": "주말 하루",
+  "road.replay.station.source": "출처: {list}",
+  "road.replay.station.source.own": "직접 입력한 수치",
+  "road.replay.station.source.demand": "수요 모델",
+  "road.replay.station.source.estimate": "표 탭 추정치",
 } satisfies RoadMessages;

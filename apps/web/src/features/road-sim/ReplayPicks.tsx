@@ -14,6 +14,7 @@ import type { ReplayDeck } from "./replayDeck";
 import { ReplayNetwork, type ReplayStation, useReplayStations } from "./replayNetwork";
 import { clickOutcome, type ReplaySelection } from "./replayPick";
 import { ReplayPopup } from "./ReplayPopup";
+import { useReplayPassengers } from "./replayRiders";
 import { withNetworkStops, withStations } from "./replayStops";
 import { StationCard } from "./StationCard";
 import type { Replay } from "./types";
@@ -64,6 +65,8 @@ export function ReplayPicks({
     () => withStations(withNetworkStops(raw, streetLines), timetable, sameNameM),
     [raw, streetLines, timetable, sameNameM],
   );
+  // The riders on board and the stations' daily passengers, worked out once the replay opens (replayRiders.ts).
+  const passengers = useReplayPassengers(replay);
   const [selection, setSelection] = useState<ReplaySelection | null>(null);
   const [choosing, setChoosing] = useState<{ choices: ReplaySelection[]; at: LonLat } | null>(null);
 
@@ -130,6 +133,8 @@ export function ReplayPicks({
     [replay, stations, selection],
   );
 
+  const vehicleLine =
+    selection?.kind === "vehicle" ? replay.vehicles.find((v) => v.id === selection.id)?.line : undefined;
   const station = selection?.kind === "station" ? stations.find((x) => x.id === selection.id) : undefined;
   if (selection && named)
     return (
@@ -142,7 +147,15 @@ export function ReplayPicks({
         {...(named.color ? { swatch: named.color } : {})}
         onClose={() => close(true)}
       >
-        {station && <StationCard deck={deck} replay={replay} station={station} visuals={visuals} />}
+        {station && (
+          <StationCard
+            deck={deck}
+            replay={replay}
+            station={station}
+            visuals={visuals}
+            {...(passengers ? { passengers } : {})}
+          />
+        )}
         {selection.kind === "vehicle" && (
           <VehicleCard
             key={selection.id}
@@ -151,6 +164,7 @@ export function ReplayPicks({
             map={map}
             id={selection.id}
             visuals={visuals}
+            {...(passengers && vehicleLine !== undefined ? { riders: passengers.ridersOf(vehicleLine) } : {})}
           />
         )}
       </ReplayPopup>

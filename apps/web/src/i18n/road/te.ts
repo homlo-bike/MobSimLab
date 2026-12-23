@@ -313,4 +313,11 @@ export const roadTe = {
   "road.replay.station.rerun": "స్టాప్ పేర్లు చూడటానికి సిమ్యులేషన్‌ను మళ్లీ నడపండి.",
   "road.replay.station.none": "ఈ రీప్లేలో ఇంకా బయలుదేరేవి లేవు.",
   "road.replay.station.lines": "ఇక్కడి లైన్లు",
+  "road.replay.station.passengers": "రోజుకు సగటు ప్రయాణికులు",
+  "road.replay.station.total": "మొత్తం",
+  "road.replay.station.weekendDay": "వారాంతపు రోజు",
+  "road.replay.station.source": "మూలం: {list}",
+  "road.replay.station.source.own": "మీ సొంత సంఖ్య",
+  "road.replay.station.source.demand": "డిమాండ్ మోడల్",
+  "road.replay.station.source.estimate": "పట్టికల ట్యాబ్ అంచనా",
 } satisfies RoadMessages;
