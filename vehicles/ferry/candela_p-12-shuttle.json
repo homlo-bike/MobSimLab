@@ -1,0 +1,184 @@
+{
+  "$schema": "../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "019b4878-6a10-7c45-9e6b-7d5b9fb06e05",
+  "name": "Candela P-12 Shuttle",
+  "manufacturer": "Candela",
+  "builder": "Candela",
+  "model": "P-12",
+  "variant": "Shuttle",
+  "family": "P-12",
+  "manufacturerCountry": "Sweden",
+  "type": "ferry-hydrofoil",
+  "mode": "ferry",
+  "vesselType": {
+    "value": "hydrofoil",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "length": {
+    "value": 11.99,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "width": {
+    "value": 4.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "height": {
+    "value": 5.3,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ],
+    "rationale": "No dimensioned drawing is published. Hull bottom to the mast top hullborne with the foils retracted, read off Candela's near side-on photo against the 11.99 m length (hull side about 2.8 m, roof about 4.4 m, mast about 5.3 m).",
+    "low": 4.9,
+    "central": 5.3,
+    "high": 5.7,
+    "distribution": "triangular"
+  },
+  "seats": {
+    "value": 30,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page",
+      "candela-faq"
+    ]
+  },
+  "passengerCapacity": {
+    "value": 30,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page",
+      "candela-faq"
+    ]
+  },
+  "minCrew": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page",
+      "candela-faq"
+    ]
+  },
+  "serviceSpeedKn": {
+    "value": 25,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "power": {
+    "value": 220,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ],
+    "rationale": "Two C-Pod motors of 110 kW continuous (160 kW peak) each."
+  },
+  "energySource": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "batteryCapacity": {
+    "value": 336,
+    "unit": "kWh",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ],
+    "rationale": "Usable capacity; 378 kWh nominal."
+  },
+  "chargingPower": {
+    "value": 300,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ]
+  },
+  "range": {
+    "value": 74,
+    "unit": "km",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "candela-p12-shuttle-page"
+    ],
+    "rationale": "Up to 40 nautical miles at the 25 kn service speed."
+  },
+  "regulatoryClass": {
+    "value": "DNV type approval, craft with passenger and battery notations",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-faq"
+    ]
+  },
+  "waveLimitHs": {
+    "value": 1.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "candela-faq"
+    ],
+    "rationale": "Significant wave height when foiling; 2 m hullborne."
+  },
+  "notes": "Carbon-fibre electric hydrofoil with retractable foils and a free-floating bow ramp for docks 0.3 to 1.9 m high. Candela publishes no draught or air draught, so the ferry tool uses the plugin's values for those checks.",
+  "schematic": {
+    "file": "vehicles/_schematics/candela_p-12-shuttle.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Electric hydrofoil, hullborne with the foils retracted: rounded stern, low curved roof, window band rising to the bow, windscreen overhanging the bow box, boarding over the bow, retracted main foil strut amidships and aft C-Pod strut. No dimensioned drawing is published (searched Candela's pages and FAQ): the height and all positions are estimated from Candela's side photos; the livery is the neutral default.",
+    "references": [
+      "https://candela.com/pro-series/p-12-shuttle/",
+      "https://candela.com/faq/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
+  },
+  "trademarkNotice": "Manufacturer, model and vessel names are trademarks of their owners and are used for identification only."
+}

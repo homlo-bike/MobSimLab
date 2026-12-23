@@ -9607,6 +9607,165 @@
         ]
       }
     },
+    "/api/projects/{id}/mslab/jobs/{job}": {
+      "get": {
+        "operationId": "Mslab_exportJobState",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "How saving the project as a `.mslab` file is going",
+        "description": "For a save started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. The file is kept 15 minutes after it is made.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ state: \"running\", seconds }`, `{ state: \"done\", bytes, fileName }` or `{ state: \"failed\", statusCode, message, msg }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "Mslab_cancelExportJob",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "Cancel saving the project as a `.mslab` file",
+        "description": "For a save started with the header `Prefer: respond-async`. The file is removed once it is made, or at once when it is already made.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Nothing (204)."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/mslab/jobs/{job}/file": {
+      "get": {
+        "operationId": "Mslab_exportJobFile",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "Download the `.mslab` file a save job made",
+        "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The `.mslab` file, as an attachment.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
     "/api/projects/{id}/people/{userId}/picture": {
       "get": {
         "operationId": "Live_picture",

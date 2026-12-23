@@ -10,6 +10,14 @@ export const RATE_LIMIT_KEY = "mobsimlab:rate-limit";
  */
 export const AuthRateLimit = (): MethodDecorator => SetMetadata(RATE_LIMIT_KEY, "auth");
 
+/**
+ * Purpose: put a POST that only reads (terrain heights, profiles, depths: their inputs are too long for a query
+ * string) in its own per-user bucket, of the same size as the write bucket. A national railway asks hundreds of
+ * them, and in the write bucket they used it up: edits and browser logs were refused with them (phone crash,
+ * 23 Dec 2026: 29 height requests refused in one second after a reload).
+ */
+export const ReadRateLimit = (): MethodDecorator => SetMetadata(RATE_LIMIT_KEY, "read");
+
 /** Rows untouched for this long are full buckets again and can be dropped. */
 const STALE = "10 minutes";
 

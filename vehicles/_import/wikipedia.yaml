@@ -36,12 +36,20 @@ solaris-urbino-18-gen4: {url: "https://en.wikipedia.org/wiki/Solaris_Urbino_18",
 sor-ns-12-electric: {url: "https://cs.wikipedia.org/wiki/SOR_NS_12", scope: model, checked_via: search}
 yutong-e12: {url: "https://en.wikipedia.org/wiki/Yutong_E10", scope: model, checked_via: search}
 yutong-u12dd: {url: "https://nl.wikipedia.org/wiki/Yutong_U12DD", scope: model, checked_via: search}
+yutong-v6-14-seat: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6126hg: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6186hg: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6890hg: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
 
 # intercity bus
 iveco-crossway-le-line-12m-arriva-bratislava: {url: "https://en.wikipedia.org/wiki/Irisbus_Crossway", scope: family, checked_via: search}
 iveco-evadys-12m: {url: "https://fr.wikipedia.org/wiki/Iveco_Bus_Evadys", scope: model, checked_via: search}
 mci-j4500-charge: {url: "https://en.wikipedia.org/wiki/MCI_J-Series", scope: family, checked_via: search}
 setra-s-531-dt: {url: "https://cs.wikipedia.org/wiki/Setra_S_531_DT", scope: model, checked_via: search}
+king-long-xmq6127: {url: "https://en.wikipedia.org/wiki/King_Long", scope: family, checked_via: search}
+yutong-ic12e: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-t15e: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6122h9: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
 
 # trolleybus
 skoda-26-tr-solaris-zilina: {url: "https://sk.wikipedia.org/wiki/%C5%A0koda_26Tr_Solaris", scope: model, checked_via: search}
@@ -70,10 +78,10 @@ stadler-variobahn-london-tramlink: {url: "https://en.wikipedia.org/wiki/Stadler_
 
 # light rail
 crrc-tangshan-porto-ct: {url: "https://en.wikipedia.org/wiki/Porto_Metro", scope: fleet, checked_via: source}
-siemens-s70-twin-cities-3car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s70-ultra-short-salt-lake-city-2car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s700-minneapolis-4car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s700-san-diego-3car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s70-twin-cities: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s70-ultra-short-salt-lake-city: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s700-minneapolis: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s700-san-diego: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
 stadler-citylink-avg: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-rsb-neckar-alb: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-saarbahn: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}

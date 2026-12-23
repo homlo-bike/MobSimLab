@@ -1,10 +1,11 @@
 import { EventEmitter } from "node:events";
+import type { StreamableFile } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { MslabController } from "../src/mslab/mslab.controller";
 import type { MslabService, SavedMslab } from "../src/mslab/mslab.service";
 
 const ID = "00000000-0000-4000-8000-000000000001";
-const req = { session: { actor: { userId: "u", role: "user" } }, ip: "127.0.0.1" } as never;
+const req = { session: { actor: { userId: "u", role: "user" } }, ip: "127.0.0.1", headers: {} } as never;
 const sessions = { ipHash: () => "h" } as never;
 
 /** A response that can hang up like a socket: emits close while unfinished. */
@@ -68,6 +69,6 @@ describe("mslab save when the caller hangs up", () => {
     const file = await c.export(ID, {}, req, res as never);
     expect(file).toBeDefined();
     expect(res.setHeader).toHaveBeenCalledWith("Content-Length", "1");
-    file!.getStream().destroy();
+    (file as StreamableFile).getStream().destroy();
   });
 });

@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 import check  # noqa: E402
 import convert  # noqa: E402
+from catalogue import core_gaps  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -179,7 +180,25 @@ def test_every_generated_file_comes_from_an_import() -> None:
     for f in [*(REPO / "vehicles").glob("*/*.json"), *(REPO / "vehicles/_drafts").glob("*/*.json")]:
         if f.parent.name == "schema":
             continue
-        assert json.loads(f.read_text(encoding="utf-8"))["legacyId"] in imported, f
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        # Hand-written vehicles (the ferries) have no legacyId and are not rebuilt by convert.py.
+        if "legacyId" in rec or f.parent.name != "ferry":
+            assert rec["legacyId"] in imported, f
+
+
+def test_ferries_have_their_own_core_fields() -> None:
+    ferry = json.loads((REPO / "vehicles/ferry/damen_fast-ferry-4212.json").read_text(encoding="utf-8"))
+    assert core_gaps(ferry) == []
+    del ferry["serviceSpeedKn"]
+    assert core_gaps(ferry) == ["serviceSpeedKn"]
+    # A ferry needs no standing places; a bus does.
+    assert "standingQuoted" in core_gaps({**ferry, "mode": "bus"})
+
+
+def test_ferry_without_vessel_fields_fails_the_schema(repo: Path) -> None:
+    path = repo / "vehicles/ferry/damen_ferry-1806.json"
+    edit(path, lambda r: r.pop("passengerCapacity"))
+    assert any("passengerCapacity" in p for p in check.check(repo))
 
 
 def test_wikipedia_links_cover_known_vehicles() -> None:
@@ -208,6 +227,7 @@ SCHEMATIC = {
 def test_schematic_must_exist_and_match(repo: Path) -> None:
     f = first(repo)
     svg = f"vehicles/_schematics/{f.stem}.svg"
+    (repo / svg).unlink(missing_ok=True)  # the catalogue may already ship a drawing for this vehicle
     edit(f, lambda r: r.update(schematic=SCHEMATIC | {"file": svg}))
     assert any("does not exist" in p for p in check.check(repo))
     (repo / "vehicles/_schematics").mkdir(exist_ok=True)

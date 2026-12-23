@@ -4,7 +4,7 @@ import type { BodyCatalogueFacts } from "./vehicleLayout";
 /** Body layout facts of the catalogue's vehicles, by vehicle id (those with any). */
 export const BODIES: Record<string, BodyCatalogueFacts> = {
   "alexander-dennis_enviro500ev-hong-kong": {"cars": 1, "articulations": 0, "axles_m": [2.5, 8.1, 9.6]},
-  "alstom_citadis-401-luas": {"cars": 5},
+  "alstom_citadis-401-luas": {"cars": 7, "articulations": 6, "suspended_modules": 3},
   "alstom_coradia-lint-41-erixx": {"cars": 2},
   "alstom_metropolis-amsterdam-m5-6-car": {"cars": 6, "car_lengths_m": [20.296, 18.89, 18.89, 18.89, 18.89, 20.296]},
   "alstom_metropolis-sydney-6-car": {"cars": 6, "car_lengths_m": [20.25, 20.25, 20.25, 20.25, 20.25, 20.25]},
@@ -67,10 +67,10 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "siemens_mireo-plus-h-2-car": {"cars": 2},
   "siemens_mireo-rhine-neckar-3-car": {"cars": 3},
   "siemens_obb-railjet": {"cars": 8},
-  "siemens_s70-twin-cities-3car": {"cars": 3, "car_lengths_m": [28.742, 28.742, 28.742]},
-  "siemens_s70-ultra-short-salt-lake-city-2car": {"cars": 2, "car_lengths_m": [24.81, 24.81]},
-  "siemens_s700-minneapolis-4car": {"cars": 4, "car_lengths_m": [28.742, 28.742, 28.742, 28.742]},
-  "siemens_s700-san-diego-3car": {"cars": 3, "car_lengths_m": [24.8, 24.8, 24.8]},
+  "siemens_s70-twin-cities": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [28.742]},
+  "siemens_s70-ultra-short-salt-lake-city": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [24.81]},
+  "siemens_s700-minneapolis": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [28.742]},
+  "siemens_s700-san-diego": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [24.8]},
   "siemens_velaro-e-renfe-s103": {"cars": 8, "car_lengths_m": [25.675, 24.775, 24.775, 24.775, 24.775, 24.775, 24.775, 25.675]},
   "siemens_venture-via-rail": {"cars": 6, "car_lengths_m": [21.793, 25.908, 25.908, 25.908, 25.908, 25.908]},
   "skoda_10t-portland": {"cars": 3, "articulations": 2},

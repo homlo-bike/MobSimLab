@@ -49,6 +49,8 @@
   "api.mslab.map_data_too_large": "प्रकल्प क्षेत्राची नकाशा माहिती {mb} MB पेक्षा मोठी आहे; प्रकल्प क्षेत्र लहान करा किंवा नकाशा माहितीशिवाय जतन करा",
   "api.mslab.not_valid_request": "वैध विनंती नाही",
   "api.mslab.osm_unavailable": "OpenStreetMap सध्या उपलब्ध नाही, म्हणून नकाशा माहिती जतन करता येत नाही; पुन्हा प्रयत्न करा",
+  "api.mslab.save_not_found": "जतन सापडले नाही",
+  "api.mslab.save_took_too_long": "प्रकल्प फाइल तयार करण्यास 30 मिनिटांपेक्षा जास्त वेळ लागला; पुन्हा प्रयत्न करा, किंवा नकाशा डेटाशिवाय जतन करा",
   "api.mslab.run_too_large": "सिम्युलेशन गणना {id} गणनेसाठी परवानगी असलेल्या आकारापेक्षा मोठी आहे",
   "api.mslab.send_mslab_file_request_body": ".mslab फाइल विनंतीच्या मुख्य भागात पाठवा (application/octet-stream)",
   "api.mslab.simulation_run_file_not_valid": "फाइलमधील एक सिम्युलेशन गणना वैध नाही",

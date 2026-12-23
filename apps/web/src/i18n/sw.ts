@@ -335,7 +335,7 @@ export const sw: Messages = {
   "create.noArea":
     "Bado hakuna eneo la utafiti. Leta kwanza barabara na idadi ya watu kutoka OpenStreetMap kwa njia na makadirio ya abiria.",
   "create.setArea": "Weka eneo kwenye GIS",
-  "create.chooseFirst": "Chagua njia ya barabarani au njia ya reli kuanza.",
+  "create.chooseFirst": "Chagua cha kuchora ili kuanza.",
   "create.readOnlyTitle": "Kutazama tu",
   "create.readOnly":
     "Unaweza kuutazama mradi huu lakini si kuubadilisha. Mwombe mmiliki ufikiaji wa Mhariri.",

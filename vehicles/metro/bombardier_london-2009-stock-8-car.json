@@ -127,10 +127,39 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "livery": {
+    "operator": "London Underground",
+    "primary": "#FFFFFF",
+    "secondary": "#DC241F",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "foi-tfl-gov-uk-london-underground"
+    ],
+    "rationale": "approximation of the London Underground corporate livery as on the TfL 2009 Tube Stock information sheet photo: white body, red cab ends, blue lower band and light grey roof"
+  },
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_london-2009-stock-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Car, panel, window, door and bogie positions, floor height and wheel size are measured from the TfL 2009 Tube Stock data sheet (A car and B/C/D car drawings): car pitch 16,882.5 mm (A) and 16,585 mm (B/C/D), bogie centres 10,095 mm, 2 double and 2 single doorways per car side, floor 735 mm, shoe gear on the A and D cars only. Door leaf widths, door top, cab windscreen shape, shoe-gear and underframe detail and the livery colours are assumed.",
+    "references": [
+      "https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf",
+      "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+      "https://commons.wikimedia.org/wiki/File:Bombardier_2009_Stock_EMU_-_Victoria_Line.jpg",
+      "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
   },
   "notes": "Eight-car Victoria line train (47 trains, in service from 21 July 2009). Capacity 252 seats + 876 standing at 6 persons/m² = 1,128 (the article body also mentions an estimate of 1,196 standing). Supply is 630 V DC by fourth rail, which has no matching supply-system id, so supplySystems is empty. Traction 24 × 75 kW; the infobox acceleration (1.3 m/s²) and service braking (1.14 m/s²) are marked 'citation needed' and are not entered. Car lengths 16.8825 m (trailer) and 16.585 m (others); positions in the consist not stated, so carLengthsM is empty.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

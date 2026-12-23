@@ -171,6 +171,9 @@ export const API_MESSAGES: Record<string, string> = {
     "the map data of the project area is larger than {mb} MB; make the project area smaller or save without map data",
   "api.mslab.osm_unavailable":
     "OpenStreetMap is unavailable right now, so the map data cannot be saved; try again",
+  "api.mslab.save_not_found": "save not found",
+  "api.mslab.save_took_too_long":
+    "Making the project file took more than 30 minutes; try again, or save it without map data",
   "api.simulation.road_area_too_large":
     "The street lines and depots cover too large an area for one road run ({tiles} street tiles, at most {max}).",
   "api.simulation.demand_area_too_large":

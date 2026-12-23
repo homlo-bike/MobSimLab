@@ -339,7 +339,7 @@ export const es: Messages = {
   "create.noArea":
     "Todavía no hay zona de estudio. Importa primero calles y población de OpenStreetMap para el trazado y la estimación de viajeros.",
   "create.setArea": "Definir zona en SIG",
-  "create.chooseFirst": "Elige una ruta por calle o una ruta ferroviaria para empezar.",
+  "create.chooseFirst": "Elige qué dibujar para empezar.",
   "create.readOnlyTitle": "Solo lectura",
   "create.readOnly": "Puedes ver este proyecto pero no cambiarlo. Pide al propietario acceso de editor.",
 

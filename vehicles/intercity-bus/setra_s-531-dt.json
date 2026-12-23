@@ -39,6 +39,30 @@
       "setra-daimler-buses-topclass-s-531-dt-technische-daten"
     ]
   },
+  "weightEmpty": {
+    "value": 16.87,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean single-deck coach empty weight per metre of length of 4 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 11.35 t at 12.05 m, Iveco Evadys 13.2 t at 12.097 m, Yutong IC12E 13.2 t at 12.66 m, Yutong ZK6122H9 13.4 t at 12.0 m), times this vehicle's 14.0 m; the range is the lowest and highest of them. No double-deck coach in the catalogue has a published weight, so the single-deck figure is raised by 15 % (range up to 30 %) for the upper deck.",
+    "low": 13.19,
+    "central": 16.87,
+    "high": 20.32,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 370,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "setra-daimler-buses-topclass-s-531-dt-technische-daten"
+    ],
+    "rationale": "Entrance height door 1 approx. 370 mm, door 2 approx. 365 mm."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -83,6 +107,16 @@
     "sources": [
       "setra-daimler-buses-topclass-s-531-dt-technische-daten"
     ]
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "setra-daimler-buses-topclass-s-531-dt-technische-daten"
+    ],
+    "rationale": "Two doors, both on side A (kerb side), outward-swinging."
   },
   "doorClearWidth": {
     "value": 900,
@@ -134,6 +168,20 @@
     "sources": [
       "setra-daimler-buses-topclass-s-531-dt-technische-daten"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 100,
