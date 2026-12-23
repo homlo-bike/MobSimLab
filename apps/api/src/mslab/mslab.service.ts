@@ -1314,8 +1314,7 @@ function attribution(
   ];
   if (fetched) lines.push(...fetchedSources(fetched));
   const gtfs = drawings.find((d) => d.kind === "gtfs-network")?.doc as
-    | { feeds?: { name?: unknown }[] }
-    | undefined;
+    { feeds?: { name?: unknown }[] } | undefined;
   for (const f of gtfs?.feeds ?? [])
     if (typeof f.name === "string" && f.name)
       lines.push(
