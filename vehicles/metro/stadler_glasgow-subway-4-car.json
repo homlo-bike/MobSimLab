@@ -44,16 +44,16 @@
     ]
   },
   "weightEmpty": {
-    "value": 65.5,
+    "value": 65.2,
     "unit": "t",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle's 39.51 m; the range uses the lowest and highest of them.",
+    "rationale": "Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38) times this vehicle's 39.51 m; the range uses the lowest and highest of them.",
     "low": 54.7,
-    "central": 65.5,
+    "central": 65.2,
     "high": 78.0,
     "distribution": "triangular"
   },

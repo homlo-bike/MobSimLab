@@ -35,7 +35,7 @@ import {
   whileAnswering,
 } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
-import { WAITING_TOOLS, agentToolSlots } from "./tool-slots";
+import { QUICK_READS, WAITING_TOOLS, agentReadSlots, agentToolSlots } from "./tool-slots";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
 export const TOOLS_VERSION = "0.68.0";
@@ -306,8 +306,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       return inner(...a.slice(0, -1), guarded);
     };
   }
-  // Agents take turns (tool-slots.ts), so the pages people have open keep the API's time and connections. A tool
-  // that mostly waits (for runs, for chat messages) does not take a turn.
+  // Agents take turns (tool-slots.ts), so the pages people have open keep the API's time and connections: one
+  // line for quick reads (QUICK_READS) and one for every other tool, each taking the agents in turn. A tool that mostly waits (for
+  // runs, for chat messages) does not take a turn.
   {
     const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
     (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
@@ -315,8 +316,12 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
     ) => {
       const handler = a[a.length - 1];
       if (typeof handler !== "function" || WAITING_TOOLS.has(a[0] as string)) return inner(...a);
+      const config =
+        a.length > 2 ? (a[1] as { annotations?: { readOnlyHint?: boolean } } | undefined) : undefined;
+      const quick = QUICK_READS.has(a[0] as string) && config?.annotations?.readOnlyHint === true;
+      const line = quick ? agentReadSlots : agentToolSlots;
       const slotted = (...x: unknown[]) =>
-        agentToolSlots.run(async () => (handler as (...y: unknown[]) => unknown)(...x));
+        line.run(async () => (handler as (...y: unknown[]) => unknown)(...x), p.connectionId);
       const s = scopeOf.get(handler);
       if (s) scopeOf.set(slotted, s);
       return inner(...a.slice(0, -1), slotted);

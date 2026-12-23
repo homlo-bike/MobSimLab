@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40000 3534">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40000 3470">
 <title>Hyundai Rotem Canada Line EMU (2-car articulated unit)</title>
+<g transform="scale(1 0.98189)">
 <defs><clipPath id="hyundai-rotem_canada-line-2-car-c0"><path d="M700,2894 L0,2894 L0,2484 L90,2384 L130,1334 C160,634 500,200 1500,200 L19600,200 Q19800,200 19800,327 L19800,2814 L1700,2814 L1700,2894 Z"/></clipPath><clipPath id="hyundai-rotem_canada-line-2-car-c1"><path d="M39300,2894 L40000,2894 L40000,2484 L39910,2384 L39870,1334 C39840,634 39500,200 38500,200 L20400,200 Q20200,200 20200,327 L20200,2814 L38300,2814 L38300,2894 Z"/></clipPath></defs>
 <rect x="1600" y="2844" width="2800" height="360" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="3000" cy="3034" r="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
@@ -136,4 +137,5 @@
 <rect x="24060" y="614" width="310" height="1150" rx="80" fill="#1f2a36"/>
 <line x1="23900" x2="23900" y1="394" y2="2434" stroke="#111111" stroke-width="25"/>
 <rect x="23180" y="2434" width="1440" height="40" fill="#e8b400"/>
+</g>
 </svg>

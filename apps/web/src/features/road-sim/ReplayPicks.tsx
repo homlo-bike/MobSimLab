@@ -1,17 +1,25 @@
 /**
  * Clicks on the replay map: a click on a vehicle or a station opens its pop-up and rings it on the map, a click
  * on several vehicles asks which one, and ×, Esc or a click on empty map closes it. The stations come from the
- * project's network (`replayNetwork.ts`); what the pop-up shows of each goes in its body.
+ * project's network (`replayNetwork.ts`); what the pop-up shows of each goes in its body (a station's:
+ * StationCard.tsx). The cards read the replay with its stops named by the network and grouped into its stations
+ * (`replayStops.ts`), worked out once per replay and network.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import type { LonLat } from "../street-lines/types";
+import type { VehicleVisuals } from "../../workspace/preferences";
 import type { ReplayDeck } from "./replayDeck";
-import { type ReplayStation, useReplayStations } from "./replayNetwork";
+import { ReplayNetwork, type ReplayStation, useReplayStations } from "./replayNetwork";
 import { clickOutcome, type ReplaySelection } from "./replayPick";
 import { ReplayPopup } from "./ReplayPopup";
+import { withNetworkStops, withStations } from "./replayStops";
+import { StationCard } from "./StationCard";
 import type { Replay } from "./types";
+import { VehicleCard } from "./VehicleCard";
+
+const NO_STREET_LINES: never[] = [];
 
 /** How a vehicle or station is named in its pop-up and in the list to choose from. */
 interface Named {
@@ -36,9 +44,26 @@ export function nameOf(replay: Replay, stations: readonly ReplayStation[], s: Re
   };
 }
 
-export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapLibreMap; replay: Replay }) {
+export function ReplayPicks({
+  deck,
+  map,
+  replay: raw,
+  visuals,
+}: {
+  deck: ReplayDeck;
+  map: MapLibreMap;
+  replay: Replay;
+  /** The project's punctuality bands and colours, for the delays the cards show. */
+  visuals: VehicleVisuals;
+}) {
   const { t } = useI18n();
   const stations = useReplayStations();
+  const { timetable, sameNameM, streetLines = NO_STREET_LINES } = useContext(ReplayNetwork);
+  // The replay as the cards read it: road run stops renamed to the network's ids, each stop with its station.
+  const replay = useMemo(
+    () => withStations(withNetworkStops(raw, streetLines), timetable, sameNameM),
+    [raw, streetLines, timetable, sameNameM],
+  );
   const [selection, setSelection] = useState<ReplaySelection | null>(null);
   const [choosing, setChoosing] = useState<{ choices: ReplaySelection[]; at: LonLat } | null>(null);
 
@@ -105,6 +130,7 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
     [replay, stations, selection],
   );
 
+  const station = selection?.kind === "station" ? stations.find((x) => x.id === selection.id) : undefined;
   if (selection && named)
     return (
       <ReplayPopup
@@ -115,7 +141,19 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
         title={named.name}
         {...(named.color ? { swatch: named.color } : {})}
         onClose={() => close(true)}
-      />
+      >
+        {station && <StationCard deck={deck} replay={replay} station={station} visuals={visuals} />}
+        {selection.kind === "vehicle" && (
+          <VehicleCard
+            key={selection.id}
+            replay={replay}
+            deck={deck}
+            map={map}
+            id={selection.id}
+            visuals={visuals}
+          />
+        )}
+      </ReplayPopup>
     );
   if (choosing)
     return (

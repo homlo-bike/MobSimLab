@@ -157,7 +157,7 @@ export function ReplayPlayer({
       <VehicleLegend visuals={visuals} trams={replay.vehicles.some((v) => v.only_on_track)} />
       {!hasServiceTimes(replay) && <p className="text-xs text-slate-600">{t("road.replay.noService")}</p>}
       {children}
-      {deck && map && <ReplayPicks deck={deck} map={map} replay={replay} />}
+      {deck && map && <ReplayPicks deck={deck} map={map} replay={replay} visuals={visuals} />}
     </section>
   );
 }

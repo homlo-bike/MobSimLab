@@ -36,6 +36,7 @@ import { otherProjectsIt } from "./other-projects/it";
 import { storyIt } from "./story/it";
 import { layoutIt } from "./layout/it";
 import { simlabIt } from "./simlab/it";
+import { replayVehicleIt } from "./replay-vehicle/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -686,6 +687,7 @@ export const it: Messages = {
   ...storyIt,
   ...layoutIt,
   ...simlabIt,
+  ...replayVehicleIt,
   ...demandSimpleIt,
   ...scenariosUiIt,
   ...prefsPagesIt,

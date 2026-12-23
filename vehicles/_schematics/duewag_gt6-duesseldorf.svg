@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19100 3300">
+<title>Duewag GT6 (Rheinbahn Düsseldorf, second-hand)</title>
+<defs>
+<clipPath id="duewag_gt6-duesseldorf-c0"><path d="M9300,2650 L9300,200 L500,200 C220,220 110,320 70,520 L0,1350 L0,2450 C10,2580 100,2650 260,2650 Z"/></clipPath>
+<clipPath id="duewag_gt6-duesseldorf-c1"><path d="M9800,2650 L9800,200 L18600,200 C18850,220 18950,320 19000,520 L19100,1350 L19100,2450 C19090,2580 19000,2650 18840,2650 Z"/></clipPath>
+</defs>
+<rect x="10200" y="130" width="7600" height="70" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="18350" y="40" width="500" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="16600" y="110" width="1400" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<path d="M16750,110 L17300,50 L17850,110 M16900,110 L17300,70 L17700,110" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="16400" y="15" width="1800" height="40" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<circle cx="1600" cy="2960" r="340" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1600" cy="2960" r="130" fill="#8a8a8a"/>
+<circle cx="3400" cy="2960" r="340" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="3400" cy="2960" r="130" fill="#8a8a8a"/>
+<circle cx="8750" cy="3000" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8750" cy="3000" r="110" fill="#8a8a8a"/>
+<circle cx="10350" cy="3000" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="10350" cy="3000" r="110" fill="#8a8a8a"/>
+<circle cx="15700" cy="2960" r="340" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="15700" cy="2960" r="130" fill="#8a8a8a"/>
+<circle cx="17500" cy="2960" r="340" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="17500" cy="2960" r="130" fill="#8a8a8a"/>
+<path d="M1150,2650 L3850,2650 L3750,2860 L3550,2860 L3400,2780 L3250,2860 L1750,2860 L1600,2780 L1450,2860 L1250,2860 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M8400,2650 L10700,2650 L10600,2880 L10450,2880 L10350,2820 L10250,2880 L8850,2880 L8750,2820 L8650,2880 L8500,2880 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M15250,2650 L17950,2650 L17850,2860 L17650,2860 L17500,2780 L17350,2860 L15850,2860 L15700,2780 L15550,2860 L15350,2860 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4300" y="2650" width="3200" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="11600" y="2650" width="3200" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="9300" y="260" width="500" height="2340" fill="#444444"/>
+<path d="M9380,260 L9380,2600 M9460,260 L9460,2600 M9550,260 L9550,2600 M9640,260 L9640,2600 M9720,260 L9720,2600" fill="none" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#duewag_gt6-duesseldorf-c0)">
+<rect x="-50" y="150" width="9400" height="2550" fill="#e8eaed" class="line-colour"/>
+<rect x="-50" y="1460" width="9400" height="70" fill="#5b6670"/>
+<rect x="-50" y="2560" width="9400" height="90" fill="#5b6670"/>
+<path d="M-20,1400 L60,520 C100,420 160,400 260,400 L1900,400 L1900,1400 Z" fill="#1f2a36"/>
+</g>
+<g clip-path="url(#duewag_gt6-duesseldorf-c1)">
+<rect x="9750" y="150" width="9400" height="2550" fill="#e8eaed" class="line-colour"/>
+<rect x="9750" y="1460" width="9400" height="70" fill="#5b6670"/>
+<rect x="9750" y="2560" width="9400" height="90" fill="#5b6670"/>
+<path d="M18350,450 L18350,400 L18780,320 C18930,380 18990,460 19020,560 L19120,1400 L18350,1400 Z" fill="#1f2a36"/>
+<path d="M18860,2120 C18980,2200 19040,2290 19060,2400 L19060,2470 L18860,2470 Z" fill="#5b6670"/>
+</g>
+<rect x="2050" y="450" width="1700" height="950" fill="#1f2a36"/>
+<rect x="3900" y="450" width="1700" height="950" fill="#1f2a36"/>
+<rect x="5750" y="450" width="1700" height="950" fill="#1f2a36"/>
+<rect x="8950" y="450" width="300" height="950" fill="#1f2a36"/>
+<rect x="9850" y="450" width="300" height="950" fill="#1f2a36"/>
+<rect x="11750" y="450" width="1650" height="950" fill="#1f2a36"/>
+<rect x="13550" y="450" width="1650" height="950" fill="#1f2a36"/>
+<rect x="15350" y="450" width="1650" height="950" fill="#1f2a36"/>
+<path d="M2050,700 L3750,700 M3900,700 L5600,700 M5750,700 L7450,700 M11750,700 L13400,700 M13550,700 L15200,700 M15350,700 L17000,700" fill="none" stroke="#e8eaed" stroke-width="50" class="line-colour-stroke"/>
+<rect x="7600" y="420" width="1200" height="2230" fill="#3a4656"/>
+<rect x="7620" y="440" width="560" height="2190" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="7700" y="500" width="400" height="850" fill="#1f2a36"/>
+<rect x="8220" y="440" width="560" height="2190" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="8300" y="500" width="400" height="850" fill="#1f2a36"/>
+<line x1="8200" y1="420" x2="8200" y2="2650" stroke="#111111" stroke-width="25"/>
+<rect x="7600" y="2420" width="1200" height="40" fill="#e8b400"/>
+<rect x="10350" y="420" width="1200" height="2230" fill="#3a4656"/>
+<rect x="10370" y="440" width="560" height="2190" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10450" y="500" width="400" height="850" fill="#1f2a36"/>
+<rect x="10970" y="440" width="560" height="2190" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11050" y="500" width="400" height="850" fill="#1f2a36"/>
+<line x1="10950" y1="420" x2="10950" y2="2650" stroke="#111111" stroke-width="25"/>
+<rect x="10350" y="2420" width="1200" height="40" fill="#e8b400"/>
+<rect x="17100" y="420" width="1200" height="2230" fill="#3a4656"/>
+<rect x="17120" y="440" width="560" height="2190" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="17200" y="500" width="400" height="850" fill="#1f2a36"/>
+<rect x="17720" y="440" width="560" height="2190" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="17800" y="500" width="400" height="850" fill="#1f2a36"/>
+<line x1="17700" y1="420" x2="17700" y2="2650" stroke="#111111" stroke-width="25"/>
+<rect x="17100" y="2420" width="1200" height="40" fill="#e8b400"/>
+<rect x="19020" y="2150" width="80" height="200" fill="#cfd4d9"/>
+<path d="M9300,2650 L9300,200 L500,200 C220,220 110,320 70,520 L0,1350 L0,2450 C10,2580 100,2650 260,2650 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M9800,2650 L9800,200 L18600,200 C18850,220 18950,320 19000,520 L19100,1350 L19100,2450 C19090,2580 19000,2650 18840,2650 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</svg>

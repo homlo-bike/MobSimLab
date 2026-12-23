@@ -36,6 +36,7 @@ import { otherProjectsNl } from "./other-projects/nl";
 import { storyNl } from "./story/nl";
 import { layoutNl } from "./layout/nl";
 import { simlabNl } from "./simlab/nl";
+import { replayVehicleNl } from "./replay-vehicle/nl";
 import { streetPhotosNl } from "./street-photos/nl";
 import { pluginAdminNl } from "./plugin-admin/nl";
 import type { Messages } from "./en";
@@ -692,6 +693,7 @@ export const nl: Messages = {
   ...storyNl,
   ...layoutNl,
   ...simlabNl,
+  ...replayVehicleNl,
   ...demandSimpleNl,
   ...scenariosUiNl,
   ...prefsPagesNl,

@@ -36,6 +36,7 @@ import { otherProjectsSw } from "./other-projects/sw";
 import { storySw } from "./story/sw";
 import { layoutSw } from "./layout/sw";
 import { simlabSw } from "./simlab/sw";
+import { replayVehicleSw } from "./replay-vehicle/sw";
 import { streetPhotosSw } from "./street-photos/sw";
 import { pluginAdminSw } from "./plugin-admin/sw";
 import type { Messages } from "./en";
@@ -685,6 +686,7 @@ export const sw: Messages = {
   ...storySw,
   ...layoutSw,
   ...simlabSw,
+  ...replayVehicleSw,
   ...demandSimpleSw,
   ...scenariosUiSw,
   ...prefsPagesSw,

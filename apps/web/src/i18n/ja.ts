@@ -36,6 +36,7 @@ import { otherProjectsJa } from "./other-projects/ja";
 import { storyJa } from "./story/ja";
 import { layoutJa } from "./layout/ja";
 import { simlabJa } from "./simlab/ja";
+import { replayVehicleJa } from "./replay-vehicle/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -680,6 +681,7 @@ export const ja: Messages = {
   ...storyJa,
   ...layoutJa,
   ...simlabJa,
+  ...replayVehicleJa,
   ...demandSimpleJa,
   ...scenariosUiJa,
   ...prefsPagesJa,

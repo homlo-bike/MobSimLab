@@ -149,7 +149,16 @@ export class ReplayDeck {
   private readonly frame: LocalFrame;
   private readonly colours = new Map<string, [number, number, number, number]>();
   private last: { t: number; visuals: VehicleVisuals } | null = null;
-  private readonly onMove = () => this.redraw();
+  /**
+   * Telling the draw listeners: a map move they make (a pop-up following its vehicle) is drawn once after they
+   * are all told, not in the middle of telling them (`movedWhileNotifying`).
+   */
+  private notifying = false;
+  private movedWhileNotifying = false;
+  private readonly onMove = () => {
+    if (this.notifying) this.movedWhileNotifying = true;
+    else this.redraw();
+  };
   private stations: ReplayStation[] = [];
   /** A finger rather than a mouse: larger targets to pick (read once, not every frame). */
   private readonly coarse = coarsePointer();
@@ -232,6 +241,16 @@ export class ReplayDeck {
   /** Purpose: where the chosen vehicle or station is at the moment drawn last, for its pop-up; null when none. */
   selectedAt(): LonLat | null {
     return this.selectedPoint;
+  }
+
+  /** Purpose: the moment drawn last, s after midnight, for the pop-ups' clock; null before the first draw. */
+  time(): number | null {
+    return this.last?.t ?? null;
+  }
+
+  /** Purpose: the vehicle colours and delays drawn last, for the pop-ups' punctuality; null before the first draw. */
+  visuals(): VehicleVisuals | null {
+    return this.last?.visuals ?? null;
   }
 
   /** Purpose: draw again at the moment drawn last (after a pan or zoom, new stations or a new selection). */
@@ -370,7 +389,18 @@ export class ReplayDeck {
         }),
       ],
     });
-    for (const f of this.drawListeners) f();
+    this.notifying = true;
+    this.movedWhileNotifying = false;
+    try {
+      for (const f of this.drawListeners) f();
+    } finally {
+      this.notifying = false;
+    }
+    // Drawn again for the new view (what is in view, to scale), once; a follower does not move again.
+    if (this.movedWhileNotifying) {
+      this.movedWhileNotifying = false;
+      this.redraw();
+    }
   }
 
   /** Purpose: a colour as deck.gl takes it, read once per colour instead of once per vehicle and frame. */
