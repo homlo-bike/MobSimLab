@@ -51,6 +51,9 @@ pub struct Finding {
     pub msg: Msg,
     /// Document id of the station or track it is about, to show it on the map.
     pub ref_id: Option<u32>,
+    /// Id of the service line it is about, so the app can open the line (left out when none).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line: Option<String>,
 }
 
 impl Finding {
@@ -61,6 +64,7 @@ impl Finding {
             text: msg.english(),
             msg,
             ref_id,
+            line: None,
         }
     }
 }
@@ -765,17 +769,21 @@ pub fn plan_findings(
     // while the result said "0 errors").
     for (l, r) in lines.iter().zip(reports) {
         if !r.unplaced.is_empty() {
-            out.push(Finding::new(
-                2,
-                "error",
-                msg!(
-                    "rail.check.trips_not_run",
-                    line = &l.name,
-                    count = r.unplaced.len().to_string(),
-                    planned = (r.trips + r.unplaced.len()).to_string()
-                ),
-                None,
-            ));
+            // With the line's id, so choosing the check opens the line (it opened nothing before).
+            out.push(Finding {
+                line: Some(l.id.clone()),
+                ..Finding::new(
+                    2,
+                    "error",
+                    msg!(
+                        "rail.check.trips_not_run",
+                        line = &l.name,
+                        count = r.unplaced.len().to_string(),
+                        planned = (r.trips + r.unplaced.len()).to_string()
+                    ),
+                    None,
+                )
+            });
         }
     }
     if !waits.is_empty() {

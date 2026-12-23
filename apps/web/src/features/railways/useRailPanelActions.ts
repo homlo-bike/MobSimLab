@@ -93,7 +93,12 @@ export function useRailPanelActions({
   useEffect(() => {
     if (!railFocus || !view || !doc) return;
     if (railFocus.type === "service-line") {
+      // A line no longer in the drawing (a saved system test of a line since deleted): nothing to open, so the
+      // selection and the tool stay as they are.
+      if (!doc.lines?.some((l) => l.id === railFocus.id)) return railFocusDone(railFocus.n);
       if (tool !== "select" && tool !== "line") toolChange.current("select");
+      // The service lines list, which opens the line, shows only while nothing is selected.
+      setSel(null);
       return;
     }
     railFocusDone(railFocus.n);
