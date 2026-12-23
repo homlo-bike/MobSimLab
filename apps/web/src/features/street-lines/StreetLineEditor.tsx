@@ -2,7 +2,6 @@ import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { activeLanguage, tNow, useI18n } from "../../i18n/i18n";
-import type { MessageKey } from "../../i18n/messages";
 import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
@@ -36,7 +35,6 @@ import {
   type RouteSurroundings,
   routesMore,
   type BrtLayout,
-  type SavedPoint,
   type SavedStreetLine,
   streetLineColor,
   unroutedParts,
@@ -51,8 +49,6 @@ import {
 } from "../street-setup/lanes";
 import { sharedTile } from "../street-layout/cache";
 
-/** Corridor tiles ("Main roads and railways only") loaded per round, after the tiles on screen. */
-const MAIN_BATCH = 24;
 import type { StreetLineInput } from "../journey-planner/network";
 import {
   AUTO_DEPOT,
@@ -67,15 +63,25 @@ import type { SavedDepot } from "../depots/types";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { DEFAULT_DELAYS } from "../street-setup/model";
 import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
-import {
-  describeChoice,
-  describeClash,
-  nameForNewPlace,
-  type NamedPlace,
-  renamePlace,
-} from "../naming/names";
+import { describeChoice, describeClash, nameForNewPlace, renamePlace } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
+import {
+  buildOf,
+  DEPOT_HIT_LAYER,
+  EMPTY_VIEW,
+  HINTS,
+  MAIN_BATCH,
+  NO_DEPOTS,
+  NO_JUNCTIONS,
+  NO_LINES,
+  NO_SETUPS,
+  NO_SURROUNDINGS,
+  numbered,
+  OPEN_LINE,
+  stopPlaces,
+} from "./streetEditorDefaults";
+import { StreetConsoleMessages } from "./StreetConsoleMessages";
 import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
@@ -95,69 +101,9 @@ import type {
 import { type Check, nearestTerminal } from "./summary";
 import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
 import { engineErrorText } from "../../i18n/engine";
-import {
-  ConsoleLine,
-  type ConsoleKind,
-  useConsoleMessage,
-  useMessageConsole,
-} from "../../shell/messageConsole";
+import { ConsoleLine, type ConsoleKind, useMessageConsole } from "../../shell/messageConsole";
 import { typingKey } from "../../shell/typing";
 import { MAP_CURSOR, setMapCursor, useCursorOwner, useMapCursor } from "../../map/mapCursor";
-
-const EMPTY_VIEW: LineView = {
-  points: [],
-  legs: [],
-  directions: [],
-  station_groups: [],
-  depot: null,
-  depot_trips: [],
-  issues: [],
-  length_m: 0,
-  time_s: 0,
-  level_crossings: [],
-  crossing_wait_s: 0,
-};
-
-/**
- * Purpose: a saved route with its points numbered 1, 2, 3… in order, as an engine that is given the points in
- * order numbers them, so the planner's first change applies to the same points once the engine holds the line.
- */
-function numbered(view: LineView): LineView {
-  const ids = new Map(view.points.map((p, i) => [p.id, i + 1]));
-  const id = (n: number) => ids.get(n) ?? n;
-  return {
-    ...view,
-    points: view.points.map((p, i) => ({ ...p, id: i + 1 })),
-    legs: view.legs.map((l) => ({ ...l, from: id(l.from), to: id(l.to) })),
-    directions: view.directions.map((d) => ({ ...d, stops: d.stops.map(id) })),
-    station_groups: view.station_groups.map((g) => ({ ...g, stops: g.stops.map(id) })),
-    depot_trips: view.depot_trips.map((t) => ({ ...t, stop: id(t.stop) })),
-  };
-}
-
-const NO_SURROUNDINGS: RouteSurroundings = { setups: "", delays: "", gates: "", crossings: "" };
-
-const HINTS: Record<Tool, MessageKey> = {
-  select: "street.hint.select",
-  add: "street.hint.add",
-  depot: "street.hint.depot",
-};
-
-/** Purpose: the stops of a line as named places for stop naming and station groups. */
-function stopPlaces(view: LineView): NamedPlace[] {
-  return view.points
-    .filter((p) => p.kind !== "via")
-    .map((p) => ({ id: `street:${p.id}`, name: p.name, lonlat: p.lonlat }));
-}
-
-const NO_SETUPS: readonly StreetSetup[] = [];
-const NO_JUNCTIONS: readonly JunctionSetup[] = [];
-const NO_LINES: readonly SavedStreetLine[] = [];
-const NO_DEPOTS: readonly SavedDepot[] = [];
-/** The map layer of the project's depots (OtherModesLayer), which a click with the select or add tool picks from. */
-const DEPOT_HIT_LAYER = "om-depot-fill";
-/** The id the line being edited goes by among the lines drawn side by side. */
-const OPEN_LINE = "\u0000open";
 
 interface Props {
   /** The map to draw on; `null` until the map has loaded. */
@@ -1564,41 +1510,4 @@ export function StreetLineEditor({
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
     </>
   );
-}
-
-/**
- * Purpose: send what the street line tool shows while it holds (the hint for the tool, zoom in to load streets,
- * the engine starting or streets loading, streets that failed to load, an error) to the message console when it
- * changes.
- */
-function StreetConsoleMessages({
-  source,
-  hint,
-  zoom,
-  status,
-  statusFailed,
-  error,
-}: {
-  source: string;
-  hint: string;
-  zoom: string | null;
-  status: string | null;
-  statusFailed: boolean;
-  error: string | null;
-}) {
-  useConsoleMessage("tool", source, hint);
-  useConsoleMessage("suggestion", source, zoom);
-  useConsoleMessage("system", source, statusFailed ? null : status);
-  useConsoleMessage("error", source, statusFailed ? status : null);
-  useConsoleMessage("error", source, error);
-  return null;
-}
-
-/** Purpose: a saved stop's length and kerb height, or null when the planner set neither. */
-function buildOf(p: SavedPoint): StopBuild | null {
-  const b: StopBuild = {
-    ...(p.length_m !== undefined ? { length_m: p.length_m } : {}),
-    ...(p.kerb_height_mm !== undefined ? { kerb_height_mm: p.kerb_height_mm } : {}),
-  };
-  return Object.keys(b).length ? b : null;
 }
