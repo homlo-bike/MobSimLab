@@ -239,6 +239,11 @@ export class ReplayDeck {
     return this.last?.t ?? null;
   }
 
+  /** Purpose: the vehicle colours and delays drawn last, for the pop-ups' punctuality; null before the first draw. */
+  visuals(): VehicleVisuals | null {
+    return this.last?.visuals ?? null;
+  }
+
   /** Purpose: draw again at the moment drawn last (after a pan or zoom, new stations or a new selection). */
   private redraw() {
     if (this.last) this.setTime(this.last.t, this.last.visuals);

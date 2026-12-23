@@ -36,6 +36,7 @@ import { otherProjectsKo } from "./other-projects/ko";
 import { storyKo } from "./story/ko";
 import { layoutKo } from "./layout/ko";
 import { simlabKo } from "./simlab/ko";
+import { replayVehicleKo } from "./replay-vehicle/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -675,6 +676,7 @@ export const ko: Messages = {
   ...storyKo,
   ...layoutKo,
   ...simlabKo,
+  ...replayVehicleKo,
   ...demandSimpleKo,
   ...scenariosUiKo,
   ...prefsPagesKo,

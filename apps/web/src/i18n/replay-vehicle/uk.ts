@@ -1,0 +1,37 @@
+import { replayVehicleEn } from "./en";
+
+/** uk messages of the vehicle pop-up on the replay map; see ./en.ts. */
+export const replayVehicleUk: Record<keyof typeof replayVehicleEn, string> = {
+  "rv.about": "близько {time}",
+  "rv.at": "{time}, через {wait}",
+  "rv.charge": "Заряд",
+  "rv.coupled": "Зчеплено одиниць: {units}",
+  "rv.crowding": "Заповненість",
+  "rv.crowding.full": "Повний",
+  "rv.crowding.seats_free": "Є вільні сидіння",
+  "rv.crowding.standing": "Лише стоячі місця",
+  "rv.depot": "Знову в депо",
+  "rv.early": "раніше на {min} хв",
+  "rv.endOfService": "Кінець роботи",
+  "rv.endStation": "Кінцева: {stop}",
+  "rv.estimated": "оцінка",
+  "rv.follow": "Стежити",
+  "rv.here": "зараз на зупинці",
+  "rv.late": "запізнюється на {min} хв",
+  "rv.nextArrival": "Наступне прибуття",
+  "rv.nextStops": "Наступні зупинки",
+  "rv.noModel":
+    "У цьому відтворенні немає моделі транспортного засобу. Запустіть симуляцію знову, щоб її побачити.",
+  "rv.onTime": "за розкладом",
+  "rv.places": "Усього місць: {n}",
+  "rv.platform": "{stop}, платформа {platform}",
+  "rv.rerun": "Запустіть симуляцію знову, щоб побачити назви зупинок.",
+  "rv.seats": "Місць для сидіння: {n}",
+  "rv.specs": "довжина {length}, макс. швидкість {speed}",
+  "rv.speed": "Швидкість",
+  "rv.statusDelay": "{status}, {delay}",
+  "rv.status.inService": "На лінії",
+  "rv.status.parked": "На стоянці",
+  "rv.status.toDepot": "Повертається в депо",
+  "rv.status.toService": "Їде на лінію",
+};

@@ -36,6 +36,7 @@ import { otherProjectsFa } from "./other-projects/fa";
 import { storyFa } from "./story/fa";
 import { layoutFa } from "./layout/fa";
 import { simlabFa } from "./simlab/fa";
+import { replayVehicleFa } from "./replay-vehicle/fa";
 import { streetPhotosFa } from "./street-photos/fa";
 import { pluginAdminFa } from "./plugin-admin/fa";
 import type { Messages } from "./en";
@@ -681,6 +682,7 @@ export const fa: Messages = {
   ...storyFa,
   ...layoutFa,
   ...simlabFa,
+  ...replayVehicleFa,
   ...demandSimpleFa,
   ...scenariosUiFa,
   ...prefsPagesFa,

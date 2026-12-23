@@ -36,6 +36,7 @@ import { otherProjectsFr } from "./other-projects/fr";
 import { storyFr } from "./story/fr";
 import { layoutFr } from "./layout/fr";
 import { simlabFr } from "./simlab/fr";
+import { replayVehicleFr } from "./replay-vehicle/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -694,6 +695,7 @@ export const fr: Messages = {
   ...storyFr,
   ...layoutFr,
   ...simlabFr,
+  ...replayVehicleFr,
   ...demandSimpleFr,
   ...scenariosUiFr,
   ...prefsPagesFr,

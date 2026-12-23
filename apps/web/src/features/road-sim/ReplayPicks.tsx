@@ -12,6 +12,7 @@ import { type ReplayStation, useReplayStations } from "./replayNetwork";
 import { clickOutcome, type ReplaySelection } from "./replayPick";
 import { ReplayPopup } from "./ReplayPopup";
 import type { Replay } from "./types";
+import { VehicleCard } from "./VehicleCard";
 
 /** How a vehicle or station is named in its pop-up and in the list to choose from. */
 interface Named {
@@ -115,7 +116,11 @@ export function ReplayPicks({ deck, map, replay }: { deck: ReplayDeck; map: MapL
         title={named.name}
         {...(named.color ? { swatch: named.color } : {})}
         onClose={() => close(true)}
-      />
+      >
+        {selection.kind === "vehicle" && (
+          <VehicleCard replay={replay} deck={deck} map={map} id={selection.id} />
+        )}
+      </ReplayPopup>
     );
   if (choosing)
     return (
