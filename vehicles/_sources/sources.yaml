@@ -311,18 +311,6 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: china-emu-cn-sfd19-s14
-  title: SFD19(S14)
-  publisher: china-emu.cn
-  url: https://china-emu.cn/Trains/UrbanRails/Model/Detail-248-T.html
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Read directly, 2026-12-23: 10 cars (2 power cars, 8 trailers), 163.83 m long, cars 16,383 mm over couplers
-    and 15,240 mm body, 1,676 mm gauge, 140 km/h design and 120 km/h service speed, MTU 12V 4000 R41 of 1,450 kW
-    per power car, 18 t axle load on power cars, bogie wheelbase 2,200 mm, wheels 915 mm, minimum curve 70 m.'
 - id: chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon
   title: XMQ6127 to be launched in the U.K soon
   publisher: ChinaBuses.com
@@ -487,16 +475,6 @@
   title: Great Western Railway
   publisher: en.wikipedia.org
   url: https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: en-wikipedia-org-sri-lanka-railways
-  title: Sri Lanka Railways
-  publisher: en.wikipedia.org
-  url: https://en.wikipedia.org/wiki/Sri_Lanka_Railways_S14
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: null
@@ -1248,18 +1226,6 @@
   checked_via: direct
   kind: secondary
   note: 'quote: ''Length/width/height (mm.) 8940/2420/3140'''
-- id: qingdao-news-
-  title: 青岛造列车将穿行斯里兰卡“最美茶园火车线”
-  publisher: Qingdao News
-  url: https://www.qingdaonews.com/app/content/2019-07/13/content_20531746.htm
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  date: '2019-07-13'
-  note: 'Read directly, 2026-12-23: 120 km/h, 10 cars (2 power, 8 trailers): power cars, air-conditioned coaches,
-    business coaches, economy coaches and an economy coach with a buffet.'
 - id: railway-gazette-inte-amsterdam-orders-23-metro-trains
   title: Amsterdam orders 23 metro trains
   publisher: Railway Gazette International
@@ -1311,19 +1277,6 @@
   kind: secondary
   date: '2017-08-08'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: railway-gazette-inte-crrc-trainset-enters-service-in-sri-lank
-  title: CRRC trainset enters service in Sri Lanka
-  publisher: Railway Gazette International
-  url: https://www.railwaygazette.com/traction-and-rolling-stock/crrc-trainset-enters-service-in-sri-lanka/55373.article
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  date: '2019-12-24'
-  note: 'Read directly, 2026-12-23: two 74 t Bo-Bo power cars with a 1,950 hp MTU 12V 4000 R41 each; 120 km/h; 2
-    first-class cars for 88, 2 second-class cars for 96 and 3 third-class cars for 216 passengers; US$79.8m loan
-    for nine sets.'
 - id: railway-gazette-inte-foshan-tram-line-extended
   title: Foshan tram line extended
   publisher: Railway Gazette International (Metro Report International)
