@@ -201,16 +201,6 @@
       "wp-tgv-2n2-euroduplex"
     ]
   },
-  "regenerativeBraking": {
-    "value": false,
-    "assumed": false,
-    "basis": "documented",
-    "sources": [
-      "wp-fr-tgv-euroduplex",
-      "wp-tgv-2n2-euroduplex"
-    ],
-    "rationale": "Not attributed to one source in the import; see notes."
-  },
   "trackGauge": {
     "value": 1435,
     "unit": "mm",

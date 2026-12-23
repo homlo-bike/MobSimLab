@@ -54,12 +54,16 @@
         "capacity.seated",
         "capacity.total",
         "performance.maxSpeedKmh",
-        "performance.tractionPowerKw",
         "energy.supply",
-        "energy.supplySystems"
+        "energy.supplySystems",
+        "performance"
       ]
     }
   ],
-  "quality": {},
+  "quality": {
+    "performance": {
+      "kind": "derived"
+    }
+  },
   "notes": "100% low-floor, bidirectional, seven modules. 78 seats, 304 places in total; standing 226 is total minus seats. Six 120 kW asynchronous motors (720 kW). 750 V DC overhead line. Shared fleet of T3a and T3b."
 }

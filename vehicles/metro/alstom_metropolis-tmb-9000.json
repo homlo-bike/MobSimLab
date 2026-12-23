@@ -3,11 +3,11 @@
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-772b-8598-c6d34ea8359f",
   "legacyId": "alstom-metropolis-tmb-9000",
-  "name": "Alstom Metropolis 9000 series (TMB Barcelona, 5-car (lines L9, L10))",
+  "name": "Alstom Metropolis 9000 series (TMB Barcelona, 5-car (line L9))",
   "manufacturer": "Alstom",
   "builder": "Alstom",
   "model": "Metropolis 9000 series",
-  "variant": "TMB Barcelona, 5-car (lines L9, L10)",
+  "variant": "TMB Barcelona, 5-car (line L9)",
   "family": "Alstom Metropolis",
   "manufacturerCountry": "Spain",
   "type": "metro-consist",
@@ -178,7 +178,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-barcelona-metro-9000-series"
+      "wp-linea-9-del-metro-de-barcelona"
     ]
   },
   "trackGauge": {
@@ -188,7 +188,8 @@
     "basis": "documented",
     "sources": [
       "transports-metropoli-dossier-metro-automatico-l9",
-      "wp-barcelona-metro-9000-series"
+      "wp-barcelona-metro-9000-series",
+      "wp-linea-9-del-metro-de-barcelona"
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
@@ -215,6 +216,6 @@
       "rounds": 2
     }
   },
-  "notes": "Five cars (MA1-MB1-R-MB2-MA2), four double doors per side per car. 112 seated and 845 standing; the total of 959 includes two wheelchair spaces. Length 85.860 m (TMB); Wikipedia gives 86.094 m. Overhead supply 1.5 kV DC on the driverless lines L9 and L10, which this entry covers; units of the series that run on the 1.2 kV DC lines L2 and L4 are not included, as the catalogue has no 1.2 kV DC supply.",
+  "notes": "Five cars (MA1-MB1-R-MB2-MA2), four double doors per side per car. 112 seated and 845 standing; the total of 959 includes two wheelchair spaces. Length 85.860 m (TMB); Wikipedia gives 86.094 m. The series takes 1.2 kV and 1.5 kV DC; this entry covers line L9, electrified at 1.5 kV DC (es.wikipedia, Línea 9). Units on the 1.2 kV DC lines L2, L4 and L10 are not included, as the catalogue has no 1.2 kV DC supply.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

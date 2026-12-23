@@ -29,8 +29,7 @@
       "ac_25k_50",
       "dc_1500",
       "ac_15k_16_7"
-    ],
-    "regenerativeBraking": false
+    ]
   },
   "infrastructure": {
     "gaugeMm": 1435

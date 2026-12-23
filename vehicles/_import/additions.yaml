@@ -10941,10 +10941,3 @@ caf-metro-madrid-8000-6-car:
   - {length: 17.8, wheels: [3.0, 14.8], joint: coupler}
   - {length: 18.65, wheels: [3.05, 14.55]}
   source: {url: 'https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2024-08/6012400288_ppt_signed.pdf', title: 'Pliego de prescripciones técnicas: mantenimiento y reacondicionamiento de seguridad de unidades de material móvil (Serie 8000 drawing, p. 27)', publisher: Metro de Madrid, accessed: '2026-12-22', kind: primary, checked_via: direct, note: 'Car order, door and bogie layout read off the drawing, 2026-12-22.'}
-heuliez-gx-337-hyb-ratp:
-- field: consist.sections
-  unit: m
-  basis: cited
-  value:
-  - {length: 12.05, wheels: [2.715, 8.835]}
-  source: {url: 'https://www.transbus.org/construc/heuliez_gx337hyb.html', title: Heuliez GX 337 HYB, publisher: transbus.org, accessed: '2026-12-22', kind: secondary, checked_via: direct, note: 'Wheelbase 6.12 m and front overhang 2.715 m from the data sheet, 2026-12-22.'}

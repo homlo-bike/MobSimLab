@@ -42,7 +42,6 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "deutsche-bundesbahn_n-wagen-class-218-4-coach": {"cars": 5, "sections": [{"length": 16.4, "wheels": [3.9, 12.5], "joint": "coupler"}, {"length": 26.4, "wheels": [3.7, 22.7], "joint": "coupler"}, {"length": 26.4, "wheels": [3.7, 22.7], "joint": "coupler"}, {"length": 26.4, "wheels": [3.7, 22.7], "joint": "coupler"}, {"length": 26.4, "wheels": [3.7, 22.7]}]},
   "duewag_db-class-628-4": {"cars": 2, "car_lengths_m": [23.2, 23.2]},
   "duewag_gt6-duesseldorf": {"cars": 2, "articulations": 1, "sections": [{"length": 9.3, "wheels": [2.5], "joint": "jacobs"}, {"length": 9.3, "wheels": [6.8]}]},
-  "heuliez_gx-337-hyb-ratp": {"cars": 1, "articulations": 0, "sections": [{"length": 12.05, "wheels": [2.715, 8.835]}]},
   "higer_azure-12": {"cars": 1, "articulations": 0},
   "hitachi_class-800-0": {"cars": 5},
   "hitachi_frecciarossa-1000": {"cars": 8},

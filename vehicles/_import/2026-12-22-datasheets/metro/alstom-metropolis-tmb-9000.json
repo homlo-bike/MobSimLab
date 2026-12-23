@@ -4,7 +4,7 @@
   "category": "metro_consist",
   "simulatorCategory": "5-Car Metro",
   "name": "Metropolis 9000 series",
-  "variant": "TMB Barcelona, 5-car (lines L9, L10)",
+  "variant": "TMB Barcelona, 5-car (line L9)",
   "family": "Alstom Metropolis",
   "producer": "Alstom",
   "manufacturerCountry": "Spain",
@@ -73,11 +73,23 @@
         "dimensions.widthM",
         "dimensions.heightM",
         "performance.maxSpeedKmh",
-        "energy.supply",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://es.wikipedia.org/wiki/L%C3%ADnea_9_del_Metro_de_Barcelona",
+      "title": "Línea 9 del Metro de Barcelona",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox, Electrificación: \"Catenaria rígida 1500V CC\", read 2026-12-23.",
+      "fields": [
         "energy.supplySystems"
       ]
     }
   ],
   "quality": {},
-  "notes": "Five cars (MA1-MB1-R-MB2-MA2), four double doors per side per car. 112 seated and 845 standing; the total of 959 includes two wheelchair spaces. Length 85.860 m (TMB); Wikipedia gives 86.094 m. Overhead supply 1.5 kV DC on the driverless lines L9 and L10, which this entry covers; units of the series that run on the 1.2 kV DC lines L2 and L4 are not included, as the catalogue has no 1.2 kV DC supply."
+  "notes": "Five cars (MA1-MB1-R-MB2-MA2), four double doors per side per car. 112 seated and 845 standing; the total of 959 includes two wheelchair spaces. Length 85.860 m (TMB); Wikipedia gives 86.094 m. The series takes 1.2 kV and 1.5 kV DC; this entry covers line L9, electrified at 1.5 kV DC (es.wikipedia, Línea 9). Units on the 1.2 kV DC lines L2, L4 and L10 are not included, as the catalogue has no 1.2 kV DC supply."
 }

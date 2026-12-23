@@ -116,19 +116,21 @@
     "value": 156,
     "unit": "count",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "wikipedia-serie-8000-metro-de-madrid"
-    ]
+    ],
+    "rationale": "Derived from the cited source; see notes."
   },
   "standingQuoted": {
     "value": 1114,
     "unit": "count",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "wikipedia-serie-8000-metro-de-madrid"
-    ]
+    ],
+    "rationale": "Derived from the cited source; see notes."
   },
   "standingArea": {
     "value": 278.5,

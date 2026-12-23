@@ -172,4 +172,3 @@ alstom-citadis-402-paris-t3: {url: "https://fr.wikipedia.org/wiki/Alstom_Citadis
 alstom-citadis-302-metro-ligero-madrid: {url: "https://en.wikipedia.org/wiki/Citadis", scope: family, checked_via: source}
 alstom-metropolis-tmb-9000: {url: "https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series", scope: model, checked_via: source}
 caf-metro-madrid-8000-6-car: {url: "https://es.wikipedia.org/wiki/Serie_8000", scope: model, checked_via: source}
-heuliez-gx-337-hyb-ratp: {url: "https://fr.wikipedia.org/wiki/Heuliez_GX_337", scope: model, checked_via: source}

@@ -55,7 +55,6 @@ MANUFACTURERS: list[tuple[str, str, str]] = [
     (r"CRRC", "CRRC", "crrc"),
     (r"Deutsche Bundesbahn", "Deutsche Bundesbahn", "deutsche-bundesbahn"),
     (r"Duewag", "Duewag", "duewag"),
-    (r"Heuliez", "Heuliez", "heuliez"),
     (r"Higer", "Higer", "higer"),
     (r"Hitachi", "Hitachi", "hitachi"),
     (r"Hyundai Rotem", "Hyundai Rotem", "hyundai-rotem"),

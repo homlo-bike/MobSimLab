@@ -682,24 +682,6 @@ duewag-gt6-duesseldorf:
     result: approved
     date: "2026-12-23"
     rounds: 2
-heuliez-gx-337-hyb-ratp:
-  file: vehicles/_schematics/heuliez_gx-337-hyb-ratp.svg
-  author: MobSimLab contributors
-  licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: >-
-    Dimensions and layout from the door side, facing right (right-hand traffic). Length, wheelbase and overhangs from
-    transbus.org's data sheet; layout from transbus.org photos of RATP GX 337 HYB buses. Features: two double
-    doors (ahead of the front axle and ahead of the rear axle), wrap-round windscreen, long roof pod with a
-    raised cooling box, rear engine box, side windows running over the rear axle to the centre door. Assumed: door widths, window
-    positions; neutral colours, as the catalogue has no livery for it.
-  references:
-    - https://www.transbus.org/construc/heuliez_gx337hyb.html
-    - https://fr.wikipedia.org/wiki/Heuliez_GX_337
-  review:
-    result: approved
-    date: "2026-12-22"
-    rounds: 2
 higer-azure-12:
   file: vehicles/_schematics/higer_azure-12.svg
   author: MobSimLab contributors

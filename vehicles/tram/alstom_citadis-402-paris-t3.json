@@ -152,10 +152,11 @@
     "value": 720,
     "unit": "kW",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
-    ]
+    ],
+    "rationale": "Derived from the cited source; see notes."
   },
   "energySource": {
     "value": "overhead-dc",

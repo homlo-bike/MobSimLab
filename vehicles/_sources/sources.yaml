@@ -2241,16 +2241,6 @@
   kind: primary
   date: '2014'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: transbus-org-heuliez-gx-337-hyb
-  title: Heuliez GX 337 HYB
-  publisher: transbus.org
-  url: https://www.transbus.org/construc/heuliez_gx337hyb.html
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Wheelbase 6.12 m and front overhang 2.715 m from the data sheet, 2026-12-22.
 - id: translink-ca-british-columbia-rapid-transit-company-t
   title: British Columbia Rapid Transit Company (TransLink)
   publisher: translink.ca
@@ -3019,16 +3009,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-fr-heuliez-gx-337
-  title: Heuliez GX 337
-  publisher: Wikipédia (fr)
-  url: https://fr.wikipedia.org/wiki/Heuliez_GX_337
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Read from the article's dimension and engine tables (hybrid column), 2026-12-22.
 - id: wp-fr-ligne-3a-du-tramway-d-ile-de-france
   title: Ligne 3a du tramway d'Île-de-France
   publisher: Wikipédia (fr)
@@ -3211,6 +3191,16 @@
   kind: secondary
   note: 'Infobox read directly, 2026-12-23: 24 m coupler to coupler, width 3.24 m, height 4.039 m, floor 1,320 mm,
     14.9 m bogie centres; exports to Bangladesh and Mozambique.'
+- id: wp-linea-9-del-metro-de-barcelona
+  title: Línea 9 del Metro de Barcelona
+  publisher: Wikipedia
+  url: https://es.wikipedia.org/wiki/L%C3%ADnea_9_del_Metro_de_Barcelona
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox, Electrificación: "Catenaria rígida 1500V CC", read 2026-12-23.'
 - id: wp-list-of-philippine-national-railways-rol
   title: List of Philippine National Railways rolling stock
   publisher: Wikipedia
