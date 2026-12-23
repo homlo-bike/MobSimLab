@@ -37,16 +37,16 @@ function cells(w: number, s: number, nx: number, ny: number) {
 }
 
 describe("population of main-roads-only polygons", () => {
-  it("keeps cells as they are without main polygons", () => {
+  it("keeps cells as they are without main polygons", async () => {
     const c = cells(7, 50, 4, 4);
-    expect(coarsenMain(c, [square("a", 6.9, 49.9, 0.5, "full")])).toBe(c);
+    expect(await coarsenMain(c, [square("a", 6.9, 49.9, 0.5, "full")])).toBe(c);
   });
 
-  it("sums cells only in main polygons into 1 km cells and keeps Full ones, with the same total", () => {
+  it("sums cells only in main polygons into 1 km cells and keeps Full ones, with the same total", async () => {
     // 20 × 20 cells of 100 m from 7.0 E, 50.0 N: the south-west quarter lies in a Full polygon, the rest only in a
     // main one.
     const c = cells(7, 50, 20, 20);
-    const out = coarsenMain(c, [
+    const out = await coarsenMain(c, [
       square("town", 6.9, 49.9, 0.108, "full"),
       square("m", 6.9, 49.9, 0.5, "main"),
     ]);

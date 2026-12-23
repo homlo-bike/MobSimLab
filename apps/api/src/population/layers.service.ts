@@ -40,6 +40,7 @@ import {
 } from "../gateway/worldpop.client";
 import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polygons";
 import { coarsenMain } from "./coarsen";
+import { giveWay } from "../give-way";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { dataLimits } from "../config/data-limits";
@@ -1134,7 +1135,9 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     const w: number[] = [];
     const s: number[] = [];
     const p: number[] = [];
-    for (let j = 0; j < grid.ny; j++)
+    // A row at a time, letting requests through in between: the grid of a large area has millions of cells.
+    const pause = giveWay();
+    for (let j = 0; j < grid.ny; j++) {
       for (let i = 0; i < grid.nx; i++) {
         const v = grid.people[j * grid.nx + i]!;
         if (!(v > 0)) continue;
@@ -1143,11 +1146,13 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         s.push(grid.y0 + j * CELL_DEG);
         p.push(v);
       }
+      await pause();
+    }
     if (p.length > this.settings.maxFeatures)
       throw new Error(
         `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people`,
       );
-    const kept = coarsenMain(
+    const kept = await coarsenMain(
       { w, s, e: w.map((x) => x + CELL_DEG), n: s.map((y) => y + CELL_DEG), p },
       polygons,
     );
@@ -1277,7 +1282,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     // An area GHSL has no tile for at all would be a layer with nobody in it, not a stand-in for WorldPop.
     if (instead && !got.tiles.length) throw new Error("GHSL has no tile for the project area");
     await this.progress(id, { step: "store" });
-    const kept = coarsenMain({ w, s, e, n, p }, polygons);
+    const kept = await coarsenMain({ w, s, e, n, p }, polygons);
     await this.insertCells(id, kept.w, kept.s, kept.e, kept.n, kept.p);
     const notes = got.missing.length
       ? [`GHSL has no tile ${got.missing.join(", ")} (open sea); it counts as nobody.`]

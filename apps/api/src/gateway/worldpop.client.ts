@@ -1,6 +1,7 @@
 import { open, utimes } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { giveWay } from "../give-way";
 import { DownloadCache, fileNameOf } from "./download-cache";
 import { Lru } from "./lru";
 
@@ -480,17 +481,30 @@ export class WorldPopClient {
     await utimes(f.path, new Date(), new Date()).catch(() => undefined);
     const across = Math.ceil(h.width / h.tileWidth);
     const fh = await open(f.path, "r");
+    const pause = giveWay();
     try {
-      for (let r = rowS; r < rowN; r++) {
-        const fy = ftop - 1 - r;
-        for (let c = col0; c < col1; c++) {
-          const fx = c - fc;
-          const t = Math.floor(fy / h.tileHeight) * across + Math.floor(fx / h.tileWidth);
-          const tile = await this.tile(f, fh, t);
-          const v = tile[(fy % h.tileHeight) * h.tileWidth + (fx % h.tileWidth)]!;
-          grid.people[(r - grid.r0) * grid.nx + (c - grid.c0)]! += v;
+      // The window in file cells (rows from the top), read a tile at a time: one await per tile, not per cell
+      // (each await of a tile read before only went round the microtask queue, so the whole window ran as one
+      // block of the API's thread), and each tile once, however many tiles across the window is: row by row, a
+      // window wider than the tile cache read every tile again for every row.
+      const fy0 = ftop - rowN;
+      const fy1 = ftop - 1 - rowS;
+      const fx0 = col0 - fc;
+      const fx1 = col1 - 1 - fc;
+      const tw = h.tileWidth;
+      const th = h.tileHeight;
+      for (let ty = Math.floor(fy0 / th); ty <= Math.floor(fy1 / th); ty++)
+        for (let tx = Math.floor(fx0 / tw); tx <= Math.floor(fx1 / tw); tx++) {
+          const tile = await this.tile(f, fh, ty * across + tx);
+          const xA = Math.max(fx0, tx * tw);
+          const xB = Math.min(fx1, (tx + 1) * tw - 1);
+          for (let fy = Math.max(fy0, ty * th); fy <= Math.min(fy1, (ty + 1) * th - 1); fy++) {
+            const out = (ftop - 1 - fy - grid.r0) * grid.nx - grid.c0 + fc;
+            const from = (fy - ty * th) * tw - tx * tw;
+            for (let fx = xA; fx <= xB; fx++) grid.people[out + fx]! += tile[from + fx]!;
+            await pause();
+          }
         }
-      }
     } finally {
       await fh.close();
     }

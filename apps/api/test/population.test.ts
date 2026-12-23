@@ -350,6 +350,30 @@ describe("WorldPop grid", () => {
     expect(a.grid.people.slice(4)).toEqual([2.8, 2.9, 2, 2]);
   });
 
+  it("reads every cell across the file's tiles, a tile at a time", async () => {
+    // The whole file: 20 columns are two tiles across (16 + 4), 12 rows one tile down.
+    const wp = client({ LUX: lux });
+    // Each tile is asked for once, not once a row: a window wider than the tile cache read them all again for
+    // every row.
+    const tiles = vi.spyOn(wp as unknown as { tile: (...a: unknown[]) => unknown }, "tile");
+    const svc = new PopulationService(overpass(["LUX"]), wp);
+    const a = await svc.grid([
+      LON + 1e-7,
+      LAT - 12 * CELL_DEG + 1e-7,
+      LON + 20 * CELL_DEG - 1e-7,
+      LAT - 1e-7,
+    ]);
+    expect(a.status).toBe("ready");
+    if (a.status !== "ready") return;
+    expect([a.grid.nx, a.grid.ny]).toEqual([20, 12]);
+    for (let j = 0; j < 12; j++)
+      for (let c = 0; c < 20; c++) {
+        const v = people(c, 11 - j);
+        expect(a.grid.people[j * 20 + c]).toBeCloseTo(v === NODATA ? 0 : v, 5);
+      }
+    expect(tiles).toHaveBeenCalledTimes(2);
+  });
+
   it("answers loading while a country is still downloading, then ready", async () => {
     let release: (b: Uint8Array) => void = () => undefined;
     const slow = new Promise<Uint8Array>((r) => (release = r));
