@@ -29,7 +29,7 @@ from typing import Any
 
 from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.network import sumo_binary
-from mobsim_worker.jobs.road.service import LinePlan, TransitVehicle
+from mobsim_worker.jobs.road.service import LinePlan, PlannedStop, TransitVehicle
 
 #: Speed below which a vehicle counts as standing, m/s.
 STANDING_MPS = 0.5
@@ -838,11 +838,44 @@ def read_stops(path: str) -> list[dict[str, str]]:
 STOP_ALONG, STOP_FIRST, STOP_LAST = 0, 1, 2
 
 
-def replay_stops(v: TransitVehicle, stops: Sequence[Mapping[str, str]]) -> list[int]:
+class ReplayStops:
+    """The replay's stop table: one entry per stop of a line the vehicles call at, in order of first call.
+
+    A stop is named by its line and its place on the circuit (``road:<line index>:<point>``, points counted
+    from the line's first end stop as the scenario lists them), since the scenario does not carry the line's
+    point ids; the web turns these into the project's network ids (``replayStops.ts`` ``withNetworkStops``).
+    """
+
+    def __init__(self) -> None:
+        """Start with an empty table."""
+        self._index: dict[tuple[int, int], int] = {}
+        self.table: list[dict[str, Any]] = []
+
+    def index(self, line: int, s: PlannedStop) -> int:
+        """The index of a planned stop's point in the table, added on first use."""
+        key = (line, s.point)
+        k = self._index.get(key)
+        if k is None:
+            k = len(self.table)
+            self._index[key] = k
+            self.table.append(
+                {
+                    "id": f"road:{line}:{s.point}",
+                    "name": s.name,
+                    "at": [round(c, 6) for c in s.at] if s.at else None,
+                }
+            )
+        return k
+
+
+def replay_stops(
+    v: TransitVehicle, stops: Sequence[Mapping[str, str]], table: ReplayStops | None = None
+) -> list[int]:
     """A vehicle's planned stops with when it reached and left each, for the replay's punctuality colours.
 
-    Four numbers per planned stop, in plan order: planned departure, arrival, departure (s after midnight;
-    -1 when the vehicle did not get there) and the kind (``STOP_ALONG``, ``STOP_FIRST`` or ``STOP_LAST``).
+    Per planned stop, in plan order: planned departure, arrival, departure (s after midnight; -1 when the
+    vehicle did not get there), the kind (``STOP_ALONG``, ``STOP_FIRST`` or ``STOP_LAST``) and, with
+    ``table``, the index of the stop in the replay's stop table (five numbers per stop; four without one).
     """
     seen: dict[str, tuple[float, float]] = {}
     for st in stops:
@@ -862,6 +895,8 @@ def replay_stops(v: TransitVehicle, stops: Sequence[Mapping[str, str]]) -> list[
         started, ended = seen.get(key, (math.nan, math.nan))
         kind = STOP_LAST if s.kind == "last" else STOP_FIRST if s.first else STOP_ALONG
         out.extend([int(round(s.planned_dep)), sec(started), sec(ended), kind])
+        if table is not None:
+            out.append(table.index(v.line, s))
     return out
 
 
@@ -900,7 +935,8 @@ def pack_replay(
 
     Each sample is ``[lon·1e5, lat·1e5, heading °, speed km/h, charge % or -1]``; a vehicle's track starts at
     frame ``f0`` and has one sample per frame while it is in the network. ``st`` lists the vehicle's stops
-    (``replay_stops``, from SUMO's stop output), so the replay can show whether it is in service and on time.
+    (``replay_stops``, from SUMO's stop output), so the replay can show whether it is in service and on time,
+    each with its index in ``stops`` (``ReplayStops``), the table of the stops the vehicles call at.
     ``trams`` are the railway's trams on the streets (``trams.Trams.tracks``): each stay on a street with its
     line's name, first frame ``f0`` and samples ``[lon·1e5, lat·1e5, heading °, speed km/h]``.
     """
@@ -922,6 +958,7 @@ def pack_replay(
         for p in plans
     ]
     vehicles = []
+    table = ReplayStops()
     for p in plans:
         for v in p.vehicles:
             w = outcome.watches[v.id]
@@ -934,7 +971,7 @@ def pack_replay(
                     "slot_in": [round(c, 6) for c in v.slot_in] if v.slot_in else None,
                     "f0": w.frame0,
                     "s": w.samples,
-                    "st": replay_stops(v, stops),
+                    "st": replay_stops(v, stops, table),
                 }
             )
     doc = {
@@ -944,6 +981,8 @@ def pack_replay(
         "frames": outcome.frames,
         "lines": lines,
         "vehicles": vehicles,
+        # The stops the vehicles call at; each call in ``st`` names one by its index (its fifth number).
+        "stops": table.table,
         "events": outcome.events,
         **({"trams": list(trams)} if trams else {}),
     }

@@ -643,6 +643,27 @@ export type RoadStep =
       without_plan?: boolean;
     };
 
+/** A stop or platform of a replay that vehicles call at. */
+export interface ReplayStop {
+  /**
+   * The stop's id in the project's published network (`benefits/timetable.ts` `projectTimetable`): `rail:<platform
+   * edge id>` for a train's platform, `s<street line index>:street-<line name>:<point id>` for a street line's stop.
+   */
+  id: string;
+  name: string;
+  /**
+   * The merged station it is part of: the station's id in the ridership grouping (`benefits/network.ts`
+   * `networkOf`, as the replay's station picks have it). That grouping needs the project's whole current network,
+   * so it is set when the replay is played against it (`replayStops.ts` `withStations`); absent until then, and
+   * where the stop is not in the network.
+   */
+  station?: string;
+  /** The platform label passengers see (trains), if it has one. */
+  platform?: string;
+  /** Where it is; null where it cannot be placed on the map. */
+  at: LonLat | null;
+}
+
 /** The replay (worker `pack_replay`): a track per vehicle, one sample per frame while it is out. */
 export interface Replay {
   version: 1;
@@ -680,9 +701,16 @@ export interface Replay {
      */
     via?: Record<number, number[]>;
     /**
-     * The vehicle's planned stops, four numbers each in plan order: planned departure, arrival and departure
-     * (s after midnight, -1 when it did not get there) and the kind (0 along a trip, 1 first stop of a trip,
-     * 2 back at the first stop after the last trip). Absent in replays of runs made before it was recorded.
+     * The catalogue vehicle it is (a street line's `vehicle`, a rail line's train type), for its model and
+     * specifications; absent where the line has none, and in replays made before it was recorded.
+     */
+    catalogue?: string;
+    /**
+     * The vehicle's planned stops in plan order: planned departure, arrival and departure (s after midnight, -1
+     * when it did not get there), the kind (0 along a trip, 1 first stop of a trip, 2 back at the first stop
+     * after the last trip) and, in replays with `stops`, the index of the stop in `stops` (-1 when not known).
+     * Five numbers each with `stops`, four without (replays made before stops were recorded): read them with
+     * `replay.ts` `callStride`. Absent in replays of runs made before it was recorded.
      */
     st?: number[];
     /**
@@ -691,6 +719,11 @@ export interface Replay {
      */
     only_on_track?: boolean;
   }[];
+  /**
+   * The stops and platforms the vehicles call at; each call in a vehicle's `st` names one by its index here.
+   * Absent in replays made before stops were recorded (their calls have four numbers and no stop).
+   */
+  stops?: ReplayStop[];
   events: RoadEvent[];
   /**
    * The railway's trams on the streets (worker `trams.Trams.tracks`): each stay on a street, with its line's
