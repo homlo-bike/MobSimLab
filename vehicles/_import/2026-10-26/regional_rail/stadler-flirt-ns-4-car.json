@@ -32,20 +32,24 @@
   },
   "energy": {
     "supply": "overhead_wire",
-    "supplySystems": ["dc_1500"]
+    "supplySystems": [
+      "dc_1500"
+    ]
   },
   "infrastructure": {
     "gaugeMm": 1435
   },
   "livery": {
-    "operator": "Nederlandse Spoorwegen (NS)",
-    "primary": "#FFC917",
+    "operator": "Nederlandse Spoorwegen",
+    "primary": "#FFFFFF",
     "secondary": "#003082",
     "windows": null,
-    "sourceUrl": "https://www.treinreiziger.nl/sprinters-in-de-toekomst-niet-meer-met-wit-maar-ook-geel-blauw/",
-    "description": "approximation of NS yellow and blue; Sprinters carry partly white bodywork (since 2003)"
+    "sourceUrl": "https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf",
+    "description": "approximation of the NS Sprinter livery as on the photo in Stadler's FLIRT NS type sheet: white body, blue lower band and window surround, yellow doors"
   },
-  "operators": ["Nederlandse Spoorwegen (NS)"],
+  "operators": [
+    "Nederlandse Spoorwegen (NS)"
+  ],
   "sources": [
     {
       "url": "https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf",

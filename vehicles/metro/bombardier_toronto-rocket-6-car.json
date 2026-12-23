@@ -235,6 +235,26 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_toronto-rocket-6-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the cab's long convex sweep from roof to anticlimber with the black mask wrapping round the front corner, a cab door with a small square drop window and a long grab recess, one wide rounded window per bay between doors, two tall narrow windows in each double door, a low fluted roof fairing that stops short of the cab, flat full-width rubber gangways, dipped bogie frames with paddle shoes behind them, and separate underframe boxes and an air tank instead of skirts. Wheel diameter (711 mm), wheelbase, height, floor height (1,105 mm) and car lengths are from published Toronto Rocket data; the nose, window, cab-door and roof-fairing shapes and the cab-car door positions were read off Wikimedia Commons side photos (no dimensioned drawing found; transittoronto.ca and ttc.ca could not be opened from here). Underframe box sizes, the gangway-end window and the colours (the catalogue's approximate stainless livery) are assumed.",
+    "references": [
+      "https://commons.wikimedia.org/wiki/File:Toronto_Rocket_Front.JPG",
+      "https://commons.wikimedia.org/wiki/File:Davisville_Yard_south_track_Rocket_5581.JPG",
+      "https://commons.wikimedia.org/wiki/File:Toronto_Rocket_train_at_Highway_407_Station.jpg",
+      "https://commons.wikimedia.org/wiki/File:Bombardier_(Alstom)_Toronto_Rocket.jpg",
+      "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains",
+      "https://en.wikipedia.org/wiki/Toronto_Rocket"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Total 1,458 is the crush load for a 6-car set (no density stated). doorsPerSide = 4 door sets per side per car x 6 cars (derived). Weight 205.5 t per trainset (34.25 t per car). Acceleration 0.9 m/s2 is the limited value; deceleration is the service rate (1.5 m/s2 emergency). Max speed 88 km/h train maximum; 75 km/h service maximum. minCurveRadiusM is the horizontal minimum (vertical 610 m). Figures from Wikipedia (secondary).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

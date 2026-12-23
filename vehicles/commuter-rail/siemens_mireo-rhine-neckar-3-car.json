@@ -177,6 +177,22 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_mireo-rhine-neckar-3-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the rounded Mireo nose with its raised cab hood stepping down to the roof, the row of tall roof fairings on all three cars (four boxes and a long run on car 1, one long fairing on the middle car, five on car 3) with small boxes by the joints, the lowered pantograph on the middle car next to car 3, double doors, the paired window in the middle car and Jacobs bogies under both joints. Car lengths, door, window, bogie, joint, fairing and pantograph positions, and the 3.57 m body roof, are scaled from the side view on the Siemens Mireo S-Bahn Rhein-Neckar data sheet against the 69,860 mm length; the roof equipment reaches the catalogue height of 4.208 m. Fairing heights other than the tallest, nose detail, underframe and the neutral colours are assumed.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf",
+      "https://en.wikipedia.org/wiki/Siemens_Mireo"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Three-car Mireo (wheel arrangement Bo'2'2'Bo', Jacobs bogies) for the Rhine-Neckar S-Bahn (57 trains ordered 2017). total = seats (no standing figure published). Width, height and weight (112 t) are the family values for three-car Mireo sets from Wikipedia. floorHeightMm is the entrance height (800 mm). Up to 26 bicycles in the multipurpose areas. Six entrance areas per train (sides not specified), so doorsPerSide is empty. Service start year not stated in the sources read.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

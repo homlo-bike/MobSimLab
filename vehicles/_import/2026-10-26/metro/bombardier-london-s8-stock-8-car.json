@@ -16,7 +16,16 @@
   },
   "consist": {
     "cars": 8,
-    "carLengthsM": [18.139, 16.234, 16.234, 16.234, 16.234, 16.234, 16.234, 18.139],
+    "carLengthsM": [
+      18.139,
+      16.234,
+      16.234,
+      16.234,
+      16.234,
+      16.234,
+      16.234,
+      18.139
+    ],
     "gangway": true
   },
   "doors": {
@@ -56,9 +65,11 @@
     "secondary": "#E1251B",
     "windows": null,
     "sourceUrl": "https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf",
-    "description": "approximation of London Underground corporate red, white and blue livery (TfL information sheet)"
+    "description": "approximation of the London Underground corporate livery (TfL information sheet): white body, red cab ends, blue band and dark grey lower body"
   },
-  "operators": ["London Underground (Metropolitan line)"],
+  "operators": [
+    "London Underground (Metropolitan line)"
+  ],
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
