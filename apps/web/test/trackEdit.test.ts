@@ -222,6 +222,57 @@ describe("track editing", () => {
     expect(startX + moved.s0).toBeCloseTo(before.s0, 0);
   });
 
+  it("keeps the switches before and after a station dropped on a curve where they were", () => {
+    for (const point of [
+      { radius_m: 600 },
+      { radius_m: 600, transition_m: 80 },
+      { radius_m: 600, transition_m: 0 },
+    ]) {
+      const plain: Network = {
+        ...line(),
+        mode: "metro",
+        tracks: [{ ...line().tracks[0]!, points: [{ x: 1500, y: 0, ...point }] }],
+      };
+      const length = e.build(plain, null)!.tracks[0]!.length_m;
+      const sw = (id: number, s: number): Network["switches"][number] => ({
+        id,
+        kind: "turnout",
+        track: 1,
+        s,
+        element: "db-ew-300-1-9",
+        side: 1,
+        direction: 1,
+        flip: false,
+      });
+      const base: Network = { ...plain, switches: [sw(8, 300), sw(9, length - 300)] };
+      const v = e.build(base, null)!;
+      // How far a switch lies from the start of its track, and back from its end: the track's ends stay where
+      // they were, so a switch that stays put keeps one of the two.
+      const place = (view: RailView, id: number) => {
+        const w = view.switches.find((x) => x.id === id)!;
+        const t = view.tracks.find((x) => x.id === w.track)!;
+        return { track: w.track, fromStart: w.s0, toEnd: t.length_m - w.s0 };
+      };
+      const was = [place(v, 8), place(v, 9)];
+      const bend = v.tracks[0]!.curves[0]!;
+      const [doc, id] = addStation(base, [0, 0], {
+        level: "street",
+        sides: 0,
+        islands: 1,
+        platformLength: v.params.platform_length_m,
+      });
+      const r = stationOnTrack(doc, editViewOf(v), id, 1, (bend.s0_m! + bend.s1_m!) / 2, local);
+      if ("error" in r) throw new Error(r.error);
+      const after = e.build(r.doc, null)!;
+      const [before8, after9] = [place(after, 8), place(after, 9)];
+      const what = JSON.stringify(point);
+      expect(before8.track, what).toBe(r.ids[0]);
+      expect(before8.fromStart, what).toBeCloseTo(was[0]!.fromStart, 1);
+      expect(after9.track, what).toBe(r.ids[1]);
+      expect(after9.toEnd, what).toBeCloseTo(was[1]!.toEnd, 1);
+    }
+  });
+
   it("puts a station dropped on a curve onto it, following the curve and keeping the rest of it (Homlo)", () => {
     // The mode's transitions, and the planner's own: longer, shorter, none.
     const cases = [
