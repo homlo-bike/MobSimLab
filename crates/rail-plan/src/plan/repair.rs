@@ -13,6 +13,11 @@ use crate::line::LineSpec;
 /// two close ones.
 const REPAIR_TRIES: usize = 16;
 
+/// How far below the best day so far a round's best may fall before the repair step stops (a share
+/// of how well the best day serves the lines). On the Syria N1 railway the rounds that led to a
+/// better day fell at most 5 % below it.
+const REPAIR_GIVE_UP: f64 = 0.1;
+
 /// Most blocking trips the repair step leaves out at a time.
 const REPAIR_DROP: usize = 12;
 
@@ -95,6 +100,13 @@ pub(super) fn repair<'a>(
         let Some((alt, more, got)) = best else {
             break;
         };
+        // A walk that has fallen far below the best day does not come back to it: on the Damascus
+        // example every round served the lines a sixth less well than the day before the repair,
+        // and the 7 more plans doubled the time to publish without one trip more.
+        let total = |x: &[(u8, f64)]| x.iter().map(|y| y.1).sum::<f64>();
+        if total(&got) < (1.0 - REPAIR_GIVE_UP) * total(&kept_service) {
+            break;
+        }
         if better_service(&got, &kept_service) {
             kept = (alt.clone(), more.clone());
             kept_service = got;

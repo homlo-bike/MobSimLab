@@ -120,7 +120,7 @@ const KNOWN_NOT_RUNNING: Record<string, string> = {};
  */
 const KNOWN_OPEN: Record<string, string> = {
   "Syria N1: Al Kiswah moved -25 m along its platforms":
-    "B092: the day goes from 124 to 103 trips; R1 Damascus Qadam – Daraa from 19 to 8 and IC1a from 14 to 7.",
+    "B092: the day goes from 117 to 96 trips; R1 Damascus Qadam – Daraa from 16 to 11 and R3 from 21 to 14.",
 };
 
 beforeAll(async () => {
