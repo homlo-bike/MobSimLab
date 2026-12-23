@@ -1236,6 +1236,7 @@ export const editorsTa = {
   "schematic.row.level": "மட்டம்",
   "schematic.row.elevationLoading": "தரை உயரங்கள் ஏற்றப்படுகின்றன…",
   "schematic.row.elevationNone": "இங்கு தரை உயரங்கள் கிடைக்கவில்லை.",
+  "schematic.row.elevationWater": "இந்த வழித்தடம் முழுவதும் நீரின் மேல் செல்கிறது, எனவே காட்ட தரை இல்லை.",
   "schematic.timeNote":
     "கோட்டின் மேல் நிமிடங்கள்: நிற்கும் நேரம் இல்லாமல் நிறுத்தங்களுக்கிடையே மதிப்பிடப்பட்ட பயண நேரம்.",
   "schematic.openStrip": "{line} பட்டை வரைபடத்தைத் திற",

@@ -8,6 +8,7 @@ import {
 } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { applyPatch, PatchError, parsePointer } from "../src/agents/json-patch";
+import { MAX_DRAWING_BYTES } from "../src/projects/drawings";
 import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 
@@ -558,6 +559,21 @@ describe("edit_project_data", () => {
     expect(projects.saveDrawing).not.toHaveBeenCalled();
   });
 
+  it("refuses a document larger than a part may hold", async () => {
+    const { call, projects } = await connect(["project:write"]);
+    const big = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      doc: { ...RAILWAY, note: "x".repeat(MAX_DRAWING_BYTES) },
+    });
+    expect(big.isError).toBe(true);
+    expect(big.text).toMatch(
+      /^the railway document would be \d+ bytes, more than the 8388608 a part may hold$/,
+    );
+    expect(projects.saveDrawing).not.toHaveBeenCalled();
+  });
+
   it("refuses when someone saves first, and where the user may not edit", async () => {
     const race = await connect(["project:write"], { raceTo: 8 });
     const r = await race.call("edit_project_data", {
@@ -733,6 +749,67 @@ describe("street line tools", () => {
       note: "",
     });
     expect(projectRuns.streetLineChange.mock.calls[1]![4]).toBe(false);
+  });
+
+  it("pass every field of a line to the street line tool, and say what a saved line could not route", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    projectRuns.streetLineChange.mockResolvedValueOnce({
+      version: 4,
+      updatedAt: "2026-12-09T08:00:00.000Z",
+      line: { id: "l2", name: "Cross", mode: "brt", stops: 2 },
+      checks: [],
+      unrouted: { legs: 1, depotRuns: 0, straightM: 300 },
+    });
+    const saved = await call("add_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      name: "Cross",
+      mode: "brt",
+      color: "#112233",
+      points,
+      headway_min: 6,
+      off_peak_headway_min: 12,
+      first_departure_min: 300,
+      last_departure_min: 1410,
+      depot: "North",
+      scenarios: ["s2"],
+    });
+    expect(projectRuns.streetLineChange.mock.calls[0]![2]).toEqual({
+      action: "add",
+      name: "Cross",
+      mode: "brt",
+      color: "#112233",
+      points,
+      headwayMin: 6,
+      offPeakHeadwayMin: 12,
+      firstMin: 300,
+      lastMin: 1410,
+      depot: "North",
+      scenarios: ["s2"],
+    });
+    expect(saved.json).toMatchObject({ saved: true, version: 4, previous_version: 3, unrouted: { legs: 1 } });
+    expect(saved.json.warning).toContain("1 legs of this line could not be routed on the streets");
+    projectRuns.streetLineChange.mockResolvedValueOnce({
+      version: 3,
+      updatedAt: "2026-12-08T08:00:00.000Z",
+      line: null,
+      checks: [],
+      unrouted: null,
+    });
+    const tried = await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      dry_run: true,
+    });
+    expect(tried.json.note).toBe(
+      "Not saved: a dry run. The line routes on the streets as given; call again without dry_run (base_version from get_project) to save it.",
+    );
+    expect(tried.json.line).toBeUndefined();
+    const removed = await call("remove_street_line", { project_id: PROJECT, base_version: 3, line: "Ring" });
+    expect(removed.json.note).toBe(
+      "Removed. Everyone with the project open now sees the change; it is in the project's audit trail.",
+    );
   });
 
   it("refuse a stale version, an unknown line and a line of one point", async () => {

@@ -4,7 +4,7 @@ import type { Network } from "../features/railways/types";
 import type { useScenarios } from "../features/scenarios/useScenarios";
 import type { StreetLinesDoc } from "../features/street-lines/saved";
 import { calculateInBackground } from "../features/timetables/railPublish";
-import type { SavedPluginLine } from "../kits/saved";
+import { pluginLineOf, type SavedPluginLine } from "../kits/saved";
 import { useCalcBusy } from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
@@ -113,7 +113,7 @@ export function useCalculatedResults({
   const calcPluginLineList = useMemo(
     () =>
       Object.values(calcPluginSaved)
-        .map((x) => x.line)
+        .map(pluginLineOf)
         .filter((l): l is PluginLineInput => l !== null),
     [calcPluginSaved],
   );

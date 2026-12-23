@@ -1157,6 +1157,7 @@ export const editorsAm = {
   "schematic.row.level": "ደረጃ",
   "schematic.row.elevationLoading": "የመሬት ከፍታ እየተጫነ ነው…",
   "schematic.row.elevationNone": "የመሬት ከፍታ እዚህ አይገኝም።",
+  "schematic.row.elevationWater": "መስመሩ በሙሉ በውሃ ላይ ነው፤ የሚታይ መሬት የለም።",
   "schematic.timeNote": "ከመስመሩ በላይ ያሉ ደቂቃዎች፦ የቆሙበትን ጊዜ ሳይጨምር በፌርማታዎች መካከል የሚገመት የጉዞ ጊዜ።",
   "schematic.openStrip": "የ{line} የመስመር ካርታ ክፈት",
   "schematic.popup.stops": "ፌርማታዎች",
