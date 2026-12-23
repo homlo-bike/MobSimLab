@@ -47,17 +47,17 @@
     ]
   },
   "weightEmpty": {
-    "value": 306.2,
+    "value": 306.4,
     "unit": "t",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean empty mass per metre of length of 15 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 1.87, Hitachi E657 series (10-car limited express) 1.88, Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 2.12, CRRC CR400AF (8-car (4M4T)) 2.09, CRRC CR400AF-A (16-car (8M8T)) 2.09, CRRC CR400BF (8-car (4M4T)) 2.13, CRRC CRH380A (8-car (6M2T)) 2.03, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2.25, Siemens ICE 4 (13-car (class 412, XXL)) 1.97, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2.27, Siemens Velaro E (AVE S-103) (8-car) 2.12, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 1.88, Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 1.73, Siemens Velaro e320 (Class 374) (16-car) 2.30) times this vehicle's 151.333 m; the range uses the lowest and highest of them.",
+    "rationale": "Estimate: mean empty mass per metre of length of 13 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 1.87, Hitachi E657 series (10-car limited express) 1.88, Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 2.12, CRRC CR400AF (8-car (4M4T)) 2.09, CRRC CR400AF-A (16-car (8M8T)) 2.09, CRRC CR400BF (8-car (4M4T)) 2.13, CRRC CRH380A (8-car (6M2T)) 2.03, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2.25, Siemens ICE 4 (13-car (class 412, XXL)) 1.97, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2.27, Siemens Velaro E (AVE S-103) (8-car) 2.12, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 1.88, Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61) times this vehicle's 151.333 m; the range uses the lowest and highest of them.",
     "low": 243.7,
-    "central": 306.2,
-    "high": 348.5,
+    "central": 306.4,
+    "high": 343.5,
     "distribution": "triangular"
   },
   "floorHeight": {
@@ -123,10 +123,10 @@
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean doors per side per metre of length of 9 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 0.077, Hitachi E657 series (10-car limited express) 0.059, Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 0.059, Stadler FLIRT ED160 (PKP Intercity 8-car) 0.052, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059, CAF Class 397 Nova 2 (5-car) 0.085) times this vehicle's 151.333 m; the range uses the lowest and highest of them.",
+    "rationale": "Estimate: mean doors per side per metre of length of 8 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 0.077, Hitachi E657 series (10-car limited express) 0.059, Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 0.059, Stadler FLIRT ED160 (PKP Intercity 8-car) 0.052, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 151.333 m; the range uses the lowest and highest of them.",
     "low": 8,
     "central": 10,
-    "high": 13,
+    "high": 12,
     "distribution": "triangular"
   },
   "doorClearWidth": {
@@ -215,17 +215,17 @@
     ]
   },
   "maxAcceleration": {
-    "value": 0.59,
+    "value": 0.56,
     "unit": "m/s2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean starting acceleration of 11 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 0.7, Hitachi E657 series (10-car limited express) 0.56, Stadler FLIRT ED160 (PKP Intercity 8-car) 0.6, CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53, CAF Class 397 Nova 2 (5-car) 0.92); the range is the lowest and highest of them.",
+    "rationale": "Estimate: mean starting acceleration of 10 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 0.7, Hitachi E657 series (10-car limited express) 0.56, Stadler FLIRT ED160 (PKP Intercity 8-car) 0.6, CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the range is the lowest and highest of them.",
     "low": 0.39,
-    "central": 0.59,
-    "high": 0.92,
+    "central": 0.56,
+    "high": 0.7,
     "distribution": "triangular"
   },
   "energySource": {

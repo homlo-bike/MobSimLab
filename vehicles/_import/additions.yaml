@@ -558,15 +558,15 @@ alstom-citadis-401-luas:
   basis: educated-guess
   low: 48.2
   high: 72.4
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 40.8 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    40.8 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -577,12 +577,12 @@ alstom-citadis-401-luas:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: power
-  value: 759
+  value: 765
   unit: kW
   basis: educated-guess
   low: 454
   high: 1085
-  rationale: 'Estimate: mean traction power per metre of length of 27 catalogue trams and light rail vehicles with
+  rationale: 'Estimate: mean traction power per metre of length of 26 catalogue trams and light rail vehicles with
     the same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 14.80, PESA Swing
     (120Na Warsaw) 13.94, Siemens Avenio (Munich TZ 4-car) 16.28, Siemens Combino (D1 class) 19.96, Siemens Combino
     (D2 class) 13.40, Siemens Combino Supra (NF12B Budapest) 14.82, Škoda 10 T (Portland Streetcar / Tacoma Link)
@@ -594,8 +594,8 @@ alstom-citadis-401-luas:
     3-car)) 20.16, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 20.16, Stadler Citylink (Schiene Salzburg
     (VDV TramTrain, 3-car)) 20.16, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 20.16, Stadler DT 8 (DT
     8.16) 26.59, Stadler DT 8 (DT 8.16 double traction (2 units)) 26.59, Vossloh Citylink (Sheffield Class 399)
-    23.39, Vossloh Citylink (FGV Alicante 4100 series) 22.70, Vossloh Citylink (SFM Mallorca) 22.70, CAF Urbos 3
-    (Budapest 9-module) 15.00) times this vehicle''s 40.8 m; the range uses the lowest and highest of them.'
+    23.39, Vossloh Citylink (FGV Alicante 4100 series) 22.70, Vossloh Citylink (SFM Mallorca) 22.70) times this
+    vehicle''s 40.8 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -707,18 +707,17 @@ alstom-mp14-paris-8-car:
     kind: primary
     checked_via: direct
 - field: weightEmpty
-  value: 198.9
+  value: 198.1
   unit: t
   basis: educated-guess
   low: 166.0
   high: 237.0
-  rationale: 'Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power
+  rationale: 'Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power
     supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98,
     Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated
     unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car)
-    1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle''s 120 m; the range
-    uses the lowest and highest of them.'
+    1.38) times this vehicle''s 120 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -751,20 +750,18 @@ alstom-mp14-paris-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: height
-  value: 3.534
+  value: 3.47
   unit: m
   basis: educated-guess
   low: 2.642
   high: 3.8
-  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
+  rationale: 'Estimate: mean height of 12 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
     Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier
     S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun
     Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie
     6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425,
-    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8,
-    Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7,
-    Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.'
+    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -832,18 +829,17 @@ bombardier-art-mark-ii-2-car:
     kind: secondary
     checked_via: direct
 - field: weightEmpty
-  value: 57.5
+  value: 57.3
   unit: t
   basis: educated-guess
   low: 48.0
   high: 68.5
-  rationale: 'Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power
+  rationale: 'Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power
     supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98,
     Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated
     unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car)
-    1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle''s 34.7 m; the range
-    uses the lowest and highest of them.'
+    1.38) times this vehicle''s 34.7 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -854,20 +850,19 @@ bombardier-art-mark-ii-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: power
-  value: 750
+  value: 760
   unit: kW
   basis: educated-guess
   low: 469
   high: 956
-  rationale: 'Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind
+  rationale: 'Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind
     of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set)
     26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51,
     Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1
     Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro
     Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile,
-    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set
-    (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle''s 34.7 m; the
-    range uses the lowest and highest of them.'
+    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle''s 34.7 m; the range
+    uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -900,20 +895,18 @@ bombardier-art-mark-ii-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: height
-  value: 3.534
+  value: 3.47
   unit: m
   basis: educated-guess
   low: 2.642
   high: 3.8
-  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
+  rationale: 'Estimate: mean height of 12 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
     Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier
     S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun
     Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie
     6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425,
-    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8,
-    Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7,
-    Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.'
+    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -924,19 +917,17 @@ bombardier-art-mark-ii-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: maxAcceleration
-  value: 1.14
+  value: 1.17
   unit: m/s2
   basis: educated-guess
-  low: 0.89
+  low: 0.9
   high: 1.35
-  rationale: 'Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5
     6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14))
     1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line
     4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun
     EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car
-    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai
-    Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore
-    MRT)) 1.0); the range is the lowest and highest of them.'
+    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1068,18 +1059,17 @@ crrc-changchun-mtr-kwun-tong-8-car:
     kind: secondary
     checked_via: direct
 - field: weightEmpty
-  value: 291.3
+  value: 290.2
   unit: t
   basis: educated-guess
   low: 243.2
   high: 347.2
-  rationale: 'Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power
+  rationale: 'Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power
     supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98,
     Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated
     unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car)
-    1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle''s 175.78 m; the range
-    uses the lowest and highest of them.'
+    1.38) times this vehicle''s 175.78 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1133,18 +1123,17 @@ siemens-val-208-2-car:
     kind: secondary
     checked_via: direct
 - field: weightEmpty
-  value: 43.3
+  value: 43.1
   unit: t
   basis: educated-guess
   low: 36.2
   high: 51.6
-  rationale: 'Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power
+  rationale: 'Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power
     supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98,
     Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated
     unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car)
-    1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle''s 26.14 m; the range
-    uses the lowest and highest of them.'
+    1.38) times this vehicle''s 26.14 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1547,17 +1536,17 @@ obb-railjet:
     kind: secondary
     checked_via: direct
 - field: maxAcceleration
-  value: 0.59
+  value: 0.56
   unit: m/s2
   basis: educated-guess
   low: 0.39
-  high: 0.92
-  rationale: 'Estimate: mean starting acceleration of 11 catalogue long-distance and high-speed trains (Hitachi
+  high: 0.7
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue long-distance and high-speed trains (Hitachi
     Class 800/0 (5-car bi-mode (GWR)) 0.7, Hitachi E657 series (10-car limited express) 0.56, Stadler FLIRT ED160
     (PKP Intercity 8-car) 0.6, CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF
     (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens
-    ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53, CAF
-    Class 397 Nova 2 (5-car) 0.92); the range is the lowest and highest of them.'
+    ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the
+    range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1737,15 +1726,15 @@ stadler-citylink-saarbahn:
   basis: educated-guess
   low: 44.0
   high: 66.0
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 37.2 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    37.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1834,15 +1823,15 @@ stadler-citylink-avg:
   basis: educated-guess
   low: 44.0
   high: 66.0
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 37.2 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    37.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1915,15 +1904,15 @@ stadler-dt8-16-stuttgart-2car:
   basis: educated-guess
   low: 46.3
   high: 69.4
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 39.11 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    39.11 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -1983,20 +1972,20 @@ stadler-dt8-16-stuttgart-4car:
   rationale: Two coupled DT 8.16 units; floor height 970 mm as for one unit (Stadler's data sheet).
   source: *dt816
 - field: weightEmpty
-  value: 115.4
+  value: 115.3
   unit: t
   basis: educated-guess
   low: 92.5
   high: 138.8
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 78.22 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    78.22 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -5984,15 +5973,15 @@ stadler-citylink-rsb-neckar-alb:
   basis: educated-guess
   low: 44.0
   high: 66.0
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 37.2 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    37.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -6081,15 +6070,15 @@ stadler-citylink-salzburg:
   basis: educated-guess
   low: 44.0
   high: 66.0
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 37.2 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    37.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -6179,15 +6168,15 @@ stadler-citylink-schiene-ooe:
   basis: educated-guess
   low: 44.0
   high: 66.0
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 37.2 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    37.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -6276,15 +6265,15 @@ stadler-citylink-vbk:
   basis: educated-guess
   low: 44.0
   high: 66.0
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 37.2 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    37.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -6472,15 +6461,15 @@ stadler-tramlink-blt-basel:
   basis: educated-guess
   low: 52.2
   high: 78.4
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 44.18 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    44.18 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -6684,12 +6673,12 @@ bombardier-flexity-outlook-toronto:
     kind: secondary
     checked_via: direct
 - field: power
-  value: 562
+  value: 566
   unit: kW
   basis: educated-guess
   low: 336
   high: 803
-  rationale: 'Estimate: mean traction power per metre of length of 27 catalogue trams and light rail vehicles with
+  rationale: 'Estimate: mean traction power per metre of length of 26 catalogue trams and light rail vehicles with
     the same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 14.80, PESA Swing
     (120Na Warsaw) 13.94, Siemens Avenio (Munich TZ 4-car) 16.28, Siemens Combino (D1 class) 19.96, Siemens Combino
     (D2 class) 13.40, Siemens Combino Supra (NF12B Budapest) 14.82, Škoda 10 T (Portland Streetcar / Tacoma Link)
@@ -6701,8 +6690,8 @@ bombardier-flexity-outlook-toronto:
     3-car)) 20.16, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 20.16, Stadler Citylink (Schiene Salzburg
     (VDV TramTrain, 3-car)) 20.16, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 20.16, Stadler DT 8 (DT
     8.16) 26.59, Stadler DT 8 (DT 8.16 double traction (2 units)) 26.59, Vossloh Citylink (Sheffield Class 399)
-    23.39, Vossloh Citylink (FGV Alicante 4100 series) 22.70, Vossloh Citylink (SFM Mallorca) 22.70, CAF Urbos 3
-    (Budapest 9-module) 15.00) times this vehicle''s 30.2 m; the range uses the lowest and highest of them.'
+    23.39, Vossloh Citylink (FGV Alicante 4100 series) 22.70, Vossloh Citylink (SFM Mallorca) 22.70) times this
+    vehicle''s 30.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -6983,15 +6972,15 @@ pesa-swing-120na-warsaw:
   basis: educated-guess
   low: 35.6
   high: 53.4
-  rationale: 'Estimate: mean empty mass per metre of length of 17 catalogue trams and light rail vehicles with the
+  rationale: 'Estimate: mean empty mass per metre of length of 16 catalogue trams and light rail vehicles with the
     same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.27, Bombardier Flexity
     Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29,
     Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar
     / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28,
     Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.70, Siemens S70 Ultra
     Short (UTA TRAX) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.62, Siemens S700 (San Diego MTS Trolley)
-    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro
-    do Porto) 1.49) times this vehicle''s 30.12 m; the range uses the lowest and highest of them.'
+    1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (SFM Mallorca) 1.50) times this vehicle''s
+    30.12 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7007,7 +6996,7 @@ pesa-swing-120na-warsaw:
   basis: educated-guess
   low: 3
   high: 7
-  rationale: 'Estimate: mean doors per side per metre of length of 29 catalogue trams and light rail vehicles (Alstom
+  rationale: 'Estimate: mean doors per side per metre of length of 28 catalogue trams and light rail vehicles (Alstom
     Citadis 401 (Luas Red Line (4000 class)) 0.172, Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.123,
     Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 0.132, Siemens Avenio (Munich TZ 4-car) 0.217, Siemens Combino
     (D1 class) 0.150, Siemens Combino (D2 class) 0.134, Siemens Combino Supra (NF12B Budapest) 0.148, Škoda 10 T
@@ -7020,8 +7009,8 @@ pesa-swing-120na-warsaw:
     Citylink (Saarbahn (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car))
     0.108, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 0.108, Stadler DT 8 (DT 8.16) 0.102, Stadler DT
     8 (DT 8.16 double traction (2 units)) 0.102, Vossloh Citylink (Chemnitz (electric/diesel)) 0.105, Vossloh Citylink
-    (Sheffield Class 399) 0.108, Vossloh Citylink (SFM Mallorca) 0.108, CRRC Class CT (Metro do Porto) 0.200) times
-    this vehicle''s 30.12 m; the range uses the lowest and highest of them.'
+    (Sheffield Class 399) 0.108, Vossloh Citylink (SFM Mallorca) 0.108) times this vehicle''s 30.12 m; the range
+    uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7277,19 +7266,17 @@ bombardier-london-2009-stock-8-car:
     kind: primary
     checked_via: direct
 - field: maxAcceleration
-  value: 1.14
+  value: 1.17
   unit: m/s2
   basis: educated-guess
-  low: 0.89
+  low: 0.9
   high: 1.35
-  rationale: 'Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5
     6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14))
     1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line
     4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun
     EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car
-    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai
-    Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore
-    MRT)) 1.0); the range is the lowest and highest of them.'
+    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7338,20 +7325,19 @@ bombardier-london-s8-stock-8-car:
     kind: primary
     checked_via: direct
 - field: power
-  value: 2888
+  value: 2927
   unit: kW
   basis: educated-guess
   low: 1805
   high: 3681
-  rationale: 'Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind
+  rationale: 'Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind
     of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set)
     26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51,
     Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1
     Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro
     Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile,
-    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set
-    (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle''s 133.682 m; the
-    range uses the lowest and highest of them.'
+    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle''s 133.682 m; the range
+    uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7526,19 +7512,17 @@ siemens-inspiro-warsaw-6-car:
     kind: secondary
     checked_via: direct
 - field: maxAcceleration
-  value: 1.14
+  value: 1.17
   unit: m/s2
   basis: educated-guess
-  low: 0.89
+  low: 0.9
   high: 1.35
-  rationale: 'Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5
     6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14))
     1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line
     4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun
     EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car
-    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai
-    Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore
-    MRT)) 1.0); the range is the lowest and highest of them.'
+    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7607,20 +7591,19 @@ hyundai-rotem-canada-line-2-car:
     kind: secondary
     checked_via: direct
 - field: power
-  value: 864
+  value: 876
   unit: kW
   basis: educated-guess
   low: 540
   high: 1102
-  rationale: 'Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind
+  rationale: 'Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind
     of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set)
     26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51,
     Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1
     Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro
     Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile,
-    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set
-    (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle''s 40 m; the range
-    uses the lowest and highest of them.'
+    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle''s 40 m; the range uses
+    the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7636,7 +7619,7 @@ hyundai-rotem-canada-line-2-car:
   basis: educated-guess
   low: 6
   high: 10
-  rationale: 'Estimate: mean doors per side per metre of length of 17 catalogue metro trains (Alstom Metropolis
+  rationale: 'Estimate: mean doors per side per metre of length of 15 catalogue metro trains (Alstom Metropolis
     (Amsterdam M5 6-car) 0.207, Alstom Metropolis Stock (Sydney Metro 6-car set) 0.148, Alstom MP 14 (8-car automated
     set (Line 14)) 0.200, Bombardier ART Mark II (2nd generation, 2-car train) 0.173, Bombardier 2009 Stock (Victoria
     line 8-car) 0.240, Bombardier S8 Stock (8-car train (Metropolitan line)) 0.180, Bombardier Toronto Rocket (4-car
@@ -7644,8 +7627,7 @@ hyundai-rotem-canada-line-2-car:
     CNR Changchun EMU (8-car (Kwun Tong line)) 0.228, Hitachi Skyline train (4-car set (Honolulu)) 0.153, Kinki
     Sharyo Tokyo Metro 17000 series (8-car set) 0.199, Siemens Inspiro (Metro Warszawskie 6-car) 0.204, Siemens
     VAL 208 (2-car trainset) 0.230, Stadler Class J (Berlin U-Bahn large profile, 4-car) 0.187, Stadler Metro Glasgow
-    EMU (SPT Glasgow Subway) 0.152, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 0.175, Kawasaki C151C
-    (6-car set (Singapore MRT)) 0.173) times this vehicle''s 40 m; the range uses the lowest and highest of them.'
+    EMU (SPT Glasgow Subway) 0.152) times this vehicle''s 40 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7678,19 +7660,17 @@ hyundai-rotem-canada-line-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: maxAcceleration
-  value: 1.14
+  value: 1.17
   unit: m/s2
   basis: educated-guess
-  low: 0.89
+  low: 0.9
   high: 1.35
-  rationale: 'Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5
     6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14))
     1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line
     4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun
     EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car
-    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai
-    Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore
-    MRT)) 1.0); the range is the lowest and highest of them.'
+    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7701,20 +7681,18 @@ hyundai-rotem-canada-line-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: height
-  value: 3.534
+  value: 3.47
   unit: m
   basis: educated-guess
   low: 2.642
   high: 3.8
-  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis
-    Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train
-    (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car
-    set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro
-    17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27,
-    Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC
-    13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki
-    C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and
-    highest of them.'
+  rationale: 'Estimate: mean height of 12 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
+    Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier
+    S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645,
+    Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun
+    Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie
+    6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425,
+    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7722,8 +7700,8 @@ hyundai-rotem-canada-line-2-car:
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
-      type; the peers and working are in each value's rationale.
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
 hitachi-honolulu-skyline-4-car:
 - field: doorsPerSide
   value: 12
@@ -7754,20 +7732,19 @@ hitachi-honolulu-skyline-4-car:
     kind: secondary
     checked_via: direct
 - field: power
-  value: 1689
+  value: 1712
   unit: kW
   basis: educated-guess
   low: 1056
   high: 2154
-  rationale: 'Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind
+  rationale: 'Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind
     of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set)
     26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51,
     Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1
     Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro
     Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile,
-    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set
-    (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle''s 78.2 m; the
-    range uses the lowest and highest of them.'
+    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle''s 78.2 m; the range
+    uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7800,19 +7777,17 @@ hitachi-honolulu-skyline-4-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: maxAcceleration
-  value: 1.14
+  value: 1.17
   unit: m/s2
   basis: educated-guess
-  low: 0.89
+  low: 0.9
   high: 1.35
-  rationale: 'Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5
     6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14))
     1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line
     4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun
     EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car
-    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai
-    Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore
-    MRT)) 1.0); the range is the lowest and highest of them.'
+    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7906,18 +7881,17 @@ stadler-bvg-j-4-car:
     kind: secondary
     checked_via: direct
 - field: weightEmpty
-  value: 106.4
+  value: 106.0
   unit: t
   basis: educated-guess
   low: 88.8
   high: 126.8
-  rationale: 'Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power
+  rationale: 'Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power
     supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98,
     Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated
     unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car)
-    1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle''s 64.2 m; the range
-    uses the lowest and highest of them.'
+    1.38) times this vehicle''s 64.2 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -7928,19 +7902,17 @@ stadler-bvg-j-4-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: maxAcceleration
-  value: 1.14
+  value: 1.17
   unit: m/s2
   basis: educated-guess
-  low: 0.89
+  low: 0.9
   high: 1.35
-  rationale: 'Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5
     6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14))
     1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line
     4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun
     EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car
-    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai
-    Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore
-    MRT)) 1.0); the range is the lowest and highest of them.'
+    trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -8002,18 +7974,17 @@ stadler-glasgow-subway-4-car:
     kind: primary
     checked_via: direct
 - field: weightEmpty
-  value: 65.5
+  value: 65.2
   unit: t
   basis: educated-guess
   low: 54.7
   high: 78.0
-  rationale: 'Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power
+  rationale: 'Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power
     supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98,
     Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80,
     Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated
     unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car)
-    1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle''s 39.51 m; the range
-    uses the lowest and highest of them.'
+    1.38) times this vehicle''s 39.51 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -8873,20 +8844,19 @@ hitachi-class-800-0:
     kind: secondary
     checked_via: direct
 - field: power
-  value: 4756
+  value: 5026
   unit: kW
   basis: educated-guess
   low: 2545
   high: 6516
-  rationale: 'Estimate: mean traction power per metre of length of 16 catalogue long-distance and high-speed trains
+  rationale: 'Estimate: mean traction power per metre of length of 13 catalogue long-distance and high-speed trains
     (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 31.21, Siemens Venture (VIA Rail Corridor set:
     Charger SCV-42 + 4 coaches + cab car) 20.48, Stadler FLIRT ED160 (PKP Intercity 8-car) 19.62, CRRC CR400AF (8-car
     (4M4T)) 49.76, CRRC CR400AF-A (16-car (8M8T)) 50.24, CRRC CR400BF (8-car (4M4T)) 48.52, CRRC CRH380A (8-car
     (6M2T)) 47.29, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 48.51, Siemens ICE 4 (13-car (class 412, XXL)) 30.88,
     Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 40.00, Siemens Velaro E (AVE S-103) (8-car) 44.00,
-    Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70, Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61, Alstom
-    ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 20.56, CAF Class 397 Nova 2 (5-car) 22.37, Siemens Velaro
-    e320 (Class 374) (16-car) 40.00) times this vehicle''s 129.7 m; the range uses the lowest and highest of them.'
+    Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70, Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61) times
+    this vehicle''s 129.7 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -8897,18 +8867,17 @@ hitachi-class-800-0:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: floorHeight
-  value: 1220
+  value: 1230
   unit: mm
   basis: educated-guess
   low: 760
   high: 1296
-  rationale: 'Estimate: median floor height of 9 catalogue long-distance and high-speed trains (Siemens Railjet
+  rationale: 'Estimate: median floor height of 8 catalogue long-distance and high-speed trains (Siemens Railjet
     (1st generation, 7 coaches + Class 1116 Taurus) 1250, Siemens Venture (VIA Rail Corridor set: Charger SCV-42
     + 4 coaches + cab car) 1296, Stadler FLIRT ED160 (PKP Intercity 8-car) 1180, Hitachi Frecciarossa 1000 (ETR
     1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor,
     8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge))
-    760, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 810); the range is the lowest and highest
-    of them.'
+    760); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -8924,12 +8893,12 @@ hitachi-class-800-0:
   basis: educated-guess
   low: 2
   high: 5
-  rationale: 'Estimate: most common wheelchair spaces of 9 catalogue long-distance and high-speed trains (Siemens
+  rationale: 'Estimate: most common wheelchair spaces of 8 catalogue long-distance and high-speed trains (Siemens
     Railjet (1st generation, 7 coaches + Class 1116 Taurus) 3, Siemens Venture (VIA Rail Corridor set: Charger SCV-42
     + 4 coaches + cab car) 5, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412,
     XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car)
-    2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2, Alstom
-    ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 2); the range is the lowest and highest of them.'
+    2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range
+    is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -8992,19 +8961,18 @@ stadler-flirt-pkp-intercity-ed160:
     kind: primary
     checked_via: search-snippet
 - field: weightEmpty
-  value: 311.1
+  value: 311.6
   unit: t
   basis: educated-guess
   low: 246.2
-  high: 352.1
-  rationale: 'Estimate: mean empty mass per metre of length of 14 catalogue long-distance and high-speed trains
+  high: 347.1
+  rationale: 'Estimate: mean empty mass per metre of length of 12 catalogue long-distance and high-speed trains
     with the same kind of power supply (Hitachi E657 series (10-car limited express) 1.88, Siemens Railjet (1st
     generation, 7 coaches + Class 1116 Taurus) 2.12, CRRC CR400AF (8-car (4M4T)) 2.09, CRRC CR400AF-A (16-car (8M8T))
     2.09, CRRC CR400BF (8-car (4M4T)) 2.13, CRRC CRH380A (8-car (6M2T)) 2.03, Hitachi Frecciarossa 1000 (ETR 1000)
     (8-car) 2.25, Siemens ICE 4 (13-car (class 412, XXL)) 1.97, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor,
     8-car)) 2.27, Siemens Velaro E (AVE S-103) (8-car) 2.12, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 1.88,
-    Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series))
-    1.73, Siemens Velaro e320 (Class 374) (16-car) 2.30) times this vehicle''s 152.9 m; the range uses the lowest
+    Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61) times this vehicle''s 152.9 m; the range uses the lowest
     and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
@@ -9021,12 +8989,12 @@ stadler-flirt-pkp-intercity-ed160:
   basis: educated-guess
   low: 2
   high: 5
-  rationale: 'Estimate: most common wheelchair spaces of 9 catalogue long-distance and high-speed trains (Siemens
+  rationale: 'Estimate: most common wheelchair spaces of 8 catalogue long-distance and high-speed trains (Siemens
     Railjet (1st generation, 7 coaches + Class 1116 Taurus) 3, Siemens Venture (VIA Rail Corridor set: Charger SCV-42
     + 4 coaches + cab car) 5, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412,
     XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car)
-    2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2, Alstom
-    ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 2); the range is the lowest and highest of them.'
+    2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range
+    is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9448,20 +9416,19 @@ vossloh-citylink-class-399:
       the same type; the peers and working are in each value's rationale.
 kinki-sharyo-tokyo-metro-17000-8-car:
 - field: power
-  value: 3477
+  value: 3524
   unit: kW
   basis: educated-guess
   low: 2174
   high: 4432
-  rationale: 'Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind
+  rationale: 'Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind
     of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set)
     26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51,
     Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1
     Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro
     Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile,
-    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set
-    (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle''s 160.94 m; the
-    range uses the lowest and highest of them.'
+    4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle''s 160.94 m; the range
+    uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9492,20 +9459,19 @@ kinki-sharyo-tokyo-metro-17000-8-car:
       the same type; the peers and working are in each value's rationale.
 jr-east-e657-series:
 - field: power
-  value: 7633
+  value: 8144
   unit: kW
   basis: educated-guess
   low: 3967
   high: 10159
-  rationale: 'Estimate: mean traction power per metre of length of 15 catalogue long-distance and high-speed trains
+  rationale: 'Estimate: mean traction power per metre of length of 12 catalogue long-distance and high-speed trains
     with the same kind of power supply (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 31.21, Stadler
     FLIRT ED160 (PKP Intercity 8-car) 19.62, CRRC CR400AF (8-car (4M4T)) 49.76, CRRC CR400AF-A (16-car (8M8T)) 50.24,
     CRRC CR400BF (8-car (4M4T)) 48.52, CRRC CRH380A (8-car (6M2T)) 47.29, Hitachi Frecciarossa 1000 (ETR 1000) (8-car)
     48.51, Siemens ICE 4 (13-car (class 412, XXL)) 30.88, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor,
     8-car)) 40.00, Siemens Velaro E (AVE S-103) (8-car) 44.00, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70,
-    Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200
-    series)) 20.56, CAF Class 397 Nova 2 (5-car) 22.37, Siemens Velaro e320 (Class 374) (16-car) 40.00) times this
-    vehicle''s 202.2 m; the range uses the lowest and highest of them.'
+    Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61) times this vehicle''s 202.2 m; the range uses the lowest
+    and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9516,18 +9482,17 @@ jr-east-e657-series:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: floorHeight
-  value: 1220
+  value: 1230
   unit: mm
   basis: educated-guess
   low: 760
   high: 1296
-  rationale: 'Estimate: median floor height of 9 catalogue long-distance and high-speed trains (Siemens Railjet
+  rationale: 'Estimate: median floor height of 8 catalogue long-distance and high-speed trains (Siemens Railjet
     (1st generation, 7 coaches + Class 1116 Taurus) 1250, Siemens Venture (VIA Rail Corridor set: Charger SCV-42
     + 4 coaches + cab car) 1296, Stadler FLIRT ED160 (PKP Intercity 8-car) 1180, Hitachi Frecciarossa 1000 (ETR
     1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor,
     8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge))
-    760, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 810); the range is the lowest and highest
-    of them.'
+    760); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9543,12 +9508,12 @@ jr-east-e657-series:
   basis: educated-guess
   low: 2
   high: 5
-  rationale: 'Estimate: most common wheelchair spaces of 9 catalogue long-distance and high-speed trains (Siemens
+  rationale: 'Estimate: most common wheelchair spaces of 8 catalogue long-distance and high-speed trains (Siemens
     Railjet (1st generation, 7 coaches + Class 1116 Taurus) 3, Siemens Venture (VIA Rail Corridor set: Charger SCV-42
     + 4 coaches + cab car) 5, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412,
     XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car)
-    2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2, Alstom
-    ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 2); the range is the lowest and highest of them.'
+    2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range
+    is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9560,20 +9525,19 @@ jr-east-e657-series:
       the same type; the peers and working are in each value's rationale.
 siemens-venture-via-rail:
 - field: weightEmpty
-  value: 306.2
+  value: 306.4
   unit: t
   basis: educated-guess
   low: 243.7
-  high: 348.5
-  rationale: 'Estimate: mean empty mass per metre of length of 15 catalogue long-distance and high-speed trains
+  high: 343.5
+  rationale: 'Estimate: mean empty mass per metre of length of 13 catalogue long-distance and high-speed trains
     (Hitachi Class 800/0 (5-car bi-mode (GWR)) 1.87, Hitachi E657 series (10-car limited express) 1.88, Siemens
     Railjet (1st generation, 7 coaches + Class 1116 Taurus) 2.12, CRRC CR400AF (8-car (4M4T)) 2.09, CRRC CR400AF-A
     (16-car (8M8T)) 2.09, CRRC CR400BF (8-car (4M4T)) 2.13, CRRC CRH380A (8-car (6M2T)) 2.03, Hitachi Frecciarossa
     1000 (ETR 1000) (8-car) 2.25, Siemens ICE 4 (13-car (class 412, XXL)) 1.97, Siemens Velaro D (DB Class 407 (ICE
     3neo predecessor, 8-car)) 2.27, Siemens Velaro E (AVE S-103) (8-car) 2.12, Stadler SMILE (Giruno) (SBB RABe
-    501, 11-car) 1.88, Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61, Alstom ICNG (Intercity Nieuwe Generatie)
-    (8-car (3200 series)) 1.73, Siemens Velaro e320 (Class 374) (16-car) 2.30) times this vehicle''s 151.333 m;
-    the range uses the lowest and highest of them.'
+    501, 11-car) 1.88, Talgo AVRIL (Renfe class 106 (standard gauge)) 1.61) times this vehicle''s 151.333 m; the
+    range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9588,13 +9552,13 @@ siemens-venture-via-rail:
   unit: count
   basis: educated-guess
   low: 8
-  high: 13
-  rationale: 'Estimate: mean doors per side per metre of length of 9 catalogue long-distance and high-speed trains
+  high: 12
+  rationale: 'Estimate: mean doors per side per metre of length of 8 catalogue long-distance and high-speed trains
     (Hitachi Class 800/0 (5-car bi-mode (GWR)) 0.077, Hitachi E657 series (10-car limited express) 0.059, Siemens
     Railjet (1st generation, 7 coaches + Class 1116 Taurus) 0.059, Stadler FLIRT ED160 (PKP Intercity 8-car) 0.052,
     Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro
-    D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059, CAF
-    Class 397 Nova 2 (5-car) 0.085) times this vehicle''s 151.333 m; the range uses the lowest and highest of them.'
+    D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times
+    this vehicle''s 151.333 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9605,17 +9569,17 @@ siemens-venture-via-rail:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: maxAcceleration
-  value: 0.59
+  value: 0.56
   unit: m/s2
   basis: educated-guess
   low: 0.39
-  high: 0.92
-  rationale: 'Estimate: mean starting acceleration of 11 catalogue long-distance and high-speed trains (Hitachi
+  high: 0.7
+  rationale: 'Estimate: mean starting acceleration of 10 catalogue long-distance and high-speed trains (Hitachi
     Class 800/0 (5-car bi-mode (GWR)) 0.7, Hitachi E657 series (10-car limited express) 0.56, Stadler FLIRT ED160
     (PKP Intercity 8-car) 0.6, CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF
     (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens
-    ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53, CAF
-    Class 397 Nova 2 (5-car) 0.92); the range is the lowest and highest of them.'
+    ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the
+    range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9639,18 +9603,17 @@ jr-central-n700s:
     kind: secondary
     checked_via: search-snippet
 - field: weightEmpty
-  value: 836.8
+  value: 827.4
   unit: t
   basis: educated-guess
   low: 651.8
-  high: 931.9
-  rationale: 'Estimate: mean empty mass per metre of length of 11 catalogue high-speed trains with the same kind
+  high: 918.7
+  rationale: 'Estimate: mean empty mass per metre of length of 10 catalogue high-speed trains with the same kind
     of power supply (CRRC CR400AF (8-car (4M4T)) 2.09, CRRC CR400AF-A (16-car (8M8T)) 2.09, CRRC CR400BF (8-car
     (4M4T)) 2.13, CRRC CRH380A (8-car (6M2T)) 2.03, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2.25, Siemens ICE
     4 (13-car (class 412, XXL)) 1.97, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2.27, Siemens
     Velaro E (AVE S-103) (8-car) 2.12, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 1.88, Talgo AVRIL (Renfe class
-    106 (standard gauge)) 1.61, Siemens Velaro e320 (Class 374) (16-car) 2.30) times this vehicle''s 404.7 m; the
-    range uses the lowest and highest of them.'
+    106 (standard gauge)) 1.61) times this vehicle''s 404.7 m; the range uses the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -9661,18 +9624,18 @@ jr-central-n700s:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 - field: power
-  value: 17384
+  value: 17504
   unit: kW
   basis: educated-guess
   low: 12021
   high: 20333
-  rationale: 'Estimate: mean traction power per metre of length of 11 catalogue high-speed trains with the same
+  rationale: 'Estimate: mean traction power per metre of length of 10 catalogue high-speed trains with the same
     kind of power supply (CRRC CR400AF (8-car (4M4T)) 49.76, CRRC CR400AF-A (16-car (8M8T)) 50.24, CRRC CR400BF
     (8-car (4M4T)) 48.52, CRRC CRH380A (8-car (6M2T)) 47.29, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 48.51,
     Siemens ICE 4 (13-car (class 412, XXL)) 30.88, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car))
     40.00, Siemens Velaro E (AVE S-103) (8-car) 44.00, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70, Talgo
-    AVRIL (Renfe class 106 (standard gauge)) 43.61, Siemens Velaro e320 (Class 374) (16-car) 40.00) times this vehicle''s
-    404.7 m; the range uses the lowest and highest of them.'
+    AVRIL (Renfe class 106 (standard gauge)) 43.61) times this vehicle''s 404.7 m; the range uses the lowest and
+    highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
