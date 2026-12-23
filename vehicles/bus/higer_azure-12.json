@@ -77,6 +77,16 @@
       "epd-international-hi-azure12-electric-bus-epd-ies-0025966"
     ]
   },
+  "doorsPerSide": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "higer-ireland-azure-12"
+    ],
+    "rationale": "UK/Ireland Azure 12 listed with a single front passenger door plus an emergency door (emergency door not counted). Other markets may have 2-door versions."
+  },
   "seats": {
     "value": 42,
     "unit": "count",
@@ -120,6 +130,16 @@
       "higer-ireland-azure-12"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "epd-international-hi-azure12-electric-bus-epd-ies-0025966"
+    ],
+    "rationale": "EPD for the Azure12 lists one wheelchair place. Sibling configuration: the EPD vehicle has 34+3 seats / 78 passengers, whereas the UK/Ireland vehicle is 39+3 seats / 70 passengers; higer.ie only says \"Low floor access ramp for wheelchair entry\"."
+  },
   "topSpeed": {
     "value": 83.7,
     "unit": "km/h",
@@ -129,6 +149,16 @@
       "brit-brief-china-s-300k-electric-bus-set-to-hit-uk"
     ],
     "rationale": "Derived from the cited source; see notes."
+  },
+  "power": {
+    "value": 350,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "higer-ireland-azure-12"
+    ],
+    "rationale": "Irish distributor page gives maximum (peak) motor power 350 kW; no rated/continuous figure published."
   },
   "energySource": {
     "value": "battery",

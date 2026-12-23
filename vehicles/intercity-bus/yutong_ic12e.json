@@ -39,6 +39,16 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
   },
+  "weightEmpty": {
+    "value": 13.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-yutong-ic-series-2026-high-standard-batt"
+    ],
+    "rationale": "Curb weight 13,200 kg from Yutong IC Series 2026 brochure (IC12E column/text)."
+  },
   "weightLoaded": {
     "value": 19.5,
     "unit": "t",
@@ -76,6 +86,16 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
+    ],
+    "rationale": "The 2026 brochure lists \"Passenger door 1-2\" (one or two doors by order). The two-door layout of the side view (door 1 in the front overhang, door 2 ahead of the rear axle), checked against the maker's photos, is taken."
   },
   "seats": {
     "value": 61,
@@ -130,6 +150,16 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
   },
+  "power": {
+    "value": 215,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
+    ],
+    "rationale": "Standard motor rated/peak 215/350 kW; optional 250/350 kW."
+  },
   "energySource": {
     "value": "battery",
     "assumed": false,
@@ -158,6 +188,11 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit",
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
   },
   "schematic": {
     "file": "vehicles/_schematics/yutong_ic12e.svg",

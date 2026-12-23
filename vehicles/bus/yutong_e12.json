@@ -39,6 +39,16 @@
       "zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus"
     ]
   },
+  "weightEmpty": {
+    "value": 13.75,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "pelican-bus-coach-yutong-e12-specification"
+    ],
+    "rationale": "UK-specification E12 (422 kWh, matches file battery 422.87 kWh). Pelican spec page gives unladen 13,750 kg (snippet only - host blocked); Wikipedia infobox gives the same 13,750 kg (read). ZEMO certificate reportedly lists a measured 13,852 kg (snippet)."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -67,6 +77,16 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus"
     ]
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "land-transport-guru-yutong-zk6128bevg-e12"
+    ],
+    "rationale": "Singapore E12 (sibling, same ZK6128BEVG type, 375 kWh battery) has front entrance and middle exit doors. Wikipedia gives \"1, 2 or 3\" doors depending on market."
   },
   "seats": {
     "value": 33,

@@ -68,6 +68,26 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 21,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-yutong-t15e-technical-parameters"
+    ],
+    "rationale": "Minimum turning diameter <= 21 m (diameter given directly; kerb/wall basis not stated)."
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "zhengzhou-yutong-bus-t15e"
+    ],
+    "rationale": "Count not stated in the data. Two passenger doors (door 1 in the front overhang, door 2 in the middle of the wheelbase) are shown on the maker's photos and in the reviewed side view."
+  },
   "seats": {
     "value": 61,
     "unit": "count",
@@ -119,6 +139,16 @@
       "yutong-yutong-t15e-technical-parameters"
     ]
   },
+  "power": {
+    "value": 250,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-yutong-t-series-new-generation-high-end"
+    ],
+    "rationale": "T Series brochure: \"Motor rated power (kW) 250/430\" - read as 250 kW rated / 430 kW peak; product param page shows \"250/500;430/700\" (likely single/dual-motor options). Ambiguous labelling."
+  },
   "energySource": {
     "value": "battery",
     "assumed": false,
@@ -135,6 +165,11 @@
     "sources": [
       "yutong-yutong-t15e-technical-parameters"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
   },
   "schematic": {
     "file": "vehicles/_schematics/yutong_t15e.svg",

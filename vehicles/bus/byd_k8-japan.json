@@ -62,6 +62,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 16.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "electrive-com-byd-puts-500th-electric-bus-on-japanese"
+    ],
+    "rationale": "Published minimum turning radius 8.3 m, doubled to 16.6 m diameter. Japanese 最小回転半径 is normally measured at the outer front wheel track (close to kerb-to-kerb), not wall-to-wall. Snippet only."
+  },
   "seats": {
     "value": 26,
     "unit": "count",
@@ -158,6 +168,19 @@
       "electrive-com-byd-puts-500th-electric-bus-on-japanese"
     ]
   },
+  "costRecords": [
+    {
+      "item": "BYD K8 large electric route bus, Japan list price (earlier 2020 K8 with 287 kWh battery - sibling of the current 314 kWh K8)",
+      "value": 38500000,
+      "currency": "JPY",
+      "priceBaseYear": 2020,
+      "region": "Japan",
+      "note": "1 vehicles. Manufacturer suggested retail price excluding consumption tax. Applies to the first-generation Japanese K8, not the 2023+ K8 (314 kWh) in the file.",
+      "sources": [
+        "byd-japan-byd-japan-press-release-2020-12-16"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/BYD_K_series",
     "scope": "family",

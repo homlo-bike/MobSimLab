@@ -140,6 +140,16 @@
     ],
     "rationale": "78 standing places at the quoted 4 pers/m2."
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "irizar-e-mobility-irizar-e-mobility-carries-on-reaping-suc"
+    ],
+    "rationale": "Irizar's press release on the Aix-en-Provence contract gives the Aix layout as \"Seating for 22 (1 PRM ...)\". PRM here is read as the single wheelchair/reduced-mobility place. That reading is supported by the 2021 Irizar FR catalogue: the 12 m layout A has \"Zone fauteuil roulant 1\" (layout B has 3, and the generic text says \"Une ou deux zones fauteuils roulants\")."
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",

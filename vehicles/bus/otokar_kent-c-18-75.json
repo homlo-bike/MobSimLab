@@ -145,6 +145,16 @@
       "imhd-sk-otokar-kent-c-18-75-vehicle-type-descrip"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-otokar-kent-c-18-75-vehicle-type-descrip"
+    ],
+    "rationale": "One space for a pram, wheelchair and bicycle with tie-downs opposite door 2."
+  },
   "topSpeed": {
     "value": 85,
     "unit": "km/h",

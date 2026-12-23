@@ -90,6 +90,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 22.95,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "solaris-bus-coach-solaris-urbino-18-electric-technical-dat"
+    ],
+    "rationale": "From the electric sibling with the same body and wheelbases. The Solaris Urbino 18 electric (4th generation) sheet gives 'Turning radius Min. 11,475 mm', doubled to 22.95 m; the basis is not stated but it is probably the outer envelope. It has the same 18,000 mm length, 5,900/6,000 mm wheelbases, 2,700/3,400 mm overhangs and 320 mm entrance height as the DPB diesel (wheelbases 5,900 and 6,000 mm per imhd.sk). No diesel sheet was found."
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -139,6 +149,16 @@
     "sources": [
       "imhd-sk-solaris-new-urbino-18-vehicle-type-descr"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-solaris-new-urbino-18-vehicle-type-descr"
+    ],
+    "rationale": "One space for a pram, wheelchair and bicycle opposite door 2, with a manual Bode HK ramp. There is an extra pram-only space at door 3."
   },
   "topSpeed": {
     "value": 72,

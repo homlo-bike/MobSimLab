@@ -126,6 +126,11 @@
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
   },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/King_Long",
+    "scope": "family",
+    "checked_via": "search"
+  },
   "schematic": {
     "file": "vehicles/_schematics/king-long_xmq6127.svg",
     "author": "MobSimLab contributors",

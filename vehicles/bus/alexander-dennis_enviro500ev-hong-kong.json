@@ -84,6 +84,16 @@
       "alexander-dennis-enviro500ev-asia-pacific"
     ]
   },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-alexander-dennis-enviro500ev"
+    ],
+    "rationale": "Wikipedia (last resort) states the Asian/Oceanian version has dual doors; the ADL sheet does not state door count. MTR tender describes 'super low floor 3-axle' buses but no door count was readable."
+  },
   "seats": {
     "value": 82,
     "unit": "count",
@@ -126,6 +136,16 @@
       "alexander-dennis-enviro500ev-asia-pacific"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alexander-dennis-enviro500ev-the-global-people-mover-hong"
+    ],
+    "rationale": "Hong Kong specification sheet gives up to two wheelchair spaces; sample lower-deck layout shows 27 seats and 2 wheelchair spaces."
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -165,6 +185,19 @@
       "environment-and-ecol-double-deck-electric-bus-alexander-denni"
     ]
   },
+  "costRecords": [
+    {
+      "item": "35 double-deck electric buses (Enviro500EV, 12 m 3-axle) for MTR Corporation, contract K2489-23E",
+      "value": 184318173,
+      "currency": "HKD",
+      "priceBaseYear": 2023,
+      "region": "Hong Kong",
+      "note": "35 vehicles. Contract award 4 Sep 2023 to Alexander Dennis (Asia Pacific) Ltd; scope: design, manufacture, FAT, SAT, pre-delivery inspection and delivery of ~35 air-conditioned super low floor 3-axle double-deck electric buses. About HK$5.27 m per bus (computed). Chargers not stated as included.",
+      "sources": [
+        "mtr-corporation-mtr-tenders-contracts-contracts-awarded"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC",
     "scope": "family",

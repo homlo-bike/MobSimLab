@@ -82,6 +82,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 20.52,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-bus-urbanway-18-c9-diesel-2017-cz-footer-urb"
+    ],
+    "rationale": "Kerb-to-kerb diameter: outer track turning RADIUS 10,260 mm, doubled. Source is the Czech Iveco sheet for the Urbanway 18 Cursor 9 diesel, the same variant as SAD Zvolen series 1 (2017). Only search snippets were seen because the host is blocked. Related figures from other Iveco 18 m sheets, also search snippets: kerb-to-kerb radius 10,243-10,247 mm; wall-to-wall (outer contour) radius 11,703-11,750 mm, which gives about 23.4-23.5 m wall-to-wall."
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -131,6 +141,16 @@
     "sources": [
       "imhd-sk-iveco-urbanway-18m-vehicle-type-descript"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-iveco-urbanway-18m-vehicle-type-descript"
+    ],
+    "rationale": "Series 1: standing capacity is 97, or 91 when a wheelchair is carried. There is one space for a pram and a wheelchair opposite door 2."
   },
   "topSpeed": {
     "value": 93,

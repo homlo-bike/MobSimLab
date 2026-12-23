@@ -175,6 +175,19 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "costRecords": [
+    {
+      "item": "vehicle",
+      "value": 855000,
+      "currency": "EUR",
+      "priceBaseYear": 2011,
+      "region": "Metz Métropole (Mettis), France",
+      "note": "27 vehicles. Price per vehicle excl. VAT (HT), from the 2011 award to Van Hool of 27 ExquiCity 24 hybrids (option for 9 more). Total for 27 ≈ 23.1 MEUR HT (computed, not published). Coverage beyond the vehicle (spares, training) is not stated.",
+      "sources": [
+        "avem-association-pou-27-bus-hybrides-van-hool-pour-metz-metro"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity",
     "scope": "family",

@@ -972,3 +972,72 @@ yutong-u12dd:
     result: approved
     date: "2026-12-22"
     rounds: 2
+yutong-v6-14-seat:
+  file: vehicles/_schematics/yutong_v6-14-seat.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: high-roof van with a long sloping bonnet and a raked windscreen meeting the bonnet about 1.06 m from the front; cab door with its window (not a passenger door); one sliding passenger door behind it, drawn closed; tinted saloon glazing in two large panes ending in a rounded rear corner; black lower sill strip along the side; vertical rear lamp; small 16-inch wheels at 990 and 4840 mm. Overhangs and wheelbase from the dimensioned top views in the Yutong V6 brochure; door, window and bonnet positions read off the brochure''s side photo against the published length. Livery assumed.'
+  references:
+  - https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
+  - https://en.yutong.com/products/qkv6.shtml
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+yutong-zk6122h9:
+  file: vehicles/_schematics/yutong_zk6122h9.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: high-deck coach with a raked, curved windscreen sweeping into the roof; single door ahead of the front axle; glazing line sweeping down behind the door to the front wheel; five large side panes of about 1.8 m after the pane over the front wheel; three luggage-bay doors between the axles; grille on the rear side wall; roof air-conditioning unit; axles at 2620 and 8670 mm. Overhangs and wheelbase from the Chinese type-approval entry; no dimensioned side drawing found (searched the maker''s site, type-approval data and Wikimedia Commons). Door, window and bay positions estimated from side photos of Russian ZK6122H9 coaches; livery assumed.'
+  references:
+  - https://auto-che.com/v/zk/zk6122h9-240-yutong.html
+  - https://commons.wikimedia.org/wiki/Category:Yutong_ZK6122H9
+  - https://commons.wikimedia.org/wiki/File:Yutong_ZK6122H9_%D0%9C%D0%A2%D0%90_%D1%83_%D0%B0%D1%81_%D0%92%D0%94%D0%9D%D0%A5_%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82_%D0%9C%D0%9E_392.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+yutong-zk6126hg:
+  file: vehicles/_schematics/yutong_zk6126hg.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: upright front with a large wrap-round windscreen and a black top band; double door 1 right behind the windscreen in the front overhang; double door 2 just ahead of the rear axle; deep dark glazing band with a black top edge; stripe sweeping down from the waist to the bottom of door 1 ahead of the front wheel; roof air-conditioning unit and engine box at the rear roof; rear-corner engine louvres and exhaust; axles at 2740 and 8740 mm. Overhangs, wheelbase and the two doors from the Yutong ZK6126HG specification sheet; door and window positions read off the maker''s photo against the published length. Livery assumed.'
+  references:
+  - https://www.yutong.ph/static/res/2025/12/22/product/cpzl/4007ed752ac84c7e905582c7afb8e795.pdf
+  - https://www.yutong.ph/products/ZK6126HG.shtml
+  - https://en.yutong.com/products/ZK6126HG.shtml
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 1
+yutong-zk6186hg:
+  file: vehicles/_schematics/yutong_zk6186hg.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: flat Yutong city-bus front with a rounded roof corner; three double doors on the kerb side, in the front overhang right behind the windscreen, between the front and middle axles, and on the rear section ahead of the rear axle; three axles with the joint behind the middle axle; continuous dark window band with a black top edge, sweeping down behind door 1; two roof air-conditioning units and an engine box on the rear roof; rear engine louvres and exhaust. The maker''s brochure gives length, doors and a top-view plan (for the variant with driver-side doors) but no axle positions; door, axle and joint positions estimated from the maker''s kerb-side photo against the published length. Livery assumed.'
+  references:
+  - https://en.yutong.com/af-res/res/2025/5/9/product/cpzl/1920795049642299392.pdf
+  - https://en.yutong.com/af/products/ZK6186HG.shtml
+  - https://en.yutong.com/products/ZK6186HG.shtml
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+yutong-zk6890hg:
+  file: vehicles/_schematics/yutong_zk6890hg.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: 9 m midibus with axles at 2000 and 6350 mm; narrow double door 1 in the front overhang; wide double door 2 (1400 mm opening) just ahead of the rear wheel; flat front with rounded top corners and a glazed lower front corner beside door 1; window band with a long pane over the front wheel; roof air-conditioning unit over the middle (no gas cylinders: diesel); rear-corner engine louvres and exhaust. Overhangs and wheelbase from the dealer sheet for the diesel bus and the maker''s ZK6890HGQ brochure; door and window positions read off the brochure photos against the published length. Livery assumed.'
+  references:
+  - https://en.yutong.com/res/res/2026/1/28/product/cpzl/2016325674423422976.pdf
+  - https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6890hg-dizel/?lang=en
+  - https://en.yutong.com/products/ZK6890HG.shtml
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2

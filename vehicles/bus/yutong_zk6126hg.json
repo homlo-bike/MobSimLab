@@ -39,6 +39,30 @@
       "yutong-zk6126hg"
     ]
   },
+  "weightEmpty": {
+    "value": 11.7,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "qaztehna-yutong-zk6126hg-diesel"
+    ],
+    "rationale": "Kerb weight of the two-door 12 170 mm diesel ZK6126HG as sold in Kazakhstan (Yuchai YC6L330-50 engine). Yutong publishes only the 18 500 kg gross mass; the three-door version weighs 12 200 kg."
+  },
+  "floorHeight": {
+    "value": 340,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
+    ],
+    "rationale": "Not published. Low-floor body with ECAS kneeling; the low-floor 12 m city buses in the catalogue state 320-340 mm at the doors.",
+    "low": 320,
+    "central": 340,
+    "high": 380,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -60,6 +84,26 @@
       ],
       "rationale": "Not attributed to one source in the import; see notes."
     }
+  },
+  "turningCircle": {
+    "value": 21.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
+    ],
+    "rationale": "Minimum turning diameter; the sheet does not say kerb-to-kerb or wall-to-wall."
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
+    ],
+    "rationale": "Two double-leaf in-swing passenger doors: door 1 in the front overhang, door 2 ahead of the rear axle (positions from the maker's photos)."
   },
   "seats": {
     "value": 36,
@@ -103,6 +147,16 @@
       "yutong-zk6126hg"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
+    ],
+    "rationale": "The sheet lists one wheelchair area (city bus) and a manual wheelchair ramp as standard; one space is taken."
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",
@@ -117,6 +171,15 @@
     "high": 95,
     "distribution": "triangular"
   },
+  "power": {
+    "value": 199,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
+    ]
+  },
   "energySource": {
     "value": "diesel",
     "assumed": false,
@@ -124,6 +187,28 @@
     "sources": [
       "yutong-zk6126hg"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_zk6126hg.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: upright front with a large wrap-round windscreen and a black top band; double door 1 right behind the windscreen in the front overhang; double door 2 just ahead of the rear axle; deep dark glazing band with a black top edge; stripe sweeping down from the waist to the bottom of door 1 ahead of the front wheel; roof air-conditioning unit and engine box at the rear roof; rear-corner engine louvres and exhaust; axles at 2740 and 8740 mm. Overhangs, wheelbase and the two doors from the Yutong ZK6126HG specification sheet; door and window positions read off the maker's photo against the published length. Livery assumed.",
+    "references": [
+      "https://www.yutong.ph/static/res/2025/12/22/product/cpzl/4007ed752ac84c7e905582c7afb8e795.pdf",
+      "https://www.yutong.ph/products/ZK6126HG.shtml",
+      "https://en.yutong.com/products/ZK6126HG.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
   },
   "notes": "Diesel city bus, Euro V. 36+1 seats; 90 or 95 passengers depending on layout, 90 taken. Maximum speed not published for the export version (the Chinese type-approval entries for ZK6126HG are a different 11.65 m body and are not used).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -71,6 +71,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 17.284,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "mercedes-benz-buses-the-citaro-technical-data-and-equipment"
+    ],
+    "rationale": "Citaro K turning circle 17,284 mm (outer envelope, i.e. wall-to-wall). The same sheet gives 'Track circle minimal 13,138 mm', the kerb-to-kerb diameter. Current Citaro data sheet, same 10,633 mm length and 4,398 mm wheelbase as the SAD Poprad buses."
+  },
   "doorsPerSide": {
     "value": 2,
     "unit": "count",
@@ -120,6 +130,16 @@
     "sources": [
       "imhd-sk-mercedes-benz-citaro-c2-k-vehicle-type-d"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-mercedes-benz-citaro-c2-k-vehicle-type-d"
+    ],
+    "rationale": "One space for a pram and a wheelchair opposite door 2, with a manual ramp. Mercedes lists the wheelchair space as optional (○) on the Citaro K."
   },
   "topSpeed": {
     "value": 95,

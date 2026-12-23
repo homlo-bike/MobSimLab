@@ -159,6 +159,19 @@
       "land-transport-guru-byd-k9-gemilang"
     ]
   },
+  "costRecords": [
+    {
+      "item": "20 BYD K9 (Gemilang) single-deck electric buses incl. depot slow charging (10 ABB 150 kW chargers at Seletar depot), LTA tender PT323",
+      "value": 17246317,
+      "currency": "SGD",
+      "priceBaseYear": 2018,
+      "region": "Singapore",
+      "note": "20 vehicles. Awarded 24 Oct 2018; includes charging infrastructure.",
+      "sources": [
+        "land-transport-guru-60-electric-buses-procured-by-lta"
+      ]
+    }
+  ],
   "livery": {
     "operator": "SBS Transit (Singapore)",
     "primary": "#7AB829",

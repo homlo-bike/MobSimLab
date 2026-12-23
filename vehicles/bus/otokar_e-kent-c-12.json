@@ -140,6 +140,16 @@
       "imhd-sk-otokar-e-kent-c-12-vehicle-type-descript"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-otokar-e-kent-c-12-vehicle-type-descript"
+    ],
+    "rationale": "One space for a pram, bicycle and wheelchair opposite door 2, with a manual ramp and kneeling."
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",

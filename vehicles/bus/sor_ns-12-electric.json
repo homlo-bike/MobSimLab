@@ -51,6 +51,16 @@
       "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
     ]
   },
+  "floorHeight": {
+    "value": 340,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "sor-libchavy-sor-ns-12-electric-electric-city-bus-dat"
+    ],
+    "rationale": "Manufacturer 'Get on height' (entry height at the doors)."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -120,6 +130,16 @@
     "sources": [
       "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
+    ],
+    "rationale": "One space for a pram and a wheelchair opposite door 2, with a manual ramp and ECAS kneeling."
   },
   "topSpeed": {
     "value": 80,

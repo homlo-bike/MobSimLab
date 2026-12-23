@@ -62,6 +62,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 21.494,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "bus-blickpunkt-busne-bustest-01-2020-man-lion-s-city-12"
+    ],
+    "rationale": "Turning circle 21,494 mm from the same road test of the new Lion's City 12 (wheelbase 6,005 mm, same as the Prešov bus). The test does not say kerb-to-kerb or wall-to-wall. Search snippet only."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",

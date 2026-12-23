@@ -42,6 +42,16 @@
       "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
     ]
   },
+  "weightEmpty": {
+    "value": 13.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
+    ],
+    "rationale": "Given as approximately 13,200 kg by the fleet database for DPB vehicles 2601-2604. No Solaris figure found: the UITP 2019 and Transexpo 2021 sheets (read directly) give only the gross mass, 19,200 kg."
+  },
   "weightLoaded": {
     "value": 18.745,
     "unit": "t",
@@ -134,6 +144,16 @@
     "sources": [
       "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
+    ],
+    "rationale": "One space for a pram, wheelchair and bicycle opposite door 2, with a manual Hübner ramp and kneeling."
   },
   "topSpeed": {
     "value": 65,

@@ -156,6 +156,19 @@
       "imhd-sk-iveco-daily-rosero-p-city-vehicle-type-d"
     ]
   },
+  "costRecords": [
+    {
+      "item": "4 minibuses Iveco Daily / Rošero-P City incl. the demonstrator",
+      "value": 10243000,
+      "currency": "SKK",
+      "priceBaseYear": 2008,
+      "region": "Bratislava, Slovakia (DPB)",
+      "note": "4 vehicles. Total for 4 vehicles (about 2.56 mil. Sk each). VAT treatment not stated. A further 4 were bought at the end of 2009 (price not given). Converted at the fixed euro rate of 30.126 SKK/EUR this is about 340,000 EUR in total.",
+      "sources": [
+        "imhd-sk-iveco-daily-rosero-p-city-vehicle-type-d"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Iveco_Daily",
     "scope": "family",
