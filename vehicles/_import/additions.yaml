@@ -9423,6 +9423,27 @@ stadler-glasgow-subway-4-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 stadler-kiss-mav-6-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Measured off Stadler's to-scale side elevation of the 6-car train in the data sheet, against its 155.88 m
+    length over couplers (about 53 px/m at 1,200 dpi). Car body ends at the gangway bellows and bogie
+    centres midway between the wheel pairs, which are 2.5 m apart as the sheet gives. Six cars on their own two bogies,
+    joined by gangways.
+  value:
+  - {length: 26.12, wheels: [5.55, 23.3], joint: coupler}
+  - {length: 25.0, wheels: [2.82, 22.16], joint: coupler}
+  - {length: 25.01, wheels: [2.85, 22.18], joint: coupler}
+  - {length: 25.01, wheels: [2.82, 22.16], joint: coupler}
+  - {length: 24.97, wheels: [2.82, 22.15], joint: coupler}
+  - {length: 26.08, wheels: [2.82, 20.58]}
+  source:
+    url: https://stadlerrail.com/api/docs/x/a1cb2823cc/kiss_mav_en.pdf
+    title: Electric double-decker multiple unit KISS, MÁV-START Zrt., Budapest (data sheet)
+    publisher: Stadler Rail
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 - field: wheelchairSpaces
   value: 4
   unit: count

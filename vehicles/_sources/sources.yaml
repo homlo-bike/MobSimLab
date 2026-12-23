@@ -1968,6 +1968,16 @@
   checked_via: search-snippet
   kind: primary
   note: Access height read from a search-result extract of the document, 2026-11-16.
+- id: stadler-rail-electric-double-decker-multiple-unit-kis
+  title: Electric double-decker multiple unit KISS, MÁV-START Zrt., Budapest (data sheet)
+  publisher: Stadler Rail
+  url: https://stadlerrail.com/api/docs/x/a1cb2823cc/kiss_mav_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: stadler-rail-stadler-unveils-train-for-glasgow-subway
   title: Stadler unveils train for Glasgow Subway, one of the oldest underground networks in the world (media release,
     20 Sep 2018)
