@@ -1,0 +1,66 @@
+{
+  "id": "caf-metro-madrid-8000-6-car",
+  "mode": "metro",
+  "category": "metro_consist",
+  "simulatorCategory": "6-Car Metro",
+  "name": "Serie 8000",
+  "variant": "Metro de Madrid, 6-car M+R+S+S+R+M (wide-profile lines)",
+  "family": "CAF Metro de Madrid 8000",
+  "producer": "CAF",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2001,
+  "dimensions": {
+    "lengthM": 110.0,
+    "widthM": 2.8,
+    "heightM": 3.8
+  },
+  "consist": {
+    "cars": 6
+  },
+  "capacity": {
+    "seated": 156,
+    "standing": 1114
+  },
+  "performance": {
+    "maxSpeedKmh": 110
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_1500"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1445
+  },
+  "operators": [
+    "Metro de Madrid"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://es.wikipedia.org/wiki/Serie_8000",
+      "title": "Serie 8000 (Metro de Madrid)",
+      "publisher": "Wikipedia (Spanish)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's infobox and car descriptions, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "consist.cars",
+        "capacity.seated",
+        "capacity.standing",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Built by CAF and Alstom. Six-car set M+R+S+S+R+M: M cars 22 seats and 171 standing, S and R cars 28 seats and 193 standing, so 156 seats and 1114 standing. Rigid overhead conductor at 1500 V DC (the 8400 subseries is dual 600/1500 V). Madrid Metro gauge 1445 mm; trains run on the left."
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7c8e-8bca-1b4c370ceab8",
+  "legacyId": "alstom-citadis-402-paris-t3",
+  "name": "Alstom Citadis 402 (Paris T3a/T3b (RATP), 7 modules)",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "Citadis 402",
+  "variant": "Paris T3a/T3b (RATP), 7 modules",
+  "family": "Citadis",
+  "manufacturerCountry": "France",
+  "type": "tram-low-floor",
+  "mode": "tram",
+  "yearIntroduced": 2006,
+  "operators": [
+    "RATP (tram lines T3a and T3b)"
+  ],
+  "length": {
+    "value": 43.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "width": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 7,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 7.426,
+          "wheels": [
+            5.137
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.564,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.578,
+          "wheels": [
+            2.289
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.564,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.578,
+          "wheels": [
+            2.289
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.565,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.425,
+          "wheels": [
+            2.289
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "alstom-alstom-citadis-402-dimensioned-side-and"
+      ]
+    }
+  },
+  "seats": {
+    "value": 78,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "standingQuoted": {
+    "value": 226,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ],
+    "rationale": "Total 304 minus 78 seats."
+  },
+  "standingArea": {
+    "value": 56.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ],
+    "rationale": "226 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 37.7,
+    "central": 56.5,
+    "high": 75.3,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 304,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "topSpeed": {
+    "value": 60,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "power": {
+    "value": 720,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-750v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-fr-ligne-3a-du-tramway-d-ile-de-france"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wikipedia": {
+    "url": "https://fr.wikipedia.org/wiki/Alstom_Citadis",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_citadis-402-paris-t3.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Dimensions and layout from Alstom's dimensioned drawing of the 43.7 m Citadis 402 (module lengths, bogie centres, door and window layout, pantograph on module NP). Features: seven modules, bogies under the two cab modules and the two short bogie modules, a single-leaf door behind each cab, two double doors on each of the three suspended modules, no doors on the two short bogie modules (NM, NP), rounded Citadis nose. Assumed: door and window heights, roof cover lengths; neutral colours, as the catalogue has no livery for it.",
+    "references": [
+      "https://transphoto.org/photo/1287605/",
+      "https://transphoto.org/model/535/?lang=fr",
+      "https://fr.wikipedia.org/wiki/Ligne_3a_du_tramway_d%27%C3%8Ele-de-France"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "100% low-floor, bidirectional, seven modules. 78 seats, 304 places in total; standing 226 is total minus seats. Six 120 kW asynchronous motors (720 kW). 750 V DC overhead line. Shared fleet of T3a and T3b.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

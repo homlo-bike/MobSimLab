@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200190 4318">
+<title>Alstom TGV Euroduplex (2N2) (SNCF InOui, 556-seat layout (2 power cars + 8 double-deck trailers))</title>
+<defs>
+<clipPath id="alstom_tgv-euroduplex-sncf-c0"><path d="M21970,3418 L1100,3418 C300,3368 0,3068 60,2818 C1200,2318 4300,1268 6600,668 Q7600,418 8200,418 L21970,418 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c9"><path d="M178220,3418 L199090,3418 C199890,3368 200190,3068 200130,2818 C198990,2318 195890,1268 193590,668 Q192590,418 191990,418 L178220,418 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c1"><path d="M22330,3668 L43815,3668 L43815,68 L22330,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c2"><path d="M44175,3668 L62515,3668 L62515,68 L44175,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c3"><path d="M62875,3668 L81215,3668 L81215,68 L62875,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c4"><path d="M81575,3668 L99915,3668 L99915,68 L81575,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c5"><path d="M100275,3668 L118615,3668 L118615,68 L100275,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c6"><path d="M118975,3668 L137315,3668 L137315,68 L118975,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c7"><path d="M137675,3668 L156015,3668 L156015,68 L137675,68 Z"/></clipPath>
+<clipPath id="alstom_tgv-euroduplex-sncf-c8"><path d="M156375,3668 L177860,3668 L177860,68 L156375,68 Z"/></clipPath>
+</defs>
+<rect x="3600" y="3168" width="4000" height="900" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="4100" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4100" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="7100" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="7100" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="16950" y="3168" width="4000" height="900" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="17450" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="17450" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="20450" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="20450" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="179240" y="3168" width="4000" height="900" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="179740" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="179740" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="182740" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="182740" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="192590" y="3168" width="4000" height="900" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="193090" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="193090" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="196090" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="196090" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="22850" y="3168" width="4000" height="900" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="23350" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23350" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="26350" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="26350" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="173340" y="3168" width="4000" height="900" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="173840" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="173840" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="176840" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="176840" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="41995" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="42495" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="42495" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="45495" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="45495" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="60695" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="61195" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="61195" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="64195" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="64195" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="79395" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="79895" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="79895" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="82895" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="82895" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="98095" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="98595" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="98595" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="101595" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="101595" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="116795" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="117295" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="117295" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="120295" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="120295" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="135495" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="135995" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="135995" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="138995" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="138995" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="154195" y="3418" width="4000" height="650" rx="100" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="154695" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="154695" cy="3858" r="170" fill="#8a8a8a"/>
+<circle cx="157695" cy="3858" r="460" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="157695" cy="3858" r="170" fill="#8a8a8a"/>
+<rect x="8000" y="3168" width="9150" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="183040" y="3168" width="9150" height="450" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="21970" y="718" width="360" height="2600" fill="#444444"/>
+<line x1="22150" x2="22150" y1="718" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="43815" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="43995" x2="43995" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="62515" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="62695" x2="62695" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="81215" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="81395" x2="81395" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="99915" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="100095" x2="100095" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="118615" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="118795" x2="118795" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="137315" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="137495" x2="137495" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="156015" y="268" width="360" height="3050" fill="#444444"/>
+<line x1="156195" x2="156195" y1="268" y2="3318" stroke="#222222" stroke-width="18"/>
+<rect x="177860" y="718" width="360" height="2600" fill="#444444"/>
+<line x1="178040" x2="178040" y1="718" y2="3318" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c0)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="9300" y="1268" width="1200" height="700" rx="70" fill="#1f2a36"/>
+<rect x="13500" y="1418" width="900" height="500" rx="70" fill="#1f2a36"/>
+<rect x="16500" y="1418" width="900" height="500" rx="70" fill="#1f2a36"/>
+<path d="M4100,1368 C5200,1018 6400,698 7500,618 L8300,618 L8300,1418 Z" fill="#1f2a36"/>
+</g>
+<path d="M21970,3418 L1100,3418 C300,3368 0,3068 60,2818 C1200,2318 4300,1268 6600,668 Q7600,418 8200,418 L21970,418 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c9)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="189690" y="1268" width="1200" height="700" rx="70" fill="#1f2a36"/>
+<rect x="185790" y="1418" width="900" height="500" rx="70" fill="#1f2a36"/>
+<rect x="182790" y="1418" width="900" height="500" rx="70" fill="#1f2a36"/>
+<path d="M196090,1368 C194990,1018 193790,698 192690,618 L191890,618 L191890,1418 Z" fill="#1f2a36"/>
+</g>
+<path d="M178220,3418 L199090,3418 C199890,3368 200190,3068 200130,2818 C198990,2318 195890,1268 193590,668 Q192590,418 191990,418 L178220,418 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="14100" y="308" width="1500" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M14300,308 L15250,198 L14650,78" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="14050" y="38" width="1100" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="17800" y="308" width="1500" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M18000,308 L18950,198 L18350,78" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="17750" y="38" width="1100" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="180890" y="308" width="1500" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M181090,308 L182040,198 L181440,78" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="180840" y="38" width="1100" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="184590" y="308" width="1500" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M184790,308 L185740,198 L185140,78" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="184540" y="38" width="1100" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="9500" y="268" width="4150" height="150" rx="60" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="186540" y="268" width="4150" height="150" rx="60" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c1)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="24810" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="26802" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="28794" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="30786" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="32779" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="34771" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="36763" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="25710" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="27502" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="29294" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="31086" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="32879" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="34671" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="36463" y="2468" width="1672" height="700" rx="70" fill="#1f2a36"/>
+<rect x="40395" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M22330,3668 L43815,3668 L43815,68 L22330,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="39245" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="39285" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="39205" y="3298" width="980" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c2)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="46655" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="48455" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="50255" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="52055" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="53855" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="55655" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="47555" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="49435" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="51315" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="53195" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="55075" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="59095" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M44175,3668 L62515,3668 L62515,68 L44175,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="57945" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="57985" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="57905" y="3298" width="980" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c3)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="65355" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="67155" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="68955" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="70755" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="72555" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="74355" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="66255" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="68135" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="70015" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="71895" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="73775" y="2468" width="1760" height="700" rx="70" fill="#1f2a36"/>
+<rect x="77795" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M62875,3668 L81215,3668 L81215,68 L62875,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="76645" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="76685" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="76605" y="3298" width="980" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c4)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="83995" y="668" width="13500" height="900" rx="70" fill="#1f2a36"/>
+<rect x="84595" y="2468" width="12300" height="700" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M81575,3668 L99915,3668 L99915,68 L81575,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c5)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="105455" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="107255" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="109055" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="110855" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="112655" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="114455" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="104955" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="107035" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="109115" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="111195" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="113275" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="100995" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M100275,3668 L118615,3668 L118615,68 L100275,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="103945" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="103985" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="103905" y="3298" width="980" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c6)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="124155" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="125955" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="127755" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="129555" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="131355" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="133155" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="123655" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="125735" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="127815" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="129895" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="131975" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="119695" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M118975,3668 L137315,3668 L137315,68 L118975,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="122645" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="122685" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="122605" y="3298" width="980" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c7)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="142855" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="144655" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="146455" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="148255" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="150055" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="151855" y="768" width="1680" height="800" rx="70" fill="#1f2a36"/>
+<rect x="142355" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="144435" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="146515" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="148595" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="150675" y="2468" width="1960" height="700" rx="70" fill="#1f2a36"/>
+<rect x="138395" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M137675,3668 L156015,3668 L156015,68 L137675,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="141345" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="141385" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="141305" y="3298" width="980" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_tgv-euroduplex-sncf-c8)">
+<rect x="-50" y="0" width="200290" height="4318" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2268" width="200290" height="230" fill="#5b6670"/>
+<rect x="161555" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="163547" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="165539" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="167531" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="169524" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="171516" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="173508" y="768" width="1872" height="800" rx="70" fill="#1f2a36"/>
+<rect x="161055" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="162990" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="164925" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="166860" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="168795" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="170730" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="172665" y="2468" width="1815" height="700" rx="70" fill="#1f2a36"/>
+<rect x="157095" y="1418" width="2700" height="650" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M156375,3668 L177860,3668 L177860,68 L156375,68 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="160045" y="1318" width="900" height="2000" fill="#3a4656"/>
+<rect x="160085" y="1358" width="820" height="1920" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="160005" y="3298" width="980" height="40" fill="#e8b400"/>
+</svg>

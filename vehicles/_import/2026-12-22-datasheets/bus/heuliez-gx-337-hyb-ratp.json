@@ -1,0 +1,62 @@
+{
+  "id": "heuliez-gx-337-hyb-ratp",
+  "mode": "bus",
+  "category": "standard_bus",
+  "simulatorCategory": "12 m Standard Bus",
+  "name": "GX 337 HYB",
+  "variant": "12 m diesel-electric hybrid city bus (RATP Paris)",
+  "family": "Heuliez GX 337",
+  "producer": "Heuliez",
+  "manufacturerCountry": "France",
+  "yearIntroduced": 2013,
+  "dimensions": {
+    "lengthM": 12.05,
+    "widthM": 2.55,
+    "heightM": 3.246,
+    "grossWeightT": 20.0
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "capacity": {
+    "seated": 27,
+    "total": 90
+  },
+  "performance": {
+    "maxSpeedKmh": 77,
+    "tractionPowerKw": 210
+  },
+  "energy": {
+    "supply": "hybrid"
+  },
+  "operators": [
+    "RATP (Paris)"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://fr.wikipedia.org/wiki/Heuliez_GX_337",
+      "title": "Heuliez GX 337",
+      "publisher": "Wikipédia (fr)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's dimension and engine tables (hybrid column), 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.grossWeightT",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Diesel-electric hybrid, Iveco Tector 7 engine (210 kW), Euro 6; two or three doors. 24 or 27 seats plus about 60 standing, 90 at most; 27 seats taken, so standing 63 is total minus seats. Maximum speed 77 km/h (hybrid). Gross weight 20 t."
+}

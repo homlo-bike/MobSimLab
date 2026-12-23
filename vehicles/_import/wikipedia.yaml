@@ -164,3 +164,12 @@ siemens-velaro-d-db-class-407: {url: "https://de.wikipedia.org/wiki/DB-Baureihe_
 siemens-velaro-e-renfe-s103: {url: "https://en.wikipedia.org/wiki/Renfe_Class_103", scope: model, checked_via: source}
 stadler-smile-giruno-sbb: {url: "https://en.wikipedia.org/wiki/SBB_RABe_501", scope: model, checked_via: source}
 talgo-avril-renfe-106: {url: "https://en.wikipedia.org/wiki/Talgo_AVRIL", scope: model, checked_via: source}
+
+# Spain and France batch, 2026-12-22
+alstom-tgv-euroduplex-sncf: {url: "https://fr.wikipedia.org/wiki/TGV_Euroduplex", scope: model, checked_via: source}
+alstom-mi-09-rer-a: {url: "https://fr.wikipedia.org/wiki/MI_09", scope: model, checked_via: source}
+alstom-citadis-402-paris-t3: {url: "https://fr.wikipedia.org/wiki/Alstom_Citadis", scope: family, checked_via: search}
+alstom-citadis-302-metro-ligero-madrid: {url: "https://en.wikipedia.org/wiki/Citadis", scope: family, checked_via: source}
+alstom-metropolis-tmb-9000: {url: "https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series", scope: model, checked_via: source}
+caf-metro-madrid-8000-6-car: {url: "https://es.wikipedia.org/wiki/Serie_8000", scope: model, checked_via: source}
+heuliez-gx-337-hyb-ratp: {url: "https://fr.wikipedia.org/wiki/Heuliez_GX_337", scope: model, checked_via: source}

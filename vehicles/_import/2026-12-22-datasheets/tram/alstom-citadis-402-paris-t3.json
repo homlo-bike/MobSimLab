@@ -1,0 +1,65 @@
+{
+  "id": "alstom-citadis-402-paris-t3",
+  "mode": "tram",
+  "category": "tram_low_floor",
+  "simulatorCategory": "40 m Tram",
+  "name": "Citadis 402",
+  "variant": "Paris T3a/T3b (RATP), 7 modules",
+  "family": "Citadis",
+  "producer": "Alstom",
+  "manufacturerCountry": "France",
+  "yearIntroduced": 2006,
+  "dimensions": {
+    "lengthM": 43.7,
+    "widthM": 2.65
+  },
+  "consist": {
+    "cars": 7
+  },
+  "capacity": {
+    "seated": 78,
+    "total": 304
+  },
+  "performance": {
+    "maxSpeedKmh": 60,
+    "tractionPowerKw": 720
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_750"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "RATP (tram lines T3a and T3b)"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://fr.wikipedia.org/wiki/Ligne_3a_du_tramway_d%27%C3%8Ele-de-France",
+      "title": "Ligne 3a du tramway d'Île-de-France",
+      "publisher": "Wikipédia (fr)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's rolling stock section, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "consist.cars",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "energy.supplySystems"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "100% low-floor, bidirectional, seven modules. 78 seats, 304 places in total; standing 226 is total minus seats. Six 120 kW asynchronous motors (720 kW). 750 V DC overhead line. Shared fleet of T3a and T3b."
+}

@@ -63,6 +63,26 @@
   kind: primary
   note: 'quote: ''Accessibility  Up to two wheelchair spaces accessed via manual ramp at front door'' and ''Lower
     deck with 27 fixed seats and 2 wheelchair spaces'''
+- id: alstom-alstom-citadis-302-dimensioned-side-and
+  title: Alstom Citadis 302 dimensioned side and plan drawing (Paris T2)
+  publisher: Alstom (via transphoto.org)
+  url: https://transphoto.org/photo/1287607/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Module lengths and bogie centres read off the dimensioned drawing, 2026-12-22.
+- id: alstom-alstom-citadis-402-dimensioned-side-and
+  title: Alstom Citadis 402 dimensioned side and plan drawing (43.7 m)
+  publisher: Alstom (via transphoto.org)
+  url: https://transphoto.org/photo/1287605/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Module lengths and bogie centres read off the dimensioned drawing, 2026-12-22.
 - id: alstom-alstom-to-supply-driverless-trains-and-d
   title: Alstom to supply driverless trains and digital signalling system for Sydney Metro extension to City and
     Southwest
@@ -1232,6 +1252,17 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: metro-de-madrid-pliego-de-prescripciones-tecnicas-manten
+  title: 'Pliego de prescripciones técnicas: mantenimiento y reacondicionamiento de seguridad de unidades de material
+    móvil (Serie 8000 drawing, p. 27)'
+  publisher: Metro de Madrid
+  url: https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2024-08/6012400288_ppt_signed.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Car order, door and bogie layout read off the drawing, 2026-12-22.
 - id: mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the
   title: Estimates from same-type vehicles in the catalogue
   publisher: MobSimLab project owner
@@ -1509,6 +1540,16 @@
   checked_via: search-snippet
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: railway-technology-c-mi09-double-deck-trains
+  title: MI09 Double-Deck Trains
+  publisher: railway-technology.com
+  url: https://www.railway-technology.com/?p=17025
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Five cars, three 2 m doors per car side, 112 m long, 2026-12-22.
 - id: railway-technology-frecciarossa-1000-very-high-speed-train
   title: Frecciarossa 1000 Very High-Speed Train
   publisher: Railway Technology
@@ -1601,6 +1642,16 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: seat61-com-tgv-duplex-2n-euroduplex-seat-map
+  title: TGV Duplex 2N & Euroduplex seat map
+  publisher: seat61.com
+  url: https://www.seat61.com/reference/trainseatplans/tgv-duplex-seat-map-2026.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Side view of the 10-car train with door places, 2026-12-22.
 - id: setra-daimler-buses-topclass-s-531-dt-technische-daten
   title: TopClass S 531 DT – Technische Daten
   publisher: Setra / Daimler Buses (EvoBus GmbH)
@@ -2190,6 +2241,16 @@
   kind: primary
   date: '2014'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: transbus-org-heuliez-gx-337-hyb
+  title: Heuliez GX 337 HYB
+  publisher: transbus.org
+  url: https://www.transbus.org/construc/heuliez_gx337hyb.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Wheelbase 6.12 m and front overhang 2.715 m from the data sheet, 2026-12-22.
 - id: translink-ca-british-columbia-rapid-transit-company-t
   title: British Columbia Rapid Transit Company (TransLink)
   publisher: translink.ca
@@ -2210,6 +2271,16 @@
   checked_via: search-snippet
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: transphoto-org-alstom-metropolis-s9000-photos
+  title: Alstom Metropolis S9000 photos
+  publisher: transphoto.org
+  url: https://transphoto.org/model/4311?lang=en
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Side photos of TMB 9000 trains, used with the TMB L9/L10 dossier, 2026-12-22.
 - id: transport-for-london-rolling-stock-data-sheet-2009-tube-stock
   title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
   publisher: Transport for London / London Underground
@@ -2240,6 +2311,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: transports-metropoli-dossier-metro-automatico-l9
+  title: Dossier metro automático L9
+  publisher: Transports Metropolitans de Barcelona
+  url: https://www.tmb.cat/documents/20182/111197/Dossier+metro+autom%C3%A0tic+L9+castell%C3%A0.pdf/fb67a308-c9c6-4ef5-ad9f-4f6f30aa8e72
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the press dossier, 2026-12-22.
 - id: urban-transport-maga-first-new-yutong-trolleybus-for-mexico-c
   title: First new Yutong trolleybus for Mexico City officially presented
   publisher: Urban Transport Magazine
@@ -2468,6 +2549,16 @@
   kind: secondary
   note: 'Infobox read directly 2026-12-23 (marked as Marcopolo''s official data): articulated 18.280 m long, 2.500
     m wide, 3.190 m high; mostly on Volvo B340M chassis.'
+- id: wikipedia-metro-ligero-de-madrid
+  title: Metro Ligero de Madrid
+  publisher: Wikipedia (Spanish)
+  url: https://es.wikipedia.org/wiki/Metro_Ligero_de_Madrid
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's fleet section, 2026-12-22.
 - id: wikipedia-pesa-swing
   title: Pesa Swing
   publisher: Wikipedia (Polish)
@@ -2498,6 +2589,16 @@
   checked_via: direct
   kind: secondary
   note: Infobox and Características section read directly, 2026-12-23.
+- id: wikipedia-serie-8000-metro-de-madrid
+  title: Serie 8000 (Metro de Madrid)
+  publisher: Wikipedia (Spanish)
+  url: https://es.wikipedia.org/wiki/Serie_8000
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's infobox and car descriptions, 2026-12-22.
 - id: wikipedia-skoda-15t
   title: Škoda 15T
   publisher: Wikipedia (Czech)
@@ -2579,6 +2680,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-barcelona-metro-9000-series
+  title: Barcelona Metro 9000 Series
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's infobox, 2026-12-22.
 - id: wp-british-rail-class-185
   title: British Rail Class 185
   publisher: Wikipedia
@@ -2732,6 +2843,16 @@
   kind: secondary
   note: 'Infobox read directly, 2026-12-23: length 20.15 m, width 3.304 m, height 4.736 m, 138 t, Co''Co'', 3,040
     kW at rail, 6,000 l fuel, built by CRRC Qishuyan.'
+- id: wp-citadis-list-of-systems
+  title: Citadis (list of systems)
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Citadis
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the Madrid row of the article's table of systems, 2026-12-22.
 - id: wp-d-class-melbourne-tram
   title: D-class Melbourne tram
   publisher: Wikipedia
@@ -2898,6 +3019,46 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-fr-heuliez-gx-337
+  title: Heuliez GX 337
+  publisher: Wikipédia (fr)
+  url: https://fr.wikipedia.org/wiki/Heuliez_GX_337
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's dimension and engine tables (hybrid column), 2026-12-22.
+- id: wp-fr-ligne-3a-du-tramway-d-ile-de-france
+  title: Ligne 3a du tramway d'Île-de-France
+  publisher: Wikipédia (fr)
+  url: https://fr.wikipedia.org/wiki/Ligne_3a_du_tramway_d%27%C3%8Ele-de-France
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's rolling stock section, 2026-12-22.
+- id: wp-fr-mi-09
+  title: MI 09
+  publisher: Wikipédia (fr)
+  url: https://fr.wikipedia.org/wiki/MI_09
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's infobox, 2026-12-22.
+- id: wp-fr-tgv-euroduplex
+  title: TGV Euroduplex
+  publisher: Wikipédia (fr)
+  url: https://fr.wikipedia.org/wiki/TGV_Euroduplex
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's infobox, 2026-12-22.
 - id: wp-fr-van-hool-exquicity
   title: Van Hool ExquiCity
   publisher: Wikipédia (fr)
@@ -3432,6 +3593,16 @@
   note: 'Read 2026-12-23: infobox (car length 14,000 mm, width 2,500 mm, height 3,050 mm, 16,000 kg, 65 km/h, 4
     x 40 kW, 600 V DC overhead, gauges) and text (25 seats and 75 standing places, three four-part folding doors
     up to 1,343 mm wide, 15,200 mm over couplers).'
+- id: wp-tgv-2n2-euroduplex
+  title: TGV 2N2 (Euroduplex)
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/TGV_2N2
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Read from the article's infobox, 2026-12-22.
 - id: wp-tokyo-metro-17000-series
   title: Tokyo Metro 17000 series
   publisher: Wikipedia
