@@ -365,13 +365,16 @@ describe("Street line editor", () => {
    * A new line drawn with Add stop. From point `turn` (its index) on, the points are the way back: each on the other
    * kerb, 22 m from an outbound point and served the other way (bearing 270 against 90).
    */
-  async function drawing(turn = Infinity) {
+  async function drawing(turn = Infinity, { viaFlipped = false } = {}) {
     const engine = fakeEngine();
     const back = (v: LineView): LineView => ({
       ...v,
       points: v.points.map((p) =>
         p.seq < turn
-          ? p
+          ? // A via point may face either way (the engine routes it both ways round); a stop keeps to its kerb.
+            viaFlipped && p.kind === "via"
+            ? { ...p, bearing_deg: 270 }
+            : p
           : {
               ...p,
               lonlat: [7 + (2 * turn - p.seq - 1) * 0.001, 50.0002] as [number, number],
@@ -379,7 +382,7 @@ describe("Street line editor", () => {
             },
       ),
     });
-    for (const k of ["insertPoint", "setKind"] as const) {
+    for (const k of ["insertPoint", "setKind", "view"] as const) {
       const f = engine[k] as (...a: unknown[]) => LineView;
       (engine as unknown as Record<string, unknown>)[k] = vi.fn((...a: unknown[]) => back(f(...a)));
     }
@@ -392,35 +395,48 @@ describe("Street line editor", () => {
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
     const click = (lng: number) =>
       act(() => handlers.get("click")!({ lngLat: { lng, lat: 43.733 }, point: { x: 10, y: 10 } }));
-    return { engine, click };
+    // The kinds a point was given, in order (Add stop makes it a stop first, then an end stop if it is one).
+    const kinds = (id: number) =>
+      (engine.setKind as unknown as { mock: { calls: [number, string][] } }).mock.calls
+        .filter(([i]) => i === id)
+        .map(([, k]) => k);
+    return { engine, click, kinds };
   }
 
   it("makes the stops added with Add stop at the line's ends its end stops while the way out is drawn", async () => {
     // The sample's stops are 71 m apart, closer than the 150 m that groups stops, but all served the same way.
-    const { engine, click } = await drawing();
+    const { engine, click, kinds } = await drawing();
     // A new line opens with Add stop in hand. Added after the line's last stop: the far end stop.
     click(7.415);
     expect(engine.insertPoint).toHaveBeenCalledWith(3, [7.415, 43.733], "via");
-    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "end_stop"));
+    await waitFor(() => expect(kinds(4)).toEqual(["stop", "end_stop"]));
     // One more: it is the new far end stop, and the one it passed a plain stop.
     click(7.416);
-    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(5, "end_stop"));
-    expect(engine.setKind).toHaveBeenCalledWith(4, "stop");
+    await waitFor(() => expect(kinds(5)).toEqual(["stop", "end_stop"]));
+    expect(kinds(4)).toEqual(["stop", "end_stop", "stop"]);
+  });
+
+  it("reads the kerb from the stop, not from the via point it was a moment before", async () => {
+    // The via point faces the other way, as the engine may route it; the stop it becomes faces the way out.
+    const { click, kinds } = await drawing(Infinity, { viaFlipped: true });
+    click(7.415);
+    await waitFor(() => expect(kinds(4)).toEqual(["stop", "end_stop"]));
+    click(7.416);
+    await waitFor(() => expect(kinds(5)).toEqual(["stop", "end_stop"]));
+    expect(kinds(4)).toEqual(["stop", "end_stop", "stop"]);
   });
 
   it("keeps the far end stop once Add stop draws the way back, on the other kerb", async () => {
-    const { engine, click } = await drawing(4);
+    const { click, kinds } = await drawing(4);
     click(7.415);
-    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "end_stop"));
+    await waitFor(() => expect(kinds(4)).toEqual(["stop", "end_stop"]));
     // Opposite the far end stop: the way back starts; the far end stop stays.
     click(7.416);
-    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(5, "stop"));
+    await waitFor(() => expect(kinds(5)).toEqual(["stop"]));
     // And the next stop of the way back.
     click(7.417);
-    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(6, "stop"));
-    expect(engine.setKind).not.toHaveBeenCalledWith(4, "stop");
-    expect(engine.setKind).not.toHaveBeenCalledWith(5, "end_stop");
-    expect(engine.setKind).not.toHaveBeenCalledWith(6, "end_stop");
+    await waitFor(() => expect(kinds(6)).toEqual(["stop"]));
+    expect(kinds(4)).toEqual(["stop", "end_stop"]);
   });
 
   it("pulls a via point out of the line, but not when a point's marker is dragged", async () => {

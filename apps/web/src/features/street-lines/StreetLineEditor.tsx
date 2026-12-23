@@ -593,7 +593,12 @@ export function StreetLineEditor({
   // the other way, on the other kerb. From then on the far end stop stays, and the stops of the way back (a plain
   // stop already after the far end stop) are plain stops.
   toStop.current = (id) => {
-    const stops = latest.current.view.points.filter((p) => p.kind !== "via" || p.id === id);
+    // A stop first (named as a via point made a stop is): only a stop keeps to its door side, so only its bearing
+    // says which kerb it is on.
+    setKind(id, "stop");
+    const view = engine.current?.view();
+    if (!view) return;
+    const stops = view.points.filter((p) => p.kind !== "via");
     const at = stops.findIndex((p) => p.id === id);
     if (at < 0) return;
     const pairM = rules?.grouping_distance_m ?? 150;
@@ -606,10 +611,13 @@ export function StreetLineEditor({
     // The far end stop: an end stop after the line's first stop.
     const far = stops.findLastIndex((p, i) => i > 0 && i < at && p.kind === "end_stop");
     const back = at === stops.length - 1 && far > 0 && (at > far + 1 || stops.slice(0, far + 1).some(pairs));
-    const end = !back && (at === 0 || at === stops.length - 1);
-    setKind(id, end ? "end_stop" : "stop");
-    const passed = !end || stops.length < 3 ? undefined : at === 0 ? stops[1] : stops[stops.length - 2];
-    if (passed?.kind === "end_stop") setKind(passed.id, "stop");
+    if (back || (at !== 0 && at !== stops.length - 1)) return;
+    const passed = stops.length < 3 ? undefined : at === 0 ? stops[1] : stops[stops.length - 2];
+    run((e) => {
+      let v = e.setKind(id, "end_stop");
+      if (passed?.kind === "end_stop") v = e.setKind(passed.id, "stop");
+      return v;
+    });
   };
 
   const settings = (p: VehicleProfile, r: RoutingRules) => {
