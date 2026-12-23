@@ -23,7 +23,8 @@ export function usePageVisible(): boolean {
  * A Simulator tab left open in the background built the railway on the server again after each save of the rail
  * editor in another tab, a new engine each time (Syria, 22 Dec: 1,802 engines in a day, the waits for a free one
  * climbing to over a minute).
- * Inputs: the value. Output: the value to draw from.
+ * Inputs: the value: one that stays the same object while it does not change (a prop, a drawing, a memo, a string or
+ * number), since a new object on every render would be taken again on every render. Output: the value to draw from.
  */
 export function useHeldWhileHidden<T>(value: T): T {
   const visible = usePageVisible();

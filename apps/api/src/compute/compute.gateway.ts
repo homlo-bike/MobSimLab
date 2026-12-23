@@ -225,8 +225,9 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
 
   /**
    * Purpose: put a page's engine in line for a slot: a new one, or a running one its page woke (`message`).
-   * Output: false when the person already has {@link MAX_QUEUED_PER_USER} engines waiting; the engine is then
-   * ended and the page told the server is busy.
+   * Output: false when the person already has {@link MAX_QUEUED_PER_USER} engines waiting. A new engine is then
+   * ended and the page told the server is busy; a running one is left as it is, for the caller to wake at once
+   * (ending it would throw away what it built, and the page would only build it again).
    */
   private enqueue(socket: Socket, id: string): boolean {
     const data = socket.data as ComputeData;
@@ -237,11 +238,12 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       this.queue.filter((q) => (q.socket.data as ComputeData).userId === data.userId).length >=
       MAX_QUEUED_PER_USER
     ) {
-      this.end(
-        socket,
-        id,
-        `the server is busy and ${MAX_QUEUED_PER_USER} of your calculations already wait; try again later`,
-      );
+      if (!e.thread)
+        this.end(
+          socket,
+          id,
+          `the server is busy and ${MAX_QUEUED_PER_USER} of your calculations already wait; try again later`,
+        );
       return false;
     }
     this.queue.push({ socket, id });
@@ -359,22 +361,33 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       !queued &&
       !this.isWorking(e) &&
       (this.queue.length > 0 || this.working() >= this.limits.slots)
-    ) {
-      if (!this.enqueue(socket, id)) return;
-      queued = true;
-    }
+    )
+      queued = this.enqueue(socket, id);
     if (!e.thread || queued) {
-      if (e.waiting.length >= MAX_WAITING_MESSAGES) {
+      if (e.waiting.length < MAX_WAITING_MESSAGES) {
+        e.waiting.push(b.data.data);
+        // A running engine that waits to be woken is not idle: its page asked something.
+        if (e.thread) {
+          if (e.idle) clearTimeout(e.idle);
+          e.idle = this.idle(socket, id);
+        }
+        return;
+      }
+      if (!e.thread) {
         this.end(socket, id, "too many messages were sent while the calculation waited for the server");
         return;
       }
-      e.waiting.push(b.data.data);
-      // A running engine that waits to be woken is not idle: its page asked something.
-      if (e.thread) {
-        if (e.idle) clearTimeout(e.idle);
-        e.idle = this.idle(socket, id);
-      }
-      return;
+      // A running engine keeps what it built: rather than end it, it is woken now, out of turn.
+      this.queue.splice(
+        this.queue.findIndex((q) => q.socket === socket && q.id === id),
+        1,
+      );
+      this.wake(e);
+      this.log.warn(`engine ${e.worker} woken out of turn: ${MAX_WAITING_MESSAGES} messages waited`, {
+        module: "compute",
+        userId: data.userId,
+        channel: id,
+      });
     }
     if (e.idle) clearTimeout(e.idle);
     e.idle = this.idle(socket, id);

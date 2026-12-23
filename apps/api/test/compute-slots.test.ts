@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { Server } from "socket.io";
 import { io as connect, type Socket as ClientSocket } from "socket.io-client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { COMPUTE_PATH, ComputeGateway } from "../src/compute/compute.gateway";
+import { COMPUTE_PATH, ComputeGateway, MAX_WAITING_MESSAGES } from "../src/compute/compute.gateway";
 import { createLogger } from "../src/logging/logger";
 
 /** The engine threads started, by worker name, each with what it was sent and how it answers. */
@@ -146,5 +146,31 @@ describe("engine slots", () => {
     b.emit("msg", { id: "next", data: 4 });
     await until(() => threads[2]?.sent.length === 1, 500);
     expect(threads[0]!.sent).toEqual([1]);
+  });
+
+  it("an idle engine asked too often while it waits is woken out of turn, not ended with what it built", async () => {
+    gateway.limits = { slots: 1, heapMb: 512 };
+    gateway.activeMs = 50;
+    const a = await page();
+    const b = await page();
+    const fails: unknown[] = [];
+    a.on("fail", (f: unknown) => fails.push(f));
+    a.emit("open", { id: "build", worker: "engines" });
+    a.emit("msg", { id: "build", data: 0 });
+    await until(() => threads[0]?.sent.length === 1);
+    threads[0]!.answer("built");
+    await sleep(150);
+    b.emit("open", { id: "plan", worker: "engines" });
+    b.emit("msg", { id: "plan", data: -1 });
+    await until(() => threads[1]?.sent.length === 1);
+    for (let i = 1; i <= MAX_WAITING_MESSAGES; i++) a.emit("msg", { id: "build", data: i });
+    await sleep(200);
+    expect(threads[0]!.sent).toEqual([0]);
+    // One more: the engine gets them all, in order, and is not ended.
+    a.emit("msg", { id: "build", data: MAX_WAITING_MESSAGES + 1 });
+    await until(() => threads[0]!.sent.length === MAX_WAITING_MESSAGES + 2);
+    expect(threads[0]!.sent).toEqual(Array.from({ length: MAX_WAITING_MESSAGES + 2 }, (_, i) => i));
+    expect(threads[0]!.ended).toBe(false);
+    expect(fails).toEqual([]);
   });
 });

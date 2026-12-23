@@ -500,6 +500,9 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // The project values the fleet's homes are planned with (a server rail build and a whole day's run), held while
+  // the page is in the background as the railway is (backdropRailway).
+  const backdropValues = useHeldWhileHidden(preferences?.values);
   // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
   const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
 
@@ -1086,7 +1089,7 @@ export function Workspace({
                 depots={depotsDoc?.depots ?? NO_DEPOTS}
                 streetLines={savedStreet}
                 fleet={fleetRaw ? fleet : null}
-                prefs={preferences?.values}
+                prefs={backdropValues}
                 railway={backdropRailway}
                 onOpenDepots={
                   editable
