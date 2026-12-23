@@ -19,6 +19,17 @@ export const simlabKk: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Сыйымдылық, {period}",
   "simlab.step.road": "Көше шыңы, {peak}",
   "simlab.step.ridership": "Жолаушылар ағыны",
+  "simlab.step.ferry": "Паромдар, {period}",
+  "simlab.ferry.roundTrip": "Толық айналым",
+  "simlab.ferry.trips": "Кезеңде {n} рейс",
+  "simlab.ferry.vessels": "Кемелер",
+  "simlab.ferry.berthWaits": "Айлақты күту",
+  "simlab.ferry.berthWaitsHint": "әр жүрісте, барлығы {min} мин",
+  "simlab.ferry.pierWaits": "{pier}: әр жүрісте {waits} күту, барлығы {min} мин (айлақ орындары: {berths}).",
+  "simlab.ferry.left":
+    "Кезеңнен кейін кемелер орта есеппен әлі {min} мин кешігеді: соңғы аялдамалардағы тұрақ қуып жетуге тым қысқа.",
+  "simlab.ferry.method":
+    "Әр паром желісі теміржол сынағының кешіккен жөнелтілімдерімен {runs} рет жүргізілді; {late}-тан көп кешіккен жөнелтілім кешіккен деп саналады. Айлақтың барлық орындары бос болмаған кезде кеме сыртта күтеді. Ортақ айлақты пайдаланатын желілердің әрқайсысына оның орындары тиесілі.",
   "simlab.ridership.full": "Күніне {trips} сапар, оның {transit} қоғамдық көлікпен (аймақтар: {zones}).",
   "simlab.ridership.quick":
     "Жылдам бағалау: күніне {trips} сапар, оның {transit} қоғамдық көлікпен (аймақтар: {zones}, жылдамдық үшін біріктірілген).",

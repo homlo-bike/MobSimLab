@@ -1922,6 +1922,7 @@ export const editorsBn = {
   "capacity.eachWay": "প্রতি দিকে {n} ট্রেন/ঘণ্টা",
   "capacity.used": "ব্যবহৃত সক্ষমতা",
   "capacity.usedHint": "লাইন {line}, {terminal} {share}",
+  "capacity.usedOver": "১০০ %-এর বেশি: পরিকল্পিত ট্রেনগুলোর ঘণ্টায় লাইনের চেয়ে বেশি ট্র্যাক-সময় লাগে।",
   "capacity.terminal": "টার্মিনাল",
   "capacity.room": "জায়গা আছে (আনুমানিক)",
   "capacity.roomValue": "{n} ট্রেন/ঘণ্টা",

@@ -1976,6 +1976,8 @@ export const editorsEs = {
   "capacity.eachWay": "{n} trenes/h por sentido",
   "capacity.used": "Capacidad usada",
   "capacity.usedHint": "línea {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Más del 100 %: los trenes previstos necesitan más tiempo de vía del que la línea tiene en una hora.",
   "capacity.terminal": "terminal",
   "capacity.room": "Margen para (estimación)",
   "capacity.roomValue": "{n} trenes/h",

@@ -135,6 +135,8 @@ export const roadKo = {
     "이 실행은 운행 시각이 기록되기 전에 저장되어 차량이 노선 색상으로 표시됩니다. 정시성으로 보려면 다시 실행하세요.",
   "road.step.streets": "도로 불러오는 중: {done}/{of}…",
   "road.note.junctionSetup": "교차로: 신호 있음 {on}, 없음 {off}.",
+  "road.note.lightsJoined":
+    "신호: 설정한 교차로 {set}, 모델 내 {net} (몇 미터 떨어진 교차로는 하나로 합쳐집니다).",
   "road.note.stopSigns": "정지 표지: 직접 설정 {planner}, OpenStreetMap {osm}.",
   "road.note.priorityCrossings": "우선 횡단: 교차로 {junctions}곳, 시간당 보행자 {people}명.",
   "road.note.gateOffStreet": "차고지 {depot}: 출입문이 버스 도로 근처에 없습니다.",

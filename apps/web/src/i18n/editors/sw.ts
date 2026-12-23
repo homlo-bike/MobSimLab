@@ -1962,6 +1962,8 @@ export const editorsSw = {
   "capacity.eachWay": "treni {n}/saa kila upande",
   "capacity.used": "Uwezo uliotumika",
   "capacity.usedHint": "njia {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Zaidi ya 100 %: treni zilizopangwa zinahitaji muda wa reli zaidi ya ule njia inao kwa saa moja.",
   "capacity.terminal": "kituo cha mwisho",
   "capacity.room": "Nafasi ya (makadirio)",
   "capacity.roomValue": "treni {n}/saa",

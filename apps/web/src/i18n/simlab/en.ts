@@ -21,6 +21,17 @@ export const simlabEn = {
   "simlab.step.capacity": "Capacity, {period}",
   "simlab.step.road": "Street peak, {peak}",
   "simlab.step.ridership": "Ridership",
+  "simlab.step.ferry": "Ferries, {period}",
+  "simlab.ferry.roundTrip": "Round trip",
+  "simlab.ferry.trips": "{n} trips",
+  "simlab.ferry.vessels": "Vessels",
+  "simlab.ferry.berthWaits": "Berth waits",
+  "simlab.ferry.berthWaitsHint": "{min} min a run",
+  "simlab.ferry.pierWaits": "{pier}: {waits} waits a run, {min} min in all (berths: {berths}).",
+  "simlab.ferry.left":
+    "After the period, vessels are still {min} min late on average: the layover is too short to catch up.",
+  "simlab.ferry.method":
+    "Each ferry line ran {runs} times with the rail test’s late starts, and a departure more than {late} late counts as late. A vessel waits off a pier while all its berths are taken; lines that share a pier each have its berths.",
   "simlab.ridership.full": "{trips} trips a day, {transit} of them by public transport ({zones} zones).",
   "simlab.ridership.quick":
     "Quick estimate: {trips} trips a day, {transit} of them by public transport ({zones} zones, grouped to run faster).",

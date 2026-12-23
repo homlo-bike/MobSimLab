@@ -1913,6 +1913,8 @@ export const editorsFa = {
   "capacity.eachWay": "{n} قطار در ساعت در هر جهت",
   "capacity.used": "ظرفیت استفاده‌شده",
   "capacity.usedHint": "خط {line}، {terminal} {share}",
+  "capacity.usedOver":
+    "بیش از ۱۰۰ ٪: قطارهای برنامه‌ریزی‌شده بیش از آنچه خط در یک ساعت دارد به زمان ریل نیاز دارند.",
   "capacity.terminal": "پایانه",
   "capacity.room": "جا برای (برآورد)",
   "capacity.roomValue": "{n} قطار در ساعت",

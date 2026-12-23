@@ -8,6 +8,7 @@ import type { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 import { configureApp } from "./app.setup";
 import { keepConnectionsOpen } from "./http-keep-alive";
+import { cacheHashedAssets } from "./static-cache";
 import { NestWinstonLogger } from "./logging/nest-logger";
 import { type AppLogger, LOGGER } from "./logging/logger";
 import { watchProcess } from "./logging/process-watch";
@@ -45,7 +46,7 @@ async function bootstrap(): Promise<void> {
   // Serve the built SPA from the same origin; unknown non-API GETs fall back to index.html.
   const webDir = process.env.MOBSIMLAB_WEB_DIR ?? join(__dirname, "..", "..", "web", "dist");
   if (existsSync(join(webDir, "index.html"))) {
-    app.useStaticAssets(webDir, { index: false, maxAge: "1h" });
+    app.useStaticAssets(webDir, { index: false, maxAge: "1h", setHeaders: cacheHashedAssets });
     app.use((req: Request, res: Response, next: NextFunction) => {
       const api = ["/api/", "/mcp", "/oauth/", "/.well-known/"];
       if (req.method !== "GET" || api.some((p) => req.path.startsWith(p))) return next();

@@ -1997,6 +1997,8 @@ export const editorsZu = {
   "capacity.eachWay": "izitimela ezingu-{n}/ihora ohlangothini ngalunye",
   "capacity.used": "Umthamo osetshenzisiwe",
   "capacity.usedHint": "ulayini {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Ngaphezu kuka-100 %: izitimela ezihleliwe zidinga isikhathi sesitimela esingaphezu kwalokho umzila onakho ngehora.",
   "capacity.terminal": "isiteshi sokugcina",
   "capacity.room": "Isikhala se- (isilinganiso)",
   "capacity.roomValue": "izitimela ezingu-{n}/ihora",

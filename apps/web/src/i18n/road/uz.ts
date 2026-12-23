@@ -141,6 +141,8 @@ export const roadUz = {
     "Bu ishga tushirish xizmat vaqtlari yozilishidan oldin saqlangan, shuning uchun transport o‘z liniyasi rangida. Aniqlik bo‘yicha ko‘rish uchun qayta ishga tushiring.",
   "road.step.streets": "Ko‘chalar yuklanmoqda: {done}/{of}…",
   "road.note.junctionSetup": "Chorrahalar: svetoforli {on}, svetoforsiz {off}.",
+  "road.note.lightsJoined":
+    "Svetoforlar: {set} chorraha belgilandi, modelda {net} (bir necha metr oraliqdagi chorrahalar bittaga birlashadi).",
   "road.note.stopSigns": "To‘xtash belgilari: siz qo‘ygan {planner}, OpenStreetMap dan {osm}.",
   "road.note.priorityCrossings": "Ustuvor o‘tish joylari: {junctions} chorraha, soatiga {people} piyoda.",
   "road.note.gateOffStreet": "Depo {depot}: darvoza avtobus ko‘chasi yaqinida emas.",

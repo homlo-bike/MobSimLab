@@ -19,6 +19,8 @@ day type and the whole service day. It chains the engines the Sim Lab already ha
 * ``road`` per street peak, when *Simulate street peaks* is on: the street lines and the background traffic in
   SUMO (``jobs/road/job.py``), at most two (the second's street lines come in the scenario's ``second``),
   with conflicts between vehicles when *Count conflicts* is on. Its replay is saved as a part of the run.
+* ``ferry`` per period of the day (the test's period in a test of one period), when the run has ferry lines
+  (``ferries``): each line's timetable run with late starts and the piers' berths (``jobs/ferry.py``).
 
 Each finished step is listed in the result (``steps_done``) with what it found, so a paused run that is
 started again goes on with the next step instead of starting over. Pausing and stopping take effect between
@@ -36,6 +38,7 @@ from typing import Any
 
 from mobsim_worker.jobs.calendar import DAY_TYPES, run_calendar
 from mobsim_worker.jobs.capacity import CapacityKernel, Outcome, Reporter, run_capacity
+from mobsim_worker.jobs.ferry import run_ferries
 from mobsim_worker.jobs.sweep import VERDICTS
 
 #: Seconds between two frames of the rail movement.
@@ -96,7 +99,7 @@ def steps_of(
         settings: The stored input: ``scope`` (``full``, or ``period`` with ``from_s`` and ``to_s``),
             ``checks`` (``max_capacity``, ``ridership``, ``street_peaks``, ``conflicts``), ``plan`` (the
             calendar plan), ``periods`` (the periods of the day: ``id``, ``from_s``, ``to_s``) and
-            ``street_peaks`` (same).
+            ``street_peaks`` (same); ``ferries`` the ferry lines (``jobs/ferry.py``).
         has_rail: Whether the project has rail service to run.
         has_road: Whether the run has street lines and street tiles for the road simulator.
         has_ridership: Whether the run has a demand model input for the Ridership step.
@@ -106,6 +109,7 @@ def steps_of(
     """
     checks = settings.get("checks") or {}
     scope = settings.get("scope") or {"kind": "full"}
+    has_ferry = bool(settings.get("ferries"))
     steps: list[dict[str, Any]] = []
     # The riders come first: the steps after them can use them.
     if has_ridership:
@@ -117,6 +121,8 @@ def steps_of(
             steps.append({"key": "movement:test", "kind": "movement", "day_type": "weekday", **window})
         if has_road and checks.get("street_peaks"):
             steps.append({"key": "road:test", "kind": "road", "peak": "test", **window})
+        if has_ferry:
+            steps.append({"key": "ferry:test", "kind": "ferry", "period": "test", **window})
         return steps
     plan = settings.get("plan") or {}
     if plan and (has_rail or plan.get("periods")):
@@ -158,6 +164,17 @@ def steps_of(
                     "key": f"road:{p['id']}",
                     "kind": "road",
                     "peak": str(p["id"]),
+                    "from_s": float(p["from_s"]),
+                    "to_s": float(p["to_s"]),
+                }
+            )
+    if has_ferry:
+        for p in settings.get("periods") or []:
+            steps.append(
+                {
+                    "key": f"ferry:{p['id']}",
+                    "kind": "ferry",
+                    "period": str(p["id"]),
                     "from_s": float(p["from_s"]),
                     "to_s": float(p["to_s"]),
                 }
@@ -206,7 +223,8 @@ def run_simulation(
     Returns:
         ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
         keys), ``ridership`` (the summary of the demand model's result, or null), ``calendar`` (the calendar
-        run's result), ``capacity`` (per period), ``road`` (per street peak, without its replay), ``parts``
+        run's result), ``capacity`` (per period), ``road`` (per street peak, without its replay), ``ferry``
+        (per period, when the run has ferry lines), ``parts``
         (the saved parts' names), ``ridership_note`` (why the Ridership step did not run, when it did not) and
         ``verdict`` (the worst of the rail verdicts, or null).
     """
@@ -222,6 +240,7 @@ def run_simulation(
         "calendar": prior.get("calendar"),
         "capacity": dict(prior.get("capacity") or {}),
         "road": dict(prior.get("road") or {}),
+        "ferry": dict(prior.get("ferry") or {}),
         "parts": list(prior.get("parts") or []),
         "checks": {
             k: bool(checks.get(k)) for k in ("max_capacity", "ridership", "street_peaks", "conflicts")
@@ -350,6 +369,10 @@ def run_simulation(
                 name = f"road-{step['peak']}"
                 save_part(name, replay)
                 result["parts"].append(name)
+        elif kind == "ferry":
+            result["ferry"][step["period"]] = run_ferries(
+                list(settings.get("ferries") or []), params, step["from_s"], step["to_s"]
+            )
         result["steps_done"].append(step["key"])
         result["verdict"] = _verdict(result)
         reporter.report({**shown, "done": True}, result)

@@ -138,6 +138,8 @@ export const roadNl = {
     "Deze run is opgeslagen voordat dienstijden werden vastgelegd; de voertuigen houden de kleur van hun lijn. Voer hem opnieuw uit om ze op stiptheid te zien.",
   "road.step.streets": "Straten laden: {done}/{of}…",
   "road.note.junctionSetup": "Kruispunten: {on} met lichten, {off} zonder.",
+  "road.note.lightsJoined":
+    "Lichten: {set} kruispunten ingesteld, {net} in het model (kruispunten op een paar meter worden samengevoegd).",
   "road.note.stopSigns": "Stopborden: {planner} door u gezet, {osm} uit OpenStreetMap.",
   "road.note.priorityCrossings":
     "Voorrangsoversteken: {junctions} kruispunten, {people} voetgangers per uur.",

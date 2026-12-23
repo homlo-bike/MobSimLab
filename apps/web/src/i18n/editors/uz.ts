@@ -1975,6 +1975,8 @@ export const editorsUz = {
   "capacity.eachWay": "har yo‘nalishda soatiga {n} poyezd",
   "capacity.used": "Band qobiliyat",
   "capacity.usedHint": "yo‘l {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 % dan ortiq: rejalashtirilgan poyezdlarga liniyada bir soatda bor vaqtdan ko‘proq yo‘l vaqti kerak.",
   "capacity.terminal": "oxirgi bekat",
   "capacity.room": "Joy bor (taxmin)",
   "capacity.roomValue": "soatiga {n} poyezd",

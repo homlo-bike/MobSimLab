@@ -139,6 +139,8 @@ export const roadSw = {
     "Uendeshaji huu ulihifadhiwa kabla nyakati za huduma kurekodiwa, kwa hivyo magari yana rangi ya laini yao. Uendeshe tena kuyaona kwa ushikaji wakati.",
   "road.step.streets": "Inapakia barabara: {done}/{of}…",
   "road.note.junctionSetup": "Makutano: {on} yenye taa, {off} bila.",
+  "road.note.lightsJoined":
+    "Taa: makutano {set} yaliyowekwa, {net} kwenye modeli (makutano yaliyo mita chache kando huunganishwa kuwa moja).",
   "road.note.stopSigns": "Alama za kusimama: {planner} ulizoweka, {osm} kutoka OpenStreetMap.",
   "road.note.priorityCrossings": "Vivuko vyenye kipaumbele: makutano {junctions}, watembea {people} kwa saa.",
   "road.note.gateOffStreet": "Karakana {depot}: lango haliko karibu na barabara ya mabasi.",

@@ -55,7 +55,7 @@ import { resultToJson } from "../projects/results";
 import type { ScenariosDoc } from "../features/tables/scenarioModel";
 import { CURRENT, type NoiseMapAsk, noiseChoices, noiseInputs, noiseSummary } from "./noiseRun";
 import { SPAN_TERRAIN_SPACING_M } from "../kits/lineSave";
-import type { Surroundings, WaterBridge, WaterLock } from "../kits/types";
+import type { Surroundings, WaterBreakwater, WaterBridge, WaterLock } from "../kits/types";
 import type { TerrainProfiles } from "../terrain/terrain";
 import { demandTiles, MAX_DEMAND_TILES } from "../features/demand/api";
 import { estimateZones, lineCapacities, makeBundle, withStepFree } from "../features/demand/bundle";
@@ -3048,8 +3048,10 @@ export async function streetLayout(
 export interface PluginLineApi extends WaterApi {
   /** Terrain profiles of lines at a spacing, with the OpenStreetMap buildings each passes over. */
   profiles(lines: LonLat[][], spacingM: number, buildings: boolean): Promise<TerrainProfiles>;
-  /** OpenStreetMap bridges and locks of a box. */
-  waterCrossings(box: WaterBox): Promise<{ bridges: WaterBridge[]; locks: WaterLock[] }>;
+  /** OpenStreetMap bridges, locks and breakwaters of a box (an older server sends no breakwaters). */
+  waterCrossings(
+    box: WaterBox,
+  ): Promise<{ bridges: WaterBridge[]; locks: WaterLock[]; breakwaters?: WaterBreakwater[] }>;
   /** GEBCO depths at points, kept with the project. */
   depths(points: LonLat[]): Promise<(number | null)[]>;
 }
@@ -3088,6 +3090,7 @@ export async function pluginLineEdit(
           rivers: water.rivers.map((r) => r.line),
           bridges: crossings.bridges,
           locks: crossings.locks,
+          breakwaters: crossings.breakwaters ?? [],
         };
       },
       depths: (points) => api.depths(points),
