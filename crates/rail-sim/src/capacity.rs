@@ -1034,10 +1034,30 @@ pub struct ReplayTrain {
     /// to 0.1 m), so the map follows the track through the switches and curves in between.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub via: BTreeMap<usize, Vec<f64>>,
-    /// Its passenger calls in time order, four numbers each: planned departure, arrival and
-    /// departure (s after midnight, -1 when it did not get there) and the kind (0 along a trip,
-    /// 2 the last call of its last trip).
+    /// Its passenger calls in time order, five numbers each: planned departure, arrival and
+    /// departure (s after midnight, -1 when it did not get there), the kind (0 along a trip,
+    /// 2 the last call of its last trip) and the index of the call's platform in
+    /// [`Replay::stops`] (-1 for a call that is not at a platform).
     pub st: Vec<f64>,
+}
+
+/// A platform the trains of the replay call at, for naming the calls.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct ReplayStop {
+    /// The platform edge id: the published timetable's `stop_id` (see `rail_plan::published`).
+    pub id: String,
+    /// The station's name (its group's, as the published timetable names it).
+    pub name: String,
+    /// The station group's key: the published timetable's `parent_station` is `group:<key>`.
+    pub group: String,
+    /// The platform label passengers see, if it has one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub platform: Option<String>,
+    /// Where the middle of the platform is: index in [`Replay::tracks`] and chainage on that
+    /// track (m, to 0.1 m), as the trains' positions are given.
+    pub track: usize,
+    /// See `track`.
+    pub chainage_m: f64,
 }
 
 /// The replay of a capacity run's period without random delays: where every train is, frame by
@@ -1057,6 +1077,9 @@ pub struct Replay {
     pub lines: Vec<(String, String)>,
     /// The trains.
     pub trains: Vec<ReplayTrain>,
+    /// The platforms the trains call at, in order of first call; the fifth number of each call
+    /// in [`ReplayTrain::st`] is an index into it.
+    pub stops: Vec<ReplayStop>,
     /// Why the run stopped early (a deadlock or a safety check), if it did, in English.
     pub stopped: Option<String>,
     /// The same as a message, to show in the app language.
@@ -1191,8 +1214,16 @@ pub fn replay(
             .map(|r| r.line)
             .unwrap_or(0)
     };
-    // Passenger calls per train, in time order.
-    let mut calls: Vec<Vec<(f64, f64, f64)>> = vec![Vec::new(); vehicles.len()];
+    // Passenger calls per train, in time order, with the platform each is at.
+    let platform_of: BTreeMap<&str, usize> = m
+        .platforms
+        .iter()
+        .enumerate()
+        .map(|(i, pf)| (pf.id.as_str(), i))
+        .collect();
+    let mut stop_index: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut stops: Vec<ReplayStop> = Vec::new();
+    let mut calls: Vec<Vec<(f64, f64, f64, f64)>> = vec![Vec::new(); vehicles.len()];
     for c in sim.calls() {
         let r = &pl.runs[c.run];
         let Some(&i) = slot.get(&r.vehicle) else {
@@ -1207,7 +1238,28 @@ pub fn replay(
         } else {
             None
         });
-        calls[i].push((planned, arrive, depart.unwrap_or(-1.0)));
+        let stop = match platform_of.get(c.place.as_str()) {
+            Some(&p) => *stop_index.entry(p).or_insert_with(|| {
+                let pf = &m.platforms[p];
+                let station = &m.stations[pf.station as usize];
+                let group = &m.groups[station.group as usize];
+                let track = *track_index.entry(pf.track).or_insert_with(|| {
+                    tracks.push(topology_place(m, pf.track));
+                    tracks.len() - 1
+                });
+                stops.push(ReplayStop {
+                    id: pf.id.clone(),
+                    name: group.name.clone(),
+                    group: group.key.clone(),
+                    platform: pf.label.clone(),
+                    track,
+                    chainage_m: ((pf.from_m + pf.to_m) / 2.0 * 10.0).round() / 10.0,
+                });
+                stops.len() - 1
+            }) as f64,
+            None => -1.0,
+        };
+        calls[i].push((planned, arrive, depart.unwrap_or(-1.0), stop));
     }
     let trains = vehicles
         .iter()
@@ -1219,7 +1271,9 @@ pub fn replay(
             let st = cs
                 .into_iter()
                 .enumerate()
-                .flat_map(|(j, (pd, a, d))| [pd, a, d, if j + 1 == n { 2.0 } else { 0.0 }])
+                .flat_map(|(j, (pd, a, d, stop))| {
+                    [pd, a, d, if j + 1 == n { 2.0 } else { 0.0 }, stop]
+                })
                 .collect();
             ReplayTrain {
                 vehicle: v,
@@ -1240,6 +1294,7 @@ pub fn replay(
             .map(|l| (l.id.clone(), l.name.clone()))
             .collect(),
         trains,
+        stops,
         stopped: stopped.as_ref().map(Msg::english),
         stopped_msg: stopped,
     })

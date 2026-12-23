@@ -375,12 +375,17 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
     # Each line gives its vehicle's size, so the map can draw the vehicles to scale.
     assert all(ln["length_m"] > 0 and ln["width_m"] > 0 for ln in doc["lines"])
     assert all(v["slot_out"] is not None for v in doc["vehicles"])
-    # Each vehicle's stops: planned departure, arrival, departure, kind; it served them all and came back.
+    # Each vehicle's stops (planned departure, arrival, departure, kind, stop): it served all and came back.
+    stops = doc["stops"]
+    assert stops and all(s["id"].startswith("road:0:") and s["name"] and len(s["at"]) == 2 for s in stops)
     for v in doc["vehicles"]:
         st = v["st"]
-        assert st and len(st) % 4 == 0
-        assert st[3] == 1 and st[-1] == 2
-        assert all(st[i + 1] >= 0 and st[i + 2] >= st[i + 1] for i in range(0, len(st) - 4, 4))
+        assert st and len(st) % 5 == 0
+        assert st[3] == 1 and st[-2] == 2
+        assert all(st[i + 1] >= 0 and st[i + 2] >= st[i + 1] for i in range(0, len(st) - 5, 5))
+        # Every call names its stop in the table; the first and the last are the first end stop.
+        assert all(0 <= st[i + 4] < len(stops) for i in range(0, len(st), 5))
+        assert st[4] == st[-1] and stops[st[4]]["id"] == "road:0:0"
 
 
 def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:
@@ -410,7 +415,7 @@ def test_the_same_seed_gives_the_same_run(tmp_path: Path) -> None:
 
 def test_the_replay_lists_each_stop_with_its_plan_and_when_it_was_served() -> None:
     from mobsim_worker.jobs.road.service import PlannedStop, TransitVehicle  # noqa: PLC0415
-    from mobsim_worker.jobs.road.sim import replay_stops  # noqa: PLC0415
+    from mobsim_worker.jobs.road.sim import ReplayStops, replay_stops  # noqa: PLC0415
 
     def stop(trip: int, point: int, kind: str, dep: float, first: bool) -> PlannedStop:
         return PlannedStop(trip, point, "S", kind, dep, first, "e_0", 10.0)
@@ -440,6 +445,16 @@ def test_the_replay_lists_each_stop_with_its_plan_and_when_it_was_served() -> No
         {"id": "v1", "tripId": "3:0:end", "started": "1", "ended": "2"},
     ]
     assert replay_stops(v, out) == [25200, 25100, 25200, 1, 25500, 25580, 25601, 0, 26000, -1, -1, 2]
+    # With a stop table, each stop also names its point in the table, the first end stop once for both calls.
+    table = ReplayStops()
+    assert replay_stops(v, out, table) == [
+        *[25200, 25100, 25200, 1, 0],
+        *[25500, 25580, 25601, 0, 1],
+        *[26000, -1, -1, 2, 0],
+    ]
+    assert [s["id"] for s in table.table] == ["road:3:0", "road:3:2"]
+    assert replay_stops(v, out, table)[4::5] == [0, 1, 0]
+    assert len(table.table) == 2
 
 
 def _town_net(tmp: Path) -> Any:

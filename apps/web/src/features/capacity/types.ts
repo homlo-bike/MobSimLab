@@ -139,8 +139,25 @@ export interface RailReplay {
      * where it left the stretch, m.
      */
     via?: Record<number, number[]>;
-    /** Passenger calls, four numbers each: planned departure, arrival, departure (-1: not reached), kind. */
+    /**
+     * Passenger calls: planned departure, arrival, departure (-1: not reached), kind, and the index of the call's
+     * platform in `stops` (-1: not at a platform). Four numbers each, without the platform, in replays made
+     * before `stops` was recorded.
+     */
     st: number[];
+  }[];
+  /**
+   * The platforms the trains call at (absent in replays made before they were recorded): the platform edge id
+   * (the published timetable's stop id), the station's name and group key, the platform label, and where the
+   * middle of the platform is (index in `tracks`, chainage on that track, m).
+   */
+  stops?: {
+    id: string;
+    name: string;
+    group: string;
+    platform?: string;
+    track: number;
+    chainage_m: number;
   }[];
   /** Why the run stopped early, if it did (in English, and as a message for the app language). */
   stopped: string | null;
