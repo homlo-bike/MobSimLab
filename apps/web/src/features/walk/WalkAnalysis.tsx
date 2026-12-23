@@ -9,6 +9,7 @@ import {
   type PopulationSource,
 } from "../noise/population";
 import { buildRailView, loadRailEngine } from "../railways/engine";
+import { useHeldWhileHidden } from "../../shell/usePageVisible";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import { fetchGroundHeights, type HeightFetcher } from "../journey-planner/heights";
@@ -160,22 +161,24 @@ export function WalkAnalysis({
 
   // The railway's stations where they are built (the rail engine places them).
   const railKey = JSON.stringify(railway ?? null);
+  // Not built again for each save made in another tab while this page is in the background: once, when shown.
+  const shownKey = useHeldWhileHidden(railKey);
   useEffect(() => {
     let live = true;
-    if (!railway?.stations.length) {
+    const shown = JSON.parse(shownKey) as Network | null;
+    if (!shown?.stations.length) {
       setRail({ stops: [], lines: [] });
       return;
     }
-    void buildRailView(railway, loadRail)
+    void buildRailView(shown, loadRail)
       .then((view) => {
-        if (live) setRail(railNetwork(railway, view));
+        if (live) setRail(railNetwork(shown, view));
       })
       .catch(() => live && setRail({ stops: [], lines: [] }));
     return () => {
       live = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `railKey` stands for the railway
-  }, [railKey, loadRail]);
+  }, [shownKey, loadRail]);
 
   const streetKey = JSON.stringify(streetLines ?? null);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `streetKey` stands for the street lines

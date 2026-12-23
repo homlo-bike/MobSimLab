@@ -58,6 +58,7 @@ import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
 import { shortTrips } from "./shortTrips";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { useHeldWhileHidden } from "../../shell/usePageVisible";
 import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 const NO_STREET_LINES: readonly StreetLineInput[] = [];
@@ -490,13 +491,15 @@ export function JourneyPlanner({
   // the streets.
   const [tracks, setTracks] = useState<LonLat[][]>([]);
   const railKey = drawnRail && railway?.tracks?.length ? JSON.stringify(railway) : "";
+  // Not built again for each save made in another tab while this page is in the background: once, when shown.
+  const shownKey = useHeldWhileHidden(railKey);
   useEffect(() => {
-    if (!railKey) {
+    if (!shownKey) {
       setTracks([]);
       return;
     }
     let live = true;
-    void buildRailView(JSON.parse(railKey) as Network, loadRail)
+    void buildRailView(JSON.parse(shownKey) as Network, loadRail)
       .then((view) => {
         if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
       })
@@ -504,7 +507,7 @@ export function JourneyPlanner({
     return () => {
       live = false;
     };
-  }, [railKey, loadRail]);
+  }, [shownKey, loadRail]);
   const rideSources: RideSources = useMemo(() => {
     const lines = new Map<string, LineView>();
     streetLines.forEach((l, i) => lines.set(`s${i}:street-${l.name}`, l.view));

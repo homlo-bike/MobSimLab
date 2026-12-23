@@ -16,6 +16,7 @@ import type { LineLoad } from "../capacity/loads";
 import type { CapacityRun as Run } from "../capacity/types";
 import { railLinkLines, trackLayerLines } from "../journey-planner/rides";
 import { buildRailView } from "../railways/engine";
+import { useHeldWhileHidden } from "../../shell/usePageVisible";
 import type { Network } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
@@ -58,10 +59,12 @@ export function PeriodAdvice({
     map && crowdOnMap && railway?.tracks?.length && Object.keys(loads).some((k) => k.startsWith("rail:"))
       ? JSON.stringify(railway)
       : "";
+  // Not built again for each save made in another tab while this page is in the background: once, when shown.
+  const shownKey = useHeldWhileHidden(railKey);
   useEffect(() => {
-    if (!railKey) return;
+    if (!shownKey) return;
     let live = true;
-    void buildRailView(JSON.parse(railKey) as Network)
+    void buildRailView(JSON.parse(shownKey) as Network)
       .then((view) => {
         if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
       })
@@ -69,7 +72,7 @@ export function PeriodAdvice({
     return () => {
       live = false;
     };
-  }, [railKey]);
+  }, [shownKey]);
   const crowd = useMemo(
     () => crowdLinks(loads, places, linkPaths(streets, tracks, places)),
     [loads, places, streets, tracks],
