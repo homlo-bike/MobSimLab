@@ -27,7 +27,6 @@ export const depotsMr = {
   "depot.area": "{area} चौ. मी.",
   "depot.noOutline": "अजून सीमा नाही.",
   "depot.drawOutline": "सीमा काढा",
-  "depot.redrawOutline": "बाह्यरेषा पुन्हा काढा",
   "depot.hint.outline": "कोपऱ्यांवर क्लिक करा; बंद करण्यासाठी पहिल्या कोपऱ्यावर क्लिक करा किंवा Enter दाबा.",
   "depot.hint.zone":
     "विभागाच्या कोपऱ्यांवर क्लिक करा; बंद करण्यासाठी पहिल्या कोपऱ्यावर क्लिक करा किंवा Enter दाबा.",
@@ -41,7 +40,17 @@ export const depotsMr = {
   "depot.gate.both": "प्रवेश आणि निर्गमन",
   "depot.addGate": "जोडा: {kind}",
   "depot.hint.gate": "सीमेवर जिथे दरवाजा रस्त्याला मिळतो तिथे क्लिक करा.",
-  "depot.remove": "काढा",
+  "depot.corner": "कोपरा {n}",
+  "depot.addCorner": "कोपरा जोडा",
+  "depot.removeCorner": "कोपरा काढा",
+  "depot.hint.corners":
+    "कोपरा हलवण्यासाठी तो ओढा, किंवा नवा कोपरा जोडण्यासाठी + ओढा. कोपरा काढण्यासाठी त्यावर डबल-क्लिक करा.",
+  "depot.hint.corner": "नकाशावर जिथे कोपरा {n} जायचा तिथे क्लिक करा, किंवा तो काढण्यासाठी Delete दाबा.",
+  "depot.removeGate": "गेट {n} काढा",
+  "depot.removeZone": "झोन {n} काढा",
+  "depot.about": "याबद्दल: {section}",
+  "depot.accept": "झाले",
+  "depot.discardNew": "टाकून द्या",
   "depot.zones": "विभाग",
   "depot.zoneOutside": "विभाग {n} आगाराच्या सीमेबाहेर जातो: तो पुन्हा काढा किंवा काढून टाका.",
   "depot.zonesNote":

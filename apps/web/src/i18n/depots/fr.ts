@@ -27,7 +27,6 @@ export const depotsFr = {
   "depot.area": "{area} m²",
   "depot.noOutline": "Pas encore de contour.",
   "depot.drawOutline": "Tracer le contour",
-  "depot.redrawOutline": "Redessiner le contour",
   "depot.hint.outline":
     "Cliquez sur les angles ; cliquez sur le premier angle ou appuyez sur Entrée pour fermer.",
   "depot.hint.zone":
@@ -42,7 +41,17 @@ export const depotsFr = {
   "depot.gate.both": "Entrée et sortie",
   "depot.addGate": "Ajouter : {kind}",
   "depot.hint.gate": "Cliquez sur le contour là où le portail rejoint la rue.",
-  "depot.remove": "Supprimer",
+  "depot.corner": "Coin {n}",
+  "depot.addCorner": "Ajouter un coin",
+  "depot.removeCorner": "Supprimer le coin",
+  "depot.hint.corners":
+    "Faites glisser un coin pour le déplacer, ou un + pour en ajouter un. Double-cliquez sur un coin pour le supprimer.",
+  "depot.hint.corner": "Cliquez sur la carte là où va le coin {n}, ou appuyez sur Suppr pour le supprimer.",
+  "depot.removeGate": "Supprimer la porte {n}",
+  "depot.removeZone": "Supprimer la zone {n}",
+  "depot.about": "À propos : {section}",
+  "depot.accept": "Terminé",
+  "depot.discardNew": "Abandonner",
   "depot.zones": "Zones",
   "depot.zoneOutside": "La zone {n} dépasse le contour du dépôt : redessinez-la ou supprimez-la.",
   "depot.zonesNote":

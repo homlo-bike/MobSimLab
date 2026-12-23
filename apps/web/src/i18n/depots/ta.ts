@@ -27,7 +27,6 @@ export const depotsTa = {
   "depot.area": "{area} ச.மீ.",
   "depot.noOutline": "இன்னும் எல்லை இல்லை.",
   "depot.drawOutline": "எல்லையை வரை",
-  "depot.redrawOutline": "வெளிக்கோட்டை மீண்டும் வரை",
   "depot.hint.outline": "மூலைகளைச் சொடுக்கவும்; மூட முதல் மூலையைச் சொடுக்கவும் அல்லது Enter அழுத்தவும்.",
   "depot.hint.zone":
     "மண்டலத்தின் மூலைகளைச் சொடுக்கவும்; மூட முதல் மூலையைச் சொடுக்கவும் அல்லது Enter அழுத்தவும்.",
@@ -42,7 +41,18 @@ export const depotsTa = {
   "depot.gate.both": "நுழைவும் வெளியேற்றமும்",
   "depot.addGate": "சேர்: {kind}",
   "depot.hint.gate": "வாயில் தெருவைச் சந்திக்கும் இடத்தில் எல்லையைச் சொடுக்கவும்.",
-  "depot.remove": "நீக்கு",
+  "depot.corner": "மூலை {n}",
+  "depot.addCorner": "மூலையைச் சேர்",
+  "depot.removeCorner": "மூலையை நீக்கு",
+  "depot.hint.corners":
+    "மூலையை நகர்த்த அதை இழுக்கவும், அல்லது புதிய மூலையைச் சேர்க்க + ஐ இழுக்கவும். மூலையை நீக்க அதை இருமுறை சொடுக்கவும்.",
+  "depot.hint.corner":
+    "மூலை {n} செல்ல வேண்டிய இடத்தில் வரைபடத்தில் சொடுக்கவும், அல்லது நீக்க Delete அழுத்தவும்.",
+  "depot.removeGate": "வாயில் {n} ஐ நீக்கு",
+  "depot.removeZone": "மண்டலம் {n} ஐ நீக்கு",
+  "depot.about": "பற்றி: {section}",
+  "depot.accept": "முடிந்தது",
+  "depot.discardNew": "நிராகரி",
   "depot.zones": "மண்டலங்கள்",
   "depot.zoneOutside": "மண்டலம் {n} பணிமனை எல்லைக்கு வெளியே செல்கிறது: மீண்டும் வரையவும் அல்லது அகற்றவும்.",
   "depot.zonesNote":

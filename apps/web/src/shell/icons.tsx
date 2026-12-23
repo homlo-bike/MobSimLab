@@ -429,3 +429,70 @@ export const StopIcon = (p: P) => (
     <rect x="6" y="6" width="12" height="12" rx="1.5" />
   </Icon>
 );
+
+/* Depot gates (features/depots): a gate on the outline with the way vehicles go through it. */
+export const GateInIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M14 4h5v16h-5M3 12h10m-3-3 3 3-3 3" />
+  </Icon>
+);
+export const GateOutIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M10 4H5v16h5M11 12h10m-3-3 3 3-3 3" />
+  </Icon>
+);
+export const GateBothIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M12 3v4m0 10v4M3 9h18m-3-3 3 3-3 3M21 15H3m3-3-3 3 3 3" />
+  </Icon>
+);
+export const CopyIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="8" y="8" width="12" height="12" rx="2" />
+    <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+  </Icon>
+);
+export const MoveIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" />
+  </Icon>
+);
+export const CheckIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7" />
+  </Icon>
+);
+/** The whole area as one zone: a shape filled to its edges. */
+export const WholeAreaIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 18 9 6l8 3 3 9z" />
+    <path d="M8 15l3-6M11 16l4-6M15 16l2-5" />
+  </Icon>
+);
+/** Lay out automatically: a grid of bays. */
+export const LayoutIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="3" y="4" width="18" height="16" rx="1.5" />
+    <path d="M3 12h18M8 4v8m5-8v8m5-8v8M8 12v8m5-8v8m5-8v8" />
+  </Icon>
+);
+/** Size to a fleet: a measuring frame. */
+export const RulerIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 17 17 3l4 4L7 21zM7 13l2 2m1-5 2 2m1-5 2 2" />
+  </Icon>
+);
+/** A bay angle: two lines meeting at an angle. */
+export const AngleIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 20h16M4 20 15 5M9 20a6 6 0 0 0-1.5-4.4" />
+  </Icon>
+);
+/** Vehicles one behind another in a lane. */
+export const LaneIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="3" y="9" width="7" height="6" rx="1" />
+    <rect x="14" y="9" width="7" height="6" rx="1" />
+    <path d="M3 5h18M3 19h18" />
+  </Icon>
+);

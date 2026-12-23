@@ -27,7 +27,6 @@ export const depotsDe = {
   "depot.area": "{area} m²",
   "depot.noOutline": "Noch kein Umriss.",
   "depot.drawOutline": "Umriss zeichnen",
-  "depot.redrawOutline": "Umriss neu zeichnen",
   "depot.hint.outline": "Ecken anklicken; zum Schließen die erste Ecke anklicken oder Enter drücken.",
   "depot.hint.zone": "Ecken der Zone anklicken; zum Schließen die erste Ecke anklicken oder Enter drücken.",
   "depot.finish": "Fertig",
@@ -41,7 +40,18 @@ export const depotsDe = {
   "depot.gate.both": "Ein- und Ausfahrt",
   "depot.addGate": "Hinzufügen: {kind}",
   "depot.hint.gate": "Auf den Umriss klicken, wo das Tor auf die Straße trifft.",
-  "depot.remove": "Entfernen",
+  "depot.corner": "Ecke {n}",
+  "depot.addCorner": "Ecke hinzufügen",
+  "depot.removeCorner": "Ecke entfernen",
+  "depot.hint.corners":
+    "Ziehen Sie eine Ecke, um sie zu verschieben, oder ein +, um eine hinzuzufügen. Doppelklicken Sie auf eine Ecke, um sie zu entfernen.",
+  "depot.hint.corner":
+    "Klicken Sie auf die Karte, wohin Ecke {n} soll, oder drücken Sie Entf, um sie zu entfernen.",
+  "depot.removeGate": "Tor {n} entfernen",
+  "depot.removeZone": "Zone {n} entfernen",
+  "depot.about": "Info: {section}",
+  "depot.accept": "Fertig",
+  "depot.discardNew": "Verwerfen",
   "depot.zones": "Zonen",
   "depot.zoneOutside":
     "Zone {n} reicht über den Umriss des Betriebshofs hinaus: neu zeichnen oder entfernen.",

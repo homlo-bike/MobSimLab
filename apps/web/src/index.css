@@ -720,3 +720,9 @@ html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
     font-size: max(16px, 1em);
   }
 }
+
+/* The depot outline's corner handles on the map (features/depots/useOutlineCorners.ts): a ring when reached with Tab. */
+.depot-corner:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}

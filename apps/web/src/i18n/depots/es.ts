@@ -27,7 +27,6 @@ export const depotsEs = {
   "depot.area": "{area} m²",
   "depot.noOutline": "Aún no hay contorno.",
   "depot.drawOutline": "Dibujar el contorno",
-  "depot.redrawOutline": "Redibujar contorno",
   "depot.hint.outline":
     "Haga clic en las esquinas; haga clic en la primera esquina o pulse Intro para cerrar.",
   "depot.hint.zone":
@@ -42,7 +41,17 @@ export const depotsEs = {
   "depot.gate.both": "Entrada y salida",
   "depot.addGate": "Añadir: {kind}",
   "depot.hint.gate": "Haga clic en el contorno donde la puerta da a la calle.",
-  "depot.remove": "Quitar",
+  "depot.corner": "Esquina {n}",
+  "depot.addCorner": "Añadir una esquina",
+  "depot.removeCorner": "Quitar esquina",
+  "depot.hint.corners":
+    "Arrastre una esquina para moverla, o un + para añadir una. Haga doble clic en una esquina para quitarla.",
+  "depot.hint.corner": "Haga clic en el mapa donde va la esquina {n}, o pulse Supr para quitarla.",
+  "depot.removeGate": "Quitar puerta {n}",
+  "depot.removeZone": "Quitar zona {n}",
+  "depot.about": "Acerca de: {section}",
+  "depot.accept": "Hecho",
+  "depot.discardNew": "Descartar",
   "depot.zones": "Zonas",
   "depot.zoneOutside": "La zona {n} sale del contorno de la cochera: dibújela de nuevo o quítela.",
   "depot.zonesNote":

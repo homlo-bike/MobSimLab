@@ -16,6 +16,7 @@ import {
   scaledOutline,
   snapToRing,
   toXY,
+  withCornerEdit,
   withOutline,
   zonesOutside,
 } from "../src/features/depots/model";
@@ -25,6 +26,37 @@ import { storageLabels, storageRole, trainsThatFit } from "../src/features/railw
 import type { Network, RailView, Track } from "../src/features/railways/types";
 
 afterEach(cleanup);
+
+/** Map markers as elements in the page, with their drag handlers kept so a test can drag them. */
+const markers: { el: HTMLElement; at: [number, number]; on: Map<string, () => void> }[] = [];
+vi.mock("maplibre-gl", () => ({
+  Marker: class {
+    m: { el: HTMLElement; at: [number, number]; on: Map<string, () => void> };
+    constructor({ element }: { element: HTMLElement }) {
+      this.m = { el: element, at: [0, 0], on: new Map() };
+    }
+    setLngLat(p: [number, number]) {
+      this.m.at = p;
+      return this;
+    }
+    addTo() {
+      document.body.appendChild(this.m.el);
+      markers.push(this.m);
+      return this;
+    }
+    on(t: string, f: () => void) {
+      this.m.on.set(t, f);
+      return this;
+    }
+    getLngLat() {
+      return { lng: this.m.at[0], lat: this.m.at[1] };
+    }
+    remove() {
+      this.m.el.remove();
+      markers.splice(markers.indexOf(this.m), 1);
+    }
+  },
+}));
 
 vi.mock("../src/features/depots/mapLayers", () => ({
   DEPOT_LAYERS: { slots: "depots-slots" },
@@ -319,6 +351,130 @@ describe("Depot tool", () => {
     expect(engine.generate).toHaveBeenLastCalledWith(
       expect.objectContaining({ boundary: shrunk.boundary, layout: null }),
     );
+  });
+
+  it("edits the outline's corners on the map instead of drawing it again", async () => {
+    const engine = fakeEngine();
+    const { map, handlers } = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={engine} map={map} docs={docs} />);
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    const click = (lng: number, lat: number) =>
+      act(() => handlers.get("click")!({ lngLat: { lng, lat }, point: { x: 0, y: 0 } }));
+    for (const [lng, lat] of RING) click(lng, lat);
+    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add: Entrance" }));
+    click(7.4108, 43.7299);
+    const depot = () => docs.at(-1)!.depots[0]!;
+    // No "Redraw outline": a corner and a + in the middle of each edge.
+    expect(screen.queryByRole("button", { name: /Redraw/ })).toBeNull();
+    expect(screen.getAllByRole("button", { name: /^Corner \d$/ })).toHaveLength(4);
+    expect(screen.getAllByRole("button", { name: "Add a corner" })).toHaveLength(4);
+
+    // Drag corner 3: the gate stays on the bottom edge, where it was.
+    const corner3 = markers.find((m) => m.el.getAttribute("aria-label") === "Corner 3")!;
+    corner3.at = [7.412, 43.7312];
+    act(() => corner3.on.get("dragend")!());
+    expect(depot().boundary[2]).toEqual([7.412, 43.7312]);
+    expect(depot().gates[0]!.lonlat[1]).toBeCloseTo(43.73, 6);
+
+    // Without dragging: pick corner 2, then click the map where it goes.
+    fireEvent.click(screen.getByRole("button", { name: "Corner 2" }));
+    expect(screen.getByRole("button", { name: "Corner 2" }).getAttribute("aria-pressed")).toBe("true");
+    click(7.4117, 43.7301);
+    expect(depot().boundary[1]).toEqual([7.4117, 43.7301]);
+
+    // A + adds a corner in the middle of its edge, picked; Delete removes it again.
+    fireEvent.click(screen.getAllByRole("button", { name: "Add a corner" })[3]!);
+    expect(depot().boundary).toHaveLength(5);
+    expect(screen.getByRole("button", { name: "Corner 5" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Remove corner" }));
+    expect(depot().boundary).toHaveLength(4);
+    // A double-click or Delete on a corner removes it; three corners stay.
+    fireEvent.doubleClick(screen.getByRole("button", { name: "Corner 4" }));
+    expect(depot().boundary).toHaveLength(3);
+    fireEvent.keyDown(screen.getByRole("button", { name: "Corner 1" }), { key: "Delete" });
+    expect(depot().boundary).toHaveLength(3);
+  });
+
+  it("saves the depot's name once typing pauses or the field is left, not on every key", async () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={engine} map={map} docs={docs} />);
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    const saved = docs.length;
+    const field = screen.getByRole("textbox", { name: "Name" });
+    expect(field.getAttribute("autocomplete")).toBe("off");
+    for (const v of ["N", "No", "Nor", "Nort", "North"]) fireEvent.change(field, { target: { value: v } });
+    expect(docs.length).toBe(saved);
+    expect((field as HTMLInputElement).value).toBe("North");
+    fireEvent.blur(field);
+    expect(docs.length).toBe(saved + 1);
+    expect(docs.at(-1)!.depots[0]!.name).toBe("North");
+    fireEvent.change(field, { target: { value: "North yard" } });
+    await waitFor(() => expect(docs.at(-1)!.depots[0]!.name).toBe("North yard"));
+  });
+
+  it("hides the list while a depot is open, and goes back to it keeping or undoing the changes", async () => {
+    const engine = fakeEngine();
+    const { map, handlers } = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={engine} map={map} docs={docs} />);
+    const click = (lng: number, lat: number) =>
+      act(() => handlers.get("click")!({ lngLat: { lng, lat }, point: { x: 0, y: 0 } }));
+    // A new depot, discarded: it is removed, and the list is back.
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    expect(screen.queryByRole("button", { name: "New depot" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(docs.at(-1)!.depots).toHaveLength(0);
+    // A new depot drawn and kept with Done.
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    for (const [lng, lat] of RING) click(lng, lat);
+    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(docs.at(-1)!.depots[0]!.boundary).toEqual(RING);
+    const name = docs.at(-1)!.depots[0]!.name;
+    // Opened again and changed, then Cancel: it is as it was.
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(name) }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "Changed" } });
+    fireEvent.blur(screen.getByRole("textbox", { name: "Name" }));
+    fireEvent.doubleClick(screen.getByRole("button", { name: "Corner 4" }));
+    expect(docs.at(-1)!.depots[0]!.boundary).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(docs.at(-1)!.depots[0]).toMatchObject({ name, boundary: RING });
+    expect(screen.getByRole("button", { name: "New depot" })).toBeTruthy();
+  });
+
+  it("keeps each gate on its own edge when a corner is moved, added or removed", () => {
+    const d: SavedDepot = {
+      ...newDepot("D"),
+      boundary: RING,
+      gates: [
+        { id: "a", kind: "entrance", lonlat: [7.4105, 43.73] },
+        { id: "b", kind: "exit", lonlat: [7.4115, 43.7305] },
+      ],
+    };
+    // Corner 2 moved far east: gate b stays half way up the right edge, gate a at a third of the bottom edge.
+    const moved = withCornerEdit(d, { kind: "move", i: 1, to: [7.413, 43.73] });
+    expect(moved.gates[1]!.lonlat[0]).toBeCloseTo((7.413 + 7.4115) / 2, 7);
+    expect(moved.gates[1]!.lonlat[1]).toBeCloseTo(43.7305, 7);
+    expect(moved.gates[0]!.lonlat[0]).toBeCloseTo(7.41 + (7.413 - 7.41) / 3, 7);
+    // A corner added on the bottom edge, pulled down: gate a goes onto the nearer of the two new edges.
+    const added = withCornerEdit(d, { kind: "add", i: 0, to: [7.4107, 43.7298] });
+    expect(added.boundary).toHaveLength(5);
+    expect(snapToRing(added.boundary, added.gates[0]!.lonlat)).toEqual(added.gates[0]!.lonlat);
+    expect(added.gates[1]!.lonlat[1]).toBeCloseTo(43.7305, 7);
+    // Corner 2 removed: both gates end on the new diagonal from corner 1 to corner 3.
+    const removed = withCornerEdit(d, { kind: "remove", i: 1 });
+    expect(removed.boundary).toEqual([RING[0], RING[2], RING[3]]);
+    for (const g of removed.gates) {
+      const [x, y] = toXY(RING[0]!, g.lonlat);
+      const [ex, ey] = toXY(RING[0]!, RING[2]!);
+      expect(Math.abs(x * ey - y * ex) / Math.hypot(ex, ey)).toBeLessThan(0.01);
+    }
+    // Never below three corners.
+    expect(withCornerEdit(removed, { kind: "remove", i: 0 })).toBe(removed);
   });
 
   it("scales an outline about its centre to an area", () => {
