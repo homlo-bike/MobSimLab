@@ -1,7 +1,7 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { activeLanguage, tNow, useI18n } from "../../i18n/i18n";
+import { tNow, useI18n } from "../../i18n/i18n";
 import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
@@ -10,9 +10,6 @@ import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
   beforeLanes,
-  closedBySetups,
-  keepRoutedLegs,
-  lineBounds,
   lineTiles,
   routeKey,
   type RouteSurroundings,
@@ -20,7 +17,6 @@ import {
   type SavedStreetLine,
   unroutedParts,
 } from "./saved";
-import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
 import { type LaneEngineLoader, loadLaneEngine } from "../street-setup/lanes";
 
 import type { StreetLineInput } from "../journey-planner/network";
@@ -34,7 +30,6 @@ import {
   buildOf,
   EMPTY_VIEW,
   HINTS,
-  MAIN_BATCH,
   NO_DEPOTS,
   NO_JUNCTIONS,
   NO_LINES,
@@ -50,13 +45,14 @@ import { depotProblem, useStreetDepots } from "./useStreetDepots";
 import { useStreetStops } from "./useStreetStops";
 import { useStreetPicking } from "./useStreetPicking";
 import { useStreetSaving } from "./useStreetSaving";
+import { useStreetRoute } from "./useStreetRoute";
+import { useStreetSurroundings } from "./useStreetSurroundings";
 import type {
   CorridorTiles,
   DelayShares,
   DepotTripView,
   EngineLoader,
   JunctionTiming,
-  JunctionWaits,
   LineView,
   RoutingRules,
   StreetEngine,
@@ -64,7 +60,6 @@ import type {
   VehicleProfile,
 } from "./types";
 import { nearestTerminal } from "./summary";
-import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine, type ConsoleKind, useMessageConsole } from "../../shell/messageConsole";
 import { useCursorOwner } from "../../map/mapCursor";
 
@@ -368,190 +363,38 @@ export function StreetLineEditor({
     else setTool(t);
   }, []);
 
-  /**
-   * Gives the engine the saved line, in order, with its names and depot: the route is worked out again. Output:
-   * whether the engine numbered the points as the saved route shown (1, 2, 3…), so a change can follow.
-   */
-  const hydrate = useCallback(
-    (e: StreetEngine): boolean => {
-      hydrated.current = true;
-      setAsSaved(false);
-      const saved = savedRoute0;
-      if (!saved) return true;
-      let v = e.view();
-      saved.points.forEach((p, i) => {
-        v = e.insertPoint(i, p.lonlat, p.kind);
-        const id = v.points[i]?.id;
-        if (id !== undefined && p.name) v = e.setName(id, p.name);
-        if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
-      });
-      if (saved.depot) v = e.setDepot(saved.depot);
-      else if (gatesNow.current && gatesNow.current !== "gone") {
-        const g = JSON.parse(gatesNow.current) as ReturnType<typeof depotGates>;
-        v = e.setDepotGates(g.exits, g.entrances);
-        applied.current.gates = gatesNow.current;
-      }
-      return v.points.every((p, i) => p.id === i + 1);
-    },
-    // The saved line is the one the editor opened with.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved line is the one the editor opened with
-    [],
-  );
-
-  /**
-   * Applies `f` to the engine and shows the line it gives. `edit`: a change the planner makes (a saved line
-   * shown as saved goes to the engine first); otherwise a setting the engine keeps, while a saved route shown
-   * stays as it is.
-   */
-  const run = useCallback(
-    (f: (e: StreetEngine) => LineView, edit = true) => {
-      const e = engine.current;
-      if (!e) return;
-      // The saved line is not in the engine yet (its streets have not loaded): it stays shown as saved.
-      if (pending.current && pending.current.points.length > 0) {
-        if (edit) setNote(tNow("street.waitingForStreets"), "system");
-        else f(e);
-        return;
-      }
-      try {
-        if (!hydrated.current) {
-          if (!edit) {
-            f(e);
-            return;
-          }
-          if (!hydrate(e)) {
-            // The engine numbered the points otherwise: show the line it routed; the change is not applied.
-            setView(e.view());
-            setRoutedAround({ ...applied.current });
-            return;
-          }
-        }
-        setView(f(e));
-        // A change shows the line as the engine routes it now, no longer as saved.
-        if (edit) setAsSaved(false);
-        setRoutedAround({ ...applied.current });
-        setError(null);
-      } catch (err) {
-        setError(engineErrorText(err));
-      }
-    },
-    [hydrate, setNote],
-  );
-
-  useEffect(() => {
-    let alive = true;
-    loadEngine()
-      .then((e) => {
-        if (!alive) return e.dispose();
-        // Streets, and the stops named after them, in the page's language where OSM has it (name:en).
-        e.setLanguage?.(activeLanguage());
-        engine.current = e;
-        const saved = pending.current ?? opened.current;
-        const p = saved?.profile ?? e.defaultProfile("bus");
-        const r = { ...e.defaultRules(), ...saved?.rules, ...projectRulesNow.current };
-        e.setSettings(p, r);
-        setProfile(p);
-        setRules(r);
-        setStatus(null);
-      })
-      .catch((err) => setError(tNow("street.engineFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-      engine.current?.dispose();
-      engine.current = null;
-    };
-  }, [loadEngine]);
-
-  // A saved line the planner picks opens with the map on it, close enough for its streets to load.
-  const frameNow = useRef(frame);
-  const framedNow = useRef(onFramed);
-  framedNow.current = onFramed;
-  useEffect(() => {
-    const saved = pending.current;
-    const b = saved && lineBounds(saved);
-    if (!map || !b || !frameNow.current) return;
-    map.fitBounds(
-      [
-        [b[0], b[1]],
-        [b[2], b[3]],
-      ],
-      { padding: 60, duration: 0, maxZoom: 16 },
-    );
-    if (map.getZoom() < MIN_LOAD_ZOOM)
-      map.jumpTo({ center: saved.points[0]?.lonlat ?? saved.depot!, zoom: MIN_LOAD_ZOOM });
-    framedNow.current?.();
-  }, [map]);
-
-  // Once streets have loaded, route the saved points again, in order, with their kinds, names and depot.
-  // Only once every street under the line has loaded: a point is placed on the nearest street there is, so with
-  // some areas not loaded it moved to another street, up to 140 m, and the line was saved so (B100).
-  useEffect(() => {
-    const saved = pending.current;
-    if (!ready || !lineLoaded || !saved || !engine.current) return;
-    pending.current = null;
-    setWaiting(false);
-    run((e) => {
-      let v = e.view();
-      saved.points.forEach((p, i) => {
-        v = e.insertPoint(i, p.lonlat, p.kind);
-        const id = v.points[i]?.id;
-        if (id !== undefined && p.name) {
-          named.current.set(id, p.name);
-          v = e.setName(id, p.name);
-        }
-        if (id !== undefined && p.features?.length) {
-          const f = p.features;
-          setStopFeatures((m) => ({ ...m, [id]: f }));
-        }
-        if (id !== undefined && p.loading_areas) {
-          const n = p.loading_areas;
-          setStopAreas((m) => ({ ...m, [id]: n }));
-        }
-        const b = buildOf(p);
-        if (id !== undefined && b) setStopBuild((m) => ({ ...m, [id]: b }));
-        if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
-      });
-      if (saved.depot) v = e.setDepot(saved.depot);
-      const idAt = (i: number | undefined) => (i === undefined ? undefined : v.points[i]?.id);
-      setDepotStops({ out: idAt(saved.depotStops.out), in: idAt(saved.depotStops.in) });
-      // A leg whose streets are still missing keeps the route it was saved with, not a dashed straight line.
-      return keepRoutedLegs(v, saved.view);
-    });
-  }, [ready, lineLoaded, run]);
-
-  // A saved route out of date because the GIS tab's street layouts now close streets it drives along (the
-  // planner chose "Save anyway" there), or closed them when it was saved: once its streets have loaded it is
-  // routed again, so the closed legs show their warnings and the way they went as red dashes, and the route is
-  // saved. Any other out-of-date route stays shown as saved, with its notice, until the planner recalculates it.
-  const closuresChecked = useRef(false);
-  useEffect(() => {
-    const e = engine.current;
-    if (!ready || !lineLoaded || !savedStale || hydrated.current || closuresChecked.current || !e) return;
-    closuresChecked.current = true;
-    try {
-      if (!hydrate(e)) {
-        setView(e.view());
-        setRoutedAround({ ...applied.current });
-        return;
-      }
-      const v = e.view();
-      // Routed again when the layouts close its streets now, or closed them when it was saved (a layout
-      // undone since: the detour it was saved with is gone).
-      if (closedBySetups(v) || (savedRoute0 && closedBySetups(savedRoute0.view))) {
-        setView(v);
-        setRoutedAround({ ...applied.current });
-      } else {
-        // Nothing closed: the engine forgets the line again, so streets that load later do not route it
-        // and save it (only float noise would change), and the saved route stays shown as saved.
-        e.clear();
-        hydrated.current = false;
-        setAsSaved(true);
-      }
-    } catch (err) {
-      setError(engineErrorText(err));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved line is the one the editor opened with
-  }, [ready, lineLoaded, savedStale, hydrate]);
+  // The engine: loading it, giving it the saved line, applying each change, and routing a saved line again.
+  const { run } = useStreetRoute({
+    map,
+    loadEngine,
+    frame,
+    onFramed,
+    engine,
+    savedRoute0,
+    hydrated,
+    pending,
+    opened,
+    named,
+    projectRulesNow,
+    gatesNow,
+    applied,
+    ready,
+    lineLoaded,
+    savedStale,
+    setNote,
+    setAsSaved,
+    setView,
+    setRoutedAround,
+    setError,
+    setProfile,
+    setRules,
+    setStatus,
+    setWaiting,
+    setStopFeatures,
+    setStopAreas,
+    setStopBuild,
+    setDepotStops,
+  });
 
   // The line's depot: a shared depot's gates, the dead runs from each depot, and the choice with Auto.
   const deadRuns = useStreetDepots({
@@ -574,166 +417,33 @@ export function StreetLineEditor({
     pickDepot,
   });
 
-  // Street setups from the GIS tab: bus lanes and separation change running times and checks.
-  useEffect(() => {
-    if (!profile) return;
-    applied.current.setups = setupsJson;
-    run((e) => e.setStreetSetups(JSON.parse(setupsJson) as StreetSetup[]), false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
-  }, [setupsJson, profile !== null, run]);
-
-  // The project's delays in traffic: running times on main roads and in painted bus lanes.
-  useEffect(() => {
-    if (!profile || !delaysJson) return;
-    applied.current.delays = delaysJson;
-    run(
-      (e) => (e.setDelayShares ? e.setDelayShares(JSON.parse(delaysJson) as DelayShares) : e.view()),
-      false,
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
-  }, [delaysJson, profile !== null, run]);
-
-  // Junctions from the GIS tab and the waits at them: lights, stop signs and zebras on the line add to its times.
-  useEffect(() => {
-    if (!profile || !junctionsKey) return;
-    applied.current.junctions = junctionsKey;
-    run((e) => {
-      if (e.setJunctionWaits) e.setJunctionWaits(JSON.parse(waitsJson) as JunctionWaits);
-      return e.setJunctions ? e.setJunctions(JSON.parse(junctionsJson) as JunctionSetup[]) : e.view();
-    }, false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
-  }, [junctionsKey, profile !== null, run]);
-
-  // Streets: load the tiles on screen whenever the map stops moving, then rebuild once per batch.
-  const tiles = useRef(new Set<string>());
-  // The tiles under a saved line, loaded with the first view whatever the zoom: routing it again needs all of
-  // its streets, not only those on screen.
-  const lineTileKeys = useRef<string[]>(initial ? lineTiles(initial) : []);
-  const [zoomedOut, setZoomedOut] = useState(false);
-  useEffect(() => {
-    if (!map || !profile) return;
-    let busy = false;
-    let again = false;
-    let stopped = false;
-    // Corridor tiles still to load in the background; `light` for the tiles of Full polygons, of which only the
-    // main roads are wanted until the map shows them.
-    let mainQueue: { key: string; light: boolean }[] | null = null;
-    const lightDone = new Set<string>();
-    const load = async () => {
-      const e = engine.current;
-      if (!e || stopped) return;
-      if (busy) {
-        again = true;
-        return;
-      }
-      const tooFar = map.getZoom() < MIN_LOAD_ZOOM;
-      setZoomedOut(tooFar);
-      const line = lineTileKeys.current;
-      lineTileKeys.current = [];
-      const b = map.getBounds();
-      const onScreen = tooFar
-        ? []
-        : tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]).map(([x, y]) => `${x}/${y}`);
-      // Then, a batch at a time, the light tiles of the corridors drawn at "Main roads and railways only" and the
-      // main roads of the towns between them.
-      if (mainQueue === null) {
-        busy = true;
-        const c = await fetchMain();
-        mainQueue = [
-          ...c.main.map((key) => ({ key, light: false })),
-          ...c.full.map((key) => ({ key, light: true })),
-        ];
-        busy = false;
-        if (stopped || engine.current !== e) return;
-      }
-      const near = [...new Set([...line, ...onScreen])].filter((k) => !tiles.current.has(k));
-      const pending = (t: { key: string; light: boolean }) =>
-        !tiles.current.has(t.key) && !near.includes(t.key) && !(t.light && lightDone.has(t.key));
-      const corridor = mainQueue.filter(pending).slice(0, MAIN_BATCH);
-      mainQueue = mainQueue.filter((t) => pending(t) && !corridor.includes(t));
-      const want = [...near.map((key) => ({ key, light: false })), ...corridor];
-      if (mainQueue.length) again = true;
-      if (!want.length) {
-        if (again) {
-          again = false;
-          void load();
-        }
-        return;
-      }
-      busy = true;
-      const done = (t: { key: string; light: boolean }) => (t.light ? lightDone : tiles.current);
-      want.forEach((t) => done(t).add(t.key));
-      // The count of areas loaded so far, so a slow load shows it is moving rather than stuck.
-      let arrived = 0;
-      const progress = () => setStatus(`${tNow("street.loading")} ${arrived}/${want.length}`);
-      progress();
-      setStatusFailed(false);
-      const got = await Promise.allSettled(
-        want.map((t) => {
-          const [x, y] = t.key.split("/").map(Number);
-          const p = t.light ? fetchTile(x!, y!, true) : fetchTile(x!, y!);
-          return p.finally(() => {
-            arrived++;
-            if (!stopped) progress();
-          });
-        }),
-      );
-      busy = false;
-      if (stopped || engine.current !== e) {
-        want.forEach((t) => done(t).delete(t.key));
-        return;
-      }
-      let added = 0;
-      let failed = 0;
-      let reason: string | null = null;
-      got.forEach((r, i) => {
-        try {
-          if (r.status === "rejected") throw r.reason;
-          e.addOsm(r.value);
-          added++;
-        } catch (err) {
-          done(want[i]!).delete(want[i]!.key);
-          failed++;
-          reason ??= err instanceof Error ? err.message : null;
-        }
-      });
-      if (added) run((eng) => keepRoutedLegs(eng.rebuild(), initial?.view), false);
-      setReady(e.ready());
-      setLineLoaded(allLineTiles.current.every((k) => tiles.current.has(k)));
-      setStatus(failed ? `${reason ?? tNow("rail.streetsFailed")} ${tNow("rail.moveMap")}` : null);
-      setStatusFailed(failed > 0);
-      if (again) {
-        again = false;
-        void load();
-      }
-    };
-    const onMove = () => void load();
-    map.on("moveend", onMove);
-    void load();
-    return () => {
-      stopped = true;
-      map.off("moveend", onMove);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the tiles load per map and once the profile exists; `initial` is the line the editor opened with
-  }, [map, profile !== null, fetchTile, fetchMain, run]);
-
-  // Level crossings: from the railway tool's drawing, with the service its topology assumes.
-  useEffect(() => {
-    if (!profile) return;
-    applied.current.crossings = crossingsKey;
-    run((e) => e.setLevelCrossings(topologyText, ""), false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
-  }, [profile !== null, topologyText, crossingsKey, run]);
-
-  // The project's street rules, again whenever they change in the project preferences.
-  useEffect(() => {
-    if (!profile || !rules) return;
-    const r = { ...rules, ...(JSON.parse(projectRulesKey) as ProjectRules) };
-    if (JSON.stringify(r) === JSON.stringify(rules)) return;
-    setRules(r);
-    run((e) => e.setSettings(profile, r), false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the project's rules change; the effect itself sets `rules`
-  }, [projectRulesKey, profile !== null, rules !== null, run]);
+  // What the route runs through: the street tiles, the GIS tab's setups and junctions, the delays in traffic,
+  // the level crossings and the project's rules.
+  const zoomedOut = useStreetSurroundings({
+    map,
+    engine,
+    run,
+    initial,
+    fetchTile,
+    fetchMain,
+    applied,
+    allLineTiles,
+    profile,
+    rules,
+    setupsJson,
+    delaysJson,
+    junctionsKey,
+    junctionsJson,
+    waitsJson,
+    topologyText,
+    crossingsKey,
+    projectRulesKey,
+    setReady,
+    setLineLoaded,
+    setStatus,
+    setStatusFailed,
+    setRules,
+  });
 
   const color = lineColor ?? (profile ? MODES[profile.mode].color : MODES.bus.color);
   const lineChanged = useRef(onLineChange);
