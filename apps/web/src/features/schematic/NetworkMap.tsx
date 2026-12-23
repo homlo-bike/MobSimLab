@@ -417,6 +417,7 @@ export function NetworkMap({
     drawn.map((x) => x.pts),
     fixedLabels,
     nameSize,
+    [0, 52, width, drawH],
   );
   const sel = selected !== null && shown.has(selected) ? selected : null;
   const shownLine = lineSel ? (lines.find((l) => l.id === lineSel.id) ?? null) : null;

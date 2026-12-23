@@ -1216,6 +1216,8 @@ export const editorsNl = {
   "schematic.row.level": "Ligt",
   "schematic.row.elevationLoading": "Maaiveldhoogtes laden…",
   "schematic.row.elevationNone": "Maaiveldhoogtes zijn hier niet beschikbaar.",
+  "schematic.row.elevationWater":
+    "De lijn vaart de hele weg over water, dus er is geen maaiveld om te tonen.",
   "schematic.timeNote":
     "Minuten boven de lijn: geschatte rijtijd tussen haltes, zonder de tijd bij de halte.",
   "schematic.openStrip": "Lijnfilm van {line} openen",

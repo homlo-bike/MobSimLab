@@ -1198,6 +1198,7 @@ export const editorsHa = {
   "schematic.row.level": "Mataki",
   "schematic.row.elevationLoading": "Ana loda tsayin ƙasa…",
   "schematic.row.elevationNone": "Babu tsayin ƙasa a nan.",
+  "schematic.row.elevationWater": "Layin yana tafiya a kan ruwa gaba ɗaya, don haka babu ƙasa da za a nuna.",
   "schematic.timeNote":
     "Mintuna a saman layi: kimanin lokacin tuƙi tsakanin tashoshi, ba tare da lokacin tsayawa ba.",
   "schematic.openStrip": "Buɗe taswirar layin {line}",

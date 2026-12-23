@@ -303,6 +303,13 @@ export interface PluginLineInput {
   directions: { stop: number; run_s: number; dwell_s: number }[][];
   /** Time between departures, seconds (all day; continuous gondolas use at least 60 s, ADR-0037 §5). */
   headwayS: number;
+  /**
+   * The way the line runs from each stop of the first direction to the next, in that order (a ferry's legs
+   * round breakwaters and headlands). Absent: straight lines between stops (cable cars).
+   */
+  legPaths?: [number, number][][];
+  /** Time a vehicle lies at the two ends per round trip, seconds, besides the dwell at each stop. */
+  layoverS?: number;
 }
 
 /**

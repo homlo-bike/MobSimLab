@@ -1222,6 +1222,7 @@ export const editorsAr = {
   "schematic.row.level": "المستوى",
   "schematic.row.elevationLoading": "جارٍ تحميل ارتفاعات الأرض…",
   "schematic.row.elevationNone": "ارتفاعات الأرض غير متاحة هنا.",
+  "schematic.row.elevationWater": "يسير الخط على الماء طوال الطريق، فلا أرض لعرضها.",
   "schematic.timeNote": "الدقائق فوق الخط: زمن القيادة المقدَّر بين المحطات دون زمن التوقف.",
   "schematic.openStrip": "افتح المخطط الشريطي للخط {line}",
   "schematic.popup.stops": "نقاط التوقف",

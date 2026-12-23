@@ -291,7 +291,7 @@ import { initSync as initStreets } from "../wasm/street-routing/street_routing_w
 import { initSync as initGeometry, StreetGeometry } from "../wasm/street-geometry/street_geometry_wasm.js";
 import type { SweptOutput } from "../features/street-setup/lanes";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
-import { lineToolId } from "../kits/saved";
+import { lineToolId, pluginLineOf } from "../kits/saved";
 import {
   PLUGINS,
   pluginsOfProject,
@@ -1179,8 +1179,8 @@ function faresFrom(docs: ProjectDocs, benefits: BenefitTablesBuilt): FaresWorked
   const sd = (docs.schematic ?? null) as SchematicDoc | null;
   const benefitsDoc = (docs.benefits ?? null) as BenefitsDoc | null;
   const plugin = Object.values(pluginLinesOn(docs))
-    .map((x) => x.line)
-    .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+    .map(pluginLineOf)
+    .filter((l): l is PluginLineInput => l !== null);
   const net = schematicNetwork(
     (docs.railway ?? null) as Network | null,
     (docs["street-lines"] ?? null) as StreetLinesDoc | null,
@@ -1852,8 +1852,8 @@ export async function schematicMap(
       const notes: string[] = [];
       const saved = pluginLinesOn(docs);
       const plugin = Object.values(saved)
-        .map((x) => x.line)
-        .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+        .map(pluginLineOf)
+        .filter((l): l is PluginLineInput => l !== null);
       const base = withPluginVehicles(
         schematicNetwork(railway, (docs["street-lines"] ?? null) as StreetLinesDoc | null, plugin, values),
         pluginVehicleFacts(saved, values),

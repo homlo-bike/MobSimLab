@@ -1254,6 +1254,8 @@ export const editorsPl = {
   "schematic.row.level": "Przebieg",
   "schematic.row.elevationLoading": "Wczytywanie wysokości terenu…",
   "schematic.row.elevationNone": "Wysokości terenu nie są tu dostępne.",
+  "schematic.row.elevationWater":
+    "Linia biegnie przez całą trasę po wodzie, więc nie ma terenu do pokazania.",
   "schematic.timeNote": "Minuty nad linią: szacowany czas jazdy między przystankami, bez postoju.",
   "schematic.openStrip": "Otwórz schemat linii {line}",
   "schematic.popup.stops": "Przystanki",

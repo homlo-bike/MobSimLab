@@ -1231,6 +1231,7 @@ export const editorsEn = {
   "schematic.row.level": "Runs at",
   "schematic.row.elevationLoading": "Loading ground heights…",
   "schematic.row.elevationNone": "Ground heights are not available here.",
+  "schematic.row.elevationWater": "The line runs on water the whole way, so there is no ground to show.",
   "schematic.timeNote":
     "Minutes over the line: estimated driving time between stops, without the time standing at the stop.",
   "schematic.openStrip": "Open the strip map of {line}",

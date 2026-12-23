@@ -1203,6 +1203,8 @@ export const editorsId = {
   "schematic.row.level": "Posisi",
   "schematic.row.elevationLoading": "Memuat ketinggian tanah…",
   "schematic.row.elevationNone": "Ketinggian tanah tidak tersedia di sini.",
+  "schematic.row.elevationWater":
+    "Jalur ini berjalan di atas air sepanjang jalan, jadi tidak ada tanah untuk ditampilkan.",
   "schematic.timeNote": "Menit di atas jalur: perkiraan waktu tempuh antarhalte, tanpa waktu berhenti.",
   "schematic.openStrip": "Buka peta strip {line}",
   "schematic.popup.stops": "Halte",

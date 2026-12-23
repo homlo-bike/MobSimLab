@@ -1154,6 +1154,7 @@ export const editorsKo = {
   "schematic.row.level": "운행 위치",
   "schematic.row.elevationLoading": "지반 높이를 불러오는 중…",
   "schematic.row.elevationNone": "이곳의 지반 높이는 제공되지 않습니다.",
+  "schematic.row.elevationWater": "이 노선은 전 구간이 물 위를 지나므로 보여 줄 지반이 없습니다.",
   "schematic.timeNote": "노선 위의 분: 정차 시간을 뺀 정류장 사이 예상 주행 시간입니다.",
   "schematic.openStrip": "{line} 노선도 열기",
   "schematic.popup.stops": "정류장",

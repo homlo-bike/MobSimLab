@@ -49,7 +49,7 @@ import type { JunctionSetup, StreetSetup } from "../features/street-setup/types"
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
-import { lineToolId, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
+import { lineToolId, pluginLineOf, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
@@ -432,8 +432,9 @@ export function Workspace({
     const kept = Object.entries(pluginDoc).filter(([key]) => toolOn(key));
     return kept.length === Object.keys(pluginDoc).length ? pluginDoc : Object.fromEntries(kept);
   }, [pluginDoc, toolOn]);
-  const pluginLines: Record<string, PluginLineInput | null> = Object.fromEntries(
-    Object.entries(pluginSaved).map(([id, x]) => [id, x.line]),
+  const pluginLines: Record<string, PluginLineInput | null> = useMemo(
+    () => Object.fromEntries(Object.entries(pluginSaved).map(([id, x]) => [id, pluginLineOf(x)])),
+    [pluginSaved],
   );
   // The trains of the rail service lines as last published in the railway tool, for the journey planner.
   const railLines = drawings.doc<Timetable>("rail-timetable");
@@ -866,6 +867,12 @@ export function Workspace({
     return withFrequency(runRidership, now, e);
   }, [runRidership, networkTimetable, preferences]);
 
+  // The same list while the lines do not change: the journey planner redraws its network when it changes.
+  const pluginLineList = useMemo(
+    () => Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
+    [pluginLines],
+  );
+
   if (missing)
     return (
       <div className="flex h-full flex-col">
@@ -892,7 +899,6 @@ export function Workspace({
               ? chosenPlugin.label
               : t("create.street")
         : tabLabel(pluginTab ? pluginTab.id : "gis");
-  const pluginLineList = Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null);
   // On-demand zones of a plugin that is now off are left out of the journey planner too.
   const demandZoneList = Object.entries(demandZones)
     .filter(([id]) => toolOn(id))
