@@ -39,6 +39,7 @@ describe("logging", () => {
       .set("Cookie", as.cookie)
       .set("Origin", config.publicUrl.origin)
       .set("X-CSRF-Token", as.csrf)
+      .set("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X)")
       .send(body);
 
   beforeAll(async () => {
@@ -103,7 +104,10 @@ describe("logging", () => {
     ]);
     expect(got[0]?.request_id).toMatch(/^[0-9a-f-]{36}$/);
     expect(got[0]?.request_id).toBe(got[1]?.request_id);
-    expect(got[0]?.context).toEqual({ details: { token: "[REDACTED]", zoom: 12 } });
+    expect(got[0]?.context).toEqual({
+      details: { token: "[REDACTED]", zoom: 12 },
+      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X)",
+    });
   });
 
   it("refuses browser logs without a session, without the CSRF token, or out of shape", async () => {
