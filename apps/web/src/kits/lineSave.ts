@@ -5,6 +5,7 @@ import { sectionGround, type TerrainProfiles } from "../terrain/terrain";
 import { spanSystem, vesselType } from "./engine";
 import type { SavedPluginLine } from "./saved";
 import { catalogueVessel } from "./vesselCatalogue";
+import { catalogueCabin } from "./cabinCatalogue";
 import type {
   GroundSample,
   Pier,
@@ -38,6 +39,8 @@ export interface SpanDoc {
   maxSpan?: number | null;
   /** Ground from the terrain model and OpenStreetMap buildings (default); false for typed heights only. */
   terrain?: boolean;
+  /** Catalogue cabin (vehicles/cable-car/) the line runs, or null for the plugin's values of the system. */
+  cabinId?: string | null;
 }
 
 /** A station of the drawing: `elevation_typed` marks a height the planner typed over the terrain's. */
@@ -91,24 +94,35 @@ export function withTerrain(
 }
 
 /**
- * Purpose: the straight spans system of a drawing: the plugin's values for its mode and system, with the
- * planner's line speed, cabin interval and longest span on top.
+ * Purpose: the straight spans system of a drawing: the plugin's values for its mode and system, then the
+ * catalogue cabin's places when the line runs one (its highest line speed caps the plugin's line speed, so a
+ * faster cabin never speeds the line up), with the planner's line speed, cabin interval and longest span on top.
  */
 export function spanSystemOf(
   doc: SpanDoc,
   values: Record<string, number>,
   mode: PluginMode | undefined,
 ): SpanSystem {
+  const operation = mode?.operation === "shuttle" ? "reversible" : "continuous";
+  const prefix = mode?.parameterPrefix ?? "ropeway";
+  const picked = catalogueCabin(doc.cabinId, doc.system);
+  const plain = spanSystem(doc.system, operation, values, {}, prefix);
   return spanSystem(
     doc.system,
-    mode?.operation === "shuttle" ? "reversible" : "continuous",
+    operation,
     values,
     {
+      ...(picked
+        ? {
+            cabin_capacity: picked.places,
+            line_speed_ms: Math.min(plain.line_speed_ms, picked.max_line_speed_ms),
+          }
+        : {}),
       ...(doc.lineSpeed ? { line_speed_ms: doc.lineSpeed } : {}),
       ...(doc.interval ? { cabin_interval_s: doc.interval } : {}),
       ...(doc.maxSpan ? { max_span_m: doc.maxSpan } : {}),
     },
-    mode?.parameterPrefix ?? "ropeway",
+    prefix,
   );
 }
 
@@ -157,6 +171,7 @@ export function spanSaved(
             kit: "straight-spans",
             mode: doc.mode,
             system: doc.system,
+            ...(catalogueCabin(doc.cabinId, doc.system) ? { cabin_id: doc.cabinId! } : {}),
             operation: system.operation,
             headway_s: view.headway_s,
             trip_time_s: view.trip_time_s,
