@@ -70,6 +70,8 @@ describe.skipIf(!projectRunsBuilt())(
       expect(r.skipped).toEqual([]);
       expect(roadParams.safeParse(r.params).success).toBe(true);
       expect(roadScenario.safeParse(r.scenario).success).toBe(true);
+      // Without streets under it, the railway runs no trams in them, and none is sent.
+      expect((r.scenario as { trams?: unknown }).trams).toBeUndefined();
       // The station catchments of the ridership estimate: buildings, places and population, as the page asks;
       // and the railway built over its streets (ground heights and street tiles) for its level crossings.
       expect(new Set(calls)).toEqual(
@@ -79,7 +81,8 @@ describe.skipIf(!projectRunsBuilt())(
 
     it("sends the railway along when its trams run in the streets", async () => {
       const docs = exampleDocs();
-      // A wide street under each street-level track of the drawing, in the first street tile asked for.
+      // A wide street under the first street-level track of the drawing, in the first street tile asked for
+      // (one is enough for street running; a street under every track made the build take minutes).
       const rail = docs.railway as {
         origin: [number, number];
         tracks: { level: string; points: { x: number; y: number }[] }[];
@@ -91,6 +94,7 @@ describe.skipIf(!projectRunsBuilt())(
       let n = 1;
       rail.tracks
         .filter((t) => t.level === "street")
+        .slice(0, 1)
         .forEach((t, i) => {
           const ids = t.points.map((p) => {
             nodes += `<node id="${n}" lat="${lat0 + p.y / 111_320}" lon="${lon0 + p.x / k}"/>`;
@@ -122,13 +126,6 @@ describe.skipIf(!projectRunsBuilt())(
         0,
       );
       expect(roadScenario.safeParse(r.scenario).success).toBe(true);
-      // Without streets under it, the railway runs no trams in them, and none is sent.
-      const plain = await buildInThread<Built & { scenario: { trams?: unknown } }>(
-        "roadRun",
-        [exampleDocs(), [], null, ASK],
-        offline([]),
-      );
-      expect(plain.scenario.trams).toBeUndefined();
     }, 240_000);
 
     it("runs only the lines asked for, and names the ones the project does not have", async () => {

@@ -668,6 +668,7 @@ def read_conflicts(
     locate: Callable[[float, float], ConflictPlace | None],
     line_of: Mapping[str, int],
     parked: Callable[[str, float], bool] | None = None,
+    tram_of: Mapping[str, str] | None = None,
 ) -> dict[str, Any] | None:
     """Count the conflicts SUMO's SSM device wrote: for the run, by kind and by place.
 
@@ -683,9 +684,11 @@ def read_conflicts(
         line_of: Street line vehicles by id, with their line's index.
         parked: Whether a vehicle stood in its depot slot at a time (``in_slot``); encounters with a vehicle
             standing there are not conflicts.
+        tram_of: The railway's trams in the run by SUMO id, with their line's name.
 
     Returns:
-        ``limits``, ``total``, ``by_kind``, ``with_lines`` (conflicts a street line vehicle was in) and
+        ``limits``, ``total``, ``by_kind``, ``with_lines`` (conflicts a street line vehicle was in),
+        ``by_tram_line`` (conflicts a tram was in, by its line's name; with ``tram_of``) and
         ``places`` (most conflicts first, ``CONFLICT_PLACES_KEPT`` at most); None when the file cannot be
         read.
     """
@@ -713,6 +716,7 @@ def read_conflicts(
     seen: set[tuple[str, str, str]] = set()
     total = 0
     with_lines = 0
+    by_tram_line: dict[str, int] = {}
     for c in root.iter("conflict"):
         ego, foe = c.get("ego", ""), c.get("foe", "")
         pair = (min(ego, foe), max(ego, foe), c.get("begin", ""))
@@ -741,6 +745,8 @@ def read_conflicts(
         lines = {line_of[v] for v in (ego, foe) if v in line_of}
         if lines:
             with_lines += 1
+        for name in {tram_of[v] for v in (ego, foe) if tram_of and v in tram_of}:
+            by_tram_line[name] = by_tram_line.get(name, 0) + 1
         place = locate(lon, lat)
         if place is None:
             continue
@@ -764,6 +770,7 @@ def read_conflicts(
         "total": total,
         "by_kind": by_kind,
         "with_lines": with_lines,
+        **({"by_tram_line": by_tram_line} if tram_of else {}),
         "places": [{**p, "lines": sorted(p["lines"])} for _, p in top],
     }
 
@@ -887,12 +894,15 @@ def pack_replay(
     stops: Sequence[Mapping[str, str]] = (),
     sizes: Mapping[int, tuple[float, float]] | None = None,
     sections: Mapping[int, list[Any]] | None = None,
+    trams: Sequence[Mapping[str, Any]] = (),
 ) -> bytes:
     """The replay as gzipped JSON: lines, vehicles with their slots, and a track of samples per vehicle.
 
     Each sample is ``[lon·1e5, lat·1e5, heading °, speed km/h, charge % or -1]``; a vehicle's track starts at
     frame ``f0`` and has one sample per frame while it is in the network. ``st`` lists the vehicle's stops
     (``replay_stops``, from SUMO's stop output), so the replay can show whether it is in service and on time.
+    ``trams`` are the railway's trams on the streets (``trams.Trams.tracks``): each stay on a street with its
+    line's name, first frame ``f0`` and samples ``[lon·1e5, lat·1e5, heading °, speed km/h]``.
     """
     lines = [
         {
@@ -935,5 +945,6 @@ def pack_replay(
         "lines": lines,
         "vehicles": vehicles,
         "events": outcome.events,
+        **({"trams": list(trams)} if trams else {}),
     }
     return gzip.compress(json.dumps(doc, separators=(",", ":")).encode("utf-8"), mtime=0)
