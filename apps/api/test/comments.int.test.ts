@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -412,7 +413,7 @@ describe("comments", () => {
 
   it("answers a draft sent again with the comment already saved instead of saving it twice", async () => {
     const before = (await as("bob").get(url())).body.comments.length as number;
-    const key = "6f9a8b1e-2c3d-4e5f-8a9b-0c1d2e3f4a5b";
+    const key = randomUUID();
     const pin = {
       objectType: "map-pin",
       objectId: "new",
@@ -431,13 +432,13 @@ describe("comments", () => {
       objectId: "x",
       body: "Agreed",
       parentId: first.body.comment.id,
-      requestKey: "7a0b9c2f-3d4e-4f60-9b0c-1d2e3f4a5b6c",
+      requestKey: randomUUID(),
     };
     const r1 = await as("bob").post(url(), reply);
     expect((await as("bob").post(url(), reply)).body.comment.id).toBe(r1.body.comment.id);
     // The same words from another draft, or without a key, are a new comment; so is another person's draft.
     const others = [
-      await as("bob").post(url(), { ...reply, requestKey: "8b1c0d3a-4e5f-4071-8c1d-2e3f4a5b6c7d" }),
+      await as("bob").post(url(), { ...reply, requestKey: randomUUID() }),
       await as("bob").post(url(), { ...reply, requestKey: undefined }),
       await as("alice").post(url(), pin),
     ];

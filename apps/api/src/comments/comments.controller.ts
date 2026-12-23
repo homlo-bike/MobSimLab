@@ -89,8 +89,8 @@ export class CommentsController {
 
   /**
    * Purpose: start a thread on an object or reply to one.
-   * Body: `{ objectType, objectId, body, parentId?, mentions?, at?, label? }`; `at` is needed for a new map pin,
-   * street thread.
+   * Body: `{ objectType, objectId, body, parentId?, mentions?, at?, label?, requestKey? }`; `at` is needed for a
+   * new map pin, street thread. The same `requestKey` again gives back the comment already saved under it.
    */
   @Post()
   @ApiDoc({
