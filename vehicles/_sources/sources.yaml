@@ -63,16 +63,6 @@
   kind: primary
   note: 'quote: ''Accessibility  Up to two wheelchair spaces accessed via manual ramp at front door'' and ''Lower
     deck with 27 fixed seats and 2 wheelchair spaces'''
-- id: alstom-alstom-to-deliver-7-additional-trams-to
-  title: Alstom to deliver 7 additional trams to Dublin, Ireland
-  publisher: Alstom
-  url: https://www.alstom.com/press-releases-news/2015/12/alstom-to-deliver-7-additional-trams-to-dublin-ireland
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: primary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: alstom-alstom-to-supply-driverless-trains-and-d
   title: Alstom to supply driverless trains and digital signalling system for Sydney Metro extension to City and
     Southwest
@@ -274,17 +264,6 @@
   checked_via: search-snippet
   kind: primary
   note: 'snippet: ''希望小売価格は 3,850 万円（税抜）に設定、2025 年までの 5 年間で 2,000 台の販売を計画しています。'' (byd.co.jp blocked by proxy)'
-- id: caf-caf-secures-two-tram-contracts-in-hungar
-  title: CAF secures two tram contracts in Hungary and Spain
-  publisher: CAF
-  url: https://cafmobility.com/en/press-room/caf-secures-two-tram-contracts-hungary-spain
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: primary
-  date: '2023-03-20'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: china-emu-cn-cr400af-a-main-technical-parameters-chin
   title: CR400AF-A - main technical parameters (China EMU database)
   publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
@@ -511,16 +490,6 @@
   checked_via: none
   kind: secondary
   date: '2026-05-13'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: emmanuellemoureaux-c-new-taipei-metro-circular-line
-  title: New Taipei Metro (Circular line)
-  publisher: emmanuellemoureaux.com
-  url: https://www.emmanuellemoureaux.com/art/circular-line/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: en-wikipedia-org-great-western-railway
   title: Great Western Railway
@@ -1088,16 +1057,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: landtransportguru-ne-smrt-trains-lta-livery
-  title: SMRT Trains (LTA livery)
-  publisher: landtransportguru.net
-  url: https://landtransportguru.net/train-c151c/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: ledicoferroviaire-me-obb
   title: ÖBB
   publisher: ledicoferroviaire.mediarail.be
@@ -1119,16 +1078,6 @@
   kind: primary
   date: '2002-12-04'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: loco-info-com-caf-civity-uk-electric-british-rail-clas
-  title: CAF Civity (UK, Electric) - British Rail classes 331, 397 and 897
-  publisher: loco-info.com
-  url: https://loco-info.com/view.aspx?id=10719
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: loco-info-com-german-federal-railway-class-218
   title: German Federal Railway class 218
   publisher: loco-info.com
@@ -1236,27 +1185,6 @@
   kind: secondary
   note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the
     same type; the peers and working are in each value's rationale.
-- id: mobsimlab-project-ow-estimates-supplied-by-the-project-owner
-  title: Estimates supplied by the project owner
-  publisher: MobSimLab project owner
-  url: https://github.com/homlo-bike/MobSimLab/blob/main/vehicles/_import/additions.yaml
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-27'
-  checked_via: direct
-  kind: secondary
-  note: Owner's estimates, 2026-10-27; reasoning in each value's rationale.
-- id: motor-coach-industri-mci-j4500-charge-brochure
-  title: MCI J4500 CHARGE brochure
-  publisher: Motor Coach Industries (hosted by California HVIP)
-  url: https://californiahvip.org/wp-content/uploads/2020/09/MCI-J4500-CHARGE%E2%84%A2-brochure-230829.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: primary
-  date: '2023-08-29'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: mtr-corporation-mtr-tenders-contracts-contracts-awarded
   title: MTR > Tenders & Contracts (contracts awarded September 2023)
   publisher: MTR Corporation
@@ -1269,17 +1197,6 @@
   note: 'snippet: ''K2489-23E | Selective | Procurement of 35 Double-decker Electric Buses | Alexander Dennis (Asia
     Pacific) Limited | HK$184,318,173 | 4 Sep 2023''. Scope from https://www.mtr.com.hk/en/corporate/tenders/K2489-23E.html
     (snippet). mtr.com.hk blocked by proxy.'
-- id: national-transport-a-luas-green-line-trams-are-getting-bigger
-  title: Luas Green Line trams are getting bigger
-  publisher: National Transport Authority (Ireland)
-  url: https://www.nationaltransport.ie/news/luas-green-line-trams-are-getting-bigger/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: primary
-  date: '2019-10-14'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: northern-the-class-195-diesel-multiple-unit-speci
   title: The Class 195 Diesel Multiple Unit – Specification of the vehicle (press pack, Jan 2018)
   publisher: Northern (Arriva Rail North) press pack, hosted on prgloo
@@ -1402,16 +1319,6 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: railway-gazette-inte-intercity-new-generation-emu-prepared-fo
-  title: Intercity New Generation EMU prepared for testing
-  publisher: Railway Gazette International
-  url: https://www.railwaygazette.com/traction-and-rolling-stock/intercity-new-generation-emu-prepared-for-testing/48079.article
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: railway-gazette-inte-irizar-signs-aix-en-provence-electric-bu
   title: Irizar signs Aix-en-Provence electric bus contract
   publisher: Railway Gazette International
@@ -1433,28 +1340,6 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: railway-gazette-inte-metro-de-porto-unveils-crrc-tangshan-lig
-  title: Metro de Porto unveils CRRC Tangshan light rail vehicle
-  publisher: Railway Gazette International
-  url: https://www.railwaygazette.com/metro/metro-de-porto-unveils-crrc-tangshan-light-rail-vehicle/63547.article
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  date: '2023-02-14'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: railway-gazette-inte-metro-do-porto-selects-crrc-to-supply-li
-  title: Metro do Porto selects CRRC to supply light rail vehicles
-  publisher: Railway Gazette International
-  url: https://www.railwaygazette.com/modes/metro-do-porto-selects-crrc-to-supply-light-rail-vehicles/55362.article
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  date: '2019-12-16'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: railway-gazette-inte-munich-orders-73-avenio-trams
   title: Munich orders 73 Avenio trams
   publisher: Railway Gazette International (Railtech.com)
@@ -1566,16 +1451,6 @@
   checked_via: search-snippet
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: railway-pro-the-first-urbos-3-tram-has-arrived-in-bu
-  title: The first Urbos 3 tram has arrived in Budapest
-  publisher: Railway Pro
-  url: https://www.railwaypro.com/wp/the-first-urbos-3-tram-has-arrived-in-budapest/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-27'
-  checked_via: none
-  kind: secondary
-  note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
 - id: railway-technology-frecciarossa-1000-very-high-speed-train
   title: Frecciarossa 1000 Very High-Speed Train
   publisher: Railway Technology
@@ -1628,16 +1503,6 @@
   kind: secondary
   note: 'Search-result extract, 2026-12-23: articulated vehicle 18.5 m long, 2.6 m wide, 160 passengers with 48
     seats; a figure from a 2008 TransMilenio presentation gives 48 seated and 112 standing.'
-- id: runwaygirlnetwork-co-eurostar
-  title: Eurostar
-  publisher: runwaygirlnetwork.com
-  url: https://runwaygirlnetwork.com/2024/10/new-logo-same-train-a-eurostar-standard-premier-review/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: runwaygirlnetwork-co-jr-central
   title: JR Central
   publisher: runwaygirlnetwork.com
@@ -1774,16 +1639,6 @@
   title: Siemens Mobility press release PR2018120102MOEN (RRX start of service, Dec 2018)
   publisher: Siemens Mobility GmbH
   url: https://assets.new.siemens.com/siemens/assets/api/uuid:78d93ffe-c9e2-4a85-a0c5-465b23692308/PR2018120102MOEN.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: primary
-  note: Looked up for the catalogue import, 2026-10-27.
-- id: siemens-mobility-gmb-velaro-e320-data-sheet
-  title: Velaro e320 (data sheet)
-  publisher: Siemens Mobility GmbH
-  url: https://assets.new.siemens.com/siemens/assets/api/uuid:530a948e-46a5-4dec-865f-7d861f468cee/velaro-e320-en.pdf
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-23'
@@ -2327,16 +2182,6 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: treinreiziger-nl-nederlandse-spoorwegen-ns
-  title: Nederlandse Spoorwegen (NS)
-  publisher: treinreiziger.nl
-  url: https://www.treinreiziger.nl/sprinters-in-de-toekomst-niet-meer-met-wit-maar-ook-geel-blauw/
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: urban-transport-maga-first-new-yutong-trolleybus-for-mexico-c
   title: First new Yutong trolleybus for Mexico City officially presented
   publisher: Urban Transport Magazine
@@ -2725,16 +2570,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-b1-guangzhou-metro-car
-  title: B1 (Guangzhou Metro car)
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/B1_(Guangzhou_Metro_car)
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: wp-british-rail-class-185
   title: British Rail Class 185
   publisher: Wikipedia
@@ -2759,26 +2594,6 @@
   title: British Rail Class 331
   publisher: Wikipedia
   url: https://en.wikipedia.org/wiki/British_Rail_Class_331
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-british-rail-class-374
-  title: British Rail Class 374
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/British_Rail_Class_374
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-british-rail-class-397
-  title: British Rail Class 397
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/British_Rail_Class_397
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: '2026-10-26'
@@ -3010,16 +2825,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-eurostar-320-britische-baureihe-374-germ
-  title: Eurostar 320 / Britische Baureihe 374 (German Wikipedia)
-  publisher: Wikipedia
-  url: https://de.wikipedia.org/wiki/Eurostar_320
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: wp-flexity-berlin
   title: Flexity Berlin
   publisher: Wikipedia
@@ -3080,16 +2885,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-hu-caf-urbos
-  title: CAF Urbos
-  publisher: Wikipedia (Hungarian)
-  url: https://hu.wikipedia.org/wiki/CAF_Urbos
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: wp-hu-siemens-combino-supra
   title: Siemens Combino Supra
   publisher: Wikipedia (Hungarian)
@@ -3121,16 +2916,6 @@
   kind: secondary
   note: 'Infobox read directly, 2026-12-23: 17,132 mm over couplers, 2,900 mm wide, 4,185 mm high, 112.8 t, 120
     km/h, 3,100 hp max, fuel 5,000 l, pivot centres 10,516 mm.'
-- id: wp-kawasaki-heavy-industries-crrc-qingdao-s
-  title: Kawasaki Heavy Industries & CRRC Qingdao Sifang C151C
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/Kawasaki_Heavy_Industries_%26_CRRC_Qingdao_Sifang_C151C
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: wp-lhb-coach
   title: LHB coach
   publisher: Wikipedia
@@ -3233,26 +3018,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-new-taipei-metro-c610
-  title: New Taipei Metro C610
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/New_Taipei_Metro_C610
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-ns-intercity-nieuwe-generatie
-  title: NS Intercity Nieuwe Generatie
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/NS_Intercity_Nieuwe_Generatie
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: wp-oebb-1016-1116-german-wikipedia
   title: OeBB 1016/1116 (German Wikipedia)
   publisher: Wikipedia
@@ -3267,16 +3032,6 @@
   title: Pesa Swing
   publisher: Wikipedia
   url: https://en.wikipedia.org/wiki/Pesa_Swing
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-porto-metro
-  title: Porto Metro
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/Porto_Metro
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: '2026-10-26'
@@ -3360,16 +3115,6 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: wp-shanghai-metro-ac18
-  title: Shanghai Metro AC18
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/Shanghai_Metro_AC18
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: wp-siemens-avenio
   title: Siemens Avenio
   publisher: Wikipedia
@@ -3414,16 +3159,6 @@
   title: Siemens Mireo
   publisher: Wikipedia
   url: https://en.wikipedia.org/wiki/Siemens_Mireo
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-siemens-velaro-ice-3neo-article-variant
-  title: Siemens Velaro (ICE 3neo article, variant table and orders)
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/ICE_3neo
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: '2026-10-26'

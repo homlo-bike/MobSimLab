@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120000 3534">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120000 3470">
 <title>Alstom MP 14 (8-car automated set (Line 14))</title>
+<g transform="scale(1 0.98189)">
 <defs><clipPath id="alstom_mp14-paris-8-car-c0"><path d="M14790,2884 L265,2884 Q75,2884 75,2684 L55,334 Q75,15 465,15 L14680,15 Q14850,15 14850,184 L14850,2824 L14790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c1"><path d="M29790,2884 L15210,2884 L15150,2824 L15150,184 Q15150,15 15320,15 L29680,15 Q29850,15 29850,184 L29850,2824 L29790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c2"><path d="M44790,2884 L30210,2884 L30150,2824 L30150,184 Q30150,15 30320,15 L44680,15 Q44850,15 44850,184 L44850,2824 L44790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c3"><path d="M59790,2884 L45210,2884 L45150,2824 L45150,184 Q45150,15 45320,15 L59680,15 Q59850,15 59850,184 L59850,2824 L59790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c4"><path d="M74790,2884 L60210,2884 L60150,2824 L60150,184 Q60150,15 60320,15 L74680,15 Q74850,15 74850,184 L74850,2824 L74790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c5"><path d="M89790,2884 L75210,2884 L75150,2824 L75150,184 Q75150,15 75320,15 L89680,15 Q89850,15 89850,184 L89850,2824 L89790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c6"><path d="M104790,2884 L90210,2884 L90150,2824 L90150,184 Q90150,15 90320,15 L104680,15 Q104850,15 104850,184 L104850,2824 L104790,2884 Z"/></clipPath><clipPath id="alstom_mp14-paris-8-car-c7"><path d="M119735,2884 L105210,2884 L105150,2824 L105150,184 Q105150,15 105320,15 L119535,15 Q119925,15 119945,334 L119925,2684 Q119925,2884 119735,2884 Z"/></clipPath></defs>
 <rect x="1500" y="2774" width="2700" height="380" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <circle cx="1850" cy="3049" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="1850" cy="3049" r="141" fill="#8a8a8a"/>
@@ -352,4 +353,5 @@
 <rect x="112900" y="634" width="2800" height="1050" rx="120" fill="#1f2a36"/>
 <rect x="105350" y="634" width="1000" height="1050" rx="120" fill="#1f2a36"/>
 <rect x="117700" y="634" width="1600" height="1050" rx="120" fill="#1f2a36"/>
+</g>
 </svg>
