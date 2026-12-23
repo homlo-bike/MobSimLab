@@ -352,7 +352,11 @@ describe("WorldPop grid", () => {
 
   it("reads every cell across the file's tiles, a tile at a time", async () => {
     // The whole file: 20 columns are two tiles across (16 + 4), 12 rows one tile down.
-    const svc = new PopulationService(overpass(["LUX"]), client({ LUX: lux }));
+    const wp = client({ LUX: lux });
+    // Each tile is asked for once, not once a row: a window wider than the tile cache read them all again for
+    // every row.
+    const tiles = vi.spyOn(wp as unknown as { tile: (...a: unknown[]) => unknown }, "tile");
+    const svc = new PopulationService(overpass(["LUX"]), wp);
     const a = await svc.grid([
       LON + 1e-7,
       LAT - 12 * CELL_DEG + 1e-7,
@@ -367,6 +371,7 @@ describe("WorldPop grid", () => {
         const v = people(c, 11 - j);
         expect(a.grid.people[j * 20 + c]).toBeCloseTo(v === NODATA ? 0 : v, 5);
       }
+    expect(tiles).toHaveBeenCalledTimes(2);
   });
 
   it("answers loading while a country is still downloading, then ready", async () => {
