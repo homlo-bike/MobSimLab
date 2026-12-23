@@ -7,7 +7,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { engineErrorText } from "../src/i18n/engine";
-import { projectsApi } from "../src/projects/api";
+import { type Project, projectsApi } from "../src/projects/api";
 import { CopyProgress } from "../src/projects/CopyProgress";
 
 const json = (status: number, body: unknown) =>
@@ -33,7 +33,7 @@ async function duplicate(answers: (Response | Error)[]) {
       return a;
     }),
   );
-  const done = projectsApi("token")
+  const done: Promise<{ p?: Project; e?: unknown }> = projectsApi("token")
     .duplicate("p1")
     .then(
       (p) => ({ p }),
