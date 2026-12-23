@@ -845,6 +845,17 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the
+  title: Estimates from same-type vehicles in the catalogue
+  publisher: MobSimLab project owner
+  url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the
+    same type; the peers and working are in each value's rationale.
 - id: mobsimlab-project-ow-estimates-supplied-by-the-project-owner
   title: Estimates supplied by the project owner
   publisher: MobSimLab project owner
@@ -1334,10 +1345,30 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: siemens-mobility-gmb-high-speed-trainset-velaro-e-for-spanish
+  title: High Speed Trainset Velaro E for Spanish National Railways RENFE (data sheet)
+  publisher: Siemens Mobility GmbH
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:b546889f-1ed4-41ff-8042-cc4af5bba79c/siemens-mobility-velaro-e-datasheet-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: siemens-mobility-gmb-siemens-mobility-press-release-pr2018120
   title: Siemens Mobility press release PR2018120102MOEN (RRX start of service, Dec 2018)
   publisher: Siemens Mobility GmbH
   url: https://assets.new.siemens.com/siemens/assets/api/uuid:78d93ffe-c9e2-4a85-a0c5-465b23692308/PR2018120102MOEN.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: siemens-mobility-gmb-velaro-e320-data-sheet
+  title: Velaro e320 (data sheet)
+  publisher: Siemens Mobility GmbH
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:530a948e-46a5-4dec-865f-7d861f468cee/velaro-e320-en.pdf
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-23'

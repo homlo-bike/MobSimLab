@@ -40,6 +40,48 @@
     "high": 2.65,
     "distribution": "triangular"
   },
+  "height": {
+    "value": 3.69,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 29 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 3.27, Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 3.45, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 3.84, PESA Swing (120Na Warsaw) 3.4, Siemens Avenio (Munich TZ 4-car) 3.55, Siemens Combino (D1 class) 3.65, Siemens Combino (D2 class) 3.53, Siemens Combino Supra (NF12B Budapest) 3.562, Škoda 10 T (Portland Streetcar / Tacoma Link) 3.44, Škoda 15T ForCity Alfa (Prague) 3.6, Stadler Citylink (VBK (VDV TramTrain, 3-car)) 3.9, Stadler Tramlink (BLT Basel 7-section) 3.61, Stadler Variobahn (London Tramlink (Croydon)) 3.535, Vossloh Citylink (VBK NET 2012) 3.655, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 3.87, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 3.87, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 3.755, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 3.8, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 3.9, Stadler DT 8 (DT 8.16) 3.715, Stadler DT 8 (DT 8.16 double traction (2 units)) 3.715, Vossloh Citylink (Chemnitz (electric/diesel)) 3.845, Vossloh Citylink (Sheffield Class 399) 3.6, Vossloh Citylink (FGV Alicante 4100 series) 3.67, Vossloh Citylink (SFM Mallorca) 3.67); the range is the lowest and highest of them.",
+    "low": 3.27,
+    "central": 3.69,
+    "high": 3.9,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 82.8,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 18 catalogue trams and light rail vehicles with the same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.29, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29, Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28, Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 1.70, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 1.62, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (FGV Alicante 4100 series) 1.54, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro do Porto) 1.49) times this vehicle's 56 m; the range uses the lowest and highest of them.",
+    "low": 66.2,
+    "central": 82.8,
+    "high": 99.4,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 435,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean floor height of 28 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 350, Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 355, PESA Swing (120Na Warsaw) 350, Siemens Avenio (Munich TZ 4-car) 300, Siemens Combino (D1 class) 300, Siemens Combino (D2 class) 300, Siemens Combino Supra (NF12B Budapest) 350, Škoda 10 T (Portland Streetcar / Tacoma Link) 350, Škoda 15T ForCity Alfa (Prague) 350, Stadler Citylink (VBK (VDV TramTrain, 3-car)) 400, Stadler Tramlink (BLT Basel 7-section) 400, Stadler Variobahn (London Tramlink (Croydon)) 385, Vossloh Citylink (VBK NET 2012) 345, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 396, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 356, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 396, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 381, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 550, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 600, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 380, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) 400, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 600, Stadler DT 8 (DT 8.16) 1000, Stadler DT 8 (DT 8.16 double traction (2 units)) 1000, Vossloh Citylink (Chemnitz (electric/diesel)) 435, Vossloh Citylink (Sheffield Class 399) 425, Vossloh Citylink (FGV Alicante 4100 series) 360, Vossloh Citylink (SFM Mallorca) 360); the range is the lowest and highest of them.",
+    "low": 300,
+    "central": 435,
+    "high": 1000,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 9,
@@ -50,6 +92,20 @@
         "caf-caf-secures-two-tram-contracts-in-hungar"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 7,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 29 catalogue trams and light rail vehicles (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.125, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 0.132, Siemens Avenio (Munich TZ 4-car) 0.217, Siemens Combino (D1 class) 0.150, Siemens Combino (D2 class) 0.134, Siemens Combino Supra (NF12B Budapest) 0.148, Škoda 10 T (Portland Streetcar / Tacoma Link) 0.149, Škoda 15T ForCity Alfa (Prague) 0.191, Stadler Citylink (VBK (VDV TramTrain, 3-car)) 0.134, Stadler Tramlink (BLT Basel 7-section) 0.158, Stadler Variobahn (London Tramlink (Croydon)) 0.124, Vossloh Citylink (VBK NET 2012) 0.134, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 0.139, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 0.161, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 0.139, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 0.161, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 0.108, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) 0.108, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 0.108, Stadler DT 8 (DT 8.16) 0.102, Stadler DT 8 (DT 8.16 double traction (2 units)) 0.102, Vossloh Citylink (Chemnitz (electric/diesel)) 0.105, Vossloh Citylink (Sheffield Class 399) 0.108, Vossloh Citylink (FGV Alicante 4100 series) 0.108, Vossloh Citylink (SFM Mallorca) 0.108, CRRC Class CT (Metro do Porto) 0.200) times this vehicle's 56 m; the range uses the lowest and highest of them.",
+    "low": 6,
+    "central": 7,
+    "high": 12,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 81,
@@ -96,6 +152,20 @@
       "caf-caf-secures-two-tram-contracts-in-hungar"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 12, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 4, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 16, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 12, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 16,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 50,
     "unit": "km/h",
@@ -113,6 +183,20 @@
     "sources": [
       "wp-hu-caf-urbos"
     ]
+  },
+  "maxAcceleration": {
+    "value": 1.16,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 11 catalogue trams and light rail vehicles (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.65, Siemens Combino (D1 class) 1.3, Siemens Combino (D2 class) 1.3, Vossloh Citylink (VBK NET 2012) 0.6, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 1.34, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 1.34, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 1.34, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 1.34, Vossloh Citylink (Sheffield Class 399) 1.15, Vossloh Citylink (FGV Alicante 4100 series) 1.2, Vossloh Citylink (SFM Mallorca) 1.2); the range is the lowest and highest of them.",
+    "low": 0.6,
+    "central": 1.16,
+    "high": 1.34,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead",

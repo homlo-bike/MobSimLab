@@ -64,6 +64,20 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 12,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 4 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 201.8 m; the range uses the lowest and highest of them.",
+    "low": 10,
+    "central": 12,
+    "high": 14,
+    "distribution": "triangular"
+  },
   "seats": {
     "value": 507,
     "unit": "count",
@@ -134,6 +148,20 @@
     "sources": [
       "wp-talgo-avril"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.53,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 7 catalogue high-speed trains (CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the range is the lowest and highest of them.",
+    "low": 0.39,
+    "central": 0.53,
+    "high": 0.7,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead-multisystem",

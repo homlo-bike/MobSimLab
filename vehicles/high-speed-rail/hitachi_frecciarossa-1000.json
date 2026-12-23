@@ -85,39 +85,41 @@
     "rationale": "14 doors per side including one dedicated PRM door."
   },
   "seats": {
-    "value": 457,
+    "value": 455,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-frecciarossa-1000",
-      "wikipedia-etr-1000"
-    ]
+      "hitachi-rail-etr1000-frecciarossa-technical-outline"
+    ],
+    "rationale": "Maker's technical outline gives 455 seats; replaces 457."
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 2,
     "unit": "count",
     "assumed": false,
     "basis": "documented",
     "sources": [
+      "hitachi-rail-etr1000-frecciarossa-technical-outline",
       "wikipedia-etr-1000",
       "wp-frecciarossa-1000"
     ],
-    "rationale": "Total 457 minus 457 seats."
+    "rationale": "Total 457 minus 455 seats."
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 0.5,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
+      "hitachi-rail-etr1000-frecciarossa-technical-outline",
       "wikipedia-etr-1000",
       "wp-frecciarossa-1000"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "2 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7,
     "distribution": "triangular"
   },
   "totalCapacityQuoted": {

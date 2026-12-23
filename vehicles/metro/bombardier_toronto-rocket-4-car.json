@@ -46,12 +46,16 @@
   "weightEmpty": {
     "value": 137,
     "unit": "t",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
       "wp-toronto-rocket"
     ],
-    "rationale": "No manufacturer or operator figure found; Wikipedia gives 34,250 kg per car (205,500 kg per 6-car set), so 4 x 34.25 t = 137 t. This is an average per car; the real 4-car tare may differ slightly."
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): No manufacturer or operator figure found; Wikipedia gives 34,250 kg per car (205,500 kg per 6-car set), so 4 x 34.25 t = 137 t. This is an average per car; the real 4-car tare may differ slightly.",
+    "low": 130.15,
+    "central": 137,
+    "high": 143.85,
+    "distribution": "triangular"
   },
   "floorHeight": {
     "value": 1105,
@@ -147,6 +151,20 @@
     "sources": [
       "wp-toronto-rocket"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 88,

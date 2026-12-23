@@ -119,6 +119,20 @@
     "high": 41.7,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "bicycleSpaces": {
     "value": 26,
     "unit": "count",

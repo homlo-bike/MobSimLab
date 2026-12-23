@@ -34,6 +34,48 @@
       "wp-mp-14-paris-metro"
     ]
   },
+  "height": {
+    "value": 3.534,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.",
+    "low": 2.642,
+    "central": 3.534,
+    "high": 3.8,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 197.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 11 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1.49, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hitachi Skyline train (4-car set (Honolulu)) 1.69, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle's 120 m; the range uses the lowest and highest of them.",
+    "low": 166.0,
+    "central": 197.4,
+    "high": 237.0,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1024,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1024,
+    "high": 1200,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 8,
@@ -193,7 +235,7 @@
       "currency": "EUR",
       "priceBaseYear": 2024,
       "region": "France",
-      "note": "Funding by Île-de-France Mobilités for the 72 Line 14 trains as stated in June 2024 (trains ordered in tranches from 2015); whole-fleet figure, not per train. Year is the statement year, not a single order date.",
+      "note": "Funding by Île-de-France Mobilités for the 72 Line 14 trains as stated in June 2024 (trains ordered in tranches from 2015); whole-fleet figure, not per train. Year is the statement year, not a single order date. Includes the 35 trains of the 2015 initial order listed above.",
       "sources": [
         "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
       ]

@@ -34,6 +34,20 @@
       "wp-skytrain-vancouver-rolling-stock"
     ]
   },
+  "height": {
+    "value": 3.534,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.",
+    "low": 2.642,
+    "central": 3.534,
+    "high": 3.8,
+    "distribution": "triangular"
+  },
   "weightEmpty": {
     "value": 76,
     "unit": "t",
@@ -43,6 +57,20 @@
       "railway-gazette-inte-canada-line-cars-ordered"
     ],
     "rationale": "Each two-car set stated as weighing 76 tonnes at order (2006); tare basis assumed, the article does not say empty or loaded."
+  },
+  "floorHeight": {
+    "value": 1024,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1024,
+    "high": 1200,
+    "distribution": "triangular"
   },
   "consist": {
     "carLengths": {
@@ -66,6 +94,20 @@
         "wp-skytrain-vancouver-rolling-stock"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 8,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 17 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 0.207, Alstom Metropolis Stock (Sydney Metro 6-car set) 0.148, Alstom MP 14 (8-car automated set (Line 14)) 0.200, Bombardier ART Mark II (2nd generation, 2-car train) 0.173, Bombardier 2009 Stock (Victoria line 8-car) 0.240, Bombardier S8 Stock (8-car train (Metropolitan line)) 0.180, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.174, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.174, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 0.228, Hitachi Skyline train (4-car set (Honolulu)) 0.153, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.199, Siemens Inspiro (Metro Warszawskie 6-car) 0.204, Siemens VAL 208 (2-car trainset) 0.230, Stadler Class J (Berlin U-Bahn large profile, 4-car) 0.187, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 0.152, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 0.175, Kawasaki C151C (6-car set (Singapore MRT)) 0.173) times this vehicle's 40 m; the range uses the lowest and highest of them.",
+    "low": 6,
+    "central": 8,
+    "high": 10,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 88,
@@ -132,6 +174,34 @@
     "sources": [
       "wp-skytrain-vancouver-rolling-stock"
     ]
+  },
+  "power": {
+    "value": 864,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set) 26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile, 4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle's 40 m; the range uses the lowest and highest of them.",
+    "low": 540,
+    "central": 864,
+    "high": 1102,
+    "distribution": "triangular"
+  },
+  "maxAcceleration": {
+    "value": 1.14,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14)) 1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore MRT)) 1.0); the range is the lowest and highest of them.",
+    "low": 0.89,
+    "central": 1.14,
+    "high": 1.35,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "third-rail",

@@ -43,6 +43,20 @@
       "wp-british-rail-class-800"
     ]
   },
+  "floorHeight": {
+    "value": 1104,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean floor height of 9 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 1250, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 1296, Stadler FLIRT ED160 (PKP Intercity 8-car) 1180, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 810); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1104,
+    "high": 1296,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 5,
@@ -106,6 +120,20 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 9 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 3, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 5, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412, XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car) 2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 5,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 200,
     "unit": "km/h",
@@ -114,6 +142,20 @@
     "sources": [
       "wp-british-rail-class-800"
     ]
+  },
+  "power": {
+    "value": 4756,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 16 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 31.21, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 20.48, Stadler FLIRT ED160 (PKP Intercity 8-car) 19.62, CRRC CR400AF (8-car (4M4T)) 49.76, CRRC CR400AF-A (16-car (8M8T)) 50.24, CRRC CR400BF (8-car (4M4T)) 48.52, CRRC CRH380A (8-car (6M2T)) 47.29, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 48.51, Siemens ICE 4 (13-car (class 412, XXL)) 30.88, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 40.00, Siemens Velaro E (AVE S-103) (8-car) 44.00, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70, Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61, Alstom ICNG (Intercity Nieuwe Generatie) (8-car (3200 series)) 20.56, CAF Class 397 Nova 2 (5-car) 22.37, Siemens Velaro e320 (Class 374) (16-car) 40.00) times this vehicle's 129.7 m; the range uses the lowest and highest of them.",
+    "low": 2545,
+    "central": 4756,
+    "high": 6516,
+    "distribution": "triangular"
   },
   "maxAcceleration": {
     "value": 0.7,

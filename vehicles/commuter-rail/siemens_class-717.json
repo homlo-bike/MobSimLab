@@ -34,6 +34,20 @@
       "wp-british-rail-class-717"
     ]
   },
+  "height": {
+    "value": 4.154,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 18 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 3.86, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 4.208, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 4.12, Alstom Coradia LINT 41 (erixx (2-car)) 4.34, Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) 4.295, CAF Class 195/0 (2-car) 3.85, CAF Class 195/1 (3-car) 3.85, CAF Class 331/1 (4-car) 3.87, CRRC CRH6A (8-car (4M4T)) 3.86, Siemens Class 185 (3-car) 3.71, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 4.64, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 4.22, Siemens Mireo Plus H (2-car) 4.25, Stadler FLIRT Akku (NAH.SH 2-car) 4.275, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 3.915, Stadler FLIRT H2 (SBCTA (California)) 4.312, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 4.595, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4.595); the range is the lowest and highest of them.",
+    "low": 3.71,
+    "central": 4.154,
+    "high": 4.64,
+    "distribution": "triangular"
+  },
   "weightEmpty": {
     "value": 204,
     "unit": "t",
@@ -136,14 +150,29 @@
     "high": 68.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
-    "value": 137,
+    "value": 136,
     "unit": "km/h",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-british-rail-class-717"
-    ]
+      "siemens-mobility-gmb-desiro-city-class-717-for-govia-thamesli"
+    ],
+    "rationale": "Maximum speed 136 km/h (85 mph) on the maker's data sheet; replaces 137."
   },
   "power": {
     "value": 1200,

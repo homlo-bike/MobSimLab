@@ -43,6 +43,20 @@
       "stadler-tramlink-low-floor-light-rail-vehicle-ba"
     ]
   },
+  "weightEmpty": {
+    "value": 65.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 18 catalogue trams and light rail vehicles with the same kind of power supply (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 1.29, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 1.60, Siemens Avenio (Munich TZ 4-car) 1.22, Siemens Combino (D1 class) 1.29, Siemens Combino (D2 class) 1.18, Siemens Combino Supra (NF12B Budapest) 1.29, Škoda 10 T (Portland Streetcar / Tacoma Link) 1.43, Škoda 15T ForCity Alfa (Prague) 1.34, Stadler Variobahn (London Tramlink (Croydon)) 1.28, Vossloh Citylink (VBK NET 2012) 1.56, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 1.70, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 1.76, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 1.62, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 1.77, Vossloh Citylink (Sheffield Class 399) 1.77, Vossloh Citylink (FGV Alicante 4100 series) 1.54, Vossloh Citylink (SFM Mallorca) 1.50, CRRC Class CT (Metro do Porto) 1.49) times this vehicle's 44.18 m; the range uses the lowest and highest of them.",
+    "low": 52.2,
+    "central": 65.4,
+    "high": 78.4,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 400,
     "unit": "mm",
@@ -162,6 +176,20 @@
     "sources": [
       "stadler-tramlink-low-floor-light-rail-vehicle-ba"
     ]
+  },
+  "maxAcceleration": {
+    "value": 1.16,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 11 catalogue trams and light rail vehicles (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.65, Siemens Combino (D1 class) 1.3, Siemens Combino (D2 class) 1.3, Vossloh Citylink (VBK NET 2012) 0.6, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 1.34, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 1.34, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 1.34, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 1.34, Vossloh Citylink (Sheffield Class 399) 1.15, Vossloh Citylink (FGV Alicante 4100 series) 1.2, Vossloh Citylink (SFM Mallorca) 1.2); the range is the lowest and highest of them.",
+    "low": 0.6,
+    "central": 1.16,
+    "high": 1.34,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead",

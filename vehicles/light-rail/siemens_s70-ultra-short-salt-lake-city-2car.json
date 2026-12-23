@@ -33,6 +33,20 @@
       "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
     ]
   },
+  "height": {
+    "value": 3.69,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 29 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 3.27, Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 3.45, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 3.84, PESA Swing (120Na Warsaw) 3.4, Siemens Avenio (Munich TZ 4-car) 3.55, Siemens Combino (D1 class) 3.65, Siemens Combino (D2 class) 3.53, Siemens Combino Supra (NF12B Budapest) 3.562, Škoda 10 T (Portland Streetcar / Tacoma Link) 3.44, Škoda 15T ForCity Alfa (Prague) 3.6, Stadler Citylink (VBK (VDV TramTrain, 3-car)) 3.9, Stadler Tramlink (BLT Basel 7-section) 3.61, Stadler Variobahn (London Tramlink (Croydon)) 3.535, Vossloh Citylink (VBK NET 2012) 3.655, Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist) 3.87, Siemens S700 (Metro Transit Minneapolis/St. Paul, 4-vehicle consist) 3.87, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 3.755, Stadler Citylink (AVG (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 3.8, Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Saarbahn (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Schiene Salzburg (VDV TramTrain, 3-car)) 3.9, Stadler Citylink (Schiene OÖ (VDV TramTrain, 3-car)) 3.9, Stadler DT 8 (DT 8.16) 3.715, Stadler DT 8 (DT 8.16 double traction (2 units)) 3.715, Vossloh Citylink (Chemnitz (electric/diesel)) 3.845, Vossloh Citylink (Sheffield Class 399) 3.6, Vossloh Citylink (FGV Alicante 4100 series) 3.67, Vossloh Citylink (SFM Mallorca) 3.67); the range is the lowest and highest of them.",
+    "low": 3.27,
+    "central": 3.69,
+    "high": 3.9,
+    "distribution": "triangular"
+  },
   "weightEmpty": {
     "value": 87.542,
     "unit": "t",

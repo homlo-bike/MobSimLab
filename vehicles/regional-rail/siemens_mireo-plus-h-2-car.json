@@ -41,6 +41,20 @@
     ],
     "rationale": "Scaled from the side elevation in the same data sheet against its 46,560 mm length: top of the roof hydrogen and fuel-cell housings 4.25 m above rail. The sheet gives no height in figures."
   },
+  "weightEmpty": {
+    "value": 90.6,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 5 catalogue commuter and regional trains with the same kind of power supply (CAF Class 195/0 (2-car) 1.82, CAF Class 195/1 (3-car) 1.80, Siemens Class 185 (3-car) 2.36, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 2.00, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 1.75) times this vehicle's 46.56 m; the range uses the lowest and highest of them.",
+    "low": 81.5,
+    "central": 90.6,
+    "high": 110.1,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 800,
     "unit": "mm",
@@ -61,6 +75,20 @@
         "wp-de-siemens-mireo"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 13 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.119, Siemens Class 717 (6-car) 0.099, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.086, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 0.099, Alstom Coradia LINT 41 (erixx (2-car)) 0.048, CAF Class 195/0 (2-car) 0.083, CAF Class 195/1 (3-car) 0.084, CAF Class 331/1 (4-car) 0.084, CRRC CRH6A (8-car (4M4T)) 0.079, Stadler FLIRT Akku (NAH.SH 2-car) 0.044, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 0.077) times this vehicle's 46.56 m; the range uses the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 6,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 120,
