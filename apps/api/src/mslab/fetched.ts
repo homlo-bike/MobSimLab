@@ -129,11 +129,15 @@ const LIVE_PAGE_BYTES = 8 * 1024 * 1024;
 
 /**
  * Purpose: how many rows of live-fetched copies to read next, so a read holds about LIVE_PAGE_BYTES.
- * Inputs: the rows and bytes (keys and bodies) of the last read. Output: a row count within the bounds.
+ * Inputs: the rows and bytes (keys and bodies) of the last read. Output: a row count within the bounds, at most
+ * four times the last read's.
  */
 export function livePageRows(rows: number, bytes: number): number {
   const per = Math.max(1, bytes / Math.max(1, rows));
-  return Math.min(LIVE_PAGE_MAX_ROWS, Math.max(LIVE_PAGE_MIN_ROWS, Math.floor(LIVE_PAGE_BYTES / per)));
+  // At most four times the last read, so a run of tiny tiles (sea, desert) followed by dense city tiles never
+  // reads thousands of large ones at once.
+  const most = Math.min(LIVE_PAGE_MAX_ROWS, Math.max(LIVE_PAGE_MIN_ROWS, rows * 4));
+  return Math.min(most, Math.max(LIVE_PAGE_MIN_ROWS, Math.floor(LIVE_PAGE_BYTES / per)));
 }
 
 const liveFile = z.object({
