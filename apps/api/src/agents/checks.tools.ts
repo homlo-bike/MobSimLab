@@ -12,6 +12,9 @@ import type { RunToolHost } from "./run.tools";
 
 const projectId = z.uuid().describe("project id from list_projects");
 
+/** Most findings one check_design_rules answer gives. */
+export const MAX_CHECK_FINDINGS = 1000;
+
 /** What the check tool needs. */
 export interface ChecksToolDeps {
   projectRuns: ProjectRunsService;
@@ -38,7 +41,9 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
         "setting, guideline citation and sources. Use line for one street line; swept also checks street lines' " +
         "swept paths at their turns and stops, which loads street tiles (best with line). Change the settings " +
         "with set_project_values' checks. A street line finding's point is the point's position in the line's points, " +
-        "counted from 0 as read_project_data's path counts; the finding's text counts points from 1, as the panel does.",
+        "counted from 0 as read_project_data's path counts; the finding's text counts points from 1, as the panel does. " +
+        "Findings come errors first, the first 300 unless from and count ask for another piece; the answer gives " +
+        "their total and next_from while more follow.",
       inputSchema: {
         project_id: projectId,
         parts: z
@@ -49,6 +54,19 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
         line: z.string().max(120).optional().describe("only this street line, by id or name"),
         swept: z.boolean().optional(),
         include_off: z.boolean().optional(),
+        from: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe("the position of the first finding to give (default 0)"),
+        count: z
+          .number()
+          .int()
+          .min(1)
+          .max(MAX_CHECK_FINDINGS)
+          .optional()
+          .describe(`how many findings to give from from (at most ${MAX_CHECK_FINDINGS}; default 300)`),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -60,6 +78,8 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
         line?: string;
         swept?: boolean;
         include_off?: boolean;
+        from?: number;
+        count?: number;
       }) => {
         const { project_id, ...ask } = a;
         return d.projectRuns.designChecks(actor, project_id, ask);

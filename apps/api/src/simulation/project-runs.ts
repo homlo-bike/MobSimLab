@@ -199,7 +199,18 @@ export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
   /** Why some street tiles did not load, so level crossings may be missing there; null when they all did. */
   streets?: string | null;
   catalogue: Record<string, unknown>;
+  /** Present when the findings were asked for in pieces: how many match, the first one's position, the next's. */
+  findings_page?: { total: number; from: number; next_from?: number };
 };
+
+/** Which of the railway's findings to give (apps/web/src/server/railEdit.ts `FindingsPage`). */
+export interface RailFindingsPage {
+  from?: number;
+  count?: number;
+  elements?: number[];
+  severity?: string[];
+  within?: [number, number, number, number];
+}
 
 /** What publishing the railway's timetable gives (apps/web/src/server/railEdit.ts `RailPublishDone`). */
 export interface RailwayPublishDone {
@@ -1952,6 +1963,7 @@ export class ProjectRunsService {
     actor: ProjectActor,
     projectId: string,
     scenario?: string,
+    findings?: RailFindingsPage,
   ): Promise<RailwayChecked | null> {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
@@ -1959,7 +1971,7 @@ export class ProjectRunsService {
     try {
       return await buildInThread(
         "railwayChecks",
-        [docs, plugins, scenario ? { scenario } : {}],
+        [docs, plugins, { ...(scenario ? { scenario } : {}), ...(findings ? { findings } : {}) }],
         this.data(projectId),
       );
     } catch (e) {
@@ -1980,7 +1992,14 @@ export class ProjectRunsService {
   async designChecks(
     actor: ProjectActor,
     projectId: string,
-    ask: { parts?: string[]; line?: string; swept?: boolean; include_off?: boolean },
+    ask: {
+      parts?: string[];
+      line?: string;
+      swept?: boolean;
+      include_off?: boolean;
+      from?: number;
+      count?: number;
+    },
   ): Promise<Record<string, unknown>> {
     const project = await this.projects.get(actor, projectId);
     const all = await this.projects.drawings(actor, projectId);

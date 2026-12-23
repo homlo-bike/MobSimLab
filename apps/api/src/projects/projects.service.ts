@@ -112,7 +112,12 @@ export interface ProjectDrawing {
   doc: unknown;
   version: number;
   updatedAt: string;
-  updatedBy: { id: string; displayName: string | null } | null;
+  /** Who saved it last, and the agent when one saved it for that person (its client's name and the tool). */
+  updatedBy: {
+    id: string;
+    displayName: string | null;
+    agent?: { client: string; tool: string | null };
+  } | null;
   /**
    * Set when this is the calling agent's open proposal's version of the part (Propose changes), not the project's:
    * the proposal, and the part's version in the project, which the proposal leaves alone (null: never saved).

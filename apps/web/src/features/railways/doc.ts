@@ -5,6 +5,7 @@
 import type { NamedPlace } from "../naming/names";
 import type {
   AcceptAt,
+  AcceptedFinding,
   AcceptKind,
   Anchor,
   Changeover,
@@ -579,6 +580,26 @@ export function acceptFinding(doc: Network, at: AcceptAt, reason: string): Netwo
   const tracks = new Set(doc.tracks.map((t) => t.id));
   const kept = (doc.accepted ?? []).filter((a) => tracks.has(a.track) && !sameFinding(a, at));
   return { ...doc, accepted: [...kept, { kind: at.kind, track: at.track, x: at.x, y: at.y, reason }] };
+}
+
+/**
+ * Purpose: accept many findings at once, each with its reason, as acceptFinding does one by one: a finding already
+ * accepted takes the new reason, and acceptances of tracks no longer drawn are dropped. Of two that name the same
+ * finding, the later one counts.
+ */
+export function acceptFindings(doc: Network, found: readonly AcceptedFinding[]): Network {
+  const tracks = new Set(doc.tracks.map((t) => t.id));
+  const key = (a: AcceptAt) => `${a.kind}|${a.track}`;
+  const fresh = new Map<string, AcceptedFinding[]>();
+  for (const f of found) {
+    const k = key(f);
+    const same = (fresh.get(k) ?? []).filter((o) => !sameFinding(o, f));
+    fresh.set(k, [...same, { kind: f.kind, track: f.track, x: f.x, y: f.y, reason: f.reason }]);
+  }
+  const kept = (doc.accepted ?? []).filter(
+    (a) => tracks.has(a.track) && !(fresh.get(key(a)) ?? []).some((f) => sameFinding(a, f)),
+  );
+  return { ...doc, accepted: [...kept, ...[...fresh.values()].flat()] };
 }
 
 /** Purpose: take an acceptance back, so the finding counts as an error or warning again. */
