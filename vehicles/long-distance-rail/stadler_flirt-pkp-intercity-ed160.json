@@ -178,6 +178,19 @@
       "stadler-flirt-for-pkp-intercity-vehicle-data"
     ]
   },
+  "costRecords": [
+    {
+      "item": "20 eight-car FLIRT ED160 EMUs (production)",
+      "value": 1156000000,
+      "currency": "PLN",
+      "priceBaseYear": 2013,
+      "region": "Poland",
+      "note": "Train production share of a PLN 1.621 billion contract with Stadler Polska and Newag; the remaining PLN 465 million covers 15 years of maintenance. About 70% EU co-funded.",
+      "sources": [
+        "pkp-intercity-s-a-karta-projektu-zakup-20-elektrycznych-ze"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_FLIRT",
     "scope": "family",

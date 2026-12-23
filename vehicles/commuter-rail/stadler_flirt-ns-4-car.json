@@ -165,6 +165,19 @@
       "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ]
   },
+  "costRecords": [
+    {
+      "item": "58 FLIRT EMUs for NS (33 three-car, 25 four-car)",
+      "value": 280000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Netherlands",
+      "note": "About EUR 280 million for the whole April 2015 order of 58 trains, mixed 3- and 4-car; not per train.",
+      "sources": [
+        "railway-pro-dutch-state-railways-signs-eur-280-milli"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Nederlandse Spoorwegen (NS)",
     "primary": "#FFC917",

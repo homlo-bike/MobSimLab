@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/vehicle.schema.json",
+  "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-7a25-895d-ebcdc1bc85ff",
   "legacyId": "bombardier-art-mark-ii-2-car",
@@ -28,16 +28,12 @@
   "width": {
     "value": 2.65,
     "unit": "m",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "cited",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner"
+      "bombardier-transport-environmental-product-declaration-innovi"
     ],
-    "rationale": "Typical ART Mark II body width; not found in a source.",
-    "low": 2.5,
-    "central": 2.65,
-    "high": 2.7,
-    "distribution": "triangular"
+    "rationale": "The INNOVIA ART 200 EPD gives overall width 2,650 mm at seat height (2,500 mm at platform height); read only in a search-result extract because the EPD host is blocked. The extract ties the EPD to the Vancouver SkyTrain fleet but which Mark II batch it covers was not confirmed."
   },
   "consist": {
     "carLengths": {
@@ -61,6 +57,16 @@
         "wp-skytrain-vancouver-rolling-stock"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ],
+    "rationale": "No manufacturer or operator figure found; Wikipedia states Mark II trains have three doors per car (per side), so 3 x 2 cars = 6."
   },
   "seats": {
     "value": 66,
@@ -162,6 +168,5 @@
     "checked_via": "source"
   },
   "notes": "Linear-induction-motor light metro. Length and capacity per 2-car train from the SkyTrain configuration table (second-generation Mark II, 2009/2010); seated = 2 x 33 seats per car (derived). maxSpeedKmh is the 80 km/h stated for the Expo/Millennium Line ART fleet. Power is 650 V DC via a fourth-rail pair with LIM reaction rail; 650 V is not one of the project supply systems, so supplySystems is empty. Automated (driverless) operation; no GoA grade stated. Figures from Wikipedia (secondary).",
-  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: width"
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

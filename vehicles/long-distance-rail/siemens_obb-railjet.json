@@ -44,6 +44,16 @@
       "wikipedia-railjet-1-generation"
     ]
   },
+  "weightEmpty": {
+    "value": 435.6,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-gmb-viaggio-comfort-intercity-push-pull-trai"
+    ],
+    "rationale": "Sum of Siemens tare masses of the seven coaches (Afmpz 54.1 + Ampz 48.6 + ARbmpz 49.5 + 3 x Bmpz/1 49.5 + Bmpz/2 48.9 = 349.6 t) plus 86 t for the Class 1116 locomotive (service mass without ETCS, 88 t with ETCS, German Wikipedia article OeBB 1016/1116). The 417.2 t in German Wikipedia matches neither coaches alone nor coaches plus locomotive."
+  },
   "floorHeight": {
     "value": 1250,
     "unit": "mm",
@@ -64,6 +74,16 @@
         "wikipedia-railjet-1-generation"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 12,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-railjet-1-generation"
+    ],
+    "rationale": "Passenger doors per side: driving trailer 2, first-class coach 2, bistro car 1 (loading door instead of an entrance at one end), three economy coaches 2 each, and the economy coach coupled to the locomotive 1 (entrance only at the coupling end): 2+2+1+2+2+2+1 = 12. Coach door layout matches the OeBB/DB rescue sheet (https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf); the locomotive has no passenger doors."
   },
   "seats": {
     "value": 404,
@@ -134,6 +154,16 @@
     "sources": [
       "wikipedia-railjet-1-generation"
     ]
+  },
+  "power": {
+    "value": 6400,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-oebb-1016-1116-german-wikipedia"
+    ],
+    "rationale": "Continuous power of the Class 1116 (ES64U2) locomotive (6.4 MW at 15 and 25 kV AC); the coaches are unpowered. No Siemens or OeBB figure fetched (data.oebb.at blocked)."
   },
   "energySource": {
     "value": "overhead-ac",

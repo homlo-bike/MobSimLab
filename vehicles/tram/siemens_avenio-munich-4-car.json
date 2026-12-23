@@ -33,6 +33,16 @@
       "siemens-mobility-avenio-tram-tz-munich-germany-data-sheet"
     ]
   },
+  "height": {
+    "value": 3.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-avenio-tram-munich-germany-first-eight-v"
+    ],
+    "rationale": "Sister batch: the Siemens sheet for the first eight Munich four-section Avenios (same 36.85 m length and platform) gives 3,550 mm; the sheet for the 2019 option gives no height."
+  },
   "weightEmpty": {
     "value": 45,
     "unit": "t",
@@ -70,6 +80,16 @@
         "siemens-avenio-tram-munich-germany-first-eight-v"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 8,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-munich-orders-73-avenio-trams"
+    ],
+    "rationale": "Eight double doors per unit for the 73-unit 2019 order (unidirectional, doors on the entrance side); the Siemens first-batch sheet likewise gives eight double doors on the entrance side."
   },
   "seats": {
     "value": 60,
@@ -163,6 +183,19 @@
       "siemens-mobility-avenio-tram-tz-munich-germany-data-sheet"
     ]
   },
+  "costRecords": [
+    {
+      "item": "73 Avenio four-car trams (2019 call-off from the 2015 framework)",
+      "value": 200000000,
+      "currency": "EUR",
+      "priceBaseYear": 2019,
+      "region": "Germany",
+      "note": "Whole order of 73 trams, not a per-tram price; Railway Technology also reports EUR 200m.",
+      "sources": [
+        "railway-gazette-inte-munich-orders-73-avenio-trams"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Avenio",
     "scope": "family",

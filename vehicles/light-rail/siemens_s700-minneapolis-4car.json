@@ -232,6 +232,19 @@
       "siemens-mobility-s700-low-floor-light-rail-vehicle-minnea"
     ]
   },
+  "costRecords": [
+    {
+      "item": "27 Siemens light rail vehicles for Southwest LRT (Green Line extension)",
+      "value": 118000000,
+      "currency": "USD",
+      "priceBaseYear": 2016,
+      "region": "United States",
+      "note": "Contract awarded October 2016 for an initial build of 27 updated S70 vehicles (branded S700 per the Siemens data sheet); whole order.",
+      "sources": [
+        "railway-gazette-inte-minneapolis-orders-siemens-s70s-to-work"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Metro Transit (Minneapolis–Saint Paul)",
     "primary": "#D0D3D4",

@@ -211,6 +211,19 @@
       "verkehrsbetriebe-kar-citylink-die-niederflur-stadtbahn-fur-ka"
     ]
   },
+  "costRecords": [
+    {
+      "item": "25 Citylink NET 2012 light rail vehicles for VBK and AVG",
+      "value": 75000000,
+      "currency": "EUR",
+      "priceBaseYear": 2011,
+      "region": "Germany",
+      "note": "Contract signed 25 October 2011 for 25 vehicles with option for up to 50 more; whole order, not per vehicle.",
+      "sources": [
+        "railway-gazette-inte-karlsruhe-orders-vossloh-tram-trains"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/NET_2012",
     "scope": "model",

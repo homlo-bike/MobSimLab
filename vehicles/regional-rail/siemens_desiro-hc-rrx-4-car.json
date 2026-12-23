@@ -178,6 +178,19 @@
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ]
   },
+  "costRecords": [
+    {
+      "item": "82 four-car Desiro HC EMUs for the Rhein-Ruhr-Express plus 32 years of maintenance",
+      "value": 1700000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Germany",
+      "note": "Contract volume EUR 1.7 billion for the whole fleet of 82 trains including service and maintenance over 32 years (Dortmund-Eving depot); awarded March 2015. Not a per-train or vehicle-only price.",
+      "sources": [
+        "siemens-mobility-gmb-siemens-mobility-press-release-pr2018120"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
     "scope": "family",

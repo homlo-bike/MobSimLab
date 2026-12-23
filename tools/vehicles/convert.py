@@ -482,6 +482,7 @@ def convert(
                 "sources": [sid],
             }
         )
+    costs += rec.get("costRecords", [])  # import first, then those from additions.yaml
     if costs:
         rec["costRecords"] = costs
     if raw.get("livery"):
@@ -538,7 +539,9 @@ def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Regist
     """Apply looked-up values from additions.yaml; they replace imported values of the same field.
 
     An entry with ``remove: true`` deletes the imported field instead (for an import value that no
-    source states, such as a total capacity copied from the seat count); it needs no source.
+    source states, such as a total capacity copied from the seat count); it needs no source. A
+    ``costRecords`` entry holds a list of published order values; they are added to the record's
+    cost records, each pointing at the entry's source.
     """
     for a in adds:
         if a.get("remove"):
@@ -552,6 +555,20 @@ def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Regist
             checked_via=a["source"].get("checked_via", "direct"),
             note=a["source"].get("note", "Looked up for the catalogue import, 2026-10-27."),
         )
+        if a["field"] == "costRecords":
+            rec.setdefault("costRecords", []).extend(
+                {
+                    "item": c["item"],
+                    "value": c["value"],
+                    "currency": c["currency"],
+                    "priceBaseYear": c["priceBaseYear"],
+                    "region": c.get("region"),
+                    "note": c.get("note"),
+                    "sources": [sid],
+                }
+                for c in a["value"]
+            )
+            continue
         q = quantity(a["value"], a.get("unit"), a.get("basis", "cited"), [sid], a.get("rationale"))
         if "low" in a:
             q.update(low=a["low"], central=a["value"], high=a["high"], distribution="triangular")

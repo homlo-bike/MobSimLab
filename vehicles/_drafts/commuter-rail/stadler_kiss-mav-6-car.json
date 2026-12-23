@@ -43,6 +43,16 @@
       "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
     ]
   },
+  "weightEmpty": {
+    "value": 314,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-stadler-kiss-technical-table-version-ung"
+    ],
+    "rationale": "No manufacturer or operator figure found (Stadler sheet gives no mass); German Wikipedia (MÁV column) and Hungarian Wikipedia (MÁV 815 sorozat, üres tömeg) both give 314 t."
+  },
   "floorHeight": {
     "value": 440,
     "unit": "mm",
@@ -89,6 +99,16 @@
     "sources": [
       "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
+    ],
+    "rationale": "Multi-purpose areas take up to four wheelchairs; MÁV press releases (mavcsoport.hu node 141009) give the same figure."
   },
   "topSpeed": {
     "value": 160,
@@ -144,6 +164,19 @@
       "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
     ]
   },
+  "costRecords": [
+    {
+      "item": "40 six-car KISS double-deck EMUs (MÁV class 815)",
+      "value": 232125000000,
+      "currency": "HUF",
+      "priceBaseYear": 2017,
+      "region": "Hungary",
+      "note": "Total procurement value of all 40 trains bought under the April 2017 framework agreement (several call-offs, EU-funded IKOP / IKOP Plusz); whole fleet, not per train.",
+      "sources": [
+        "mav-zrt-boviti-a-kerekparos-kapacitasat-a-mav-st"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_KISS",
     "scope": "family",

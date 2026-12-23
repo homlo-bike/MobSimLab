@@ -221,6 +221,19 @@
       "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
     ]
   },
+  "costRecords": [
+    {
+      "item": "77 Siemens S70 light rail vehicles (24.8 m) for UTA TRAX",
+      "value": 277000000,
+      "currency": "USD",
+      "priceBaseYear": 2008,
+      "region": "United States",
+      "note": "Notice to proceed 15 May 2008; option for up to 180 more. The 24.8 m length matches the S70 Ultra Short. Whole order.",
+      "sources": [
+        "railway-gazette-inte-siemens-announces-biggest-us-light-rail"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Utah Transit Authority (TRAX)",
     "primary": "#FFFFFF",

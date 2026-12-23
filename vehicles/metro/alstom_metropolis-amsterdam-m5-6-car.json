@@ -138,6 +138,16 @@
       "wp-m5-amsterdam-metro"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "alstom-alstom-will-provide-23-metros-to-amsterd"
+    ],
+    "rationale": "Alstom states wheelchair facilities are installed in 2 multi-functional spaces per six-car trainset; one wheelchair place per space assumed from that wording."
+  },
   "topSpeed": {
     "value": 90,
     "unit": "km/h",
@@ -192,6 +202,19 @@
       "wp-m5-amsterdam-metro"
     ]
   },
+  "costRecords": [
+    {
+      "item": "23 six-car Metropolis metro trainsets (M5) for Amsterdam",
+      "value": 200000000,
+      "currency": "EUR",
+      "priceBaseYear": 2010,
+      "region": "Netherlands",
+      "note": "Whole order of 23 trainsets announced 19 Feb 2010, with options for further sets; not a per-train price.",
+      "sources": [
+        "railway-gazette-inte-amsterdam-orders-23-metro-trains"
+      ]
+    }
+  ],
   "livery": {
     "operator": "GVB (Amsterdam)",
     "primary": "#B5B8BB",

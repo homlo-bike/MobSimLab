@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/vehicle.schema.json",
+  "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-7aa8-a580-01058e492545",
   "legacyId": "alstom-mp14-paris-8-car",
@@ -56,47 +56,39 @@
     "rationale": "Derived from the cited source; see notes."
   },
   "seats": {
-    "value": 248,
+    "value": 184,
     "unit": "count",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "cited",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner"
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
     ],
-    "rationale": "Estimated from MP 14 interior layouts and the 932-place total.",
-    "low": 200,
-    "central": 248,
-    "high": 300,
-    "distribution": "triangular"
+    "rationale": "184 fixed seats per 8-car Line 14 train; folding seats (76) are not included."
   },
   "standingQuoted": {
-    "value": 684,
+    "value": 748,
     "unit": "count",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "documented",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner",
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio",
       "wp-mp-14-paris-metro"
     ],
-    "rationale": "Total 932 minus 248 seats.",
-    "low": 632,
-    "central": 684,
-    "high": 732,
-    "distribution": "triangular"
+    "rationale": "Total 932 minus 184 seats."
   },
   "standingArea": {
-    "value": 171.0,
+    "value": 187.0,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner",
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio",
       "wp-mp-14-paris-metro"
     ],
-    "rationale": "684 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 114.0,
-    "central": 171.0,
-    "high": 228.0,
+    "rationale": "748 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 124.7,
+    "central": 187.0,
+    "high": 249.3,
     "distribution": "triangular"
   },
   "totalCapacityQuoted": {
@@ -107,6 +99,16 @@
     "sources": [
       "wp-mp-14-paris-metro"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
+    ],
+    "rationale": "2 UFR (wheelchair) spaces per 8-car train."
   },
   "topSpeed": {
     "value": 100,
@@ -184,6 +186,17 @@
       "sources": [
         "wp-mp-14-paris-metro"
       ]
+    },
+    {
+      "item": "72 MP14 eight-car trains for Paris Métro Line 14",
+      "value": 1130000000,
+      "currency": "EUR",
+      "priceBaseYear": 2024,
+      "region": "France",
+      "note": "Funding by Île-de-France Mobilités for the 72 Line 14 trains as stated in June 2024 (trains ordered in tranches from 2015); whole-fleet figure, not per train. Year is the statement year, not a single order date.",
+      "sources": [
+        "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
+      ]
     }
   ],
   "livery": {
@@ -203,6 +216,5 @@
     "checked_via": "source"
   },
   "notes": "Rubber-tyred metro: running pads outside 1,435 mm steel rails; current via side contact shoes on the guide bars (750 V DC), recorded as third_rail. doorsPerSide = 3 per side per car x 8 cars (derived). Max speed 100 km/h design, 80 km/h service. accelerationMs2 = 4.86 km/h/s maximum converted to m/s2 (derived); only an emergency deceleration (5 km/h/s) is given, so decelerationMs2 is null. Fully automated (driverless) on Line 14; no GoA grade stated, so automationGrade is empty. Figures from Wikipedia (secondary).",
-  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: seats"
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

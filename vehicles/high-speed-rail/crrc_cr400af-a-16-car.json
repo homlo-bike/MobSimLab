@@ -43,6 +43,16 @@
       "wp-china-railway-cr400af"
     ]
   },
+  "weightEmpty": {
+    "value": 865.8,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-cr400af-a-main-technical-parameters-chin"
+    ],
+    "rationale": "Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
+  },
   "consist": {
     "cars": {
       "value": 16,
@@ -113,6 +123,16 @@
     "sources": [
       "wp-china-railway-cr400af"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.53,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-cr400af-a-main-technical-parameters-chin"
+    ],
+    "rationale": "Rated starting acceleration 1.908 km/h/s / 3.6 (listed as a calibration value, not in-service performance). No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
   },
   "energySource": {
     "value": "overhead-ac",

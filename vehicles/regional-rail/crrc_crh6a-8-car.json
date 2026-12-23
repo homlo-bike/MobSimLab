@@ -75,6 +75,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 16,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-crh6a-first-generation-technical-paramet"
+    ],
+    "rationale": "No CRRC or operator figure found. The series CRH6A is the \"two-door version\" (双门版), i.e. two doors per car and side (three-door prototypes 4002/4502 excepted); 2 x 8 = 16."
+  },
   "seats": {
     "value": 557,
     "unit": "count",

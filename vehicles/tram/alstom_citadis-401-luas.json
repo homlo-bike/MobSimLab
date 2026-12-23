@@ -33,6 +33,26 @@
       "transport-infrastruc-trams-and-depots"
     ]
   },
+  "height": {
+    "value": 3.27,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-transport-citadis-in-dublin-data-sheet-2003"
+    ],
+    "rationale": "Alstom gives 3.27 m for both the 30 m Line A trams and the 40.8 m Line B trams; the 4000 class comprises the 14 original 40 m trams and the 26 Red Line trams lengthened from 30 m (same body cross-section)."
+  },
+  "floorHeight": {
+    "value": 350,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "alstom-transport-citadis-in-dublin-data-sheet-2003"
+    ],
+    "rationale": "Partial low-floor Dublin Citadis: access height 320/350 mm, floor 350 mm in the low-floor part and 600 mm over the bogies; 350 mm low-floor height taken."
+  },
   "consist": {
     "cars": {
       "value": 5,

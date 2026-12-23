@@ -73,6 +73,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 12,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "sbb-produktion-perso-einsatzmerkblatt-stadler-smile-giruno-ra"
+    ],
+    "rationale": "Counted on the SBB rescue-sheet side view of cars A-L: one door per side on each car and two on cars F and H (13 doorways), less the loading door of dining car G, which German Wikipedia (SBB RABe 501) describes as a loading door only: 13 - 1 = 12 passenger doors. Cab crew doors not counted."
+  },
   "doorClearWidth": {
     "value": 900,
     "unit": "mm",

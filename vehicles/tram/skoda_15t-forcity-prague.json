@@ -193,6 +193,19 @@
       "wp-skoda-15-t"
     ]
   },
+  "costRecords": [
+    {
+      "item": "250 Škoda 15T ForCity trams for DPP Prague",
+      "value": 17000000000,
+      "currency": "CZK",
+      "priceBaseYear": 2005,
+      "region": "Czech Republic",
+      "note": "Order won by Škoda in the 2005 tender (about CZK 68m per tram); Czech press also quotes CZK 19.2bn for later contract terms. Whole order of 250 trams.",
+      "sources": [
+        "wp-skoda-15-t"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/%C5%A0koda_15_T",
     "scope": "model",

@@ -186,6 +186,19 @@
       "wp-skoda-10-t"
     ]
   },
+  "costRecords": [
+    {
+      "item": "5 Škoda-Inekon 10T low-floor trams for the Portland Streetcar",
+      "value": 12000000,
+      "currency": "USD",
+      "priceBaseYear": 1999,
+      "region": "United States",
+      "note": "Whole order of five trams, reported 1 February 1999; scope of the contract (spares, training) not stated.",
+      "sources": [
+        "railway-gazette-inte-trams-to-portland"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Portland Streetcar",
     "primary": "#C8102E",

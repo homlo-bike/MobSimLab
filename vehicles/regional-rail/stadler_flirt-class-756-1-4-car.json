@@ -113,6 +113,16 @@
     "high": 68.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "transport-for-wales-train-accessibility"
+    ],
+    "rationale": "Operator accessibility table, Class 756 four-carriage row: 2 wheelchair spaces, 26 priority seats, 1 universal toilet (column headings not shown in the extract; host blocked)."
+  },
   "topSpeed": {
     "value": 120,
     "unit": "km/h",

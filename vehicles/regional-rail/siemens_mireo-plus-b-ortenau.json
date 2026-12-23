@@ -44,6 +44,16 @@
     ],
     "rationale": "Scaled from the side elevation in the Siemens data sheet against its 46,560 mm length over couplers: top of the roof battery and equipment housings 4.22 m above rail (body roof 3.57 m). The sheet gives no height in figures."
   },
+  "weightEmpty": {
+    "value": 93,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-siemens-mireo"
+    ],
+    "rationale": "No manufacturer or operator figure found; German Wikipedia infobox gives 93 t empty mass for the two-car Mireo Plus B (Siemens sheets give only axle load < 20 t)."
+  },
   "floorHeight": {
     "value": 610,
     "unit": "mm",
@@ -190,6 +200,19 @@
       "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
     ]
   },
+  "costRecords": [
+    {
+      "item": "20 two-car Mireo Plus B battery EMUs for the Ortenau network (SFBW)",
+      "value": 77000000,
+      "currency": "EUR",
+      "priceBaseYear": 2020,
+      "region": "Germany",
+      "note": "About EUR 77 million for the March 2020 order of 20 trains, including energy costs and 29.5 years of maintenance by Siemens; seven more units were called off later (27 in total). Not a per-train price.",
+      "sources": [
+        "wp-de-siemens-mireo"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",

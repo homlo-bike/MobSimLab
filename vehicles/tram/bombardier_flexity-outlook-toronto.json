@@ -157,6 +157,16 @@
       "railway-gazette-toronto-welcomes-new-generation-trams"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-flexity-outlook-toronto"
+    ],
+    "rationale": "No manufacturer or operator figure found (ttc.ca blocked); Wikipedia: one wheelchair-accessible area at the second door with capacity for two mobility aids."
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -197,6 +207,19 @@
       "wp-flexity-outlook-toronto"
     ]
   },
+  "costRecords": [
+    {
+      "item": "204 Flexity Outlook low-floor streetcars for the TTC",
+      "value": 851000000,
+      "currency": "CAD",
+      "priceBaseYear": 2009,
+      "region": "Canada",
+      "note": "Bombardier contract value for 204 trams (award letter 26 June 2009); the total cost of the order including taxes, spares, maintenance and other costs was estimated at about C$1.2bn. Whole fleet.",
+      "sources": [
+        "railway-gazette-inte-bombardier-transportation-signs-its-larg"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Toronto Transit Commission",
     "primary": "#C8102E",

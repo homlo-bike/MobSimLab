@@ -69,6 +69,16 @@
       "sources": [
         "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
       ]
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-stadler-citylink-german-wikipedia-floor"
+      ],
+      "rationale": "No operator figure found; the article states that all Citylink versions share one layout: a centre body on two bogies with two end bodies resting on it (three body sections); Chemnitz axle arrangement Bo'(2'2')Bo'."
     }
   },
   "minRadiusHorizontal": {
@@ -120,6 +130,16 @@
     "central": 35.2,
     "high": 47.0,
     "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
+    ],
+    "rationale": "Vossloh pre-delivery sheet: 234 standees plus 2 spaces for wheelchairs."
   },
   "topSpeed": {
     "value": 100,
@@ -175,6 +195,19 @@
       "city-bahn-chemnitz-citylink-dual-system-vehicle"
     ]
   },
+  "costRecords": [
+    {
+      "item": "8 Citylink electro-diesel tram-trains for Verkehrsverbund Mittelsachsen (Chemnitz model)",
+      "value": 42300000,
+      "currency": "EUR",
+      "priceBaseYear": 2012,
+      "region": "Germany",
+      "note": "Contract signed 14 August 2012 for 8 vehicles with an option for 2 more; German Wikipedia adds that an option for 4 more worth EUR 23.7m was exercised in June 2015 (12 in total). Whole order.",
+      "sources": [
+        "railway-gazette-inte-chemnitz-orders-electro-diesel-tram-trai"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",

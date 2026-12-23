@@ -174,13 +174,14 @@
   "supplySystems": {
     "value": [
       "ocl-25kv-50hz",
-      "ocl-750v-dc"
+      "third-rail-750v-dc"
     ],
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
-      "wp-british-rail-class-717"
-    ]
+      "siemens-mobility-gmb-desiro-city-class-717-for-govia-thamesli"
+    ],
+    "rationale": "The data sheet gives the power supply as AC 25 kV 50 Hz and DC 750 V and lists a third-rail camera; the 750 V DC on the Northern City Line is third rail, not overhead."
   },
   "trackGauge": {
     "value": 1435,
@@ -191,6 +192,19 @@
       "wp-british-rail-class-717"
     ]
   },
+  "costRecords": [
+    {
+      "item": "25 six-car Class 717 Desiro City EMUs for Great Northern (Moorgate services)",
+      "value": 200000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "Order finalised February 2016, described as a \"GBP 200m-plus\" deal for the whole 25-unit (150-car) fleet, financed by Rock Rail Moorgate; not per unit. Rail magazine later quoted a GBP 240 million financing deal.",
+      "sources": [
+        "wp-british-rail-class-717"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
     "scope": "model",

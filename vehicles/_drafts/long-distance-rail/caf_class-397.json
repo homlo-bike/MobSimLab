@@ -111,6 +111,16 @@
       "wp-british-rail-class-397"
     ]
   },
+  "power": {
+    "value": 2640,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "loco-info-com-caf-civity-uk-electric-british-rail-clas"
+    ],
+    "rationale": "Continuous power column of the technical table: 1,760 kW spans the Class 331 columns and 2,640 kW falls under Class 397, consistent with three motor cars (B-B+2-2+B-B+2-2+B-B) of four 220 kW motors (3 x 4 x 220 = 2,640 kW). No CAF, Eversholt or TPE figure found (cafmobility.com and orr.gov.uk blocked; the Eversholt fleet page gives no power)."
+  },
   "maxAcceleration": {
     "value": 0.92,
     "unit": "m/s2",

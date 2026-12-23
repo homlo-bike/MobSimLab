@@ -80,6 +80,16 @@
       "wp-de-alstom-coradia-lint"
     ]
   },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-de-alstom-coradia-lint"
+    ],
+    "rationale": "No manufacturer or operator figure found. The LINT 41 two-car unit has four exterior doors (\"vier Außentüren\"), one double door per car and side, so two per side."
+  },
   "seats": {
     "value": 106,
     "unit": "count",

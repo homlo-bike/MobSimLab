@@ -124,6 +124,16 @@
       "wp-renfe-class-103"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-serie-103-de-renfe-spanish-wikipedia"
+    ],
+    "rationale": "Two places for wheelchair users in addition to 404 seats (406 total). No manufacturer or operator figure found (renfe.com blocked; the Siemens Velaro E data sheet mentions wheelchair areas without a number)."
+  },
   "topSpeed": {
     "value": 300,
     "unit": "km/h",

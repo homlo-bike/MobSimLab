@@ -203,6 +203,19 @@
       "stadler-citylink-tram-train-das-projekt-vehicle"
     ]
   },
+  "costRecords": [
+    {
+      "item": "246 Citylink tram-trains, firm call-off of the VDV TramTrain framework (six operators)",
+      "value": 1700000000,
+      "currency": "EUR",
+      "priceBaseYear": 2022,
+      "region": "Germany/Austria",
+      "note": "Firm first call-off of the VDV TramTrain framework (Stadler, January 2022): EUR 1.7bn for 246 Citylinks (AVG 75, Neckar-Alb 30, Saarbahn 28, Salzburg 20, Schiene OOe 20, VBK 73) including 16 years of maintenance; whole framework up to 504 vehicles worth EUR 4bn. Not a per-vehicle price.",
+      "sources": [
+        "railway-gazette-inte-six-operators-award-joint-contract-for-u"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",

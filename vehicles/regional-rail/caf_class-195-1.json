@@ -43,6 +43,16 @@
       "wp-british-rail-class-195"
     ]
   },
+  "weightEmpty": {
+    "value": 128.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "northern-the-class-195-diesel-multiple-unit-speci"
+    ],
+    "rationale": "Derived: design-stage tare axle loads DMSL 10.91 t + MS 10.24 t + DMS 10.94 t, x 4 axles per car = 128.4 t. The sheet notes these are calculated, not weighed, values."
+  },
   "consist": {
     "cars": {
       "value": 3,
@@ -145,6 +155,19 @@
       "wp-british-rail-class-195"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Northern CAF Civity order: 25 two-car + 30 three-car Class 195 DMUs and 31 three-car + 12 four-car Class 331 EMUs (98 trains)",
+      "value": 492000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "GBP 492 million order placed January 2016 for the combined 195/331 fleet, financed by Eversholt Rail; not per unit and not split by class. Three more Class 195 were added in 2018 (101 trains, often quoted as GBP 500 million).",
+      "sources": [
+        "railway-gazette-inte-northern-s-pacer-replacement-multiple-un"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/British_Rail_Class_195",
     "scope": "model",

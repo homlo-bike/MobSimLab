@@ -188,6 +188,19 @@
       "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
     ]
   },
+  "costRecords": [
+    {
+      "item": "55 two-car FLIRT Akku battery EMUs for NAH.SH incl. 30 years of maintenance",
+      "value": 600000000,
+      "currency": "EUR",
+      "priceBaseYear": 2019,
+      "region": "Germany",
+      "note": "About EUR 600 million for the whole order of 55 trains signed October 2019, including maintenance by Stadler for 30 years; not per train or vehicle-only.",
+      "sources": [
+        "railway-technology-stadler-signs-eur-600m-contract-with-nah"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku",
     "scope": "family",

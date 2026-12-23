@@ -231,6 +231,19 @@
       "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
     ]
   },
+  "costRecords": [
+    {
+      "item": "41 Siemens S70 light rail vehicles (31 Central Corridor, 10 Hiawatha)",
+      "value": 153000000,
+      "currency": "USD",
+      "priceBaseYear": 2010,
+      "region": "United States",
+      "note": "Maximum contract cost approved by the Metropolitan Council on 25 August 2010 for the base order of 41 vehicles; option for up to 58 more. Whole order.",
+      "sources": [
+        "railway-gazette-inte-light-rail-contracts-awarded-in-minneapo"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Metro Transit (Minneapolis–Saint Paul)",
     "primary": "#D0D3D4",

@@ -139,13 +139,14 @@
     ]
   },
   "power": {
-    "value": 1200,
+    "value": 1320,
     "unit": "kW",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-bvg-class-j"
-    ]
+      "stadler-rail-ag-metro-j-for-bvg-data-sheet"
+    ],
+    "rationale": "Traction motor power 1,320 kW for the four-car unit (660 kW for the two-car); replaces the 1,200 kW from Wikipedia."
   },
   "energySource": {
     "value": "third-rail",
@@ -182,6 +183,19 @@
       "wp-bvg-class-j"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Framework agreement for up to 1,500 Berlin U-Bahn cars (J large-profile and JK small-profile) incl. spares",
+      "value": 3000000000,
+      "currency": "EUR",
+      "priceBaseYear": 2020,
+      "region": "Germany",
+      "note": "Nominal framework value announced 20 March 2020, covering up to 1,500 cars of both series plus spares supply over 32 years; not a firm order and not specific to the 4-car J units.",
+      "sources": [
+        "railway-gazette-inte-stadler-wins-3bn-berlin-u-bahn-car-order"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/BVG_Class_J",
     "scope": "model",

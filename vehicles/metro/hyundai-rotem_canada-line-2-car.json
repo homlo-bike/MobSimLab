@@ -34,6 +34,16 @@
       "wp-skytrain-vancouver-rolling-stock"
     ]
   },
+  "weightEmpty": {
+    "value": 76,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-canada-line-cars-ordered"
+    ],
+    "rationale": "Each two-car set stated as weighing 76 tonnes at order (2006); tare basis assumed, the article does not say empty or loaded."
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -103,6 +113,16 @@
     "sources": [
       "wp-skytrain-vancouver-rolling-stock"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-canada-line-cars-ordered"
+    ],
+    "rationale": "Two-car set carries 334 passengers plus four wheelchairs and two bicycles."
   },
   "topSpeed": {
     "value": 90,

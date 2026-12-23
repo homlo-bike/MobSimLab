@@ -114,6 +114,16 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ns-intercity-nieuwe-generatie"
+    ],
+    "rationale": "One wheelchair area for two wheelchairs per train set (stated for both 5- and 8-car sets). No manufacturer or operator figure found (ns.nl and nl.wikipedia blocked; Alstom press release mentions wheelchair areas without a number)."
+  },
   "topSpeed": {
     "value": 200,
     "unit": "km/h",

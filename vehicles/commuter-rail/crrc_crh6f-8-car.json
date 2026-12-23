@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/vehicle.schema.json",
+  "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-7058-a538-d6515dce6af7",
   "legacyId": "crrc-crh6f-8-car",
@@ -56,48 +56,50 @@
       ]
     }
   },
-  "seats": {
-    "value": 440,
+  "doorsPerSide": {
+    "value": 24,
     "unit": "count",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "documented",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner"
+      "china-emu-cn-crh6f-technical-parameters-and-formation"
     ],
-    "rationale": "Published CRH6F layouts fall around 430-450 seats.",
-    "low": 400,
-    "central": 440,
-    "high": 500,
-    "distribution": "triangular"
+    "rationale": "Each car has three 1,300 mm double sliding-plug doors per side; 3 x 8 cars = 24 per side."
+  },
+  "seats": {
+    "value": 432,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-crh6f-technical-parameters-and-formation"
+    ],
+    "rationale": "No CRRC or operator figure found. Standard 8-car CRH6F layout: 432 fixed second-class seats (cars 48+56x6+48) plus 80 folding/longitudinal seats not counted; about 1000 standing. A four-toilet sub-batch has 480 places incl. folding seats."
   },
   "standingQuoted": {
-    "value": 1062,
+    "value": 1070,
     "unit": "count",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "documented",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner",
+      "china-emu-cn-crh6f-technical-parameters-and-formation",
       "wp-zh-crh6"
     ],
-    "rationale": "Total 1502 minus 440 seats.",
-    "low": 1002,
-    "central": 1062,
-    "high": 1102,
-    "distribution": "triangular"
+    "rationale": "Total 1502 minus 432 seats."
   },
   "standingArea": {
-    "value": 265.5,
+    "value": 267.5,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner",
+      "china-emu-cn-crh6f-technical-parameters-and-formation",
       "wp-zh-crh6"
     ],
-    "rationale": "1062 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 177.0,
-    "central": 265.5,
-    "high": 354.0,
+    "rationale": "1070 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 178.3,
+    "central": 267.5,
+    "high": 356.7,
     "distribution": "triangular"
   },
   "totalCapacityQuoted": {
@@ -172,6 +174,5 @@
     "checked_via": "source"
   },
   "notes": "Chinese Wikipedia: rated capacity (定员) 1502, crush load (超员) 1998 (the table lists 1998). Operating speed 160 km/h, test 180 km/h; starting acceleration >=0.8 m/s²; traction power 5,152 kW. Seated count not given. Entered service 11 July 2015.",
-  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: seats"
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

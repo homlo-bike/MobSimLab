@@ -81,6 +81,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 5,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "bombardier-transport-flexity-berlin-deutschland-datenblatt-20"
+    ],
+    "rationale": "Sheet gives 4/5 double doors per side for the 5/7-module versions; 5 applies to the 7-module bidirectional GT8-08ZR (2008 prototype data)."
+  },
   "seats": {
     "value": 75,
     "unit": "count",
@@ -130,6 +140,16 @@
     "sources": [
       "wp-flexity-berlin"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.65,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "bombardier-transport-flexity-berlin-deutschland-datenblatt-20"
+    ],
+    "rationale": "Mean acceleration 0-70 km/h at full (total) weight for the 7-module bidirectional vehicle; a starting acceleration is not given, so this is a lower bound."
   },
   "energySource": {
     "value": "overhead-dc",

@@ -34,6 +34,16 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "height": {
+    "value": 3.645,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-inspiro-warschau"
+    ],
+    "rationale": "No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox value, uncited there."
+  },
   "weightEmpty": {
     "value": 163,
     "unit": "t",
@@ -165,6 +175,16 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "power": {
+    "value": 2560,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-inspiro-warschau"
+    ],
+    "rationale": "German Wikipedia gives 160 kW rated output per traction motor; the Siemens datasheet gives formation Mc-T-M-M-T-Mc with four traction motors per motor car, so 4 motor cars x 4 x 160 kW = 2,560 kW."
+  },
   "energySource": {
     "value": "third-rail",
     "assumed": false,
@@ -192,6 +212,19 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "costRecords": [
+    {
+      "item": "35 six-car Inspiro metro trains for Metro Warszawskie",
+      "value": 1350000000,
+      "currency": "PLN",
+      "priceBaseYear": 2010,
+      "region": "Poland",
+      "note": "Price of the Siemens-Newag preferred bid (October 2010) for the whole 35-train order; contract awarded February 2011.",
+      "sources": [
+        "railway-gazette-inte-warszawa-metro-selects-siemens-inspiro"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Inspiro",
     "scope": "family",

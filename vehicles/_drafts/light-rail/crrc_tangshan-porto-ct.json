@@ -77,6 +77,16 @@
       "rationale": "Derived from the cited source; see notes."
     }
   },
+  "doorsPerSide": {
+    "value": 7,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-gazette-inte-metro-de-porto-unveils-crrc-tangshan-lig"
+    ],
+    "rationale": "Operator figures reported at the February 2023 unveiling: seven double doors on each side with step-free access (the October 2021 design report also gives seven doors per side)."
+  },
   "seats": {
     "value": 64,
     "unit": "count",

@@ -39,6 +39,16 @@
     "high": 2.95,
     "distribution": "triangular"
   },
+  "weightEmpty": {
+    "value": 921.1,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-eurostar-320-britische-baureihe-374-germ"
+    ],
+    "rationale": "Service mass without passengers 921.093 t for the 16-car set (infobox Dienstmasse ohne Fahrgaste). No manufacturer or operator figure found; the Siemens e320 data sheet gives no mass."
+  },
   "consist": {
     "carLengths": {
       "value": [

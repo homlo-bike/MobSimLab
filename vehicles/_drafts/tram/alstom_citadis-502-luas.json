@@ -134,6 +134,19 @@
       "wp-luas"
     ]
   },
+  "costRecords": [
+    {
+      "item": "7 Citadis trams, 55 m long, for Luas Cross City",
+      "value": 36000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Ireland",
+      "note": "Contract for 7 new 55 m trams awarded by TII in December 2015; covers the new-build 502s only, not the lengthening of the existing 402s.",
+      "sources": [
+        "alstom-alstom-to-deliver-7-additional-trams-to"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Luas (Transdev for TII)",
     "primary": "#C0C2C4",

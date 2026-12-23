@@ -192,6 +192,19 @@
       "stadler-citylink-tram-train-das-projekt-vehicle"
     ]
   },
+  "costRecords": [
+    {
+      "item": "28 Citylink tram-trains for Saarbahn (4 pre-series + 24 series) under the VDV TramTrain framework",
+      "value": 140000000,
+      "currency": "EUR",
+      "priceBaseYear": 2022,
+      "region": "Germany",
+      "note": "Railway Gazette: four pre-series vehicles from 2024 with 24 more by 2027 at a cost of EUR 140m (wording leaves open whether the 140m covers the 24 or all 28). Part of the EUR 1.7bn joint firm order for 246 vehicles.",
+      "sources": [
+        "railway-gazette-inte-six-operators-award-joint-contract-for-u"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",

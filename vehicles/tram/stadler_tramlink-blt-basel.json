@@ -181,6 +181,19 @@
       "stadler-tramlink-low-floor-light-rail-vehicle-ba"
     ]
   },
+  "costRecords": [
+    {
+      "item": "10 Tramlink Be 6/8 vehicles for the Waldenburgerbahn",
+      "value": 54000000,
+      "currency": "CHF",
+      "priceBaseYear": 2019,
+      "region": "Switzerland",
+      "note": "Credit line of SFr54m approved by BLT on 17 April 2019 to support the purchase of the 10 vehicles (contract signed 26 April 2019); other reports quote SFr60m. Whole fleet, not per vehicle.",
+      "sources": [
+        "railway-gazette-inte-stadler-signs-waldenburgerbahn-contract"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Tramlink",
     "scope": "family",

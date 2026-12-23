@@ -43,6 +43,16 @@
       "wp-toronto-rocket"
     ]
   },
+  "weightEmpty": {
+    "value": 137,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-toronto-rocket"
+    ],
+    "rationale": "No manufacturer or operator figure found; Wikipedia gives 34,250 kg per car (205,500 kg per 6-car set), so 4 x 34.25 t = 137 t. This is an average per car; the real 4-car tare may differ slightly."
+  },
   "floorHeight": {
     "value": 1105,
     "unit": "mm",
@@ -209,6 +219,30 @@
       "wp-toronto-rocket"
     ]
   },
+  "costRecords": [
+    {
+      "item": "234 Toronto Rocket subway cars (base contract)",
+      "value": 710000000,
+      "currency": "CAD",
+      "priceBaseYear": 2006,
+      "region": "Canada",
+      "note": "Base contract signed 2006 for 234 cars; fleet-level figure, the 4-car Line 4 sets were formed from the overall Rocket fleet.",
+      "sources": [
+        "railway-gazette-inte-toronto-orders-more-rockets"
+      ]
+    },
+    {
+      "item": "Option for 186 further Toronto Rocket cars",
+      "value": 398500000,
+      "currency": "CAD",
+      "priceBaseYear": 2010,
+      "region": "Canada",
+      "note": "Option approved May 2010 under the 2006 contract; fleet-level figure.",
+      "sources": [
+        "railway-gazette-inte-toronto-orders-more-rockets"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Toronto Transit Commission",
     "primary": "#C4C8CC",

@@ -15,6 +15,19 @@ siemens-velaro-e-renfe-s103:
     kind: secondary
     checked_via: search-snippet
     note: Seat count read from a search-result extract of the page, 2026-10-27.
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Two places for wheelchair users in addition to 404 seats (406 total). No manufacturer or operator figure
+    found (renfe.com blocked; the Siemens Velaro E data sheet mentions wheelchair areas without a number).
+  source:
+    url: https://es.wikipedia.org/wiki/Serie_103_de_Renfe
+    title: Serie 103 de Renfe (Spanish Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 van-hool-exquicity-24-hybrid:
 - field: seats
   value: 51
@@ -85,6 +98,32 @@ alstom-citadis-401-luas:
     kind: secondary
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- field: height
+  value: 3.27
+  unit: m
+  basis: cited
+  rationale: Alstom gives 3.27 m for both the 30 m Line A trams and the 40.8 m Line B trams; the 4000 class comprises
+    the 14 original 40 m trams and the 26 Red Line trams lengthened from 30 m (same body cross-section).
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin (data sheet, 2003)
+    publisher: Alstom Transport
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: floorHeight
+  value: 350
+  unit: mm
+  basis: documented
+  rationale: 'Partial low-floor Dublin Citadis: access height 320/350 mm, floor 350 mm in the low-floor part and
+    600 mm over the bogies; 350 mm low-floor height taken.'
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin (data sheet, 2003)
+    publisher: Alstom Transport
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
 caf-urbos-3-budapest-9-module:
 - field: seats
   value: 81
@@ -116,6 +155,19 @@ caf-urbos-3-budapest-9-module:
     kind: secondary
     checked_via: direct
     note: Owner's estimates, 2026-10-27; reasoning in each value's rationale.
+- field: supplySystems
+  value:
+  - ocl-600v-dc
+  basis: documented
+  rationale: No manufacturer or operator figure found (bkk.hu, bkv.hu, cafmobility.com blocked); Budapest tram network
+    electrified at 600 V DC overhead.
+  source:
+    url: https://en.wikipedia.org/wiki/Trams_in_Budapest
+    title: Trams in Budapest
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
 mci-j4500-charge:
 - field: seats
   value: 56
@@ -134,6 +186,23 @@ alstom-citadis-502-luas:
   high: 100
   rationale: Seat count not published; 88 estimated from the 5000-class layout. Capacity 408 is published.
   source: *id001
+- field: costRecords
+  value:
+  - item: 7 Citadis trams, 55 m long, for Luas Cross City
+    value: 36000000
+    currency: EUR
+    priceBaseYear: 2015
+    region: Ireland
+    note: Contract for 7 new 55 m trams awarded by TII in December 2015; covers the new-build 502s only, not the
+      lengthening of the existing 402s.
+  basis: cited
+  source:
+    url: https://www.alstom.com/press-releases-news/2015/12/alstom-to-deliver-7-additional-trams-to-dublin-ireland
+    title: Alstom to deliver 7 additional trams to Dublin, Ireland
+    publisher: Alstom
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
 crrc-sifang-foshan-low-floor-tram:
 - field: seats
   value: 60
@@ -154,6 +223,32 @@ crrc-sifang-foshan-low-floor-tram:
   basis: educated-guess
   source: *id001
   rationale: Supercapacitor energy storage charged at stops (opportunity charging).
+- field: consist.cars
+  value: 3
+  unit: count
+  basis: documented
+  rationale: The Foshan Nanhai line is operated by 16 three-section, 35.2 m CRRC Sifang trams, matching the 35.2
+    m x 2.65 m ATC tram rolled out in 2017 for Foshan; the 2017 report itself gives no section count.
+  source:
+    url: https://www.railwaygazette.com/urban-rail/foshan-tram-line-extended/63076.article
+    title: Foshan tram line extended
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: trackGauge
+  value: 1435
+  unit: mm
+  basis: documented
+  rationale: No manufacturer or operator figure found; standard gauge of the Nanhai Tram Line 1 on which the 35.2
+    m Sifang trams run.
+  source:
+    url: https://en.wikipedia.org/wiki/Line_1_(Nanhai_Tram)
+    title: Line 1 (Nanhai Tram)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
 crrc-tangshan-porto-ct:
 - field: width
   value: 2.65
@@ -163,33 +258,144 @@ crrc-tangshan-porto-ct:
   high: 2.65
   rationale: Not published; typical light-rail body width for Porto's fleet.
   source: *id001
+- field: doorsPerSide
+  value: 7
+  unit: count
+  basis: cited
+  rationale: 'Operator figures reported at the February 2023 unveiling: seven double doors on each side with step-free
+    access (the October 2021 design report also gives seven doors per side).'
+  source:
+    url: https://www.railwaygazette.com/metro/metro-de-porto-unveils-crrc-tangshan-light-rail-vehicle/63547.article
+    title: Metro de Porto unveils CRRC Tangshan light rail vehicle
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
 alstom-mp14-paris-8-car:
 - field: seats
-  value: 248
+  value: 184
   unit: count
-  basis: educated-guess
-  low: 200
-  high: 300
-  rationale: Estimated from MP 14 interior layouts and the 932-place total.
-  source: *id001
+  basis: cited
+  rationale: 184 fixed seats per 8-car Line 14 train; folding seats (76) are not included.
+  source:
+    url: https://www.alstom.com/fr/press-releases-news/2024/6/le-mp14-le-metro-pneu-nouvelle-generation-dalstom-au-rendez-vous-de-louverture-des-prolongements-de-la-ligne-14-en-ile-de-france
+    title: Le MP14, le métro pneu nouvelle génération d'Alstom au rendez-vous de l'ouverture des prolongements de
+      la ligne 14
+    publisher: Alstom
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: 2 UFR (wheelchair) spaces per 8-car train.
+  source:
+    url: https://www.alstom.com/fr/press-releases-news/2024/6/le-mp14-le-metro-pneu-nouvelle-generation-dalstom-au-rendez-vous-de-louverture-des-prolongements-de-la-ligne-14-en-ile-de-france
+    title: Le MP14, le métro pneu nouvelle génération d'Alstom au rendez-vous de l'ouverture des prolongements de
+      la ligne 14
+    publisher: Alstom
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 72 MP14 eight-car trains for Paris Métro Line 14
+    value: 1130000000
+    currency: EUR
+    priceBaseYear: 2024
+    region: France
+    note: Funding by Île-de-France Mobilités for the 72 Line 14 trains as stated in June 2024 (trains ordered in
+      tranches from 2015); whole-fleet figure, not per train. Year is the statement year, not a single order date.
+  basis: cited
+  source:
+    url: https://www.alstom.com/fr/press-releases-news/2024/6/le-mp14-le-metro-pneu-nouvelle-generation-dalstom-au-rendez-vous-de-louverture-des-prolongements-de-la-ligne-14-en-ile-de-france
+    title: Le MP14, le métro pneu nouvelle génération d'Alstom au rendez-vous de l'ouverture des prolongements de
+      la ligne 14
+    publisher: Alstom
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 bombardier-art-mark-ii-2-car:
 - field: width
   value: 2.65
   unit: m
-  basis: educated-guess
-  low: 2.5
-  high: 2.7
-  rationale: Typical ART Mark II body width; not found in a source.
-  source: *id001
+  basis: cited
+  rationale: The INNOVIA ART 200 EPD gives overall width 2,650 mm at seat height (2,500 mm at platform height);
+    read only in a search-result extract because the EPD host is blocked. The extract ties the EPD to the Vancouver
+    SkyTrain fleet but which Mark II batch it covers was not confirmed.
+  source:
+    url: https://api.environdec.com/api/v1/EPDLibrary/Files/20192297-0f64-4796-9867-9cd781f0fc0a/Data
+    title: Environmental Product Declaration, INNOVIA ART 200 (EPD-IES-0000188)
+    publisher: Bombardier Transportation (EPD International)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
+- field: doorsPerSide
+  value: 6
+  unit: count
+  basis: documented
+  rationale: No manufacturer or operator figure found; Wikipedia states Mark II trains have three doors per car
+    (per side), so 3 x 2 cars = 6.
+  source:
+    url: https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+    title: SkyTrain (Vancouver) rolling stock
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 crrc-changchun-mtr-kwun-tong-8-car:
 - field: seats
-  value: 376
+  value: 324
   unit: count
-  basis: educated-guess
-  low: 300
-  high: 450
-  rationale: About 15 % of the 2496-place total, typical of Hong Kong metro layouts.
-  source: *id001
+  basis: documented
+  rationale: No manufacturer or operator figure found; Wikipedia car table gives 45 seats per A car and 39 per B
+    and C car, so 2 x 45 + 6 x 39 = 324 (longitudinal fixed seats; table is unreferenced).
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 20
+  unit: count
+  basis: documented
+  rationale: No operator figure found; Wikipedia car table gives 1 wheelchair space per A car and 3 per B and C
+    car, so 2 x 1 + 6 x 3 = 20.
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 1100
+  unit: mm
+  basis: cited
+  rationale: No manufacturer or operator figure found; Wikipedia infobox value.
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 1.3
+  unit: m/s2
+  basis: documented
+  rationale: No manufacturer or operator figure found; Wikipedia gives 1-1.3 m/s2 for the Kwun Tong line trains;
+    upper end taken as maximum.
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 crrc-puzhen-shanghai-13a01-6-car:
 - field: seats
   value: 252
@@ -217,6 +423,25 @@ kawasaki-crrc-c151c-6-car:
   high: 330
   rationale: About 50 seats per car, consistent with Singapore MRT interiors.
   source: *id001
+- field: costRecords
+  value:
+  - item: Contract 151C, 12 six-car trains (72 cars) for the North-South and East-West lines
+    value: 136800000
+    currency: SGD
+    priceBaseYear: 2015
+    region: Singapore
+    note: Awarded tender amount (alternative bid) from the LTA tender results published 22 Sep 2015; whole 12-train
+      contract.
+  basis: cited
+  rationale: No manufacturer or operator figure reachable (global.kawasaki.com blocked); Wikipedia cites the LTA
+    tender page for the amount.
+  source:
+    url: https://en.wikipedia.org/wiki/Kawasaki_Heavy_Industries_%26_CRRC_Qingdao_Sifang_C151C
+    title: Kawasaki Heavy Industries & CRRC Qingdao Sifang C151C
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 siemens-crrc-zhuzhou-guangzhou-b1-3-car:
 - field: seats
   value: 180
@@ -228,32 +453,99 @@ siemens-crrc-zhuzhou-guangzhou-b1-3-car:
   source: *id001
 siemens-val-208-2-car:
 - field: seats
-  value: 24
+  value: 30
   unit: count
-  basis: educated-guess
-  low: 16
-  high: 40
-  rationale: Typical VAL 208 seating; operators fit different layouts.
-  source: *id001
+  basis: documented
+  rationale: No manufacturer or operator figure found; French Wikipedia gives 23 seats per car including 8 folding
+    seats (layout varies by operator), so 2 x 15 = 30 fixed seats (46 including folding seats).
+  source:
+    url: https://fr.wikipedia.org/wiki/VAL_208
+    title: VAL 208
+    publisher: Wikipedia (fr)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: doorsPerSide
+  value: 6
+  unit: count
+  basis: documented
+  rationale: No manufacturer or operator figure found; French Wikipedia gives 3 doors per car per side, so 3 x 2
+    cars = 6.
+  source:
+    url: https://fr.wikipedia.org/wiki/VAL_208
+    title: VAL 208
+    publisher: Wikipedia (fr)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 crrc-crh6f-8-car:
 - field: seats
-  value: 440
+  value: 432
   unit: count
-  basis: educated-guess
-  low: 400
-  high: 500
-  rationale: Published CRH6F layouts fall around 430-450 seats.
-  source: *id001
+  basis: cited
+  rationale: 'No CRRC or operator figure found. Standard 8-car CRH6F layout: 432 fixed second-class seats (cars
+    48+56x6+48) plus 80 folding/longitudinal seats not counted; about 1000 standing. A four-toilet sub-batch has
+    480 places incl. folding seats.'
+  source:
+    url: https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
+    title: CRH6F – technical parameters and formation
+    publisher: china-emu.cn (enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: doorsPerSide
+  value: 24
+  unit: count
+  basis: documented
+  rationale: Each car has three 1,300 mm double sliding-plug doors per side; 3 x 8 cars = 24 per side.
+  source:
+    url: https://china-emu.cn/EN/Trains/Model/Detail-26011-201-S.html
+    title: CRH6F – technical parameters and formation
+    publisher: china-emu.cn (enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 stadler-gtw-2-6-akiem:
+- field: doorsPerSide
+  value: 2
+  unit: count
+  basis: cited
+  rationale: 'German sheet: "Türen pro Wagenseite 2" for GTW 2/6 (French sheet: "Portes par côté de véhicule 2");
+    the English sheet''s "doors per vehicle" means per side.'
+  source:
+    url: https://www.akiem.com/wp-content/uploads/2020/09/GTW-MU-Technical-Data-Sheet-V2_DE.pdf
+    title: Stadler GTW MU – technische Daten (non-binding)
+    publisher: Akiem
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 - field: width
-  value: 2.89
+  value: 2.95
   unit: m
-  basis: educated-guess
-  low: 2.85
-  high: 3.1
-  rationale: 2.89 m, the project owner's figure (accepted 2026-10-27); Wikipedia gives 3.0-3.1 m for standard-gauge
-    GTWs, so the range covers both.
-  source: *id001
+  basis: cited
+  rationale: No manufacturer or operator figure reachable (Akiem sheet gives none; Stadler Arriva/Veolia sheets
+    cited by Wikipedia are no longer online). The Akiem units are the 2007 Veolia Limburg diesel GTW 2/6 (now Arriva,
+    Nijmegen-Roermond); the table gives 2950 mm for all Dutch 4th-generation GTWs.
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation
+    title: Stadler GTW 4. Generation (technical table, Arriva Spurt / Veolia GTW)
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: trackGauge
+  value: 1435
+  unit: mm
+  basis: cited
+  rationale: Dutch diesel GTW 2/6 (Arriva/Veolia), standard gauge; consistent with the NL authorisation on the Akiem
+    sheet.
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation
+    title: Stadler GTW 4. Generation (technical table, Arriva Spurt / Veolia GTW)
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 alstom-icng-8-car:
 - field: width
   value: 2.8
@@ -264,6 +556,20 @@ alstom-icng-8-car:
   rationale: Owner's figure from the Coradia Stream ICNG specification, no link; the sibling Danish IC5 is 2.82
     m.
   source: *id001
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: One wheelchair area for two wheelchairs per train set (stated for both 5- and 8-car sets). No manufacturer
+    or operator figure found (ns.nl and nl.wikipedia blocked; Alstom press release mentions wheelchair areas without
+    a number).
+  source:
+    url: https://en.wikipedia.org/wiki/NS_Intercity_Nieuwe_Generatie
+    title: NS Intercity Nieuwe Generatie (English Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 caf-class-397:
 - field: width
   value: 2.82
@@ -273,6 +579,21 @@ caf-class-397:
   high: 2.88
   rationale: Typical UK loading-gauge Civity width; the Civity family spans 2.88-2.95 m.
   source: *id001
+- field: power
+  value: 2640
+  unit: kW
+  basis: documented
+  rationale: 'Continuous power column of the technical table: 1,760 kW spans the Class 331 columns and 2,640 kW
+    falls under Class 397, consistent with three motor cars (B-B+2-2+B-B+2-2+B-B) of four 220 kW motors (3 x 4 x
+    220 = 2,640 kW). No CAF, Eversholt or TPE figure found (cafmobility.com and orr.gov.uk blocked; the Eversholt
+    fleet page gives no power).'
+  source:
+    url: https://loco-info.com/view.aspx?id=10719
+    title: CAF Civity (UK, Electric) - British Rail classes 331, 397 and 897
+    publisher: loco-info.com
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 siemens-velaro-e320-class-374:
 - field: width
   value: 2.9
@@ -282,6 +603,19 @@ siemens-velaro-e320-class-374:
   high: 2.95
   rationale: Owner's figure from the Siemens specification, no link; not confirmed.
   source: *id001
+- field: weightEmpty
+  value: 921.1
+  unit: t
+  basis: cited
+  rationale: Service mass without passengers 921.093 t for the 16-car set (infobox Dienstmasse ohne Fahrgaste).
+    No manufacturer or operator figure found; the Siemens e320 data sheet gives no mass.
+  source:
+    url: https://de.wikipedia.org/wiki/Eurostar_320
+    title: Eurostar 320 / Britische Baureihe 374 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 # Floor heights above top of rail, looked up 2026-11-16 for the platform accessibility check.
 hitachi-frecciarossa-1000:
 - field: floorHeight
@@ -296,6 +630,35 @@ hitachi-frecciarossa-1000:
     kind: secondary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the page, 2026-11-16.
+- field: doorsPerSide
+  value: 14
+  unit: count
+  basis: cited
+  rationale: 14 doors per side including one dedicated PRM door.
+  source:
+    url: https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/
+    title: ETR1000 Frecciarossa - Technical Outline
+    publisher: Hitachi Rail
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 50 Frecciarossa 1000 (ETR 1000) eight-car trainsets
+    value: 1540000000
+    currency: EUR
+    priceBaseYear: 2010
+    region: Italy
+    note: Contract awarded to Bombardier/AnsaldoBreda by Trenitalia in September 2010 for 50 trains; about EUR 30.8
+      million per train.
+  basis: cited
+  source:
+    url: https://www.railway-technology.com/projects/frecciarossa-1000-very-high-speed-train/
+    title: Frecciarossa 1000 Very High-Speed Train
+    publisher: Railway Technology
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 obb-railjet:
 - field: floorHeight
   value: 1250
@@ -311,6 +674,50 @@ obb-railjet:
     kind: primary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the document, 2026-11-16.
+- field: weightEmpty
+  value: 435.6
+  unit: t
+  basis: documented
+  rationale: Sum of Siemens tare masses of the seven coaches (Afmpz 54.1 + Ampz 48.6 + ARbmpz 49.5 + 3 x Bmpz/1
+    49.5 + Bmpz/2 48.9 = 349.6 t) plus 86 t for the Class 1116 locomotive (service mass without ETCS, 88 t with
+    ETCS, German Wikipedia article OeBB 1016/1116). The 417.2 t in German Wikipedia matches neither coaches alone
+    nor coaches plus locomotive.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:ab1e5333-84c6-4a40-84ad-ad60781ef609/siemens-mobility-viaggio-comfort-railjet-en.pdf
+    title: Viaggio Comfort - Intercity push-pull trains for OEBB (data sheet)
+    publisher: Siemens Mobility GmbH
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: doorsPerSide
+  value: 12
+  unit: count
+  basis: documented
+  rationale: 'Passenger doors per side: driving trailer 2, first-class coach 2, bistro car 1 (loading door instead
+    of an entrance at one end), three economy coaches 2 each, and the economy coach coupled to the locomotive 1
+    (entrance only at the coupling end): 2+2+1+2+2+2+1 = 12. Coach door layout matches the OeBB/DB rescue sheet
+    (https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf);
+    the locomotive has no passenger doors.'
+  source:
+    url: https://de.wikipedia.org/wiki/Railjet_1._Generation
+    title: Railjet 1. Generation (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: power
+  value: 6400
+  unit: kW
+  basis: cited
+  rationale: Continuous power of the Class 1116 (ES64U2) locomotive (6.4 MW at 15 and 25 kV AC); the coaches are
+    unpowered. No Siemens or OeBB figure fetched (data.oebb.at blocked).
+  source:
+    url: https://de.wikipedia.org/wiki/%C3%96BB_1016/1116
+    title: OeBB 1016/1116 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 siemens-class-185:
 - field: floorHeight
   value: 1247
@@ -355,6 +762,37 @@ alstom-metropolis-sydney-6-car:
     kind: primary
     checked_via: search-snippet
     note: Floor height read from a search-result extract of the document, 2026-11-16.
+- field: costRecords
+  value:
+  - item: 23 six-car Metropolis trains plus Urbalis 400 CBTC signalling for Sydney Metro City & Southwest
+    value: 350000000
+    currency: EUR
+    priceBaseYear: 2019
+    region: Australia
+    note: Alstom's share of the NRT contract (approx. value), covering trains and signalling, with an option for
+      more trains; not a per-train price. The first 22 trains were part of an earlier 2014 contract (reported as
+      AUD 1.7bn including signalling; not verified at a primary source).
+  basis: cited
+  source:
+    url: https://www.alstom.com/press-releases-news/2019/11/alstom-supply-driverless-trains-and-digital-signalling-system-sydney
+    title: Alstom to supply driverless trains and digital signalling system for Sydney Metro extension to City and
+      Southwest
+    publisher: Alstom
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: height
+  value: 3.7
+  unit: m
+  basis: cited
+  rationale: No manufacturer or operator figure found; Wikipedia gives approximately 3.7 m (stated as "~3.7 m").
+  source:
+    url: https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock
+    title: Sydney Metro Metropolis Stock
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 stadler-citylink-saarbahn:
 - field: floorHeight
   value: 380
@@ -369,6 +807,23 @@ stadler-citylink-saarbahn:
     kind: primary
     checked_via: search-snippet
     note: Access height read from a search-result extract of the document, 2026-11-16.
+- field: costRecords
+  value:
+  - item: 28 Citylink tram-trains for Saarbahn (4 pre-series + 24 series) under the VDV TramTrain framework
+    value: 140000000
+    currency: EUR
+    priceBaseYear: 2022
+    region: Germany
+    note: 'Railway Gazette: four pre-series vehicles from 2024 with 24 more by 2027 at a cost of EUR 140m (wording
+      leaves open whether the 140m covers the 24 or all 28). Part of the EUR 1.7bn joint firm order for 246 vehicles.'
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/vehicles/six-operators-award-joint-contract-for-up-to-504-tram-trains/60730.article
+    title: Six operators award joint contract for up to 504 tram-trains
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
 stadler-citylink-avg:
 - field: floorHeight
   value: 550
@@ -383,6 +838,24 @@ stadler-citylink-avg:
     kind: primary
     checked_via: search-snippet
     note: Entrance height read from a search-result extract of the document, 2026-11-16.
+- field: costRecords
+  value:
+  - item: 246 Citylink tram-trains, firm call-off of the VDV TramTrain framework (six operators)
+    value: 1700000000
+    currency: EUR
+    priceBaseYear: 2022
+    region: Germany/Austria
+    note: 'Firm first call-off of the VDV TramTrain framework (Stadler, January 2022): EUR 1.7bn for 246 Citylinks
+      (AVG 75, Neckar-Alb 30, Saarbahn 28, Salzburg 20, Schiene OOe 20, VBK 73) including 16 years of maintenance;
+      whole framework up to 504 vehicles worth EUR 4bn. Not a per-vehicle price.'
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/vehicles/six-operators-award-joint-contract-for-up-to-504-tram-trains/60730.article
+    title: Six operators award joint contract for up to 504 tram-trains
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
 stadler-dt8-16-stuttgart-2car:
 - field: floorHeight
   value: 1000
@@ -418,6 +891,69 @@ vossloh-citylink-fgv-4100:
     kind: primary
     checked_via: direct
     note: Read from the document, 2026-12-22.
+- field: weightEmpty
+  value: 57
+  unit: t
+  basis: documented
+  rationale: FGV fleet sheet gives Peso 57 t for the 4100 series without qualifier; taken as empty mass (a loaded
+    37 m tram-train would be far heavier; sister Mallorca design is 55.5 t tare).
+  source:
+    url: https://www.fgv.es/conoce-fgv/fgv-en-cifras/tram-en-cifras/parque-movil/
+    title: TRAM d'Alacant – Parque móvil (Serie 4100 ficha técnica)
+    publisher: Ferrocarrils de la Generalitat Valenciana
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: height
+  value: 3.67
+  unit: m
+  basis: documented
+  rationale: 'Sister variant: Vossloh Citylink Mallorca, described as largely the Alicante 4100 design (same 37
+    m, metre gauge, 6 x 140 kW); no Alicante figure published.'
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: floorHeight
+  value: 360
+  unit: mm
+  basis: documented
+  rationale: Sister variant Mallorca Citylink boarding height 360 mm (50 % low floor); no Alicante figure published.
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: doorsPerSide
+  value: 4
+  unit: count
+  basis: documented
+  rationale: 'Sister variant Mallorca Citylink: 4 doors per side; no Alicante figure published.'
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: maxAcceleration
+  value: 1.2
+  unit: m/s2
+  basis: documented
+  rationale: 'Sister variant Mallorca Citylink (same 6 x 140 kW traction): acceleration 1.2 m/s2; no Alicante figure
+    published.'
+  source:
+    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
+    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
 # Standing places estimated (ADR-0026 amendment, 2026-12-22): the makers publish seats only.
 # Passenger places per metre of train (seats + quoted standing) / length over couplers, from the
 # single-deck regional units with quoted standing in the catalogue: FLIRT 756/1 4.49, FLIRT H2 4.58,
@@ -470,6 +1006,38 @@ siemens-mireo-plus-b-ortenau:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
+- field: weightEmpty
+  value: 93
+  unit: t
+  basis: cited
+  rationale: No manufacturer or operator figure found; German Wikipedia infobox gives 93 t empty mass for the two-car
+    Mireo Plus B (Siemens sheets give only axle load < 20 t).
+  source:
+    url: https://de.wikipedia.org/wiki/Siemens_Mireo
+    title: Siemens Mireo
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 20 two-car Mireo Plus B battery EMUs for the Ortenau network (SFBW)
+    value: 77000000
+    currency: EUR
+    priceBaseYear: 2020
+    region: Germany
+    note: About EUR 77 million for the March 2020 order of 20 trains, including energy costs and 29.5 years of maintenance
+      by Siemens; seven more units were called off later (27 in total). Not a per-train price.
+  basis: cited
+  rationale: 'No manufacturer figure found: Siemens sheets and releases (assets.new.siemens.com) confirm 20 then
+    27 trains but give no value.'
+  source:
+    url: https://de.wikipedia.org/wiki/Siemens_Mireo
+    title: Siemens Mireo
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 siemens-mireo-plus-h-2-car:
 - field: length
   value: 46.56
@@ -527,6 +1095,19 @@ siemens-mireo-plus-h-2-car:
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
 
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: documented
+  rationale: 'Value of the only Mireo Plus H fleet in service (NEB Heidekrautbahn, two-car): VBB states 134 seats,
+    145 standing, 12 bicycle and two wheelchair spaces. Host blocked; read in search extract.'
+  source:
+    url: https://www.vbb.de/news/mireo-plus-b-und-mireo-plus-h-neue-wege-im-fahrzeugdesign/
+    title: 'Mireo Plus B und Mireo Plus H: neue Wege im Fahrzeugdesign'
+    publisher: Verkehrsverbund Berlin-Brandenburg (VBB)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
 # Standing places for trains whose import copied the seat count into the total capacity, so
 # they counted no standing places (2026-12-22). No source states standing places for them, so
 # they are estimated as for stadler-flirt-bmu-greater-anglia-4-car above: passenger places per
@@ -551,6 +1132,40 @@ siemens-class-717:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: costRecords
+  value:
+  - item: 25 six-car Class 717 Desiro City EMUs for Great Northern (Moorgate services)
+    value: 200000000
+    currency: GBP
+    priceBaseYear: 2016
+    region: United Kingdom
+    note: Order finalised February 2016, described as a "GBP 200m-plus" deal for the whole 25-unit (150-car) fleet,
+      financed by Rock Rail Moorgate; not per unit. Rail magazine later quoted a GBP 240 million financing deal.
+  basis: cited
+  rationale: No manufacturer or operator page reachable (news.siemens.co.uk blocked); Wikipedia cites the Siemens
+    UK release "GTR strikes £200m-plus deal for new train fleet serving City of London" (18 Feb 2016). Value is
+    a lower bound.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_717
+    title: British Rail Class 717
+    publisher: Wikipedia (en)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: supplySystems
+  value:
+  - ocl-25kv-50hz
+  - third-rail-750v-dc
+  basis: documented
+  rationale: The data sheet gives the power supply as AC 25 kV 50 Hz and DC 750 V and lists a third-rail camera;
+    the 750 V DC on the Northern City Line is third rail, not overhead.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf
+    title: Desiro City Class 717 for Govia Thameslink Railway (data sheet)
+    publisher: Siemens Mobility GmbH
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 siemens-mireo-rhine-neckar-3-car:
 - field: totalCapacityQuoted
   remove: true
@@ -571,6 +1186,39 @@ siemens-mireo-rhine-neckar-3-car:
     accessed: '2026-10-26'
     kind: primary
     checked_via: none
+- field: costRecords
+  value:
+  - item: 57 three-car Mireo EMUs (DB class 463) for S-Bahn Rhein-Neckar
+    value: 270000000
+    currency: EUR
+    priceBaseYear: 2017
+    region: Germany
+    note: Approx. EUR 270 million invested by the transport authorities in the whole 57-train fleet (owned by SFBW,
+      leased to DB Regio); order placed 2017; not a per-train price.
+  basis: cited
+  rationale: Joint press information of DB, the Baden-Württemberg transport ministry, ZSPNV Süd, VRN and Siemens
+    ("rund 270 Millionen Euro").
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:c5f4e2a9-5b73-42ae-b65c-0b27ad262b7c/S-Bahn-Rhein-Neckar-Neufahrzeuge-bringen-mehr-Angebot-und-Komfort-im-erweiterten-Netz.pdf
+    title: 'S-Bahn Rhein-Neckar: Neufahrzeuge bringen ab 13. Dezember mehr Angebot und Komfort im erweiterten Netz
+      (press information, 11 Dec 2020)'
+    publisher: Deutsche Bahn AG / Siemens Mobility GmbH
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: doorsPerSide
+  value: 6
+  unit: count
+  basis: documented
+  rationale: Six entrance areas on each train, two double doors per car and side on the three-car set (German Wikipedia
+    gives the same).
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf
+    title: Mireo Rhine-Neckar S-Bahn for DB Regio AG (data sheet)
+    publisher: Siemens Mobility GmbH
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 stadler-flirt-ns-4-car:
 - field: totalCapacityQuoted
   remove: true
@@ -591,6 +1239,24 @@ stadler-flirt-ns-4-car:
     accessed: '2026-10-26'
     kind: primary
     checked_via: none
+- field: costRecords
+  value:
+  - item: 58 FLIRT EMUs for NS (33 three-car, 25 four-car)
+    value: 280000000
+    currency: EUR
+    priceBaseYear: 2015
+    region: Netherlands
+    note: About EUR 280 million for the whole April 2015 order of 58 trains, mixed 3- and 4-car; not per train.
+  basis: cited
+  rationale: Trade press; host blocked by proxy, value read in search extract (Global Railway Review reports the
+    same order).
+  source:
+    url: https://www.railwaypro.com/wp/?p=25170
+    title: Dutch State Railways signs EUR 280 million contract with Stadler
+    publisher: Railway Pro
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
 alstom-regiolis-b85000-6-car:
 - field: totalCapacityQuoted
   remove: true
@@ -629,6 +1295,39 @@ caf-class-195-0:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: weightEmpty
+  value: 87.4
+  unit: t
+  basis: documented
+  rationale: 'Derived: design-stage tare axle loads DMSL 10.91 t + DMS 10.94 t, x 4 axles per car = 87.4 t. The
+    sheet notes these are calculated, not weighed, values.'
+  source:
+    url: https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5
+    title: The Class 195 Diesel Multiple Unit – Specification of the vehicle (press pack, Jan 2018)
+    publisher: Northern (Arriva Rail North) press pack, hosted on prgloo
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 'Northern CAF Civity order: 25 two-car + 30 three-car Class 195 DMUs and 31 three-car + 12 four-car Class
+      331 EMUs (98 trains)'
+    value: 492000000
+    currency: GBP
+    priceBaseYear: 2016
+    region: United Kingdom
+    note: GBP 492 million order placed January 2016 for the combined 195/331 fleet, financed by Eversholt Rail;
+      not per unit and not split by class. Three more Class 195 were added in 2018 (101 trains, often quoted as
+      GBP 500 million).
+  basis: cited
+  rationale: Trade press; host blocked, value read in search extract.
+  source:
+    url: https://www.railwaygazette.com/northerns-pacer-replacement-multiple-units-under-construction/44797.article
+    title: Northern's Pacer replacement multiple units under construction
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
 caf-class-195-1:
 - field: totalCapacityQuoted
   remove: true
@@ -648,6 +1347,39 @@ caf-class-195-1:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: weightEmpty
+  value: 128.4
+  unit: t
+  basis: documented
+  rationale: 'Derived: design-stage tare axle loads DMSL 10.91 t + MS 10.24 t + DMS 10.94 t, x 4 axles per car =
+    128.4 t. The sheet notes these are calculated, not weighed, values.'
+  source:
+    url: https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5
+    title: The Class 195 Diesel Multiple Unit – Specification of the vehicle (press pack, Jan 2018)
+    publisher: Northern (Arriva Rail North) press pack, hosted on prgloo
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 'Northern CAF Civity order: 25 two-car + 30 three-car Class 195 DMUs and 31 three-car + 12 four-car Class
+      331 EMUs (98 trains)'
+    value: 492000000
+    currency: GBP
+    priceBaseYear: 2016
+    region: United Kingdom
+    note: GBP 492 million order placed January 2016 for the combined 195/331 fleet, financed by Eversholt Rail;
+      not per unit and not split by class. Three more Class 195 were added in 2018 (101 trains, often quoted as
+      GBP 500 million).
+  basis: cited
+  rationale: Trade press; host blocked, value read in search extract.
+  source:
+    url: https://www.railwaygazette.com/northerns-pacer-replacement-multiple-units-under-construction/44797.article
+    title: Northern's Pacer replacement multiple units under construction
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
 caf-class-331-1:
 - field: totalCapacityQuoted
   remove: true
@@ -667,6 +1399,39 @@ caf-class-331-1:
     accessed: '2026-10-26'
     kind: secondary
     checked_via: none
+- field: weightEmpty
+  value: 157.4
+  unit: t
+  basis: documented
+  rationale: No manufacturer or operator figure found. Derived from the infobox tare axle loads DMSL 11.30 + PTS
+    8.88 + TS 7.97 + DMS 11.21 t, x 4 axles per car = 157.4 t.
+  source:
+    url: https://en.wikipedia.org/wiki/British_Rail_Class_331
+    title: British Rail Class 331
+    publisher: Wikipedia (en)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 'Northern CAF Civity order: 25 two-car + 30 three-car Class 195 DMUs and 31 three-car + 12 four-car Class
+      331 EMUs (98 trains)'
+    value: 492000000
+    currency: GBP
+    priceBaseYear: 2016
+    region: United Kingdom
+    note: GBP 492 million order placed January 2016 for the combined 195/331 fleet, financed by Eversholt Rail;
+      not per unit and not split by class. Three more Class 195 were added in 2018 (101 trains, often quoted as
+      GBP 500 million).
+  basis: cited
+  rationale: Trade press; host blocked, value read in search extract.
+  source:
+    url: https://www.railwaygazette.com/northerns-pacer-replacement-multiple-units-under-construction/44797.article
+    title: Northern's Pacer replacement multiple units under construction
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
 siemens-desiro-hc-rrx-4-car:
 - field: height
   value: 4.64
@@ -699,6 +1464,23 @@ siemens-desiro-hc-rrx-4-car:
     accessed: '2026-10-26'
     kind: primary
     checked_via: none
+- field: costRecords
+  value:
+  - item: 82 four-car Desiro HC EMUs for the Rhein-Ruhr-Express plus 32 years of maintenance
+    value: 1700000000
+    currency: EUR
+    priceBaseYear: 2015
+    region: Germany
+    note: Contract volume EUR 1.7 billion for the whole fleet of 82 trains including service and maintenance over
+      32 years (Dortmund-Eving depot); awarded March 2015. Not a per-train or vehicle-only price.
+  basis: cited
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:78d93ffe-c9e2-4a85-a0c5-465b23692308/PR2018120102MOEN.pdf
+    title: Siemens Mobility press release PR2018120102MOEN (RRX start of service, Dec 2018)
+    publisher: Siemens Mobility GmbH
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 yutong-v6-14-seat:
 - field: standingQuoted
   value: 0
@@ -754,3 +1536,1457 @@ yutong-zk6890hg:
     kind: primary
     checked_via: direct
     note: Read from the product page, 2026-12-22.
+# Rail vehicle values looked up 2026-12-23 from maker and operator data sheets first, then trade press
+# and Wikipedia; each entry names its source. costRecords entries add published order values.
+siemens-avenio-munich-4-car:
+- field: height
+  value: 3.55
+  unit: m
+  basis: documented
+  rationale: 'Sister batch: the Siemens sheet for the first eight Munich four-section Avenios (same 36.85 m length
+    and platform) gives 3,550 mm; the sheet for the 2019 option gives no height.'
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf
+    title: Avenio Tram – Munich, Germany (eight four-section vehicles, data sheet)
+    publisher: Siemens AG
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: doorsPerSide
+  value: 8
+  unit: count
+  basis: cited
+  rationale: Eight double doors per unit for the 73-unit 2019 order (unidirectional, doors on the entrance side);
+    the Siemens first-batch sheet likewise gives eight double doors on the entrance side.
+  source:
+    url: https://www.railwaygazette.com/rolling-stock/2019/07/08/munich-orders-73-avenio-trams/
+    title: Munich orders 73 Avenio trams
+    publisher: Railway Gazette International (Railtech.com)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 73 Avenio four-car trams (2019 call-off from the 2015 framework)
+    value: 200000000
+    currency: EUR
+    priceBaseYear: 2019
+    region: Germany
+    note: Whole order of 73 trams, not a per-tram price; Railway Technology also reports EUR 200m.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/rolling-stock/2019/07/08/munich-orders-73-avenio-trams/
+    title: Munich orders 73 Avenio trams
+    publisher: Railway Gazette International (Railtech.com)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+bombardier-flexity-berlin-gt8-08zr:
+- field: doorsPerSide
+  value: 5
+  unit: count
+  basis: cited
+  rationale: Sheet gives 4/5 double doors per side for the 5/7-module versions; 5 applies to the 7-module bidirectional
+    GT8-08ZR (2008 prototype data).
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin Deutschland (Datenblatt, 2007-2008)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.65
+  unit: m/s2
+  basis: documented
+  rationale: Mean acceleration 0-70 km/h at full (total) weight for the 7-module bidirectional vehicle; a starting
+    acceleration is not given, so this is a lower bound.
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin Deutschland (Datenblatt, 2007-2008)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+stadler-citylink-rsb-neckar-alb:
+- field: costRecords
+  value:
+  - item: 246 Citylink tram-trains, firm call-off of the VDV TramTrain framework (six operators)
+    value: 1700000000
+    currency: EUR
+    priceBaseYear: 2022
+    region: Germany/Austria
+    note: 'Firm first call-off of the VDV TramTrain framework (Stadler, January 2022): EUR 1.7bn for 246 Citylinks
+      (AVG 75, Neckar-Alb 30, Saarbahn 28, Salzburg 20, Schiene OOe 20, VBK 73) including 16 years of maintenance;
+      whole framework up to 504 vehicles worth EUR 4bn. Not a per-vehicle price.'
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/vehicles/six-operators-award-joint-contract-for-up-to-504-tram-trains/60730.article
+    title: Six operators award joint contract for up to 504 tram-trains
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 600
+  unit: mm
+  basis: cited
+  rationale: 'No manufacturer or operator figure found (operator pages blocked); Neckar-Alb variant: floor height
+    in the door areas 600 mm above rail per the article, which cites Stadtverkehr 6/2025. Sliding steps serve 380
+    and 550 mm platforms.'
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_Citylink
+    title: Stadler Citylink (German Wikipedia; floor heights cited to Stadtverkehr 6/2025)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+stadler-citylink-salzburg:
+- field: costRecords
+  value:
+  - item: 246 Citylink tram-trains, firm call-off of the VDV TramTrain framework (six operators)
+    value: 1700000000
+    currency: EUR
+    priceBaseYear: 2022
+    region: Germany/Austria
+    note: 'Firm first call-off of the VDV TramTrain framework (Stadler, January 2022): EUR 1.7bn for 246 Citylinks
+      (AVG 75, Neckar-Alb 30, Saarbahn 28, Salzburg 20, Schiene OOe 20, VBK 73) including 16 years of maintenance;
+      whole framework up to 504 vehicles worth EUR 4bn. Not a per-vehicle price.'
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/vehicles/six-operators-award-joint-contract-for-up-to-504-tram-trains/60730.article
+    title: Six operators award joint contract for up to 504 tram-trains
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 400
+  unit: mm
+  basis: cited
+  rationale: 'No manufacturer or operator figure found (operator pages blocked); Salzburg variant: floor height
+    in the door areas 400 mm above rail per the article, which cites Stadtverkehr 6/2025.'
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_Citylink
+    title: Stadler Citylink (German Wikipedia; floor heights cited to Stadtverkehr 6/2025)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+stadler-citylink-schiene-ooe:
+- field: costRecords
+  value:
+  - item: 246 Citylink tram-trains, firm call-off of the VDV TramTrain framework (six operators)
+    value: 1700000000
+    currency: EUR
+    priceBaseYear: 2022
+    region: Germany/Austria
+    note: 'Firm first call-off of the VDV TramTrain framework (Stadler, January 2022): EUR 1.7bn for 246 Citylinks
+      (AVG 75, Neckar-Alb 30, Saarbahn 28, Salzburg 20, Schiene OOe 20, VBK 73) including 16 years of maintenance;
+      whole framework up to 504 vehicles worth EUR 4bn. Not a per-vehicle price.'
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/vehicles/six-operators-award-joint-contract-for-up-to-504-tram-trains/60730.article
+    title: Six operators award joint contract for up to 504 tram-trains
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 600
+  unit: mm
+  basis: cited
+  rationale: 'No manufacturer or operator figure found (operator pages blocked); Schiene OÖ variant: floor height
+    in the door areas 600 mm above rail per the article, which cites Stadtverkehr 6/2025. Sliding steps serve 380
+    and 550 mm platforms.'
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_Citylink
+    title: Stadler Citylink (German Wikipedia; floor heights cited to Stadtverkehr 6/2025)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+stadler-citylink-vbk:
+- field: costRecords
+  value:
+  - item: 246 Citylink tram-trains, firm call-off of the VDV TramTrain framework (six operators)
+    value: 1700000000
+    currency: EUR
+    priceBaseYear: 2022
+    region: Germany/Austria
+    note: 'Firm first call-off of the VDV TramTrain framework (Stadler, January 2022): EUR 1.7bn for 246 Citylinks
+      (AVG 75, Neckar-Alb 30, Saarbahn 28, Salzburg 20, Schiene OOe 20, VBK 73) including 16 years of maintenance;
+      whole framework up to 504 vehicles worth EUR 4bn. Not a per-vehicle price.'
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/vehicles/six-operators-award-joint-contract-for-up-to-504-tram-trains/60730.article
+    title: Six operators award joint contract for up to 504 tram-trains
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 400
+  unit: mm
+  basis: cited
+  rationale: 'No manufacturer or operator figure found (operator pages blocked); VBK variant (TT-NF): floor height
+    in the door areas 400 mm above rail per the article, which cites Stadtverkehr 6/2025.'
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_Citylink
+    title: Stadler Citylink (German Wikipedia; floor heights cited to Stadtverkehr 6/2025)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+vossloh-citylink-net-2012:
+- field: costRecords
+  value:
+  - item: 25 Citylink NET 2012 light rail vehicles for VBK and AVG
+    value: 75000000
+    currency: EUR
+    priceBaseYear: 2011
+    region: Germany
+    note: Contract signed 25 October 2011 for 25 vehicles with option for up to 50 more; whole order, not per vehicle.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/karlsruhe-orders-vossloh-tram-trains/36373.article
+    title: Karlsruhe orders Vossloh tram-trains
+    publisher: Railway Gazette International
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+vossloh-citylink-chemnitz:
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: 'Vossloh pre-delivery sheet: 234 standees plus 2 spaces for wheelchairs.'
+  source:
+    url: https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf
+    title: Hybrid Tram Train Citylink Chemnitz, Germany (data sheet 757/01-09/12)
+    publisher: Vossloh Kiepe GmbH
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 8 Citylink electro-diesel tram-trains for Verkehrsverbund Mittelsachsen (Chemnitz model)
+    value: 42300000
+    currency: EUR
+    priceBaseYear: 2012
+    region: Germany
+    note: Contract signed 14 August 2012 for 8 vehicles with an option for 2 more; German Wikipedia adds that an
+      option for 4 more worth EUR 23.7m was exercised in June 2015 (12 in total). Whole order.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/chemnitz-orders-electro-diesel-tram-trains/37193.article
+    title: Chemnitz orders electro-diesel tram-trains
+    publisher: Railway Gazette International
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: consist.cars
+  value: 3
+  unit: count
+  basis: documented
+  rationale: 'No operator figure found; the article states that all Citylink versions share one layout: a centre
+    body on two bogies with two end bodies resting on it (three body sections); Chemnitz axle arrangement Bo''(2''2'')Bo''.'
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_Citylink
+    title: Stadler Citylink (German Wikipedia, article on the Vossloh/Stadler Citylink family)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+stadler-tramlink-blt-basel:
+- field: costRecords
+  value:
+  - item: 10 Tramlink Be 6/8 vehicles for the Waldenburgerbahn
+    value: 54000000
+    currency: CHF
+    priceBaseYear: 2019
+    region: Switzerland
+    note: Credit line of SFr54m approved by BLT on 17 April 2019 to support the purchase of the 10 vehicles (contract
+      signed 26 April 2019); other reports quote SFr60m. Whole fleet, not per vehicle.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/europe/stadler-signs-waldenburgerbahn-contract/48437.article
+    title: Stadler signs Waldenburgerbahn contract
+    publisher: Railway Gazette International
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+siemens-s70-twin-cities-3car:
+- field: costRecords
+  value:
+  - item: 41 Siemens S70 light rail vehicles (31 Central Corridor, 10 Hiawatha)
+    value: 153000000
+    currency: USD
+    priceBaseYear: 2010
+    region: United States
+    note: Maximum contract cost approved by the Metropolitan Council on 25 August 2010 for the base order of 41
+      vehicles; option for up to 58 more. Whole order.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/light-rail-contracts-awarded-in-minneapolis/35272.article
+    title: Light rail contracts awarded in Minneapolis
+    publisher: Railway Gazette International
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+siemens-s70-ultra-short-salt-lake-city-2car:
+- field: costRecords
+  value:
+  - item: 77 Siemens S70 light rail vehicles (24.8 m) for UTA TRAX
+    value: 277000000
+    currency: USD
+    priceBaseYear: 2008
+    region: United States
+    note: Notice to proceed 15 May 2008; option for up to 180 more. The 24.8 m length matches the S70 Ultra Short.
+      Whole order.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/siemens-announces-biggest-us-light-rail-order/32959.article
+    title: Siemens announces biggest US light rail order
+    publisher: Railway Gazette International
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+siemens-s700-minneapolis-4car:
+- field: costRecords
+  value:
+  - item: 27 Siemens light rail vehicles for Southwest LRT (Green Line extension)
+    value: 118000000
+    currency: USD
+    priceBaseYear: 2016
+    region: United States
+    note: Contract awarded October 2016 for an initial build of 27 updated S70 vehicles (branded S700 per the Siemens
+      data sheet); whole order.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/modes/minneapolis-orders-siemens-s70s-to-work-southwest-lrt/43422.article
+    title: Minneapolis orders Siemens S70s to work Southwest LRT
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+stadler-citylink-mav-szeged:
+- field: wheelchairSpaces
+  value: 4
+  unit: count
+  basis: cited
+  rationale: 'Operator page: multipurpose space for 4 wheelchair users or 8 bicycles.'
+  source:
+    url: https://www.mavcsoport.hu/node/136885
+    title: Technikai adatok és egyéb információk (Szeged–Hódmezővásárhely tram-train, Stadler CityLink; text, vehicle-data
+      panel and side-view drawing)
+    publisher: MÁV-csoport (MÁV-START)
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: consist.cars
+  value: 3
+  unit: count
+  basis: documented
+  rationale: The operator side-view drawing shows three body sections (two end cars with doors and a doorless centre
+    car on Bo'2'2'Bo' running gear).
+  source:
+    url: https://www.mavcsoport.hu/node/136885
+    title: Technikai adatok és egyéb információk (Szeged–Hódmezővásárhely tram-train, Stadler CityLink; text, vehicle-data
+      panel and side-view drawing)
+    publisher: MÁV-csoport (MÁV-START)
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: weightEmpty
+  value: 71
+  unit: t
+  basis: documented
+  rationale: Operator panel gives service mass (szolgálati tömeg) 71 t, i.e. ready to run with supplies but without
+    passengers; no bare tare figure published.
+  source:
+    url: https://www.mavcsoport.hu/node/136885
+    title: Technikai adatok és egyéb információk (Szeged–Hódmezővásárhely tram-train, Stadler CityLink; text, vehicle-data
+      panel and side-view drawing)
+    publisher: MÁV-csoport (MÁV-START)
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+bombardier-flexity-outlook-toronto:
+- field: costRecords
+  value:
+  - item: 204 Flexity Outlook low-floor streetcars for the TTC
+    value: 851000000
+    currency: CAD
+    priceBaseYear: 2009
+    region: Canada
+    note: Bombardier contract value for 204 trams (award letter 26 June 2009); the total cost of the order including
+      taxes, spares, maintenance and other costs was estimated at about C$1.2bn. Whole fleet.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/bombardier-signs-largest-ever-tram-order/34170.article
+    title: Bombardier Transportation signs its largest ever tram order
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: 'No manufacturer or operator figure found (ttc.ca blocked); Wikipedia: one wheelchair-accessible area
+    at the second door with capacity for two mobility aids.'
+  source:
+    url: https://en.wikipedia.org/wiki/Flexity_Outlook_(Toronto)
+    title: Flexity Outlook (Toronto)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+siemens-combino-d1-melbourne:
+- field: doorsPerSide
+  value: 3
+  unit: count
+  basis: documented
+  rationale: No manufacturer or operator figure found; Wikipedia lists 2 single and 4 double doors for the bidirectional
+    D1, i.e. 1 single + 2 double per side assuming the symmetric layout of a double-ended tram.
+  source:
+    url: https://en.wikipedia.org/wiki/D_class_Melbourne_tram
+    title: D class Melbourne tram
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+siemens-combino-d2-melbourne:
+- field: doorsPerSide
+  value: 4
+  unit: count
+  basis: documented
+  rationale: No manufacturer or operator figure found; Wikipedia lists 2 single and 6 double doors for the bidirectional
+    D2, i.e. 1 single + 3 double per side assuming the symmetric layout of a double-ended tram.
+  source:
+    url: https://en.wikipedia.org/wiki/D_class_Melbourne_tram
+    title: D class Melbourne tram
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+siemens-combino-supra-budapest:
+- field: doorsPerSide
+  value: 8
+  unit: count
+  basis: cited
+  rationale: No manufacturer or operator figure found (bkv.hu/bkk.hu blocked); the article states 8 wide double
+    doors on each side.
+  source:
+    url: https://hu.wikipedia.org/wiki/Siemens_Combino_Supra
+    title: Siemens Combino Supra (Hungarian Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: No manufacturer or operator figure found; two designated accessible areas (at the 2nd and 7th doors)
+    where a wheelchair can be secured.
+  source:
+    url: https://hu.wikipedia.org/wiki/Siemens_Combino_Supra
+    title: Siemens Combino Supra (Hungarian Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: supplySystems
+  value:
+  - ocl-600v-dc
+  basis: documented
+  rationale: No manufacturer or operator figure found (bkv.hu blocked); Budapest tram network electrified at 600
+    V DC overhead.
+  source:
+    url: https://en.wikipedia.org/wiki/Trams_in_Budapest
+    title: Trams in Budapest
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+- field: trackGauge
+  value: 1435
+  unit: mm
+  basis: documented
+  rationale: No manufacturer or operator figure found; Budapest tram network is standard gauge.
+  source:
+    url: https://en.wikipedia.org/wiki/Trams_in_Budapest
+    title: Trams in Budapest
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+skoda-15t-forcity-prague:
+- field: costRecords
+  value:
+  - item: 250 Škoda 15T ForCity trams for DPP Prague
+    value: 17000000000
+    currency: CZK
+    priceBaseYear: 2005
+    region: Czech Republic
+    note: Order won by Škoda in the 2005 tender (about CZK 68m per tram); Czech press also quotes CZK 19.2bn for
+      later contract terms. Whole order of 250 trams.
+  basis: cited
+  rationale: No manufacturer or operator figure found (dpp.cz, railtech.com, railway-news.com blocked); Wikipedia
+    value and year.
+  source:
+    url: https://en.wikipedia.org/wiki/%C5%A0koda_15_T
+    title: Škoda 15 T
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+pesa-swing-120na-warsaw:
+- field: supplySystems
+  value:
+  - ocl-600v-dc
+  basis: documented
+  rationale: No manufacturer or operator figure found; Warsaw tram network supply 600 V DC.
+  source:
+    url: https://pl.wikipedia.org/wiki/Tramwaje_w_Warszawie
+    title: Tramwaje w Warszawie (Polish Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+skoda-10t-portland:
+- field: costRecords
+  value:
+  - item: 5 Škoda-Inekon 10T low-floor trams for the Portland Streetcar
+    value: 12000000
+    currency: USD
+    priceBaseYear: 1999
+    region: United States
+    note: Whole order of five trams, reported 1 February 1999; scope of the contract (spares, training) not stated.
+  basis: cited
+  rationale: Order value from trade press at the time of the order.
+  source:
+    url: https://www.railwaygazette.com/news/trams-to-portland/26250.article
+    title: Trams to Portland
+    publisher: Railway Gazette International
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+vossloh-citylink-sfm-mallorca:
+- field: costRecords
+  value:
+  - item: 'Tram-trains for Serveis Ferroviaris de Mallorca: manufacture, supply and maintenance'
+    value: 23006034.48
+    currency: EUR
+    priceBaseYear: 2009
+    region: Spain
+    note: Award of 16 June 2009 to Vossloh España, net of VAT (EUR 26,687,000 including VAT); a 2011 BOE notice
+      corrects the net amount to EUR 23,084,482.75. Scope includes maintenance; the notice does not state the fleet
+      size.
+  basis: cited
+  rationale: boe.es is blocked through the proxy; the figures come from the search-result text of the BOE notice.
+  source:
+    url: https://boe.es/boe/dias/2009/07/17/pdfs/BOE-B-2009-24825.pdf
+    title: 'Anuncio de adjudicación: suministro y mantenimiento de trenes-tranvía para Serveis Ferroviaris de Mallorca
+      (BOE-B-2009-24825)'
+    publisher: Boletín Oficial del Estado
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: search-snippet
+alstom-metropolis-amsterdam-m5-6-car:
+- field: costRecords
+  value:
+  - item: 23 six-car Metropolis metro trainsets (M5) for Amsterdam
+    value: 200000000
+    currency: EUR
+    priceBaseYear: 2010
+    region: Netherlands
+    note: Whole order of 23 trainsets announced 19 Feb 2010, with options for further sets; not a per-train price.
+  basis: cited
+  rationale: Trade press figure for the base contract; Alstom's own 2010 press release page did not show the amount
+    in the fetched text.
+  source:
+    url: https://www.railwaygazette.com/amsterdam-orders-23-metro-trains/34768.article
+    title: Amsterdam orders 23 metro trains
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: documented
+  rationale: Alstom states wheelchair facilities are installed in 2 multi-functional spaces per six-car trainset;
+    one wheelchair place per space assumed from that wording.
+  source:
+    url: https://www.alstom.com/press-releases-news/2010/2/alstom-will-provide-23-metros-to-amsterdam
+    title: Alstom will provide 23 metros to Amsterdam
+    publisher: Alstom
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+bombardier-london-2009-stock-8-car:
+- field: floorHeight
+  value: 735
+  unit: mm
+  basis: cited
+  rationale: Read from the dimensioned car drawings on page 2 ("centre covered floor level" 735 mm above rail).
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
+    publisher: Transport for London / London Underground
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: doorsPerSide
+  value: 32
+  unit: count
+  basis: documented
+  rationale: Four doorways per car side (two double, two single; six door leaves) x 8 cars = 32 doorways per side
+    (48 leaves).
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
+    publisher: Transport for London / London Underground
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: power
+  value: 1800
+  unit: kW
+  basis: documented
+  rationale: 24 traction motors each rated 75 kW = 1,800 kW per 8-car train (75% motored).
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
+    publisher: Transport for London / London Underground
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: supplySystems
+  value:
+  - fourth-rail-630v-dc
+  basis: cited
+  rationale: 630 V DC 3rd and 4th rail.
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
+    publisher: Transport for London / London Underground
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: trackGauge
+  value: 1435
+  unit: mm
+  basis: cited
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
+    publisher: Transport for London / London Underground
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 4
+  unit: count
+  basis: cited
+  rationale: Sheet lists "Wheelchair spaces / additional tip up seats 4/12".
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
+    publisher: Transport for London / London Underground
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: width
+  value: 2.616
+  unit: m
+  basis: cited
+  rationale: Width of body 2,616 mm for every car type; replaces the 2.68 m from Wikipedia.
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0626-1819/Rolling%20Stock%20Data%20Sheet%20for%202009%20Victoria%20Line%20Stock.pdf
+    title: Rolling Stock Data Sheet for 2009 Victoria Line Stock
+    publisher: Transport for London
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+bombardier-london-s8-stock-8-car:
+- field: height
+  value: 3.682
+  unit: m
+  basis: cited
+  rationale: Car height 3,682 mm for all car types (also in the July 2010 S Stock sheet).
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
+    title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
+    publisher: London Underground / Transport for London
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: weightEmpty
+  value: 241.2
+  unit: t
+  basis: cited
+  rationale: Tare weight of 8-car train 241.2 t including gangways (4th edition, 2014); the July 2010 "emerging
+    design" sheet gave 242.6 t.
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
+    title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
+    publisher: London Underground / Transport for London
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: supplySystems
+  value:
+  - fourth-rail-630v-dc
+  basis: cited
+  rationale: 630 V DC 3rd and 4th rail, capable of 750 V operation.
+  source:
+    url: https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
+    title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
+    publisher: London Underground / Transport for London
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+bombardier-toronto-rocket-6-car:
+- field: costRecords
+  value:
+  - item: 234 Toronto Rocket subway cars (base contract)
+    value: 710000000
+    currency: CAD
+    priceBaseYear: 2006
+    region: Canada
+    note: Base contract signed 2006 for 234 cars (39 six-car trains); whole-contract figure as reported, not per
+      train.
+  - item: Option for 186 further Toronto Rocket cars (31 six-car trains)
+    value: 398500000
+    currency: CAD
+    priceBaseYear: 2010
+    region: Canada
+    note: Option approved by TTC on 6 May 2010 under the 2006 contract; 21 sets replace old stock, 10 for the Spadina
+      extension.
+  basis: cited
+  rationale: No manufacturer or operator page with the value was reachable (bombardier.com and ttc.ca blocked);
+    other press gives different scopes for the 2006 deal (e.g. US$473m incl. spares).
+  source:
+    url: https://www.railwaygazette.com/urban/2010/05/13/toronto-orders-more-rockets/
+    title: Toronto orders more Rockets
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+bombardier-toronto-rocket-4-car:
+- field: costRecords
+  value:
+  - item: 234 Toronto Rocket subway cars (base contract)
+    value: 710000000
+    currency: CAD
+    priceBaseYear: 2006
+    region: Canada
+    note: Base contract signed 2006 for 234 cars; fleet-level figure, the 4-car Line 4 sets were formed from the
+      overall Rocket fleet.
+  - item: Option for 186 further Toronto Rocket cars
+    value: 398500000
+    currency: CAD
+    priceBaseYear: 2010
+    region: Canada
+    note: Option approved May 2010 under the 2006 contract; fleet-level figure.
+  basis: cited
+  source:
+    url: https://www.railwaygazette.com/urban/2010/05/13/toronto-orders-more-rockets/
+    title: Toronto orders more Rockets
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: weightEmpty
+  value: 137
+  unit: t
+  basis: documented
+  rationale: No manufacturer or operator figure found; Wikipedia gives 34,250 kg per car (205,500 kg per 6-car set),
+    so 4 x 34.25 t = 137 t. This is an average per car; the real 4-car tare may differ slightly.
+  source:
+    url: https://en.wikipedia.org/wiki/Toronto_Rocket
+    title: Toronto Rocket
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+siemens-inspiro-warsaw-6-car:
+- field: costRecords
+  value:
+  - item: 35 six-car Inspiro metro trains for Metro Warszawskie
+    value: 1350000000
+    currency: PLN
+    priceBaseYear: 2010
+    region: Poland
+    note: Price of the Siemens-Newag preferred bid (October 2010) for the whole 35-train order; contract awarded
+      February 2011.
+  basis: cited
+  rationale: Siemens datasheet and reference page give no value; another press report (not reachable) cites EUR
+    272m for the same order.
+  source:
+    url: https://www.railwaygazette.com/warszawa-metro-selects-siemens-inspiro/35383.article
+    title: Warszawa metro selects Siemens Inspiro
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: height
+  value: 3.645
+  unit: m
+  basis: cited
+  rationale: No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox
+    value, uncited there.
+  source:
+    url: https://de.wikipedia.org/wiki/Inspiro_Warschau
+    title: Inspiro Warschau
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: power
+  value: 2560
+  unit: kW
+  basis: documented
+  rationale: German Wikipedia gives 160 kW rated output per traction motor; the Siemens datasheet gives formation
+    Mc-T-M-M-T-Mc with four traction motors per motor car, so 4 motor cars x 4 x 160 kW = 2,560 kW.
+  source:
+    url: https://de.wikipedia.org/wiki/Inspiro_Warschau
+    title: Inspiro Warschau
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+hyundai-rotem-canada-line-2-car:
+- field: weightEmpty
+  value: 76
+  unit: t
+  basis: cited
+  rationale: Each two-car set stated as weighing 76 tonnes at order (2006); tare basis assumed, the article does
+    not say empty or loaded.
+  source:
+    url: https://www.railwaygazette.com/canada-line-cars-ordered/25489.article
+    title: Canada Line cars ordered
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 4
+  unit: count
+  basis: cited
+  rationale: Two-car set carries 334 passengers plus four wheelchairs and two bicycles.
+  source:
+    url: https://www.railwaygazette.com/canada-line-cars-ordered/25489.article
+    title: Canada Line cars ordered
+    publisher: Railway Gazette International
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+hitachi-honolulu-skyline-4-car:
+- field: doorsPerSide
+  value: 12
+  unit: count
+  basis: documented
+  rationale: Hitachi gives 3 doors per side per car; 3 x 4 cars = 12.
+  source:
+    url: https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/
+    title: Honolulu driverless trains - Technical outline
+    publisher: Hitachi Rail
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: weightEmpty
+  value: 132
+  unit: t
+  basis: documented
+  rationale: No manufacturer or operator figure found (honolulutransit.org blocked); Wikipedia gives 72,000 lb (33,000
+    kg) per car, so 4 x 33 t = 132 t. The article does not say the figure is tare.
+  source:
+    url: https://en.wikipedia.org/wiki/Skyline_(Honolulu)
+    title: Skyline (Honolulu)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+stadler-bvg-j-4-car:
+- field: costRecords
+  value:
+  - item: Framework agreement for up to 1,500 Berlin U-Bahn cars (J large-profile and JK small-profile) incl. spares
+    value: 3000000000
+    currency: EUR
+    priceBaseYear: 2020
+    region: Germany
+    note: Nominal framework value announced 20 March 2020, covering up to 1,500 cars of both series plus spares
+      supply over 32 years; not a firm order and not specific to the 4-car J units.
+  basis: cited
+  rationale: BVG and Berlin Senate pages with call-off values were unreachable (bvg.de, berlin.de blocked); a later
+    third call-off of 166 J cars for EUR 313m is reported on Wikipedia but not verified at a primary source.
+  source:
+    url: https://www.railwaygazette.com/?p=88702
+    title: Stadler wins €3bn Berlin U-Bahn car order after legal dispute
+    publisher: Railway Gazette International (Metro Report International)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: power
+  value: 1320
+  unit: kW
+  basis: cited
+  rationale: Traction motor power 1,320 kW for the four-car unit (660 kW for the two-car); replaces the 1,200 kW
+    from Wikipedia.
+  source:
+    url: https://stadlerrail.com/api/docs/x/3ba2a9bbf5/metro_j_bvg_en.pdf
+    title: Metro J for BVG (data sheet)
+    publisher: Stadler Rail AG
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+stadler-glasgow-subway-4-car:
+- field: costRecords
+  value:
+  - item: 17 driverless four-car Subway trains plus signalling, telecoms, control centre, depot works and platform
+      screen doors
+    value: 200000000
+    currency: GBP
+    priceBaseYear: 2016
+    region: United Kingdom
+    note: Whole Stadler / Ansaldo STS consortium contract awarded by SPT in 2016; includes control systems, so the
+      trains alone cost less (Hitachi/Ansaldo gives a total of GBP 203.2m with GBP 104.3m as Ansaldo STS's share).
+  basis: cited
+  source:
+    url: https://www.stadlerrail.com/api/docs/ddf56e587a/2018_0920_media_release_metro_glasgow_en.pdf
+    title: Stadler unveils train for Glasgow Subway, one of the oldest underground networks in the world (media
+      release, 20 Sep 2018)
+    publisher: Stadler Rail
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+stadler-kiss-mav-6-car:
+- field: wheelchairSpaces
+  value: 4
+  unit: count
+  basis: cited
+  rationale: Multi-purpose areas take up to four wheelchairs; MÁV press releases (mavcsoport.hu node 141009) give
+    the same figure.
+  source:
+    url: https://stadlerrail.com/api/docs/x/79dfa3d945/kiss_mav_de.pdf
+    title: Elektrischer Doppelstocktriebzug KISS, MÁV-START Zrt., Budapest (data sheet KISSMAV0119d)
+    publisher: Stadler Rail AG
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 40 six-car KISS double-deck EMUs (MÁV class 815)
+    value: 232125000000
+    currency: HUF
+    priceBaseYear: 2017
+    region: Hungary
+    note: Total procurement value of all 40 trains bought under the April 2017 framework agreement (several call-offs,
+      EU-funded IKOP / IKOP Plusz); whole fleet, not per train.
+  basis: cited
+  rationale: Operator states the KISS fleet was bought for 232.125 billion forint in total. Price base year is the
+    framework year; call-offs ran to 2023.
+  source:
+    url: https://www.mavcsoport.hu/node/141009
+    title: Bővíti a kerékpáros kapacitását a MÁV-START a KISS-motorvonatokon
+    publisher: MÁV Zrt.
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: weightEmpty
+  value: 314
+  unit: t
+  basis: cited
+  rationale: No manufacturer or operator figure found (Stadler sheet gives no mass); German Wikipedia (MÁV column)
+    and Hungarian Wikipedia (MÁV 815 sorozat, üres tömeg) both give 314 t.
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_KISS
+    title: Stadler KISS (technical table, Version Ungarn)
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+stadler-kiss-sbb-rabe-512:
+- field: power
+  value: 4000
+  unit: kW
+  basis: cited
+  rationale: German sheet gives "Dauerleistung am Rad 4000 kW" (max. 6000 kW); the English sheet misprints the unit
+    as W.
+  source:
+    url: https://stadlerrail.com/api/docs/x/1d848c9523/kiss_sbb-ir-2021_de.pdf
+    title: Elektrischer Doppelstocktriebzug SBB IR-KISS (data sheet, German)
+    publisher: Stadler Rail AG
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 60 six-car IR-KISS double-deck EMUs (RABe 512)
+    value: 1300000000
+    currency: CHF
+    priceBaseYear: 2021
+    region: Switzerland
+    note: Approx. CHF 1.3 billion for the whole option call-off of 60 trains, April 2021; not per train.
+  basis: cited
+  rationale: Host blocked by proxy; value read in search extract of the reproduced Stadler release; Railway Gazette/RailwayPro
+    report the same CHF 1.3 bn.
+  source:
+    url: https://www.marketscreener.com/quote/stock/STADLER-RAIL-AG-57143111/news/Stadler-Rail-nbsp-SBB-orders-60-double-deck-trains-from-Stadler-33021918/
+    title: 'Stadler Rail: SBB orders 60 double-deck trains from Stadler (media release, 21 Apr 2021, reproduced)'
+    publisher: Stadler Rail AG (via MarketScreener)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
+stadler-flirt-h2-sbcta:
+- field: consist.cars
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Described as a two-car regional train with a hydrogen power pack (Bo'2'2'Bo'); the power pack is not
+    counted as a passenger car, as in the other FLIRT bi-mode records.
+  source:
+    url: https://stadlerrail.com/api/docs/x/cede610cde/flirt-h2_sbcta_en.pdf
+    title: FLIRT H2, SBCTA, San Bernardino County Transportation Authority, USA (data sheet FH2_SBCTA0324en)
+    publisher: Stadler Rail AG
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+stadler-flirt-class-756-1-4-car:
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: 'Operator accessibility table, Class 756 four-carriage row: 2 wheelchair spaces, 26 priority seats,
+    1 universal toilet (column headings not shown in the extract; host blocked).'
+  source:
+    url: https://tfw.wales/accessible-travel/train-accessibility
+    title: Train accessibility
+    publisher: Transport for Wales
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
+alstom-coradia-lint-41-erixx:
+- field: doorsPerSide
+  value: 2
+  unit: count
+  basis: documented
+  rationale: No manufacturer or operator figure found. The LINT 41 two-car unit has four exterior doors ("vier Außentüren"),
+    one double door per car and side, so two per side.
+  source:
+    url: https://de.wikipedia.org/wiki/Alstom_Coradia_LINT
+    title: Alstom Coradia LINT
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+crrc-crh6a-8-car:
+- field: doorsPerSide
+  value: 16
+  unit: count
+  basis: documented
+  rationale: No CRRC or operator figure found. The series CRH6A is the "two-door version" (双门版), i.e. two doors
+    per car and side (three-door prototypes 4002/4502 excepted); 2 x 8 = 16.
+  source:
+    url: https://china-emu.cn/Trains/Model/CRH6A-Gen1/
+    title: CRH6A (first generation) – technical parameters and formation
+    publisher: china-emu.cn (enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+stadler-flirt-akku-nah-sh:
+- field: costRecords
+  value:
+  - item: 55 two-car FLIRT Akku battery EMUs for NAH.SH incl. 30 years of maintenance
+    value: 600000000
+    currency: EUR
+    priceBaseYear: 2019
+    region: Germany
+    note: About EUR 600 million for the whole order of 55 trains signed October 2019, including maintenance by Stadler
+      for 30 years; not per train or vehicle-only.
+  basis: cited
+  rationale: Trade press citing Stadler; host blocked, value read in search extract (electrive.net quotes the same
+    Stadler figure).
+  source:
+    url: https://railway-technology.com/news/stadler-signs-e600m-contract-with-nah-sh
+    title: Stadler signs EUR 600m contract with NAH.SH
+    publisher: Railway Technology
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
+siemens-ice-4-13-car:
+- field: doorsPerSide
+  value: 24
+  unit: count
+  basis: documented
+  rationale: 'Counted on the DB rescue-sheet side view of the 13-car set: two single-leaf doors per side on each
+    of the 12 passenger cars, none on the restaurant car (12 x 2 = 24). German Wikipedia likewise gives two entrance
+    areas per car except the dining car.'
+  source:
+    url: https://www1.deutschebahn.com/resource/blob/12769324/4f034b0a28a988f4fe314756ad734c7f/DB-412_12-13T_01-2024-data.pdf
+    title: Einsatzmerkblatt ICE 4 / Baureihe 412 (12- and 13-car), Stand 02/2024
+    publisher: DB Fernverkehr AG / Deutsche Bahn AG
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 4
+  unit: count
+  basis: cited
+  rationale: Four wheelchair spaces in the service car (car 9). No manufacturer or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/ICE_4
+    title: ICE 4 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.54
+  unit: m/s2
+  basis: cited
+  rationale: Maximum acceleration for the 13-car variant in the comparison table (0.53 m/s2 for 12-car). No manufacturer
+    or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/ICE_4
+    title: ICE 4 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 137 ICE 4 trains (7-, 12- and 13-car variants, incl. 50 13-car XXL)
+    value: 6000000000
+    currency: EUR
+    priceBaseYear: 2011
+    region: Germany
+    note: DB CEO statement of total investment in the whole 137-train ICE 4 fleet (framework agreement 2011, orders
+      up to 2018); not a per-variant or per-train price.
+  basis: cited
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:547f1f77-b924-46ce-a88d-b6af49b852ed/Final-ICE-4-Baptism-EN.pdf
+    title: 'Billion-euro project finished on time: ICE 4 fleet now complete (press release, 19 March 2024)'
+    publisher: Deutsche Bahn AG / Siemens Mobility GmbH
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+siemens-velaro-d-db-class-407:
+- field: width
+  value: 2.924
+  unit: m
+  basis: cited
+  rationale: No manufacturer or operator figure found (Siemens data sheet has no width); German Wikipedia infobox.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: height
+  value: 4.343
+  unit: m
+  basis: cited
+  rationale: Height above rail head, infobox. No manufacturer or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: weightEmpty
+  value: 454
+  unit: t
+  basis: cited
+  rationale: Leermasse 454 t (463.3 t in service without passengers). No manufacturer or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 1240
+  unit: mm
+  basis: cited
+  rationale: Floor height above rail head. No manufacturer or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: doorsPerSide
+  value: 10
+  unit: count
+  basis: cited
+  rationale: 'Ten entrance doors per side: two in each of the two converter cars, one in each other car. No manufacturer
+    or operator figure found.'
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: trackGauge
+  value: 1435
+  unit: mm
+  basis: cited
+  rationale: Standard gauge per infobox; the Siemens data sheet does not state the gauge.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Two wheelchair spaces per unit. No manufacturer or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.53
+  unit: m/s2
+  basis: cited
+  rationale: 0.53 m/s2 from 0 to 60 km/h (0.52 m/s2 60-120 km/h). No manufacturer or operator figure found.
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: costRecords
+  value:
+  - item: 15 eight-car Velaro D trains (initial DB order)
+    value: 495000000
+    currency: EUR
+    priceBaseYear: 2008
+    region: Germany
+    note: Contract signed 17 December 2008 for 15 trains, total value about EUR 495 million; a 16th train was ordered
+      in 2011. Press reports give about EUR 500 million.
+  basis: cited
+  rationale: No Siemens or DB figure fetched (press.siemens.com blocked).
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_407
+    title: DB-Baureihe 407 (German Wikipedia)
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+talgo-avril-renfe-106:
+- field: floorHeight
+  value: 760
+  unit: mm
+  basis: documented
+  rationale: Talgo high-speed comparison table gives car floor height 760 mm for Avril, footnoted as equal to the
+    interoperable platform height (low floor); a 2010 design-stage figure, not restated for the series Renfe 106.
+    Railway Technology also calls the trains 100% low-floor.
+  source:
+    url: https://vialibre-ffe.com/pdf/9379_avril.pdf
+    title: Avril, la nueva plataforma de alta velocidad de Talgo (Via Libre, September 2010)
+    publisher: Via Libre / Fundacion de los Ferrocarriles Espanoles
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Two designated wheelchair spaces in a standard composition, stated in the article on the Renfe order.
+  source:
+    url: https://www.railway-technology.com/projects/talgo-avril-high-speed-trains/
+    title: Talgo Avril High-Speed Trains, Spain
+    publisher: Railway Technology
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+hitachi-class-800-0:
+- field: costRecords
+  value:
+  - item: 'Intercity Express Programme phase 1: 596 carriages (Class 800/801, GWR and ECML)'
+    value: 4500000000
+    currency: GBP
+    priceBaseYear: 2012
+    region: United Kingdom
+    note: DfT contract with Agility Trains (Hitachi/John Laing) of July 2012 to build 596 carriages for the IEP,
+      covering both main lines and all unit types, under a long-term availability (lease and maintenance) arrangement;
+      not a price for the 36 GWR Class 800/0 sets alone.
+  basis: cited
+  source:
+    url: https://www.railway-technology.com/uncategorized/newsmtu-supply-250-diesel-powerpacks-hitachi-super-express-trains/
+    title: MTU to supply 250 diesel powerpacks for Hitachi Super Express Trains (20 September 2012)
+    publisher: Railway Technology
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+stadler-smile-giruno-sbb:
+- field: doorsPerSide
+  value: 12
+  unit: count
+  basis: documented
+  rationale: 'Counted on the SBB rescue-sheet side view of cars A-L: one door per side on each car and two on cars
+    F and H (13 doorways), less the loading door of dining car G, which German Wikipedia (SBB RABe 501) describes
+    as a loading door only: 13 - 1 = 12 passenger doors. Cab crew doors not counted.'
+  source:
+    url: https://www1.deutschebahn.com/resource/blob/12718422/0735f73cbdf59d93fac0f97efa5fa286/SBB-RABe501_06-2023-data.pdf
+    title: Einsatzmerkblatt Stadler SMILE Giruno RABe 501 / EC250, Stand 06/2023
+    publisher: SBB Produktion Personenverkehr / Deutsche Bahn AG
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+stadler-flirt-pkp-intercity-ed160:
+- field: costRecords
+  value:
+  - item: 20 eight-car FLIRT ED160 EMUs (production)
+    value: 1156000000
+    currency: PLN
+    priceBaseYear: 2013
+    region: Poland
+    note: Train production share of a PLN 1.621 billion contract with Stadler Polska and Newag; the remaining PLN
+      465 million covers 15 years of maintenance. About 70% EU co-funded.
+  basis: cited
+  rationale: Read in the search-result extract only; intercity.pl is blocked for direct fetching. Railway trade
+    press gives the same split (PLN 1.16 bn + 464 m).
+  source:
+    url: https://www.intercity.pl/pl/dokumenty/Dzial prasowy/Karta projektu.pdf
+    title: Karta projektu - zakup 20 elektrycznych zespolow trakcyjnych (FLIRT)
+    publisher: PKP Intercity S.A.
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
+crrc-cr400af-8-car:
+- field: weightEmpty
+  value: 437.1
+  unit: t
+  basis: cited
+  rationale: Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and
+    China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is
+    not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-12002-101-S.html
+    title: CR400AF - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.53
+  unit: m/s2
+  basis: documented
+  rationale: Rated starting acceleration 1.908 km/h/s / 3.6 (listed as a calibration value, not in-service performance).
+    The same table gives a measured maximum of 2.16 km/h/s (0.60 m/s2). No manufacturer or operator figure found
+    (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states
+    it is not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-12002-101-S.html
+    title: CR400AF - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+crrc-cr400af-a-16-car:
+- field: weightEmpty
+  value: 865.8
+  unit: t
+  basis: cited
+  rationale: Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and
+    China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is
+    not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-12010-101-S.html
+    title: CR400AF-A - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.53
+  unit: m/s2
+  basis: documented
+  rationale: Rated starting acceleration 1.908 km/h/s / 3.6 (listed as a calibration value, not in-service performance).
+    No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value
+    from an enthusiast database that states it is not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-12010-101-S.html
+    title: CR400AF-A - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+crrc-cr400bf-8-car:
+- field: weightEmpty
+  value: 445
+  unit: t
+  basis: cited
+  rationale: Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and
+    China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is
+    not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-13032-101-S.html
+    title: CR400BF - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.49
+  unit: m/s2
+  basis: documented
+  rationale: Rated starting acceleration 1.764 km/h/s / 3.6 (listed as a calibration value, not in-service performance).
+    No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value
+    from an enthusiast database that states it is not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-13032-101-S.html
+    title: CR400BF - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+crrc-crh380a-8-car:
+- field: weightEmpty
+  value: 411.4
+  unit: t
+  basis: cited
+  rationale: Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and
+    China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is
+    not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-30001-101-S.html
+    title: CRH380A - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.39
+  unit: m/s2
+  basis: documented
+  rationale: Rated starting acceleration 1.4 km/h/s / 3.6 (listed as a calibration value, not in-service performance).
+    No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value
+    from an enthusiast database that states it is not an official source.
+  source:
+    url: https://china-emu.cn/Trains/Model/Detail-30001-101-S.html
+    title: CRH380A - main technical parameters (China EMU database)
+    publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct

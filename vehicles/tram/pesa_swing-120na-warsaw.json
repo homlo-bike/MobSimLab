@@ -134,6 +134,17 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-tramwaje-w-warszawie-polish-wikipedia"
+    ],
+    "rationale": "No manufacturer or operator figure found; Warsaw tram network supply 600 V DC."
+  },
   "trackGauge": {
     "value": 1435,
     "unit": "mm",

@@ -34,6 +34,16 @@
       "wp-sydney-metro-metropolis-stock"
     ]
   },
+  "height": {
+    "value": 3.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-sydney-metro-metropolis-stock"
+    ],
+    "rationale": "No manufacturer or operator figure found; Wikipedia gives approximately 3.7 m (stated as \"~3.7 m\")."
+  },
   "weightEmpty": {
     "value": 240,
     "unit": "t",
@@ -202,6 +212,19 @@
       "wp-sydney-metro-metropolis-stock"
     ]
   },
+  "costRecords": [
+    {
+      "item": "23 six-car Metropolis trains plus Urbalis 400 CBTC signalling for Sydney Metro City & Southwest",
+      "value": 350000000,
+      "currency": "EUR",
+      "priceBaseYear": 2019,
+      "region": "Australia",
+      "note": "Alstom's share of the NRT contract (approx. value), covering trains and signalling, with an option for more trains; not a per-train price. The first 22 trains were part of an earlier 2014 contract (reported as AUD 1.7bn including signalling; not verified at a primary source).",
+      "sources": [
+        "alstom-alstom-to-supply-driverless-trains-and-d"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Sydney_Metro_Metropolis_Stock",
     "scope": "model",

@@ -34,6 +34,16 @@
       "wp-hitachi-rail-italy-driverless-metro"
     ]
   },
+  "weightEmpty": {
+    "value": 132,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-skyline-honolulu"
+    ],
+    "rationale": "No manufacturer or operator figure found (honolulutransit.org blocked); Wikipedia gives 72,000 lb (33,000 kg) per car, so 4 x 33 t = 132 t. The article does not say the figure is tare."
+  },
   "consist": {
     "cars": {
       "value": 4,
@@ -45,6 +55,16 @@
         "wp-skyline-honolulu"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 12,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "hitachi-rail-honolulu-driverless-trains-technical-out"
+    ],
+    "rationale": "Hitachi gives 3 doors per side per car; 3 x 4 cars = 12."
   },
   "seats": {
     "value": 144,

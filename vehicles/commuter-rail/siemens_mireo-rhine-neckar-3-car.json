@@ -72,6 +72,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
+    ],
+    "rationale": "Six entrance areas on each train, two double doors per car and side on the three-car set (German Wikipedia gives the same)."
+  },
   "seats": {
     "value": 200,
     "unit": "count",
@@ -172,6 +182,19 @@
       "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
     ]
   },
+  "costRecords": [
+    {
+      "item": "57 three-car Mireo EMUs (DB class 463) for S-Bahn Rhein-Neckar",
+      "value": 270000000,
+      "currency": "EUR",
+      "priceBaseYear": 2017,
+      "region": "Germany",
+      "note": "Approx. EUR 270 million invested by the transport authorities in the whole 57-train fleet (owned by SFBW, leased to DB Regio); order placed 2017; not a per-train price.",
+      "sources": [
+        "deutsche-bahn-ag-sie-s-bahn-rhein-neckar-neufahrzeuge-bringen"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",

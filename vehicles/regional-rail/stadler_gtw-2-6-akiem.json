@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/vehicle.schema.json",
+  "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-77a9-ba1a-217505b2bef7",
   "legacyId": "stadler-gtw-2-6-akiem",
@@ -23,18 +23,14 @@
     ]
   },
   "width": {
-    "value": 2.89,
+    "value": 2.95,
     "unit": "m",
-    "assumed": true,
-    "basis": "educated-guess",
+    "assumed": false,
+    "basis": "cited",
     "sources": [
-      "mobsimlab-project-ow-estimates-supplied-by-the-project-owner"
+      "wikipedia-stadler-gtw-4-generation-technical-table"
     ],
-    "rationale": "2.89 m, the project owner's figure (accepted 2026-10-27); Wikipedia gives 3.0-3.1 m for standard-gauge GTWs, so the range covers both.",
-    "low": 2.85,
-    "central": 2.89,
-    "high": 3.1,
-    "distribution": "triangular"
+    "rationale": "No manufacturer or operator figure reachable (Akiem sheet gives none; Stadler Arriva/Veolia sheets cited by Wikipedia are no longer online). The Akiem units are the 2007 Veolia Limburg diesel GTW 2/6 (now Arriva, Nijmegen-Roermond); the table gives 2950 mm for all Dutch 4th-generation GTWs."
   },
   "weightEmpty": {
     "value": 71.6,
@@ -64,6 +60,16 @@
         "akiem-stadler-gtw-mu-technical-data-sheet-non"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technische-daten-non-bind"
+    ],
+    "rationale": "German sheet: \"Türen pro Wagenseite 2\" for GTW 2/6 (French sheet: \"Portes par côté de véhicule 2\"); the English sheet's \"doors per vehicle\" means per side."
   },
   "seats": {
     "value": 109,
@@ -143,12 +149,21 @@
       "akiem-stadler-gtw-mu-technical-data-sheet-non"
     ]
   },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-stadler-gtw-4-generation-technical-table"
+    ],
+    "rationale": "Dutch diesel GTW 2/6 (Arriva/Veolia), standard gauge; consistent with the NL authorisation on the Akiem sheet."
+  },
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_GTW",
     "scope": "family",
     "checked_via": "search"
   },
   "notes": "Data sheet column GTW 2/6 (year of construction 2007, authorisation NL); the lessor marks the sheet non-binding. Seated = 93 standard + 16 first class; 14 folding seats not counted. total = seats (no standing figure published). tractionPowerKw = installed diesel engine power 2 × 380 kW (engine output, not power at wheel). Floor height is the low-floor value (high floor 996 mm). Sheet gives 2 doors per vehicle (not per side), so doorsPerSide is left empty. Configuration given by the sheet as \"2 car\".",
-  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: width"
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

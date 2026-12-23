@@ -43,6 +43,16 @@
       "wp-talgo-avril"
     ]
   },
+  "floorHeight": {
+    "value": 760,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "via-libre-fundacion-avril-la-nueva-plataforma-de-alta-veloci"
+    ],
+    "rationale": "Talgo high-speed comparison table gives car floor height 760 mm for Avril, footnoted as equal to the interoperable platform height (low floor); a 2010 design-stage figure, not restated for the series Renfe 106. Railway Technology also calls the trains 100% low-floor."
+  },
   "consist": {
     "cars": {
       "value": 14,
@@ -96,6 +106,16 @@
       "wp-talgo-avril"
     ],
     "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railway-technology-talgo-avril-high-speed-trains-spain"
+    ],
+    "rationale": "Two designated wheelchair spaces in a standard composition, stated in the article on the Renfe order."
   },
   "topSpeed": {
     "value": 330,

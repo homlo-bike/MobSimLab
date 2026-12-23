@@ -52,6 +52,18 @@
       "stadler-flirt-h2-san-bernardino-county-transport"
     ]
   },
+  "consist": {
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "stadler-flirt-h2-san-bernardino-county-transport"
+      ],
+      "rationale": "Described as a two-car regional train with a hydrogen power pack (Bo'2'2'Bo'); the power pack is not counted as a passenger car, as in the other FLIRT bi-mode records."
+    }
+  },
   "axleLoadMax": {
     "value": 20,
     "unit": "t",

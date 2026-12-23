@@ -99,6 +99,16 @@
     "high": 33.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "verkehrsverbund-berl-mireo-plus-b-und-mireo-plus-h-neue-wege"
+    ],
+    "rationale": "Value of the only Mireo Plus H fleet in service (NEB Heidekrautbahn, two-car): VBB states 134 seats, 145 standing, 12 bicycle and two wheelchair spaces. Host blocked; read in search extract."
+  },
   "topSpeed": {
     "value": 160,
     "unit": "km/h",

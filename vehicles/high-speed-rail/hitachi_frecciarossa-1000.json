@@ -74,6 +74,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 14,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "hitachi-rail-etr1000-frecciarossa-technical-outline"
+    ],
+    "rationale": "14 doors per side including one dedicated PRM door."
+  },
   "seats": {
     "value": 457,
     "unit": "count",
@@ -186,6 +196,19 @@
       "wp-frecciarossa-1000"
     ]
   },
+  "costRecords": [
+    {
+      "item": "50 Frecciarossa 1000 (ETR 1000) eight-car trainsets",
+      "value": 1540000000,
+      "currency": "EUR",
+      "priceBaseYear": 2010,
+      "region": "Italy",
+      "note": "Contract awarded to Bombardier/AnsaldoBreda by Trenitalia in September 2010 for 50 trains; about EUR 30.8 million per train.",
+      "sources": [
+        "railway-technology-frecciarossa-1000-very-high-speed-train"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Trenitalia",
     "primary": "#D2001E",

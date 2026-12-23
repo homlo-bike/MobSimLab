@@ -193,6 +193,19 @@
       "stadler-metro-glasgow-emu-strathclyde-partnershi"
     ]
   },
+  "costRecords": [
+    {
+      "item": "17 driverless four-car Subway trains plus signalling, telecoms, control centre, depot works and platform screen doors",
+      "value": 200000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "Whole Stadler / Ansaldo STS consortium contract awarded by SPT in 2016; includes control systems, so the trains alone cost less (Hitachi/Ansaldo gives a total of GBP 203.2m with GBP 104.3m as Ansaldo STS's share).",
+      "sources": [
+        "stadler-rail-stadler-unveils-train-for-glasgow-subway"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
     "scope": "fleet",

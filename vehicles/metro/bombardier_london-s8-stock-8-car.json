@@ -34,6 +34,26 @@
       "wp-london-underground-s7-and-s8-stock"
     ]
   },
+  "height": {
+    "value": 3.682,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "london-underground-t-london-underground-rolling-stock-informa"
+    ],
+    "rationale": "Car height 3,682 mm for all car types (also in the July 2010 S Stock sheet)."
+  },
+  "weightEmpty": {
+    "value": 241.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "london-underground-t-london-underground-rolling-stock-informa"
+    ],
+    "rationale": "Tare weight of 8-car train 241.2 t including gangways (4th edition, 2014); the July 2010 \"emerging design\" sheet gave 242.6 t."
+  },
   "floorHeight": {
     "value": 1005,
     "unit": "mm",
@@ -176,6 +196,17 @@
     "sources": [
       "wp-london-underground-s7-and-s8-stock"
     ]
+  },
+  "supplySystems": {
+    "value": [
+      "fourth-rail-630v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "london-underground-t-london-underground-rolling-stock-informa"
+    ],
+    "rationale": "630 V DC 3rd and 4th rail, capable of 750 V operation."
   },
   "trackGauge": {
     "value": 1435,

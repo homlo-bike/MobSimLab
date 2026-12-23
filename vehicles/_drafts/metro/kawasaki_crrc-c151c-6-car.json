@@ -213,6 +213,19 @@
       "wp-kawasaki-heavy-industries-crrc-qingdao-s"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Contract 151C, 12 six-car trains (72 cars) for the North-South and East-West lines",
+      "value": 136800000,
+      "currency": "SGD",
+      "priceBaseYear": 2015,
+      "region": "Singapore",
+      "note": "Awarded tender amount (alternative bid) from the LTA tender results published 22 Sep 2015; whole 12-train contract.",
+      "sources": [
+        "wp-kawasaki-heavy-industries-crrc-qingdao-s"
+      ]
+    }
+  ],
   "livery": {
     "operator": "SMRT Trains (LTA livery)",
     "primary": "#FFFFFF",

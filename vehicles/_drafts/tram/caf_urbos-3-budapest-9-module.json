@@ -124,6 +124,17 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-trams-in-budapest"
+    ],
+    "rationale": "No manufacturer or operator figure found (bkk.hu, bkv.hu, cafmobility.com blocked); Budapest tram network electrified at 600 V DC overhead."
+  },
   "trackGauge": {
     "value": 1435,
     "unit": "mm",

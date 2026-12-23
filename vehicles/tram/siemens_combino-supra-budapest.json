@@ -100,6 +100,16 @@
       "wp-hu-siemens-combino-supra"
     ]
   },
+  "doorsPerSide": {
+    "value": 8,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-hu-siemens-combino-supra"
+    ],
+    "rationale": "No manufacturer or operator figure found (bkv.hu/bkk.hu blocked); the article states 8 wide double doors on each side."
+  },
   "doorClearWidth": {
     "value": 1300,
     "unit": "mm",
@@ -151,6 +161,16 @@
       "wp-hu-siemens-combino-supra"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-hu-siemens-combino-supra"
+    ],
+    "rationale": "No manufacturer or operator figure found; two designated accessible areas (at the 2nd and 7th doors) where a wheelchair can be secured."
+  },
   "topSpeed": {
     "value": 60,
     "unit": "km/h",
@@ -178,6 +198,27 @@
       "wp-siemens-combino"
     ],
     "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-trams-in-budapest"
+    ],
+    "rationale": "No manufacturer or operator figure found (bkv.hu blocked); Budapest tram network electrified at 600 V DC overhead."
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-trams-in-budapest"
+    ],
+    "rationale": "No manufacturer or operator figure found; Budapest tram network is standard gauge."
   },
   "costRecords": [
     {

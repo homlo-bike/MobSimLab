@@ -159,6 +159,19 @@
       "wp-british-rail-class-800"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Intercity Express Programme phase 1: 596 carriages (Class 800/801, GWR and ECML)",
+      "value": 4500000000,
+      "currency": "GBP",
+      "priceBaseYear": 2012,
+      "region": "United Kingdom",
+      "note": "DfT contract with Agility Trains (Hitachi/John Laing) of July 2012 to build 596 carriages for the IEP, covering both main lines and all unit types, under a long-term availability (lease and maintenance) arrangement; not a price for the 36 GWR Class 800/0 sets alone.",
+      "sources": [
+        "railway-technology-mtu-to-supply-250-diesel-powerpacks-for"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Great Western Railway",
     "primary": "#0B3D2E",

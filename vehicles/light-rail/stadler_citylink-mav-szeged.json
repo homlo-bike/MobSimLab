@@ -43,6 +43,16 @@
       "stadler-citylink-tram-train-mav-start-zrt-hungar"
     ]
   },
+  "weightEmpty": {
+    "value": 71,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "mav-csoport-technikai-adatok-es-egyeb-informaciok-sz"
+    ],
+    "rationale": "Operator panel gives service mass (szolgálati tömeg) 71 t, i.e. ready to run with supplies but without passengers; no bare tare figure published."
+  },
   "consist": {
     "bidirectional": {
       "value": true,
@@ -51,6 +61,16 @@
       "sources": [
         "stadler-citylink-tram-train-mav-start-zrt-hungar"
       ]
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "mav-csoport-technikai-adatok-es-egyeb-informaciok-sz"
+      ],
+      "rationale": "The operator side-view drawing shows three body sections (two end cars with doors and a doorless centre car on Bo'2'2'Bo' running gear)."
     }
   },
   "minRadiusHorizontal": {
@@ -117,6 +137,16 @@
     "sources": [
       "stadler-citylink-tram-train-mav-start-zrt-hungar"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "mav-csoport-technikai-adatok-es-egyeb-informaciok-sz"
+    ],
+    "rationale": "Operator page: multipurpose space for 4 wheelchair users or 8 bicycles."
   },
   "topSpeed": {
     "value": 100,
