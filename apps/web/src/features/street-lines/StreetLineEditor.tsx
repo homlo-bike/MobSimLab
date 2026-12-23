@@ -1,4 +1,4 @@
-import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { activeLanguage, tNow, useI18n } from "../../i18n/i18n";
@@ -6,11 +6,6 @@ import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
 import { LinePanel, type PanelActions, type StopBuild } from "./LinePanel";
-import { HIT_LAYER, OTHERS_HIT_LAYER } from "./mapLayers";
-import { depotElement, pointElement } from "./markers";
-import { STOP_RULES } from "../../map/stopRules";
-import { useZoomAtLeast } from "../../map/useZoomAtLeast";
-import { byTouch, hitBox, type MapPress, onMapPress } from "../../map/mapPress";
 import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
@@ -21,7 +16,6 @@ import {
   lineTiles,
   routeKey,
   type RouteSurroundings,
-  routesMore,
   type BrtLayout,
   type SavedStreetLine,
   unroutedParts,
@@ -30,7 +24,7 @@ import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
 import { type LaneEngineLoader, loadLaneEngine } from "../street-setup/lanes";
 
 import type { StreetLineInput } from "../journey-planner/network";
-import { AUTO_DEPOT, depotGates, type FitProblem, lineVehicle } from "../depots/model";
+import { AUTO_DEPOT, depotGates, lineVehicle } from "../depots/model";
 import type { SavedDepot } from "../depots/types";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { DEFAULT_DELAYS } from "../street-setup/model";
@@ -38,7 +32,6 @@ import { publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
 import {
   buildOf,
-  DEPOT_HIT_LAYER,
   EMPTY_VIEW,
   HINTS,
   MAIN_BATCH,
@@ -55,7 +48,8 @@ import { useStreetMapLayers } from "./useStreetMapLayers";
 import { useStreetChecks } from "./useStreetChecks";
 import { depotProblem, useStreetDepots } from "./useStreetDepots";
 import { useStreetStops } from "./useStreetStops";
-import { snappedOr } from "../other-projects/snap";
+import { useStreetPicking } from "./useStreetPicking";
+import { useStreetSaving } from "./useStreetSaving";
 import type {
   CorridorTiles,
   DelayShares,
@@ -64,7 +58,6 @@ import type {
   JunctionTiming,
   JunctionWaits,
   LineView,
-  LonLat,
   RoutingRules,
   StreetEngine,
   TileFetcher,
@@ -73,8 +66,7 @@ import type {
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine, type ConsoleKind, useMessageConsole } from "../../shell/messageConsole";
-import { typingKey } from "../../shell/typing";
-import { MAP_CURSOR, setMapCursor, useCursorOwner, useMapCursor } from "../../map/mapCursor";
+import { useCursorOwner } from "../../map/mapCursor";
 
 interface Props {
   /** The map to draw on; `null` until the map has loaded. */
@@ -807,312 +799,61 @@ export function StreetLineEditor({
     lineId: initial?.id,
   });
 
-  // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
-  const depotLookup = {
-    find: (id: string) => depots.find((d) => d.id === id),
-    fit: (d: SavedDepot): FitProblem => depotProblem(d, profile, vehicle),
-  };
-  const latestDepots = useRef(depotLookup);
-  latestDepots.current = depotLookup;
-
-  const pickLine = useRef(onPickLine);
-  pickLine.current = onPickLine;
-
-  // Map clicks: add or insert a point, place the depot, or clear the selection.
-  useEffect(() => {
-    if (!map) return;
-    const onClick = (ev: MapMouseEvent) => {
-      const { tool: t, view: v } = latest.current;
-      if (!engine.current) return;
-      const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
-      // A click on one of the project's depots (with the select or add tool) makes it the line's depot, when the
-      // line's vehicle fits it.
-      if ((t === "select" || t === "add") && map.getLayer(DEPOT_HIT_LAYER)) {
-        const { x, y } = ev.point;
-        const hit = map.queryRenderedFeatures(
-          [
-            [x - 2, y - 2],
-            [x + 2, y + 2],
-          ],
-          { layers: [DEPOT_HIT_LAYER] },
-        )[0]?.properties?.depot;
-        const d = typeof hit === "string" ? latestDepots.current.find(hit) : undefined;
-        if (d) {
-          const problem = latestDepots.current.fit(d);
-          if (problem) setNote(`${d.name}: ${tNow(problem)}`, "warning");
-          else {
-            setDepotAuto(false);
-            setDepotId(d.id);
-            setNote(`${tNow("depot.line.depot")}: ${d.name}`);
-          }
-          return;
-        }
-      }
-      if (t === "depot") {
-        // A depot gate placed on the map is the line's own depot, in place of a shared one.
-        setDepotAuto(false);
-        setDepotId(null);
-        run((e) => e.setDepot(at));
-        setTool("select");
-      } else if (t === "add") {
-        const box = hitBox(ev, 6);
-        const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
-        const hit = hits[0]?.properties?.index;
-        const seq = hit === undefined ? v.points.length : Number(hit) + 1;
-        // Close to a stop or station of another project shown on the map: onto it.
-        const placed = snappedOr(map, at);
-        run((e) => e.insertPoint(seq, placed, "via"));
-      } else if (t === "select") {
-        // Another line under the click: edit that one.
-        const box = hitBox(ev, 4);
-        const other = map.getLayer(OTHERS_HIT_LAYER)
-          ? map.queryRenderedFeatures(box, { layers: [OTHERS_HIT_LAYER] })[0]?.properties?.line
-          : null;
-        if (typeof other === "string" && pickLine.current) pickLine.current(other);
-        else setSelected(null);
-      }
-    };
-    // Select: press on the line and drag to pull a new via point out of it (the map does not pan meanwhile), with
-    // a mouse or a finger.
-    let pull: { seq: number; x: number; y: number; touch: boolean } | null = null;
-    const onDown = (ev: MapPress) => {
-      if (latest.current.tool !== "select" || !map.getLayer(HIT_LAYER)) return;
-      // A press on a point's marker drags that point. Every point sits on the line, so without this the release
-      // would also pull a new via point out of the leg under it (or out of a leg on the other carriageway).
-      const target = ev.originalEvent?.target;
-      if (target instanceof Element && target.closest(".maplibregl-marker")) return;
-      const hit = map.queryRenderedFeatures(hitBox(ev, 3), { layers: [HIT_LAYER] })[0]?.properties?.index;
-      if (hit === undefined) return;
-      const touch = byTouch(ev);
-      pull = { seq: Number(hit) + 1, x: ev.point.x, y: ev.point.y, touch };
-      map.dragPan.disable();
-      // A finger's pan has already been offered the press: this keeps it from starting.
-      if (touch) ev.preventDefault();
-    };
-    const endPull = () => {
-      pull = null;
-      map.dragPan.enable();
-    };
-    const onUp = (ev: MapPress) => {
-      if (!pull) return;
-      const p = pull;
-      endPull();
-      // A finger wobbles more than a mouse: a shorter move than this is a tap, which selects as a click does.
-      if (Math.hypot(ev.point.x - p.x, ev.point.y - p.y) < (p.touch ? 10 : 5)) return;
-      run((e) => e.insertPoint(p.seq, [ev.lngLat.lng, ev.lngLat.lat], "via"));
-    };
-    // Lines that can be clicked or pulled show a pointer.
-    const onHover = (ev: MapMouseEvent) => {
-      if (pull) return;
-      if (latest.current.tool !== "select") return setMapCursor(map, hoverOwner, "hover", null);
-      const layers = [HIT_LAYER, OTHERS_HIT_LAYER].filter((l) => map.getLayer(l));
-      const { x, y } = ev.point;
-      const over = layers.length
-        ? map.queryRenderedFeatures(
-            [
-              [x - 3, y - 3],
-              [x + 3, y + 3],
-            ],
-            { layers },
-          ).length > 0
-        : false;
-      setMapCursor(map, hoverOwner, "hover", over ? MAP_CURSOR.pointer : null);
-    };
-    map.on("click", onClick);
-    const stopPress = onMapPress(map, { down: onDown, up: onUp, cancel: () => pull && endPull() });
-    map.on("mousemove", onHover);
-    return () => {
-      map.off("click", onClick);
-      stopPress();
-      map.off("mousemove", onHover);
-      setMapCursor(map, hoverOwner, "hover", null);
-    };
-  }, [map, run, setNote, hoverOwner]);
-
-  useMapCursor(map, "tool", tool === "add" || tool === "depot" ? MAP_CURSOR.pin : null);
-
-  // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
-  const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
-  useEffect(() => {
-    if (!map) return;
-    const draggable = tool === "select" || tool === "add";
-    const markers: Marker[] = view.points.map((p) => {
-      const el = pointElement(p, color, p.id === selected, !full && p.id !== selected);
-      el.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        setSelected(p.id);
-      });
-      const m = new Marker({ element: el, draggable }).setLngLat(p.lonlat).addTo(map);
-      m.on("dragend", () => {
-        const { lng, lat } = m.getLngLat();
-        // A stop dropped close to a stop or station of another project shown on the map goes onto it.
-        const to: LonLat = p.kind === "via" ? [lng, lat] : snappedOr(map, [lng, lat]);
-        run((e) => e.movePoint(p.id, to));
-        setSelected(p.id);
-      });
-      return m;
-    });
-    if (view.depot) {
-      // A shared depot's gates move in the depot tool only.
-      const m = new Marker({ element: depotElement(), draggable: draggable && !depotId })
-        .setLngLat(view.depot)
-        .addTo(map);
-      m.on("dragend", () => {
-        const { lng, lat } = m.getLngLat();
-        run((e) => e.setDepot([lng, lat]));
-      });
-      markers.push(m);
-    }
-    return () => markers.forEach((m) => m.remove());
-  }, [map, view, selected, color, tool, run, depotId, full]);
-
-  // Keyboard: V, P and D pick tools; Delete removes the selected point; Escape stops what is going on.
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (typingKey(ev)) return;
-      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-      const sel = latest.current.selected;
-      const key = ev.key.toLowerCase();
-      if (key === "v") setTool("select");
-      else if (key === "p") setTool("add");
-      else if (key === "d") pickTool("depot");
-      else if ((ev.key === "Delete" || ev.key === "Backspace") && sel !== null) {
-        run((e) => e.deletePoint(sel));
-        setSelected(null);
-      } else if (ev.key === "Escape") {
-        // First stop what is going on (adding points, placing the depot), then clear the selection.
-        if (latest.current.tool !== "select") setTool("select");
-        else setSelected(null);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [run, pickTool]);
+  // Map clicks, pulling a via point out of the line, the pointer, the point and depot markers, and the keyboard.
+  useStreetPicking({
+    map,
+    engine,
+    latest,
+    run,
+    setNote,
+    hoverOwner,
+    tool,
+    setTool,
+    pickTool,
+    view,
+    selected,
+    setSelected,
+    color,
+    depots,
+    profile,
+    vehicle,
+    depotId,
+    setDepotId,
+    setDepotAuto,
+    onPickLine,
+  });
 
   // Other tools see this line's stops, so a station drawn next to one takes its name.
   useEffect(() => publishPlaces("street", stopPlaces(view)), [view]);
 
-  // Save what the planner changed: points, kinds, names, depot, settings and timing. The route goes along
-  // for the journey planner, but routing again on its own (new streets loaded) is not a change to save.
-  const saveTo = useRef(onSave);
-  saveTo.current = onSave;
-  const drawn = useRef(initial !== null);
-  const latestView = useRef(view);
-  latestView.current = view;
-  const ids = new Map(view.points.map((p, i) => [p.id, i]));
-  // The short turns with the route between their two stops, as the engine routes it on the streets loaded (the
-  // route saved before while it cannot).
-  const routedTiming = useMemo(() => {
-    const e = engine.current;
-    if (!timing.shortTurns?.length) return timing;
-    const shortTurns = timing.shortTurns.map((s) => {
-      const from = view.points[s.turnAt]?.id;
-      const to = view.points[s.backFrom]?.id;
-      const leg = e?.turnLeg && from !== undefined && to !== undefined ? e.turnLeg(from, to) : null;
-      if (!leg) return s;
-      return {
-        ...s,
-        route: {
-          coords: leg.coords,
-          length_m: Math.round(leg.length_m),
-          time_s: Math.round(leg.time_s),
-          status: leg.status,
-          ...(leg.status !== "ok" ? { message: leg.message, message_msg: leg.message_msg ?? null } : {}),
-        },
-      };
-    });
-    return { ...timing, shortTurns };
-  }, [timing, view]);
-  const drawnNow: Omit<SavedStreetLine, "view" | "routedWith"> | null =
-    profile && rules
-      ? {
-          name: lineName,
-          ...(lineNote ? { note: lineNote } : {}),
-          ...(lineColor ? { color: lineColor } : {}),
-          ...(profile.mode === "brt" && Object.keys(brtLayout).length ? { brt: brtLayout } : {}),
-          profile,
-          vehicle,
-          rules,
-          timing: routedTiming,
-          points: view.points.map((p) => ({
-            lonlat: p.lonlat,
-            kind: p.kind,
-            name: named.current.get(p.id) ?? null,
-            ...(p.kind !== "via" && stopFeatures[p.id]?.length ? { features: stopFeatures[p.id] } : {}),
-            ...(p.kind !== "via" && p.design === "bay" ? { design: p.design } : {}),
-            ...(p.kind !== "via" && stopAreas[p.id] ? { loading_areas: stopAreas[p.id] } : {}),
-            ...(p.kind !== "via" ? stopBuild[p.id] : {}),
-          })),
-          depot: depotId ? null : view.depot,
-          ...(depotId ? { depotId } : {}),
-          ...(depotAuto ? { depotAuto: true } : {}),
-          depotStops: {
-            ...(depotStops.out !== undefined && ids.has(depotStops.out) && { out: ids.get(depotStops.out) }),
-            ...(depotStops.in !== undefined && ids.has(depotStops.in) && { in: ids.get(depotStops.in) }),
-          },
-          ...(deadRuns.length ? { deadRuns } : {}),
-        }
-      : null;
-  // The route goes with the fingerprint of what it was worked out from: as saved while the saved route shows.
-  const saved: Omit<SavedStreetLine, "view"> | null = drawnNow && {
-    ...drawnNow,
-    routedWith: asSaved && savedRoute0 ? savedRoute0.routedWith : routeKey(drawnNow, routedAround),
-  };
-  const savedKey = saved && pending.current === null ? JSON.stringify(saved) : null;
-  const lastKey = useRef<string | null>(null);
-  // The line as it opened, without the fingerprint of its route, until the first save since opening.
-  const openedAs = useRef<Omit<SavedStreetLine, "view"> | null>(null);
-  // The route as last saved; streets that load later and find more of it save it again.
-  const savedRoute = useRef(initial?.view ?? null);
-  useEffect(() => {
-    if (!savedKey || savedKey === lastKey.current) return;
-    const first = lastKey.current === null;
-    lastKey.current = savedKey;
-    const line = JSON.parse(savedKey) as Omit<SavedStreetLine, "view">;
-    drawn.current ||= line.points.length > 0 || line.depot !== null || !!line.depotId;
-    // The line without its route's fingerprint and the rules the project sets, which apply to every line, replace
-    // the line's own value or the engine's default, and may arrive after the line opened: neither is a change of
-    // the line (Webtop retest 14 Dec: the engine's default stop_junction_clearance_m gave way to the project's).
-    const content = (l: Omit<SavedStreetLine, "view">) =>
-      JSON.stringify({
-        ...l,
-        rules: Object.fromEntries(
-          Object.entries(l.rules).filter(([k]) => !(k in (projectRulesNow.current ?? {}))),
-        ),
-        routedWith: null,
-        // Worked out again from the streets loaded: saved with the line, but not a change of it.
-        deadRuns: null,
-      });
-    // Opening the tool is not a change; the first state after opening is only saved for a new drawing, for a
-    // line that was never routed (one made from an imported GTFS route), or for a line saved before routes had
-    // a fingerprint (routed again on opening, and saved so it opens as saved from then on). A line saved before
-    // routes were drawn in their lane is drawn in its lane on opening but saved only with the planner's first
-    // change (O17, Homlo 14 Dec: "Save only on my first edit").
-    if (first && initial !== null && initial.view.points.length > 0 && initial.routedWith) {
-      openedAs.current = line;
-      return;
-    }
-    // Routed again as the streets around it load, or given the project's rules, with nothing of the line itself
-    // changed, is not a change either: a fuller route is saved by the effect below (O17: opening Line 2 saved it,
-    // v1 to v2, with the project's new stop_junction_clearance_m).
-    if (openedAs.current && content(line) === content(openedAs.current)) return;
-    openedAs.current = null;
-    if (drawn.current) {
-      savedRoute.current = latestView.current;
-      saveTo.current?.({ ...line, view: latestView.current });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- saved when the line's content changes; `initial` is the line the editor opened with
-  }, [savedKey]);
-
-  // Tables, costs and the appraisal read the saved route, so a route that more streets complete is saved
-  // too, not only the planner's changes. A route with parts still missing never replaces a fuller one.
-  useEffect(() => {
-    const before = savedRoute.current;
-    const better = before && routesMore(view, before);
-    if (!lastKey.current || lastKey.current !== savedKey || !better) return;
-    savedRoute.current = view;
-    saveTo.current?.({ ...(JSON.parse(lastKey.current) as Omit<SavedStreetLine, "view">), view });
-  }, [view, savedKey]);
+  // Save what the planner changed, and a route that more streets complete.
+  useStreetSaving({
+    onSave,
+    initial,
+    savedRoute0,
+    asSaved,
+    routedAround,
+    pending,
+    projectRulesNow,
+    engine,
+    view,
+    named,
+    profile,
+    rules,
+    vehicle,
+    timing,
+    lineName,
+    lineNote,
+    lineColor,
+    brtLayout,
+    stopFeatures,
+    stopAreas,
+    stopBuild,
+    depotId,
+    depotAuto,
+    depotStops,
+    deadRuns,
+  });
 
   // Naming a new stop and renaming a stop group.
   const { setKind, setPointName } = useStreetStops({

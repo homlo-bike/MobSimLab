@@ -1,12 +1,12 @@
 {
   "estimate": {
-    "items": "<array 1c2e1c289d58cbb3>",
-    "lines": "<array 90344ae0a4c25a08>",
+    "items": "<array 92f734cb90cb7595>",
+    "lines": "<array cacc70deb89ab674>",
     "modes": "<array 803670ef84c4de12>",
     "notes": "<array 4f53cda18c2baa0c>"
   },
-  "construction": [3396793714.369584, 7380983701.711057, 16040819593.412794],
-  "operating": [67319178.48042613, 160095748.78752846, 409701662.4206371],
+  "construction": [3396793710, 7380983700, 16040819600],
+  "operating": [67319178.5, 160095749, 409701662],
   "currency": "SYP",
   "country": "SY",
   "income": "LIC",
