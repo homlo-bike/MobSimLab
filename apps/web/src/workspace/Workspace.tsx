@@ -136,6 +136,9 @@ import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
 import { ClimateKeeper } from "./ClimateKeeper";
 
+/** The tour on a phone, which has no Create tab: without the stops that open Create. */
+const PHONE_TOUR = PROJECT_TOUR.filter((s) => s.tab !== "create");
+
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
 const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
 const JourneyOnDay = lazyNamed(() => import("../features/journey-planner/JourneyOnDay"), "JourneyOnDay");
@@ -1001,7 +1004,7 @@ export function Workspace({
           onPreview={(v) => {
             setPreviewed(v);
             setHistoryOpen(false);
-            if (!onMap) onTab("create");
+            if (!onMap) onTab(phone ? "simulator" : "create");
           }}
           onClose={() => setHistoryOpen(false)}
         />
@@ -1112,7 +1115,7 @@ export function Workspace({
                 prefs={backdropValues}
                 railway={backdropRailway}
                 onOpenDepots={
-                  editable
+                  editable && !phone
                     ? () => {
                         if (tab !== "create") onTab("create");
                         setBuild("depots");
@@ -1392,7 +1395,7 @@ export function Workspace({
                     doc={drawings.doc<SchematicDoc>("schematic")}
                     onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
                     projectName={project.name}
-                    onCreate={editable ? () => onTab("create") : undefined}
+                    onCreate={editable && !phone ? () => onTab("create") : undefined}
                   />
                 </LoadingScreen>
               </div>
@@ -1673,7 +1676,9 @@ export function Workspace({
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
       {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
       {bottomTabs}
-      {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}
+      {touring && (
+        <Tour steps={phone ? PHONE_TOUR : PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />
+      )}
       {commentsOf && project && (
         <Dialog
           title={

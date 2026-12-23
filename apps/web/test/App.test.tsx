@@ -1300,6 +1300,16 @@ describe("project workspace, as a whole", () => {
       fireEvent.click(within(screen.getByRole("main")).getByRole("button", { name: "Sim Lab" }));
       await waitFor(() => expect(window.location.pathname).toBe(`/projects/${P1}/simulator`));
       expect(screen.queryByRole("heading", { name: "Create needs a larger screen" })).toBeNull();
+      // The tour leaves out its stops on Create, so it does not end on the notice.
+      fireEvent.click(screen.getByRole("button", { name: "Account and settings" }));
+      fireEvent.click(screen.getByRole("menuitem", { name: /Guide/ }));
+      fireEvent.click(
+        within(screen.getByRole("dialog", { name: "Guide" })).getByRole("button", { name: /Take the tour/ }),
+      );
+      expect(await screen.findByText("The project's tabs")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      expect(await screen.findByText("Simulate")).toBeTruthy();
+      expect(window.location.pathname).toBe(`/projects/${P1}/simulator`);
     } finally {
       window.matchMedia = matchMedia;
     }
