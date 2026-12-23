@@ -2246,6 +2246,22 @@ siemens-crrc-zhuzhou-guangzhou-b1-3-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 siemens-val-208-2-car:
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Two cars of 13.07 m (cited) coupled without a gangway, each running on two single rubber-tyred axles
+    (A'A' + A'A'). No dimensioned drawing was found; the axles sit under the end windows, about 1.45 m from the cab
+    end and 1.52 m from the coupled end, estimated from side photos of Lille VAL 208 cars.
+  value:
+  - {length: 13.07, wheels: [1.45, 11.55], joint: coupler}
+  - {length: 13.07, wheels: [1.52, 11.62]}
+  source:
+    url: https://fr.wikipedia.org/wiki/VAL_208
+    title: VAL 208
+    publisher: Wikipédia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: seats
   value: 30
   unit: count

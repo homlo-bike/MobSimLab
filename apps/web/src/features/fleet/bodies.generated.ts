@@ -75,7 +75,7 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "siemens_s70-ultra-short-salt-lake-city": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [24.81]},
   "siemens_s700-minneapolis": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [28.742]},
   "siemens_s700-san-diego": {"cars": 1, "articulations": 2, "suspended_modules": 0, "car_lengths_m": [24.8]},
-  "siemens_val-208-2-car": {"cars": 2, "car_lengths_m": [13.07, 13.07]},
+  "siemens_val-208-2-car": {"cars": 2, "car_lengths_m": [13.07, 13.07], "sections": [{"length": 13.07, "wheels": [1.45, 11.55], "joint": "coupler"}, {"length": 13.07, "wheels": [1.52, 11.62]}]},
   "siemens_velaro-d-db-class-407": {"cars": 8, "sections": [{"length": 25.735, "wheels": [4.96, 22.335], "joint": "coupler"}, {"length": 24.175, "wheels": [3.4, 20.775], "joint": "coupler"}, {"length": 24.175, "wheels": [3.4, 20.775], "joint": "coupler"}, {"length": 24.175, "wheels": [3.4, 20.775], "joint": "coupler"}, {"length": 24.175, "wheels": [3.4, 20.775], "joint": "coupler"}, {"length": 24.175, "wheels": [3.4, 20.775], "joint": "coupler"}, {"length": 24.175, "wheels": [3.4, 20.775], "joint": "coupler"}, {"length": 25.735, "wheels": [3.4, 20.775]}]},
   "siemens_velaro-e-renfe-s103": {"cars": 8, "car_lengths_m": [25.675, 24.775, 24.775, 24.775, 24.775, 24.775, 24.775, 25.675]},
   "siemens_venture-via-rail": {"cars": 6, "car_lengths_m": [21.793, 25.908, 25.908, 25.908, 25.908, 25.908]},

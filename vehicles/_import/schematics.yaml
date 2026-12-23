@@ -1107,6 +1107,28 @@ siemens-s700-san-diego:
     result: approved
     date: "2026-12-22"
     rounds: 2
+siemens-val-208-2-car:
+  file: vehicles/_schematics/siemens_val-208-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the VAL''s short sloping front with the guide-wheel frame below it, a narrow
+    window behind the front, three 1.3 m double doors per car side spaced evenly with large windows between, no
+    gangway between the two cars, one rubber-tyred axle under the end window at each car end, about 1.45 m from the
+    car ends, lateral-rail collector shoes beside the tyres, and a flat roof with no roof equipment or pantograph.
+    Car length, height, door count and width and the A''A'' + A''A'' axle layout are from the French Wikipedia
+    article; the Siemens CDGVAL data sheet confirms the married-pair consist. No dimensioned drawing found; searched
+    the manufacturer and operators. Estimates: door, window and axle positions and the tyre size are taken from
+    side photos of Lille cars.'
+  references:
+  - https://assets.new.siemens.com/siemens/assets/api/uuid:d29eb250-9e67-4085-8d0a-ff3b982cbfe5/val-paris-datasheet.pdf
+  - https://fr.wikipedia.org/wiki/VAL_208
+  - https://commons.wikimedia.org/wiki/File:Lille_VAL_208.jpg
+  - https://commons.wikimedia.org/wiki/Category:VAL_208_of_Lille
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 siemens-velaro-d-db-class-407:
   file: vehicles/_schematics/siemens_velaro-d-db-class-407.svg
   author: MobSimLab contributors
