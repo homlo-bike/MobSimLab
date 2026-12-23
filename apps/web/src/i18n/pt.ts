@@ -294,6 +294,9 @@ export const pt: Messages = {
   "session.staleToken":
     "As suas alterações já não estão a ser guardadas porque o servidor reiniciou enquanto esta página estava aberta. Recarregue a página para continuar.",
   "session.reload": "Recarregar página",
+  "update.ready":
+    "O MobSimLab foi atualizado enquanto esta página estava aberta. Recarregue a página para usar a nova versão.",
+  "update.later": "Mais tarde",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} salvou {drawing} enquanto você fazia alterações. Qual versão o projeto deve manter?",
