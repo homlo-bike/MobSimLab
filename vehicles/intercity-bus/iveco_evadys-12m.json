@@ -57,6 +57,16 @@
       "imhd-sk-iveco-evadys-vehicle-type-description"
     ]
   },
+  "floorHeight": {
+    "value": 344,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-czech-republic-iveco-bus-evadys-rear-door-e2re-c9-euro"
+    ],
+    "rationale": "Entrance (first-step) height at front/middle doors 344/344 mm for Evadys Rear Door 12 m Euro VI step E (Feb 2021 datasheet); passenger floor itself is 1,142 mm. Snippet only."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -90,10 +100,20 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "iveco-bus-evadys-euro-vi-step-e-technical-sheet-fe"
+        "iveco-czech-republic-iveco-bus-evadys-rear-door-e2re-c9-euro"
       ],
       "rationale": "Front overhang 2 605 mm, wheelbase 6 200 mm, rear overhang 3 292 mm (12 097 mm)."
     }
+  },
+  "turningCircle": {
+    "value": 21.54,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-czech-republic-iveco-bus-evadys-rear-door-e2re-c9-euro"
+    ],
+    "rationale": "Wall-to-wall diameter, as for most buses in the catalogue. The datasheet gives a turning radius of 10,770 mm wall-to-wall and 8,990 mm kerb-to-kerb; doubled, 21.54 m and 17.98 m."
   },
   "doorsPerSide": {
     "value": 2,
@@ -144,6 +164,20 @@
     "sources": [
       "imhd-sk-iveco-evadys-vehicle-type-description"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 100,

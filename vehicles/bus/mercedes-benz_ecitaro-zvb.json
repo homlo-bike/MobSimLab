@@ -131,6 +131,20 @@
       "mercedes-benz-buses-the-ecitaro-technical-data-and-equipment"
     ]
   },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common door count of 12 m city buses among 15 catalogue vehicles of the same type (Irizar ie tram 3, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 3, MAN Lion's City 12 3, Mercedes-Benz Citaro 3, Otokar e-Kent C 12 3, Scania Citywide LF 12M 3, Solaris Urbino 12 hydrogen 3, SOR NS 12 Electric 3, Yutong E12 2, Yutong ZK6126HG 2, Škoda 26 Tr Solaris 3, Škoda 30 Tr SOR 4, SOR TNS 12 3); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 3,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "doorClearWidth": {
     "value": 1250,
     "unit": "mm",
@@ -170,6 +184,20 @@
     "low": 7.5,
     "central": 11.2,
     "high": 15.0,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1, Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda 26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 2,
     "distribution": "triangular"
   },
   "topSpeed": {

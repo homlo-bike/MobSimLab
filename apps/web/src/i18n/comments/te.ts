@@ -80,6 +80,8 @@ export const commentsTe = {
   "comments.group.street": "వీధులు",
   "comments.kind.junction": "కూడలి",
   "comments.group.junction": "కూడళ్లు",
+  "comments.kind.simulation-run": "సిమ్యులేషన్ రన్",
+  "comments.group.simulation-run": "సిమ్యులేషన్ రన్‌లు",
   "comments.pin.new": "కొత్త వ్యాఖ్య పిన్",
   "comments.pin.close": "మూసివేయి",
   "comments.pin.add": "వ్యాఖ్య పిన్ జోడించండి",

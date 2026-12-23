@@ -512,6 +512,8 @@ export interface DB {
     lng: Generated<number | null>;
     lat: Generated<number | null>;
     object_label: Generated<string | null>;
+    /** The key of the draft it was sent from, so a resend gives it back (db/migrations/0057_comment_request_key.sql). */
+    request_key: Generated<string | null>;
   };
   /** Comments a person has read, for the notices of new comments (db/migrations/0026_comment_read.sql). */
   "collab.comment_read": {
@@ -629,8 +631,8 @@ export const POOL_WAIT_MS = 60_000;
 /**
  * Purpose: create the connection pool for the app role.
  * Inputs: validated config, and (tests) how long a query waits for a connection. Output: a Kysely instance; no connection is opened until the first query.
- * Side effects: times every query (logging/timing.ts); logs errors of idle connections, such as the server closing them on a restart, instead of
- * letting them end the process; the pool opens a new connection for the next query.
+ * Side effects: times every query (logging/timing.ts); logs errors of connections, idle or in use, such as the server closing them on a
+ * restart, instead of letting them end the process; the pool opens a new connection for the next query.
  */
 export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Database {
   const pool = new Pool({
@@ -644,7 +646,16 @@ export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Da
     // fails with an error instead of waiting, and the requests behind it, for good.
     connectionTimeoutMillis: poolWaitMs,
   });
-  pool.on("error", (e) => new Logger("Database").warn(`Idle database connection closed: ${e.message}`));
+  // The pool listens for errors only on idle connections, and passes them on here. A connection in use (a request's
+  // query or transaction) that the server closes, as on a database restart, emits "error" with nobody listening,
+  // which ended the API ("Connection terminated unexpectedly", 23 Dec 2026). So every connection gets a listener
+  // of its own, which logs; a query on it fails with the error as before.
+  pool.on("error", () => undefined);
+  pool.on("connect", (client) =>
+    client.on("error", (e) =>
+      new Logger("Database").warn(`Database connection closed: ${e.message}`),
+    ),
+  );
   // Every query is timed for its request and slow ones are logged (logging/timing.ts).
   return new Kysely<DB>({ dialect: new PostgresDialect({ pool }), log: onQuery });
 }

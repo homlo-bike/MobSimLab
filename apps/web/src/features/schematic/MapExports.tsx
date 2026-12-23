@@ -9,7 +9,7 @@ import { EMPTY_SCHEMATIC, LABEL_SIZE, labelSizeOf, type SchematicDoc, useModeLab
 import { pluginVehicleFacts, useLineProfile, withPluginVehicles, withRailDetails } from "./details";
 import type { SavedPluginLine } from "../../kits/saved";
 import { download, fileName, MIN_NAME_PT, MIN_NAME_PX, pngImage, printSvg, svgText } from "./export";
-import { type Layer, schematicNetwork } from "./lines";
+import { type Layer, onWater, schematicNetwork } from "./lines";
 import { NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
 import { onlyLayers, viewsOf } from "./views";
@@ -238,7 +238,7 @@ function ExportRun({
     ((!hasRail || build !== null || railError !== null) &&
       (job.line !== null || !laying) &&
       water !== null &&
-      (job.line === null || line === null || line.paths.length === 0 || profile !== null));
+      (job.line === null || line === null || line.paths.length === 0 || onWater(line) || profile !== null));
 
   const done = useRef(onDone);
   done.current = onDone;

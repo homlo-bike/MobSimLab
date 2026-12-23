@@ -216,3 +216,24 @@ def test_axle_box_frames_still_pair_into_bogies(tmp_path: Path) -> None:
     body = section("a", 0, 20000) + boxed(2000) + boxed(4500) + boxed(15500) + boxed(18000)
     view = read_side_view(svg(tmp_path, 20000, body), road=False)
     assert view.wheels == [3250, 16750]
+
+
+def test_unclipped_line_colour_polygons_and_paths_are_sections(tmp_path: Path) -> None:
+    body = (
+        '<polygon points="0,3000 0,600 300,200 14000,200 14000,3000" class="line-colour"/>'
+        '<path d="M14500,3000 L14500,200 H29000 V3000 Z" class="line-colour"/>'
+        '<polygon points="2000,1000 6000,1000 6000,1400" class="line-colour"/>'  # a stripe, too low
+    )
+    view = read_side_view(svg(tmp_path, 29000, body), road=False)
+    assert view.sections == [(0, 14000), (14500, 29000)]
+
+
+def test_single_axles_of_two_cars_stay_apart_but_an_unframed_jacobs_pairs(tmp_path: Path) -> None:
+    val = (
+        section("a", 0, 12900) + section("b", 13200, 26100) + "".join(map(wheel, (1450, 11550, 14590, 24690)))
+    )
+    assert read_side_view(svg(tmp_path, 26100, val), road=False).wheels == [1450, 11550, 14590, 24690]
+    jacobs = (
+        section("a", 0, 9300) + section("b", 9800, 19100) + "".join(map(wheel, (2500, 8750, 10350, 16600)))
+    )
+    assert read_side_view(svg(tmp_path, 19100, jacobs), road=False).wheels == [2500, 9550, 16600]

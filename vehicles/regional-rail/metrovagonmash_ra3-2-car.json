@@ -1,0 +1,257 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7b09-b5db-eb5aea750e48",
+  "legacyId": "metrovagonmash-ra3-2-car",
+  "name": "Metrovagonmash RA3 Orlan (2-car)",
+  "manufacturer": "Metrovagonmash",
+  "builder": "Metrovagonmash (Transmashholding)",
+  "model": "RA3 Orlan",
+  "variant": "2-car",
+  "family": "RA rail bus",
+  "manufacturerCountry": "Russia",
+  "type": "dmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2019,
+  "operators": [
+    "Central Suburban Passenger Company (TsPPK)",
+    "Russian Railways (RZD)"
+  ],
+  "length": {
+    "value": 47.56,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "width": {
+    "value": 3.14,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "height": {
+    "value": 4.69,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "weightEmpty": {
+    "value": 101.5,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "floorHeight": {
+    "value": 1300,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ru-3",
+        "railvolution-a-three-car-class-ra3-authorised"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.78,
+          "wheels": [
+            5.67,
+            20.67
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.78,
+          "wheels": [
+            3.11,
+            18.11
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-ru-3"
+      ],
+      "rationale": "Two motor cars of 23.78 m between coupler axes (Russian Wikipedia, from the operating manual), joined by a coupler with no gap left over. Bogie centres 15.0 m apart (published). Where they sit was read off a side-on photo of car RA3-01801 (Wikimedia Commons, RA3-01801.jpg) against the published car length - the cab-end bogie centre about 5.67 m behind the nose, which leaves about 3.11 m at the inner end; good to about 0.3 m."
+    }
+  },
+  "axleLoadMax": {
+    "value": 16,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "seats": {
+    "value": 133,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railvolution-a-three-car-class-ra3-authorised"
+    ]
+  },
+  "standingQuoted": {
+    "value": 98,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "standingDensityQuoted": {
+    "value": 3,
+    "unit": "pers/m2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "standingArea": {
+    "value": 32.7,
+    "unit": "m2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-ru-3"
+    ],
+    "rationale": "98 standing places at the quoted 3 pers/m2."
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railvolution-a-three-car-class-ra3-authorised"
+    ]
+  },
+  "power": {
+    "value": 720,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "railvolution-a-three-car-class-ra3-authorised"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.37,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 1400,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "trackGauge": {
+    "value": 1520,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-3"
+    ]
+  },
+  "livery": {
+    "operator": "Metrovagonmash factory livery",
+    "primary": "#F05A1E",
+    "secondary": "#2F95DC",
+    "windows": "#1C1F24",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "railvolution-a-three-car-class-ra3-authorised"
+    ],
+    "rationale": "approximation of the factory livery: orange lower body, black window band, light blue roof band and cab cap"
+  },
+  "wikipedia": {
+    "url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%903",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/metrovagonmash_ra3-2-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this unit. Distinguishing features drawn: strongly raked nose with a large wraparound windscreen under a blue cab cap that runs back into the roof band; orange lower body, black window band and light-blue roof band (factory livery); cab side window and a crew door behind it; one central double sliding plug door per car with oval leaf windows; three wide windows on the cab side of the door and five narrower ones behind it; engine cooling block and roof boxes over the cab half and an HVAC unit at the inner end; exhaust stack; underfloor power pack; bogies 15.0 m apart. No dimensioned drawing found; searched Metrovagonmash and Transmashholding pages, Railvolution and Russian Wikipedia. Car length, height, floor and bogie dimensions are published; door, window, roof equipment and bogie positions were read off a side-on photo of car RA3-01801 and are good to about 0.3 m.",
+    "references": [
+      "https://www.railvolution.net/news/a-three-car-class-ra3-authorised",
+      "https://ru.wikipedia.org/wiki/%D0%A0%D0%903",
+      "https://commons.wikimedia.org/wiki/File:RA3-01801.jpg",
+      "https://commons.wikimedia.org/wiki/File:RA3-00501.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
+  },
+  "notes": "Two motor cars with a cab each (models 753.10 and 753.11), 23.78 m each between coupler axes; a three-car set (with trailer 753.20, 229 seats) exists, but its length is not published. Seats 133 in the third-class layout (73 + 60), plus 5 folding seats; standing 98 at the Russian design density of 3 pers/m2 (229 at 7 pers/m2). Tare 101.5 t from the operating manual figures in Russian Wikipedia; Railvolution gives 135 t for the two-car set, so the lower, itemised figure is used. Two MTU 6H 1800 R83P engines of 360 kW, one per car; Russian Wikipedia gives Voith hydraulic transmission, Railvolution electric transmission. Mean acceleration 0.37 m/s2 to 60 km/h. One double sliding plug door per side per car in the middle of the car, plus a crew door behind each cab.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

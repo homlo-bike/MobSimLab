@@ -44,6 +44,30 @@
       "wp-china-railway-crh380a"
     ]
   },
+  "weightEmpty": {
+    "value": 411.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-crh380a-main-technical-parameters-china"
+    ],
+    "rationale": "Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
+  },
+  "floorHeight": {
+    "value": 1220,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1220,
+    "high": 1240,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 8,
@@ -60,14 +84,15 @@
           "length": 26.065,
           "wheels": [
             8.0,
-            25.5
+            24.25
           ],
           "joint": "coupler"
         },
         {
           "length": 24.562,
           "wheels": [
-            3.531,
+            1.233,
+            4.781,
             21.031
           ],
           "joint": "coupler"
@@ -108,14 +133,15 @@
           "length": 24.562,
           "wheels": [
             3.531,
-            21.031
+            21.031,
+            24.377
           ],
           "joint": "coupler"
         },
         {
           "length": 26.065,
           "wheels": [
-            0.565,
+            1.815,
             18.065
           ]
         }
@@ -128,6 +154,20 @@
       ],
       "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
+  },
+  "doorsPerSide": {
+    "value": 12,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 4 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 203 m; the range uses the lowest and highest of them.",
+    "low": 10,
+    "central": 12,
+    "high": 14,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 480,
@@ -171,6 +211,20 @@
       "wp-china-railway-crh380a"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412, XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car) 2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 350,
     "unit": "km/h",
@@ -188,6 +242,16 @@
     "sources": [
       "wp-china-railway-crh380a"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.39,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-crh380a-main-technical-parameters-china"
+    ],
+    "rationale": "Rated starting acceleration 1.4 km/h/s / 3.6 (listed as a calibration value, not in-service performance). No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
   },
   "energySource": {
     "value": "overhead-ac",

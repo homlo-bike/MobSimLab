@@ -42,6 +42,20 @@
       "magdeburger-verkehrs-typenblatter-gelenkbusse-2024"
     ]
   },
+  "weightEmpty": {
+    "value": 17.2,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at 18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle's 18.04 m; the range is the lowest and highest of them.",
+    "low": 16.74,
+    "central": 17.2,
+    "high": 18.14,
+    "distribution": "triangular"
+  },
   "weightLoaded": {
     "value": 28.0,
     "unit": "t",
@@ -50,6 +64,20 @@
     "sources": [
       "magdeburger-verkehrs-typenblatter-gelenkbusse-2024"
     ]
+  },
+  "floorHeight": {
+    "value": 323,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 320, Van Hool ExquiCity 24 330, Iveco Urbanway 18M 320, Otokar Kent C 18,75 330, Solaris Urbino 18 320, Škoda 27 Tr Solaris 320, Solaris Trollino 24 320); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 323,
+    "high": 330,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -98,6 +126,20 @@
       "rationale": "Axle and joint positions read off the reviewed side view, which was redrawn to the side view of the Lion's City 18 E, which has the same body, scaled to 18.04 m."
     }
   },
+  "turningCircle": {
+    "value": 22.96,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean wall-to-wall turning circle of articulated buses and trolleybuses of 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 22.926, Van Hool ExquiCity 24 24.3, Iveco Urbanway 18M 23.45, Solaris Urbino 18 22.95, Yutong ZK6186HG 21.5, Škoda 27 Tr Solaris 22.8, Solaris Trollino 24 22.796); the range is the lowest and highest of them.",
+    "low": 21.5,
+    "central": 22.96,
+    "high": 24.3,
+    "distribution": "triangular"
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -137,6 +179,20 @@
     "low": 18.5,
     "central": 27.8,
     "high": 37.0,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in articulated buses and trolleybuses among 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 1, Iveco Urbanway 18M 1, Otokar Kent C 18,75 1, Solaris Urbino 18 1, Yutong ZK6186HG 1, Škoda 27 Tr Solaris 1, Solaris Trollino 24 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 1,
     "distribution": "triangular"
   },
   "topSpeed": {

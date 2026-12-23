@@ -431,7 +431,7 @@ export const editorsNl = {
   "rail.hint.turnout":
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
   "rail.hint.branch":
-    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
+    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor om de wissel daar te zetten; Esc verwijdert de wissel.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -497,6 +497,7 @@ export const editorsNl = {
     "Klik precies op een stationseinde om het spoor daar aan te sluiten. Zoom in als de einden moeilijk te raken zijn.",
   "rail.say.trackFinished":
     "Het tot nu toe getekende spoor is opgeslagen, omdat een ander gereedschap is gekozen.",
+  "rail.say.turnoutRemoved": "De nieuwe wissel is verwijderd, omdat de aftakking niet is getekend.",
   "rail.say.clickTrackSignal": "Klik op een spoor, stationsspoor of wisseltak om een sein te plaatsen.",
   "rail.signalsReset": "Seinen teruggezet naar de uit het ontwerp gegenereerde.",
   "rail.noiseFlows": "Treinen per uur op elk spoor (voorbeelddienst tot er lijnen getekend zijn)",
@@ -509,9 +510,9 @@ export const editorsNl = {
   "rail.handle.bend": "Buigen",
   "rail.handle.bendHint": "Zijwaarts slepen. Dubbeltik maakt recht.",
   "rail.handle.endParallel": "Einde: parallel",
-  "rail.handle.endParallelHint": "Tik om te versmallen",
+  "rail.handle.endParallelHint": "Sleep om te versmallen",
   "rail.handle.endTaper": "Einde: versmald",
-  "rail.handle.endTaperHint": "Tik voor parallel. Sleep voor lengte.",
+  "rail.handle.endTaperHint": "Sleep voor lengte",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Versmalling {length} m",
   "rail.shape": "Vorm",
@@ -629,7 +630,9 @@ export const editorsNl = {
     "Een spoor kan niet binnen 5 m van een wissel of overloopwissel worden gesplitst.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "Bij de klik is geen recht stuk of constante boog lang genoeg voor het station.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Op {m} m van de klik geplaatst, waar het station past.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Een spoor kan niet binnen 5 m van een enkelsporig deel worden gesplitst.",
   "rail.edit.joinNoEnds": "Deze sporen komen niet eind aan eind samen.",
@@ -1213,6 +1216,8 @@ export const editorsNl = {
   "schematic.row.level": "Ligt",
   "schematic.row.elevationLoading": "Maaiveldhoogtes laden…",
   "schematic.row.elevationNone": "Maaiveldhoogtes zijn hier niet beschikbaar.",
+  "schematic.row.elevationWater":
+    "De lijn vaart de hele weg over water, dus er is geen maaiveld om te tonen.",
   "schematic.timeNote":
     "Minuten boven de lijn: geschatte rijtijd tussen haltes, zonder de tijd bij de halte.",
   "schematic.openStrip": "Lijnfilm van {line} openen",
@@ -1542,6 +1547,9 @@ export const editorsNl = {
   "cable.lineSpeed": "Kabelsnelheid (m/s)",
   "cable.longestSpan": "Langste overspanning (m)",
   "cable.cabinInterval": "Cabine-interval (s)",
+  "cable.cabinModel": "Cabine",
+  "cable.cabinTypical": "Typische cabine van dit systeem",
+  "cable.cabinFacts": "{places} plaatsen · kabelsnelheid tot {speed} m/s",
   "cable.departureEvery": "Vertrek elke",
   "cable.cabinEvery": "Cabine elke",
   "cable.cabins": "Cabines",
@@ -1650,6 +1658,10 @@ export const editorsNl = {
   "ferry.finishZone": "Zone afronden",
   "ferry.cancel": "Annuleren",
   "ferry.vessel": "Scheepstype",
+  "ferry.vesselModel": "Schip",
+  "ferry.vesselTypical": "Typisch schip van dit type",
+  "ferry.vesselFacts": "{pax} passagiers · {kn} kn",
+  "ferry.vesselDepth": "diepgang {draught} m · kruiphoogte {air} m",
   "ferry.every": "Elke (min)",
   "ferry.speed": "Dienstsnelheid (kn)",
   "ferry.layover": "Keertijd aan de uiteinden (min)",
@@ -1964,6 +1976,8 @@ export const editorsNl = {
   "capacity.eachWay": "{n} treinen/u per richting",
   "capacity.used": "Gebruikte capaciteit",
   "capacity.usedHint": "baanvak {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Boven 100 %: de geplande treinen hebben meer spoortijd nodig dan de lijn in een uur heeft.",
   "capacity.terminal": "eindpunt",
   "capacity.room": "Ruimte voor (schatting)",
   "capacity.roomValue": "{n} treinen/u",
@@ -2110,8 +2124,10 @@ export const editorsNl = {
   "suggest.computing": "Lijnen ontwerpen…",
   "suggest.fromDemand":
     "Uit de vraagberekening van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
+  "suggest.fromSimulation":
+    "Uit de simulatie van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
   "suggest.fromEstimate":
-    "Schatting, niet gekalibreerd: er is geen afgeronde vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een vraagberekening (onderdeel Vraag) geeft betere ontwerpen.",
+    "Schatting, niet gekalibreerd: er is geen volledige simulatie of vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een volledige simulatie met ‘Reizigers’ aan geeft betere ontwerpen.",
   "suggest.areaProject": "het projectgebied",
   "suggest.areaView": "de kaartweergave",
   "suggest.noArea": "Er is geen gebied om te bekijken: teken het projectgebied of verschuif de kaart.",

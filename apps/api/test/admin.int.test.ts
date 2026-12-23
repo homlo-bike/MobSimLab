@@ -325,6 +325,17 @@ describe("administration", () => {
       expect((await write()).status).toBe(429);
       // Reads are not limited by the write bucket.
       expect((await request(server).get("/api/admin/users").set("Cookie", b.cookie)).status).toBe(200);
+      // A POST that only reads (terrain heights) has its own bucket: not refused once writes are.
+      const heights = () =>
+        request(server)
+          .post("/api/terrain/depths")
+          .set("Cookie", b.cookie)
+          .set("Origin", config.publicUrl.origin)
+          .set("X-CSRF-Token", b.csrf)
+          .send({ points: "not points" });
+      expect((await heights()).status).toBe(400);
+      expect((await heights()).status).toBe(400);
+      expect((await heights()).status).toBe(429);
     } finally {
       await strict.close();
     }

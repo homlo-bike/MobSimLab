@@ -5,6 +5,7 @@
 import type { NamedPlace } from "../naming/names";
 import type {
   AcceptAt,
+  AcceptedFinding,
   AcceptKind,
   Anchor,
   Changeover,
@@ -332,17 +333,60 @@ export function autoLeads(
     minLead = Math.min(minLead, 0.3 * gap);
   }
   const first: [number, number] | null = t.points[0] ? [t.points[0].x, t.points[0].y] : end ? end.p : cursor;
-  if (start && first)
+  // Never past the next point: the design's shortest lead (80 m on a main line) reached past a point drawn closer,
+  // and the track ran out beyond it and back, drawn stretched (Homlo, 22 Dec 2026). It stops a metre short, as
+  // the engine stops it (`straight_leads` in alignment.rs).
+  const upTo = (lead: number, room: number) => (room > 2 ? Math.min(lead, room - 1) : lead);
+  if (start && first) {
+    const room = along(start, first);
     out.lead_start_m =
-      atTurnout(t.start) ?? Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(start, first));
+      atTurnout(t.start) ?? upTo(Math.max(minLead, (t.points.length ? 0.5 : 0.3) * room), room);
+  }
   const last: [number, number] | null = t.points.length
     ? [t.points[t.points.length - 1]!.x, t.points[t.points.length - 1]!.y]
     : start
       ? start.p
       : null;
-  if (end && last)
-    out.lead_end_m = atTurnout(t.end) ?? Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(end, last));
+  if (end && last) {
+    const room = along(end, last);
+    out.lead_end_m = atTurnout(t.end) ?? upTo(Math.max(minLead, (t.points.length ? 0.5 : 0.3) * room), room);
+  }
   return out;
+}
+
+/**
+ * Purpose: the longest straight lead a lead grip may set, m along the lead from where its straight starts: a metre
+ * short of the next point (the first or last of the track's points, else the other end), less the other end's lead
+ * when the two face each other with no point between. A lead past the point sent the track out beyond it and back,
+ * and the grip jumped out with it (Homlo, 22 Dec 2026). The engine stops a longer lead there too
+ * (`straight_leads` in alignment.rs).
+ * Inputs: the track; which lead; where its straight starts and its direction (local m); where an anchor is.
+ * Output: the longest lead, or null when the next point is not ahead of the lead.
+ */
+export function leadRoom(
+  t: Track,
+  which: "start" | "end",
+  from: LocalConnection,
+  anchorAt: (a: Anchor) => [number, number] | null,
+): number | null {
+  const pt = t.points.length ? t.points[which === "start" ? 0 : t.points.length - 1]! : null;
+  const other = which === "start" ? (t.end ?? null) : t.start;
+  const next: [number, number] | null = pt
+    ? [pt.x, pt.y]
+    : other?.type === "free"
+      ? [other.x, other.y]
+      : other
+        ? anchorAt(other)
+        : null;
+  if (!next) return null;
+  const room = (next[0] - from.p[0]) * from.dir[0] + (next[1] - from.p[1]) * from.dir[1];
+  if (room <= 2) return null;
+  // Two leads facing each other share the room: this one ends a metre before the other's.
+  const facing = !pt && other !== null && other.type !== "free";
+  // A saved other lead that already reaches past this end (the engine shortens both) counts as at most half the
+  // room, so this grip still follows the pointer instead of settling at its shortest.
+  const otherLead = facing ? Math.min(which === "start" ? t.lead_end_m : t.lead_start_m, (room - 1) / 2) : 0;
+  return Math.max(1, room - 1 - otherLead);
 }
 
 /**
@@ -536,6 +580,30 @@ export function acceptFinding(doc: Network, at: AcceptAt, reason: string): Netwo
   const tracks = new Set(doc.tracks.map((t) => t.id));
   const kept = (doc.accepted ?? []).filter((a) => tracks.has(a.track) && !sameFinding(a, at));
   return { ...doc, accepted: [...kept, { kind: at.kind, track: at.track, x: at.x, y: at.y, reason }] };
+}
+
+/**
+ * Purpose: accept many findings at once, each with its reason, as acceptFinding does one by one: a finding already
+ * accepted takes the new reason, and acceptances of tracks no longer drawn are dropped. Of two that name the same
+ * finding, the later one counts.
+ */
+export function acceptFindings(doc: Network, found: readonly AcceptedFinding[]): Network {
+  const tracks = new Set(doc.tracks.map((t) => t.id));
+  const key = (a: AcceptAt) => `${a.kind}|${a.track}`;
+  const fresh = new Map<string, AcceptedFinding[]>();
+  for (const f of found) {
+    const k = key(f);
+    const same = (fresh.get(k) ?? []).filter((o) => !sameFinding(o, f));
+    fresh.set(k, [...same, { kind: f.kind, track: f.track, x: f.x, y: f.y, reason: f.reason }]);
+  }
+  // An earlier acceptance goes when any of the new ones names it, as accepting them one by one drops it (a new one
+  // replaced later in the list still took it out when it came).
+  const asked = new Map<string, AcceptAt[]>();
+  for (const f of found) asked.set(key(f), [...(asked.get(key(f)) ?? []), f]);
+  const kept = (doc.accepted ?? []).filter(
+    (a) => tracks.has(a.track) && !(asked.get(key(a)) ?? []).some((f) => sameFinding(a, f)),
+  );
+  return { ...doc, accepted: [...kept, ...[...fresh.values()].flat()] };
 }
 
 /** Purpose: take an acceptance back, so the finding counts as an error or warning again. */

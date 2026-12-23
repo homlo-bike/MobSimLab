@@ -44,6 +44,16 @@
     ],
     "rationale": "Scaled from the side elevation in the Siemens data sheet against its 46,560 mm length over couplers: top of the roof battery and equipment housings 4.22 m above rail (body roof 3.57 m). The sheet gives no height in figures."
   },
+  "weightEmpty": {
+    "value": 93,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-siemens-mireo"
+    ],
+    "rationale": "No manufacturer or operator figure found; German Wikipedia infobox gives 93 t empty mass for the two-car Mireo Plus B (Siemens sheets give only axle load < 20 t)."
+  },
   "floorHeight": {
     "value": 610,
     "unit": "mm",
@@ -68,13 +78,15 @@
         {
           "length": 23.04,
           "wheels": [
-            5.34
+            5.34,
+            21.97
           ],
-          "joint": "jacobs"
+          "joint": "coupler"
         },
         {
           "length": 23.04,
           "wheels": [
+            1.05,
             17.7
           ]
         }
@@ -96,6 +108,20 @@
     "sources": [
       "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
     ]
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 13 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.119, Siemens Class 717 (6-car) 0.099, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.086, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 0.099, Alstom Coradia LINT 41 (erixx (2-car)) 0.048, CAF Class 195/0 (2-car) 0.083, CAF Class 195/1 (3-car) 0.084, CAF Class 331/1 (4-car) 0.084, CRRC CRH6A (8-car (4M4T)) 0.079, Stadler FLIRT Akku (NAH.SH 2-car) 0.044, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 0.077) times this vehicle's 46.56 m; the range uses the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 6,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 120,
@@ -132,6 +158,20 @@
     "low": 16.2,
     "central": 24.2,
     "high": 32.3,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "topSpeed": {
@@ -214,6 +254,19 @@
       "siemens-mobility-mireo-plus-b-ortenau-for-sfbw-baden-wurt"
     ]
   },
+  "costRecords": [
+    {
+      "item": "20 two-car Mireo Plus B battery EMUs for the Ortenau network (SFBW)",
+      "value": 77000000,
+      "currency": "EUR",
+      "priceBaseYear": 2020,
+      "region": "Germany",
+      "note": "About EUR 77 million for the March 2020 order of 20 trains, including energy costs and 29.5 years of maintenance by Siemens; seven more units were called off later (27 in total). Not a per-train price. No manufacturer figure found: Siemens sheets and releases (assets.new.siemens.com) confirm 20 then 27 trains but give no value.",
+      "sources": [
+        "wp-de-siemens-mireo"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",

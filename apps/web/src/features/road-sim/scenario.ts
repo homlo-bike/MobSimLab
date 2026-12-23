@@ -19,6 +19,7 @@ import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
 import { lineServiceDay, vehicleById } from "../street-lines/service";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
+import { scenarioCrossings, scenarioTrams } from "./crossings";
 import type { StopDwellHours } from "./dwells";
 import { central } from "./params";
 import type { Energy, RoadDepot, RoadLine, RoadScenario, SignalPlan } from "./types";
@@ -371,6 +372,22 @@ export function buildScenario(input: {
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
   engine: DepotReports | null;
   /**
+   * The railway tool's track topology (JSON text, built with the streets under it): its level crossings close
+   * the streets for the trains in the run. Absent or empty: no level crossings.
+   */
+  railTopology?: string | null;
+  /**
+   * The railway's service lines (JSON text) and its run settings: with a topology that runs trams along streets,
+   * the rail kernel hands its trams to the road run there (ADR-0007). Absent: no trams in the streets.
+   */
+  railLines?: string | null;
+  railParams?: Record<string, unknown>;
+  /**
+   * A simulation of the Sim Lab, which sends the railway itself: the scenario only asks for its trams
+   * (`{ from_rail: true }`), and the worker gives them the simulation's railway.
+   */
+  tramsFromRail?: boolean;
+  /**
    * The dwell at each stop of a line in each hour of the run from the people boarding and alighting
    * (`dwells.ts`), or null to keep the line's dwell; absent: every line keeps its dwell.
    */
@@ -413,6 +430,9 @@ export function buildScenario(input: {
     ? laidOut.filter((d) => used.has(d.id)).map((d) => roadDepot(d, lines, prefs, engine))
     : [];
   const side = lines.find((l) => l.rules?.traffic_side)?.rules.traffic_side ?? "right";
+  const peaks = projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]);
+  const levelCrossings = scenarioCrossings(input.railTopology, peaks);
+  const trams = scenarioTrams(input.railTopology, input.railLines, input.railParams ?? {});
   return {
     scenario: {
       driving_side: side,
@@ -447,7 +467,7 @@ export function buildScenario(input: {
           local: central("street.peak_cars_local_vph", "*", prefs),
         },
         off_peak_share: central("road.off_peak_traffic_share", "*", prefs),
-        peaks: projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]),
+        peaks,
         ...matrixTraffic(input.background, prefs),
       },
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
@@ -471,6 +491,8 @@ export function buildScenario(input: {
       },
       ...signalPlan(input.corridors ?? [], input.lines, prefs),
       ...(second.length ? { second: { lines: second } } : {}),
+      ...(levelCrossings.length ? { level_crossings: levelCrossings } : {}),
+      ...(trams ? { trams: input.tramsFromRail ? { from_rail: true as const } : trams } : {}),
       ...(input.conflicts
         ? {
             conflicts: {

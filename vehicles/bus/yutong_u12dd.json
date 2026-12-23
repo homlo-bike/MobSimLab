@@ -44,6 +44,34 @@
       "zhengzhou-yutong-bus-yutong-u12dd"
     ]
   },
+  "weightEmpty": {
+    "value": 15.37,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric single-deck city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 11.98 m; the range is the lowest and highest of them. No double-decker in the catalogue has a published weight, so the single-deck figure is raised by 15 % (range up to 30 %) for the upper deck.",
+    "low": 12.33,
+    "central": 15.37,
+    "high": 17.97,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -92,6 +120,20 @@
       "zhengzhou-yutong-bus-yutong-u12dd"
     ]
   },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common door count of double-deckers among 1 catalogue vehicles of the same type (Alexander Dennis Enviro500EV 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 2,
+    "distribution": "triangular"
+  },
   "seats": {
     "value": 74,
     "unit": "count",
@@ -134,6 +176,20 @@
       "zhengzhou-yutong-bus-yutong-u12dd"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in double-deckers among 1 catalogue vehicles of the same type (Alexander Dennis Enviro500EV 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 2,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -142,6 +198,20 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-u12dd"
     ]
+  },
+  "power": {
+    "value": 254,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean power of battery-electric city buses (the Enviro500EV is the only double-decker) of 9 catalogue vehicles of the same type (Alexander Dennis Enviro500EV 310, Irizar ie tram 185, BYD K8 200, BYD K9 300, Higer Azure 12 350, Mercedes-Benz eCitaro 250, Otokar e-Kent C 12 310, Solaris Urbino 12 electric 220, SOR NS 12 Electric 160); the range is the lowest and highest of them.",
+    "low": 160,
+    "central": 254,
+    "high": 350,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "battery",

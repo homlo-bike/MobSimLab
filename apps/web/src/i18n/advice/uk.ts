@@ -80,4 +80,7 @@ export const adviceUk = {
   "advice.road.spot.junction": "Стоянка: {place}: загалом втрачено {min} хв ({lines})",
   "advice.road.spot.junctionFix":
     "Машини стоять усередині цього перехрестя, чекаючи повороту або звільнення виїзду. Допомагає виділена смуга до нього або окрема фаза повороту на його світлофорі.",
+  "advice.road.spot.level_crossing": "Очікування поїздів біля {place}: загалом втрачено {min} хв ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Лінії чекають тут, поки шлагбауми опущені для поїздів. Міст або тунель для вулиці чи залізниці або маршрут іншою вулицею усувають очікування.",
 } satisfies AdviceMessages;

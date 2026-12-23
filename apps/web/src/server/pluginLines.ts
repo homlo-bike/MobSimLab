@@ -37,6 +37,8 @@ import type {
   ZoneView,
 } from "../kits/types";
 import { depthKey, surroundingsBox } from "../kits/waterSurroundings";
+import { catalogueVessel } from "../kits/vesselCatalogue";
+import { catalogueCabin } from "../kits/cabinCatalogue";
 import type { WaterBox } from "../features/schematic/water";
 import { findMode, type PluginMode, type PluginTool } from "../plugins/registry";
 import type { TerrainProfiles } from "../terrain/terrain";
@@ -325,6 +327,7 @@ function spanOut(key: string, tool: string, doc: SpanDoc, built: Awaited<ReturnT
     name: doc.name,
     mode: doc.mode,
     system: doc.system,
+    catalogue_cabin: catalogueCabin(doc.cabinId, doc.system)?.name ?? null,
     terrain: built.terrain,
     stations: doc.stations.map((s, i) => ({
       name: s.name,
@@ -374,6 +377,7 @@ function waterOut(key: string, tool: string, doc: WaterDoc, built: Awaited<Retur
     name: doc.name,
     mode: doc.mode,
     vessel: doc.vessel,
+    catalogue_vessel: catalogueVessel(doc.vesselId, doc.vessel)?.name ?? null,
     piers: doc.piers,
     calls: doc.calls,
     speed_zones: doc.zones,
@@ -587,6 +591,8 @@ export async function pluginLineChange(
       maxSpan: override(ask.max_span_m, cur?.maxSpan, "max_span_m", 50, 5000),
       ...((ask.terrain ?? cur?.terrain) === false ? { terrain: false } : {}),
     };
+    // Keep the catalogue cabin the planner picked while the line keeps its ropeway system.
+    if (cur?.cabinId && cur.system === doc.system) doc.cabinId = cur.cabinId;
     const built = await buildSpan(doc, fns, notes);
     const line = spanSaved(doc, built.view, built.system, mode.colour ?? SPAN_COLOR, key);
     all[key] = line;
@@ -657,6 +663,8 @@ export async function pluginLineChange(
     paxPerCall: override(ask.pax_per_call, cur?.paxPerCall, "pax_per_call", 0, 10_000),
     speedKn: override(ask.speed_kn, cur?.speedKn, "speed_kn", 1, 60),
   };
+  // Keep the catalogue vessel the planner picked while the line keeps its vessel type.
+  if (cur?.vesselId && cur.vessel === doc.vessel) doc.vesselId = cur.vesselId;
   const built = await buildWater(doc, fns, notes);
   all[key] = waterSaved(doc, built.view, mode.colour ?? WATER_COLOR, key);
   return { doc: { tools: all }, line: waterOut(key, tool.id, doc, built), notes };

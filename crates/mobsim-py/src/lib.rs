@@ -14,6 +14,8 @@ use rail_sim::capacity::{capacity_run_until, replay, sweep_headways, sweep_point
 use rail_sim::capacity_input::{
     compile_network, example_lines_json, line_summaries, note_texts, parse_lines,
 };
+use rail_sim::network::cosim::stretches_from_topology;
+use rail_sim::network::{NetParams, NetworkSim};
 use rail_sim::{RailSim, SimConfig, TdsSpec, TrainSpec};
 
 fn json_err(e: serde_json::Error) -> PyErr {
@@ -236,10 +238,132 @@ impl PyCapacityRunner {
 }
 
 /// MobSimLab simulation kernels.
+/// The network kernel stepped with the road simulation (ADR-0007): trams on street stretches are
+/// driven by SUMO, everything else by the kernel (`rail_sim::network::cosim`).
+#[pyclass(name = "StreetCoSim", unsendable)]
+struct PyStreetCoSim {
+    // Declared before `model`, so it is dropped first: it borrows the model.
+    sim: NetworkSim<'static>,
+    // Boxed, never moved or changed while `sim` lives.
+    _model: Box<Model>,
+    notes: Vec<engine_msg::Msg>,
+    /// The planned lines' names, by line index.
+    line_names: Vec<String>,
+}
+
+fn kernel_err(e: engine_msg::Msg) -> PyErr {
+    PyRuntimeError::new_err(e.english())
+}
+
+#[pymethods]
+impl PyStreetCoSim {
+    /// Purpose: compile the network (a topology export, JSON text, or `"example:metro"`), plan the
+    /// day of the lines (JSON text) with the run's settings (JSON `CapacityParams`; missing fields
+    /// take their defaults) and set the kernel at the start of the day, with the export's street
+    /// stretches. Raises ValueError naming the problem.
+    #[new]
+    fn new(py: Python<'_>, network: &str, lines_json: &str, params_json: &str) -> PyResult<Self> {
+        let p = params(params_json)?;
+        py.detach(|| {
+            let (model, notes) =
+                compile_network(network).map_err(|e| PyValueError::new_err(e.english()))?;
+            let model = Box::new(model);
+            // SAFETY: the model is boxed, so its address does not change when `Self` moves; it is
+            // never changed, and `sim`, which borrows it, is dropped before it (field order).
+            let m: &'static Model = unsafe { &*(model.as_ref() as *const Model) };
+            let lines =
+                parse_lines(lines_json, m).map_err(|e| PyValueError::new_err(e.english()))?;
+            let pp = p.signalling.plan(rail_plan::PlanParams {
+                min_buffer_s: p.min_buffer_s,
+                ..rail_plan::PlanParams::default()
+            });
+            let line_names = lines.iter().map(|l| l.name.clone()).collect();
+            let pl =
+                rail_plan::plan(m, &lines, &pp).map_err(|e| PyValueError::new_err(e.english()))?;
+            let np = p.signalling.net(NetParams {
+                check_invariants: true,
+                ..NetParams::default()
+            });
+            let mut sim =
+                NetworkSim::new(m, &pl, np).map_err(|e| PyValueError::new_err(e.english()))?;
+            if network.trim_start().starts_with('{') {
+                let stretches = stretches_from_topology(network, m)
+                    .map_err(|e| PyValueError::new_err(e.english()))?;
+                sim.set_street(stretches);
+            }
+            Ok(Self {
+                sim,
+                _model: model,
+                notes,
+                line_names,
+            })
+        })
+    }
+
+    /// Purpose: notes from importing the topology, as JSON (a list of `{text, msg}`).
+    fn notes(&self) -> PyResult<String> {
+        serde_json::to_string(&note_texts(&self.notes)).map_err(json_err)
+    }
+
+    /// Purpose: the street stretches, as JSON (index = stretch number in the other calls).
+    fn stretches(&self) -> PyResult<String> {
+        serde_json::to_string(self.sim.stretches()).map_err(json_err)
+    }
+
+    /// Purpose: current time, s.
+    fn time(&self) -> f64 {
+        self.sim.time()
+    }
+
+    /// Purpose: run the kernel alone until `t` (before the road simulation starts).
+    /// Raises RuntimeError on a safety invariant violation or a deadlock.
+    fn run_until(&mut self, py: Python<'_>, t: f64) -> PyResult<()> {
+        let sim = &mut self.sim;
+        py.detach(|| sim.run_until(t)).map_err(kernel_err)
+    }
+
+    /// Purpose: advance by one kernel step. Raises RuntimeError as `run_until`.
+    fn step(&mut self) -> PyResult<()> {
+        self.sim.step().map_err(kernel_err)
+    }
+
+    /// Purpose: say whether the street has room for a tram entering a stretch at one end.
+    fn set_entry_open(&mut self, stretch: usize, end: u8, open: bool) {
+        self.sim.set_entry_open(stretch, end, open);
+    }
+
+    /// Purpose: report SUMO's step of a tram it drives. Output: false if the tram is not out.
+    fn drive_on_street(&mut self, train: usize, ds: f64, v: f64, at_stop: bool) -> bool {
+        self.sim.drive_on_street(train, ds, v, at_stop)
+    }
+
+    /// Purpose: the trams on or near a stretch, as JSON (`StreetTrain`).
+    fn street_trains(&mut self) -> PyResult<String> {
+        serde_json::to_string(&self.sim.street_trains()).map_err(json_err)
+    }
+
+    /// Purpose: the trams handed out and taken back since the last call, as JSON (`StreetEvent`).
+    fn street_events(&mut self) -> PyResult<String> {
+        serde_json::to_string(&self.sim.street_events()).map_err(json_err)
+    }
+
+    /// Purpose: the planned lines' names, as JSON (a list; `line` in `street_trains` indexes it).
+    fn line_names(&self) -> PyResult<String> {
+        serde_json::to_string(&self.line_names).map_err(json_err)
+    }
+
+    /// Purpose: each level crossing's state now, as JSON (`CrossingView`: `id`, and `state`
+    /// `open`, `closing` or `closed`).
+    fn crossing_states(&self) -> PyResult<String> {
+        serde_json::to_string(&self.sim.crossing_states()).map_err(json_err)
+    }
+}
+
 #[pymodule]
 fn mobsim_kernels(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyRailSim>()?;
     m.add_function(wrap_pyfunction!(depot_report, m)?)?;
     m.add_class::<PyCapacityRunner>()?;
+    m.add_class::<PyStreetCoSim>()?;
     Ok(())
 }

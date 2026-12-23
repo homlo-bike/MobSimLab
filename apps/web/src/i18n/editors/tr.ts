@@ -409,7 +409,7 @@ export const editorsTr = {
   "rail.hint.turnout":
     "Ayrılma (veya çift hat ayrılması) yerleştirmek ve kolunu çizmek için bir raya tıklayın.",
   "rail.hint.branch":
-    "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Başka bir makas koymak için aynı hatta yeniden tıklayın; Esc makası kolsuz bırakır.",
+    "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Makası bunun yerine oraya koymak için aynı hatta yeniden tıklayın; Esc makası kaldırır.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -472,6 +472,7 @@ export const editorsTr = {
   "rail.say.missedStationEnd":
     "Yolu bağlamak için tam olarak bir istasyon ucuna tıklayın. Uçlara denk getirmek zorsa yakınlaştırın.",
   "rail.say.trackFinished": "Başka bir araç seçildiği için buraya kadar çizilen hat kaydedildi.",
+  "rail.say.turnoutRemoved": "Yeni makas kaldırıldı, çünkü kolu çizilmedi.",
   "rail.say.clickTrackSignal":
     "Sinyal yerleştirmek için bir raya, istasyon rayına veya makasın sapan koluna tıklayın.",
   "rail.signalsReset": "Sinyaller tasarımdan üretilen hallerine döndürüldü.",
@@ -485,9 +486,9 @@ export const editorsTr = {
   "rail.handle.bend": "Bük",
   "rail.handle.bendHint": "Yana sürükle. Çift dokunuş düzeltir.",
   "rail.handle.endParallel": "Uç: paralel",
-  "rail.handle.endParallelHint": "Daraltmak için dokun",
+  "rail.handle.endParallelHint": "Daraltmak için sürükle",
   "rail.handle.endTaper": "Uç: daraltılmış",
-  "rail.handle.endTaperHint": "Paralel için dokun. Uzunluk için sürükle.",
+  "rail.handle.endTaperHint": "Uzunluk için sürükle",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Daralma {length} m",
   "rail.shape": "Biçim",
@@ -600,7 +601,10 @@ export const editorsTr = {
   "rail.edit.splitInSwitch": "Bir hat, bir makas veya geçişe 5 m'den yakın bölünemez.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Tıklanan yerin yakınında istasyon için yeterince uzun bir düz kesim veya sabit kurp yok.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "İstasyon, sığdığı yere, tıklanan yerden {m} m uzağa yerleştirildi.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Bir hat, tek hatlı bir kesime 5 m'den yakın bölünemez.",
   "rail.edit.joinNoEnds": "Bu hatlar uç uca buluşmuyor.",
@@ -1179,6 +1183,7 @@ export const editorsTr = {
   "schematic.row.level": "Seviye",
   "schematic.row.elevationLoading": "Zemin yükseklikleri yükleniyor…",
   "schematic.row.elevationNone": "Zemin yükseklikleri burada mevcut değil.",
+  "schematic.row.elevationWater": "Hat tüm yol boyunca su üzerinde gider, gösterilecek zemin yok.",
   "schematic.timeNote":
     "Hattın üzerindeki dakikalar: duraklar arası tahmini sürüş süresi, durakta bekleme hariç.",
   "schematic.openStrip": "{line} hat şemasını aç",
@@ -1499,6 +1504,9 @@ export const editorsTr = {
   "cable.lineSpeed": "Halat hızı (m/sn)",
   "cable.longestSpan": "En uzun açıklık (m)",
   "cable.cabinInterval": "Kabin aralığı (sn)",
+  "cable.cabinModel": "Kabin",
+  "cable.cabinTypical": "Bu sistemin tipik kabini",
+  "cable.cabinFacts": "{places} kişilik · halat hızı en çok {speed} m/sn",
   "cable.departureEvery": "Kalkış her",
   "cable.cabinEvery": "Kabin her",
   "cable.cabins": "Kabinler",
@@ -1605,6 +1613,10 @@ export const editorsTr = {
   "ferry.finishZone": "Bölgeyi bitir",
   "ferry.cancel": "İptal",
   "ferry.vessel": "Tekne",
+  "ferry.vesselModel": "Gemi",
+  "ferry.vesselTypical": "Bu türün tipik gemisi",
+  "ferry.vesselFacts": "{pax} yolcu · {kn} kn",
+  "ferry.vesselDepth": "su çekimi {draught} m · su üstü yükseklik {air} m",
   "ferry.every": "Her (dk)",
   "ferry.speed": "Seyir hızı (knot)",
   "ferry.layover": "Uçta dönüş (dk)",
@@ -1918,6 +1930,8 @@ export const editorsTr = {
   "capacity.eachWay": "her yönde saatte {n} tren",
   "capacity.used": "Kullanılan kapasite",
   "capacity.usedHint": "hat {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "%100'ün üzerinde: planlanan trenler, hattın bir saatte sahip olduğundan fazla hat süresine ihtiyaç duyar.",
   "capacity.terminal": "uç durak",
   "capacity.room": "Yer var (tahmin)",
   "capacity.roomValue": "saatte {n} tren",
@@ -2063,8 +2077,10 @@ export const editorsTr = {
   "suggest.computing": "Hatlar çiziliyor…",
   "suggest.fromDemand":
     "{date} tarihli talep çalıştırmasından: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
+  "suggest.fromSimulation":
+    "{date} tarihli simülasyondan: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
   "suggest.fromEstimate":
-    "Tahmin, kalibre edilmemiş: bölge merkezli tamamlanmış bir talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. Bir talep çalıştırması (Talep bölümü) daha iyi taslaklar verir.",
+    "Tahmin, kalibre edilmemiş: bölge merkezli bir tam simülasyon ya da talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. «Yolcu sayısı» açık bir tam simülasyon daha iyi taslaklar verir.",
   "suggest.areaProject": "proje alanı",
   "suggest.areaView": "harita görünümü",
   "suggest.noArea": "Bakılacak alan yok: proje alanını çizin ya da haritayı kaydırın.",

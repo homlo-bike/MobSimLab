@@ -80,6 +80,8 @@ export const commentsTa = {
   "comments.group.street": "தெருக்கள்",
   "comments.kind.junction": "சந்திப்பு",
   "comments.group.junction": "சந்திப்புகள்",
+  "comments.kind.simulation-run": "உருவகப்படுத்தல் ஓட்டம்",
+  "comments.group.simulation-run": "உருவகப்படுத்தல் ஓட்டங்கள்",
   "comments.pin.new": "புதிய கருத்துக் குறி",
   "comments.pin.close": "மூடு",
   "comments.pin.add": "கருத்துக் குறியைச் சேர்",

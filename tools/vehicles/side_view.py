@@ -1,10 +1,11 @@
 """Read body sections and wheels out of a side-view SVG and compare them with ``consist.sections``.
 
 A side view (vehicles/_schematics/README.md) draws each body section as shapes clipped by one
-``clipPath`` (or, unclipped, as a ``line-colour`` rect at least 40 % of the drawing's height), and
-each wheel as a ``circle`` (with a smaller hub circle on top). Rail bogies have a frame drawn as a
-``rect`` filled ``#3a3a3a`` with a stroke around their wheels. ``<use>`` copies and ``translate``,
-``scale`` and unskewed ``matrix`` transforms are followed, so repeated middle cars count once per copy.
+``clipPath`` (or, unclipped, as a ``line-colour`` rect, polygon or path at least 40 % of the
+drawing's height), and each wheel as a ``circle`` (with a smaller hub circle on top). Rail
+bogies have a frame drawn as a ``rect`` filled ``#3a3a3a`` with a stroke around their wheels.
+``<use>`` copies and ``translate``, ``scale`` and unskewed ``matrix`` transforms are followed,
+so repeated middle cars count once per copy.
 
 Only x matters here: 1 SVG unit is 1 mm along the vehicle, from the front (x = 0).
 """
@@ -23,6 +24,9 @@ ROAD_MODES = {"bus", "brt", "trolleybus", "intercity_bus"}
 # Drawn from the door side, so the front may be at the right edge (README, Direction).
 MAY_FACE_RIGHT_MODES = ROAD_MODES | {"tram", "light_rail"}
 BOGIE_WHEELBASE_MAX_MM = 3300  # two axles closer than this, without a drawn frame, make one bogie
+JACOBS_WHEELBASE_MAX_MM = (
+    2500  # an unframed bogie under a joint; wider pairs across a joint are two cars' axles
+)
 VIEWPORT_SHARE = 0.95  # a clip this wide (of the drawing) frames the whole view
 WHEEL_ZONE = 0.6  # wheels are circles centred in the bottom 40 % of the drawing
 TOLERANCE_M = 0.15  # how far a drawing may sit from consist.sections (README, Sections)
@@ -85,9 +89,9 @@ _NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 _ARGS = {"M": 2, "L": 2, "T": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "A": 7, "Z": 0}
 
 
-def _path_xs(d: str) -> list[float]:
-    """Every x a path's ``d`` reaches (end and control points), with relative commands resolved."""
-    xs: list[float] = []
+def _path_points(d: str) -> list[tuple[float, float]]:
+    """Every point a path's ``d`` reaches (end and control points), with relative commands resolved."""
+    pts_out: list[tuple[float, float]] = []
     x = y = x0 = y0 = 0.0
     for cmd, body in re.findall(r"([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)", d):
         up, rel = cmd.upper(), cmd.islower()
@@ -100,21 +104,45 @@ def _path_xs(d: str) -> list[float]:
             a = nums[k : k + n]
             if up == "H":
                 x = a[0] + (x if rel else 0)
-                xs.append(x)
+                pts_out.append((x, y))
                 continue
             if up == "V":
                 y = a[0] + (y if rel else 0)
+                pts_out.append((x, y))
                 continue
             pts = [a[5:7]] if up == "A" else [a[m : m + 2] for m in range(0, n, 2)]
             bx, by = x, y
-            for px, _py in pts:
-                xs.append(px + (bx if rel else 0))
+            for px, py in pts:
+                pts_out.append((px + (bx if rel else 0), py + (by if rel else 0)))
             x, y = pts[-1][0] + (bx if rel else 0), pts[-1][1] + (by if rel else 0)
             if up == "M" and k == 0:
                 x0, y0 = x, y
             if up == "M":
                 up = "L"  # further pairs after a moveto are linetos
-    return xs
+    return pts_out
+
+
+def _path_xs(d: str) -> list[float]:
+    """Every x a path's ``d`` reaches (end and control points), with relative commands resolved."""
+    return [px for px, _ in _path_points(d)]
+
+
+def _box(el: ET.Element, tag: str) -> tuple[float, float, float, float] | None:
+    """A rect's, polygon's or path's bounding box (x0, x1, y0, y1) in its own user space."""
+    if tag == "rect":
+        x0, y0 = float(el.get("x", 0)), float(el.get("y", 0))
+        return x0, x0 + float(el.get("width", 0)), y0, y0 + float(el.get("height", 0))
+    if tag in ("polygon", "polyline"):
+        nums = [float(v) for v in _NUM.findall(el.get("points", ""))]
+        pts = list(zip(nums[0::2], nums[1::2], strict=False))
+    elif tag == "path":
+        pts = _path_points(el.get("d", ""))
+    else:
+        return None
+    if not pts:
+        return None
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return min(xs), max(xs), min(ys), max(ys)
 
 
 def _x_extent(clip: ET.Element) -> tuple[float, float] | None:
@@ -180,14 +208,9 @@ def read_side_view(svg: Path, road: bool) -> SideView:
             a, b = clips[ref.group(1)]
             sections.add(tuple(sorted((round(x(a)), round(x(b))))))  # type: ignore[arg-type]
             clipped = True
-        if (
-            tag == "rect"
-            and not clipped
-            and "line-colour" in (el.get("class") or "").split()
-            and float(el.get("height", 0)) * abs(m[2]) >= 0.4 * view_height
-        ):
-            left = float(el.get("x", 0))
-            bodies.add(tuple(sorted((round(x(left)), round(x(left + float(el.get("width", 0))))))))  # type: ignore[arg-type]
+        box = _box(el, tag) if not clipped and "line-colour" in (el.get("class") or "").split() else None
+        if box and (box[3] - box[2]) * abs(m[2]) >= 0.4 * view_height:
+            bodies.add(tuple(sorted((round(x(box[0])), round(x(box[1]))))))  # type: ignore[arg-type]
         if tag == "circle":
             circles.append(
                 (x(float(el.get("cx", 0))), y(float(el.get("cy", 0))), float(el.get("r", 0)) * abs(m[2]))
@@ -219,7 +242,7 @@ def read_side_view(svg: Path, road: bool) -> SideView:
     wheels = sorted({round(cx) for cx, _, _ in wheel_circles})
     # A bogie frame is drawn at wheel height; stroked dark boxes higher up are roof or underfloor gear.
     frames = [f for f in frames if any(f[2] <= cy + r and f[3] >= cy - r for _, cy, r in wheel_circles)]
-    return SideView(body, wheels if road else _bogies(wheels, [(a, b) for a, b, _, _ in frames]), width)
+    return SideView(body, wheels if road else _bogies(wheels, [(a, b) for a, b, _, _ in frames], body), width)
 
 
 def _merge(spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
@@ -233,8 +256,14 @@ def _merge(spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
     return out
 
 
-def _bogies(wheels: list[float], frames: list[tuple[float, float]]) -> list[float]:
-    """Group rail wheels into bogies (by drawn frame, else in pairs) and return their centres."""
+def _bogies(
+    wheels: list[float], frames: list[tuple[float, float]], body: list[tuple[float, float]] = ()
+) -> list[float]:
+    """Group rail wheels into bogies (by drawn frame, else in pairs) and return their centres.
+
+    Unframed wheels more than JACOBS_WHEELBASE_MAX_MM apart pair only under the same body
+    section, so single axles at the ends of two coupled cars (VAL) stay apart.
+    """
     groups: dict[tuple[float, float], list[float]] = {}
     for w in wheels:
         around = [f for f in frames if f[0] <= w <= f[1]]
@@ -247,7 +276,15 @@ def _bogies(wheels: list[float], frames: list[tuple[float, float]]) -> list[floa
     for w in wheels:
         if w in framed:
             continue
-        if loose and len(loose[-1]) == 1 and w - loose[-1][0] < BOGIE_WHEELBASE_MAX_MM:
+        if (
+            loose
+            and len(loose[-1]) == 1
+            and w - loose[-1][0] < BOGIE_WHEELBASE_MAX_MM
+            and (
+                w - loose[-1][0] < JACOBS_WHEELBASE_MAX_MM
+                or not any(loose[-1][0] < b and a < w for (_, b), (a, _) in zip(body, body[1:], strict=False))
+            )
+        ):
             loose[-1].append(w)
         else:
             loose.append([w])

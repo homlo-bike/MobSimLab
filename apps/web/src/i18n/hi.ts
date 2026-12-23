@@ -36,6 +36,7 @@ import { otherProjectsHi } from "./other-projects/hi";
 import { storyHi } from "./story/hi";
 import { layoutHi } from "./layout/hi";
 import { simlabHi } from "./simlab/hi";
+import { replayVehicleHi } from "./replay-vehicle/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const hi: Messages = {
   "home.emptyCreate": "लाइनें बनाना और उन्हें परखना शुरू करने के लिए एक प्रोजेक्ट बनाएँ।",
   "home.emptyViewer": "आपके साथ साझा किए गए प्रोजेक्ट यहाँ दिखेंगे।",
   "home.duplicated": "प्रतिलिपि बनाई गई: {name}",
+  "home.copying": "{name} की प्रति बन रही है…",
+  "home.copyFailed": "{name} की प्रति नहीं बन सकी: {reason}",
   "home.archivedNotice": "{name} संग्रहीत किया गया। इसे संग्रहीत में देखें।",
   "home.deletedNotice": "{name} को रीसायकल बिन में भेजा गया।",
 
@@ -284,6 +287,9 @@ export const hi: Messages = {
   "project.publicNote": "सार्वजनिक परियोजना। मानचित्र डेटा © OpenStreetMap योगदानकर्ता, ODbL।",
   "project.notFound": "प्रोजेक्ट नहीं मिला",
   "project.notFoundHint": "हो सकता है इसे हटा दिया गया हो, या अब आपके पास पहुँच न हो।",
+  "create.phone.title": "बड़ी स्क्रीन चाहिए",
+  "create.phone.hint":
+    "फ़ोन पर ड्रॉ करना और संपादन उपलब्ध नहीं है। बनाएँ का उपयोग करने के लिए यह प्रोजेक्ट टैबलेट या कंप्यूटर पर खोलें।",
   "project.toHome": "प्रोजेक्ट पर वापस जाएँ",
 
   "save.saved": "सहेजा गया",
@@ -293,6 +299,9 @@ export const hi: Messages = {
   "session.staleToken":
     "आपके बदलाव अब सहेजे नहीं जा रहे हैं, क्योंकि यह पेज खुला रहते हुए सर्वर फिर से शुरू हुआ। काम जारी रखने के लिए पेज फिर से लोड करें।",
   "session.reload": "पेज फिर से लोड करें",
+  "update.ready":
+    "यह पेज खुला रहते हुए MobSimLab अपडेट हो गया। नया संस्करण इस्तेमाल करने के लिए पेज फिर से लोड करें।",
+  "update.later": "बाद में",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "आपके बदलाव करते समय {who} ने {drawing} सहेज दिया। प्रोजेक्ट में कौन-सा रखा जाए?",
   "save.someone": "कोई और",
@@ -334,7 +343,7 @@ export const hi: Messages = {
   "create.noArea":
     "अभी कोई अध्ययन क्षेत्र नहीं है। मार्ग-निर्धारण और यात्री अनुमानों के लिए पहले OpenStreetMap से सड़कें और जनसंख्या आयात करें।",
   "create.setArea": "GIS में क्षेत्र तय करें",
-  "create.chooseFirst": "शुरू करने के लिए सड़क मार्ग या रेल मार्ग चुनें।",
+  "create.chooseFirst": "शुरू करने के लिए चुनें कि क्या बनाना है।",
   "create.readOnlyTitle": "केवल देखने के लिए",
   "create.readOnly": "आप यह प्रोजेक्ट देख सकते हैं लेकिन बदल नहीं सकते। मालिक से संपादक पहुँच माँगें।",
 
@@ -676,6 +685,7 @@ export const hi: Messages = {
   ...storyHi,
   ...layoutHi,
   ...simlabHi,
+  ...replayVehicleHi,
   ...demandSimpleHi,
   ...scenariosUiHi,
   ...prefsPagesHi,

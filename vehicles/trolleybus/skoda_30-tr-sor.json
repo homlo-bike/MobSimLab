@@ -108,6 +108,16 @@
       "rationale": "Wheelbase 6 180 mm on a 12 180 mm body; the front overhang (2.45 m) is read off the side view redrawn by the bus drawing work."
     }
   },
+  "turningCircle": {
+    "value": 24.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "skoda-electric-a-s-dvounapravovy-12-m-nizkopodlazni-trolejb-2"
+    ],
+    "rationale": "The Škoda Electric 30Tr product sheet labels this row in English 'Outer turning circle diameter' 24 000 mm (Czech 'Vnější obrysový poloměr'). 'Obrysový' means outer contour, i.e. wall-to-wall. The value is large for a 12.18 m bus, though plausible for the SOR NB 12 body, which has a long wheelbase. No inner value is given. For comparison, SOR's current NS 12 body gives a 10.9 m outer radius (21.8 m diameter), but that is a different body."
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -157,6 +167,16 @@
     "sources": [
       "imhd-sk-skoda-30-tr-sor-vehicle-type-description"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-30-tr-sor-vehicle-type-description"
+    ],
+    "rationale": "imhd.sk (Bratislava) names one area for a pram and a wheelchair opposite door 3. The count of 1 is read from the singular wording, and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,

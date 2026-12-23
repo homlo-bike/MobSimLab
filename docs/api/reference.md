@@ -1262,13 +1262,14 @@ Body (JSON):
 
 | Field | Type | Required | About |
 | --- | --- | --- | --- |
-| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" \\| "junction" | yes |  |
+| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" \\| "junction" \\| "simulation-run" | yes |  |
 | `objectId` | string | yes |  |
 | `body` | string | yes |  |
 | `parentId` | string | no |  |
 | `mentions` | object | no |  |
 | `at` | any[] | no |  |
 | `label` | string | no |  |
+| `requestKey` | string | no |  |
 
 Answer `201` (application/json): OK.
 
@@ -2453,6 +2454,49 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): `{ rows: SavedDataRow[] }` with size, count, date and source.
 
+### `GET /api/projects/{id}/mslab/jobs/{job}`
+
+How saving the project as a `.mslab` file is going
+
+For a save started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. The file is kept 15 minutes after it is made.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `job` | path | string | yes |  |
+
+Answer `200` (application/json): `{ state: "running", seconds }`, `{ state: "done", bytes, fileName }` or `{ state: "failed", statusCode, message, msg }`.
+
+### `DELETE /api/projects/{id}/mslab/jobs/{job}`
+
+Cancel saving the project as a `.mslab` file
+
+For a save started with the header `Prefer: respond-async`. The file is removed once it is made, or at once when it is already made.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `job` | path | string | yes |  |
+
+Answer `204`: Nothing (204).
+
+### `GET /api/projects/{id}/mslab/jobs/{job}/file`
+
+Download the `.mslab` file a save job made
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `job` | path | string | yes |  |
+
+Answer `200` (application/octet-stream): The `.mslab` file, as an attachment.
+
 ### `POST /api/projects/import`
 
 Open a `.mslab` file as a new project owned by the caller
@@ -2712,6 +2756,8 @@ Answer `201` (application/json): OK.
 
 Copy into a new project the caller owns
 
+With the header `Prefer: respond-async` the answer is 202 `{ job }` at once and the copy is made after; ask `GET /api/projects/{id}/duplicate/jobs/{job}` how it is going.
+
 Who may call it: Owners, Admins and Users.
 
 | Parameter | In | Type | Required | About |
@@ -2725,6 +2771,21 @@ Body (JSON):
 | `name` | string | no |  |
 
 Answer `201` (application/json): OK.
+
+### `GET /api/projects/{id}/duplicate/jobs/{job}`
+
+How copying a project is going
+
+For a copy started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `job` | path | string | yes |  |
+
+Answer `200` (application/json): `{ state: "running", seconds }`, `{ state: "done", project }` or `{ state: "failed", statusCode, message, msg }`.
 
 ### `GET /api/projects/{id}/member-suggestions`
 
@@ -3163,7 +3224,7 @@ Answer `200` (application/json): OK.
 
 Start a run on the background worker
 
-Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.
+Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario, tag }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for; `tag` is the project scenario `{ id, name }` it runs, kept with the run and never changed.
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -3206,6 +3267,8 @@ Body (JSON):
 | `plan` | object | yes |  |
 | `simulation` | object | yes |  |
 | `scenario` | object \\| null | yes |  |
+| `tag` | object \\| null | no |  |
+| `dwellPlan` | object | no |  |
 
 Answer `201` (application/json): OK.
 
@@ -3379,6 +3442,20 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `runId` | path | string | yes |  |
 
 Answer `200` (application/octet-stream): OK.
+
+### `GET /api/projects/{id}/simulation-runs/line-design/basis`
+
+The run a line design takes its trips from
+
+The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
 
 ## Street photos
 

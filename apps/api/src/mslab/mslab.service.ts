@@ -355,13 +355,23 @@ export class MslabService {
   ) {}
 
   /**
+   * Purpose: refuse a caller who may not save the project as a file: 404 when they may not open it, 403 when they
+   * see it only because it is public. Checked again when a file made earlier is downloaded.
+   */
+  async assertMaySave(actor: ProjectActor, id: string): Promise<void> {
+    if ((await this.projects.get(actor, id)).viaPublic)
+      throw new ForbiddenException("public projects are read-only; ask the owner for access");
+  }
+
+  /**
    * Purpose: the project as a `.mslab` file. Members may save a copy; people who see the project only because it
    * is public may not (403), as they may not duplicate it.
    * Inputs: `includeRuns` adds the finished simulation runs, `includeMap` the viewer's map data and
    * `includeResults` the results the tools worked out; `includeVehicles` false leaves out the own vehicles and fleet;
    * `includeComments` and `includeHistory` add the comments and the history of changed values (format 1.5);
    * `fetched` names the kinds of fetched and imported data to add (format 1.6): location facts, live tiles,
-   * elevation and population layers.
+   * elevation and population layers. `signal` stops the save between its steps and removes what was written
+   * (the caller hung up: a proxy that gave up kept a full save running for each retry, 2026-12-23).
    * Output: the file name, its size and where it was written; call `done` once it was sent.
    * Side effects: writes the file to a temporary folder; audit `project.exported` (runs included, size).
    */
@@ -375,9 +385,9 @@ export class MslabService {
     includeComments = true,
     includeHistory = true,
     fetched: FetchedChoice = ALL_FETCHED,
+    signal?: AbortSignal,
   ): Promise<SavedMslab> {
-    if ((await this.projects.get(actor, id)).viaPublic)
-      throw new ForbiddenException("public projects are read-only; ask the owner for access");
+    await this.assertMaySave(actor, id);
     const p = await this.db
       .selectFrom("project.project")
       .select([
@@ -481,10 +491,13 @@ export class MslabService {
         resultCount++;
       }
 
+      signal?.throwIfAborted();
       let runCount = 0;
       let runFileCount = 0;
       // A simulation of the Sim Lab needs format 1.8.
       let hasSimulation = false;
+      // The runs the file carries: a run's comment threads go only with their run.
+      const exportedRuns = new Set<string>();
       if (includeRuns) {
         const runs = await this.db
           .selectFrom("simulation.run as r")
@@ -510,6 +523,7 @@ export class MslabService {
           .where("r.kind", "in", [...RUN_KINDS])
           .orderBy("r.created_at")
           .execute();
+        for (const r of runs) exportedRuns.add(r.id);
         // The files the runs saved next to their results (a demand run's OD matrices), up to the size one file in
         // a .mslab may have.
         const runFiles = runs.length
@@ -599,9 +613,15 @@ export class MslabService {
           .orderBy("c.created_at")
           .orderBy("c.id")
           .execute();
-        if (rows.length) {
+        // A run's threads (and their replies) only with the run, so a file without it carries none of their text.
+        const roots = new Map(rows.filter((c) => c.parent_id === null).map((c) => [c.id, c]));
+        const kept = rows.filter((c) => {
+          const root = c.parent_id === null ? c : roots.get(c.parent_id);
+          return !root || root.object_type !== "simulation-run" || exportedRuns.has(root.object_id);
+        });
+        if (kept.length) {
           const comments: CommentsFile = {
-            comments: rows.map((c) => ({
+            comments: kept.map((c) => ({
               id: c.id,
               objectType: c.object_type,
               objectId: c.object_id,
@@ -621,7 +641,7 @@ export class MslabService {
             })),
           };
           add(FILES.comments, comments);
-          commentCount = rows.length;
+          commentCount = kept.length;
           commentExtras = comments.comments.some(
             (c) => c.status !== undefined || c.agent !== undefined || c.at !== undefined,
           );
@@ -679,6 +699,7 @@ export class MslabService {
       // figures of the project area.
       let map: MapDataSummary | null = null;
       if (includeMap) {
+        signal?.throwIfAborted();
         const m = await this.map.files({
           projectId: id,
           docs: Object.fromEntries(drawings.map((d) => [d.kind, d.doc])),
@@ -690,19 +711,27 @@ export class MslabService {
       // The data the project fetched or imported (format 1.6), as far as it fits in what a file may hold.
       // Each kind is weighed packed and unpacked before it goes in: the file may be up to MAX_MSLAB_BYTES and unpack
       // to up to the ZIP limit; a kind that no longer fits is left out and named.
-      const got = await this.fetched.files(id, polygons, fetched, (part) => {
-        const packed = part.map(([name, body]) => [name, body, zip.pack(name, body)] as const);
-        const unpacked = part.reduce((n, [, b]) => n + b.length, 0);
-        const bytes = packed.reduce((n, [, , e]) => n + e.head.length + e.body.length + e.dir.length, 0);
-        if (
-          zip.unpacked + unpacked > MSLAB_ZIP_LIMITS.totalBytes - FETCHED_MARGIN_BYTES ||
-          zip.bytes + bytes > MAX_MSLAB_BYTES - FETCHED_MARGIN_BYTES ||
-          zip.count + part.length > MSLAB_ZIP_LIMITS.entries - 10
-        )
-          return false;
-        for (const [name, body, e] of packed) put(name, body, e);
-        return true;
-      });
+      signal?.throwIfAborted();
+      const got = await this.fetched.files(
+        id,
+        polygons,
+        fetched,
+        (part) => {
+          const packed = part.map(([name, body]) => [name, body, zip.pack(name, body)] as const);
+          const unpacked = part.reduce((n, [, b]) => n + b.length, 0);
+          const bytes = packed.reduce((n, [, , e]) => n + e.head.length + e.body.length + e.dir.length, 0);
+          if (
+            zip.unpacked + unpacked > MSLAB_ZIP_LIMITS.totalBytes - FETCHED_MARGIN_BYTES ||
+            zip.bytes + bytes > MAX_MSLAB_BYTES - FETCHED_MARGIN_BYTES ||
+            zip.count + part.length > MSLAB_ZIP_LIMITS.entries - 10
+          )
+            return false;
+          for (const [name, body, e] of packed) put(name, body, e);
+          return true;
+        },
+        signal,
+      );
+      signal?.throwIfAborted();
       // The oldest version that holds what the file carries, so that older readers still open it.
       const formatVersion = hasSimulation
         ? FORMAT_VERSION
@@ -908,6 +937,8 @@ export class MslabService {
                 // A map pin, street or junction thread only shows where its point is.
                 (c.at !== undefined ||
                   !PLACED_OBJECT_TYPES.includes(c.objectType as (typeof COMMENT_OBJECT_TYPES)[number])) &&
+                // A thread on a simulation run comes only with its run.
+                (c.objectType !== "simulation-run" || runs.some((r) => r.m.id === c.objectId)) &&
                 c.body.trim()
               ) {
                 comments.push(c);
@@ -1034,6 +1065,8 @@ export class MslabService {
                   computed_at: r.computedAt,
                 })
                 .execute();
+            // The runs' new ids by their ids in the file, for the comments on them.
+            const newRunIds = new Map<string, string>();
             for (const r of runs) {
               // New ids: the same file may be opened more than once on one instance.
               const run = await tx
@@ -1055,6 +1088,7 @@ export class MslabService {
                 })
                 .returning("id")
                 .executeTakeFirstOrThrow();
+              newRunIds.set(r.m.id, run.id);
               if (r.replay)
                 await tx
                   .insertInto("simulation.run_replay")
@@ -1079,7 +1113,10 @@ export class MslabService {
                 .values({
                   project_id: p.id,
                   object_type: c.objectType,
-                  object_id: c.objectId,
+                  object_id:
+                    c.objectType === "simulation-run"
+                      ? (newRunIds.get(c.objectId) ?? c.objectId)
+                      : c.objectId,
                   parent_id: c.parentId ? newIds.get(c.parentId)! : null,
                   body: c.body,
                   author_id: null,

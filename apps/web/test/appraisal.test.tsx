@@ -2167,7 +2167,8 @@ describe("map of where the benefits land in the GIS tab (#315)", () => {
       />,
     );
     expect(screen.getByText("Users' benefit a year, at the demand of the run")).toBeTruthy();
-    expect(screen.getByText("up to €3.0K")).toBeTruthy();
+    // Node 24's V8 drops the trailing zero of a compact currency ("€3K"); Node 22's wrote "€3.0K".
+    expect(screen.getByText(/^up to €3(\.0)?K$/)).toBeTruthy();
     fireEvent.click(screen.getByLabelText("Outline each zone's income band"));
     expect(screen.getByText("Lowest")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Show"), { target: { value: "jobs" } });

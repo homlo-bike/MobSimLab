@@ -64,7 +64,7 @@ Traffic counts and a car matrix give the [road simulation](road-simulation.md#ba
 
 A count from a file goes on the nearest street within 60 m that cars may use, in the given direction; a junction count on the nearest junction. Rows that cannot be read are listed by number; at most 5,000 counts are kept.
 
-**Car matrix.** **Upload car matrix (CSV)** reads the columns from zone, to zone and cars an hour (an optional header row). The zones are the ids of the project's demand zones: the zones drawn for the [demand model](demand-model.md), or those of the demand run picked in the Tables tab. One matrix is kept; a new upload replaces it, and **Remove car matrix** takes it away.
+**Car matrix.** **Upload car matrix (CSV)** reads the columns from zone, to zone and cars an hour (an optional header row). The zones are the ids of the project's demand zones: the zones drawn for the [demand model](demand-model.md), or those of the latest full simulation's Ridership step. One matrix is kept; a new upload replaces it, and **Remove car matrix** takes it away.
 
 ## The street layout on every map tab
 

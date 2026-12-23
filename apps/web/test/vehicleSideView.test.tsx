@@ -12,6 +12,8 @@ import {
 } from "../src/features/fleet/VehicleSideView";
 import { TRAINS } from "../src/features/railways/trains";
 import { VEHICLES } from "../src/features/street-lines/vehicles";
+import { VESSELS } from "../src/kits/vessels";
+import { CABINS } from "../src/kits/cabins";
 
 const ROOT = `${__dirname}/../../..`;
 const ID = "skoda_15t-forcity-prague";
@@ -60,8 +62,8 @@ describe("vehicle side views", () => {
     expect(sideViewUrl(null)).toBeNull();
   });
 
-  it("names every drawing after a catalogue vehicle the line tools offer", () => {
-    const ids = new Set([...TRAINS, ...VEHICLES].map((v) => v.id));
+  it("names every drawing after a catalogue vehicle the line tools, the ferry tool or the cable car tool offer", () => {
+    const ids = new Set([...TRAINS, ...VEHICLES, ...VESSELS, ...CABINS].map((v) => v.id));
     const drawings = readdirSync(`${ROOT}/vehicles/_schematics`).filter((f) => f.endsWith(".svg"));
     expect(drawings.length).toBeGreaterThan(0);
     for (const f of drawings) expect(ids, f).toContain(f.slice(0, -".svg".length));

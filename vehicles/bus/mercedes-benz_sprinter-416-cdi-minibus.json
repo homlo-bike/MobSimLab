@@ -60,6 +60,20 @@
       "imhd-sk-mercedes-benz-sprinter-vehicle-type-desc"
     ]
   },
+  "floorHeight": {
+    "value": 298,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 2 catalogue vehicles of the same type (Karsan Atak 325, Karsan e-JEST 270); the range is the lowest and highest of them.",
+    "low": 270,
+    "central": 298,
+    "high": 325,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -97,6 +111,20 @@
       ],
       "rationale": "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
     }
+  },
+  "turningCircle": {
+    "value": 14.5,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses, minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure 12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845 m, MAN Lion's City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m, Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x 6.59 m = 14.5 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m, basis not stated) are left out.",
+    "low": 12.0,
+    "central": 14.5,
+    "high": 17.1,
+    "distribution": "triangular"
   },
   "doorsPerSide": {
     "value": 1,
@@ -147,6 +175,20 @@
     "sources": [
       "imhd-sk-mercedes-benz-sprinter-vehicle-type-desc"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in minibuses among 2 catalogue vehicles of the same type (Karsan Atak 1, Karsan e-JEST 0); the range is the lowest and highest of them. Ties go to 1, since both are city minibuses with a ramp or lift option.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 90,

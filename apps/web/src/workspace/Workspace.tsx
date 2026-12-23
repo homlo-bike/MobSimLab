@@ -13,18 +13,16 @@ import { useCommentNavigation } from "./useCommentNavigation";
 import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { partStepFree, schematicNetwork } from "../features/schematic/lines";
+import { schematicNetwork } from "../features/schematic/lines";
 import type { DemandResult } from "../features/demand/api";
-import { lineCapacities, periodWindows, transitOf } from "../features/demand/bundle";
+import { periodWindows, transitOf } from "../features/demand/bundle";
 import {
   type DemandRidership,
   demandRidership,
-  newerRidership,
   lineDepartures,
   withFrequency,
 } from "../features/demand/ridership";
 import { paramValue as benefitParam } from "../features/benefits/params";
-import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
@@ -51,7 +49,7 @@ import type { JunctionSetup, StreetSetup } from "../features/street-setup/types"
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
-import { lineToolId, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
+import { lineToolId, pluginLineOf, type PluginLinesDoc, type SavedPluginLine } from "../kits/saved";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
@@ -92,6 +90,8 @@ import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
 import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
+import { useHeldWhileHidden } from "../shell/usePageVisible";
+import { isPhone } from "../shell/coarsePointer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
@@ -135,6 +135,9 @@ import { useCommentNotices } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
 import { ClimateKeeper } from "./ClimateKeeper";
+
+/** The tour on a phone, which has no Create tab: without the stops that open Create. */
+const PHONE_TOUR = PROJECT_TOUR.filter((s) => s.tab !== "create");
 
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
 const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
@@ -312,6 +315,9 @@ export function Workspace({
 
   const onMap = MAP_TABS.includes(tab);
   const editable = project ? can.edit(project) : false;
+  const [phone] = useState(isPhone);
+  // A Create link opened on a phone: the page says Create needs a larger screen, and has no side panel.
+  const createOnPhone = phone && tab === "create";
   // Version history: the panel, and an earlier railway version shown on the map.
   const [historyOpen, setHistoryOpen] = useState(false);
   const [previewed, setPreviewed] = useState<DrawingVersion | null>(null);
@@ -421,6 +427,10 @@ export function Workspace({
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
+  // The railway the map's backdrop layers (network, pinned layers, helpers, fleet homes) are built from: held while
+  // this page is in the background, so a tab left open there does not build it on the server again for each save
+  // made in another tab, only once for the latest when it is shown again (useHeldWhileHidden).
+  const backdropRailway = useHeldWhileHidden(railway);
   // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
   // planner rides and the shape the noise map needs.
   // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
@@ -434,41 +444,16 @@ export function Workspace({
     const kept = Object.entries(pluginDoc).filter(([key]) => toolOn(key));
     return kept.length === Object.keys(pluginDoc).length ? pluginDoc : Object.fromEntries(kept);
   }, [pluginDoc, toolOn]);
-  const pluginLines: Record<string, PluginLineInput | null> = Object.fromEntries(
-    Object.entries(pluginSaved).map(([id, x]) => [id, x.line]),
+  const pluginLines: Record<string, PluginLineInput | null> = useMemo(
+    () => Object.fromEntries(Object.entries(pluginSaved).map(([id, x]) => [id, pluginLineOf(x)])),
+    [pluginSaved],
   );
   // The trains of the rail service lines as last published in the railway tool, for the journey planner.
   const railLines = drawings.doc<Timetable>("rail-timetable");
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
-  // The demand run the planner picked for ridership (Demand section): its boardings replace the formula
-  // estimate in the Tables tab and the system test.
-  const ridershipRun = drawings.doc<DemandDoc>("demand")?.ridershipRun ?? null;
-  const [demandRidershipState, setDemandRidership] = useState<DemandRidership | null>(null);
-  useEffect(() => {
-    if (!ridershipRun || !demandRuns) {
-      setDemandRidership(null);
-      return;
-    }
-    let alive = true;
-    demandRuns.get(ridershipRun).then(
-      (r) => {
-        if (!alive) return;
-        setDemandRidership(
-          r.status === "done" && r.result ? demandRidership(r.id, r.finishedAt, r.result) : null,
-        );
-      },
-      () => {
-        if (alive) setDemandRidership(null);
-      },
-    );
-    return () => {
-      alive = false;
-    };
-  }, [ridershipRun, demandRuns]);
-  const pickedRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
-  // The project's ridership is the newer of the riders of the latest full simulation with a Ridership step and the
-  // picked demand run (the server's tables take the same, `ProjectRunsService.pickedDemandRun`).
+  // The project's ridership is the riders of the latest full simulation with a Ridership step (the server's tables
+  // take the same, `ProjectRunsService.simulatedRidership`).
   const riderSims = useMemo(
     () =>
       riderSimulations(simulationList)
@@ -477,10 +462,15 @@ export function Workspace({
     [simulationList],
   );
   const riderSimsKey = riderSims.map((r) => r.id).join(",");
-  const [simRidership, setSimRidership] = useState<DemandRidership | null>(null);
+  const [simRiders, setSimRiders] = useState<{
+    id: string;
+    finishedAt: string | null;
+    result: DemandResult;
+    ridership: DemandRidership;
+  } | null>(null);
   useEffect(() => {
     if (!riderSims.length || !simulations) {
-      setSimRidership(null);
+      setSimRiders(null);
       return;
     }
     let alive = true;
@@ -489,26 +479,24 @@ export function Workspace({
       for (const r of riderSims) {
         const found = await simulations.part<DemandResult>(r.id, RIDERSHIP_PART).catch(() => null);
         if (found?.transit && Array.isArray(found.zones)) {
-          if (alive) setSimRidership(demandRidership(r.id, r.finishedAt, found));
+          if (alive)
+            setSimRiders({
+              id: r.id,
+              finishedAt: r.finishedAt,
+              result: found,
+              ridership: demandRidership(r.id, r.finishedAt, found),
+            });
           return;
         }
       }
-      if (alive) setSimRidership(null);
+      if (alive) setSimRiders(null);
     })();
     return () => {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read again when the simulations to read change
   }, [riderSimsKey, simulations]);
-  const runRidership = newerRidership(simRidership, pickedRidership);
-  // Drawn stops and platforms with their recorded step-free access, for the demand model.
-  const stopAccess = useMemo(
-    () =>
-      schematicNetwork(railway, streetLines).stations.flatMap((st) =>
-        st.parts.map((p) => ({ lonlat: p.lonlat, stepFree: partStepFree(p) })),
-      ),
-    [railway, streetLines],
-  );
+  const runRidership = simRiders?.ridership ?? null;
   const changeSetups = (next: StreetSetup[]) => drawings.set("street-setups", next);
   // Junction setups from the GIS tab: traffic lights given to or taken from junctions, for the road run.
   const junctionSetups = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
@@ -519,13 +507,11 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // The project values the fleet's homes are planned with (a server rail build and a whole day's run), held while
+  // the page is in the background as the railway is (backdropRailway).
+  const backdropValues = useHeldWhileHidden(preferences?.values);
   // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
   const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
-  // Places per vehicle of each drawn line, so the demand model weighs crowding in its assignment (#288).
-  const demandCapacities = useMemo(
-    () => lineCapacities(railway, streetLines?.lines ?? [], preferences?.values),
-    [railway, streetLines, preferences?.values],
-  );
 
   // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
   // parking and tariff zones.
@@ -634,7 +620,7 @@ export function Workspace({
   // The project's things drawn on every map tab, as the person's map layer list (Map layers) switches them.
   const pinContent = useMemo<ProjectContent>(
     () => ({
-      railway,
+      railway: backdropRailway,
       railPaths: (railLines as { line_paths?: LinePaths } | null)?.line_paths ?? null,
       streetLines: savedStreet,
       pluginLines: pluginSaved,
@@ -644,7 +630,17 @@ export function Workspace({
       depots: depotsDoc?.depots ?? NO_DEPOTS,
       comments: !!commentsApi,
     }),
-    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc, commentsApi],
+    [
+      backdropRailway,
+      railLines,
+      savedStreet,
+      pluginSaved,
+      setups,
+      junctionSetups,
+      regions,
+      depotsDoc,
+      commentsApi,
+    ],
   );
   // The story map (#290): its chapters, the one open, presenting it, and the layer list the map shows
   // (useStoryMap.ts).
@@ -766,6 +762,10 @@ export function Workspace({
     editedStreet,
     lastStreetLine,
     pluginTools: PLUGIN_TOOLS,
+    onOpenRuns: () => {
+      setSim("test");
+      onTab("simulator");
+    },
   });
   // Cmd+Z (Ctrl+Z) undoes the last change to a drawing; Cmd+Shift+Z or Ctrl+Y makes it again. In a text field
   // the field's own undo applies.
@@ -804,7 +804,8 @@ export function Workspace({
     return <Icon size={size} />;
   };
   // Story mode is the Sim Lab map's: the bar shows Sim Lab chosen.
-  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x));
+  // Phones never show Create: its editor engines need more memory than a phone browser gives a tab.
+  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x) && !(phone && x === "create"));
   const barTab = tab === "story" ? "simulator" : tab;
   const tabs = (
     <TopTabs
@@ -856,7 +857,7 @@ export function Workspace({
       onGoToPeer={goToPeer}
       onTour={() => setTouring(true)}
       menu={
-        hasPanel
+        hasPanel && !createOnPhone
           ? {
               label: tabLabel(pluginTab ? pluginTab.id : tab),
               shown: panelShown,
@@ -896,6 +897,24 @@ export function Workspace({
     return withFrequency(runRidership, now, e);
   }, [runRidership, networkTimetable, preferences]);
 
+  // The same list while the lines do not change: the journey planner redraws its network when it changes.
+  const pluginLineList = useMemo(
+    () => Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
+    [pluginLines],
+  );
+
+  if (createOnPhone && !missing)
+    return (
+      <div className="flex h-full flex-col">
+        {top}
+        <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+          <h1 className="text-xl font-semibold">{t("create.phone.title")}</h1>
+          <p className="max-w-md text-slate-600">{t("create.phone.hint")}</p>
+        </main>
+        {bottomTabs}
+      </div>
+    );
+
   if (missing)
     return (
       <div className="flex h-full flex-col">
@@ -922,7 +941,6 @@ export function Workspace({
               ? chosenPlugin.label
               : t("create.street")
         : tabLabel(pluginTab ? pluginTab.id : "gis");
-  const pluginLineList = Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null);
   // On-demand zones of a plugin that is now off are left out of the journey planner too.
   const demandZoneList = Object.entries(demandZones)
     .filter(([id]) => toolOn(id))
@@ -987,7 +1005,7 @@ export function Workspace({
           onPreview={(v) => {
             setPreviewed(v);
             setHistoryOpen(false);
-            if (!onMap) onTab("create");
+            if (!onMap) onTab(phone ? "simulator" : "create");
           }}
           onClose={() => setHistoryOpen(false)}
         />
@@ -1095,10 +1113,10 @@ export function Workspace({
                 depots={depotsDoc?.depots ?? NO_DEPOTS}
                 streetLines={savedStreet}
                 fleet={fleetRaw ? fleet : null}
-                prefs={preferences?.values}
-                railway={railway}
+                prefs={backdropValues}
+                railway={backdropRailway}
                 onOpenDepots={
-                  editable
+                  editable && !phone
                     ? () => {
                         if (tab !== "create") onTab("create");
                         setBuild("depots");
@@ -1124,7 +1142,7 @@ export function Workspace({
                 map={map}
                 buildings={isOn(stack, "helper:buildings")}
                 streets={isOn(stack, "helper:streets")}
-                railway={railway}
+                railway={backdropRailway}
                 streetLines={savedStreet}
                 colors={helperColors}
                 checkBuildings={checkBuildings}
@@ -1161,7 +1179,7 @@ export function Workspace({
                     ? (lineKey ?? chosen)
                     : null
                 }
-                railway={railway}
+                railway={backdropRailway}
                 // The line open in the street tool draws its own stops (its handles).
                 streetLines={
                   tab === "create" && editable && chosen === "street" && editedStreet !== null
@@ -1190,7 +1208,13 @@ export function Workspace({
                 savedStreet={savedStreet}
                 suggestStreet={
                   editable
-                    ? { preferences, demandRuns, area: areaView?.polygons, onAdd: addStreetLines }
+                    ? {
+                        preferences,
+                        simulated: simRiders,
+                        demandRuns,
+                        area: areaView?.polygons,
+                        onAdd: addStreetLines,
+                      }
                     : undefined
                 }
                 suggestFirst={streetIndex === SUGGEST_LINES}
@@ -1372,7 +1396,7 @@ export function Workspace({
                     doc={drawings.doc<SchematicDoc>("schematic")}
                     onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
                     projectName={project.name}
-                    onCreate={editable ? () => onTab("create") : undefined}
+                    onCreate={editable && !phone ? () => onTab("create") : undefined}
                   />
                 </LoadingScreen>
               </div>
@@ -1416,9 +1440,7 @@ export function Workspace({
             accessResult={accessResult}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
-            setups={setups}
-            stopAccess={stopAccess}
-            lineCapacities={demandCapacities}
+            simulatedRiders={simRiders}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}
@@ -1550,6 +1572,7 @@ export function Workspace({
                   preferences={preferences}
                   railway={railway}
                   streetLines={streetLines}
+                  pluginLines={pluginSaved}
                   depotsDoc={depotsDoc}
                   setups={setups}
                   junctionSetups={junctionSetups}
@@ -1654,7 +1677,9 @@ export function Workspace({
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
       {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
       {bottomTabs}
-      {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}
+      {touring && (
+        <Tour steps={phone ? PHONE_TOUR : PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />
+      )}
       {commentsOf && project && (
         <Dialog
           title={

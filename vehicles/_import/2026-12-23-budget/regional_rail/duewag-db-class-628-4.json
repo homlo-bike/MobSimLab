@@ -1,0 +1,93 @@
+{
+  "id": "duewag-db-class-628-4",
+  "mode": "regional_rail",
+  "category": "dmu",
+  "name": "DB Class 628.4",
+  "variant": "2-car, second-hand (ex-DB Regio)",
+  "family": "DB Class 628",
+  "producer": "Duewag",
+  "manufacturerCountry": "Germany",
+  "yearIntroduced": 1992,
+  "dimensions": {
+    "lengthM": 46.4,
+    "widthM": 2.85,
+    "emptyWeightT": 70.4,
+    "floorHeightMm": 1210,
+    "minCurveRadiusM": 125
+  },
+  "consist": {
+    "cars": 2,
+    "carLengthsM": [23.2, 23.2],
+    "bidirectional": true,
+    "gangway": true
+  },
+  "doors": {
+    "doorsPerSide": 3
+  },
+  "capacity": {
+    "seated": 124
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 485
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 960
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "DB Regio (original operator)",
+    "Regio Călători (Romania, second-hand)",
+    "InterRegional Călători (Romania, second-hand)",
+    "Arriva vlaky (Czech Republic, class 845, second-hand)"
+  ],
+  "sources": [
+    {
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_628",
+      "title": "DB-Baureihe 628",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23; its 628.4 dimensions, masses, seats and floor height cite the TU Darmstadt rail vehicle lecture notes (Siemens, 2020).",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.emptyWeightT",
+        "dimensions.floorHeightMm",
+        "dimensions.minCurveRadiusM",
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "infrastructure.gaugeMm",
+        "yearIntroduced"
+      ]
+    },
+    {
+      "url": "https://www.deutschebahn.com/resource/blob/12724102/fefc746d8c9a0c570d9c30e7a59bf5c3/DB-628_928____2014-04-data.pdf",
+      "title": "Einsatzmerkblatt für Eisenbahnfahrzeuge: Diesel-Triebzug Baureihen 628 / 629 / 928",
+      "publisher": "Deutsche Bahn AG",
+      "date": "2014-04",
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Rescue data sheet read directly, 2026-12-23: two-car set (VT 628 + VS 928), swing-plug doors at both cab ends on both sides and one door per car at the short-coupled end on one side only, diagonally opposite; 960 l diesel tank (plus 240 l heating oil).",
+      "fields": [
+        "consist.cars",
+        "consist.bidirectional",
+        "consist.gangway",
+        "doors.doorsPerSide",
+        "energy.supply",
+        "energy.fuelL"
+      ]
+    }
+  ],
+  "quality": {
+    "consist": {"kind": "derived", "confidence": 0.8}
+  },
+  "notes": "Two-car diesel-hydraulic DMU (2'B'+2'2'): one powered car (VT 628.4, MTU 12V 183 TD 12, 485 kW, Voith transmission) and one driving trailer (VS 928.4). 309 built by Duewag and others 1992-1996 for Deutsche Bundesbahn/DB; being retired in Germany, many sold second-hand to Romania (Regio Călători, InterRegional Călători, Arriva Romania), Czech Republic (Arriva vlaky as class 845, GW Train Regio, RegioJet) and Luxembourg. Seats: 112 second class plus 12 first class; 22 folding seats are not counted. Length over buffers 46.40 m (car bodies 22.44 m each); car lengths split the length evenly. Doors: a single door at each cab end on both sides, and a double door at the short-coupled end of each car on one side only, diagonally opposite, so 3 doors per side over the unit. Floor 1,210 mm above rail; two steps behind each door to low platforms. Bogie centres 15.10 m, wheels 770 mm. No published height for the 628.4 (4.154 m is given for the 628.1), so height is left empty. No air conditioning on most units.",
+  "livery": null
+}

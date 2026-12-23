@@ -39,6 +39,30 @@
       "karsan-otomotiv-e-jest-specs"
     ]
   },
+  "weightEmpty": {
+    "value": 3.31,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m), times this vehicle's 5.845 m; the range is the lowest and highest of them.",
+    "low": 2.56,
+    "central": 3.31,
+    "high": 4.52,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 270,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-e-jest-catalogue-en-15-6-26"
+    ],
+    "rationale": "Karsan gives the step height (low floor), not the kneeled height."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -92,6 +116,26 @@
       "rationale": "Front overhang 1 200 mm, wheelbase 3 750 mm, rear overhang 895 mm."
     }
   },
+  "turningCircle": {
+    "value": 13.986,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-otomotiv-e-jest-specs"
+    ],
+    "rationale": "Turning RADIUS 6,993 mm, doubled. Karsan does not say whether it is kerb-to-kerb or wall-to-wall. The UK 88 kWh spec page and the 2026 105 kWh catalogue give the same value. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
+  },
+  "doorsPerSide": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-e-jest-catalogue-en-15-6-26"
+    ],
+    "rationale": "The catalogue shows one passenger door, either a sliding door or an outward-swing door. Separate driver and service doors are not counted. The spec page itself gives no door count, so this is read from the equipment list and photos."
+  },
   "seats": {
     "value": 10,
     "unit": "count",
@@ -132,6 +176,16 @@
     "sources": [
       "karsan-otomotiv-e-jest-specs"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-otomotiv-e-jest-specs"
+    ],
+    "rationale": "Layout 1 (the layout in the JSON: 10 seated + 5 standing = 15) has no wheelchair place. Karsan's alternative M2 layout '10 seated + 1 wheelchair + 2 standing (13)' has 1."
   },
   "topSpeed": {
     "value": 100,

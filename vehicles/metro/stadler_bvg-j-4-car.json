@@ -43,6 +43,20 @@
       "wp-bvg-class-j"
     ]
   },
+  "weightEmpty": {
+    "value": 106.0,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38) times this vehicle's 64.2 m; the range uses the lowest and highest of them.",
+    "low": 88.8,
+    "central": 106.0,
+    "high": 126.8,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 950,
     "unit": "mm",
@@ -75,6 +89,48 @@
       "sources": [
         "wp-bvg-class-j"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 15.9,
+          "wheels": [
+            3.275,
+            12.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.75,
+          "wheels": [
+            3.125,
+            12.625
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.75,
+          "wheels": [
+            3.125,
+            12.625
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 15.9,
+          "wheels": [
+            3.125,
+            12.625
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-rail-ag-metro-j-for-bvg-data-sheet"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "doorsPerSide": {
@@ -129,6 +185,20 @@
     ],
     "rationale": "110 seats plus 353 standing places."
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -139,13 +209,28 @@
     ]
   },
   "power": {
-    "value": 1200,
+    "value": 1320,
     "unit": "kW",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-bvg-class-j"
-    ]
+      "stadler-rail-ag-metro-j-for-bvg-data-sheet"
+    ],
+    "rationale": "Traction motor power 1,320 kW for the four-car unit (660 kW for the two-car); replaces the 1,200 kW from Wikipedia."
+  },
+  "maxAcceleration": {
+    "value": 1.17,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14)) 1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.",
+    "low": 0.9,
+    "central": 1.17,
+    "high": 1.35,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "third-rail",
@@ -182,6 +267,29 @@
       "wp-bvg-class-j"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Framework agreement for up to 1,500 Berlin U-Bahn cars (J large-profile and JK small-profile) incl. spares",
+      "value": 3000000000,
+      "currency": "EUR",
+      "priceBaseYear": 2020,
+      "region": "Germany",
+      "note": "Nominal framework value announced 20 March 2020, covering up to 1,500 cars of both series plus spares supply over 32 years; not a firm order and not specific to the 4-car J units. BVG and Berlin Senate pages with call-off values were unreachable (bvg.de, berlin.de blocked); a later third call-off of 166 J cars for EUR 313m is reported on Wikipedia but not verified at a primary source.",
+      "sources": [
+        "railway-gazette-inte-stadler-wins-3bn-berlin-u-bahn-car-order"
+      ]
+    }
+  ],
+  "livery": {
+    "operator": "BVG",
+    "primary": "#F0D722",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "stadler-rail-ag-metro-j-for-bvg-data-sheet"
+    ],
+    "rationale": "approximation of BVG yellow as on the photo in Stadler's BVG J type sheet"
+  },
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/BVG_Class_J",
     "scope": "model",
@@ -192,13 +300,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Review items 4, 6, 7 checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: the flat, near-vertical cab front rounding into the roof, a narrow cab side door with its window just behind the front, three double doors per car with one large window between each pair and none at the car ends, two flat roof units per car, two bogies per car, collector shoes and BVG yellow. Door, bogie, window, cab door and roof unit positions are scaled from the 4-car side view on Stadler's BVG J type sheet (64,200 mm over couplers, 16,050 mm per car), with door width (1,300 mm) and wheelbase (1,800 mm) from its data. The coupler is not drawn, so the front sits at the viewBox edge; the corner radius and roof unit height are assumed.",
     "references": [
+      "https://stadlerrail.com/api/docs/x/3ba2a9bbf5/metro_j_bvg_en.pdf",
       "https://en.wikipedia.org/wiki/BVG_Class_J"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "rounds": 2
     }
   },

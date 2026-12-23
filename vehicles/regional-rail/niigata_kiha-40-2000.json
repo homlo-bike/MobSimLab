@@ -1,0 +1,239 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-763d-969c-d400361eec38",
+  "legacyId": "niigata-kiha-40-2000",
+  "name": "Niigata Tekkō KiHa 40 (2000 subseries, single car, second-hand (ex-JR, Myanma Railways))",
+  "manufacturer": "Niigata Tekkō",
+  "builder": "Niigata Tekkō / Fuji Heavy Industries",
+  "model": "KiHa 40",
+  "variant": "2000 subseries, single car, second-hand (ex-JR, Myanma Railways)",
+  "family": "KiHa 40 series",
+  "manufacturerCountry": "Japan",
+  "type": "dmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 1979,
+  "operators": [
+    "JNR and JR companies (original operators)",
+    "Myanma Railways (second-hand, from 2014)",
+    "State Railway of Thailand (second-hand, from 2024)"
+  ],
+  "length": {
+    "value": 21.3,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "width": {
+    "value": 2.93,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "height": {
+    "value": 4.055,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "weightEmpty": {
+    "value": 37.3,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "floorHeight": {
+    "value": 1240,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ja-jnr-kiha-40-series-40-2"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ja-jnr-kiha-40-series-40-2"
+      ]
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-ja-jnr-kiha-40-series-40-2",
+        "wp-kiha-40-series",
+        "jr-east-kiha-40-and-kiha-48-cars-to-myanma-railw"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.3,
+          "wheels": [
+            3.5,
+            17.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "jr-east-kiha-40-and-kiha-48-cars-to-myanma-railw"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+    }
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-kiha-40-series"
+    ]
+  },
+  "seats": {
+    "value": 66,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "standingQuoted": {
+    "value": 30,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "standingArea": {
+    "value": 7.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ],
+    "rationale": "30 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 5.0,
+    "central": 7.5,
+    "high": 10.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 96,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "topSpeed": {
+    "value": 95,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "power": {
+    "value": 162,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 800,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "trackGauge": {
+    "value": 1000,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
+  "livery": {
+    "operator": "Myanma Railways",
+    "primary": "#efe3c2",
+    "secondary": "#e2622a",
+    "windows": "#1f2a36",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "commons-wikimedia-or-myanma-railways"
+    ],
+    "rationale": "approximation of cream over orange (ex-JR Central cars, Myanma Railways RBE)"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/niigata_kiha-40-2000.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle in Myanma Railways cream over orange. Distinguishing features drawn: single-car double-cab railcar with flat gangway ends and headlights on the roof corners; from each cab end a narrow driver's window, a tall narrow window over the door pocket, then the single-leaf sliding door with its step; a small toilet window inboard of the right-hand door; ten two-piece rising windows; the exhaust stack just inboard of one roof headlight with the long radiator box running inboard from it, three roof ventilators; underfloor engine, transmission and fuel tank; two bogies with 2.1 m wheelbase. Length, width, height (4,055 mm over the roof equipment, roof 3,650 mm) and floor height (1,240 mm) from the Japanese Wikipedia specification table. Estimated from photos of KiHa 40 2091, 2133, 2123 and Myanma RBE 3044: door, window and roof equipment positions, and the 14.3 m bogie centre distance.",
+    "references": [
+      "https://www.jreast.co.jp/press/2015/20150717.pdf",
+      "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F40%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A_(2%E4%BB%A3)",
+      "https://commons.wikimedia.org/wiki/File:Train_in_yangon_Circular_Railway.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Single-car, double-cab diesel-hydraulic railcar for JNR's warm regions (2000 subseries: 148 built 1979-1982, no vestibules, two single-leaf sliding doors per side at the car ends, two-piece rising windows, metal-spring DT22D/TR51C bogies). As built: DMF15HSA engine, 220 PS (about 162 kW) continuous, DW10 transmission, 800 l fuel. Many JR cars were later re-engined; the catalogue keeps the as-built data (162 kW). 96 places: 66 seats (semi-cross seating) plus 30 standing. Overall width 2,930 mm (body 2,900 mm); height 4,055 mm over the roof equipment (roof 3,650 mm). JR Central gave 53 and JR East 19 KiHa 40-series cars to Myanmar in 2015 (after 5 ex-JR Hokkaido cars in 2014); they run as RBE railcars on metre gauge (1,000 mm) on the Yangon Circular Railway and other lines. JR East sent 20 more to Thailand in 2024. Japanese gauge 1,067 mm; the bogies are re-gauged for 1,000 mm.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

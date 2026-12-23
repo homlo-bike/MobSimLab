@@ -42,6 +42,20 @@
       "irizar-e-mobility-irizar-ie-tram-12-m-ficha-tecnica"
     ]
   },
+  "weightEmpty": {
+    "value": 13.57,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 12.16 m; the range is the lowest and highest of them.",
+    "low": 12.51,
+    "central": 13.57,
+    "high": 14.03,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 320,
     "unit": "mm",
@@ -157,6 +171,16 @@
       "railway-gazette-inte-irizar-signs-aix-en-provence-electric-bu"
     ],
     "rationale": "78 standing places at the quoted 4 pers/m2."
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "irizar-e-mobility-irizar-e-mobility-carries-on-reaping-suc"
+    ],
+    "rationale": "Irizar's press release on the Aix-en-Provence contract gives the Aix layout as \"Seating for 22 (1 PRM ...)\". PRM here is read as the single wheelchair/reduced-mobility place. That reading is supported by the 2021 Irizar FR catalogue: the 12 m layout A has \"Zone fauteuil roulant 1\" (layout B has 3, and the generic text says \"Une ou deux zones fauteuils roulants\")."
   },
   "topSpeed": {
     "value": 70,

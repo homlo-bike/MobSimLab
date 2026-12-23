@@ -99,6 +99,16 @@
       "rationale": "Front overhang 2 805 mm, wheelbase 5 900 mm, rear overhang 3 430 mm."
     }
   },
+  "turningCircle": {
+    "value": 22.97,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "mercedes-benz-buses-the-citaro-technical-data-and-equipment"
+    ],
+    "rationale": "Citaro 12 m (3-door solo) turning circle 22,970 mm (outer envelope, wall-to-wall). Kerb-to-kerb ('Track circle minimal') is 19,160 mm. Same 12,135 mm length and 5,900 mm wheelbase as the SAD Poprad buses."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -148,6 +158,16 @@
     "sources": [
       "imhd-sk-mercedes-benz-citaro-c2-vehicle-type-des"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-mercedes-benz-citaro-c2-vehicle-type-des"
+    ],
+    "rationale": "One space for a pram and a wheelchair opposite door 2, with a manual ramp."
   },
   "topSpeed": {
     "value": 95,

@@ -1,0 +1,259 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7b65-92a0-71aeef7ae10d",
+  "legacyId": "nippon-sharyo-kiha-35-pnr-2-car",
+  "name": "Nippon Sharyo KiHa 35 (PNR KiHa 350 2-car set (ex-Kanto Railway, ex-JNR))",
+  "manufacturer": "Nippon Sharyo",
+  "builder": "Nippon Sharyo (also Niigata Tekko, Fuji Heavy Industries, Teikoku Sharyo, Tokyu Car)",
+  "model": "KiHa 35",
+  "variant": "PNR KiHa 350 2-car set (ex-Kanto Railway, ex-JNR)",
+  "family": "KiHa 35 series",
+  "manufacturerCountry": "Japan",
+  "type": "dmu",
+  "mode": "commuter_rail",
+  "yearIntroduced": 1961,
+  "operators": [
+    "Philippine National Railways"
+  ],
+  "length": {
+    "value": 40.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "width": {
+    "value": 2.929,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "height": {
+    "value": 3.945,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "weightEmpty": {
+    "value": 64.0,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-ja-35"
+    ],
+    "rationale": "KiHa 35-0 empty mass 32.0 t per car, 2 cars = 64.0 t. Kanto Railway's air conditioners and engine changes may have changed it a little; the range allows for that.",
+    "low": 60.0,
+    "central": 64.0,
+    "high": 66.0,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1225,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-ja-35",
+        "wp-list-of-philippine-national-railways-rol"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-list-of-philippine-national-railways-rol"
+      ]
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-ja-35",
+        "wp-list-of-philippine-national-railways-rol"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-ja-35"
+      ],
+      "rationale": "Two cars of 20,000 mm over couplers with 19,500 mm bodies (1.0 m between bodies); JNR 20 m cars (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body."
+    }
+  },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "doorClearWidth": {
+    "value": 1200,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "seats": {
+    "value": 116,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "standingQuoted": {
+    "value": 148,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-ja-35"
+    ],
+    "rationale": "Total 264 minus 116 seats."
+  },
+  "standingArea": {
+    "value": 37.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-ja-35"
+    ],
+    "rationale": "148 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 24.7,
+    "central": 37.0,
+    "high": 49.3,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 264,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "topSpeed": {
+    "value": 95,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "power": {
+    "value": 265,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-list-of-philippine-national-railways-rol"
+    ]
+  },
+  "trackGauge": {
+    "value": 1067,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-35"
+    ]
+  },
+  "livery": {
+    "operator": "Philippine National Railways",
+    "primary": "#ECE9DF",
+    "secondary": "#2B4A8B",
+    "windows": "#1A1A1A",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "commons-wikimedia-or-philippine-national-railways-2"
+    ],
+    "rationale": "approximation of the cream body with navy pinstripes and an orange cab front (ex-Kanto Railway)"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/KiHa_35",
+    "scope": "model",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/nippon-sharyo_kiha-35-pnr-2-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: two single-cab 20 m railcars coupled back to back, cabs outward; three wide double doors per side hung outside the body from a rail above, reaching down past the body edge to the steps; two two-part sash windows between the crew door and door 1, then sash windows in fours between the doors; cream body with navy pinstripes and an orange cab front (PNR / ex-Kanto Railway); crew door and side window at each cab; roof air conditioners added by Kanto Railway and the engine exhaust stack; DMH17 engine and transmission under the floor; coil-spring DT22/TR51 bogies 13.8 m apart. Dimensions from the JNR data; no dimensioned drawing found (searched PNR, Kanto Railway, JNR diagrams online); door, window and bogie positions are estimated from photos; the livery is approximate.",
+    "references": [
+      "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A",
+      "https://commons.wikimedia.org/wiki/File:PNR_Naga_Station_platform,_train_(Tabuco,_Naga,_Camarines_Sur;_04-15-2023).jpg",
+      "https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock",
+      "https://commons.wikimedia.org/wiki/File:Kantou_railway_kiha350.jpg",
+      "https://tetsudo-ch.com/9162.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "JNR commuter diesel railcar of 1961-66 with three wide outside-hung double doors per side and long bench seats, later Kanto Railway Joso Line KiHa 350, sent to PNR in 2015. Two single-cab KiHa 35 cars back to back. One set uses an ex-KiHa 36 (62 seats); the figures are for two KiHa 35 cars. Engine power is the JNR original (DMH17H, 180 PS per car).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

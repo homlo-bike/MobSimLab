@@ -1,0 +1,351 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7bde-a57d-df6b6b5f58ac",
+  "legacyId": "crrc-madaraka-express-df11-25g",
+  "name": "CRRC DF11 + 25G coaches (Madaraka Express set (Kenya Railways): DF11 locomotive + generator car + 2 first-class + 8 economy coaches)",
+  "manufacturer": "CRRC",
+  "builder": "CRRC Qishuyan (locomotive) / CRRC Nanjing Puzhen (coaches)",
+  "model": "DF11 + 25G coaches",
+  "variant": "Madaraka Express set (Kenya Railways): DF11 locomotive + generator car + 2 first-class + 8 economy coaches",
+  "family": "China Railways 25G",
+  "manufacturerCountry": "China",
+  "type": "locomotive-hauled-set",
+  "mode": "long_distance_rail",
+  "yearIntroduced": 2017,
+  "operators": [
+    "Kenya Railways (Madaraka Express, Mombasa–Nairobi)"
+  ],
+  "length": {
+    "value": 312.75,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-china-railways-25g-rolling-stock",
+      "wp-china-railways-df11",
+      "wp-mombasanairobi-standard-gauge-railway",
+      "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "width": {
+    "value": 3.105,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-25g-rolling-stock"
+    ]
+  },
+  "height": {
+    "value": 4.736,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-df11"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": false,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-china-railways-25g-rolling-stock",
+        "wp-china-railways-df11",
+        "wp-mombasanairobi-standard-gauge-railway",
+        "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "carLengths": {
+      "value": [
+        20.15,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6,
+        26.6
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-china-railways-25g-rolling-stock",
+        "wp-china-railways-df11",
+        "wp-mombasanairobi-standard-gauge-railway",
+        "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 12,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-china-railways-25g-rolling-stock",
+        "wp-china-railways-df11",
+        "wp-mombasanairobi-standard-gauge-railway",
+        "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-china-railways-25g-rolling-stock",
+        "wp-china-railways-df11",
+        "wp-mombasanairobi-standard-gauge-railway",
+        "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.0,
+          "wheels": [
+            4.3,
+            15.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.5,
+          "wheels": [
+            3.75,
+            21.75
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.05,
+          "wheels": [
+            3.75,
+            21.75
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+    }
+  },
+  "doorsPerSide": {
+    "value": 20,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-25g-rolling-stock"
+    ]
+  },
+  "seats": {
+    "value": 1088,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-25g-rolling-stock",
+      "daily-nation-madaraka-express-adds-coaches-to-cater-f"
+    ]
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "daily-nation-madaraka-express-adds-coaches-to-cater-f",
+      "wp-china-railways-25g-rolling-stock"
+    ],
+    "rationale": "Total 1088 minus 1088 seats."
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "daily-nation-madaraka-express-adds-coaches-to-cater-f",
+      "wp-china-railways-25g-rolling-stock"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 1088,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-25g-rolling-stock"
+    ]
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-25g-rolling-stock"
+    ]
+  },
+  "power": {
+    "value": 3040,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-df11"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-df11"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 6000,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-china-railways-df11"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mombasanairobi-standard-gauge-railway"
+    ]
+  },
+  "livery": {
+    "operator": "Kenya Railways",
+    "primary": "#f4f4f2",
+    "secondary": "#e8692a",
+    "windows": "#1f2a36",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "commons-wikimedia-or-kenya-railways"
+    ],
+    "rationale": "approximation of white with orange, red and yellow bands and a dark red roof edge (Madaraka Express)"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_madaraka-express-df11-25g.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle in Kenya Railways white with the orange band, dark red roof and yellow, orange and red lower stripes. Distinguishing features drawn: Kenyan DF11 single-cab locomotive leading at the left (raked cab, dark roof cap, yellow lower front; from the cab back: crew door, small window, louvre panel with the orange radiator grille above it, small window, louvre panel, two small windows, a block of three louvre panels, rear crew door; Co'Co' bogies); KD25G generator car with louvres and two genset exhaust stacks; 2 RZ25G first-class coaches (9 windows) and 8 YZ25G economy coaches (11 windows), each with single-leaf doors at both ends, roof air-conditioning units and gangways. Lengths from Wikipedia (locomotive 20.15 m, coaches 26.6 m over couplers, 25.5 m body); coach height 4,433 mm and locomotive 4,736 mm. Estimated from photos: the locomotive side layout (from a photo of a model of the Kenyan DF11), coach window counts and the 18 m coach bogie centres. Checked against text only: seats and the 120 km/h line speed.",
+    "references": [
+      "https://nation.africa/kenya/news/madaraka-express-adds-coaches-to-cater-for-easter-rush-155570",
+      "https://en.wikipedia.org/wiki/China_Railways_25G_rolling_stock",
+      "https://en.wikipedia.org/wiki/China_Railways_DF11",
+      "https://en.wikipedia.org/wiki/Mombasa%E2%80%93Nairobi_Standard_Gauge_Railway"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Locomotive-hauled intercity train of the Mombasa–Nairobi standard-gauge railway (opened 2017), the typical Chinese loan-financed package: a CRRC Qishuyan DF11 diesel-electric locomotive (Co'Co', 20.15 m, 3.304 m wide, 4.736 m high, 138 t) hauling 25G coaches from CRRC Nanjing Puzhen (26.6 m over couplers). The formation here is one typical weekday set: locomotive, a generator (power) car and 10 passenger coaches, 2 first class (soft seat, 72 seats each) and 8 economy (hard seat, 118 seats each), 1,088 seats; Daily Nation (April 2019) confirms 118 places per economy coach (nine coaches, 1,062 passengers) and gives 138 for two first-class coaches (69 each, against 72 in the 25G type data). Coaches are added or removed by demand (up to 15 economy and 3 first class, about 1,260 seats). All seats are reserved, so no standing places. Length is the sum of the vehicles over couplers; width is the coach body (the locomotive is 3.304 m); height is the locomotive's (coaches 4.433 m). Doors: two per side per passenger coach, none on the locomotive or generator car. Top speed is the coaches' and line's 120 km/h (DF11 up to 170 km/h).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

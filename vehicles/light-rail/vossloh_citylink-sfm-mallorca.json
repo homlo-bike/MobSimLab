@@ -153,6 +153,20 @@
     "high": 74.3,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul) 4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -207,6 +221,19 @@
       "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Tram-trains for Serveis Ferroviaris de Mallorca: manufacture, supply and maintenance",
+      "value": 23006034.48,
+      "currency": "EUR",
+      "priceBaseYear": 2009,
+      "region": "Spain",
+      "note": "Award of 16 June 2009 to Vossloh España, net of VAT (EUR 26,687,000 including VAT); a 2011 BOE notice corrects the net amount to EUR 23,084,482.75. Scope includes maintenance; the notice does not state the fleet size. boe.es is blocked through the proxy; the figures come from the search-result text of the BOE notice.",
+      "sources": [
+        "boletin-oficial-del-anuncio-de-adjudicacion-suministro-y-man"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",

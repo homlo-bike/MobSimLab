@@ -18,9 +18,13 @@ import { projectGeodata } from "../features/geodata/api";
 import { projectCalendarRuns } from "../features/calendar-run/api";
 import { projectSimulations } from "../features/sim-lab/api";
 import { type DrawingKind, loadDrawings, saveDrawing } from "./drawings";
-import { withApiMsg } from "../i18n/engine";
+import { errorWithMsg, withApiMsg } from "../i18n/engine";
 import { FETCHED_IDS, type FetchedId, type SavedDataId, type SavedDataRow } from "../workspace/savedFiles";
 import { fitMslab, type MslabLimits, MslabTooLarge } from "./fitMslab";
+
+/** English text of `api.projects.duplicate_running` (apps/api/src/i18n/messages.ts). */
+const DUPLICATE_RUNNING =
+  "a copy of this project is already being made; it shows in your projects when it is done";
 
 export type ProjectRole = "owner" | "editor" | "commenter" | "viewer";
 
@@ -140,6 +144,64 @@ export interface BuildingClashes {
 const base = "/api/projects";
 const one = (id: string) => `${base}/${encodeURIComponent(id)}`;
 
+/** How often the page asks how a copy is going, ms. */
+const COPY_POLL_MS = 2_000;
+/** Longest the page waits for a copy, ms; the server goes on, and the copy shows in the list when done. */
+const COPY_MAX_WAIT_MS = 60 * 60 * 1000;
+
+/**
+ * Purpose: copy a project into a new one the caller owns. The server answers at once and makes the copy after
+ * (`Prefer: respond-async`): copying a large project takes longer than a reverse proxy waits (Syria: 75-90 s
+ * against the Webtop's 90 s), and a 504 there led people to try again and get two copies. A dropped poll is
+ * tried again; a proxy timeout on the first request says the copy may still be made.
+ * Inputs: the project's URL, the CSRF token, an optional name. Output: the copy. Throws with the server's message.
+ */
+async function duplicateProject(url: string, csrf: string, name?: string): Promise<Project> {
+  const running = () => errorWithMsg(DUPLICATE_RUNNING, { key: "api.projects.duplicate_running" });
+  const res = await fetch(`${url}/duplicate`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf, Prefer: "respond-async" },
+    body: JSON.stringify(name ? { name } : {}),
+  });
+  type Answer = { project?: Project; job?: string; state?: string; message?: string | string[] };
+  const body = (await res.json().catch(() => null)) as Answer | null;
+  const fail = (b: Answer | null, status: number) => {
+    const m = Array.isArray(b?.message) ? b.message.join("; ") : b?.message;
+    return withApiMsg(new Error(m ?? `POST ${url}/duplicate failed: ${status}`), b);
+  };
+  if (!body) throw res.status === 504 ? running() : fail(null, res.status);
+  if (!res.ok) throw fail(body, res.status);
+  // An older server makes the copy before it answers.
+  if (res.status !== 202 || !body.job) {
+    if (!body.project) throw fail(body, res.status);
+    return body.project;
+  }
+  const jobUrl = `${url}/duplicate/jobs/${encodeURIComponent(body.job)}`;
+  const started = Date.now();
+  let misses = 0;
+  while (Date.now() - started < COPY_MAX_WAIT_MS) {
+    await new Promise((r) => setTimeout(r, COPY_POLL_MS));
+    let r: Response;
+    try {
+      r = await fetch(jobUrl, { credentials: "same-origin" });
+    } catch (e) {
+      if (++misses > 5) throw e;
+      continue;
+    }
+    const b = (await r.json().catch(() => null)) as (Answer & { statusCode?: number }) | null;
+    if (!r.ok || !b) {
+      // A proxy hiccup or a restart: try again a few times; a job the server no longer knows ends the wait.
+      if (r.status === 404 || ++misses > 5) throw fail(b, r.status);
+      continue;
+    }
+    misses = 0;
+    if (b.state === "done" && b.project) return b.project;
+    if (b.state === "failed") throw fail(b, b.statusCode ?? 500);
+  }
+  throw running();
+}
+
 /** Thin client for the projects API. Every write sends the session's CSRF token. */
 export function projectsApi(csrf: string) {
   return {
@@ -165,10 +227,7 @@ export function projectsApi(csrf: string) {
       send<{ project: Project }>("POST", base, csrf, body).then((r) => r.project),
     update: (id: string, body: Partial<Pick<Project, "name" | "description" | "areaName" | "modes">>) =>
       send<{ project: Project }>("PATCH", one(id), csrf, body).then((r) => r.project),
-    duplicate: (id: string, name?: string) =>
-      send<{ project: Project }>("POST", `${one(id)}/duplicate`, csrf, name ? { name } : {}).then(
-        (r) => r.project,
-      ),
+    duplicate: (id: string, name?: string) => duplicateProject(one(id), csrf, name),
     archive: (id: string, archived: boolean) =>
       send<{ project: Project }>("POST", `${one(id)}/${archived ? "archive" : "unarchive"}`, csrf).then(
         (r) => r.project,
@@ -247,6 +306,8 @@ export function projectsApi(csrf: string) {
           fromFile: true,
         })),
       ),
+    /** Have the server make the `.mslab` file at `url` (from `mslabUrl`) and wait until it is ready. */
+    prepareMslab: (url: string, signal?: AbortSignal) => prepareMslab(url, csrf, signal),
     /**
      * Where to download the project as a `.mslab` file (ADR-0021), with or without its simulation runs, and with
      * or without the map data of its area for the static viewer, and without the results or own vehicles when the
@@ -327,6 +388,10 @@ export type ProjectsApi = ReturnType<typeof projectsApi>;
 
 /** How often the app asks how opening a file is going, ms. */
 const IMPORT_POLL_MS = 3000;
+/** How often the app asks whether a `.mslab` file being saved is ready, ms. */
+const MSLAB_POLL_MS = 2000;
+/** Longest the app waits for a file to be made, s: past the server's own 30-minute limit, so it is a last resort. */
+const MSLAB_MAX_WAIT_S = 35 * 60;
 
 /**
  * Purpose: wait for an import the server goes on with after answering. A failed request while waiting (the
@@ -425,4 +490,98 @@ async function importMslab(
     tooLarge,
     maxBytes: limits?.maxBytes ?? null,
   };
+}
+
+/** What a save of a `.mslab` file gives: a link the browser downloads, or the file itself. */
+export type PreparedMslab = { url: string } | { blob: Blob; name: string };
+
+/**
+ * Purpose: have the server make a `.mslab` file (`mslabUrl`) and wait until it is ready, so a failure can be
+ * shown before anything is downloaded. The server answers at once and makes the file after (with map data it
+ * takes minutes, longer than a reverse proxy waits); a failed request while waiting (dropped connection, proxy
+ * timeout) is tried again. Inputs: the file's URL and a signal that stops the wait.
+ * Output: the link to download the finished file from (the browser saves it to disk itself), or, from a server
+ * that made the file in its first answer, the file. Throws with the server's message (and its message key, for
+ * the app language), or with the HTTP status when the answer is not JSON.
+ */
+export async function prepareMslab(url: string, csrf: string, signal?: AbortSignal): Promise<PreparedMslab> {
+  const res = await fetch(url, { credentials: "same-origin", headers: { Prefer: "respond-async" }, signal });
+  const fail = (body: { message?: string | string[] }, status: number) => {
+    const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
+    return withApiMsg(new Error(m ?? `HTTP ${status}`), body);
+  };
+  if (!res.ok) throw fail((await res.json().catch(() => ({}))) as { message?: string }, res.status);
+  if (res.status !== 202)
+    return { blob: await res.blob(), name: mslabFileName(res.headers.get("content-disposition")) };
+  const { job } = (await res.json()) as { job: string };
+  const jobUrl = `${url.split("?")[0]}/jobs/${encodeURIComponent(job)}`;
+  // Cancelled: the server stops waiting for the file and removes it, so a new save is not refused meanwhile.
+  const cancel = () =>
+    void fetch(jobUrl, {
+      method: "DELETE",
+      credentials: "same-origin",
+      headers: { "X-CSRF-Token": csrf },
+      keepalive: true,
+    }).catch(() => undefined);
+  signal?.addEventListener("abort", cancel, { once: true });
+  try {
+    return await waitForMslab(jobUrl, fail, signal);
+  } finally {
+    signal?.removeEventListener("abort", cancel);
+  }
+}
+
+/** Purpose: wait for a save job to end. Output: where to download its file; throws when it failed or took too long. */
+async function waitForMslab(
+  jobUrl: string,
+  fail: (body: { message?: string | string[] }, status: number) => Error,
+  signal?: AbortSignal,
+): Promise<PreparedMslab> {
+  const started = Date.now();
+  let misses = 0;
+  for (;;) {
+    if (Date.now() - started > MSLAB_MAX_WAIT_S * 1000) throw new Error("HTTP 504");
+    await new Promise<void>((ok, no) => {
+      if (signal?.aborted) return no(signal.reason);
+      const stop = () => {
+        clearTimeout(timer);
+        no(signal!.reason);
+      };
+      const timer = setTimeout(() => {
+        signal?.removeEventListener("abort", stop);
+        ok();
+      }, MSLAB_POLL_MS);
+      signal?.addEventListener("abort", stop, { once: true });
+    });
+    const r = await fetch(jobUrl, { credentials: "same-origin", signal, ...backgroundHeaders() }).catch(
+      (e) => {
+        if (signal?.aborted) throw e;
+        return null;
+      },
+    );
+    if (!r || r.status >= 500) {
+      // About ten minutes without an answer: the server is gone.
+      if (++misses > 300) throw new Error(`HTTP ${r?.status ?? 0}`);
+      continue;
+    }
+    misses = 0;
+    const b = (await r.json().catch(() => ({}))) as { state?: string; statusCode?: number; message?: string };
+    if (!r.ok) throw fail(b, r.status);
+    if (b.state === "done") return { url: `${jobUrl}/file` };
+    if (b.state === "failed") throw fail(b, b.statusCode ?? 500);
+  }
+}
+
+/** Purpose: the file name in a Content-Disposition header (`filename*` first, then `filename`). */
+function mslabFileName(disposition: string | null): string {
+  const star = /filename\*=UTF-8''([^;]+)/i.exec(disposition ?? "")?.[1];
+  if (star) {
+    try {
+      return decodeURIComponent(star.trim());
+    } catch {
+      // A broken encoding: the plain name below.
+    }
+  }
+  const plain = /filename="([^"]+)"/i.exec(disposition ?? "")?.[1];
+  return plain || "project.mslab";
 }

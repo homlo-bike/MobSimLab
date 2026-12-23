@@ -22,11 +22,13 @@ import { TerrainService } from "../terrain/terrain.service";
 import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
 import { mainRoadsOnlyIn } from "../geodata/main-roads";
-import { factKey, ProjectDataCache } from "../projects/data-cache";
+import { factKey, keptCountryFact, ProjectDataCache } from "../projects/data-cache";
 import { type ProjectActor, ProjectsService, savedSince } from "../projects/projects.service";
 import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
+import { sameJson } from "../agents/merge";
 import { wasmDir } from "../agents/wasm";
+import { CallerGoneError, callerGoneSignal } from "../agents/agent-call";
 import { RunsService } from "./runs.service";
 import { ProjectResultsService } from "../projects/results";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
@@ -84,6 +86,8 @@ export interface RoadRunBuilt {
   noDepot: { index: number; name: string }[];
   unknownLines: string[];
   dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
 }
 
 /** A street line change (apps/web/src/server/projectRuns.ts `StreetLineAsk`). */
@@ -166,15 +170,50 @@ export interface RailwayExisting {
   osm_changes: Record<string, unknown>[];
 }
 
+/**
+ * Purpose: whether a railway change left the saved railway as it was, so no new version is saved: a join that
+ * joined nothing, or a document the same as the saved one.
+ * Inputs: the ask, what the bundle gave, the new document (parsed) and the saved one.
+ */
+export function railwayUnchanged(
+  ask: { action: string },
+  done: Pick<RailwayDone, "joined">,
+  doc: unknown,
+  saved: unknown,
+): boolean {
+  if (ask.action === "join_ends" && !done.joined?.joined && !done.joined?.switches) return true;
+  // A saved document the schema no longer reads is not the same as the new one: it is saved.
+  const was = DRAWING_KINDS.railway.schema.safeParse(saved);
+  return was.success && sameJson(doc, was.data);
+}
+
 /** A railway change as saved. */
-export type RailwaySaved = Omit<RailwayDone, "doc"> & { version: number; updatedAt: string };
+export type RailwaySaved = Omit<RailwayDone, "doc"> & {
+  version: number;
+  updatedAt: string;
+  /** Set when the change changed nothing, so no new version was saved: `version` is the one already saved. */
+  unchanged?: boolean;
+};
 
 /** The railway's checks with what the railway tool offers to build with (`railEdit.ts` `railwayCheck`). */
 export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
   /** Why some street tiles did not load, so level crossings may be missing there; null when they all did. */
   streets?: string | null;
   catalogue: Record<string, unknown>;
+  /** Present when the findings were asked for in pieces: how many match, the first one's position, the next's. */
+  findings_page?: { total: number; from: number; next_from?: number };
+  /** The saved railway's version these checks are of, so pieces read across a change can be told apart. */
+  version?: number | null;
 };
+
+/** Which of the railway's findings to give (apps/web/src/server/railEdit.ts `FindingsPage`). */
+export interface RailFindingsPage {
+  from?: number;
+  count?: number;
+  elements?: number[];
+  severity?: string[];
+  within?: [number, number, number, number];
+}
 
 /** What publishing the railway's timetable gives (apps/web/src/server/railEdit.ts `RailPublishDone`). */
 export interface RailwayPublishDone {
@@ -283,7 +322,8 @@ export function projectRunsBuilt(): boolean {
 /**
  * Purpose: run one build function of the bundle in a thread of its own.
  * Inputs: the function's name, its arguments (structured-cloneable), and the data calls it may make.
- * Output: what it returns. Throws when the bundle is missing, the build failed or took too long.
+ * Output: what it returns. Throws when the bundle is missing, the build failed or took too long, or
+ * {@link CallerGoneError} when the agent the build is for hung up (the thread is stopped).
  */
 export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): Promise<T> {
   const dir = projectRunsDir();
@@ -292,6 +332,9 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
     throw new ServiceUnavailableException(
       `the run build for agents is missing (${bundle}); build it with pnpm --filter @mobsimlab/web build:runs`,
     );
+  // An agent that hung up waits for nothing: no build starts for it, and one running stops with its change.
+  const gone = callerGoneSignal();
+  if (gone?.aborted) return Promise.reject(new CallerGoneError());
   const t = new Worker(THREAD, {
     eval: true,
     workerData: {
@@ -315,6 +358,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      gone?.removeEventListener("abort", hungUp);
       void t.terminate();
       f();
     };
@@ -322,6 +366,8 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       () => finish(() => reject(new Error("building the run took too long and was stopped"))),
       BUILD_TIMEOUT_MS,
     );
+    const hungUp = () => finish(() => reject(new CallerGoneError()));
+    gone?.addEventListener("abort", hungUp);
     t.on("message", (m: FromThread) => {
       if ("call" in m)
         data(m.name, m.args).then(
@@ -338,6 +384,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
 
 /** Drawing kinds a road run reads. */
 const ROAD_DOCS = [
+  "railway",
   "street-lines",
   "depots",
   "street-setups",
@@ -792,7 +839,7 @@ export class ProjectRunsService {
       switch (name) {
         case "indicators": {
           const code = String(args[0]);
-          return this.keptFact(projectId, factKey.benefitIndicators(code), () =>
+          return keptCountryFact(this.kept, projectId, code, factKey.benefitIndicators, () =>
             this.benefits.indicators(code),
           );
         }
@@ -811,13 +858,21 @@ export class ProjectRunsService {
           const economy = this.economy;
           if (!economy) throw new Error("country figures are not available");
           const [code, base] = [String(args[0]), Number(args[1])];
-          return this.keptFact(projectId, factKey.economy(code, base), () => economy.economy(code, base));
+          return keptCountryFact(
+            this.kept,
+            projectId,
+            code,
+            (c) => factKey.economy(c, base),
+            () => economy.economy(code, base),
+          );
         }
         case "appraisal": {
           const economy = this.economy;
           if (!economy) throw new Error("country figures are not available");
           const code = String(args[0]);
-          return this.keptFact(projectId, factKey.appraisalFacts(code), () => economy.appraisalFacts(code));
+          return keptCountryFact(this.kept, projectId, code, factKey.appraisalFacts, () =>
+            economy.appraisalFacts(code),
+          );
         }
         case "heights": {
           const terrain = this.terrain;
@@ -933,11 +988,11 @@ export class ProjectRunsService {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(ROAD_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
-    const demand = await this.pickedDemandRun(actor, projectId, docs.demand);
+    const demand = await this.simulatedRidership(actor, projectId);
     try {
       return await buildInThread<RoadRunBuilt>("roadRun", [docs, plugins, demand, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the road run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -963,7 +1018,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the cost estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -990,7 +1045,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the scenario comparison could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1010,36 +1065,21 @@ export class ProjectRunsService {
   }
 
   /**
-   * Purpose: the project's ridership from the demand model: the newer of the riders of the latest full simulation
-   * with its Ridership step and the demand run the project picked (Demand section); either alone; or null (none,
-   * or deleted since). The page takes the same (Workspace `runRidership`).
+   * Purpose: the project's ridership from the demand model: the riders of the latest full simulation with its
+   * Ridership step, or null before one has run. The page takes the same (Workspace `runRidership`).
    */
-  private async pickedDemandRun(
+  private simulatedRidership(
     actor: ProjectActor,
     projectId: string,
-    demandDoc: unknown,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
-    const ridershipRun = (demandDoc as { ridershipRun?: string | null } | null)?.ridershipRun ?? null;
-    const [simulated, picked] = await Promise.all([
-      this.runs.latestRidership(actor, projectId),
-      ridershipRun
-        ? this.runs.get(actor, projectId, ridershipRun).then(
-            (r) => ({ id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result }),
-            // A demand run deleted since it was picked: the page leaves it out too.
-            () => null,
-          )
-        : null,
-    ]);
-    if (simulated && picked?.status === "done" && (picked.finishedAt ?? "") > (simulated.finishedAt ?? ""))
-      return picked;
-    return simulated ?? picked;
+    return this.runs.latestRidership(actor, projectId);
   }
 
   /**
    * Purpose: the Tables tab's benefit estimate of the project, worked out as the benefit tables work it out from
    * the project's saved data (as after Recalculate), with the cost estimate it builds on: each station's zone from
    * the buildings, places, population and regions, the travel times with and without each line from the journey
-   * planner, and the ridership of the demand run the project picked.
+   * planner, and the riders of the latest full simulation.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
    */
@@ -1049,7 +1089,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<BenefitTablesBuilt>(
@@ -1058,7 +1098,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the benefit estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1078,7 +1118,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<NetworkTablesBuilt>(
@@ -1087,7 +1127,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the network tables could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1107,7 +1147,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<FareTablesBuilt>(
@@ -1116,7 +1156,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the fare revenue table could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1137,8 +1177,8 @@ export class ProjectRunsService {
 
   /**
    * Purpose: the Tables tab's appraisal of the project, worked out as the page works it out from the project's
-   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the demand
-   * run the project picked, the appraisal settings, and the saved system tests for the base scenario.
+   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the latest
+   * full simulation's riders, the appraisal settings, and the saved system tests for the base scenario.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the appraisal failed; 503 when the bundle is missing.
    */
@@ -1148,7 +1188,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand, archive] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
       this.testArchive(actor, projectId),
     ]);
     try {
@@ -1158,7 +1198,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1188,7 +1228,7 @@ export class ProjectRunsService {
       // Bytes come back from the thread as a Uint8Array of its own.
       return f && typeof f.data !== "string" ? { ...f, data: new Uint8Array(f.data) } : f;
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `${what} could not be made: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1285,7 +1325,7 @@ export class ProjectRunsService {
       );
       return { ...f, data: typeof f.data === "string" ? f.data : new Uint8Array(f.data) };
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the road run's Parquet tables could not be made: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1359,7 +1399,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<StreetLineDone>("streetLineChange", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the street line could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1415,7 +1455,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("fleetEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the fleet could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1483,7 +1523,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("noiseMap", [docs, plugins, { ...ask, runs }], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the noise map could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1537,7 +1577,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("pluginLineEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the plugin lines could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1575,7 +1615,7 @@ export class ProjectRunsService {
       );
       return { name: project.name, ...r };
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the other project could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1609,7 +1649,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("tableSettings", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the table settings could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1653,7 +1693,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("schematicEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the schematic could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1699,7 +1739,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the preferences could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1740,7 +1780,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("signalCorridors", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the corridor step could not be done: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1782,7 +1822,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("depotEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the depot step could not be done: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1828,7 +1868,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<RailwayDone>("railwayEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the railway could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1836,15 +1876,22 @@ export class ProjectRunsService {
     const doc = DRAWING_KINDS.railway.schema.parse(done.doc);
     if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
       throw new BadRequestException("the drawing is too large to save");
-    const saved = await this.projects.saveDrawing(actor, projectId, "railway", doc, baseVersion);
+    // A change that changes nothing saves no new version: a join with no ends to join saved one each time, and
+    // every later change had to name it (Syria, 22 Dec 2026).
+    const before = all.railway;
+    const unchanged = !!before && railwayUnchanged(ask, done, doc, before.doc);
+    const saved = unchanged
+      ? { version: before.version, updatedAt: before.updatedAt }
+      : await this.projects.saveDrawing(actor, projectId, "railway", doc, baseVersion);
     return {
       version: saved.version,
       updatedAt: saved.updatedAt,
+      ...(unchanged ? { unchanged: true } : {}),
       made: done.made,
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
       ...(done.skipped ? { skipped: done.skipped } : {}),
       ...(done.joined ? { joined: done.joined } : {}),
-      ...(done.versions ? { versions: done.versions } : {}),
+      ...(done.versions && !unchanged ? { versions: done.versions } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,
@@ -1876,7 +1923,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("scenarioEdit", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(e instanceof Error ? e.message : String(e));
     }
     const { save, ...rest } = done;
@@ -1910,7 +1957,7 @@ export class ProjectRunsService {
     try {
       return await buildInThread("railwayExisting", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the existing railways could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1926,22 +1973,39 @@ export class ProjectRunsService {
     actor: ProjectActor,
     projectId: string,
     scenario?: string,
+    findings?: RailFindingsPage,
   ): Promise<RailwayChecked | null> {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     try {
-      return await buildInThread(
+      const r = await buildInThread<RailwayChecked | null>(
         "railwayChecks",
-        [docs, plugins, scenario ? { scenario } : {}],
+        [docs, plugins, { ...(scenario ? { scenario } : {}), ...(findings ? { findings } : {}) }],
         this.data(projectId),
       );
+      return r && { ...r, version: all.railway?.version ?? null };
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the railway could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+  }
+
+  /**
+   * Purpose: a railway about to be saved by hand (edit_project_data) with its switches pinned where they are built,
+   * as the railway tools and the editor save them (the bundle's `railwayPins`), so they stay put when their tracks'
+   * curves change. Inputs: the caller, the project (its other drawings and plugins) and the railway to save.
+   * Output: the pinned railway, or null when nothing needed pinning. Throws: the projects service's refusal; the
+   * build's failure (the caller saves the railway as it is); 503 when the bundle is missing.
+   */
+  async railwayPins(actor: ProjectActor, projectId: string, railway: unknown): Promise<unknown> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    docs.railway = railway as (typeof docs)[string];
+    const plugins = await this.plugins.forProject(actor, projectId);
+    return buildInThread<unknown>("railwayPins", [docs, plugins, {}], this.data(projectId));
   }
 
   /**
@@ -1954,7 +2018,14 @@ export class ProjectRunsService {
   async designChecks(
     actor: ProjectActor,
     projectId: string,
-    ask: { parts?: string[]; line?: string; swept?: boolean; include_off?: boolean },
+    ask: {
+      parts?: string[];
+      line?: string;
+      swept?: boolean;
+      include_off?: boolean;
+      from?: number;
+      count?: number;
+    },
   ): Promise<Record<string, unknown>> {
     const project = await this.projects.get(actor, projectId);
     const all = await this.projects.drawings(actor, projectId);
@@ -1967,7 +2038,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the project could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2008,7 +2079,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the timetable could not be published: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2050,7 +2121,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<FileImportDone>("fileImport", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the file could not be imported: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2105,7 +2176,7 @@ export class ProjectRunsService {
           }
         : read;
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the streets could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2124,7 +2195,7 @@ export class ProjectRunsService {
     try {
       return await buildInThread<MapView>("mapView", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the map could not be drawn: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2148,7 +2219,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<StreetLayoutChange>("streetLayout", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the street setup could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2183,7 +2254,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<CalendarRunBuilt>(
@@ -2192,7 +2263,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the calendar run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2218,7 +2289,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the demand run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );

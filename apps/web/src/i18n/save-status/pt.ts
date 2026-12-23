@@ -14,6 +14,12 @@ export const saveStatusPt = {
   "save.conflictShort": "Conflito ao guardar",
   "save.kept.one": "{count} desenho fica neste dispositivo até ser guardado.",
   "save.kept.other": "{count} desenhos ficam neste dispositivo até serem guardados.",
+  "save.notKept.one":
+    "{count} desenho não fica neste dispositivo: mantém esta página aberta até ser guardado.",
+  "save.notKept.other":
+    "{count} desenhos não ficam neste dispositivo: mantém esta página aberta até serem guardados.",
+  "save.discarded": "Alterações descartadas (Usar a dela)",
+  "save.bringBack": "Recuperar: {drawing} ({time})",
   "save.details": "Gravação e ligação",
   "save.connection": "Ligação",
   "save.changes": "Alterações",

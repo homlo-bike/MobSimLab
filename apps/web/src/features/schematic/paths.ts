@@ -326,13 +326,15 @@ function segmentHits(p: Pt, q: Pt, b: Box): boolean {
  * exists. Stations with a fixed place (`fixed`) keep it; the others try the places in the order `autoLabel`
  * prefers and take the first free one (else the one with the fewest hits).
  * Inputs: stations to label (index, position, name, radius, neighbours' positions), the drawn lines' points,
- * the fixed places, the text size. Output: direction per station index.
+ * the fixed places, the text size, and the drawing's box (a label out of it is cut). Output: direction per
+ * station index.
  */
 export function placeLabels(
   stations: readonly { i: number; at: Pt; name: string; r: number; neighbours: readonly Pt[] }[],
   lines: readonly (readonly Pt[])[],
   fixed: ReadonlyMap<number, number>,
   size: number,
+  frame?: Box,
 ): Map<number, number> {
   const out = new Map<number, number>();
   const placed: Box[] = [];
@@ -349,6 +351,9 @@ export function placeLabels(
     for (const k of tries) {
       const box = labelBox(s.at, k, s.r + 7, s.name, size);
       let hits = 0;
+      // Out of the drawing the label is cut ("eirut – Zaitunay Bay", Beirut test): worse than covering a label.
+      if (frame && (box[0] < frame[0] || box[1] < frame[1] || box[2] > frame[2] || box[3] > frame[3]))
+        hits += 4;
       for (const p of placed) if (overlaps(box, p)) hits += 3;
       dots.forEach((d, j) => {
         if (stations[j]!.i !== s.i && overlaps(box, d)) hits += 2;

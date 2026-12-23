@@ -70,6 +70,16 @@
         "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
       ]
     },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-stadler-citylink-german-wikipedia-floor"
+      ],
+      "rationale": "No operator figure found; the article states that all Citylink versions share one layout: a centre body on two bogies with two end bodies resting on it (three body sections); Chemnitz axle arrangement Bo'(2'2')Bo'."
+    },
     "sections": {
       "value": [
         {
@@ -153,6 +163,16 @@
     "high": 47.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
+    ],
+    "rationale": "Vossloh pre-delivery sheet: 234 standees plus 2 spaces for wheelchairs."
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -170,6 +190,20 @@
     "sources": [
       "city-bahn-chemnitz-citylink-dual-system-vehicle"
     ]
+  },
+  "maxAcceleration": {
+    "value": 1.16,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 10 catalogue trams and light rail vehicles (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.65, Siemens Combino (D1 class) 1.3, Siemens Combino (D2 class) 1.3, Vossloh Citylink (VBK NET 2012) 0.6, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.34, Siemens S70 Ultra Short (UTA TRAX) 1.34, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.34, Siemens S700 (San Diego MTS Trolley) 1.34, Vossloh Citylink (Sheffield Class 399) 1.15, Vossloh Citylink (SFM Mallorca) 1.2); the range is the lowest and highest of them.",
+    "low": 0.6,
+    "central": 1.16,
+    "high": 1.34,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "dual",
@@ -207,6 +241,19 @@
       "city-bahn-chemnitz-citylink-dual-system-vehicle"
     ]
   },
+  "costRecords": [
+    {
+      "item": "8 Citylink electro-diesel tram-trains for Verkehrsverbund Mittelsachsen (Chemnitz model)",
+      "value": 42300000,
+      "currency": "EUR",
+      "priceBaseYear": 2012,
+      "region": "Germany",
+      "note": "Contract signed 14 August 2012 for 8 vehicles with an option for 2 more; German Wikipedia adds that an option for 4 more worth EUR 23.7m was exercised in June 2015 (12 in total). Whole order.",
+      "sources": [
+        "railway-gazette-inte-chemnitz-orders-electro-diesel-tram-trai"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",

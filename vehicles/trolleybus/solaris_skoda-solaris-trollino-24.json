@@ -123,6 +123,16 @@
       "rationale": "Wheelbases 5 900 / 6 000 / 7 350 mm on a 24 700 mm body; 2.70 m front overhang as on the Urbino 18 body it shares. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
     }
   },
+  "turningCircle": {
+    "value": 22.796,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "skoda-group-skoda-solaris-24m-skoda-group"
+    ],
+    "rationale": "Škoda Group gives an 'Outer contour radius 11 398 mm' (inner 4 450 mm) for the Škoda Solaris 24 m / 38Tr. Doubled, this is a 22.796 m diameter, on an outer-contour (wall-to-wall) basis. Škoda states that, because of rear-axle steering, the turning radius is 'similar with the 18-metre body design'."
+  },
   "doorsPerSide": {
     "value": 5,
     "unit": "count",
@@ -172,6 +182,16 @@
     "sources": [
       "imhd-sk-skoda-solaris-trollino-24-vehicle-type-d"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-solaris-trollino-24-vehicle-type-d"
+    ],
+    "rationale": "imhd.sk (Bratislava) names one area for a pram, a wheelchair and a bicycle opposite and next to door 2. The count of 1 is read from the singular wording, and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,

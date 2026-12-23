@@ -43,6 +43,20 @@
       "wp-toronto-rocket"
     ]
   },
+  "weightEmpty": {
+    "value": 137,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-toronto-rocket"
+    ],
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): No manufacturer or operator figure found; Wikipedia gives 34,250 kg per car (205,500 kg per 6-car set), so 4 x 34.25 t = 137 t. This is an average per car; the real 4-car tare may differ slightly.",
+    "low": 130.15,
+    "central": 137,
+    "high": 143.85,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 1105,
     "unit": "mm",
@@ -75,6 +89,48 @@
       "sources": [
         "wp-toronto-rocket"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.04,
+          "wheels": [
+            3.618,
+            19.712
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.56,
+          "wheels": [
+            3.279,
+            19.281
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.56,
+          "wheels": [
+            3.279,
+            19.281
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.04,
+          "wheels": [
+            3.328,
+            19.422
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "ttc-ca-reference-for-the-bombardier-toronto-roc"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {
@@ -137,6 +193,20 @@
     "sources": [
       "wp-toronto-rocket"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 88,
@@ -209,6 +279,30 @@
       "wp-toronto-rocket"
     ]
   },
+  "costRecords": [
+    {
+      "item": "234 Toronto Rocket subway cars (base contract)",
+      "value": 710000000,
+      "currency": "CAD",
+      "priceBaseYear": 2006,
+      "region": "Canada",
+      "note": "Base contract signed 2006 for 234 cars; fleet-level figure, the 4-car Line 4 sets were formed from the overall Rocket fleet.",
+      "sources": [
+        "railway-gazette-inte-toronto-orders-more-rockets"
+      ]
+    },
+    {
+      "item": "Option for 186 further Toronto Rocket cars",
+      "value": 398500000,
+      "currency": "CAD",
+      "priceBaseYear": 2010,
+      "region": "Canada",
+      "note": "Option approved May 2010 under the 2006 contract; fleet-level figure.",
+      "sources": [
+        "railway-gazette-inte-toronto-orders-more-rockets"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Toronto Transit Commission",
     "primary": "#C4C8CC",
@@ -229,13 +323,18 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: the cab's long convex sweep from roof to anticlimber with the black mask wrapping round the front corner, a cab door with a small square drop window and a long grab recess, one wide rounded window per bay between doors, two tall narrow windows in each double door, a low fluted roof fairing that stops short of the cab, flat full-width rubber gangways, dipped bogie frames with paddle shoes behind them, and separate underframe boxes and an air tank instead of skirts. Wheel diameter (711 mm), wheelbase, height, floor height (1,105 mm) and car lengths are from published Toronto Rocket data; the nose, window, cab-door and roof-fairing shapes and the cab-car door positions were read off Wikimedia Commons side photos (no dimensioned drawing found; transittoronto.ca and ttc.ca could not be opened from here). Underframe box sizes, the gangway-end window and the colours (the catalogue's approximate stainless livery) are assumed.",
     "references": [
+      "https://commons.wikimedia.org/wiki/File:Toronto_Rocket_Front.JPG",
+      "https://commons.wikimedia.org/wiki/File:Davisville_Yard_south_track_Rocket_5581.JPG",
+      "https://commons.wikimedia.org/wiki/File:Toronto_Rocket_train_at_Highway_407_Station.jpg",
+      "https://commons.wikimedia.org/wiki/File:Bombardier_(Alstom)_Toronto_Rocket.jpg",
+      "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains",
       "https://en.wikipedia.org/wiki/Toronto_Rocket"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "rounds": 2
     }
   },

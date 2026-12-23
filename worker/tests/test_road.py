@@ -236,6 +236,51 @@ def test_lights_closer_than_20_m_count_as_junctions_not_controllers(tmp_path: Pa
     assert len(lit) == 3
 
 
+def test_junctions_given_lights_are_matched_to_the_junctions_of_the_network(tmp_path: Path) -> None:
+    # Damascus: 20 junctions given lights, 19 in the network (two a few metres apart were joined into one).
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+    from mobsim_worker.jobs.road.osm import lit_junctions  # noqa: PLC0415
+
+    # A main road with side streets at nodes 2 and 3 (about 6 m apart) and at node 5 (about 110 m further on).
+    d = OsmData()
+    pts = {
+        1: (0.0, 0.0),
+        2: (0.0005, 0.0),
+        3: (0.00055, 0.0),
+        4: (0.001, 0.0),
+        5: (0.0015, 0.0),
+        6: (0.002, 0.0),
+    }
+    pts |= {21: (0.0005, 0.0005), 31: (0.00055, -0.0005), 51: (0.0015, 0.0005), 52: (0.0015, -0.0005)}
+    for n, (lon, lat) in pts.items():
+        d.nodes[n] = (lon, lat, {})
+    d.ways[100] = Way(100, [1, 2, 3, 4, 5, 6], {"highway": "primary"})
+    d.ways[200] = Way(200, [21, 2], {"highway": "residential"})
+    d.ways[300] = Way(300, [3, 31], {"highway": "residential"})
+    d.ways[500] = Way(500, [51, 5, 52], {"highway": "residential"})
+    sets = [
+        {"nodes": [2], "signals": True},
+        {"nodes": [3], "control": "signals"},
+        {"nodes": [5], "signals": True},
+        # Set up twice: the last setup stands.
+        {"nodes": [4], "signals": True},
+        {"nodes": [4], "signals": False},
+        {"nodes": [999_999], "signals": True},
+    ]
+    assert lit_junctions(d, sets) == [[2], [3], [5]]
+    apply_junction_setup(d, sets)
+    osm.write(d, str(tmp_path / "x.osm"))
+    netconvert(str(tmp_path / "x.osm"), str(tmp_path / "x.net.xml"), str(tmp_path), False)
+    net = RoadNet(str(tmp_path / "x.net.xml"))
+    a, b, c = net.light_junctions_of([[2], [3], [5]])
+    assert a is not None and a == b
+    assert c is not None and c != a
+    # A junction whose nodes are not in a junction with lights is not matched.
+    assert net.light_junctions_of([[1], [12345]]) == [None, None]
+
+
 def test_planned_times_add_the_line_dwell_at_each_stop() -> None:
     offs, cycle = planned_offsets(line(0, "other"))
     legs = [leg["time_s"] for leg in line(0, "other")["legs"]]
@@ -330,12 +375,17 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
     # Each line gives its vehicle's size, so the map can draw the vehicles to scale.
     assert all(ln["length_m"] > 0 and ln["width_m"] > 0 for ln in doc["lines"])
     assert all(v["slot_out"] is not None for v in doc["vehicles"])
-    # Each vehicle's stops: planned departure, arrival, departure, kind; it served them all and came back.
+    # Each vehicle's stops (planned departure, arrival, departure, kind, stop): it served all and came back.
+    stops = doc["stops"]
+    assert stops and all(s["id"].startswith("road:0:") and s["name"] and len(s["at"]) == 2 for s in stops)
     for v in doc["vehicles"]:
         st = v["st"]
-        assert st and len(st) % 4 == 0
-        assert st[3] == 1 and st[-1] == 2
-        assert all(st[i + 1] >= 0 and st[i + 2] >= st[i + 1] for i in range(0, len(st) - 4, 4))
+        assert st and len(st) % 5 == 0
+        assert st[3] == 1 and st[-2] == 2
+        assert all(st[i + 1] >= 0 and st[i + 2] >= st[i + 1] for i in range(0, len(st) - 5, 5))
+        # Every call names its stop in the table; the first and the last are the first end stop.
+        assert all(0 <= st[i + 4] < len(stops) for i in range(0, len(st), 5))
+        assert st[4] == st[-1] and stops[st[4]]["id"] == "road:0:0"
 
 
 def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:
@@ -365,7 +415,7 @@ def test_the_same_seed_gives_the_same_run(tmp_path: Path) -> None:
 
 def test_the_replay_lists_each_stop_with_its_plan_and_when_it_was_served() -> None:
     from mobsim_worker.jobs.road.service import PlannedStop, TransitVehicle  # noqa: PLC0415
-    from mobsim_worker.jobs.road.sim import replay_stops  # noqa: PLC0415
+    from mobsim_worker.jobs.road.sim import ReplayStops, replay_stops  # noqa: PLC0415
 
     def stop(trip: int, point: int, kind: str, dep: float, first: bool) -> PlannedStop:
         return PlannedStop(trip, point, "S", kind, dep, first, "e_0", 10.0)
@@ -395,6 +445,16 @@ def test_the_replay_lists_each_stop_with_its_plan_and_when_it_was_served() -> No
         {"id": "v1", "tripId": "3:0:end", "started": "1", "ended": "2"},
     ]
     assert replay_stops(v, out) == [25200, 25100, 25200, 1, 25500, 25580, 25601, 0, 26000, -1, -1, 2]
+    # With a stop table, each stop also names its point in the table, the first end stop once for both calls.
+    table = ReplayStops()
+    assert replay_stops(v, out, table) == [
+        *[25200, 25100, 25200, 1, 0],
+        *[25500, 25580, 25601, 0, 1],
+        *[26000, -1, -1, 2, 0],
+    ]
+    assert [s["id"] for s in table.table] == ["road:3:0", "road:3:2"]
+    assert replay_stops(v, out, table)[4::5] == [0, 1, 0]
+    assert len(table.table) == 2
 
 
 def _town_net(tmp: Path) -> Any:
@@ -449,8 +509,31 @@ def test_background_cars_stuck_for_minutes_are_taken_out_but_buses_never() -> No
     from mobsim_worker.jobs.road import sim  # noqa: PLC0415
 
     class Vehicle:
-        waiting = {"bg1": 200.0, "bg2": 20.0, "L0v0": 900.0}
+        waiting = {"bg1": 200.0, "bg2": 20.0, "L0v0": 900.0, "bg3": 600.0, "bg4": 600.0, "bg5": 600.0}
+        waiting |= {"bg6": 1000.0, "q1": 20.0, "go": 0.0}
+        # bg3 queues 400 m back from a closed level crossing behind q1, who waits at it: bg3 stays.
+        # bg4 stands 400 m back from a red junction light: too far for the light to hold it up.
+        # bg5 stands 400 m back from the closed crossing, but behind a moving car: something else holds it.
+        # bg6 has waited at the crossing longer than any closure should last.
+        ahead = {
+            "bg3": [("lc_1", 0, 400.0, "r")],
+            "bg4": [("j1", 0, 400.0, "r")],
+            "bg5": [("lc_1", 0, 400.0, "r")],
+            "bg6": [("lc_1", 0, 5.0, "r")],
+            "q1": [("lc_1", 0, 5.0, "r")],
+        }
+        leaders = {"bg3": ("q1", 2.0), "bg5": ("go", 2.0)}
+        speeds = {"q1": 0.0, "go": 8.0}
         removed: list[str] = []
+
+        def getNextTLS(self, vid: str) -> list[tuple[str, int, float, str]]:  # noqa: N802
+            return self.ahead.get(vid, [])
+
+        def getLeader(self, vid: str, dist: float) -> tuple[str, float] | None:  # noqa: N802
+            return self.leaders.get(vid)
+
+        def getSpeed(self, vid: str) -> float:  # noqa: N802
+            return self.speeds.get(vid, 0.0)
 
         def getIDList(self) -> list[str]:  # noqa: N802 (libsumo's names)
             return list(self.waiting)
@@ -465,8 +548,8 @@ def test_background_cars_stuck_for_minutes_are_taken_out_but_buses_never() -> No
         vehicle = Vehicle()
 
     watches = {"L0v0": object()}
-    assert sim._clear_stuck_cars(Libsumo(), watches) == 1  # type: ignore[arg-type]
-    assert Libsumo.vehicle.removed == ["bg1"]
+    assert sim._clear_stuck_cars(Libsumo(), watches) == 4  # type: ignore[arg-type]
+    assert Libsumo.vehicle.removed == ["bg1", "bg4", "bg5", "bg6"]
 
 
 def test_time_lost_is_added_up_by_red_light_street_and_junction_and_listed_most_first() -> None:
@@ -685,6 +768,11 @@ def test_conflicts_are_counted_once_by_kind_and_place(tmp_path: Path) -> None:
     assert street["kind"] == "street" and street["n"] == 1 and street["merging"] == 1
     assert street["lines"] == []
     assert sim.read_conflicts(str(tmp_path / "missing.xml"), sim.ConflictLimits(), locate, {}) is None
+    assert "by_tram_line" not in got
+    # The railway's trams: counted by their line, once per encounter (car4 and car2 are trams here).
+    trams = {"car4": "T1", "car2": "T2", "car3": "T2"}
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0}, None, trams)
+    assert got is not None and got["by_tram_line"] == {"T1": 1, "T2": 1}
 
 
 def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_path: Path) -> None:

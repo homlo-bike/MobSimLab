@@ -64,6 +64,7 @@ fn a_double_track_merging_into_one_at_both_ends() {
         side: 1,
         direction,
         flip: false,
+        pin: None,
     };
     let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
     net.tracks.push(track(1, free(0.0), free(1000.0), 2));

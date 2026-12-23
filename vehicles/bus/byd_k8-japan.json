@@ -42,6 +42,34 @@
       "electrive-com-byd-puts-500th-electric-bus-on-japanese"
     ]
   },
+  "weightEmpty": {
+    "value": 11.71,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 10.5 m; the range is the lowest and highest of them.",
+    "low": 10.81,
+    "central": 11.71,
+    "high": 12.11,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -79,6 +107,30 @@
       ],
       "rationale": "10.5 m Japanese K8. No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
     }
+  },
+  "turningCircle": {
+    "value": 20.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "electrive-com-byd-puts-500th-electric-bus-on-japanese"
+    ],
+    "rationale": "Converted to wall-to-wall, the catalogue basis. BYD publishes a minimum turning radius of 8.3 m; the Japanese figure is measured at the outer front wheel track (kerb-to-kerb), 16.6 m as a diameter. Working: wheelbase about 5.36 m and front overhang 2.3 m (typical proportions for a 10.5 m bus), outer tyre track 2.35 m, body width 2.5 m; rear-axle centre radius = sqrt(8.3^2 - 5.36^2) - 1.18 = 5.17 m; outer front corner radius = sqrt((5.17 + 1.25)^2 + (5.36 + 2.3)^2) = 10.0 m, so 20.0 m. Snippet only."
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common door count of city buses under 11 m among 2 catalogue vehicles of the same type (Mercedes-Benz Citaro K 2, Yutong ZK6890HG 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 2,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 26,
@@ -176,6 +228,19 @@
       "electrive-com-byd-puts-500th-electric-bus-on-japanese"
     ]
   },
+  "costRecords": [
+    {
+      "item": "BYD K8 large electric route bus, Japan list price (earlier 2020 K8 with 287 kWh battery - sibling of the current 314 kWh K8)",
+      "value": 38500000,
+      "currency": "JPY",
+      "priceBaseYear": 2020,
+      "region": "Japan",
+      "note": "1 vehicles. Manufacturer suggested retail price excluding consumption tax. Applies to the first-generation Japanese K8, not the 2023+ K8 (314 kWh) in the file.",
+      "sources": [
+        "byd-japan-byd-japan-press-release-2020-12-16"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/BYD_K_series",
     "scope": "family",

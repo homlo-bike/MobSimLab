@@ -39,6 +39,34 @@
       "alexander-dennis-enviro500ev-asia-pacific"
     ]
   },
+  "weightEmpty": {
+    "value": 15.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric single-deck city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 12.0 m; the range is the lowest and highest of them. No double-decker in the catalogue has a published weight, so the single-deck figure is raised by 15 % (range up to 30 %) for the upper deck.",
+    "low": 12.35,
+    "central": 15.4,
+    "high": 18.0,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -103,6 +131,16 @@
       "alexander-dennis-enviro500ev-asia-pacific"
     ]
   },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-alexander-dennis-enviro500ev"
+    ],
+    "rationale": "Wikipedia (last resort) states the Asian/Oceanian version has dual doors; the ADL sheet does not state door count. MTR tender describes 'super low floor 3-axle' buses but no door count was readable."
+  },
   "seats": {
     "value": 82,
     "unit": "count",
@@ -145,6 +183,16 @@
       "alexander-dennis-enviro500ev-asia-pacific"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alexander-dennis-enviro500ev-the-global-people-mover-hong"
+    ],
+    "rationale": "Hong Kong specification sheet gives up to two wheelchair spaces; sample lower-deck layout shows 27 seats and 2 wheelchair spaces."
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -184,6 +232,19 @@
       "environment-and-ecol-double-deck-electric-bus-alexander-denni"
     ]
   },
+  "costRecords": [
+    {
+      "item": "35 double-deck electric buses (Enviro500EV, 12 m 3-axle) for MTR Corporation, contract K2489-23E",
+      "value": 184318173,
+      "currency": "HKD",
+      "priceBaseYear": 2023,
+      "region": "Hong Kong",
+      "note": "35 vehicles. Contract award 4 Sep 2023 to Alexander Dennis (Asia Pacific) Ltd; scope: design, manufacture, FAT, SAT, pre-delivery inspection and delivery of ~35 air-conditioned super low floor 3-axle double-deck electric buses. About HK$5.27 m per bus (computed). Chargers not stated as included.",
+      "sources": [
+        "mtr-corporation-mtr-tenders-contracts-contracts-awarded"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC",
     "scope": "family",

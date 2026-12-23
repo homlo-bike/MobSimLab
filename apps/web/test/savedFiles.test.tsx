@@ -208,9 +208,14 @@ describe("Save as .mslab file", () => {
       savedFiles: { runs: false, processed: false, vehicles: false, population: false },
     };
     const mslabUrl = vi.fn(() => "#mslab");
+    // The server refuses each time, so the dialog stays open for the second save.
+    const prepareMslab = vi.fn(async () => {
+      throw new Error("not now");
+    });
     const api = {
       drawings: async () => ({ preferences: { doc: prefs } }),
       mslabUrl,
+      prepareMslab,
     } as unknown as ProjectsApi;
     render(<SaveMslabDialog api={api} project={project} onClose={() => {}} />);
     const runs = screen.getByRole("checkbox", { name: /simulation runs/ }) as HTMLInputElement;
@@ -235,6 +240,8 @@ describe("Save as .mslab file", () => {
         osm: true,
       },
     });
+
+    expect((await screen.findByRole("alert")).textContent).toBe("Not saved: not now");
 
     // Without the downloaded data: every kind of it is left out.
     fireEvent.click(screen.getByRole("checkbox", { name: /Include downloaded data/ }));

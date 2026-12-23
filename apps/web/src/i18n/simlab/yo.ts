@@ -19,6 +19,17 @@ export const simlabYo: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Agbára gbígbà, {period}",
   "simlab.step.road": "Ìkún òpópónà, {peak}",
   "simlab.step.ridership": "Iye awọn arinrin-ajo",
+  "simlab.step.ferry": "Ọkọ̀ ojú omi, {period}",
+  "simlab.ferry.roundTrip": "Ìrìn yíká pípé",
+  "simlab.ferry.trips": "Ìrìn {n} nínú àkókò",
+  "simlab.ferry.vessels": "Ọkọ̀ ojú omi",
+  "simlab.ferry.berthWaits": "Ìdúró fún ibùdó",
+  "simlab.ferry.berthWaitsHint": "fún ìdánwò kọ̀ọ̀kan, ìṣẹ́jú {min} lápapọ̀",
+  "simlab.ferry.pierWaits": "{pier}: ìdúró {waits} fún ìdánwò kọ̀ọ̀kan, ìṣẹ́jú {min} lápapọ̀ (ibùdó: {berths}).",
+  "simlab.ferry.left":
+    "Lẹ́yìn àkókò náà, àwọn ọkọ̀ ṣì ń pẹ́ ìṣẹ́jú {min} ní àpapọ̀: ìdúró ní òpin kúrú jù láti fi dé.",
+  "simlab.ferry.method":
+    "A ṣe ọ̀nà ọkọ̀ ojú omi kọ̀ọ̀kan ní ìgbà {runs} pẹ̀lú ìṣíkúrò tí ó pẹ́ ti ìdánwò ojú irin; ìṣíkúrò tí ó pẹ́ ju {late} lọ ni a kà sí pípẹ́. Ọkọ̀ ń dúró síta nígbà tí gbogbo ibùdó bá kún. Àwọn ọ̀nà tí ó pín èbúté kan ní ibùdó rẹ̀ lọ́kọ̀ọ̀kan.",
   "simlab.ridership.full":
     "Irin-ajo {trips} lojoojumọ, {transit} ninu wọn nipasẹ ọkọ irinna gbogbo eniyan (agbegbe {zones}).",
   "simlab.ridership.quick":
@@ -31,6 +42,8 @@ export const simlabYo: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Tẹ̀síwájú",
   "simlab.saved": "Àwọn ìṣàfarawé tí a tọ́jú",
   "simlab.none": "Kò tíì sí ìṣàfarawé tí a tọ́jú.",
+  "simlab.tag": "Ìṣẹ̀lẹ̀: {name}",
+  "simlab.tagHidden": "Máàpù kò lè yí padà sí ìṣẹ̀lẹ̀ ìṣiṣẹ́ yìí, {name}: a ti fi pamọ́ tàbí pa á rẹ́.",
   "simlab.status.paused": "A dá dúró díẹ̀",
   "simlab.stopFirst": "Kọ́kọ́ dá a dúró",
   "simlab.replay": "Àtúnwò",

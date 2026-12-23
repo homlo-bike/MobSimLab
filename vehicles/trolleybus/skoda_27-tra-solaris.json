@@ -43,6 +43,16 @@
       "imhd-sk-skoda-27-tr-solaris-27-tra-vehicle-type"
     ]
   },
+  "weightEmpty": {
+    "value": 18.31,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-27-tr-solaris-imhd-sk-presov"
+    ],
+    "rationale": "Sibling fleet. Prešov's Škoda 27 TrA0 Solaris (2023–24, New Urbino 18 body, 250 kW, 2× Škoda TBS 5.1-17 traction batteries, 51 kWh, 12 km range) is the same generation and configuration as Bratislava's 27 TrA, which also has a 12 km range. imhd.sk gives no weight for the Bratislava batch. For comparison, the Škoda 2023 product sheet for the 27Tr without traction batteries gives a curb weight of 16 750 kg ±3 %."
+  },
   "floorHeight": {
     "value": 320,
     "unit": "mm",
@@ -97,6 +107,16 @@
       "rationale": "Wheelbases 5 900 / 6 000 mm on an 18 250 mm body, the Solaris Urbino 18 body whose data sheet gives a 2.70 m front overhang. The joint positions (where the body sections meet) are not on the sheet; they are read off the reviewed side view."
     }
   },
+  "turningCircle": {
+    "value": 22.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "skoda-group-trolejbus-skoda-27tr-nizkopodlazni-produ"
+    ],
+    "rationale": "The Škoda 2023 27Tr product sheet (current generation, 250 kW, New Urbino body) gives 'Vnější obrysový poloměr 22 800 mm' and 'Vnitřní obrysový poloměr 8 000 mm'. The label says 'radius', but 22.8 m is physically the diameter for an 18 m bus. The older 26TR/27TR sheets label the same row in English as 'Outer turning circle diameter', and the Škoda 24 m page gives an 11 398 mm radius, i.e. 22.8 m diameter, saying it is 'similar' to the 18 m. 'Obrysový' (outer contour) means wall-to-wall. The older 27Tr sheet (Solaris Urbino III body) gives 23 000 mm."
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -146,6 +166,16 @@
     "sources": [
       "imhd-sk-skoda-27-tr-solaris-27-tra-vehicle-type"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-27-tr-solaris-27-tra-vehicle-type"
+    ],
+    "rationale": "imhd.sk (Bratislava) names one area for a pram, a wheelchair and a bicycle opposite and next to door 2. The count of 1 is read from the singular 'invalidný vozík', and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,

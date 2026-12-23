@@ -42,6 +42,16 @@
       "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
     ]
   },
+  "weightEmpty": {
+    "value": 13.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
+    ],
+    "rationale": "Given as approximately 13,200 kg by the fleet database for DPB vehicles 2601-2604. No Solaris figure found: the UITP 2019 and Transexpo 2021 sheets (read directly) give only the gross mass, 19,200 kg."
+  },
   "weightLoaded": {
     "value": 18.745,
     "unit": "t",
@@ -98,6 +108,20 @@
       "rationale": "The Urbino 12 hydrogen uses the Urbino 12 body; front overhang 2 700 mm and wheelbase 5 900 mm as on the Urbino 12 electric data sheet (the hydrogen sheet is not reachable from this environment)."
     }
   },
+  "turningCircle": {
+    "value": 21.6,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses, minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure 12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845 m, MAN Lion's City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m, Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x 12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m, basis not stated) are left out.",
+    "low": 19.1,
+    "central": 21.6,
+    "high": 24.2,
+    "distribution": "triangular"
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -152,6 +176,16 @@
     "sources": [
       "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-solaris-urbino-12-hydrogen-vehicle-type"
+    ],
+    "rationale": "One space for a pram, wheelchair and bicycle opposite door 2, with a manual Hübner ramp and kneeling."
   },
   "topSpeed": {
     "value": 65,

@@ -80,6 +80,8 @@ export const commentsTr = {
   "comments.group.street": "Sokaklar",
   "comments.kind.junction": "Kavşak",
   "comments.group.junction": "Kavşaklar",
+  "comments.kind.simulation-run": "Simülasyon",
+  "comments.group.simulation-run": "Simülasyonlar",
   "comments.pin.new": "Yeni yorum iğnesi",
   "comments.pin.close": "Kapat",
   "comments.pin.add": "Yorum iğnesi ekle",

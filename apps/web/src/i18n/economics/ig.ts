@@ -311,8 +311,6 @@ export const economicsIg = {
   "dem.title": "Ụdị ọchịchọ",
   "dem.zones": "Mpaghara",
   "dem.loading": "Na-ebu data mpaghara… {pct}%",
-  "dem.run": "Ịgba",
-  "dem.starting": "Na-amalite…",
   "dem.stop": "Kwụsị",
   "dem.data.failed": "Tile ụlọ {count} enweghị ike ibu.",
   "dem.status.streets": "Na-ebu okporo ụzọ: {done}/{of}…",
@@ -342,14 +340,14 @@ export const economicsIg = {
   "dem.col.peak": "Ibu elu kwa awa",
   "dem.col.busiest": "Ibu kwa ụbọchị kacha",
   "dem.busiestStops": "Ọdụ kacha jupụta",
-  "dem.rid.label": "Ndị njem ọrụ",
-  "dem.rid.title": "Ndị njem ọrụ",
-  "dem.rid.used": "Ịbanye nke ịgba a bụ ndị njem ọrụ n'ime tebụl niile.",
-  "dem.rid.other": "Ịgba ọzọ na-ekpebi ndị njem ọrụ.",
-  "dem.rid.formula": "Ndị njem si na atụmatụ usoro. Jiri ịgba a kama?",
   "dem.rid.typedFirst": "Ịbanye e dere na nnwale sistemụ ka na-adị mbụ.",
-  "dem.rid.back": "Jiri atụmatụ usoro",
-  "dem.rid.use": "Jiri ịgba a",
+  "dem.status.simulation": "Ịme ka ọ dị ka nke {when}.",
+  "dem.rid.simulation":
+    "Ndị njem a si na ịme ka ọ dị ka zuru ezu ikpeazụ, ha bụkwa ọnụ ọgụgụ ndị njem nke ọrụ a na tebụl niile.",
+  "dem.rid.none":
+    'Ọnụ ọgụgụ ndị njem si na atụmatụ usoro ruo mgbe ịme ka ọ dị ka zuru ezu gbara na "Ọnụ ọgụgụ ndị njem".',
+  "dem.rid.latest": "Laghachi na ịme ka ọ dị ka",
+  "dem.rid.earlier": "Ịgba ọchịchọ gara aga, maka ntụaka naanị: ọ naghị esetị ọnụ ọgụgụ ndị njem nke ọrụ a.",
   "dem.csv.bad":
     "Agafere ahịrị {rows}: nke ọ bụla chọrọ ahịrị ma ọ bụ ebe nkwụsị, id ma ọ bụ aha, na ịbanye.",
   "dem.csv.badMore":

@@ -39,6 +39,16 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
   },
+  "weightEmpty": {
+    "value": 13.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-yutong-ic-series-2026-high-standard-batt"
+    ],
+    "rationale": "Curb weight 13,200 kg from Yutong IC Series 2026 brochure (IC12E column/text)."
+  },
   "weightLoaded": {
     "value": 19.5,
     "unit": "t",
@@ -47,6 +57,20 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
+  },
+  "floorHeight": {
+    "value": 345,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 345,
+    "high": 370,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -95,6 +119,16 @@
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
   },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
+    ],
+    "rationale": "The 2026 brochure lists \"Passenger door 1-2\" (one or two doors by order). The two-door layout of the side view (door 1 in the front overhang, door 2 ahead of the rear axle), checked against the maker's photos, is taken."
+  },
   "seats": {
     "value": 61,
     "unit": "count",
@@ -139,6 +173,20 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -147,6 +195,16 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
+  },
+  "power": {
+    "value": 215,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
+    ],
+    "rationale": "Standard motor rated/peak 215/350 kW; optional 250/350 kW."
   },
   "energySource": {
     "value": "battery",
@@ -176,6 +234,11 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit",
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
   },
   "schematic": {
     "file": "vehicles/_schematics/yutong_ic12e.svg",

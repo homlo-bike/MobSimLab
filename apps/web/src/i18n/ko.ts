@@ -36,6 +36,7 @@ import { otherProjectsKo } from "./other-projects/ko";
 import { storyKo } from "./story/ko";
 import { layoutKo } from "./layout/ko";
 import { simlabKo } from "./simlab/ko";
+import { replayVehicleKo } from "./replay-vehicle/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -188,6 +189,8 @@ export const ko: Messages = {
   "home.emptyCreate": "프로젝트를 만들어 노선을 그리고 검증을 시작하세요.",
   "home.emptyViewer": "나와 공유된 프로젝트가 여기에 표시됩니다.",
   "home.duplicated": "사본을 만들었습니다: {name}",
+  "home.copying": "{name} 복사 중…",
+  "home.copyFailed": "{name}을(를) 복사하지 못했습니다: {reason}",
   "home.archivedNotice": "{name}을(를) 보관했습니다. '보관됨'에서 찾을 수 있습니다.",
   "home.deletedNotice": "{name}을(를) 휴지통으로 옮겼습니다.",
 
@@ -280,6 +283,9 @@ export const ko: Messages = {
   "project.publicNote": "공개 프로젝트. 지도 데이터 © OpenStreetMap 기여자, ODbL.",
   "project.notFound": "프로젝트를 찾을 수 없습니다",
   "project.notFoundHint": "삭제되었거나 더 이상 접근 권한이 없을 수 있습니다.",
+  "create.phone.title": "더 큰 화면이 필요합니다",
+  "create.phone.hint":
+    "휴대폰에서는 그리기와 편집을 사용할 수 없습니다. 만들기를 사용하려면 태블릿이나 컴퓨터에서 이 프로젝트를 여세요.",
   "project.toHome": "프로젝트로 돌아가기",
 
   "save.saved": "저장됨",
@@ -289,6 +295,9 @@ export const ko: Messages = {
   "session.staleToken":
     "이 페이지가 열려 있는 동안 서버가 다시 시작되어 변경 사항이 더 이상 저장되지 않습니다. 계속 작업하려면 페이지를 새로 고치세요.",
   "session.reload": "페이지 새로 고침",
+  "update.ready":
+    "이 페이지가 열려 있는 동안 MobSimLab이 업데이트되었습니다. 새 버전을 쓰려면 페이지를 새로 고치세요.",
+  "update.later": "나중에",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "내가 {drawing}을(를) 변경하는 동안 {who}이(가) 저장했습니다. 어느 쪽을 유지할까요?",
   "save.someone": "다른 사용자",
@@ -330,7 +339,7 @@ export const ko: Messages = {
   "create.noArea":
     "아직 연구 지역이 없습니다. 경로 탐색과 승객 추정을 위해 먼저 OpenStreetMap에서 도로와 인구를 가져오세요.",
   "create.setArea": "GIS에서 지역 설정",
-  "create.chooseFirst": "도로 노선 또는 철도 노선을 선택해 시작하세요.",
+  "create.chooseFirst": "그릴 대상을 선택해 시작하세요.",
   "create.readOnlyTitle": "보기 전용",
   "create.readOnly":
     "이 프로젝트를 볼 수는 있지만 변경할 수는 없습니다. 소유자에게 편집자 역할을 요청하세요.",
@@ -667,6 +676,7 @@ export const ko: Messages = {
   ...storyKo,
   ...layoutKo,
   ...simlabKo,
+  ...replayVehicleKo,
   ...demandSimpleKo,
   ...scenariosUiKo,
   ...prefsPagesKo,

@@ -43,7 +43,13 @@ from catalogue import MODE_FOLDERS, core_gaps  # noqa: E402
 from side_view import MAY_FACE_RIGHT_MODES, ROAD_MODES, compare, read_side_view  # noqa: E402
 
 SUPPLY_SYSTEMS = "assumptions/supply-systems.yaml"
-REGISTERS = ("vehicles/_sources/sources.yaml", "assumptions/sources.yaml")
+# sources.yaml is rewritten by convert.py; hand-written vehicles (ferries, cable cars) keep theirs in
+# hand-written.yaml.
+REGISTERS = (
+    "vehicles/_sources/sources.yaml",
+    "vehicles/_sources/hand-written.yaml",
+    "assumptions/sources.yaml",
+)
 SOURCE_KEYS = {"id", "title", "publisher", "url", "licence", "access", "retrieved", "checked_via"}
 FILE_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*_[a-z0-9]+(-[a-z0-9]+)*\.json$")
 
@@ -136,7 +142,7 @@ def load_sources(root: Path) -> tuple[set[str], list[str]]:
             missing = SOURCE_KEYS - entry.keys()
             if missing:
                 problems.append(f"{rel}: {entry.get('id')}: missing {sorted(missing)}")
-            if entry.get("id") in ids and rel == REGISTERS[0]:
+            if entry.get("id") in ids and rel != REGISTERS[-1]:
                 problems.append(f"{rel}: duplicate id {entry['id']}")
             ids.add(entry.get("id"))
     return ids, problems

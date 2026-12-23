@@ -36,6 +36,7 @@ import { otherProjectsUr } from "./other-projects/ur";
 import { storyUr } from "./story/ur";
 import { layoutUr } from "./layout/ur";
 import { simlabUr } from "./simlab/ur";
+import { replayVehicleUr } from "./replay-vehicle/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const ur: Messages = {
   "home.emptyCreate": "لائنیں بنانا اور انہیں جانچنا شروع کرنے کے لیے ایک منصوبہ بنائیں۔",
   "home.emptyViewer": "آپ کے ساتھ شیئر کیے گئے منصوبے یہاں دکھائی دیں گے۔",
   "home.duplicated": "نقل بنائی گئی: {name}",
+  "home.copying": "{name} کی نقل بن رہی ہے…",
+  "home.copyFailed": "{name} کی نقل نہیں بن سکی: {reason}",
   "home.archivedNotice": "{name} محفوظ کر دیا گیا۔ اسے محفوظ شدہ میں تلاش کریں۔",
   "home.deletedNotice": "{name} کوڑے دان میں منتقل کر دیا گیا۔",
 
@@ -284,6 +287,9 @@ export const ur: Messages = {
   "project.publicNote": "عوامی منصوبہ۔ نقشے کا ڈیٹا © OpenStreetMap کے معاونین، ODbL۔",
   "project.notFound": "منصوبہ نہیں ملا",
   "project.notFoundHint": "ہو سکتا ہے یہ حذف ہو گیا ہو، یا اب آپ کو اس تک رسائی نہ ہو۔",
+  "create.phone.title": "بڑی اسکرین درکار ہے",
+  "create.phone.hint":
+    "فون پر ڈرائنگ اور ترمیم دستیاب نہیں ہیں۔ «بنائیں» استعمال کرنے کے لیے یہ پروجیکٹ ٹیبلیٹ یا کمپیوٹر پر کھولیں۔",
   "project.toHome": "منصوبوں پر واپس",
 
   "save.saved": "محفوظ ہو گیا",
@@ -293,6 +299,9 @@ export const ur: Messages = {
   "session.staleToken":
     "آپ کی تبدیلیاں اب محفوظ نہیں ہو رہیں کیونکہ یہ صفحہ کھلا ہونے کے دوران سرور دوبارہ شروع ہوا۔ کام جاری رکھنے کے لیے صفحہ دوبارہ لوڈ کریں۔",
   "session.reload": "صفحہ دوبارہ لوڈ کریں",
+  "update.ready":
+    "یہ صفحہ کھلا ہونے کے دوران MobSimLab اپ ڈیٹ ہو گیا۔ نیا ورژن استعمال کرنے کے لیے صفحہ دوبارہ لوڈ کریں۔",
+  "update.later": "بعد میں",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} نے {drawing} محفوظ کر دیا جب آپ اسے بدل رہے تھے۔ منصوبہ کون سا رکھے؟",
   "save.someone": "کسی اور",
@@ -334,7 +343,7 @@ export const ur: Messages = {
   "create.noArea":
     "ابھی کوئی مطالعہ کا علاقہ نہیں۔ راستے بنانے اور مسافروں کے اندازوں کے لیے پہلے OpenStreetMap سے سڑکیں اور آبادی درآمد کریں۔",
   "create.setArea": "GIS میں علاقہ مقرر کریں",
-  "create.chooseFirst": "شروع کرنے کے لیے سڑک کا راستہ یا ریل کا راستہ چنیں۔",
+  "create.chooseFirst": "شروع کرنے کے لیے چنیں کہ کیا بنانا ہے۔",
   "create.readOnlyTitle": "صرف دیکھنے کے لیے",
   "create.readOnly": "آپ یہ منصوبہ دیکھ سکتے ہیں لیکن بدل نہیں سکتے۔ مالک سے مدیر کی رسائی مانگیں۔",
 
@@ -679,6 +688,7 @@ export const ur: Messages = {
   ...storyUr,
   ...layoutUr,
   ...simlabUr,
+  ...replayVehicleUr,
   ...demandSimpleUr,
   ...scenariosUiUr,
   ...prefsPagesUr,

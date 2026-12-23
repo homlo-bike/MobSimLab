@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-78c8-a7c1-a87255da9120",
+  "legacyId": "belkommunmash-aksm-321",
+  "name": "Belkommunmash AKSM-321 (12 m low-floor, 3 doors)",
+  "manufacturer": "Belkommunmash",
+  "builder": "Belkommunmash",
+  "model": "AKSM-321",
+  "variant": "12 m low-floor, 3 doors",
+  "family": "AKSM",
+  "manufacturerCountry": "Belarus",
+  "type": "trolleybus",
+  "mode": "trolleybus",
+  "yearIntroduced": 1999,
+  "operators": [
+    "Minsktrans",
+    "Regia Transport Electric Chișinău",
+    "GSP Beograd",
+    "Mosgortrans"
+  ],
+  "length": {
+    "value": 12.307,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "width": {
+    "value": 2.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "height": {
+    "value": 3.666,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ru-aksm-321-321"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ru-aksm-321-321"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.307,
+          "wheels": [
+            2.75,
+            8.65
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "transphoto-org-reference-for-the-belkommunmash-aksm-321"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
+    }
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "seats": {
+    "value": 26,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "standingQuoted": {
+    "value": 89,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "standingArea": {
+    "value": 22.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ],
+    "rationale": "89 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 14.8,
+    "central": 22.2,
+    "high": 29.7,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 115,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "topSpeed": {
+    "value": 70,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "power": {
+    "value": 180,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "trolley-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-aksm-321-321"
+    ]
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/belkommunmash_aksm-321.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle from the kerb side, front at the right. Distinguishing features drawn: two-axle low-floor trolleybus with a continuous flush black glazing band; three double doors (2-2-2): door 1 in the front overhang right behind the windscreen, door 2 ahead of the rear wheel arch, door 3 just behind the rear axle; raked windscreen with a rounded roof corner; full-length roof fairing with the trolley-pole bases just behind the front axle and the poles lying back onto a rack over the rear end. Length, height and the 5,900 mm wheelbase from Russian Wikipedia. Estimated from angled photos of Gomel and Babruysk cars (about 0.3 to 0.5 m): the overhangs, door, window-pillar and roof positions. Assumed: the floor height at the doors (about 340 mm; the source only says 100 % low floor). The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://transphoto.org/city/62/",
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%9A%D0%A1%D0%9C-321",
+      "https://commons.wikimedia.org/wiki/File:Gomel_AKSM-321_trolleybus_1769_in_white_and_blue_livery_in_2016.jpg",
+      "https://commons.wikimedia.org/wiki/File:Babruysk_AKSM-321_trolleybus_155_in_2014.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Two-axle, 100 % low-floor 12 m trolleybus built by Belkommunmash (BKM Holding), Minsk, since 1999; 2,359 built by December 2019. Most went to Minsk (28 %), Chișinău (11 %), Moscow (9 %), Gomel, Saint Petersburg, Belgrade (83 in 2010), Mogilev, Kyiv and Kursk; also used in Kyrgyzstan. Door layout 2-2-2 (three double doors), wheelbase 5,900 mm, 0-50 km/h in 26 s. Total capacity 115 with 26 seats, so 89 standing. Traction motor 180 kW (Škoda ML 3450 or TDA-1). The source gives a working voltage of 550 V, so the catalogue uses the nearest supply system, 600 V DC. Empty weight not published in the source; the maker's site was under maintenance on 2026-12-23.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

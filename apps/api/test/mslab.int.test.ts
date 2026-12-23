@@ -49,6 +49,7 @@ describe("mslab project files", () => {
           }),
       post: (path: string, body: object = {}) => write(request(server).post(path)).send(body),
       put: (path: string, body: object) => write(request(server).put(path)).send(body),
+      delete: (path: string) => write(request(server).delete(path)),
       upload: (path: string, file: Buffer) =>
         write(request(server).post(path)).set("Content-Type", "application/octet-stream").send(file),
     };
@@ -436,7 +437,8 @@ describe("mslab project files", () => {
     try {
       const r = await su.query(
         `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, result, created_by, finished_at)
-         VALUES ($1, 'simulation', 'done', '{"network":{"kind":"none"}}', '{"rail":null}', '{"rail":null,"road":null}',
+         VALUES ($1, 'simulation', 'done', '{"network":{"kind":"none"},"tag":{"id":"default","name":"Phase 1"}}',
+                 '{"rail":null}', '{"rail":null,"road":null}',
                  '{"parts":["movement-weekday"]}', $2, now()) RETURNING id`,
         [source, browsers.alice!.id],
       );
@@ -448,6 +450,16 @@ describe("mslab project files", () => {
     } finally {
       await su.end();
     }
+    // A thread on the run comes with the run, on the run's new id.
+    expect(
+      (
+        await as("alice").post(`/api/projects/${source}/comments`, {
+          objectType: "simulation-run",
+          objectId: sim,
+          body: "Phase 1 run",
+        })
+      ).status,
+    ).toBe(201);
     const file = (await as("alice").download(`/api/projects/${source}/mslab?runs=true`)).body as Buffer;
     const inFile = readZip(file, {
       zipBytes: 1e9,
@@ -467,6 +479,28 @@ describe("mslab project files", () => {
       kind: string;
     }[];
     expect(runs.map((r) => r.kind)).toEqual(["simulation"]);
+    expect((runs[0] as { tag?: unknown }).tag).toEqual({ id: "default", name: "Phase 1" });
+    const threads = (await as("bob").get(`/api/projects/${id}/comments`)).body.comments as {
+      objectType: string;
+      objectId: string;
+    }[];
+    expect(threads.map((c) => [c.objectType, c.objectId])).toEqual([["simulation-run", runs[0]!.id]]);
+    // Without its run, a run's thread is left out.
+    const noRuns = (await as("alice").download(`/api/projects/${source}/mslab`)).body as Buffer;
+    const noRunsFiles = readZip(noRuns, {
+      zipBytes: 1e9,
+      entries: 1000,
+      fileBytes: 1e9,
+      totalBytes: 1e9,
+      maxRatio: 1e9,
+    });
+    // Not even in the file: its text and author's name stay out of a file without the run.
+    expect(noRunsFiles.get("collab/comments.json")).toBeUndefined();
+    const openedNoRuns = await as("bob").upload("/api/projects/import", noRuns);
+    expect(openedNoRuns.status).toBe(201);
+    expect(
+      (await as("bob").get(`/api/projects/${openedNoRuns.body.project.id}/comments`)).body.comments,
+    ).toEqual([]);
     const back = await as("bob").get(
       `/api/projects/${id}/simulation-runs/${runs[0]!.id}/parts/movement-weekday`,
     );
@@ -832,6 +866,40 @@ describe("mslab project files", () => {
     expect(JSON.parse(bare.get("manifest.json")!.toString()).formatVersion).toBe("1.5.0");
   });
 
+  it("carries every height of a project that holds many, in several reads", async () => {
+    // More than one read of the largest size (20,000 rows), so the keyset paging is crossed twice.
+    const su = await db.superuser();
+    try {
+      await su.query(
+        `WITH s AS (
+           INSERT INTO geo.shared_data (kind, key, body)
+           SELECT 'height', 'many/' || lpad(n::text, 6, '0'), convert_to(n::text, 'UTF8')
+           FROM generate_series(1, 45000) n RETURNING id, key)
+         INSERT INTO project.data_use (project_id, kind, key, shared_id) SELECT $1, 'height', key, id FROM s`,
+        [source],
+      );
+      const res = await as("alice").download(`/api/projects/${source}/mslab?liveTiles=false&osm=false`);
+      expect(res.status).toBe(200);
+      const files = readZip(res.body as Buffer, {
+        zipBytes: 1e9,
+        entries: 5000,
+        fileBytes: 1e9,
+        totalBytes: 1e9,
+        maxRatio: 1e9,
+      });
+      const keys = [...files.keys()]
+        .filter((n) => n.startsWith("fetched/live-height-"))
+        .flatMap((n) => (JSON.parse(files.get(n)!.toString()).entries as { key: string }[]).map((e) => e.key))
+        .filter((k) => k.startsWith("many/"));
+      expect(keys).toHaveLength(45000);
+      expect(new Set(keys).size).toBe(45000);
+    } finally {
+      await su.query("DELETE FROM project.data_use WHERE project_id = $1 AND key LIKE 'many/%'", [source]);
+      await su.query("DELETE FROM geo.shared_data WHERE kind = 'height' AND key LIKE 'many/%'");
+      await su.end();
+    }
+  });
+
   it("refuses files it cannot open, with a plain reason", async () => {
     const bad = await as("bob").upload("/api/projects/import", Buffer.from("hello"));
     expect(bad.status).toBe(400);
@@ -868,6 +936,64 @@ describe("mslab project files", () => {
     const failed = await outcome(bad.body.job as string);
     expect(failed).toMatchObject({ state: "failed", statusCode: 400 });
     expect(failed.message).toMatch(/^This file cannot be opened: the file is not a ZIP file/);
+  });
+
+  it("makes a file after answering when asked to, and hands it over once it is ready", async () => {
+    // Beirut test, bug 3: a save with map data took minutes and, when it failed, the app showed nothing.
+    const start = (sub: string, path = `/api/projects/${source}/mslab`) =>
+      as(sub).get(path).set("Prefer", "respond-async");
+    const outcome = async (sub: string, job: string) => {
+      for (let i = 0; i < 200; i++) {
+        const r = await as(sub).get(`/api/projects/${source}/mslab/jobs/${job}`);
+        expect(r.status).toBe(200);
+        if (r.body.state !== "running") return r.body as Record<string, unknown>;
+        await new Promise((ok) => setTimeout(ok, 100));
+      }
+      throw new Error("the save did not end");
+    };
+    const res = await start("alice");
+    expect(res.status).toBe(202);
+    const job = res.body.job as string;
+    // Another person's job is not found, nor the job under another project.
+    expect((await as("bob").get(`/api/projects/${source}/mslab/jobs/${job}`)).status).toBe(404);
+    const done = await outcome("alice", job);
+    expect(done).toMatchObject({ state: "done", fileName: expect.stringMatching(/\.mslab$/) });
+    expect((await as("bob").download(`/api/projects/${source}/mslab/jobs/${job}/file`)).status).toBe(404);
+    const file = await as("alice").download(`/api/projects/${source}/mslab/jobs/${job}/file`);
+    expect(file.status).toBe(200);
+    expect(file.headers["content-disposition"]).toMatch(/^attachment; filename=/);
+    expect((file.body as Buffer).length).toBe(done.bytes);
+    expect((file.body as Buffer).subarray(0, 2).toString()).toBe("PK");
+
+    // A save that cannot be made says why, as the plain request would have.
+    const refused = await start("bob");
+    expect(refused.status).toBe(202);
+    const failed = await outcome("bob", refused.body.job as string);
+    expect(failed).toMatchObject({ state: "failed", statusCode: 404 });
+
+    // Downloaded in full, the file is removed. The server lets go of it when the response has finished, which
+    // can be just after the client has read the last byte (CI, 2026-12-23), so this waits briefly for it.
+    let kept = 200;
+    for (let i = 0; i < 50 && kept !== 404; i++) {
+      kept = (await as("alice").get(`/api/projects/${source}/mslab/jobs/${job}`)).status;
+      if (kept !== 404) await new Promise((ok) => setTimeout(ok, 20));
+    }
+    expect(kept).toBe(404);
+
+    // Two saves of the same project (two tabs) both go on.
+    const first = (await start("alice")).body.job as string;
+    const second = await start("alice");
+    expect(second.status).toBe(202);
+    // Cancel: the save is no longer kept.
+    expect((await as("alice").delete(`/api/projects/${source}/mslab/jobs/${first}`)).status).toBe(204);
+    expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${first}`)).status).toBe(404);
+    expect(
+      (await as("bob").delete(`/api/projects/${source}/mslab/jobs/${second.body.job as string}`)).status,
+    ).toBe(404);
+    const third = await start("alice");
+    expect(third.status).toBe(202);
+    await outcome("alice", second.body.job as string);
+    await outcome("alice", third.body.job as string);
   });
 
   it("says how large a file it opens", async () => {

@@ -43,6 +43,20 @@
       "stadler-metro-glasgow-emu-strathclyde-partnershi"
     ]
   },
+  "weightEmpty": {
+    "value": 65.2,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38) times this vehicle's 39.51 m; the range uses the lowest and highest of them.",
+    "low": 54.7,
+    "central": 65.2,
+    "high": 78.0,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 695,
     "unit": "mm",
@@ -63,6 +77,46 @@
         "wp-glasgow-subway-rolling-stock"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.7,
+          "wheels": [
+            2.916,
+            9.926
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 7.375,
+          "wheels": [
+            5.069
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 7.375,
+          "wheels": [
+            2.306
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 11.7,
+          "wheels": [
+            1.774,
+            8.784
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-metro-glasgow-emu-strathclyde-partnershi"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article."
     }
   },
   "doorsPerSide": {
@@ -131,6 +185,20 @@
     ],
     "rationale": "104 seats plus 200 standing places."
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 58,
     "unit": "km/h",
@@ -193,6 +261,19 @@
       "stadler-metro-glasgow-emu-strathclyde-partnershi"
     ]
   },
+  "costRecords": [
+    {
+      "item": "17 driverless four-car Subway trains plus signalling, telecoms, control centre, depot works and platform screen doors",
+      "value": 200000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "Whole Stadler / Ansaldo STS consortium contract awarded by SPT in 2016; includes control systems, so the trains alone cost less (Hitachi/Ansaldo gives a total of GBP 203.2m with GBP 104.3m as Ansaldo STS's share).",
+      "sources": [
+        "stadler-rail-stadler-unveils-train-for-glasgow-subway"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
     "scope": "fleet",
@@ -203,16 +284,16 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Car lengths are estimated; the middle cars' single bogies are drawn at mid-car from the Bo'Bo'+2'+2'+Bo'Bo' axle arrangement. Review items 5, 6, 7 checked against text only (no photo could be opened).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn: very low small-profile body (2,642 mm) with a flat roof; cab ends with the roof curving down about 420 mm onto an almost upright face, the edge of the large full-width windscreen showing at the nose, and a small square cab-side window; four short cars (about 11.7, 7.4, 7.4 and 11.7 m) joined by open-gangway bellows; six 1,200 mm double doors per side, each leaf with a tall narrow window, and each door standing directly over a bogie (Bo'Bo' motor bogies under the doors of the end cars, a single 2' trailer bogie under the one door of each middle car); three large rounded windows between the doors of the end cars, two in each middle car; end panels dropping below the solebar at the gangways; collector shoes on the motor bogies and underframe boxes as on the sheet. Car, door, window, bogie and gangway positions are read off the side elevation in the Stadler data sheet (scaled to its 39,510 mm length; the sheet gives no individual dimensions for them), height 2,642 mm, floor 695 mm, 540 mm wheels and 1,650 mm bogie wheelbase from the same sheet. The catalogue has no livery for it, so the colours are the neutral fallback.",
     "references": [
-      "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
+      "https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf",
       "https://www.railwaygazette.com/innotrans/driverless-small-profile-metro-train-for-glasgow-presented/47234.article",
-      "https://stadlerrail.com/api/docs/x/3c2214052a/metro-glasgow-spt-en.pdf"
+      "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 2
+      "date": "2026-12-23",
+      "rounds": 1
     }
   },
   "notes": "Fully automatic, unattended small-profile train (17 units; in service from 11 December 2023). cars = 4 read from the axle arrangement Bo'Bo'+2'+2'+Bo'Bo' (derived). total = 104 seats + 200 standing at 6 persons/m² = 304 (derived; 6 tip-up seats not counted). tractionPowerKw is the maximum output at wheel (820 kW; continuous 520 kW). automationGrade GoA4 from the sheet's 'fully automatically, without drivers'. 600 V DC third rail; 1,220 mm gauge.",

@@ -52,13 +52,14 @@
     ]
   },
   "floorHeight": {
-    "value": 396,
+    "value": 356,
     "unit": "mm",
     "assumed": false,
     "basis": "cited",
     "sources": [
       "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
-    ]
+    ],
+    "rationale": "Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The platform check and the side view use the door threshold."
   },
   "consist": {
     "bidirectional": {
@@ -90,6 +91,26 @@
       "sources": [
         "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
       ]
+    },
+    "articulations": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
+      ],
+      "rationale": "Double-articulated, three sections on three trucks (Bo'+2'+Bo')."
+    },
+    "suspendedModules": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
+      ],
+      "rationale": "Each of the three sections sits on its own truck (Bo'+2'+Bo')."
     },
     "sections": {
       "value": [

@@ -196,6 +196,16 @@
       "wp-m5-amsterdam-metro"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "alstom-alstom-will-provide-23-metros-to-amsterd"
+    ],
+    "rationale": "Alstom states wheelchair facilities are installed in 2 multi-functional spaces per six-car trainset; one wheelchair place per space assumed from that wording."
+  },
   "topSpeed": {
     "value": 90,
     "unit": "km/h",
@@ -250,6 +260,19 @@
       "wp-m5-amsterdam-metro"
     ]
   },
+  "costRecords": [
+    {
+      "item": "23 six-car Metropolis metro trainsets (M5) for Amsterdam",
+      "value": 200000000,
+      "currency": "EUR",
+      "priceBaseYear": 2010,
+      "region": "Netherlands",
+      "note": "Whole order of 23 trainsets announced 19 Feb 2010, with options for further sets; not a per-train price. Trade press figure for the base contract; Alstom's own 2010 press release page did not show the amount in the fetched text.",
+      "sources": [
+        "railway-gazette-inte-amsterdam-orders-23-metro-trains"
+      ]
+    }
+  ],
   "livery": {
     "operator": "GVB (Amsterdam)",
     "primary": "#B5B8BB",
@@ -271,7 +294,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: red double doors with a window in each leaf, four per car side, the first right behind the cab; a tall glazing band between the doors over grey lower panels; a darker silver roof band above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; colours are the catalogue's approximate livery. No dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents and Railway Gazette. Alstom confirms eight doors per car (four per side) and open gangways.",
+    "note": "Drawn individually from photos used as reference. Distinguishing features drawn: double doors with a window in each leaf, four per car side (drawn in the spec door colour #3a4656; on the real train they are red), the first right behind the cab; a tall glazing band between the doors over plain lower panels in the body colour; the roof in roof-equipment grey above the cantrail; a flat, upright cab front with a black mask wrapping round the corner and a bumper below it; open gangways between the six cars; underframe equipment between the bogies and collector shoes. Door spacing, window sizes and the bogie positions are estimated from the photos; body colours are the catalogue's approximate livery. No dimensioned drawing found; searched Alstom (product sheet and press releases), GVB, TenderNed tender documents and Railway Gazette. Alstom confirms eight doors per car (four per side) and open gangways.",
     "references": [
       "https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam",
       "https://commons.wikimedia.org/wiki/File:GVB_-_M5,_107-108_%26_109-110,_line_53,_Venserpolder_(Amsterdam_Zuidoost).jpg",
@@ -282,8 +305,8 @@
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 1
+      "date": "2026-12-23",
+      "rounds": 2
     }
   },
   "notes": "Six-car M5 Metropolis (constructed 2011–2015, in service 24 June 2013). Capacity 174 seats + 786 standing = 960; standing density not stated. Power 16 × 200 kW = 3,200 kW. carLengthsM places the two 20.296 m end cars at the ends and the four 18.890 m intermediate cars between them (sum 116.15 m vs 116.2 m published). The order cost about €200 million according to the article, but no year is given, so no cost entry.",

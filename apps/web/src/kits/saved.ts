@@ -8,6 +8,8 @@ export interface SpanNoiseShape {
   mode: string;
   /** Ropeway system (the mode's context, such as `mgd` or `3s`). */
   system: string;
+  /** Catalogue cabin the line runs (vehicles/cable-car/), when the planner picked one. */
+  cabin_id?: string;
   /** Rope or train runs all the time (gondolas) or back and forth (aerial tramways, shuttles). */
   operation: "continuous" | "reversible";
   /** Seconds between departures in each direction. */
@@ -26,6 +28,8 @@ export interface WaterNoiseShape {
   mode: string;
   /** Vessel type (the mode's context, such as `monohull`). */
   vessel: string;
+  /** Catalogue vessel the line runs (vehicles/ferry/), when the planner picked one. */
+  vessel_id?: string;
   /** Seconds between departures in each direction. */
   headway_s: number;
   /** The legs one way, in calling order. */
@@ -79,4 +83,26 @@ export function lineToolId(key: string, toolIds: Iterable<string>): string | nul
   for (const id of toolIds)
     if (key === id || (key.startsWith(`${id}-`) && /^[0-9]+$/.test(key.slice(id.length + 1)))) return id;
   return null;
+}
+
+/**
+ * Purpose: the line of a saved plugin line for the journey planner, the schematic and the tables, with the
+ * ferry's way over the water and its layover from the noise shape saved with it, so its maps follow the legs
+ * rather than straight lines between piers (crossing the land at Beirut) and its round trip counts the layover
+ * as the editor does. Output: null when the line has fewer than two stops.
+ */
+export function pluginLineOf(saved: SavedPluginLine): PluginLineInput | null {
+  const line = saved.line;
+  const noise = saved.noise;
+  if (!line) return null;
+  if (noise?.kit !== "water-route") return line;
+  const fwd = line.directions[0] ?? [];
+  const out: PluginLineInput = { ...line };
+  if (noise.legs.length === fwd.length - 1 && noise.legs.every((l) => l.path.length >= 2))
+    out.legPaths = noise.legs.map((l) => l.path);
+  // The berths' time per round trip is the dwell at every call both ways plus the layover at the two ends.
+  const docked = noise.berths.reduce((a, b) => a + b.docked_s, 0);
+  const dwell = line.directions.reduce((a, d) => a + d.reduce((b, s) => b + s.dwell_s, 0), 0);
+  if (docked - dwell > 1e-6) out.layoverS = docked - dwell;
+  return out;
 }

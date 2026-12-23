@@ -30,6 +30,7 @@ import {
   type Layer,
   layerOf,
   linesAt,
+  onWater,
   type SchematicLine,
   type SchematicNetwork,
   transferS,
@@ -316,7 +317,15 @@ export function StripMap({
     [t("schematic.fact.speed"), speedKmh !== null ? t("schematic.kmh", { n: fmt(speedKmh) }) : none],
     [t("schematic.fact.stepFree"), t("schematic.ofTotal", { n: stepFree.length, total: stopNames.length })],
   ];
-  const width = Math.max(560, left * 2 + (n - 1) * step + 60);
+  const badgeW = Math.max(56, line.name.length * 11 + 24);
+  const heading = `${modeLabel(line.mode)} · ${net.stations[line.stops[0]!]!.name} – ${net.stations[line.stops[n - 1]!]!.name}`;
+  // Wide enough for the heading beside the badge (it was cut: "Ferry · Beirut – Zaitur", Beirut test), at about
+  // 0.6 of the 14 px text size a character.
+  const width = Math.max(
+    560,
+    left * 2 + (n - 1) * step + 60,
+    left / 2 + badgeW + 12 + heading.length * 8.4 + 24,
+  );
   const factW = 150;
   const factCols = Math.max(1, Math.floor((width - left) / factW));
   const factsTop = 74;
@@ -354,7 +363,9 @@ export function StripMap({
   const elevTop = stepTop + stepLines.length * 15 + 22;
   const chartLeft = left;
   const chartRight = left + (n - 1) * step; // as long as the band above
-  const chart = profile ? profileChart(profile, chartRight - chartLeft) : null;
+  // A ferry has no ground under it (it drew the land its straight lines crossed, Beirut test).
+  const water = onWater(line);
+  const chart = profile && !water ? profileChart(profile, chartRight - chartLeft) : null;
   const chartTop = elevTop + 30;
   const chartBottom = chartTop + (chart ? chart.reliefPx + SOIL_PX : 0);
   const px = (m: number) => chartLeft + m * (chart?.pxPerM ?? 0);
@@ -373,7 +384,6 @@ export function StripMap({
     (chart ? gradTop + 18 + (gradRow.includes(1) ? 2 : 1) * 26 : elevTop + 10) + 30 + notes.length * 17 + 20;
   const fg = textOn(line.color);
   const xOf = (k: number) => left + k * step;
-  const badgeW = Math.max(56, line.name.length * 11 + 24);
   const ground = chart && profile ? groundD(profile, px, py, chartBottom) : { line: "", area: "" };
   const pct = (v: number) =>
     t("schematic.percent", {
@@ -398,8 +408,7 @@ export function StripMap({
         {line.name}
       </text>
       <text x={left / 2 + badgeW + 12} y={42} fontSize={14} fill={MUTED}>
-        {modeLabel(line.mode)} · {net.stations[line.stops[0]!]!.name} –{" "}
-        {net.stations[line.stops[n - 1]!]!.name}
+        {heading}
       </text>
 
       {/* How the line runs. */}
@@ -580,11 +589,13 @@ export function StripMap({
 
       {/* The ground along the line. */}
       <text x={left / 2} y={elevTop} fontSize={10.5} fill={NOTE}>
-        {profile === null
-          ? t("schematic.row.elevationLoading")
-          : chart
-            ? t("schematic.row.profile", { step: PROFILE_STEP_M })
-            : t("schematic.row.elevationNone")}
+        {water
+          ? t("schematic.row.elevationWater")
+          : profile === null
+            ? t("schematic.row.elevationLoading")
+            : chart
+              ? t("schematic.row.profile", { step: PROFILE_STEP_M })
+              : t("schematic.row.elevationNone")}
       </text>
       {chart && profile && (
         <g aria-label={t("schematic.row.profile", { step: PROFILE_STEP_M })}>

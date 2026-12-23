@@ -322,27 +322,52 @@ pub fn transition_length(radius: f64, p: &ModeParams, embedded: bool) -> f64 {
 
 /// Purpose: the transition curve a track eases out of a curved station on: curvature from `k` (1/m, left
 /// positive) down to 0 over the transition length its radius needs, at most `max_len` (the lead it takes the
-/// place of), starting at `p` heading along `dir`.
-/// Output: samples from `p` (s from 0), or none when the anchor is straight or needs no transition.
+/// place of), starting at `p` heading along `dir`. With `arc` (a station placed on a curve, whose curve carries on
+/// past its end): first that many metres more of the station's own curve, then the transition over the rest of
+/// `max_len`, the curve's own transition as the station tool sized the lead.
+/// Output: samples from `p` (s from 0) with the length of the transition in them, or none when the anchor is
+/// straight or needs no transition.
 fn easing(
     p: P2,
     dir: P2,
     k: f64,
+    arc: Option<f64>,
     params: &ModeParams,
     embedded: bool,
     max_len: f64,
-) -> Vec<Sample> {
+) -> (Vec<Sample>, f64) {
     if k.abs() < 1e-6 {
-        return Vec::new();
+        return (Vec::new(), 0.0);
     }
-    let len = transition_length(1.0 / k.abs(), params, embedded).min(max_len);
-    if len < 1.0 {
-        return Vec::new();
+    let len = match arc {
+        Some(_) => f64::INFINITY,
+        None => transition_length(1.0 / k.abs(), params, embedded),
+    };
+    let arc = arc
+        .filter(|a| a.is_finite())
+        .map_or(0.0, |a| a.clamp(0.0, max_len.max(0.0)));
+    let len = len.min(max_len - arc);
+    let len = if len < 1.0 { 0.0 } else { len };
+    if len + arc < 1.0 {
+        return (Vec::new(), 0.0);
     }
-    let steps = (len / 0.5).ceil() as usize;
-    let ds = len / steps as f64;
     let h0 = dir.heading();
-    let heading = |s: f64| h0 + k * s - k * s * s / (2.0 * len);
+    // Heading and curvature at `s`: the arc, then the transition.
+    let heading = |s: f64| {
+        if s <= arc {
+            h0 + k * s
+        } else {
+            let x = s - arc;
+            h0 + k * arc + k * x - k * x * x / (2.0 * len)
+        }
+    };
+    let curvature = |s: f64| {
+        if s <= arc || len <= 0.0 {
+            k
+        } else {
+            k * (1.0 - (s - arc) / len)
+        }
+    };
     let mut out = vec![Sample {
         p,
         h: h0,
@@ -350,18 +375,30 @@ fn easing(
         s: 0.0,
     }];
     let mut at = p;
-    for i in 1..=steps {
-        let (s0, s1) = ((i - 1) as f64 * ds, i as f64 * ds);
-        // Midpoint rule: the chord of each half-metre step follows the heading at its middle.
-        at = at.add(P2::dir(heading((s0 + s1) / 2.0)).mul(ds));
-        out.push(Sample {
-            p: at,
-            h: heading(s1),
-            k: k * (1.0 - s1 / len),
-            s: s1,
-        });
+    // Each part in steps of at most half a metre, ending exactly where the arc ends.
+    for (from, to) in [(0.0, arc), (arc, arc + len)] {
+        if to - from < 1e-9 {
+            continue;
+        }
+        let steps = ((to - from) / 0.5).ceil() as usize;
+        let ds = (to - from) / steps as f64;
+        for i in 1..=steps {
+            let (s0, s1) = (from + (i - 1) as f64 * ds, from + i as f64 * ds);
+            // Midpoint rule: the chord of each half-metre step follows the heading at its middle.
+            at = at.add(P2::dir(heading((s0 + s1) / 2.0)).mul(ds));
+            out.push(Sample {
+                p: at,
+                h: heading(s1),
+                k: if len > 0.0 && i == steps && to > arc {
+                    0.0
+                } else {
+                    curvature(s1)
+                },
+                s: s1,
+            });
+        }
     }
-    out
+    (out, len)
 }
 
 struct Template {
@@ -459,6 +496,69 @@ fn external_distance(r: f64, ls: f64, d: f64) -> f64 {
         .fold(f64::INFINITY, f64::min)
 }
 
+/// Purpose: the straight leads out of the start anchor and into the end anchor, m, as asked (`start`, `end`)
+/// but no longer than the room ahead of them. A lead that reached past the point it leads to sent the
+/// track out beyond that point and back to it, drawn stretched far out of a station or a turnout, with its
+/// lead grip out there too (Homlo, 22 Dec 2026): a lead dragged too long, a point moved close to the
+/// station, or the design's shortest lead on a short track. Such a lead stops a metre short of the point;
+/// two leads with no point between them are shortened alike until neither reaches past the other (pure).
+fn straight_leads(
+    t: &Track,
+    a: &ResolvedAnchor,
+    e: Option<&ResolvedAnchor>,
+    start: f64,
+    end: f64,
+) -> (f64, f64) {
+    // How far ahead of an anchor, along its lead, a point lies (None without a lead there).
+    let ahead = |r: &ResolvedAnchor, q: P2| r.dir.map(|d| q.sub(r.p).dot(d));
+    let first = t.points.first().map(|q| P2::new(q.x, q.y));
+    let last = t.points.last().map(|q| P2::new(q.x, q.y));
+    // Room short of the point ahead: the lead stops a metre before it.
+    let cap = |lead: f64, room: Option<f64>| match room {
+        Some(room) if room > 2.0 && lead > room - 1.0 => room - 1.0,
+        _ => lead,
+    };
+    match (first, last) {
+        (Some(f), Some(l)) => (
+            cap(start, ahead(a, f)),
+            e.map_or(end, |e| cap(end, ahead(e, l))),
+        ),
+        _ => {
+            let Some(e) = e else {
+                return (start, end);
+            };
+            match (a.dir, e.dir) {
+                (Some(da), Some(de)) if ahead(a, e.p) > Some(2.0) && ahead(e, a.p) > Some(2.0) => {
+                    // Each lead's far point stays at least a metre ahead of the other's, seen from its own
+                    // anchor: both shortened by the same share until they do.
+                    let fits = |f: f64| {
+                        let ls = a.p.add(da.mul(start * f));
+                        let le = e.p.add(de.mul(end * f));
+                        le.sub(ls).dot(da) >= 1.0 && ls.sub(le).dot(de) >= 1.0
+                    };
+                    if fits(1.0) {
+                        return (start, end);
+                    }
+                    let (mut lo, mut hi) = (0.0, 1.0);
+                    for _ in 0..40 {
+                        let m = (lo + hi) / 2.0;
+                        if fits(m) {
+                            lo = m;
+                        } else {
+                            hi = m;
+                        }
+                    }
+                    ((start * lo).max(1.0), (end * lo).max(1.0))
+                }
+                _ => (
+                    cap(start, ahead(a, e.p)),
+                    cap(end, e.dir.and(ahead(e, a.p))),
+                ),
+            }
+        }
+    }
+}
+
 /// Purpose: fit the alignment and derive its tracks, levels and ramps.
 /// Output: the geometry with the fitting's own findings (radius, sharp turns, ramps).
 pub fn fit(inp: &FitInput) -> TrackGeo {
@@ -483,13 +583,24 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     // The easing is part of the lead, which is still measured from the station: the planner's leads and
     // the chainages along the track stay where they were. Storage tracks have no transitions, so none here.
     let storage = t.usage == TrackUse::Storage;
-    let ease_start = match a.dir {
-        Some(d) if !storage => easing(a.p, d, a.k, p, inp.embedded, t.lead_start_m - 1.0),
-        _ => Vec::new(),
+    let (arc_start, arc_end) = (t.station_curve_start_m, t.station_curve_end_m);
+    let (ease_start, ease_start_transition) = match a.dir {
+        Some(d) if !storage => easing(
+            a.p,
+            d,
+            a.k,
+            arc_start,
+            p,
+            inp.embedded,
+            t.lead_start_m - 1.0,
+        ),
+        _ => (Vec::new(), 0.0),
     };
-    let ease_end = match e_anchor.and_then(|e| e.dir.map(|d| (e, d))) {
-        Some((e, d)) if !storage => easing(e.p, d, e.k, p, inp.embedded, t.lead_end_m - 1.0),
-        _ => Vec::new(),
+    let (ease_end, ease_end_transition) = match e_anchor.and_then(|e| e.dir.map(|d| (e, d))) {
+        Some((e, d)) if !storage => {
+            easing(e.p, d, e.k, arc_end, p, inp.embedded, t.lead_end_m - 1.0)
+        }
+        _ => (Vec::new(), 0.0),
     };
     let ease_start_len = ease_start.last().map_or(0.0, |q| q.s);
     let ease_end_len = ease_end.last().map_or(0.0, |q| q.s);
@@ -502,9 +613,12 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             transition_length(1.0 / r.k.abs(), p, inp.embedded)
         }
     };
+    // Carrying on a station's curve, the track eases out on the transition its curve had: the planner's own.
     let ends_short = [
-        (ease_needed(&a) > ease_start_len + 0.5).then_some(a.p),
-        e_anchor.and_then(|e| (ease_needed(&e) > ease_end_len + 0.5).then_some(e.p)),
+        (arc_start.is_none() && ease_needed(&a) > ease_start_transition + 0.5).then_some(a.p),
+        e_anchor.and_then(|e| {
+            (arc_end.is_none() && ease_needed(&e) > ease_end_transition + 0.5).then_some(e.p)
+        }),
     ];
     for at in ends_short.into_iter().flatten() {
         let name = t.name.trim();
@@ -535,6 +649,13 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         }),
         (e, _) => e,
     };
+    let (lead_start, lead_end) = straight_leads(
+        t,
+        &a,
+        e_anchor.as_ref(),
+        (t.lead_start_m - ease_start_len).max(1.0),
+        (t.lead_end_m - ease_end_len).max(1.0),
+    );
     let mut verts = Vec::new();
     let mut radii: Vec<Option<f64>> = Vec::new();
     let mut kinds = Vec::new();
@@ -556,7 +677,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     );
     if let Some(d) = a.dir {
         push(
-            a.p.add(d.mul((t.lead_start_m - ease_start_len).max(1.0))),
+            a.p.add(d.mul(lead_start)),
             t.radius_start_m,
             VertexKind::LeadStart,
             first_level,
@@ -575,7 +696,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     if let Some(e) = e_anchor {
         if let Some(d) = e.dir {
             push(
-                e.p.add(d.mul((t.lead_end_m - ease_end_len).max(1.0))),
+                e.p.add(d.mul(lead_end)),
                 t.radius_end_m,
                 VertexKind::LeadEnd,
                 last_level,
@@ -746,32 +867,41 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     let mut curves = Vec::new();
     let mut vert_s = vec![0.0; n];
     // An easing is a curve of the track too: the speed profile and the switch checks see it.
-    let ease_curve = |ease: &[Sample], s0: f64, vertex: usize, kind: VertexKind, into: bool| {
-        let (first, last) = (ease.first()?, ease.last()?);
-        let radius = 1.0 / first.k.abs();
-        let cs = curve_speed(radius, p, inp.embedded);
-        let turn = first.k * last.s / 2.0;
-        Some(Curve {
-            vertex,
-            kind,
-            pi: None,
-            radius,
-            nominal_radius: radius,
-            transition: last.s,
-            s0,
-            s1: s0 + last.s,
-            start: if into { last.p } else { first.p },
-            heading: if into { last.h + PI } else { first.h },
-            deflection: if into { -turn } else { turn },
-            speed_kmh: cs.speed_kmh,
-            cant_mm: cs.cant_mm,
-            cant_deficiency_mm: cs.deficiency_mm,
-        })
-    };
+    // With the station's curve carried on before the transition, the easing turns by that much more.
+    let ease_curve =
+        |ease: &[Sample], transition: f64, s0: f64, vertex: usize, kind: VertexKind, into: bool| {
+            let (first, last) = (ease.first()?, ease.last()?);
+            let radius = 1.0 / first.k.abs();
+            let cs = curve_speed(radius, p, inp.embedded);
+            let turn = first.k * (last.s - transition / 2.0);
+            Some(Curve {
+                vertex,
+                kind,
+                pi: None,
+                radius,
+                nominal_radius: radius,
+                transition,
+                s0,
+                s1: s0 + last.s,
+                start: if into { last.p } else { first.p },
+                heading: if into { last.h + PI } else { first.h },
+                deflection: if into { -turn } else { turn },
+                speed_kmh: cs.speed_kmh,
+                cant_mm: cs.cant_mm,
+                cant_deficiency_mm: cs.deficiency_mm,
+            })
+        };
     if n > 0 {
         vert_s[0] = ease_start_len;
     }
-    curves.extend(ease_curve(&ease_start, 0.0, 0, VertexKind::Start, false));
+    curves.extend(ease_curve(
+        &ease_start,
+        ease_start_transition,
+        0.0,
+        0,
+        VertexKind::Start,
+        false,
+    ));
     for i in 1..n.saturating_sub(1) {
         let Some(v) = info[i].as_ref() else {
             straight(verts[i], &mut centre, &mut s, &mut cur);
@@ -875,6 +1005,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     let end_s = s;
     curves.extend(ease_curve(
         &ease_end,
+        ease_end_transition,
         s,
         n.saturating_sub(1),
         VertexKind::End,
@@ -1161,6 +1292,8 @@ mod tests {
             lead_end_m: 30.0,
             radius_start_m: None,
             radius_end_m: None,
+            station_curve_start_m: None,
+            station_curve_end_m: None,
             directions: vec![],
             mode: None,
             storage_role: None,
@@ -1196,6 +1329,122 @@ mod tests {
             keep_clear: &[],
             street_half_width: &[],
         })
+    }
+
+    fn anchored(x: f64, y: f64, dx: f64, dy: f64) -> ResolvedAnchor {
+        ResolvedAnchor {
+            dir: Some(P2::new(dx, dy)),
+            ..free(x, y)
+        }
+    }
+
+    fn fit_anchored(t: &Track, start: ResolvedAnchor, end: Option<ResolvedAnchor>) -> TrackGeo {
+        fit(&FitInput {
+            track: t,
+            start,
+            end,
+            params: defaults().mode(RailMode::Metro),
+            storage_radius: 190.0,
+            embedded: false,
+            keep_clear: &[],
+            street_half_width: &[],
+        })
+    }
+
+    fn pi(x: f64, y: f64) -> Pi {
+        Pi {
+            x,
+            y,
+            radius_m: None,
+            transition_m: None,
+            level: None,
+        }
+    }
+
+    #[test]
+    fn a_lead_past_the_next_point_stops_short_of_it() {
+        // Out of a station heading east, the first point 60 m ahead and off to the north: a 200 m lead used to
+        // run the track 140 m past the point and back to it (Homlo, 22 Dec 2026).
+        let mut t = track(vec![pi(60.0, 300.0)], 1);
+        t.lead_start_m = 200.0;
+        let g = fit_anchored(&t, anchored(0.0, 0.0, 1.0, 0.0), Some(free(60.0, 900.0)));
+        let lead = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        assert!((g.verts[lead].x - 59.0).abs() < 1e-9, "{:?}", g.verts[lead]);
+        assert!(
+            g.centre.iter().all(|q| q.p.x < 60.5),
+            "the track runs past the point"
+        );
+        assert!(g.length < 1000.0, "{}", g.length);
+    }
+
+    #[test]
+    fn a_lead_short_of_the_next_point_is_kept() {
+        let mut t = track(vec![pi(300.0, 300.0)], 1);
+        t.lead_start_m = 120.0;
+        let g = fit_anchored(&t, anchored(0.0, 0.0, 1.0, 0.0), Some(free(300.0, 900.0)));
+        let lead = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        assert!((g.verts[lead].x - 120.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn leads_facing_each_other_do_not_cross() {
+        // Two turnouts 40 m apart along one line, both leads 80 m: they crossed and the track went out and back.
+        let mut t = track(vec![], 1);
+        t.lead_start_m = 80.0;
+        t.lead_end_m = 80.0;
+        let g = fit_anchored(
+            &t,
+            anchored(0.0, 0.0, 1.0, 0.0),
+            Some(anchored(40.0, 4.0, -1.0, 0.0)),
+        );
+        let s = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        let e = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadEnd)
+            .unwrap();
+        assert!(
+            g.verts[e].x - g.verts[s].x >= 1.0 - 1e-6,
+            "{:?} {:?}",
+            g.verts[s],
+            g.verts[e]
+        );
+        assert!(g.length < 60.0, "{}", g.length);
+    }
+
+    #[test]
+    fn leads_of_an_s_bend_that_fit_are_kept() {
+        // Offset anchors whose leads do not reach past each other keep them (Syria, track 1082).
+        let mut t = track(vec![], 2);
+        t.lead_start_m = 128.0;
+        t.lead_end_m = 128.0;
+        let d = P2::new(0.77, 0.64).unit();
+        let g = fit_anchored(
+            &t,
+            anchored(0.0, 0.0, d.x, d.y),
+            Some({
+                let e = P2::new(-0.74, -0.67).unit();
+                anchored(317.0, 275.0, e.x, e.y)
+            }),
+        );
+        let s = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        assert!((g.verts[s].dist(P2::new(0.0, 0.0)) - 128.0).abs() < 1e-6);
     }
 
     #[test]

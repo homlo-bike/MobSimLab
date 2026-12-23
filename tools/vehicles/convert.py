@@ -48,21 +48,31 @@ MANUFACTURERS: list[tuple[str, str, str]] = [
     (r"Alexander Dennis", "Alexander Dennis", "alexander-dennis"),
     (r"Alstom", "Alstom", "alstom"),
     (r"Bombardier", "Bombardier", "bombardier"),
+    (r"Belkommunmash", "Belkommunmash", "belkommunmash"),
     (r"BYD", "BYD", "byd"),
     (r"CAF", "CAF", "caf"),
+    (r"ČKD Tatra", "ČKD Tatra", "ckd-tatra"),
     (r"CRRC", "CRRC", "crrc"),
+    (r"Deutsche Bundesbahn", "Deutsche Bundesbahn", "deutsche-bundesbahn"),
+    (r"Duewag", "Duewag", "duewag"),
     (r"Higer", "Higer", "higer"),
     (r"Hitachi", "Hitachi", "hitachi"),
     (r"Hyundai Rotem", "Hyundai Rotem", "hyundai-rotem"),
+    (r"Indian Railways", "Indian Railways", "indian-railways"),
+    (r"Integral Coach Factory", "ICF", "icf"),
     (r"Irizar", "Irizar", "irizar"),
     (r"Iveco", "Iveco", "iveco"),
     (r"Karsan", "Karsan", "karsan"),
     (r"Kawasaki", "Kawasaki", "kawasaki"),
     (r"King Long", "King Long", "king-long"),
     (r"Kinki Sharyo", "Kinki Sharyo", "kinki-sharyo"),
+    (r"Macosa", "Macosa", "macosa"),
     (r"MAN", "MAN", "man"),
     (r"Mercedes-Benz", "Mercedes-Benz", "mercedes-benz"),
+    (r"Metrovagonmash", "Metrovagonmash", "metrovagonmash"),
     (r"Motor Coach Industries", "MCI", "mci"),
+    (r"Niigata", "Niigata Tekkō", "niigata"),
+    (r"Nippon Sharyo", "Nippon Sharyo", "nippon-sharyo"),
     (r"Otokar", "Otokar", "otokar"),
     (r"PESA", "PESA", "pesa"),
     (r"Scania", "Scania", "scania"),
@@ -73,7 +83,10 @@ MANUFACTURERS: list[tuple[str, str, str]] = [
     (r"SOR", "SOR", "sor"),
     (r"Stadler", "Stadler", "stadler"),
     (r"Talgo", "Talgo", "talgo"),
+    (r"Tokyu Car", "Tokyu Car", "tokyu-car"),
+    (r"Trolza", "Trolza", "trolza"),
     (r"Van Hool", "Van Hool", "van-hool"),
+    (r"Volvo", "Volvo", "volvo"),
     (r"Vossloh", "Vossloh", "vossloh"),
     (r"Yutong", "Yutong", "yutong"),
 ]
@@ -203,6 +216,8 @@ PUBLISHER_PREFIX = {
     "Wikipedia": "wp",
     "Wikipedia (German)": "wp-de",
     "Wikipedia (Hungarian)": "wp-hu",
+    "Wikipedia (Japanese)": "wp-ja",
+    "Wikipedia (Russian)": "wp-ru",
     "Wikipédia (fr)": "wp-fr",
     "Chinese Wikipedia": "wp-zh",
 }
@@ -482,8 +497,8 @@ def convert(
                 "sources": [sid],
             }
         )
-    if costs:
-        rec["costRecords"] = costs
+    if costs or rec.get("costRecords"):
+        rec["costRecords"] = costs + rec.get("costRecords", [])
     if raw.get("livery"):
         lv = raw["livery"]
         sids = []
@@ -537,8 +552,9 @@ def load_yaml(text: str) -> Any:
 def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Register) -> None:
     """Apply looked-up values from additions.yaml; they replace imported values of the same field.
 
-    An entry with ``remove: true`` deletes the imported field instead (for an import value that no
-    source states, such as a total capacity copied from the seat count); it needs no source.
+    An entry for ``costRecords`` adds one published price (``value`` in the costRecords shape) after the
+    imported ones. An entry with ``remove: true`` deletes the imported field instead (for an import value
+    that no source states, such as a total capacity copied from the seat count); it needs no source.
     """
     for a in adds:
         if a.get("remove"):
@@ -552,6 +568,15 @@ def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Regist
             checked_via=a["source"].get("checked_via", "direct"),
             note=a["source"].get("note", "Looked up for the catalogue import, 2026-10-27."),
         )
+        if a["field"] == "costRecords":
+            # A published price: appended to the imported ones, in the costRecords shape. A price has no
+            # basis, range or rationale of its own (its note says what it covers), so refuse them rather
+            # than drop them.
+            extra = {"basis", "rationale", "low", "high", "unit"} & a.keys()
+            if extra:
+                raise ValueError(f"costRecords addition has {sorted(extra)}; put them in value.note")
+            rec.setdefault("costRecords", []).append({**a["value"], "sources": [sid]})
+            continue
         q = quantity(a["value"], a.get("unit"), a.get("basis", "cited"), [sid], a.get("rationale"))
         if "low" in a:
             q.update(low=a["low"], central=a["value"], high=a["high"], distribution="triangular")

@@ -70,7 +70,46 @@
       "sources": [
         "wp-siemens-mireo"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 24.86,
+          "wheels": [
+            5.4
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 19.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 24.86,
+          "wheels": [
+            19.46
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
+  },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
+    ],
+    "rationale": "Six entrance areas on each train, two double doors per car and side on the three-car set (German Wikipedia gives the same)."
   },
   "seats": {
     "value": 200,
@@ -107,6 +146,20 @@
     "low": 20.8,
     "central": 31.2,
     "high": 41.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "bicycleSpaces": {
@@ -172,6 +225,19 @@
       "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
     ]
   },
+  "costRecords": [
+    {
+      "item": "57 three-car Mireo EMUs (DB class 463) for S-Bahn Rhein-Neckar",
+      "value": 270000000,
+      "currency": "EUR",
+      "priceBaseYear": 2017,
+      "region": "Germany",
+      "note": "Approx. EUR 270 million invested by the transport authorities in the whole 57-train fleet (owned by SFBW, leased to DB Regio); order placed 2017; not a per-train price. Joint press information of DB, the Baden-Württemberg transport ministry, ZSPNV Süd, VRN and Siemens (\"rund 270 Millionen Euro\").",
+      "sources": [
+        "deutsche-bahn-ag-sie-s-bahn-rhein-neckar-neufahrzeuge-bringen"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",
@@ -182,13 +248,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Two doors per side per car are assumed from the six entrance areas per train; car lengths from the family's 26 m end and 19 m middle cars scaled to the train length; pantograph car assumed. Review items 4, 6, 7, 8 checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: the rounded Mireo nose with its raised cab hood stepping down to the roof, the row of tall roof fairings on all three cars (four boxes and a long run on car 1, one long fairing on the middle car, five on car 3) with small boxes by the joints, the lowered pantograph on the middle car next to car 3, double doors, the paired window in the middle car and Jacobs bogies under both joints. Car lengths, door, window, bogie, joint, fairing and pantograph positions, and the 3.57 m body roof, are scaled from the side view on the Siemens Mireo S-Bahn Rhein-Neckar data sheet against the 69,860 mm length; the roof equipment reaches the catalogue height of 4.208 m. Fairing heights other than the tallest, nose detail, underframe and the neutral colours are assumed.",
     "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf",
       "https://en.wikipedia.org/wiki/Siemens_Mireo"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "rounds": 2
     }
   },

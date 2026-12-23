@@ -1,0 +1,311 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7a25-895d-ebcdc1bc85ff",
+  "legacyId": "bombardier-art-mark-ii-2-car",
+  "name": "Bombardier ART Mark II (2nd generation, 2-car train)",
+  "manufacturer": "Bombardier",
+  "builder": "Bombardier Transportation",
+  "model": "ART Mark II",
+  "variant": "2nd generation, 2-car train",
+  "family": "Bombardier Advanced Rapid Transit / Innovia Metro",
+  "manufacturerCountry": "Canada",
+  "type": "light-metro",
+  "mode": "metro",
+  "yearIntroduced": 2009,
+  "operators": [
+    "British Columbia Rapid Transit Company (SkyTrain Expo and Millennium Lines)"
+  ],
+  "length": {
+    "value": 34.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ]
+  },
+  "width": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "bombardier-transport-environmental-product-declaration-innovi"
+    ],
+    "rationale": "The INNOVIA ART 200 EPD gives overall width 2,650 mm at seat height (2,500 mm at platform height); read only in a search-result extract because the EPD host is blocked. The extract ties the EPD to the Vancouver SkyTrain fleet but which Mark II batch it covers was not confirmed."
+  },
+  "height": {
+    "value": 3.47,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 12 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642); the range is the lowest and highest of them.",
+    "low": 2.642,
+    "central": 3.47,
+    "high": 3.8,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 57.3,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 8 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38) times this vehicle's 34.7 m; the range uses the lowest and highest of them.",
+    "low": 48.0,
+    "central": 57.3,
+    "high": 68.5,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1100,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1100,
+    "high": 1200,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "carLengths": {
+      "value": [
+        17.35,
+        17.35
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-skytrain-vancouver-rolling-stock"
+      ]
+    },
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-skytrain-vancouver-rolling-stock"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 17.2,
+          "wheels": [
+            3.4,
+            13.95
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.2,
+          "wheels": [
+            3.25,
+            13.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "railpictures-net-reference-for-the-bombardier-art-mark-ii"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
+    }
+  },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ],
+    "rationale": "No manufacturer or operator figure found; Wikipedia states Mark II trains have three doors per car (per side), so 3 x 2 cars = 6."
+  },
+  "seats": {
+    "value": 66,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "standingQuoted": {
+    "value": 198,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ],
+    "rationale": "Total 264 minus 66 seats."
+  },
+  "standingArea": {
+    "value": 49.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ],
+    "rationale": "198 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 33.0,
+    "central": 49.5,
+    "high": 66.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 264,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 80,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ]
+  },
+  "power": {
+    "value": 760,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set) 26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile, 4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle's 34.7 m; the range uses the lowest and highest of them.",
+    "low": 469,
+    "central": 760,
+    "high": 956,
+    "distribution": "triangular"
+  },
+  "maxAcceleration": {
+    "value": 1.17,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14)) 1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.",
+    "low": 0.9,
+    "central": 1.17,
+    "high": 1.35,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "third-rail",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "third-rail-650v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "translink-expo-line-power-rail-replacement-work"
+    ],
+    "rationale": "The Mark II cars run on the Expo and Millennium lines, whose power rail supplies about 650 V DC (TransLink); traction is by linear induction motors."
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-skytrain-vancouver-rolling-stock"
+    ]
+  },
+  "costRecords": [
+    {
+      "item": "Second-generation ART Mark II cars (order)",
+      "value": 113000000,
+      "currency": "CAD",
+      "priceBaseYear": 2006,
+      "region": "Vancouver, Canada",
+      "note": "Bid of $113 million for 34 second-generation Mark II cars (contract won November 2006), as reported by Wikipedia.",
+      "sources": [
+        "wp-skytrain-vancouver-rolling-stock"
+      ]
+    }
+  ],
+  "livery": {
+    "operator": "British Columbia Rapid Transit Company (TransLink)",
+    "primary": "#00539F",
+    "secondary": "#A7A9AC",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "translink-ca-british-columbia-rapid-transit-company-t"
+    ],
+    "rationale": "approximation of the blue and grey TransLink livery of the second-generation Mark II (first generation was white)"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock",
+    "scope": "fleet",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_art-mark-ii-2-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: the Mark II's rounded cab end with a large raked windscreen, a window behind the cab, three 2.0 m double doors per car side with a window between each pair and a narrow window at the inner end, a gangway between the married pair, small-wheeled steerable bogies with the linear induction motor between the wheelsets and a third-rail collector shoe on each bogie, and a flat roof with no pantograph, in the catalogue livery (blue body, grey stripe; the real second-generation livery has a dark grey upper body over blue, which the catalogue livery record does not have). Car lengths are from Wikipedia. No dimensioned drawing found; searched Bombardier and TransLink pages and the trade press (the Innovia ART 200 EPD, barp.ca and buzzer.translink.ca could not be opened from here). Estimates: door, window and bogie positions (bogie centres 3.4 m from the car ends) and the wheel size are taken from side photos of cars 309 and 323.",
+    "references": [
+      "https://www.railpictures.net/photo/34493/",
+      "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock",
+      "https://commons.wikimedia.org/wiki/File:Mark_II_Expo_Line_train,_March_2019.jpg",
+      "https://commons.wikimedia.org/wiki/Category:Vancouver_SkyTrain_Mk_II"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Linear-induction-motor light metro. Length and capacity per 2-car train from the SkyTrain configuration table (second-generation Mark II, 2009/2010); seated = 2 x 33 seats per car (derived). maxSpeedKmh is the 80 km/h stated for the Expo/Millennium Line ART fleet. Power is 650 V DC via a fourth-rail pair with LIM reaction rail; 650 V is not one of the project supply systems, so supplySystems is empty. Automated (driverless) operation; no GoA grade stated. Figures from Wikipedia (secondary).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

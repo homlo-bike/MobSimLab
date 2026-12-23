@@ -1,0 +1,270 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-73ae-afa7-2974f2b9c77c",
+  "legacyId": "macosa-renfe-592",
+  "name": "Macosa Renfe class 592 (592.0, 3-car)",
+  "manufacturer": "Macosa",
+  "builder": "Macosa and Ateinsa (MAN engines)",
+  "model": "Renfe class 592",
+  "variant": "592.0, 3-car",
+  "family": "Camello",
+  "manufacturerCountry": "Spain",
+  "type": "dmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 1981,
+  "operators": [
+    "Renfe",
+    "Comboios de Portugal (leased)"
+  ],
+  "length": {
+    "value": 70.214,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "width": {
+    "value": 2.86,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "height": {
+    "value": 3.965,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "weightEmpty": {
+    "value": 130.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "floorHeight": {
+    "value": 1200,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: no floor height is published. The 592 is a high-floor broad-gauge DMU of 1981 with steps at every door; photos show the floor about two steps above the lowest step. The range spans the high-floor coaches and units in the catalogue (Railjet 1,250 mm, Siemens class 185 1,247 mm) and older Iberian high-floor stock.",
+    "low": 1100,
+    "central": 1200,
+    "high": 1300,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-serie-592-de-renfe"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.08,
+          "wheels": [
+            3.7,
+            19.4
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.62,
+          "wheels": [
+            3.5,
+            19.1
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.08,
+          "wheels": [
+            3.68,
+            19.38
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-renfe-class-592"
+      ],
+      "rationale": "Car body lengths 23.08 m (motor) and 22.62 m (trailer) from English Wikipedia; the 1.434 m left over from the 70.214 m unit length is split between the two couplers. Bogie positions are not published; they were read off side photos (railpictures.net 564383 and Wikimedia Commons) against the car lengths and are good to about 0.5 m."
+    }
+  },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "seats": {
+    "value": 228,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-renfe-class-592"
+    ]
+  },
+  "standingQuoted": {
+    "value": 98,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. 326 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue, as for the class 185) x 70.214 m, minus 228 seats.",
+    "low": 87,
+    "central": 98,
+    "high": 152,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 24.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "98 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 16.3,
+    "central": 24.5,
+    "high": 32.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: as built in 1981-84 the units have steps at every door and no wheelchair space; some refurbished units may have gained one or two.",
+    "low": 0,
+    "central": 0,
+    "high": 2,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "power": {
+    "value": 840,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.45,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. The 592 has 840 kW for 130.4 t (6.4 kW/t), close to the RA3 (720 kW for 101.5 t, 7.1 kW/t, mean 0.37 m/s2 to 60 km/h) and below the Siemens class 185 (0.49) and Coradia LINT 41 (0.6) in the catalogue; the range is the lowest and highest of those three.",
+    "low": 0.37,
+    "central": 0.45,
+    "high": 0.6,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 1800,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-renfe-series-592"
+    ]
+  },
+  "trackGauge": {
+    "value": 1668,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ]
+  },
+  "livery": {
+    "operator": "Renfe Cercanías",
+    "primary": "#F2F2F2",
+    "secondary": "#D3202F",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-serie-592-de-renfe"
+    ],
+    "rationale": "approximation of the Cercanías livery: white body, red cab ends and red stripe"
+  },
+  "wikipedia": {
+    "url": "https://es.wikipedia.org/wiki/Serie_592_de_Renfe",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/macosa_renfe-592.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this unit. Distinguishing features drawn: flat, near-vertical cab ends with a rounded top corner, red cab end and a red stripe sweeping up into it, cab side window and cab door; a broad dark-grey roof hood with the camello humps: a louvred air-conditioning box over each door with a fairing about 4.5 m long; an exhaust outlet on each motor car; two narrow single-leaf plug doors per side on every car, splitting it into three saloons of three windows; steps below the doors; thin red line under the roof and the red and magenta stripe low on the side (Cercanias livery); Scharfenberg couplers. No dimensioned drawing found; searched Renfe, Via Libre, listadotren (blocked) and loco-info.com. Car lengths are published; door, window, hump and bogie positions were estimated from side photos (railpictures.net 564383 and Wikimedia Commons) and are good to about 0.5 m.",
+    "references": [
+      "https://loco-info.com/view.aspx?id=14548",
+      "https://www.railpictures.net/photo/564383/",
+      "https://es.wikipedia.org/wiki/Serie_592_de_Renfe",
+      "https://en.wikipedia.org/wiki/Renfe_Class_592",
+      "https://commons.wikimedia.org/wiki/File:J29_454_Bf_San_G%C3%A1briel,_9_592_010.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Original 592.0 three-car unit: two motor cars (23.08 m) and a trailer (22.62 m) that carries the auxiliary generator; 70.214 m over couplers. Four MAN engines, 840 kW in all, with Voith hydraulic transmission; 120 km/h (the rebuilt 592.2 has 940-1,000 kW and 140 km/h). Seats 228 as built; units refurbished for Cercanias have 200, Renfe's 2023 medium-distance fleet table gives 221, and the CP-leased units 196. Each car has two doors per side, which divide it into three saloons, with the roof air-conditioning housings (the 'humps' that give the 'camello' nickname) above the doors. Renfe leases units to Comboios de Portugal for the Porto-Vigo service.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

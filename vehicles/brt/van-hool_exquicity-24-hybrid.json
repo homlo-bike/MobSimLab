@@ -46,6 +46,20 @@
       "van-hool-nv-exqui-city-folder-2022"
     ]
   },
+  "weightEmpty": {
+    "value": 22.71,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at 18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle's 23.82 m; the range is the lowest and highest of them. The hybrid batteries and second joint probably put it near the top of the range.",
+    "low": 22.1,
+    "central": 22.71,
+    "high": 23.95,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 330,
     "unit": "mm",
@@ -187,6 +201,20 @@
       "urban-transport-maga-metz-a-third-line-for-the-mettis-brt-sys"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in articulated buses and trolleybuses among 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 1, Iveco Urbanway 18M 1, Otokar Kent C 18,75 1, Solaris Urbino 18 1, Yutong ZK6186HG 1, Škoda 27 Tr Solaris 1, Solaris Trollino 24 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 67.5,
     "unit": "km/h",
@@ -195,6 +223,20 @@
     "sources": [
       "wp-fr-van-hool-exquicity"
     ]
+  },
+  "power": {
+    "value": 274,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean power of articulated city buses and trolleybuses of 8 catalogue vehicles of the same type (Mercedes-Benz CapaCity 260, Iveco Urbanway 18M 265, MAN Lion's City 18 265, Otokar Kent C 18,75 270, Solaris Urbino 18 270, Yutong ZK6186HG 294, Škoda 27 Tr Solaris 250, Solaris Trollino 24 320); the range is the lowest and highest of them.",
+    "low": 250,
+    "central": 274,
+    "high": 320,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "diesel-hybrid",
@@ -207,6 +249,19 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "costRecords": [
+    {
+      "item": "vehicle",
+      "value": 855000,
+      "currency": "EUR",
+      "priceBaseYear": 2011,
+      "region": "Metz Métropole (Mettis), France",
+      "note": "27 vehicles. Price per vehicle excl. VAT (HT), from the 2011 award to Van Hool of 27 ExquiCity 24 hybrids (option for 9 more). Total for 27 ≈ 23.1 MEUR HT (computed, not published). Coverage beyond the vehicle (spares, training) is not stated.",
+      "sources": [
+        "avem-association-pou-27-bus-hybrides-van-hool-pour-metz-metro"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity",
     "scope": "family",

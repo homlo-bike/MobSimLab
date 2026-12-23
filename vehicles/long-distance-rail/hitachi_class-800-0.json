@@ -43,6 +43,20 @@
       "wp-british-rail-class-800"
     ]
   },
+  "floorHeight": {
+    "value": 1230,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 8 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 1250, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 1296, Stadler FLIRT ED160 (PKP Intercity 8-car) 1180, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1230,
+    "high": 1296,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 5,
@@ -156,6 +170,20 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 8 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 3, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 5, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412, XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car) 2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 5,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 200,
     "unit": "km/h",
@@ -164,6 +192,20 @@
     "sources": [
       "wp-british-rail-class-800"
     ]
+  },
+  "power": {
+    "value": 5026,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 13 catalogue long-distance and high-speed trains (Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 31.21, Siemens Venture (VIA Rail Corridor set: Charger SCV-42 + 4 coaches + cab car) 20.48, Stadler FLIRT ED160 (PKP Intercity 8-car) 19.62, CRRC CR400AF (8-car (4M4T)) 49.76, CRRC CR400AF-A (16-car (8M8T)) 50.24, CRRC CR400BF (8-car (4M4T)) 48.52, CRRC CRH380A (8-car (6M2T)) 47.29, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 48.51, Siemens ICE 4 (13-car (class 412, XXL)) 30.88, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 40.00, Siemens Velaro E (AVE S-103) (8-car) 44.00, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 29.70, Talgo AVRIL (Renfe class 106 (standard gauge)) 43.61) times this vehicle's 129.7 m; the range uses the lowest and highest of them.",
+    "low": 2545,
+    "central": 5026,
+    "high": 6516,
+    "distribution": "triangular"
   },
   "maxAcceleration": {
     "value": 0.7,
@@ -209,6 +251,19 @@
       "wp-british-rail-class-800"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Intercity Express Programme phase 1: 596 carriages (Class 800/801, GWR and ECML)",
+      "value": 4500000000,
+      "currency": "GBP",
+      "priceBaseYear": 2012,
+      "region": "United Kingdom",
+      "note": "DfT contract with Agility Trains (Hitachi/John Laing) of July 2012 to build 596 carriages for the IEP, covering both main lines and all unit types, under a long-term availability (lease and maintenance) arrangement; not a price for the 36 GWR Class 800/0 sets alone.",
+      "sources": [
+        "railway-technology-mtu-to-supply-250-diesel-powerpacks-for"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Great Western Railway",
     "primary": "#0B3D2E",

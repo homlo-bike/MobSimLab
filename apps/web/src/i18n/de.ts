@@ -36,6 +36,7 @@ import { otherProjectsDe } from "./other-projects/de";
 import { storyDe } from "./story/de";
 import { layoutDe } from "./layout/de";
 import { simlabDe } from "./simlab/de";
+import { replayVehicleDe } from "./replay-vehicle/de";
 import { streetPhotosDe } from "./street-photos/de";
 import { pluginAdminDe } from "./plugin-admin/de";
 import type { Messages } from "./en";
@@ -194,6 +195,8 @@ export const de: Messages = {
   "home.emptyCreate": "Legen Sie ein Projekt an, um Linien zu zeichnen und zu testen.",
   "home.emptyViewer": "Projekte, die mit Ihnen geteilt werden, erscheinen hier.",
   "home.duplicated": "Kopie erstellt: {name}",
+  "home.copying": "{name} wird kopiert…",
+  "home.copyFailed": "{name} konnte nicht kopiert werden: {reason}",
   "home.archivedNotice": "{name} archiviert. Sie finden es unter Archiviert.",
   "home.deletedNotice": "{name} in den Papierkorb verschoben.",
 
@@ -290,6 +293,9 @@ export const de: Messages = {
   "project.publicNote": "Öffentliches Projekt. Kartendaten © OpenStreetMap-Mitwirkende, ODbL.",
   "project.notFound": "Projekt nicht gefunden",
   "project.notFoundHint": "Es wurde vielleicht gelöscht, oder Sie haben keinen Zugriff mehr.",
+  "create.phone.title": "Größerer Bildschirm nötig",
+  "create.phone.hint":
+    "Zeichnen und Bearbeiten sind auf Telefonen nicht verfügbar. Öffnen Sie dieses Projekt auf einem Tablet oder Computer, um Erstellen zu nutzen.",
   "project.toHome": "Zurück zu den Projekten",
 
   "save.saved": "Gespeichert",
@@ -299,6 +305,9 @@ export const de: Messages = {
   "session.staleToken":
     "Ihre Änderungen werden nicht mehr gespeichert, weil der Server neu gestartet wurde, während diese Seite offen war. Laden Sie die Seite neu, um weiterzuarbeiten.",
   "session.reload": "Seite neu laden",
+  "update.ready":
+    "MobSimLab wurde aktualisiert, während diese Seite geöffnet war. Laden Sie die Seite neu, um die neue Version zu nutzen.",
+  "update.later": "Später",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} hat {drawing} gespeichert, während Sie daran gearbeitet haben. Welche Fassung soll das Projekt behalten?",
@@ -341,7 +350,7 @@ export const de: Messages = {
   "create.noArea":
     "Noch kein Untersuchungsgebiet. Importieren Sie zuerst Straßen und Bevölkerung aus OpenStreetMap für Routen und Fahrgastschätzungen.",
   "create.setArea": "Gebiet im GIS festlegen",
-  "create.chooseFirst": "Wählen Sie eine Straßen- oder Schienenlinie, um zu beginnen.",
+  "create.chooseFirst": "Wählen Sie, was Sie zeichnen möchten, um zu beginnen.",
   "create.readOnlyTitle": "Nur ansehen",
   "create.readOnly":
     "Sie können dieses Projekt ansehen, aber nicht ändern. Bitten Sie den Eigentümer um Bearbeitungszugriff.",
@@ -690,6 +699,7 @@ export const de: Messages = {
   ...storyDe,
   ...layoutDe,
   ...simlabDe,
+  ...replayVehicleDe,
   ...demandSimpleDe,
   ...scenariosUiDe,
   ...prefsPagesDe,

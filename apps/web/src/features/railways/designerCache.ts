@@ -315,6 +315,9 @@ export class CachedDesignerAway {
         () => undefined,
       ),
     );
+    // The caller hears of a failure of the calls before it through `out`; the kept chain is only awaited by a later
+    // call, which may never come, so its failure is not left as an unhandled rejection (phone crash, 23 Dec 2026).
+    this.caught.catch(() => undefined);
     return out.then((text) => {
       remember(key, text);
       return text;

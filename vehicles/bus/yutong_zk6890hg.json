@@ -31,13 +31,37 @@
     ]
   },
   "height": {
-    "value": 3.34,
+    "value": 3.14,
     "unit": "m",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "yutong-zk6890hg-9m-city-bus"
+      "qaztehna-yutong-zk6890hg-diesel"
+    ],
+    "rationale": "Height of the diesel bus. Yutong's 3340 mm is the CNG ZK6890HGQ measured to its roof gas-cylinder cover, which the diesel bus does not have."
+  },
+  "weightEmpty": {
+    "value": 9.1,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "qaztehna-yutong-zk6890hg-diesel"
     ]
+  },
+  "floorHeight": {
+    "value": 330,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-bus-co-ltd-yutong-zk6890hgq-brochure-january-2022-e"
+    ],
+    "rationale": "Not published as a floor height. The maker gives the first step at the doors as low as 250 mm with kneeling; kneeling lowers a city bus by about 70-80 mm, so about 330 mm is taken unkneeled.",
+    "low": 300,
+    "central": 330,
+    "high": 380,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -59,7 +83,49 @@
         "yutong-zk6890hg-9m-city-bus"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 8.94,
+          "wheels": [
+            2.0,
+            6.35
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-bus-co-ltd-yutong-zk6890hgq-brochure-january-2022-e"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6890hg-dizel/?lang=en, https://en.yutong.com/products/ZK6890HG.shtml."
     }
+  },
+  "turningCircle": {
+    "value": 17.6,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses, minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure 12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845 m, MAN Lion's City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m, Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x 8.94 m = 17.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m, basis not stated) are left out.",
+    "low": 15.1,
+    "central": 17.6,
+    "high": 20.2,
+    "distribution": "triangular"
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "qaztehna-yutong-zk6890hg-diesel"
+    ],
+    "rationale": "Door 1 in the front overhang; door 2, with a 1400 mm opening, between the axles (positions from the maker's brochure photos)."
   },
   "seats": {
     "value": 22,
@@ -103,6 +169,16 @@
       "yutong-zk6890hg-9m-city-bus"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "qaztehna-yutong-zk6890hg-diesel"
+    ],
+    "rationale": "A wheelchair ramp is fitted, and the maker's seat plan of the same body shows one wheelchair area opposite door 2."
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",
@@ -117,6 +193,16 @@
     "high": 95,
     "distribution": "triangular"
   },
+  "power": {
+    "value": 144,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "qaztehna-yutong-zk6890hg-diesel"
+    ],
+    "rationale": "Yuchai YC4G200-50 diesel, Euro 5."
+  },
   "energySource": {
     "value": "diesel",
     "assumed": false,
@@ -124,6 +210,28 @@
     "sources": [
       "yutong-zk6890hg-9m-city-bus"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_zk6890hg.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 9 m midibus with axles at 2000 and 6350 mm; narrow double door 1 in the front overhang; wide double door 2 (1400 mm opening) just ahead of the rear wheel; flat front with rounded top corners and a glazed lower front corner beside door 1; window band with a long pane over the front wheel; roof air-conditioning unit over the middle (no gas cylinders: diesel); rear-corner engine louvres and exhaust. Overhangs and wheelbase from the dealer sheet for the diesel bus and the maker's ZK6890HGQ brochure; door and window positions read off the brochure photos against the published length. Livery assumed.",
+    "references": [
+      "https://en.yutong.com/res/res/2026/1/28/product/cpzl/2016325674423422976.pdf",
+      "https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6890hg-dizel/?lang=en",
+      "https://en.yutong.com/products/ZK6890HG.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Diesel city midibus, Euro V. 22+1 seats, 60 passengers; standing 38 is total minus seats. Maximum speed not published. Yutong's brochure for this model describes the CNG version (ZK6890HGQ, 9350 kg kerb, 600 l of roof gas cylinders), so it is not used for the diesel figures.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

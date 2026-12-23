@@ -324,8 +324,6 @@ export const economicsPl = {
   "dem.title": "Model popytu",
   "dem.zones": "Strefy",
   "dem.loading": "Wczytywanie danych stref… {pct}%",
-  "dem.run": "Obliczenie",
-  "dem.starting": "Uruchamianie…",
   "dem.stop": "Zatrzymaj",
   "dem.data.failed": "Nie udało się wczytać {count} kafli budynków.",
   "dem.status.streets": "Wczytywanie ulic: {done}/{of}…",
@@ -355,14 +353,14 @@ export const economicsPl = {
   "dem.col.peak": "Szczytowe obciążenie godzinowe",
   "dem.col.busiest": "Najwyższe obciążenie dobowe",
   "dem.busiestStops": "Najbardziej obciążone przystanki",
-  "dem.rid.label": "Pasażerowie projektu",
-  "dem.rid.title": "Pasażerowie projektu",
-  "dem.rid.used": "Wejścia z tego przebiegu to pasażerowie projektu we wszystkich tabelach.",
-  "dem.rid.other": "Inny przebieg ustala pasażerów projektu.",
-  "dem.rid.formula": "Pasażerowie pochodzą z oszacowania wzorem. Użyć zamiast tego tego przebiegu?",
   "dem.rid.typedFirst": "Wejścia wpisane w teście systemu nadal mają pierwszeństwo.",
-  "dem.rid.back": "Użyj oszacowania wzorem",
-  "dem.rid.use": "Użyj tego przebiegu",
+  "dem.status.simulation": "Symulacja z {when}.",
+  "dem.rid.simulation":
+    "Ci pasażerowie pochodzą z ostatniej pełnej symulacji i są liczbą pasażerów projektu we wszystkich tabelach.",
+  "dem.rid.none":
+    "Pasażerowie pochodzą z oszacowania wzorem, dopóki nie zostanie uruchomiona pełna symulacja z włączonym krokiem „Pasażerowie”.",
+  "dem.rid.latest": "Wróć do symulacji",
+  "dem.rid.earlier": "Wcześniejsze obliczenie popytu, tylko do wglądu: nie ustala liczby pasażerów projektu.",
   "dem.csv.bad":
     "Pominięto wiersze {rows}: każdy wymaga linii lub przystanku, identyfikatora lub nazwy oraz wejść.",
   "dem.csv.badMore":

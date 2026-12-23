@@ -307,6 +307,10 @@ function rawLines(
       run += j === 0 ? 0 : d.run_s;
       times.push(run);
     });
+    // The way from the previous stop, where the line knows it (a ferry's legs over the water), and the distance
+    // along it from the first stop.
+    const legs = l.legPaths?.length === order.length - 1 ? l.legPaths : undefined;
+    let along = 0;
     const stops = order.flatMap((k, j) => {
       const s = l.stops[k];
       if (!s) return [];
@@ -319,9 +323,22 @@ function rawLines(
         features: [],
         lonlat: s.lonlat,
       };
-      return [{ name: s.name, lonlat: s.lonlat, part, t: times[j] ?? null }];
+      const path = j > 0 ? legs?.[j - 1] : undefined;
+      if (path) along += pathKm(path) * 1000;
+      return [
+        {
+          name: s.name,
+          lonlat: s.lonlat,
+          part,
+          t: times[j] ?? null,
+          ...(legs ? { d: along, ...(path ? { path } : {}) } : {}),
+        },
+      ];
     });
-    const cycleS = l.directions.reduce((a, d) => a + d.reduce((b, x) => b + x.run_s + x.dwell_s, 0), 0);
+    // Round trip: running and dwell both ways, and the layover at the ends where the line has one.
+    const cycleS =
+      l.directions.reduce((a, d) => a + d.reduce((b, x) => b + x.run_s + x.dwell_s, 0), 0) +
+      (l.layoverS ?? 0);
     const headwayMin = Math.max(1, l.headwayS) / 60;
     const rounded = Math.round(headwayMin * 10) / 10;
     out.push({
@@ -335,9 +352,10 @@ function rawLines(
         offPeakMin: rounded,
         firstMin: null,
         lastMin: null,
-        vehicles: cycleS > 0 ? Math.ceil(cycleS / 60 / headwayMin) : null,
+        // A round trip of whole headways (as the ferry kit pads it) needs no extra vehicle for rounding.
+        vehicles: cycleS > 0 ? Math.ceil(cycleS / 60 / headwayMin - 1e-6) : null,
         roundTripMin: cycleS > 0 ? Math.round(cycleS / 60) : null,
-        lengthKm: pathKm(stops.map((x) => x.lonlat)),
+        lengthKm: legs ? along / 1000 : pathKm(stops.map((x) => x.lonlat)),
       },
     });
   }
@@ -359,6 +377,11 @@ function rawLines(
       return { ...l, stops };
     })
     .filter((l) => l.stops.length >= 2);
+}
+
+/** Purpose: whether a line runs on water the whole way (a ferry): it has no ground to show under it. */
+export function onWater(line: Pick<SchematicLine, "levels">): boolean {
+  return line.levels.length > 0 && line.levels.every((sec) => sec.every((x) => x.level === "water"));
 }
 
 /**

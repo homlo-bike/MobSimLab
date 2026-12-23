@@ -184,8 +184,9 @@ export function useRailTools({
         anchorAt: (a) => connLocal(a)?.p ?? null,
         radiusM: lastView.current?.params.recommended_radius_m ?? 0,
       });
-      // The track is drawn: its station stub stays.
+      // The track is drawn: its station stub stays, and the turnout it leaves is no longer new.
       pendingStub.current = null;
+      branchOf.current = null;
       setDoc(mergeAtFreeEnds(joined, id, (x) => mergeTurnout(lastView.current, x, joined)));
       setDraft(null);
       setCursor(null);

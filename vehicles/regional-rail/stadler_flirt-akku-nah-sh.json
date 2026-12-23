@@ -43,6 +43,20 @@
       "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
     ]
   },
+  "weightEmpty": {
+    "value": 88.9,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 5 catalogue commuter and regional trains with the same kind of power supply (CAF Class 195/0 (2-car) 1.82, CAF Class 195/1 (3-car) 1.80, Siemens Class 185 (3-car) 2.36, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 2.00, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 1.75) times this vehicle's 45.7 m; the range uses the lowest and highest of them.",
+    "low": 80.0,
+    "central": 88.9,
+    "high": 108.0,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 780,
     "unit": "mm",
@@ -67,13 +81,15 @@
         {
           "length": 22.65,
           "wheels": [
-            5.45
+            5.45,
+            21.5
           ],
-          "joint": "jacobs"
+          "joint": "coupler"
         },
         {
           "length": 22.65,
           "wheels": [
+            1.15,
             17.2
           ]
         }
@@ -151,6 +167,20 @@
       "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 160,
     "unit": "km/h",
@@ -168,6 +198,20 @@
     "sources": [
       "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.93,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 15 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.8, Siemens Class 717 (6-car) 0.85, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.96, Alstom Coradia LINT 41 (erixx (2-car)) 0.6, CAF Class 195/0 (2-car) 0.83, CAF Class 195/1 (3-car) 0.83, CAF Class 331/1 (4-car) 1.3, CRRC CRH6A (8-car (4M4T)) 0.65, Siemens Class 185 (3-car) 0.49, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 1.1, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 1.1, Siemens Mireo Plus H (2-car) 1.1, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 1.1, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 1.1, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 1.1); the range is the lowest and highest of them.",
+    "low": 0.49,
+    "central": 0.93,
+    "high": 1.3,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "dual",
@@ -212,6 +256,19 @@
       "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
     ]
   },
+  "costRecords": [
+    {
+      "item": "55 two-car FLIRT Akku battery EMUs for NAH.SH incl. 30 years of maintenance",
+      "value": 600000000,
+      "currency": "EUR",
+      "priceBaseYear": 2019,
+      "region": "Germany",
+      "note": "About EUR 600 million for the whole order of 55 trains signed October 2019, including maintenance by Stadler for 30 years; not per train or vehicle-only. Trade press citing Stadler; host blocked, value read in search extract (electrive.net quotes the same Stadler figure).",
+      "sources": [
+        "railway-technology-stadler-signs-eur-600m-contract-with-nah"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku",
     "scope": "family",

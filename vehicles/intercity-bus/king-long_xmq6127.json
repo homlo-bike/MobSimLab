@@ -38,6 +38,20 @@
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
   },
+  "weightEmpty": {
+    "value": 12.58,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean coach empty weight per metre of length of 4 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 11.35 t at 12.05 m, Iveco Evadys 13.2 t at 12.097 m, Yutong IC12E 13.2 t at 12.66 m, Yutong ZK6122H9 13.4 t at 12.0 m), times this vehicle's 12.0 m; the range is the lowest and highest of them.",
+    "low": 11.3,
+    "central": 12.58,
+    "high": 13.4,
+    "distribution": "triangular"
+  },
   "weightLoaded": {
     "value": 17.9,
     "unit": "t",
@@ -46,6 +60,20 @@
     "sources": [
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
+  },
+  "floorHeight": {
+    "value": 345,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 345,
+    "high": 370,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -84,6 +112,34 @@
       ],
       "rationale": "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
     }
+  },
+  "turningCircle": {
+    "value": 21.33,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean wall-to-wall turning circle of coaches of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 21.44, Iveco Evadys 21.54, Yutong T15E 21); the range is the lowest and highest of them. The Yutong IC12E (19 m, basis not stated) is left out.",
+    "low": 21,
+    "central": 21.33,
+    "high": 21.54,
+    "distribution": "triangular"
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common door count of coaches among 5 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 2, Iveco Evadys 2, Yutong IC12E 2, Yutong T15E 2, Yutong ZK6122H9 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 2,
+    "high": 2,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 51,
@@ -127,6 +183,20 @@
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 135,
     "unit": "km/h",
@@ -136,6 +206,20 @@
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
   },
+  "power": {
+    "value": 257,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean power of diesel coaches of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 235, Iveco Evadys 294, Yutong ZK6122H9 243); the range is the lowest and highest of them.",
+    "low": 235,
+    "central": 257,
+    "high": 294,
+    "distribution": "triangular"
+  },
   "energySource": {
     "value": "diesel",
     "assumed": false,
@@ -143,6 +227,11 @@
     "sources": [
       "chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/King_Long",
+    "scope": "family",
+    "checked_via": "search"
   },
   "schematic": {
     "file": "vehicles/_schematics/king-long_xmq6127.svg",

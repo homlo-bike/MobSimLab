@@ -1,0 +1,331 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-782e-9dac-ee74af06229d",
+  "legacyId": "siemens-velaro-d-db-class-407",
+  "name": "Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car))",
+  "manufacturer": "Siemens",
+  "builder": "Siemens",
+  "model": "Velaro D",
+  "variant": "DB Class 407 (ICE 3neo predecessor, 8-car)",
+  "family": "Siemens Velaro",
+  "manufacturerCountry": "Germany",
+  "type": "high-speed-train",
+  "mode": "high_speed_rail",
+  "yearIntroduced": 2013,
+  "operators": [
+    "Deutsche Bahn"
+  ],
+  "length": {
+    "value": 200,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "width": {
+    "value": 2.924,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "No manufacturer or operator figure found (Siemens data sheet has no width); German Wikipedia infobox."
+  },
+  "height": {
+    "value": 4.343,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "Height above rail head, infobox. No manufacturer or operator figure found."
+  },
+  "weightEmpty": {
+    "value": 454,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "Leermasse 454 t (463.3 t in service without passengers). No manufacturer or operator figure found."
+  },
+  "floorHeight": {
+    "value": 1240,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "Floor height above rail head. No manufacturer or operator figure found."
+  },
+  "consist": {
+    "cars": {
+      "value": 8,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 25.735,
+          "wheels": [
+            4.96,
+            22.335
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.175,
+          "wheels": [
+            3.4,
+            20.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.175,
+          "wheels": [
+            3.4,
+            20.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.175,
+          "wheels": [
+            3.4,
+            20.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.175,
+          "wheels": [
+            3.4,
+            20.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.175,
+          "wheels": [
+            3.4,
+            20.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.175,
+          "wheels": [
+            3.4,
+            20.775
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.735,
+          "wheels": [
+            3.4,
+            20.775
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+      ],
+      "rationale": "End cars 25.735 m and middle cars 24.175 m long, bogie centres 17.375 m apart in every car (2.5 m wheelbase); the middle cars' bogies sit symmetrically 3.4 m in from the car ends and the end cars' rear bogie 3.4 m from the inner end. The cars plus seven equal joints fill the catalogue's 200 m (200.72 m over couplers)."
+    }
+  },
+  "axleLoadMax": {
+    "value": 17,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 10,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "Ten entrance doors per side: two in each of the two converter cars, one in each other car. No manufacturer or operator figure found."
+  },
+  "seats": {
+    "value": 444,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ],
+    "rationale": "Total 444 minus 444 seats."
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 444,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ],
+    "rationale": "444 seats plus 0 standing places."
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "Two wheelchair spaces per unit. No manufacturer or operator figure found."
+  },
+  "topSpeed": {
+    "value": 320,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "power": {
+    "value": 8000,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.53,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "0.53 m/s2 from 0 to 60 km/h (0.52 m/s2 60-120 km/h). No manufacturer or operator figure found."
+  },
+  "energySource": {
+    "value": "overhead-multisystem",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-15kv-16-7hz",
+      "ocl-25kv-50hz",
+      "ocl-1500v-dc",
+      "ocl-3000v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "regenerativeBraking": {
+    "value": true,
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-velaro-d-class-407-high-speed-trainset-d"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+    ],
+    "rationale": "Standard gauge per infobox; the Siemens data sheet does not state the gauge."
+  },
+  "costRecords": [
+    {
+      "item": "15 eight-car Velaro D trains (initial DB order)",
+      "value": 495000000,
+      "currency": "EUR",
+      "priceBaseYear": 2008,
+      "region": "Germany",
+      "note": "Contract signed 17 December 2008 for 15 trains, total value about EUR 495 million; a 16th train was ordered in 2011. Press reports give about EUR 500 million. No Siemens or DB figure fetched (press.siemens.com blocked).",
+      "sources": [
+        "wikipedia-db-baureihe-407-aufbau-der-triebzuge-tec"
+      ]
+    }
+  ],
+  "wikipedia": {
+    "url": "https://de.wikipedia.org/wiki/DB-Baureihe_407",
+    "scope": "model",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_velaro-d-db-class-407.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Car lengths (25.735 m end cars, 24.175 m middle cars), 17.375 m bogie centres, 2.5 m wheelbase, 1240 mm floor and 4343 mm height from the class 407 data; door, window-band, roof-well and pantograph positions read off a full-train side diagram per car and scaled to the catalogue's 200 m. Siemens publishes no side drawing. Distinguishing features drawn: 8 cars with gangway bellows, the end cars longer; long ICE 3-family nose rising smoothly to the roof with a narrow windscreen strip along its top and a cab side window with a pointed front; low roof over the front of each end car ending in the rounded front of the high-roof fairing that runs over the rest of the train; shallow roof wells holding four lowered single-arm pantographs on cars 2, 4, 5 and 7; one continuous black window band per car; ten single-leaf plug doors with a small window (behind the cab on the end cars, two in the converter cars 3 and 6, one at a car end in the others); a stripe that sweeps down on the nose; two bogies per car, motor bogies on cars 1, 3, 6 and 8; underfloor skirts between the bogies. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:2f82dc92-66be-40b7-be36-78bd0f1bd0b1/high-speed-train-velaro-d-data-sheet-en.pdf",
+      "https://de.wikipedia.org/wiki/DB-Baureihe_407",
+      "https://commons.wikimedia.org/wiki/File:Deutsche_Bahn_Class_407_w-pantograph.png",
+      "https://commons.wikimedia.org/wiki/File:ICE_407_717_Stuttgart_Hbf_Endwagen_2.JPG"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Siemens lists 460 seats: 111 first class, 333 second class and 16 in the bistro; seated = 111 + 333 = 444 travel seats (derived). Standing places: none planned on high-speed services (convention). Body width is not on the data sheet.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

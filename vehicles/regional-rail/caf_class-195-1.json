@@ -43,6 +43,30 @@
       "wp-british-rail-class-195"
     ]
   },
+  "weightEmpty": {
+    "value": 128.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "northern-the-class-195-diesel-multiple-unit-speci"
+    ],
+    "rationale": "Derived: design-stage tare axle loads DMSL 10.91 t + MS 10.24 t + DMS 10.94 t, x 4 axles per car = 128.4 t. The sheet notes these are calculated, not weighed, values."
+  },
+  "floorHeight": {
+    "value": 780,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
+    "low": 440,
+    "central": 780,
+    "high": 1247,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 3,
@@ -83,7 +107,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "cdn-prgloo-com-reference-for-the-caf-class-195-0-2-car"
+        "northern-the-class-195-diesel-multiple-unit-speci"
       ],
       "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf."
     }
@@ -134,6 +158,20 @@
     "high": 42.7,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 160,
     "unit": "km/h",
@@ -179,6 +217,19 @@
       "wp-british-rail-class-195"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Northern CAF Civity order: 25 two-car + 30 three-car Class 195 DMUs and 31 three-car + 12 four-car Class 331 EMUs (98 trains)",
+      "value": 492000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "GBP 492 million order placed January 2016 for the combined 195/331 fleet, financed by Eversholt Rail; not per unit and not split by class. Three more Class 195 were added in 2018 (101 trains, often quoted as GBP 500 million). Trade press; host blocked, value read in search extract.",
+      "sources": [
+        "railway-gazette-inte-northern-s-pacer-replacement-multiple-un"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/British_Rail_Class_195",
     "scope": "model",

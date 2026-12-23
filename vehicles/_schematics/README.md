@@ -32,6 +32,34 @@ be compared at the same scale.
 - Draw the **whole unit** as the catalogue lists it (all cars of a 16-car train), to scale. The app
   scrolls long trains sideways; it never stretches a drawing.
 
+## Ferries
+
+Vessels (`vehicles/ferry/`) follow the same file, scale and style rules, with these differences:
+
+- The **bottom edge is the keel** (or the lowest part of the propulsion) at the vessel's `draught`, and the
+  vessel's `height` is from there to its highest fixed point, so `height` = `draught` + `airDraught` when both
+  are known. Draw the hull below the waterline (`height` − `draught` from the bottom) in the underframe colour
+  `#3a3a3a`, as bottom paint; draw no water line or water.
+- Drawn from the **starboard side**, **bow to the right**.
+- Instead of doors and running gear, draw the boarding gates or ramp openings that are visible from the side
+  (door colours, threshold marker at deck level), and the propulsion that shows below the hull (thrusters,
+  shafts, propellers, rudders, waterjets, retracted foils) in the wheel colours.
+- Masts, radar scanners and aerials are roof equipment; keep them within `height`.
+
+## Cable cars
+
+Cabins (`vehicles/cable-car/`) follow the same file, scale and style rules, with these differences:
+
+- The **bottom edge is the underside of the cabin** (floor pan or underbody) and the top edge is the top of
+  its roof: makers dimension a cabin's `height` without the hanger, so the hanger, grip and rope above the
+  roof are not drawn. Draw the hanger's foot on the roof in the roof equipment colours; draw no ground, rope,
+  tower or station.
+- `length` is the cabin's length in the direction of travel; drawn from the **door side**, direction of travel
+  to the right.
+- There is no running gear. Doors take the door colours, with the threshold marker at the cabin floor.
+  Cabins have no `floorHeight`, so read the floor above the underside off the maker's drawing and give it
+  in the note. Bumpers or rub rails that stick out past `length` are drawn inside the frame.
+
 ## What must match the catalogue
 
 These are checked by `tools/vehicles/check.py` or by review, and must match the vehicle's JSON exactly:
@@ -112,9 +140,10 @@ starts at the front of the vehicle's length and the last one ends at its rear.
 `check.py` fails sections that do not add up to the length, put a wheel outside its section, or miss a joint.
 When the vehicle has a side view, it also compares the two (`tools/vehicles/side_view.py`): the same number
 of body sections, each section's length and every bogie centre or axle within 0.15 m, with the joint gaps
-taken from the drawing. Bodies are read from the clipped section groups (or unclipped `line-colour` rects at
-least 40 % of the drawing's height), wheels from the circles in the bottom 40 % of the drawing, and bogies
-from the stroked `#3a3a3a` frames at wheel height (else two wheels within 3.3 m). Road vehicles and trams
+taken from the drawing. Bodies are read from the clipped section groups (or unclipped `line-colour` rects,
+polygons or paths at least 40 % of the drawing's height), wheels from the circles in the bottom 40 % of the
+drawing, and bogies from the stroked `#3a3a3a` frames at wheel height around two or more wheels (else two
+wheels within 3.3 m under one section, or within 2.5 m across a joint). Road vehicles and trams
 may face either way; other rail vehicles are read with cab A at the left.
 
 ## One vehicle at a time
