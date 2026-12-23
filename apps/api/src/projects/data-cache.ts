@@ -70,6 +70,33 @@ export class ProjectDataCache {
     return out;
   }
 
+  /** Purpose: the answers among `keys` kept for this project alone by `changeOwn` (or brought in with its file). */
+  async getOwn(
+    projectId: string,
+    kind: ProjectSharedKind,
+    keys: readonly string[],
+  ): Promise<Map<string, string>> {
+    return this.shared.used(projectId, kind, keys);
+  }
+
+  /**
+   * Purpose: change answers kept for this project alone, never handed to another project: `update` gets its
+   * answers for `keys` and returns what to keep (`SharedDataStore.keepOwn`). Output: whether they were kept.
+   */
+  async changeOwn(
+    projectId: string,
+    kind: ProjectSharedKind,
+    keys: readonly string[],
+    update: (now: Map<string, string>) => [string, string][],
+  ): Promise<boolean> {
+    return this.shared.keepOwn(projectId, kind, keys, update);
+  }
+
+  /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */
+  async forget(projectId: string, kind: ProjectSharedKind, keys: readonly string[]): Promise<void> {
+    return this.shared.forget(projectId, kind, keys);
+  }
+
   /** Purpose: keep an answer for the project (replacing an older one). */
   async put(projectId: string, kind: CacheKind, key: string, body: string): Promise<void> {
     await this.putMany(projectId, kind, [[key, body]]);

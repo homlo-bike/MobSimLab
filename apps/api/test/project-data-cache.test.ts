@@ -3,7 +3,7 @@ import { OverpassClient } from "../src/gateway/overpass.client";
 import { countryShares, samplePoints } from "../src/projects/area-facts";
 import { type CacheKind, ProjectDataCache } from "../src/projects/data-cache";
 import { StreetNetworkService } from "../src/street-network/street-network.service";
-import { TerrainService } from "../src/terrain/terrain.service";
+import { MAX_TILE_HEIGHTS, TerrainService } from "../src/terrain/terrain.service";
 
 /** A project data cache kept in memory instead of the database. */
 function memoryCache() {
@@ -20,6 +20,14 @@ function memoryCache() {
   };
   c.putMany = async (p, kind, entries) => {
     for (const [key, body] of entries) rows.set(k(p, kind, key), body);
+  };
+  c.getOwn = (p, kind, keys) => c.getMany(p, kind, keys);
+  c.changeOwn = async (p, kind, keys, update) => {
+    await c.putMany(p, kind, update(await c.getMany(p, kind, keys)));
+    return true;
+  };
+  c.forget = async (p, kind, keys) => {
+    for (const key of keys) rows.delete(k(p, kind, key));
   };
   return { c, rows };
 }
@@ -75,6 +83,77 @@ describe("project data cache (#140 step 4)", () => {
     expect(second.values).toEqual([71, 72]);
     expect(second.live).toBe(0);
     expect(dem.elevation).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps live heights a tile at a time, not a row a point (Syria, 22 Dec)", async () => {
+    const dem = { elevation: vi.fn(async (lon: number) => Math.round(lon * 1000)) };
+    const { c, rows } = memoryCache();
+    const imported = {
+      heights: vi.fn(async (_p: string, pts: unknown[]) => ({
+        values: pts.map(() => undefined),
+        sources: [],
+      })),
+    };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, undefined, c);
+    // 50 points about 30 m apart along a railway: two 0.01° tiles.
+    const pts: [number, number][] = Array.from({ length: 50 }, (_, i) => [36.995 + i * 0.0003, 35.3]);
+    const first = await terrain.heights(pts, P);
+    expect(first.live).toBe(50);
+    expect([...rows.keys()].sort()).toEqual([`${P}|height|t:3699,3530`, `${P}|height|t:3700,3530`]);
+    // A point added later goes into its tile with the heights it held.
+    await terrain.heights([[37.0099, 35.3]], P);
+    expect(rows.size).toBe(2);
+    const again = await terrain.heights([...pts, [37.0099, 35.3]], P);
+    expect(again.live).toBe(0);
+    expect(again.values).toEqual([...first.values, 37010]);
+    expect(dem.elevation).toHaveBeenCalledTimes(51);
+  });
+
+  it("adds no more heights to a tile that holds MAX_TILE_HEIGHTS, and still answers", async () => {
+    const dem = { elevation: vi.fn(async () => 5) };
+    const { c, rows } = memoryCache();
+    const full: Record<string, number> = {};
+    for (let i = 0; i < MAX_TILE_HEIGHTS; i++) full[`37.00${String(i).padStart(3, "0")},35.30000`] = 1;
+    rows.set(`${P}|height|t:3700,3530`, JSON.stringify(full));
+    const imported = {
+      heights: vi.fn(async (_p: string, pts: unknown[]) => ({
+        values: pts.map(() => undefined),
+        sources: [],
+      })),
+    };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, undefined, c);
+    const h = await terrain.heights([[37.0055, 35.305]], P);
+    expect(h.values).toEqual([5]);
+    expect(Object.keys(JSON.parse(rows.get(`${P}|height|t:3700,3530`)!))).toHaveLength(MAX_TILE_HEIGHTS);
+  });
+
+  it("still reads heights kept a point at a time, and moves them into their tile", async () => {
+    const dem = { elevation: vi.fn(async () => 1) };
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${P}|height|7.20000,50.20000`, "");
+    const imported = {
+      heights: vi.fn(async (_p: string, pts: unknown[]) => ({
+        values: pts.map(() => undefined),
+        sources: [],
+      })),
+    };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, undefined, c);
+    const h = await terrain.heights(
+      [
+        [7.1, 50.1],
+        [7.2, 50.2],
+      ],
+      P,
+    );
+    expect(h.values).toEqual([71, null]);
+    expect(h.live).toBe(0);
+    expect(dem.elevation).not.toHaveBeenCalled();
+    expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({ "7.10000,50.10000": 71 });
+    expect(JSON.parse(rows.get(`${P}|height|t:720,5020`)!)).toEqual({ "7.20000,50.20000": null });
+    // The points kept one by one are gone once their tile holds them.
+    expect(rows.has(`${P}|height|7.10000,50.10000`)).toBe(false);
+    expect(rows.has(`${P}|height|7.20000,50.20000`)).toBe(false);
   });
 
   it("fetches without a project, and keeps nothing", async () => {
