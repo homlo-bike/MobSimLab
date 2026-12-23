@@ -635,7 +635,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       throw e;
     }
     return {
-      saved: true,
+      // Nothing changed (a join with no ends to join): no new version; version is the one already saved.
+      saved: !r.unchanged,
       kind: "railway",
       version: r.version,
       previous_version: a.base_version,
@@ -663,7 +664,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       ...(r.truncated ? { findings_truncated: true } : {}),
       line_problems: r.line_problems,
       ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
-      note: "Saved and built by the railway tool's engine; findings are its Checks, errors first, without the level crossings with streets (check_railway gives those). Everyone with the project open sees the change; it is in the project's audit trail.",
+      note: r.unchanged
+        ? "Built by the railway tool's engine; findings are its Checks, errors first, without the level crossings with streets (check_railway gives those). Nothing changed, so nothing was saved."
+        : "Saved and built by the railway tool's engine; findings are its Checks, errors first, without the level crossings with streets (check_railway gives those). Everyone with the project open sees the change; it is in the project's audit trail.",
     };
   };
   /** The arguments of a tool without the project and version, as the change the bundle takes. */

@@ -26,6 +26,7 @@ import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { type ProjectActor, ProjectsService, savedSince } from "../projects/projects.service";
 import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
+import { sameJson } from "../agents/merge";
 import { wasmDir } from "../agents/wasm";
 import { RunsService } from "./runs.service";
 import { ProjectResultsService } from "../projects/results";
@@ -168,8 +169,28 @@ export interface RailwayExisting {
   osm_changes: Record<string, unknown>[];
 }
 
+/**
+ * Purpose: whether a railway change left the saved railway as it was, so no new version is saved: a join that
+ * joined nothing, or a document the same as the saved one.
+ * Inputs: the ask, what the bundle gave, the new document (parsed) and the saved one.
+ */
+export function railwayUnchanged(
+  ask: { action: string },
+  done: Pick<RailwayDone, "joined">,
+  doc: unknown,
+  saved: unknown,
+): boolean {
+  if (ask.action === "join_ends" && !done.joined?.joined && !done.joined?.switches) return true;
+  return sameJson(doc, DRAWING_KINDS.railway.schema.parse(saved));
+}
+
 /** A railway change as saved. */
-export type RailwaySaved = Omit<RailwayDone, "doc"> & { version: number; updatedAt: string };
+export type RailwaySaved = Omit<RailwayDone, "doc"> & {
+  version: number;
+  updatedAt: string;
+  /** Set when the change changed nothing, so no new version was saved: `version` is the one already saved. */
+  unchanged?: boolean;
+};
 
 /** The railway's checks with what the railway tool offers to build with (`railEdit.ts` `railwayCheck`). */
 export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
@@ -1824,15 +1845,22 @@ export class ProjectRunsService {
     const doc = DRAWING_KINDS.railway.schema.parse(done.doc);
     if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
       throw new BadRequestException("the drawing is too large to save");
-    const saved = await this.projects.saveDrawing(actor, projectId, "railway", doc, baseVersion);
+    // A change that changes nothing saves no new version: a join with no ends to join saved one each time, and
+    // every later change had to name it (Syria, 22 Dec 2026).
+    const before = all.railway;
+    const unchanged = !!before && railwayUnchanged(ask, done, doc, before.doc);
+    const saved = unchanged
+      ? { version: before.version, updatedAt: before.updatedAt }
+      : await this.projects.saveDrawing(actor, projectId, "railway", doc, baseVersion);
     return {
       version: saved.version,
       updatedAt: saved.updatedAt,
+      ...(unchanged ? { unchanged: true } : {}),
       made: done.made,
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
       ...(done.skipped ? { skipped: done.skipped } : {}),
       ...(done.joined ? { joined: done.joined } : {}),
-      ...(done.versions ? { versions: done.versions } : {}),
+      ...(done.versions && !unchanged ? { versions: done.versions } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,
