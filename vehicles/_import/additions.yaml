@@ -2388,6 +2388,25 @@ crrc-crh6f-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 stadler-gtw-2-6-akiem:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages). The 40.89 m over
+    couplers and the 2.1 m wheelbase are from the German Wikipedia table; the split into two end cars and a short
+    power module was read off side photos of Dutch 4th-generation GTW 2/6 units (Arriva 301, Veolia 501, Arriva
+    Spurt) against that length, taking the five equal saloon windows as a perspective scale. End cars include the
+    coupler head; the trailer bogie sits under the cab side window and the module runs on two fixed driven axles.
+  value:
+  - {length: 18.4, wheels: [5.8], joint: articulation}
+  - {length: 3.5, wheels: [1.75], joint: articulation}
+  - {length: 18.4, wheels: [12.6]}
+  source:
+    url: https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation
+    title: Stadler GTW 4. Generation (technical table, Arriva Spurt / Veolia GTW)
+    publisher: Wikipedia (de)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: doorsPerSide
   value: 2
   unit: count
