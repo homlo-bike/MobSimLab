@@ -1,0 +1,87 @@
+{
+  "id": "metrovagonmash-ra2-3-car",
+  "mode": "commuter_rail",
+  "category": "dmu",
+  "simulatorCategory": "Diesel Multiple Unit",
+  "name": "RA2",
+  "variant": "model 750.05, 3-car (two powered head cars and a trailer)",
+  "family": "RA2",
+  "producer": "Metrovagonmash",
+  "manufacturerCountry": "Russia",
+  "yearIntroduced": 2005,
+  "dimensions": {
+    "lengthM": 70.0,
+    "widthM": 3.14,
+    "emptyWeightT": 125
+  },
+  "consist": {
+    "cars": 3,
+    "bidirectional": true,
+    "gangway": true
+  },
+  "capacity": {
+    "seated": 222,
+    "total": 600
+  },
+  "performance": {
+    "maxSpeedKmh": 100,
+    "tractionPowerKw": 700
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "infrastructure": {
+    "gaugeMm": 1520
+  },
+  "operators": [
+    "Russian Railways",
+    "Ulaanbaatar Railbus",
+    "Ukrainian Railways"
+  ],
+  "livery": {
+    "operator": "Russian Railways",
+    "primary": "#B9BEC4",
+    "secondary": "#D2232A",
+    "windows": "#1A1A1A",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RA2_Tula_(30992217942).jpg",
+    "description": "approximation of the RZD grey sides with red doors, red cab and red swoosh"
+  },
+  "sources": [
+    {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%902",
+      "title": "РА2",
+      "publisher": "Wikipedia (Russian)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and text read directly 2026-12-23: model 750.05, seats 68 per head car and 86 per trailer, 600 people in a 3-car set, width 3,140 mm, 100 km/h service speed (120 km/h design), 1,520 mm gauge, 2 x 350 kW MTU power packs.",
+      "fields": [
+        "dimensions.widthM",
+        "consist.cars",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://loco-info.com/view.aspx?id=14125",
+      "title": "Russian Railways series РА2",
+      "publisher": "loco-info.com",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly 2026-12-23: length 70.00 m, empty weight 125 t, 2 x MTU 6R183 TDH, 700 kW, diesel-hydraulic, 100 km/h.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.emptyWeightT",
+        "performance.tractionPowerKw",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Russian railbus for suburban lines, also run on the Ulaanbaatar Railbus in Mongolia. Seats 222 = 68 + 86 + 68; total 600 for the 3-car set. Each head car carries an MTU power pack (350 kW, Voith hydraulic transmission) under the floor and one powered bogie. Doors with retractable steps serve both high and low platforms."
+}

@@ -136,6 +136,18 @@
   checked_via: direct
   kind: primary
   note: Bogie positions on the dimensioned side diagram of the 40 m version.
+- id: auto-che-com-king-long-xmq6180g-articulated-bus-186
+  title: King Long XMQ6180G Articulated bus (#186)
+  publisher: auto-che.com
+  url: https://auto-che.com/v/xmq/xmq6180g-186-king-long.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Chinese type-approval batch #186, read directly 2026-12-23: 17,900 x 2,550 x 3,030/3,150 mm, wheelbase
+    5,800 + 6,000 mm, overhangs 2,670 / 3,430 mm, passenger capacity 160/10-50 (rated total including the driver
+    / seat range including the driver), 85 km/h, three passenger doors.'
 - id: auto-che-com-yutong-zk6122h9-bus-240
   title: Yutong ZK6122H9 Bus (#240)
   publisher: Auto-Che.com (Chinese vehicle type-approval database)
@@ -333,6 +345,17 @@
   kind: secondary
   date: '2005-04-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: chinabuses-org-king-long-bus-xmq6180g
+  title: King Long Bus XMQ6180G
+  publisher: chinabuses.org
+  url: https://www.chinabuses.org/product/buses/15.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Technical parameter table read directly, 2026-12-23: length 17,900 mm, width 2,550 mm, height 3,140 mm,
+    Cummins ISLe+300 diesel 221 kW, GVW 27,500 kg.'
 - id: city-bahn-chemnitz-citylink-dual-system-vehicle
   title: Citylink – dual-system vehicle
   publisher: City-Bahn Chemnitz
@@ -343,6 +366,46 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: commons-wikimedia-or-indian-railways
+  title: Indian Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:3_Phase_MEMU_1.jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: commons-wikimedia-or-philippine-national-railways
+  title: Philippine National Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:01332jfVito_Cruz_railway_station_San_Antonio_Makati_Cityfvf_04.jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: commons-wikimedia-or-philippine-national-railways-2
+  title: Philippine National Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:PNR_Naga_Station_platform,_train_(Tabuco,_Naga,_Camarines_Sur;_04-15-2023).jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: commons-wikimedia-or-russian-railways
+  title: Russian Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:RA2_Tula_(30992217942).jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: daimler-buses-merced-capacity-capacity-l-technische-daten
   title: CapaCity & CapaCity L – Technische Daten
   publisher: Daimler Buses / Mercedes-Benz Bus Österreich
@@ -415,6 +478,18 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: dt-next-icf-flags-off-its-first-stainless-steel
+  title: ICF flags off its first stainless steel MEMU
+  publisher: DT Next
+  url: https://www.dtnext.in/tamilnadu/2018/06/29/icf-flags-off-its-first-stainless-steel-memu
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: secondary
+  date: '2018-06-29'
+  note: 'Search-result extracts, 2026-12-23 (also in Business Standard and GKToday): 8-car rake of 2 DMCs and 6
+    TCs; DMC 55 seats + 171 standing, TC 84 seats + 241 standing; 2,402 in all, 614 seated.'
 - id: electrive-com-byd-puts-500th-electric-bus-on-japanese
   title: BYD puts 500th electric bus on Japanese roads
   publisher: electrive.com
@@ -440,6 +515,16 @@
   title: Great Western Railway
   publisher: en.wikipedia.org
   url: https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: en-wikipedia-org-transmilenio
+  title: TransMilenio
+  publisher: en.wikipedia.org
+  url: https://en.wikipedia.org/wiki/TransMilenio
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
   retrieved: null
@@ -909,6 +994,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: king-long-brand-new-modeling-18m-brt-manifests-urb
+  title: Brand-new modeling 18m BRT manifests urban style
+  publisher: King Long
+  url: https://www.king-long.com/col11/1947
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: 'King Long press page on its 18 m BRT (XMQ6180 family), read 2026-12-23: maximum seating 49 (EU standard).'
 - id: ksl-com-utah-transit-authority-trax
   title: Utah Transit Authority (TRAX)
   publisher: ksl.com
@@ -1033,6 +1128,17 @@
   kind: secondary
   note: 'Data table read directly, 2026-12-23: length 70.21 m, empty weight 130.4 t, fuel 1,800 l, 840 kW, 120 km/h
     (592.2: 940 kW, 140 km/h).'
+- id: loco-info-com-russian-railways-series-2
+  title: Russian Railways series РА2
+  publisher: loco-info.com
+  url: https://loco-info.com/view.aspx?id=14125
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Read directly 2026-12-23: length 70.00 m, empty weight 125 t, 2 x MTU 6R183 TDH, 700 kW, diesel-hydraulic,
+    100 km/h.'
 - id: london-underground-t-london-underground-rolling-stock-informa
   title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
   publisher: London Underground / Transport for London
@@ -1212,6 +1318,17 @@
   checked_via: direct
   kind: secondary
   note: 'quote: ''Length/width/height (mm.) 8940/2420/3140'''
+- id: rail-coach-factory-k-ecor-memu-coach-data-sheet
+  title: ECoR MEMU coach data sheet
+  publisher: Rail Coach Factory, Kapurthala
+  url: https://rcf.indianrailways.gov.in/uploads/ECORMEMU3PBFEB2302.PDF
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: primary
+  note: 'Search-result extract, 2026-12-23 (host refuses this environment): MEMU DMC/TC, length over body 21,337
+    mm, over buffers 22,297 mm, maximum body width 3,245 mm. Length = 8 x 22.297 m.'
 - id: railvolution-a-three-car-class-ra3-authorised
   title: A Three-Car Class RA3 Authorised
   publisher: Railvolution
@@ -1497,6 +1614,18 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: research-in-transpor-methodology-for-calculating-passenger-ca
+  title: 'Methodology for calculating passenger capacity in bus rapid transit systems: Application to the TransMilenio
+    system in Bogotá, Colombia'
+  publisher: Research in Transportation Economics (via ResearchGate)
+  url: https://www.researchgate.net/publication/254609696_Methodology_for_calculating_passenger_capacity_in_bus_rapid_transit_systems_Application_to_the_TransMilenio_system_in_Bogota_Colombia
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: secondary
+  note: 'Search-result extract, 2026-12-23: articulated vehicle 18.5 m long, 2.6 m wide, 160 passengers with 48
+    seats; a figure from a 2008 TransMilenio presentation gives 48 seated and 112 standing.'
 - id: runwaygirlnetwork-co-eurostar
   title: Eurostar
   publisher: runwaygirlnetwork.com
@@ -1527,6 +1656,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: sathee-memu-units-mainline-electric-multiple-un
+  title: 'MEMU Units: Mainline Electric Multiple Units'
+  publisher: SATHEE (IIT Kanpur)
+  url: https://sathee.iitk.ac.in/sathee-railway-exams/student-corner/railway-gk/rolling-stock/memu-units/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: secondary
+  note: 'Search snippet read 2026-12-23: motor rating 250 kW per motor, 4 motors per motor coach.'
 - id: sbb-produktion-perso-einsatzmerkblatt-stadler-smile-giruno-ra
   title: Einsatzmerkblatt Stadler SMILE Giruno RABe 501 / EC250, Stand 06/2023
   publisher: SBB Produktion Personenverkehr / Deutsche Bahn AG
@@ -2268,6 +2407,18 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: volvo-buses-volvo-to-deliver-700-city-buses-to-bogot
+  title: Volvo to deliver 700 city buses to Bogotá, Colombia
+  publisher: Volvo Buses
+  url: https://www.volvobuses.com/en/news/2018/nov/volvo-to-deliver-700-city-buses-to-bogota-colombia.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  date: '2018-11-05'
+  note: 'Press release read directly 2026-12-23: B340M chassis, 298 articulated (160 passengers) and 402 bi-articulated,
+    12-litre Euro V diesel, bodies by Superpolo (Marcopolo group) in Colombia.'
 - id: vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ
   title: Hybrid Tram Train Citylink, Chemnitz, Germany (data sheet 757/01-09/12)
   publisher: Vossloh Kiepe
@@ -2289,6 +2440,47 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: wikimedia-commons-category-king-long-xmq6180g
+  title: Category:King Long XMQ6180G
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6180G
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Side photos of Xiamen BRT XMQ6180G buses (e.g. File:厦门快速公交(BRT) 金龙 XMQ6180G 第一码头 (14356836499).jpg), looked
+    at 2026-12-23.
+- id: wikimedia-commons-category-mainline-electric-multiple-unit
+  title: Category:Mainline Electric Multiple Units
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Photos of 3-phase MEMU driving motor coaches (File:3 Phase MEMU 1.jpg) and rakes, looked at 2026-12-23.
+- id: wikimedia-commons-category-marcopolo-gran-viale
+  title: Category:Marcopolo Gran Viale
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Photos of TransMilenio and MIO Gran Viale BRT articulated buses, looked at 2026-12-23.
+- id: wikimedia-commons-category-ra2-of-russia
+  title: Category:RA2 of Russia
+  publisher: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/Category:RA2_of_Russia
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Side photos of RA2 sets (e.g. File:RA2 Tula (30992217942).jpg), looked at 2026-12-23.
 - id: wikipedia-17000-tokyo-metro-17000-series
   title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
   publisher: Wikipedia (Japanese)
@@ -2299,6 +2491,44 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wikipedia-2
+  title: РА2
+  publisher: Wikipedia (Russian)
+  url: https://ru.wikipedia.org/wiki/%D0%A0%D0%902
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox and text read directly 2026-12-23: model 750.05, seats 68 per head car and 86 per trailer, 600
+    people in a 3-car set, width 3,140 mm, 100 km/h service speed (120 km/h design), 1,520 mm gauge, 2 x 350 kW
+    MTU power packs.'
+- id: wikipedia-203
+  title: 国鉄203系電車
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox and the PNR section read directly 2026-12-23: car 20,000 mm, 2,800 mm wide, 4,086 mm high, floor
+    1,200 mm; end car 48 seats + 88 standing, intermediate 54 + 90; at PNR re-formed into seven 4-car sets (one
+    driving car + three intermediate cars) hauled by a diesel locomotive at the head, with a generator in the driving
+    car. 4-car: 48 + 3 x 54 = 210 seats, 88 + 3 x 90 = 358 standing.'
+- id: wikipedia-205
+  title: 国鉄205系電車
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly 2026-12-23: car 20,000 mm over couplers, body 2,800 mm wide, 4,086 mm high (4,140
+    mm over the lowered pantograph), floor 1,180 mm, 1,500 V DC overhead, 1,067 mm gauge, design speed 100 km/h;
+    205-0 capacity: end car 48 seats + 88 standing, intermediate car 54 seats + 90 standing. 12-car: 2 x 48 + 10
+    x 54 = 636 seats, 2 x 88 + 10 x 90 = 1,076 standing.'
 - id: wikipedia-3
   title: РА3
   publisher: Wikipedia (Russian)
@@ -2310,6 +2540,19 @@
   kind: secondary
   note: Infobox and the technical data table (which cites the RA3 operating manual, part 1, pp. 63-65, and the Transmashholding
     product page) read directly, 2026-12-23.
+- id: wikipedia-35
+  title: 国鉄キハ35系気動車
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox and text read directly 2026-12-23: 20,000 mm long, 2,929 mm wide (body 2,800 mm), 3,945 mm high,
+    floor 1,225 mm (step 970 mm), three 1,300 mm double doors per side (1,200 mm clear), KiHa 35 capacity 132 with
+    58 seats, 95 km/h, one DMH17H diesel of 180 PS per car; six Kanto Railway KiHa 350 cars went to PNR in 2015.
+    2-car: 116 seats, 264 total, 2 x 132 kW = 265 kW.'
 - id: wikipedia-british-rail-class-399
   title: British Rail Class 399
   publisher: Wikipedia (en)
@@ -2360,6 +2603,17 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: wikipedia-marcopolo-gran-viale
+  title: Marcopolo Gran Viale
+  publisher: Wikipedia (Portuguese)
+  url: https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly 2026-12-23 (marked as Marcopolo''s official data): articulated 18.280 m long, 2.500
+    m wide, 3.190 m high; mostly on Volvo B340M chassis.'
 - id: wikipedia-pesa-swing
   title: Pesa Swing
   publisher: Wikipedia (Polish)
@@ -2440,6 +2694,17 @@
   checked_via: direct
   kind: secondary
   note: Read from the document, 2026-12-22.
+- id: wp-205-series
+  title: 205 series
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/205_series
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Read directly 2026-12-23: 4 door pairs per side, 8/10/12-car sets in Jakarta (KAI Commuter, 788 cars in
+    2026), acceleration 1.7 km/h/s, deceleration 3.6 km/h/s.'
 - id: wp-alexander-dennis-enviro500ev
   title: Alexander Dennis Enviro500EV
   publisher: Wikipedia
@@ -2853,6 +3118,17 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: wp-list-of-philippine-national-railways-rol
+  title: List of Philippine National Railways rolling stock
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Read directly 2026-12-23: 203 series coaches, HEP, top speed 100 km/h, converted from EMUs to locomotive-hauled
+    coaches as the PNR is not electrified. 20 m 4-door JNR commuter cars: 4 doors per side per car.'
 - id: wp-london-underground-2009-stock
   title: London Underground 2009 Stock
   publisher: Wikipedia
@@ -2893,6 +3169,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-memu
+  title: MEMU
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/MEMU
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly 2026-12-23: 25 kV AC overhead, 1,676 mm broad gauge, top speed 110 km/h.'
 - id: wp-mp-14-paris-metro
   title: MP 14 (Paris Metro)
   publisher: Wikipedia
