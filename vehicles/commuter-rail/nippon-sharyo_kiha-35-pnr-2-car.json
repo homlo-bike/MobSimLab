@@ -22,7 +22,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "width": {
@@ -31,7 +31,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "height": {
@@ -40,7 +40,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "weightEmpty": {
@@ -49,7 +49,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ],
     "rationale": "KiHa 35-0 empty mass 32.0 t per car, 2 cars = 64.0 t. Kanto Railway's air conditioners and engine changes may have changed it a little; the range allows for that.",
     "low": 60.0,
@@ -63,7 +63,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "consist": {
@@ -72,7 +72,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-35",
+        "wp-ja-35",
         "wp-list-of-philippine-national-railways-rol"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -91,7 +91,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-35",
+        "wp-ja-35",
         "wp-list-of-philippine-national-railways-rol"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -118,7 +118,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-35"
+        "wp-ja-35"
       ],
       "rationale": "Two cars of 20,000 mm over couplers with 19,500 mm bodies (1.0 m between bodies); JNR 20 m cars (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body."
     }
@@ -129,7 +129,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "doorClearWidth": {
@@ -138,7 +138,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "seats": {
@@ -147,7 +147,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "standingQuoted": {
@@ -156,7 +156,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ],
     "rationale": "Total 264 minus 116 seats."
   },
@@ -166,7 +166,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ],
     "rationale": "148 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 24.7,
@@ -180,7 +180,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "topSpeed": {
@@ -189,7 +189,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "power": {
@@ -198,7 +198,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "energySource": {
@@ -215,7 +215,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-35"
+      "wp-ja-35"
     ]
   },
   "livery": {

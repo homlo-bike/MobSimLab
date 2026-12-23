@@ -1,0 +1,99 @@
+{
+  "id": "ckd-tatra-kt4d",
+  "mode": "tram",
+  "category": "tram_articulated",
+  "simulatorCategory": "20 m Tram",
+  "name": "KT4D",
+  "variant": "single-ended, standard gauge, second-hand (ex-GDR cities)",
+  "family": "KT4",
+  "producer": "ČKD Tatra",
+  "manufacturerCountry": "Czechoslovakia",
+  "yearIntroduced": 1976,
+  "dimensions": {
+    "lengthM": 18.11,
+    "widthM": 2.2,
+    "heightM": 3.1,
+    "emptyWeightT": 20.3
+  },
+  "consist": {
+    "cars": 2,
+    "articulations": 1,
+    "bidirectional": false
+  },
+  "doors": {
+    "doorsPerSide": 4
+  },
+  "capacity": {
+    "seated": 26,
+    "standing": 105,
+    "total": 131
+  },
+  "performance": {
+    "maxSpeedKmh": 65,
+    "tractionPowerKw": 160
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": ["dc_600"]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": ["BVG Berlin (until 2021)", "Oradea Transport Local", "ViP Potsdam"],
+  "sources": [
+    {
+      "url": "https://de.wikipedia.org/wiki/Tatra_KT4",
+      "title": "Tatra KT4",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and the KT4D, livery and second-hand sections read directly, 2026-12-23.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.emptyWeightT",
+        "consist.bidirectional",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm",
+        "yearIntroduced",
+        "operators"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Tatra_KT4",
+      "title": "Tatra KT4",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and the KT4D delivery table read directly, 2026-12-23.",
+      "fields": [
+        "consist.cars",
+        "consist.articulations",
+        "doors.doorsPerSide",
+        "capacity.standing",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "operators"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Short articulated four-axle, single-ended high-floor tram (two body halves on two Bo bogies, no bogie under the joint). 1,042 KT4D were delivered to East German cities 1974-1990; since the early 2000s many have been sold second-hand to Central and Eastern Europe (Berlin retired its last KT4D in May 2021 and sold them to Poland and Ukraine, among others). Body length 18,110 mm, 19,015 mm over couplers; bogie centres 8,900 mm, bogie wheelbase 1,900 mm; 4 x 40 kW motors. Seats 26-38 and standing 83-105 (German Wikipedia) or 105-168 (English Wikipedia) depending on version and loading rule; the catalogue uses 26 seats and 105 standing, the value both sources share. Four folding doors on the right side only. Top speed 55-65 km/h depending on version. Also built for metre gauge (1,000 mm); 600 V DC overhead. Floor height not published.",
+  "livery": {
+    "operator": "as delivered (Prague colours)",
+    "primary": "#eadebd",
+    "secondary": "#c8102e",
+    "windows": "#1f2a36",
+    "sourceUrl": "https://de.wikipedia.org/wiki/Tatra_KT4",
+    "description": "approximation of the ivory body with a broad red band below the windows in which most KT4D were delivered"
+  }
+}

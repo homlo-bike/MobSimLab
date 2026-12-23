@@ -22,7 +22,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "width": {
@@ -31,7 +31,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "height": {
@@ -40,7 +40,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "floorHeight": {
@@ -49,7 +49,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "consist": {
@@ -59,7 +59,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-203"
+        "wp-ja-203"
       ]
     },
     "gangway": {
@@ -67,7 +67,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-203",
+        "wp-ja-203",
         "wp-list-of-philippine-national-railways-rol"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -110,7 +110,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-203"
+        "wp-ja-203"
       ],
       "rationale": "Four cars of 20,000 mm: 19.5 m of body each with 0.667 m between bodies; JNR 20 m cars (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body."
     }
@@ -130,7 +130,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "standingQuoted": {
@@ -139,7 +139,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "standingArea": {
@@ -148,7 +148,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ],
     "rationale": "358 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 59.7,
@@ -179,7 +179,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-203"
+      "wp-ja-203"
     ]
   },
   "livery": {

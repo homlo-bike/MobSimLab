@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12307 3666">
+<title>Belkommunmash AKSM-321 (12 m low-floor, 3 doors)</title>
+<clipPath id="belkommunmash_aksm-321-c1"><polygon points="120,3366 0,3166 0,716 150,516 11807,516 12157,716 12267,1366 12307,2666 12277,3266 12157,3366"/></clipPath><g clip-path="url(#belkommunmash_aksm-321-c1)">
+<rect x="0" y="0" width="12307" height="3666" fill="#e8eaed" class="line-colour"/>
+<rect x="0" y="716" width="12307" height="1584" fill="#1f2a36"/>
+<rect x="0" y="3186" width="12307" height="180" fill="#5b6670"/>
+<path d="M8907,3366 L8907,3066 A650,650 0 0 1 10207,3066 L10207,3366 Z" fill="#3a3a3a"/>
+<path d="M3007,3366 L3007,3066 A650,650 0 0 1 4307,3066 L4307,3366 Z" fill="#3a3a3a"/>
+</g><polygon points="120,3366 0,3166 0,716 150,516 11807,516 12157,716 12267,1366 12307,2666 12277,3266 12157,3366" fill="none" stroke="#1f2933" stroke-width="30"/>
+<polygon points="12157,716 12267,1366 12287,2300 12157,2300 12057,766" fill="#1f2a36"/>
+<line x1="3900" y1="716" x2="3900" y2="2296" stroke="#111111" stroke-width="40"/>
+<line x1="7600" y1="716" x2="7600" y2="2296" stroke="#111111" stroke-width="40"/>
+<line x1="8700" y1="716" x2="8700" y2="2296" stroke="#111111" stroke-width="40"/>
+<line x1="11650" y1="716" x2="11650" y2="2296" stroke="#111111" stroke-width="40"/>
+<rect x="10357" y="856" width="1250" height="2450" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10982" y1="856" x2="10982" y2="3306" stroke="#111111" stroke-width="25"/>
+<rect x="10427" y="966" width="505" height="1450" fill="#1f2a36"/>
+<rect x="11032" y="966" width="505" height="1450" fill="#1f2a36"/>
+<rect x="10357" y="3306" width="1250" height="40" fill="#e8b400"/>
+<rect x="5000" y="856" width="1250" height="2450" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="5625" y1="856" x2="5625" y2="3306" stroke="#111111" stroke-width="25"/>
+<rect x="5070" y="966" width="505" height="1450" fill="#1f2a36"/>
+<rect x="5675" y="966" width="505" height="1450" fill="#1f2a36"/>
+<rect x="5000" y="3306" width="1250" height="40" fill="#e8b400"/>
+<rect x="1507" y="856" width="1250" height="2450" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="2132" y1="856" x2="2132" y2="3306" stroke="#111111" stroke-width="25"/>
+<rect x="1577" y="966" width="505" height="1450" fill="#1f2a36"/>
+<rect x="2182" y="966" width="505" height="1450" fill="#1f2a36"/>
+<rect x="1507" y="3306" width="1250" height="40" fill="#e8b400"/>
+<circle cx="9557" cy="3166" r="500" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="9557" cy="3166" r="280" fill="#8a8a8a"/><circle cx="9557" cy="3166" r="100" fill="#3a3a3a"/>
+<circle cx="3657" cy="3166" r="500" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3657" cy="3166" r="280" fill="#8a8a8a"/><circle cx="3657" cy="3166" r="100" fill="#3a3a3a"/>
+<rect x="3000" y="336" width="8500" height="180" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="8200" y="216" width="900" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M300,516 L300,66 M1100,516 L1100,66 M150,66 L1300,66" fill="none" stroke="#222222" stroke-width="50"/>
+<line x1="8700" y1="246" x2="200" y2="36" stroke="#222222" stroke-width="60"/>
+<line x1="8700" y1="276" x2="200" y2="96" stroke="#9aa0a6" stroke-width="45"/>
+<circle cx="12217" cy="2816" r="70" fill="#cfd4d9" stroke="#1f2933" stroke-width="20"/>
+</svg>

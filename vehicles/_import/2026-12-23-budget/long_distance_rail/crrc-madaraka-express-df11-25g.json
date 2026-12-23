@@ -1,0 +1,144 @@
+{
+  "id": "crrc-madaraka-express-df11-25g",
+  "mode": "long_distance_rail",
+  "category": "locomotive_hauled_set",
+  "name": "DF11 + 25G coaches",
+  "variant": "Madaraka Express set (Kenya Railways): DF11 locomotive + generator car + 2 first-class + 8 economy coaches",
+  "family": "China Railways 25G",
+  "producer": "CRRC Qishuyan (locomotive) / CRRC Nanjing Puzhen (coaches)",
+  "manufacturerCountry": "China",
+  "yearIntroduced": 2017,
+  "dimensions": {
+    "lengthM": 312.75,
+    "widthM": 3.105,
+    "heightM": 4.736
+  },
+  "consist": {
+    "cars": 12,
+    "carLengthsM": [
+      20.15,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6,
+      26.6
+    ],
+    "bidirectional": false,
+    "gangway": true
+  },
+  "doors": {
+    "doorsPerSide": 20
+  },
+  "capacity": {
+    "seated": 1088,
+    "total": 1088
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 3040
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 6000
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Kenya Railways (Madaraka Express, Mombasa–Nairobi)"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/China_Railways_25G_rolling_stock",
+      "title": "China Railways 25G rolling stock",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23: 25.5 m body, 26.6 m over couplers, width 3,105 mm, height 4,433 mm, 120 km/h service speed, 4 doors per car, 118 seats (hard seat) and 72 seats (soft seat); exported to the Mombasa–Nairobi SGR.",
+      "fields": [
+        "dimensions.widthM",
+        "doors.doorsPerSide",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/China_Railways_DF11",
+      "title": "China Railways DF11",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23: length 20.15 m, width 3.304 m, height 4.736 m, 138 t, Co'Co', 3,040 kW at rail, 6,000 l fuel, built by CRRC Qishuyan.",
+      "fields": [
+        "dimensions.heightM",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "energy.fuelL"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mombasa%E2%80%93Nairobi_Standard_Gauge_Railway",
+      "title": "Mombasa–Nairobi Standard Gauge Railway",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Rolling stock table read directly, 2026-12-23: 5 DF11 passenger locomotives (CRRC Qishuyan) and 25G passenger coaches and support cars (CRRC Nanjing Puzhen); 120 km/h passenger line speed; standard gauge.",
+      "fields": [
+        "infrastructure.gaugeMm",
+        "yearIntroduced",
+        "operators"
+      ]
+    },
+    {
+      "url": "https://nation.africa/kenya/news/madaraka-express-adds-coaches-to-cater-for-easter-rush-155570",
+      "title": "Madaraka Express adds coaches to cater for Easter rush",
+      "publisher": "Daily Nation (Nation Media Group)",
+      "date": "2019-04-06",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly, 2026-12-23: the train was pulling nine economy coaches (1,062 passengers, so 118 per coach) and two first-class coaches (138 passengers); each train can take up to 15 economy and 3 first-class coaches (1,260 passengers).",
+      "fields": [
+        "capacity.seated",
+        "operators"
+      ]
+    }
+  ],
+  "quality": {
+    "dimensions": {
+      "kind": "derived",
+      "confidence": 0.7
+    },
+    "consist": {
+      "kind": "derived",
+      "confidence": 0.6
+    },
+    "doors": {
+      "kind": "derived",
+      "confidence": 0.7
+    },
+    "capacity": {
+      "kind": "derived",
+      "confidence": 0.6
+    }
+  },
+  "notes": "Locomotive-hauled intercity train of the Mombasa–Nairobi standard-gauge railway (opened 2017), the typical Chinese loan-financed package: a CRRC Qishuyan DF11 diesel-electric locomotive (Co'Co', 20.15 m, 3.304 m wide, 4.736 m high, 138 t) hauling 25G coaches from CRRC Nanjing Puzhen (26.6 m over couplers). The formation here is one typical weekday set: locomotive, a generator (power) car and 10 passenger coaches, 2 first class (soft seat, 72 seats each) and 8 economy (hard seat, 118 seats each), 1,088 seats; Daily Nation (April 2019) confirms 118 places per economy coach (nine coaches, 1,062 passengers) and gives 138 for two first-class coaches (69 each, against 72 in the 25G type data). Coaches are added or removed by demand (up to 15 economy and 3 first class, about 1,260 seats). All seats are reserved, so no standing places. Length is the sum of the vehicles over couplers; width is the coach body (the locomotive is 3.304 m); height is the locomotive's (coaches 4.433 m). Doors: two per side per passenger coach, none on the locomotive or generator car. Top speed is the coaches' and line's 120 km/h (DF11 up to 170 km/h).",
+  "livery": {
+    "operator": "Kenya Railways",
+    "primary": "#f4f4f2",
+    "secondary": "#e8692a",
+    "windows": "#1f2a36",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022NairobiTerminus.jpg",
+    "description": "approximation of white with orange, red and yellow bands and a dark red roof edge (Madaraka Express)"
+  }
+}

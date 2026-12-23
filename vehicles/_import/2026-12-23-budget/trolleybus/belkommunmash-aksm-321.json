@@ -1,0 +1,69 @@
+{
+  "id": "belkommunmash-aksm-321",
+  "mode": "trolleybus",
+  "category": "trolleybus",
+  "simulatorCategory": "Trolleybus 12 m",
+  "name": "AKSM-321",
+  "variant": "12 m low-floor, 3 doors",
+  "family": "AKSM",
+  "producer": "Belkommunmash",
+  "manufacturerCountry": "Belarus",
+  "yearIntroduced": 1999,
+  "dimensions": {
+    "lengthM": 12.307,
+    "widthM": 2.5,
+    "heightM": 3.666
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 0
+  },
+  "doors": {
+    "doorsPerSide": 3
+  },
+  "capacity": {
+    "seated": 26,
+    "standing": 89,
+    "total": 115
+  },
+  "performance": {
+    "maxSpeedKmh": 70,
+    "tractionPowerKw": 180
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": ["dc_600"]
+  },
+  "operators": ["Minsktrans", "Regia Transport Electric Chișinău", "GSP Beograd", "Mosgortrans"],
+  "sources": [
+    {
+      "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%9A%D0%A1%D0%9C-321",
+      "title": "AKSM-321 (АКСМ-321)",
+      "publisher": "Wikipedia (Russian)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and the description and deliveries sections read directly, 2026-12-23.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "consist.cars",
+        "consist.articulations",
+        "doors.doorsPerSide",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "energy.supplySystems",
+        "yearIntroduced",
+        "operators"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Two-axle, 100 % low-floor 12 m trolleybus built by Belkommunmash (BKM Holding), Minsk, since 1999; 2,359 built by December 2019. Most went to Minsk (28 %), Chișinău (11 %), Moscow (9 %), Gomel, Saint Petersburg, Belgrade (83 in 2010), Mogilev, Kyiv and Kursk; also used in Kyrgyzstan. Door layout 2-2-2 (three double doors), wheelbase 5,900 mm, 0-50 km/h in 26 s. Total capacity 115 with 26 seats, so 89 standing. Traction motor 180 kW (Škoda ML 3450 or TDA-1). The source gives a working voltage of 550 V, so the catalogue uses the nearest supply system, 600 V DC. Empty weight not published in the source; the maker's site was under maintenance on 2026-12-23.",
+  "livery": null
+}

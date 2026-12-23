@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18110 3100">
+<title>ČKD Tatra KT4D (single-ended, standard gauge, second-hand (ex-GDR cities))</title>
+<clipPath id="ckd-tatra_kt4d-c1"><polygon points="60,2700 0,2500 0,450 120,200 8905,200 8905,2700"/></clipPath><g clip-path="url(#ckd-tatra_kt4d-c1)">
+<rect x="0" y="0" width="18110" height="3100" fill="#eadebd" class="line-colour"/>
+<rect x="0" y="1800" width="18110" height="600" fill="#c8102e"/>
+<rect x="0" y="2550" width="18110" height="150" fill="#3a3a3a"/>
+</g><polygon points="60,2700 0,2500 0,450 120,200 8905,200 8905,2700" fill="none" stroke="#1f2933" stroke-width="30"/>
+<clipPath id="ckd-tatra_kt4d-c2"><polygon points="9205,2700 9205,200 17610,200 17950,400 18070,1000 18110,1800 18070,2600 17970,2700"/></clipPath><g clip-path="url(#ckd-tatra_kt4d-c2)">
+<rect x="0" y="0" width="18110" height="3100" fill="#eadebd" class="line-colour"/>
+<rect x="0" y="1800" width="18110" height="600" fill="#c8102e"/>
+<rect x="0" y="2550" width="18110" height="150" fill="#3a3a3a"/>
+</g><polygon points="9205,2700 9205,200 17610,200 17950,400 18070,1000 18110,1800 18070,2600 17970,2700" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="8905" y="250" width="300" height="2250" fill="#444444"/>
+<line x1="8945" y1="250" x2="8945" y2="2500" stroke="#222222" stroke-width="15"/>
+<line x1="9020" y1="250" x2="9020" y2="2500" stroke="#222222" stroke-width="15"/>
+<line x1="9095" y1="250" x2="9095" y2="2500" stroke="#222222" stroke-width="15"/>
+<line x1="9170" y1="250" x2="9170" y2="2500" stroke="#222222" stroke-width="15"/>
+<polygon points="17980,450 18070,1000 18090,1650 18000,1650 17930,1000 17850,450" fill="#1f2a36"/>
+<rect x="9450" y="500" width="650" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="10250" y="540" width="1250" height="2160" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="10875" y1="540" x2="10875" y2="2700" stroke="#111111" stroke-width="25"/>
+<rect x="10340" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="10925" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="10250" y="2220" width="1250" height="40" fill="#e8b400"/>
+<rect x="11650" y="500" width="1450" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="13250" y="500" width="1450" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="14850" y="540" width="1250" height="2160" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="15475" y1="540" x2="15475" y2="2700" stroke="#111111" stroke-width="25"/>
+<rect x="14940" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="15525" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="14850" y="2220" width="1250" height="40" fill="#e8b400"/>
+<rect x="16250" y="500" width="700" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="17050" y="500" width="700" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="300" y="540" width="1250" height="2160" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="925" y1="540" x2="925" y2="2700" stroke="#111111" stroke-width="25"/>
+<rect x="390" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="975" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="300" y="2220" width="1250" height="40" fill="#e8b400"/>
+<rect x="1700" y="500" width="2250" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="4100" y="500" width="2250" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="6500" y="540" width="1250" height="2160" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="7125" y1="540" x2="7125" y2="2700" stroke="#111111" stroke-width="25"/>
+<rect x="6590" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="7175" y="650" width="485" height="1000" fill="#1f2a36"/>
+<rect x="6500" y="2220" width="1250" height="40" fill="#e8b400"/>
+<rect x="7900" y="500" width="700" height="1150" rx="60" fill="#1f2a36"/>
+<rect x="6300" y="60" width="2500" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="9400" y="60" width="2300" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="15000" y="60" width="1600" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="11900" y="140" width="2600" height="60" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<polygon points="12100,130 13250,20 14400,130 13250,110" fill="none" stroke="#222222" stroke-width="50"/>
+<rect x="12850" y="0" width="800" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<rect x="3355" y="2470" width="2500" height="300" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3655" cy="2750" r="350" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3655" cy="2750" r="90" fill="#8a8a8a"/>
+<circle cx="5555" cy="2750" r="350" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5555" cy="2750" r="90" fill="#8a8a8a"/>
+<rect x="12255" y="2470" width="2500" height="300" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="12555" cy="2750" r="350" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="12555" cy="2750" r="90" fill="#8a8a8a"/>
+<circle cx="14455" cy="2750" r="350" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="14455" cy="2750" r="90" fill="#8a8a8a"/>
+<circle cx="18040" cy="2100" r="60" fill="#cfd4d9" stroke="#1f2933" stroke-width="15"/>
+</svg>
