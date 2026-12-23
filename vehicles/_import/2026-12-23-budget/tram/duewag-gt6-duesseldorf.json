@@ -1,0 +1,99 @@
+{
+  "id": "duewag-gt6-duesseldorf",
+  "mode": "tram",
+  "category": "tram_articulated",
+  "name": "GT6",
+  "variant": "Rheinbahn Düsseldorf, second-hand",
+  "family": "Duewag-Gelenkwagen",
+  "producer": "Duewag",
+  "manufacturerCountry": "Germany",
+  "yearIntroduced": 1956,
+  "dimensions": {
+    "lengthM": 19.1,
+    "widthM": 2.35,
+    "emptyWeightT": 20.2,
+    "floorHeightMm": 880
+  },
+  "consist": {
+    "cars": 2,
+    "articulations": 1,
+    "bidirectional": false
+  },
+  "capacity": {
+    "seated": 44,
+    "standing": 68
+  },
+  "performance": {
+    "maxSpeedKmh": 67,
+    "tractionPowerKw": 190
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_600"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Rheinbahn (historical)",
+    "Societatea de Transport Public Timișoara (ex-Düsseldorf, retired 2017)",
+    "Szczecin and Poznań tram operators (ex-Düsseldorf)"
+  ],
+  "sources": [
+    {
+      "url": "https://de.wikipedia.org/wiki/Rheinbahn_GT6",
+      "title": "Rheinbahn GT6",
+      "publisher": "Wikipedia (German)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: infobox (B'2'B', 19,100 mm, 2,350 mm, 20.2-20.7 t, 67 km/h, 2 x 95/100 kW hourly rating, 600 V DC overhead, 44 seats, 68 standing, floor 880 mm, 1,435 mm, single-ended only); cars 2418, 2502, 2504 and 2518 sold to Timișoara (last retired 2017); many retired cars went to Szczecin and Poznań.",
+      "fields": [
+        "dimensions",
+        "consist",
+        "capacity",
+        "performance",
+        "energy",
+        "infrastructure"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Duewag-Gelenkwagen",
+      "title": "Duewag-Gelenkwagen",
+      "publisher": "Wikipedia (German)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read 2026-12-23: the type list; after 1990 used Duewag articulated cars went to Bulgaria, Poland, Romania and other former Eastern Bloc networks.",
+      "fields": []
+    }
+  ],
+  "quality": {
+    "dimensions": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "consist": {
+      "kind": "published",
+      "confidence": 0.8
+    },
+    "capacity": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "performance": {
+      "kind": "published",
+      "confidence": 0.7
+    },
+    "energy": {
+      "kind": "published",
+      "confidence": 0.8
+    }
+  },
+  "notes": "Classic Duewag six-axle single-ended articulated high-floor tram (B'2'B': two motor bogies and a shared trailer bogie under the joint), 95 built for Düsseldorf 1956-1965, the widest (2.35 m) of the type; retired there in 2003 and resold second-hand, like many Duewag articulated cars, to Romanian, Polish and other Eastern European networks. Empty mass 20.2-20.7 t (lower value used); power is the hourly rating of 2 x 95 kW (some cars 2 x 100 kW). Seats and standing places as quoted, without a density.",
+  "livery": null
+}
