@@ -302,7 +302,7 @@ export function VehicleCard({
         )}
         <button
           type="button"
-          className="btn ms-auto min-h-9"
+          className="btn ms-auto"
           aria-pressed={following}
           onClick={() => setFollowing((f) => !f)}
         >
