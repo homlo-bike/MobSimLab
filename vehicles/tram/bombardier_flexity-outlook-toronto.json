@@ -213,6 +213,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_flexity-outlook-toronto.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Single-ended, so drawn from the door side with the cab facing right. No maker or TTC elevation could be reached, so this is drawn from near side-on photos of 4408 (door side) and 4407 (other side), rectified along their length with a joint one-dimensional perspective fit (end tips over 30.20 m, shared bellows centres, equal double-door widths, constant window height for the perspective; rms 1.9 px); positions are good to about 0.3 m, the roof equipment less well. Distinguishing features drawn: five sections, the two long end sections and the centre section each on a bogie behind a skirt panel, the two short sections between them suspended; four doors on this side: a single door near the rear, a double door on each suspended section and a single door near the front, then a cab side window and the windscreen; the large rear window and the raked windscreen wrapping onto the side, each with a bumper bar below; the destination display under the front roof cap; the pantograph, drawn folded, at the rear end of the centre section (its place is less certain), and roof equipment covers. No operator livery: the body takes the service line colour.",
+    "references": [
+      "https://transphoto.org/photo/830861/",
+      "https://transphoto.org/photo/830860/",
+      "https://transphoto.org/photo/1158639/",
+      "https://transphoto.org/model/4360/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Five-section low-floor streetcar on Toronto's 1495 mm gauge, 600 V DC. Total 251 (incl. 70 seated) from Railway Gazette; the TTC statistics page lists '70 seated; 130 maximum', so capacity depends on the loading standard used (standing density not stated); standing left null. Four doors on the right side only (single-ended), so doorsPerSide = 4 refers to the door side. consist.suspendedModules = 2 is derived: the source gives UIC arrangement Bo'+Bo'+Bo' (three bogies) under five sections, leaving two sections without running gear. Wikipedia gives a length of 28 m; the TTC figure 30.20 m is used. Acceleration, deceleration, traction power and floor height not found. Contract values are reported without currency in the source read, so costs are left empty.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
