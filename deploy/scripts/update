@@ -277,10 +277,10 @@ apply_db_settings() {
   # recreated with it, the view cannot be read yet: say how, and carry on.
   run_timeout 2 docker compose exec -T postgres sh -c \
     'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d mobsimlab -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"' \
-    > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
+    < /dev/null > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
   local loaded
   loaded="$(run_timeout 2 docker compose exec -T postgres sh -c \
-    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' 2>/dev/null || true)"
+    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' < /dev/null 2>/dev/null || true)"
   case "$loaded" in
     *pg_stat_statements*) ;;
     *) echo "Note: PostgreSQL still runs with its old memory settings (shared_buffers) and without query statistics." \
