@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { availableParallelism, setPriority } from "node:os";
 import { createHash } from "node:crypto";
 import { rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
@@ -9,6 +10,40 @@ import { basename, dirname, join } from "node:path";
  * osm2pgsql writes them into PostGIS with our flex style (tools/osm). Each tool runs as a child process without
  * a shell, with arguments as a list, a time limit, and its error output in the error message.
  */
+
+/**
+ * How much lower the tools' CPU priority is than the API's (nice, 0 to 19). An OpenStreetMap import keeps osmium
+ * and osm2pgsql busy for minutes, on every core the container has; at the same priority as the API, pages and
+ * agents waited for a core (Webtop, 23 Dec). At 10 the tools still use every idle core, and the API comes first.
+ */
+export const TOOL_NICE = 10;
+
+/**
+ * Purpose: how many cores this process may use: the container's CPU limit (cgroup v2 `cpu.max`) when it has one,
+ * else the cores Node sees. Inputs: the cpu.max text (tests). Output: a whole number, at least 1.
+ */
+export function cpuBudget(cpuMax: string | null = readCpuMax()): number {
+  const cores = availableParallelism();
+  const m = cpuMax?.trim().match(/^(\d+)\s+(\d+)$/);
+  if (!m) return cores;
+  return Math.max(1, Math.min(cores, Math.floor(Number(m[1]) / Number(m[2]))));
+}
+
+function readCpuMax(): string | null {
+  try {
+    return readFileSync("/sys/fs/cgroup/cpu.max", "utf8");
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Purpose: how many processes osm2pgsql may use: one core fewer than the budget, so the API always keeps one.
+ * Output: at least 1.
+ */
+export function osm2pgsqlProcesses(budget = cpuBudget()): number {
+  return Math.max(1, budget - 1);
+}
 
 /** Error from a tool run; `message` ends with the last lines the tool wrote to stderr. */
 export class ToolError extends Error {}
@@ -31,6 +66,14 @@ export interface RunOptions {
 export function runTool(cmd: string, args: string[], o: RunOptions): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, { env: o.env ?? process.env, stdio: ["pipe", "pipe", "pipe"] });
+    // Below the API's priority (TOOL_NICE): lowering a child's priority needs no privilege. A tool that already
+    // ended, or a system that refuses, runs as it is.
+    if (child.pid !== undefined)
+      try {
+        setPriority(child.pid, TOOL_NICE);
+      } catch {
+        // Runs at the API's priority.
+      }
     const out: Buffer[] = [];
     let outLen = 0;
     let err = "";
@@ -261,6 +304,8 @@ export class OsmTools {
       `--database=${o.db.name}`,
       `--user=${o.db.user}`,
       "--log-progress=false",
+      // One core fewer than the container has, so the API keeps one (osm2pgsql's default is every core it sees).
+      `--number-processes=${osm2pgsqlProcesses()}`,
     ];
     // From 1.9 osm2pgsql keeps a properties table, by default in the public schema the app role cannot write.
     if (major > 1 || (major === 1 && minor >= 9)) args.push(`--schema=${o.schema}`);
