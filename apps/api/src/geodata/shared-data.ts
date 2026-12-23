@@ -230,29 +230,41 @@ export class SharedDataStore {
   }
 
   /**
-   * Purpose: up to `limit` heights that the first project after `after` (by ID; from the first when null) still
-   * keeps a point at a time (key `lon,lat`, from before heights were kept a tile at a time, #829), for them to be
-   * moved into its tiles. The projects are walked one at a time through project.project and each one's rows
-   * through the primary key of project.data_use, so no statement reads the whole table. Output: that project and
-   * its points with their bodies (none when it has no points left), or null when no project comes after `after`.
-   * Throws when the store cannot be read, so the caller tries again later instead of taking it as done.
+   * Purpose: up to `limit` heights that a project still keeps a point at a time (key `lon,lat`, from before heights
+   * were kept a tile at a time, #829), for them to be moved into its tiles. With `at.key` null: the first project
+   * after `at.project` (by ID; from the first when null), from its first point. With `at.key`: the same project, its
+   * points after that key. The projects are walked one at a time through project.project and each one's rows
+   * through the primary key of project.data_use in key order, so no statement reads the whole table. Without the
+   * order Postgres scanned the table for the first rows of a project instead (it expects them spread through it,
+   * but they lie together): 12 to 18 s on the Webtop's 22 million rows, beyond the 20 s limit on a cold cache
+   * (23 Dec 2026), against 0.2 s through the key. Going on after the last key read also steps over the rows moved
+   * before, gone but still in the index until the table is vacuumed, and over points that could not be moved.
+   * Output: that project and its points with their bodies, in key order (none when it has no more), or null when
+   * no project comes after `at.project`. Throws when the store cannot be read, so the caller tries again later
+   * instead of taking it as done.
    */
   async heightPoints(
-    after: string | null,
+    at: HeightCursor,
     limit: number,
   ): Promise<{ projectId: string; points: [string, string][] } | null> {
     if (!this.db) return null;
     return this.db.transaction().execute(async (tx) => {
       await guard(tx);
-      const next = await sql<{ id: string }>`
-        SELECT id FROM project.project
-        WHERE ${after}::uuid IS NULL OR id > ${after}::uuid
-        ORDER BY id LIMIT 1`.execute(tx);
-      const projectId = next.rows[0]?.id;
+      let projectId: string | undefined;
+      if (at.key !== null && at.project !== null) projectId = at.project;
+      else {
+        const next = await sql<{ id: string }>`
+          SELECT id FROM project.project
+          WHERE ${at.project}::uuid IS NULL OR id > ${at.project}::uuid
+          ORDER BY id LIMIT 1`.execute(tx);
+        projectId = next.rows[0]?.id;
+      }
       if (!projectId) return null;
       const rows = await sql<{ key: string; body: Buffer }>`
         SELECT u.key, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
         WHERE u.project_id = ${projectId}::uuid AND u.kind = 'height' AND u.key ~ ${HEIGHT_POINT_KEY}
+          ${at.key === null ? sql`` : sql`AND u.key > ${at.key}`}
+        ORDER BY u.key
         LIMIT ${limit}`.execute(tx);
       return {
         projectId,
@@ -408,6 +420,15 @@ const SWEEP_STATEMENT_S = 20;
 
 /** The key of a height kept a point at a time: lon,lat to 5 decimals (terrain.service.ts `heightKey`). */
 const HEIGHT_POINT_KEY = "^-?[0-9]+\\.[0-9]{5},-?[0-9]+\\.[0-9]{5}$";
+
+/**
+ * Where a walk through the heights kept a point at a time is (`heightPoints`): the project, and the last key read in
+ * it, or null to start at the next project's first point.
+ */
+export interface HeightCursor {
+  project: string | null;
+  key: string | null;
+}
 
 /**
  * Purpose: hold a clean-up transaction to a time limit and to lookups through the indexes, a row at a time: a

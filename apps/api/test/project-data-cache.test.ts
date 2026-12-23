@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { OverpassClient } from "../src/gateway/overpass.client";
+import type { HeightCursor } from "../src/geodata/shared-data";
 import { countryShares, samplePoints } from "../src/projects/area-facts";
 import { type CacheKind, factKey, keptCountryFact, ProjectDataCache } from "../src/projects/data-cache";
 import { StreetNetworkService } from "../src/street-network/street-network.service";
@@ -156,15 +157,20 @@ describe("project data cache (#140 step 4)", () => {
     expect(rows.has(`${P}|height|7.20000,50.20000`)).toBe(false);
   });
 
-  /** The store's view of the points kept one by one: by project in ID order, after `after`. */
+  /** The store's view of the points kept one by one: by project in ID order, each in key order, from `at`. */
   const pointsOf =
-    (rows: Map<string, string>, projects: string[]) => async (after: string | null, limit: number) => {
-      const projectId = projects.find((p) => after === null || p > after);
+    (rows: Map<string, string>, projects: string[], asked: HeightCursor[] = []) =>
+    async (at: HeightCursor, limit: number) => {
+      asked.push(at);
+      const projectId =
+        at.key !== null ? at.project : projects.find((p) => at.project === null || p > at.project);
       if (!projectId) return null;
       const points = [...rows]
         .filter(([key]) => key.startsWith(`${projectId}|height|`))
         .map(([key, body]) => [key.split("|")[2]!, body] as [string, string])
         .filter(([key]) => /^-?\d+\.\d{5},-?\d+\.\d{5}$/.test(key))
+        .filter(([key]) => at.key === null || key > at.key)
+        .sort(([a], [b]) => (a < b ? -1 : 1))
         .slice(0, limit);
       return { projectId, points };
     };
@@ -176,9 +182,17 @@ describe("project data cache (#140 step 4)", () => {
     rows.set(`${P}|height|7.10500,50.10500`, "72");
     rows.set(`${P}|height|7.20000,50.20000`, "");
     rows.set(`${P}|height|7.30000,50.30000`, "not a height");
-    c.heightPoints = pointsOf(rows, ["00000000-0000-4000-8000-000000000000", P]);
+    const asked: HeightCursor[] = [];
+    c.heightPoints = pointsOf(rows, ["00000000-0000-4000-8000-000000000000", P], asked);
     const terrain = new TerrainService(dem as never, {} as never, undefined, undefined, c);
     expect(await terrain.movePoints(60_000)).toBe("done");
+    // Each project from its first point, then on after the last key read, past the rows just moved.
+    expect(asked).toEqual([
+      { project: null, key: null },
+      { project: "00000000-0000-4000-8000-000000000000", key: null },
+      { project: P, key: "7.30000,50.30000" },
+      { project: P, key: null },
+    ]);
     expect(dem.elevation).not.toHaveBeenCalled();
     expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({
       "7.10000,50.10000": 71,

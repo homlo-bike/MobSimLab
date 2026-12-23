@@ -1,0 +1,49 @@
+{
+  "facts": [
+    "<object 9f25e0de07d71f70>",
+    "<object 634e9cfc119ff0c9>",
+    "<object d40c5a1407bab3fb>",
+    "<object 1251b4c6d6cb123f>",
+    "<object 32b1059f75b93e68>",
+    "<object 5f00022bbe4fd8c4>",
+    "<object 00f494138aafe1e7>",
+    "<object 20022bbbfa0f880d>",
+    "<object 3b050487ea6f6ff5>",
+    "<object 445b0d11e1a78a8f>",
+    "<object 68bcc775172c2f5a>",
+    "<object c886bfaf83f2092c>",
+    "<object 3c97636011691f00>",
+    "<object 00be20a07dd2dbe9>"
+  ],
+  "quantities": { "rail": "<array 4006c7137aecc174>", "street": "<array e2815172643004c2>" },
+  "riders": {
+    "street:0": "<array eaa32a6d3d308eba>",
+    "street:1": "<array 2590560a71757c17>",
+    "street:2": "<array ce4fc09869d73774>",
+    "street:3": "<array 37059b24694254ec>",
+    "street:4": "<array 0a9418306969f107>",
+    "street:5": "<array ac7137064b828064>",
+    "street:6": "<array 9e6354b009cfa86b>",
+    "street:7": "<array 261f2d4812ed3187>",
+    "rail:line2": "<array b9118e37fb4dec47>",
+    "rail:line3": "<array 4596d5b7bdbe9c12>",
+    "rail:line4": "<array 8fe7c75fcf3fdceb>",
+    "rail:line6": "<array e70db277e6d1f669>",
+    "plugin:cable-car": "<array 93712e8c4b461642>"
+  },
+  "energy": {
+    "lines": "<array 6d71d5f786f502b1>",
+    "by_mode": "<object fd781ce5e910139b>",
+    "total": "<object f83e77ade0b33c52>"
+  },
+  "grid": { "kgPerKwh": 0.6, "year": 2022 },
+  "benefits": {
+    "estimate": "<object b7f0dcc0aaea83b8>",
+    "riders": "<object 18959bcec0cbb94f>",
+    "demandRidership": false,
+    "coverage": "<object ce9e0a55074fbb0e>",
+    "costs": "<object ef8d1bc5ed0ad763>",
+    "notes": "<array 153268a770992931>"
+  },
+  "notes": []
+}

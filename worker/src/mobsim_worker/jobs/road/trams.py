@@ -22,6 +22,10 @@ its own there, and consecutive edges are joined lane to lane for trams. A pedest
 network (it has no cars or buses): trams there, and on a stretch that cannot be matched, are driven by the
 kernel alone, as without the road run, and the run says so.
 
+**What it measured.** For each tram on the street, in the reported period: how late it left each tram stop
+there against the plan, and the time it stood outside its stops, at a red light or in the traffic; per line in
+``line_results``. Its positions go into the replay (``replay``), at the replay's frames.
+
 Distances are measured along the kernel's track and along SUMO's lanes, which ``netconvert`` makes a little
 shorter or longer: each stretch converts between the two by the ratio of its two lengths.
 """
@@ -38,7 +42,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from xml.sax.saxutils import quoteattr
 
-from mobsim_worker.jobs.road import network
+from mobsim_worker.jobs.road import network, sim
 
 LonLat = tuple[float, float]
 
@@ -56,6 +60,9 @@ MATCH_TOLERANCE = 0.35
 SAMPLE_M = 10.0
 
 EARTH_RADIUS_M = 6_371_008.8
+
+#: A tram that leaves a stop more than this after the plan is late, s (as the street lines, ``job.LATE_S``).
+LATE_S = 120.0
 
 
 def from_local(origin: LonLat, x: float, y: float) -> LonLat:
@@ -338,6 +345,26 @@ class _Out:
     path: Path
     ratio: float
     last_m: float
+    #: Index of its line (the kernel's planned lines).
+    line: int = 0
+    at_stop: bool = False
+    #: Whether it was on the street in the reported period.
+    counted: bool = False
+    lost_signals_s: float = 0.0
+    lost_traffic_s: float = 0.0
+    #: Replay: first frame and samples ``[lon·1e5, lat·1e5, heading °, speed km/h]`` per frame.
+    f0: int = -1
+    samples: list[int] = field(default_factory=list)
+
+
+@dataclass
+class _LineMeasures:
+    """What a tram line's trams did on the street in the reported period."""
+
+    trams: int = 0
+    delays: list[float] = field(default_factory=list)
+    lost_signals_s: float = 0.0
+    lost_traffic_s: float = 0.0
 
 
 @dataclass
@@ -353,12 +380,26 @@ class Trams:
     out: dict[int, _Out] = field(default_factory=dict)
     #: Kernel errors (a deadlock, a broken safety invariant): the run goes on without trams after one.
     error: str | None = None
+    #: The reported period (from, to), s; None: the whole run.
+    period: tuple[float, float] | None = None
+    #: The replay's frame interval and first second (``sim.frame_interval``); 0: no replay samples.
+    frame_s: float = 0.0
+    frame_begin: float = 0.0
+    #: The kernel's planned lines' names, by index.
+    names: list[str] = field(default_factory=list)
+    lines: dict[int, _LineMeasures] = field(default_factory=dict)
+    #: Each tram's stay on a street, for the replay: line name, first frame, samples.
+    tracks: list[dict[str, Any]] = field(default_factory=list)
+    #: SUMO ids of the trams that were in the run, with their line's name (for the conflicts).
+    line_of: dict[str, str] = field(default_factory=dict)
     _types: set[str] = field(default_factory=set)
     _n: int = 0
+    _next_frame: float | None = None
 
     def start(self) -> None:
         """Run the kernel alone until the road run starts (a kernel error stops the trams: ``error``)."""
         try:
+            self.names = [str(x) for x in json.loads(self.kernel.line_names())]
             self.kernel.run_until(self.begin)
         except RuntimeError as e:
             self.error = str(e)
@@ -368,6 +409,11 @@ class Trams:
         if self.error is not None:
             return
         by = {s.index: s for s in self.streets}
+        counted = self.period is None or self.period[0] <= t < self.period[1]
+        nxt = self.frame_begin if self._next_frame is None else self._next_frame
+        frame = self.frame_s > 0 and t >= nxt
+        if frame:
+            self._next_frame = nxt + self.frame_s
         for train, o in list(self.out.items()):
             try:
                 d = float(libsumo.vehicle.getDistance(o.vid))
@@ -377,6 +423,7 @@ class Trams:
             at_stop = bool(int(libsumo.vehicle.getStopState(o.vid)) & 1)
             self.kernel.drive_on_street(train, (d - o.last_m) / o.ratio, v / o.ratio, at_stop)
             o.last_m = d
+            self._measure(libsumo, o, t, step_s, v, at_stop, counted, frame)
         try:
             # The hook runs after SUMO's step to ``t``: step the kernel to the same time, not past it.
             while self.kernel.time() < t - 1e-6:
@@ -385,6 +432,7 @@ class Trams:
             self.error = str(e)
             for o in self.out.values():
                 _remove(libsumo, o.vid)
+                self._done(o)
             self.out.clear()
             return
         views = {int(x["train"]): x for x in json.loads(self.kernel.street_trains())}
@@ -395,6 +443,7 @@ class Trams:
                 gone = self.out.pop(train, None)
                 if gone is not None:
                     _remove(libsumo, gone.vid)
+                    self._done(gone)
             elif kind == "HandedOut":
                 st = by.get(int(data["stretch"]))
                 view = views.get(train)
@@ -403,7 +452,7 @@ class Trams:
                     if st is not None:
                         st.unmatched += 1
                     continue
-                self._insert(libsumo, train, st, path, view)
+                self._insert(libsumo, train, st, path, view, int(view.get("line", 0)))
         # Room at the portals trams come to; braking before the end of each tram's authority.
         for train, x in views.items():
             st = by.get(int(x["stretch"]))
@@ -433,7 +482,103 @@ class Trams:
             except libsumo.TraCIException:
                 continue
 
-    def _insert(self, libsumo: Any, train: int, st: Street, path: Path, view: Mapping[str, Any]) -> None:
+    def _measure(
+        self,
+        libsumo: Any,
+        o: _Out,
+        t: float,
+        step_s: float,
+        v: float,
+        at_stop: bool,
+        counted: bool,
+        frame: bool,
+    ) -> None:
+        """One step of a tram SUMO drives: its departures from stops, time lost, and the replay's sample."""
+        if counted:
+            o.counted = True
+        if o.at_stop and not at_stop and counted:
+            # It left a stop: how late against the planned departure SUMO held it to. The stop is the one SUMO
+            # says it served last; the end of a run on the street (no dwell) is an arrival, not a departure.
+            try:
+                past = libsumo.vehicle.getStops(o.vid, -1)
+            except libsumo.TraCIException:
+                past = ()
+            if past and float(past[-1].duration) > 0 and float(past[-1].until) >= 0:
+                self.lines.setdefault(o.line, _LineMeasures()).delays.append(t - float(past[-1].until))
+        o.at_stop = at_stop
+        if counted and v < sim.STANDING_MPS and not at_stop:
+            tls = libsumo.vehicle.getNextTLS(o.vid)
+            if sim._held_by_light(libsumo, o.vid, tls):  # noqa: SLF001 (the road run's own rule)
+                o.lost_signals_s += step_s
+            else:
+                o.lost_traffic_s += step_s
+        if frame:
+            x, y = libsumo.vehicle.getPosition(o.vid)
+            lon, lat = libsumo.simulation.convertGeo(x, y)
+            k = int(round((t - self.frame_begin) / self.frame_s))
+            if o.f0 < 0:
+                o.f0 = k
+            while o.f0 + len(o.samples) // 4 < k and o.samples:
+                o.samples.extend(o.samples[-4:])
+            o.samples.extend(
+                [
+                    int(round(lon * 1e5)),
+                    int(round(lat * 1e5)),
+                    int(round(float(libsumo.vehicle.getAngle(o.vid)))) % 360,
+                    int(round(v * 3.6)),
+                ]
+            )
+
+    def _done(self, o: _Out) -> None:
+        """A tram left the street (or the run stopped): add what it did in the reported period to its line."""
+        if o.samples:
+            self.tracks.append({"line": self._name(o.line), "f0": o.f0, "s": o.samples})
+        if not o.counted:
+            return
+        m = self.lines.setdefault(o.line, _LineMeasures())
+        m.trams += 1
+        m.lost_signals_s += o.lost_signals_s
+        m.lost_traffic_s += o.lost_traffic_s
+
+    def _name(self, line: int) -> str:
+        return self.names[line] if 0 <= line < len(self.names) else str(line + 1)
+
+    def finish(self) -> None:
+        """At the end of the run: count the trams still on the street."""
+        for o in self.out.values():
+            self._done(o)
+        self.out.clear()
+
+    def line_results(self) -> list[dict[str, Any]]:
+        """Per tram line, on the streets in the reported period.
+
+        ``trams`` that drove there, ``departures`` from its stops there, ``punctuality`` (share that left at
+        most ``LATE_S`` after the plan), ``mean_delay_s``, and the time lost at red lights and in traffic per
+        tram.
+        """
+        out = []
+        for line, m in sorted(self.lines.items()):
+            if m.trams == 0:
+                continue  # Its trams were on the street only outside the reported period.
+            n = m.trams
+            out.append(
+                {
+                    "line": self._name(line),
+                    "trams": m.trams,
+                    "departures": len(m.delays),
+                    "punctuality": (
+                        sum(1 for d in m.delays if d <= LATE_S) / len(m.delays) if m.delays else None
+                    ),
+                    "mean_delay_s": round(max(0.0, sum(m.delays) / len(m.delays)), 1) if m.delays else None,
+                    "lost_signals_s": round(m.lost_signals_s / n, 1),
+                    "lost_traffic_s": round(m.lost_traffic_s / n, 1),
+                }
+            )
+        return out
+
+    def _insert(
+        self, libsumo: Any, train: int, st: Street, path: Path, view: Mapping[str, Any], line: int = 0
+    ) -> None:
         kernel_len = float(view["length_m"])
         ratio = path.length_m / kernel_len if kernel_len > 0 else 1.0
         length = float(view["length_train_m"])
@@ -483,7 +628,8 @@ class Trams:
             _remove(libsumo, vid)
             return
         st.trams += 1
-        self.out[train] = _Out(vid=vid, street=st, path=path, ratio=ratio, last_m=0.0)
+        self.out[train] = _Out(vid=vid, street=st, path=path, ratio=ratio, last_m=0.0, line=line)
+        self.line_of[vid] = self._name(line)
 
     def crossing_states(self) -> dict[str, str] | None:
         """Each level crossing's state now, by its topology id: ``open``, ``closing`` or ``closed``.

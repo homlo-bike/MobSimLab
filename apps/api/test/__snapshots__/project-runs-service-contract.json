@@ -1,0 +1,922 @@
+{
+  "roadRun": {
+    "threads": [
+      {
+        "fn": "roadRun",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "depots": "<depots doc>",
+            "street-setups": null,
+            "junction-setups": null,
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "regions": null,
+            "benefits": null,
+            "costs": null,
+            "demand": null
+          },
+          ["cable-car"],
+          { "id": "d1", "finishedAt": null, "status": "done", "result": {} },
+          { "from_s": 25200, "to_s": 32400, "warmup_s": 900, "seed": 1, "conflicts": false }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "roadRun" }
+  },
+  "costTables": {
+    "threads": [
+      {
+        "fn": "costTables",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null
+          },
+          ["cable-car"],
+          null
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "costTables" }
+  },
+  "scenarioComparison": {
+    "threads": [
+      {
+        "fn": "scenarioComparison",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          null
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "scenarioComparison" }
+  },
+  "benefitTables": {
+    "threads": [
+      {
+        "fn": "benefitTables",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null
+          },
+          ["cable-car"],
+          null,
+          { "id": "d1", "finishedAt": null, "status": "done", "result": {} }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "benefitTables" }
+  },
+  "networkTables": {
+    "threads": [
+      {
+        "fn": "networkTables",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null
+          },
+          ["cable-car"],
+          null,
+          { "id": "d1", "finishedAt": null, "status": "done", "result": {} }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "networkTables" }
+  },
+  "fareTables": {
+    "threads": [
+      {
+        "fn": "fareTables",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null,
+            "schematic": "<schematic doc>",
+            "fares": null
+          },
+          ["cable-car"],
+          null,
+          { "id": "d1", "finishedAt": null, "status": "done", "result": {} }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "fareTables" }
+  },
+  "appraisalTables": {
+    "threads": [
+      {
+        "fn": "appraisalTables",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null,
+            "schematic": "<schematic doc>",
+            "fares": null,
+            "appraisal": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          null,
+          { "id": "d1", "finishedAt": null, "status": "done", "result": {} },
+          null
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "appraisalTables" }
+  },
+  "gisExport": {
+    "threads": [
+      {
+        "fn": "gisExport",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "rail-timetable": "<rail-timetable doc>",
+            "depots": "<depots doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null
+          },
+          ["cable-car"],
+          "Damascus",
+          "kml"
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p1"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "name": "gisExport.bin", "type": "application/octet-stream", "data": "<3 bytes>", "note": null }
+  },
+  "alignmentExport": {
+    "threads": [
+      {
+        "fn": "alignmentExport",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "rail-timetable": "<rail-timetable doc>",
+            "depots": "<depots doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null
+          },
+          ["cable-car"],
+          "Damascus",
+          "landxml"
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p1"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": {
+      "name": "alignmentExport.bin",
+      "type": "application/octet-stream",
+      "data": "<3 bytes>",
+      "note": null
+    }
+  },
+  "timetableExport": {
+    "threads": [
+      {
+        "fn": "timetableExport",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "rail-timetable": "<rail-timetable doc>",
+            "depots": "<depots doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "plugin-lines": "<plugin-lines doc>"
+          },
+          ["cable-car"],
+          "Damascus",
+          "gtfs",
+          { "agencyUrl": "https://example.org", "timezone": "Asia/Damascus" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p1"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": {
+      "name": "timetableExport.bin",
+      "type": "application/octet-stream",
+      "data": "<3 bytes>",
+      "note": null
+    }
+  },
+  "demandZonesExport": {
+    "threads": [
+      {
+        "fn": "demandZonesExport",
+        "args": [
+          {
+            "street-lines": "<street-lines doc>",
+            "rail-timetable": "<rail-timetable doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "demand": null
+          },
+          ["cable-car"]
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p1"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": {
+      "name": "demandZonesExport.bin",
+      "type": "application/octet-stream",
+      "data": "<3 bytes>",
+      "note": null
+    }
+  },
+  "roadParquet": {
+    "threads": [
+      {
+        "fn": "roadParquet",
+        "args": [{ "lines": [] }, "{\"version\":1,\"frames\":0}", { "from_s": 25200, "to_s": 32400 }]
+      }
+    ],
+    "calls": [
+      ["runs.get", "<actor>", "p1", "r1"],
+      ["runs.replay", "<actor>", "p1", "r1"]
+    ],
+    "out": {
+      "name": "roadParquet.bin",
+      "type": "application/octet-stream",
+      "data": "<3 bytes>",
+      "note": null
+    }
+  },
+  "schematicMap": {
+    "threads": [
+      {
+        "fn": "schematicMap",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "schematic": "<schematic doc>"
+          },
+          ["cable-car"],
+          "Damascus",
+          { "line": null, "format": "svg" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p1"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "name": "map.svg", "type": "image/svg+xml", "data": "<svg/>", "note": null }
+  },
+  "streetLineChange": {
+    "threads": [
+      {
+        "fn": "streetLineChange",
+        "args": [
+          {
+            "street-lines": "<street-lines doc>",
+            "preferences": "<preferences doc>",
+            "depots": "<depots doc>",
+            "scenarios": null
+          },
+          { "action": "change", "line": "L1", "headwayMin": 10 }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", null, { "kind": "street-lines", "version": 16 }],
+      ["projects.saveDrawing", "<actor>", "p1", "street-lines", "<doc cfe651d834c08112>", 16]
+    ],
+    "out": {
+      "version": 17,
+      "updatedAt": "2026-12-23T09:00:00.000Z",
+      "line": { "id": "L1" },
+      "checks": [],
+      "unrouted": []
+    }
+  },
+  "fleetEdit read": {
+    "threads": [
+      {
+        "fn": "fleetEdit",
+        "args": [
+          { "fleet": null, "depots": "<depots doc>", "preferences": "<preferences doc>" },
+          ["cable-car"],
+          { "action": "read" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1", null, null],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "version": null, "updatedAt": null, "said": "fleetEdit" }
+  },
+  "noiseMap": {
+    "threads": [
+      {
+        "fn": "noiseMap",
+        "args": [
+          {
+            "street-lines": "<street-lines doc>",
+            "railway": "<railway doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "scenarios": null,
+            "preferences": "<preferences doc>",
+            "fleet": null
+          },
+          ["cable-car"],
+          {
+            "level": "simulated",
+            "run_ids": ["r1", ""],
+            "runs": [
+              {
+                "name": "road run r1",
+                "scenario": { "lines": [] },
+                "replay": { "version": 1, "frames": 0 },
+                "params": { "from_s": 25200, "to_s": 32400 }
+              },
+              null
+            ]
+          }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.get", "<actor>", "p1", "r1"],
+      ["runs.replay", "<actor>", "p1", "r1"],
+      ["runs.roadScenario", "<actor>", "p1", "r1"],
+      ["results.set", "<actor>", "p1", "noise", "in", "<22 bytes>"]
+    ],
+    "out": { "saved": true, "computed_at": "2026-12-23T09:30:00.000Z", "lden": 55 }
+  },
+  "pluginLineEdit": {
+    "threads": [
+      {
+        "fn": "pluginLineEdit",
+        "args": [
+          { "plugin-lines": "<plugin-lines doc>", "preferences": "<preferences doc>", "fleet": null },
+          ["cable-car"],
+          { "action": "change", "line": "c1" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", null, { "kind": "plugin-lines", "version": 11 }],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "plugin-lines", "<doc 6c169770fe28ef72>", 11]
+    ],
+    "out": { "version": 12, "updatedAt": "2026-12-23T09:00:00.000Z", "said": "pluginLineEdit" }
+  },
+  "pluginLineEdit zone": {
+    "threads": [
+      {
+        "fn": "pluginLineEdit",
+        "args": [
+          { "plugin-lines": "<plugin-lines doc>", "preferences": "<preferences doc>", "fleet": null },
+          ["cable-car"],
+          { "action": "zone" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1", null, null],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "version": 11, "updatedAt": "2026-12-20T08:00:00.000Z", "said": "pluginLineEdit" }
+  },
+  "otherProjectSnapshot": {
+    "threads": [
+      {
+        "fn": "otherProjectSnapshot",
+        "args": [
+          {
+            "railway": { "doc": "<railway doc>" },
+            "rail-timetable": { "doc": "<rail-timetable doc>" },
+            "street-lines": { "doc": "<street-lines doc>" },
+            "plugin-lines": { "doc": "<plugin-lines doc>" },
+            "depots": { "doc": "<depots doc>" }
+          }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p2"],
+      ["projects.drawings", "<actor>", "p2"]
+    ],
+    "out": { "name": "Damascus", "snapshot": { "lines": [] }, "counts": { "lines": 0 } }
+  },
+  "tableSettings read": {
+    "threads": [
+      {
+        "fn": "tableSettings",
+        "args": [{ "costs": null, "fares": null, "benefits": null, "appraisal": null }, { "action": "read" }]
+      }
+    ],
+    "calls": [["projects.drawings", "<actor>", "p1"]],
+    "out": {
+      "versions": { "costs": null, "fares": null, "benefits": null, "appraisal": null },
+      "costs": { "country": null }
+    }
+  },
+  "schematicEdit": {
+    "threads": [
+      {
+        "fn": "schematicEdit",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "schematic": "<schematic doc>"
+          },
+          ["cable-car"],
+          { "action": "move" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", null, { "kind": "schematic", "version": 15 }],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "schematic", "<doc bf149e916444f217>", 15]
+    ],
+    "out": { "version": 16, "updatedAt": "2026-12-23T09:00:00.000Z", "said": "schematicEdit" }
+  },
+  "projectPreferences": {
+    "threads": [
+      { "fn": "projectPreferences", "args": [{ "preferences": "<preferences doc>" }, { "action": "set" }] }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", "preferences", { "kind": "preferences", "version": 12 }],
+      ["projects.saveDrawing", "<actor>", "p1", "preferences", "<doc b788f340ffdddc4c>", 12]
+    ],
+    "out": { "version": 13, "updatedAt": "2026-12-23T09:00:00.000Z", "said": "projectPreferences" }
+  },
+  "signalCorridors read": {
+    "threads": [
+      {
+        "fn": "signalCorridors",
+        "args": [
+          {
+            "signal-corridors": null,
+            "street-lines": "<street-lines doc>",
+            "street-setups": null,
+            "preferences": "<preferences doc>"
+          },
+          { "action": "read" }
+        ]
+      }
+    ],
+    "calls": [["projects.drawings", "<actor>", "p1", null, null]],
+    "out": { "version": null, "updatedAt": null, "corridors": [] }
+  },
+  "depotEdit": {
+    "threads": [
+      {
+        "fn": "depotEdit",
+        "args": [
+          {
+            "depots": "<depots doc>",
+            "street-lines": "<street-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null
+          },
+          ["cable-car"],
+          { "action": "layout", "depot": "D1" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", null, { "kind": "depots", "version": 10 }],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "depots", "<doc 64bd9858c5526712>", 10]
+    ],
+    "out": {
+      "version": 11,
+      "updatedAt": "2026-12-23T09:00:00.000Z",
+      "depots": [{ "id": "D1" }],
+      "layout_issues": ["tight"]
+    }
+  },
+  "railwayEdit": {
+    "threads": [
+      {
+        "fn": "railwayEdit",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          { "action": "add_station" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", null, { "kind": "railway", "version": 14 }],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": {
+      "version": 14,
+      "updatedAt": "2026-12-20T08:00:00.000Z",
+      "unchanged": true,
+      "made": "S1",
+      "summary": "added",
+      "findings": [],
+      "line_problems": [],
+      "terrain": null
+    }
+  },
+  "projectScenarios": {
+    "threads": [
+      {
+        "fn": "scenarioEdit",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "depots": "<depots doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "street-setups": null,
+            "junction-setups": null,
+            "scenarios": null
+          },
+          { "action": "list" }
+        ]
+      }
+    ],
+    "calls": [["projects.drawings", "<actor>", "p1"]],
+    "out": { "scenarios": [], "base": null, "saved": [] }
+  },
+  "railwayExisting": {
+    "threads": [
+      {
+        "fn": "railwayExisting",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          { "limit": 5 }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "railwayExisting" }
+  },
+  "railwayChecks": {
+    "threads": [
+      {
+        "fn": "railwayChecks",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          { "scenario": "stage-2", "findings": { "from": 0, "count": 10 } }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "railwayChecks", "version": 14 }
+  },
+  "designChecks": {
+    "threads": [
+      {
+        "fn": "designChecks",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "depots": "<depots doc>",
+            "street-setups": null,
+            "preferences": "<preferences doc>",
+            "fleet": null
+          },
+          ["cable-car"],
+          { "parts": ["street"], "line": "L1", "modes": ["bus", "tram"] }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.get", "<actor>", "p1"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "designChecks" }
+  },
+  "railwayPublish": {
+    "threads": [
+      {
+        "fn": "railwayPublish",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "scenarios": null
+          },
+          ["cable-car"],
+          { "scenario": "stage-2" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1", null, { "kind": "railway", "version": 14 }],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "lines": [], "findings": [], "error": null, "version": null, "updatedAt": null, "trips": 0 }
+  },
+  "fileImport": {
+    "threads": [
+      {
+        "fn": "fileImport",
+        "args": [
+          {
+            "gtfs-network": null,
+            "railway": "<railway doc>",
+            "demand": null,
+            "traffic-counts": null,
+            "fleet": null,
+            "preferences": "<preferences doc>"
+          },
+          ["cable-car"],
+          { "kind": "vehicles", "file": "abc" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "preferences", "<doc b788f340ffdddc4c>", 12]
+    ],
+    "out": {
+      "target": "preferences",
+      "notes": [],
+      "read": { "rows": 1 },
+      "version": 13,
+      "updatedAt": "2026-12-23T09:00:00.000Z"
+    }
+  },
+  "streetLayoutRead": {
+    "threads": [
+      {
+        "fn": "streetLayout",
+        "args": [
+          { "street-setups": null, "junction-setups": null, "preferences": "<preferences doc>" },
+          { "action": "read", "bbox": [36.2, 33.4, 36.3, 33.5] }
+        ]
+      }
+    ],
+    "calls": [["projects.drawings", "<actor>", "p1"]],
+    "out": { "streets": [] }
+  },
+  "mapView": {
+    "threads": [
+      {
+        "fn": "mapView",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "rail-timetable": "<rail-timetable doc>",
+            "depots": "<depots doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null
+          },
+          ["cable-car"],
+          {
+            "bbox": [36.2, 33.4, 36.3, 33.5],
+            "width": 800,
+            "height": 600,
+            "streets": true,
+            "aerial": false,
+            "labels": true
+          }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "mapView" }
+  },
+  "streetLayoutChange": {
+    "threads": [
+      {
+        "fn": "streetLayout",
+        "args": [
+          { "street-setups": null, "junction-setups": null, "preferences": "<preferences doc>" },
+          { "action": "set_street", "street": "s" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.access", "<actor>", "p1", "edit"],
+      ["projects.drawings", "<actor>", "p1"],
+      ["projects.saveDrawing", "<actor>", "p1", "preferences", "<doc b788f340ffdddc4c>", 12]
+    ],
+    "out": {
+      "target": "preferences",
+      "street": { "id": "s" },
+      "version": 13,
+      "updatedAt": "2026-12-23T09:00:00.000Z"
+    }
+  },
+  "calendarRun": {
+    "threads": [
+      {
+        "fn": "calendarRun",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null
+          },
+          ["cable-car"],
+          null,
+          { "id": "d1", "finishedAt": null, "status": "done", "result": {} },
+          { "mode": "date", "date": "2027-03-01" }
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"],
+      ["runs.latestRidership", "<actor>", "p1"]
+    ],
+    "out": { "built": "calendarRun" }
+  },
+  "demandRun": {
+    "threads": [
+      {
+        "fn": "demandRun",
+        "args": [
+          {
+            "railway": "<railway doc>",
+            "street-lines": "<street-lines doc>",
+            "plugin-lines": "<plugin-lines doc>",
+            "preferences": "<preferences doc>",
+            "fleet": null,
+            "regions": null,
+            "costs": null,
+            "rail-timetable": "<rail-timetable doc>",
+            "benefits": null,
+            "demand": null,
+            "street-setups": null
+          },
+          ["cable-car"],
+          null
+        ]
+      }
+    ],
+    "calls": [
+      ["projects.drawings", "<actor>", "p1"],
+      ["plugins.forProject", "<actor>", "p1"]
+    ],
+    "out": { "built": "demandRun" }
+  }
+}

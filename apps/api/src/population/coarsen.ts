@@ -1,3 +1,4 @@
+import { giveWay } from "../give-way";
 import { AreaIndex, type AreaPolygon } from "../projects/area-polygons";
 
 /** The population grid of "Main roads and railways only" polygons: 30 arc-seconds, about 1 km. */
@@ -16,15 +17,18 @@ export interface Cells {
  * Purpose: keep the population of Full polygons at the grid's own resolution and sum the cells that lie only in
  * "Main roads and railways only" polygons into 30 arc-second cells, about 1 km (large-area projects, step 3).
  * Inputs: the cells (each already inside some polygon), the area's polygons. Output: the cells to store; the
- * total of people is unchanged. Without main polygons the cells come back as they are.
+ * total of people is unchanged. Without main polygons the cells come back as they are. Lets requests through every
+ * few thousand cells, as it runs on the API's one thread.
  */
-export function coarsenMain(cells: Cells, polygons: readonly AreaPolygon[]): Cells {
+export async function coarsenMain(cells: Cells, polygons: readonly AreaPolygon[]): Promise<Cells> {
   const main = polygons.filter((q) => q.detail === "main");
   if (!main.length) return cells;
   const full = new AreaIndex(polygons.filter((q) => q.detail !== "main"));
   const out: Cells = { w: [], s: [], e: [], n: [], p: [] };
   const blocks = new Map<string, { i: number; j: number; p: number }>();
+  const pause = giveWay();
   for (let k = 0; k < cells.p.length; k++) {
+    if (k % 4096 === 0) await pause();
     const cx = (cells.w[k]! + cells.e[k]!) / 2;
     const cy = (cells.s[k]! + cells.n[k]!) / 2;
     if (full.contains(cx, cy)) {

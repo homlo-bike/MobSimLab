@@ -277,6 +277,18 @@ export const roadEn = {
   "road.levelCrossings.note":
     "Each street is closed as often as the railway tool assumes for the crossing (trains an hour in and outside the peaks), the trains evenly spaced.",
   "road.levelCrossings.unnamed": "Level crossing",
+  "road.tramLines": "Street trams",
+  "road.tramLines.trams.one": "{count} tram",
+  "road.tramLines.trams.other": "{count} trams",
+  "road.tramLines.onTime": "{on}% on time",
+  "road.tramLines.late": "{late} late",
+  "road.tramLines.signals": "{signals} at lights",
+  "road.tramLines.traffic": "{traffic} in traffic",
+  "road.tramLines.conflicts.one": "{count} conflict",
+  "road.tramLines.conflicts.other": "{count} conflicts",
+  "road.tramLines.note":
+    "On the streets only, in the reported period; time lost is per tram. On time: left the stop at most 2 min after the plan.",
+  "road.tramLines.legend": "Street tram",
   "road.note.levelCrossings":
     "Level crossings: {n} places where trains close the street, {skipped} left out (not on a street of the run).",
   "road.note.trams":
@@ -289,4 +301,12 @@ export const roadEn = {
 };
 
 /** A language's road simulation messages: every key of the English ones. */
-export type RoadMessages = Record<keyof typeof roadEn, string>;
+type RoadKey = keyof typeof roadEn;
+type RoadPlural = RoadKey extends infer K ? (K extends `${infer B}.other` ? B : never) : never;
+type RoadPluralForm = `${RoadPlural}.${"zero" | "one" | "two" | "few" | "many"}`;
+/**
+ * A language's road messages: every key, except that each language lists only the plural forms its grammar
+ * needs (`x.one`, `x.few` and so on beside the required `x.other`).
+ */
+export type RoadMessages = Record<Exclude<RoadKey, RoadPluralForm>, string> &
+  Partial<Record<RoadPluralForm, string>>;

@@ -274,6 +274,18 @@ export const roadHi = {
   "road.levelCrossings.note":
     "हर सड़क उतनी बार बंद होती है जितना रेलवे टूल फाटक के लिए मानता है (पीक में और उसके बाहर प्रति घंटे ट्रेनें), ट्रेनें बराबर अंतराल पर।",
   "road.levelCrossings.unnamed": "रेलवे फाटक",
+  "road.tramLines": "सड़क ट्राम",
+  "road.tramLines.trams.one": "{count} ट्राम",
+  "road.tramLines.trams.other": "{count} ट्राम",
+  "road.tramLines.onTime": "{on}% समय पर",
+  "road.tramLines.late": "{late} देर",
+  "road.tramLines.signals": "सिग्नल पर {signals}",
+  "road.tramLines.traffic": "यातायात में {traffic}",
+  "road.tramLines.conflicts.one": "{count} टकराव",
+  "road.tramLines.conflicts.other": "{count} टकराव",
+  "road.tramLines.note":
+    "केवल सड़कों पर, रिपोर्ट अवधि में; गँवाया समय प्रति ट्राम। समय पर: योजना से अधिकतम 2 मिनट बाद स्टॉप से निकली।",
+  "road.tramLines.legend": "सड़क ट्राम",
   "road.note.levelCrossings":
     "रेलवे फाटक: {n} जगहें जहाँ ट्रेनें सड़क बंद करती हैं, {skipped} छोड़े गए (रन की किसी सड़क पर नहीं)।",
   "road.note.trams":

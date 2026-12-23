@@ -1,0 +1,15 @@
+{
+  "designs": ["<object a1a194445e0d3423>", "<object ac8659a637dfcb17>"],
+  "currency": "SYP",
+  "rate": 10,
+  "notes": [
+    "28 of 88 map tiles round the stations were left out, as on the page",
+    "No World Bank employment ratio: 45 % of residents are counted as workers.",
+    "No World Bank GDP per person: GDP, earnings and land values are zero.",
+    "Job-years need the country's GDP per person.",
+    "Buses only: 26 of 86 map tiles round the stations were left out, as on the page",
+    "Buses only: No World Bank employment ratio: 45 % of residents are counted as workers.",
+    "Buses only: No World Bank GDP per person: GDP, earnings and land values are zero.",
+    "Buses only: Job-years need the country's GDP per person."
+  ]
+}

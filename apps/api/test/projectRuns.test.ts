@@ -6,6 +6,7 @@ import { buildInThread, projectRunsBuilt, svgToPng } from "../src/simulation/pro
 import { calendarParams, calendarPlan } from "../src/simulation/calendar";
 import { roadScenario, roadParams } from "../src/simulation/road";
 import { demandBody } from "../src/simulation/runs.controller";
+import { pin } from "./projectRunsPins";
 /** Purpose: the files of a zip (a .mslab project, a GTFS feed), by name. */
 function unzip(file: string | Buffer): Map<string, Buffer> {
   const b = typeof file === "string" ? readFileSync(file) : file;
@@ -65,11 +66,14 @@ describe.skipIf(!projectRunsBuilt())(
     it("runs every street line with its depots, asking the API for the ridership estimate's data", async () => {
       const calls: string[] = [];
       const r = await buildInThread<Built>("roadRun", [exampleDocs(), [], null, ASK], offline(calls));
+      await pin("roadRun", r);
       expect(r.scenario.lines.length).toBe(8);
       expect(r.scenario.depots?.length).toBe(4);
       expect(r.skipped).toEqual([]);
       expect(roadParams.safeParse(r.params).success).toBe(true);
       expect(roadScenario.safeParse(r.scenario).success).toBe(true);
+      // Without streets under it, the railway runs no trams in them, and none is sent.
+      expect((r.scenario as { trams?: unknown }).trams).toBeUndefined();
       // The station catchments of the ridership estimate: buildings, places and population, as the page asks;
       // and the railway built over its streets (ground heights and street tiles) for its level crossings.
       expect(new Set(calls)).toEqual(
@@ -79,7 +83,8 @@ describe.skipIf(!projectRunsBuilt())(
 
     it("sends the railway along when its trams run in the streets", async () => {
       const docs = exampleDocs();
-      // A wide street under each street-level track of the drawing, in the first street tile asked for.
+      // A wide street under the first street-level track of the drawing, in the first street tile asked for
+      // (one is enough for street running; a street under every track made the build take minutes).
       const rail = docs.railway as {
         origin: [number, number];
         tracks: { level: string; points: { x: number; y: number }[] }[];
@@ -91,6 +96,7 @@ describe.skipIf(!projectRunsBuilt())(
       let n = 1;
       rail.tracks
         .filter((t) => t.level === "street")
+        .slice(0, 1)
         .forEach((t, i) => {
           const ids = t.points.map((p) => {
             nodes += `<node id="${n}" lat="${lat0 + p.y / 111_320}" lon="${lon0 + p.x / k}"/>`;
@@ -122,13 +128,6 @@ describe.skipIf(!projectRunsBuilt())(
         0,
       );
       expect(roadScenario.safeParse(r.scenario).success).toBe(true);
-      // Without streets under it, the railway runs no trams in them, and none is sent.
-      const plain = await buildInThread<Built & { scenario: { trams?: unknown } }>(
-        "roadRun",
-        [exampleDocs(), [], null, ASK],
-        offline([]),
-      );
-      expect(plain.scenario.trams).toBeUndefined();
     }, 240_000);
 
     it("runs only the lines asked for, and names the ones the project does not have", async () => {
@@ -182,6 +181,7 @@ describe.skipIf(!projectRunsBuilt())(
       const calls: string[] = [];
       const docs = exampleDocs();
       const r = await buildInThread<Costs>("costTables", [docs, [], null], costData(calls));
+      await pin("costTables", r);
       expect(r.notes).toEqual([]);
       expect(r.country).toBe("SY");
       expect(r.currency).toBe("SYP");
@@ -244,6 +244,7 @@ describe.skipIf(!projectRunsBuilt())(
         notes: string[];
       };
       const r = await buildInThread<Cmp>("scenarioComparison", [docs, [], null], benefitData([]));
+      await pin("scenarioComparison", r);
       expect(r.designs.map((d) => d.name)).toEqual([null, "Buses only"]);
       const [now, buses] = r.designs.map((d) => d.figures);
       expect(now!.railKm).toBeGreaterThan(0);
@@ -294,6 +295,7 @@ describe.skipIf(!projectRunsBuilt())(
       const calls: string[] = [];
       const docs = exampleDocs();
       const r = await buildInThread<Benefits>("benefitTables", [docs, [], null, null], benefitData(calls));
+      await pin("benefitTables", r);
       expect(r.estimate).not.toBeNull();
       expect(r.demandRidership).toBe(false);
       expect(r.costs.currency).toBe("SYP");
@@ -327,6 +329,7 @@ describe.skipIf(!projectRunsBuilt())(
       const data = async (name: string, args: unknown[]) =>
         name === "appraisal" ? { grid: { kgPerKwh: 0.6, year: 2022 } } : benefitData(calls)(name, args);
       const r = await buildInThread<Network>("networkTables", [exampleDocs(), [], null, null], data);
+      await pin("networkTables", r);
       expect(r.facts.length).toBeGreaterThan(8);
       expect(r.quantities.rail.length).toBeGreaterThan(0);
       expect(r.quantities.street.length).toBe(8);
@@ -358,6 +361,7 @@ describe.skipIf(!projectRunsBuilt())(
   () => {
     it("prices each line's boardings at the project's flat fare, year by year", async () => {
       const r = await buildInThread<Fares>("fareTables", [exampleDocs(), [], null, null], benefitData([]));
+      await pin("fareTables", r);
       expect(r.structure).toBe("flat");
       expect(r.zones).toBe(0);
       const rows = r.estimate!.rows;
@@ -418,6 +422,7 @@ describe.skipIf(!projectRunsBuilt())(
         [exampleDocs(), [], null, null, null],
         data,
       );
+      await pin("appraisalTables", r);
       const rows = r.rows!;
       const lines = rows.filter((x) => x.scope === "line");
       expect(lines.length).toBeGreaterThan(8);
@@ -446,6 +451,7 @@ describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as
       [exampleDocs(), [], "Damascus", "gpkg"],
       costData([]),
     );
+    await pin("gisExport-gpkg", gpkg);
     expect(gpkg!.name).toBe("damascus-network.gpkg");
     expect(
       Buffer.from(gpkg!.data as Uint8Array)
@@ -453,6 +459,12 @@ describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as
         .toString(),
     ).toBe("SQLite format 3");
     const kml = await buildInThread<File>("gisExport", [exampleDocs(), [], "Damascus", "kml"], costData([]));
+    await pin("gisExport-kml", kml);
+    for (const format of ["shp", "geojson"] as const)
+      await pin(
+        `gisExport-${format}`,
+        await buildInThread<File>("gisExport", [exampleDocs(), [], "Damascus", format], costData([])),
+      );
     expect(kml!.type).toBe("application/vnd.google-earth.kml+xml");
     expect(kml!.data as string).toContain("<kml");
     // Nothing drawn: nothing to export.
@@ -466,6 +478,7 @@ describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as
       [exampleDocs(), [], "Damascus", "landxml"],
       costData(calls),
     );
+    await pin("alignmentExport-landxml", r);
     expect(r!.name).toBe("damascus-alignments.xml");
     expect(r!.data as string).toContain("<LandXML");
     expect(r!.note).toBeNull();
@@ -479,6 +492,7 @@ describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as
       [exampleDocs(), [], "Damascus", "ifc"],
       failing,
     );
+    await pin("alignmentExport-ifc-no-heights", flat);
     expect(flat!.name).toBe("damascus-alignments.ifc");
     expect(flat!.note).toContain("vertical profiles are left out");
   }, 120_000);
@@ -493,6 +507,7 @@ describe.skipIf(!projectRunsBuilt())("a project's timetables and zones exported 
       [exampleDocs(), [], "Damascus", "csv", FEED],
       costData([]),
     );
+    await pin("timetableExport-csv", r);
     expect(r!.name).toBe("Damascus-timetables.csv");
     const text = r!.data as string;
     expect(text.split("\n")[0]).toContain("line,mode,day_type");
@@ -507,6 +522,7 @@ describe.skipIf(!projectRunsBuilt())("a project's timetables and zones exported 
       [exampleDocs(), [], "Damascus", "gtfs", FEED],
       costData([]),
     );
+    await pin("timetableExport-gtfs", r);
     expect(r!.name).toBe("damascus-gtfs.zip");
     const zip = unzip(Buffer.from(r!.data as Uint8Array));
     const files = new Map([...zip].map(([k, v]) => [k, v.toString("utf8")]));
@@ -516,6 +532,7 @@ describe.skipIf(!projectRunsBuilt())("a project's timetables and zones exported 
 
   it("exports the demand zones as GeoJSON", async () => {
     const r = await buildInThread<File>("demandZonesExport", [exampleDocs(), []], costData([]));
+    await pin("demandZonesExport", r);
     expect(r!.name).toBe("zones.geojson");
     const g = JSON.parse(r!.data as string) as { features: unknown[] };
     expect(g.features.length).toBeGreaterThan(10);
@@ -577,6 +594,7 @@ describe.skipIf(!projectRunsBuilt())("a road run's Parquet tables made on the se
       [RESULT, JSON.stringify(REPLAY), PERIOD],
       costData([]),
     );
+    await pin("roadParquet", r);
     expect(r!.name).toBe("road-run-07-00-09-00-parquet.zip");
     expect(r!.note).toBeNull();
     const zip = unzip(Buffer.from(r!.data as Uint8Array));
@@ -609,6 +627,7 @@ describe.skipIf(!projectRunsBuilt())("the Schematic tab's maps drawn on the serv
       [docs, [], "Damascus", { line: null, format: "svg" }],
       mapData(calls),
     );
+    await pin("schematicMap-svg", r);
     expect(r!.name).toBe("damascus.svg");
     const svg = r!.data as string;
     expect(
@@ -630,6 +649,7 @@ describe.skipIf(!projectRunsBuilt())("the Schematic tab's maps drawn on the serv
       [docs, [], "Damascus", { line: id, format: "png" }],
       mapData(calls),
     );
+    await pin("schematicMap-png", r);
     expect(r!.name).toMatch(/^damascus-.+\.png$/);
     expect(r!.png!.scale).toBe(2);
     expect(calls).toContain("heights");
@@ -674,6 +694,7 @@ describe.skipIf(!projectRunsBuilt())(
         [exampleDocs(), [], null, null, { mode: "years" }],
         data([]),
       );
+      await pin("calendarRun-years", r);
       expect(r.problem).toBeNull();
       expect(r.network?.kind).toBe("files");
       expect(JSON.parse(r.network!.lines).service_lines.length).toBeGreaterThan(0);
@@ -690,6 +711,7 @@ describe.skipIf(!projectRunsBuilt())(
         [exampleDocs(), [], null, null, { mode: "date", date: "2027-03-15" }],
         data([]),
       );
+      await pin("calendarRun-date", one);
       expect(one.plan.periods).toHaveLength(1);
       expect(calendarPlan.safeParse(one.plan).success).toBe(true);
       const many = await buildInThread<Calendar>(
@@ -719,6 +741,7 @@ describe.skipIf(!projectRunsBuilt())(
     it("gives the zones with their people and the network's lines, valid for the runs route", async () => {
       const calls: string[] = [];
       const r = await buildInThread<Demand>("demandRun", [exampleDocs(), [], null], data(calls));
+      await pin("demandRun", r);
       expect(r.problem).toBeNull();
       expect(r.summary.zones).toBeGreaterThan(0);
       expect(r.summary.lines).toBeGreaterThan(0);
@@ -1532,6 +1555,7 @@ describe.skipIf(!projectRunsBuilt())("the map an agent looks at", () => {
       [{}, [], ask],
       data,
     );
+    await pin("mapView", v);
     expect(v.counts.streets).toBeGreaterThan(0);
     expect(v.counts).toMatchObject({ scenario_stops: 2, scenario_lines: 1, marks: 1 });
     expect(v.svg).toContain("Market");

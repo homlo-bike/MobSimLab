@@ -820,6 +820,11 @@ def _run_period(
     rules = {int(ln["index"]): r for ln in lines if (r := priority.line_rule(ln)) is not None}
     depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
     street_trams = built.make_trams(begin) if built.make_trams is not None else None
+    if street_trams is not None:
+        # Measured in the reported period; sampled at the replay's frames (as ``sim.run_sumo`` takes them).
+        street_trams.period = (from_s, to_s)
+        street_trams.frame_s = sim.frame_interval(sum(len(pl.vehicles) for pl in runnable), end - begin)
+        street_trams.frame_begin = begin
     # Signal priority for the lines that ask for it, and for every tram in the streets.
     prio = priority.Priority(
         runnable,
@@ -912,6 +917,7 @@ def _run_period(
         }
         result["level_crossings"] = barriers.results(lost)
     if street_trams is not None:
+        street_trams.finish()
         result["trams"] = street_trams.results()
         if street_trams.error:
             result["notes"].append(
@@ -962,9 +968,17 @@ def _run_period(
             locate,
             {v.id: pl.index for pl in runnable for v in pl.vehicles},
             lambda vid, at_s: vid in out.watches and sim.in_slot(out.watches[vid], at_s),
+            street_trams.line_of if street_trams is not None else None,
         )
         if conflicts is not None:
             result["conflicts"] = conflicts
+    if street_trams is not None:
+        # Each tram line on the streets; with the conflicts its trams were in, when the run looked for them.
+        by_line = result.get("conflicts", {}).get("by_tram_line")
+        result["tram_lines"] = [
+            {**ln, **({"conflicts": by_line.get(ln["line"], 0)} if by_line is not None else {})}
+            for ln in street_trams.line_results()
+        ]
     result["run"] = {
         "begin": begin,
         "end": out.sim_end,
@@ -1118,6 +1132,11 @@ def _run_period(
             approach_edges,
         )
     replay = sim.pack_replay(
-        runnable, out, stops, sizes=sim.vehicle_sizes(lines), sections=sim.vehicle_sections(lines)
+        runnable,
+        out,
+        stops,
+        sizes=sim.vehicle_sizes(lines),
+        sections=sim.vehicle_sections(lines),
+        trams=street_trams.tracks if street_trams is not None else (),
     )
     return ("stopped" if out.stopped else "done"), replay

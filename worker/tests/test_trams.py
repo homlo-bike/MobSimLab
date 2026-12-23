@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import sys
@@ -118,6 +119,10 @@ def _topology() -> str:
     return json.dumps({"origin": list(lonlat(0, 2)), "sections": [section], "street_running": [run]})
 
 
+#: Planned departure from the tram stop on the street, s.
+PLANNED_DEP = 7 * H + 90.0
+
+
 class FakeKernel:
     """One tram, eastbound along the stretch from 7:01; the kernel's side of ``StreetCoSim``."""
 
@@ -137,6 +142,9 @@ class FakeKernel:
 
     def stretches(self) -> str:
         return json.dumps([{"id": "sr3", "line": 0, "parts": []}])
+
+    def line_names(self) -> str:
+        return json.dumps(["T1"])
 
     def run_until(self, t: float) -> None:
         self.t = t
@@ -183,6 +191,7 @@ class FakeKernel:
             return "[]"
         view = {
             "train": 7,
+            "line": 0,
             "stretch": 0,
             "end": 0,
             "out": self.out,
@@ -193,7 +202,8 @@ class FakeKernel:
             "max_speed_mps": 14.0,
             "length_train_m": 30.0,
             # A stop right at the portal, already behind the tram when it is handed out.
-            "stops": [[0.0, 20.0, 0.0], [STOP_M, 20.0, 0.0], [STRETCH_M, 0.0, 0.0]],
+            # The stop on the street is planned to be left at 7:01:30.
+            "stops": [[0.0, 20.0, 0.0], [STOP_M, 20.0, PLANNED_DEP], [STRETCH_M, 0.0, 0.0]],
         }
         return json.dumps([view])
 
@@ -217,9 +227,10 @@ def test_the_kernel_s_tram_runs_along_the_street_in_the_traffic(
         "lines": [line(0, "battery")],
         "depots": [depot()],
         "trams": {"topology": _topology(), "lines": "{}", "params": {}},
+        "conflicts": {},
     }
     settings = {"params": {"from_s": 7 * H, "to_s": 7.25 * H, "warmup_s": 0, "seed": 1}}
-    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    outcome, result, replay = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
     assert outcome == "done"
     assert result["run"]["teleports"] == 0
     (n,) = [n for n in result["notes"] if n["msg"]["key"] == "road.note.trams"]
@@ -237,6 +248,17 @@ def test_the_kernel_s_tram_runs_along_the_street_in_the_traffic(
     assert k.max_head_held <= HOLD_AT_M + 2.0
     # The tram is not counted among the cars.
     assert all(not str(v).startswith(trams.PREFIX) for v in result.get("vehicles", []))
+    # Its line's measures on the street: one tram, one departure from its stop (not before the plan), the
+    # time it stood held short of its authority, and the conflicts it was in.
+    (tl,) = result["tram_lines"]
+    assert tl["line"] == "T1" and tl["trams"] == 1 and tl["departures"] == 1
+    assert tl["mean_delay_s"] >= 0.0 and tl["punctuality"] in (0.0, 1.0)
+    assert tl["lost_signals_s"] + tl["lost_traffic_s"] > 0.0
+    assert "conflicts" in tl and tl["conflicts"] >= 0
+    # And its track in the replay, at the replay's frames.
+    doc = json.loads(gzip.decompress(replay))
+    (track,) = doc["trams"]
+    assert track["line"] == "T1" and track["f0"] >= 0 and len(track["s"]) % 4 == 0 and track["s"]
 
 
 def test_without_a_rail_kernel_the_run_goes_on_without_trams(
@@ -294,3 +316,40 @@ def test_a_crossing_is_as_closed_as_the_most_closed_of_its_kernel_crossings() ->
     assert t.crossing_states() == {"lc1-5-0": "closing", "lc2-7-0": "closed", "lc3-9-0": "open"}
     t.error = "deadlock"
     assert t.crossing_states() is None
+
+
+def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departures_from_stops() -> None:
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    class Vehicle:
+        past: list[Any] = []
+
+        def getStops(self, vid: str, n: int) -> list[Any]:  # noqa: N802 (libsumo's names)
+            return self.past
+
+        def getNextTLS(self, vid: str) -> list[Any]:  # noqa: N802
+            return []
+
+    class Libsumo:
+        TraCIException = RuntimeError
+        vehicle = Vehicle()
+
+    t = trams.Trams(kernel=None, streets=[], begin=7 * H, period=(7 * H, 8 * H), names=["T1", "T2"])
+    st = trams.Street.__new__(trams.Street)
+    early = trams._Out(vid="tram:1:1", street=st, path=None, ratio=1.0, last_m=0.0, line=1)  # type: ignore[arg-type]
+    # A tram of T2 that stood in the warm-up only: not counted, and T2 is left out.
+    t._measure(Libsumo(), early, 6.9 * H, 0.5, 0.0, False, False, False)
+    t._done(early)
+    o = trams._Out(vid="tram:2:2", street=st, path=None, ratio=1.0, last_m=0.0, line=0)  # type: ignore[arg-type]
+    t._measure(Libsumo(), o, 7 * H + 10, 0.5, 0.0, True, True, False)
+    # It leaves the stop SUMO served last, 30 s after its planned departure.
+    Libsumo.vehicle.past = [SimpleNamespace(duration=20.0, until=7 * H - 20.0)]
+    t._measure(Libsumo(), o, 7 * H + 10, 0.5, 5.0, False, True, False)
+    # It arrives at the end of its run on the street (no dwell) and is released: an arrival, not a departure.
+    t._measure(Libsumo(), o, 7 * H + 60, 0.5, 0.0, True, True, False)
+    Libsumo.vehicle.past = [SimpleNamespace(duration=0.0, until=7 * H)]
+    t._measure(Libsumo(), o, 7 * H + 61, 0.5, 3.0, False, True, False)
+    t._done(o)
+    (r,) = t.line_results()
+    assert r["line"] == "T1" and r["trams"] == 1 and r["departures"] == 1
+    assert r["mean_delay_s"] == pytest.approx(30.0) and r["punctuality"] == 1.0
