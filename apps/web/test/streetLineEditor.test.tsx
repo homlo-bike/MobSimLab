@@ -361,18 +361,45 @@ describe("Street line editor", () => {
     expect(screen.getByText("Via point 4")).toBeTruthy();
   });
 
-  it("adds a stop where the planner clicks with Add stop, the line's first and last stops its end stops", async () => {
-    const { engine, handlers } = await opened();
+  /** A new line whose stops pair with one another within `pairM` (the sample's points are 71 m apart). */
+  async function drawing(pairM: number) {
+    const engine = fakeEngine();
+    const { map, handlers } = fakeMap(15);
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          projectRules={{ grouping_distance_m: pairM }}
+        />,
+      ),
+    );
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
-    // A new line opens with Add stop in hand.
-    act(() => handlers.get("click")!({ lngLat: { lng: 7.415, lat: 43.733 }, point: { x: 10, y: 10 } }));
+    const click = (lng: number) =>
+      act(() => handlers.get("click")!({ lngLat: { lng, lat: 43.733 }, point: { x: 10, y: 10 } }));
+    return { engine, click };
+  }
+
+  it("makes the stops added with Add stop at the line's ends its end stops while the way out is drawn", async () => {
+    const { engine, click } = await drawing(50);
+    // A new line opens with Add stop in hand. Added after the line's last stop: the far end stop.
+    click(7.415);
     expect(engine.insertPoint).toHaveBeenCalledWith(3, [7.415, 43.733], "via");
-    // Added after the line's last stop: the line's first and last stops are its end stops.
     await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "end_stop"));
-    // One more: it is the new last end stop, and the one it passed a plain stop.
-    act(() => handlers.get("click")!({ lngLat: { lng: 7.416, lat: 43.733 }, point: { x: 20, y: 10 } }));
+    // One more: it is the new far end stop, and the one it passed a plain stop.
+    click(7.416);
     await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(5, "end_stop"));
     expect(engine.setKind).toHaveBeenCalledWith(4, "stop");
+  });
+
+  it("keeps the far end stop once the stops added pair with those of the way out (the way back)", async () => {
+    // The stops 71 m apart are pairs, on either kerb: the stop added is on the way back.
+    const { engine, click } = await drawing(150);
+    click(7.415);
+    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "stop"));
+    expect(engine.setKind).not.toHaveBeenCalledWith(4, "end_stop");
+    expect(engine.setKind).not.toHaveBeenCalledWith(1, "stop");
   });
 
   it("pulls a via point out of the line, but not when a point's marker is dragged", async () => {
