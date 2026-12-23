@@ -1,51 +1,28 @@
 import { ScenarioField } from "../scenarios/ScenarioField";
 import { streetCheckFix } from "./streetFixes";
 import { useEngineText } from "../../i18n/engine";
-import { ConsoleBusy } from "../../shell/JobProgress";
 import { useState } from "react";
-import { DayTypeChoice } from "../timetables/DayTypeChoice";
-import {
-  type DayService,
-  editDay,
-  hasOwnDay,
-  shownDay,
-  streetWeekday,
-  withDay,
-} from "../timetables/dayTypes";
+import { shownDay, streetWeekday } from "../timetables/dayTypes";
 import type { DayTypeId } from "../../workspace/calendar";
-import { type Translate, useI18n } from "../../i18n/i18n";
-import type { MessageKey } from "../../i18n/messages";
-import { TimeInput } from "../railways/ServiceLinesPanel";
+import { useI18n } from "../../i18n/i18n";
 import { Notes } from "../railways/panelControls";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
-import {
-  defaultFareCollection,
-  type FareCollection,
-  MODE_ORDER,
-  MODES,
-  PRIORITY_ACTIONS,
-  type Timing,
-} from "./modes";
+import { MODE_ORDER, MODES, type Timing } from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
 import { VehicleSideView } from "../fleet/VehicleSideView";
-import type { NightBand, ShortTurn, ShortTurnTrips } from "./serviceBands";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
 import type { BrtLayout } from "./saved";
-import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
+import { lineChecks, type Check, type Severity } from "./summary";
 import type { LineView, LonLat, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
-import { AUTO_DEPOT, type FitProblem } from "../depots/model";
+import type { FitProblem } from "../depots/model";
+import { LineDepotRuns } from "./LineDepotRuns";
 import { LinePoints } from "./LinePoints";
-import { clock, NumberField, Reliability, Section, seconds } from "./panelParts";
-
-const CHIP: Record<Severity, string> = {
-  ok: "bg-emerald-700 text-white",
-  info: "bg-slate-200 text-slate-700",
-  warn: "bg-amber-500 text-white",
-  error: "bg-red-600 text-white",
-};
+import { LineChecks, LineCrossings } from "./LineRouteChecks";
+import { LineService } from "./LineService";
+import { NumberField, Reliability } from "./panelParts";
 
 /** Edits the panel can ask for; the editor applies them to the engine. */
 export interface PanelActions {
@@ -91,25 +68,6 @@ export interface PanelActions {
   /** Moves the map onto a spot (a problem that is not at one of the line's points). */
   showAt: (at: LonLat) => void;
 }
-
-const RAIL_MODE: Record<string, MessageKey> = {
-  tram: "mode.tram",
-  light_rail: "mode.light_rail",
-  metro: "mode.metro",
-  commuter_rail: "mode.commuter_rail",
-  regional_rail: "mode.regional_rail",
-  long_distance_rail: "rail.mode.long_distance_rail",
-  high_speed_rail: "mode.high_speed_rail",
-};
-
-const SOURCE: Record<"timetable" | "assumed" | "mixed", MessageKey> = {
-  timetable: "street.source.timetable",
-  assumed: "street.source.assumed",
-  mixed: "street.source.mixed",
-};
-
-/** Purpose: the label of a severity chip in the current language. */
-const sevLabel = (t: Translate, s: Severity) => t(s === "warn" ? "severity.warning" : `severity.${s}`);
 
 interface Props {
   lineName: string;
@@ -166,190 +124,6 @@ interface Props {
   defaultAreas?: number;
 }
 
-/** A new service band: 23:00 to 05:00, every 30 min (the night). */
-const NEW_BAND: NightBand = { fromMin: 23 * 60, toMin: 5 * 60, headwayMin: 30 };
-
-/**
- * Purpose: the Service section's service bands and short turns of a line.
- * Inputs: the bands shown for the day type, the line's short turns, its stops (point index and name) and the
- * change handlers. Side effects: none; changes go through `onBands` and `onTurns`.
- */
-function BandsAndShortTurns({
-  bands,
-  turns,
-  stops,
-  onBands,
-  onTurns,
-}: {
-  bands: NightBand[];
-  turns: ShortTurn[];
-  stops: { index: number; name: string }[];
-  onBands: (b: NightBand[]) => void;
-  onTurns: (t: ShortTurn[]) => void;
-}) {
-  const { t } = useI18n();
-  const setBand = (i: number, patch: Partial<NightBand>) =>
-    onBands(bands.map((x, k) => (k === i ? { ...x, ...patch } : x)));
-  const setTurn = (i: number, patch: Partial<ShortTurn>) =>
-    onTurns(turns.map((x, k) => (k === i ? { ...x, ...patch } : x)));
-  const which = (x: ShortTurnTrips) => ("every" in x ? String(x.every) : "share" in x ? "share" : "window");
-  const stopSelect = (label: string, value: number, onChange: (v: number) => void) => (
-    <label className="flex items-center justify-between gap-2">
-      <span>{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="max-w-[10rem] rounded border border-slate-300 bg-slate-50 p-1"
-      >
-        {stops.map((s) => (
-          <option key={s.index} value={s.index}>
-            {s.name}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-  return (
-    <>
-      <h4 className="mt-1 font-medium">{t("street.bands")}</h4>
-      {bands.map((b, i) => (
-        <fieldset key={i} className="flex flex-col gap-1 border-s-2 border-slate-200 ps-2">
-          <label className="flex items-center justify-between gap-2">
-            <span>{t("street.bandFrom")}</span>
-            <span className="flex items-center gap-1">
-              <TimeInput
-                label={t("street.bandFrom")}
-                value={b.fromMin}
-                onChange={(v) => setBand(i, { fromMin: v % (24 * 60) })}
-              />
-              <span className="w-6" />
-            </span>
-          </label>
-          <label className="flex items-center justify-between gap-2">
-            <span>{t("street.bandTo")}</span>
-            <span className="flex items-center gap-1">
-              <TimeInput
-                label={t("street.bandTo")}
-                value={b.toMin}
-                onChange={(v) => setBand(i, { toMin: v % (24 * 60) })}
-              />
-              <span className="w-6" />
-            </span>
-          </label>
-          <NumberField
-            label={t("street.bandHeadway")}
-            value={b.headwayMin}
-            unit="min"
-            onChange={(v) => setBand(i, { headwayMin: v })}
-          />
-          <button
-            type="button"
-            className="self-end text-xs text-slate-500 hover:text-red-700"
-            onClick={() => onBands(bands.filter((_, k) => k !== i))}
-          >
-            {t("street.deleteBand")}
-          </button>
-        </fieldset>
-      ))}
-      <button
-        type="button"
-        className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
-        onClick={() => onBands([...bands, NEW_BAND])}
-      >
-        {t("street.addBand")}
-      </button>
-      <h4 className="mt-1 font-medium">{t("street.shortTurns")}</h4>
-      <p className="text-xs text-slate-500">{t("street.shortTurnsHint")}</p>
-      {turns.map((x, i) => (
-        <fieldset key={i} className="flex flex-col gap-1 border-s-2 border-slate-200 ps-2">
-          {stopSelect(t("street.turnAt"), x.turnAt, (v) => setTurn(i, { turnAt: v }))}
-          {stopSelect(t("street.backFrom"), x.backFrom, (v) => setTurn(i, { backFrom: v }))}
-          <label className="flex items-center justify-between gap-2">
-            <span>{t("street.whichTrips")}</span>
-            <select
-              value={which(x.trips)}
-              onChange={(e) => {
-                const v = e.target.value;
-                setTurn(i, {
-                  trips:
-                    v === "window"
-                      ? { fromMin: 7 * 60, toMin: 9 * 60 }
-                      : v === "share"
-                        ? { share: 0.3 }
-                        : { every: Number(v) as 2 | 3 | 4 },
-                });
-              }}
-              className="rounded border border-slate-300 bg-slate-50 p-1"
-            >
-              {(["2", "3", "4"] as const).map((n) => (
-                <option key={n} value={n}>
-                  {t(`street.every${n}`)}
-                </option>
-              ))}
-              <option value="share">{t("street.shareOfTrips")}</option>
-              <option value="window">{t("street.extraInWindow")}</option>
-            </select>
-          </label>
-          {"share" in x.trips && (
-            <NumberField
-              label={t("street.share")}
-              value={Math.round(x.trips.share * 1000) / 10}
-              unit="%"
-              onChange={(v) => setTurn(i, { trips: { share: Math.min(100, Math.max(0, v)) / 100 } })}
-            />
-          )}
-          {"fromMin" in x.trips && (
-            <>
-              <label className="flex items-center justify-between gap-2">
-                <span>{t("street.windowFrom")}</span>
-                <span className="flex items-center gap-1">
-                  <TimeInput
-                    label={t("street.windowFrom")}
-                    value={x.trips.fromMin}
-                    onChange={(v) =>
-                      "fromMin" in x.trips && setTurn(i, { trips: { ...x.trips, fromMin: v } })
-                    }
-                  />
-                  <span className="w-6" />
-                </span>
-              </label>
-              <label className="flex items-center justify-between gap-2">
-                <span>{t("street.windowTo")}</span>
-                <span className="flex items-center gap-1">
-                  <TimeInput
-                    label={t("street.windowTo")}
-                    value={x.trips.toMin}
-                    onChange={(v) => "fromMin" in x.trips && setTurn(i, { trips: { ...x.trips, toMin: v } })}
-                  />
-                  <span className="w-6" />
-                </span>
-              </label>
-            </>
-          )}
-          <button
-            type="button"
-            className="self-end text-xs text-slate-500 hover:text-red-700"
-            onClick={() => onTurns(turns.filter((_, k) => k !== i))}
-          >
-            {t("street.deleteShortTurn")}
-          </button>
-        </fieldset>
-      ))}
-      {stops.length >= 2 && (
-        <button
-          type="button"
-          className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
-          onClick={() =>
-            onTurns([...turns, { turnAt: stops[1]!.index, backFrom: stops[1]!.index, trips: { every: 2 } }])
-          }
-        >
-          {t("street.addShortTurn")}
-        </button>
-      )}
-    </>
-  );
-}
-
 /**
  * Purpose: the street line side panel, laid out like the line and track drawing mockup:
  * mode, name and vehicle, stat tiles, route points in circuit order, checks, depot runs and service. The
@@ -368,33 +142,6 @@ export function LinePanel(props: Props) {
   const [day, setDay] = useState<DayTypeId>("weekday");
   const weekday = streetWeekday(timing);
   const shown = shownDay(weekday, timing.days, day);
-  const setDayService = (patch: Partial<DayService>) => {
-    const next = editDay(weekday, timing.days, day, patch);
-    a.setTiming({
-      ...timing,
-      firstMin: next.weekday.firstMin,
-      lastMin: next.weekday.lastMin,
-      headwayMin: next.weekday.peakHeadwayMin,
-      offPeakHeadwayMin: next.weekday.offPeakHeadwayMin,
-      days: next.days,
-    });
-  };
-  // The bands of the day type: a day type with its own service may have its own ([]: none that day).
-  const ownDay = day !== "weekday" ? timing.days?.[day] : undefined;
-  const ownBands =
-    ownDay?.bands ?? (ownDay?.night === undefined ? undefined : ownDay.night ? [ownDay.night] : []);
-  const shownBands = ownBands ?? timing.bands ?? (timing.night ? [timing.night] : []);
-  const setBands = (b: NightBand[]) => {
-    if (ownDay && day !== "weekday") {
-      const next = { ...ownDay, bands: b };
-      delete next.night;
-      a.setTiming({ ...timing, days: withDay(timing.days, day, next) });
-    } else {
-      const next = { ...timing, bands: b.length ? b : undefined };
-      delete next.night;
-      a.setTiming(next);
-    }
-  };
   const mode = MODES[profile.mode];
   const rank: Record<Severity, number> = { error: 0, warn: 1, ok: 2, info: 3 };
   const vehicle = vehicleById(props.vehicle);
@@ -448,19 +195,6 @@ export function LinePanel(props: Props) {
           : {}),
     })),
   );
-  // "No slot fits" names the vehicle's length, so the planner sees why (a 13 m coach in 12 m slots).
-  const fitText = (p: Exclude<FitProblem, null>) =>
-    p === "depot.fit.size" && props.vehicleLengthM ? `${t(p)}: ${formatLength(props.vehicleLengthM)}` : t(p);
-  const stops = view.points.filter((p) => p.kind !== "via");
-  const name = (id: number | undefined) => {
-    const p = view.points.find((q) => q.id === id);
-    return p ? `${p.seq + 1} · ${p.name}` : "";
-  };
-  const trip = (kind: "pull_out" | "pull_in", stop: number | undefined) =>
-    view.depot_trips.find((t) => t.kind === kind && t.stop === stop);
-  const terminals = [...new Set(view.depot_trips.map((t) => t.stop))];
-  const outStop = props.depotStops.out ?? nearestTerminal(view.depot_trips, "pull_out");
-  const inStop = props.depotStops.in ?? nearestTerminal(view.depot_trips, "pull_in");
 
   // Only the street modes the project plans to use (Project preferences), and the line's own.
   const modeChoices = offeredModes(MODE_ORDER, (m) => m, planned, profile.mode);
@@ -611,362 +345,40 @@ export function LinePanel(props: Props) {
         defaultAreas={props.defaultAreas}
       />
 
-      {!checksElsewhere && (
-        <Section title={t("rail.checks")}>
-          <ul className="flex flex-col gap-1.5" aria-label={t("rail.checks")}>
-            {checks.map((c) => (
-              <li
-                key={c.text}
-                className={`flex gap-2 ${c.point !== undefined || c.at ? "cursor-pointer" : ""}`}
-                onClick={() => {
-                  if (c.at) a.showAt(c.at);
-                  else if (c.point !== undefined) a.select(c.point);
-                }}
-              >
-                <span className={`h-fit rounded px-1 text-[10px] font-bold uppercase ${CHIP[c.sev]}`}>
-                  {sevLabel(t, c.sev)}
-                </span>
-                <span className="text-xs">
-                  {c.text}
-                  {c.detail && <span className="block text-slate-600">{c.detail}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      {!checksElsewhere && <LineChecks checks={checks} actions={a} />}
 
       {/* What depends on the route only once the line has a route: two points or more. */}
       {routed && lists && (
         <>
-          <Section title={`${t("rail.levelCrossings")} · ${view.level_crossings.length}`}>
-            <p className="text-xs text-slate-600">{t("street.crossingsNote")}</p>
-            {view.level_crossings.length > 0 && (
-              <ul className="flex flex-col gap-1.5" aria-label={t("street.crossingsOnLine")}>
-                {view.level_crossings.map((x) => (
-                  <li key={x.ids.join()} className="flex flex-col">
-                    <span>
-                      <b>{x.street || t("rail.unnamedStreet")}</b> ·{" "}
-                      {x.modes.map((m) => (RAIL_MODE[m] ? t(RAIL_MODE[m]!) : m)).join(", ")} ·{" "}
-                      {x.protection === "barriers" ? t("rail.barriers") : t("rail.trafficSignals")}
-                      {x.passes > 1 ? ` · ${t("street.passed", { n: x.passes })}` : ""}
-                    </span>
-                    <span className="text-xs text-slate-600">
-                      {t("street.wait", {
-                        wait: seconds(x.wait.wait_s),
-                        when:
-                          x.wait.peak_hour_s !== null
-                            ? t("street.busiestHour", { time: clock(x.wait.peak_hour_s) })
-                            : t("street.peak"),
-                        offpeak: seconds(x.wait.off_peak_wait_s),
-                      })}{" "}
-                      ·{" "}
-                      {t("street.closures", {
-                        n: Math.round(x.wait.closures_per_hour),
-                        s: Math.round(x.wait.mean_closure_s),
-                        share: Math.round(x.wait.closed_share * 100),
-                      })}{" "}
-                      · {t(SOURCE[x.wait.source])}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="text-xs text-slate-600">
-              {props.crossingSource
-                ? t("street.railwaySource", {
-                    railway: props.crossingSource,
-                    closures: t("street.source.assumed"),
-                  })
-                : t("street.noRailway")}
-              {props.crossingSource && view.level_crossings.length === 0 && view.legs.length > 0
-                ? ` ${t("street.crossesNone")}`
-                : ""}
-            </p>
-          </Section>
+          <LineCrossings view={view} crossingSource={props.crossingSource} />
 
-          <Section title={t("street.depotRuns")}>
-            <p className="text-xs text-slate-600">{t("street.depotNote")}</p>
-            <label className="flex items-center gap-2">
-              <span className="w-20">{t("depot.line.depot")}</span>
-              <select
-                value={props.depotAuto ? AUTO_DEPOT : (props.depotId ?? "")}
-                onChange={(e) => a.chooseDepot(e.target.value || null)}
-                className="min-w-0 flex-1 rounded border border-slate-300 p-0.5"
-              >
-                <option value={AUTO_DEPOT}>
-                  {t("depot.line.auto")}
-                  {props.depotAuto && props.depotId
-                    ? `: ${(props.depots ?? []).find((d) => d.id === props.depotId)?.name ?? ""}`
-                    : ""}
-                </option>
-                <option value="">{t("depot.line.none")}</option>
-                {(props.depots ?? []).map((d) => (
-                  <option key={d.id} value={d.id} disabled={d.problem !== null && d.id !== props.depotId}>
-                    {d.problem ? `${d.name} (${fitText(d.problem)})` : d.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {props.depotId && (props.depots ?? []).find((d) => d.id === props.depotId)?.problem && (
-              <p className="text-xs text-amber-700">
-                {fitText((props.depots ?? []).find((d) => d.id === props.depotId)!.problem!)}
-              </p>
-            )}
-            {props.depotId && !(props.depots ?? []).some((d) => d.id === props.depotId) && (
-              <p className="text-xs text-amber-700">{t("depot.line.gone")}</p>
-            )}
-            {!(props.depots ?? []).length && (
-              <p className="text-xs text-slate-600">{t("depot.line.noDepots")}</p>
-            )}
-            {!view.depot ? null : (
-              <>
-                {terminals.length === 0 && (
-                  <p className="text-xs text-slate-600">{t("street.addStopsDepot")}</p>
-                )}
-                {terminals.length > 0 &&
-                  (["pull_out", "pull_in"] as const).map((kind) => {
-                    const chosen = kind === "pull_out" ? outStop : inStop;
-                    const tr = trip(kind, chosen);
-                    return (
-                      <label key={kind} className="flex items-center gap-2">
-                        <span className="w-20">
-                          {kind === "pull_out" ? t("street.pullOut") : t("street.pullIn")}
-                        </span>
-                        <select
-                          value={chosen}
-                          onChange={(e) =>
-                            a.setDepotStops({
-                              ...props.depotStops,
-                              [kind === "pull_out" ? "out" : "in"]: Number(e.target.value),
-                            })
-                          }
-                          className="min-w-0 flex-1 rounded border border-slate-300 p-0.5"
-                        >
-                          {terminals.map((s) => (
-                            <option key={s} value={s}>
-                              {name(s)}
-                            </option>
-                          ))}
-                        </select>
-                        <span className={`font-mono text-xs ${tr?.status === "error" ? "text-red-700" : ""}`}>
-                          {tr?.status === "ok" ? formatLength(tr.length_m) : t("street.noPath")}
-                        </span>
-                      </label>
-                    );
-                  })}
-                <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={props.showDepot}
-                    onChange={(e) => a.setShowDepot(e.target.checked)}
-                  />
-                  {t("street.showDepot")}
-                </label>
-                {!props.depotId && (
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
-                      onClick={a.placeDepot}
-                    >
-                      {t("street.moveDepot")}
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
-                      onClick={a.removeDepot}
-                    >
-                      {t("street.removeDepot")}
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
-            {stops.length === 0 && view.depot && null}
-          </Section>
+          <LineDepotRuns
+            view={view}
+            depotStops={props.depotStops}
+            showDepot={props.showDepot}
+            depotId={props.depotId}
+            depotAuto={props.depotAuto}
+            depots={props.depots}
+            vehicleLengthM={props.vehicleLengthM}
+            actions={a}
+          />
         </>
       )}
 
       {lists && (
-        <Section title={t("street.service")}>
-          {routed && (
-            <>
-              <DayTypeChoice
-                day={day}
-                onDay={setDay}
-                own={hasOwnDay(timing.days, day)}
-                onOwn={(own) =>
-                  day !== "weekday" &&
-                  a.setTiming({ ...timing, days: withDay(timing.days, day, own ? shown : null) })
-                }
-              />
-              <label className="flex items-center justify-between gap-2">
-                <span>{t("rail.line.first")}</span>
-                <span className="flex items-center gap-1">
-                  <TimeInput
-                    label={t("rail.line.first")}
-                    value={shown.firstMin}
-                    onChange={(v) => setDayService({ firstMin: v })}
-                  />
-                  <span className="w-6" />
-                </span>
-              </label>
-              <label className="flex items-center justify-between gap-2">
-                <span>{t("rail.line.last")}</span>
-                <span className="flex items-center gap-1">
-                  <TimeInput
-                    label={t("rail.line.last")}
-                    value={shown.lastMin}
-                    onChange={(v) => setDayService({ lastMin: v })}
-                  />
-                  <span className="w-6" />
-                </span>
-              </label>
-              <NumberField
-                label={t("rail.line.peakHeadway")}
-                value={shown.peakHeadwayMin}
-                unit="min"
-                onChange={(v) => setDayService({ peakHeadwayMin: v })}
-              />
-              <NumberField
-                label={t("rail.line.offpeakHeadway")}
-                value={shown.offPeakHeadwayMin}
-                unit="min"
-                onChange={(v) => setDayService({ offPeakHeadwayMin: v })}
-              />
-              <BandsAndShortTurns
-                bands={shownBands}
-                turns={timing.shortTurns ?? []}
-                stops={view.points
-                  .map((p, index) => ({ p, index }))
-                  .filter(({ p }) => p.kind !== "via")
-                  .map(({ p, index }) => ({
-                    index,
-                    name: p.name ? `${p.seq + 1}. ${p.name}` : String(p.seq + 1),
-                  }))}
-                onBands={setBands}
-                onTurns={(shortTurns) =>
-                  a.setTiming({ ...timing, shortTurns: shortTurns.length ? shortTurns : undefined })
-                }
-              />
-              <NumberField
-                label={t("street.dwell")}
-                value={timing.dwellS}
-                unit="s"
-                step={5}
-                onChange={(v) => a.setTiming({ ...timing, dwellS: v })}
-              />
-              <NumberField
-                label={t("street.layover")}
-                value={timing.layoverMin}
-                unit="min"
-                onChange={(v) => a.setTiming({ ...timing, layoverMin: v })}
-              />
-              <NumberField
-                label={t("street.doorChannels")}
-                value={timing.doorChannels ?? props.doorChannelsDefault ?? 1}
-                unit=""
-                onChange={(v) => a.setTiming({ ...timing, doorChannels: Math.max(1, Math.round(v)) })}
-              />
-              <label className="flex items-center justify-between gap-2">
-                <span>{t("street.fareCollection")}</span>
-                <select
-                  value={timing.fareCollection ?? defaultFareCollection(profile.mode)}
-                  onChange={(e) =>
-                    a.setTiming({ ...timing, fareCollection: e.target.value as FareCollection })
-                  }
-                  className="rounded border border-slate-300 bg-slate-50 p-1"
-                >
-                  {(["on_board", "off_board"] as const).map((f) => (
-                    <option key={f} value={f}>
-                      {t(`street.fare.${f}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex items-center justify-between gap-2">
-                <span>{t("street.priority")}</span>
-                <select
-                  value={timing.signalPriority?.when ?? "off"}
-                  onChange={(e) => {
-                    const when = e.target.value as "off" | "always" | "late";
-                    a.setTiming({
-                      ...timing,
-                      signalPriority:
-                        when === "off"
-                          ? undefined
-                          : { when, actions: timing.signalPriority?.actions ?? [...PRIORITY_ACTIONS] },
-                    });
-                  }}
-                  className="rounded border border-slate-300 bg-slate-50 p-1"
-                >
-                  {(["off", "always", "late"] as const).map((w) => (
-                    <option key={w} value={w}>
-                      {t(`street.priority.${w}`)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {timing.signalPriority && (
-                <fieldset className="flex flex-wrap gap-x-3 gap-y-1 ps-2">
-                  <legend className="sr-only">{t("street.priority.actions")}</legend>
-                  {PRIORITY_ACTIONS.map((act) => (
-                    <label key={act} className="flex items-center gap-1.5">
-                      <input
-                        type="checkbox"
-                        checked={timing.signalPriority!.actions.includes(act)}
-                        onChange={(e) => {
-                          const sp = timing.signalPriority!;
-                          const actions = e.target.checked
-                            ? PRIORITY_ACTIONS.filter((x) => x === act || sp.actions.includes(x))
-                            : sp.actions.filter((x) => x !== act);
-                          a.setTiming({ ...timing, signalPriority: { ...sp, actions } });
-                        }}
-                      />
-                      {t(`street.priority.action.${act}`)}
-                    </label>
-                  ))}
-                </fieldset>
-              )}
-            </>
-          )}
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={props.showRoads}
-              onChange={(e) => a.setShowRoads(e.target.checked)}
-            />
-            {t("street.showRoads")}
-            {profile.mode === "trolleybus" ? ` ${t("street.greenWire")}` : ""}
-          </label>
-          {props.swept && (
-            <div className="flex flex-col gap-1">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={props.swept.show}
-                  onChange={(e) => a.setShowSwept(e.target.checked)}
-                />
-                {t("street.swept.show")}
-              </label>
-              <ConsoleBusy
-                label={t("street.swept.show")}
-                step={props.swept.show && props.swept.busy ? t("street.swept.busy") : null}
-              />
-              {props.swept.show && !props.swept.busy && (
-                <p className="text-xs text-slate-500" role="status">
-                  {props.swept.error
-                    ? t("street.swept.failed", { error: props.swept.error })
-                    : props.swept.checks.length === 0
-                      ? t("street.swept.none")
-                      : t("street.swept.hint")}
-                </p>
-              )}
-            </div>
-          )}
-          <p className="text-xs text-slate-500">{t("street.rulesNote")}</p>
-        </Section>
+        <LineService
+          view={view}
+          profile={profile}
+          timing={timing}
+          day={day}
+          setDay={setDay}
+          weekday={weekday}
+          shown={shown}
+          showRoads={props.showRoads}
+          swept={props.swept}
+          doorChannelsDefault={props.doorChannelsDefault}
+          actions={a}
+        />
       )}
     </div>
   );
