@@ -588,21 +588,24 @@ export function StreetLineEditor({
     setNote,
   });
   // Add stop: the line's first and last stops are its end stops. The first stop is one; while the outbound trip is
-  // drawn, a stop added at the end is the far one and the end stop it passes a plain stop. Once a stop added after
-  // the far end stop pairs with one before it (within the grouping distance: the same station, the other kerb), the
-  // way back is being drawn: the far end stop stays, and the stops of the way back are plain stops.
+  // drawn, a stop added at the end is the far one and the end stop it passes a plain stop. The way back starts with
+  // a stop added after the far end stop that pairs with one up to it: near it (the grouping distance) and served
+  // the other way, on the other kerb. From then on the far end stop stays, and the stops of the way back (a plain
+  // stop already after the far end stop) are plain stops.
   toStop.current = (id) => {
     const stops = latest.current.view.points.filter((p) => p.kind !== "via" || p.id === id);
     const at = stops.findIndex((p) => p.id === id);
     if (at < 0) return;
     const pairM = rules?.grouping_distance_m ?? 150;
-    const lastEnd = stops.findLastIndex((p, i) => i < at && p.kind === "end_stop");
-    const back =
-      at === stops.length - 1 &&
-      lastEnd >= 0 &&
-      stops
-        .slice(lastEnd + 1)
-        .some((s) => stops.slice(0, lastEnd + 1).some((h) => distanceM(s.lonlat, h.lonlat) <= pairM));
+    const added = stops[at]!;
+    const pairs = (h: (typeof stops)[number]) =>
+      distanceM(added.lonlat, h.lonlat) <= pairM &&
+      added.bearing_deg !== null &&
+      h.bearing_deg !== null &&
+      Math.abs(((added.bearing_deg - h.bearing_deg + 540) % 360) - 180) > 90;
+    // The far end stop: an end stop after the line's first stop.
+    const far = stops.findLastIndex((p, i) => i > 0 && i < at && p.kind === "end_stop");
+    const back = at === stops.length - 1 && far > 0 && (at > far + 1 || stops.slice(0, far + 1).some(pairs));
     const end = !back && (at === 0 || at === stops.length - 1);
     setKind(id, end ? "end_stop" : "stop");
     const passed = !end || stops.length < 3 ? undefined : at === 0 ? stops[1] : stops[stops.length - 2];
