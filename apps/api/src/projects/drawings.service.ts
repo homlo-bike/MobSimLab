@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
 import { sql } from "kysely";
 import { recordEdit } from "../agents/edits";
-import { agentAccess } from "../agents/agent-call";
+import { agentAccess, stopIfCallerGone } from "../agents/agent-call";
 import { projectChain } from "../audit/audit.service";
 import type { Database } from "../db/database";
 import { drawing, drawingQuery, type DrawingRow, savedBy } from "./drawing-rows";
@@ -166,6 +166,7 @@ export class ProjectDrawingsService {
     // An agent that proposes its changes to this project saves into its proposal (ADR-0035, agent extras).
     if (actor.agent && agentAccess(id) === "propose")
       return this.proposalService.proposeDrawing(actor, id, kind, doc, baseVersion);
+    stopIfCallerGone();
     const result = await this.core.db
       .transaction()
       .execute((tx) => this.saveDrawingIn(tx, actor, id, kind, doc, baseVersion, opts));
@@ -247,6 +248,8 @@ export class ProjectDrawingsService {
     opts: { restoredFrom?: number },
   ): Promise<{ row: DrawingRow; changed: boolean }> {
     await this.core.load(actor, id, "edit", tx, true);
+    // The lock above can wait behind another save: an agent that hung up meanwhile is not saved for.
+    stopIfCallerGone();
     const cur = await drawingQuery(tx)
       .where("d.project_id", "=", id)
       .where("d.kind", "=", kind)
@@ -384,6 +387,8 @@ export class ProjectDrawingsService {
       .where("d.project_id", "=", id)
       .where("d.kind", "=", kind)
       .executeTakeFirstOrThrow();
+    // Last before the commit: an agent that hung up during the save has it rolled back, not saved unheard.
+    stopIfCallerGone();
     return { row, changed: true };
   }
 
