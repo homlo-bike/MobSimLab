@@ -58,14 +58,14 @@
     "distribution": "triangular"
   },
   "floorHeight": {
-    "value": 1000,
+    "value": 970,
     "unit": "mm",
     "assumed": false,
-    "basis": "documented",
+    "basis": "cited",
     "sources": [
-      "wp-ssb-dt-8"
+      "stadler-tailor-made-light-rail-vehicle-for-ssb-d"
     ],
-    "rationale": "The SSB DT 8 family has a 1000 mm floor (high-floor Stadtbahn platforms); taken as the same for the DT 8.16."
+    "rationale": "Two coupled DT 8.16 units; floor height 970 mm as for one unit (Stadler's data sheet)."
   },
   "consist": {
     "bidirectional": {

@@ -294,6 +294,9 @@ export const pl: Messages = {
   "session.staleToken":
     "Zmiany nie są już zapisywane, ponieważ serwer został ponownie uruchomiony, gdy ta strona była otwarta. Odśwież stronę, aby kontynuować pracę.",
   "session.reload": "Odśwież stronę",
+  "update.ready":
+    "MobSimLab został zaktualizowany, gdy ta strona była otwarta. Odśwież stronę, aby korzystać z nowej wersji.",
+  "update.later": "Później",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} zapisał(a) zmiany, gdy zmieniałeś(-aś) {drawing}. Którą wersję zachować?",
   "save.someone": "Ktoś inny",

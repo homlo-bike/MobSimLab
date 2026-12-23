@@ -263,6 +263,23 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_citylink-avg.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side view of the TT-2S (Stadler Citylink Universal) in AVG and VBK's VDV-TramTrain brochure, scaled by its bogie centres, which match Stadler's dimensioned Citylink VDV TramTrain sheet, to the 37.2 m length over couplers; data from the brochure (two-way, 750 V DC and 15 kV AC, 550 mm entrance, 700 mm wheels). Distinguishing features drawn: the three-section VDV TramTrain body, Bo'Bo'2'Bo' per Stadler's project sheet, with a long doorless centre section on two trucks; the new Stadler cab, a raked windscreen wrapping into a large cab side window at cab A and the crew door with handrails and steps at cab B, as on this side of the view; the cab roof sweeping down into the windscreen and a black sill under it; on each end section two double doors at the 550 mm floor with sliding steps, a destination display over the window behind each cab and windows between and beside the doors; seven windows on the centre section, four with top hoppers; the dual-system roof with its equipment covers and one pantograph on the centre section, drawn folded to stay inside the height. No operator livery: the body takes the service line colour.",
+    "references": [
+      "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf",
+      "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/Fahrzeuge/AVG_TramTrain_de.pdf",
+      "https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Column 'AVG' of the Stadler VDV TramTrain vehicle table. Seats include tip-up seats; standing places at 4 pers/m2; total = seats + standing (derived). Motor power 6 x 125 kW. Bidirectional tram-train for EBO and BOStrab routes.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -1229,6 +1229,7 @@ export const editorsFr = {
   "schematic.row.level": "Circule",
   "schematic.row.elevationLoading": "Chargement des altitudes…",
   "schematic.row.elevationNone": "Les altitudes du sol ne sont pas disponibles ici.",
+  "schematic.row.elevationWater": "La ligne circule sur l’eau tout le long : il n’y a pas de sol à montrer.",
   "schematic.timeNote":
     "Minutes au-dessus de la ligne : temps de parcours estimé entre arrêts, sans le temps d’arrêt.",
   "schematic.openStrip": "Ouvrir le plan de ligne de {line}",

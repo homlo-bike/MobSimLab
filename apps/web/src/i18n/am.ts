@@ -285,6 +285,8 @@ export const am: Messages = {
   "save.failed": "አልተቀመጠም፦ {error}",
   "session.staleToken": "ይህ ገጽ ክፍት ሆኖ ሳለ አገልጋዩ እንደገና ስለጀመረ ለውጦችዎ ከአሁን በኋላ አይቀመጡም። መስራት ለመቀጠል ገጹን እንደገና ይጫኑ።",
   "session.reload": "ገጹን እንደገና ጫን",
+  "update.ready": "ይህ ገጽ ክፍት እያለ MobSimLab ተዘምኗል። አዲሱን ስሪት ለመጠቀም ገጹን እንደገና ይጫኑ።",
+  "update.later": "በኋላ",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ?",
   "save.someone": "ሌላ ሰው",

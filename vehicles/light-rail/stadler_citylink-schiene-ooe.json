@@ -263,6 +263,22 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_citylink-schiene-ooe.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the TT-2S (Citylink Universal) side view in AVG and VBK's VDV-TramTrain brochure and checked against the high-resolution Citylink Universal elevation in Stadler's \"TramTrain - Das Projekt\" brochure, scaled to the 37.2 m length over couplers. Stadler's project table gives the Schiene OÖ car the same body as AVG's: two-way, Bo'Bo'2'Bo', 750 V DC and 15 kV AC, 550 mm platforms, four doors per side; Stadler's render of the Schiene OÖ car shows the same door and window layout, so the drawing shares AVG's geometry. Distinguishing features drawn: the three-section VDV TramTrain body with a long doorless centre section; the new Stadler cab, a raked windscreen wrapping into a large cab side window at cab A and the crew door with handrails and steps at cab B; on each end section two double doors at the 550 mm floor with sliding steps and a destination display behind each cab; seven windows on the centre section, four with top hoppers; the dual-system roof with its equipment covers and one pantograph on the centre section, drawn folded to stay inside the height. No operator livery: the body takes the service line colour.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf",
+      "https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Column 'Schiene OÖ' of the Stadler VDV TramTrain vehicle table. Seats include tip-up seats; standing places at 4 pers/m2; total = seats + standing (derived). Motor power 6 x 125 kW. Bidirectional tram-train for EBO and BOStrab routes.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

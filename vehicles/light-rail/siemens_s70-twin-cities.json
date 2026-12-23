@@ -1,22 +1,22 @@
 {
   "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
-  "id": "01a17aa8-1c00-788a-81d7-caa308af7eb6",
-  "legacyId": "siemens-s70-twin-cities-3car",
-  "name": "Siemens S70 (Metro Transit Minneapolis/St. Paul, 3-vehicle consist)",
+  "id": "01a17aa8-1c00-7c85-a97b-7a7c2ed54a44",
+  "legacyId": "siemens-s70-twin-cities",
+  "name": "Siemens S70 (Metro Transit Minneapolis/St. Paul)",
   "manufacturer": "Siemens",
   "builder": "Siemens Mobility",
   "model": "S70",
-  "variant": "Metro Transit Minneapolis/St. Paul, 3-vehicle consist",
+  "variant": "Metro Transit Minneapolis/St. Paul",
   "family": "Siemens S70/S700",
   "manufacturerCountry": "United States",
-  "type": "lrv-coupled-consist",
+  "type": "lrv-single",
   "mode": "light_rail",
   "operators": [
     "Metro Transit (Minneapolis–Saint Paul)"
   ],
   "length": {
-    "value": 86.226,
+    "value": 28.742,
     "unit": "m",
     "assumed": false,
     "basis": "cited",
@@ -43,7 +43,7 @@
     ]
   },
   "weightEmpty": {
-    "value": 146.4,
+    "value": 48.8,
     "unit": "t",
     "assumed": false,
     "basis": "cited",
@@ -52,13 +52,14 @@
     ]
   },
   "floorHeight": {
-    "value": 396,
+    "value": 356,
     "unit": "mm",
     "assumed": false,
     "basis": "cited",
     "sources": [
       "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
-    ]
+    ],
+    "rationale": "Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The platform check and the side view use the door threshold."
   },
   "consist": {
     "bidirectional": {
@@ -72,8 +73,6 @@
     },
     "carLengths": {
       "value": [
-        28.742,
-        28.742,
         28.742
       ],
       "unit": "m",
@@ -85,13 +84,33 @@
       "rationale": "Not attributed to one source in the import; see notes."
     },
     "cars": {
-      "value": 3,
+      "value": 1,
       "unit": "count",
       "assumed": false,
       "basis": "cited",
       "sources": [
         "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
       ]
+    },
+    "articulations": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
+      ],
+      "rationale": "Double-articulated, three sections on three trucks (Bo'+2'+Bo')."
+    },
+    "suspendedModules": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
+      ],
+      "rationale": "Each of the three sections sits on its own truck (Bo'+2'+Bo')."
     }
   },
   "minRadiusHorizontal": {
@@ -104,7 +123,7 @@
     ]
   },
   "doorsPerSide": {
-    "value": 12,
+    "value": 4,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -113,7 +132,7 @@
     ]
   },
   "seats": {
-    "value": 189,
+    "value": 63,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -122,14 +141,14 @@
     ]
   },
   "standingQuoted": {
-    "value": 504,
+    "value": 168,
     "unit": "count",
     "assumed": false,
     "basis": "documented",
     "sources": [
       "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
     ],
-    "rationale": "Total 693 minus 189 seats."
+    "rationale": "Total 231 minus 63 seats."
   },
   "standingDensityQuoted": {
     "value": 6,
@@ -141,17 +160,17 @@
     ]
   },
   "standingArea": {
-    "value": 84.0,
+    "value": 28.0,
     "unit": "m2",
     "assumed": false,
     "basis": "documented",
     "sources": [
       "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
     ],
-    "rationale": "504 standing places at the quoted 6 pers/m2."
+    "rationale": "168 standing places at the quoted 6 pers/m2."
   },
   "totalCapacityQuoted": {
-    "value": 693,
+    "value": 231,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -160,7 +179,7 @@
     ]
   },
   "wheelchairSpaces": {
-    "value": 12,
+    "value": 4,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -178,7 +197,7 @@
     ]
   },
   "power": {
-    "value": 1560,
+    "value": 520,
     "unit": "kW",
     "assumed": false,
     "basis": "cited",
@@ -231,19 +250,6 @@
       "siemens-mobility-s70-low-floor-light-rail-vehicle-minneap"
     ]
   },
-  "costRecords": [
-    {
-      "item": "41 Siemens S70 light rail vehicles (31 Central Corridor, 10 Hiawatha)",
-      "value": 153000000,
-      "currency": "USD",
-      "priceBaseYear": 2010,
-      "region": "United States",
-      "note": "Maximum contract cost approved by the Metropolitan Council on 25 August 2010 for the base order of 41 vehicles; option for up to 58 more. Whole order.",
-      "sources": [
-        "railway-gazette-inte-light-rail-contracts-awarded-in-minneapo"
-      ]
-    }
-  ],
   "livery": {
     "operator": "Metro Transit (Minneapolis–Saint Paul)",
     "primary": "#D0D3D4",
@@ -260,6 +266,22 @@
     "scope": "family",
     "checked_via": "search"
   },
-  "notes": "Describes a consist of 3 coupled S70 vehicles. Per-vehicle figures (Siemens data sheet): length over coupler 28.742 m, empty weight 48.8 t, 63 seats, approx. 231 total passengers at 6 p/m2, 4 doors per side, 4 wheelchair spaces, traction 4 x 130 kW, maximum operational speed 88 km/h, service acceleration and deceleration 1.34 m/s2, emergency braking 2.18-2.2 m/s2, minimum turning radius 25 m. Consist totals (length, weight, seats, total, doors, wheelchair spaces, power) are per-vehicle values multiplied by 3 (marked derived); width, height, speeds and rates are per vehicle. Capacity is per consist; per vehicle it is 231. The data sheet says the vehicles can run in multiple-unit consists of up to four. Each vehicle is double-articulated (three sections, Bo'+2'+Bo'). 70% low-floor; floor height 396 mm is the low-floor centre (356 mm threshold, 670 mm high-floor section). Maximum allowable speed 95 km/h; emergency braking 2.2 m/s2.",
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_s70-twin-cities.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Siemens' Twin Cities S70 data sheet, scaled to its 28 742 mm length over couplers (1 900 mm power-truck and 1 800 mm centre-truck wheelbases, 356 mm door threshold, 3 870 mm with the pantograph locked down); one vehicle (lines set how many run coupled). Distinguishing features drawn: each car has two long high-floor end sections on power trucks and a short centre section on its own truck, with bellows between; a rounded cab with a raked face, a big roof radius and a D-shaped cab side window; on each end section a two-pane window over the truck, then double door, two-pane window, double door and a narrow window by the bellows (four doors a side); one two-pane window on the centre section; full skirts over the trucks; low roof equipment covers, a low item on the centre section and the folded single-arm pantograph on end section B, as in the elevation; Metro Transit livery from the cover photos: blue cabs, a blue window belt the full length of the car, a yellow roof cap and a yellow lower nose panel. Assumed: the exact roof cover heights.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "One S70 vehicle; service lines set how many run coupled (the data sheet allows up to four). Figures from the Siemens data sheet: length over coupler 28.742 m, empty weight 48.8 t, 63 seats, approx. 231 total passengers at 6 p/m2, 4 doors per side, 4 wheelchair spaces, traction 4 x 130 kW, maximum operational speed 88 km/h, service acceleration and deceleration 1.34 m/s2, emergency braking 2.18-2.2 m/s2, minimum turning radius 25 m. Each vehicle is double-articulated (three sections, Bo'+2'+Bo'). 70% low-floor; floor height 396 mm is the low-floor centre (356 mm threshold, 670 mm high-floor section). Maximum allowable speed 95 km/h; emergency braking 2.2 m/s2. Until 2026-12-22 the catalogue listed this as a 3-vehicle consist (siemens-s70-twin-cities-3car).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

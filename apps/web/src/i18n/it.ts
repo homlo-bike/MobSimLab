@@ -293,6 +293,9 @@ export const it: Messages = {
   "session.staleToken":
     "Le modifiche non vengono più salvate perché il server è stato riavviato mentre questa pagina era aperta. Ricarica la pagina per continuare.",
   "session.reload": "Ricarica la pagina",
+  "update.ready":
+    "MobSimLab è stato aggiornato mentre questa pagina era aperta. Ricarica la pagina per usare la nuova versione.",
+  "update.later": "Più tardi",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} ha salvato mentre modificavi {drawing}. Quale versione tenere?",
   "save.someone": "Qualcun altro",

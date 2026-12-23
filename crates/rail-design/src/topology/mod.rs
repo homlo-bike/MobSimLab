@@ -81,6 +81,24 @@ fn outward(pts: &[Sample], at_start: bool) -> P2 {
     e.sub(last).unit()
 }
 
+/// Purpose: the design's errors, as the topology lists them.
+pub(crate) fn design_errors(dz: &Design) -> Vec<String> {
+    dz.issues
+        .iter()
+        .filter(|i| i.severity == Severity::Error)
+        .map(|i| i.text.clone())
+        .collect()
+}
+
+/// Purpose: the topology of a design: the one its full build made (`Design::topology`), else worked out now
+/// (a quick build). Same as [`topology`] on the finished design, as long as the design is not changed after its build.
+pub fn built_topology(dz: &Design) -> std::borrow::Cow<'_, Topology> {
+    match &dz.topology {
+        Some(t) => std::borrow::Cow::Borrowed(t.as_ref()),
+        None => std::borrow::Cow::Owned(topology(dz)),
+    }
+}
+
 /// Purpose: the topology of a built design (pure).
 pub fn topology(dz: &Design) -> Topology {
     let net = &dz.network;
@@ -118,12 +136,7 @@ pub fn topology(dz: &Design) -> Topology {
         &platforms,
     );
 
-    let errors: Vec<String> = dz
-        .issues
-        .iter()
-        .filter(|i| i.severity == Severity::Error)
-        .map(|i| i.text.clone())
-        .collect();
+    let errors = design_errors(dz);
     Topology {
         schema: SCHEMA,
         origin: net.origin,

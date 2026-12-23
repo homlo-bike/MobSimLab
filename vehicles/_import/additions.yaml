@@ -157,6 +157,49 @@ yutong-ic12e:
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
 alstom-citadis-401-luas:
+- field: consist.suspendedModules
+  value: 3
+  unit: count
+  basis: documented
+  rationale: Of the seven modules (cab, suspended, bogie, suspended, bogie, suspended, cab), the three short ones between
+    the bogie modules are suspended; four bogies in all, as on the Alstom side diagram.
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin
+    publisher: Alstom Transport (2003 product sheet)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Bogie positions on the dimensioned side diagram of the 40 m version.
+- field: consist.articulations
+  value: 6
+  unit: count
+  basis: documented
+  rationale: Seven modules joined by six articulations.
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin
+    publisher: Alstom Transport (2003 product sheet)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Module plan on the side diagram of the 40 m version.
+- field: consist.cars
+  value: 7
+  unit: count
+  basis: documented
+  rationale: Seven body modules (cab, suspended, bogie, suspended, bogie, suspended, cab), counted on side photos of
+    cars 4003, 4006 and 4008; the 30 m Citadis 301 had five, and the 2007 extension added one 10 m pair of modules.
+    Replaces the five from the Citadis type list.
+  source:
+    url: https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605
+    title: Irish Transport Minister applauds successful tram extension programme
+    publisher: Alstom
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: search-snippet
+    note: The added 10 m module is stated in a search-result extract, 2026-12-22; the module count is from Commons photos
+      (File:Citadis 401 LUAS red line n°4003.jpg, File:Luas tram 4008 at The Point.jpg).
 - field: seats
   value: 72
   unit: count
@@ -169,19 +212,6 @@ alstom-citadis-401-luas:
     kind: secondary
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
-- field: height
-  value: 3.27
-  unit: m
-  basis: cited
-  rationale: Alstom gives 3.27 m for both the 30 m Line A trams and the 40.8 m Line B trams; the 4000 class comprises
-    the 14 original 40 m trams and the 26 Red Line trams lengthened from 30 m (same body cross-section).
-  source:
-    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
-    title: CITADIS in Dublin (data sheet, 2003)
-    publisher: Alstom Transport
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
 - field: floorHeight
   value: 350
   unit: mm
@@ -2975,18 +3005,19 @@ stadler-citylink-avg:
       the same type; the peers and working are in each value's rationale.
 stadler-dt8-16-stuttgart-2car:
 - field: floorHeight
-  value: 1000
+  value: 970
   unit: mm
-  basis: documented
-  rationale: The SSB DT 8 family has a 1000 mm floor (high-floor Stadtbahn platforms); taken as the same for the DT 8.16.
-  source: &dt8
-    url: https://en.wikipedia.org/wiki/SSB_DT_8
-    title: SSB DT 8
-    publisher: Wikipedia
-    accessed: '2026-11-16'
-    kind: secondary
-    checked_via: search-snippet
-    note: Floor height of the DT 8 family read from a search-result extract of the page, 2026-11-16.
+  basis: cited
+  rationale: Floor height 970 mm above rail at the doors, from Stadler's DT 8.16 data sheet; replaces the 1000 mm of the
+    older DT 8 family.
+  source: &dt816
+    url: https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf
+    title: Tailor-made light rail vehicle for SSB (DT 8.16)
+    publisher: Stadler
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Floor height on the data sheet's side elevation, as the side view is drawn.
 - field: weightEmpty
   value: 57.9
   unit: t
@@ -3058,11 +3089,11 @@ stadler-dt8-16-stuttgart-2car:
       the same type; the peers and working are in each value's rationale.
 stadler-dt8-16-stuttgart-4car:
 - field: floorHeight
-  value: 1000
+  value: 970
   unit: mm
-  basis: documented
-  rationale: The SSB DT 8 family has a 1000 mm floor (high-floor Stadtbahn platforms); taken as the same for the DT 8.16.
-  source: *dt8
+  basis: cited
+  rationale: Two coupled DT 8.16 units; floor height 970 mm as for one unit (Stadler's data sheet).
+  source: *dt816
 - field: weightEmpty
   value: 115.7
   unit: t
@@ -3159,22 +3190,6 @@ vossloh-citylink-fgv-4100:
     url: https://www.fgv.es/conoce-fgv/fgv-en-cifras/tram-en-cifras/parque-movil/
     title: TRAM d'Alacant – Parque móvil (Serie 4100 ficha técnica)
     publisher: Ferrocarrils de la Generalitat Valenciana
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-- field: height
-  value: 3.67
-  unit: m
-  basis: educated-guess
-  low: 3.486
-  high: 3.853
-  rationale: 'Estimate from a sister vehicle or a not-tare figure (range +/-5 %): Sister variant: Vossloh Citylink
-    Mallorca, described as largely the Alicante 4100 design (same 37 m, metre gauge, 6 x 140 kW); no Alicante figure
-    published.'
-  source:
-    url: https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF
-    title: Tram Train Citylink Mallorca, Spain (data sheet 716/01-09/12)
-    publisher: Vossloh Kiepe GmbH
     accessed: '2026-12-22'
     kind: primary
     checked_via: direct
@@ -3486,7 +3501,6 @@ siemens-mireo-plus-h-2-car:
     kind: primary
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
-
 - field: wheelchairSpaces
   value: 2
   unit: count
@@ -3533,6 +3547,112 @@ siemens-mireo-plus-h-2-car:
     0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest
     suburban (6-car double-deck)) 0.077) times this vehicle''s 46.56 m; the range uses the lowest and highest of
     them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+siemens-s70-ultra-short-salt-lake-city:
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+    title: S70 Ultra Short – Salt Lake City (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+    title: S70 Ultra Short – Salt Lake City (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: height
+  value: 3.75
+  unit: m
+  basis: cited
+  rationale: Height with pantograph locked down 12.3 ft (the metric column misprints 43771 mm; 12.3 ft is 3 750 mm, and
+    the side elevation's folded pantograph top scales to the same).
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+    title: S70 Ultra Short Light Rail Vehicle – Salt Lake City, Utah (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the technical data table and the side elevation, 2026-12-22.
+bombardier-flexity-berlin-gt8-08zr:
+- field: length
+  value: 40.55
+  unit: m
+  basis: cited
+  rationale: Overall length over the bumpers from the side elevation's dimension chain (7.100 + 0.700 + 5.150 + 0.700 +
+    4.050 + 0.700 + 3.750 + 0.700 + 4.050 + 0.700 + 5.150 + 0.700 + 7.100 = 40.550 m). The 40 m in the data table is the
+    length over the body end walls; the bumpers stand 0.275 m proud at each end.
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin, Deutschland (data sheet 10332/LRV/09-2008/de)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+    note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
+
+- field: doorsPerSide
+  value: 5
+  unit: count
+  basis: cited
+  rationale: Sheet gives 4/5 double doors per side for the 5/7-module versions; 5 applies to the 7-module bidirectional
+    GT8-08ZR (2008 prototype data).
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin Deutschland (Datenblatt, 2007-2008)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: maxAcceleration
+  value: 0.65
+  unit: m/s2
+  basis: documented
+  rationale: Mean acceleration 0-70 km/h at full (total) weight for the 7-module bidirectional vehicle; a starting
+    acceleration is not given, so this is a lower bound.
+  source:
+    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+    title: FLEXITY Berlin Deutschland (Datenblatt, 2007-2008)
+    publisher: Bombardier Transportation
+    accessed: '2026-12-22'
+    kind: primary
+    checked_via: direct
+- field: wheelchairSpaces
+  value: 2
+  unit: count
+  basis: educated-guess
+  low: 2
+  high: 16
+  rationale: 'Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis
+    401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra
+    (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul,
+    3-vehicle consist) 12, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 4, Siemens S700 (Metro Transit
+    Minneapolis/St. Paul, 4-vehicle consist) 16, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 12, Stadler
+    Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2);
+    the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue
@@ -4394,25 +4514,132 @@ yutong-zk6890hg:
     kind: primary
     checked_via: direct
     note: Read from the product page, 2026-12-22.
+siemens-s70-twin-cities:
+- field: floorHeight
+  value: 356
+  unit: mm
+  basis: cited
+  rationale: Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The
+    platform check and the side view use the door threshold.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+    title: "S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+    title: "S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+    title: "S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+siemens-s700-minneapolis:
+- field: floorHeight
+  value: 356
+  unit: mm
+  basis: cited
+  rationale: Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The
+    platform check and the side view use the door threshold.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+    title: S700 Light Rail Vehicle – Minneapolis/St. Paul (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+    title: S700 Light Rail Vehicle – Minneapolis/St. Paul (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+    title: S700 Light Rail Vehicle – Minneapolis/St. Paul (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+siemens-s700-san-diego:
+- field: floorHeight
+  value: 356
+  unit: mm
+  basis: cited
+  rationale: Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The
+    platform check and the side view use the door threshold.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+    title: S700 Light Rail Vehicle – San Diego (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+    title: S700 Light Rail Vehicle – San Diego (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+    title: S700 Light Rail Vehicle – San Diego (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
 # Rail vehicle values looked up 2026-12-23 from maker and operator data sheets first, then trade press
 # and Wikipedia; each entry names its source. costRecords entries add published order values.
 siemens-avenio-munich-4-car:
-- field: height
-  value: 3.55
-  unit: m
-  basis: educated-guess
-  low: 3.372
-  high: 3.728
-  rationale: 'Estimate from a sister vehicle or a not-tare figure (range +/-5 %): Sister batch: the Siemens sheet
-    for the first eight Munich four-section Avenios (same 36.85 m length and platform) gives 3,550 mm; the sheet
-    for the 2019 option gives no height.'
-  source:
-    url: https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf
-    title: Avenio Tram – Munich, Germany (eight four-section vehicles, data sheet)
-    publisher: Siemens AG
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
 - field: doorsPerSide
   value: 8
   unit: count
@@ -4464,55 +4691,6 @@ siemens-avenio-munich-4-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: wheelchairSpaces
-  value: 2
-  unit: count
-  basis: educated-guess
-  low: 2
-  high: 16
-  rationale: 'Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis
-    401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra
-    (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul,
-    3-vehicle consist) 12, Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist) 4, Siemens S700 (Metro Transit
-    Minneapolis/St. Paul, 4-vehicle consist) 16, Siemens S700 (San Diego MTS Trolley, 3-vehicle consist) 12, Stadler
-    Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2);
-    the range is the lowest and highest of them.'
-  source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
-bombardier-flexity-berlin-gt8-08zr:
-- field: doorsPerSide
-  value: 5
-  unit: count
-  basis: cited
-  rationale: Sheet gives 4/5 double doors per side for the 5/7-module versions; 5 applies to the 7-module bidirectional
-    GT8-08ZR (2008 prototype data).
-  source:
-    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
-    title: FLEXITY Berlin Deutschland (Datenblatt, 2007-2008)
-    publisher: Bombardier Transportation
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
-- field: maxAcceleration
-  value: 0.65
-  unit: m/s2
-  basis: documented
-  rationale: Mean acceleration 0-70 km/h at full (total) weight for the 7-module bidirectional vehicle; a starting
-    acceleration is not given, so this is a lower bound.
-  source:
-    url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
-    title: FLEXITY Berlin Deutschland (Datenblatt, 2007-2008)
-    publisher: Bombardier Transportation
-    accessed: '2026-12-22'
-    kind: primary
-    checked_via: direct
 - field: wheelchairSpaces
   value: 2
   unit: count

@@ -1,6 +1,6 @@
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useMemo, useRef } from "react";
-import { autoLeads, type LeadRule, type LocalConnection, update } from "./doc";
+import { autoLeads, leadRoom, type LeadRule, type LocalConnection, update } from "./doc";
 import {
   gripOffset,
   handleElement,
@@ -203,7 +203,10 @@ export function useEditHandles({
             leadFrom(h, e, s.doc.origin) ?? connLocal(h.kind === "lead_start" ? t.start : (t.end ?? t.start));
           if (c) {
             const eased = "lead_from_m" in h ? (h.lead_from_m ?? 0) : 0;
-            const v = Math.max(5, eased + (at[0] - c.p[0]) * c.dir[0] + (at[1] - c.p[1]) * c.dir[1]);
+            const which = h.kind === "lead_start" ? "start" : "end";
+            const room = leadRoom(t, which, c, (a) => connLocal(a)?.p ?? null);
+            const asked = eased + (at[0] - c.p[0]) * c.dir[0] + (at[1] - c.p[1]) * c.dir[1];
+            const v = Math.max(5, room === null ? asked : Math.min(asked, eased + room));
             next = h.kind === "lead_start" ? { ...t, lead_start_m: v } : { ...t, lead_end_m: v };
           }
         } else if (h.kind === "end" || h.kind === "start") {

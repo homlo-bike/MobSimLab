@@ -252,6 +252,24 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_citylink-saarbahn.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Stadler's Citylink VDV TramTrain data sheet, which shows the Saarbahn car, scaled to its 37 200 mm length over couplers (700 mm wheels, 3 900 mm height); livery from Commons photos of cars 2002 and 2004. Distinguishing features drawn: the three-section VDV TramTrain body with a long centre section on two trailer trucks and no doors (Bo'Bo'2'Bo' per Stadler's project sheet, one centre truck powered), and two end sections on power trucks, each with two double doors; the new Stadler cab, a tall raked windscreen over a deep, stepped lower nose with the coupler flap open at cab A; the cab roof raised above the body roof; on cab A's side a large cab window, on cab B's side the crew door, as on this side of the elevation; seven windows on the centre section, two with hoppers; destination displays above the first window behind each cab; the long row of roof boxes (converters, brake resistors, HVAC) and two folded pantographs over the centre section for 750 V DC and 15 kV AC; Saarbahn livery: white body, blue roof band, a blue cab-frame stripe down behind each cab window and along under it to the nose, blue-grey skirt.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/324f0400a6/citylink-vdv-tram-train-das-projekt_en.pdf",
+      "https://commons.wikimedia.org/wiki/File:Saarbahn_Citylink,_Berlin_(IMG_2469).jpg",
+      "https://commons.wikimedia.org/wiki/File:20260511Saarbahn1.jpg",
+      "https://commons.wikimedia.org/wiki/File:L04_964_Innotrans_2024,_ET_2002_(Citylink_Saarbahn).jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Column 'Saarbahn' of the Stadler VDV TramTrain vehicle table. Seats include tip-up seats; standing places at 4 pers/m2; total = seats + standing (derived). Motor power 6 x 125 kW. Bidirectional tram-train for EBO and BOStrab routes. Platform height 350-380 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

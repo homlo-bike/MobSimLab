@@ -247,6 +247,21 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_citylink-mav-szeged.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Stadler's MÁV-START Citylink data sheet (CTTMAV0421e), scaled to its 37 200 mm length and 3 800 mm height. Distinguishing features drawn: the first-generation Citylink (Vossloh-designed) body in three sections, Bo'2'2'Bo', with a long doorless centre section on two trailer trucks and an underfloor box between them; the older Citylink cab with a raised cab roof, a raked windscreen and a large cab side window at cab A, the crew door at cab B as on this side of the elevation; on each end section two double doors at two levels, one low door and one higher door over a retractable step box for the 550/300 mm platforms; five windows on the centre section, three with hoppers; destination displays over the windows between the doors; the bi-mode roof: diesel power pack, cooling and HVAC boxes along both end sections and one folded pantograph over the centre section. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/126fd016ff/citylink_mav_en.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Twelve bidirectional bi-mode tram-trains (8 ordered in 2017, option for 4 taken in 2020), built by Stadler Rail Valencia on the Vossloh Citylink design. 600 V DC on the Szeged and Hódmezővásárhely tram networks (50 km/h) and diesel-electric at up to 100 km/h on the main line between them: two 390 kW diesel power packs (EU Stage IIIB). Traction motors 4 x 145 kW; axle arrangement Bo'2'2'Bo'. Total capacity 216 at 4 pers/m2; standing = total − seats (derived).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

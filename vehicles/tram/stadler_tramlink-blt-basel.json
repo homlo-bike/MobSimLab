@@ -227,6 +227,21 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_tramlink-blt-basel.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Stadler's data sheet for the BLT Tramlink (TLBLT0221e, page 2), scaled to the 44.18 m over the coupling faces. Distinguishing features drawn: seven sections (about 7.2, 6.0, 3.9, 6.0, 3.9, 6.0 and 7.2 m between 0.68 m bellows), the bidirectional car symmetric end for end; four motor bogies with real axles (1.76 m wheelbase) under the end sections and the third and fifth sections, behind deep skirts below a three-window group, sections 2, 4 and 6 hanging between them; the Tramlink cab at both ends, with the roof visor, raked windscreen, large cab side window, the camera pod under the visor and the vertical bumper face with the headlights; seven doors per side as the sheet states, a single door behind each cab and five double doors (two each on sections 2 and 6, one in the middle of section 4), each leaf with a tall upper and a low pane and a light bar above; the window and display layout of each section; the roof covers as drawn, and two single-arm pantographs on sections 3 and 5 folded toward the bellows between them. No operator livery: the body takes the line colour. Assumed: folded, the pantographs stand 0.55 m above the roof, which the 3.61 m catalogue height does not leave room for, so their rise is drawn flattened.",
+    "references": [
+      "https://www.stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seven-section bidirectional metre-gauge Tramlink for BLT (10 units, delivery 2022). Capacity 265 at 4 persons/m² with 88 seats (+16 folding seats not counted). Five double and two single doors per side (7). Power 6 × 100 kW. Entrance height 400 mm. The data sheet prints the supply voltage as 1,500 V DC; this was not cross-checked, so supplySystems is left empty. Uses real-axle bogies; the number of suspended modules is not stated.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
