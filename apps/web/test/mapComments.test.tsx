@@ -232,6 +232,7 @@ describe("comments placed on the map", () => {
         objectId: "new",
         body: "Crossing needed",
         at: [36.2, 33.4],
+        requestKey: expect.any(String),
       }),
     );
     // The card now shows the pin the server made, named by its first comment.

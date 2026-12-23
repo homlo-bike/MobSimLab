@@ -288,6 +288,9 @@ export const uz: Messages = {
   "project.publicNote": "Ommaviy loyiha. Xarita maʼlumotlari © OpenStreetMap hissadorlari, ODbL.",
   "project.notFound": "Loyiha topilmadi",
   "project.notFoundHint": "U oʻchirilgan boʻlishi yoki sizda endi kirish huquqi yoʻq boʻlishi mumkin.",
+  "create.phone.title": "Kattaroq ekran kerak",
+  "create.phone.hint":
+    "Telefonlarda chizish va tahrirlash mavjud emas. Yaratishdan foydalanish uchun bu loyihani planshet yoki kompyuterda oching.",
   "project.toHome": "Loyihalarga qaytish",
 
   "save.saved": "Saqlandi",

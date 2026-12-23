@@ -121,6 +121,20 @@ export interface CatalogueVessel {
   air_draft_m: number | null;
 }
 
+/** A cabin of the vehicle catalogue (vehicles/cable-car/), as the cable car tool offers it (kits/cabins.ts). */
+export interface CatalogueCabin {
+  /** Catalogue file name, also the side view's id. */
+  id: string;
+  name: string;
+  /** The aerial-lift plugin's ropeway system (`mgd`, `2s`, `3s`, `funitel`, `pulsed`, `reversible`). */
+  ropeway_system: string;
+  length_m: number;
+  /** Places per cabin, seated and standing. */
+  places: number;
+  /** Highest line speed of the system the cabin runs on, m/s: caps the plugin's line speed. */
+  max_line_speed_ms: number;
+}
+
 export interface Pier {
   name: string;
   lonlat: LonLat;

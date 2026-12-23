@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { crossingClosures, scenarioCrossings } from "../src/features/road-sim/crossings";
+import { crossingClosures, scenarioCrossings, scenarioTrams } from "../src/features/road-sim/crossings";
 import { LevelCrossingsTable } from "../src/features/road-sim/RoadResults";
 import { buildScenario } from "../src/features/road-sim/scenario";
 import { renderWithJobs } from "./withJobs";
@@ -80,6 +80,37 @@ describe("level crossings of a road run", () => {
     expect(buildScenario(base).scenario.level_crossings).toBeUndefined();
     const withRail = buildScenario({ ...base, railTopology: topology() }).scenario;
     expect(withRail.level_crossings?.map((x) => x.way)).toEqual([111]);
+  });
+
+  it("sends the railway along when its trams run in the streets", () => {
+    const base = {
+      lines: [],
+      depots: [],
+      setups: [],
+      prefs: undefined,
+      from: 7 * H,
+      to: 9 * H,
+      warmup: 1800,
+      engine: null,
+    };
+    const street = JSON.stringify({ street_running: [{ id: "sr3", track: 3 }] });
+    const lines = JSON.stringify({ lines: [{ id: "T1" }] });
+    const params = { min_buffer_s: 20 };
+    expect(scenarioTrams(street, lines, params)).toEqual({ topology: street, lines, params });
+    // No street running, no service lines, or a text that cannot be read: no trams.
+    expect(scenarioTrams(topology(), lines, params)).toBeNull();
+    expect(scenarioTrams(street, JSON.stringify({ lines: [] }), params)).toBeNull();
+    expect(scenarioTrams(street, null, params)).toBeNull();
+    expect(scenarioTrams("not json", lines, params)).toBeNull();
+    const run = buildScenario({ ...base, railTopology: street, railLines: lines, railParams: params });
+    expect(run.scenario.trams).toEqual({ topology: street, lines, params });
+    expect(buildScenario({ ...base, railTopology: street }).scenario.trams).toBeUndefined();
+    // The drawn railway's own service lines count too.
+    const drawn = JSON.stringify({ service_lines: [{ id: "line1" }] });
+    expect(scenarioTrams(street, drawn, params)?.lines).toBe(drawn);
+    // A simulation sends the railway itself: its road scenario only asks for the trams.
+    const sim = buildScenario({ ...base, railTopology: street, railLines: lines, tramsFromRail: true });
+    expect(sim.scenario.trams).toEqual({ from_rail: true });
   });
 
   it("lists each crossing's closures, queue and the lines' wait with a button to the map", () => {

@@ -1274,6 +1274,48 @@ describe("project workspace, as a whole", () => {
     expect(menu.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("hides Create on a phone and says a Create link needs a larger screen", async () => {
+    const matchMedia = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q === "(pointer: coarse)",
+      media: q,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      onchange: null,
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+    vi.stubGlobal("screen", { width: 390, height: 844 });
+    try {
+      stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: {} } });
+      window.history.replaceState(null, "", `/projects/${P1}/create`);
+      render(<App />);
+      expect(
+        await screen.findByRole("heading", { name: "Larger screen needed" }, { timeout: 5000 }),
+      ).toBeTruthy();
+      expect(screen.queryByRole("complementary", { name: "Rail route" })).toBeNull();
+      expect(screen.queryByRole("tab", { name: "Create" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Create" })).toBeNull();
+      expect(within(screen.getByRole("main")).queryByRole("button")).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Sim Lab" }));
+      await waitFor(() => expect(window.location.pathname).toBe(`/projects/${P1}/simulator`));
+      expect(screen.queryByRole("heading", { name: "Larger screen needed" })).toBeNull();
+      // The tour leaves out its stops on Create, so it does not end on the notice.
+      fireEvent.click(screen.getByRole("button", { name: "Account and settings" }));
+      fireEvent.click(screen.getByRole("menuitem", { name: /Guide/ }));
+      fireEvent.click(
+        within(screen.getByRole("dialog", { name: "Guide" })).getByRole("button", { name: /Take the tour/ }),
+      );
+      expect(await screen.findByText("The project's tabs")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      expect(await screen.findByText("Simulate")).toBeTruthy();
+      expect(window.location.pathname).toBe(`/projects/${P1}/simulator`);
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+
   it("starts a new project's Create tab on the chooser", async () => {
     stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
     window.history.replaceState(null, "", `/projects/${NEW}/create?new=1`);

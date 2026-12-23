@@ -285,6 +285,9 @@ export const mr: Messages = {
   "project.publicNote": "सार्वजनिक प्रकल्प. नकाशा डेटा © OpenStreetMap योगदानकर्ते, ODbL.",
   "project.notFound": "प्रकल्प सापडला नाही",
   "project.notFoundHint": "तो हटवला गेला असेल, किंवा आता तुम्हाला त्याचा प्रवेश नसेल.",
+  "create.phone.title": "मोठी स्क्रीन हवी",
+  "create.phone.hint":
+    "फोनवर रेखाटन आणि संपादन उपलब्ध नाही. तयार करा वापरण्यासाठी हा प्रकल्प टॅबलेट किंवा संगणकावर उघडा.",
   "project.toHome": "प्रकल्पांकडे परत",
 
   "save.saved": "जतन झाले",

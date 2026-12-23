@@ -282,6 +282,9 @@ export const ko: Messages = {
   "project.publicNote": "공개 프로젝트. 지도 데이터 © OpenStreetMap 기여자, ODbL.",
   "project.notFound": "프로젝트를 찾을 수 없습니다",
   "project.notFoundHint": "삭제되었거나 더 이상 접근 권한이 없을 수 있습니다.",
+  "create.phone.title": "더 큰 화면이 필요합니다",
+  "create.phone.hint":
+    "휴대폰에서는 그리기와 편집을 사용할 수 없습니다. 만들기를 사용하려면 태블릿이나 컴퓨터에서 이 프로젝트를 여세요.",
   "project.toHome": "프로젝트로 돌아가기",
 
   "save.saved": "저장됨",

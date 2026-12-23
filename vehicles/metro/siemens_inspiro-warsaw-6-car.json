@@ -34,6 +34,16 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "height": {
+    "value": 3.645,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-inspiro-warschau"
+    ],
+    "rationale": "No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox value, uncited there."
+  },
   "weightEmpty": {
     "value": 163,
     "unit": "t",
@@ -253,7 +263,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Distinguishing features drawn: the near-upright cab face leaning back about 200 mm with a tight rounded roof corner and a proud anticlimber block, the large tapered cab-side window wrapping round the corner, a dark window band (Warsaw's black band, shown in the neutral stripe colour) with one large rounded window per bay and plain end bays, fully glazed door leaves split at waist height, a compact HVAC unit with intake grille near one car end, a short valance skirt with separate equipment boxes, high-set bogie frames with motor housings on powered bogies, and rounded gangway bellows. Car lengths, door count and width (4 x 1,400 mm per car side), floor height (1,130 mm), wheel diameter (850 mm) and the Mc-T-M-M-T-Mc formation are from the Siemens Inspiro and Warsaw brochures, which have no side drawing; nose, window, door-glazing and roof-unit shapes were read off the brochure photos and a Wikimedia Commons platform photo. Bogie and door positions within each car, the third-rail shoe shape, underframe boxes, the height (3,700 mm metro default) and the neutral colours are assumed.",
+    "note": "Distinguishing features drawn: the near-upright cab face leaning back about 200 mm with a tight rounded roof corner and a proud anticlimber block, the large tapered cab-side window wrapping round the corner, a dark window band (Warsaw's black band, shown in the neutral stripe colour) with one large rounded window per bay and plain end bays, fully glazed door leaves split at waist height, a compact HVAC unit with intake grille near one car end, a short valance skirt with separate equipment boxes, high-set bogie frames with motor housings on powered bogies, and rounded gangway bellows. Car lengths, door count and width (4 x 1,400 mm per car side), floor height (1,130 mm), wheel diameter (850 mm) and the Mc-T-M-M-T-Mc formation are from the Siemens Inspiro and Warsaw brochures, which have no side drawing; nose, window, door-glazing and roof-unit shapes were read off the brochure photos and a Wikimedia Commons platform photo. Bogie and door positions within each car, the third-rail shoe shape, underframe boxes, and the neutral colours are assumed; the frame is the catalogue's 3,645 mm height (German Wikipedia, uncited there), reached by the roof units.",
     "references": [
       "https://assets.new.siemens.com/siemens/assets/api/uuid:68efc7133287d03bf86a2acc6a3637d9b540ffad/metro-warsaw-en.pdf",
       "https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf",

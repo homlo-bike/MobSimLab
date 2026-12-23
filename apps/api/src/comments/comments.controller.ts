@@ -41,6 +41,8 @@ const addBody = z.strictObject({
   at: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(),
   /** The name a street or junction thread is listed by. */
   label: z.string().trim().max(200).optional(),
+  /** A key the client makes for the draft: sending the draft again with it gives back the comment already saved. */
+  requestKey: uuid.optional(),
 });
 const editBody = z.strictObject({ body, mentions: mentions.optional() });
 const resolveBody = z.strictObject({ resolved: z.boolean() });
@@ -87,8 +89,8 @@ export class CommentsController {
 
   /**
    * Purpose: start a thread on an object or reply to one.
-   * Body: `{ objectType, objectId, body, parentId?, mentions?, at?, label? }`; `at` is needed for a new map pin,
-   * street thread.
+   * Body: `{ objectType, objectId, body, parentId?, mentions?, at?, label?, requestKey? }`; `at` is needed for a
+   * new map pin, street thread. The same `requestKey` again gives back the comment already saved under it.
    */
   @Post()
   @ApiDoc({

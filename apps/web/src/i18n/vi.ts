@@ -284,6 +284,9 @@ export const vi: Messages = {
   "project.publicNote": "Dự án công khai. Dữ liệu bản đồ © những người đóng góp OpenStreetMap, ODbL.",
   "project.notFound": "Không tìm thấy dự án",
   "project.notFoundHint": "Có thể dự án đã bị xóa hoặc bạn không còn quyền truy cập.",
+  "create.phone.title": "Cần màn hình lớn hơn",
+  "create.phone.hint":
+    "Không thể vẽ và chỉnh sửa trên điện thoại. Hãy mở dự án này trên máy tính bảng hoặc máy tính để dùng Tạo.",
   "project.toHome": "Quay lại dự án",
 
   "save.saved": "Đã lưu",

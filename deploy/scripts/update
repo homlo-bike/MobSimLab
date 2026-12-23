@@ -4,7 +4,8 @@
 #   2. build the image from exactly that commit, with its version and commit stamped in (skipped when that image
 #      already exists)
 #   3. apply the database settings that compose.yaml starts PostgreSQL with (no restart), then back up the database
-#      (pg_dump, checked that it can be read back)
+#      (pg_dump, checked that it can be read back) when the commit brings new migrations or the newest backup is older
+#      than MOBSIMLAB_BACKUP_EVERY_HOURS
 #   4. switch the mobsimlab container to the new image and keep that choice in .env (MOBSIMLAB_IMAGE), so a later
 #      `docker compose up -d` stays on it
 #   5. wait until it is healthy and check that it runs the new commit and reports the right version
@@ -26,6 +27,8 @@
 #   MOBSIMLAB_UPDATE_BUILD_MINUTES  longest a build may take before it is stopped as stuck (default 120)
 #   MOBSIMLAB_UPDATE_HEALTH_MINUTES longest the new container may take to become healthy (default 10)
 #   MOBSIMLAB_UPDATE_BACKUP_MINUTES longest the database backup may take before it is stopped as stuck (default 120)
+#   MOBSIMLAB_BACKUP_EVERY_HOURS    an update that brings no new database migrations backs up only when the newest
+#                                   backup is older than this (default 24; 0 backs up before every update)
 #   MOBSIMLAB_KEEP_BACKUPS          how many of this script's backups (mobsimlab-before-*.dump) to keep, newest
 #                                   first (default 10; 0 keeps all). An hourly update otherwise fills the disk.
 #   MOBSIMLAB_KEEP_IMAGES           how many images this script built (mobsimlab:<branch or tag>-<commit>) to keep,
@@ -44,6 +47,8 @@ main() {
   local health_minutes="${MOBSIMLAB_UPDATE_HEALTH_MINUTES:-10}"
   local backup_minutes="${MOBSIMLAB_UPDATE_BACKUP_MINUTES:-120}"
   local keep_backups="${MOBSIMLAB_KEEP_BACKUPS:-10}"
+  local backup_every_hours="${MOBSIMLAB_BACKUP_EVERY_HOURS:-24}"
+  [[ "$backup_every_hours" =~ ^[0-9]+$ ]] || backup_every_hours=24
   local keep_images="${MOBSIMLAB_KEEP_IMAGES:-5}"
   [[ "$keep_backups" =~ ^[0-9]+$ ]] || keep_backups=10
   [[ "$keep_images" =~ ^[0-9]+$ ]] || keep_images=5
@@ -162,23 +167,36 @@ main() {
   apply_db_settings || fail "the database's settings could not be applied"
 
   step "Backing up the database"
-  mkdir -p "$backup_dir"
-  local backup="$backup_dir/mobsimlab-before-$name-$short-$stamp.dump"
-  local old_umask; old_umask="$(umask)"; umask 077
-  # A table locked by something else (a migration under way) stops the backup after two minutes with a reason,
-  # instead of waiting for the lock without end.
-  # pg_dump runs under its own limit in the database container: stopping only `docker compose exec` here would
-  # leave it running there, holding its locks.
-  run_timeout "$((backup_minutes + 2))" docker compose exec -T postgres \
-    sh -c "timeout -s KILL $((backup_minutes * 60)) pg_dump -U \"\$POSTGRES_USER\" --lock-wait-timeout=120s -Fc mobsimlab" \
-    > "$backup.partial" \
-    || fail "the database backup failed or took longer than $backup_minutes min (a table may be locked: see above)"
-  umask "$old_umask"
-  [ -s "$backup.partial" ] || fail "the database backup is empty"
-  run_timeout 30 docker compose exec -T postgres pg_restore --list < "$backup.partial" > /dev/null \
-    || fail "the database backup cannot be read back"
-  mv "$backup.partial" "$backup"
-  echo "Backup: $backup ($(du -h "$backup" | cut -f1))"
+  # A full backup before every update took 25 to 60 minutes on the Webtop (a 12 GB database, 4.7 GB dumps, 23 Dec),
+  # each hour, though most updates change no table: only an update that brings migrations changes the database, and
+  # going back to the previous image then needs the backup. Without new migrations the previous image runs on the
+  # same database, so the backup is taken only when the newest one is older than MOBSIMLAB_BACKUP_EVERY_HOURS.
+  local backup="" why_backup
+  why_backup="$(backup_reason "$sha" "$backup_dir" "$backup_every_hours")"
+  if [ -z "$why_backup" ]; then
+    echo "No backup this time: $short brings no new migrations, and the newest backup is less than $backup_every_hours h old."
+  else
+    echo "Backing up: $why_backup."
+    mkdir -p "$backup_dir"
+    backup="$backup_dir/mobsimlab-before-$name-$short-$stamp.dump"
+    local old_umask; old_umask="$(umask)"; umask 077
+    # A table locked by something else (a migration under way) stops the backup after two minutes with a reason,
+    # instead of waiting for the lock without end.
+    # pg_dump runs under its own limit in the database container: stopping only `docker compose exec` here would
+    # leave it running there, holding its locks. Its input is /dev/null, not the terminal or loop the update was
+    # started from, as on the Webtop's checkout, where this was first fixed by hand.
+    run_timeout "$((backup_minutes + 2))" docker compose exec -T postgres \
+      sh -c "timeout -s KILL $((backup_minutes * 60)) pg_dump -U \"\$POSTGRES_USER\" --lock-wait-timeout=120s -Fc mobsimlab" \
+      < /dev/null > "$backup.partial" \
+      || fail "the database backup failed or took longer than $backup_minutes min (a table may be locked: see above)"
+    umask "$old_umask"
+    [ -s "$backup.partial" ] || fail "the database backup is empty"
+    run_timeout 30 docker compose exec -T postgres pg_restore --list < "$backup.partial" > /dev/null \
+      || fail "the database backup cannot be read back"
+    mv "$backup.partial" "$backup"
+    echo "Backup: $backup ($(du -h "$backup" | cut -f1))"
+    BACKUP="$backup"
+  fi
 
   step "Switching to $image"
   local cid prev
@@ -212,7 +230,7 @@ main() {
   status "succeeded: $image, version $want_version, build $want_build ($(date -u +%H:%MZ))"
   echo
   echo "MobSimLab now runs $image: About shows version $want_version, build $want_build."
-  echo "Database backup: $backup"
+  if [ -n "$backup" ]; then echo "Database backup: $backup"; fi
   echo "Reload open pages with Ctrl+Shift+R (Cmd+Shift+R on a Mac)."
 }
 
@@ -244,7 +262,11 @@ roll_back() {
   fi
   echo "Going back to $PREV_IMAGE" >&2
   if MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
-    echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is in ${MOBSIMLAB_BACKUP_DIR:-data/backups}." >&2
+    if [ -n "${BACKUP:-}" ]; then
+      echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is $BACKUP." >&2
+    else
+      echo "MobSimLab runs $PREV_IMAGE again. The new version brought no migrations, so no backup was needed." >&2
+    fi
   else
     echo "MobSimLab did not come back on $PREV_IMAGE either: see docker compose logs mobsimlab." >&2
   fi
@@ -276,10 +298,10 @@ apply_db_settings() {
   # recreated with it, the view cannot be read yet: say how, and carry on.
   run_timeout 2 docker compose exec -T postgres sh -c \
     'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d mobsimlab -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"' \
-    > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
+    < /dev/null > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
   local loaded
   loaded="$(run_timeout 2 docker compose exec -T postgres sh -c \
-    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' 2>/dev/null || true)"
+    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' < /dev/null 2>/dev/null || true)"
   case "$loaded" in
     *pg_stat_statements*) ;;
     *) echo "Note: PostgreSQL still runs with its old memory settings (shared_buffers) and without query statistics." \
@@ -325,6 +347,30 @@ wait_healthy() {
     sleep 10
   done
   return 1
+}
+
+# Why to back up before installing commit `sha`, or nothing when no backup is needed: the commit brings migrations
+# the database has not applied (meta.migration, apps/api/src/db/migrate.ts), the newest backup in `dir` is older than
+# `hours` (0: always), or the applied migrations cannot be read (then a backup is the safe choice).
+backup_reason() {
+  local sha="$1" dir="$2" hours="$3" applied pending newest
+  [ "$hours" -eq 0 ] && { echo "a backup is taken before every update (MOBSIMLAB_BACKUP_EVERY_HOURS=0)"; return; }
+  if ! applied="$(run_timeout 1 docker compose exec -T postgres sh -c \
+       'psql -Atq -U "$POSTGRES_USER" -d mobsimlab -c "SELECT name FROM meta.migration"' < /dev/null 2>/dev/null)"; then
+    echo "the database's applied migrations could not be read"; return
+  fi
+  local listed
+  listed="$(git ls-tree --name-only "$sha" db/migrations/ 2>/dev/null \
+    | sed -n 's#^db/migrations/\([0-9]\{4\}_[a-z0-9_]*\.sql\)$#\1#p' || true)"
+  # No migrations listed means the commit could not be read or they moved: back up rather than guess.
+  if [ -z "$listed" ]; then echo "the commit's migrations could not be listed"; return; fi
+  pending="$(printf '%s\n' "$listed" | grep -vxF -f <(printf '%s\n' "$applied") | tr '\n' ' ' || true)"
+  if [ -n "$pending" ]; then echo "it brings new migrations: ${pending% }"; return; fi
+  newest="$(ls -1t -- "$dir"/mobsimlab-before-*.dump 2>/dev/null | head -1 || true)"
+  if [ -z "$newest" ]; then echo "there is no backup yet"; return; fi
+  if [ -n "$(find "$newest" -mmin "+$((hours * 60))" 2>/dev/null)" ]; then
+    echo "the newest backup is more than $hours h old"
+  fi
 }
 
 # Deletes this script's database backups beyond the newest `keep` (0: none deleted). Backups made by hand under
