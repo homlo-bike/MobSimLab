@@ -4,6 +4,7 @@ import {
   ForbiddenException,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
   Optional,
 } from "@nestjs/common";
@@ -279,6 +280,7 @@ export interface ProjectsCore {
 /** Projects, their memberships and the actions on the projects home (rename, share, duplicate, archive, delete). */
 @Injectable()
 export class ProjectsService {
+  private readonly logger = new Logger("ProjectsService");
   private readonly memberService: ProjectMembersService;
   private readonly proposalService: ProjectProposalsService;
   private readonly drawingService: ProjectDrawingsService;
@@ -543,7 +545,10 @@ export class ProjectsService {
       });
     // On the source's audit chain in a transaction of its own: under REPEATABLE READ, appending to a chain head that
     // a save to the source moved while the copy ran fails with "could not serialize access" and rolls the copy back.
-    await this.log(actor, id, "project.duplicated", null, { copyId: newId }, this.db);
+    // The copy exists by now: a failed record must not make it look failed, or a retry makes a second copy.
+    await this.log(actor, id, "project.duplicated", null, { copyId: newId }, this.db).catch((e: unknown) =>
+      this.logger.error(`copy ${newId} of ${id}: the copy's audit record failed: ${(e as Error).message}`),
+    );
     const dirs = geodataDirs(geodataSettings());
     for (const [from, to] of extracts) {
       try {

@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Không có loại kết quả này",
   "api.projects.nobody_with_email": "chưa có ai với địa chỉ e-mail đã xác minh đó đăng nhập vào MobSimLab này; người đó cần đăng nhập một lần, bằng nhà cung cấp có xác minh địa chỉ e-mail",
   "api.projects.not_archived": "dự án chưa được lưu trữ",
+  "api.projects.copies_limit": "bạn đang có 2 dự án được sao chép; hãy đợi một dự án xong",
   "api.projects.duplicate_running": "một bản sao của dự án này đang được tạo; bản sao sẽ hiện trong các dự án của bạn khi xong",
   "api.projects.nothing_saved": "Chưa lưu gì",
   "api.projects.only_members_see_who_access": "chỉ thành viên mới xem được ai có quyền truy cập",

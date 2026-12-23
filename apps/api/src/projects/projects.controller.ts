@@ -109,6 +109,11 @@ const drawingBody = z.strictObject({
  * Projects API for the projects home and the project header: list, create, rename, duplicate, archive, delete,
  * and manage access. Project roles are checked in ProjectsService; instance roles by the global guard.
  */
+/** Most background copies one person has running at once. */
+const MAX_COPIES_PER_PERSON = 2;
+/** The answer past MAX_COPIES_PER_PERSON (API_MESSAGES `api.projects.copies_limit`). */
+const COPIES_LIMIT = "you already have 2 projects being copied; wait until one is done";
+
 /** How long a finished copy job is kept for the page to read, ms. */
 const DUPLICATE_JOB_KEEP_MS = 60 * 60 * 1000;
 
@@ -217,9 +222,12 @@ export class ProjectsController {
     // Copying a large project takes longer than a reverse proxy waits (Syria: 75-90 s against the Webtop's 90 s),
     // so the page got a 504 while the copy went on, and a retry made a second copy. The request is answered at once
     // and the page asks how the copy is going.
-    const mine = (j: DuplicateJob) =>
-      j.userId === actor.userId && j.source === source && j.state === "running";
-    if ([...this.copies.values()].some(mine)) throw new ConflictException(DUPLICATE_RUNNING);
+    const running = [...this.copies.values()].filter(
+      (j) => j.userId === actor.userId && j.state === "running",
+    );
+    if (running.some((j) => j.source === source)) throw new ConflictException(DUPLICATE_RUNNING);
+    // Each copy holds a database connection for minutes: a few at a time per person keeps the pool for everyone.
+    if (running.length >= MAX_COPIES_PER_PERSON) throw new ConflictException(COPIES_LIMIT);
     const jobId = randomUUID();
     const job: DuplicateJob = { userId: actor.userId, source, startedAt: Date.now(), state: "running" };
     this.copies.set(jobId, job);

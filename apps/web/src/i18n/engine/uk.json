@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Такого типу результату немає",
   "api.projects.nobody_with_email": "ніхто з цією підтвердженою адресою e-mail ще не входив у цей MobSimLab; людині потрібно один раз увійти через постачальника, який підтверджує адреси e-mail",
   "api.projects.not_archived": "проєкт не в архіві",
+  "api.projects.copies_limit": "у вас уже копіюються 2 проєкти; зачекайте, доки один завершиться",
   "api.projects.duplicate_running": "копія цього проєкту вже створюється; вона з'явиться у ваших проєктах, коли буде готова",
   "api.projects.nothing_saved": "Нічого не збережено",
   "api.projects.only_members_see_who_access": "бачити, хто має доступ, можуть лише учасники",

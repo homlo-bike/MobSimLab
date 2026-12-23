@@ -16,7 +16,8 @@ export interface CopyTask {
 /**
  * Small cards at the bottom corner for the copies the projects home started, like a download notice: copying,
  * then done with Open, or failed with the reason. Dismiss hides a card; a copy under way goes on, and it shows in
- * the list when done. The cards are a status region, so screen readers hear each change.
+ * the list when done. The cards are a status region, so screen readers hear each change. They sit below dialogs
+ * and the phone's action sheet (z-50), which they would otherwise cover.
  */
 export function CopyProgress({
   tasks,
@@ -28,11 +29,11 @@ export function CopyProgress({
   onDismiss: (id: string) => void;
 }) {
   const { t } = useI18n();
-  if (!tasks.length) return null;
+  // The status region is always there, so screen readers announce the first card when it appears.
   return (
     <div
       role="status"
-      className="fixed inset-x-3 bottom-3 z-[58] flex flex-col gap-2 md:inset-x-auto md:end-4 md:bottom-4 md:w-96"
+      className="fixed inset-x-3 bottom-3 z-40 flex flex-col gap-2 md:inset-x-auto md:end-4 md:bottom-4 md:w-96"
     >
       {tasks.map((c) => (
         <div

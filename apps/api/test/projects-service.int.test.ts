@@ -528,4 +528,34 @@ describe("projects service", () => {
       404,
     );
   });
+
+  it("lets one person run two background copies at a time", async () => {
+    const ids = [];
+    for (const n of ["One", "Two", "Three"]) ids.push((await projects.create(alice(), { name: n })).id);
+    const b = users.alice!;
+    const start = (id: string) =>
+      request(app.getHttpServer())
+        .post(`/api/projects/${id}/duplicate`)
+        .set("Cookie", b.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", b.csrf)
+        .set("Prefer", "respond-async")
+        .send({});
+    // Hold the copies mid-way so they are still running when the next one asks.
+    const other = await db.superuser();
+    try {
+      await other.query("BEGIN");
+      await other.query("LOCK TABLE project.plugin IN EXCLUSIVE MODE");
+      expect((await start(ids[0]!)).status).toBe(202);
+      expect((await start(ids[1]!)).status).toBe(202);
+      // The same project again, and a third project: both refused while two run.
+      expect((await start(ids[0]!)).status).toBe(409);
+      const third = await start(ids[2]!);
+      expect(third.status).toBe(409);
+      expect(third.body.msg?.key).toBe("api.projects.copies_limit");
+      await other.query("COMMIT");
+    } finally {
+      await other.end();
+    }
+  });
 });

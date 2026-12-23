@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "እንዲህ ዓይነት ውጤት የለም",
   "api.projects.nobody_with_email": "ያ የተረጋገጠ ኢሜይል ያለው ማንም ሰው እስካሁን ወደዚህ MobSimLab አልገባም፤ የኢሜይል አድራሻዎችን በሚያረጋግጥ አቅራቢ አንድ ጊዜ መግባት አለባቸው",
   "api.projects.not_archived": "ፕሮጀክቱ በማህደር አልተቀመጠም",
+  "api.projects.copies_limit": "ቀድሞውኑ 2 ፕሮጀክቶች እየተቀዱ ነው፤ አንዱ እስኪጠናቀቅ ይጠብቁ",
   "api.projects.duplicate_running": "የዚህ ፕሮጀክት ቅጂ አስቀድሞ እየተሰራ ነው፤ ሲጠናቀቅ በፕሮጀክቶችዎ ውስጥ ይታያል",
   "api.projects.nothing_saved": "ምንም አልተቀመጠም",
   "api.projects.only_members_see_who_access": "ማን መዳረሻ እንዳለው የሚያዩት አባላት ብቻ ናቸው",

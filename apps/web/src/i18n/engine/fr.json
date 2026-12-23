@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Ce type de résultat n'existe pas",
   "api.projects.nobody_with_email": "personne avec cet e-mail vérifié ne s'est encore connecté à ce MobSimLab ; la personne doit se connecter une fois, avec un fournisseur qui vérifie les adresses e-mail",
   "api.projects.not_archived": "le projet n'est pas archivé",
+  "api.projects.copies_limit": "2 de vos projets sont déjà en cours de copie ; attendez qu’une copie soit terminée",
   "api.projects.duplicate_running": "une copie de ce projet est déjà en cours ; elle apparaîtra dans vos projets une fois terminée",
   "api.projects.nothing_saved": "Rien n'a été enregistré",
   "api.projects.only_members_see_who_access": "seuls les membres voient qui a accès",

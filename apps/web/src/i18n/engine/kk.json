@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Мұндай нәтиже түрі жоқ",
   "api.projects.nobody_with_email": "бұл расталған e-mail мекенжайымен әзірге ешкім осы MobSimLab-қа кірмеген; ол e-mail мекенжайларын растайтын провайдер арқылы бір рет кіруі керек",
   "api.projects.not_archived": "жоба мұрағатталмаған",
+  "api.projects.copies_limit": "сіздің 2 жобаңыз көшіріліп жатыр; біреуі аяқталғанша күтіңіз",
   "api.projects.duplicate_running": "бұл жобаның көшірмесі қазір жасалып жатыр; дайын болғанда жобаларыңызда көрінеді",
   "api.projects.nothing_saved": "Ештеңе сақталмады",
   "api.projects.only_members_see_who_access": "кімде қолжетімділік бар екенін тек қатысушылар көреді",
