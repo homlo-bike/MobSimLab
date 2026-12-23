@@ -7381,7 +7381,8 @@
                       "depot",
                       "map-pin",
                       "street",
-                      "junction"
+                      "junction",
+                      "simulation-run"
                     ]
                   },
                   "objectId": {
@@ -11375,7 +11376,7 @@
           "Simulation runs"
         ],
         "summary": "Start a run on the background worker",
-        "description": "Body: `{ kind: \"capacity\", network, params, sweep }`, where `network` is `{ kind: \"example\" }` or `{ kind: \"files\", topology, topologyName, lines, linesName }`; or `{ kind: \"road\", params, scenario }` for the road simulation; or `{ kind: \"calendar\", network, params, plan }` for many years, a date or a row of dates. `{ kind: \"demand\", bundle, values, summary }` for the demand model. `{ kind: \"line_design\", params }` for street lines and headways designed from a demand run. `{ kind: \"simulation\", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "Body: `{ kind: \"capacity\", network, params, sweep }`, where `network` is `{ kind: \"example\" }` or `{ kind: \"files\", topology, topologyName, lines, linesName }`; or `{ kind: \"road\", params, scenario }` for the road simulation; or `{ kind: \"calendar\", network, params, plan }` for many years, a date or a row of dates. `{ kind: \"demand\", bundle, values, summary }` for the demand model. `{ kind: \"line_design\", params }` for street lines and headways designed from a demand run. `{ kind: \"simulation\", network, params, plan, simulation, scenario, tag }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for; `tag` is the project scenario `{ id, name }` it runs, kept with the run and never changed.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -18416,6 +18417,32 @@
                               "traffic",
                               "trolley_charge_kw"
                             ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "tag": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": false
                           },
                           {
                             "type": "null"

@@ -78,6 +78,8 @@ export const commentsZh = {
   "comments.group.street": "街道",
   "comments.kind.junction": "路口",
   "comments.group.junction": "路口",
+  "comments.kind.simulation-run": "仿真运行",
+  "comments.group.simulation-run": "仿真运行",
   "comments.pin.new": "新的评论图钉",
   "comments.pin.close": "关闭",
   "comments.pin.add": "添加评论图钉",

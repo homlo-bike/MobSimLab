@@ -689,5 +689,7 @@
   "api.tokens.not_found": "token API itu tidak ada",
   "api.projects.version_not_kept": "versi itu tidak lagi disimpan",
   "api.projects.version_cannot_open": "aplikasi tidak bisa lagi membuka versi ini",
-  "api.projects.version_preview_railway_only": "hanya versi jalur kereta yang dapat dilihat di peta"
+  "api.projects.version_preview_railway_only": "hanya versi jalur kereta yang dapat dilihat di peta",
+  "api.simulation.no_such_scenario": "proyek tidak memiliki skenario tersebut",
+  "api.comments.no_such_run": "proyek tidak memiliki simulasi tersebut"
 }

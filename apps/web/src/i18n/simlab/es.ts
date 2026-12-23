@@ -41,6 +41,9 @@ export const simlabEs: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Reanudar",
   "simlab.saved": "Simulaciones guardadas",
   "simlab.none": "Aún no hay simulaciones guardadas.",
+  "simlab.tag": "Escenario: {name}",
+  "simlab.tagHidden":
+    "El mapa no puede cambiar al escenario de esta simulación, {name}: se ha archivado o eliminado.",
   "simlab.status.paused": "En pausa",
   "simlab.stopFirst": "Deténgala primero",
   "simlab.replay": "Repetición",

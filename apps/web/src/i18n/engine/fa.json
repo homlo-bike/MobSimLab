@@ -689,5 +689,7 @@
   "api.tokens.not_found": "چنین توکن API وجود ندارد",
   "api.projects.version_not_kept": "این نسخه دیگر نگه داشته نمی‌شود",
   "api.projects.version_cannot_open": "برنامه دیگر نمی‌تواند این نسخه را باز کند",
-  "api.projects.version_preview_railway_only": "فقط نسخه‌های راه‌آهن را می‌توان روی نقشه پیش‌نمایش کرد"
+  "api.projects.version_preview_railway_only": "فقط نسخه‌های راه‌آهن را می‌توان روی نقشه پیش‌نمایش کرد",
+  "api.simulation.no_such_scenario": "پروژه چنین سناریویی ندارد",
+  "api.comments.no_such_run": "پروژه چنین اجرای شبیه‌سازی ندارد"
 }

@@ -81,6 +81,8 @@ export const commentsFr = {
   "comments.group.street": "Rues",
   "comments.kind.junction": "Carrefour",
   "comments.group.junction": "Carrefours",
+  "comments.kind.simulation-run": "Simulation",
+  "comments.group.simulation-run": "Simulations",
   "comments.pin.new": "Nouvelle épingle de commentaire",
   "comments.pin.close": "Fermer",
   "comments.pin.add": "Ajouter une épingle de commentaire",

@@ -689,5 +689,7 @@
   "api.tokens.not_found": "ce jeton d'API n'existe pas",
   "api.projects.version_not_kept": "cette version n'est plus conservée",
   "api.projects.version_cannot_open": "l'application ne peut plus ouvrir cette version",
-  "api.projects.version_preview_railway_only": "seules les versions du réseau ferré peuvent être vues sur la carte"
+  "api.projects.version_preview_railway_only": "seules les versions du réseau ferré peuvent être vues sur la carte",
+  "api.simulation.no_such_scenario": "le projet n’a pas ce scénario",
+  "api.comments.no_such_run": "le projet n’a pas cette simulation"
 }

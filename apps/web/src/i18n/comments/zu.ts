@@ -81,6 +81,8 @@ export const commentsZu = {
   "comments.group.street": "Imigwaqo",
   "comments.kind.junction": "Impambanomgwaqo",
   "comments.group.junction": "Izimpambanomgwaqo",
+  "comments.kind.simulation-run": "Ukulingisa",
+  "comments.group.simulation-run": "Ukulingisa",
   "comments.pin.new": "Iphini lokuphawula elisha",
   "comments.pin.close": "Vala",
   "comments.pin.add": "Engeza iphini lokuphawula",

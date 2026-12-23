@@ -689,5 +689,7 @@
   "api.tokens.not_found": "hakuna tokeni hiyo ya API",
   "api.projects.version_not_kept": "toleo hilo halihifadhiwi tena",
   "api.projects.version_cannot_open": "programu haiwezi tena kufungua toleo hili",
-  "api.projects.version_preview_railway_only": "matoleo ya reli pekee yanaweza kuhakikiwa kwenye ramani"
+  "api.projects.version_preview_railway_only": "matoleo ya reli pekee yanaweza kuhakikiwa kwenye ramani",
+  "api.simulation.no_such_scenario": "mradi hauna hali kama hiyo",
+  "api.comments.no_such_run": "mradi hauna uigaji kama huo"
 }

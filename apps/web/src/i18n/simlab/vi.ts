@@ -42,6 +42,9 @@ export const simlabVi: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Tiếp tục",
   "simlab.saved": "Mô phỏng đã lưu",
   "simlab.none": "Chưa có mô phỏng nào được lưu.",
+  "simlab.tag": "Kịch bản: {name}",
+  "simlab.tagHidden":
+    "Bản đồ không thể chuyển sang kịch bản của lượt chạy này, {name}: kịch bản đã được lưu trữ hoặc bị xóa.",
   "simlab.status.paused": "Đã tạm dừng",
   "simlab.stopFirst": "Hãy dừng trước",
   "simlab.replay": "Phát lại",

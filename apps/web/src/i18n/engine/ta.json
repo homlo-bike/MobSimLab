@@ -689,5 +689,7 @@
   "api.tokens.not_found": "அத்தகைய API டோக்கன் இல்லை",
   "api.projects.version_not_kept": "அந்தப் பதிப்பு இனி வைக்கப்படவில்லை",
   "api.projects.version_cannot_open": "செயலியால் இனி இந்தப் பதிப்பைத் திறக்க முடியாது",
-  "api.projects.version_preview_railway_only": "வரைபடத்தில் இருப்புப்பாதை பதிப்புகளை மட்டுமே முன்னோட்டமிட முடியும்"
+  "api.projects.version_preview_railway_only": "வரைபடத்தில் இருப்புப்பாதை பதிப்புகளை மட்டுமே முன்னோட்டமிட முடியும்",
+  "api.simulation.no_such_scenario": "திட்டத்தில் அத்தகைய சூழ்நிலை இல்லை",
+  "api.comments.no_such_run": "திட்டத்தில் அத்தகைய உருவகப்படுத்தல் ஓட்டம் இல்லை"
 }

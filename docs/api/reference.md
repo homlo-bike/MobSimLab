@@ -1262,7 +1262,7 @@ Body (JSON):
 
 | Field | Type | Required | About |
 | --- | --- | --- | --- |
-| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" \\| "junction" | yes |  |
+| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" \\| "junction" \\| "simulation-run" | yes |  |
 | `objectId` | string | yes |  |
 | `body` | string | yes |  |
 | `parentId` | string | no |  |
@@ -3224,7 +3224,7 @@ Answer `200` (application/json): OK.
 
 Start a run on the background worker
 
-Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.
+Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario, tag }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for; `tag` is the project scenario `{ id, name }` it runs, kept with the run and never changed.
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -3267,6 +3267,7 @@ Body (JSON):
 | `plan` | object | yes |  |
 | `simulation` | object | yes |  |
 | `scenario` | object \\| null | yes |  |
+| `tag` | object \\| null | no |  |
 | `dwellPlan` | object | no |  |
 
 Answer `201` (application/json): OK.

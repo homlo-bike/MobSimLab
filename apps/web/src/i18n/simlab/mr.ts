@@ -40,6 +40,8 @@ export const simlabMr: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "पुन्हा सुरू करा",
   "simlab.saved": "जतन केलेली सिम्युलेशन",
   "simlab.none": "अजून जतन केलेले सिम्युलेशन नाही.",
+  "simlab.tag": "परिस्थिती: {name}",
+  "simlab.tagHidden": "नकाशा या रनच्या परिस्थिती {name} वर जाऊ शकत नाही: ती संग्रहित किंवा हटवली गेली आहे.",
   "simlab.status.paused": "विराम दिला",
   "simlab.stopFirst": "आधी थांबवा",
   "simlab.replay": "रिप्ले",
