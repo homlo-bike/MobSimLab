@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34700 3534">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34700 3470">
 <title>Bombardier ART Mark II (2nd generation, 2-car train)</title>
+<g transform="scale(1 0.98189)">
 <defs><clipPath id="bombardier_art-mark-ii-2-car-c0"><path d="M17200,2834 L500,2834 C250,2834 150,2634 130,2334 L150,1784 C250,1034 500,384 900,134 Q1150,15 1700,15 L17050,15 Q17200,15 17200,165 Z"/></clipPath><clipPath id="bombardier_art-mark-ii-2-car-c1"><path d="M17500,2834 L34200,2834 C34450,2834 34550,2634 34570,2334 L34550,1784 C34450,1034 34200,384 33800,134 Q33550,15 33000,15 L17650,15 Q17500,15 17500,165 Z"/></clipPath></defs>
 <rect x="2150" y="2834" width="2500" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
 <rect x="2700" y="3204" width="1400" height="150" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
@@ -95,4 +96,5 @@
 <line x1="20500" x2="20500" y1="534" y2="2434" stroke="#111111" stroke-width="25"/>
 <rect x="19470" y="2434" width="2060" height="40" fill="#e8b400"/>
 <rect x="17500" y="1784" width="16600" height="110" fill="#A7A9AC"/>
+</g>
 </svg>

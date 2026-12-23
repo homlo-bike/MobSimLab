@@ -172,16 +172,16 @@
     ]
   },
   "power": {
-    "value": 2888,
+    "value": 2927,
     "unit": "kW",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
       "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set) 26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile, 4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle's 133.682 m; the range uses the lowest and highest of them.",
+    "rationale": "Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set) 26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile, 4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle's 133.682 m; the range uses the lowest and highest of them.",
     "low": 1805,
-    "central": 2888,
+    "central": 2927,
     "high": 3681,
     "distribution": "triangular"
   },
