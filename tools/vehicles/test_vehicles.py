@@ -172,7 +172,7 @@ def test_addition_can_remove_an_imported_field() -> None:
 def test_addition_adds_cost_records_with_their_source() -> None:
     rec: dict = {}
     order = {"item": "10 trams", "value": 30e6, "currency": "EUR", "priceBaseYear": 2020, "region": "Germany"}
-    src = {"url": "https://example.org/order", "title": "Order", "publisher": "Example", "accessed": "2026-12-22"}
+    src = {"url": "https://example.org/order", "title": "Order", "publisher": "Ex", "accessed": "2026-12-22"}
     reg = convert.Register()
     convert.apply_additions(rec, [{"field": "costRecords", "value": [order], "source": src}], reg)
     assert rec["costRecords"] == [order | {"note": None, "sources": [reg.entries()[0]["id"]]}]
