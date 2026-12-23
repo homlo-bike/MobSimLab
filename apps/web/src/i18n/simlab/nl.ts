@@ -43,6 +43,9 @@ export const simlabNl: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Hervatten",
   "simlab.saved": "Opgeslagen simulaties",
   "simlab.none": "Nog geen opgeslagen simulaties.",
+  "simlab.tag": "Scenario: {name}",
+  "simlab.tagHidden":
+    "De kaart kan niet naar het scenario van deze run, {name}, wisselen: het is gearchiveerd of verwijderd.",
   "simlab.status.paused": "Gepauzeerd",
   "simlab.stopFirst": "Stop eerst",
   "simlab.replay": "Afspelen",

@@ -43,6 +43,9 @@ export const simlabPl: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Wznów",
   "simlab.saved": "Zapisane symulacje",
   "simlab.none": "Brak zapisanych symulacji.",
+  "simlab.tag": "Scenariusz: {name}",
+  "simlab.tagHidden":
+    "Mapa nie może przełączyć się na scenariusz tej symulacji, {name}: został zarchiwizowany lub usunięty.",
   "simlab.status.paused": "Wstrzymano",
   "simlab.stopFirst": "Najpierw ją zatrzymaj",
   "simlab.replay": "Odtwarzanie",

@@ -52,17 +52,22 @@ export function networkOf(tt: Timetable, sameNameM: number = LIBRARY_SAME_NAME_M
     if (j === undefined) byParent.set(s.parent_station, i);
     else join(i, j);
   });
-  for (let i = 0; i < stops.length; i++)
-    for (let j = i + 1; j < stops.length; j++) {
-      const a = stops[i]!;
-      const b = stops[j]!;
-      if (
-        a.stop_name &&
-        norm(a.stop_name) === norm(b.stop_name) &&
-        distanceM([a.stop_lon, a.stop_lat], [b.stop_lon, b.stop_lat]) <= sameNameM
-      )
-        join(i, j);
-    }
+  // Only stops with the same name are compared: each name once, not every pair of stops (a national network
+  // has thousands).
+  const byName = new Map<string, number[]>();
+  stops.forEach((s, i) => {
+    if (!s.stop_name) return;
+    const k = norm(s.stop_name);
+    byName.set(k, [...(byName.get(k) ?? []), i]);
+  });
+  for (const same of byName.values())
+    for (let x = 0; x < same.length; x++)
+      for (let y = x + 1; y < same.length; y++) {
+        const a = stops[same[x]!]!;
+        const b = stops[same[y]!]!;
+        if (distanceM([a.stop_lon, a.stop_lat], [b.stop_lon, b.stop_lat]) <= sameNameM)
+          join(same[x]!, same[y]!);
+      }
   // Route of each stop, and the call order of each route.
   const routeStops = new Map<string, string[]>();
   const add = (route: string, stop: string) => {

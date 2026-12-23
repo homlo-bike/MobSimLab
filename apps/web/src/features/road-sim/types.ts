@@ -192,6 +192,8 @@ export interface RoadCrossingResult {
   street: string;
   lonlat: LonLat;
   protection: string;
+  /** Closed by the railway's own trains as they ran (the railway ran with the road run), not by the timetable. */
+  from_trains?: boolean;
   /** Times the street was closed in the run. */
   closures: number;
   /** Seconds closed in the run. */

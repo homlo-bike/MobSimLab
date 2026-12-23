@@ -1,6 +1,7 @@
 /**
  * The replay player on the map (FR-SIM-06): play, pause, reset, speed and a time slider over a replay of
  * vehicles (replay.ts), drawn with deck.gl with a trail behind each (replayDeck.ts), with the legend of their colours. Used by the road simulation and the system test.
+ * A click on a vehicle or station opens its pop-up (ReplayPicks.tsx).
  */
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
@@ -11,6 +12,7 @@ import { clock } from "../journey-planner/format";
 import { VEHICLE_STATES, type VehicleState, type VehicleVisuals } from "../../workspace/preferences";
 import { hasServiceTimes, replaySpan } from "./replay";
 import { ReplayDeck } from "./replayDeck";
+import { ReplayPicks } from "./ReplayPicks";
 import type { Replay } from "./types";
 import { useConsoleMessage } from "../../shell/messageConsole";
 
@@ -155,6 +157,7 @@ export function ReplayPlayer({
       <VehicleLegend visuals={visuals} />
       {!hasServiceTimes(replay) && <p className="text-xs text-slate-600">{t("road.replay.noService")}</p>}
       {children}
+      {deck && map && <ReplayPicks deck={deck} map={map} replay={replay} />}
     </section>
   );
 }

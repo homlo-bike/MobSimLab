@@ -4,6 +4,7 @@
  * the track (switches, the planner's signals, single-track stretches, accepted findings, yards, vertical profile)
  * with it. A split leaves two free ends on one point; the engine treats such ends as running through.
  */
+import { builtS, movedAlong } from "./switchPins";
 import { mergedEnd, mergeEnds } from "./merges";
 import { nextId, platformCounts } from "./doc";
 import type {
@@ -19,6 +20,7 @@ import type {
   Pi,
   RailMode,
   RailView,
+  SwitchPin,
   Signal,
   SignalAt,
   SignalKey,
@@ -60,7 +62,7 @@ type XY = [number, number];
 /** What of the last build an edit needs. */
 export interface EditView {
   tracks: TrackView[];
-  switches: { id: number; track: number; s0: number; s1: number }[];
+  switches: { id: number; track: number; s0: number; s1: number; pin?: SwitchPin }[];
   connections?: ConnectionView[];
   /** Line track centre distance of the track's mode, m (double to two single tracks). */
   spacing?: (track: number) => number;
@@ -286,8 +288,8 @@ export function splitTrack(
         ? w.track === id && w.direction >= 0
           ? { ...w, track: newId }
           : w
-        : w.track === id && w.s > s
-          ? { ...w, track: newId, s: w.s - startB }
+        : w.track === id && builtS(w, view) > s
+          ? movedAlong(w, newId, builtS(w, view) - startB)
           : w,
     ),
     ...(doc.signals ? { signals: doc.signals.map((g): Signal => ({ ...g, at: after(g.at) })) } : {}),
@@ -452,7 +454,7 @@ export function joinTracks(
   const out: Network = {
     ...doc,
     tracks: replaceTrack(doc, a, [joined]).filter((t) => t.id !== b),
-    switches: doc.switches.map((w) => (w.track === b ? { ...w, track: a, s: w.s + shift } : w)),
+    switches: doc.switches.map((w) => (w.track === b ? movedAlong(w, a, builtS(w, view) + shift) : w)),
     ...(doc.signals ? { signals: doc.signals.map((g) => ({ ...g, at: onto(g.at) })) } : {}),
     ...(doc.signals_removed
       ? { signals_removed: doc.signals_removed.map((k) => ({ ...k, at: onto(k.at) })) }
@@ -628,7 +630,7 @@ export function doubleToSingles(
     switches: doc.switches.map((w) => {
       if (w.track !== id) return w;
       const l = lineOf(w.side === 1 ? 0 : 1);
-      return { ...w, track: l.id, s: lineS(w.s, l.o) };
+      return movedAlong(w, l.id, lineS(builtS(w, view), l.o));
     }),
     ...(doc.signals ? { signals: doc.signals.map((g) => ({ ...g, at: moveAt(g.at) })) } : {}),
     ...(doc.signals_removed

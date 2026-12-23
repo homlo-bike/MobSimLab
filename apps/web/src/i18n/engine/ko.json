@@ -689,5 +689,7 @@
   "api.tokens.not_found": "해당 API 토큰이 없습니다",
   "api.projects.version_not_kept": "그 버전은 더 이상 보관되지 않습니다",
   "api.projects.version_cannot_open": "앱에서 더 이상 이 버전을 열 수 없습니다",
-  "api.projects.version_preview_railway_only": "지도에서는 철도 버전만 미리 볼 수 있습니다"
+  "api.projects.version_preview_railway_only": "지도에서는 철도 버전만 미리 볼 수 있습니다",
+  "api.simulation.no_such_scenario": "프로젝트에 그런 시나리오가 없습니다",
+  "api.comments.no_such_run": "프로젝트에 그런 시뮬레이션 실행이 없습니다"
 }

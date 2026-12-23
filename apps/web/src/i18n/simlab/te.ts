@@ -42,6 +42,8 @@ export const simlabTe: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "కొనసాగించు",
   "simlab.saved": "సేవ్ చేసిన సిమ్యులేషన్లు",
   "simlab.none": "సేవ్ చేసిన సిమ్యులేషన్లు ఇంకా లేవు.",
+  "simlab.tag": "సన్నివేశం: {name}",
+  "simlab.tagHidden": "మ్యాప్ ఈ రన్ సన్నివేశం {name}కి మారలేదు: అది ఆర్కైవ్ చేయబడింది లేదా తొలగించబడింది.",
   "simlab.status.paused": "పాజ్ అయింది",
   "simlab.stopFirst": "ముందు ఆపండి",
   "simlab.replay": "రీప్లే",

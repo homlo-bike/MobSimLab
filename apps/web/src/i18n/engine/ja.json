@@ -689,5 +689,7 @@
   "api.tokens.not_found": "そのAPIトークンはありません",
   "api.projects.version_not_kept": "そのバージョンはもう残っていません",
   "api.projects.version_cannot_open": "アプリはこのバージョンをもう開けません",
-  "api.projects.version_preview_railway_only": "地図でプレビューできるのは鉄道のバージョンだけです"
+  "api.projects.version_preview_railway_only": "地図でプレビューできるのは鉄道のバージョンだけです",
+  "api.simulation.no_such_scenario": "プロジェクトにそのシナリオはありません",
+  "api.comments.no_such_run": "プロジェクトにそのシミュレーション実行はありません"
 }

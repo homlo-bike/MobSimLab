@@ -689,5 +689,7 @@
   "api.tokens.not_found": "такого API-токена нет",
   "api.projects.version_not_kept": "эта версия больше не хранится",
   "api.projects.version_cannot_open": "приложение больше не может открыть эту версию",
-  "api.projects.version_preview_railway_only": "на карте можно посмотреть только версии железной дороги"
+  "api.projects.version_preview_railway_only": "на карте можно посмотреть только версии железной дороги",
+  "api.simulation.no_such_scenario": "в проекте нет такого сценария",
+  "api.comments.no_such_run": "в проекте нет такого запуска симуляции"
 }

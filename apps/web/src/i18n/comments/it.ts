@@ -81,6 +81,8 @@ export const commentsIt = {
   "comments.group.street": "Strade",
   "comments.kind.junction": "Incrocio",
   "comments.group.junction": "Incroci",
+  "comments.kind.simulation-run": "Simulazione",
+  "comments.group.simulation-run": "Simulazioni",
   "comments.pin.new": "Nuova puntina di commento",
   "comments.pin.close": "Chiudi",
   "comments.pin.add": "Aggiungi una puntina di commento",

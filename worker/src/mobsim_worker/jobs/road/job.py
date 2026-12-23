@@ -816,17 +816,26 @@ def _run_period(
             to_s,
             [f"line{pl.index}" for pl in runnable],
         )
-    # Signal priority for the lines that ask for it, with the junctions' own settings.
+    # The junctions' own priority settings apply to the lines and the trams alike.
     rules = {int(ln["index"]): r for ln in lines if (r := priority.line_rule(ln)) is not None}
+    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
+    street_trams = built.make_trams(begin) if built.make_trams is not None else None
+    # Signal priority for the lines that ask for it, and for every tram in the streets.
     prio = priority.Priority(
         runnable,
         rules,
         priority.overrides_of(net, scenario.get("junctions", []), by_osm),
         priority.PriorityValues.of(scenario.get("signal_priority")),
+        trams=street_trams is not None,
     )
-    barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
-    depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
-    street_trams = built.make_trams(begin) if built.make_trams is not None else None
+    # With the railway in the run, its trains close the level crossings it knows as they come.
+    barriers = level_crossings.CrossingControl(
+        built.level_crossings,
+        begin,
+        end,
+        (from_s, to_s),
+        live=street_trams.crossing_states if street_trams is not None else None,
+    )
     hooks = [
         h
         for h, on in (
@@ -1012,16 +1021,24 @@ def _run_period(
             "stops": os.path.join(base_dir, "stops.xml"),
             "tripinfo": os.path.join(base_dir, "tripinfo.xml"),
         }
+        base_trams = built.make_trams(begin) if built.make_trams is not None else None
         base_prio = priority.Priority(
             runnable,
             rules if with_prio else {},
             priority.overrides_of(net, scenario.get("junctions", []), by_osm),
             priority.PriorityValues.of(scenario.get("signal_priority")),
+            # The trams keep their priority: the comparison is about the lines' own.
+            trams=base_trams is not None,
         )
         base_paths = corridor.Paths(corridors, lines_of, from_s)
-        base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
         base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
-        base_trams = built.make_trams(begin) if built.make_trams is not None else None
+        base_barriers = level_crossings.CrossingControl(
+            built.level_crossings,
+            begin,
+            end,
+            (from_s, to_s),
+            live=base_trams.crossing_states if base_trams is not None else None,
+        )
         base_hooks = [
             h
             for h, on in (
@@ -1074,7 +1091,7 @@ def _run_period(
         )
         return _Comparison(base_lines, base_report, base_paths)
 
-    if prio.on and not out.stopped:
+    if prio.for_lines and not out.stopped:
         # The same run without priority (with the corridor plans), for the time it saves the lines and costs
         # the cross traffic.
         cmp = compare("without", plan_file, False)

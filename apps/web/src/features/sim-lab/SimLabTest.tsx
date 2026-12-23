@@ -66,11 +66,16 @@ import {
   type SimProgress,
   type SimRidership,
   type SimStep,
+  type RunTag,
   type Simulation,
   type SimulationDetail,
   type SimulationSettings,
   type SimulationsApi,
 } from "./api";
+import { CommentBadge, ObjectComments } from "../comments/Comments";
+import type { CommentObjectType } from "../comments/api";
+import { useCommentFocus } from "../comments/focus";
+import { type ScenariosState, useScenariosState } from "../scenarios/useScenarios";
 import {
   type ArchiveInputs,
   archiveSimulation,
@@ -124,6 +129,22 @@ const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
 const NO_CORRIDORS: readonly SignalCorridor[] = [];
 const NO_PLUGIN_LINES: Readonly<Record<string, SavedPluginLine>> = {};
+/** The comments a run's page takes up when one is chosen in the console or the bell. */
+const RUN_COMMENTS: readonly CommentObjectType[] = ["simulation-run"];
+
+/** Purpose: the tag a new simulation keeps: the scenario shown under Map layers; null outside a project. */
+export function scenarioTag(scenarios: ScenariosState | null): RunTag | null {
+  const s = scenarios?.list.find((x) => x.id === scenarios.shown);
+  return s ? { id: s.id, name: s.name } : null;
+}
+
+/**
+ * Purpose: whether the map can show a run's scenario: the run has a tag and its scenario is still in the
+ * project's list and not archived. Runs from before tags (no tag) have nothing to show.
+ */
+export function tagShowable(scenarios: ScenariosState | null, tag: RunTag | null | undefined): boolean {
+  return !!tag && !!scenarios?.list.some((x) => x.id === tag.id && !x.archived);
+}
 const message = (e: unknown) => engineErrorText(e);
 const span = (w: { from_s: number; to_s: number }) => `${clock(w.from_s)}–${clock(w.to_s)}`;
 
@@ -202,6 +223,7 @@ export function SimLabTest({
 }: Props) {
   const { t, language } = useI18n();
   const id = useId();
+  const scenarios = useScenariosState();
   const prefs = preferences?.values;
   const years = simulationYearsFrom(preferences, today);
   const [scope, setScope] = useState<"full" | "period">("full");
@@ -441,6 +463,7 @@ export function SimLabTest({
         plan: checks.ridership ? input.plan : withoutPassengers(input.plan),
         simulation: settings,
         scenario,
+        tag: scenarioTag(scenarios),
         ...(dwellPlan ? { dwellPlan } : {}),
       });
       setFollowed(r);
@@ -451,6 +474,29 @@ export function SimLabTest({
       setStatus(null);
     }
   };
+
+  // Replaying a run shows its scenario on the map: the scenario layer switches to the run's tag when the run opens.
+  const scenariosRef = useRef(scenarios);
+  scenariosRef.current = scenarios;
+  const openRun = useCallback(
+    (runId: string) =>
+      api?.get(runId).then(
+        (x) => {
+          setOpen(x);
+          const sc = scenariosRef.current;
+          if (sc && x.tag && tagShowable(sc, x.tag)) sc.choose(x.tag.id);
+        },
+        (e: unknown) => setError(message(e)),
+      ),
+    [api],
+  );
+  // A run's comment chosen in the console or the bell opens the run.
+  const { focus: commentFocus, done: commentDone } = useCommentFocus(RUN_COMMENTS);
+  useEffect(() => {
+    if (!commentFocus || !api) return;
+    const n = commentFocus.n;
+    void Promise.resolve(openRun(commentFocus.id)).finally(() => commentDone(n));
+  }, [commentFocus, api, openRun, commentDone]);
 
   /** Purpose: the depot slot of each street line vehicle; none when the depot engine cannot load. */
   const parkingNow = async () => {
@@ -496,6 +542,7 @@ export function SimLabTest({
           canRun={canRun}
           map={map}
           title={label(open)}
+          tagHidden={!!open.tag && !tagShowable(scenarios, open.tag)}
           statusText={statusText(open)}
           railway={railway}
           preferences={preferences}
@@ -620,14 +667,19 @@ export function SimLabTest({
                   viewingId={undefined}
                   tone={STATUS_TONE}
                   when={when}
-                  title={label}
+                  title={(r) => (
+                    <>
+                      {label(r)}
+                      {r.tag && (
+                        <span className="bidi-name block text-xs font-normal text-slate-600">
+                          {t("simlab.tag", { name: r.tag.name })}
+                        </span>
+                      )}
+                    </>
+                  )}
+                  badge={(r) => <CommentBadge type="simulation-run" id={r.id} />}
                   statusText={statusText}
-                  open={(r) =>
-                    void api.get(r.id).then(
-                      (x) => setOpen(x),
-                      (e: unknown) => setError(message(e)),
-                    )
-                  }
+                  open={(r) => void openRun(r.id)}
                 />
               )}
             </section>
@@ -767,6 +819,7 @@ function SimulationPanel({
   canRun,
   map,
   title,
+  tagHidden,
   statusText,
   railway,
   preferences,
@@ -785,6 +838,8 @@ function SimulationPanel({
   canRun: boolean;
   map: MapLibreMap | null;
   title: string;
+  /** The run has a tag whose scenario was archived or deleted, so the map could not switch to it. */
+  tagHidden: boolean;
   statusText: string;
   railway: Network | null;
   preferences: PreferencesDoc | null;
@@ -882,6 +937,9 @@ function SimulationPanel({
           <h2 id={`${id}-title`} className="text-base font-semibold">
             {title}
           </h2>
+          {sim.tag && (
+            <p className="bidi-name text-sm text-slate-700">{t("simlab.tag", { name: sim.tag.name })}</p>
+          )}
           <span className={`tag mt-1 border ${STATUS_TONE[sim.status] ?? ""}`}>{statusText}</span>
         </div>
         <span className="flex shrink-0 gap-1">
@@ -947,6 +1005,11 @@ function SimulationPanel({
             </button>
           </span>
         </div>
+      )}
+      {sim.tag && tagHidden && (
+        <p role="status" className="bidi-name text-sm text-amber-900">
+          {t("simlab.tagHidden", { name: sim.tag.name })}
+        </p>
       )}
       {sim.status === "paused" && canRun && (
         <button
@@ -1051,6 +1114,7 @@ function SimulationPanel({
           <FerryResults result={found} />
         </section>
       ))}
+      <ObjectComments type="simulation-run" id={sim.id} />
     </section>
   );
 }

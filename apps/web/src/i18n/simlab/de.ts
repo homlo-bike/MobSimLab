@@ -42,6 +42,9 @@ export const simlabDe: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Fortsetzen",
   "simlab.saved": "Gespeicherte Simulationen",
   "simlab.none": "Noch keine gespeicherten Simulationen.",
+  "simlab.tag": "Szenario: {name}",
+  "simlab.tagHidden":
+    "Die Karte kann nicht zum Szenario dieses Laufs wechseln, {name}: Es wurde archiviert oder gelöscht.",
   "simlab.status.paused": "Pausiert",
   "simlab.stopFirst": "Zuerst stoppen",
   "simlab.replay": "Wiedergabe",

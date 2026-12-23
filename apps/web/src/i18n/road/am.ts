@@ -269,4 +269,7 @@ export const roadAm = {
     "ትራሞች፦ ከ{stretches} የመንገድ ክፍሎች {matched} በትራፊክ ውስጥ ተነዱ ({edges} የመንገድ ጠርዞች የትራም መስመር ተሰጣቸው)፤ በሌላ ቦታ ትራሞች የባቡር ማስመሰያውን ብቻ ይከተላሉ።",
   "road.note.tramsLeftOut": "በዚህ ሩጫ ውስጥ ትራሞች የሉም፦ {why}።",
   "road.note.tramsStopped": "ትራሞች፦ ባቡሩ መቀጠል አልቻለም ({why})፤ ሩጫው ያለ እነሱ ቀጠለ።",
+  "road.replay.pick.vehicle": "ተሽከርካሪ",
+  "road.replay.pick.station": "ጣቢያ",
+  "road.replay.pick.choose": "የትኛው?",
 } satisfies RoadMessages;

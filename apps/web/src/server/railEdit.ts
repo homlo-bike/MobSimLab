@@ -4,6 +4,7 @@
  * and its engine, which places a track's connections at a station end and works out its leads. Each edit builds
  * the railway with its terrain heights and gives the tool's findings, as its Checks list shows them.
  */
+import { needsPins, pinSwitches } from "../features/railways/switchPins";
 import { tNow } from "../i18n/i18n";
 import { ruleOfMessage } from "../workspace/checkRules";
 import { engineTextNow, type EngineText } from "../i18n/engine";
@@ -756,6 +757,10 @@ export async function railwayChange(
               first,
             );
     } else doc = structuredClone(railway);
+    // The switches pinned where they are now, before the change: a change to a track's curves (its mode, a
+    // radius, a point) then leaves the switches on it where they were (switchPins.ts).
+    // From the same build as the tool's findings (terrain heights, streets), as the editor builds it.
+    if (needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
     const before = railway;
     const local = (ll: LonLat): [number, number] => e.toLocal(doc.origin, ll);
     const station = (id: number): Station => {
@@ -1555,6 +1560,9 @@ export async function railwayChange(
     }
     doc = rememberIds(before, doc);
     const { view, terrain } = await buildIt(e, doc, heights);
+    // Switches the change placed or moved pinned where they were built, and pinned ones at the chainage a
+    // reshaped track gives them now, so the saved chainages match the build.
+    doc = pinSwitches(doc, view);
     // A line's stops checked as the tool checks each stop picked: whether trains can get from one to the next.
     const changed = typeof made === "string" ? doc.lines?.find((l) => l.id === made) : undefined;
     const out = done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);

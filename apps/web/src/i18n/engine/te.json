@@ -689,5 +689,7 @@
   "api.tokens.not_found": "అలాంటి API టోకెన్ లేదు",
   "api.projects.version_not_kept": "ఆ వెర్షన్ ఇక ఉంచబడలేదు",
   "api.projects.version_cannot_open": "యాప్ ఇక ఈ వెర్షన్‌ను తెరవలేదు",
-  "api.projects.version_preview_railway_only": "మ్యాప్‌లో రైల్వే వెర్షన్లను మాత్రమే చూడగలరు"
+  "api.projects.version_preview_railway_only": "మ్యాప్‌లో రైల్వే వెర్షన్లను మాత్రమే చూడగలరు",
+  "api.simulation.no_such_scenario": "ప్రాజెక్ట్‌లో అలాంటి సన్నివేశం లేదు",
+  "api.comments.no_such_run": "ప్రాజెక్ట్‌లో అలాంటి సిమ్యులేషన్ రన్ లేదు"
 }

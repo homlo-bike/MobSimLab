@@ -40,6 +40,8 @@ export const simlabBn: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "আবার শুরু",
   "simlab.saved": "সংরক্ষিত সিমুলেশন",
   "simlab.none": "এখনো কোনো সংরক্ষিত সিমুলেশন নেই।",
+  "simlab.tag": "পরিস্থিতি: {name}",
+  "simlab.tagHidden": "মানচিত্র এই রানের পরিস্থিতি {name}-এ যেতে পারে না: এটি আর্কাইভ বা মুছে ফেলা হয়েছে।",
   "simlab.status.paused": "বিরতিতে",
   "simlab.stopFirst": "আগে থামান",
   "simlab.replay": "রিপ্লে",

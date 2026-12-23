@@ -284,4 +284,7 @@ export const roadKk = {
     "Трамвайлар: {stretches} көше учаскесінің {matched}-і көлік ағынында жүрді ({edges} көше бөлігіне трамвай жолағы берілді); басқа жерлерде трамвайлар тек темір жол моделіне ереді.",
   "road.note.tramsLeftOut": "Бұл іске қосуда трамвайлар жоқ: {why}.",
   "road.note.tramsStopped": "Трамвайлар: темір жол жалғаса алмады ({why}); іске қосу оларсыз жалғасты.",
+  "road.replay.pick.vehicle": "Көлік",
+  "road.replay.pick.station": "Аялдама",
+  "road.replay.pick.choose": "Қайсысы?",
 } satisfies RoadMessages;
