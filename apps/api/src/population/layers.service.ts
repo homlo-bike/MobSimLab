@@ -39,7 +39,7 @@ import {
   WorldPopError,
 } from "../gateway/worldpop.client";
 import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polygons";
-import { coarsenMain } from "./coarsen";
+import { CellCollector } from "./coarsen";
 import { giveWay } from "../give-way";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -1132,9 +1132,9 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     await this.progress(id, { step: "store" });
     const grid = emptyGrid(bbox);
     for (const f of files) await this.worldpop.addTo(grid, f);
-    const w: number[] = [];
-    const s: number[] = [];
-    const p: number[] = [];
+    // Cells in "Main roads and railways only" polygons are summed to about 1 km as they are read, and the limit
+    // counts the cells kept, not the 100 m cells read.
+    const cells = new CellCollector(polygons, this.settings.maxFeatures, () => this.tooManyCells());
     // A row at a time, letting requests through in between: the grid of a large area has millions of cells.
     const pause = giveWay();
     for (let j = 0; j < grid.ny; j++) {
@@ -1142,20 +1142,13 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         const v = grid.people[j * grid.nx + i]!;
         if (!(v > 0)) continue;
         if (!inside.contains(grid.x0 + (i + 0.5) * CELL_DEG, grid.y0 + (j + 0.5) * CELL_DEG)) continue;
-        w.push(grid.x0 + i * CELL_DEG);
-        s.push(grid.y0 + j * CELL_DEG);
-        p.push(v);
+        const x = grid.x0 + i * CELL_DEG;
+        const y = grid.y0 + j * CELL_DEG;
+        cells.add(x, y, x + CELL_DEG, y + CELL_DEG, v);
       }
       await pause();
     }
-    if (p.length > this.settings.maxFeatures)
-      throw new Error(
-        `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people`,
-      );
-    const kept = await coarsenMain(
-      { w, s, e: w.map((x) => x + CELL_DEG), n: s.map((y) => y + CELL_DEG), p },
-      polygons,
-    );
+    const kept = cells.cells();
     await this.insertCells(id, kept.w, kept.s, kept.e, kept.n, kept.p);
     const citation = entries.map((e) => e.citation).filter(Boolean)[0] ?? "";
     await this.db.transaction().execute(async (tx) => {
@@ -1168,6 +1161,15 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         entries[0]!.year !== year ? [`WorldPop has no ${year}; ${entries[0]!.year} was used.`] : [];
       await this.finish(tx, id, { countries: entries.map((e) => e.iso3) }, notes);
     });
+  }
+
+  /** Purpose: the error of an import whose area has more cells to store than the limit. */
+  private tooManyCells(): Error {
+    return new Error(
+      `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people to store; ` +
+        'set long corridors to "Main roads and railways only" (their people are kept per km²), make the area smaller, ' +
+        "or ask the administrator to raise MOBSIMLAB_POPULATION_MAX_FEATURES",
+    );
   }
 
   /**
@@ -1254,14 +1256,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   ): Promise<void> {
     const inside = new AreaIndex(polygons);
     const urls = this.ghsl.urls(bbox, epoch, res);
-    const w: number[] = [];
-    const s: number[] = [];
-    const e: number[] = [];
-    const n: number[] = [];
-    const p: number[] = [];
-    const tooMany = new Error(
-      `The area has more than ${this.settings.maxFeatures.toLocaleString("en")} cells with people`,
-    );
+    // As in the WorldPop import: "Main" cells summed as they are read, the limit on the cells kept.
+    const cells = new CellCollector(polygons, this.settings.maxFeatures, () => this.tooManyCells());
     const got = await this.withProgress(
       id,
       "download",
@@ -1271,18 +1267,13 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         const cx = (cw + ce) / 2;
         const cy = (cs + cn) / 2;
         if (!inside.contains(cx, cy)) return;
-        if (p.length >= this.settings.maxFeatures) throw tooMany;
-        w.push(cw);
-        s.push(cs);
-        e.push(ce);
-        n.push(cn);
-        p.push(people);
+        cells.add(cw, cs, ce, cn, people);
       }),
     );
     // An area GHSL has no tile for at all would be a layer with nobody in it, not a stand-in for WorldPop.
     if (instead && !got.tiles.length) throw new Error("GHSL has no tile for the project area");
     await this.progress(id, { step: "store" });
-    const kept = await coarsenMain({ w, s, e, n, p }, polygons);
+    const kept = cells.cells();
     await this.insertCells(id, kept.w, kept.s, kept.e, kept.n, kept.p);
     const notes = got.missing.length
       ? [`GHSL has no tile ${got.missing.join(", ")} (open sea); it counts as nobody.`]
