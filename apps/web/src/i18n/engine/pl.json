@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Nie ma takiego rodzaju wyniku",
   "api.projects.nobody_with_email": "nikt z tym zweryfikowanym adresem e-mail nie zalogował się jeszcze do tego MobSimLab; ta osoba musi zalogować się raz, u dostawcy, który weryfikuje adresy e-mail",
   "api.projects.not_archived": "projekt nie jest zarchiwizowany",
+  "api.projects.copy_not_found": "nie znaleziono kopii",
   "api.projects.copies_limit": "masz już 2 projekty w trakcie kopiowania; poczekaj, aż jeden się skończy",
   "api.projects.duplicate_running": "kopia tego projektu jest już tworzona; pojawi się w Twoich projektach, gdy będzie gotowa",
   "api.projects.nothing_saved": "Nic nie zapisano",

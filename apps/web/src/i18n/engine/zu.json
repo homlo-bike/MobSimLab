@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Alukho uhlobo olunjalo lomphumela",
   "api.projects.nobody_with_email": "akekho onalelo kheli le-imeyili eliqinisekisiwe osengene kule MobSimLab okwamanje; kudingeka angene kanye, ngomhlinzeki oqinisekisa amakheli e-imeyili",
   "api.projects.not_archived": "iphrojekthi ayigcinwanga kunqolobane",
+  "api.projects.copy_not_found": "ikhophi ayitholakalanga",
   "api.projects.copies_limit": "usunawo amaphrojekthi angu-2 akopishwayo; linda kuze kuqedwe elilodwa",
   "api.projects.duplicate_running": "ikhophi yale phrojekthi isenziwa kakade; izovela kumaphrojekthi akho uma isiqediwe",
   "api.projects.nothing_saved": "Akukho okulondoloziwe",

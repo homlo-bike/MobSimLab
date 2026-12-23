@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "لا يوجد نوع نتيجة كهذا",
   "api.projects.nobody_with_email": "لم يسجّل أحد بهذا البريد الإلكتروني الموثّق الدخول إلى MobSimLab هذا بعد؛ عليه أن يسجّل الدخول مرة واحدة، عبر مزوّد يوثّق عناوين البريد الإلكتروني",
   "api.projects.not_archived": "المشروع غير مؤرشف",
+  "api.projects.copy_not_found": "لم يُعثر على النسخة",
   "api.projects.copies_limit": "لديك بالفعل مشروعان قيد النسخ؛ انتظر حتى يكتمل أحدهما",
   "api.projects.duplicate_running": "يجري إنشاء نسخة من هذا المشروع بالفعل؛ ستظهر في مشاريعك عند اكتمالها",
   "api.projects.nothing_saved": "لم يُحفظ شيء",

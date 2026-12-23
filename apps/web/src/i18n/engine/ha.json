@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Babu irin wannan nau'in sakamako",
   "api.projects.nobody_with_email": "babu wanda ke da wannan imel da aka tabbatar da ya shiga wannan MobSimLab tukuna; suna buƙatar shiga sau ɗaya, da mai ba da shiga da ke tabbatar da adiresoshin imel",
   "api.projects.not_archived": "ba a ajiye aikin a tarihi ba",
+  "api.projects.copy_not_found": "ba a sami kwafin ba",
   "api.projects.copies_limit": "kana da ayyuka 2 da ake kwafa; jira har ɗaya ya kammala",
   "api.projects.duplicate_running": "ana riga ana yin kwafin wannan aikin; zai bayyana a cikin ayyukanka idan ya kammala",
   "api.projects.nothing_saved": "Ba a adana komai ba",

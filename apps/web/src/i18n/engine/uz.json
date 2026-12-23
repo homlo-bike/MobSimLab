@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Bunday turdagi natija yoʻq",
   "api.projects.nobody_with_email": "shu tasdiqlangan e-pochtali hech kim hali bu MobSimLab ga kirmagan; ular e-pochta manzillarini tasdiqlaydigan provayder orqali bir marta kirishi kerak",
   "api.projects.not_archived": "loyiha arxivlanmagan",
+  "api.projects.copy_not_found": "nusxa topilmadi",
   "api.projects.copies_limit": "sizning 2 ta loyihangiz allaqachon nusxalanmoqda; bittasi tugashini kuting",
   "api.projects.duplicate_running": "bu loyihaning nusxasi allaqachon tayyorlanmoqda; tayyor bo'lgach loyihalaringizda ko'rinadi",
   "api.projects.nothing_saved": "Hech narsa saqlanmadi",

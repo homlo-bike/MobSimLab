@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Enweghị ụdị nsonaazụ dị otú ahụ",
   "api.projects.nobody_with_email": "ọ dịbeghị onye nwere e-mail ahụ a kwadoro banyela na MobSimLab a; ha ga-abanye otu ugboro, site n'onye na-enye ntinye na-akwado adreesị e-mail",
   "api.projects.not_archived": "e debeghị ọrụ ahụ n'ebe nchekwa",
+  "api.projects.copy_not_found": "achọtaghị mbipụta ahụ",
   "api.projects.copies_limit": "ọrụ gị 2 na-eme mbipụta ugbu a; chere ka otu mechaa",
   "api.projects.duplicate_running": "a na-eme otu mbipụta nke ọrụ a ugbu a; ọ ga-apụta n'ọrụ gị mgbe ọ mechara",
   "api.projects.nothing_saved": "Ọ dịghị ihe e chekwara",

@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "Hakuna aina hiyo ya matokeo",
   "api.projects.nobody_with_email": "bado hakuna mtu mwenye barua pepe hiyo iliyothibitishwa aliyeingia kwenye MobSimLab hii; anahitaji kuingia mara moja, kwa mtoa huduma anayethibitisha anwani za barua pepe",
   "api.projects.not_archived": "mradi haujawekwa kwenye kumbukumbu",
+  "api.projects.copy_not_found": "nakala haikupatikana",
   "api.projects.copies_limit": "tayari una miradi 2 inayonakiliwa; subiri mmoja ukamilike",
   "api.projects.duplicate_running": "nakala ya mradi huu tayari inatengenezwa; itaonekana kwenye miradi yako ikikamilika",
   "api.projects.nothing_saved": "Hakuna kilichohifadhiwa",

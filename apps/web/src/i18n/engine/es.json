@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "No existe ese tipo de resultado",
   "api.projects.nobody_with_email": "nadie con ese correo verificado ha iniciado sesión todavía en este MobSimLab; tiene que iniciar sesión una vez, con un proveedor que verifique las direcciones de correo",
   "api.projects.not_archived": "el proyecto no está archivado",
+  "api.projects.copy_not_found": "copia no encontrada",
   "api.projects.copies_limit": "ya tienes 2 proyectos copiándose; espera a que termine uno",
   "api.projects.duplicate_running": "ya se está haciendo una copia de este proyecto; aparecerá en tus proyectos cuando esté lista",
   "api.projects.nothing_saved": "No se guardó nada",

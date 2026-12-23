@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "इस प्रकार का कोई परिणाम नहीं",
   "api.projects.nobody_with_email": "उस सत्यापित ई-मेल वाले किसी व्यक्ति ने अभी तक इस MobSimLab में साइन इन नहीं किया है; उन्हें एक बार ऐसे प्रदाता से साइन इन करना होगा जो ई-मेल पते सत्यापित करता है",
   "api.projects.not_archived": "प्रोजेक्ट संग्रहीत नहीं है",
+  "api.projects.copy_not_found": "प्रति नहीं मिली",
   "api.projects.copies_limit": "आपके 2 प्रोजेक्ट पहले से कॉपी हो रहे हैं; किसी एक के पूरा होने तक प्रतीक्षा करें",
   "api.projects.duplicate_running": "इस प्रोजेक्ट की एक प्रति पहले से बन रही है; पूरी होने पर यह आपके प्रोजेक्ट में दिखेगी",
   "api.projects.nothing_saved": "कुछ भी सहेजा नहीं गया",

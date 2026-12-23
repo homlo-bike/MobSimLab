@@ -145,6 +145,7 @@ export const API_MESSAGES: Record<string, string> = {
   "api.projects.version_preview_railway_only": "only railway versions can be previewed on the map",
   "api.projects.already_archived": "project is already archived",
   "api.projects.not_archived": "project is not archived",
+  "api.projects.copy_not_found": "copy not found",
   "api.projects.copies_limit": "you already have 2 projects being copied; wait until one is done",
   "api.projects.duplicate_running":
     "a copy of this project is already being made; it shows in your projects when it is done",

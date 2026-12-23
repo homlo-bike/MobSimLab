@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "그런 종류의 결과는 없습니다",
   "api.projects.nobody_with_email": "그 인증된 이메일로 이 MobSimLab에 로그인한 사람이 아직 없습니다. 이메일 주소를 인증하는 제공자로 한 번 로그인해야 합니다",
   "api.projects.not_archived": "프로젝트가 보관되어 있지 않습니다",
+  "api.projects.copy_not_found": "사본을 찾을 수 없습니다",
   "api.projects.copies_limit": "이미 프로젝트 2개를 복사하는 중입니다. 하나가 끝날 때까지 기다리세요",
   "api.projects.duplicate_running": "이 프로젝트의 사본을 이미 만드는 중입니다. 완료되면 프로젝트 목록에 표시됩니다",
   "api.projects.nothing_saved": "저장된 것이 없습니다",
