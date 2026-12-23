@@ -4,7 +4,7 @@ import { recordEdit } from "../agents/edits";
 import { agentAccess } from "../agents/agent-call";
 import { projectChain } from "../audit/audit.service";
 import type { Database } from "../db/database";
-import { drawing, drawingQuery, type DrawingRow } from "./drawing-rows";
+import { drawing, drawingQuery, type DrawingRow, savedBy } from "./drawing-rows";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES, sameDocument, withoutThumb } from "./drawings";
 import { hasVersion, keepVersion, lastKeptVersion } from "./drawing-versions";
 import { keepHiddenSnapshots, OTHER_PROJECTS_KIND } from "./other-projects-access";
@@ -76,9 +76,25 @@ export class ProjectDrawingsService {
     id: string,
   ): Promise<(Omit<ProjectDrawing, "doc"> & { bytes: number })[]> {
     await this.core.load(actor, id, "read");
-    const rows = await this.core.db
+    const rows: {
+      kind: string;
+      schema_version: number;
+      version: number;
+      updated_at: Date;
+      updated_by: string | null;
+      updated_by_name: string | null;
+      agent_client: string | null;
+      agent_tool: string | null;
+      bytes: number;
+    }[] = await this.core.db
       .selectFrom("project.drawing as d")
       .leftJoin("iam.user as du", "du.id", "d.updated_by")
+      .leftJoin("project.drawing_version as dv", (j) =>
+        j
+          .onRef("dv.project_id", "=", "d.project_id")
+          .onRef("dv.kind", "=", "d.kind")
+          .onRef("dv.version", "=", "d.version"),
+      )
       .select([
         "d.kind",
         "d.schema_version",
@@ -86,6 +102,8 @@ export class ProjectDrawingsService {
         "d.updated_at",
         "d.updated_by",
         "du.display_name as updated_by_name",
+        "dv.agent_client",
+        "dv.agent_tool",
         sql<number>`octet_length(d.doc::text)`.as("bytes"),
       ])
       .where("d.project_id", "=", id)
@@ -102,6 +120,8 @@ export class ProjectDrawingsService {
           updated_at: d.updatedAt,
           updated_by: actor.userId,
           updated_by_name: null,
+          agent_client: null,
+          agent_tool: null,
           bytes: 0,
         });
     return rows
@@ -116,7 +136,7 @@ export class ProjectDrawingsService {
         schemaVersion: r.schema_version,
         version: r.version,
         updatedAt: r.updated_at.toISOString(),
-        updatedBy: r.updated_by ? { id: r.updated_by, displayName: r.updated_by_name } : null,
+        updatedBy: savedBy(r),
         bytes: Number(r.bytes),
         ...(drafts.has(r.kind)
           ? { proposal: { id: drafts.get(r.kind)!.proposalId, liveVersion: live.get(r.kind) ?? null } }

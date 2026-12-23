@@ -189,6 +189,8 @@ export const id: Messages = {
   "home.emptyCreate": "Buat proyek untuk mulai menggambar jalur dan mengujinya.",
   "home.emptyViewer": "Proyek yang dibagikan kepada Anda akan muncul di sini.",
   "home.duplicated": "Salinan dibuat: {name}",
+  "home.copying": "Menyalin {name}…",
+  "home.copyFailed": "Tidak dapat menyalin {name}: {reason}",
   "home.archivedNotice": "{name} diarsipkan. Temukan di Diarsipkan.",
   "home.deletedNotice": "{name} dipindahkan ke tempat sampah.",
 
