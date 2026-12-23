@@ -149,10 +149,15 @@ export class ReplayDeck {
   private readonly frame: LocalFrame;
   private readonly colours = new Map<string, [number, number, number, number]>();
   private last: { t: number; visuals: VehicleVisuals } | null = null;
-  /** Telling the draw listeners: a map move they make (a pop-up following its vehicle) needs no second draw. */
+  /**
+   * Telling the draw listeners: a map move they make (a pop-up following its vehicle) is drawn once after they
+   * are all told, not in the middle of telling them (`movedWhileNotifying`).
+   */
   private notifying = false;
+  private movedWhileNotifying = false;
   private readonly onMove = () => {
-    if (!this.notifying) this.redraw();
+    if (this.notifying) this.movedWhileNotifying = true;
+    else this.redraw();
   };
   private stations: ReplayStation[] = [];
   /** A finger rather than a mouse: larger targets to pick (read once, not every frame). */
@@ -385,10 +390,16 @@ export class ReplayDeck {
       ],
     });
     this.notifying = true;
+    this.movedWhileNotifying = false;
     try {
       for (const f of this.drawListeners) f();
     } finally {
       this.notifying = false;
+    }
+    // Drawn again for the new view (what is in view, to scale), once; a follower does not move again.
+    if (this.movedWhileNotifying) {
+      this.movedWhileNotifying = false;
+      this.redraw();
     }
   }
 

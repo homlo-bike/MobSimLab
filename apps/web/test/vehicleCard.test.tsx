@@ -302,29 +302,41 @@ describe("the vehicle card", () => {
 });
 
 describe("the replay overlay while a pop-up follows its vehicle", () => {
-  it("does not draw the replay a second time for the map move a draw listener makes", () => {
+  it("draws once more for the view a draw listener moves to, and not in the middle of telling the listeners", () => {
     const handlers = new Map<string, Set<() => void>>();
     const fire = (e: string) => handlers.get(e)?.forEach((f) => f());
+    let center: [number, number] = [7, 50];
     const map = {
       getZoom: () => 10,
       addControl: vi.fn(),
       removeControl: vi.fn(),
-      getCenter: () => ({ toArray: () => [7, 50] }),
+      getCenter: () => ({ toArray: () => center }),
       getBounds: () => ({ getWest: () => 6, getEast: () => 8, getSouth: () => 49, getNorth: () => 51 }),
       on: (e: string, f: () => void) => handlers.set(e, (handlers.get(e) ?? new Set()).add(f)),
       off: (e: string, f: () => void) => handlers.get(e)?.delete(f),
     };
     const deck = new ReplayDeck(map as unknown as MapLibreMap, metro());
-    const drawn = vi.fn();
-    deck.onDraw(drawn);
-    // The listener moves the map, which ends its move at once (a jump).
-    deck.onDraw(() => fire("moveend"));
-    deck.setTime(29090, visuals);
-    expect(drawn).toHaveBeenCalledTimes(1);
-    expect(deck.time()).toBe(29090);
+    const order: string[] = [];
+    deck.onDraw(() => order.push("draw"));
+    // A follower: moves the map (a jump ends its move at once) only when the vehicle is somewhere new.
+    let followed = "";
+    deck.onDraw(() => {
+      const at = deck.selectedAt() ?? [7, 50];
+      const key = `${at[0]},${at[1]}`;
+      if (key === followed) return;
+      followed = key;
+      center = [at[0] + 1, at[1]];
+      order.push("move");
+      fire("moveend");
+    });
+    // A far jump on the time slider while paused.
+    deck.setTime(29590, visuals);
+    // The move's draw comes after every listener heard the first, and only once.
+    expect(order).toEqual(["draw", "move", "draw"]);
+    expect(deck.time()).toBe(29590);
     expect(deck.visuals()).toBe(visuals);
     // A move of the person's own still draws again.
     fire("moveend");
-    expect(drawn).toHaveBeenCalledTimes(2);
+    expect(order).toEqual(["draw", "move", "draw", "draw"]);
   });
 });
