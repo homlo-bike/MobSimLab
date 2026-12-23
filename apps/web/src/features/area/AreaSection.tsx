@@ -9,11 +9,15 @@ import {
   type ProjectAreaApi,
   ringAreaKm2,
 } from "./api";
-import { AreaOutline, AreaWindow, DETAIL_COLOUR } from "./AreaWindow";
+import { AreaOutline, DETAIL_COLOUR } from "./AreaOutline";
+import { lazyNamed, LoadingScreen } from "../../shell/lazy";
 import { notifyAreaChanged } from "./areaLayer";
 import { countryName } from "../costs/economy";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
+
+/** The map window loads with MapLibre only when it is opened (ProjectDialogs.tsx shows this section's list too). */
+const AreaWindow = lazyNamed(() => import("./AreaWindow"), "AreaWindow");
 
 const IMPORT_NAMES: Record<AreaImport["kind"], MessageKey> = {
   osm: "data.osm",
@@ -205,14 +209,16 @@ export function AreaSection({
       )}
       <AreaImports imports={imports} />
       {open && view && (
-        <AreaWindow
-          initial={polygons}
-          saved={polygons}
-          projectName={projectName}
-          estimate={api.estimate}
-          onSave={save}
-          onClose={() => setOpen(false)}
-        />
+        <LoadingScreen>
+          <AreaWindow
+            initial={polygons}
+            saved={polygons}
+            projectName={projectName}
+            estimate={api.estimate}
+            onSave={save}
+            onClose={() => setOpen(false)}
+          />
+        </LoadingScreen>
       )}
     </section>
   );

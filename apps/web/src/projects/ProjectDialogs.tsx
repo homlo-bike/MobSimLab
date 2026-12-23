@@ -1,10 +1,11 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type AreaEstimate, type AreaPolygon, areaEstimator, megabytes } from "../features/area/api";
-import { AreaOutline, AreaWindow } from "../features/area/AreaWindow";
+import { AreaOutline } from "../features/area/AreaOutline";
 import { PolygonList } from "../features/area/AreaSection";
 import { formatInt, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { Dialog } from "../shell/Dialog";
+import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { LinkIcon } from "../shell/icons";
 import { initials } from "../shell/UserMenu";
 import { download } from "../features/schematic/export";
@@ -41,6 +42,9 @@ function ErrorLine({ error }: { error: string | null }) {
     </p>
   );
 }
+
+/** The area map window loads with MapLibre only when it is opened, so the home page does not download the map. */
+const AreaWindow = lazyNamed(() => import("../features/area/AreaWindow"), "AreaWindow");
 
 const message = (e: unknown) => engineErrorText(e);
 const label = "mt-4 mb-1.5 block font-semibold";
@@ -284,18 +288,20 @@ export function NewProjectDialog({
         <ErrorLine error={error} />
       </form>
       {areaOpen && (
-        <AreaWindow
-          initial={polygons}
-          initialDownload={download}
-          estimate={estimate}
-          onSave={async (next, dl) => {
-            setPolygons(next);
-            setDownload(dl);
-            setAreaOpen(false);
-            setAreaEst(await estimate(next).catch(() => null));
-          }}
-          onClose={() => setAreaOpen(false)}
-        />
+        <LoadingScreen>
+          <AreaWindow
+            initial={polygons}
+            initialDownload={download}
+            estimate={estimate}
+            onSave={async (next, dl) => {
+              setPolygons(next);
+              setDownload(dl);
+              setAreaOpen(false);
+              setAreaEst(await estimate(next).catch(() => null));
+            }}
+            onClose={() => setAreaOpen(false)}
+          />
+        </LoadingScreen>
       )}
     </Dialog>
   );

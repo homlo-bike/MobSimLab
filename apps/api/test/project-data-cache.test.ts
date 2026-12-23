@@ -156,6 +156,67 @@ describe("project data cache (#140 step 4)", () => {
     expect(rows.has(`${P}|height|7.20000,50.20000`)).toBe(false);
   });
 
+  /** The store's view of the points kept one by one: by project in ID order, after `after`. */
+  const pointsOf =
+    (rows: Map<string, string>, projects: string[]) => async (after: string | null, limit: number) => {
+      const projectId = projects.find((p) => after === null || p > after);
+      if (!projectId) return null;
+      const points = [...rows]
+        .filter(([key]) => key.startsWith(`${projectId}|height|`))
+        .map(([key, body]) => [key.split("|")[2]!, body] as [string, string])
+        .filter(([key]) => /^-?\d+\.\d{5},-?\d+\.\d{5}$/.test(key))
+        .slice(0, limit);
+      return { projectId, points };
+    };
+
+  it("moves heights kept a point at a time into their tiles in the background, without reading them live", async () => {
+    const dem = { elevation: vi.fn(async () => 1) };
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${P}|height|7.10500,50.10500`, "72");
+    rows.set(`${P}|height|7.20000,50.20000`, "");
+    rows.set(`${P}|height|7.30000,50.30000`, "not a height");
+    c.heightPoints = pointsOf(rows, ["00000000-0000-4000-8000-000000000000", P]);
+    const terrain = new TerrainService(dem as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("done");
+    expect(dem.elevation).not.toHaveBeenCalled();
+    expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({
+      "7.10000,50.10000": 71,
+      "7.10500,50.10500": 72,
+    });
+    expect(JSON.parse(rows.get(`${P}|height|t:720,5020`)!)).toEqual({ "7.20000,50.20000": null });
+    // Every point kept one by one is gone, the unreadable one too (read live when asked for again).
+    expect([...rows.keys()].filter((k) => !k.includes("|t:"))).toEqual([]);
+  });
+
+  it("passes over a project whose tiles cannot be written, moves the others, and tries it again later", async () => {
+    const Q = "22222222-2222-4222-8222-222222222222";
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${Q}|height|8.10000,51.10000`, "81");
+    c.heightPoints = pointsOf(rows, [P, Q]);
+    const changeOwn = c.changeOwn.bind(c);
+    c.changeOwn = async (p, kind, keys, update) => (p === P ? false : changeOwn(p, kind, keys, update));
+    const terrain = new TerrainService({} as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("stuck");
+    expect(rows.get(`${P}|height|7.10000,50.10000`)).toBe("71");
+    expect(rows.has(`${Q}|height|8.10000,51.10000`)).toBe(false);
+    expect(JSON.parse(rows.get(`${Q}|height|t:810,5110`)!)).toEqual({ "8.10000,51.10000": 81 });
+    // The next pass starts from the first project again: once its tiles can be written, it is moved too.
+    c.changeOwn = changeOwn;
+    expect(await terrain.movePoints(60_000)).toBe("done");
+    expect(rows.has(`${P}|height|7.10000,50.10000`)).toBe(false);
+  });
+
+  it("throws when the store cannot be read, so the move is tried again instead of taken as done", async () => {
+    const { c } = memoryCache();
+    c.heightPoints = async () => {
+      throw new Error("canceling statement due to statement timeout");
+    };
+    const terrain = new TerrainService({} as never, {} as never, undefined, undefined, c);
+    await expect(terrain.movePoints(60_000)).rejects.toThrow("statement timeout");
+  });
+
   it("fetches without a project, and keeps nothing", async () => {
     const { c, rows } = memoryCache();
     const fetch = vi.fn(async () => "x");
