@@ -238,11 +238,20 @@ fn resolve(a: &Anchor, stations: &[StationGeo], switches: &[SwitchGeo]) -> Optio
 /// anew there rather than reshaped, and the switch goes with it by its chainage.
 pub const PIN_REACH_M: f64 = 25.0;
 
+/// How far along its track from its saved chainage a pinned switch is looked for, m, plus [`PIN_WINDOW_SHARE`] of
+/// that chainage: a change to the curves before it changes the length there by a share of it (Syria test: 466 m
+/// on a 300 km line).
+pub const PIN_WINDOW_M: f64 = 2000.0;
+
+/// See [`PIN_WINDOW_M`].
+pub const PIN_WINDOW_SHARE: f64 = 0.05;
+
 /// Purpose: the chainage on its track `parent` (as built) of a pinned switch: the point of the track's
 /// centre line nearest the pin; where the line passes the pin more than once within a metre of that,
 /// the one nearest the chainage the switch was saved with. `None` for a switch without a pin, a pin taken
 /// at another chainage than the switch's (moved since by something that left the pin), a merge (it
-/// stays at the end of its track) or a pin more than [`PIN_REACH_M`] off the track (pure).
+/// stays at the end of its track), a pin more than [`PIN_REACH_M`] off the stretch of track within
+/// [`PIN_WINDOW_M`] of the saved chainage, or a pin past an end of the track (pure).
 pub fn pinned_s(sw: &crate::model::Switch, parent: &TrackGeo) -> Option<f64> {
     let pin = sw.pin?;
     if sw.kind == SwitchKind::Merge
@@ -252,46 +261,60 @@ pub fn pinned_s(sw: &crate::model::Switch, parent: &TrackGeo) -> Option<f64> {
         return None;
     }
     let q = P2::new(pin.x, pin.y);
-    let near: Vec<(f64, f64)> = parent
-        .centre
-        .windows(2)
-        .map(|w| {
-            let (a, b) = (w[0], w[1]);
-            let ab = b.p.sub(a.p);
-            let len2 = ab.dot(ab);
-            let u = if len2 > 0.0 {
-                (q.sub(a.p).dot(ab) / len2).clamp(0.0, 1.0)
-            } else {
-                0.0
-            };
-            (a.p.add(ab.mul(u)).dist(q), a.s + (b.s - a.s) * u)
-        })
-        .collect();
-    let least = near.iter().map(|x| x.0).fold(f64::INFINITY, f64::min);
+    let c = &parent.centre;
+    if c.len() < 2 {
+        return None;
+    }
+    // Only the stretch of the line within reach of the saved chainage: a reshaped track moves a switch by part of
+    // the length before it, never by more (and a build with many switches on long lines stays quick).
+    let window = PIN_WINDOW_M + PIN_WINDOW_SHARE * sw.s.abs();
+    let first = c.partition_point(|x| x.s < sw.s - window).saturating_sub(1);
+    let last = c.partition_point(|x| x.s <= sw.s + window).min(c.len() - 1);
+    // The nearest point of each segment, as (distance, chainage, whether it is an end of the whole line).
+    let mut least = f64::INFINITY;
+    let mut near: Vec<(f64, f64, bool)> = Vec::new();
+    for k in first..last {
+        let (a, b) = (c[k], c[k + 1]);
+        let ab = b.p.sub(a.p);
+        let len2 = ab.dot(ab);
+        let u = if len2 > 0.0 {
+            (q.sub(a.p).dot(ab) / len2).clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        let d = a.p.add(ab.mul(u)).dist(q);
+        if d > PIN_REACH_M {
+            continue;
+        }
+        least = least.min(d);
+        let end = (k == 0 && u <= 0.0) || (k + 2 == c.len() && u >= 1.0);
+        near.push((d, a.s + (b.s - a.s) * u, end));
+    }
     if least > PIN_REACH_M {
         return None;
     }
     // Each pass of the line near the pin, by its nearest point: points less than 50 m apart along the
     // line are one pass.
-    let mut close: Vec<(f64, f64)> = near.into_iter().filter(|x| x.0 <= least + 1.0).collect();
-    close.sort_by(|a, b| a.1.total_cmp(&b.1));
-    let mut passes: Vec<(f64, f64)> = Vec::new();
+    near.retain(|x| x.0 <= least + 1.0);
+    near.sort_by(|a, b| a.1.total_cmp(&b.1));
+    let mut passes: Vec<(f64, f64, bool)> = Vec::new();
     let mut last_s = f64::NEG_INFINITY;
-    for c in close {
+    for n in near {
         match passes.last_mut() {
-            Some(p) if c.1 - last_s < 50.0 => {
-                if c.0 < p.0 {
-                    *p = c;
+            Some(p) if n.1 - last_s < 50.0 => {
+                if n.0 < p.0 {
+                    *p = n;
                 }
             }
-            _ => passes.push(c),
+            _ => passes.push(n),
         }
-        last_s = c.1;
+        last_s = n.1;
     }
-    passes
+    let best = passes
         .into_iter()
-        .map(|x| x.1)
-        .min_by(|a, b| (a - sw.s).abs().total_cmp(&(b - sw.s).abs()))
+        .min_by(|a, b| (a.1 - sw.s).abs().total_cmp(&(b.1 - sw.s).abs()))?;
+    // A pin past an end of a shortened track lies off its end, not beside it: the switch goes by its chainage.
+    (!best.2 || best.0 < 1.0).then_some(best.1)
 }
 
 /// Purpose: a track's mode: its own, else that of the station or switch it starts from, else the
@@ -734,6 +757,7 @@ fn build_used(
     // The chainages pinned switches were built at, by id.
     let mut pinned: BTreeMap<u32, f64> = BTreeMap::new();
     for round in 0..2 {
+        pinned.clear();
         tracks.clear();
         switches.clear();
         switch_errors.clear();
@@ -826,10 +850,8 @@ fn build_used(
                     pin: sw.pin.map(|p| crate::model::SwitchPin { s, ..p }),
                     ..sw.clone()
                 });
-                if let Some(x) = &at_pin {
-                    pinned.insert(x.id, x.s);
-                }
                 let sw = at_pin.as_ref().unwrap_or(sw);
+                let placed_before = switches.len();
                 let mode = track_modes[&sw.track];
                 match place(sw, parent, spec, mode_params(mode)) {
                     Ok(g)
@@ -925,6 +947,12 @@ fn build_used(
                         Some(at_s(&parent.centre, sw.s).p),
                         sw.id,
                     )),
+                }
+                // Only a switch built where its pin put it is measured there from here on.
+                if switches.len() > placed_before {
+                    if let Some(x) = &at_pin {
+                        pinned.insert(x.id, x.s);
+                    }
                 }
             }
             pass += 1;
@@ -3521,6 +3549,29 @@ mod tests {
             s: 18000.0,
         });
         assert_eq!(build(&far, None).network.switches[0].s, 18000.0);
+        // Nor does a pin beyond the end of a track shortened since: the switch keeps its chainage.
+        let mut short = now.clone();
+        let along = P2::new(8000.0, 1000.0).unit();
+        let end = was.sub(along.mul(10.0));
+        short.tracks[0].end = Some(Anchor::Free {
+            x: end.x,
+            y: end.y,
+            level: None,
+        });
+        let dz = build(&short, None);
+        assert_eq!(pinned_s(&short.switches[0], dz.track(1).unwrap()), None);
+        // Short of the end, the same pin holds.
+        assert!(pinned_s(&now.switches[0], build(&now, None).track(1).unwrap()).is_some());
+        // Only the stretch of line within reach of the saved chainage is searched: a pin saved with a chainage
+        // far from where its point lies on the line is not followed there.
+        let mut elsewhere = now.clone();
+        elsewhere.switches[0].s = 5000.0;
+        elsewhere.switches[0].pin = Some(SwitchPin {
+            x: was.x,
+            y: was.y,
+            s: 5000.0,
+        });
+        assert_eq!(build(&elsewhere, None).network.switches[0].s, 5000.0);
     }
 
     #[test]

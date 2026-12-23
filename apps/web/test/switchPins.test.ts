@@ -4,6 +4,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { needsPins, pinSwitches } from "../src/features/railways/switchPins";
+import { editViewOf, splitTrack } from "../src/features/railways/trackEdit";
+import { railwayChange } from "../src/server/railEdit";
 import type { Network, RailEngine, RailView } from "../src/features/railways/types";
 
 beforeAll(async () => {
@@ -106,5 +108,52 @@ describe("switch pins", () => {
     expect(v.switches[0]!.s0).toBeCloseTo(17000, 6);
     const repinned = pinSwitches(moved, v);
     expect(repinned.switches[0]).toMatchObject({ s: 17000, pin: { s: 17000 } });
+  });
+
+  it("pins a turnout again where it was built when the build did not follow its pin", () => {
+    const pinned = pinSwitches(line(), e.build(line(), null)!);
+    const w = pinned.switches[0]!;
+    // A pin 500 m off the track is not followed: the turnout is built at its chainage, and pinned there.
+    const off: Network = { ...pinned, switches: [{ ...w, pin: { ...w.pin!, y: w.pin!.y + 500 } }] };
+    expect(needsPins(off)).toBe(false);
+    const repinned = pinSwitches(off, e.build(off, null)!);
+    expect(repinned).not.toBe(off);
+    expect(repinned.switches[0]!.pin).toEqual(w.pin);
+  });
+
+  it("saves an agent's change with each switch's chainage where the build put it", async () => {
+    const heights = async (pts: [number, number][]) => pts.map(() => 100);
+    // An unpinned drawing is pinned first, then the change reshapes the curves and the turnout stays by its pin.
+    const r = await railwayChange(line(), null, { action: "change_track", track: 1, mode: "tram" }, heights);
+    const w = r.doc.switches[0]!;
+    const built = e.build(r.doc, null)!.switches[0]!;
+    expect(Math.abs(w.s - 18000)).toBeGreaterThan(5);
+    expect(w.pin!.s).toBe(w.s);
+    expect(built.s0).toBeCloseTo(w.s, 6);
+    expect(needsPins(r.doc)).toBe(false);
+  });
+
+  it("leaves switches on abandoned tracks unpinned and does not ask for pins for them", () => {
+    const doc = line();
+    const gone: Network = { ...doc, tracks: [{ ...doc.tracks[0]!, existing_track: "abandoned" }] };
+    expect(needsPins(gone)).toBe(false);
+    expect(needsPins({ ...doc, switches: [{ ...doc.switches[0]!, track: 99 }] })).toBe(false);
+  });
+
+  it("keeps a pinned turnout put when its reshaped track is split before its chainage is pinned again", () => {
+    const pinned = pinSwitches(line(), e.build(line(), null)!);
+    const was = toe(e, e.build(pinned, null)!);
+    // The curves change; the turnout stays by its pin, but its saved chainage still says 18000 m.
+    const reshaped = tram(pinned);
+    const v = e.build(reshaped, null)!;
+    expect(apart(toe(e, v), was)).toBeLessThan(0.5);
+    const r = splitTrack(reshaped, editViewOf(v), 1, 10000, (ll) => e.toLocal(ORIGIN, ll));
+    if ("error" in r) throw new Error(r.error);
+    const w = r.doc.switches[0]!;
+    expect(w.track).toBe(r.ids[1]);
+    expect(w.pin!.s).toBe(w.s);
+    // Where the build puts it (the split line's sampled centre stops short of its end, so not measured from there).
+    const built = e.build(r.doc, null)!.switches[0]!.pin!;
+    expect(apart([built.x, built.y], was)).toBeLessThan(0.5);
   });
 });

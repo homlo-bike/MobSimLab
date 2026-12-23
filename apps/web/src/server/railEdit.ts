@@ -759,7 +759,8 @@ export async function railwayChange(
     } else doc = structuredClone(railway);
     // The switches pinned where they are now, before the change: a change to a track's curves (its mode, a
     // radius, a point) then leaves the switches on it where they were (switchPins.ts).
-    if (needsPins(doc)) doc = pinSwitches(doc, e.build(doc, null));
+    // From the same build as the tool's findings (terrain heights, streets), as the editor builds it.
+    if (needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
     const before = railway;
     const local = (ll: LonLat): [number, number] => e.toLocal(doc.origin, ll);
     const station = (id: number): Station => {
@@ -1559,6 +1560,9 @@ export async function railwayChange(
     }
     doc = rememberIds(before, doc);
     const { view, terrain } = await buildIt(e, doc, heights);
+    // Switches the change placed or moved pinned where they were built, and pinned ones at the chainage a
+    // reshaped track gives them now, so the saved chainages match the build.
+    doc = pinSwitches(doc, view);
     // A line's stops checked as the tool checks each stop picked: whether trains can get from one to the next.
     const changed = typeof made === "string" ? doc.lines?.find((l) => l.id === made) : undefined;
     const out = done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);

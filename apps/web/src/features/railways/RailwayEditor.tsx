@@ -308,8 +308,9 @@ export function RailwayEditor({
         return;
       const pinned = pinSwitches(now, v);
       if (pinned === now) return;
-      keepQuiet(pinned);
       setDoc(pinned);
+      // What `setDoc` keeps (it may give the ids anew) is what is not saved for this alone.
+      if (latestRef.current?.doc) keepQuiet(latestRef.current.doc);
     },
     [latestRef, holding, keepQuiet, setDoc],
   );
