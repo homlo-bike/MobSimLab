@@ -1,17 +1,17 @@
 {
   "network": {
     "kind": "files",
-    "topology": "<425791 chars d62e1589717d7dff>",
+    "topology": "<425791 chars of JSON d62e1589717d7dff>",
     "topologyName": "railway.json",
-    "lines": "<2853 chars 290fa682b1ede9b3>",
+    "lines": "<2853 chars of JSON 290fa682b1ede9b3>",
     "linesName": "service-lines.json"
   },
   "params": { "delayed_share": 0.3, "primary_delay_mean_s": 120, "primary_delay_max_s": 600 },
   "plan": {
     "mode": "date",
-    "day_types": "<object 7fefff3a6120a0de>",
-    "periods": "<array 359c6ff22854274e>",
-    "fixed_per_year": "<object 76075801d723a511>",
+    "day_types": "<object 6844a5abf9791bce>",
+    "periods": "<array 331405da361db26a>",
+    "fixed_per_year": "<object e8522d49500ada95>",
     "currency": "SYP",
     "weather": "<object f10f1648f9b81bed>"
   },

@@ -58,8 +58,18 @@ const hash = (b: string | Uint8Array) =>
         .slice(0, 16);
 
 /**
+ * Purpose: a number as the pins compare it: to 9 significant digits. Node versions may compute `Math.pow` and the
+ * like a last bit apart (Node 24 against Node 22), which no move of code causes and no table shows.
+ */
+const rounded = (x: number) => (Number.isInteger(x) || !Number.isFinite(x) ? x : Number(x.toPrecision(9)));
+
+/** Purpose: JSON text with its numbers rounded as `rounded` does. */
+const roundedJson = (v: unknown) =>
+  JSON.stringify(v, (_k, x: unknown) => (typeof x === "number" ? rounded(x) : x));
+
+/**
  * Purpose: a stable fingerprint of a build's output: the outline of its first levels, below that a hash; texts and
- * bytes by hash, a zip by its files' hashes.
+ * bytes by hash, a zip by its files' hashes. Numbers are rounded (`rounded`), also in texts that are JSON.
  */
 export function fingerprint(v: unknown, depth = 0): unknown {
   if (v instanceof Uint8Array) {
@@ -75,9 +85,19 @@ export function fingerprint(v: unknown, depth = 0): unknown {
       );
     return `<${b.length} bytes ${hash(b)}>`;
   }
-  if (typeof v === "string") return v.length > 120 ? `<${v.length} chars ${hash(v)}>` : v;
+  if (typeof v === "string") {
+    if (v.length <= 120) return v;
+    if (/^\s*[[{]/.test(v))
+      try {
+        return `<${v.length} chars of JSON ${hash(roundedJson(JSON.parse(v)))}>`;
+      } catch {
+        // Not JSON after all: hashed as text below.
+      }
+    return `<${v.length} chars ${hash(v)}>`;
+  }
+  if (typeof v === "number") return rounded(v);
   if (v && typeof v === "object" && depth >= 2)
-    return `<${Array.isArray(v) ? "array" : "object"} ${hash(JSON.stringify(v))}>`;
+    return `<${Array.isArray(v) ? "array" : "object"} ${hash(roundedJson(v))}>`;
   if (Array.isArray(v)) return v.map((x) => fingerprint(x, depth + 1));
   if (v && typeof v === "object")
     return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fingerprint(x, depth + 1)]));

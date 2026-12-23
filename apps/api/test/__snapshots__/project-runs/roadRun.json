@@ -2,8 +2,8 @@
   "params": { "from_s": 25200, "to_s": 32400, "warmup_s": 1800, "seed": 1 },
   "scenario": {
     "driving_side": "right",
-    "lines": "<array 708846ef69acf098>",
-    "depots": "<array 8e3553c574e02fc9>",
+    "lines": "<array df198982890b47c7>",
+    "depots": "<array 1d765ae1fb785c2a>",
     "streets": "<array 4f53cda18c2baa0c>",
     "junctions": "<array 4f53cda18c2baa0c>",
     "traffic": "<object d8cb9da273833a35>",
