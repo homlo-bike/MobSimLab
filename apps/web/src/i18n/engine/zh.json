@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "没有这种类型的结果",
   "api.projects.nobody_with_email": "尚无使用该已验证电子邮件的用户登录过此 MobSimLab；对方需要先使用能验证电子邮件地址的服务提供方登录一次",
   "api.projects.not_archived": "项目未归档",
+  "api.projects.duplicate_running": "已在创建此项目的副本；完成后会显示在你的项目中",
   "api.projects.nothing_saved": "未保存任何内容",
   "api.projects.only_members_see_who_access": "只有成员才能看到谁有访问权限",
   "api.projects.owner_cannot_removed": "所有者不能被移除",

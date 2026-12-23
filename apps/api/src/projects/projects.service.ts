@@ -464,6 +464,14 @@ export class ProjectsService {
     const newId = await this.db.transaction().execute(async (tx) => {
       const { row, viaPublic } = await this.load(actor, id, "read", tx);
       if (viaPublic) throw new ForbiddenException("public projects are read-only; ask the owner for access");
+      // One copy of a project per person at a time. Copying a large project (Syria: its map data imports) takes
+      // longer than a reverse proxy waits, so the page got a 504 while the copy went on, and the second click made a
+      // second copy. Held until the transaction ends.
+      const { rows: free } = await sql<{ ok: boolean }>`
+        SELECT pg_try_advisory_xact_lock(hashtext(${`project-duplicate:${actor.userId}:${id}`})) AS ok`.execute(
+        tx,
+      );
+      if (!free[0]?.ok) throw new ConflictException(DUPLICATE_RUNNING);
       const copyName = name ?? `${row.name} (copy)`.slice(0, 200);
       // The area's polygons come along, and the imports below.
       const area = await tx
@@ -945,7 +953,10 @@ export class ProjectsService {
       )
       .select("me.role as my_role")
       .where("p.id", "=", id);
-    if (lock) q = q.forUpdate("p");
+    // FOR NO KEY UPDATE, not FOR UPDATE: it still serialises changes to one project, but does not wait for rows that
+    // only point at it (a copy being made inserts rows that reference the project and holds a key-share lock on it
+    // until the copy is done; FOR UPDATE stalled every save to the project for the copy's 1-2 minutes).
+    if (lock) q = q.forNoKeyUpdate("p");
     const row = await q.executeTakeFirst();
     if (!row) throw new NotFoundException("project not found");
     const viaPublic = !row.my_role && row.visibility === "public";
@@ -1064,6 +1075,10 @@ const IMPORT_TABLES = [
  * Purpose: copy a project's finished map data imports, with the rows each brought, to another project.
  * Output: per import, its id, the copy's id and its kind.
  */
+/** The answer to a second copy of the same project while the first is still being made (API_MESSAGES). */
+export const DUPLICATE_RUNNING =
+  "a copy of this project is already being made; it shows in your projects when it is done";
+
 async function copyImports(tx: Database, from: string, to: string): Promise<[string, string, string][]> {
   const { rows: imports } = await sql<{ id: string; kind: string }>`
     SELECT id::text AS id, kind FROM geo.import WHERE project_id = ${from}::uuid AND status = 'done'

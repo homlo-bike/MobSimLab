@@ -441,4 +441,34 @@ describe("projects service", () => {
     // Without an agent the answer is empty before any access check, even for a project the caller cannot read.
     expect(await projects.agentProposals(actor("carol"), pid)).toEqual([]);
   });
+
+  it("refuses a second copy while one is being made, and edits to the project do not wait for the copy", async () => {
+    const src = (await projects.create(alice(), { name: "Copied slowly" })).id;
+    // Stand in for a copy that is still running: its lock, and the key-share lock its rows that point at the
+    // project hold until it commits.
+    const other = await db.superuser();
+    try {
+      await other.query("BEGIN");
+      await other.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
+        `project-duplicate:${users.alice!.id}:${src}`,
+      ]);
+      await other.query("SELECT id FROM project.project WHERE id = $1 FOR KEY SHARE", [src]);
+      expect(await status(projects.duplicate(alice(), src))).toBe(409);
+      // Another person's copy is theirs to make.
+      await projects.addMember(alice(), src, "bob@example.org", "editor");
+      const bobs = await projects.duplicate(bob(), src);
+      expect(bobs.name).toBe("Copied slowly (copy)");
+      // A rename locks the project row; it used to wait until the copy committed.
+      const renamed = await Promise.race([
+        projects.update(alice(), src, { name: "Renamed meanwhile" }).then((p) => p.name),
+        new Promise<string>((resolve) => setTimeout(() => resolve("still waiting"), 5_000)),
+      ]);
+      expect(renamed).toBe("Renamed meanwhile");
+      await other.query("COMMIT");
+    } finally {
+      await other.end();
+    }
+    // Once the first copy is done, the next one goes through.
+    expect((await projects.duplicate(alice(), src)).name).toBe("Renamed meanwhile (copy)");
+  });
 });

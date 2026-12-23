@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "এমন ধরনের কোনো ফলাফল নেই",
   "api.projects.nobody_with_email": "যাচাইকৃত সেই ই-মেইল দিয়ে এখনো কেউ এই MobSimLab-এ সাইন-ইন করেননি; তাঁকে একবার এমন প্রদানকারী দিয়ে সাইন-ইন করতে হবে যা ই-মেইল ঠিকানা যাচাই করে",
   "api.projects.not_archived": "প্রকল্পটি আর্কাইভ করা নয়",
+  "api.projects.duplicate_running": "এই প্রকল্পের একটি অনুলিপি ইতিমধ্যে তৈরি হচ্ছে; শেষ হলে এটি আপনার প্রকল্পগুলিতে দেখাবে",
   "api.projects.nothing_saved": "কিছু সংরক্ষিত হয়নি",
   "api.projects.only_members_see_who_access": "কার প্রবেশাধিকার আছে তা শুধু সদস্যরা দেখতে পান",
   "api.projects.owner_cannot_removed": "মালিককে সরানো যায় না",

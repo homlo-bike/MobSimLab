@@ -4,7 +4,7 @@ import { areaEstimator, projectAreaApi } from "../features/area/api";
 import { setPluginRuntime } from "../plugins/code/context";
 import type { PluginLimits } from "../plugins/code/runtime";
 import type { ProjectPlugin } from "../plugins/registry";
-import { backgroundHeaders, get, send } from "../session/api";
+import { backgroundHeaders, get, proxyGaveUp, send } from "../session/api";
 import { projectRuns } from "../features/capacity/server";
 import { projectComments } from "../features/comments/api";
 import { commentNoticesApi } from "../features/comments/notices";
@@ -18,9 +18,13 @@ import { projectGeodata } from "../features/geodata/api";
 import { projectCalendarRuns } from "../features/calendar-run/api";
 import { projectSimulations } from "../features/sim-lab/api";
 import { type DrawingKind, loadDrawings, saveDrawing } from "./drawings";
-import { withApiMsg } from "../i18n/engine";
+import { errorWithMsg, withApiMsg } from "../i18n/engine";
 import { FETCHED_IDS, type FetchedId, type SavedDataId, type SavedDataRow } from "../workspace/savedFiles";
 import { fitMslab, type MslabLimits, MslabTooLarge } from "./fitMslab";
+
+/** English text of `api.projects.duplicate_running` (apps/api/src/i18n/messages.ts). */
+const DUPLICATE_RUNNING =
+  "a copy of this project is already being made; it shows in your projects when it is done";
 
 export type ProjectRole = "owner" | "editor" | "commenter" | "viewer";
 
@@ -165,9 +169,16 @@ export function projectsApi(csrf: string) {
       send<{ project: Project }>("POST", base, csrf, body).then((r) => r.project),
     update: (id: string, body: Partial<Pick<Project, "name" | "description" | "areaName" | "modes">>) =>
       send<{ project: Project }>("PATCH", one(id), csrf, body).then((r) => r.project),
+    // Copying a large project can outlast the reverse proxy: the page then gets a 504 while the server goes on, and
+    // the copy shows in the list (live feed) when it is done. Said so, rather than a bare 504 that invites a retry.
     duplicate: (id: string, name?: string) =>
       send<{ project: Project }>("POST", `${one(id)}/duplicate`, csrf, name ? { name } : {}).then(
         (r) => r.project,
+        (e: unknown) => {
+          throw proxyGaveUp(e)
+            ? errorWithMsg(DUPLICATE_RUNNING, { key: "api.projects.duplicate_running" })
+            : e;
+        },
       ),
     archive: (id: string, archived: boolean) =>
       send<{ project: Project }>("POST", `${one(id)}/${archived ? "archive" : "unarchive"}`, csrf).then(

@@ -110,6 +110,7 @@
   "api.projects.no_such_kind_result": "असा निकाल प्रकार नाही",
   "api.projects.nobody_with_email": "त्या सत्यापित ई-मेलसह कोणीही अजून या MobSimLab मध्ये साइन इन केलेले नाही; त्यांनी ई-मेल पत्ते सत्यापित करणाऱ्या प्रदात्याने एकदा साइन इन करणे आवश्यक आहे",
   "api.projects.not_archived": "प्रकल्प संग्रहित नाही",
+  "api.projects.duplicate_running": "या प्रकल्पाची प्रत आधीच तयार होत आहे; पूर्ण झाल्यावर ती तुमच्या प्रकल्पांमध्ये दिसेल",
   "api.projects.nothing_saved": "काहीही जतन केले नाही",
   "api.projects.only_members_see_who_access": "कोणाला प्रवेश आहे हे फक्त सदस्य पाहू शकतात",
   "api.projects.owner_cannot_removed": "मालकाला काढता येत नाही",
