@@ -1,5 +1,41 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ToolSlots } from "../src/agents/tool-slots";
+import { QUICK_READS, ToolSlots } from "../src/agents/tool-slots";
+
+describe("the quick reads' line", () => {
+  // The tool list as agents see it, pinned by agentToolsContract.test.ts.
+  const tools = (
+    JSON.parse(readFileSync(join(__dirname, "__snapshots__/agent-tools-contract.json"), "utf8")) as {
+      tools: { name: string; annotations?: { readOnlyHint?: boolean } }[];
+    }
+  ).tools;
+
+  it("takes only tools that exist and are read-only", () => {
+    const readOnly = new Set(tools.filter((t) => t.annotations?.readOnlyHint === true).map((t) => t.name));
+    expect([...QUICK_READS].filter((n) => !readOnly.has(n))).toEqual([]);
+  });
+
+  it("leaves exports, analyses, maps and the bundle's reads in the main line", () => {
+    const heavy = tools
+      .map((t) => t.name)
+      .filter((n) =>
+        /^(export_|benchmark_|view_map|write_report|plan_journey|accessibility_|coverage_|run_plugin_)/.test(
+          n,
+        ),
+      );
+    expect(heavy.length).toBeGreaterThan(5);
+    for (const n of [
+      ...heavy,
+      "read_schematic",
+      "read_depots",
+      "read_fleet",
+      "get_appraisal",
+      "get_cost_tables",
+    ])
+      expect(QUICK_READS.has(n)).toBe(false);
+  });
+});
 
 describe("ToolSlots", () => {
   it("runs at most its size at once, the others in order", async () => {

@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
 /**
- * How many agent tool calls that change things the API runs at once, for every agent together. Each call may read
+ * How many agent tool calls the API runs at once in the main line (every tool but the quick reads), for every agent together. Each call may read
  * the database many times and build a railway on the API's own thread, so a few agents at work could take every
  * database connection and the API's time, and the pages people have open waited behind them (Webtop, 18 Dec: one
  * join_rail_track_ends call ran 195 s with 517 queries, and the page did not load). Calls above the limit wait.
@@ -9,10 +9,38 @@ import { AsyncLocalStorage } from "node:async_hooks";
 export const AGENT_TOOL_SLOTS = 2;
 
 /**
- * How many read-only agent tool calls run at once, in a line of their own: a quick read no longer waits behind
+ * How many quick reads (QUICK_READS) run at once, in a line of their own: a quick read no longer waits behind
  * another agent's build (Webtop, 23 Dec: with eight agents, get_project took 2.9 s on average and up to minutes).
  */
 export const AGENT_READ_SLOTS = 3;
+
+/**
+ * Read-only tools that only read a few database rows: they take the quick line. Read-only is not enough: exports,
+ * analyses, maps and anything that runs the project runs bundle can take as long as a build, so they stay in the
+ * main line and its two slots. A name here must be a read-only tool (test/tool-slots.test.ts checks).
+ */
+export const QUICK_READS: ReadonlySet<string> = new Set([
+  "get_project",
+  "get_project_area",
+  "get_map_data_status",
+  "get_run_status",
+  "get_scenario",
+  "get_assumptions",
+  "get_value_history",
+  "list_comments",
+  "list_new_comments",
+  "list_plugin_calculations",
+  "list_population_layers",
+  "list_project_plugins",
+  "list_projects",
+  "list_run_files",
+  "list_runs",
+  "list_scenarios",
+  "read_project_data",
+  "read_story",
+  "read_signal_corridors",
+  "read_other_project_layers",
+]);
 
 /** Tools that mostly wait (for runs, for chat messages) and so take no turn. */
 export const WAITING_TOOLS = new Set(["wait_for_run", "read_chat_messages"]);
@@ -95,8 +123,8 @@ export class ToolSlots {
   }
 }
 
-/** The instance's line of agent tool calls that change things. */
+/** The instance's main line of agent tool calls: every tool but the quick reads. */
 export const agentToolSlots = new ToolSlots();
 
-/** The instance's line of read-only agent tool calls. */
+/** The instance's line of quick reads (QUICK_READS). */
 export const agentReadSlots = new ToolSlots(AGENT_READ_SLOTS);
