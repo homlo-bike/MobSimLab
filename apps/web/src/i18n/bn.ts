@@ -190,6 +190,8 @@ export const bn: Messages = {
   "home.emptyCreate": "লাইন আঁকা ও পরীক্ষা শুরু করতে একটি প্রকল্প তৈরি করুন।",
   "home.emptyViewer": "আপনার সাথে শেয়ার করা প্রকল্প এখানে দেখা যাবে।",
   "home.duplicated": "একটি অনুলিপি তৈরি হয়েছে: {name}",
+  "home.copying": "{name} অনুলিপি করা হচ্ছে…",
+  "home.copyFailed": "{name} অনুলিপি করা যায়নি: {reason}",
   "home.archivedNotice": "{name} আর্কাইভ করা হয়েছে। আর্কাইভ করা-তে খুঁজুন।",
   "home.deletedNotice": "{name} রিসাইকেল বিনে সরানো হয়েছে।",
 

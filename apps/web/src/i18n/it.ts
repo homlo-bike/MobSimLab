@@ -189,6 +189,8 @@ export const it: Messages = {
   "home.emptyCreate": "Crea un progetto per iniziare a disegnare linee e verificarle.",
   "home.emptyViewer": "I progetti condivisi con te appariranno qui.",
   "home.duplicated": "Copia creata: {name}",
+  "home.copying": "Copia di {name} in corso…",
+  "home.copyFailed": "Impossibile copiare {name}: {reason}",
   "home.archivedNotice": "{name} archiviato. Lo trovi in Archiviati.",
   "home.deletedNotice": "{name} spostato nel cestino.",
 

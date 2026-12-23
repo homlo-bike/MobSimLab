@@ -189,6 +189,8 @@ export const zu: Messages = {
   "home.emptyCreate": "Dala iphrojekthi ukuze uqale ukudweba imigqa futhi uyihlole.",
   "home.emptyViewer": "Amaphrojekthi abelwe wena azovela lapha.",
   "home.duplicated": "Kwenziwe ikhophi: {name}",
+  "home.copying": "Kukopishwa i-{name}…",
+  "home.copyFailed": "Akukwazekanga ukukopisha i-{name}: {reason}",
   "home.archivedNotice":
     "I-{name} igcinwe kungobo yomlando. Yithole ngaphansi kokuthi Kugcinwe kungobo yomlando.",
   "home.deletedNotice": "I-{name} iyiswe kumgqomo.",

@@ -186,6 +186,8 @@ export const ar: Messages = {
   "home.emptyCreate": "أنشئ مشروعًا لتبدأ برسم الخطوط واختبارها.",
   "home.emptyViewer": "ستظهر هنا المشاريع المشتركة معك.",
   "home.duplicated": "تم إنشاء نسخة: {name}",
+  "home.copying": "جارٍ نسخ {name}…",
+  "home.copyFailed": "تعذّر نسخ {name}: {reason}",
   "home.archivedNotice": "تمت أرشفة {name}. تجده ضمن المؤرشفة.",
   "home.deletedNotice": "تم نقل {name} إلى سلة المهملات.",
 

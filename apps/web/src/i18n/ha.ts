@@ -189,6 +189,8 @@ export const ha: Messages = {
   "home.emptyCreate": "Ƙirƙiri aiki don fara zana layuka da gwada su.",
   "home.emptyViewer": "Ayyukan da aka raba da kai za su bayyana a nan.",
   "home.duplicated": "An yi kwafi: {name}",
+  "home.copying": "Ana kwafin {name}…",
+  "home.copyFailed": "An kasa kwafin {name}: {reason}",
   "home.archivedNotice": "An ajiye {name}. Nemo shi ƙarƙashin An ajiye.",
   "home.deletedNotice": "An mayar da {name} cikin kwandon shara.",
 

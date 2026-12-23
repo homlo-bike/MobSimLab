@@ -43,6 +43,20 @@
       "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ]
   },
+  "weightEmpty": {
+    "value": 142.9,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 5 catalogue commuter and regional trains with the same kind of power supply (Siemens Class 717 (6-car) 1.68, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 1.60, CAF Class 331/1 (4-car) 1.66, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 1.90, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 2.01) times this vehicle's 80.7 m; the range uses the lowest and highest of them.",
+    "low": 129.4,
+    "central": 142.9,
+    "high": 162.6,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 780,
     "unit": "mm",
@@ -120,6 +134,20 @@
     "high": 57.7,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 160,
     "unit": "km/h",
@@ -137,6 +165,20 @@
     "sources": [
       "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.93,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 15 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.8, Siemens Class 717 (6-car) 0.85, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.96, Alstom Coradia LINT 41 (erixx (2-car)) 0.6, CAF Class 195/0 (2-car) 0.83, CAF Class 195/1 (3-car) 0.83, CAF Class 331/1 (4-car) 1.3, CRRC CRH6A (8-car (4M4T)) 0.65, Siemens Class 185 (3-car) 0.49, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 1.1, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 1.1, Siemens Mireo Plus H (2-car) 1.1, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 1.1, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 1.1, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 1.1); the range is the lowest and highest of them.",
+    "low": 0.49,
+    "central": 0.93,
+    "high": 1.3,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead-dc",
@@ -165,6 +207,19 @@
       "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ]
   },
+  "costRecords": [
+    {
+      "item": "58 FLIRT EMUs for NS (33 three-car, 25 four-car)",
+      "value": 280000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Netherlands",
+      "note": "About EUR 280 million for the whole April 2015 order of 58 trains, mixed 3- and 4-car; not per train. Trade press; host blocked by proxy, value read in search extract (Global Railway Review reports the same order).",
+      "sources": [
+        "railway-pro-dutch-state-railways-signs-eur-280-milli"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Nederlandse Spoorwegen",
     "primary": "#FFFFFF",

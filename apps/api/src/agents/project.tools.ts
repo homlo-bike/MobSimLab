@@ -6,6 +6,7 @@ import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
 import { ConflictException } from "@nestjs/common";
 import { DRAWING_KINDS, MAX_DRAWING_BYTES, type DrawingKind } from "../projects/drawings";
+import { savedByName } from "../projects/drawing-rows";
 import { savedSince, type ProjectActor, type ProjectsService } from "../projects/projects.service";
 import type { ExportedFile, ProjectRunsService, StreetLineAsk } from "../simulation/project-runs";
 import type { MslabService } from "../mslab/mslab.service";
@@ -374,7 +375,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           schema_version: x.schemaVersion,
           bytes: x.bytes,
           updated_at: x.updatedAt,
-          updated_by: x.updatedBy?.displayName ?? null,
+          updated_by: savedByName(x.updatedBy),
           ...proposalAbout(x, proposes),
         })),
         parts_never_saved: drawingKinds.filter((k) => !drawings.some((x) => x.kind === k)),
@@ -489,7 +490,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           version: got.version,
           schema_version: got.schemaVersion,
           updated_at: got.updatedAt,
-          updated_by: got.updatedBy?.displayName ?? null,
+          updated_by: savedByName(got.updatedBy),
           ...proposalAbout(got, agentAccess(a.project_id) === "propose"),
           ...(a.path?.length ? { path: a.path } : {}),
         };
@@ -562,7 +563,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
             got?.proposal
               ? staleBaseText(a.kind, a.base_version, savedSince(got))!
               : got
-                ? `${a.kind} is at version ${got.version}, saved ${got.updatedAt} by ${got.updatedBy?.displayName ?? "someone"}, not ${a.base_version ?? "never saved"}; read it again with read_project_data and redo the change with base_version ${got.version}`
+                ? `${a.kind} is at version ${got.version}, saved ${got.updatedAt} by ${savedByName(got.updatedBy) ?? "someone"}, not ${a.base_version ?? "never saved"}; read it again with read_project_data and redo the change with base_version ${got.version}`
                 : `the project has never saved ${a.kind}; pass base_version null`,
           );
         let next: unknown;

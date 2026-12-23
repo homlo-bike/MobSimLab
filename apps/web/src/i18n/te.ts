@@ -190,6 +190,8 @@ export const te: Messages = {
   "home.emptyCreate": "మార్గాలు గీయడం మరియు వాటిని పరీక్షించడం ప్రారంభించడానికి ఒక ప్రాజెక్టు సృష్టించండి.",
   "home.emptyViewer": "మీతో పంచుకున్న ప్రాజెక్టులు ఇక్కడ కనిపిస్తాయి.",
   "home.duplicated": "కాపీ సృష్టించబడింది: {name}",
+  "home.copying": "{name} కాపీ అవుతోంది…",
+  "home.copyFailed": "{name} కాపీ చేయలేకపోయాం: {reason}",
   "home.archivedNotice": "{name} ఆర్కైవ్ చేయబడింది. దాన్ని ఆర్కైవ్ చేసినవిలో కనుగొనండి.",
   "home.deletedNotice": "{name} చెత్తబుట్టకు తరలించబడింది.",
 

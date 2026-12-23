@@ -59,4 +59,20 @@ describe("check_railway in parts (#O92)", () => {
     const missing = railwayCheckPiece({ ...checks, streets: "offline" }, { parts: ["findings"] });
     expect(missing.streets).toBe("checked without some streets, so level crossings may be missing: offline");
   });
+
+  it("gives where the findings' piece is when they were read in pieces", () => {
+    const paged: RailwayChecked = { ...checks, findings_page: { total: 3543, from: 1000, next_from: 2000 } };
+    expect(railwayCheckPiece(paged, { parts: ["findings"] })).toEqual({
+      railway: checks.summary,
+      findings: checks.findings,
+      findings_total: 3543,
+      findings_from: 1000,
+      findings_next_from: 2000,
+    });
+    expect(railwayCheckPiece({ ...checks, version: 2834 }, { parts: ["findings"] })).toMatchObject({
+      railway_version: 2834,
+    });
+    const end: RailwayChecked = { ...checks, findings_page: { total: 3543, from: 3000 } };
+    expect(railwayCheckPiece(end, { parts: ["findings"] })).not.toHaveProperty("findings_next_from");
+  });
 });

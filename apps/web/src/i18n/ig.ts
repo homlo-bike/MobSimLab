@@ -190,6 +190,8 @@ export const ig: Messages = {
   "home.emptyCreate": "Mepụta ọrụ ka ịmalite ise ahịrị ma nwalee ha.",
   "home.emptyViewer": "Ọrụ ekeresoro gị ga-apụta ebe a.",
   "home.duplicated": "E mere otu oyiri: {name}",
+  "home.copying": "Na-eme mbipụta {name}…",
+  "home.copyFailed": "Enweghị ike ime mbipụta {name}: {reason}",
   "home.archivedNotice": "E debere {name} n'ebe nchekwa. Chọta ya n'okpuru Edebere n'ebe nchekwa.",
   "home.deletedNotice": "E bugara {name} n'ime ihe mkpofu.",
 
