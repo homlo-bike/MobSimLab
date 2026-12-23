@@ -204,6 +204,21 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-class-399.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to Stadler Rail Valencia's side view of the Sheffield-Rotherham tram-train (APPLRG presentation, May 2016), body 37.2 m. Distinguishing features drawn: the three-section Citylink, Bo'2'2'Bo', with a doorless centre section on two trailer trucks; the raked Sheffield cab with one tall cab side pane at both ends and the crew door at cab B (with a horizontally divided window) as on this side of the view; on each end section two low double doors at the same 425 mm floor, a window with a small destination display over it between them, two windows over the motor truck (the inner one a top-opening hopper) and a narrow window beside the bellows; five windows on the centre section, hoppers in the outer two; a dual-voltage (750 V DC / 25 kV AC) roof with flat equipment covers and no diesel, and one folded pantograph at the A end of the centre section. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Seven bidirectional dual-voltage tram-trains (399201–399207) ordered from Vossloh in 2013 for the Sheffield–Rotherham pilot; in service since 2017. 750 V DC on Supertram and 25 kV 50 Hz AC for Network Rail lines (only 750 V DC in use so far). Seats 96 plus 8 folding; 140 standing at 4 pers/m2. Service speed 100 km/h, design speed 110 km/h. Tare weight approx. 66 t. Low-floor share over 70 %, entrance height 425 mm. Traction power 6 x 145 kW per Wikipedia.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

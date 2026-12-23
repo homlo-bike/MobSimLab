@@ -17,13 +17,14 @@
     "BVG (Berliner Verkehrsbetriebe)"
   ],
   "length": {
-    "value": 40,
+    "value": 40.55,
     "unit": "m",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-flexity-berlin"
-    ]
+      "bombardier-transport-flexity-berlin-deutschland-data-sheet-10"
+    ],
+    "rationale": "Overall length over the bumpers from the side elevation's dimension chain (7.100 + 0.700 + 5.150 + 0.700 + 4.050 + 0.700 + 3.750 + 0.700 + 4.050 + 0.700 + 5.150 + 0.700 + 7.100 = 40.550 m). The 40 m in the data table is the length over the body end walls; the bumpers stand 0.275 m proud at each end."
   },
   "width": {
     "value": 2.4,
@@ -186,6 +187,21 @@
     "url": "https://en.wikipedia.org/wiki/Flexity_Berlin",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the dimensioned side elevation in Bombardier's FLEXITY Berlin data sheet (10332/LRV/09-2008/de), which shows the 40 m bidirectional car, over the bumpers 40.55 m (the catalogue length now uses that, cited). Distinguishing features drawn: seven modules (7.10, 5.15, 4.05, 3.75, 4.05, 5.15, 7.10 m with 0.70 m joints), trucks under modules 1, 3, 5 and 7 only, with the boxy wheel-arch skirt panels either side of each truck, modules 2, 4 and 6 hanging between them; the flat-fronted Berlin cab with a raked windscreen, low bumper strip and sloping cab roof at both ends; five double doors per side (modules 1, 2, 4, 6, 7), each leaf with an upper and a lower pane; square windows with a top light, two per truck module; the single-arm pantograph on module 5, drawn folded flat because the catalogue height (3.45 m) is the roof height. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Seven-module 100% low-floor tram, bidirectional version (ZR); the unidirectional GT8-08 has 88 seats/151 standing and 50.1 t. Capacity total is seated + standing (75 + 165); standing density not stated. Traction power 12 x 50 kW = 600 kW. 600 V DC in Berlin (750 V DC at Strausberg). Bogie/module layout, doors per side, minimum curve radius, acceleration and deceleration not found.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

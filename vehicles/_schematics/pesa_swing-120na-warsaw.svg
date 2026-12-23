@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30120 3400">
+<title>PESA Swing 120Na (Warsaw)</title>
+<g transform="translate(0 3400)">
+<defs><clipPath id="pesa_swing-120na-warsaw-s0"><path d="M120,-3300 L40,-3220 L0,-3050 L0,-300 L60,-200 L5620,-200 L5620,-3300 Z"/></clipPath><clipPath id="pesa_swing-120na-warsaw-s1"><path d="M6120,-3300 L6120,-200 L12560,-200 L12560,-3300 Z"/></clipPath><clipPath id="pesa_swing-120na-warsaw-s2"><path d="M13060,-3300 L13060,-200 L16930,-200 L16930,-3300 Z"/></clipPath><clipPath id="pesa_swing-120na-warsaw-s3"><path d="M17430,-3300 L17430,-200 L23860,-200 L23860,-3300 Z"/></clipPath><clipPath id="pesa_swing-120na-warsaw-s4"><path d="M24360,-3300 L24360,-200 L29860,-200 L30120,-230 L30120,-900 L30060,-1000 L29990,-1300 L29700,-3030 L29560,-3200 L29220,-3285 L28920,-3300 Z"/></clipPath></defs>
+<circle cx="2475.0" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4275.0" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="14000.0" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="15800.0" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="25285.0" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="27085.0" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="5620" y="-3220" width="500" height="2960" fill="#444444"/>
+<path d="M5695,-3220V-260M5795,-3220V-260M5895,-3220V-260M5995,-3220V-260M6095,-3220V-260" stroke="#222222" stroke-width="18"/>
+<rect x="12560" y="-3220" width="500" height="2960" fill="#444444"/>
+<path d="M12635,-3220V-260M12735,-3220V-260M12835,-3220V-260M12935,-3220V-260M13035,-3220V-260" stroke="#222222" stroke-width="18"/>
+<rect x="16930" y="-3220" width="500" height="2960" fill="#444444"/>
+<path d="M17005,-3220V-260M17105,-3220V-260M17205,-3220V-260M17305,-3220V-260M17405,-3220V-260" stroke="#222222" stroke-width="18"/>
+<rect x="23860" y="-3220" width="500" height="2960" fill="#444444"/>
+<path d="M23935,-3220V-260M24035,-3220V-260M24135,-3220V-260M24235,-3220V-260M24335,-3220V-260" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#pesa_swing-120na-warsaw-s0)">
+<rect x="0" y="-3400" width="5630" height="3400" class="line-colour" fill="#e7e9ec"/>
+</g>
+<rect x="1330" y="-2480" width="1970" height="1240" rx="50" fill="#1f2a36"/>
+<rect x="3360" y="-2480" width="1940" height="1240" rx="50" fill="#1f2a36"/>
+<rect x="330" y="-2700" width="900" height="2350" fill="#3a4656"/>
+<rect x="350" y="-2680" width="860" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="460" y="-2560" width="640" height="2000" rx="50" fill="#1f2a36"/>
+<rect x="330" y="-350" width="900" height="40" fill="#e8b400"/>
+<path d="M2090,-200 L2110,-560 Q2170,-845 2700,-845 L4050,-845 Q4580,-845 4640,-560 L4660,-200 Z" class="line-colour" fill="#e7e9ec" stroke="#1f2933" stroke-width="25"/>
+<path d="M2650,-420H4200M2650,-520H4200M2650,-620H4200M2650,-720H4200" stroke="#1f2933" stroke-width="20"/>
+<path d="M120,-3300 L40,-3220 L0,-3050 L0,-300 L60,-200 L5620,-200 L5620,-3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#pesa_swing-120na-warsaw-s1)">
+<rect x="6110" y="-3400" width="6460" height="3400" class="line-colour" fill="#e7e9ec"/>
+</g>
+<rect x="8230" y="-2480" width="2170" height="1240" rx="50" fill="#1f2a36"/>
+<rect x="6440" y="-2700" width="1700" height="2350" fill="#3a4656"/>
+<rect x="6460" y="-2680" width="830.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6570" y="-2560" width="610.0" height="2000" rx="50" fill="#1f2a36"/>
+<rect x="7290.0" y="-2680" width="830.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="7400.0" y="-2560" width="610.0" height="2000" rx="50" fill="#1f2a36"/>
+<line x1="7290.0" x2="7290.0" y1="-2700" y2="-350" stroke="#111111" stroke-width="25"/>
+<rect x="6440" y="-350" width="1700" height="40" fill="#e8b400"/>
+<rect x="10480" y="-2700" width="1700" height="2350" fill="#3a4656"/>
+<rect x="10500" y="-2680" width="830.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10610" y="-2560" width="610.0" height="2000" rx="50" fill="#1f2a36"/>
+<rect x="11330.0" y="-2680" width="830.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11440.0" y="-2560" width="610.0" height="2000" rx="50" fill="#1f2a36"/>
+<line x1="11330.0" x2="11330.0" y1="-2700" y2="-350" stroke="#111111" stroke-width="25"/>
+<rect x="10480" y="-350" width="1700" height="40" fill="#e8b400"/>
+<path d="M6120,-3300 L6120,-200 L12560,-200 L12560,-3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#pesa_swing-120na-warsaw-s2)">
+<rect x="13050" y="-3400" width="3890" height="3400" class="line-colour" fill="#e7e9ec"/>
+</g>
+<rect x="13140" y="-2480" width="1840" height="1240" rx="50" fill="#1f2a36"/>
+<rect x="15040" y="-2480" width="1740" height="1240" rx="50" fill="#1f2a36"/>
+<path d="M13660,-200 L13680,-560 Q13740,-845 14270,-845 L15530,-845 Q16060,-845 16120,-560 L16140,-200 Z" class="line-colour" fill="#e7e9ec" stroke="#1f2933" stroke-width="25"/>
+<path d="M14220,-420H15680M14220,-520H15680M14220,-620H15680M14220,-720H15680" stroke="#1f2933" stroke-width="20"/>
+<path d="M13060,-3300 L13060,-200 L16930,-200 L16930,-3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#pesa_swing-120na-warsaw-s3)">
+<rect x="17420" y="-3400" width="6450" height="3400" class="line-colour" fill="#e7e9ec"/>
+</g>
+<rect x="19560" y="-2480" width="1890" height="1240" rx="50" fill="#1f2a36"/>
+<rect x="17780" y="-2700" width="1710" height="2350" fill="#3a4656"/>
+<rect x="17800" y="-2680" width="835.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="17910" y="-2560" width="615.0" height="2000" rx="50" fill="#1f2a36"/>
+<rect x="18635.0" y="-2680" width="835.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="18745.0" y="-2560" width="615.0" height="2000" rx="50" fill="#1f2a36"/>
+<line x1="18635.0" x2="18635.0" y1="-2700" y2="-350" stroke="#111111" stroke-width="25"/>
+<rect x="17780" y="-350" width="1710" height="40" fill="#e8b400"/>
+<rect x="21520" y="-2700" width="1700" height="2350" fill="#3a4656"/>
+<rect x="21540" y="-2680" width="830.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="21650" y="-2560" width="610.0" height="2000" rx="50" fill="#1f2a36"/>
+<rect x="22370.0" y="-2680" width="830.0" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="22480.0" y="-2560" width="610.0" height="2000" rx="50" fill="#1f2a36"/>
+<line x1="22370.0" x2="22370.0" y1="-2700" y2="-350" stroke="#111111" stroke-width="25"/>
+<rect x="21520" y="-350" width="1700" height="40" fill="#e8b400"/>
+<path d="M17430,-3300 L17430,-200 L23860,-200 L23860,-3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#pesa_swing-120na-warsaw-s4)">
+<rect x="24350" y="-3400" width="5770" height="3400" class="line-colour" fill="#e7e9ec"/>
+<path d="M28600,-200 L28600,-930 L30060,-1000 L30120,-900 L30120,-200 Z" fill="#1b1b1b"/>
+<path d="M29990,-1300 L29700,-3030 L29400,-3030 L29700,-1320 Z" fill="#1f2a36"/>
+<path d="M28610,-2807 L29360,-2807 L29650,-1390 L28610,-1460 Z" fill="#1f2a36"/>
+<rect x="28970" y="-3020" width="350" height="160" fill="#1f2a36"/>
+</g>
+<rect x="24460" y="-2320" width="1320" height="1080" rx="50" fill="#1f2a36"/>
+<rect x="25840" y="-2320" width="1540" height="1080" rx="50" fill="#1f2a36"/>
+<rect x="27480" y="-2700" width="920" height="2350" fill="#3a4656"/>
+<rect x="27500" y="-2680" width="880" height="2310" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="27610" y="-2560" width="660" height="2000" rx="50" fill="#1f2a36"/>
+<rect x="27480" y="-350" width="920" height="40" fill="#e8b400"/>
+<path d="M24990,-200 L25010,-560 Q25070,-845 25600,-845 L26770,-845 Q27300,-845 27360,-560 L27380,-200 Z" class="line-colour" fill="#e7e9ec" stroke="#1f2933" stroke-width="25"/>
+<path d="M25550,-420H26920M25550,-520H26920M25550,-620H26920M25550,-720H26920" stroke="#1f2933" stroke-width="20"/>
+<path d="M24360,-3300 L24360,-200 L29860,-200 L30120,-230 L30120,-900 L30060,-1000 L29990,-1300 L29700,-3030 L29560,-3200 L29220,-3285 L28920,-3300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="900" y="-3350" width="4000" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="13300" y="-3350" width="2300" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="25000" y="-3350" width="3300" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="16200" y="-3370" width="1100" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M16300,-3370 L17950,-3372 M16300,-3370 L17450,-3376" fill="none" stroke="#222222" stroke-width="50"/>
+</g></svg>

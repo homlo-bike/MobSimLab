@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32370 3535">
+<title>Stadler Variobahn, London Tramlink</title>
+<g transform="translate(0 3535)">
+<defs><clipPath id="stadler_variobahn-london-tramlink-0"><path d="M1252,-3406 L1178,-3517 L994,-3498 L659,-3219 L630,-3079 L589,-2931 L549,-2629 L479,-2338 L438,-2040 L331,-1749 L261,-1451 L221,-1311 L110,-1160 L110,-869 L0,-718 L0,-571 L110,-280 L166,-276 L6260,-276 L6260,-3406 Z"/></clipPath><clipPath id="stadler_variobahn-london-tramlink-1"><path d="M7107,-3406 L13994,-3406 L13994,-276 L7107,-276 Z"/></clipPath><clipPath id="stadler_variobahn-london-tramlink-2"><path d="M14694,-3406 L17713,-3406 L17713,-276 L14694,-276 Z"/></clipPath><clipPath id="stadler_variobahn-london-tramlink-3"><path d="M18413,-3406 L25484,-3406 L25484,-276 L18413,-276 Z"/></clipPath><clipPath id="stadler_variobahn-london-tramlink-4"><path d="M26220,-3406 L31118,-3406 L31192,-3517 L31376,-3498 L31711,-3219 L31740,-3079 L31781,-2931 L31821,-2629 L31891,-2338 L31932,-2040 L32039,-1749 L32109,-1451 L32149,-1311 L32260,-1160 L32260,-869 L32370,-718 L32370,-571 L32260,-280 L32204,-276 L31118,-276 L26220,-276 Z"/></clipPath></defs>
+<circle cx="3462" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3462" cy="-300" r="100" fill="#8a8a8a"/>
+<circle cx="5303" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5303" cy="-300" r="100" fill="#8a8a8a"/>
+<rect x="3535" y="-350" width="1694" height="203" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="15283" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15283" cy="-300" r="100" fill="#8a8a8a"/>
+<circle cx="17124" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="17124" cy="-300" r="100" fill="#8a8a8a"/>
+<rect x="15356" y="-350" width="1694" height="203" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="27141" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="27141" cy="-300" r="100" fill="#8a8a8a"/>
+<circle cx="28908" cy="-300" r="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="28908" cy="-300" r="100" fill="#8a8a8a"/>
+<rect x="27214" y="-350" width="1621" height="203" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="6260" y="-3388" width="847" height="3112" fill="#444444"/>
+<path d="M6320,-3388V-276M6410,-3388V-276M6500,-3388V-276M6590,-3388V-276M6680,-3388V-276M6770,-3388V-276M6860,-3388V-276M6950,-3388V-276M7040,-3388V-276" stroke="#222222" stroke-width="18"/>
+<rect x="13994" y="-3388" width="700" height="3112" fill="#444444"/>
+<path d="M14054,-3388V-276M14144,-3388V-276M14234,-3388V-276M14324,-3388V-276M14414,-3388V-276M14504,-3388V-276M14594,-3388V-276M14684,-3388V-276" stroke="#222222" stroke-width="18"/>
+<rect x="17713" y="-3388" width="700" height="3112" fill="#444444"/>
+<path d="M17773,-3388V-276M17863,-3388V-276M17953,-3388V-276M18043,-3388V-276M18133,-3388V-276M18223,-3388V-276M18313,-3388V-276M18403,-3388V-276" stroke="#222222" stroke-width="18"/>
+<rect x="25484" y="-3388" width="736" height="3112" fill="#444444"/>
+<path d="M25544,-3388V-276M25634,-3388V-276M25724,-3388V-276M25814,-3388V-276M25904,-3388V-276M25994,-3388V-276M26084,-3388V-276M26174,-3388V-276" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#stadler_variobahn-london-tramlink-0)">
+<rect x="0" y="-3535" width="6260" height="3535" class="line-colour" fill="#e7e9ec"/>
+<line x1="0" x2="6260" y1="-2928" y2="-2928" stroke="#1f2933" stroke-width="20"/>
+<line x1="0" x2="6260" y1="-829" y2="-829" stroke="#1f2933" stroke-width="20"/>
+</g>
+<path d="M1252,-3406 L1178,-3517 L994,-3498 L659,-3219 L630,-3079 L589,-2931 L549,-2629 L479,-2338 L438,-2040 L331,-1749 L261,-1451 L221,-1311 L110,-1160 L110,-869 L0,-718 L0,-571 L110,-280 L166,-276 L6260,-276 L6260,-3406 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#stadler_variobahn-london-tramlink-1)">
+<rect x="7107" y="-3535" width="6887" height="3535" class="line-colour" fill="#e7e9ec"/>
+<line x1="7107" x2="13994" y1="-2928" y2="-2928" stroke="#1f2933" stroke-width="20"/>
+<line x1="7107" x2="13994" y1="-829" y2="-829" stroke="#1f2933" stroke-width="20"/>
+</g>
+<path d="M7107,-3406 L13994,-3406 L13994,-276 L7107,-276 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#stadler_variobahn-london-tramlink-2)">
+<rect x="14694" y="-3535" width="3019" height="3535" class="line-colour" fill="#e7e9ec"/>
+<line x1="14694" x2="17713" y1="-2928" y2="-2928" stroke="#1f2933" stroke-width="20"/>
+<line x1="14694" x2="17713" y1="-829" y2="-829" stroke="#1f2933" stroke-width="20"/>
+</g>
+<path d="M14694,-3406 L17713,-3406 L17713,-276 L14694,-276 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#stadler_variobahn-london-tramlink-3)">
+<rect x="18413" y="-3535" width="7071" height="3535" class="line-colour" fill="#e7e9ec"/>
+<line x1="18413" x2="25484" y1="-2928" y2="-2928" stroke="#1f2933" stroke-width="20"/>
+<line x1="18413" x2="25484" y1="-829" y2="-829" stroke="#1f2933" stroke-width="20"/>
+</g>
+<path d="M18413,-3406 L25484,-3406 L25484,-276 L18413,-276 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#stadler_variobahn-london-tramlink-4)">
+<rect x="26220" y="-3535" width="6150" height="3535" class="line-colour" fill="#e7e9ec"/>
+<line x1="26220" x2="32370" y1="-2928" y2="-2928" stroke="#1f2933" stroke-width="20"/>
+<line x1="26220" x2="32370" y1="-829" y2="-829" stroke="#1f2933" stroke-width="20"/>
+</g>
+<path d="M26220,-3406 L31118,-3406 L31192,-3517 L31376,-3498 L31711,-3219 L31740,-3079 L31781,-2931 L31821,-2629 L31891,-2338 L31932,-2040 L32039,-1749 L32109,-1451 L32149,-1311 L32260,-1160 L32260,-869 L32370,-718 L32370,-571 L32260,-280 L32204,-276 L31118,-276 L26220,-276 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#stadler_variobahn-london-tramlink-0)">
+<path d="M1178,-2854 L1178,-1160 L166,-1160 L298,-1381 L387,-1749 L505,-2117 L571,-2486 L633,-2854 Z" fill="#1f2a36"/>
+</g>
+<g clip-path="url(#stadler_variobahn-london-tramlink-4)">
+<path d="M31228,-2854 L31228,-1160 L32204,-1160 L32072,-1381 L31983,-1749 L31865,-2117 L31799,-2486 L31737,-2854 Z" fill="#1f2a36"/>
+</g>
+<line x1="1252" x2="1252" y1="-3406" y2="-276" stroke="#1f2933" stroke-width="20"/>
+<line x1="31155" x2="31155" y1="-3406" y2="-276" stroke="#1f2933" stroke-width="20"/>
+<rect x="1289" y="-2559" width="515" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="1326" y="-2523" width="442" height="1363" fill="#1f2a36"/>
+<rect x="1878" y="-2559" width="921" height="2174" fill="#3a4656"/>
+<rect x="1898" y="-2539" width="881" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1988" y="-2504" width="701" height="1234" fill="#1f2a36"/>
+<rect x="1988" y="-1123" width="701" height="681" fill="#1f2a36"/>
+<rect x="1878" y="-385" width="921" height="40" fill="#e8b400"/>
+<rect x="2836" y="-2559" width="699" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="2872" y="-2523" width="626" height="1363" fill="#1f2a36"/>
+<rect x="3535" y="-2559" width="1621" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="3572" y="-2523" width="1547" height="1363" fill="#1f2a36"/>
+<rect x="5156" y="-2559" width="957" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="5192" y="-2523" width="884" height="1363" fill="#1f2a36"/>
+<rect x="7107" y="-2559" width="1731" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="7144" y="-2523" width="1657" height="1363" fill="#1f2a36"/>
+<rect x="8838" y="-2559" width="1621" height="2174" fill="#3a4656"/>
+<rect x="8858" y="-2539" width="770.5" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="8948" y="-2504" width="590.5" height="1234" fill="#1f2a36"/>
+<rect x="8948" y="-1123" width="590.5" height="681" fill="#1f2a36"/>
+<rect x="9668.5" y="-2539" width="770.5" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9758.5" y="-2504" width="590.5" height="1234" fill="#1f2a36"/>
+<rect x="9758.5" y="-1123" width="590.5" height="681" fill="#1f2a36"/>
+<line x1="9648.5" x2="9648.5" y1="-2559" y2="-385" stroke="#111111" stroke-width="25"/>
+<rect x="8838" y="-385" width="1621" height="40" fill="#e8b400"/>
+<rect x="10459" y="-2559" width="1657" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="10495" y="-2523" width="1584" height="1363" fill="#1f2a36"/>
+<rect x="12116" y="-2559" width="1731" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="12153" y="-2523" width="1657" height="1363" fill="#1f2a36"/>
+<rect x="14841" y="-2559" width="515" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="14878" y="-2523" width="442" height="1363" fill="#1f2a36"/>
+<rect x="15356" y="-2559" width="1694" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="15393" y="-2523" width="1621" height="1363" fill="#1f2a36"/>
+<rect x="17050" y="-2559" width="516" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="17087" y="-2523" width="442" height="1363" fill="#1f2a36"/>
+<rect x="18560" y="-2559" width="1694" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="18597" y="-2523" width="1620" height="1363" fill="#1f2a36"/>
+<rect x="20254" y="-2559" width="1031" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="20291" y="-2523" width="958" height="1363" fill="#1f2a36"/>
+<rect x="21967" y="-2559" width="1620" height="2174" fill="#3a4656"/>
+<rect x="21987" y="-2539" width="770.0" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="22077" y="-2504" width="590.0" height="1234" fill="#1f2a36"/>
+<rect x="22077" y="-1123" width="590.0" height="681" fill="#1f2a36"/>
+<rect x="22797.0" y="-2539" width="770.0" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="22887.0" y="-2504" width="590.0" height="1234" fill="#1f2a36"/>
+<rect x="22887.0" y="-1123" width="590.0" height="681" fill="#1f2a36"/>
+<line x1="22777.0" x2="22777.0" y1="-2559" y2="-385" stroke="#111111" stroke-width="25"/>
+<rect x="21967" y="-385" width="1620" height="40" fill="#e8b400"/>
+<rect x="24231" y="-2559" width="1032" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="24268" y="-2523" width="958" height="1363" fill="#1f2a36"/>
+<rect x="26294" y="-2559" width="920" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="26331" y="-2523" width="847" height="1363" fill="#1f2a36"/>
+<rect x="27214" y="-2559" width="1694" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="27251" y="-2523" width="1621" height="1363" fill="#1f2a36"/>
+<rect x="28908" y="-2559" width="663" height="1436" fill="none" stroke="#1f2933" stroke-width="20"/>
+<rect x="28945" y="-2523" width="589" height="1363" fill="#1f2a36"/>
+<rect x="29571" y="-2559" width="1584" height="2174" fill="#3a4656"/>
+<rect x="29591" y="-2539" width="752.0" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29681" y="-2504" width="572.0" height="1234" fill="#1f2a36"/>
+<rect x="29681" y="-1123" width="572.0" height="681" fill="#1f2a36"/>
+<rect x="30383.0" y="-2539" width="752.0" height="2154" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="30473.0" y="-2504" width="572.0" height="1234" fill="#1f2a36"/>
+<rect x="30473.0" y="-1123" width="572.0" height="681" fill="#1f2a36"/>
+<line x1="30363.0" x2="30363.0" y1="-2559" y2="-385" stroke="#111111" stroke-width="25"/>
+<rect x="29571" y="-385" width="1584" height="40" fill="#e8b400"/>
+<rect x="8323" y="-3222" width="994" height="239" fill="#1b1b1b"/>
+<rect x="23053" y="-3222" width="994" height="239" fill="#1b1b1b"/>
+<rect x="3572" y="-2780" width="1584" height="184" fill="#1f2a36" stroke="#1f2933" stroke-width="15"/>
+<rect x="27214" y="-2780" width="1658" height="184" fill="#1f2a36" stroke="#1f2933" stroke-width="15"/>
+<rect x="3057" y="-829" width="2688" height="553" class="line-colour" fill="#e7e9ec" stroke="#1f2933" stroke-width="20"/>
+<rect x="26625" y="-829" width="2725" height="553" class="line-colour" fill="#e7e9ec" stroke="#1f2933" stroke-width="20"/>
+<rect x="3020" y="-3498" width="1583" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="7071" y="-3498" width="920" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="8102" y="-3498" width="1767" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="20549" y="-3498" width="1031" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="22537" y="-3498" width="1731" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="24379" y="-3498" width="920" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="27767" y="-3498" width="1657" height="92" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="15762" y="-3480" width="662" height="74" fill="#9aa0a6" stroke="#222222" stroke-width="15"/>
+<rect x="15172" y="-3502" width="2099" height="29" fill="#222222"/>
+</g></svg>

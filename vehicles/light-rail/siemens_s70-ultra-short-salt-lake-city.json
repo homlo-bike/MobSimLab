@@ -1,22 +1,22 @@
 {
   "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
-  "id": "01a17aa8-1c00-7f4f-8c28-54fc5f818c9f",
-  "legacyId": "siemens-s70-ultra-short-salt-lake-city-2car",
-  "name": "Siemens S70 Ultra Short (UTA TRAX, 2-vehicle consist)",
+  "id": "01a17aa8-1c00-7436-a7be-659452b57b16",
+  "legacyId": "siemens-s70-ultra-short-salt-lake-city",
+  "name": "Siemens S70 Ultra Short (UTA TRAX)",
   "manufacturer": "Siemens",
   "builder": "Siemens Mobility",
   "model": "S70 Ultra Short",
-  "variant": "UTA TRAX, 2-vehicle consist",
+  "variant": "UTA TRAX",
   "family": "Siemens S70/S700",
   "manufacturerCountry": "United States",
-  "type": "lrv-coupled-consist",
+  "type": "lrv-single",
   "mode": "light_rail",
   "operators": [
     "Utah Transit Authority (TRAX)"
   ],
   "length": {
-    "value": 49.62,
+    "value": 24.81,
     "unit": "m",
     "assumed": false,
     "basis": "cited",
@@ -33,8 +33,18 @@
       "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
     ]
   },
+  "height": {
+    "value": 3.75,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
+    ],
+    "rationale": "Height with pantograph locked down 12.3 ft (the metric column misprints 43771 mm; 12.3 ft is 3 750 mm, and the side elevation's folded pantograph top scales to the same)."
+  },
   "weightEmpty": {
-    "value": 87.542,
+    "value": 43.771,
     "unit": "t",
     "assumed": false,
     "basis": "cited",
@@ -63,7 +73,6 @@
     },
     "carLengths": {
       "value": [
-        24.81,
         24.81
       ],
       "unit": "m",
@@ -75,13 +84,33 @@
       "rationale": "Not attributed to one source in the import; see notes."
     },
     "cars": {
-      "value": 2,
+      "value": 1,
       "unit": "count",
       "assumed": false,
       "basis": "cited",
       "sources": [
         "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
       ]
+    },
+    "articulations": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
+      ],
+      "rationale": "Double-articulated, three sections on three trucks (Bo'+2'+Bo')."
+    },
+    "suspendedModules": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
+      ],
+      "rationale": "Each of the three sections sits on its own truck (Bo'+2'+Bo')."
     }
   },
   "minRadiusHorizontal": {
@@ -94,7 +123,7 @@
     ]
   },
   "doorsPerSide": {
-    "value": 8,
+    "value": 4,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -103,7 +132,7 @@
     ]
   },
   "seats": {
-    "value": 120,
+    "value": 60,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -112,14 +141,14 @@
     ]
   },
   "standingQuoted": {
-    "value": 330,
+    "value": 165,
     "unit": "count",
     "assumed": false,
     "basis": "documented",
     "sources": [
       "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
     ],
-    "rationale": "Total 450 minus 120 seats."
+    "rationale": "Total 225 minus 60 seats."
   },
   "standingDensityQuoted": {
     "value": 6,
@@ -131,17 +160,17 @@
     ]
   },
   "standingArea": {
-    "value": 55.0,
+    "value": 27.5,
     "unit": "m2",
     "assumed": false,
     "basis": "documented",
     "sources": [
       "siemens-mobility-s70-ultra-short-light-rail-vehicle-salt"
     ],
-    "rationale": "330 standing places at the quoted 6 pers/m2."
+    "rationale": "165 standing places at the quoted 6 pers/m2."
   },
   "totalCapacityQuoted": {
-    "value": 450,
+    "value": 225,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -150,7 +179,7 @@
     ]
   },
   "wheelchairSpaces": {
-    "value": 4,
+    "value": 2,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
@@ -168,7 +197,7 @@
     ]
   },
   "power": {
-    "value": 1040,
+    "value": 520,
     "unit": "kW",
     "assumed": false,
     "basis": "cited",
@@ -237,6 +266,22 @@
     "scope": "family",
     "checked_via": "search"
   },
-  "notes": "Describes a consist of 2 coupled S70 Ultra Short vehicles. Per-vehicle figures (Siemens data sheet): length over coupler 24.81 m, empty weight 43.771 t, 60 seats, approx. 225 total passengers at 6 p/m2, 4 doors per side, 2 wheelchair spaces, traction 4 x 130 kW, maximum operational speed 88 km/h, service acceleration and deceleration 1.34 m/s2, emergency braking 2.18-2.2 m/s2, minimum turning radius 25 m. Consist totals (length, weight, seats, total, doors, wheelchair spaces, power) are per-vehicle values multiplied by 2 (marked derived); width, height, speeds and rates are per vehicle. Capacity is per consist; per vehicle it is 225. The data sheet says the vehicles can run in multiple-unit consists of up to four. Each vehicle is double-articulated (three sections, Bo'+2'+Bo'). 70% low-floor; floor height 356 mm is the low-floor threshold (high-floor section 855 mm). Height left null because the data sheet's metric height (43771 mm) is evidently a misprint. Maximum allowable speed 95 km/h.",
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_s70-ultra-short-salt-lake-city.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Siemens' Salt Lake City S70 Ultra Short data sheet, scaled to its 24 810 mm length over couplers, with the 3 750 mm locked-down height from the same sheet; livery from the sheet's cover photo of car 1155. Distinguishing features drawn: the short 24.8 m three-section S70 Ultra Short body (two end sections on power trucks and a short centre section on its own truck); the S70 face, nearly upright with a small rake, a large roof radius and a stepped bumper over an exposed coupler; a D-shaped cab side window; two windows over each power truck, then double door, window, double door on each end section; one wide window with a destination sign on the centre section; a dark rain strip over the windows; one HVAC unit over each end section, a low roof box behind the A cab and a folded pantograph over the centre section, all where the sheet draws them; UTA's red cab ends with a raked rear edge and two white pinstripes on a light body. Height of the folded pantograph head is lowered by about 0.1 m to stay within the catalogue height.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Siemens_S70_(Salt_Lake_City)"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
+  "notes": "One S70 Ultra Short vehicle; service lines set how many run coupled (the data sheet allows up to four). Figures from the Siemens data sheet: length over coupler 24.81 m, empty weight 43.771 t, 60 seats, approx. 225 total passengers at 6 p/m2, 4 doors per side, 2 wheelchair spaces, traction 4 x 130 kW, maximum operational speed 88 km/h, service acceleration and deceleration 1.34 m/s2, emergency braking 2.18-2.2 m/s2, minimum turning radius 25 m. Each vehicle is double-articulated (three sections, Bo'+2'+Bo'). 70% low-floor; floor height 356 mm is the low-floor threshold (high-floor section 855 mm). Height left null because the data sheet's metric height (43771 mm) is evidently a misprint. Maximum allowable speed 95 km/h. Until 2026-12-22 the catalogue listed this as a 2-vehicle consist (siemens-s70-ultra-short-salt-lake-city-2car).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -13,7 +13,7 @@ import { emptyNetwork, isEmptyDrawing, rememberIds, repairAnchors } from "./doc"
 import { type EditorState, withoutBranchless } from "./editorState";
 import { RAIL_MODES } from "./modes";
 import { inHand, withNewMode } from "./railEditorDefaults";
-import { savable } from "./serviceLines";
+import { savable, upgradeLines } from "./serviceLines";
 import type { Network, RailMode, Track } from "./types";
 
 /**
@@ -22,7 +22,11 @@ import type { Network, RailMode, Track } from "./types";
  */
 export function useRailDrawing({ initial }: { initial: Network | null }) {
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
-  const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
+  // A drawing saved with tracks that point at a deleted station is repaired as it opens, and its lines move off
+  // catalogue entries that were whole coupled trains (serviceLines.ts, RETIRED_CONSISTS).
+  const [doc, setDocState] = useState<Network | null>(() =>
+    initial ? upgradeLines(repairAnchors(initial)) : initial,
+  );
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
   const planned = usePlannedModes();
   const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);
