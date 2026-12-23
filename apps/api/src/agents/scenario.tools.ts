@@ -1,8 +1,7 @@
 import { z } from "zod";
 import DEFAULTS from "./defaults.json";
-import { diff } from "./mcp.tools";
 import { type McpToolHost, scenarioId } from "./mcp.host";
-import { changeSchema, LIMITS, summarise, validate } from "./scenario";
+import { changeSchema, LIMITS, type ScenarioDoc, summarise, validate } from "./scenario";
 import type { ScenariosService } from "./scenarios.service";
 import { values } from "./values";
 
@@ -199,4 +198,31 @@ export function registerScenarioTools(h: McpToolHost, d: ScenarioToolDeps): void
       return { deleted: scenario_id };
     }),
   );
+}
+
+/** Purpose: what changed from scenario a to scenario b. */
+export function diff(a: ScenarioDoc, b: ScenarioDoc) {
+  const ids = <T extends { id: string }>(x: T[]) => new Map(x.map((v) => [v.id, v]));
+  const as = ids(a.stops);
+  const bs = ids(b.stops);
+  const al = ids(a.lines);
+  const bl = ids(b.lines);
+  const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y);
+  return {
+    stops_added: [...bs.keys()].filter((k) => !as.has(k)),
+    stops_removed: [...as.keys()].filter((k) => !bs.has(k)),
+    stops_changed: [...bs.keys()].filter((k) => as.has(k) && !same(as.get(k), bs.get(k))),
+    lines_added: [...bl.keys()].filter((k) => !al.has(k)),
+    lines_removed: [...al.keys()].filter((k) => !bl.has(k)),
+    lines_changed: [...bl.keys()]
+      .filter((k) => al.has(k) && !same(al.get(k), bl.get(k)))
+      .map((k) => {
+        const x = al.get(k)!;
+        const y = bl.get(k)!;
+        return {
+          line: k,
+          fields: (Object.keys({ ...x, ...y }) as (keyof typeof x)[]).filter((f) => !same(x[f], y[f])),
+        };
+      }),
+  };
 }
