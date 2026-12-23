@@ -234,6 +234,11 @@ export class ReplayDeck {
     return this.selectedPoint;
   }
 
+  /** Purpose: the moment drawn last, s after midnight, for the pop-ups' clock; null before the first draw. */
+  time(): number | null {
+    return this.last?.t ?? null;
+  }
+
   /** Purpose: draw again at the moment drawn last (after a pan or zoom, new stations or a new selection). */
   private redraw() {
     if (this.last) this.setTime(this.last.t, this.last.visuals);

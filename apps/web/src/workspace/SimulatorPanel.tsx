@@ -9,6 +9,7 @@ import type { Drawings } from "./useDrawings";
 import type { DemandRidership } from "../features/demand/ridership";
 import type { Boardings, RidershipInput } from "../features/capacity/ridership";
 import { ReplayNetwork } from "../features/road-sim/replayNetwork";
+import type { SchematicDoc } from "../features/schematic/common";
 
 const loadTest = () => import("../features/sim-lab/SimLabTest");
 const loadJourney = () => import("../features/journey-planner/JourneyPlanner");
@@ -130,7 +131,18 @@ export function SimulatorPanel({
   usePrefetchViews();
   // The stations a click on a replay opens.
   const sameNameM = sameNameStationM(preferences?.values);
-  const network = useMemo(() => ({ timetable: networkTimetable, sameNameM }), [networkTimetable, sameNameM]);
+  const statuses = drawings.doc<SchematicDoc>("schematic")?.statuses;
+  const network = useMemo(
+    () => ({
+      timetable: networkTimetable,
+      sameNameM,
+      streetLines: streetLines?.lines ?? [],
+      railway,
+      prefs: preferences?.values,
+      statuses,
+    }),
+    [networkTimetable, sameNameM, streetLines, railway, preferences?.values, statuses],
+  );
   if (sim !== "test") return null;
   return (
     <LoadingScreen>

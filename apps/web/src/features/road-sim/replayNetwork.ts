@@ -7,8 +7,11 @@
 import { createContext, useContext, useMemo } from "react";
 import { networkOf } from "../benefits/network";
 import type { Timetable } from "../journey-planner/types";
+import type { Network } from "../railways/types";
+import type { StationStatus } from "../stations/features";
+import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
-import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
+import { LIBRARY_SAME_NAME_M, type PreferencesDoc } from "../../workspace/preferences";
 
 /** One station of the network as the replay map picks it. */
 export interface ReplayStation {
@@ -20,12 +23,26 @@ export interface ReplayStation {
   /** The timetable stops it joins. */
   stopIds: string[];
   modes: string[];
+  /** The lines that call there, in the timetable's order of routes. */
+  lines: { id: string; name: string; color: string; mode: string }[];
 }
 
 /** The project's published network and how near same-name stops are one station (`journey.same_name_station_m`). */
 export interface ReplayNetworkValue {
   timetable: Timetable | null;
   sameNameM: number;
+  /**
+   * The project's saved street lines, by their index: a road run's replay names its stops by line and place,
+   * and these turn them into the network's stop ids (`replayStops.ts` `withNetworkStops`). Also where a street
+   * stop's facilities are recorded.
+   */
+  streetLines?: readonly SavedStreetLine[];
+  /** The railway design, where its stations' facilities are recorded. */
+  railway?: Network | null;
+  /** The project's preference values, for grouping the diagram stations as the Schematic tab does. */
+  prefs?: PreferencesDoc["values"];
+  /** The special statuses given to stations in the Schematic tab, by the diagram station's key. */
+  statuses?: Readonly<Record<string, StationStatus[]>>;
 }
 
 export const ReplayNetwork = createContext<ReplayNetworkValue>({
@@ -36,12 +53,18 @@ export const ReplayNetwork = createContext<ReplayNetworkValue>({
 /** Purpose: the stations of a timetable, grouped as the ridership estimate groups them; none without one. */
 export function replayStations(tt: Timetable | null, sameNameM: number): ReplayStation[] {
   if (!tt?.stops?.length) return [];
-  return networkOf(tt, sameNameM).stations.map((s) => ({
+  const net = networkOf(tt, sameNameM);
+  const lineOf = new Map(net.lines.map((l) => [l.id, l]));
+  return net.stations.map((s) => ({
     id: s.id,
     name: s.name,
     at: s.at,
     stopIds: s.stopIds,
     modes: s.modes,
+    lines: s.lines.flatMap((id) => {
+      const l = lineOf.get(id);
+      return l ? [{ id: l.id, name: l.name, color: l.color, mode: l.mode }] : [];
+    }),
   }));
 }
 

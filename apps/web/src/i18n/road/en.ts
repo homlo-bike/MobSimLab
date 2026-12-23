@@ -298,6 +298,22 @@ export const roadEn = {
   "road.replay.pick.vehicle": "Vehicle",
   "road.replay.pick.station": "Station",
   "road.replay.pick.choose": "Which one?",
+  "road.replay.station.platform": "Platform {platform}",
+  "road.replay.station.platforms.one": "platform {list}",
+  "road.replay.station.platforms.other": "platforms {list}",
+  "road.replay.station.stops.one": "{count} stop",
+  "road.replay.station.stops.other": "{count} stops",
+  "road.replay.station.stop": "Stop",
+  "road.replay.station.now": "now",
+  "road.replay.station.inMin": "in {n} min",
+  "road.replay.station.late": "{n} min late",
+  "road.replay.station.onTime": "on time",
+  "road.replay.station.estimated": "{text}, estimated",
+  "road.replay.station.facilities": "Facilities",
+  "road.replay.station.next": "Next departures",
+  "road.replay.station.rerun": "Re-run the simulation to see stop names.",
+  "road.replay.station.none": "No more departures in this replay.",
+  "road.replay.station.lines": "Lines here",
 };
 
 /** A language's road simulation messages: every key of the English ones. */
