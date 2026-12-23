@@ -117,6 +117,13 @@ const STATUS: Record<VehicleStatus, MessageKey> = {
   to_depot: "rv.status.toDepot",
 };
 
+/** The bar's colour for each level: the map legend's on time, late and very late hues. */
+const CROWDING_BAR: Record<Crowding, string> = {
+  seats_free: "bg-green-600",
+  standing: "bg-amber-500",
+  full: "bg-red-600",
+};
+
 const CROWDING: Record<Crowding, MessageKey> = {
   seats_free: "rv.crowding.seats_free",
   standing: "rv.crowding.standing",
@@ -211,10 +218,9 @@ export function VehicleCard({
 
   const places = model ? model.capacity * model.units : null;
   const allSeats = unitSeats !== null && model ? unitSeats * model.units : null;
-  const crowd =
-    riders && places
-      ? (ridersOnBoard(calls, time, status, riders, { places, seats: allSeats })?.level ?? null)
-      : null;
+  const onBoard =
+    riders && places ? ridersOnBoard(calls, time, status, riders, { places, seats: allSeats }) : null;
+  const crowd = onBoard?.level ?? null;
 
   const delayText = () => {
     const min = Math.max(1, Math.round(Math.abs(delay) / 60));
@@ -330,6 +336,23 @@ export function VehicleCard({
             <dd className="m-0">
               <span className="font-semibold">{t(CROWDING[crowd])}</span>{" "}
               <span className="text-xs text-slate-600">{t("rv.estimated")}</span>
+              {/* How much of its places are taken, with a mark where the seats end; the words above say it too. */}
+              <div
+                aria-hidden="true"
+                className="relative mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200"
+              >
+                <div
+                  data-testid="vehicle-crowding-bar"
+                  className={`h-full rounded-full ${CROWDING_BAR[crowd]}`}
+                  style={{ width: `${Math.min(100, Math.round((onBoard?.share_of_places ?? 0) * 100))}%` }}
+                />
+                {allSeats !== null && places ? (
+                  <span
+                    className="absolute inset-y-0 w-px bg-slate-500"
+                    style={{ insetInlineStart: `${Math.min(100, (allSeats / places) * 100)}%` }}
+                  />
+                ) : null}
+              </div>
             </dd>
           </div>
         )}

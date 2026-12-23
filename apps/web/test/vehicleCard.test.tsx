@@ -215,6 +215,8 @@ describe("the vehicle card", () => {
     // 500 riders, 368 seats, 1,864 places: standing.
     expect((await screen.findByTestId("vehicle-crowding")).textContent).toContain("Standing room only");
     expect(screen.getByTestId("vehicle-crowding").textContent).toContain("estimated");
+    // The bar: 500 of 1,864 places, the seats ending at 368.
+    expect((screen.getByTestId("vehicle-crowding-bar") as HTMLElement).style.width).toBe("27%");
   });
 
   it("says parked before the train leaves, and shows no stops", () => {
