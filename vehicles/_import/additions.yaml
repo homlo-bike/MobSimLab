@@ -1730,7 +1730,7 @@ crrc-changchun-mtr-kwun-tong-8-car:
     publisher: Highways Department, Hong Kong SAR Government
     accessed: '2026-12-23'
     kind: primary
-    checked_via: search-snippet
+    checked_via: direct
 - field: seats
   value: 324
   unit: count
