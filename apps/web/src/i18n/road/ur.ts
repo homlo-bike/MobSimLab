@@ -280,4 +280,7 @@ export const roadUr = {
     "ٹرام: {stretches} سڑکی حصوں میں سے {matched} ٹریفک میں چلائے گئے ({edges} سڑک کناروں کو ٹرام لین دی گئی)؛ دیگر جگہوں پر ٹرام صرف ریلوے سمولیشن کی پیروی کرتی ہیں۔",
   "road.note.tramsLeftOut": "اس رن میں ٹرام شامل نہیں: {why}۔",
   "road.note.tramsStopped": "ٹرام: ریلوے آگے نہ چل سکی ({why})؛ رن ان کے بغیر جاری رہا۔",
+  "road.replay.pick.vehicle": "گاڑی",
+  "road.replay.pick.station": "اسٹیشن",
+  "road.replay.pick.choose": "کون سا؟",
 } satisfies RoadMessages;

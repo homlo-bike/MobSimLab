@@ -152,8 +152,24 @@ export interface RoadScenario {
   junction_report?: JunctionValues;
   /** Where the planned railway crosses a street, with when its trains close it (`crossings.ts`). */
   level_crossings?: RoadLevelCrossing[];
+  /**
+   * The railway, when its trams run along the run's streets (`street_running` in its topology): the rail
+   * kernel runs its day and hands its trams to the road run on those streets (ADR-0007). In a simulation of the
+   * Sim Lab, `{ from_rail: true }`: the worker uses the simulation's own railway (sent once, with its dwells).
+   */
+  trams?: RoadTrams | { from_rail: true };
   /** The second peak of a run of both peaks: its lines with their departures in that peak. */
   second?: { lines: RoadLine[] };
+}
+
+/** The railway of a road run with trams in its streets, as the worker's rail runs take it. */
+export interface RoadTrams {
+  /** The track topology (contracts/rail-topology.schema.json), JSON text. */
+  topology: string;
+  /** The service lines, JSON text. */
+  lines: string;
+  /** The rail run's settings as the project sets them (`projectRunSettings`). */
+  params: Record<string, unknown>;
 }
 
 /** A level crossing of a road run: where the railway crosses a street, and when its trains close it. */
@@ -176,6 +192,8 @@ export interface RoadCrossingResult {
   street: string;
   lonlat: LonLat;
   protection: string;
+  /** Closed by the railway's own trains as they ran (the railway ran with the road run), not by the timetable. */
+  from_trains?: boolean;
   /** Times the street was closed in the run. */
   closures: number;
   /** Seconds closed in the run. */
