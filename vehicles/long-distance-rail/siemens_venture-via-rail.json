@@ -116,7 +116,7 @@
     }
   },
   "doorsPerSide": {
-    "value": 10,
+    "value": 9,
     "unit": "count",
     "assumed": true,
     "basis": "educated-guess",
@@ -125,7 +125,7 @@
     ],
     "rationale": "Estimate: mean doors per side per metre of length of 8 catalogue long-distance and high-speed trains (Hitachi Class 800/0 (5-car bi-mode (GWR)) 0.077, Hitachi E657 series (10-car limited express) 0.059, Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) 0.059, Stadler FLIRT ED160 (PKP Intercity 8-car) 0.052, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 151.333 m; the range uses the lowest and highest of them.",
     "low": 8,
-    "central": 10,
+    "central": 9,
     "high": 12,
     "distribution": "triangular"
   },
