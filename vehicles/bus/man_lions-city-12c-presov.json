@@ -42,6 +42,34 @@
       "imhd-sk-man-lion-s-city-12c-vehicle-type-descrip"
     ]
   },
+  "weightEmpty": {
+    "value": 12.22,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean diesel/gas city-bus empty weight per metre of length of 6 catalogue vehicles of the same type (Iveco Urbanway 12M 11.6 t at 12.0 m, Mercedes-Benz Citaro 10.967 t at 12.135 m, Scania Citywide LF 12M 12.82 t at 11.995 m, Solaris Urbino 12 hydrogen 13.2 t at 12.0 m, Yutong ZK6126HG 11.7 t at 12.17 m, Yutong ZK6890HG 9.1 t at 8.94 m), times this vehicle's 12.185 m; the range is the lowest and highest of them.",
+    "low": 11.01,
+    "central": 12.22,
+    "high": 13.4,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -61,6 +89,16 @@
         "imhd-sk-man-lion-s-city-12c-vehicle-type-descrip"
       ]
     }
+  },
+  "turningCircle": {
+    "value": 21.494,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "bus-blickpunkt-busne-bustest-01-2020-man-lion-s-city-12"
+    ],
+    "rationale": "Turning circle 21,494 mm from the same road test of the new Lion's City 12 (wheelbase 6,005 mm, same as the Prešov bus). The test does not say kerb-to-kerb or wall-to-wall. Search snippet only. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
   },
   "doorsPerSide": {
     "value": 3,
@@ -103,6 +141,20 @@
     "high": 22.3,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1, Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda 26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 2,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",
@@ -133,6 +185,22 @@
     "url": "https://pl.wikipedia.org/wiki/MAN_Lion%E2%80%99s_City_12_EfficientHybrid",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/man_lions-city-12c-presov.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: current-generation Lion's City with flush black glazing reaching right up to a thin body-colour roof edge; the black band runs low (about 1 m) along the whole side, leaving only body-colour arch surrounds that bulge up into it and the skirt; tall windscreen with an integrated destination display and a dark lower front; rounded roof visor over the windscreen; door 1 in the front overhang, door 2 ahead of the rear axle, door 3 behind it; flat roof with a fairing over the rear end only. Door, axle and pillar positions from the Lion's City 12 E side view (same body) in the official MAN brochure.",
+    "references": [
+      "https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf",
+      "https://imhd.sk/po/popis-typu-vozidla/1142/MAN-Lion-s-City-12C"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "MAN 12C Lion's City NL330 EfficientHybrid (built 2020), leased by DPMP in 2026. MAN D1556 LOH Euro 6 diesel, 243 kW, Voith DIWA 6-speed. Height with air conditioning. Wheelbase 6,005 mm. The source gives seats 31 + 2, standing 67 and total 100; the two extra seats (driver/folding) are not split out, so total is left to seated + standing (98). Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -1,6 +1,6 @@
 # ADR-0051: Scenarios as membership of each object
 
-- Status: Proposed
+- Status: Proposed (first version built: scenarios in Project preferences and Map layers)
 - Date: 2026-12-13
 - Deciders: product owner
 - Related: ADR-0013, ADR-0027

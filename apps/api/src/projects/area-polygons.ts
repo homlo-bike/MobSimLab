@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DATA_LIMITS, dataLimits } from "../config/data-limits";
-import { pointInRing, ringAreaKm2, ringsAreaKm2 } from "../shared/rings";
+import { bandRing, inBandedRing, pointInRing, ringAreaKm2, ringsAreaKm2 } from "../shared/rings";
 
 // The ring geometry the web app uses too.
 export { pointInRing, ringAreaKm2 };
@@ -394,6 +394,8 @@ export function polygonsGeoJson(polygons: readonly { ring: readonly LonLat[] }[]
 /**
  * Purpose: whether the polygons of an earlier import cover the area now: each polygon is one of the earlier
  * ones, or every corner of it lies in one of them.
+ * Method: the earlier rings are banded once (`bandRing`), so a corner is tested against the few edges near it:
+ * testing every corner against every edge took 67 s for 50 polygons of 2,000 corners edited after the import.
  */
 export function polygonsCover(
   earlier: readonly { ring: readonly LonLat[] }[],
@@ -402,9 +404,11 @@ export function polygonsCover(
   if (!earlier.length) return false;
   const same = (a: readonly LonLat[], b: readonly LonLat[]) =>
     a.length === b.length && a.every((p, i) => p[0] === b[i]![0] && p[1] === b[i]![1]);
-  return now.every(
-    (p) =>
-      earlier.some((e) => same(e.ring, p.ring)) ||
-      p.ring.every((c) => earlier.some((e) => pointInRing(c, e.ring))),
-  );
+  let banded: ReturnType<typeof bandRing>[] | null = null;
+  return now.every((p) => {
+    if (earlier.some((e) => same(e.ring, p.ring))) return true;
+    banded ??= earlier.map((e) => bandRing(e.ring));
+    const rings = banded;
+    return p.ring.every(([x, y]) => rings.some((r) => inBandedRing(r, x, y)));
+  });
 }

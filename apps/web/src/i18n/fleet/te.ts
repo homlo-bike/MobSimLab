@@ -98,4 +98,9 @@ export const fleetTe = {
   "fleet.deleteUnit": "సముదాయ వాహనం {number}ని తొలగించు",
   "fleet.unknownVehicle": "వాహనం ఇక అందుబాటులో లేదు",
   "fleet.sideViewAlt": "{name} పక్క దృశ్యం",
+  "fleet.sideViewOpen": "{name} పెద్దది చేయండి",
+  "fleet.sideViewSize": "పొడవు {length} · ఎత్తు {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · ఎత్తు {height}",
+  "fleet.sideViewLength": "పొడవు {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

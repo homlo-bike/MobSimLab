@@ -90,6 +90,20 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 22.96,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean wall-to-wall turning circle of articulated buses and trolleybuses of 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 22.926, Van Hool ExquiCity 24 24.3, Iveco Urbanway 18M 23.45, Solaris Urbino 18 22.95, Yutong ZK6186HG 21.5, Škoda 27 Tr Solaris 22.8, Solaris Trollino 24 22.796); the range is the lowest and highest of them.",
+    "low": 21.5,
+    "central": 22.96,
+    "high": 24.3,
+    "distribution": "triangular"
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -145,6 +159,16 @@
       "imhd-sk-otokar-kent-c-18-75-vehicle-type-descrip"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-otokar-kent-c-18-75-vehicle-type-descrip"
+    ],
+    "rationale": "One space for a pram, wheelchair and bicycle with tie-downs opposite door 2."
+  },
   "topSpeed": {
     "value": 85,
     "unit": "km/h",
@@ -188,6 +212,22 @@
     "url": "https://sk.wikipedia.org/wiki/Otokar_Kent_C_18,75",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/otokar_kent-c-18-75.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: very deep black band (glazing plus black panels) running down to about 0.95 m on both sections, with body-colour wheel-arch surrounds rising into it and a body-colour skirt; thin body-colour roof edge; two separate A/C and roof units on the front section and two on the rear; tall windscreen; door 1 in the front overhang, door 2 just ahead of the middle axle, the joint right behind it, door 3 just ahead of the rear axle and door 4 behind it. The official Otokar KENT brochure has only small side icons (not to scale), used for the door and joint layout; no dimensioned drawing found. Positions estimated from imhd.sk photos against the published length.",
+    "references": [
+      "https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/997/Otokar-Kent-C-18-75"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Articulated Kent C presented 2015. Standing places at 5 persons/m² (116 standing, 155 total at 8 persons/m²). Engine DAF Paccar MX-11, 270 kW (tractionPowerKw = rated engine power). Wheelbases 5900 mm and 6740 mm. Floor 330 mm (270 mm kneeling). Capacity excludes the driver.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

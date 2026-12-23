@@ -53,7 +53,12 @@ describe("browser logs", () => {
       ["info", "map", "tiles loaded"],
       ["warn", "map", "layer slow"],
     ]);
-    expect(sent()[1]?.context).toEqual({ layer: "noise" });
+    // Warnings and errors say what screen they came from; INFO does not.
+    expect(sent()[1]?.context).toEqual({
+      layer: "noise",
+      device: { viewport: `${window.innerWidth}x${window.innerHeight}`, pixelRatio: 1, touch: false },
+    });
+    expect(sent()[0]?.context).toBeUndefined();
   });
 
   it("sends at once on ERROR and CRITICAL", async () => {
@@ -89,5 +94,41 @@ describe("browser logs", () => {
       ["error", "x is undefined"],
       ["error", "unhandled promise rejection"],
     ]);
+  });
+
+  it("says when the page before this one in the tab ended without closing (a crash), once", async () => {
+    vi.resetModules();
+    sessionStorage.setItem(
+      "mobsimlab.openPage",
+      JSON.stringify({ path: "/projects/p1/create", since: Date.UTC(2026, 11, 23, 0, 37) }),
+    );
+    const fresh = await import("../src/logging/logger");
+    fresh.setLogSession("csrf-1");
+    fresh.setLogSession("csrf-2");
+    await fresh.flushLogs();
+    const warned = sent().filter((e) => e.module === "page");
+    expect(warned).toHaveLength(1);
+    expect(warned[0]).toMatchObject({
+      level: "warn",
+      message:
+        "the page before this one in this tab ended without closing (a crash, the browser discarded it, or the tab was duplicated)",
+      context: { previousPath: "/projects/p1/create", previousOpenedAt: "2026-12-23T00:37:00.000Z" },
+    });
+    // This page is now the open one, until it closes.
+    expect(JSON.parse(sessionStorage.getItem("mobsimlab.openPage") ?? "{}").path).toBe(location.pathname);
+    window.dispatchEvent(new Event("pagehide"));
+    expect(sessionStorage.getItem("mobsimlab.openPage")).toBeNull();
+    fresh.setLogSession(null);
+  });
+
+  it("says nothing after a page that closed", async () => {
+    vi.resetModules();
+    sessionStorage.removeItem("mobsimlab.openPage");
+    const fresh = await import("../src/logging/logger");
+    fresh.setLogSession("csrf-1");
+    await fresh.flushLogs();
+    expect(sent().filter((e) => e.module === "page")).toEqual([]);
+    window.dispatchEvent(new Event("pagehide"));
+    fresh.setLogSession(null);
   });
 });

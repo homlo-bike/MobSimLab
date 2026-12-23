@@ -35,6 +35,44 @@
     ],
     "rationale": "Width is not published for the 4100 series. The Mallorca Citylink, built by Vossloh to largely the same metre-gauge design, is 2.55 m wide; that width is used."
   },
+  "height": {
+    "value": 3.67,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "Sister variant: Vossloh Citylink Mallorca, described as largely the Alicante 4100 design (same 37 m, metre gauge, 6 x 140 kW); no Alicante figure published."
+  },
+  "weightEmpty": {
+    "value": 57,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
+    ],
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): FGV fleet sheet gives Peso 57 t for the 4100 series without qualifier; taken as empty mass (a loaded 37 m tram-train would be far heavier; sister Mallorca design is 55.5 t tare).",
+    "low": 54.15,
+    "central": 57,
+    "high": 59.85,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 360,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): Sister variant Mallorca Citylink boarding height 360 mm (50 % low floor); no Alicante figure published.",
+    "low": 310,
+    "central": 360,
+    "high": 410,
+    "distribution": "triangular"
+  },
   "consist": {
     "bidirectional": {
       "value": true,
@@ -53,6 +91,20 @@
         "wikipedia-vossloh-citylink"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): Sister variant Mallorca Citylink: 4 doors per side; no Alicante figure published.",
+    "low": 4,
+    "central": 4,
+    "high": 4,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 99,
@@ -95,6 +147,20 @@
       "alstom-alstom-to-supply-rolling-stock-for-fgv-t"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul) 4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -112,6 +178,20 @@
     "sources": [
       "ferrocarrils-de-la-g-parque-movil-tram-serie-4100"
     ]
+  },
+  "maxAcceleration": {
+    "value": 1.2,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): Sister variant Mallorca Citylink (same 6 x 140 kW traction): acceleration 1.2 m/s2; no Alicante figure published.",
+    "low": 1.14,
+    "central": 1.2,
+    "high": 1.26,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead-dc",
@@ -157,6 +237,23 @@
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-fgv-4100.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to Stadler Rail Valencia's side render of the Alicante Citylink (APPLRG presentation, May 2016), scaled to the catalogue's 37.01 m over couplers; checked against Commons photos of 4105 and 4159. Distinguishing features drawn: the three-section metre-gauge Citylink, Bo'2'2'Bo', with a doorless centre section on two trailer trucks; the Alicante cab, a smoothly curved nose with the windscreen wrapping round into a large raked cab side window; on each end section two low double doors with full-height glazing, the window band dropping lower over the whole door area (doors and the big window between them), two windows over the motor truck and a short window beside the bellows; a continuous window band with six panes on the centre section; a 750 V DC roof with low covers, no diesel, and a single-arm pantograph on end section A by the bellows. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf",
+      "https://commons.wikimedia.org/wiki/File:FGV_Tram_Alicante_4105_Sangueta_2014-09-13.jpg",
+      "https://commons.wikimedia.org/wiki/File:J29_482_Hp_Mercado,_ET_4159.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Nine single-system metre-gauge tram-trains ordered from Alstom in 2003 and built by Vossloh after it took over the Albuixech factory; in service since July 2007. Seats and standing places are the 2003 order figures (99 + 204 = 303); FGV's fleet page quotes 315 passengers and a mass of 57 t without saying whether empty. Body width is not published for this series; the 2.55 m of Vossloh's metre-gauge Citylink (Mallorca) is used.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

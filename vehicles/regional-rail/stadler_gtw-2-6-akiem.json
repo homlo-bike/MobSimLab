@@ -1,0 +1,261 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-77a9-ba1a-217505b2bef7",
+  "legacyId": "stadler-gtw-2-6-akiem",
+  "name": "Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation))",
+  "manufacturer": "Stadler",
+  "builder": "Stadler",
+  "model": "GTW 2/6",
+  "variant": "diesel (Akiem lease fleet, NL authorisation)",
+  "family": "GTW",
+  "manufacturerCountry": "Switzerland",
+  "type": "dmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2007,
+  "length": {
+    "value": 40.9,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "width": {
+    "value": 2.95,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-stadler-gtw-4-generation-technical-table"
+    ],
+    "rationale": "No manufacturer or operator figure reachable (Akiem sheet gives none; Stadler Arriva/Veolia sheets cited by Wikipedia are no longer online). The Akiem units are the 2007 Veolia Limburg diesel GTW 2/6 (now Arriva, Nijmegen-Roermond); the table gives 2950 mm for all Dutch 4th-generation GTWs."
+  },
+  "height": {
+    "value": 4.154,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 18 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 3.86, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 4.208, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 4.12, Alstom Coradia LINT 41 (erixx (2-car)) 4.34, Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) 4.295, CAF Class 195/0 (2-car) 3.85, CAF Class 195/1 (3-car) 3.85, CAF Class 331/1 (4-car) 3.87, CRRC CRH6A (8-car (4M4T)) 3.86, Siemens Class 185 (3-car) 3.71, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 4.64, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 4.22, Siemens Mireo Plus H (2-car) 4.25, Stadler FLIRT Akku (NAH.SH 2-car) 4.275, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 3.915, Stadler FLIRT H2 (SBCTA (California)) 4.312, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 4.595, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4.595); the range is the lowest and highest of them.",
+    "low": 3.71,
+    "central": 4.154,
+    "high": 4.64,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 71.6,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "floorHeight": {
+    "value": 830,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "akiem-stadler-gtw-mu-technical-data-sheet-non"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 18.4,
+          "wheels": [
+            5.8
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.5,
+          "wheels": [
+            1.75
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 18.4,
+          "wheels": [
+            12.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-stadler-gtw-4-generation-technical-table"
+      ],
+      "rationale": "No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages). The 40.89 m over couplers and the 2.1 m wheelbase are from the German Wikipedia table; the split into two end cars and a short power module was read off side photos of Dutch 4th-generation GTW 2/6 units (Arriva 301, Veolia 501, Arriva Spurt) against that length, taking the five equal saloon windows as a perspective scale. End cars include the coupler head; the trailer bogie sits under the cab side window and the module runs on two fixed driven axles."
+    }
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technische-daten-non-bind"
+    ],
+    "rationale": "German sheet: \"Türen pro Wagenseite 2\" for GTW 2/6 (French sheet: \"Portes par côté de véhicule 2\"); the English sheet's \"doors per vehicle\" means per side."
+  },
+  "seats": {
+    "value": 109,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ],
+    "rationale": "Total 109 minus 109 seats."
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 109,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 140,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "power": {
+    "value": 760,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.93,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 15 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.8, Siemens Class 717 (6-car) 0.85, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.96, Alstom Coradia LINT 41 (erixx (2-car)) 0.6, CAF Class 195/0 (2-car) 0.83, CAF Class 195/1 (3-car) 0.83, CAF Class 331/1 (4-car) 1.3, CRRC CRH6A (8-car (4M4T)) 0.65, Siemens Class 185 (3-car) 0.49, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 1.1, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 1.1, Siemens Mireo Plus H (2-car) 1.1, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 1.1, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 1.1, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 1.1); the range is the lowest and highest of them.",
+    "low": 0.49,
+    "central": 0.93,
+    "high": 1.3,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "regenerativeBraking": {
+    "value": false,
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "akiem-stadler-gtw-mu-technical-data-sheet-non"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-stadler-gtw-4-generation-technical-table"
+    ],
+    "rationale": "Dutch diesel GTW 2/6 (Arriva/Veolia), standard gauge; consistent with the NL authorisation on the Akiem sheet."
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Stadler_GTW",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_gtw-2-6-akiem.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. No dimensioned drawing found (searched Akiem, Stadler, operator and trade-press pages); the 40.9 m length (40.89 m over couplers), 2.1 m wheelbases, wheel sizes and 830/996 mm floors are from the Akiem data sheet and the German Wikipedia table, and the section split, door, window and bogie positions were estimated from side photos of Dutch 4th-generation GTW 2/6 units against that length. Distinguishing features drawn: two low-floor end cars resting on a short central power module (2'Bo2'), bellows at both module joints; per end car one 1.3 m double sliding door, two windows between door and cab reaching the door top and five shorter saloon windows between door and module; D-shaped cab side window over the trailer bogie; long raked 4th-generation nose with a windscreen band, low headlight, anticlimber blocks and Scharfenberg coupler; body bottom raised over the trailer bogies (high floor) and a low skirt between; power module with fixed two-axle drive, a maintenance door, a low and a high cooling grille and the diesel cooler box with two exhaust stacks on its roof; an air-conditioning unit on each end car roof. The catalogue has no livery for this fleet, so the colours are neutral; the catalogue height (4.154 m) is itself an estimate.",
+    "references": [
+      "https://www.akiem.com/wp-content/uploads/2020/09/GTW-MU-Technical-Data-Sheet-V2_EN.pdf",
+      "https://de.wikipedia.org/wiki/Stadler_GTW_4._Generation",
+      "https://commons.wikimedia.org/wiki/File:Arriva_301-III.JPG",
+      "https://commons.wikimedia.org/wiki/File:VeoliaGTW-Valkenburg(NL)-20090701B.JPG",
+      "https://commons.wikimedia.org/wiki/File:19.05.13_Arnhem_10264_(9018841667).jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Data sheet column GTW 2/6 (year of construction 2007, authorisation NL); the lessor marks the sheet non-binding. Seated = 93 standard + 16 first class; 14 folding seats not counted. total = seats (no standing figure published). tractionPowerKw = installed diesel engine power 2 × 380 kW (engine output, not power at wheel). Floor height is the low-floor value (high floor 996 mm). Sheet gives 2 doors per vehicle (not per side), so doorsPerSide is left empty. Configuration given by the sheet as \"2 car\".",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

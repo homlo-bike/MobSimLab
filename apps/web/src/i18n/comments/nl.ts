@@ -82,6 +82,8 @@ export const commentsNl = {
   "comments.group.street": "Straten",
   "comments.kind.junction": "Kruispunt",
   "comments.group.junction": "Kruispunten",
+  "comments.kind.simulation-run": "Simulatierun",
+  "comments.group.simulation-run": "Simulatieruns",
   "comments.pin.new": "Nieuwe opmerkingsspeld",
   "comments.pin.close": "Sluiten",
   "comments.pin.add": "Opmerkingsspeld toevoegen",

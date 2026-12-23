@@ -694,6 +694,7 @@
     "cost.land.width_single_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via única",
     "cost.land.compensation_share": "Compra de terrenos e imóveis: edificações e outras indenizações além do valor do terreno",
     "road.passenger_load_share": "Simulação viária: parcela dos lugares de um veículo ocupados em média, para a sua massa em marcha",
+    "road.traction_efficiency": "Simulação viária: parcela da potência nominal do veículo que chega às rodas ao acelerar",
     "road.passenger_mass_kg": "Simulação viária: massa de um passageiro",
     "analysis.suggest_speed_kmh": "Sugestões de linhas: velocidade de um autocarro esboçado entre paragens",
     "analysis.suggest_detour": "Sugestões de linhas: comprimento pelas ruas de uma linha esboçada face ao comprimento em linha reta",

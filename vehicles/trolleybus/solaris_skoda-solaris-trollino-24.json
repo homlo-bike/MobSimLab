@@ -91,6 +91,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 22.796,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "skoda-group-skoda-solaris-24m-skoda-group"
+    ],
+    "rationale": "Škoda Group gives an 'Outer contour radius 11 398 mm' (inner 4 450 mm) for the Škoda Solaris 24 m / 38Tr. Doubled, this is a 22.796 m diameter, on an outer-contour (wall-to-wall) basis. Škoda states that, because of rear-axle steering, the turning radius is 'similar with the 18-metre body design'."
+  },
   "doorsPerSide": {
     "value": 5,
     "unit": "count",
@@ -140,6 +150,16 @@
     "sources": [
       "imhd-sk-skoda-solaris-trollino-24-vehicle-type-d"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-solaris-trollino-24-vehicle-type-d"
+    ],
+    "rationale": "imhd.sk (Bratislava) names one area for a pram, a wheelchair and a bicycle opposite and next to door 2. The count of 1 is read from the singular wording, and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,
@@ -211,6 +231,22 @@
     "url": "https://cs.wikipedia.org/wiki/%C5%A0koda-Solaris_24m",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/solaris_skoda-solaris-trollino-24.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: 24.7 m three-section New Urbino trolleybus with two joints and four axles; full-length raised equipment and battery fairings over the front and middle sections; trolley-pole bases on a short raised cap at the front of the rear section, a low roof box behind them, with the poles lying back to the hooks on a roof rack over the rear end; black glazed fin over door 1; door 2 mid-wheelbase, door 3 at the front of the middle section ahead of its axle, door 4 in the rear section ahead of the rear axle and door 5 behind it. Door, axle and joint positions from the side view in the official Škoda 38Tr product sheet.",
+    "references": [
+      "https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_38tr_24M_Produktovy-list_Skoda_A4_CZ_PREVIEW.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/1033/%C5%A0koda-Solaris-Trollino-24"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Three-section (double-articulated) trolleybus; Solaris prototype 2019. Figures for Bratislava vehicles built 2023, ordered as hybrid trolleybuses with traction batteries (battery size and off-wire range not published by the source). Two 160 kW motors (320 kW). Converter input 600/750 V DC. Wheelbases 5900/6000/7350 mm. Capacity excludes the driver.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

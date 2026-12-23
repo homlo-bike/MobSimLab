@@ -1,8 +1,10 @@
 /**
- * Where a ride runs on the map: along the street line's routed legs, or along the railway's tracks between
- * its two stations. Rides of imported feeds and of cable cars and ferries stay straight lines between stops.
+ * Where a ride runs on the map: along the street line's routed legs, along the railway's tracks between its
+ * two stations, or along a ferry's way over the water. Rides of imported feeds and of cable cars stay straight
+ * lines between stops.
  */
 import type { LineView } from "../street-lines/types";
+import type { PluginLineInput } from "./network";
 import type { Leg, LonLat } from "./types";
 
 type Ride = Extract<Leg, { type: "ride" }>;
@@ -13,6 +15,8 @@ export interface RideSources {
   street: ReadonlyMap<string, LineView>;
   /** Centre lines of the railway's tracks. */
   tracks: readonly (readonly LonLat[])[];
+  /** Plugin tools' lines that know their way between stops (ferries), by route id (`plugin:<line id>`). */
+  plugin?: ReadonlyMap<string, PluginLineInput>;
 }
 
 export const NO_RIDE_SOURCES: RideSources = { street: new Map(), tracks: [] };
@@ -317,12 +321,51 @@ const pointId = (stopId: string | undefined): number | null => {
   return stopId && Number.isInteger(n) ? n : null;
 };
 
+/**
+ * Purpose: the way a plugin line runs between two of its stops (indices into its `stops`), along its legs in
+ * the first direction's order, or back along them for the other direction. A line that calls at a pier twice (a
+ * loop or a return visit) takes the fewest legs from the one call to the other.
+ * Output: `null` when the line does not know its legs or does not run from the one stop to the other.
+ */
+export function pluginRidePath(line: PluginLineInput, from: number, to: number): LonLat[] | null {
+  const order = line.directions[0]?.map((s) => s.stop) ?? [];
+  const legs = line.legPaths;
+  if (!legs || legs.length !== order.length - 1 || from === to) return null;
+  // The fewest legs from a call at `a` on to the next call at `b`, in the first direction's order.
+  const span = (a: number, b: number): [number, number] | null => {
+    let best: [number, number] | null = null;
+    for (let i = 0; i < order.length; i++) {
+      if (order[i] !== a) continue;
+      const j = order.indexOf(b, i + 1);
+      if (j > i && (!best || j - i < best[1] - best[0])) best = [i, j];
+    }
+    return best;
+  };
+  const ahead = span(from, to);
+  const back = span(to, from);
+  const forward = ahead !== null && (back === null || ahead[1] - ahead[0] <= back[1] - back[0]);
+  const at = forward ? ahead : back;
+  if (!at) return null;
+  const path: LonLat[] = [];
+  for (let k = at[0]; k < at[1]; k++) {
+    const leg = legs[k]!;
+    if (leg.length < 2) return null;
+    path.push(...(path.length ? leg.slice(1) : leg));
+  }
+  return forward ? path : path.reverse();
+}
+
 /** Purpose: the path a ride is drawn along, or `null` for a straight line between its stops. */
-export function ridePath(leg: Ride, sources: RideSources): LonLat[] | null {
+export function ridePath(leg: Pick<Ride, "route_id" | "from" | "to">, sources: RideSources): LonLat[] | null {
   const view = sources.street.get(leg.route_id);
   if (view) {
     const [from, to] = [pointId(leg.from.stop_id), pointId(leg.to.stop_id)];
     return from === null || to === null ? null : streetRidePath(view, from, to);
+  }
+  const plugin = sources.plugin?.get(leg.route_id);
+  if (plugin) {
+    const [from, to] = [pointId(leg.from.stop_id), pointId(leg.to.stop_id)];
+    return from === null || to === null ? null : pluginRidePath(plugin, from, to);
   }
   if (leg.route_id.startsWith("lines:") && sources.tracks.length)
     return trackPath(sources.tracks, [leg.from.lon, leg.from.lat], [leg.to.lon, leg.to.lat]);

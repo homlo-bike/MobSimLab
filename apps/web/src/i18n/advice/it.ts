@@ -81,4 +81,7 @@ export const adviceIt = {
   "advice.road.spot.junction": "Fermi in {place}: {min} min persi in tutto ({lines})",
   "advice.road.spot.junctionFix":
     "I veicoli restano fermi dentro questo incrocio, in attesa di svoltare o che l’uscita si liberi. Aiuta una corsia riservata fino all’incrocio, o una fase semaforica separata per la svolta.",
+  "advice.road.spot.level_crossing": "Attesa dei treni a {place}: {min} min persi in tutto ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Le linee aspettano qui mentre le barriere sono abbassate per i treni. Un ponte o un sottopasso per la strada o la ferrovia, o un percorso su un'altra strada, evita l'attesa.",
 } satisfies AdviceMessages;

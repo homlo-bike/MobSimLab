@@ -1,13 +1,19 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setOwnVehicles } from "../src/features/fleet/registry";
 import type { OwnVehicle } from "../src/features/fleet/model";
 import { recoloured, sideViewFacts, sideViewImage, sideViewUrl } from "../src/features/fleet/sideViews";
 import { fallbackSideView } from "../src/features/fleet/sideViewTemplate";
-import { SIDE_VIEW_PX_PER_M, VehicleSideView } from "../src/features/fleet/VehicleSideView";
+import {
+  LARGE_VIEW_PX_PER_M,
+  SIDE_VIEW_PX_PER_M,
+  VehicleSideView,
+} from "../src/features/fleet/VehicleSideView";
 import { TRAINS } from "../src/features/railways/trains";
 import { VEHICLES } from "../src/features/street-lines/vehicles";
+import { VESSELS } from "../src/kits/vessels";
+import { CABINS } from "../src/kits/cabins";
 
 const ROOT = `${__dirname}/../../..`;
 const ID = "skoda_15t-forcity-prague";
@@ -56,8 +62,8 @@ describe("vehicle side views", () => {
     expect(sideViewUrl(null)).toBeNull();
   });
 
-  it("names every drawing after a catalogue vehicle the line tools offer", () => {
-    const ids = new Set([...TRAINS, ...VEHICLES].map((v) => v.id));
+  it("names every drawing after a catalogue vehicle the line tools, the ferry tool or the cable car tool offer", () => {
+    const ids = new Set([...TRAINS, ...VEHICLES, ...VESSELS, ...CABINS].map((v) => v.id));
     const drawings = readdirSync(`${ROOT}/vehicles/_schematics`).filter((f) => f.endsWith(".svg"));
     expect(drawings.length).toBeGreaterThan(0);
     for (const f of drawings) expect(ids, f).toContain(f.slice(0, -".svg".length));
@@ -90,9 +96,28 @@ describe("vehicle side views", () => {
     expect(img.getAttribute("width")).toBe(String(Math.round(31.4 * SIDE_VIEW_PX_PER_M)));
     await waitFor(() => expect(img.getAttribute("src")).toMatch(/^data:image\/svg\+xml/));
     expect(decoded(img.getAttribute("src")!)).toContain('class="line-colour" fill="#123456"');
-    // The scroll area is reachable by keyboard for trains wider than the panel.
-    expect(screen.getByRole("group", { name: "Side view of Škoda 15T" }).tabIndex).toBe(0);
+    // The picture is a button (reachable by keyboard, so a long train scrolls sideways) that opens the larger view.
+    expect(screen.getByRole("button", { name: "Enlarge Škoda 15T" })).toBeTruthy();
     expect(screen.getByTestId("vehicle-side-view").textContent).toBe("10 m");
+  });
+
+  it("opens a larger view of the whole coupled train, with its length and height", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(SVG, { status: 200 })),
+    );
+    render(<VehicleSideView vehicleId={ID} name="Škoda 15T" lengthM={31.4} colour="#123456" units={2} />);
+    fireEvent.click(screen.getByRole("button", { name: "Enlarge Škoda 15T" }));
+    const dialog = await screen.findByRole("dialog");
+    const big = screen.getByTestId("vehicle-side-view-large");
+    // Two units one behind the other, at the larger scale; one description for the whole train.
+    const imgs = big.querySelectorAll("img");
+    expect(imgs).toHaveLength(2);
+    expect(imgs[0]!.getAttribute("width")).toBe(String(Math.round(31.4 * LARGE_VIEW_PX_PER_M)));
+    expect(imgs[1]!.getAttribute("alt")).toBe("");
+    await waitFor(() => expect(dialog.textContent).toContain("2 × 31.4 m = 62.8 m · height 3.6 m"));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("keeps the plain drawing when the file cannot be fetched", async () => {

@@ -464,7 +464,7 @@ export const editorsUk = {
   "rail.hint.turnout":
     "Клацніть колію, щоб розмістити відгалуження (або двоколійне відгалуження), і намалюйте його гілку.",
   "rail.hint.branch":
-    "Тепер намалюйте відгалуження нової стрілки: клацайте, куди воно йде, подвійне клацання завершує. Клацання по тій самій колії ставить ще одну стрілку; Esc залишає стрілку без відгалуження.",
+    "Тепер намалюйте відгалуження нової стрілки: клацайте, куди воно йде, подвійне клацання завершує. Клацання по тій самій колії переносить стрілку туди; Esc прибирає стрілку.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -526,6 +526,7 @@ export const editorsUk = {
   "rail.say.missedStationEnd":
     "Клацніть точно на кінець станції, щоб приєднати до нього колію. Наблизьте мапу, якщо в кінці важко влучити.",
   "rail.say.trackFinished": "Намальовану досі колію збережено, бо вибрано інший інструмент.",
+  "rail.say.turnoutRemoved": "Нову стрілку прибрано, бо її відгалуження не намальовано.",
   "rail.say.clickTrackSignal":
     "Клацніть колію, станційну колію або відхилений напрямок стрілки, щоб розмістити світлофор.",
   "rail.signalsReset": "Світлофори повернуто до згенерованих із проєкту.",
@@ -539,9 +540,9 @@ export const editorsUk = {
   "rail.handle.bend": "Вигин",
   "rail.handle.bendHint": "Тягніть убік. Подвійний дотик випрямляє.",
   "rail.handle.endParallel": "Кінець: паралельний",
-  "rail.handle.endParallelHint": "Торкніться, щоб звузити",
+  "rail.handle.endParallelHint": "Тягніть, щоб звузити",
   "rail.handle.endTaper": "Кінець: звужений",
-  "rail.handle.endTaperHint": "Торкніться для паралельного. Тягніть для довжини.",
+  "rail.handle.endTaperHint": "Тягніть для довжини",
   "rail.grip.radius": "R {radius} м",
   "rail.grip.taper": "Звуження {length} м",
   "rail.shape": "Форма",
@@ -658,7 +659,10 @@ export const editorsUk = {
   "rail.edit.splitInSwitch": "Колію не можна розділити ближче ніж за 5 м від стрілки або з'їзду.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Поблизу місця клацання немає прямої чи кривої сталого радіуса, достатньо довгої для станції.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Станцію розміщено за {m} м від місця клацання, де вона вміщується.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Колію не можна розділити ближче ніж за 5 м від одноколійної ділянки.",
   "rail.edit.joinNoEnds": "Ці колії не сходяться кінцями.",
@@ -1251,6 +1255,7 @@ export const editorsUk = {
   "schematic.row.level": "Рівень",
   "schematic.row.elevationLoading": "Завантаження висот рельєфу…",
   "schematic.row.elevationNone": "Висоти рельєфу тут недоступні.",
+  "schematic.row.elevationWater": "Лінія на всьому шляху йде по воді, тому рельєф не показано.",
   "schematic.timeNote": "Хвилини над лінією: орієнтовний час руху між зупинками, без стоянки.",
   "schematic.openStrip": "Відкрити схему лінії {line}",
   "schematic.popup.stops": "Зупинки",
@@ -1583,6 +1588,9 @@ export const editorsUk = {
   "cable.lineSpeed": "Швидкість каната (м/с)",
   "cable.longestSpan": "Найбільший проліт (м)",
   "cable.cabinInterval": "Інтервал кабін (с)",
+  "cable.cabinModel": "Кабіна",
+  "cable.cabinTypical": "Типова кабіна цієї системи",
+  "cable.cabinFacts": "{places} місць · швидкість каната до {speed} м/с",
   "cable.departureEvery": "Відправлення кожні",
   "cable.cabinEvery": "Кабіна кожні",
   "cable.cabins": "Кабіни",
@@ -1697,6 +1705,10 @@ export const editorsUk = {
   "ferry.finishZone": "Завершити зону",
   "ferry.cancel": "Скасувати",
   "ferry.vessel": "Судно",
+  "ferry.vesselModel": "Судно",
+  "ferry.vesselTypical": "Типове судно цього типу",
+  "ferry.vesselFacts": "{pax} пас. · {kn} вуз",
+  "ferry.vesselDepth": "осадка {draught} м · висота над водою {air} м",
   "ferry.every": "Кожні (хв)",
   "ferry.speed": "Крейсерська швидкість (вузли)",
   "ferry.layover": "Розворот на кінці (хв)",
@@ -2014,6 +2026,8 @@ export const editorsUk = {
   "capacity.eachWay": "{n} поїздів/год у кожен бік",
   "capacity.used": "Зайнята пропускна спроможність",
   "capacity.usedHint": "перегін {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Понад 100 %: запланованим поїздам потрібно більше колійного часу, ніж має лінія за годину.",
   "capacity.terminal": "кінцева",
   "capacity.room": "Місце для (оцінка)",
   "capacity.roomValue": "{n} поїздів/год",
@@ -2160,8 +2174,10 @@ export const editorsUk = {
   "suggest.computing": "Накидання ліній…",
   "suggest.fromDemand":
     "За розрахунком попиту від {date}: поїздки між зонами, які громадський транспорт обслуговує погано.",
+  "suggest.fromSimulation":
+    "За моделюванням від {date}: поїздки між зонами, які громадський транспорт обслуговує погано.",
   "suggest.fromEstimate":
-    "Оцінка, без калібрування: немає завершеного розрахунку попиту з центрами зон, тож поїздки розподіляються за місцями проживання в межах {area}. Розрахунок попиту (розділ «Попит») дає кращі накиди.",
+    "Оцінка, без калібрування: немає ні повного моделювання, ні розрахунку попиту з центрами зон, тож поїздки розподіляються за місцями проживання в межах {area}. Повне моделювання з кроком «Пасажиропотік» дає кращі накиди.",
   "suggest.areaProject": "району проєкту",
   "suggest.areaView": "виду мапи",
   "suggest.noArea": "Немає району для аналізу: намалюйте район проєкту або посуньте мапу.",

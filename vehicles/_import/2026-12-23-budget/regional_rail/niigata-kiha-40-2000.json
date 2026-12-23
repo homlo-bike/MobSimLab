@@ -1,0 +1,111 @@
+{
+  "id": "niigata-kiha-40-2000",
+  "mode": "regional_rail",
+  "category": "dmu",
+  "name": "KiHa 40",
+  "variant": "2000 subseries, single car, second-hand (ex-JR, Myanma Railways)",
+  "family": "KiHa 40 series",
+  "producer": "Niigata Tekkō / Fuji Heavy Industries",
+  "manufacturerCountry": "Japan",
+  "yearIntroduced": 1979,
+  "dimensions": {
+    "lengthM": 21.3,
+    "widthM": 2.93,
+    "heightM": 4.055,
+    "emptyWeightT": 37.3,
+    "floorHeightMm": 1240
+  },
+  "consist": {
+    "cars": 1,
+    "bidirectional": true,
+    "gangway": true
+  },
+  "doors": {
+    "doorsPerSide": 2
+  },
+  "capacity": {
+    "seated": 66,
+    "standing": 30,
+    "total": 96
+  },
+  "performance": {
+    "maxSpeedKmh": 95,
+    "tractionPowerKw": 162
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 800
+  },
+  "infrastructure": {
+    "gaugeMm": 1000
+  },
+  "operators": [
+    "JNR and JR companies (original operators)",
+    "Myanma Railways (second-hand, from 2014)",
+    "State Railway of Thailand (second-hand, from 2024)"
+  ],
+  "sources": [
+    {
+      "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F40%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A_(2%E4%BB%A3)",
+      "title": "JNR KiHa 40 series (国鉄キハ40系気動車 (2代))",
+      "publisher": "Wikipedia (Japanese)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Specification table (キハ40系気動車諸元表, column キハ40 2000番台) and the Myanmar and Thailand sections read directly, 2026-12-23.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.emptyWeightT",
+        "dimensions.floorHeightMm",
+        "consist.cars",
+        "consist.bidirectional",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.fuelL",
+        "infrastructure.gaugeMm",
+        "yearIntroduced",
+        "performance.tractionPowerKw"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/KiHa_40_series",
+      "title": "KiHa 40 series",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23.",
+      "fields": [
+        "doors.doorsPerSide"
+      ]
+    },
+    {
+      "url": "https://www.jreast.co.jp/press/2015/20150717.pdf",
+      "title": "ミャンマー国鉄への車両譲渡について (KiHa 40 and KiHa 48 cars to Myanma Railways)",
+      "publisher": "JR East",
+      "date": "2015-07-17",
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "none",
+      "note": "Press release on the transfer of 13 KiHa 40 and 6 KiHa 48 cars to Myanmar; title and figures as given in search results, not re-read here.",
+      "fields": [
+        "operators"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Single-car, double-cab diesel-hydraulic railcar for JNR's warm regions (2000 subseries: 148 built 1979-1982, no vestibules, two single-leaf sliding doors per side at the car ends, two-piece rising windows, metal-spring DT22D/TR51C bogies). As built: DMF15HSA engine, 220 PS (about 162 kW) continuous, DW10 transmission, 800 l fuel. Many JR cars were later re-engined; the catalogue keeps the as-built data (162 kW). 96 places: 66 seats (semi-cross seating) plus 30 standing. Overall width 2,930 mm (body 2,900 mm); height 4,055 mm over the roof equipment (roof 3,650 mm). JR Central gave 53 and JR East 19 KiHa 40-series cars to Myanmar in 2015 (after 5 ex-JR Hokkaido cars in 2014); they run as RBE railcars on metre gauge (1,000 mm) on the Yangon Circular Railway and other lines. JR East sent 20 more to Thailand in 2024. Japanese gauge 1,067 mm; the bogies are re-gauged for 1,000 mm.",
+  "livery": {
+    "operator": "Myanma Railways",
+    "primary": "#efe3c2",
+    "secondary": "#e2622a",
+    "windows": "#1f2a36",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Train_in_yangon_Circular_Railway.jpg",
+    "description": "approximation of cream over orange (ex-JR Central cars, Myanma Railways RBE)"
+  }
+}

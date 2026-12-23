@@ -1,0 +1,280 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-72d3-b016-9cc808bd06ac",
+  "legacyId": "siemens-s700-san-diego",
+  "name": "Siemens S700 (San Diego MTS Trolley)",
+  "manufacturer": "Siemens",
+  "builder": "Siemens Mobility",
+  "model": "S700",
+  "variant": "San Diego MTS Trolley",
+  "family": "Siemens S70/S700",
+  "manufacturerCountry": "United States",
+  "type": "lrv-single",
+  "mode": "light_rail",
+  "operators": [
+    "San Diego Metropolitan Transit System (Trolley)"
+  ],
+  "length": {
+    "value": 24.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "width": {
+    "value": 2.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "height": {
+    "value": 3.755,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "weightEmpty": {
+    "value": 43.95,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "floorHeight": {
+    "value": 356,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ],
+    "rationale": "Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The platform check and the side view use the door threshold."
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "carLengths": {
+      "value": [
+        24.8
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ]
+    },
+    "articulations": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Double-articulated, three sections on three trucks (Bo'+2'+Bo')."
+    },
+    "suspendedModules": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Each of the three sections sits on its own truck (Bo'+2'+Bo')."
+    }
+  },
+  "minRadiusHorizontal": {
+    "value": 25,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "seats": {
+    "value": 58,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "standingQuoted": {
+    "value": 126,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ],
+    "rationale": "Total 184 minus 58 seats."
+  },
+  "standingArea": {
+    "value": 31.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ],
+    "rationale": "126 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 21.0,
+    "central": 31.5,
+    "high": 42.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 184,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "topSpeed": {
+    "value": 88,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "power": {
+    "value": 520,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 1.34,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "serviceDeceleration": {
+    "value": 1.34,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+    ]
+  },
+  "livery": {
+    "operator": "San Diego Metropolitan Transit System (Trolley)",
+    "primary": "#C8102E",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "passengertrainjourna-san-diego-metropolitan-transit-system-tr"
+    ],
+    "rationale": "approximation of the traditional San Diego Trolley red"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Siemens_S700_and_S70",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_s700-san-diego.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Siemens' San Diego S700 data sheet, scaled to its 24 800 mm length over couplers (1 900 mm power-truck and 1 800 mm centre-truck wheelbases, 356 mm door threshold, 3 755 mm with the pantograph locked down); one vehicle (lines set how many run coupled). Distinguishing features drawn: the short S700 body (shorter end sections than the 28.7 m Minneapolis cars), a raked cab with a curved roof cap, a narrow wrap-round windscreen corner and a tall cab side window, an exposed coupler under a stepped bumper; on each end section a two-pane window over the power truck, then double door, window, double door and a narrow window by the bellows; one two-pane window on the short centre section on its own truck; a 3 m HVAC unit on each end section next to the bellows and the folded pantograph over the centre section; the all-red MTS livery with a dark roof edge and dark lower skirt, as in the data sheet's cover photo.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "One S700 vehicle; service lines set how many run coupled (the data sheet allows up to four). Figures from the Siemens data sheet: length over coupler 24.8 m, empty weight 43.95 t, 58 seats, approx. 184 total passengers, 4 doors per side, 4 wheelchair spaces, traction 4 x 130 kW, maximum operational speed 88 km/h, service acceleration and deceleration 1.34 m/s2, emergency braking 2.18-2.2 m/s2, minimum turning radius 25 m. Each vehicle is double-articulated (three sections, Bo'+2'+Bo'). Floor height 381 mm is the low-floor centre (356 mm threshold; a 670 mm high-floor section over the trucks is also listed). The data sheet gives no standing density for 'approx. 184 total passengers'. Maximum allowable speed 105 km/h. Standing places not separately stated. Until 2026-12-22 the catalogue listed this as a 3-vehicle consist (siemens-s700-san-diego-3car).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

@@ -36,6 +36,7 @@ import { otherProjectsVi } from "./other-projects/vi";
 import { storyVi } from "./story/vi";
 import { layoutVi } from "./layout/vi";
 import { simlabVi } from "./simlab/vi";
+import { replayVehicleVi } from "./replay-vehicle/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const vi: Messages = {
   "home.emptyCreate": "Tạo dự án để bắt đầu vẽ tuyến và kiểm tra chúng.",
   "home.emptyViewer": "Các dự án được chia sẻ với bạn sẽ hiện ở đây.",
   "home.duplicated": "Đã tạo bản sao: {name}",
+  "home.copying": "Đang sao chép {name}…",
+  "home.copyFailed": "Không thể sao chép {name}: {reason}",
   "home.archivedNotice": "Đã lưu trữ {name}. Tìm trong mục Đã lưu trữ.",
   "home.deletedNotice": "Đã chuyển {name} vào thùng rác.",
 
@@ -282,6 +285,9 @@ export const vi: Messages = {
   "project.publicNote": "Dự án công khai. Dữ liệu bản đồ © những người đóng góp OpenStreetMap, ODbL.",
   "project.notFound": "Không tìm thấy dự án",
   "project.notFoundHint": "Có thể dự án đã bị xóa hoặc bạn không còn quyền truy cập.",
+  "create.phone.title": "Cần màn hình lớn hơn",
+  "create.phone.hint":
+    "Không thể vẽ và chỉnh sửa trên điện thoại. Hãy mở dự án này trên máy tính bảng hoặc máy tính để dùng Tạo.",
   "project.toHome": "Quay lại dự án",
 
   "save.saved": "Đã lưu",
@@ -291,6 +297,9 @@ export const vi: Messages = {
   "session.staleToken":
     "Các thay đổi của bạn không còn được lưu vì máy chủ đã khởi động lại trong khi trang này đang mở. Hãy tải lại trang để tiếp tục làm việc.",
   "session.reload": "Tải lại trang",
+  "update.ready":
+    "MobSimLab đã được cập nhật trong khi trang này đang mở. Hãy tải lại trang để dùng phiên bản mới.",
+  "update.later": "Để sau",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} đã lưu trong khi bạn thay đổi {drawing}. Bạn muốn giữ bản nào?",
   "save.someone": "Người khác",
@@ -332,7 +341,7 @@ export const vi: Messages = {
   "create.noArea":
     "Chưa có khu vực nghiên cứu. Hãy nhập đường phố và dân số từ OpenStreetMap trước để có tìm đường và ước tính hành khách.",
   "create.setArea": "Đặt khu vực trong GIS",
-  "create.chooseFirst": "Chọn tuyến đường phố hoặc tuyến đường sắt để bắt đầu.",
+  "create.chooseFirst": "Chọn nội dung cần vẽ để bắt đầu.",
   "create.readOnlyTitle": "Chỉ xem",
   "create.readOnly":
     "Bạn có thể xem dự án này nhưng không thể thay đổi. Hãy xin chủ sở hữu vai trò người chỉnh sửa.",
@@ -673,6 +682,7 @@ export const vi: Messages = {
   ...storyVi,
   ...layoutVi,
   ...simlabVi,
+  ...replayVehicleVi,
   ...demandSimpleVi,
   ...scenariosUiVi,
   ...prefsPagesVi,

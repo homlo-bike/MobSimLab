@@ -39,6 +39,30 @@
       "karsan-otomotiv-e-jest-specs"
     ]
   },
+  "weightEmpty": {
+    "value": 3.31,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m), times this vehicle's 5.845 m; the range is the lowest and highest of them.",
+    "low": 2.56,
+    "central": 3.31,
+    "high": 4.52,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 270,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-e-jest-catalogue-en-15-6-26"
+    ],
+    "rationale": "Karsan gives the step height (low floor), not the kneeled height."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -73,6 +97,26 @@
       ],
       "rationale": "Not attributed to one source in the import; see notes."
     }
+  },
+  "turningCircle": {
+    "value": 13.986,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-otomotiv-e-jest-specs"
+    ],
+    "rationale": "Turning RADIUS 6,993 mm, doubled. Karsan does not say whether it is kerb-to-kerb or wall-to-wall. The UK 88 kWh spec page and the 2026 105 kWh catalogue give the same value. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
+  },
+  "doorsPerSide": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-e-jest-catalogue-en-15-6-26"
+    ],
+    "rationale": "The catalogue shows one passenger door, either a sliding door or an outward-swing door. Separate driver and service doors are not counted. The spec page itself gives no door count, so this is read from the equipment list and photos."
   },
   "seats": {
     "value": 10,
@@ -114,6 +158,16 @@
     "sources": [
       "karsan-otomotiv-e-jest-specs"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-otomotiv-e-jest-specs"
+    ],
+    "rationale": "Layout 1 (the layout in the JSON: 10 seated + 5 standing = 15) has no wheelchair place. Karsan's alternative M2 layout '10 seated + 1 wheelchair + 2 standing (13)' has 1."
   },
   "topSpeed": {
     "value": 100,
@@ -172,6 +226,23 @@
     "url": "https://en.wikipedia.org/wiki/Karsan_Jest",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/karsan_e-jest.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: very short body with a short sloping nose and a big raked windscreen rising almost to the roof; driver's side window over the front wheel; double door directly behind the front axle; a narrower pane and a large pane behind it; rounded roof edges with a low A/C unit near the rear; deep grey front bumper and a thin grey sill; small van wheels and a short rear overhang with an upright, rounded rear. Door, window and axle positions from the dimensioned side view in the official Karsan e-JEST catalogue.",
+    "references": [
+      "https://cdn.karsan.com/Delivery/Public/File/e-jest-catalog-15-6-26-en_57p9dodpp5.pdf",
+      "https://www.karsan.com/en-gb/electric-bus/e-jest/e-jest-specs",
+      "https://commons.wikimedia.org/wiki/Category:Karsan_e-Jest"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Karsan UK spec page: width without mirrors, height with air conditioning; wheelbase 3,750 mm, front overhang 1,200 mm, rear 950 mm (axle positions derived from these); turning radius 6,993 mm; GVW 5,000/5,200 kg (not split by version, left null). Motor 135 kW peak, 290 Nm. Battery Li-ion up to 88 kWh; range 210 km NEDC for a base-level vehicle. Charging: AC Type 2 22 kW about 4 h, DC Combo 2 80 kW about 65 min to 80 % (depot plug-in; rechargeTimeMin is the DC figure). Other layouts: 10 seated + 2 folding + 3 standing (15), 10 seated + 1 wheelchair + 2 standing (13). Operators not listed by the source.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

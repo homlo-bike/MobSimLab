@@ -19,7 +19,8 @@ import type {
   TakeoverLine,
   TakeoverPlan,
 } from "./types";
-import { noteSource, withProject } from "../../geodata/projectData";
+import { fetchTileWithRetry } from "../../geodata/tileFetch";
+import { withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
 import { timeEngine } from "../../logging/timing";
 import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
@@ -80,6 +81,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
   const engine: RailEngine = {
     build: (doc, draft) => JSON.parse(c.build(JSON.stringify(doc), draft ?? 0)) as RailView,
     nearestTrack: ([lon, lat], maxM) => JSON.parse(d().nearest_track(lon, lat, maxM)),
+    nearestAbandoned: ([lon, lat], maxM) => JSON.parse(d().nearest_abandoned(lon, lat, maxM)),
     chainage: (track, [lon, lat]) => d().chainage(track, lon, lat),
     toLocal: ([olon, olat], [lon, lat]) => {
       const v = wasm.RailDesigner.to_local(olon, olat, lon, lat);
@@ -425,10 +427,14 @@ export const fetchRailArea = async (): Promise<string | null> => {
   return res.text();
 };
 
-/** Purpose: fetch one railway tile from the API (existing OSM railways, cached server-side). */
+/**
+ * Purpose: fetch one railway tile from the API (existing OSM railways, cached server-side). Takes its turn with the
+ * page's other map data and tries again when OpenStreetMap or the server is busy, as the street tiles do: asked all
+ * at once, a screen of rail tiles outside the project's import went over the person's limit of map requests
+ * waiting (429) and each busy answer failed its tile (Syria, 22 Dec: about a third of them, 59 refused and 98 failed).
+ */
 export const fetchRailTile: TileFetcher = async (x, y) => {
-  const res = await fetch(withProject(`/api/street-network/rail-tiles/14/${x}/${y}`));
-  noteSource(res);
+  const res = await fetchTileWithRetry(withProject(`/api/street-network/rail-tiles/14/${x}/${y}`));
   if (res.status === 401) throw new Error(tNow("rail.osmUnauthorised"));
   if (!res.ok)
     throw new Error(res.status === 400 ? tNow("rail.osmInvalidTile") : tNow("rail.osmUnavailable"));

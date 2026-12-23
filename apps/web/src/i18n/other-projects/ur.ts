@@ -17,9 +17,13 @@ export const otherProjectsUr: OtherProjectsMessages = {
   "otherProjects.full": "زیادہ سے زیادہ {n} دوسرے منصوبے دکھائے جا سکتے ہیں۔",
   "otherProjects.snapshot": "{date} کا اسنیپ شاٹ:",
   "otherProjects.counts": "{lines}، {stops}، {stations}، {depots}۔",
+  "otherProjects.count.lines.one": "{count} لائن",
   "otherProjects.count.lines.other": "{count} لائنیں",
+  "otherProjects.count.stops.one": "{count} اسٹاپ",
   "otherProjects.count.stops.other": "{count} اسٹاپ",
+  "otherProjects.count.stations.one": "{count} اسٹیشن",
   "otherProjects.count.stations.other": "{count} اسٹیشن",
+  "otherProjects.count.depots.one": "{count} ڈپو",
   "otherProjects.count.depots.other": "{count} ڈپو",
   "otherProjects.readOnly":
     "صرف پڑھنے کے لیے۔ لائن، اسٹاپ، اسٹیشن، ڈپو یا پٹری پر کلک کر کے دیکھیں کہ وہ کیا ہے۔ نئے اسٹاپ اور اسٹیشن اس کے اسٹاپ اور اسٹیشنوں سے جڑ جاتے ہیں۔",

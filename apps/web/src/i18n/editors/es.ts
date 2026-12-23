@@ -432,7 +432,7 @@ export const editorsEs = {
   "rail.hint.turnout":
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
   "rail.hint.branch":
-    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
+    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para poner el desvío allí en su lugar; Esc lo quita.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -496,6 +496,7 @@ export const editorsEs = {
   "rail.say.missedStationEnd":
     "Haz clic justo en un extremo de la estación para unir la vía a él. Acércate si cuesta acertar en los extremos.",
   "rail.say.trackFinished": "La vía dibujada hasta aquí se ha guardado, porque se eligió otra herramienta.",
+  "rail.say.turnoutRemoved": "Se quitó el nuevo desvío, porque no se dibujó su ramal.",
   "rail.say.clickTrackSignal":
     "Haz clic en una vía, una vía de estación o un ramal de desvío para colocar una señal.",
   "rail.signalsReset": "Señales restablecidas a las generadas a partir del diseño.",
@@ -509,9 +510,9 @@ export const editorsEs = {
   "rail.handle.bend": "Curvar",
   "rail.handle.bendHint": "Arrastra de lado. Doble toque endereza.",
   "rail.handle.endParallel": "Extremo: paralelo",
-  "rail.handle.endParallelHint": "Toca para estrechar",
+  "rail.handle.endParallelHint": "Arrastra para estrechar",
   "rail.handle.endTaper": "Extremo: estrechado",
-  "rail.handle.endTaperHint": "Toca para paralelo. Arrastra para longitud.",
+  "rail.handle.endTaperHint": "Arrastra para longitud",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Estrechamiento {length} m",
   "rail.shape": "Forma",
@@ -624,7 +625,10 @@ export const editorsEs = {
   "rail.edit.splitInSwitch": "No se puede dividir una vía a menos de 5 m de un desvío o escape.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Cerca del clic no hay ninguna recta ni curva constante lo bastante larga para la estación.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Colocada a {m} m del clic, donde cabe la estación.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "No se puede dividir una vía a menos de 5 m de un tramo de vía única.",
   "rail.edit.joinNoEnds": "Estas vías no se encuentran extremo con extremo.",
@@ -1208,6 +1212,8 @@ export const editorsEs = {
   "schematic.row.level": "Discurre",
   "schematic.row.elevationLoading": "Cargando alturas del terreno…",
   "schematic.row.elevationNone": "Las alturas del terreno no están disponibles aquí.",
+  "schematic.row.elevationWater":
+    "La línea va por el agua todo el recorrido, así que no hay terreno que mostrar.",
   "schematic.timeNote":
     "Minutos sobre la línea: tiempo de marcha estimado entre paradas, sin el tiempo de parada.",
   "schematic.openStrip": "Abrir el diagrama lineal de {line}",
@@ -1538,6 +1544,9 @@ export const editorsEs = {
   "cable.lineSpeed": "Velocidad del cable (m/s)",
   "cable.longestSpan": "Vano más largo (m)",
   "cable.cabinInterval": "Intervalo entre cabinas (s)",
+  "cable.cabinModel": "Cabina",
+  "cable.cabinTypical": "Cabina típica de este sistema",
+  "cable.cabinFacts": "{places} plazas · velocidad del cable hasta {speed} m/s",
   "cable.departureEvery": "Salida cada",
   "cable.cabinEvery": "Cabina cada",
   "cable.cabins": "Cabinas",
@@ -1646,6 +1655,10 @@ export const editorsEs = {
   "ferry.finishZone": "Terminar zona",
   "ferry.cancel": "Cancelar",
   "ferry.vessel": "Tipo de embarcación",
+  "ferry.vesselModel": "Embarcación",
+  "ferry.vesselTypical": "Embarcación típica de este tipo",
+  "ferry.vesselFacts": "{pax} pasajeros · {kn} nudos",
+  "ferry.vesselDepth": "calado {draught} m · calado aéreo {air} m",
   "ferry.every": "Cada (min)",
   "ferry.speed": "Velocidad de servicio (nudos)",
   "ferry.layover": "Regulación en los extremos (min)",
@@ -1966,6 +1979,8 @@ export const editorsEs = {
   "capacity.eachWay": "{n} trenes/h por sentido",
   "capacity.used": "Capacidad usada",
   "capacity.usedHint": "línea {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Más del 100 %: los trenes previstos necesitan más tiempo de vía del que la línea tiene en una hora.",
   "capacity.terminal": "terminal",
   "capacity.room": "Margen para (estimación)",
   "capacity.roomValue": "{n} trenes/h",
@@ -2114,8 +2129,10 @@ export const editorsEs = {
   "suggest.computing": "Esbozando líneas…",
   "suggest.fromDemand":
     "De la ejecución de demanda del {date}: viajes entre zonas que el transporte público atiende mal.",
+  "suggest.fromSimulation":
+    "De la simulación del {date}: viajes entre zonas que el transporte público atiende mal.",
   "suggest.fromEstimate":
-    "Estimación sin calibrar: no hay ninguna ejecución de demanda terminada con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una ejecución de demanda (sección Demanda) da mejores esbozos.",
+    "Estimación sin calibrar: no hay ninguna simulación completa ni ejecución de demanda con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una simulación completa con «Demanda de viajeros» da mejores esbozos.",
   "suggest.areaProject": "el área del proyecto",
   "suggest.areaView": "la vista del mapa",
   "suggest.noArea": "No hay área que mirar: dibuje el área del proyecto o mueva el mapa.",

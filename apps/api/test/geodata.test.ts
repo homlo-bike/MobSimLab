@@ -15,7 +15,14 @@ import {
 } from "../src/gateway/geofabrik.client";
 import { extractVia, GeodataService } from "../src/geodata/geodata.service";
 import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
-import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
+import {
+  cutTiles,
+  decodeValues,
+  decodeValuesAsync,
+  encodeValues,
+  sample,
+  tileBounds,
+} from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
 import type { ProjectDataCache } from "../src/projects/data-cache";
@@ -187,7 +194,7 @@ describe("Geofabrik regions", () => {
     expect(regionsHolding(index, [6.9, 50.9, 7.1, 51.1]).map((r) => r.id)).toEqual(["europe"]);
   });
 
-  it("covers a polygon across a border with the regions it crosses, never the continent", () => {
+  it("covers a polygon across a border with the regions it crosses, never the continent", async () => {
     const corridor: [number, number][] = [
       [6.9, 50.5],
       [7.1, 50.5],
@@ -195,11 +202,10 @@ describe("Geofabrik regions", () => {
       [6.9, 51.5],
       [6.9, 50.5],
     ];
-    expect(
-      regionsCovering(index, corridor)
-        .map((r) => r.id)
-        .sort(),
-    ).toEqual(["duesseldorf", "koeln"]);
+    expect((await regionsCovering(index, corridor)).map((r) => r.id).sort()).toEqual([
+      "duesseldorf",
+      "koeln",
+    ]);
     // Points only a continent holds (here: outside both regions) are left out.
     const wide: [number, number][] = [
       [7, 50.5],
@@ -207,7 +213,102 @@ describe("Geofabrik regions", () => {
       [9, 50.6],
       [7, 50.5],
     ];
-    expect(regionsCovering(index, wide).map((r) => r.id)).toEqual(["koeln"]);
+    expect((await regionsCovering(index, wide)).map((r) => r.id)).toEqual(["koeln"]);
+  });
+
+  /** A wavy ring of `n` corners round a centre, like a country's outline in Geofabrik's index. */
+  const outline = (cx: number, cy: number, r: number, n: number, seed: number): [number, number][] => {
+    const out: [number, number][] = [];
+    for (let i = 0; i < n; i++) {
+      const t = (2 * Math.PI * i) / n;
+      const rr = r * (1 + 0.03 * Math.sin(t * 37 + seed) + 0.02 * Math.sin(t * 101 + seed * 3));
+      out.push([cx + rr * Math.cos(t), cy + rr * Math.sin(t)]);
+    }
+    out.push(out[0]!);
+    return out;
+  };
+  /** A world of 100 detailed countries in a grid, inside one continent (Syria, 22 Dec 2026: the index is large). */
+  const world = () => {
+    const features = [
+      {
+        properties: { id: "asia", name: "Asia", urls: { pbf: "https://x/asia.osm.pbf" } },
+        geometry: { type: "Polygon" as const, coordinates: [outline(35, 35, 30, 20_000, 1)] },
+      },
+    ];
+    for (let gx = 0; gx < 10; gx++)
+      for (let gy = 0; gy < 10; gy++)
+        features.push({
+          properties: {
+            id: `c${gx}-${gy}`,
+            name: `C${gx}-${gy}`,
+            urls: { pbf: `https://x/c${gx}-${gy}.osm.pbf` },
+          },
+          geometry: {
+            type: "Polygon" as const,
+            coordinates: [outline(25 + gx * 2.5, 25 + gy * 2.5, 1.9, 4000, gx * 10 + gy)],
+          },
+        });
+    return { features };
+  };
+
+  it("finds the same regions as testing every edge, with holes", () => {
+    // A country with a hole (an enclave), the hole itself a region.
+    const ring = outline(10, 10, 2, 3000, 7);
+    const hole = outline(10, 10, 0.5, 500, 3);
+    const idx = {
+      features: [
+        {
+          properties: { id: "land", name: "Land", urls: { pbf: "https://x/land.osm.pbf" } },
+          geometry: { type: "Polygon" as const, coordinates: [ring, hole] },
+        },
+        {
+          properties: { id: "enclave", name: "Enclave", urls: { pbf: "https://x/enclave.osm.pbf" } },
+          geometry: { type: "Polygon" as const, coordinates: [hole] },
+        },
+      ],
+    };
+    const plain = (r: [number, number][], x: number, y: number) => {
+      let inside = false;
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const [xi, yi] = r[i]!;
+        const [xj, yj] = r[j]!;
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    };
+    for (let x = 7.5; x <= 12.5; x += 0.037)
+      for (let y = 7.5; y <= 12.5; y += 0.041) {
+        const want: string[] = [];
+        if (plain(hole, x, y)) want.push("enclave");
+        else if (plain(ring, x, y)) want.push("land");
+        expect(regionsHolding(idx, [x, y, x, y]).map((r) => r.id)).toEqual(want);
+      }
+  });
+
+  it("covers a long corridor across many detailed countries without holding up the server", async () => {
+    // 1,400 corners across four countries: testing every edge took 93 s and froze the server (Syria, 22 Dec 2026).
+    const corridor: [number, number][] = [];
+    for (let i = 0; i <= 700; i++) corridor.push([30 + (i / 700) * 10, 30.1 + 0.05 * Math.sin(i / 20)]);
+    for (let i = 700; i >= 0; i--) corridor.push([30 + (i / 700) * 10, 30.6 + 0.05 * Math.sin(i / 20)]);
+    corridor.push(corridor[0]!);
+    const idx = world();
+    let ticks = 0;
+    let running = true;
+    const tick = () => {
+      ticks++;
+      if (running) setImmediate(tick);
+    };
+    setImmediate(tick);
+    const t0 = performance.now();
+    const found = await regionsCovering(idx, corridor);
+    const ms = performance.now() - t0;
+    running = false;
+    expect(found.map((r) => r.id).sort()).toEqual(["c2-2", "c3-2", "c4-2", "c5-2", "c6-2"]);
+    expect(ms).toBeLessThan(5000);
+    // Other work ran while it looked: it pauses every 10 ms (a faster machine may finish before the first pause).
+    if (ms > 30) expect(ticks).toBeGreaterThan(0);
+    // A box inside one country: found by the box test without reading the other countries.
+    expect(regionsHolding(idx, [30, 30, 30.5, 30.5]).map((r) => r.id)).toEqual(["c2-2", "asia"]);
   });
 
   it("says why Geofabrik could not be reached, with the network's own code", async () => {
@@ -648,6 +749,17 @@ describe("elevation tiles", () => {
     const v = Float32Array.from([1.5, Number.NaN, -3]);
     expect([...decodeValues(encodeValues(v), 3, 1)]).toEqual([1.5, Number.NaN, -3]);
     expect(() => decodeValues(encodeValues(v), 2, 1)).toThrow();
+  });
+
+  it("unpacks stored tiles off the API's thread with the same values", async () => {
+    const v = Float32Array.from({ length: 256 * 256 }, (_, i) => (i % 7 === 0 ? Number.NaN : i / 3 - 500));
+    const stored = encodeValues(v);
+    expect(await decodeValuesAsync(stored, 256, 256)).toEqual(decodeValues(stored, 256, 256));
+    // A Buffer that starts inside a larger one reads from its own first byte.
+    const inside = Buffer.concat([Buffer.alloc(13), stored]).subarray(13);
+    expect(await decodeValuesAsync(inside, 256, 256)).toEqual(decodeValues(stored, 256, 256));
+    await expect(decodeValuesAsync(stored, 255, 256)).rejects.toThrow();
+    await expect(decodeValuesAsync(stored, 256, 257)).rejects.toThrow("wrong size");
   });
 
   it("interpolates bilinearly, skipping no-data pixels", () => {

@@ -121,6 +121,20 @@
     "high": 74.3,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul) 4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -175,10 +189,38 @@
       "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Tram-trains for Serveis Ferroviaris de Mallorca: manufacture, supply and maintenance",
+      "value": 23006034.48,
+      "currency": "EUR",
+      "priceBaseYear": 2009,
+      "region": "Spain",
+      "note": "Award of 16 June 2009 to Vossloh España, net of VAT (EUR 26,687,000 including VAT); a 2011 BOE notice corrects the net amount to EUR 23,084,482.75. Scope includes maintenance; the notice does not state the fleet size. boe.es is blocked through the proxy; the figures come from the search-result text of the BOE notice.",
+      "sources": [
+        "boletin-oficial-del-anuncio-de-adjudicacion-suministro-y-man"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-sfm-mallorca.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Vossloh Kiepe's data sheet Tram Train Citylink Mallorca, Spain (716/01-09/12), scaled to the catalogue's 37.0 m over couplers. Distinguishing features drawn: the three-section metre-gauge Citylink with four trucks, the centre section raised over its two trucks behind a deep skirt (50 % low floor); the original Vossloh cab with its curved nose, large raked cab side window and small upper window, couplers at both ends; on each end section two low double doors at the 360 mm boarding height with the deep window between them (narrow top light), two windows over the motor truck, the first with a drop light, and a short window by the bellows, plus the crew door window at cab B; seven panes on the centre section with a destination display above; a 1500 V DC roof with covers and equipment boxes on every section and a single-arm pantograph folded on the centre section, its head over the A-end bellows. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://letbaner.dk/docs/Faktaark_VOSSLOH_Mallorca_Tram_Train_716_E.PDF"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Six bidirectional metre-gauge tram-trains ordered in 2009 for the Manacor–Artà line, whose reopening was cancelled in 2012; largely the Alicante 4100 design for 1,500 V DC. Seats 88 plus folding seats (not counted). Traction 6 x 140 kW. Top speed 100 km/h on regional sections, 70 km/h on urban sections. Standing places are quoted without a density. Boarding height 360 mm, low-floor share 50 %.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -429,7 +429,7 @@ export const editorsUz = {
   "rail.hint.turnout":
     "Strelkali oʻtkazgich (ikki yoʻlli liniyada ikki tomonlama tutashma) qoʻyish uchun yoʻlni bosing, keyin tarmoqni chizing.",
   "rail.hint.branch":
-    "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Yana bir strelka qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani tarmoqsiz qoldiradi.",
+    "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Strelkani o'rniga o'sha joyga qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani olib tashlaydi.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -494,6 +494,7 @@ export const editorsUz = {
   "rail.say.missedStationEnd":
     "Yoʻlni ulash uchun aynan stansiya uchini bosing. Uchlarni bosish qiyin boʻlsa, yaqinlashtiring.",
   "rail.say.trackFinished": "Boshqa asbob tanlangani uchun shu paytgacha chizilgan yo‘l saqlandi.",
+  "rail.say.turnoutRemoved": "Yangi strelka olib tashlandi, chunki uning tarmog'i chizilmadi.",
   "rail.say.clickTrackSignal": "Svetofor qoʻyish uchun yoʻl, stansiya yoʻli yoki strelka tarmogʻini bosing.",
   "rail.signalsReset": "Svetoforlar loyihadan hosil qilingan holatga qaytarildi.",
   "rail.noiseFlows": "Har bir yoʻlda soatiga poyezdlar (relsli liniyalar chizilguncha namunaviy xizmat)",
@@ -506,9 +507,9 @@ export const editorsUz = {
   "rail.handle.bend": "Egish",
   "rail.handle.bendHint": "Yonga torting. Ikki marta bosish to‘g‘rilaydi.",
   "rail.handle.endParallel": "Uchi: parallel",
-  "rail.handle.endParallelHint": "Toraytirish uchun bosing",
+  "rail.handle.endParallelHint": "Toraytirish uchun torting",
   "rail.handle.endTaper": "Uchi: toraygan",
-  "rail.handle.endTaperHint": "Parallel uchun bosing. Uzunlik uchun torting.",
+  "rail.handle.endTaperHint": "Uzunlik uchun torting",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Torayish {length} m",
   "rail.shape": "Shakl",
@@ -624,7 +625,10 @@ export const editorsUz = {
   "rail.edit.splitInSwitch": "Strelka yoki o'tish yo'lidan 5 m ichida yo'lni bo'lib bo'lmaydi.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Bosilgan joy yaqinida bekat uchun yetarlicha uzun to‘g‘ri qism yoki doimiy egri yo‘q.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Bekat bosilgan joydan {m} m uzoqda, sig‘adigan joyga qo‘yildi.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Yakka yo'lli qismdan 5 m ichida yo'lni bo'lib bo'lmaydi.",
   "rail.edit.joinNoEnds": "Bu yo'llar uchma-uch tutashmaydi.",
@@ -1215,6 +1219,8 @@ export const editorsUz = {
   "schematic.row.level": "Sathi",
   "schematic.row.elevationLoading": "Yer balandliklari yuklanmoqda…",
   "schematic.row.elevationNone": "Bu yerda yer balandliklari mavjud emas.",
+  "schematic.row.elevationWater":
+    "Liniya butun yo‘l bo‘ylab suv ustidan o‘tadi, shuning uchun ko‘rsatiladigan yer yo‘q.",
   "schematic.timeNote":
     "Liniya ustidagi daqiqalar: bekatlar orasidagi taxminiy yurish vaqti, to‘xtash vaqtisiz.",
   "schematic.openStrip": "{line} liniya sxemasini ochish",
@@ -1542,6 +1548,9 @@ export const editorsUz = {
   "cable.lineSpeed": "Arqon tezligi (m/s)",
   "cable.longestSpan": "Eng uzun oraliq (m)",
   "cable.cabinInterval": "Kabinalar oraligʻi (soniya)",
+  "cable.cabinModel": "Kabina",
+  "cable.cabinTypical": "Ushbu tizimning odatiy kabinasi",
+  "cable.cabinFacts": "{places} oʻrin · arqon tezligi {speed} m/s gacha",
   "cable.departureEvery": "Joʻnash har",
   "cable.cabinEvery": "Kabina har",
   "cable.cabins": "Kabinalar",
@@ -1651,6 +1660,10 @@ export const editorsUz = {
   "ferry.finishZone": "Zonani tugatish",
   "ferry.cancel": "Bekor qilish",
   "ferry.vessel": "Kema turi",
+  "ferry.vesselModel": "Kema",
+  "ferry.vesselTypical": "Ushbu turdagi odatiy kema",
+  "ferry.vesselFacts": "{pax} yoʻlovchi · {kn} uzel",
+  "ferry.vesselDepth": "choʻkish {draught} m · suv ustidagi balandlik {air} m",
   "ferry.every": "Har (daq)",
   "ferry.speed": "Xizmat tezligi (uzel)",
   "ferry.layover": "Oxirida dam olish (daq)",
@@ -1965,6 +1978,8 @@ export const editorsUz = {
   "capacity.eachWay": "har yo‘nalishda soatiga {n} poyezd",
   "capacity.used": "Band qobiliyat",
   "capacity.usedHint": "yo‘l {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 % dan ortiq: rejalashtirilgan poyezdlarga liniyada bir soatda bor vaqtdan ko‘proq yo‘l vaqti kerak.",
   "capacity.terminal": "oxirgi bekat",
   "capacity.room": "Joy bor (taxmin)",
   "capacity.roomValue": "soatiga {n} poyezd",
@@ -2111,8 +2126,10 @@ export const editorsUz = {
   "suggest.computing": "Yo'nalish loyihalari chizilmoqda…",
   "suggest.fromDemand":
     "{date} talab hisobidan: jamoat transporti yomon xizmat ko'rsatadigan hududlar orasidagi safarlar.",
+  "suggest.fromSimulation":
+    "{date} simulyatsiyasidan: jamoat transporti yomon xizmat koʻrsatadigan hududlar orasidagi safarlar.",
   "suggest.fromEstimate":
-    "Taxmin, kalibrlanmagan: hudud markazlari bor tugallangan talab hisobi yo'q, shuning uchun safarlar {area} ichida odamlar yashaydigan joylardan taqsimlanadi. Talab hisobi (Talab bo'limi) yaxshiroq loyihalar beradi.",
+    "Taxmin, kalibrlanmagan: hudud markazlari bor toʻliq simulyatsiya ham, talab hisobi ham yoʻq, shuning uchun safarlar {area} ichida odamlar yashaydigan joylardan taqsimlanadi. «Yoʻlovchilar oqimi» yoqilgan toʻliq simulyatsiya yaxshiroq loyihalar beradi.",
   "suggest.areaProject": "loyiha hududi",
   "suggest.areaView": "xarita ko'rinishi",
   "suggest.noArea": "Ko'riladigan hudud yo'q: loyiha hududini chizing yoki xaritani suring.",

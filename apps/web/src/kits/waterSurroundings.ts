@@ -1,25 +1,27 @@
 /**
  * What the water route kit checks a ferry line against (ADR-0036 §6): OpenStreetMap water (sea, lakes, river
- * areas and rivers), bridges and locks around the line, and GEBCO depths at the points on open sea the kit asks
+ * areas and rivers), breakwaters, bridges and locks around the line, and GEBCO depths at the points on open sea the kit asks
  * for. Fetched from the API; the kit does the checking (crates/mode-kits/src/water_checks.rs).
  */
 import { dataProject } from "../geodata/projectData";
 import { get } from "../session/api";
 import { csrfHeader } from "../session/csrf";
 import { loadWater, waterBox, type WaterBox } from "../features/schematic/water";
-import type { LonLat, Surroundings, WaterBridge, WaterLock } from "./types";
+import type { LonLat, Surroundings, WaterBreakwater, WaterBridge, WaterLock } from "./types";
 
 /** The surroundings of a box, without the depths. */
 export type SurroundingsLoader = (box: WaterBox) => Promise<Omit<Surroundings, "depths">>;
 /** Depths in metres below sea level at points (land negative), null where there is none. */
 export type DepthFetcher = (points: LonLat[]) => Promise<(number | null)[]>;
 
-/** Purpose: OpenStreetMap water, bridges and locks of a box from the API. */
+/** Purpose: OpenStreetMap water, breakwaters, bridges and locks of a box from the API. */
 export const loadSurroundings: SurroundingsLoader = async (box) => {
   const bbox = box.map((x) => x.toFixed(4)).join(",");
   const [water, crossings] = await Promise.all([
     loadWater(box),
-    get<{ bridges: WaterBridge[]; locks: WaterLock[] }>(`/api/street-network/water-crossings?bbox=${bbox}`),
+    get<{ bridges: WaterBridge[]; locks: WaterLock[]; breakwaters?: WaterBreakwater[] }>(
+      `/api/street-network/water-crossings?bbox=${bbox}`,
+    ),
   ]);
   return {
     bbox: box,
@@ -28,6 +30,7 @@ export const loadSurroundings: SurroundingsLoader = async (box) => {
     rivers: water.rivers.map((r) => r.line),
     bridges: crossings.bridges,
     locks: crossings.locks,
+    breakwaters: crossings.breakwaters ?? [],
   };
 };
 

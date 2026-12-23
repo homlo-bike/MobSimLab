@@ -36,6 +36,7 @@ import { otherProjectsIt } from "./other-projects/it";
 import { storyIt } from "./story/it";
 import { layoutIt } from "./layout/it";
 import { simlabIt } from "./simlab/it";
+import { replayVehicleIt } from "./replay-vehicle/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const it: Messages = {
   "home.emptyCreate": "Crea un progetto per iniziare a disegnare linee e verificarle.",
   "home.emptyViewer": "I progetti condivisi con te appariranno qui.",
   "home.duplicated": "Copia creata: {name}",
+  "home.copying": "Copia di {name} in corso…",
+  "home.copyFailed": "Impossibile copiare {name}: {reason}",
   "home.archivedNotice": "{name} archiviato. Lo trovi in Archiviati.",
   "home.deletedNotice": "{name} spostato nel cestino.",
 
@@ -284,6 +287,9 @@ export const it: Messages = {
   "project.publicNote": "Progetto pubblico. Dati della mappa © contributori di OpenStreetMap, ODbL.",
   "project.notFound": "Progetto non trovato",
   "project.notFoundHint": "Potrebbe essere stato eliminato oppure non hai più accesso.",
+  "create.phone.title": "Serve uno schermo più grande",
+  "create.phone.hint":
+    "Disegno e modifica non sono disponibili sui telefoni. Apri questo progetto su un tablet o un computer per usare Crea.",
   "project.toHome": "Torna ai progetti",
 
   "save.saved": "Salvato",
@@ -293,6 +299,9 @@ export const it: Messages = {
   "session.staleToken":
     "Le modifiche non vengono più salvate perché il server è stato riavviato mentre questa pagina era aperta. Ricarica la pagina per continuare.",
   "session.reload": "Ricarica la pagina",
+  "update.ready":
+    "MobSimLab è stato aggiornato mentre questa pagina era aperta. Ricarica la pagina per usare la nuova versione.",
+  "update.later": "Più tardi",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} ha salvato mentre modificavi {drawing}. Quale versione tenere?",
   "save.someone": "Qualcun altro",
@@ -334,7 +343,7 @@ export const it: Messages = {
   "create.noArea":
     "Non c'è ancora un'area di studio. Importa prima strade e popolazione da OpenStreetMap, così instradamento e stime dei passeggeri saranno disponibili.",
   "create.setArea": "Imposta l'area nel GIS",
-  "create.chooseFirst": "Scegli linee su strada o su ferro per iniziare.",
+  "create.chooseFirst": "Scegli cosa disegnare per iniziare.",
   "create.readOnlyTitle": "Sola lettura",
   "create.readOnly":
     "Puoi vedere questo progetto ma non modificarlo. Chiedi al proprietario il ruolo di editor.",
@@ -678,6 +687,7 @@ export const it: Messages = {
   ...storyIt,
   ...layoutIt,
   ...simlabIt,
+  ...replayVehicleIt,
   ...demandSimpleIt,
   ...scenariosUiIt,
   ...prefsPagesIt,

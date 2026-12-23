@@ -148,6 +148,20 @@
     "high": 55.3,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul) 4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",
@@ -211,10 +225,39 @@
       "verkehrsbetriebe-kar-citylink-die-niederflur-stadtbahn-fur-ka"
     ]
   },
+  "costRecords": [
+    {
+      "item": "25 Citylink NET 2012 light rail vehicles for VBK and AVG",
+      "value": 75000000,
+      "currency": "EUR",
+      "priceBaseYear": 2011,
+      "region": "Germany",
+      "note": "Contract signed 25 October 2011 for 25 vehicles with option for up to 50 more; whole order, not per vehicle.",
+      "sources": [
+        "railway-gazette-inte-karlsruhe-orders-vossloh-tram-trains"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/NET_2012",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-net-2012.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to Stadler Rail Valencia's side render of the Karlsruhe Citylink (APPLRG presentation, May 2016), door side (mirrored so the front cab faces right, as for a one-sided tram), scaled to its 37.2 m body; checked against a Commons photo of VBK 340. Distinguishing features drawn: the three-section standard-gauge Citylink, Bo'2'2'Bo'; five low double doors on the door side, two on each end section and one in the middle of the centre section, each leaf with a narrow rounded window; the Karlsruhe nose with a dark roof cap and a large cab side window at the front cab, and the rear shunting cab with its crew door; windows in pairs between the doors; a 750 V DC roof with low covers, no diesel, and a single-arm pantograph on end section A by the bellows. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf",
+      "https://commons.wikimedia.org/wiki/File:VBK_Einsystem-Stadtbahnfahrzeug_340_im_Albtalbahnhof.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Unidirectional low-floor light rail car (with a shunting cab at the rear) ordered in October 2011, approved under BOStrab and EBO for the Karlsruhe city network and the S1/S11 railway lines. Seats are 'up to 106' and standing places 166, quoted without a density. Motor power 4 x 125 kW. Boarding height 345 mm (34 cm platforms), low-floor share over 80 %. Empty mass 58 t, 83 t with exceptional load.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

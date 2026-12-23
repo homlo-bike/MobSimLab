@@ -2797,6 +2797,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.15 | 0.25 | 0.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line. |
 
+### Road simulation: share of the vehicle's rated power that reaches the wheels when it speeds up
+
+`road.traction_efficiency` · unit: share · used by: road simulation acceleration
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.8 | 0.85 | 0.9 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Losses in the gearbox or inverter and motor, the axle and the auxiliaries take about 10 to 20 % of the rated power of a city bus while it accelerates. With the running mass it limits acceleration above walking pace: a = min(starting acceleration, share × power / (mass × speed)). |
+
 ### Road simulation: mass of one passenger
 
 `road.passenger_mass_kg` · unit: kg · used by: road simulation battery energy
@@ -5533,9 +5541,11 @@ default and the others are accepted. Full basis, sources and rationale per attri
 | `ocl-3000v-dc` | Overhead contact line, 3000 V DC | commuter_rail, regional_rail, long_distance_rail, high_speed_rail | 3000 | – | 2000 | 2000 | 3600 | 3900 | 5.5 (5.0–5.75) | 1600 / 1950 | – | – | 200 | – |
 | `ocl-15kv-16-7hz` | Overhead contact line, 15 kV 16.7 Hz AC | commuter_rail, regional_rail, long_distance_rail, high_speed_rail | 15000 | 16.7 | 11000 | 12000 | 17250 | 18000 | 5.5 (5.0–5.75) | 1950 / 1600 / 1450 | – | – | – | 0.95 (0.9–0.95) |
 | `ocl-25kv-50hz` | Overhead contact line, 25 kV 50 Hz AC | commuter_rail, regional_rail, long_distance_rail, high_speed_rail | 25000 | 50 | 17500 | 19000 | 27500 | 29000 | 5.5 (5.0–5.75) | 1600 / 1950 | – | – | – | 0.95 (0.9–0.95) |
+| `ocl-25kv-60hz` | Overhead contact line, 25 kV 60 Hz AC | high_speed_rail | 25000 | 60 | 17500 | 19000 | 27500 | 29000 | 5.5 (5.0–5.75) | 1600 / 1950 | – | – | – | 0.95 (0.9–0.95) |
 | `trolley-600v-dc` | Trolleybus twin-wire overhead line, 600 V DC | trolleybus | 600 | – | 400 | 400 | 720 | 800 | 5.5 (4.5–6.0) | – | 600 (500–750) | – | – | – |
 | `trolley-750v-dc` | Trolleybus twin-wire overhead line, 750 V DC | trolleybus | 750 | – | 500 | 500 | 900 | 1000 | 5.5 (4.5–6.0) | – | 600 (500–750) | – | – | – |
 | `third-rail-600v-dc` | Conductor rail (third rail), 600 V DC | metro | 600 | – | 400 | 400 | 720 | 800 | – | – | – | top / side / bottom | – | – |
+| `third-rail-650v-dc` | Conductor rail (third rail), 650 V DC | metro | 650 | – | – | 430 | 780 | – | – | – | – | top / side / bottom | – | – |
 | `third-rail-750v-dc` | Conductor rail (third rail), 750 V DC | metro, commuter_rail, regional_rail | 750 | – | 500 | 500 | 900 | 1000 | – | – | – | top / side / bottom | – | – |
 | `third-rail-1500v-dc` | Conductor rail (third rail), 1500 V DC | metro, commuter_rail | 1500 | – | 1000 | 1000 | 1800 | 1950 | – | – | – | top / side / bottom | – | – |
 | `fourth-rail-630v-dc` | Fourth-rail system, 630 V DC (+420 V / −210 V) | metro | 630 | – | – | 420 | 760 | – | – | – | – | top | – | – |
@@ -5769,3 +5779,5 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-worldbank-adult-mortality"></a>`worldbank-adult-mortality` | [World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)](https://data.worldbank.org/indicator/SP.DYN.AMRT.MA) | free | CC BY 4.0 | 2026-12-08 | direct |
 | <a id="src-webster-1958"></a>`webster-1958` | [Webster, F. V. (1958): Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London](https://trid.trb.org/view/113579) | paywalled | numbers cited as facts | 2026-12-08 | none |
 | <a id="src-nchrp-812"></a>`nchrp-812` | [NCHRP Report 812: Signal Timing Manual, Second Edition (Transportation Research Board, 2015)](https://doi.org/10.17226/22097) | free | © National Academy of Sciences; numbers cited as facts | 2026-12-08 | none |
+| <a id="src-jr-central-tokaido-shinkansen-supply"></a>`jr-central-tokaido-shinkansen-supply` | [Tokaido Shinkansen electrification at 25 kV 60 Hz AC (25 kV AC railway electrification; N700S Series Shinkansen)](https://en.wikipedia.org/wiki/25_kV_AC_railway_electrification) | free | CC BY-SA 4.0; numbers cited as facts | 2026-12-23 | search-snippet |
+| <a id="src-translink-expo-line-power-rail"></a>`translink-expo-line-power-rail` | [Expo Line power rail replacement work (the power rail supplies SkyTrain vehicles at about 650 V DC)](https://buzzer.translink.ca/2015/01/expo-line-power-rail-replacement-work-late-night-shuttle-service-begins-jan-6/) | free | © TransLink; numbers cited as facts | 2026-12-23 | search-snippet |

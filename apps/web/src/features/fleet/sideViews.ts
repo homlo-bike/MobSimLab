@@ -7,6 +7,7 @@
 import { isRailMode, isStreetMode, type OwnMode } from "./model";
 import { ownVehicleById } from "./registry";
 import { fallbackSideView, type SideViewFacts } from "./sideViewTemplate";
+import { layoutForVehicle } from "./vehicleLayout";
 
 /** Drawing URLs by vehicle id. */
 const URLS: Record<string, string> = Object.fromEntries(
@@ -52,6 +53,24 @@ const num = (q: Quantity): number | null => {
  * file's; null for an unknown id or a mode without a drawing.
  */
 export async function sideViewFacts(vehicleId: string): Promise<SideViewFacts | null> {
+  const facts = await fieldsFor(vehicleId);
+  // The sections the replay's top view uses (researched ones first), so the drawing and the map agree.
+  return (
+    facts && {
+      ...facts,
+      layout: layoutForVehicle(vehicleId, 1, {
+        mode: facts.mode,
+        length_m: facts.lengthM,
+        cars: facts.cars,
+        articulations: facts.articulations,
+        axles_m: facts.axlesM,
+      }),
+    }
+  );
+}
+
+/** Purpose: the drawing facts from an own vehicle's fields or the catalogue file; null when there are none. */
+async function fieldsFor(vehicleId: string): Promise<SideViewFacts | null> {
   const own = ownVehicleById(vehicleId);
   if (own)
     return {

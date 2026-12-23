@@ -26,6 +26,7 @@ import { setTheme, storedTheme } from "./shell/theme";
 import { TopBar } from "./shell/TopBar";
 import { type SettingsSection, UserMenu } from "./shell/UserMenu";
 import { serverName } from "./shell/serverNames";
+import { NewVersionBar } from "./shell/newVersion";
 import { largerTargetsOn } from "./shell/coarsePointer";
 
 // Screens downloaded when first opened, so the sign-in page and the projects list load quickly.
@@ -106,6 +107,7 @@ export function App() {
     <I18nProvider choice={choice} onChoose={choose}>
       <Shell me={me} loaded={loaded} prefs={prefs} onPrefs={savePrefs} reload={reload} />
       {me?.user && <StaleTokenBar />}
+      <NewVersionBar />
     </I18nProvider>
   );
 }

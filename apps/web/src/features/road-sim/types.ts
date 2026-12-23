@@ -2,6 +2,7 @@
  * The road simulation as the API and the worker see it (apps/api/src/simulation/road.ts,
  * worker/src/mobsim_worker/jobs/road): the scenario the panel builds, the result and the replay.
  */
+import type { LayoutSection } from "../fleet/vehicleLayout";
 import type { LonLat, Mode } from "../street-lines/types";
 import type { JunctionControl, JunctionPriority, Section } from "../street-setup/types";
 import type { RoadMsg, RoadNote } from "./notes";
@@ -24,6 +25,14 @@ export interface RoadLine {
     energy: Energy;
     battery_kwh: number | null;
     hvac_kw: number;
+    /** Starting acceleration, m/s² (`mode.acceleration_ms2`). */
+    accel_ms2: number;
+    /** Service braking, m/s² (`mode.service_braking_ms2`). */
+    decel_ms2: number;
+    /** Power at the wheels when speeding up, kW (catalogue power × `road.traction_efficiency`); null: unknown. */
+    wheel_power_kw: number | null;
+    /** The vehicle's sections, front to back, passed on to the replay (absent: the mode's usual ones). */
+    sections?: LayoutSection[];
   };
   dwell_s: number;
   /**
@@ -141,8 +150,60 @@ export interface RoadScenario {
   signal_plan?: SignalPlan;
   /** The junction report's HCM values (`road.junction_*`). */
   junction_report?: JunctionValues;
+  /** Where the planned railway crosses a street, with when its trains close it (`crossings.ts`). */
+  level_crossings?: RoadLevelCrossing[];
+  /**
+   * The railway, when its trams run along the run's streets (`street_running` in its topology): the rail
+   * kernel runs its day and hands its trams to the road run on those streets (ADR-0007). In a simulation of the
+   * Sim Lab, `{ from_rail: true }`: the worker uses the simulation's own railway (sent once, with its dwells).
+   */
+  trams?: RoadTrams | { from_rail: true };
   /** The second peak of a run of both peaks: its lines with their departures in that peak. */
   second?: { lines: RoadLine[] };
+}
+
+/** The railway of a road run with trams in its streets, as the worker's rail runs take it. */
+export interface RoadTrams {
+  /** The track topology (contracts/rail-topology.schema.json), JSON text. */
+  topology: string;
+  /** The service lines, JSON text. */
+  lines: string;
+  /** The rail run's settings as the project sets them (`projectRunSettings`). */
+  params: Record<string, unknown>;
+}
+
+/** A level crossing of a road run: where the railway crosses a street, and when its trains close it. */
+export interface RoadLevelCrossing {
+  /** The track topology's id (`lc{track}-{way}-{n}`). */
+  id: string;
+  /** The street's OSM way. */
+  way: number;
+  street: string;
+  lonlat: LonLat;
+  protection: "barriers" | "traffic_signals";
+  /** When the street is closed, `[start, end]` s after midnight, in time order. */
+  closures: [number, number][];
+}
+
+/** What a level crossing did in a run. */
+export interface RoadCrossingResult {
+  /** The topology ids of the crossings at this place (two railway lines side by side are one place). */
+  ids: string[];
+  street: string;
+  lonlat: LonLat;
+  protection: string;
+  /** Closed by the railway's own trains as they ran (the railway ran with the road run), not by the timetable. */
+  from_trains?: boolean;
+  /** Times the street was closed in the run. */
+  closures: number;
+  /** Seconds closed in the run. */
+  closed_s: number;
+  /** Most vehicles waiting at it at once. */
+  max_queue: number;
+  /** Seconds the street line vehicles lost waiting there, all together. */
+  lines_lost_s: number;
+  /** The lines (their index) that waited there. */
+  lines: number[];
 }
 
 /** The corridors' signal plans a road run uses (#282). */
@@ -341,6 +402,18 @@ export interface RoadLineResult {
     min_charge_share: number | null;
     ran_out: number;
   };
+  /**
+   * The depot runs as driven, found in traffic, next to the drawn ones (worker `depot_routes`): mean metres
+   * per vehicle from the slot to the first stop and back (null: not driven or not drawn), and how many times
+   * a vehicle took another way than planned. Absent without a depot, and in runs saved before.
+   */
+  depot_runs?: {
+    out_m: number | null;
+    out_drawn_m: number | null;
+    in_m: number | null;
+    in_drawn_m: number | null;
+    rerouted: number;
+  };
 }
 
 export interface RoadEvent {
@@ -463,12 +536,17 @@ export interface PeakResult {
   junctions?: JunctionReport[];
   priority?: PriorityResult;
   corridors?: CorridorResult[];
+  level_crossings?: RoadCrossingResult[];
+  tram_lines?: RoadTramLineResult[];
   run: RoadResult["run"];
 }
 
 export interface RoadHotspot {
-  /** `signal`: waiting at a red light; `street`: standing in traffic; `junction`: standing inside a junction. */
-  kind: "signal" | "street" | "junction";
+  /**
+   * `signal`: waiting at a red light; `street`: standing in traffic; `junction`: standing inside a junction;
+   * `level_crossing`: waiting for a train.
+   */
+  kind: "signal" | "street" | "junction" | "level_crossing";
   /** The street's name, empty when OSM gives none. */
   name: string;
   lonlat: LonLat;
@@ -476,6 +554,24 @@ export interface RoadHotspot {
   lost_s: number;
   /** The lines (their index) that lost time there. */
   lines: number[];
+}
+
+/** A tram line of the railway on the run's streets, in the reported period (worker `Trams.line_results`). */
+export interface RoadTramLineResult {
+  line: string;
+  /** Trams that drove on the streets. */
+  trams: number;
+  /** Departures from its stops on the streets. */
+  departures: number;
+  /** Share of those that left at most 2 min after the plan; null without departures. */
+  punctuality: number | null;
+  /** Mean lateness of those departures, s (0 when early on average); null without departures. */
+  mean_delay_s: number | null;
+  /** Time each tram stood at red lights, and in traffic, outside its stops, s. */
+  lost_signals_s: number;
+  lost_traffic_s: number;
+  /** Conflicts its trams were in (only runs that were asked to count them). */
+  conflicts?: number;
 }
 
 export interface RoadResult {
@@ -505,6 +601,10 @@ export interface RoadResult {
   priority?: PriorityResult;
   /** The corridors' signal plans with and without (only runs with a corridor plan). */
   corridors?: CorridorResult[];
+  /** The level crossings where trains closed the street (only runs with level crossings). */
+  level_crossings?: RoadCrossingResult[];
+  /** The railway's tram lines on the streets (only runs with trams in the streets). */
+  tram_lines?: RoadTramLineResult[];
   /** The second peak of a run of both peaks. */
   second?: PeakResult;
   run: {
@@ -543,6 +643,27 @@ export type RoadStep =
       without_plan?: boolean;
     };
 
+/** A stop or platform of a replay that vehicles call at. */
+export interface ReplayStop {
+  /**
+   * The stop's id in the project's published network (`benefits/timetable.ts` `projectTimetable`): `rail:<platform
+   * edge id>` for a train's platform, `s<street line index>:street-<line name>:<point id>` for a street line's stop.
+   */
+  id: string;
+  name: string;
+  /**
+   * The merged station it is part of: the station's id in the ridership grouping (`benefits/network.ts`
+   * `networkOf`, as the replay's station picks have it). That grouping needs the project's whole current network,
+   * so it is set when the replay is played against it (`replayStops.ts` `withStations`); absent until then, and
+   * where the stop is not in the network.
+   */
+  station?: string;
+  /** The platform label passengers see (trains), if it has one. */
+  platform?: string;
+  /** Where it is; null where it cannot be placed on the map. */
+  at: LonLat | null;
+}
+
 /** The replay (worker `pack_replay`): a track per vehicle, one sample per frame while it is out. */
 export interface Replay {
   version: 1;
@@ -550,7 +671,19 @@ export interface Replay {
   frame_s: number;
   frames: number;
   /** The lines, with their vehicle's length and width, m (absent in replays made before they were recorded). */
-  lines: { index: number; name: string; color: string; mode: string; length_m?: number; width_m?: number }[];
+  lines: {
+    index: number;
+    name: string;
+    color: string;
+    mode: string;
+    length_m?: number;
+    width_m?: number;
+    /**
+     * The sections of the line's vehicle, front to back (fleet/vehicleLayout.ts), for drawing it bending at its
+     * joints; absent in replays made before they were recorded (the mode's usual sections are drawn).
+     */
+    sections?: LayoutSection[];
+  }[];
   vehicles: {
     id: string;
     line: number;
@@ -568,11 +701,34 @@ export interface Replay {
      */
     via?: Record<number, number[]>;
     /**
-     * The vehicle's planned stops, four numbers each in plan order: planned departure, arrival and departure
-     * (s after midnight, -1 when it did not get there) and the kind (0 along a trip, 1 first stop of a trip,
-     * 2 back at the first stop after the last trip). Absent in replays of runs made before it was recorded.
+     * The catalogue vehicle it is (a street line's `vehicle`, a rail line's train type), for its model and
+     * specifications; absent where the line has none, and in replays made before it was recorded.
+     */
+    catalogue?: string;
+    /**
+     * The vehicle's planned stops in plan order: planned departure, arrival and departure (s after midnight, -1
+     * when it did not get there), the kind (0 along a trip, 1 first stop of a trip, 2 back at the first stop
+     * after the last trip) and, in replays with `stops`, the index of the stop in `stops` (-1 when not known).
+     * Five numbers each with `stops`, four without (replays made before stops were recorded): read them with
+     * `replay.ts` `callStride`. Absent in replays of runs made before it was recorded.
      */
     st?: number[];
+    /**
+     * Drawn only while on its track (its first to its last frame): a tram of the railway on a street, which
+     * comes from and goes back to its own track (`withTrams`).
+     */
+    only_on_track?: boolean;
   }[];
+  /**
+   * The stops and platforms the vehicles call at; each call in a vehicle's `st` names one by its index here.
+   * Absent in replays made before stops were recorded (their calls have four numbers and no stop).
+   */
+  stops?: ReplayStop[];
   events: RoadEvent[];
+  /**
+   * The railway's trams on the streets (worker `trams.Trams.tracks`): each stay on a street, with its line's
+   * name, first frame and four numbers per frame (lon·1e5, lat·1e5, heading °, speed km/h). Absent without
+   * trams in the run.
+   */
+  trams?: { line: string; f0: number; s: number[] }[];
 }

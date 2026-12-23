@@ -4,18 +4,23 @@
  * the track (switches, the planner's signals, single-track stretches, accepted findings, yards, vertical profile)
  * with it. A split leaves two free ends on one point; the engine treats such ends as running through.
  */
+import { builtS, movedAlong } from "./switchPins";
 import { mergedEnd, mergeEnds } from "./merges";
-import { nextId } from "./doc";
+import { nextId, platformCounts } from "./doc";
 import type {
   AcceptedFinding,
   Anchor,
   ConnectionView,
   CrossingView,
+  CurveView,
   Level,
   LonLat,
+  ModeParams,
   Network,
   Pi,
+  RailMode,
   RailView,
+  SwitchPin,
   Signal,
   SignalAt,
   SignalKey,
@@ -25,6 +30,8 @@ import type {
 
 /** Nearest a split may come to a curve, a switch or a track end, m: room for the ends to be told apart. */
 export const SPLIT_CLEAR_M = 5;
+/** The straight a split leaves at each new end, m. */
+const SPLIT_LEAD_M = 30;
 /** Two free ends this close meet and can be joined, m (the engine's `ENDS_MEET_M`). */
 export const ENDS_MEET_M = 0.5;
 
@@ -44,7 +51,8 @@ export type TrackEditError =
   | "rail.edit.singlesStretches"
   | "rail.edit.singlesSwitchEnd"
   | "rail.edit.singlesStationEnd"
-  | "rail.edit.stationTooFewTracks";
+  | "rail.edit.stationTooFewTracks"
+  | "rail.edit.stationNoRoom";
 
 /** A changed document and the ids of the tracks it made or kept, or why it could not be changed. */
 export type TrackEditResult = { doc: Network; ids: number[]; movedM?: number } | { error: TrackEditError };
@@ -54,12 +62,14 @@ type XY = [number, number];
 /** What of the last build an edit needs. */
 export interface EditView {
   tracks: TrackView[];
-  switches: { id: number; track: number; s0: number; s1: number }[];
+  switches: { id: number; track: number; s0: number; s1: number; pin?: SwitchPin }[];
   connections?: ConnectionView[];
   /** Line track centre distance of the track's mode, m (double to two single tracks). */
   spacing?: (track: number) => number;
   /** The catalogue turnout a merge on the track is derived from: its mode's default (Join of a double and a single track). */
   turnout?: (track: number) => string | null;
+  /** The design values of a station's mode (a station dropped on a track). */
+  stationParams?: (mode: RailMode | null | undefined) => ModeParams;
 }
 
 /** Purpose: what of a build's view the edits need; the track spacing is that of each track's mode. */
@@ -76,6 +86,7 @@ export function editViewOf(v: RailView): EditView {
       const mode = v.tracks.find((t) => t.id === id)?.mode;
       return (mode ? v.modes[mode]?.params.default_turnout : undefined) || v.params.default_turnout || null;
     },
+    stationParams: (mode) => (mode ? v.modes[mode]?.params : undefined) ?? v.params,
   };
 }
 
@@ -141,11 +152,20 @@ function replaceTrack(doc: Network, id: number, by: Track[]): Track[] {
 }
 
 /** Purpose: why a track cannot be split at chainage `s`, or null when it can. */
-function splitBlock(t: Track, v: TrackView, view: EditView, s: number): TrackEditError | null {
+function splitBlock(
+  t: Track,
+  v: TrackView,
+  view: EditView,
+  s: number,
+  onCurve = false,
+): TrackEditError | null {
   const leadIn = t.start.type === "free" ? 0 : t.lead_start_m;
   const leadOut = t.end && t.end.type !== "free" ? t.lead_end_m : 0;
   if (s < leadIn + SPLIT_CLEAR_M || s > v.length_m - leadOut - SPLIT_CLEAR_M) return "rail.edit.splitNearEnd";
-  if (v.curves.some((c) => c.s0_m !== undefined && s > c.s0_m - SPLIT_CLEAR_M && s < c.s1_m! + SPLIT_CLEAR_M))
+  if (
+    !onCurve &&
+    v.curves.some((c) => c.s0_m !== undefined && s > c.s0_m - SPLIT_CLEAR_M && s < c.s1_m! + SPLIT_CLEAR_M)
+  )
     return "rail.edit.splitOnCurve";
   if (!levelAt(v, s)) return "rail.edit.splitOnRamp";
   if (view.switches.some((w) => w.track === t.id && s > w.s0 - SPLIT_CLEAR_M && s < w.s1 + SPLIT_CLEAR_M))
@@ -179,10 +199,14 @@ function cutStructures(spans: Track["structures"], from: number, to: number): Tr
  * switch splits at the nearest place where it can, within `nearestM` (a winding alignment has few straights, and
  * every click was refused: Damascus, Qadam–Hijaz).
  * Inputs: the document, the last build's view, the track's id, the chainage on its centre line (m), the conversion
- * from degrees to local metres, and how far the split may move (m, 0: not at all). Output: the document with the
- * track ending at the split and a new track (next id) carrying on from there with the same settings, the rest of the
- * points and the bridges and tunnels after the split, with how far the split moved (m); or why not: on or near a
- * curve, a ramp, a switch, a single-track stretch or the track's ends, with no place to split nearby.
+ * from degrees to local metres, how far the split may move (m, 0: not at all), and whether it may be on a curve (a
+ * station placed there, which re-fits the curve's points itself), and how far either side of the split the two parts
+ * are to end and begin (m, 0: both at the split; a station placed there takes its half length either side).
+ * Output: the document with the track ending at the split and a new track (next id) carrying on from there with the
+ * same settings, the rest of the points and the bridges and tunnels after the split, with how far the split moved
+ * (m); or why not: on or near a curve, a ramp, a switch, a single-track stretch or the track's ends, with no place to
+ * split nearby. What lies on the new track (switches, signals, single-track stretches, bridges and tunnels, the
+ * design profile) is measured from where it begins, so it stays where it was.
  */
 export function splitTrack(
   doc: Network,
@@ -191,18 +215,24 @@ export function splitTrack(
   sAsked: number,
   toLocal: (ll: LonLat) => XY,
   nearestM = 0,
+  onCurve = false,
+  gapM = 0,
 ): TrackEditResult {
   const t = doc.tracks.find((x) => x.id === id);
   const v = view.tracks.find((x) => x.id === id);
   if (!t || !v) return { error: "rail.edit.unknownTrack" };
   let s = sAsked;
-  const blocked = splitBlock(t, v, view, s);
+  const blocked = splitBlock(t, v, view, s, onCurve);
   if (blocked) {
     const near = nearestM > 0 ? nearestSplit(t, v, view, s, nearestM) : null;
     if (near === null) return { error: blocked };
     s = near;
   }
   const level = levelAt(v, s)!;
+  // Where the first part ends and the second begins, by the chainage of the whole track: a station placed on the
+  // track sits between them, and the second part's chainage counts from the station's far end, not from its centre
+  // (its switches moved half a station too far along, Syria test, 23 Dec 2026).
+  const [endA, startB] = [Math.max(0, s - gapM), Math.min(v.length_m, s + gapM)];
 
   const line = measured(v.centre.map(toLocal));
   // The centre line's samples measure the chainage the engine gives; scale for the small difference.
@@ -223,29 +253,31 @@ export function splitTrack(
     ...t,
     points: t.points.slice(0, cut),
     end,
-    lead_end_m: 30,
+    lead_end_m: SPLIT_LEAD_M,
     radius_end_m: null,
-    single: (t.single ?? []).filter(([, b]) => b < s),
-    design_profile: t.design_profile ? cutProfile(t.design_profile, 0, s) : t.design_profile,
-    structures: cutStructures(t.structures, 0, s),
+    single: (t.single ?? []).filter(([, b]) => b < endA),
+    design_profile: t.design_profile ? cutProfile(t.design_profile, 0, endA) : t.design_profile,
+    structures: cutStructures(t.structures, 0, endA),
   };
   const second: Track = {
     ...t,
     id: newId,
     start: { type: "free", x: at[0], y: at[1], level },
     points: t.points.slice(cut),
-    lead_start_m: 30,
+    lead_start_m: SPLIT_LEAD_M,
     radius_start_m: null,
-    single: (t.single ?? []).filter(([a]) => a > s).map(([a, b]) => [a - s, b - s] as [number, number]),
-    design_profile: t.design_profile ? cutProfile(t.design_profile, s, v.length_m) : t.design_profile,
-    structures: cutStructures(t.structures, s, v.length_m),
+    single: (t.single ?? [])
+      .filter(([a]) => a > startB)
+      .map(([a, b]) => [a - startB, b - startB] as [number, number]),
+    design_profile: t.design_profile ? cutProfile(t.design_profile, startB, v.length_m) : t.design_profile,
+    structures: cutStructures(t.structures, startB, v.length_m),
   };
   if (!first.single?.length) delete first.single;
   if (!second.single?.length) delete second.single;
   if (!first.structures) delete first.structures;
   if (!second.structures) delete second.structures;
   const after = (at2: SignalAt): SignalAt =>
-    onTrack(at2, id) && at2.s > s ? { ...at2, track: newId, s: at2.s - s } : at2;
+    onTrack(at2, id) && at2.s > s ? { ...at2, track: newId, s: Math.max(0, at2.s - startB) } : at2;
   const findingS = (f: AcceptedFinding) => chainageOf(line, [f.x, f.y]) * scale;
   const out: Network = {
     ...doc,
@@ -256,8 +288,8 @@ export function splitTrack(
         ? w.track === id && w.direction >= 0
           ? { ...w, track: newId }
           : w
-        : w.track === id && w.s > s
-          ? { ...w, track: newId, s: w.s - s }
+        : w.track === id && builtS(w, view) > s
+          ? movedAlong(w, newId, builtS(w, view) - startB)
           : w,
     ),
     ...(doc.signals ? { signals: doc.signals.map((g): Signal => ({ ...g, at: after(g.at) })) } : {}),
@@ -422,7 +454,7 @@ export function joinTracks(
   const out: Network = {
     ...doc,
     tracks: replaceTrack(doc, a, [joined]).filter((t) => t.id !== b),
-    switches: doc.switches.map((w) => (w.track === b ? { ...w, track: a, s: w.s + shift } : w)),
+    switches: doc.switches.map((w) => (w.track === b ? movedAlong(w, a, builtS(w, view) + shift) : w)),
     ...(doc.signals ? { signals: doc.signals.map((g) => ({ ...g, at: onto(g.at) })) } : {}),
     ...(doc.signals_removed
       ? { signals_removed: doc.signals_removed.map((k) => ({ ...k, at: onto(k.at) })) }
@@ -598,7 +630,7 @@ export function doubleToSingles(
     switches: doc.switches.map((w) => {
       if (w.track !== id) return w;
       const l = lineOf(w.side === 1 ? 0 : 1);
-      return { ...w, track: l.id, s: lineS(w.s, l.o) };
+      return movedAlong(w, l.id, lineS(builtS(w, view), l.o));
     }),
     ...(doc.signals ? { signals: doc.signals.map((g) => ({ ...g, at: moveAt(g.at) })) } : {}),
     ...(doc.signals_removed
@@ -744,48 +776,144 @@ export function joinSelected(
 
 /**
  * Purpose: a station placed on a track, with the track running through it (B059 / O53). A station dropped on a
- * track stayed a separate object at 0°, and service lines could not use it.
+ * track stayed a separate object at 0°, and service lines could not use it. On a curve the station follows it
+ * (Homlo, 22 Dec 2026): it takes the curve's radius, and past each end the track keeps the curve as far as it went
+ * before and eases out of it on the curve's own transition, so the rest of the curve stays where it was.
+ * The station goes where it fits nearest the click, at most its own length away: wholly on a straight, or wholly on
+ * the constant part of one curve (a station cannot follow a curve's transition).
  * Inputs: the document with the new station (as placed), the last build's view, the station's id, the track and
  * chainage under the click (m), and the conversion from degrees to local metres. Output: the document with the
  * station on the track's centre line, turned along it, and the track split there with each part joined to a
- * station end (the middle station tracks, as many as the track has), or why not (as for a split; also when the
- * station has fewer tracks than the track).
+ * station end (the middle station tracks, as many as the track has), with how far the station moved (m); or why
+ * not (as for a split; also when the station has fewer tracks than the track, or nothing near fits it).
  */
 export function stationOnTrack(
   doc: Network,
   view: EditView,
   station: number,
   track: number,
-  s: number,
+  sClick: number,
   toLocal: (ll: LonLat) => XY,
 ): TrackEditResult {
   const st = doc.stations.find((x) => x.id === station);
   const t = doc.tracks.find((x) => x.id === track);
   const v = view.tracks.find((x) => x.id === track);
   if (!st || !t || !v) return { error: "rail.edit.unknownTrack" };
-  const sides = Math.min(st.side_platforms, 2);
-  const islands = Math.min(st.island_platforms, 3);
-  const count = sides + islands === 0 ? 1 : sides + 2 * islands;
+  const { sides, islands } = platformCounts(st.side_platforms, st.island_platforms);
+  const count = sides + 2 * islands;
   if (count < t.tracks) return { error: "rail.edit.stationTooFewTracks" };
-  // The platforms need the track straight and clear of switches and the planner's corners over their length.
-  const half = st.platform_length_m / 2 + SPLIT_CLEAR_M;
-  if (s - half < 0 || s + half > v.length_m) return { error: "rail.edit.splitNearEnd" };
-  if (v.curves.some((c) => c.s0_m !== undefined && s + half > c.s0_m && s - half < c.s1_m!))
-    return { error: "rail.edit.splitOnCurve" };
-  if ((v.pi_s ?? []).some((p) => p !== null && Math.abs(p - s) < half))
-    return { error: "rail.edit.splitOnCurve" };
-  if (view.switches.some((w) => w.track === track && s + half > w.s0 && s - half < w.s1))
-    return { error: "rail.edit.splitInSwitch" };
-  const split = splitTrack(doc, view, track, s, toLocal);
+  // The station's tracks run past the platform ends to its ends (parallel ends: a new station's).
+  const params = view.stationParams?.(st.mode ?? null);
+  const reach = st.platform_length_m / 2 + (params?.track_beyond_platform_m ?? 0);
+  // The engine draws a station no tighter than the mode's minimum radius for its innermost track (`station.rs`):
+  // on a tighter curve it would not lie on the track.
+  const leastRadius = params ? params.min_radius_m + innerOffset(sides, islands, params) : 0;
+  const half = Math.max(st.platform_length_m / 2, reach) + SPLIT_CLEAR_M;
+  const curves = v.curves.filter((c) => c.s0_m !== undefined && c.s1_m !== undefined);
+  // Why a station centred at `x` does not fit, apart from the curves.
+  const blocked = (x: number): TrackEditError | null => {
+    if (x - half < 0 || x + half > v.length_m) return "rail.edit.splitNearEnd";
+    if (view.switches.some((w) => w.track === track && x + half > w.s0 && x - half < w.s1))
+      return "rail.edit.splitInSwitch";
+    return null;
+  };
+  const onStraight = (x: number) =>
+    !curves.some((c) => x + half > c.s0_m! && x - half < c.s1_m!) &&
+    !(v.pi_s ?? []).some((p) => p !== null && Math.abs(p - x) < half);
+  // The constant part of each of the planner's curves long enough for the station, and where its centre may go.
+  const fits = curves.flatMap((c) => {
+    const ls = Math.max(0, c.transition_m);
+    const [lo, hi] = [c.s0_m! + ls + reach, c.s1_m! - ls - reach];
+    const usable =
+      c.pi !== null &&
+      t.points[c.pi] &&
+      c.radius_m >= leastRadius - 0.01 &&
+      c.radius_m > 0 &&
+      c.radius_m < STRAIGHT_STATION_M;
+    return usable && hi >= lo ? [{ c, lo, hi }] : [];
+  });
+  // At most the station's own length away.
+  const most = 2 * reach;
+  let best: { s: number; curve: CurveView | null } | null = null;
+  let why: TrackEditError | null = null;
+  for (const f of fits) {
+    const x = Math.min(f.hi, Math.max(f.lo, sClick));
+    if (Math.abs(x - sClick) > most) continue;
+    why = blocked(x);
+    if (!why && (!best || Math.abs(x - sClick) < Math.abs(best.s - sClick))) best = { s: x, curve: f.c };
+  }
+  for (let d = 0; d <= most && (!best || d < Math.abs(best.s - sClick)); d++)
+    for (const x of d ? [sClick - d, sClick + d] : [sClick]) {
+      if (best && Math.abs(x - sClick) >= Math.abs(best.s - sClick)) continue;
+      if (!onStraight(x)) continue;
+      why = blocked(x);
+      if (!why) {
+        best = { s: x, curve: null };
+        break;
+      }
+    }
+  if (!best) return { error: why ?? blocked(sClick) ?? "rail.edit.stationNoRoom" };
+  const s = best.s;
+  const on = best.curve;
+  const line = measured(v.centre.map(toLocal));
+  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
+  let { p: centre, dir } = pointAt(line, s / scale);
+  // On a curve: its radius, turning the way the track turns there (left positive, looking along the chainage), and
+  // the place and direction worked out along the curve as the engine draws it (`alignment.rs`, `template`), from
+  // the planner's point: the map's centre line has chords some 20 m long on a curve, and its chainage drifts by a
+  // metre or so over a long track.
+  let k = 0;
+  if (on) {
+    const pi = t.points[on.pi!]!;
+    const back = pointAt(line, (on.s0_m! - 2) / scale).p;
+    const hIn = Math.atan2(pi.y - back[1], pi.x - back[0]);
+    const d = (on.deflection_deg * Math.PI) / 180;
+    const ls = Math.max(0, on.transition_m);
+    k = (Math.sign(d) || 1) / on.radius_m;
+    // How far before the point the curve starts: its tangent length.
+    const whole = 2 * ls + on.radius_m * Math.max(0, Math.abs(d) - ls / on.radius_m);
+    const end = alongCurve([0, 0], 0, Math.abs(k), ls, whole, whole).p;
+    const tangentLength = end[0] - end[1] / Math.tan(Math.abs(d));
+    const ts: XY = [pi.x - Math.cos(hIn) * tangentLength, pi.y - Math.sin(hIn) * tangentLength];
+    ({ p: centre, dir } = alongCurve(ts, hIn, k, ls, s - on.s0_m!));
+  }
+  const split = splitTrack(doc, view, track, s, toLocal, 0, on !== null, reach);
   if ("error" in split) return split;
   const [a, b] = split.ids as [number, number];
   const first = split.doc.tracks.find((x) => x.id === a)!;
   const end = first.end as Extract<Anchor, { type: "free" }>;
-  const line = measured(v.centre.map(toLocal));
-  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
-  const { dir } = pointAt(line, s / scale);
   const from = Math.floor((count - t.tracks) / 2);
   const tracks = Array.from({ length: t.tracks }, (_, i) => from + i);
+  // On a straight, a lead as long as a split's, but not into the curves before and after (they stay where they are).
+  const gapA = Math.min(...curves.filter((c) => c.s1_m! <= s).map((c) => s - reach - c.s1_m!), SPLIT_LEAD_M);
+  const gapB = Math.min(...curves.filter((c) => c.s0_m! >= s).map((c) => c.s0_m! - s - reach), SPLIT_LEAD_M);
+  let partA: Partial<Track> = { lead_end_m: round2(Math.max(1, gapA)) };
+  let partB: Partial<Track> = { lead_start_m: round2(Math.max(1, gapB)) };
+  if (on && k) {
+    // Past each end the track keeps the station's curve as far as the curve's constant part went, then eases onto
+    // a straight on the curve's own transition (the engine's `easing` takes the rest of the lead but a metre, so
+    // the planner's own transition length too), and a metre of straight. That ends on the track's straight before
+    // and after the curve, so the curve's point goes: the station and the ends are the curve.
+    const ls = Math.max(0, on.transition_m);
+    const arcs = [s - reach - (on.s0_m! + ls), on.s1_m! - ls - (s + reach)].map((x) =>
+      round2(Math.max(0, x)),
+    );
+    const lead = (arc: number) => round2(arc + ls + 1);
+    partA = {
+      points: t.points.slice(0, on.pi!),
+      lead_end_m: lead(arcs[0]!),
+      radius_end_m: null,
+      station_curve_end_m: arcs[0],
+    };
+    partB = {
+      points: t.points.slice(on.pi! + 1),
+      lead_start_m: lead(arcs[1]!),
+      radius_start_m: null,
+      station_curve_start_m: arcs[1],
+    };
+  }
+  const radius = k ? Math.round(1 / k) : null;
+  const movedM = Math.round(Math.abs(s - sClick));
   return {
     doc: {
       ...split.doc,
@@ -793,21 +921,110 @@ export function stationOnTrack(
         x.id === station
           ? {
               ...x,
-              x: end.x,
-              y: end.y,
+              x: round2(centre[0]),
+              y: round2(centre[1]),
               rotation_deg: Math.round(((Math.atan2(dir[1], dir[0]) * 180) / Math.PI) * 100) / 100,
               level: end.level ?? x.level,
+              ...(radius ? { curve_radius_m: radius } : {}),
             }
           : x,
       ),
       tracks: split.doc.tracks.map((x) =>
         x.id === a
-          ? { ...x, end: { type: "station", station, end: 0, tracks } }
+          ? { ...x, ...partA, end: { type: "station", station, end: 0, tracks } }
           : x.id === b
-            ? { ...x, start: { type: "station", station, end: 1, tracks } }
+            ? { ...x, ...partB, start: { type: "station", station, end: 1, tracks } }
             : x,
       ),
     },
     ids: [a, b],
+    ...(movedM >= 1 ? { movedM } : {}),
   };
+}
+
+/**
+ * Purpose: the direction of a track at a chainage, as a station's rotation: degrees counter-clockwise from east,
+ * looking along the track's chainage, rounded to a hundredth. For a station that goes beside a track rather than on
+ * it (near a track's end, in a switch), so it is at least turned along the line.
+ * Inputs: the last build's view, the track, the chainage (m) and the conversion from degrees to local metres.
+ * Output: the rotation, or null when the view has no such track.
+ */
+export function trackHeadingDeg(
+  view: EditView,
+  track: number,
+  s: number,
+  toLocal: (ll: LonLat) => XY,
+): number | null {
+  const v = view.tracks.find((x) => x.id === track);
+  if (!v || v.centre.length < 2) return null;
+  const line = measured(v.centre.map(toLocal));
+  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
+  const { dir } = pointAt(line, s / scale);
+  return Math.round(((Math.atan2(dir[1], dir[0]) * 180) / Math.PI) * 100) / 100;
+}
+
+/** A curve this wide or wider leaves a station on it straight, m (the engine draws a station straight past 20 km). */
+const STRAIGHT_STATION_M = 20_000;
+
+const round2 = (x: number) => Math.round(x * 100) / 100;
+
+/**
+ * Purpose: the point and direction `x` m into a curve that starts at `p` heading `h` (radians): a transition of `ls`
+ * m from straight to the curvature `k` (1/m, left positive), the constant curve, and from `whole − ls` on the
+ * transition back to straight (the engine's curves are symmetric). Inputs: as above, with `whole` the curve's length.
+ */
+function alongCurve(
+  p: XY,
+  h: number,
+  k: number,
+  ls: number,
+  x: number,
+  whole = Infinity,
+): { p: XY; dir: XY } {
+  const heading = (u: number) => {
+    if (u < ls) return h + (k * u * u) / (2 * ls);
+    if (u <= whole - ls) return h + k * (ls / 2 + (u - ls));
+    const w = whole - u;
+    return h + k * (whole - ls) - (k * w * w) / (2 * ls);
+  };
+  const steps = Math.max(1, Math.ceil(x / 0.25));
+  const ds = x / steps;
+  let at: XY = p;
+  for (let i = 1; i <= steps; i++) {
+    const hm = heading((i - 0.5) * ds);
+    at = [at[0] + Math.cos(hm) * ds, at[1] + Math.sin(hm) * ds];
+  }
+  const he = heading(x);
+  return { p: at, dir: [Math.cos(he), Math.sin(he)] };
+}
+
+/**
+ * Purpose: how far the innermost station track lies from the station's centre line, m, as the engine lays the
+ * station out (`station.rs`, `layout`): side platforms on the outer edges, islands between their two tracks.
+ * Inputs: the side and island platform counts (as `platformCounts` gives them) and the mode's design values.
+ */
+function innerOffset(sides: number, islands: number, p: ModeParams): number {
+  type El = { w: number } | null;
+  const els: El[] = [];
+  if (sides >= 1) els.push({ w: p.side_platform_width_m }, null);
+  for (let i = 0; i < islands; i++) els.push(null, { w: p.island_platform_width_m }, null);
+  if (sides >= 2) els.push(null, { w: p.side_platform_width_m });
+  const edge = p.platform_edge_offset_m;
+  const sleeperHalf = p.gauge_mm / 2000 + 0.6;
+  const pos: [number, number][] = [];
+  let [lo, hi] = [Infinity, -Infinity];
+  els.forEach((el, i) => {
+    const prev = i > 0 ? { el: els[i - 1], at: pos[i - 1]! } : null;
+    if (el) {
+      const start = !prev ? 0 : prev.el ? prev.at[1] : prev.at[0] + edge;
+      pos.push([start, start + el.w]);
+      [lo, hi] = [Math.min(lo, start), Math.max(hi, start + el.w)];
+    } else {
+      const n = !prev ? 0 : prev.el ? prev.at[1] + edge : prev.at[0] + p.track_centre_m;
+      pos.push([n, n]);
+      [lo, hi] = [Math.min(lo, n - sleeperHalf), Math.max(hi, n + sleeperHalf)];
+    }
+  });
+  const mid = (lo + hi) / 2;
+  return Math.max(0, ...els.flatMap((el, i) => (el ? [] : [Math.abs(pos[i]![0] - mid)])));
 }

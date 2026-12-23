@@ -1,6 +1,7 @@
 import { open, rm, stat, utimes } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { giveWay } from "../give-way";
 import { type GeoTiff, GeoTiffError, openGeoTiff } from "../population/geotiff";
 import { DownloadCache, fileNameOf, UpstreamStatus } from "./download-cache";
 import { extractEntry, zipEntries, ZipFileError } from "./zipfile";
@@ -339,18 +340,22 @@ export class GhslClient {
       const cy1 = Math.ceil((bbox[1] - y0) / dy);
       // Read in bands of rows so a large area never holds a whole tile in memory.
       const band = 256;
+      const pause = giveWay();
       const xa = Math.max(0, cx0);
       const xb = Math.min(g.width, cx1);
       for (let ya = Math.max(0, cy0); ya < Math.min(g.height, cy1); ya += band) {
         const yb = Math.min(ya + band, g.height, cy1);
         const vals = await g.window(xa, ya, xb, yb);
         const w = xb - xa;
-        for (let y = ya; y < yb; y++)
+        for (let y = ya; y < yb; y++) {
           for (let x = xa; x < xb; x++) {
             const v = vals[(y - ya) * w + (x - xa)]!;
             if (!(v > 0)) continue;
             sink(x0 + x * dx, y0 + (y + 1) * dy, x0 + (x + 1) * dx, y0 + y * dy, v);
           }
+          // A band is millions of cells, each tested against the area by the sink: requests go first now and then.
+          await pause();
+        }
       }
     }
   }

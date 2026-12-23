@@ -36,6 +36,7 @@ import { otherProjectsPl } from "./other-projects/pl";
 import { storyPl } from "./story/pl";
 import { layoutPl } from "./layout/pl";
 import { simlabPl } from "./simlab/pl";
+import { replayVehiclePl } from "./replay-vehicle/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const pl: Messages = {
   "home.emptyCreate": "Utwórz projekt, aby zacząć rysować linie i je testować.",
   "home.emptyViewer": "Tu pojawią się projekty, które ktoś Ci udostępni.",
   "home.duplicated": "Utworzono kopię: {name}",
+  "home.copying": "Kopiowanie {name}…",
+  "home.copyFailed": "Nie udało się skopiować {name}: {reason}",
   "home.archivedNotice": "Zarchiwizowano: {name}. Znajdziesz go w Zarchiwizowanych.",
   "home.deletedNotice": "Przeniesiono do kosza: {name}.",
 
@@ -285,6 +288,9 @@ export const pl: Messages = {
   "project.publicNote": "Projekt publiczny. Dane mapy © współtwórcy OpenStreetMap, ODbL.",
   "project.notFound": "Nie znaleziono projektu",
   "project.notFoundHint": "Mógł zostać usunięty albo nie masz już do niego dostępu.",
+  "create.phone.title": "Potrzebny większy ekran",
+  "create.phone.hint":
+    "Rysowanie i edycja nie są dostępne na telefonach. Otwórz ten projekt na tablecie lub komputerze, aby użyć Tworzenia.",
   "project.toHome": "Wróć do projektów",
 
   "save.saved": "Zapisano",
@@ -294,6 +300,9 @@ export const pl: Messages = {
   "session.staleToken":
     "Zmiany nie są już zapisywane, ponieważ serwer został ponownie uruchomiony, gdy ta strona była otwarta. Odśwież stronę, aby kontynuować pracę.",
   "session.reload": "Odśwież stronę",
+  "update.ready":
+    "MobSimLab został zaktualizowany, gdy ta strona była otwarta. Odśwież stronę, aby korzystać z nowej wersji.",
+  "update.later": "Później",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} zapisał(a) zmiany, gdy zmieniałeś(-aś) {drawing}. Którą wersję zachować?",
   "save.someone": "Ktoś inny",
@@ -335,7 +344,7 @@ export const pl: Messages = {
   "create.noArea":
     "Brak obszaru analizy. Najpierw zaimportuj ulice i ludność z OpenStreetMap, aby wyznaczanie tras i szacunki pasażerów były dostępne.",
   "create.setArea": "Ustaw obszar w GIS",
-  "create.chooseFirst": "Wybierz linie drogowe lub szynowe, aby zacząć.",
+  "create.chooseFirst": "Wybierz, co chcesz narysować, aby zacząć.",
   "create.readOnlyTitle": "Tylko do odczytu",
   "create.readOnly":
     "Możesz oglądać ten projekt, ale nie możesz go zmieniać. Poproś właściciela o rolę edytora.",
@@ -680,6 +689,7 @@ export const pl: Messages = {
   ...storyPl,
   ...layoutPl,
   ...simlabPl,
+  ...replayVehiclePl,
   ...demandSimplePl,
   ...scenariosUiPl,
   ...prefsPagesPl,

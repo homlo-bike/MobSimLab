@@ -68,6 +68,7 @@ export const loadWasmEngine: EngineLoader = async () => {
     clearDepot: () => v(ed.clear_depot()),
     setDepotGates: (exits, entrances) =>
       v(ed.set_depot_gates(JSON.stringify(exits), JSON.stringify(entrances))),
+    depotDeadRuns: (depots) => JSON.parse(ed.depot_dead_runs(JSON.stringify(depots))),
     optimise: () => v(ed.optimise()),
     setSettings: (p, r) => v(ed.set_settings(JSON.stringify(p), JSON.stringify(r))),
     setLevelCrossings: (topology, closures) => v(ed.set_level_crossings(topology, closures)),

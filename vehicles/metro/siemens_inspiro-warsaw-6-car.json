@@ -34,6 +34,16 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "height": {
+    "value": 3.645,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-inspiro-warschau"
+    ],
+    "rationale": "No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox value, uncited there."
+  },
   "weightEmpty": {
     "value": 163,
     "unit": "t",
@@ -156,6 +166,20 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 90,
     "unit": "km/h",
@@ -164,6 +188,30 @@
     "sources": [
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
+  },
+  "power": {
+    "value": 2560,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-inspiro-warschau"
+    ],
+    "rationale": "German Wikipedia gives 160 kW rated output per traction motor; the Siemens datasheet gives formation Mc-T-M-M-T-Mc with four traction motors per motor car, so 4 motor cars x 4 x 160 kW = 2,560 kW."
+  },
+  "maxAcceleration": {
+    "value": 1.17,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 10 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14)) 1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3); the range is the lowest and highest of them.",
+    "low": 0.9,
+    "central": 1.17,
+    "high": 1.35,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "third-rail",
@@ -192,10 +240,41 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
+  "costRecords": [
+    {
+      "item": "35 six-car Inspiro metro trains for Metro Warszawskie",
+      "value": 1350000000,
+      "currency": "PLN",
+      "priceBaseYear": 2010,
+      "region": "Poland",
+      "note": "Price of the Siemens-Newag preferred bid (October 2010) for the whole 35-train order; contract awarded February 2011. Siemens datasheet and reference page give no value; another press report (not reachable) cites EUR 272m for the same order.",
+      "sources": [
+        "railway-gazette-inte-warszawa-metro-selects-siemens-inspiro"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Inspiro",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the near-upright cab face leaning back about 200 mm with a tight rounded roof corner and a proud anticlimber block, the large tapered cab-side window wrapping round the corner, a dark window band (Warsaw's black band, shown in the neutral stripe colour) with one large rounded window per bay and plain end bays, fully glazed door leaves split at waist height, a compact HVAC unit with intake grille near one car end, a short valance skirt with separate equipment boxes, high-set bogie frames with motor housings on powered bogies, and rounded gangway bellows. Car lengths, door count and width (4 x 1,400 mm per car side), floor height (1,130 mm), wheel diameter (850 mm) and the Mc-T-M-M-T-Mc formation are from the Siemens Inspiro and Warsaw brochures, which have no side drawing; nose, window, door-glazing and roof-unit shapes were read off the brochure photos and a Wikimedia Commons platform photo. Bogie and door positions within each car, the third-rail shoe shape, underframe boxes, and the neutral colours are assumed; the frame is the catalogue's 3,645 mm height (German Wikipedia, uncited there), reached by the roof units.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:68efc7133287d03bf86a2acc6a3637d9b540ffad/metro-warsaw-en.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf",
+      "https://commons.wikimedia.org/wiki/File:Siemens_Inspiro,_C15_Dworzec_Wileński,_Otwarcie_M2,_2015-03-08.jpg",
+      "https://en.wikipedia.org/wiki/Siemens_Inspiro"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Six-car Mc-T-M-M-T-Mc Inspiro for Warsaw (35 trains, first in service October 2013). Length approx. 117.8 m over couplers; tare approx. 163 t, total approx. 265 t at 7 passengers/m². Capacity 1,502 at 7 passengers/m² with 234 seats; standing = 1,502 − 234 = 1,268 (derived). Eight passenger doors per car, i.e. 4 per side × 6 cars = 24 per side (derived). Minimum curve radius 300 m on the service line and 60 m in the depot (60 m entered). Traction power, acceleration and braking not given in the sheet.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

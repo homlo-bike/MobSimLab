@@ -2,6 +2,7 @@ import { withProjectFacts } from "../geodata/projectData";
 import { DEFAULT_SERVICE_DAY, type ServiceDay } from "../features/journey-planner/network";
 import type { PreferencesDoc } from "./preferences";
 import { withApiMsg } from "../i18n/engine";
+import { calendarEn } from "../i18n/calendar/en";
 
 /**
  * The project calendar (ADR-0020): day types, public holidays and the service day of each day type, kept in the
@@ -161,6 +162,35 @@ export function countryWeekend(country: string | null | undefined): Weekend {
 export function weekendOf(cal: ServiceCalendar): Weekend {
   return isWeekend(cal.weekend) ? cal.weekend : countryWeekend(cal.country);
 }
+
+/**
+ * Purpose: whether a weekend puts a day type on another day of the week than its name: the "sunday" day type
+ * when the main rest day is not Sunday, the "saturday" one when the other weekend day is not Saturday.
+ */
+export function weekendMovesDayType(dt: DayTypeId, w: Weekend): boolean {
+  if (dt === "sunday") return w.rest !== 0;
+  if (dt === "saturday") return w.second !== undefined && w.second !== 6;
+  return false;
+}
+
+/** Parameters named after a weekend day type (their library names say Saturday and Sunday). */
+export const WEEKEND_DAY_PARAMS: Readonly<Record<string, DayTypeId>> = {
+  "benefit.ridership.saturday_share": "saturday",
+  "benefit.ridership.sunday_share": "sunday",
+};
+
+/**
+ * Purpose: a parameter's English name with the project's weekend (the agents' assumptions report): the Saturday
+ * and Sunday ridership shares are named after the days they apply to when the weekend moves them.
+ */
+export function englishParamLabel(id: string, english: string, w: Weekend): string {
+  const dt = WEEKEND_DAY_PARAMS[id];
+  if (!dt || !weekendMovesDayType(dt, w)) return english;
+  const day = ENGLISH_DAYS[dt === "sunday" ? w.rest : w.second!]!;
+  return calendarEn["cal.ridershipShare"].replace("{day}", day);
+}
+
+const ENGLISH_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /** Purpose: whether two weekends are the same days with the same rest day. */
 export function sameWeekend(a: Weekend, b: Weekend): boolean {

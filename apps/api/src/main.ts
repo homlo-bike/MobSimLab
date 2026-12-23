@@ -8,6 +8,7 @@ import type { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 import { configureApp } from "./app.setup";
 import { keepConnectionsOpen } from "./http-keep-alive";
+import { cacheHashedAssets, spaFallback } from "./static-cache";
 import { NestWinstonLogger } from "./logging/nest-logger";
 import { type AppLogger, LOGGER } from "./logging/logger";
 import { watchProcess } from "./logging/process-watch";
@@ -42,15 +43,12 @@ async function bootstrap(): Promise<void> {
       "no sign-in provider configured (MOBSIMLAB_OIDC_ISSUER); sign-in is disabled",
     );
   }
-  // Serve the built SPA from the same origin; unknown non-API GETs fall back to index.html.
+  // Serve the built SPA from the same origin; unknown non-API GETs fall back to index.html, missing assets get 404.
   const webDir = process.env.MOBSIMLAB_WEB_DIR ?? join(__dirname, "..", "..", "web", "dist");
   if (existsSync(join(webDir, "index.html"))) {
-    app.useStaticAssets(webDir, { index: false, maxAge: "1h" });
-    app.use((req: Request, res: Response, next: NextFunction) => {
-      const api = ["/api/", "/mcp", "/oauth/", "/.well-known/"];
-      if (req.method !== "GET" || api.some((p) => req.path.startsWith(p))) return next();
-      res.sendFile(join(webDir, "index.html"));
-    });
+    app.useStaticAssets(webDir, { index: false, maxAge: "1h", setHeaders: cacheHashedAssets });
+    const indexHtml = join(webDir, "index.html");
+    app.use((req: Request, res: Response, next: NextFunction) => spaFallback(req, res, next, indexHtml));
   }
   app.enableShutdownHooks();
   await app.listen(config.port, config.listenHost ?? "0.0.0.0");

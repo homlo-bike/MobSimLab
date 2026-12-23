@@ -1,0 +1,646 @@
+{
+  "prompts": {
+    "benchmark_scenarios": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "Run benchmark_scenarios on <scenario_ids>. Present one table, KPI by scenario, with units. Say which scenario is better on each KPI using the catalogue's direction, quote the basis of the coverage figures, and name the trade-offs (for example coverage against peak vehicles)."
+        }
+      }
+    ],
+    "check_walk_coverage": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "For scenario <scenario_id>: run coverage_report (walk_minutes, then sdg_11_2_1), measure_stop_spacing and find_coverage_gaps. Lead with the 15-minute walk coverage and its basis sentence, list lines with stops too close or too far apart, and show the five largest gaps."
+        }
+      }
+    ],
+    "reach_coverage_target": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "Copy scenario <scenario_id> with create_scenario (parent_scenario_id). Then repeat: coverage_report, suggest_stop_locations with k = 1, apply the suggestion, until the 15-minute walk coverage reaches <target_pct> % or no suggestion gains anything. Keep stop spacing inside the guidance range. Finish with benchmark_scenarios on the original and the copy, and list every stop you added."
+        }
+      }
+    ]
+  },
+  "resources": {
+    "mobsimlab://kpis": {
+      "version": "2026-11-02",
+      "kpis": [
+        {
+          "id": "stops",
+          "name": "Stops and stations",
+          "unit": "count",
+          "better": "neutral",
+          "formula": "stops in the scenario",
+          "source": "—"
+        },
+        {
+          "id": "lines",
+          "name": "Lines",
+          "unit": "count",
+          "better": "neutral",
+          "formula": "lines in the scenario",
+          "source": "—"
+        },
+        {
+          "id": "route_km",
+          "name": "Route length",
+          "unit": "km",
+          "better": "neutral",
+          "formula": "sum over lines of the outbound routed length",
+          "source": "TCQSM 3rd ed. (system size)"
+        },
+        {
+          "id": "peak_vehicles",
+          "name": "Vehicles in peak service",
+          "unit": "vehicles",
+          "better": "lower",
+          "formula": "per line ceil(cycle time / peak headway); cycle = running time × (1 + recovery share) + dwell + layover at both ends",
+          "source": "TCQSM 3rd ed. (fleet requirement); timetable.recovery_share, timetable.layover_min, mode.dwell_s"
+        },
+        {
+          "id": "fleet",
+          "name": "Fleet including spares",
+          "unit": "vehicles",
+          "better": "lower",
+          "formula": "per line ceil(peak vehicles × (1 + spare share))",
+          "source": "mode.spare_share (FTA spare ratio guideline, TCRP)"
+        },
+        {
+          "id": "vehicle_km_per_day",
+          "name": "Vehicle-kilometres per weekday",
+          "unit": "km",
+          "better": "lower",
+          "formula": "departures per direction × routed length, both directions",
+          "source": "TCQSM 3rd ed. (service volume)"
+        },
+        {
+          "id": "vehicle_hours_per_day",
+          "name": "Vehicle-hours per weekday (in service)",
+          "unit": "h",
+          "better": "lower",
+          "formula": "departures per direction × trip time, both directions",
+          "source": "TCQSM 3rd ed. (service volume)"
+        },
+        {
+          "id": "median_stop_spacing_m",
+          "name": "Median stop spacing",
+          "unit": "m",
+          "better": "neutral",
+          "formula": "median of along-route distances between consecutive stops, all lines (outbound)",
+          "source": "TCQSM 3rd ed.; mode.stop_spacing_m"
+        },
+        {
+          "id": "walk_15_min_coverage_pct",
+          "name": "15-minute walk coverage (headline)",
+          "unit": "%",
+          "better": "higher",
+          "formula": "share of demand within analysis.walk_rule_minutes walk of a stop with peak service, on the street network",
+          "source": "Product owner rule 2026-11-01; Moreno et al. 2021; TCQSM service coverage"
+        },
+        {
+          "id": "sdg_11_2_1_pct",
+          "name": "SDG 11.2.1 access",
+          "unit": "%",
+          "better": "higher",
+          "formula": "share of demand within 500 m (bus, tram) or 1000 m (rail, metro) walking distance of a stop",
+          "source": "UN-Habitat, SDG indicator 11.2.1 metadata"
+        },
+        {
+          "id": "median_journey_min",
+          "name": "Median door-to-door journey time",
+          "unit": "min",
+          "better": "lower",
+          "formula": "median over the origin–destination pairs given of the fastest journey leaving at the given time",
+          "source": "Journey planner (ADR-0034, RAPTOR)"
+        }
+      ]
+    },
+    "mobsimlab://assumptions/agent-defaults": {
+      "_comment": "Generated by tools/assumptions/check.py --render from assumptions/. Do not edit by hand.",
+      "keys": {
+        "max_speed_kmh": "mode.max_speed_kmh",
+        "acceleration_ms2": "mode.acceleration_ms2",
+        "service_braking_ms2": "mode.service_braking_ms2",
+        "dwell_s": "mode.dwell_s",
+        "catchment_m": "mode.catchment_m",
+        "stop_spacing_m_range": "mode.stop_spacing_m",
+        "recovery_share": "timetable.recovery_share",
+        "layover_min": "timetable.layover_min",
+        "spare_share": "mode.spare_share",
+        "colour": "mode.colour",
+        "opex_vehicle_hour": "cost.opex.vehicle_hour",
+        "walk_speed_kmh": "demand.walk_speed_kmh",
+        "crossing_delay_s": "walk.crossing_delay_s",
+        "walk_rule_minutes": "analysis.walk_rule_minutes",
+        "cycle_speed_kmh": "analysis.cycle_speed_kmh",
+        "frequent_headway_min": "analysis.frequent_headway_min",
+        "min_change_s": "journey.min_change_s",
+        "same_name_station_m": "journey.same_name_station_m",
+        "walk_slope_k": "journey.walk_slope_k",
+        "directness_warn_ratio": "street.directness_warn_ratio",
+        "opex_overhead_share": "cost.opex.overhead_share",
+        "days_per_year": "cost.days_per_year"
+      },
+      "modes": {
+        "bus": {
+          "max_speed_kmh": 60,
+          "acceleration_ms2": 1.2,
+          "service_braking_ms2": 1.25,
+          "dwell_s": 30,
+          "catchment_m": 400,
+          "stop_spacing_m": [250, 400, 600],
+          "recovery_share": 0.15,
+          "layover_min": 5,
+          "spare_share": 0.15,
+          "colour": "#8E3A8C",
+          "opex_vehicle_hour": 90
+        },
+        "brt": {
+          "max_speed_kmh": 70,
+          "acceleration_ms2": 1.2,
+          "service_braking_ms2": 1.25,
+          "dwell_s": 20,
+          "catchment_m": 600,
+          "stop_spacing_m": [400, 800, 1200],
+          "recovery_share": 0.15,
+          "layover_min": 5,
+          "spare_share": 0.15,
+          "colour": "#C2185B",
+          "opex_vehicle_hour": 100
+        },
+        "trolleybus": {
+          "max_speed_kmh": 60,
+          "acceleration_ms2": 1.2,
+          "service_braking_ms2": 1.25,
+          "dwell_s": 30,
+          "catchment_m": 400,
+          "stop_spacing_m": [250, 400, 600],
+          "recovery_share": 0.15,
+          "layover_min": 5,
+          "spare_share": 0.15,
+          "colour": "#6A8E23",
+          "opex_vehicle_hour": 100
+        },
+        "intercity_bus": {
+          "max_speed_kmh": 100,
+          "acceleration_ms2": 0.8,
+          "service_braking_ms2": 1,
+          "dwell_s": 180,
+          "catchment_m": 1500,
+          "stop_spacing_m": [2000, 10000, 50000],
+          "recovery_share": 0.15,
+          "layover_min": 15,
+          "spare_share": 0.15,
+          "colour": "#7B5E3B",
+          "opex_vehicle_hour": 75
+        },
+        "tram": {
+          "max_speed_kmh": 60,
+          "acceleration_ms2": 1.2,
+          "service_braking_ms2": 1.3,
+          "dwell_s": 25,
+          "catchment_m": 500,
+          "stop_spacing_m": [300, 500, 800],
+          "recovery_share": 0.12,
+          "layover_min": 5,
+          "spare_share": 0.15,
+          "colour": "#D32F2F",
+          "opex_vehicle_hour": 90
+        },
+        "light_rail": {
+          "max_speed_kmh": 80,
+          "acceleration_ms2": 1.1,
+          "service_braking_ms2": 1.1,
+          "dwell_s": 30,
+          "catchment_m": 800,
+          "stop_spacing_m": [500, 1000, 2000],
+          "recovery_share": 0.12,
+          "layover_min": 5,
+          "spare_share": 0.15,
+          "colour": "#E65100",
+          "opex_vehicle_hour": 90
+        },
+        "metro": {
+          "max_speed_kmh": 80,
+          "acceleration_ms2": 1.1,
+          "service_braking_ms2": 1.1,
+          "dwell_s": 30,
+          "catchment_m": 800,
+          "stop_spacing_m": [700, 1000, 2000],
+          "recovery_share": 0.05,
+          "layover_min": 3,
+          "spare_share": 0.12,
+          "colour": "#1565C0",
+          "opex_vehicle_hour": 90
+        },
+        "commuter_rail": {
+          "max_speed_kmh": 120,
+          "acceleration_ms2": 0.9,
+          "service_braking_ms2": 0.9,
+          "dwell_s": 45,
+          "catchment_m": 1000,
+          "stop_spacing_m": [1500, 3000, 6000],
+          "recovery_share": 0.05,
+          "layover_min": 5,
+          "spare_share": 0.12,
+          "colour": "#2E7D32",
+          "opex_vehicle_hour": 90
+        },
+        "regional_rail": {
+          "max_speed_kmh": 160,
+          "acceleration_ms2": 0.8,
+          "service_braking_ms2": 0.8,
+          "dwell_s": 60,
+          "catchment_m": 2000,
+          "stop_spacing_m": [3000, 6000, 15000],
+          "recovery_share": 0.05,
+          "layover_min": 10,
+          "spare_share": 0.12,
+          "colour": "#546E7A",
+          "opex_vehicle_hour": 90
+        },
+        "long_distance_rail": {
+          "max_speed_kmh": 200,
+          "acceleration_ms2": 0.5,
+          "service_braking_ms2": 0.7,
+          "dwell_s": 120,
+          "catchment_m": 2000,
+          "stop_spacing_m": [20000, 60000, 200000],
+          "recovery_share": 0.05,
+          "layover_min": 25,
+          "spare_share": 0.1,
+          "colour": "#37474F",
+          "opex_vehicle_hour": 90
+        },
+        "high_speed_rail": {
+          "max_speed_kmh": 300,
+          "acceleration_ms2": 0.4,
+          "service_braking_ms2": 0.6,
+          "dwell_s": 120,
+          "catchment_m": 2000,
+          "stop_spacing_m": [20000, 60000, 200000],
+          "recovery_share": 0.05,
+          "layover_min": 25,
+          "spare_share": 0.1,
+          "colour": "#212121",
+          "opex_vehicle_hour": 90
+        }
+      },
+      "walk_speed_kmh": 4.5,
+      "crossing_delay_s": 20,
+      "walk_rule_minutes": 15,
+      "cycle_speed_kmh": 15,
+      "frequent_headway_min": 15,
+      "min_change_s": 60,
+      "same_name_station_m": 600,
+      "walk_slope_k": 3.5,
+      "directness_warn_ratio": 1.4,
+      "opex_overhead_share": 0.15,
+      "days_per_year": 300
+    },
+    "mobsimlab://schemas/changes": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "add_stop" },
+            "stop": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" },
+                "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+                "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+                "lat": { "type": "number", "minimum": -85, "maximum": 85 }
+              },
+              "required": ["id", "name", "lon", "lat"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["op", "stop"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "move_stop" },
+            "stop_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" },
+            "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+            "lat": { "type": "number", "minimum": -85, "maximum": 85 }
+          },
+          "required": ["op", "stop_id", "lon", "lat"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "rename_stop" },
+            "stop_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" },
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 }
+          },
+          "required": ["op", "stop_id", "name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "remove_stop" },
+            "stop_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" },
+            "from_lines": {
+              "default": false,
+              "description": "also remove it from every line that calls there",
+              "type": "boolean"
+            }
+          },
+          "required": ["op", "stop_id", "from_lines"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "add_line" },
+            "line": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" },
+                "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "bus",
+                    "brt",
+                    "trolleybus",
+                    "intercity_bus",
+                    "tram",
+                    "light_rail",
+                    "metro",
+                    "commuter_rail",
+                    "regional_rail",
+                    "long_distance_rail",
+                    "high_speed_rail"
+                  ]
+                },
+                "stop_ids": {
+                  "minItems": 2,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" }
+                },
+                "headway_min": {
+                  "type": "object",
+                  "properties": {
+                    "peak": {
+                      "anyOf": [{ "type": "number", "minimum": 1, "maximum": 240 }, { "type": "null" }],
+                      "description": "minutes between departures in the peaks; null for no peak service"
+                    },
+                    "off_peak": {
+                      "anyOf": [{ "type": "number", "minimum": 1, "maximum": 240 }, { "type": "null" }],
+                      "description": "minutes between departures outside the peaks; null for none"
+                    }
+                  },
+                  "required": ["peak", "off_peak"],
+                  "additionalProperties": false
+                },
+                "service": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "default": "05:00",
+                      "type": "string",
+                      "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                      "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                    },
+                    "last": {
+                      "default": "24:30",
+                      "type": "string",
+                      "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                      "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                    },
+                    "peaks": {
+                      "default": [
+                        ["07:00", "09:00"],
+                        ["16:00", "19:00"]
+                      ],
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "string",
+                            "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                            "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                            "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    }
+                  },
+                  "required": ["first", "last", "peaks"],
+                  "additionalProperties": false
+                },
+                "route": {
+                  "description": "rail and tram: track geometry [lon, lat] from the first to the last stop; else straight lines",
+                  "minItems": 2,
+                  "maxItems": 5000,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number", "minimum": -180, "maximum": 180 },
+                      { "type": "number", "minimum": -85, "maximum": 85 }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "colour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+              },
+              "required": ["id", "name", "mode", "stop_ids", "headway_min"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["op", "line"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "update_line" },
+            "line_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" },
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "bus",
+                "brt",
+                "trolleybus",
+                "intercity_bus",
+                "tram",
+                "light_rail",
+                "metro",
+                "commuter_rail",
+                "regional_rail",
+                "long_distance_rail",
+                "high_speed_rail"
+              ]
+            },
+            "stop_ids": {
+              "minItems": 2,
+              "maxItems": 200,
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" }
+            },
+            "headway_min": {
+              "type": "object",
+              "properties": {
+                "peak": { "anyOf": [{ "type": "number", "minimum": 1, "maximum": 240 }, { "type": "null" }] },
+                "off_peak": {
+                  "anyOf": [{ "type": "number", "minimum": 1, "maximum": 240 }, { "type": "null" }]
+                }
+              },
+              "additionalProperties": false
+            },
+            "service": {
+              "type": "object",
+              "properties": {
+                "first": {
+                  "default": "05:00",
+                  "type": "string",
+                  "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                  "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                },
+                "last": {
+                  "default": "24:30",
+                  "type": "string",
+                  "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                  "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                },
+                "peaks": {
+                  "default": [
+                    ["07:00", "09:00"],
+                    ["16:00", "19:00"]
+                  ],
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                        "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^([01]?\\d|2[0-9]):[0-5]\\d$",
+                        "description": "HH:MM; times after midnight continue past 24:00, e.g. 24:30"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              "required": ["first", "last", "peaks"],
+              "additionalProperties": false
+            },
+            "route": {
+              "anyOf": [
+                {
+                  "minItems": 2,
+                  "maxItems": 5000,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      { "type": "number", "minimum": -180, "maximum": 180 },
+                      { "type": "number", "minimum": -85, "maximum": 85 }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                { "type": "null" }
+              ]
+            },
+            "colour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          },
+          "required": ["op", "line_id"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "remove_line" },
+            "line_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$" }
+          },
+          "required": ["op", "line_id"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "set_study_area" },
+            "bbox": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    { "type": "number", "minimum": -180, "maximum": 180 },
+                    { "type": "number", "minimum": -85, "maximum": 85 },
+                    { "type": "number", "minimum": -180, "maximum": 180 },
+                    { "type": "number", "minimum": -85, "maximum": 85 }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                { "type": "null" }
+              ],
+              "description": "[west, south, east, north]; null to use the area around the stops"
+            }
+          },
+          "required": ["op", "bbox"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": { "type": "string", "const": "set_project" },
+            "project_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                { "type": "null" }
+              ],
+              "description": "project from list_projects whose values (Project preferences) the analyses use; null for the assumption library's"
+            }
+          },
+          "required": ["op", "project_id"],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

@@ -34,6 +34,16 @@
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ]
   },
+  "height": {
+    "value": 4.64,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-desiro-hc-double-deck-electrical-multipl"
+    ],
+    "rationale": "Car body height of the Desiro HC platform from Siemens data sheets for other Desiro HC fleets; the RRX sheet gives no height and its side elevation scales to the same height."
+  },
   "weightEmpty": {
     "value": 200,
     "unit": "t",
@@ -77,6 +87,20 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 8,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 13 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 0.119, Siemens Class 717 (6-car) 0.099, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 0.086, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 0.099, Alstom Coradia LINT 41 (erixx (2-car)) 0.048, CAF Class 195/0 (2-car) 0.083, CAF Class 195/1 (3-car) 0.084, CAF Class 331/1 (4-car) 0.084, CRRC CRH6A (8-car (4M4T)) 0.079, Stadler FLIRT Akku (NAH.SH 2-car) 0.044, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 0.087, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 0.049, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 0.077) times this vehicle's 105.252 m; the range uses the lowest and highest of them.",
+    "low": 5,
+    "central": 8,
+    "high": 13,
+    "distribution": "triangular"
+  },
   "seats": {
     "value": 400,
     "unit": "count",
@@ -112,6 +136,20 @@
     "low": 14.8,
     "central": 22.2,
     "high": 29.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "topSpeed": {
@@ -168,10 +206,42 @@
       "siemens-mobility-desiro-hc-rrx-electrical-multiple-units"
     ]
   },
+  "costRecords": [
+    {
+      "item": "82 four-car Desiro HC EMUs for the Rhein-Ruhr-Express plus 32 years of maintenance",
+      "value": 1700000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Germany",
+      "note": "Contract volume EUR 1.7 billion for the whole fleet of 82 trains including service and maintenance over 32 years (Dortmund-Eving depot); awarded March 2015. Not a per-train or vehicle-only price.",
+      "sources": [
+        "siemens-mobility-gmb-siemens-mobility-press-release-pr2018120"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_desiro-hc-rrx-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: mixed formation: single-deck end cars and two double-deck middle cars; end cars: rounded Desiro HC nose with a vertical cab-end line, small cab side window, two 1.7 m double doors (8.45 m and 19.35 m from the nose), higher windows over the bogies and lower ones in the 800 mm low-floor middle, roof equipment and the pantograph at the inner end; middle cars: single-level end sections over the bogies under tall roof boxes, a double-deck centre dropped between the bogies, two double doors at its ends with slim upper-deck windows above them, four upper and four lower windows between; each car on its own two bogies. Car lengths, doors, windows, deck heights, bogies, roof equipment and the cab measured from the side elevation in the Siemens RRX data sheet; height 4.64 m from the Siemens Desiro HC data sheets. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:c94ec23d-2e24-4bd7-842f-d9438851b8c1/siemens-mobility-desiro-hc-rrx-en.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:111a416e-9976-41cb-bd15-97514e8356f6/siemens-mobility-desiro-hc-israel-en.pdf",
+      "https://de.wikipedia.org/wiki/DB-Baureihe_462",
+      "https://de.wikipedia.org/wiki/Siemens_Desiro_HC",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:74b8dc90-22a8-416a-8043-d98d4fc2ad36/siemens-mobility-desiro-hc-egypt-data-sheet.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Four-car unit: single-deck powered end cars and two double-deck trailers (Bo'Bo'+2'2'+2'2'+Bo'Bo'). 400 seats (36 first class); total = seats (no standing figure published). Access height 800 mm at the end cars and 730 mm at the middle cars; floorHeightMm holds 730. Weight 200 t. In operation since the end of 2018.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

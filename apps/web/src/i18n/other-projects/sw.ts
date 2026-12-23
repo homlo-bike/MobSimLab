@@ -17,9 +17,13 @@ export const otherProjectsSw: OtherProjectsMessages = {
   "otherProjects.full": "Miradi mingine isiyozidi {n} inaweza kuonyeshwa.",
   "otherProjects.snapshot": "Picha ya {date}:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "Njia {count}",
   "otherProjects.count.lines.other": "Njia {count}",
+  "otherProjects.count.stops.one": "kituo {count}",
   "otherProjects.count.stops.other": "vituo {count}",
+  "otherProjects.count.stations.one": "stesheni {count}",
   "otherProjects.count.stations.other": "stesheni {count}",
+  "otherProjects.count.depots.one": "karakana {count}",
   "otherProjects.count.depots.other": "karakana {count}",
   "otherProjects.readOnly":
     "Kusoma tu. Bofya njia, kituo, stesheni, karakana au reli kuona ni nini. Vituo na stesheni mpya hujishikiza kwenye vituo na stesheni zake.",

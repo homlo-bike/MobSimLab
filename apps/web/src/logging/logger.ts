@@ -66,7 +66,12 @@ export function toEntry(label: string, ev: LogEvent): WebLogEntry {
   }
   const { module, projectId, ...rest } = fields;
   let context = Object.keys(rest).length ? (redact(rest) as Record<string, unknown>) : undefined;
-  if (context && JSON.stringify(context).length > MAX_CONTEXT) context = { truncated: true };
+  // Warnings and errors say what screen they came from: a crash on a phone could not be told from one on a
+  // desktop in the logs (phone crash, 23 Dec 2026). The API adds the browser's user agent.
+  if (level === "warn" || level === "error" || level === "critical")
+    context = { ...context, device: device() };
+  if (context && JSON.stringify(context).length > MAX_CONTEXT)
+    context = { truncated: true, device: device() };
   return {
     level,
     message: String(redact(words.join(" "))).slice(0, MAX_MESSAGE),
@@ -74,6 +79,21 @@ export function toEntry(label: string, ev: LogEvent): WebLogEntry {
     module: typeof module === "string" ? module.slice(0, 100) : undefined,
     projectId: typeof projectId === "string" ? projectId : undefined,
     context,
+  };
+}
+
+/**
+ * Purpose: the screen the page runs on, for warnings and errors: viewport in CSS pixels, pixel ratio, whether it
+ * is touched, and the device's memory in GB where the browser tells it (Chrome; Safari does not).
+ */
+export function device(): Record<string, unknown> {
+  if (typeof window === "undefined") return {};
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  return {
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+    pixelRatio: window.devicePixelRatio,
+    touch: nav.maxTouchPoints > 0,
+    ...(nav.deviceMemory ? { memoryGB: nav.deviceMemory } : {}),
   };
 }
 
@@ -142,6 +162,7 @@ function batches(entries: WebLogEntry[]): WebLogEntry[][] {
  */
 export function setLogSession(token: string | null): void {
   csrfToken = token;
+  if (token) notePageStart();
   if (!token) {
     buffer = [];
     if (timer) clearTimeout(timer);
@@ -258,4 +279,59 @@ export function logUncaughtErrors(target: Window = window): void {
     log.error({ error: reason instanceof Error ? reason : String(reason) }, "unhandled promise rejection");
   });
   target.addEventListener("pagehide", () => void flushLogs());
+}
+
+/** Where the tab keeps the page that is open, until the page closes. */
+const OPEN_PAGE_KEY = "mobsimlab.openPage";
+let pageWatched = false;
+
+/**
+ * Purpose: say when the page before this one in the same tab ended without closing: the tab crashed (a phone
+ * out of memory reloads it) or the browser discarded it in the background. Neither leaves a log of its own, so
+ * a crash on a phone was not to be found in the logs (23 Dec 2026). Runs once, when someone is signed in.
+ * Side effects: keeps the open page in sessionStorage, removed when the page closes; may log a warning.
+ */
+function notePageStart(): void {
+  if (pageWatched || typeof window === "undefined") return;
+  pageWatched = true;
+  let store: Storage;
+  try {
+    store = window.sessionStorage;
+  } catch {
+    return; // Storage blocked: nothing to compare with.
+  }
+  const mark = () => {
+    try {
+      store.setItem(OPEN_PAGE_KEY, JSON.stringify({ path: location.pathname, since: Date.now() }));
+    } catch {
+      // Storage full or blocked.
+    }
+  };
+  try {
+    const before = store.getItem(OPEN_PAGE_KEY);
+    if (before) {
+      const b = JSON.parse(before) as { path?: unknown; since?: unknown };
+      getLogger("page").warn(
+        {
+          previousPath: typeof b.path === "string" ? b.path.slice(0, 200) : null,
+          previousOpenedAt: typeof b.since === "number" ? new Date(b.since).toISOString() : null,
+        },
+        "the page before this one in this tab ended without closing (a crash, the browser discarded it, or the tab was duplicated)",
+      );
+    }
+  } catch {
+    // Not readable: start afresh.
+  }
+  mark();
+  window.addEventListener("pagehide", () => {
+    try {
+      store.removeItem(OPEN_PAGE_KEY);
+    } catch {
+      // Blocked.
+    }
+  });
+  // Back from the back-forward cache: open again.
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) mark();
+  });
 }

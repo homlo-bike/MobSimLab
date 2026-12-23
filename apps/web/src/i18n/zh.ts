@@ -36,6 +36,7 @@ import { otherProjectsZh } from "./other-projects/zh";
 import { storyZh } from "./story/zh";
 import { layoutZh } from "./layout/zh";
 import { simlabZh } from "./simlab/zh";
+import { replayVehicleZh } from "./replay-vehicle/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
 import type { Messages } from "./en";
@@ -186,6 +187,8 @@ export const zh: Messages = {
   "home.emptyCreate": "创建一个项目，开始绘制线路并进行测试。",
   "home.emptyViewer": "与你共享的项目将显示在这里。",
   "home.duplicated": "已创建副本：{name}",
+  "home.copying": "正在复制 {name}…",
+  "home.copyFailed": "无法复制 {name}：{reason}",
   "home.archivedNotice": "已归档 {name}。可在“已归档”中找到。",
   "home.deletedNotice": "已将 {name} 移至回收站。",
 
@@ -276,6 +279,8 @@ export const zh: Messages = {
   "project.publicNote": "公开项目。地图数据 © OpenStreetMap 贡献者，ODbL。",
   "project.notFound": "找不到项目",
   "project.notFoundHint": "它可能已被删除，或者你已不再拥有访问权限。",
+  "create.phone.title": "需要更大的屏幕",
+  "create.phone.hint": "手机上无法绘制和编辑。请在平板电脑或计算机上打开此项目以使用“创建”。",
   "project.toHome": "返回项目",
 
   "save.saved": "已保存",
@@ -284,6 +289,8 @@ export const zh: Messages = {
   "save.failed": "未保存：{error}",
   "session.staleToken": "此页面打开期间服务器已重启，您的更改不再被保存。请重新加载页面以继续工作。",
   "session.reload": "重新加载页面",
+  "update.ready": "此页面打开期间 MobSimLab 已更新。请重新加载页面以使用新版本。",
+  "update.later": "稍后",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "在你修改{drawing}时，{who}保存了它。项目应保留哪一个版本？",
   "save.someone": "其他人",
@@ -324,7 +331,7 @@ export const zh: Messages = {
   "create.rail": "轨道线路",
   "create.noArea": "还没有研究区域。请先从 OpenStreetMap 导入街道和人口，用于路径规划和客流估算。",
   "create.setArea": "在 GIS 中设置区域",
-  "create.chooseFirst": "选择道路线路或轨道线路开始。",
+  "create.chooseFirst": "选择要绘制的内容开始。",
   "create.readOnlyTitle": "仅查看",
   "create.readOnly": "你可以查看此项目，但不能修改。请向所有者申请编辑者权限。",
 
@@ -652,6 +659,7 @@ export const zh: Messages = {
   ...storyZh,
   ...layoutZh,
   ...simlabZh,
+  ...replayVehicleZh,
   ...demandSimpleZh,
   ...scenariosUiZh,
   ...prefsPagesZh,

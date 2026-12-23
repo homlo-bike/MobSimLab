@@ -51,6 +51,16 @@
       "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
     ]
   },
+  "floorHeight": {
+    "value": 340,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "sor-libchavy-sor-ns-12-electric-electric-city-bus-dat"
+    ],
+    "rationale": "Manufacturer 'Get on height' (entry height at the doors)."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -70,6 +80,20 @@
         "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
       ]
     }
+  },
+  "turningCircle": {
+    "value": 21.6,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses, minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure 12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845 m, MAN Lion's City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m, Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x 12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m, basis not stated) are left out.",
+    "low": 19.1,
+    "central": 21.6,
+    "high": 24.2,
+    "distribution": "triangular"
   },
   "doorsPerSide": {
     "value": 3,
@@ -120,6 +144,16 @@
     "sources": [
       "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-sor-ns-12-electric-vehicle-type-descript"
+    ],
+    "rationale": "One space for a pram and a wheelchair opposite door 2, with a manual ramp and ECAS kneeling."
   },
   "topSpeed": {
     "value": 80,
@@ -173,6 +207,22 @@
     "url": "https://cs.wikipedia.org/wiki/SOR_NS_12",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/sor_ns-12-electric.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: bulging, rounded front whose profile curves back strongly at the top into a light visor band, wrapped by a light C-shaped band down to the bumper; deep body-colour roof fairing hiding the batteries along the whole bus above a flush black glazing band; black band dropping down around the front wheel arch behind door 1; door 1 in the front overhang, door 2 between the axles and door 3 behind the rear axle; rounded rear corner. The official SOR brochure has a plan view only, used for the door openings along the side; no side drawing found, so heights and window positions are estimated from imhd.sk photos.",
+    "references": [
+      "https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/861/SOR-NS-12-Electric"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Prototype presented 2016, series from 2017. Bratislava fleet 3001-3016. Battery 242 kWh as delivered (NMC, 666 V); after battery replacement 274 kWh. Motor 160 kW continuous (186.6 kW 30-min maximum). Height with air conditioning. Wheelbase 5900 mm. Capacity excludes the driver. Range not published by the source.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -72,4 +72,7 @@ export const adviceAm = {
   "advice.road.spot.junction": "መቆም፣ {place}፦ በድምሩ {min} ደቂቃ ጠፍቷል ({lines})",
   "advice.road.spot.junctionFix":
     "ተሽከርካሪዎች በዚህ መገናኛ ውስጥ ለመታጠፍ ወይም መውጫው እስኪከፈት ይቆማሉ። እስከዚያ ድረስ የራሳቸው መስመር፣ ወይም በመብራቶቹ የተለየ የመታጠፊያ ደረጃ፣ ይረዳል።",
+  "advice.road.spot.level_crossing": "በ{place} ባቡር መጠበቅ፦ በአጠቃላይ {min} ደቂቃ ጠፍቷል ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "ለባቡሮች ማገጃዎቹ ሲወርዱ መስመሮቹ እዚህ ይጠብቃሉ። ለመንገዱ ወይም ለባቡር መስመሩ ድልድይ ወይም የታችኛው መተላለፊያ፣ ወይም በሌላ መንገድ የሚሄድ መስመር መጠበቁን ያስቀራል።",
 } satisfies AdviceMessages;

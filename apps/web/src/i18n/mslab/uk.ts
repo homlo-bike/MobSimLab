@@ -15,6 +15,8 @@ export const mslabUk = {
   "static.empty":
     "На цьому сайті ще немає проєктів. Покладіть файли .mslab у теку projects і запустіть tools/add-projects.mjs.",
   "mslab.save": "Зберегти файл",
+  "mslab.saving": "Збереження файлу…",
+  "mslab.saveFailed": "Не вдалося зберегти: {reason}",
   "savedFiles.title": "Збережені файли проєкту",
   "savedFiles.intro":
     "Виберіть, що містить збережений файл .mslab. Проєкт, відкритий із файлу, одразу використовує ці дані. Розміри вказано до стиснення файлу.",

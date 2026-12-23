@@ -1,0 +1,25 @@
+{
+  "estimate": {
+    "items": "<array 92f734cb90cb7595>",
+    "lines": "<array cacc70deb89ab674>",
+    "modes": "<array 803670ef84c4de12>",
+    "notes": "<array 4f53cda18c2baa0c>"
+  },
+  "construction": [3396793710, 7380983700, 16040819600],
+  "operating": [67319178.5, 160095749, 409701662],
+  "currency": "SYP",
+  "country": "SY",
+  "income": "LIC",
+  "rate": 1,
+  "prices": {
+    "currency": "SYP",
+    "ppp": 4,
+    "fx": 10,
+    "escalation": 1,
+    "year": 2023,
+    "own": "<object 9743cbed65bf5e7f>"
+  },
+  "perIntl": 4,
+  "perUsd": 10,
+  "notes": []
+}

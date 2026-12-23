@@ -84,9 +84,7 @@ export type TablesTabProps = {
   onZoneMap?: P<typeof AppraisalSection>["onZoneMap"];
   demandRuns: P<typeof DemandSection>["runs"];
   lineDesigns: P<typeof LineDesign>["designs"];
-  setups: P<typeof DemandSection>["streetSetups"];
-  stopAccess: P<typeof DemandSection>["stopAccess"];
-  lineCapacities: P<typeof DemandSection>["capacities"];
+  simulatedRiders: P<typeof DemandSection>["simulated"];
   benefitEst: P<typeof FareTables>["benefits"];
   calcPluginLineList: P<typeof FareTables>["pluginLines"];
   farePrices: P<typeof FareTables>["prices"];
@@ -140,9 +138,7 @@ export function TablesTab({
   onZoneMap,
   demandRuns,
   lineDesigns,
-  setups,
-  stopAccess,
-  lineCapacities,
+  simulatedRiders,
   benefitEst,
   calcPluginLineList,
   farePrices,
@@ -317,13 +313,10 @@ export function TablesTab({
                         regions={regions}
                         preferences={calcPreferences}
                         doc={drawings.doc<DemandDoc>("demand")}
-                        onDoc={editable ? (d) => drawings.set("demand", d) : undefined}
                         costs={costInfo}
                         runs={demandRuns}
-                        canRun={editable}
-                        streetSetups={setups}
-                        stopAccess={stopAccess}
-                        capacities={lineCapacities}
+                        canEdit={editable}
+                        simulated={simulatedRiders}
                         quick={benefitEstimate}
                         api={benefitsApiOfProject}
                       />
@@ -336,7 +329,7 @@ export function TablesTab({
                     <TablePart id="demand.design">
                       <LoadingScreen>
                         <LineDesign
-                          demandRuns={demandRuns}
+                          simulation={simulatedRiders ?? null}
                           designs={lineDesigns}
                           canRun={editable}
                           currency={currency?.code ?? null}
