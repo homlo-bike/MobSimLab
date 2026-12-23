@@ -689,5 +689,7 @@
   "api.tokens.not_found": "không có mã API này",
   "api.projects.version_not_kept": "phiên bản đó không còn được giữ",
   "api.projects.version_cannot_open": "ứng dụng không còn mở được phiên bản này",
-  "api.projects.version_preview_railway_only": "chỉ xem trước được các phiên bản đường sắt trên bản đồ"
+  "api.projects.version_preview_railway_only": "chỉ xem trước được các phiên bản đường sắt trên bản đồ",
+  "api.simulation.no_such_scenario": "dự án không có kịch bản này",
+  "api.comments.no_such_run": "dự án không có lượt mô phỏng này"
 }

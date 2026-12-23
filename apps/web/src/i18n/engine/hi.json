@@ -689,5 +689,7 @@
   "api.tokens.not_found": "ऐसा कोई API टोकन नहीं है",
   "api.projects.version_not_kept": "वह संस्करण अब नहीं रखा गया है",
   "api.projects.version_cannot_open": "ऐप अब इस संस्करण को नहीं खोल सकता",
-  "api.projects.version_preview_railway_only": "मानचित्र पर केवल रेलवे के संस्करण देखे जा सकते हैं"
+  "api.projects.version_preview_railway_only": "मानचित्र पर केवल रेलवे के संस्करण देखे जा सकते हैं",
+  "api.simulation.no_such_scenario": "परियोजना में ऐसा कोई परिदृश्य नहीं है",
+  "api.comments.no_such_run": "परियोजना में ऐसा कोई सिमुलेशन रन नहीं है"
 }

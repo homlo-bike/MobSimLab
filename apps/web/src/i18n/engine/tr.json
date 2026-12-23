@@ -689,5 +689,7 @@
   "api.tokens.not_found": "böyle bir API belirteci yok",
   "api.projects.version_not_kept": "bu sürüm artık saklanmıyor",
   "api.projects.version_cannot_open": "uygulama bu sürümü artık açamıyor",
-  "api.projects.version_preview_railway_only": "haritada yalnızca demiryolu sürümleri önizlenebilir"
+  "api.projects.version_preview_railway_only": "haritada yalnızca demiryolu sürümleri önizlenebilir",
+  "api.simulation.no_such_scenario": "projede böyle bir senaryo yok",
+  "api.comments.no_such_run": "projede böyle bir simülasyon yok"
 }

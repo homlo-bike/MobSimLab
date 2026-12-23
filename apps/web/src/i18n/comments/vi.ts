@@ -80,6 +80,8 @@ export const commentsVi = {
   "comments.group.street": "Đường phố",
   "comments.kind.junction": "Nút giao",
   "comments.group.junction": "Nút giao",
+  "comments.kind.simulation-run": "Lượt mô phỏng",
+  "comments.group.simulation-run": "Các lượt mô phỏng",
   "comments.pin.new": "Ghim bình luận mới",
   "comments.pin.close": "Đóng",
   "comments.pin.add": "Thêm ghim bình luận",

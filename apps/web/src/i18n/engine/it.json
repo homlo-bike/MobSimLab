@@ -689,5 +689,7 @@
   "api.tokens.not_found": "questo token API non esiste",
   "api.projects.version_not_kept": "quella versione non è più conservata",
   "api.projects.version_cannot_open": "l'app non può più aprire questa versione",
-  "api.projects.version_preview_railway_only": "solo le versioni della ferrovia si possono vedere sulla mappa"
+  "api.projects.version_preview_railway_only": "solo le versioni della ferrovia si possono vedere sulla mappa",
+  "api.simulation.no_such_scenario": "il progetto non ha questo scenario",
+  "api.comments.no_such_run": "il progetto non ha questa simulazione"
 }

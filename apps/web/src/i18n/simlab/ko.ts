@@ -41,6 +41,8 @@ export const simlabKo: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "재개",
   "simlab.saved": "저장된 시뮬레이션",
   "simlab.none": "저장된 시뮬레이션이 아직 없습니다.",
+  "simlab.tag": "시나리오: {name}",
+  "simlab.tagHidden": "이 실행의 시나리오 {name}(으)로 지도를 바꿀 수 없습니다. 보관되었거나 삭제되었습니다.",
   "simlab.status.paused": "일시 정지됨",
   "simlab.stopFirst": "먼저 중지하세요",
   "simlab.replay": "재생",

@@ -81,6 +81,8 @@ export const commentsEn = {
   "comments.group.street": "Streets",
   "comments.kind.junction": "Junction",
   "comments.group.junction": "Junctions",
+  "comments.kind.simulation-run": "Simulation run",
+  "comments.group.simulation-run": "Simulation runs",
   "comments.pin.new": "New comment pin",
   "comments.pin.close": "Close",
   "comments.pin.add": "Add a comment pin",

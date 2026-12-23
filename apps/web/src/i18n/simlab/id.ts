@@ -42,6 +42,9 @@ export const simlabId: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Lanjutkan",
   "simlab.saved": "Simulasi tersimpan",
   "simlab.none": "Belum ada simulasi tersimpan.",
+  "simlab.tag": "Skenario: {name}",
+  "simlab.tagHidden":
+    "Peta tidak dapat beralih ke skenario simulasi ini, {name}: skenario itu sudah diarsipkan atau dihapus.",
   "simlab.status.paused": "Dijeda",
   "simlab.stopFirst": "Hentikan dahulu",
   "simlab.replay": "Putar ulang",

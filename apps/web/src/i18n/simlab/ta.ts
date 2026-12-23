@@ -43,6 +43,9 @@ export const simlabTa: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "தொடர்",
   "simlab.saved": "சேமித்த உருவகப்படுத்தல்கள்",
   "simlab.none": "சேமித்த உருவகப்படுத்தல்கள் இன்னும் இல்லை.",
+  "simlab.tag": "சூழ்நிலை: {name}",
+  "simlab.tagHidden":
+    "இந்த ஓட்டத்தின் சூழ்நிலை {name}-க்கு வரைபடம் மாற முடியாது: அது காப்பகப்படுத்தப்பட்டது அல்லது நீக்கப்பட்டது.",
   "simlab.status.paused": "இடைநிறுத்தப்பட்டது",
   "simlab.stopFirst": "முதலில் நிறுத்தவும்",
   "simlab.replay": "மறுஒளிபரப்பு",

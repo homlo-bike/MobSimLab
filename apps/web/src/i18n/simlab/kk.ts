@@ -41,6 +41,9 @@ export const simlabKk: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Жалғастыру",
   "simlab.saved": "Сақталған модельдеулер",
   "simlab.none": "Сақталған модельдеу әзірге жоқ.",
+  "simlab.tag": "Сценарий: {name}",
+  "simlab.tagHidden":
+    "Карта бұл симуляцияның сценарийіне ауыса алмайды, {name}: ол мұрағатталған немесе жойылған.",
   "simlab.status.paused": "Кідіртілген",
   "simlab.stopFirst": "Алдымен тоқтатыңыз",
   "simlab.replay": "Қайта ойнату",

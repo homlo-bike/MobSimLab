@@ -689,5 +689,7 @@
   "api.tokens.not_found": "এমন কোনো API টোকেন নেই",
   "api.projects.version_not_kept": "সেই সংস্করণ আর রাখা নেই",
   "api.projects.version_cannot_open": "অ্যাপটি আর এই সংস্করণ খুলতে পারে না",
-  "api.projects.version_preview_railway_only": "মানচিত্রে শুধু রেলপথের সংস্করণ দেখা যায়"
+  "api.projects.version_preview_railway_only": "মানচিত্রে শুধু রেলপথের সংস্করণ দেখা যায়",
+  "api.simulation.no_such_scenario": "প্রকল্পে এমন কোনো পরিস্থিতি নেই",
+  "api.comments.no_such_run": "প্রকল্পে এমন কোনো সিমুলেশন রান নেই"
 }

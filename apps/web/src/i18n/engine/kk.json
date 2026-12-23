@@ -689,5 +689,7 @@
   "api.tokens.not_found": "мұндай API токені жоқ",
   "api.projects.version_not_kept": "бұл нұсқа енді сақталмайды",
   "api.projects.version_cannot_open": "қолданба бұл нұсқаны енді аша алмайды",
-  "api.projects.version_preview_railway_only": "картада тек теміржол нұсқаларын қарауға болады"
+  "api.projects.version_preview_railway_only": "картада тек теміржол нұсқаларын қарауға болады",
+  "api.simulation.no_such_scenario": "жобада мұндай сценарий жоқ",
+  "api.comments.no_such_run": "жобада мұндай симуляция жоқ"
 }

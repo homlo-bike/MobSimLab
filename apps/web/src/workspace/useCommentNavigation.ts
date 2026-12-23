@@ -57,6 +57,7 @@ export function useCommentNavigation({
   editedStreet,
   lastStreetLine,
   pluginTools,
+  onOpenRuns,
 }: {
   projectId: string;
   t: ReturnType<typeof useI18n>["t"];
@@ -77,6 +78,8 @@ export function useCommentNavigation({
   editedStreet: number | null;
   lastStreetLine: RefObject<string | null>;
   pluginTools: PluginTool[];
+  /** Opens the Sim Lab's simulations, where a run's comments are (its page opens the run once it is shown). */
+  onOpenRuns?: () => void;
 }) {
   // The object whose comments show in a dialog: a notice in the bell was chosen.
   const [commentsOf, setCommentsOf] = useState<{ type: CommentNotice["objectType"]; id: string } | null>(
@@ -177,6 +180,13 @@ export function useCommentNavigation({
     const type = c.objectType;
     const id = c.objectId;
     const at = c.at;
+    // A simulation run's threads are on its page in the Sim Lab, for everyone who can open the project.
+    if (type === "simulation-run") {
+      setCommentsOf(null);
+      onOpenRuns?.();
+      focusCommentObject(type, id);
+      return;
+    }
     if (at) {
       flyLater.current = at;
       if (onMap && map) {

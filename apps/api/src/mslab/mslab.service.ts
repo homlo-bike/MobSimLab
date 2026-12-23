@@ -496,6 +496,8 @@ export class MslabService {
       let runFileCount = 0;
       // A simulation of the Sim Lab needs format 1.8.
       let hasSimulation = false;
+      // The runs the file carries: a run's comment threads go only with their run.
+      const exportedRuns = new Set<string>();
       if (includeRuns) {
         const runs = await this.db
           .selectFrom("simulation.run as r")
@@ -521,6 +523,7 @@ export class MslabService {
           .where("r.kind", "in", [...RUN_KINDS])
           .orderBy("r.created_at")
           .execute();
+        for (const r of runs) exportedRuns.add(r.id);
         // The files the runs saved next to their results (a demand run's OD matrices), up to the size one file in
         // a .mslab may have.
         const runFiles = runs.length
@@ -610,9 +613,15 @@ export class MslabService {
           .orderBy("c.created_at")
           .orderBy("c.id")
           .execute();
-        if (rows.length) {
+        // A run's threads (and their replies) only with the run, so a file without it carries none of their text.
+        const roots = new Map(rows.filter((c) => c.parent_id === null).map((c) => [c.id, c]));
+        const kept = rows.filter((c) => {
+          const root = c.parent_id === null ? c : roots.get(c.parent_id);
+          return !root || root.object_type !== "simulation-run" || exportedRuns.has(root.object_id);
+        });
+        if (kept.length) {
           const comments: CommentsFile = {
-            comments: rows.map((c) => ({
+            comments: kept.map((c) => ({
               id: c.id,
               objectType: c.object_type,
               objectId: c.object_id,
@@ -632,7 +641,7 @@ export class MslabService {
             })),
           };
           add(FILES.comments, comments);
-          commentCount = rows.length;
+          commentCount = kept.length;
           commentExtras = comments.comments.some(
             (c) => c.status !== undefined || c.agent !== undefined || c.at !== undefined,
           );
@@ -928,6 +937,8 @@ export class MslabService {
                 // A map pin, street or junction thread only shows where its point is.
                 (c.at !== undefined ||
                   !PLACED_OBJECT_TYPES.includes(c.objectType as (typeof COMMENT_OBJECT_TYPES)[number])) &&
+                // A thread on a simulation run comes only with its run.
+                (c.objectType !== "simulation-run" || runs.some((r) => r.m.id === c.objectId)) &&
                 c.body.trim()
               ) {
                 comments.push(c);
@@ -1054,6 +1065,8 @@ export class MslabService {
                   computed_at: r.computedAt,
                 })
                 .execute();
+            // The runs' new ids by their ids in the file, for the comments on them.
+            const newRunIds = new Map<string, string>();
             for (const r of runs) {
               // New ids: the same file may be opened more than once on one instance.
               const run = await tx
@@ -1075,6 +1088,7 @@ export class MslabService {
                 })
                 .returning("id")
                 .executeTakeFirstOrThrow();
+              newRunIds.set(r.m.id, run.id);
               if (r.replay)
                 await tx
                   .insertInto("simulation.run_replay")
@@ -1099,7 +1113,10 @@ export class MslabService {
                 .values({
                   project_id: p.id,
                   object_type: c.objectType,
-                  object_id: c.objectId,
+                  object_id:
+                    c.objectType === "simulation-run"
+                      ? (newRunIds.get(c.objectId) ?? c.objectId)
+                      : c.objectId,
                   parent_id: c.parentId ? newIds.get(c.parentId)! : null,
                   body: c.body,
                   author_id: null,

@@ -689,5 +689,7 @@
   "api.tokens.not_found": "bunday API tokeni yo'q",
   "api.projects.version_not_kept": "bu versiya endi saqlanmaydi",
   "api.projects.version_cannot_open": "ilova bu versiyani endi ocha olmaydi",
-  "api.projects.version_preview_railway_only": "xaritada faqat temir yo‘l versiyalarini ko‘rish mumkin"
+  "api.projects.version_preview_railway_only": "xaritada faqat temir yo‘l versiyalarini ko‘rish mumkin",
+  "api.simulation.no_such_scenario": "loyihada bunday ssenariy yo‘q",
+  "api.comments.no_such_run": "loyihada bunday simulyatsiya yo‘q"
 }

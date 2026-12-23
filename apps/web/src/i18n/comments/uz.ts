@@ -80,6 +80,8 @@ export const commentsUz = {
   "comments.group.street": "Koʻchalar",
   "comments.kind.junction": "Chorraha",
   "comments.group.junction": "Chorrahalar",
+  "comments.kind.simulation-run": "Simulyatsiya",
+  "comments.group.simulation-run": "Simulyatsiyalar",
   "comments.pin.new": "Yangi izoh belgisi",
   "comments.pin.close": "Yopish",
   "comments.pin.add": "Izoh belgisini qoʻshish",

@@ -689,5 +689,7 @@
   "api.tokens.not_found": "dit API-token bestaat niet",
   "api.projects.version_not_kept": "die versie wordt niet meer bewaard",
   "api.projects.version_cannot_open": "de app kan deze versie niet meer openen",
-  "api.projects.version_preview_railway_only": "alleen versies van het spoor zijn op de kaart te bekijken"
+  "api.projects.version_preview_railway_only": "alleen versies van het spoor zijn op de kaart te bekijken",
+  "api.simulation.no_such_scenario": "het project heeft zo’n scenario niet",
+  "api.comments.no_such_run": "het project heeft zo’n simulatierun niet"
 }

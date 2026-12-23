@@ -43,6 +43,8 @@ export const simlabTr: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Sürdür",
   "simlab.saved": "Kayıtlı simülasyonlar",
   "simlab.none": "Henüz kayıtlı simülasyon yok.",
+  "simlab.tag": "Senaryo: {name}",
+  "simlab.tagHidden": "Harita bu simülasyonun senaryosuna, {name}, geçemiyor: arşivlenmiş ya da silinmiş.",
   "simlab.status.paused": "Duraklatıldı",
   "simlab.stopFirst": "Önce durdurun",
   "simlab.replay": "Tekrar oynatma",

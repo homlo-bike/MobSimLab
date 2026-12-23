@@ -39,6 +39,8 @@ export const simlabZh: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "继续",
   "simlab.saved": "已保存的仿真",
   "simlab.none": "还没有已保存的仿真。",
+  "simlab.tag": "方案：{name}",
+  "simlab.tagHidden": "地图无法切换到此运行的方案“{name}”：该方案已归档或删除。",
   "simlab.status.paused": "已暂停",
   "simlab.stopFirst": "请先停止",
   "simlab.replay": "回放",

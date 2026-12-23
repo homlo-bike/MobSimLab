@@ -80,6 +80,8 @@ export const commentsUr = {
   "comments.group.street": "سڑکیں",
   "comments.kind.junction": "چوراہا",
   "comments.group.junction": "چوراہے",
+  "comments.kind.simulation-run": "سمولیشن رن",
+  "comments.group.simulation-run": "سمولیشن رنز",
   "comments.pin.new": "نیا تبصرہ پن",
   "comments.pin.close": "بند کریں",
   "comments.pin.add": "تبصرہ پن شامل کریں",

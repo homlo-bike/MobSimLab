@@ -762,6 +762,10 @@ export function Workspace({
     editedStreet,
     lastStreetLine,
     pluginTools: PLUGIN_TOOLS,
+    onOpenRuns: () => {
+      setSim("test");
+      onTab("simulator");
+    },
   });
   // Cmd+Z (Ctrl+Z) undoes the last change to a drawing; Cmd+Shift+Z or Ctrl+Y makes it again. In a text field
   // the field's own undo applies.

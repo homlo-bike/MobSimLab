@@ -80,6 +80,8 @@ export const commentsBn = {
   "comments.group.street": "রাস্তা",
   "comments.kind.junction": "মোড়",
   "comments.group.junction": "মোড়",
+  "comments.kind.simulation-run": "সিমুলেশন রান",
+  "comments.group.simulation-run": "সিমুলেশন রান",
   "comments.pin.new": "নতুন মন্তব্য পিন",
   "comments.pin.close": "বন্ধ করুন",
   "comments.pin.add": "একটি মন্তব্য পিন যোগ করুন",

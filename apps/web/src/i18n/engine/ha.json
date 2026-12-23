@@ -689,5 +689,7 @@
   "api.tokens.not_found": "babu irin wannan alamar API",
   "api.projects.version_not_kept": "ba a adana wannan sigar kuma ba",
   "api.projects.version_cannot_open": "manhajar ba za ta iya buɗe wannan sigar ba kuma",
-  "api.projects.version_preview_railway_only": "sigogin layin dogo kaɗai ake iya dubawa a taswira"
+  "api.projects.version_preview_railway_only": "sigogin layin dogo kaɗai ake iya dubawa a taswira",
+  "api.simulation.no_such_scenario": "aikin ba shi da irin wannan yanayi",
+  "api.comments.no_such_run": "aikin ba shi da irin wannan gudun kwaikwayo"
 }

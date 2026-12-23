@@ -15,6 +15,7 @@ export const COMMENT_KIND: Record<CommentObjectType, MessageKey> = {
   "map-pin": "comments.kind.map-pin",
   street: "comments.kind.street",
   junction: "comments.kind.junction",
+  "simulation-run": "comments.kind.simulation-run",
 };
 
 /** What the comments list needs: the new comments, how to open one, and the name of an object of the project. */

@@ -43,6 +43,9 @@ export const simlabSw: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Endelea",
   "simlab.saved": "Uigaji uliohifadhiwa",
   "simlab.none": "Bado hakuna uigaji uliohifadhiwa.",
+  "simlab.tag": "Hali: {name}",
+  "simlab.tagHidden":
+    "Ramani haiwezi kubadilisha kwenda hali ya uigaji huu, {name}: imehifadhiwa kwenye kumbukumbu au imefutwa.",
   "simlab.status.paused": "Imesitishwa",
   "simlab.stopFirst": "Usimamishe kwanza",
   "simlab.replay": "Marudio",

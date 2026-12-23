@@ -80,6 +80,8 @@ export const commentsSw = {
   "comments.group.street": "Barabara",
   "comments.kind.junction": "Makutano",
   "comments.group.junction": "Makutano",
+  "comments.kind.simulation-run": "Uigaji",
+  "comments.group.simulation-run": "Uigaji",
   "comments.pin.new": "Pini mpya ya maoni",
   "comments.pin.close": "Funga",
   "comments.pin.add": "Ongeza pini ya maoni",

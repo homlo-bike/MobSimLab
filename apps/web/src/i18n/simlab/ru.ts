@@ -43,6 +43,9 @@ export const simlabRu: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Продолжить",
   "simlab.saved": "Сохранённые моделирования",
   "simlab.none": "Сохранённых моделирований пока нет.",
+  "simlab.tag": "Сценарий: {name}",
+  "simlab.tagHidden":
+    "Карта не может переключиться на сценарий этого запуска, {name}: он в архиве или удалён.",
   "simlab.status.paused": "Приостановлено",
   "simlab.stopFirst": "Сначала остановите",
   "simlab.replay": "Воспроизведение",

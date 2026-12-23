@@ -41,6 +41,8 @@ export const simlabHi: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "फिर शुरू करें",
   "simlab.saved": "सहेजे गए सिमुलेशन",
   "simlab.none": "अभी कोई सहेजा सिमुलेशन नहीं है।",
+  "simlab.tag": "परिदृश्य: {name}",
+  "simlab.tagHidden": "नक्शा इस रन के परिदृश्य {name} पर नहीं जा सकता: इसे संग्रहीत या हटा दिया गया है।",
   "simlab.status.paused": "रुका हुआ",
   "simlab.stopFirst": "पहले इसे रोकें",
   "simlab.replay": "रीप्ले",

@@ -80,6 +80,8 @@ export const commentsFa = {
   "comments.group.street": "خیابان‌ها",
   "comments.kind.junction": "تقاطع",
   "comments.group.junction": "تقاطع‌ها",
+  "comments.kind.simulation-run": "اجرای شبیه‌سازی",
+  "comments.group.simulation-run": "اجراهای شبیه‌سازی",
   "comments.pin.new": "سنجاق نظر تازه",
   "comments.pin.close": "بستن",
   "comments.pin.add": "افزودن سنجاق نظر",

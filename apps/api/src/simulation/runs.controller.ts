@@ -81,6 +81,11 @@ const simulationBody = z.strictObject({
   plan: calendarPlan,
   simulation: simulationSettings,
   scenario: roadScenario.nullable(),
+  // The project scenario (stage) chosen under Map layers: the simulation keeps it as its tag.
+  tag: z
+    .strictObject({ id: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), name: z.string().trim().min(1).max(200) })
+    .nullable()
+    .optional(),
   // Checked in `start`: a plan the server cannot take is left out, so the simulation still runs (with the page's
   // dwells).
   dwellPlan: z.unknown().optional(),
@@ -280,7 +285,7 @@ export class RunsController {
   @ApiDoc({
     summary: "Start a run on the background worker",
     description:
-      'Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.',
+      'Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario, tag }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for; `tag` is the project scenario `{ id, name }` it runs, kept with the run and never changed.',
     body: startBody,
   })
   @Requires("projects.read")

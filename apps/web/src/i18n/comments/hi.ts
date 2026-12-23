@@ -80,6 +80,8 @@ export const commentsHi = {
   "comments.group.street": "सड़कें",
   "comments.kind.junction": "चौराहा",
   "comments.group.junction": "चौराहे",
+  "comments.kind.simulation-run": "सिमुलेशन रन",
+  "comments.group.simulation-run": "सिमुलेशन रन",
   "comments.pin.new": "नया टिप्पणी पिन",
   "comments.pin.close": "बंद करें",
   "comments.pin.add": "टिप्पणी पिन जोड़ें",

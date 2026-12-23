@@ -80,6 +80,8 @@ export const commentsJa = {
   "comments.group.street": "道路",
   "comments.kind.junction": "交差点",
   "comments.group.junction": "交差点",
+  "comments.kind.simulation-run": "シミュレーション実行",
+  "comments.group.simulation-run": "シミュレーション実行",
   "comments.pin.new": "新しいコメントピン",
   "comments.pin.close": "閉じる",
   "comments.pin.add": "コメントピンを追加",

@@ -80,6 +80,8 @@ export const commentsAm = {
   "comments.group.street": "መንገዶች",
   "comments.kind.junction": "መገናኛ",
   "comments.group.junction": "መገናኛዎች",
+  "comments.kind.simulation-run": "የማስመሰል ሩጫ",
+  "comments.group.simulation-run": "የማስመሰል ሩጫዎች",
   "comments.pin.new": "አዲስ የአስተያየት ምልክት",
   "comments.pin.close": "ዝጋ",
   "comments.pin.add": "የአስተያየት ምልክት ያክሉ",

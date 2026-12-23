@@ -80,6 +80,8 @@ export const commentsEs = {
   "comments.group.street": "Calles",
   "comments.kind.junction": "Cruce",
   "comments.group.junction": "Cruces",
+  "comments.kind.simulation-run": "Simulación",
+  "comments.group.simulation-run": "Simulaciones",
   "comments.pin.new": "Nueva chincheta de comentario",
   "comments.pin.close": "Cerrar",
   "comments.pin.add": "Añadir una chincheta de comentario",

@@ -689,5 +689,7 @@
   "api.tokens.not_found": "ayikho ithokheni ye-API enjalo",
   "api.projects.version_not_kept": "leyo nguqulo ayisagcinwa",
   "api.projects.version_cannot_open": "uhlelo lokusebenza alusakwazi ukuvula le nguqulo",
-  "api.projects.version_preview_railway_only": "izinguqulo zesitimela kuphela ezingabukwa kuqala emephini"
+  "api.projects.version_preview_railway_only": "izinguqulo zesitimela kuphela ezingabukwa kuqala emephini",
+  "api.simulation.no_such_scenario": "iphrojekthi ayinaso isimo esinjalo",
+  "api.comments.no_such_run": "iphrojekthi ayinakho ukulingisa okunjalo"
 }

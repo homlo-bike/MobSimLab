@@ -42,6 +42,9 @@ export const simlabUz: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Davom ettirish",
   "simlab.saved": "Saqlangan simulyatsiyalar",
   "simlab.none": "Saqlangan simulyatsiya hali yo‘q.",
+  "simlab.tag": "Ssenariy: {name}",
+  "simlab.tagHidden":
+    "Xarita bu simulyatsiya ssenariysiga, {name}, o‘ta olmaydi: u arxivlangan yoki o‘chirilgan.",
   "simlab.status.paused": "Pauzada",
   "simlab.stopFirst": "Avval to‘xtating",
   "simlab.replay": "Qayta ijro",

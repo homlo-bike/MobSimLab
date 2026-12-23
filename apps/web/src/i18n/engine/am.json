@@ -689,5 +689,7 @@
   "api.tokens.not_found": "እንዲህ ያለ የAPI ቶከን የለም",
   "api.projects.version_not_kept": "ያ ስሪት ከእንግዲህ አልተያዘም",
   "api.projects.version_cannot_open": "መተግበሪያው ይህን ስሪት ከእንግዲህ መክፈት አይችልም",
-  "api.projects.version_preview_railway_only": "በካርታ ላይ ቅድመ ዕይታ የሚቻለው የባቡር መስመር ስሪቶች ብቻ ነው"
+  "api.projects.version_preview_railway_only": "በካርታ ላይ ቅድመ ዕይታ የሚቻለው የባቡር መስመር ስሪቶች ብቻ ነው",
+  "api.simulation.no_such_scenario": "ፕሮጀክቱ እንደዚህ ያለ ሁኔታ የለውም",
+  "api.comments.no_such_run": "ፕሮጀክቱ እንደዚህ ያለ የማስመሰል ሩጫ የለውም"
 }

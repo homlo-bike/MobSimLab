@@ -42,6 +42,9 @@ export const simlabIg: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Gaa n’ihu",
   "simlab.saved": "Ịme ka ọ dị ka echekwara",
   "simlab.none": "Enweghị ịme ka ọ dị ka echekwara ugbu a.",
+  "simlab.tag": "Ọnọdụ: {name}",
+  "simlab.tagHidden":
+    "Maapụ enweghị ike ịgbanwe gaa n'ọnọdụ ọsọ a, {name}: e debela ya n'ebe nchekwa ma ọ bụ hichapụ ya.",
   "simlab.status.paused": "Akwụsịtụrụ",
   "simlab.stopFirst": "Buru ụzọ kwụsị ya",
   "simlab.replay": "Ngosi ọzọ",

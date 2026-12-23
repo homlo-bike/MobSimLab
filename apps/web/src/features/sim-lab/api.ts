@@ -77,12 +77,23 @@ export interface SimRidership {
   quick?: { zones_given: number; zones: number };
 }
 
+/** The project scenario (stage) a simulation ran, as it was when the simulation started; never changed. */
+export interface RunTag {
+  id: string;
+  name: string;
+}
+
 /** One saved simulation in the project's list. */
 export interface Simulation {
   id: string;
   kind: "simulation";
   status: RunStatus;
   simulation: SimulationSettings;
+  /**
+   * The scenario chosen under Map layers when it started; null (or absent) for a simulation started before runs
+   * had tags.
+   */
+  tag?: RunTag | null;
   plan: CalendarPlan;
   verdict: string | null;
   error: string | null;
@@ -106,6 +117,8 @@ export interface NewSimulation {
   plan: CalendarPlan;
   simulation: SimulationSettings;
   scenario: RoadScenario | null;
+  /** The scenario chosen under Map layers: the simulation keeps it as its tag. */
+  tag: RunTag | null;
   /** With Ridership on: what the server works each station's dwell out from with the simulation's riders. */
   dwellPlan?: DwellPlan;
 }

@@ -80,6 +80,8 @@ export const commentsPl = {
   "comments.group.street": "Ulice",
   "comments.kind.junction": "Skrzyżowanie",
   "comments.group.junction": "Skrzyżowania",
+  "comments.kind.simulation-run": "Symulacja",
+  "comments.group.simulation-run": "Symulacje",
   "comments.pin.new": "Nowa pinezka z komentarzem",
   "comments.pin.close": "Zamknij",
   "comments.pin.add": "Dodaj pinezkę z komentarzem",

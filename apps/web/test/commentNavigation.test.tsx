@@ -2,6 +2,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { ProjectComment } from "../src/features/comments/api";
+import { pendingCommentFocus } from "../src/features/comments/focus";
 import { useCommentNavigation } from "../src/workspace/useCommentNavigation";
 
 /** Purpose: the hook as a tab without a map (Results) shows it, with what it changes recorded. */
@@ -62,5 +63,42 @@ describe("links to a place on the map, from a tab without a map", () => {
     result.current.consoleComments!.onOpenObject(placed);
     result.current.openStopRef.current!({ name: "Marjeh", at: [36.3, 33.51] });
     expect(onTab).not.toHaveBeenCalled();
+  });
+});
+
+describe("a comment on a simulation run", () => {
+  it.each([true, false])("opens the run in the Sim Lab (may edit: %s)", (editable) => {
+    const onOpenRuns = vi.fn();
+    const { result } = renderHook(() =>
+      useCommentNavigation({
+        projectId: "p1",
+        t: ((k: string) => k) as never,
+        railway: null,
+        streetLines: null,
+        depotsDoc: null,
+        noticesApi: {} as never,
+        notices: { comments: [], markRead: vi.fn() } as never,
+        map: null,
+        onMap: false,
+        tab: "results",
+        onTab: vi.fn(),
+        editable,
+        savedStreet: [],
+        setBuild: vi.fn(),
+        switchStreet: vi.fn(),
+        editedStreet: null,
+        lastStreetLine: { current: null },
+        pluginTools: [],
+        onOpenRuns,
+      }),
+    );
+    result.current.consoleComments!.onOpenObject({
+      id: "c1",
+      objectType: "simulation-run",
+      objectId: "r1",
+    } as unknown as ProjectComment);
+    expect(onOpenRuns).toHaveBeenCalledTimes(1);
+    expect(pendingCommentFocus()).toMatchObject({ type: "simulation-run", id: "r1" });
+    expect(result.current.commentsOf).toBeNull();
   });
 });
