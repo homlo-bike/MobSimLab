@@ -77,6 +77,60 @@ describe.skipIf(!projectRunsBuilt())(
       );
     }, 120_000);
 
+    it("sends the railway along when its trams run in the streets", async () => {
+      const docs = exampleDocs();
+      // A wide street under each street-level track of the drawing, in the first street tile asked for.
+      const rail = docs.railway as {
+        origin: [number, number];
+        tracks: { level: string; points: { x: number; y: number }[] }[];
+      };
+      const [lon0, lat0] = rail.origin;
+      const k = 111_320 * Math.cos((lat0 * Math.PI) / 180);
+      let nodes = "";
+      let ways = "";
+      let n = 1;
+      rail.tracks
+        .filter((t) => t.level === "street")
+        .forEach((t, i) => {
+          const ids = t.points.map((p) => {
+            nodes += `<node id="${n}" lat="${lat0 + p.y / 111_320}" lon="${lon0 + p.x / k}"/>`;
+            return n++;
+          });
+          const tags = ["highway=primary", "lanes=4", "width=24", `name=Street ${i}`]
+            .map((x) => x.split("="))
+            .map(([key, v]) => `<tag k="${key}" v="${v}"/>`)
+            .join("");
+          ways += `<way id="${1000 + i}">${ids.map((id) => `<nd ref="${id}"/>`).join("")}${tags}</way>`;
+        });
+      let sent = false;
+      const streets = (calls: string[]) => async (name: string, args: unknown[]) => {
+        if (name !== "streetTile") return offline(calls)(name, args);
+        const body = sent ? "" : `${nodes}${ways}`;
+        sent = true;
+        return `<?xml version="1.0"?><osm version="0.6">${body}</osm>`;
+      };
+      const r = await buildInThread<Built & { scenario: { trams?: Record<string, unknown> } }>(
+        "roadRun",
+        [docs, [], null, ASK],
+        streets([]),
+      );
+      const trams = r.scenario.trams as { topology: string; lines: string; params: unknown };
+      expect(
+        (JSON.parse(trams.topology) as { street_running: unknown[] }).street_running.length,
+      ).toBeGreaterThan(0);
+      expect((JSON.parse(trams.lines) as { service_lines: unknown[] }).service_lines.length).toBeGreaterThan(
+        0,
+      );
+      expect(roadScenario.safeParse(r.scenario).success).toBe(true);
+      // Without streets under it, the railway runs no trams in them, and none is sent.
+      const plain = await buildInThread<Built & { scenario: { trams?: unknown } }>(
+        "roadRun",
+        [exampleDocs(), [], null, ASK],
+        offline([]),
+      );
+      expect(plain.scenario.trams).toBeUndefined();
+    }, 240_000);
+
     it("runs only the lines asked for, and names the ones the project does not have", async () => {
       const docs = exampleDocs();
       const lines = (docs["street-lines"] as { lines: { id?: string }[] }).lines;

@@ -335,6 +335,7 @@ def _simulation(
         before if isinstance(before, dict) else None,
         ridership,
         load_part,
+        lambda: lines_now["rail"],
     )
 
 

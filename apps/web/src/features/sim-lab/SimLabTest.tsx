@@ -359,7 +359,10 @@ export function SimLabTest({
   };
 
   /** Purpose: the street lines of the street peaks, or null without street lines or the check. */
-  const roadScenario = async (railTopology?: string | null): Promise<RoadScenario | null> => {
+  const roadScenario = async (
+    railTopology?: string | null,
+    railLines?: string | null,
+  ): Promise<RoadScenario | null> => {
     if (!checks.street_peaks || !streetLines.length) return null;
     const w = scope === "full" ? STREET_PEAKS[0] : periodWindow();
     const second = scope === "full" ? { from: STREET_PEAKS[1].from_s, to: STREET_PEAKS[1].to_s } : undefined;
@@ -379,6 +382,9 @@ export function SimLabTest({
       ...(second ? { second } : {}),
       engine,
       railTopology,
+      railLines,
+      // The simulation sends the railway once: its street peaks' trams use it, with its dwells.
+      tramsFromRail: true,
     });
     return built.scenario.lines.length ? built.scenario : null;
   };
@@ -417,8 +423,9 @@ export function SimLabTest({
         // The server works them out again from the simulation's own riders once its Ridership step has run.
         dwellPlan = await simulationDwellPlan(riders, w).catch(() => null);
       }
-      // The trains close the streets at the railway's level crossings in the road run too.
-      const scenario = await roadScenario(input.topology);
+      // The trains close the streets at the railway's level crossings in the road run too, and its trams run
+      // among the cars where the track runs along a street.
+      const scenario = await roadScenario(input.topology, input.network?.lines ?? null);
       setStatus(t("calrun.sending"));
       const settings: SimulationSettings = {
         scope: scope === "full" ? { kind: "full" } : { kind: "period", ...periodWindow() },

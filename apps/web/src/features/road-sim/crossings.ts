@@ -9,7 +9,7 @@
  */
 
 import type { LonLat } from "../street-lines/types";
-import type { RoadLevelCrossing } from "./types";
+import type { RoadLevelCrossing, RoadTrams } from "./types";
 
 /** Closures are made up to here, s after midnight: a run may go on past midnight (the API takes up to 48 h). */
 const LAST_S = 48 * 3600;
@@ -112,4 +112,28 @@ export function scenarioCrossings(
     });
   }
   return out;
+}
+
+/**
+ * Purpose: the railway for a road run with trams in its streets.
+ * Inputs: the topology and the service lines (JSON texts; null, undefined or empty without a railway), the
+ * rail run's settings.
+ * Output: the three together when the topology runs trams along streets and the railway has service lines;
+ * otherwise null (or when either cannot be read).
+ */
+export function scenarioTrams(
+  topology: string | null | undefined,
+  lines: string | null | undefined,
+  params: Record<string, unknown>,
+): RoadTrams | null {
+  if (!topology || !lines) return null;
+  try {
+    const t = JSON.parse(topology) as { street_running?: unknown[] };
+    // The drawn railway's service lines (`service_lines`), or lines as a rail run takes them (`lines`).
+    const l = JSON.parse(lines) as { lines?: unknown[]; service_lines?: unknown[] };
+    if (!t.street_running?.length || !(l.service_lines?.length || l.lines?.length)) return null;
+  } catch {
+    return null;
+  }
+  return { topology, lines, params };
 }
