@@ -347,9 +347,9 @@ class _Out:
     last_m: float
     #: Index of its line (the kernel's planned lines).
     line: int = 0
-    #: Planned departures of the stops SUMO holds it at, in order still to come, s.
-    untils: list[float] = field(default_factory=list)
     at_stop: bool = False
+    #: Whether it was on the street in the reported period.
+    counted: bool = False
     lost_signals_s: float = 0.0
     lost_traffic_s: float = 0.0
     #: Replay: first frame and samples ``[lon·1e5, lat·1e5, heading °, speed km/h]`` per frame.
@@ -494,12 +494,17 @@ class Trams:
         frame: bool,
     ) -> None:
         """One step of a tram SUMO drives: its departures from stops, time lost, and the replay's sample."""
-        m = self.lines.setdefault(o.line, _LineMeasures())
-        if o.at_stop and not at_stop and o.untils:
-            # It left a stop: how late against the plan.
-            until = o.untils.pop(0)
-            if counted:
-                m.delays.append(t - until)
+        if counted:
+            o.counted = True
+        if o.at_stop and not at_stop and counted:
+            # It left a stop: how late against the planned departure SUMO held it to. The stop is the one SUMO
+            # says it served last; the end of a run on the street (no dwell) is an arrival, not a departure.
+            try:
+                past = libsumo.vehicle.getStops(o.vid, -1)
+            except libsumo.TraCIException:
+                past = ()
+            if past and float(past[-1].duration) > 0 and float(past[-1].until) >= 0:
+                self.lines.setdefault(o.line, _LineMeasures()).delays.append(t - float(past[-1].until))
         o.at_stop = at_stop
         if counted and v < sim.STANDING_MPS and not at_stop:
             tls = libsumo.vehicle.getNextTLS(o.vid)
@@ -525,13 +530,15 @@ class Trams:
             )
 
     def _done(self, o: _Out) -> None:
-        """A tram left the street (or the run stopped): add what it did to its line."""
+        """A tram left the street (or the run stopped): add what it did in the reported period to its line."""
+        if o.samples:
+            self.tracks.append({"line": self._name(o.line), "f0": o.f0, "s": o.samples})
+        if not o.counted:
+            return
         m = self.lines.setdefault(o.line, _LineMeasures())
         m.trams += 1
         m.lost_signals_s += o.lost_signals_s
         m.lost_traffic_s += o.lost_traffic_s
-        if o.samples:
-            self.tracks.append({"line": self._name(o.line), "f0": o.f0, "s": o.samples})
 
     def _name(self, line: int) -> str:
         return self.names[line] if 0 <= line < len(self.names) else str(line + 1)
@@ -551,7 +558,9 @@ class Trams:
         """
         out = []
         for line, m in sorted(self.lines.items()):
-            n = max(1, m.trams)
+            if m.trams == 0:
+                continue  # Its trams were on the street only outside the reported period.
+            n = m.trams
             out.append(
                 {
                     "line": self._name(line),
@@ -599,7 +608,6 @@ class Trams:
                 arrivalPos=f"{path.to_pos:.2f}",
             )
             head = float(view["head_m"])
-            untils: list[float] = []
             for d, dwell, until in view.get("stops", []):
                 if float(d) <= head:
                     continue  # Behind the portal or where it was handed out (SUMO would refuse it).
@@ -615,15 +623,12 @@ class Trams:
                     duration=float(dwell),
                     until=float(until),
                 )
-                untils.append(float(until))
         except libsumo.TraCIException:
             st.unmatched += 1
             _remove(libsumo, vid)
             return
         st.trams += 1
-        self.out[train] = _Out(
-            vid=vid, street=st, path=path, ratio=ratio, last_m=0.0, line=line, untils=untils
-        )
+        self.out[train] = _Out(vid=vid, street=st, path=path, ratio=ratio, last_m=0.0, line=line)
         self.line_of[vid] = self._name(line)
 
     def crossing_states(self) -> dict[str, str] | None:

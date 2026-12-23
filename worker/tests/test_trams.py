@@ -316,3 +316,40 @@ def test_a_crossing_is_as_closed_as_the_most_closed_of_its_kernel_crossings() ->
     assert t.crossing_states() == {"lc1-5-0": "closing", "lc2-7-0": "closed", "lc3-9-0": "open"}
     t.error = "deadlock"
     assert t.crossing_states() is None
+
+
+def test_a_line_counts_only_its_trams_in_the_reported_period_and_their_departures_from_stops() -> None:
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    class Vehicle:
+        past: list[Any] = []
+
+        def getStops(self, vid: str, n: int) -> list[Any]:  # noqa: N802 (libsumo's names)
+            return self.past
+
+        def getNextTLS(self, vid: str) -> list[Any]:  # noqa: N802
+            return []
+
+    class Libsumo:
+        TraCIException = RuntimeError
+        vehicle = Vehicle()
+
+    t = trams.Trams(kernel=None, streets=[], begin=7 * H, period=(7 * H, 8 * H), names=["T1", "T2"])
+    st = trams.Street.__new__(trams.Street)
+    early = trams._Out(vid="tram:1:1", street=st, path=None, ratio=1.0, last_m=0.0, line=1)  # type: ignore[arg-type]
+    # A tram of T2 that stood in the warm-up only: not counted, and T2 is left out.
+    t._measure(Libsumo(), early, 6.9 * H, 0.5, 0.0, False, False, False)
+    t._done(early)
+    o = trams._Out(vid="tram:2:2", street=st, path=None, ratio=1.0, last_m=0.0, line=0)  # type: ignore[arg-type]
+    t._measure(Libsumo(), o, 7 * H + 10, 0.5, 0.0, True, True, False)
+    # It leaves the stop SUMO served last, 30 s after its planned departure.
+    Libsumo.vehicle.past = [SimpleNamespace(duration=20.0, until=7 * H - 20.0)]
+    t._measure(Libsumo(), o, 7 * H + 10, 0.5, 5.0, False, True, False)
+    # It arrives at the end of its run on the street (no dwell) and is released: an arrival, not a departure.
+    t._measure(Libsumo(), o, 7 * H + 60, 0.5, 0.0, True, True, False)
+    Libsumo.vehicle.past = [SimpleNamespace(duration=0.0, until=7 * H)]
+    t._measure(Libsumo(), o, 7 * H + 61, 0.5, 3.0, False, True, False)
+    t._done(o)
+    (r,) = t.line_results()
+    assert r["line"] == "T1" and r["trams"] == 1 and r["departures"] == 1
+    assert r["mean_delay_s"] == pytest.approx(30.0) and r["punctuality"] == 1.0
