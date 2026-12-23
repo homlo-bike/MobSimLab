@@ -1,24 +1,36 @@
 import {
   BadRequestException,
   Body,
+  ConflictException,
   Controller,
   Delete,
   ForbiddenException,
   Get,
   HttpCode,
+  Logger,
+  NotFoundException,
   Param,
   Patch,
   Post,
   Put,
   Query,
   Req,
+  Res,
 } from "@nestjs/common";
+import { randomUUID } from "node:crypto";
+import type { Response } from "express";
 import { z } from "zod";
+import { jobError } from "../http/job-error";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { PROJECT_VISIBILITIES } from "../db/database";
 import { Requires } from "../iam/requires";
 import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "./drawings";
-import { type ProjectActor, ProjectsService } from "./projects.service";
+import {
+  DUPLICATE_RUNNING,
+  type ProjectActor,
+  ProjectsService,
+  type ProjectSummary,
+} from "./projects.service";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
@@ -97,9 +109,27 @@ const drawingBody = z.strictObject({
  * Projects API for the projects home and the project header: list, create, rename, duplicate, archive, delete,
  * and manage access. Project roles are checked in ProjectsService; instance roles by the global guard.
  */
+/** How long a finished copy job is kept for the page to read, ms. */
+const DUPLICATE_JOB_KEEP_MS = 60 * 60 * 1000;
+
+/** A copy made in the background (`POST :id/duplicate` with `Prefer: respond-async`). */
+interface DuplicateJob {
+  userId: string;
+  source: string;
+  startedAt: number;
+  state: "running" | "done" | "failed";
+  project?: ProjectSummary;
+  /** The error answer the request would have had: status, English message and `msg`. */
+  error?: { statusCode: number; message: string; msg?: unknown };
+}
+
 @ApiTag("Projects", "Projects, their members, sharing, saved drawings and value history.")
 @Controller("api/projects")
 export class ProjectsController {
+  private readonly log = new Logger("ProjectsController");
+  /** Copies started with `Prefer: respond-async`, by job id (this process only; kept an hour after they end). */
+  private readonly copies = new Map<string, DuplicateJob>();
+
   constructor(
     private readonly projects: ProjectsService,
     private readonly sessions: SessionService,
@@ -161,16 +191,81 @@ export class ProjectsController {
     return { project: await this.projects.update(this.actor(req), parse(uuid, id), parse(updateBody, body)) };
   }
 
-  /** Purpose: copy into a new project the caller owns. Body: `{ name? }`. */
+  /**
+   * Purpose: copy into a new project the caller owns. Body: `{ name? }`. Output: `{ project }`; with the header
+   * `Prefer: respond-async`, 202 `{ job }` at once while the copy is made (`GET :id/duplicate/jobs/:job`).
+   */
   @Post(":id/duplicate")
   @ApiDoc({
     summary: "Copy into a new project the caller owns",
+    description:
+      "With the header `Prefer: respond-async` the answer is 202 `{ job }` at once and the copy is made after; ask `GET /api/projects/{id}/duplicate/jobs/{job}` how it is going.",
     body: duplicateBody,
   })
   @Requires("projects.create")
-  async duplicate(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+  async duplicate(
+    @Param("id") id: string,
+    @Body() body: unknown,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const { name: n } = parse(duplicateBody, body);
-    return { project: await this.projects.duplicate(this.actor(req), parse(uuid, id), n) };
+    const actor = this.actor(req);
+    const source = parse(uuid, id);
+    if (!/\brespond-async\b/i.test(String(req.headers["prefer"] ?? "")))
+      return { project: await this.projects.duplicate(actor, source, n) };
+    // Copying a large project takes longer than a reverse proxy waits (Syria: 75-90 s against the Webtop's 90 s),
+    // so the page got a 504 while the copy went on, and a retry made a second copy. The request is answered at once
+    // and the page asks how the copy is going.
+    const mine = (j: DuplicateJob) =>
+      j.userId === actor.userId && j.source === source && j.state === "running";
+    if ([...this.copies.values()].some(mine)) throw new ConflictException(DUPLICATE_RUNNING);
+    const jobId = randomUUID();
+    const job: DuplicateJob = { userId: actor.userId, source, startedAt: Date.now(), state: "running" };
+    this.copies.set(jobId, job);
+    void this.projects
+      .duplicate(actor, source, n)
+      .then(
+        (project) => {
+          job.state = "done";
+          job.project = project;
+          this.log.log(`copy ${jobId}: done in ${Math.round((Date.now() - job.startedAt) / 1000)} s`);
+        },
+        (e: unknown) => {
+          job.state = "failed";
+          job.error = jobError(e, "The project could not be copied");
+          if (job.error.statusCode >= 500)
+            this.log.error(
+              `copy ${jobId}: failed: ${e instanceof Error ? (e.stack ?? e.message) : String(e)}`,
+            );
+        },
+      )
+      .finally(() => setTimeout(() => this.copies.delete(jobId), DUPLICATE_JOB_KEEP_MS).unref());
+    res.status(202);
+    return { job: jobId };
+  }
+
+  /**
+   * Purpose: how a copy started with `Prefer: respond-async` is going. Output: `{ state: "running", seconds }`,
+   * `{ state: "done", project }` or `{ state: "failed", statusCode, message, msg }`. 404 for a job that is not the
+   * caller's or no longer kept (an hour after it ended, or after a restart).
+   */
+  @Get(":id/duplicate/jobs/:job")
+  @ApiDoc({
+    summary: "How copying a project is going",
+    description:
+      "For a copy started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.",
+    returns:
+      '`{ state: "running", seconds }`, `{ state: "done", project }` or `{ state: "failed", statusCode, message, msg }`.',
+  })
+  @Requires("projects.create")
+  duplicateJob(@Param("id") id: string, @Param("job") jobId: string, @Req() req: MslRequest) {
+    const job = uuid.safeParse(jobId).success ? this.copies.get(jobId) : undefined;
+    if (!job || job.userId !== this.actor(req).userId || job.source !== id)
+      throw new NotFoundException("copy not found");
+    if (job.state === "done") return { state: "done", project: job.project };
+    if (job.state === "failed") return { state: "failed", ...job.error };
+    return { state: "running", seconds: Math.round((Date.now() - job.startedAt) / 1000) };
   }
 
   /** Purpose: archive a project for everyone. */

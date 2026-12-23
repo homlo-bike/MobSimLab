@@ -189,6 +189,8 @@ export const sw: Messages = {
   "home.emptyCreate": "Unda mradi ili kuanza kuchora njia na kuzijaribu.",
   "home.emptyViewer": "Miradi iliyoshirikiwa nawe itaonekana hapa.",
   "home.duplicated": "Nakala imetengenezwa: {name}",
+  "home.copying": "Inanakili {name}…",
+  "home.copyFailed": "Imeshindwa kunakili {name}: {reason}",
   "home.archivedNotice": "{name} imehifadhiwa kumbukumbu. Iitafute chini ya Imehifadhiwa kumbukumbu.",
   "home.deletedNotice": "{name} imehamishiwa kwenye pipa.",
 

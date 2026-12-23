@@ -4,6 +4,7 @@ import { type Translate, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { EyeIcon, MoreIcon, PlusIcon } from "../shell/icons";
 import { HomeHeader } from "./HomeHeader";
+import { CopyProgress, type CopyTask } from "./CopyProgress";
 import { anchorOf, Popover } from "../shell/Popover";
 import { initials } from "../shell/UserMenu";
 import { can, type Project, type ProjectsApi, type Shelf, shelfOf } from "./api";
@@ -136,8 +137,34 @@ export function ProjectsHome({
   const [dialog, setDialog] = useState<Dialogs | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
-  /** Projects being copied from this page (see the Duplicate entry). */
+  /** Copies started from this page, shown at the bottom corner until dismissed (CopyProgress). */
+  const [copies, setCopies] = useState<CopyTask[]>([]);
   const copying = useRef(new Set<string>());
+  const setCopy = (id: string, c: Partial<CopyTask>) =>
+    setCopies((cs) => cs.map((x) => (x.id === id ? { ...x, ...c } : x)));
+  /**
+   * Purpose: copy a project in the background and show how it goes at the bottom corner. A second Duplicate of the
+   * same project while one runs only shows its card again: it would make a second copy.
+   */
+  const copyProject = async (p: Project) => {
+    setCopies((cs) => [
+      ...cs.filter((x) => x.id !== p.id),
+      copying.current.has(p.id)
+        ? (cs.find((x) => x.id === p.id) ?? { id: p.id, name: p.name, state: "running" })
+        : { id: p.id, name: p.name, state: "running" },
+    ]);
+    if (copying.current.has(p.id)) return;
+    copying.current.add(p.id);
+    try {
+      const copy = await api.duplicate(p.id);
+      setProjects((ps) => (ps?.some((x) => x.id === copy.id) ? ps : [copy, ...(ps ?? [])]));
+      setCopy(p.id, { state: "done", copyId: copy.id, copyName: copy.name });
+    } catch (e) {
+      setCopy(p.id, { state: "failed", error: engineErrorText(e) });
+    } finally {
+      copying.current.delete(p.id);
+    }
+  };
   const fileInput = useRef<HTMLInputElement>(null);
 
   /** Open a `.mslab` file as a new project (ADR-0021) and say what, if anything, was left out. */
@@ -292,24 +319,7 @@ export function ProjectsHome({
         ? item("menu.share", () => setDialog({ kind: "share", project: p, focus: "invite" }))
         : !p.viaPublic &&
           item("menu.access", () => setDialog({ kind: "share", project: p, focus: "access" })),
-      canCreate &&
-        !p.viaPublic &&
-        item(
-          "menu.duplicate",
-          () =>
-            void act(async () => {
-              // A second click while a large project is still being copied would make a second copy.
-              if (copying.current.has(p.id)) return;
-              copying.current.add(p.id);
-              try {
-                const copy = await api.duplicate(p.id);
-                setProjects((ps) => (ps?.some((x) => x.id === copy.id) ? ps : [copy, ...(ps ?? [])]));
-                setNotice(t("home.duplicated", { name: copy.name }));
-              } finally {
-                copying.current.delete(p.id);
-              }
-            }),
-        ),
+      canCreate && !p.viaPublic && item("menu.duplicate", () => void copyProject(p)),
       !p.viaPublic && item("menu.saveMslab", () => setDialog({ kind: "mslab", project: p })),
       can.manage(p) && <hr key="hr" className="my-1.5 border-slate-200" />,
       can.manage(p) &&
@@ -623,6 +633,15 @@ export function ProjectsHome({
           }}
         />
       )}
+      <CopyProgress
+        tasks={copies}
+        onOpen={(copyId) => {
+          const copy = (mine ?? []).find((x) => x.id === copyId);
+          setCopies((cs) => cs.filter((x) => x.copyId !== copyId));
+          if (copy) onOpen(copy);
+        }}
+        onDismiss={(id) => setCopies((cs) => cs.filter((x) => x.id !== id))}
+      />
     </div>
   );
 }

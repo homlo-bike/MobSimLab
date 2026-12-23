@@ -186,6 +186,8 @@ export const am: Messages = {
   "home.emptyCreate": "መስመሮችን መሳል እና መፈተን ለመጀመር ፕሮጀክት ይፍጠሩ።",
   "home.emptyViewer": "ከእርስዎ ጋር የተጋሩ ፕሮጀክቶች እዚህ ይታያሉ።",
   "home.duplicated": "ቅጂ ተሰርቷል፦ {name}",
+  "home.copying": "{name} በመቅዳት ላይ…",
+  "home.copyFailed": "{name} መቅዳት አልተቻለም፦ {reason}",
   "home.archivedNotice": "{name} በማህደር ተቀምጧል። በማህደር የተቀመጡ ስር ያግኙት።",
   "home.deletedNotice": "{name} ወደ መጣያ ተወስዷል።",
 

@@ -4,7 +4,7 @@ import { areaEstimator, projectAreaApi } from "../features/area/api";
 import { setPluginRuntime } from "../plugins/code/context";
 import type { PluginLimits } from "../plugins/code/runtime";
 import type { ProjectPlugin } from "../plugins/registry";
-import { backgroundHeaders, get, proxyGaveUp, send } from "../session/api";
+import { backgroundHeaders, get, send } from "../session/api";
 import { projectRuns } from "../features/capacity/server";
 import { projectComments } from "../features/comments/api";
 import { commentNoticesApi } from "../features/comments/notices";
@@ -144,6 +144,64 @@ export interface BuildingClashes {
 const base = "/api/projects";
 const one = (id: string) => `${base}/${encodeURIComponent(id)}`;
 
+/** How often the page asks how a copy is going, ms. */
+const COPY_POLL_MS = 2_000;
+/** Longest the page waits for a copy, ms; the server goes on, and the copy shows in the list when done. */
+const COPY_MAX_WAIT_MS = 60 * 60 * 1000;
+
+/**
+ * Purpose: copy a project into a new one the caller owns. The server answers at once and makes the copy after
+ * (`Prefer: respond-async`): copying a large project takes longer than a reverse proxy waits (Syria: 75-90 s
+ * against the Webtop's 90 s), and a 504 there led people to try again and get two copies. A dropped poll is
+ * tried again; a proxy timeout on the first request says the copy may still be made.
+ * Inputs: the project's URL, the CSRF token, an optional name. Output: the copy. Throws with the server's message.
+ */
+async function duplicateProject(url: string, csrf: string, name?: string): Promise<Project> {
+  const running = () => errorWithMsg(DUPLICATE_RUNNING, { key: "api.projects.duplicate_running" });
+  const res = await fetch(`${url}/duplicate`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf, Prefer: "respond-async" },
+    body: JSON.stringify(name ? { name } : {}),
+  });
+  type Answer = { project?: Project; job?: string; state?: string; message?: string | string[] };
+  const body = (await res.json().catch(() => null)) as Answer | null;
+  const fail = (b: Answer | null, status: number) => {
+    const m = Array.isArray(b?.message) ? b.message.join("; ") : b?.message;
+    return withApiMsg(new Error(m ?? `POST ${url}/duplicate failed: ${status}`), b);
+  };
+  if (!body) throw res.status === 504 ? running() : fail(null, res.status);
+  if (!res.ok) throw fail(body, res.status);
+  // An older server makes the copy before it answers.
+  if (res.status !== 202 || !body.job) {
+    if (!body.project) throw fail(body, res.status);
+    return body.project;
+  }
+  const jobUrl = `${url}/duplicate/jobs/${encodeURIComponent(body.job)}`;
+  const started = Date.now();
+  let misses = 0;
+  while (Date.now() - started < COPY_MAX_WAIT_MS) {
+    await new Promise((r) => setTimeout(r, COPY_POLL_MS));
+    let r: Response;
+    try {
+      r = await fetch(jobUrl, { credentials: "same-origin" });
+    } catch (e) {
+      if (++misses > 5) throw e;
+      continue;
+    }
+    const b = (await r.json().catch(() => null)) as (Answer & { statusCode?: number }) | null;
+    if (!r.ok || !b) {
+      // A proxy hiccup or a restart: try again a few times; a job the server no longer knows ends the wait.
+      if (r.status === 404 || ++misses > 5) throw fail(b, r.status);
+      continue;
+    }
+    misses = 0;
+    if (b.state === "done" && b.project) return b.project;
+    if (b.state === "failed") throw fail(b, b.statusCode ?? 500);
+  }
+  throw running();
+}
+
 /** Thin client for the projects API. Every write sends the session's CSRF token. */
 export function projectsApi(csrf: string) {
   return {
@@ -169,17 +227,7 @@ export function projectsApi(csrf: string) {
       send<{ project: Project }>("POST", base, csrf, body).then((r) => r.project),
     update: (id: string, body: Partial<Pick<Project, "name" | "description" | "areaName" | "modes">>) =>
       send<{ project: Project }>("PATCH", one(id), csrf, body).then((r) => r.project),
-    // Copying a large project can outlast the reverse proxy: the page then gets a 504 while the server goes on, and
-    // the copy shows in the list (live feed) when it is done. Said so, rather than a bare 504 that invites a retry.
-    duplicate: (id: string, name?: string) =>
-      send<{ project: Project }>("POST", `${one(id)}/duplicate`, csrf, name ? { name } : {}).then(
-        (r) => r.project,
-        (e: unknown) => {
-          throw proxyGaveUp(e)
-            ? errorWithMsg(DUPLICATE_RUNNING, { key: "api.projects.duplicate_running" })
-            : e;
-        },
-      ),
+    duplicate: (id: string, name?: string) => duplicateProject(one(id), csrf, name),
     archive: (id: string, archived: boolean) =>
       send<{ project: Project }>("POST", `${one(id)}/${archived ? "archive" : "unarchive"}`, csrf).then(
         (r) => r.project,

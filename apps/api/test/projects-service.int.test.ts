@@ -497,4 +497,35 @@ describe("projects service", () => {
     }
     expect(await actions(src)).toEqual(["project.created", "project.updated", "project.duplicated"]);
   });
+
+  it("copies in the background when asked to, and tells how it goes", async () => {
+    const src = (await projects.create(alice(), { name: "Copied in the background" })).id;
+    const b = users.alice!;
+    const server = app.getHttpServer();
+    const start = () =>
+      request(server)
+        .post(`/api/projects/${src}/duplicate`)
+        .set("Cookie", b.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", b.csrf)
+        .set("Prefer", "respond-async")
+        .send({});
+    const first = await start();
+    expect(first.status).toBe(202);
+    const job = first.body.job as string;
+    const read = (sub: string, path = `/api/projects/${src}/duplicate/jobs/${job}`) =>
+      request(server).get(path).set("Cookie", users[sub]!.cookie);
+    let answer = (await read("alice")).body;
+    for (let i = 0; i < 100 && answer.state === "running"; i++) {
+      await new Promise((r) => setTimeout(r, 50));
+      answer = (await read("alice")).body;
+    }
+    expect(answer.state).toBe("done");
+    expect(answer.project.name).toBe("Copied in the background (copy)");
+    // Only the person who started it reads it, and only under its own project.
+    expect((await read("bob")).status).toBe(404);
+    expect((await read("alice", `/api/projects/${answer.project.id}/duplicate/jobs/${job}`)).status).toBe(
+      404,
+    );
+  });
 });
