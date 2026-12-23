@@ -98,6 +98,32 @@
       "sources": [
         "wp-val-208"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 13.07,
+          "wheels": [
+            1.45,
+            11.55
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 13.07,
+          "wheels": [
+            1.52,
+            11.62
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": true,
+      "basis": "educated-guess",
+      "sources": [
+        "wikipedia-val-208"
+      ],
+      "rationale": "Two cars of 13.07 m (cited) coupled without a gangway, each running on two single rubber-tyred axles (A'A' + A'A'). No dimensioned drawing was found; the axles sit under the end windows, about 1.45 m from the cab end and 1.52 m from the coupled end, estimated from side photos of Lille VAL 208 cars."
     }
   },
   "doorsPerSide": {
@@ -227,6 +253,24 @@
     "url": "https://en.wikipedia.org/wiki/VAL_208",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_val-208-2-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: the VAL's short sloping front with the guide-wheel frame below it, a narrow window behind the front, three 1.3 m double doors per car side spaced evenly with large windows between, no gangway between the two cars, one rubber-tyred axle under the end window at each car end, about 1.45 m from the car ends, lateral-rail collector shoes beside the tyres, and a flat roof with no roof equipment or pantograph. Car length, height, door count and width and the A'A' + A'A' axle layout are from the French Wikipedia article; the Siemens CDGVAL data sheet confirms the married-pair consist. No dimensioned drawing found; searched the manufacturer and operators. Estimates: door, window and axle positions and the tyre size are taken from side photos of Lille cars.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:d29eb250-9e67-4085-8d0a-ff3b982cbfe5/val-paris-datasheet.pdf",
+      "https://fr.wikipedia.org/wiki/VAL_208",
+      "https://commons.wikimedia.org/wiki/File:Lille_VAL_208.jpg",
+      "https://commons.wikimedia.org/wiki/Category:VAL_208_of_Lille"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Rubber-tyred automated light metro. lengthM = 2 x 13.07 m car length (derived; no train length given). Height 3.27 m is without air conditioning (3.7 m with). Capacity 124 is the figure the VAL article gives for 2-car VAL 206/208 sets, with no density basis; low confidence. gaugeMm 1,620 is the running-pad spacing stated in the infobox (rubber-tyred guideway), not a steel-rail gauge. Doors: infobox says \"3 per side\" without saying per car or per train, so doorsPerSide is left null. Described as fully automated; no GoA grade stated, so automationGrade is empty. Figures from Wikipedia (secondary); infobox values are uncited there. Rubber-tyred: the published 1620 mm is the running-pad spacing, not a rail gauge, so gauge is left empty.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

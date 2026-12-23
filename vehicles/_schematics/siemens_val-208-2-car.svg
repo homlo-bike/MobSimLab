@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26140 3270">
+<title>Siemens VAL 208 (2-car trainset)</title>
+<defs><clipPath id="siemens_val-208-2-car-c0"><path d="M12920,2670 L450,2670 L160,2420 L120,2120 C150,1470 330,570 480,220 Q560,15 900,15 L12800,15 Q12920,15 12920,135 Z"/></clipPath><clipPath id="siemens_val-208-2-car-c1"><path d="M13220,2670 L25690,2670 L25980,2420 L26020,2120 C25990,1470 25810,570 25660,220 Q25580,15 25240,15 L13340,15 Q13220,15 13220,135 Z"/></clipPath></defs>
+<circle cx="1450" cy="2785" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="1450" cy="2785" r="141" fill="#8a8a8a"/>
+<circle cx="11550" cy="2785" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="11550" cy="2785" r="141" fill="#8a8a8a"/>
+<rect x="2070" y="2670" width="60" height="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="1960" y="2900" width="280" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="10880" y="2670" width="60" height="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="10770" y="2900" width="280" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15" y="2550" width="900" height="380" rx="40" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="24690" cy="2785" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="24690" cy="2785" r="141" fill="#8a8a8a"/>
+<circle cx="14590" cy="2785" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="14590" cy="2785" r="141" fill="#8a8a8a"/>
+<rect x="24010" y="2670" width="60" height="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="23900" y="2900" width="280" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15200" y="2670" width="60" height="230" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="15090" y="2900" width="280" height="80" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="25225" y="2550" width="900" height="380" rx="40" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="12900" y="2270" width="340" height="200" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<g clip-path="url(#siemens_val-208-2-car-c0)">
+<rect x="0" y="0" width="12920" height="3270" class="line-colour" fill="#e8eaed"/>
+<rect x="0" y="2170" width="12920" height="500" fill="#3a3a3a"/>
+<rect x="0" y="1920" width="12920" height="220" fill="#5b6670"/>
+<path d="M0,330 L560,330 C430,720 320,1200 290,1650 L0,1650 Z" fill="#1f2a36"/>
+</g>
+<path d="M12920,2670 L450,2670 L160,2420 L120,2120 C150,1470 330,570 480,220 Q560,15 900,15 L12800,15 Q12920,15 12920,135 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="1050" y="320" width="800" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="3500" y="320" width="2150" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="7420" y="320" width="2150" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="11240" y="320" width="1460" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="2000" y="270" width="1300" height="1900" fill="#3a4656"/>
+<rect x="2040" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="2170" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<rect x="2670" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="2800" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<line x1="2650" x2="2650" y1="270" y2="2170" stroke="#111111" stroke-width="25"/>
+<rect x="1970" y="2170" width="1360" height="40" fill="#e8b400"/>
+<rect x="5885" y="270" width="1300" height="1900" fill="#3a4656"/>
+<rect x="5925" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6055" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<rect x="6555" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6685" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<line x1="6535" x2="6535" y1="270" y2="2170" stroke="#111111" stroke-width="25"/>
+<rect x="5855" y="2170" width="1360" height="40" fill="#e8b400"/>
+<rect x="9770" y="270" width="1300" height="1900" fill="#3a4656"/>
+<rect x="9810" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9940" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<rect x="10440" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10570" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<line x1="10420" x2="10420" y1="270" y2="2170" stroke="#111111" stroke-width="25"/>
+<rect x="9740" y="2170" width="1360" height="40" fill="#e8b400"/>
+<g clip-path="url(#siemens_val-208-2-car-c1)">
+<rect x="13220" y="0" width="12920" height="3270" class="line-colour" fill="#e8eaed"/>
+<rect x="13220" y="2170" width="12920" height="500" fill="#3a3a3a"/>
+<rect x="13220" y="1920" width="12920" height="220" fill="#5b6670"/>
+<path d="M26140,330 L25580,330 C25710,720 25820,1200 25850,1650 L26140,1650 Z" fill="#1f2a36"/>
+</g>
+<path d="M13220,2670 L25690,2670 L25980,2420 L26020,2120 C25990,1470 25810,570 25660,220 Q25580,15 25240,15 L13340,15 Q13220,15 13220,135 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="24290" y="320" width="800" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="20490" y="320" width="2150" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="16570" y="320" width="2150" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="13440" y="320" width="1460" height="1150" rx="90" fill="#1f2a36"/>
+<rect x="22840" y="270" width="1300" height="1900" fill="#3a4656"/>
+<rect x="22880" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="23010" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<rect x="23510" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="23640" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<line x1="23490" x2="23490" y1="270" y2="2170" stroke="#111111" stroke-width="25"/>
+<rect x="22810" y="2170" width="1360" height="40" fill="#e8b400"/>
+<rect x="18955" y="270" width="1300" height="1900" fill="#3a4656"/>
+<rect x="18995" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19125" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<rect x="19625" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19755" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<line x1="19605" x2="19605" y1="270" y2="2170" stroke="#111111" stroke-width="25"/>
+<rect x="18925" y="2170" width="1360" height="40" fill="#e8b400"/>
+<rect x="15070" y="270" width="1300" height="1900" fill="#3a4656"/>
+<rect x="15110" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="15240" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<rect x="15740" y="310" width="590" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="15870" y="370" width="330" height="1250" rx="70" fill="#1f2a36"/>
+<line x1="15720" x2="15720" y1="270" y2="2170" stroke="#111111" stroke-width="25"/>
+<rect x="15040" y="2170" width="1360" height="40" fill="#e8b400"/>
+</svg>

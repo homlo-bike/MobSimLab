@@ -35,13 +35,14 @@
     ]
   },
   "height": {
-    "value": 3.698,
+    "value": 3.7275,
     "unit": "m",
     "assumed": false,
     "basis": "cited",
     "sources": [
       "wp-mtr-cnr-changchun-emu"
-    ]
+    ],
+    "rationale": "Overall height with the pantograph and air conditioners (3,727.5 mm); the 3,698 mm figure used before is the height without them. The catalogue gives the overall height, as for the other trains."
   },
   "weightEmpty": {
     "value": 291.3,
@@ -94,6 +95,80 @@
       "sources": [
         "wp-mtr-cnr-changchun-emu"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.09,
+          "wheels": [
+            4.8,
+            19.8
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.6,
+          "wheels": [
+            3.3,
+            18.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.6,
+          "wheels": [
+            3.3,
+            18.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.6,
+          "wheels": [
+            3.3,
+            18.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.6,
+          "wheels": [
+            3.3,
+            18.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.6,
+          "wheels": [
+            3.3,
+            18.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.6,
+          "wheels": [
+            3.3,
+            18.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.09,
+          "wheels": [
+            3.29,
+            18.29
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": true,
+      "basis": "educated-guess",
+      "sources": [
+        "wp-mtr-cnr-changchun-emu"
+      ],
+      "rationale": "Car lengths of 23.09 m (A control cars) and 21.6 m (B and C motor cars) are cited and add up to the 175.78 m train, so the sections have no gaps between them. Bogie positions are an estimate, as no drawing was found - 15 m bogie centres on every car, placed 3.3 m from the car ends on the B and C cars and 4.8 m from the cab end on the A cars, whose cab end overhangs further."
     }
   },
   "doorsPerSide": {
@@ -225,6 +300,24 @@
     "url": "https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_changchun-mtr-kwun-tong-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: the C-Train's rounded cab end with a black front mask over the windscreen, a cab side door directly behind the cab, next to the first passenger door, five 1.4 m double sliding doors per side on every car with thresholds at 1.1 m, one large saloon window between each pair of doors above a dark stripe (the red stripe in neutral colours), low air-conditioning units at both ends of each car's roof, and a lowered single-arm pantograph on each of the three C cars. Car lengths, car types, floor height, door count and heights are from the Wikipedia infobox and car table. No dimensioned drawing found; searched the manufacturer, operator and trade press (mtr.com.hk and railwaygazette.com could not be opened from here). Estimates: the car order A-C-B-C-B-C-B-A (only the car types are documented), the pantograph and roof-unit positions, door and window positions and the bogie positions (15 m centres) are taken from photos.",
+    "references": [
+      "https://www.railpictures.net/photo/777089/",
+      "https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU",
+      "https://commons.wikimedia.org/wiki/File:CNR_Changchun_C6554_EMU.jpg",
+      "https://commons.wikimedia.org/wiki/Category:C-stocks_(MTR)"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Train length derived from the published car lengths (2 x 23.09 m end cars + 6 x 21.6 m; assignment of the two lengths to end and intermediate cars assumed). Doors per side derived: 5 per car side x 8 cars. Max speed is the 80 km/h service speed (design 90 km/h). Acceleration 1–1.3 m/s² and service deceleration 0.8–1.35 m/s² are published as ranges and left empty. Gauge 1432 mm on the original Kwun Tong line (1435 mm on extensions). Height without pantograph/air conditioning.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
