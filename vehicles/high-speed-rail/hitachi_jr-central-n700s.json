@@ -228,6 +228,17 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-60hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-n700s-series-shinkansen"
+    ],
+    "rationale": "The N700S runs on the Tokaido and Sanyo Shinkansen, electrified at 25 kV 60 Hz AC overhead."
+  },
   "regenerativeBraking": {
     "value": true,
     "assumed": false,

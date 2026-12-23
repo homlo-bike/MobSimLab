@@ -2092,6 +2092,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: translink-expo-line-power-rail-replacement-work
+  title: Expo Line power rail replacement work
+  publisher: TransLink
+  url: https://buzzer.translink.ca/2015/01/expo-line-power-rail-replacement-work-late-night-shuttle-service-begins-jan-6/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: transport-for-london-rolling-stock-data-sheet-2009-tube-stock
   title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
   publisher: Transport for London / London Underground

@@ -1542,6 +1542,19 @@ alstom-mp14-paris-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 bombardier-art-mark-ii-2-car:
+- field: supplySystems
+  value:
+  - third-rail-650v-dc
+  basis: cited
+  rationale: The Mark II cars run on the Expo and Millennium lines, whose power rail supplies about 650 V DC (TransLink);
+    traction is by linear induction motors.
+  source:
+    url: https://buzzer.translink.ca/2015/01/expo-line-power-rail-replacement-work-late-night-shuttle-service-begins-jan-6/
+    title: Expo Line power rail replacement work
+    publisher: TransLink
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
 - field: width
   value: 2.65
   unit: m
@@ -10984,6 +10997,18 @@ siemens-venture-via-rail:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 jr-central-n700s:
+- field: supplySystems
+  value:
+  - ocl-25kv-60hz
+  basis: cited
+  rationale: The N700S runs on the Tokaido and Sanyo Shinkansen, electrified at 25 kV 60 Hz AC overhead.
+  source:
+    url: https://en.wikipedia.org/wiki/N700S_Series_Shinkansen
+    title: N700S Series Shinkansen
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
 - field: weightEmpty
   value: 836.8
   unit: t
