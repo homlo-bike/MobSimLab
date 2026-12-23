@@ -824,9 +824,16 @@ def _run_period(
         priority.overrides_of(net, scenario.get("junctions", []), by_osm),
         priority.PriorityValues.of(scenario.get("signal_priority")),
     )
-    barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
     depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
     street_trams = built.make_trams(begin) if built.make_trams is not None else None
+    # With the railway in the run, its trains close the level crossings it knows as they come.
+    barriers = level_crossings.CrossingControl(
+        built.level_crossings,
+        begin,
+        end,
+        (from_s, to_s),
+        live=street_trams.crossing_states if street_trams is not None else None,
+    )
     hooks = [
         h
         for h, on in (
@@ -1019,9 +1026,15 @@ def _run_period(
             priority.PriorityValues.of(scenario.get("signal_priority")),
         )
         base_paths = corridor.Paths(corridors, lines_of, from_s)
-        base_barriers = level_crossings.CrossingControl(built.level_crossings, begin, end, (from_s, to_s))
         base_depot_runs = depot_routes.router_for([v for pl in runnable for v in pl.vehicles], depot_yard)
         base_trams = built.make_trams(begin) if built.make_trams is not None else None
+        base_barriers = level_crossings.CrossingControl(
+            built.level_crossings,
+            begin,
+            end,
+            (from_s, to_s),
+            live=base_trams.crossing_states if base_trams is not None else None,
+        )
         base_hooks = [
             h
             for h, on in (

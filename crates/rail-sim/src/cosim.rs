@@ -25,6 +25,9 @@
 //!   traffic, waits for the road: the kernel's deadlock check does not count it as stuck.
 //!
 //! [`NetworkSim::street_events`] says when each tram was handed out and taken back.
+//!
+//! - **Level crossings.** The kernel's trains close them; [`NetworkSim::crossing_states`] gives
+//!   each one's state, so the road simulation's barriers follow the trains as they run.
 
 use engine_msg::{msg, Msg};
 use rail_model::{Dir, Model, PieceId};
@@ -39,6 +42,15 @@ const STOP_SNAP_M: f64 = 15.0;
 const JOIN_M: f64 = 1.0;
 /// How far ahead [`NetworkSim::street_trains`] lists a tram that has not reached a stretch, m.
 const AHEAD_M: f64 = 500.0;
+
+/// A level crossing's state, as the road simulation's barrier shows it.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct CrossingView {
+    /// Id on the compiled network: the topology export's id, `@` and the section's id.
+    pub id: String,
+    /// `open`, `closing` (warning lights on, barriers lowering) or `closed`.
+    pub state: &'static str,
+}
 
 /// A street stretch on the compiled network.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
@@ -409,6 +421,23 @@ impl NetworkSim<'_> {
     /// Purpose: take the trams handed out and taken back since the last call.
     pub fn street_events(&mut self) -> Vec<StreetEvent> {
         std::mem::take(&mut self.street.events)
+    }
+
+    /// Purpose: each level crossing's state now, in model order.
+    pub fn crossing_states(&self) -> Vec<CrossingView> {
+        self.m
+            .level_crossings
+            .iter()
+            .enumerate()
+            .map(|(i, lc)| CrossingView {
+                id: lc.spec.id.clone(),
+                state: match self.il.crossing_state(i) {
+                    rail_interlocking::CrossingState::Open => "open",
+                    rail_interlocking::CrossingState::Closing { .. } => "closing",
+                    rail_interlocking::CrossingState::Closed => "closed",
+                },
+            })
+            .collect()
     }
 }
 

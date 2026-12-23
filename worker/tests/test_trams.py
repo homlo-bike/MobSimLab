@@ -275,3 +275,22 @@ def test_the_kernel_keeps_the_road_run_s_time() -> None:
     for n in range(1, 5):
         t.step(Libsumo(), 7 * H + 0.5 * n, 0.5)
         assert k.time() == 7 * H + 0.5 * n
+
+
+def test_a_crossing_is_as_closed_as_the_most_closed_of_its_kernel_crossings() -> None:
+    class Kernel:
+        def crossing_states(self) -> str:
+            return json.dumps(
+                [
+                    {"id": "lc1-5-0@s1", "state": "open"},
+                    {"id": "lc1-5-0@s2", "state": "closing"},
+                    {"id": "lc2-7-0@s4", "state": "closed"},
+                    {"id": "lc2-7-0@s5", "state": "open"},
+                    {"id": "lc3-9-0@s6", "state": "open"},
+                ]
+            )
+
+    t = trams.Trams(kernel=Kernel(), streets=[], begin=7 * H)
+    assert t.crossing_states() == {"lc1-5-0": "closing", "lc2-7-0": "closed", "lc3-9-0": "open"}
+    t.error = "deadlock"
+    assert t.crossing_states() is None
