@@ -370,7 +370,8 @@ export class MslabService {
    * `includeResults` the results the tools worked out; `includeVehicles` false leaves out the own vehicles and fleet;
    * `includeComments` and `includeHistory` add the comments and the history of changed values (format 1.5);
    * `fetched` names the kinds of fetched and imported data to add (format 1.6): location facts, live tiles,
-   * elevation and population layers.
+   * elevation and population layers. `signal` stops the save between its steps and removes what was written
+   * (the caller hung up: a proxy that gave up kept a full save running for each retry, 2026-12-23).
    * Output: the file name, its size and where it was written; call `done` once it was sent.
    * Side effects: writes the file to a temporary folder; audit `project.exported` (runs included, size).
    */
@@ -384,6 +385,7 @@ export class MslabService {
     includeComments = true,
     includeHistory = true,
     fetched: FetchedChoice = ALL_FETCHED,
+    signal?: AbortSignal,
   ): Promise<SavedMslab> {
     await this.assertMaySave(actor, id);
     const p = await this.db
@@ -489,6 +491,7 @@ export class MslabService {
         resultCount++;
       }
 
+      signal?.throwIfAborted();
       let runCount = 0;
       let runFileCount = 0;
       // A simulation of the Sim Lab needs format 1.8.
@@ -687,6 +690,7 @@ export class MslabService {
       // figures of the project area.
       let map: MapDataSummary | null = null;
       if (includeMap) {
+        signal?.throwIfAborted();
         const m = await this.map.files({
           projectId: id,
           docs: Object.fromEntries(drawings.map((d) => [d.kind, d.doc])),
@@ -698,19 +702,27 @@ export class MslabService {
       // The data the project fetched or imported (format 1.6), as far as it fits in what a file may hold.
       // Each kind is weighed packed and unpacked before it goes in: the file may be up to MAX_MSLAB_BYTES and unpack
       // to up to the ZIP limit; a kind that no longer fits is left out and named.
-      const got = await this.fetched.files(id, polygons, fetched, (part) => {
-        const packed = part.map(([name, body]) => [name, body, zip.pack(name, body)] as const);
-        const unpacked = part.reduce((n, [, b]) => n + b.length, 0);
-        const bytes = packed.reduce((n, [, , e]) => n + e.head.length + e.body.length + e.dir.length, 0);
-        if (
-          zip.unpacked + unpacked > MSLAB_ZIP_LIMITS.totalBytes - FETCHED_MARGIN_BYTES ||
-          zip.bytes + bytes > MAX_MSLAB_BYTES - FETCHED_MARGIN_BYTES ||
-          zip.count + part.length > MSLAB_ZIP_LIMITS.entries - 10
-        )
-          return false;
-        for (const [name, body, e] of packed) put(name, body, e);
-        return true;
-      });
+      signal?.throwIfAborted();
+      const got = await this.fetched.files(
+        id,
+        polygons,
+        fetched,
+        (part) => {
+          const packed = part.map(([name, body]) => [name, body, zip.pack(name, body)] as const);
+          const unpacked = part.reduce((n, [, b]) => n + b.length, 0);
+          const bytes = packed.reduce((n, [, , e]) => n + e.head.length + e.body.length + e.dir.length, 0);
+          if (
+            zip.unpacked + unpacked > MSLAB_ZIP_LIMITS.totalBytes - FETCHED_MARGIN_BYTES ||
+            zip.bytes + bytes > MAX_MSLAB_BYTES - FETCHED_MARGIN_BYTES ||
+            zip.count + part.length > MSLAB_ZIP_LIMITS.entries - 10
+          )
+            return false;
+          for (const [name, body, e] of packed) put(name, body, e);
+          return true;
+        },
+        signal,
+      );
+      signal?.throwIfAborted();
       // The oldest version that holds what the file carries, so that older readers still open it.
       const formatVersion = hasSimulation
         ? FORMAT_VERSION
