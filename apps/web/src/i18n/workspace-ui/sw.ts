@@ -47,6 +47,8 @@ export const workspaceUiSw = {
   "fix.removeCall": "Ondoa kusimama",
   "fix.setFleet": "Weka kundi la magari kuwa {count}",
   "checks.lastOpened": "kama ilivyokuwa ilipofunguliwa mwisho",
+  "checks.fixNext": "Rekebisha kwanza",
+  "checks.tripsLost": "Safari zilizopotea: {count}",
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",

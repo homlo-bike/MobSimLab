@@ -48,6 +48,8 @@ export const workspaceUiId = {
   "fix.removeCall": "Hapus perhentian",
   "fix.setFleet": "Setel armada ke {count}",
   "checks.lastOpened": "seperti saat terakhir dibuka",
+  "checks.fixNext": "Perbaiki dulu",
+  "checks.tripsLost": "Perjalanan hilang: {count}",
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
   "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",

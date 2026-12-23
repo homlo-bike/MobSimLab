@@ -48,6 +48,8 @@ export const workspaceUiTr = {
   "fix.removeCall": "Uğrağı kaldır",
   "fix.setFleet": "Filoyu {count} yap",
   "checks.lastOpened": "son açıldığındaki haliyle",
+  "checks.fixNext": "Önce düzelt",
+  "checks.tripsLost": "Kaybedilen seferler: {count}",
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",

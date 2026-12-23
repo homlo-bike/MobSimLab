@@ -47,6 +47,8 @@ export const workspaceUiAm = {
   "fix.removeCall": "ማቆምን አስወግድ",
   "fix.setFleet": "ተሽከርካሪዎችን ወደ {count} አዘጋጅ",
   "checks.lastOpened": "ለመጨረሻ ጊዜ ሲከፈት እንደነበረው",
+  "checks.fixNext": "መጀመሪያ ይህን ያስተካክሉ",
+  "checks.tripsLost": "የጠፉ ጉዞዎች: {count}",
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
   "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",

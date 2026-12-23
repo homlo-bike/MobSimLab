@@ -54,6 +54,9 @@ pub struct Finding {
     /// Id of the service line it is about, so the app can open the line (left out when none).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub line: Option<String>,
+    /// Planned trips that could not run because of it, so the app can list the costliest first.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub trips_lost: Option<usize>,
 }
 
 impl Finding {
@@ -65,8 +68,31 @@ impl Finding {
             msg,
             ref_id,
             line: None,
+            trips_lost: None,
         }
     }
+}
+
+/// Purpose: the drawn track a train detection section lies on, from the section's id (`t<track>`,
+/// `t<track>.<n>` or `t<track>/<n>`). Output: the track's document id; None for any other section.
+fn track_of_tds(id: &str) -> Option<u32> {
+    id.strip_prefix('t').and_then(leading_id)
+}
+
+/// Purpose: the drawn element a train detection section lies on: the track of a line section
+/// (`t<track>…`), the station of a station track (`s<station>.<n>…`) or the switch of a switch's
+/// legs (`w<switch>.<n>…`). Output: its document id; None for any other section.
+fn element_of_tds(id: &str) -> Option<u32> {
+    track_of_tds(id).or_else(|| {
+        id.strip_prefix('s')
+            .or_else(|| id.strip_prefix('w'))
+            .and_then(leading_id)
+    })
+}
+
+/// Purpose: the number at the start of a section id's rest, up to its first `.`, `/` or `#`.
+fn leading_id(rest: &str) -> Option<u32> {
+    rest.split(['.', '/', '#']).next()?.parse::<u32>().ok()
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -767,11 +793,16 @@ pub fn plan_findings(
     }
     // Trips that could not run are an error of the timetable, not a note (O91: 83 trips not run
     // while the result said "0 errors").
+    // Where trips were held up by other trains: the drawn track, station or switch of each
+    // blocking section, with how many trips it cost and of which lines, so the costliest place
+    // can be shown first.
+    let mut held: BTreeMap<u32, (usize, Vec<String>)> = BTreeMap::new();
     for (l, r) in lines.iter().zip(reports) {
         if !r.unplaced.is_empty() {
             // With the line's id, so choosing the check opens the line (it opened nothing before).
             out.push(Finding {
                 line: Some(l.id.clone()),
+                trips_lost: Some(r.unplaced.len()),
                 ..Finding::new(
                     2,
                     "error",
@@ -785,6 +816,33 @@ pub fn plan_findings(
                 )
             });
         }
+        for u in &r.unplaced {
+            let Some(place) = u.section.as_deref().and_then(element_of_tds) else {
+                continue;
+            };
+            let e = held.entry(place).or_default();
+            e.0 += 1;
+            if !e.1.contains(&l.name) {
+                e.1.push(l.name.clone());
+            }
+        }
+    }
+    let mut held: Vec<(u32, (usize, Vec<String>))> = held.into_iter().collect();
+    held.sort_by(|a, b| b.1 .0.cmp(&a.1 .0).then(a.0.cmp(&b.0)));
+    for (place, (count, ls)) in held {
+        out.push(Finding {
+            trips_lost: Some(count),
+            ..Finding::new(
+                2,
+                "warning",
+                msg!(
+                    "rail.check.trips_held_here",
+                    count = count.to_string(),
+                    lines = names(&ls)
+                ),
+                Some(place),
+            )
+        });
     }
     if !waits.is_empty() {
         let longest_wait = waits.iter().map(|w| w.1).fold(0.0, f64::max);
@@ -886,12 +944,7 @@ fn section_capacity(m: &Model, p: &Plan, lines: &[ServiceLine], min_buffer_s: f6
         // The drawn track most of the section lies on, to show it.
         let mut by: BTreeMap<u32, usize> = BTreeMap::new();
         for t in tds {
-            let id = &m.tds[*t as usize].id;
-            if let Some(n) = id
-                .strip_prefix('t')
-                .and_then(|r| r.split(['.', '/']).next())
-                .and_then(|n| n.parse::<u32>().ok())
-            {
+            if let Some(n) = track_of_tds(&m.tds[*t as usize].id) {
                 *by.entry(n).or_default() += 1;
             }
         }
