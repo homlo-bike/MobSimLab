@@ -198,10 +198,13 @@ function cutStructures(spans: Track["structures"], from: number, to: number): Tr
  * every click was refused: Damascus, Qadam–Hijaz).
  * Inputs: the document, the last build's view, the track's id, the chainage on its centre line (m), the conversion
  * from degrees to local metres, how far the split may move (m, 0: not at all), and whether it may be on a curve (a
- * station placed there, which re-fits the curve's points itself). Output: the document with the
- * track ending at the split and a new track (next id) carrying on from there with the same settings, the rest of the
- * points and the bridges and tunnels after the split, with how far the split moved (m); or why not: on or near a
- * curve, a ramp, a switch, a single-track stretch or the track's ends, with no place to split nearby.
+ * station placed there, which re-fits the curve's points itself), and how far either side of the split the two parts
+ * are to end and begin (m, 0: both at the split; a station placed there takes its half length either side).
+ * Output: the document with the track ending at the split and a new track (next id) carrying on from there with the
+ * same settings, the rest of the points and the bridges and tunnels after the split, with how far the split moved
+ * (m); or why not: on or near a curve, a ramp, a switch, a single-track stretch or the track's ends, with no place to
+ * split nearby. What lies on the new track (switches, signals, single-track stretches, bridges and tunnels, the
+ * design profile) is measured from where it begins, so it stays where it was.
  */
 export function splitTrack(
   doc: Network,
@@ -211,6 +214,7 @@ export function splitTrack(
   toLocal: (ll: LonLat) => XY,
   nearestM = 0,
   onCurve = false,
+  gapM = 0,
 ): TrackEditResult {
   const t = doc.tracks.find((x) => x.id === id);
   const v = view.tracks.find((x) => x.id === id);
@@ -223,6 +227,10 @@ export function splitTrack(
     s = near;
   }
   const level = levelAt(v, s)!;
+  // Where the first part ends and the second begins, by the chainage of the whole track: a station placed on the
+  // track sits between them, and the second part's chainage counts from the station's far end, not from its centre
+  // (its switches moved half a station too far along, Syria test, 23 Dec 2026).
+  const [endA, startB] = [Math.max(0, s - gapM), Math.min(v.length_m, s + gapM)];
 
   const line = measured(v.centre.map(toLocal));
   // The centre line's samples measure the chainage the engine gives; scale for the small difference.
@@ -245,9 +253,9 @@ export function splitTrack(
     end,
     lead_end_m: SPLIT_LEAD_M,
     radius_end_m: null,
-    single: (t.single ?? []).filter(([, b]) => b < s),
-    design_profile: t.design_profile ? cutProfile(t.design_profile, 0, s) : t.design_profile,
-    structures: cutStructures(t.structures, 0, s),
+    single: (t.single ?? []).filter(([, b]) => b < endA),
+    design_profile: t.design_profile ? cutProfile(t.design_profile, 0, endA) : t.design_profile,
+    structures: cutStructures(t.structures, 0, endA),
   };
   const second: Track = {
     ...t,
@@ -256,16 +264,18 @@ export function splitTrack(
     points: t.points.slice(cut),
     lead_start_m: SPLIT_LEAD_M,
     radius_start_m: null,
-    single: (t.single ?? []).filter(([a]) => a > s).map(([a, b]) => [a - s, b - s] as [number, number]),
-    design_profile: t.design_profile ? cutProfile(t.design_profile, s, v.length_m) : t.design_profile,
-    structures: cutStructures(t.structures, s, v.length_m),
+    single: (t.single ?? [])
+      .filter(([a]) => a > startB)
+      .map(([a, b]) => [a - startB, b - startB] as [number, number]),
+    design_profile: t.design_profile ? cutProfile(t.design_profile, startB, v.length_m) : t.design_profile,
+    structures: cutStructures(t.structures, startB, v.length_m),
   };
   if (!first.single?.length) delete first.single;
   if (!second.single?.length) delete second.single;
   if (!first.structures) delete first.structures;
   if (!second.structures) delete second.structures;
   const after = (at2: SignalAt): SignalAt =>
-    onTrack(at2, id) && at2.s > s ? { ...at2, track: newId, s: at2.s - s } : at2;
+    onTrack(at2, id) && at2.s > s ? { ...at2, track: newId, s: Math.max(0, at2.s - startB) } : at2;
   const findingS = (f: AcceptedFinding) => chainageOf(line, [f.x, f.y]) * scale;
   const out: Network = {
     ...doc,
@@ -277,7 +287,7 @@ export function splitTrack(
           ? { ...w, track: newId }
           : w
         : w.track === id && w.s > s
-          ? { ...w, track: newId, s: w.s - s }
+          ? { ...w, track: newId, s: w.s - startB }
           : w,
     ),
     ...(doc.signals ? { signals: doc.signals.map((g): Signal => ({ ...g, at: after(g.at) })) } : {}),
@@ -865,7 +875,7 @@ export function stationOnTrack(
     const ts: XY = [pi.x - Math.cos(hIn) * tangentLength, pi.y - Math.sin(hIn) * tangentLength];
     ({ p: centre, dir } = alongCurve(ts, hIn, k, ls, s - on.s0_m!));
   }
-  const split = splitTrack(doc, view, track, s, toLocal, 0, on !== null);
+  const split = splitTrack(doc, view, track, s, toLocal, 0, on !== null, reach);
   if ("error" in split) return split;
   const [a, b] = split.ids as [number, number];
   const first = split.doc.tracks.find((x) => x.id === a)!;
