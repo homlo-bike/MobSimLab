@@ -234,6 +234,66 @@ fn resolve(a: &Anchor, stations: &[StationGeo], switches: &[SwitchGeo]) -> Optio
     }
 }
 
+/// How far from its track a pin may lie and still hold its switch, m: further off, the track was drawn
+/// anew there rather than reshaped, and the switch goes with it by its chainage.
+pub const PIN_REACH_M: f64 = 25.0;
+
+/// Purpose: the chainage on its track `parent` (as built) of a pinned switch: the point of the track's
+/// centre line nearest the pin; where the line passes the pin more than once within a metre of that,
+/// the one nearest the chainage the switch was saved with. `None` for a switch without a pin, a pin taken
+/// at another chainage than the switch's (moved since by something that left the pin), a merge (it
+/// stays at the end of its track) or a pin more than [`PIN_REACH_M`] off the track (pure).
+pub fn pinned_s(sw: &crate::model::Switch, parent: &TrackGeo) -> Option<f64> {
+    let pin = sw.pin?;
+    if sw.kind == SwitchKind::Merge
+        || (pin.s - sw.s).abs() > 0.01
+        || !(pin.x.is_finite() && pin.y.is_finite())
+    {
+        return None;
+    }
+    let q = P2::new(pin.x, pin.y);
+    let near: Vec<(f64, f64)> = parent
+        .centre
+        .windows(2)
+        .map(|w| {
+            let (a, b) = (w[0], w[1]);
+            let ab = b.p.sub(a.p);
+            let len2 = ab.dot(ab);
+            let u = if len2 > 0.0 {
+                (q.sub(a.p).dot(ab) / len2).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            (a.p.add(ab.mul(u)).dist(q), a.s + (b.s - a.s) * u)
+        })
+        .collect();
+    let least = near.iter().map(|x| x.0).fold(f64::INFINITY, f64::min);
+    if least > PIN_REACH_M {
+        return None;
+    }
+    // Each pass of the line near the pin, by its nearest point: points less than 50 m apart along the
+    // line are one pass.
+    let mut close: Vec<(f64, f64)> = near.into_iter().filter(|x| x.0 <= least + 1.0).collect();
+    close.sort_by(|a, b| a.1.total_cmp(&b.1));
+    let mut passes: Vec<(f64, f64)> = Vec::new();
+    let mut last_s = f64::NEG_INFINITY;
+    for c in close {
+        match passes.last_mut() {
+            Some(p) if c.1 - last_s < 50.0 => {
+                if c.0 < p.0 {
+                    *p = c;
+                }
+            }
+            _ => passes.push(c),
+        }
+        last_s = c.1;
+    }
+    passes
+        .into_iter()
+        .map(|x| x.1)
+        .min_by(|a, b| (a - sw.s).abs().total_cmp(&(b - sw.s).abs()))
+}
+
 /// Purpose: a track's mode: its own, else that of the station or switch it starts from, else the
 /// network's.
 fn mode_of(net: &Network, t: &Track, depth: u8) -> RailMode {
@@ -671,6 +731,8 @@ fn build_used(
     let mut late_ends: BTreeMap<u32, ResolvedAnchor> = BTreeMap::new();
     // Tracks with leads set for a free end that continues another track (`continued_ends`).
     let mut continued: BTreeMap<u32, crate::model::Track> = BTreeMap::new();
+    // The chainages pinned switches were built at, by id.
+    let mut pinned: BTreeMap<u32, f64> = BTreeMap::new();
     for round in 0..2 {
         tracks.clear();
         switches.clear();
@@ -757,6 +819,17 @@ fn build_used(
                     ));
                     continue;
                 };
+                // A pinned switch goes to the point of its track nearest its pin, wherever the track's curves
+                // have moved the chainage it was saved with.
+                let at_pin = pinned_s(sw, parent).map(|s| crate::model::Switch {
+                    s,
+                    pin: sw.pin.map(|p| crate::model::SwitchPin { s, ..p }),
+                    ..sw.clone()
+                });
+                if let Some(x) = &at_pin {
+                    pinned.insert(x.id, x.s);
+                }
+                let sw = at_pin.as_ref().unwrap_or(sw);
                 let mode = track_modes[&sw.track];
                 match place(sw, parent, spec, mode_params(mode)) {
                     Ok(g)
@@ -877,6 +950,24 @@ fn build_used(
             }
         }
     }
+    // From here on the drawing holds the pinned switches where they were built, so the checks, the
+    // signals and the topology measure them there too.
+    let with_pins;
+    let net = if pinned.is_empty() {
+        net
+    } else {
+        let mut n = net.clone();
+        for sw in &mut n.switches {
+            if let Some(&s) = pinned.get(&sw.id) {
+                sw.s = s;
+                if let Some(p) = sw.pin.as_mut() {
+                    p.s = s;
+                }
+            }
+        }
+        with_pins = n;
+        &with_pins
+    };
     // A ramp from a track's ends should not run through switches on the track: fit those tracks
     // again with the switches kept clear (their line stays the same, so the switches still fit).
     for g in tracks.iter_mut() {
@@ -2672,6 +2763,7 @@ fn narrowings(
                 side: 1,
                 direction: 1,
                 flip: false,
+                pin: None,
             };
             out.push(crate::model::Switch {
                 id: off,
@@ -3087,6 +3179,7 @@ mod tests {
             side: -1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let mut b = straight(3, (0.0, 0.0), (2000.0, -60.0), None);
         b.start = Anchor::Switch { switch: 2, leg: 0 };
@@ -3119,6 +3212,7 @@ mod tests {
             side,
             direction,
             flip: false,
+            pin: None,
         };
         net.switches.push(turnout(10, 1, 800.0, -1, 1));
         net.switches.push(turnout(20, 3, 2500.0, 1, -1));
@@ -3339,6 +3433,7 @@ mod tests {
                 side: 1,
                 direction: 1,
                 flip: false,
+                pin: None,
             });
             build(&net, None)
                 .issues
@@ -3351,6 +3446,81 @@ mod tests {
         let tight = issue(limit * 0.7).expect("a turnout on a tight curve is reported");
         assert_eq!(tight.msg.key, "rail.switch.on_curve");
         assert_eq!(tight.severity, Severity::Error);
+    }
+
+    #[test]
+    fn a_pinned_switch_stays_put_when_its_tracks_curves_change() {
+        // Syria test, 23 Dec 2026: a mode change gave a long line other curves, and every switch on it moved
+        // along it by the difference in length before it.
+        use crate::model::{Pi, SwitchPin};
+        let pi = |x: f64, y: f64| Pi {
+            x,
+            y,
+            radius_m: None,
+            transition_m: None,
+            level: None,
+        };
+        let mut net = Network::new(RailMode::LongDistanceRail, [38.0, 35.0]);
+        let mut t = straight(1, (0.0, 0.0), (20000.0, 3000.0), None);
+        t.points = vec![pi(4000.0, 1500.0), pi(8000.0, 0.0), pi(12000.0, 2000.0)];
+        net.tracks.push(t);
+        net.switches.push(crate::model::Switch {
+            id: 2,
+            kind: SwitchKind::Turnout,
+            track: 1,
+            s: 18000.0,
+            element: defaults()
+                .mode(RailMode::LongDistanceRail)
+                .default_turnout
+                .clone(),
+            side: 1,
+            direction: 1,
+            flip: false,
+            pin: None,
+        });
+        // Where the switch starts on the map.
+        let toe = |n: &Network| {
+            let dz = build(n, None);
+            let g = dz.switches.iter().find(|w| w.id == 2).expect("built");
+            at_s(&dz.track(1).unwrap().centre, g.s0).p
+        };
+        let was = toe(&net);
+        let reshaped = |n: &Network| {
+            let mut n = n.clone();
+            n.tracks[0].mode = Some(RailMode::Tram);
+            n
+        };
+        // Unpinned, it moves with the new length of the curves before it.
+        let drift = toe(&reshaped(&net)).dist(was);
+        assert!(
+            drift > 5.0,
+            "the test's curves should move an unpinned switch: {drift}"
+        );
+        // Pinned, it stays where it was, and the build says where it is now.
+        net.switches[0].pin = Some(SwitchPin {
+            x: was.x,
+            y: was.y,
+            s: 18000.0,
+        });
+        let now = reshaped(&net);
+        assert!(toe(&now).dist(was) < 0.5);
+        let dz = build(&now, None);
+        let w = &dz.network.switches[0];
+        assert!((w.s - 18000.0).abs() > 5.0);
+        assert_eq!(w.pin.map(|p| p.s), Some(w.s));
+        // A switch moved since its pin was taken goes by its chainage: the pin is stale.
+        let mut moved = now.clone();
+        moved.switches[0].s = 17000.0;
+        let dz = build(&moved, None);
+        assert_eq!(dz.network.switches[0].s, 17000.0);
+        // A pin far off the track (the track drawn anew elsewhere) does not pull the switch either.
+        let mut far = now.clone();
+        far.switches[0].pin = Some(SwitchPin {
+            x: was.x,
+            y: was.y + 500.0,
+            s: 18000.0,
+        });
+        assert_eq!(build(&far, None).network.switches[0].s, 18000.0);
     }
 
     #[test]
@@ -3370,6 +3540,7 @@ mod tests {
             side: 1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let branch_free = |net: &Network, draft: Option<u32>| {
             build(net, draft)
@@ -3430,6 +3601,7 @@ mod tests {
                     side: 1,
                     direction: 1,
                     flip: false,
+                    pin: None,
                 });
                 build(&net, None)
                     .issues
@@ -3472,6 +3644,7 @@ mod tests {
                     side: 1,
                     direction: 1,
                     flip: false,
+                    pin: None,
                 });
                 let dz = build(&net, None);
                 let errors: Vec<_> = dz
@@ -3508,6 +3681,7 @@ mod tests {
             side: 1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let t = crate::topology::topology(&build(&net, None));
         let sw = t.switches.iter().find(|s| s.id == 2).unwrap();
@@ -3547,6 +3721,7 @@ mod tests {
             side: 1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let dz = build(&net, None);
         let sw = dz.switches.iter().find(|s| s.id == 2).unwrap();
@@ -3606,6 +3781,7 @@ mod tests {
             side: 1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let dz = build(&net, None);
         let sw = dz.switches.iter().find(|s| s.id == 2).unwrap();
@@ -3660,6 +3836,7 @@ mod tests {
             side: 1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let dz = build(&net, None);
         let g = dz.track(1).unwrap();
@@ -3732,6 +3909,7 @@ mod tests {
             side: 1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let mut branch = straight(
             4,
@@ -4004,6 +4182,7 @@ mod tests {
             side: -1,
             direction: 1,
             flip: false,
+            pin: None,
         });
         let mut b = straight(3, (0.0, 0.0), (to_x, via.1), None);
         b.start = Anchor::Switch { switch: 2, leg: 0 };

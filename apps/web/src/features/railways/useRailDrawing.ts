@@ -221,5 +221,10 @@ export function useRailDrawingSaves({
     if (drawn.current && doc !== quiet.current)
       docChanged.current?.(savable(doc, latestRef.current!.picking));
   }, [doc, released, latestRef]);
-  return { holding, released, hold };
+  // A change the editor makes of itself, such as the switches pinned where a build put them (switchPins.ts): saved
+  // with the next change, not for that alone.
+  const keepQuiet = useCallback((d: Network) => {
+    quiet.current = d;
+  }, []);
+  return { holding, released, hold, keepQuiet };
 }

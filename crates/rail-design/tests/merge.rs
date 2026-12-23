@@ -32,6 +32,7 @@ fn merge(id: u32, on: u32, direction: i8) -> Switch {
         side: 1,
         direction,
         flip: false,
+        pin: None,
     }
 }
 

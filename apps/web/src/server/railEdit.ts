@@ -4,6 +4,7 @@
  * and its engine, which places a track's connections at a station end and works out its leads. Each edit builds
  * the railway with its terrain heights and gives the tool's findings, as its Checks list shows them.
  */
+import { needsPins, pinSwitches } from "../features/railways/switchPins";
 import { tNow } from "../i18n/i18n";
 import { ruleOfMessage } from "../workspace/checkRules";
 import { engineTextNow, type EngineText } from "../i18n/engine";
@@ -756,6 +757,9 @@ export async function railwayChange(
               first,
             );
     } else doc = structuredClone(railway);
+    // The switches pinned where they are now, before the change: a change to a track's curves (its mode, a
+    // radius, a point) then leaves the switches on it where they were (switchPins.ts).
+    if (needsPins(doc)) doc = pinSwitches(doc, e.build(doc, null));
     const before = railway;
     const local = (ll: LonLat): [number, number] => e.toLocal(doc.origin, ll);
     const station = (id: number): Station => {
