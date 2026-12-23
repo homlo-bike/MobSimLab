@@ -10,6 +10,8 @@
 mercedes-benz-capacity: {url: "https://nl.wikipedia.org/wiki/Mercedes-Benz_CapaCity", scope: model, checked_via: search}
 van-hool-exquicity-24-hybrid: {url: "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity", scope: family, checked_via: source}
 irizar-ie-tram-12-aixpress: {url: "https://nl.wikipedia.org/wiki/Irizar_ie_tram", scope: model, checked_via: search}
+king-long-xmq6180g: {url: "https://en.wikipedia.org/wiki/King_Long", scope: family, checked_via: search}
+volvo-b340m-gran-viale-brt-transmilenio: {url: "https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale", scope: model, checked_via: source}
 
 # bus
 alexander-dennis-enviro500ev-hong-kong: {url: "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC", scope: family, checked_via: search}
@@ -119,10 +121,14 @@ stadler-glasgow-subway-4-car: {url: "https://en.wikipedia.org/wiki/Glasgow_Subwa
 
 # commuter rail
 crrc-crh6f-8-car: {url: "https://en.wikipedia.org/wiki/CRH6", scope: family, checked_via: source}
+kawasaki-203-series-pnr-4-car: {url: "https://en.wikipedia.org/wiki/203_series", scope: model, checked_via: source}
+metrovagonmash-ra2-3-car: {url: "https://en.wikipedia.org/wiki/RA2_multiple_unit", scope: model, checked_via: search}
+nippon-sharyo-kiha-35-pnr-2-car: {url: "https://en.wikipedia.org/wiki/KiHa_35", scope: model, checked_via: search}
 siemens-class-717: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_717", scope: model, checked_via: source}
 siemens-mireo-rhine-neckar-3-car: {url: "https://en.wikipedia.org/wiki/Siemens_Mireo", scope: family, checked_via: source}
 stadler-flirt-ns-4-car: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
 stadler-kiss-mav-6-car: {url: "https://en.wikipedia.org/wiki/Stadler_KISS", scope: family, checked_via: search}
+tokyu-car-205-series-krl-12-car: {url: "https://en.wikipedia.org/wiki/205_series", scope: model, checked_via: source}
 
 # regional rail
 alstom-regiolis-b85000-6-car: {url: "https://fr.wikipedia.org/wiki/Coradia_Polyvalent", scope: family, checked_via: source}
@@ -130,6 +136,7 @@ caf-class-195-0: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_195", s
 caf-class-195-1: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_195", scope: model, checked_via: source}
 caf-class-331-1: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_331", scope: model, checked_via: source}
 crrc-crh6a-8-car: {url: "https://en.wikipedia.org/wiki/CRH6", scope: family, checked_via: source}
+icf-memu-3-phase-8-car: {url: "https://en.wikipedia.org/wiki/MEMU", scope: family, checked_via: source}
 siemens-class-185: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_185", scope: model, checked_via: source}
 siemens-desiro-hc-rrx-4-car: {url: "https://de.wikipedia.org/wiki/Siemens_Desiro_HC", scope: family, checked_via: search}
 stadler-flirt-akku-nah-sh: {url: "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku", scope: family, checked_via: search}

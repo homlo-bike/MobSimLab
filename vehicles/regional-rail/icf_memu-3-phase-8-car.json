@@ -1,0 +1,271 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7248-93ff-9e643bc01e29",
+  "legacyId": "icf-memu-3-phase-8-car",
+  "name": "ICF MEMU (3-phase stainless-steel MEMU, 8-car (2 driving motor coaches + 6 trailers))",
+  "manufacturer": "ICF",
+  "builder": "Integral Coach Factory",
+  "model": "MEMU",
+  "variant": "3-phase stainless-steel MEMU, 8-car (2 driving motor coaches + 6 trailers)",
+  "family": "MEMU",
+  "manufacturerCountry": "India",
+  "type": "emu",
+  "mode": "regional_rail",
+  "yearIntroduced": 2018,
+  "operators": [
+    "Indian Railways"
+  ],
+  "length": {
+    "value": 178.376,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "rail-coach-factory-k-ecor-memu-coach-data-sheet"
+    ]
+  },
+  "width": {
+    "value": 3.245,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "rail-coach-factory-k-ecor-memu-coach-data-sheet"
+    ]
+  },
+  "height": {
+    "value": 4.25,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-mainline-electric-multiple-unit"
+    ],
+    "rationale": "Estimate: Indian broad-gauge EMU coaches stand about 4.0–4.1 m high at the roof; the lowered pantograph on the driving motor coach adds about 0.2 m (photos).",
+    "low": 4.05,
+    "central": 4.25,
+    "high": 4.45,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1250,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-mainline-electric-multiple-unit"
+    ],
+    "rationale": "Estimate: Indian broad-gauge coaching stock has its floor about 1.25 m above the rail, with steps down to low platforms (photos).",
+    "low": 1200,
+    "central": 1250,
+    "high": 1320,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "dt-next-icf-flags-off-its-first-stainless-steel",
+        "rail-coach-factory-k-ecor-memu-coach-data-sheet",
+        "wp-memu"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 8,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "dt-next-icf-flags-off-its-first-stainless-steel"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.337,
+          "wheels": [
+            3.354,
+            17.983
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikimedia-commons-category-mainline-electric-multiple-unit"
+      ],
+      "rationale": "Coach body 21,337 mm and 22,297 mm over buffers (RCF data sheet); bogie centres estimated 14.63 m apart, centred on the body, as on ICF-design coaches; the 1.097 m gaps are the buffers and gangways."
+    }
+  },
+  "doorsPerSide": {
+    "value": 16,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-mainline-electric-multiple-unit"
+    ],
+    "rationale": "Estimate: two wide passenger doorways per side on each coach, near the coach ends, as on the photos of ICF-built MEMUs; 2 x 8 = 16.",
+    "low": 16,
+    "central": 16,
+    "high": 24,
+    "distribution": "triangular"
+  },
+  "seats": {
+    "value": 614,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "dt-next-icf-flags-off-its-first-stainless-steel"
+    ]
+  },
+  "standingQuoted": {
+    "value": 1788,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "dt-next-icf-flags-off-its-first-stainless-steel"
+    ]
+  },
+  "standingArea": {
+    "value": 447.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "dt-next-icf-flags-off-its-first-stainless-steel"
+    ],
+    "rationale": "1788 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 298.0,
+    "central": 447.0,
+    "high": 596.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 2402,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "dt-next-icf-flags-off-its-first-stainless-steel"
+    ]
+  },
+  "topSpeed": {
+    "value": 110,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-memu"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-ac",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-memu"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-50hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-memu"
+    ]
+  },
+  "trackGauge": {
+    "value": 1676,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-memu"
+    ]
+  },
+  "livery": {
+    "operator": "Indian Railways",
+    "primary": "#B9BFC6",
+    "secondary": "#1E56B0",
+    "windows": "#1A1A1A",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "commons-wikimedia-or-indian-railways"
+    ],
+    "rationale": "approximation of the grey body with blue bands and a yellow cab front"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/MEMU",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "notes": "Indian Railways mainline EMU for short and medium-distance services, built by ICF Chennai with 3-phase IGBT propulsion. 8-car rake: driving motor coach at each end (55 seats, 171 standing) and six trailer coaches (84 seats, 241 standing). Length is 8 coaches over buffers (22.297 m each).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

@@ -1,0 +1,317 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7572-aeb6-83359486fa56",
+  "legacyId": "tokyu-car-205-series-krl-12-car",
+  "name": "Tokyu Car 205 series (KAI Commuter (Jakarta) 12-car, ex-JR East 205-0)",
+  "manufacturer": "Tokyu Car",
+  "builder": "Tokyu Car (also Kawasaki, Hitachi, Kinki Sharyo, Nippon Sharyo, JR East Ofuna)",
+  "model": "205 series",
+  "variant": "KAI Commuter (Jakarta) 12-car, ex-JR East 205-0",
+  "family": "205 series",
+  "manufacturerCountry": "Japan",
+  "type": "emu",
+  "mode": "commuter_rail",
+  "yearIntroduced": 1985,
+  "operators": [
+    "KAI Commuter"
+  ],
+  "length": {
+    "value": 240.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "width": {
+    "value": 2.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "height": {
+    "value": 4.14,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "floorHeight": {
+    "value": 1180,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-205",
+        "wp-205-series"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 12,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-205-series"
+      ]
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-205",
+        "wp-205-series"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-205"
+      ],
+      "rationale": "Twelve cars of 20,000 mm over the coupler faces: 19.5 m of body each with 0.545 m between bodies; JNR 20 m cars (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body."
+    }
+  },
+  "doorsPerSide": {
+    "value": 48,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-205-series"
+    ]
+  },
+  "doorClearWidth": {
+    "value": 1300,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-205",
+      "wp-205-series"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "seats": {
+    "value": 636,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "standingQuoted": {
+    "value": 1076,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "standingArea": {
+    "value": 269.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-205"
+    ],
+    "rationale": "1076 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 179.3,
+    "central": 269.0,
+    "high": 358.7,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.47,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-205-series"
+    ]
+  },
+  "serviceDeceleration": {
+    "value": 1.0,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-205-series"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "trackGauge": {
+    "value": 1067,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-205"
+    ]
+  },
+  "livery": {
+    "operator": "KAI Commuter",
+    "primary": "#C9CDD1",
+    "secondary": "#E2231A",
+    "windows": "#1A1A1A",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-205-series"
+    ],
+    "rationale": "approximation of bare stainless steel with KAI Commuter red and yellow bands"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/205_series",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "notes": "Ex-JR East commuter EMU sent to Jakarta from 2013 to 2020 and run by KAI Commuter in 8, 10 and 12-car sets; this is a 12-car set of 4-door cars (2 driving trailers + 10 intermediate cars). Doors 1,300 mm wide double sliding (JNR 20 m 4-door standard). Height is over the lowered pantograph. Stainless steel body; the JNR design speed is 100 km/h.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

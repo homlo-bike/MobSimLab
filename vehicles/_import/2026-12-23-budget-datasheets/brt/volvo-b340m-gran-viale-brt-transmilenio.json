@@ -1,0 +1,87 @@
+{
+  "id": "volvo-b340m-gran-viale-brt-transmilenio",
+  "mode": "brt",
+  "category": "brt_articulated_bus",
+  "simulatorCategory": "18 m Articulated BRT Bus",
+  "name": "B340M Gran Viale BRT",
+  "variant": "TransMilenio articulated, Marcopolo/Superpolo body, left-side doors for median stations",
+  "family": "B340M",
+  "producer": "Volvo (body Marcopolo / Superpolo)",
+  "manufacturerCountry": "Brazil",
+  "dimensions": {
+    "lengthM": 18.28,
+    "widthM": 2.6,
+    "heightM": 3.19
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 1
+  },
+  "capacity": {
+    "seated": 48,
+    "standing": 112,
+    "total": 160
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "operators": [
+    "TransMilenio (Bogotá)"
+  ],
+  "livery": {
+    "operator": "TransMilenio",
+    "primary": "#C8102E",
+    "secondary": "#E6E7E8",
+    "windows": "#1A1A1A",
+    "sourceUrl": "https://en.wikipedia.org/wiki/TransMilenio",
+    "description": "approximation of TransMilenio red with a light grey roof band"
+  },
+  "sources": [
+    {
+      "url": "https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale",
+      "title": "Marcopolo Gran Viale",
+      "publisher": "Wikipedia (Portuguese)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly 2026-12-23 (marked as Marcopolo's official data): articulated 18.280 m long, 2.500 m wide, 3.190 m high; mostly on Volvo B340M chassis.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.heightM",
+        "consist.articulations"
+      ]
+    },
+    {
+      "url": "https://www.volvobuses.com/en/news/2018/nov/volvo-to-deliver-700-city-buses-to-bogota-colombia.html",
+      "title": "Volvo to deliver 700 city buses to Bogotá, Colombia",
+      "publisher": "Volvo Buses",
+      "date": "2018-11-05",
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Press release read directly 2026-12-23: B340M chassis, 298 articulated (160 passengers) and 402 bi-articulated, 12-litre Euro V diesel, bodies by Superpolo (Marcopolo group) in Colombia.",
+      "fields": [
+        "capacity.total",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://www.researchgate.net/publication/254609696_Methodology_for_calculating_passenger_capacity_in_bus_rapid_transit_systems_Application_to_the_TransMilenio_system_in_Bogota_Colombia",
+      "title": "Methodology for calculating passenger capacity in bus rapid transit systems: Application to the TransMilenio system in Bogotá, Colombia",
+      "publisher": "Research in Transportation Economics (via ResearchGate)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "search-snippet",
+      "note": "Search-result extract, 2026-12-23: articulated vehicle 18.5 m long, 2.6 m wide, 160 passengers with 48 seats; a figure from a 2008 TransMilenio presentation gives 48 seated and 112 standing.",
+      "fields": [
+        "dimensions.widthM",
+        "capacity.seated",
+        "capacity.standing"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "High-floor articulated BRT bus for TransMilenio's median stations (platform about 0.9 m), doors on the left side only. Volvo B340M mid-engined chassis (12-litre diesel, 340 hp), Marcopolo Gran Viale BRT body, built by Superpolo in Colombia for the later orders. Width 2.6 m is TransMilenio's articulated vehicle (the paper); Marcopolo's generic Gran Viale is 2.50 m. Length and height are Marcopolo's for the articulated Gran Viale; the TransMilenio paper rounds the length to 18.5 m."
+}

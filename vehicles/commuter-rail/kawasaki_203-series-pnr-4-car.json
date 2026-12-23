@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7dc7-afb0-ced3bae9770d",
+  "legacyId": "kawasaki-203-series-pnr-4-car",
+  "name": "Kawasaki 203 series (PNR 4-car coach set (ex-JR East EMU, hauled by a diesel locomotive))",
+  "manufacturer": "Kawasaki",
+  "builder": "Kawasaki (also Tokyu Car, Nippon Sharyo, Kinki Sharyo)",
+  "model": "203 series",
+  "variant": "PNR 4-car coach set (ex-JR East EMU, hauled by a diesel locomotive)",
+  "family": "203 series",
+  "manufacturerCountry": "Japan",
+  "type": "loco-hauled-set",
+  "mode": "commuter_rail",
+  "yearIntroduced": 1982,
+  "operators": [
+    "Philippine National Railways"
+  ],
+  "length": {
+    "value": 80.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "width": {
+    "value": 2.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "height": {
+    "value": 4.086,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "floorHeight": {
+    "value": 1200,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 4,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-203"
+      ]
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-203",
+        "wp-list-of-philippine-national-railways-rol"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.5,
+          "wheels": [
+            2.85,
+            16.65
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-203"
+      ],
+      "rationale": "Four cars of 20,000 mm: 19.5 m of body each with 0.667 m between bodies; JNR 20 m cars (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body."
+    }
+  },
+  "doorsPerSide": {
+    "value": 16,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-list-of-philippine-national-railways-rol"
+    ]
+  },
+  "seats": {
+    "value": 210,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "standingQuoted": {
+    "value": 358,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "standingArea": {
+    "value": 89.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-203"
+    ],
+    "rationale": "358 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 59.7,
+    "central": 89.5,
+    "high": 119.3,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-list-of-philippine-national-railways-rol"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-list-of-philippine-national-railways-rol"
+    ]
+  },
+  "trackGauge": {
+    "value": 1067,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-203"
+    ]
+  },
+  "livery": {
+    "operator": "Philippine National Railways",
+    "primary": "#1F3C88",
+    "secondary": "#F07A2E",
+    "windows": "#1A1A1A",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "commons-wikimedia-or-philippine-national-railways"
+    ],
+    "rationale": "approximation of the PNR dark blue body with an orange waist band"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/203_series",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "notes": "Former JR East Joban Line aluminium EMU cars, given to PNR in 2011 and run in Metro Manila as unpowered coaches behind a diesel locomotive (the locomotive is not part of this unit or its length). Traction equipment was left in place but unused. Energy source diesel = the hauling locomotive.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}
