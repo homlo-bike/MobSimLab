@@ -152,6 +152,15 @@
       "wp-ja-jnr-kiha-40-series-40-2"
     ]
   },
+  "power": {
+    "value": 162,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ja-jnr-kiha-40-series-40-2"
+    ]
+  },
   "energySource": {
     "value": "diesel",
     "assumed": false,
@@ -207,6 +216,6 @@
       "rounds": 2
     }
   },
-  "notes": "Single-car, double-cab diesel-hydraulic railcar for JNR's warm regions (2000 subseries: 148 built 1979-1982, no vestibules, two single-leaf sliding doors per side at the car ends, two-piece rising windows, metal-spring DT22D/TR51C bogies). As built: DMF15HSA engine, 220 PS (about 162 kW) continuous, DW10 transmission, 800 l fuel. Many JR cars were later re-engined; the catalogue keeps the as-built data and leaves power empty. 96 places: 66 seats (semi-cross seating) plus 30 standing. Overall width 2,930 mm (body 2,900 mm); height 4,055 mm over the roof equipment (roof 3,650 mm). JR Central gave 53 and JR East 19 KiHa 40-series cars to Myanmar in 2015 (after 5 ex-JR Hokkaido cars in 2014); they run as RBE railcars on metre gauge (1,000 mm) on the Yangon Circular Railway and other lines. JR East sent 20 more to Thailand in 2024. Japanese gauge 1,067 mm; the bogies are re-gauged for 1,000 mm.",
+  "notes": "Single-car, double-cab diesel-hydraulic railcar for JNR's warm regions (2000 subseries: 148 built 1979-1982, no vestibules, two single-leaf sliding doors per side at the car ends, two-piece rising windows, metal-spring DT22D/TR51C bogies). As built: DMF15HSA engine, 220 PS (about 162 kW) continuous, DW10 transmission, 800 l fuel. Many JR cars were later re-engined; the catalogue keeps the as-built data (162 kW). 96 places: 66 seats (semi-cross seating) plus 30 standing. Overall width 2,930 mm (body 2,900 mm); height 4,055 mm over the roof equipment (roof 3,650 mm). JR Central gave 53 and JR East 19 KiHa 40-series cars to Myanmar in 2015 (after 5 ex-JR Hokkaido cars in 2014); they run as RBE railcars on metre gauge (1,000 mm) on the Yangon Circular Railway and other lines. JR East sent 20 more to Thailand in 2024. Japanese gauge 1,067 mm; the bogies are re-gauged for 1,000 mm.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
