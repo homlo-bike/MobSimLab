@@ -938,6 +938,11 @@ export interface ExistingSnap {
 export interface RailEngine {
   build(doc: Network, draft: number | null): RailView;
   nearestTrack(at: LonLat, maxM: number): TrackHit | null;
+  /**
+   * The abandoned track nearest to `at` within `maxM` metres, or null. Abandoned tracks are drawn only, so
+   * `nearestTrack` never finds them.
+   */
+  nearestAbandoned?(at: LonLat, maxM: number): { track: number; distance: number } | null;
   chainage(track: number, at: LonLat): number;
   toLocal(origin: LonLat, at: LonLat): [number, number];
   defaultParams(mode: RailMode): ModeParams;

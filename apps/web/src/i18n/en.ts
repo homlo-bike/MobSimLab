@@ -188,6 +188,8 @@ export const en = {
   "home.emptyCreate": "Create a project to start drawing lines and testing them.",
   "home.emptyViewer": "Projects shared with you will show here.",
   "home.duplicated": "Made a copy: {name}",
+  "home.copying": "Copying {name}…",
+  "home.copyFailed": "Could not copy {name}: {reason}",
   "home.archivedNotice": "Archived {name}. Find it under Archived.",
   "home.deletedNotice": "Moved {name} to the bin.",
 

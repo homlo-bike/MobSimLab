@@ -81,6 +81,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
   const engine: RailEngine = {
     build: (doc, draft) => JSON.parse(c.build(JSON.stringify(doc), draft ?? 0)) as RailView,
     nearestTrack: ([lon, lat], maxM) => JSON.parse(d().nearest_track(lon, lat, maxM)),
+    nearestAbandoned: ([lon, lat], maxM) => JSON.parse(d().nearest_abandoned(lon, lat, maxM)),
     chainage: (track, [lon, lat]) => d().chainage(track, lon, lat),
     toLocal: ([olon, olat], [lon, lat]) => {
       const v = wasm.RailDesigner.to_local(olon, olat, lon, lat);
