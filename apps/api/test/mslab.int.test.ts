@@ -938,8 +938,14 @@ describe("mslab project files", () => {
     const failed = await outcome("bob", refused.body.job as string);
     expect(failed).toMatchObject({ state: "failed", statusCode: 404 });
 
-    // Downloaded in full, the file is removed.
-    expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${job}`)).status).toBe(404);
+    // Downloaded in full, the file is removed. The server lets go of it when the response has finished, which
+    // can be just after the client has read the last byte (CI, 2026-12-23), so this waits briefly for it.
+    let kept = 200;
+    for (let i = 0; i < 50 && kept !== 404; i++) {
+      kept = (await as("alice").get(`/api/projects/${source}/mslab/jobs/${job}`)).status;
+      if (kept !== 404) await new Promise((ok) => setTimeout(ok, 20));
+    }
+    expect(kept).toBe(404);
 
     // Two saves of the same project (two tabs) both go on.
     const first = (await start("alice")).body.job as string;
