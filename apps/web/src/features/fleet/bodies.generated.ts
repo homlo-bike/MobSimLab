@@ -10,7 +10,7 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "alstom_metropolis-sydney-6-car": {"cars": 6, "car_lengths_m": [20.25, 20.25, 20.25, 20.25, 20.25, 20.25]},
   "alstom_mp14-paris-8-car": {"cars": 8, "sections": [{"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15], "joint": "coupler"}, {"length": 15.0, "wheels": [2.85, 12.15]}]},
   "alstom_regiolis-b85000-6-car": {"cars": 6},
-  "bombardier_art-mark-ii-2-car": {"cars": 2, "car_lengths_m": [17.35, 17.35]},
+  "bombardier_art-mark-ii-2-car": {"cars": 2, "car_lengths_m": [17.35, 17.35], "sections": [{"length": 17.35, "wheels": [3.4, 13.95], "joint": "coupler"}, {"length": 17.35, "wheels": [3.4, 13.95]}]},
   "bombardier_flexity-berlin-gt8-08zr": {"cars": 7},
   "bombardier_flexity-outlook-toronto": {"cars": 5, "articulations": 4, "suspended_modules": 2},
   "bombardier_london-2009-stock-8-car": {"cars": 8},

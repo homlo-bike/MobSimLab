@@ -128,6 +128,29 @@ alstom-regiolis-b85000-6-car:
     result: approved
     date: "2026-12-22"
     rounds: 1
+bombardier-art-mark-ii-2-car:
+  file: vehicles/_schematics/bombardier_art-mark-ii-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the Mark II''s rounded cab end with a large raked windscreen, a window behind
+    the cab, three 2.0 m double doors per car side with a window between each pair and a narrow window at the inner
+    end, a gangway between the married pair, small-wheeled steerable bogies with the linear induction motor between
+    the wheelsets and a third-rail collector shoe on each bogie, and a flat roof with no pantograph, in the catalogue
+    livery (blue body, grey stripe; the real second-generation livery has a dark grey upper body over blue, which the
+    catalogue livery record does not have). Car lengths are from Wikipedia. No dimensioned drawing found; searched
+    Bombardier and TransLink pages and the trade press (the Innovia ART 200 EPD, barp.ca and buzzer.translink.ca
+    could not be opened from here). Estimates: door, window and bogie positions (bogie centres 3.4 m from the car
+    ends) and the wheel size are taken from side photos of cars 309 and 323.'
+  references:
+  - https://www.railpictures.net/photo/34493/
+  - https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+  - https://commons.wikimedia.org/wiki/File:Mark_II_Expo_Line_train,_March_2019.jpg
+  - https://commons.wikimedia.org/wiki/Category:Vancouver_SkyTrain_Mk_II
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 bombardier-flexity-berlin-gt8-08zr:
   file: vehicles/_schematics/bombardier_flexity-berlin-gt8-08zr.svg
   author: MobSimLab contributors

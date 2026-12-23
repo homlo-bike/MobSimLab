@@ -1564,6 +1564,22 @@ alstom-mp14-paris-8-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 bombardier-art-mark-ii-2-car:
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Two cars of 17.35 m (cited) forming a married pair. No dimensioned drawing was found; the two bogies of
+    each car are placed 3.4 m from the cab end and 3.4 m from the coupled end (10.55 m apart), estimated from side
+    photos of Mark II cars.
+  value:
+  - {length: 17.35, wheels: [3.4, 13.95], joint: coupler}
+  - {length: 17.35, wheels: [3.4, 13.95]}
+  source:
+    url: https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock
+    title: SkyTrain (Vancouver) rolling stock
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: supplySystems
   value:
   - third-rail-650v-dc
