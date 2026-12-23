@@ -1,9 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { OsmTools } from "../src/geodata/osm-tools";
+import { OsmTools, TOOL_NICE, cpuBudget, osm2pgsqlProcesses, runTool } from "../src/geodata/osm-tools";
 
 const hasOsmium = (() => {
   try {
@@ -108,5 +108,24 @@ describe.skipIf(!hasOsmium)("cutting one file to several polygon sets", () => {
     expect(opl(join(dir, "one-0.osm.pbf"))).not.toBe(opl(join(dir, "one-1.osm.pbf")));
     // The config file is removed after the run.
     expect(existsSync(config)).toBe(false);
+  });
+});
+
+describe("the tools' share of the CPU", () => {
+  it("runs a tool below the API's priority (Webtop, 23 Dec)", async () => {
+    // The child's own nice value, as `ps` reports it for itself.
+    const out = await runTool("sh", ["-c", "ps -o ni= -p $$"], { timeoutMs: 10_000 });
+    expect(Number(out.toString("utf8").trim())).toBe(TOOL_NICE);
+  });
+
+  it("leaves the API a core: osm2pgsql takes one fewer than the container's CPU limit", () => {
+    const cores = availableParallelism();
+    expect(cpuBudget("max 100000")).toBe(cores);
+    expect(cpuBudget(null)).toBe(cores);
+    expect(cpuBudget("100000 100000")).toBe(1);
+    expect(cpuBudget("50000 100000")).toBe(1);
+    expect(cpuBudget(`${cores * 200000} 100000`)).toBe(cores);
+    expect(osm2pgsqlProcesses(4)).toBe(3);
+    expect(osm2pgsqlProcesses(1)).toBe(1);
   });
 });

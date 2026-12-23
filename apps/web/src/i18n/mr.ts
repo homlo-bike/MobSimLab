@@ -36,6 +36,7 @@ import { otherProjectsMr } from "./other-projects/mr";
 import { storyMr } from "./story/mr";
 import { layoutMr } from "./layout/mr";
 import { simlabMr } from "./simlab/mr";
+import { replayVehicleMr } from "./replay-vehicle/mr";
 import { streetPhotosMr } from "./street-photos/mr";
 import { pluginAdminMr } from "./plugin-admin/mr";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const mr: Messages = {
   "home.emptyCreate": "मार्ग काढणे आणि त्यांची चाचणी सुरू करण्यासाठी एक प्रकल्प तयार करा.",
   "home.emptyViewer": "तुमच्यासोबत शेअर केलेले प्रकल्प इथे दिसतील.",
   "home.duplicated": "प्रत तयार केली: {name}",
+  "home.copying": "{name} ची प्रत तयार होत आहे…",
+  "home.copyFailed": "{name} ची प्रत तयार करता आली नाही: {reason}",
   "home.archivedNotice": "{name} संग्रहित केला. तो संग्रहित मध्ये शोधा.",
   "home.deletedNotice": "{name} कचरापेटीत हलवला.",
 
@@ -283,6 +286,9 @@ export const mr: Messages = {
   "project.publicNote": "सार्वजनिक प्रकल्प. नकाशा डेटा © OpenStreetMap योगदानकर्ते, ODbL.",
   "project.notFound": "प्रकल्प सापडला नाही",
   "project.notFoundHint": "तो हटवला गेला असेल, किंवा आता तुम्हाला त्याचा प्रवेश नसेल.",
+  "create.phone.title": "मोठी स्क्रीन हवी",
+  "create.phone.hint":
+    "फोनवर रेखाटन आणि संपादन उपलब्ध नाही. तयार करा वापरण्यासाठी हा प्रकल्प टॅबलेट किंवा संगणकावर उघडा.",
   "project.toHome": "प्रकल्पांकडे परत",
 
   "save.saved": "जतन झाले",
@@ -292,6 +298,8 @@ export const mr: Messages = {
   "session.staleToken":
     "हे पान उघडे असताना सर्व्हर पुन्हा सुरू झाल्याने तुमचे बदल आता जतन होत नाहीत. काम सुरू ठेवण्यासाठी पान पुन्हा लोड करा.",
   "session.reload": "पान पुन्हा लोड करा",
+  "update.ready": "हे पान उघडे असताना MobSimLab अद्ययावत झाले. नवीन आवृत्ती वापरण्यासाठी पान पुन्हा लोड करा.",
+  "update.later": "नंतर",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "तुम्ही {drawing} बदलत असताना {who} ने ते जतन केले. प्रकल्पाने कोणते ठेवावे?",
   "save.someone": "दुसऱ्या कोणी",
@@ -333,7 +341,7 @@ export const mr: Messages = {
   "create.noArea":
     "अजून अभ्यास क्षेत्र नाही. मार्ग काढण्यासाठी आणि प्रवाशांच्या अंदाजासाठी आधी OpenStreetMap वरून रस्ते आणि लोकसंख्या आयात करा.",
   "create.setArea": "GIS मध्ये क्षेत्र ठरवा",
-  "create.chooseFirst": "सुरू करण्यासाठी रस्ता मार्ग किंवा रेल्वे मार्ग निवडा.",
+  "create.chooseFirst": "सुरू करण्यासाठी काय काढायचे ते निवडा.",
   "create.readOnlyTitle": "फक्त पाहण्यासाठी",
   "create.readOnly": "तुम्ही हा प्रकल्प पाहू शकता पण बदलू शकत नाही. मालकाकडे संपादक प्रवेश मागा.",
 
@@ -673,6 +681,7 @@ export const mr: Messages = {
   ...storyMr,
   ...layoutMr,
   ...simlabMr,
+  ...replayVehicleMr,
   ...demandSimpleMr,
   ...scenariosUiMr,
   ...prefsPagesMr,

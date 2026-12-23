@@ -44,6 +44,7 @@ fn network() -> String {
         side: 1,
         direction,
         flip: false,
+        pin: None,
     };
     let station = |station: u32, end: u8| Anchor::Station {
         station,

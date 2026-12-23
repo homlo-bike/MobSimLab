@@ -1151,19 +1151,20 @@ export class GeodataService implements OnApplicationBootstrap {
     options: Record<string, unknown>,
   ): Promise<ImportRun> {
     // The polygons the import covers, for its jobs and for whether it still covers the area later.
-    options = { ...options, area: area.polygons };
+    const stored = { ...options, area: area.polygons };
     const run = await this.db.transaction().execute(async (tx) => {
       const { rows } = await sql<Row>`
         INSERT INTO geo.import (project_id, kind, method, bbox, buffer_km, options, requested_by)
         VALUES (${projectId}, ${kind}, ${method}, ${area.bbox}::double precision[], 0,
-                ${JSON.stringify(options)}::jsonb, ${actor.userId})
+                ${JSON.stringify(stored)}::jsonb, ${actor.userId})
         RETURNING *`.execute(tx);
       await this.projects.logProject(
         actor,
         projectId,
         `geodata.import.${kind}`,
         null,
-        { method, options },
+        // The polygons' count, not their corners: the audit record says what was asked, the import keeps where.
+        { method, options: { ...options, polygons: area.polygons.length } },
         tx,
       );
       return toRun(rows[0]!);

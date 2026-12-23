@@ -38,6 +38,9 @@ use rail_model::{Dir, End, Model, PieceId, RouteId, Step, TdsId};
 use rail_plan::{run_timing, BlockingParams, Plan, RunKind, RunTiming};
 use serde::{Deserialize, Serialize};
 
+#[path = "cosim.rs"]
+pub mod cosim;
+
 const G: f64 = 9.81;
 
 /// Kernel parameters (assumption library keys in brackets).
@@ -308,6 +311,8 @@ impl Path {
 #[derive(Clone, Debug)]
 struct RunInfo {
     plan_index: usize,
+    /// Index of its line in the planned lines.
+    line: usize,
     routes: Vec<RouteId>,
     /// Stops: (position, min dwell, planned arrival, planned departure).
     stops: Vec<(f64, f64, f64, f64)>,
@@ -342,6 +347,8 @@ struct Train {
     refused: Option<Msg>,
     /// Since when the train has stood while it should be running, s.
     still_since: f64,
+    /// Street-running stretches on its path and the street's report of its motion (co-simulation).
+    street: cosim::TrainStreet,
 }
 
 /// The kernel.
@@ -359,6 +366,8 @@ pub struct NetworkSim<'m> {
     events: Vec<NetEvent>,
     last_move: f64,
     names: Vec<String>,
+    /// Street-running stretches driven by the road simulation (co-simulation, ADR-0007).
+    street: cosim::Street,
 }
 
 fn opposite(e: End) -> End {
@@ -525,6 +534,7 @@ impl<'m> NetworkSim<'m> {
                 };
                 out.push(RunInfo {
                     plan_index: i,
+                    line: pr.line,
                     routes: pr.run.routes.clone(),
                     stops,
                     end_m,
@@ -613,6 +623,7 @@ impl<'m> NetworkSim<'m> {
                 last_eoa: s0,
                 refused: None,
                 still_since: 0.0,
+                street: Default::default(),
             });
         }
         // Planned order of locks per section.
@@ -676,6 +687,7 @@ impl<'m> NetworkSim<'m> {
             events: Vec::new(),
             last_move: 0.0,
             names,
+            street: Default::default(),
         })
     }
 
@@ -951,6 +963,8 @@ impl<'m> NetworkSim<'m> {
                 }
             }
         }
+        // A street the road simulation has no room on yet (co-simulation).
+        let mut eoa = cosim::entry_limit(self, ti, eoa);
         let mut limit = None;
         for &(lc, at) in &tr.path.crossings {
             let zone = self.m.level_crossings[lc].spec.rail_zone_m;
@@ -1005,6 +1019,7 @@ impl<'m> NetworkSim<'m> {
             self.crossings(ti);
             let before = self.trains[ti].s;
             self.drive(ti, dt)?;
+            cosim::after_drive(self, ti);
             let went = (self.trains[ti].s - before).abs() > 1e-6;
             moved |= went;
             let tr = &mut self.trains[ti];
@@ -1012,6 +1027,14 @@ impl<'m> NetworkSim<'m> {
                 waiting.push(tr.vehicle);
             } else {
                 tr.still_since = t;
+            }
+        }
+        // A tram that stands because of the road (co-simulation) waits for the road, not for another
+        // train: it is not stuck, and the network is not at a standstill while the road moves.
+        for tr in &mut self.trains {
+            if cosim::road_holds(tr) {
+                tr.still_since = t;
+                moved = true;
             }
         }
         // Trains that wait for each other while others still run are as stuck as a network
@@ -1223,12 +1246,15 @@ impl<'m> NetworkSim<'m> {
                 }
             }
             Status::Dwelling { until } => {
-                if t + 1e-9 < until {
+                // On the street the tram leaves when the road simulation moves it on.
+                let street = cosim::street_departs(&self.trains[ti]);
+                if street == Some(false) || (street.is_none() && t + 1e-9 < until) {
                     return Ok(());
                 }
+                let street_left = street == Some(true);
                 let (eoa, _, _) = self.authority(ti);
                 let tr = &self.trains[ti];
-                if eoa - tr.s < self.p.eoa_margin_m + 1.0 {
+                if eoa - tr.s < self.p.eoa_margin_m + 1.0 && !street_left {
                     return Ok(());
                 }
                 let pi = tr.runs[tr.k].plan_index;
@@ -1304,7 +1330,7 @@ impl<'m> NetworkSim<'m> {
         let m_eff = tr.params.mass_kg * tr.params.rotating_mass_factor;
         let resist = (tr.params.resistance(tr.v) + tr.params.mass_kg * G * grad) / m_eff;
         let mut a;
-        if tr.v > permitted + p.supervision_tol_mps {
+        if tr.v > permitted + p.supervision_tol_mps && !cosim::driven(tr) {
             a = -b * p.emergency_factor;
             self.events.push(NetEvent::Overspeed {
                 t,
@@ -1338,7 +1364,12 @@ impl<'m> NetworkSim<'m> {
             (tr.v + v_new) * 0.5 * dt
         };
         let mut v_new = v_new;
-        if tr.s + ds >= target - 0.01 && target >= tr.s - 1e-9 {
+        // On the street the road simulation moves the tram (co-simulation).
+        let driven = tr.street.driven.take();
+        if let Some(d) = driven {
+            let stop = (target_is_stop || target_is_end).then_some(target);
+            (ds, v_new) = cosim::driven_motion(&d, tr.s, stop, eoa);
+        } else if tr.s + ds >= target - 0.01 && target >= tr.s - 1e-9 {
             ds = (target - tr.s).max(0.0);
             v_new = if ds < 0.05 || a < 0.0 { 0.0 } else { v_new };
             if a < 0.0 || v_new == 0.0 {
@@ -1476,6 +1507,7 @@ impl<'m> NetworkSim<'m> {
         tr.body = tr.path.cover(m, tr.s - tr.params.length_m, tr.s);
         let pi = tr.runs[tr.k].plan_index;
         self.names[ti] = format!("run {pi}");
+        cosim::path_changed(self, ti);
     }
 
     /// Purpose: the storage track a standing train is wholly on, if any.

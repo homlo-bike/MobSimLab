@@ -73,10 +73,9 @@ export function useRailPicking({ map, lat, local, lastView, doc, view, draft, to
         const reach = 9 + (c.tracks === 2 ? 7 : 5) + 2;
         return Math.abs(p.x - pt.x) <= reach && Math.abs(p.y - pt.y) <= reach;
       });
-      const unique = found;
       underPointer.current = found.length;
       return pickConnection(
-        unique.map((c) => {
+        found.map((c) => {
           const p = map.project(c.lonlat);
           return { c, px: Math.hypot(p.x - pt.x, p.y - pt.y), at: local(c.lonlat) };
         }),

@@ -288,10 +288,10 @@ def test_full_simulation_runs_heat_days_on_the_capped_network() -> None:
 def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
     calls: list[Any] = []
 
-    def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
+    def ridership(rep: Any) -> tuple[str, dict[str, Any], None]:
         calls.append(rep)
         rep.report({"step": "skims"}, {})
-        return "done", {"totals": {"by_mode": {"transit": 1234.0}}, "lines": [{"id": "M1"}] * 50}
+        return "done", {"totals": {"by_mode": {"transit": 1234.0}}, "lines": [{"id": "M1"}] * 50}, None
 
     reporter = Reporter()
     parts: dict[str, bytes] = {}
@@ -315,8 +315,8 @@ def test_the_ridership_step_runs_first_and_keeps_the_riders() -> None:
 
 
 def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
-    def stopped(rep: Any) -> tuple[str, dict[str, Any]]:
-        return "stopped", {}
+    def stopped(rep: Any) -> tuple[str, dict[str, Any], None]:
+        return "stopped", {}, None
 
     outcome, paused = run_simulation(
         Factory(), "{}", settings(), Reporter(), lambda n, d: None, ridership=stopped
@@ -325,8 +325,8 @@ def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
     assert paused["steps_done"] == []
     assert paused["ridership"] is None
 
-    def done(rep: Any) -> tuple[str, dict[str, Any]]:
-        return "done", {"zones_count": 9}
+    def done(rep: Any) -> tuple[str, dict[str, Any], None]:
+        return "done", {"zones_count": 9}, None
 
     outcome, result = run_simulation(
         Factory(), "{}", settings(), Reporter(), lambda n, d: None, before=paused, ridership=done
@@ -343,7 +343,7 @@ def test_a_stopped_ridership_step_is_run_again_on_resume() -> None:
 
 
 def test_a_refused_demand_model_input_leaves_the_rest_of_the_simulation_to_run() -> None:
-    def refused(rep: Any) -> tuple[str, dict[str, Any]]:
+    def refused(rep: Any) -> tuple[str, dict[str, Any], None]:
         raise ValueError("zones: more than 5000")
 
     outcome, result = run_simulation(
@@ -355,14 +355,83 @@ def test_a_refused_demand_model_input_leaves_the_rest_of_the_simulation_to_run()
     assert len(result["steps_done"]) == len(result["steps"])
 
 
+CARS = {
+    "zones": [{"id": "a", "lonlat": [8.5, 47.3]}, {"id": "b", "lonlat": [8.6, 47.4]}],
+    "periods": [
+        {"from_s": 0, "to_s": 7 * 3600, "trips": [[0, 1, 10.0]]},
+        {"from_s": 7 * 3600, "to_s": 9 * 3600, "trips": [[0, 1, 120.0]]},
+        {"from_s": 9 * 3600, "to_s": 15 * 3600, "trips": [[1, 0, 40.0]]},
+        {"from_s": 22 * 3600, "to_s": 24 * 3600, "trips": [[1, 0, 5.0]]},
+    ],
+}
+
+
+def test_the_street_peaks_drive_the_ridership_steps_car_trips() -> None:
+    def ridership(rep: Any) -> tuple[str, dict[str, Any], dict[str, Any]]:
+        return "done", {"zones_count": 2}, CARS
+
+    road, parts = Road(), {}
+    outcome, result = run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: parts.__setitem__(name, data),
+        road,
+        {"lines": [], "traffic": {"seed": 1}},
+        ["tile"],
+        ridership=ridership,
+    )
+    assert outcome == "done"
+    # Only the periods that overlap a street peak or its warm-up half an hour before are kept, and saved for a
+    # resumed run.
+    wanted = {"zones": CARS["zones"], "periods": CARS["periods"][:2]}
+    assert road.calls[0][1]["traffic"] == {"seed": 1, "matrix": wanted}
+    assert json.loads(gzip.decompress(parts["ridership-cars"])) == wanted
+    assert "ridership-cars" in result["parts"]
+
+    # A run paused after the Ridership step reads them back for its street peaks.
+    paused = result | {"steps_done": ["ridership"], "road": {}}
+    again = Road()
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: None,
+        again,
+        {"lines": []},
+        ["tile"],
+        before=paused,
+        ridership=ridership,
+        load_part=lambda name: parts.get(name),
+    )
+    assert again.calls[0][1]["traffic"] == {"matrix": wanted}
+
+    # A matrix of the scenario's own stays.
+    own = Road()
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(),
+        Reporter(),
+        lambda name, data: None,
+        own,
+        {"lines": [], "traffic": {"matrix": {"demand_run_id": "x"}}},
+        ["tile"],
+        ridership=ridership,
+    )
+    assert own.calls[0][1]["traffic"] == {"matrix": {"demand_run_id": "x"}}
+
+
 def test_every_part_name_is_one_the_database_takes() -> None:
     """The database refuses a part whose name does not match its check (#819 saved ``ridership``)."""
     from mobsim_worker.jobs.simulation import PART_NAME, RIDERSHIP_PART
 
     road, parts = Road(), {}
 
-    def ridership(rep: Any) -> tuple[str, dict[str, Any]]:
-        return "done", {"zones_count": 1}
+    def ridership(rep: Any) -> tuple[str, dict[str, Any], dict[str, Any]]:
+        return "done", {"zones_count": 1}, CARS
 
     run_simulation(
         Factory(),
@@ -376,4 +445,84 @@ def test_every_part_name_is_one_the_database_takes() -> None:
         ridership=ridership,
     )
     assert RIDERSHIP_PART in parts
-    assert parts and all(PART_NAME.match(name) for name in parts), sorted(parts)
+    assert "ridership-cars" in parts
+    assert all(PART_NAME.match(name) for name in parts), sorted(parts)
+
+
+def test_the_street_peaks_trams_run_the_rail_steps_railway() -> None:
+    """A scenario's ``trams`` asks for this run's railway: its topology, its lines now and its settings."""
+    road = Road()
+    lines = {"now": '{"lines": [{"id": "T1", "dwell": "page"}]}'}
+    run_simulation(
+        Factory(),
+        '{"street_running": []}',
+        settings(max_capacity=False),
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [], "trams": {"from_rail": True}},
+        ["tile"],
+        rail_lines=lambda: lines["now"],
+    )
+    trams = road.calls[0][1]["trams"]
+    assert trams == {
+        "topology": '{"street_running": []}',
+        "lines": lines["now"],
+        "params": {"stability_runs": 1},
+    }
+
+
+def test_without_rail_the_street_peaks_have_no_trams() -> None:
+    road = Road()
+    run_simulation(
+        None,
+        None,
+        settings(max_capacity=False),
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [], "trams": {"from_rail": True}},
+        ["tile"],
+    )
+    assert "trams" not in road.calls[0][1]
+
+
+def line() -> dict[str, Any]:
+    """A ferry line between two piers 20 min apart, every 30 min."""
+    leg = [{"stop": 0, "run_s": 0, "dwell_s": 0}, {"stop": 1, "run_s": 1200, "dwell_s": 0}]
+    back = [{"stop": 1, "run_s": 0, "dwell_s": 0}, {"stop": 0, "run_s": 1200, "dwell_s": 0}]
+    return {
+        "name": "F1",
+        "headway_s": 1800,
+        "layover_s": 600,
+        "turn_s": 300,
+        "stops": [{"name": "A", "pier": 0}, {"name": "B", "pier": 1}],
+        "piers": [{"name": "A", "berths": 1}, {"name": "B", "berths": 1}],
+        "directions": [leg, back],
+    }
+
+
+def test_ferry_lines_run_in_every_period_of_a_full_simulation() -> None:
+    s = settings() | {"ferries": [line()]}
+    keys = [x["key"] for x in steps_of(s, has_rail=True, has_road=True)]
+    assert keys[-2:] == ["ferry:am", "ferry:pm"]
+    s["plan"]["periods"] = []
+    outcome, result = run_simulation(None, None, s, Reporter(), lambda n, d: None)
+    assert outcome == "done"
+    assert result["steps_done"] == ["ferry:am", "ferry:pm"]
+    assert result["ferry"]["am"]["lines"][0]["name"] == "F1"
+    assert result["ferry"]["am"]["lines"][0]["trips"] == 8
+    assert result["verdict"] is None
+
+
+def test_a_period_test_runs_its_ferry_lines_in_that_period() -> None:
+    s = settings() | {"scope": {"kind": "period", "from_s": 7 * 3600, "to_s": 8 * 3600}, "ferries": [line()]}
+    steps = steps_of(s, has_rail=False, has_road=False)
+    assert [x["key"] for x in steps] == ["ferry:test"]
+    outcome, result = run_simulation(None, None, s, Reporter(), lambda n, d: None)
+    assert outcome == "done"
+    assert result["ferry"]["test"]["lines"][0]["trips"] == 4
+
+
+def test_without_ferry_lines_there_is_no_ferry_step() -> None:
+    assert not [x for x in steps_of(settings() | {"ferries": []}, True, True) if x["kind"] == "ferry"]

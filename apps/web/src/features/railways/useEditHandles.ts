@@ -1,6 +1,6 @@
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useMemo, useRef } from "react";
-import { autoLeads, type LeadRule, type LocalConnection, update } from "./doc";
+import { autoLeads, leadRoom, type LeadRule, type LocalConnection, update } from "./doc";
 import {
   gripOffset,
   handleElement,
@@ -19,7 +19,6 @@ import {
   endTurnDeg,
   GRIP_OFFSET_M,
   sagittaOf,
-  stationEnds,
   stationLocal,
   taperRadius,
   withEnd,
@@ -116,8 +115,9 @@ export function useEditHandles({
               ((h.kind === "start" || h.kind === "end") && picked?.end === h.kind)),
         );
       const m = new Marker({ element: el, draggable: true, offset }).setLngLat(h.lonlat).addTo(map);
-      // A tap on an end grip switches the end; a drag sets the taper length instead.
-      let moved = false;
+      // A drag of an end grip sets the taper length. A tap does nothing: a press that moved under the map's click
+      // tolerance used to switch the end to the automatic taper, which sent the grip far ahead of the pointer, off
+      // the map at a long station (Homlo, 22 Dec 2026). Parallel or tapered is switched in the station panel.
       // The bend at the platform ends when a drag of the bend grip started, m.
       let bendFrom = 0;
       if ("station" in h && h.kind === "bend")
@@ -127,16 +127,6 @@ export function useEditHandles({
         });
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        if ("station" in h && "end" in h) {
-          if (moved) return;
-          const end = h.end;
-          setDoc(
-            (d) =>
-              d &&
-              update(d, "stations", h.station, (x) => withEnd(x, end, { taper: !stationEnds(x)[end].taper })),
-          );
-          return;
-        }
         if (!("track" in h)) return;
         if (h.kind === "pi" && h.index !== null) setSel({ id: h.track, pi: h.index });
         // A free end is the track's first or last point: picked like the others, for its level (Homlo).
@@ -213,7 +203,10 @@ export function useEditHandles({
             leadFrom(h, e, s.doc.origin) ?? connLocal(h.kind === "lead_start" ? t.start : (t.end ?? t.start));
           if (c) {
             const eased = "lead_from_m" in h ? (h.lead_from_m ?? 0) : 0;
-            const v = Math.max(5, eased + (at[0] - c.p[0]) * c.dir[0] + (at[1] - c.p[1]) * c.dir[1]);
+            const which = h.kind === "lead_start" ? "start" : "end";
+            const room = leadRoom(t, which, c, (a) => connLocal(a)?.p ?? null);
+            const asked = eased + (at[0] - c.p[0]) * c.dir[0] + (at[1] - c.p[1]) * c.dir[1];
+            const v = Math.max(5, room === null ? asked : Math.min(asked, eased + room));
             next = h.kind === "lead_start" ? { ...t, lead_start_m: v } : { ...t, lead_end_m: v };
           }
         } else if (h.kind === "end" || h.kind === "start") {
@@ -257,7 +250,6 @@ export function useEditHandles({
       };
       m.on("dragstart", () => {
         hold(true);
-        moved = true;
         if ("station" in h) {
           // From the built radius, which the engine may have clamped, so the drag starts where the grip is.
           const st = latest.current.doc?.stations.find((x) => x.id === h.station);
@@ -277,8 +269,6 @@ export function useEditHandles({
         cancelAnimationFrame(frame);
         apply(true);
         hold(false);
-        // The click that ends a drag is not a tap.
-        setTimeout(() => (moved = false), 0);
         if (dragging.current?.kind === "end") {
           dragging.current = null;
           showConnections(map, latest.current.tool === "track");

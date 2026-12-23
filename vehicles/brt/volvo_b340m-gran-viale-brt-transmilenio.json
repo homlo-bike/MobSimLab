@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7053-a2e4-1c142fa456ab",
+  "legacyId": "volvo-b340m-gran-viale-brt-transmilenio",
+  "name": "Volvo B340M Gran Viale BRT (TransMilenio articulated, Marcopolo/Superpolo body, left-side doors for median stations)",
+  "manufacturer": "Volvo",
+  "builder": "Volvo (body Marcopolo / Superpolo)",
+  "model": "B340M Gran Viale BRT",
+  "variant": "TransMilenio articulated, Marcopolo/Superpolo body, left-side doors for median stations",
+  "family": "B340M",
+  "manufacturerCountry": "Brazil",
+  "type": "brt-articulated-bus",
+  "mode": "brt",
+  "operators": [
+    "TransMilenio (Bogotá)"
+  ],
+  "length": {
+    "value": 18.28,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-marcopolo-gran-viale"
+    ]
+  },
+  "width": {
+    "value": 2.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "research-in-transpor-methodology-for-calculating-passenger-ca"
+    ]
+  },
+  "height": {
+    "value": 3.19,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-marcopolo-gran-viale"
+    ]
+  },
+  "floorHeight": {
+    "value": 900,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-marcopolo-gran-viale"
+    ],
+    "rationale": "Estimate: TransMilenio median stations have platforms about 0.9 m high for level boarding, and the buses' floors are built to match.",
+    "low": 850,
+    "central": 900,
+    "high": 950,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "articulations": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-marcopolo-gran-viale"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-marcopolo-gran-viale",
+        "volvo-buses-volvo-to-deliver-700-city-buses-to-bogot",
+        "research-in-transpor-methodology-for-calculating-passenger-ca"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.6,
+          "wheels": [
+            2.75,
+            8.7
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.08,
+          "wheels": [
+            5.2
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikimedia-commons-category-marcopolo-gran-viale"
+      ],
+      "rationale": "Estimate read off side photos against the 18.28 m length: front axle about 2.75 m behind the front, middle axle 5.95 m behind it, joint about 1.2 m behind the middle axle (0.6 m bellows), rear axle about 2.9 m from the rear."
+    }
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-marcopolo-gran-viale"
+    ],
+    "rationale": "Estimate: TransMilenio articulated buses have four double doors on the left (station) side, two on each section, as photos show; some later buses add right-side doors, not counted here.",
+    "low": 4,
+    "central": 4,
+    "high": 5,
+    "distribution": "triangular"
+  },
+  "seats": {
+    "value": 48,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "research-in-transpor-methodology-for-calculating-passenger-ca"
+    ]
+  },
+  "standingQuoted": {
+    "value": 112,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "research-in-transpor-methodology-for-calculating-passenger-ca"
+    ]
+  },
+  "standingArea": {
+    "value": 28.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "research-in-transpor-methodology-for-calculating-passenger-ca"
+    ],
+    "rationale": "112 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 18.7,
+    "central": 28.0,
+    "high": 37.3,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 160,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "volvo-buses-volvo-to-deliver-700-city-buses-to-bogot"
+    ]
+  },
+  "topSpeed": {
+    "value": 80,
+    "unit": "km/h",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-marcopolo-gran-viale"
+    ],
+    "rationale": "Estimate: Volvo publishes no top speed for the B340M; BRT articulated buses are usually governed to 70–90 km/h, and TransMilenio's trunk corridors are limited to 60 km/h.",
+    "low": 70,
+    "central": 80,
+    "high": 90,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "volvo-buses-volvo-to-deliver-700-city-buses-to-bogot"
+    ]
+  },
+  "livery": {
+    "operator": "TransMilenio",
+    "primary": "#C8102E",
+    "secondary": "#E6E7E8",
+    "windows": "#1A1A1A",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "en-wikipedia-org-transmilenio"
+    ],
+    "rationale": "approximation of TransMilenio red with a light grey roof band"
+  },
+  "wikipedia": {
+    "url": "https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/volvo_b340m-gran-viale-brt-transmilenio.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle, from the left (station) side, front to the left: TransMilenio buses board at median stations on their left. Distinguishing features: high floor (0.9 m) with four double doors that start at floor level with no steps, two on each section; Gran Viale front with the windscreen curving back into a roof dome over the destination display; long dark window band, grey roof band and TransMilenio red body; axles at about 2.75, 8.7 and 15.4 m from the front and bellows about 1.2 m behind the middle axle; side grille of the mid-mounted engine between the front axles; no air conditioning (as on the Bogota fleet), only low roof hatches, and an exhaust stack ahead of the joint. Length and height from Marcopolo; no dimensioned drawing found (searched Marcopolo, Volvo Buses, TransMilenio); axle, door and window positions are estimated from photos; the livery is approximate. No side photo of the TransMilenio articulated bus could be fetched: door positions, axle positions and windows were checked against the catalogue text only; the roof (no air conditioning) follows a photo of a rigid Viale BRT in TransMilenio livery.",
+    "references": [
+      "https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale",
+      "https://www.volvobuses.com/en/news/2018/nov/volvo-to-deliver-700-city-buses-to-bogota-colombia.html",
+      "https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale",
+      "https://commons.wikimedia.org/wiki/Category:Marcopolo_Viale_BRT",
+      "https://commons.wikimedia.org/wiki/File:M86_Aeropuerto_TM.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "High-floor articulated BRT bus for TransMilenio's median stations (platform about 0.9 m), doors on the left side only. Volvo B340M mid-engined chassis (12-litre diesel, 340 hp), Marcopolo Gran Viale BRT body, built by Superpolo in Colombia for the later orders. Width 2.6 m is TransMilenio's articulated vehicle (the paper); Marcopolo's generic Gran Viale is 2.50 m. Length and height are Marcopolo's for the articulated Gran Viale; the TransMilenio paper rounds the length to 18.5 m.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

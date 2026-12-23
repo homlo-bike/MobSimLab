@@ -8,6 +8,7 @@ import {
 } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { applyPatch, PatchError, parsePointer } from "../src/agents/json-patch";
+import { MAX_DRAWING_BYTES } from "../src/projects/drawings";
 import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 
@@ -86,6 +87,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     }),
   };
   const projectRuns = {
+    railwayPins: vi.fn<(a: unknown, id: string, railway: unknown) => Promise<unknown>>(async () => null),
     railwayEdit: vi.fn(async (_a: unknown, id: string, ask: { action: string }, base: number | null) => {
       known(id);
       // Base 3 or 4 against an open proposal at 5 whose project's own railway is at 4.
@@ -102,7 +104,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         });
       if (ask.action === "remove")
         throw new BadRequestException(
-          "the railway could not be changed: the railway has no station, track, switch or signal 99",
+          "the railway could not be changed: the railway has no station, track, switch, signal or changeover point 99",
         );
       return {
         version: 6,
@@ -416,6 +418,36 @@ describe("edit_project_data", () => {
     expect(base).toBe(7);
   });
 
+  it("saves a railway with its switches pinned where they are built, or as it is when that fails", async () => {
+    const { call, store, projectRuns } = await connect(["project:write"]);
+    // The bundle gives the railway back pinned (marked here by a name, as the mock has no switches).
+    projectRuns.railwayPins.mockImplementationOnce(async (_a, id, railway) => {
+      expect(id).toBe(PROJECT);
+      const doc = structuredClone(railway) as typeof RAILWAY;
+      expect(doc.stations[0]!.name).toBe("Main");
+      doc.stations[1]!.name = "Pinned";
+      return doc;
+    });
+    const r = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/stations/0/name", value: "Main" }],
+    });
+    expect(r.isError).toBe(false);
+    expect((store.railway!.doc as typeof RAILWAY).stations.map((x) => x.name)).toEqual(["Main", "Pinned"]);
+    // A build that fails does not stop the save.
+    projectRuns.railwayPins.mockRejectedValueOnce(new Error("the rail engine was not loaded"));
+    const again = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 8,
+      patch: [{ op: "replace", path: "/stations/0/name", value: "Again" }],
+    });
+    expect(again.isError).toBe(false);
+    expect((store.railway!.doc as typeof RAILWAY).stations.map((x) => x.name)).toEqual(["Again", "Pinned"]);
+  });
+
   it("saves a whole document for a part never saved", async () => {
     const { call, store } = await connect(["project:write"]);
     const r = await call("edit_project_data", {
@@ -555,6 +587,21 @@ describe("edit_project_data", () => {
     expect(outline.isError).toBe(true);
     expect(outline.text).toContain("does not fit its outline");
     expect(outline.text).toContain("tracks");
+    expect(projects.saveDrawing).not.toHaveBeenCalled();
+  });
+
+  it("refuses a document larger than a part may hold", async () => {
+    const { call, projects } = await connect(["project:write"]);
+    const big = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      doc: { ...RAILWAY, note: "x".repeat(MAX_DRAWING_BYTES) },
+    });
+    expect(big.isError).toBe(true);
+    expect(big.text).toMatch(
+      /^the railway document would be \d+ bytes, more than the 8388608 a part may hold$/,
+    );
     expect(projects.saveDrawing).not.toHaveBeenCalled();
   });
 
@@ -735,6 +782,67 @@ describe("street line tools", () => {
     expect(projectRuns.streetLineChange.mock.calls[1]![4]).toBe(false);
   });
 
+  it("pass every field of a line to the street line tool, and say what a saved line could not route", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    projectRuns.streetLineChange.mockResolvedValueOnce({
+      version: 4,
+      updatedAt: "2026-12-09T08:00:00.000Z",
+      line: { id: "l2", name: "Cross", mode: "brt", stops: 2 },
+      checks: [],
+      unrouted: { legs: 1, depotRuns: 0, straightM: 300 },
+    });
+    const saved = await call("add_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      name: "Cross",
+      mode: "brt",
+      color: "#112233",
+      points,
+      headway_min: 6,
+      off_peak_headway_min: 12,
+      first_departure_min: 300,
+      last_departure_min: 1410,
+      depot: "North",
+      scenarios: ["s2"],
+    });
+    expect(projectRuns.streetLineChange.mock.calls[0]![2]).toEqual({
+      action: "add",
+      name: "Cross",
+      mode: "brt",
+      color: "#112233",
+      points,
+      headwayMin: 6,
+      offPeakHeadwayMin: 12,
+      firstMin: 300,
+      lastMin: 1410,
+      depot: "North",
+      scenarios: ["s2"],
+    });
+    expect(saved.json).toMatchObject({ saved: true, version: 4, previous_version: 3, unrouted: { legs: 1 } });
+    expect(saved.json.warning).toContain("1 legs of this line could not be routed on the streets");
+    projectRuns.streetLineChange.mockResolvedValueOnce({
+      version: 3,
+      updatedAt: "2026-12-08T08:00:00.000Z",
+      line: null,
+      checks: [],
+      unrouted: null,
+    });
+    const tried = await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      dry_run: true,
+    });
+    expect(tried.json.note).toBe(
+      "Not saved: a dry run. The line routes on the streets as given; call again without dry_run (base_version from get_project) to save it.",
+    );
+    expect(tried.json.line).toBeUndefined();
+    const removed = await call("remove_street_line", { project_id: PROJECT, base_version: 3, line: "Ring" });
+    expect(removed.json.note).toBe(
+      "Removed. Everyone with the project open now sees the change; it is in the project's audit trail.",
+    );
+  });
+
   it("refuse a stale version, an unknown line and a line of one point", async () => {
     const { call } = await connect(["project:write"]);
     const stale = await call("add_street_line", { project_id: PROJECT, base_version: 2, points });
@@ -859,6 +967,22 @@ describe("project scenario tools", () => {
     });
     await call("check_railway", { project_id: PROJECT, scenario: "s2" });
     expect((projectRuns.railwayChecks.mock.calls[0] as unknown[])[2]).toBe("s2");
+    expect((projectRuns.railwayChecks.mock.calls[0] as unknown[])[3]).toBeUndefined();
+    // Findings asked for in pieces or filtered go to the check as one ask.
+    await call("check_railway", {
+      project_id: PROJECT,
+      parts: ["findings"],
+      findings_from: 60,
+      findings_count: 1000,
+      elements: [1226],
+      severity: ["error"],
+    });
+    expect((projectRuns.railwayChecks.mock.calls[1] as unknown[])[3]).toEqual({
+      from: 60,
+      count: 1000,
+      elements: [1226],
+      severity: ["error"],
+    });
     await call("publish_rail_timetable", { project_id: PROJECT, base_version: 5, scenario: "s2" });
     expect((projectRuns.railwayPublish.mock.calls[0] as unknown[])[3]).toBe("s2");
   });
@@ -1004,7 +1128,7 @@ describe("railway tools", () => {
     );
     const gone = await call("remove_rail_element", { project_id: PROJECT, base_version: 5, id: 99 });
     expect(gone.isError).toBe(true);
-    expect(gone.text).toContain("no station, track, switch or signal 99");
+    expect(gone.text).toContain("no station, track, switch, signal or changeover point 99");
     const bad = await call("add_rail_track", {
       project_id: PROJECT,
       base_version: 5,
@@ -1057,6 +1181,26 @@ describe("railway tools", () => {
       ],
       ["withdraw_rail_finding", { finding: accept }, { action: "withdraw_finding", finding: accept }],
       [
+        "accept_rail_findings",
+        { findings: [{ ...accept, reason: "speed section km 1.2-1.9: 60 km/h" }] },
+        { action: "accept_findings", findings: [{ ...accept, reason: "speed section km 1.2-1.9: 60 km/h" }] },
+      ],
+      [
+        "add_rail_changeover",
+        { near: [36.3, 33.48], name: "Hauran link", modes: ["light_rail", "regional_rail"] },
+        {
+          action: "add_changeover",
+          near: [36.3, 33.48],
+          name: "Hauran link",
+          modes: ["light_rail", "regional_rail"],
+        },
+      ],
+      [
+        "change_rail_changeover",
+        { changeover: 12, vehicles: [] },
+        { action: "change_changeover", changeover: 12, vehicles: [] },
+      ],
+      [
         "add_rail_track",
         { from: { switch: 7, leg: 1 }, to: { lonlat: [36.3, 33.47] } },
         { action: "add_track", from: { switch: 7, leg: 1 }, to: { lonlat: [36.3, 33.47] } },
@@ -1091,6 +1235,13 @@ describe("railway tools", () => {
       reason: "x",
     });
     expect(bad.isError).toBe(true);
+    // Each of many findings needs its reason; nothing goes to the railway tool without one.
+    const calls = projectRuns.railwayEdit.mock.calls.length;
+    const noReason = await call("accept_rail_findings", { ...base, findings: [accept] });
+    expect(noReason.isError).toBe(true);
+    const none = await call("accept_rail_findings", { ...base, findings: [] });
+    expect(none.isError).toBe(true);
+    expect(projectRuns.railwayEdit.mock.calls.length).toBe(calls);
   });
 
   it("publish the timetable from the railway version the agent read", async () => {

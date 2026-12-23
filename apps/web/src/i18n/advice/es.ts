@@ -80,4 +80,7 @@ export const adviceEs = {
   "advice.road.spot.junction": "Detenidos en {place}: {min} min perdidos en total ({lines})",
   "advice.road.spot.junctionFix":
     "Los vehículos se quedan dentro de este cruce, esperando para girar o a que se libere la salida. Ayuda un carril propio hasta el cruce, o una fase de giro separada en sus semáforos.",
+  "advice.road.spot.level_crossing": "Esperando trenes en {place}: {min} min perdidos en total ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Las líneas esperan aquí mientras las barreras están bajadas por los trenes. Un puente o paso inferior para la calle o el ferrocarril, o una ruta por otra calle, evita la espera.",
 } satisfies AdviceMessages;

@@ -36,6 +36,7 @@ import { otherProjectsKk } from "./other-projects/kk";
 import { storyKk } from "./story/kk";
 import { layoutKk } from "./layout/kk";
 import { simlabKk } from "./simlab/kk";
+import { replayVehicleKk } from "./replay-vehicle/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const kk: Messages = {
   "home.emptyCreate": "Бағыттар салып, оларды сынауды бастау үшін жоба жасаңыз.",
   "home.emptyViewer": "Сізге ортақ жобалар осында көрінеді.",
   "home.duplicated": "Көшірме жасалды: {name}",
+  "home.copying": "{name} көшірілуде…",
+  "home.copyFailed": "{name} көшірілмеді: {reason}",
   "home.archivedNotice": "{name} мұрағатталды. Оны Мұрағатталған бөлімінен табыңыз.",
   "home.deletedNotice": "{name} себетке жылжытылды.",
 
@@ -283,6 +286,9 @@ export const kk: Messages = {
   "project.publicNote": "Жария жоба. Карта деректері © OpenStreetMap қатысушылары, ODbL.",
   "project.notFound": "Жоба табылмады",
   "project.notFoundHint": "Ол жойылған немесе сізде енді қолжетімділік жоқ болуы мүмкін.",
+  "create.phone.title": "Үлкенірек экран қажет",
+  "create.phone.hint":
+    "Телефондарда сызу және өңдеу қолжетімсіз. «Жасау» құралын пайдалану үшін бұл жобаны планшетте немесе компьютерде ашыңыз.",
   "project.toHome": "Жобаларға оралу",
 
   "save.saved": "Сақталды",
@@ -292,6 +298,9 @@ export const kk: Messages = {
   "session.staleToken":
     "Бұл бет ашық тұрғанда сервер қайта іске қосылғандықтан, өзгерістеріңіз енді сақталмайды. Жұмысты жалғастыру үшін бетті қайта жүктеңіз.",
   "session.reload": "Бетті қайта жүктеу",
+  "update.ready":
+    "Бұл бет ашық тұрғанда MobSimLab жаңартылды. Жаңа нұсқаны пайдалану үшін бетті қайта жүктеңіз.",
+  "update.later": "Кейінірек",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "Сіз {drawing} өзгертіп жатқанда {who} оны сақтады. Жобада қайсысы қалсын?",
   "save.someone": "Басқа біреу",
@@ -333,7 +342,7 @@ export const kk: Messages = {
   "create.noArea":
     "Әзірге зерттеу аумағы жоқ. Бағыт құру мен жолаушыларды бағалау үшін алдымен OpenStreetMap-тан көшелер мен халықты импорттаңыз.",
   "create.setArea": "GIS-те аумақты белгілеу",
-  "create.chooseFirst": "Бастау үшін көше немесе рельсті бағытты таңдаңыз.",
+  "create.chooseFirst": "Бастау үшін не сызатыныңызды таңдаңыз.",
   "create.readOnlyTitle": "Тек көру",
   "create.readOnly": "Бұл жобаны көре аласыз, бірақ өзгерте алмайсыз. Иесінен редактор құқығын сұраңыз.",
 
@@ -678,6 +687,7 @@ export const kk: Messages = {
   ...storyKk,
   ...layoutKk,
   ...simlabKk,
+  ...replayVehicleKk,
   ...demandSimpleKk,
   ...scenariosUiKk,
   ...prefsPagesKk,

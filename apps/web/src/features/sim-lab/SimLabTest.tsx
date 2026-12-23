@@ -4,7 +4,7 @@
  * with Pause and Stop, the project's saved simulations, and the panel of a saved simulation with its results and
  * the replay of any time of any day of the simulation years.
  */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLiveChange } from "../../collab/live";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
@@ -41,6 +41,8 @@ import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { ReplayPlayer } from "../road-sim/ReplayPlayer";
+import { ReplayRiders } from "../road-sim/replayRiders";
+import { forDayType, useReplayRidersSource } from "./replayRidersSource";
 import { ParquetDownload, Results as RoadResults } from "../road-sim/RoadResults";
 import { analysedDepots, buildScenario } from "../road-sim/scenario";
 import type { Replay, RoadScenario } from "../road-sim/types";
@@ -50,6 +52,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
+import { useReportChecks } from "../../shell/checks";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
 import {
   calendarFrom,
@@ -65,15 +68,30 @@ import {
   type SimProgress,
   type SimRidership,
   type SimStep,
+  type RunTag,
   type Simulation,
   type SimulationDetail,
   type SimulationSettings,
   type SimulationsApi,
 } from "./api";
-import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoads } from "./archive";
+import { CommentBadge, ObjectComments } from "../comments/Comments";
+import type { CommentObjectType } from "../comments/api";
+import { useCommentFocus } from "../comments/focus";
+import { type ScenariosState, useScenariosState } from "../scenarios/useScenarios";
+import {
+  type ArchiveInputs,
+  archiveSimulation,
+  type DwellPlan,
+  simulationDwellPlan,
+  simulationDwells,
+  simulationLoads,
+} from "./archive";
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
+import { FerryResults } from "./FerryResults";
+import { ferryRunLines } from "./ferries";
+import type { SavedPluginLine } from "../../kits/saved";
 import type { ResultsApi } from "../../projects/results";
 
 /** How often a run under way is asked for while the live connection pings each change, ms. */
@@ -112,6 +130,23 @@ const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
 const NO_CORRIDORS: readonly SignalCorridor[] = [];
+const NO_PLUGIN_LINES: Readonly<Record<string, SavedPluginLine>> = {};
+/** The comments a run's page takes up when one is chosen in the console or the bell. */
+const RUN_COMMENTS: readonly CommentObjectType[] = ["simulation-run"];
+
+/** Purpose: the tag a new simulation keeps: the scenario shown under Map layers; null outside a project. */
+export function scenarioTag(scenarios: ScenariosState | null): RunTag | null {
+  const s = scenarios?.list.find((x) => x.id === scenarios.shown);
+  return s ? { id: s.id, name: s.name } : null;
+}
+
+/**
+ * Purpose: whether the map can show a run's scenario: the run has a tag and its scenario is still in the
+ * project's list and not archived. Runs from before tags (no tag) have nothing to show.
+ */
+export function tagShowable(scenarios: ScenariosState | null, tag: RunTag | null | undefined): boolean {
+  return !!tag && !!scenarios?.list.some((x) => x.id === tag.id && !x.archived);
+}
 const message = (e: unknown) => engineErrorText(e);
 const span = (w: { from_s: number; to_s: number }) => `${clock(w.from_s)}–${clock(w.to_s)}`;
 
@@ -138,6 +173,8 @@ interface Props {
   currency: string | null;
   onOpenPreferences?: () => void;
   streetLines?: readonly SavedStreetLine[];
+  /** The plugin tools' lines by key (the tools that are on): the ferry lines among them run too. */
+  pluginLines?: Readonly<Record<string, SavedPluginLine>>;
   depots?: readonly SavedDepot[];
   setups?: readonly StreetSetup[];
   junctions?: readonly JunctionSetup[];
@@ -171,6 +208,7 @@ export function SimLabTest({
   currency,
   onOpenPreferences,
   streetLines = NO_LINES,
+  pluginLines = NO_PLUGIN_LINES,
   depots = NO_DEPOTS,
   setups = NO_SETUPS,
   junctions = NO_JUNCTIONS,
@@ -187,6 +225,7 @@ export function SimLabTest({
 }: Props) {
   const { t, language } = useI18n();
   const id = useId();
+  const scenarios = useScenariosState();
   const prefs = preferences?.values;
   const years = simulationYearsFrom(preferences, today);
   const [scope, setScope] = useState<"full" | "period">("full");
@@ -204,6 +243,11 @@ export function SimLabTest({
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cannotRun, setCannotRun] = useState<string[]>([]);
+  // The drawing's errors when it refused to run: listed here and put in the Checks list, which has the railway's
+  // only once the railway tool has run in the page (it said "0 errors" while this refused, SIM-1).
+  const [drawnErrors, setDrawnErrors] = useState<string[]>([]);
+  const reportChecks = useReportChecks();
+  const engineText = useEngineText();
   const iso = today.toISOString().slice(0, 10);
   const plan = useCalendarPlan({
     railway,
@@ -218,7 +262,8 @@ export function SimLabTest({
     to: iso,
     loadRail,
   });
-  const hasLines = (railway?.lines?.length ?? 0) > 0 || streetLines.length > 0;
+  const ferries = useMemo(() => ferryRunLines(pluginLines, prefs), [pluginLines, prefs]);
+  const hasLines = (railway?.lines?.length ?? 0) > 0 || streetLines.length > 0 || ferries.length > 0;
 
   useEffect(() => {
     if (!api) return;
@@ -338,7 +383,10 @@ export function SimLabTest({
   };
 
   /** Purpose: the street lines of the street peaks, or null without street lines or the check. */
-  const roadScenario = async (): Promise<RoadScenario | null> => {
+  const roadScenario = async (
+    railTopology?: string | null,
+    railLines?: string | null,
+  ): Promise<RoadScenario | null> => {
     if (!checks.street_peaks || !streetLines.length) return null;
     const w = scope === "full" ? STREET_PEAKS[0] : periodWindow();
     const second = scope === "full" ? { from: STREET_PEAKS[1].from_s, to: STREET_PEAKS[1].to_s } : undefined;
@@ -357,6 +405,10 @@ export function SimLabTest({
       warmup: ROAD_WARMUP_S,
       ...(second ? { second } : {}),
       engine,
+      railTopology,
+      railLines,
+      // The simulation sends the railway once: its street peaks' trams use it, with its dwells.
+      tramsFromRail: true,
     });
     return built.scenario.lines.length ? built.scenario : null;
   };
@@ -365,13 +417,26 @@ export function SimLabTest({
     if (!api || !hasLines) return;
     setError(null);
     setCannotRun([]);
+    setDrawnErrors([]);
     try {
       const input = await plan.prepare(buildDrawn, () => setStatus(t("calrun.building")));
-      if (input === "errors") {
+      if ("errors" in input) {
         setError(t("capacity.drawn.errors"));
+        const texts = input.errors.map((i) => engineText(i));
+        setDrawnErrors(texts);
+        // Without their design rule: the project's check settings must not hide or soften an error that stops the
+        // build, or Checks would again say "0 errors" while the run refuses.
+        reportChecks(
+          "rail",
+          t("checks.railway"),
+          texts.map((text) => ({ severity: "error" as const, text })),
+        );
         return;
       }
+      // Built without errors: errors reported by an earlier run, or left from the railway tool, are gone.
+      if (input.railBuilt) reportChecks("rail", t("checks.railway"), []);
       setCannotRun(input.cannotRun);
+      let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
       // the system test: worked out for the period run, or the morning peak of a full simulation.
       if (checks.ridership && input.network) {
@@ -379,8 +444,12 @@ export function SimLabTest({
         const w = scope === "full" ? { from_s: PERIODS[0].from, to_s: PERIODS[0].to } : periodWindow();
         const dwells = await simulationDwells(riders, w).catch(() => ({}));
         input.network = { ...input.network, lines: withStopDwells(input.network.lines, dwells) };
+        // The server works them out again from the simulation's own riders once its Ridership step has run.
+        dwellPlan = await simulationDwellPlan(riders, w).catch(() => null);
       }
-      const scenario = await roadScenario();
+      // The trains close the streets at the railway's level crossings in the road run too, and its trams run
+      // among the cars where the track runs along a street.
+      const scenario = await roadScenario(input.topology, input.network?.lines ?? null);
       setStatus(t("calrun.sending"));
       const settings: SimulationSettings = {
         scope: scope === "full" ? { kind: "full" } : { kind: "period", ...periodWindow() },
@@ -388,6 +457,7 @@ export function SimLabTest({
         periods: PERIODS.map((p) => ({ id: p.id, from_s: p.from, to_s: p.to })),
         street_peaks: scope === "full" ? STREET_PEAKS.map((p) => ({ ...p })) : [],
         road: { warmup_s: ROAD_WARMUP_S, seed: 1 },
+        ...(ferries.length ? { ferries } : {}),
       };
       const r = await api.start({
         network: input.network,
@@ -395,6 +465,8 @@ export function SimLabTest({
         plan: checks.ridership ? input.plan : withoutPassengers(input.plan),
         simulation: settings,
         scenario,
+        tag: scenarioTag(scenarios),
+        ...(dwellPlan ? { dwellPlan } : {}),
       });
       setFollowed(r);
       took(r);
@@ -404,6 +476,29 @@ export function SimLabTest({
       setStatus(null);
     }
   };
+
+  // Replaying a run shows its scenario on the map: the scenario layer switches to the run's tag when the run opens.
+  const scenariosRef = useRef(scenarios);
+  scenariosRef.current = scenarios;
+  const openRun = useCallback(
+    (runId: string) =>
+      api?.get(runId).then(
+        (x) => {
+          setOpen(x);
+          const sc = scenariosRef.current;
+          if (sc && x.tag && tagShowable(sc, x.tag)) sc.choose(x.tag.id);
+        },
+        (e: unknown) => setError(message(e)),
+      ),
+    [api],
+  );
+  // A run's comment chosen in the console or the bell opens the run.
+  const { focus: commentFocus, done: commentDone } = useCommentFocus(RUN_COMMENTS);
+  useEffect(() => {
+    if (!commentFocus || !api) return;
+    const n = commentFocus.n;
+    void Promise.resolve(openRun(commentFocus.id)).finally(() => commentDone(n));
+  }, [commentFocus, api, openRun, commentDone]);
 
   /** Purpose: the depot slot of each street line vehicle; none when the depot engine cannot load. */
   const parkingNow = async () => {
@@ -449,6 +544,7 @@ export function SimLabTest({
           canRun={canRun}
           map={map}
           title={label(open)}
+          tagHidden={!!open.tag && !tagShowable(scenarios, open.tag)}
           statusText={statusText(open)}
           railway={railway}
           preferences={preferences}
@@ -546,6 +642,13 @@ export function SimLabTest({
             </div>
           )}
           {api && !canRun && <p className="text-sm text-slate-600">{t("calrun.viewer")}</p>}
+          {drawnErrors.length > 0 && (
+            <ul data-testid="drawn-errors" className="list-disc ps-5 text-sm text-red-800">
+              {drawnErrors.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
+          )}
           {cannotRun.length > 0 && (
             <ul data-testid="cannot-run" className="list-disc ps-5 text-sm text-amber-900">
               {cannotRun.map((n, i) => (
@@ -566,14 +669,19 @@ export function SimLabTest({
                   viewingId={undefined}
                   tone={STATUS_TONE}
                   when={when}
-                  title={label}
+                  title={(r) => (
+                    <>
+                      {label(r)}
+                      {r.tag && (
+                        <span className="bidi-name block text-xs font-normal text-slate-600">
+                          {t("simlab.tag", { name: r.tag.name })}
+                        </span>
+                      )}
+                    </>
+                  )}
+                  badge={(r) => <CommentBadge type="simulation-run" id={r.id} />}
                   statusText={statusText}
-                  open={(r) =>
-                    void api.get(r.id).then(
-                      (x) => setOpen(x),
-                      (e: unknown) => setError(message(e)),
-                    )
-                  }
+                  open={(r) => void openRun(r.id)}
                 />
               )}
             </section>
@@ -601,7 +709,9 @@ function useStepName() {
           ? t("simlab.step.movement", { day: dayLabel((step.day_type ?? "weekday") as DayTypeId) })
           : step.kind === "capacity"
             ? t("simlab.step.capacity", { period: windowLabel(step.period, step) })
-            : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
+            : step.kind === "ferry"
+              ? t("simlab.step.ferry", { period: windowLabel(step.period, step) })
+              : t("simlab.step.road", { peak: windowLabel(step.peak, step) });
 }
 
 /** Purpose: what the Ridership step found, in one line: the day's trips and how many go by public transport. */
@@ -711,6 +821,7 @@ function SimulationPanel({
   canRun,
   map,
   title,
+  tagHidden,
   statusText,
   railway,
   preferences,
@@ -729,6 +840,8 @@ function SimulationPanel({
   canRun: boolean;
   map: MapLibreMap | null;
   title: string;
+  /** The run has a tag whose scenario was archived or deleted, so the map could not switch to it. */
+  tagHidden: boolean;
   statusText: string;
   railway: Network | null;
   preferences: PreferencesDoc | null;
@@ -791,6 +904,8 @@ function SimulationPanel({
   ]);
   // The period whose crowding shows on the map: the first with loads, until the user picks another or none.
   const [crowdKey, setCrowdKey] = useState<string | null | undefined>(undefined);
+  // The riders on board and the stations' passengers in the replays' pop-ups, worked out as the loads above are.
+  const replayRiders = useReplayRidersSource(sim, riders, preferences);
   const shownCrowd = crowdKey === undefined ? (Object.keys(periodLoads)[0] ?? null) : crowdKey;
   // One loader per street peak, so the player does not load the replay again each time the page draws (O30).
   const loaders = useRef(new Map<string, () => Promise<Replay>>());
@@ -826,6 +941,9 @@ function SimulationPanel({
           <h2 id={`${id}-title`} className="text-base font-semibold">
             {title}
           </h2>
+          {sim.tag && (
+            <p className="bidi-name text-sm text-slate-700">{t("simlab.tag", { name: sim.tag.name })}</p>
+          )}
           <span className={`tag mt-1 border ${STATUS_TONE[sim.status] ?? ""}`}>{statusText}</span>
         </div>
         <span className="flex shrink-0 gap-1">
@@ -892,6 +1010,11 @@ function SimulationPanel({
           </span>
         </div>
       )}
+      {sim.tag && tagHidden && (
+        <p role="status" className="bidi-name text-sm text-amber-900">
+          {t("simlab.tagHidden", { name: sim.tag.name })}
+        </p>
+      )}
       {sim.status === "paused" && canRun && (
         <button
           type="button"
@@ -926,17 +1049,19 @@ function SimulationPanel({
         <p className="text-sm text-slate-600">{t("simlab.ridership.note", { note: r.ridership_note })}</p>
       )}
       {r?.parts.some((p) => p.startsWith("movement-")) && (
-        <MovementReplay
-          sim={sim}
-          api={api}
-          map={map}
-          railway={railway}
-          preferences={preferences}
-          streetLines={streetLines}
-          buildDrawn={buildDrawn}
-          today={today}
-          parking={parking}
-        />
+        <ReplayRiders.Provider value={replayRiders}>
+          <MovementReplay
+            sim={sim}
+            api={api}
+            map={map}
+            railway={railway}
+            preferences={preferences}
+            streetLines={streetLines}
+            buildDrawn={buildDrawn}
+            today={today}
+            parking={parking}
+          />
+        </ReplayRiders.Provider>
       )}
       {r?.calendar && (
         <CalendarResults
@@ -980,15 +1105,24 @@ function SimulationPanel({
             />
           )}
           {r?.parts.includes(`road-${peak}`) && (
-            <ReplayPlayer
-              load={peakLoader(peak)}
-              map={map}
-              visuals={vehicleVisualsFrom({ values: {}, visuals: preferences?.visuals })}
-              title={t("simlab.replay")}
-            />
+            <ReplayRiders.Provider value={replayRiders}>
+              <ReplayPlayer
+                load={peakLoader(peak)}
+                map={map}
+                visuals={vehicleVisualsFrom({ values: {}, visuals: preferences?.visuals })}
+                title={t("simlab.replay")}
+              />
+            </ReplayRiders.Provider>
           )}
         </section>
       ))}
+      {Object.entries(r?.ferry ?? {}).map(([key, found]) => (
+        <section key={`ferry-${key}`} className="space-y-2">
+          <h3 className="caps">{stepName(stepOf(`ferry:${key}`) ?? { key, kind: "ferry", period: key })}</h3>
+          <FerryResults result={found} />
+        </section>
+      ))}
+      <ObjectComments type="simulation-run" id={sim.id} />
     </section>
   );
 }
@@ -1076,6 +1210,12 @@ function MovementReplay({
     return dayTypeOf(day, cal, holidaysFor(cal, year));
   }, [test, day, cal]);
   const part = dayType && parts.includes(`movement-${dayType}`) ? `movement-${dayType}` : null;
+  // The replay's riders are the day type's share of a weekday's.
+  const allRiders = useContext(ReplayRiders);
+  const dayRiders = useMemo(
+    () => forDayType(allRiders, dayType, preferences),
+    [allRiders, dayType, preferences],
+  );
   const [hh, mm] = time.split(":").map(Number);
   const at = Number.isFinite(hh) && Number.isFinite(mm) ? hh! * H + mm! * 60 : undefined;
   const visuals = useMemo(
@@ -1169,11 +1309,13 @@ function MovementReplay({
       </div>
       <ReplayChecks problems={part ? problems : []} map={map} />
       {part && (
-        <ReplayPlayer key={`${part}-${at ?? ""}`} load={load} map={map} visuals={visuals} startAt={at}>
-          {stopped && (
-            <p className="text-xs text-amber-900">{t("capacity.replay.stopped", { why: tx(stopped) })}</p>
-          )}
-        </ReplayPlayer>
+        <ReplayRiders.Provider value={dayRiders}>
+          <ReplayPlayer key={`${part}-${at ?? ""}`} load={load} map={map} visuals={visuals} startAt={at}>
+            {stopped && (
+              <p className="text-xs text-amber-900">{t("capacity.replay.stopped", { why: tx(stopped) })}</p>
+            )}
+          </ReplayPlayer>
+        </ReplayRiders.Provider>
       )}
     </section>
   );

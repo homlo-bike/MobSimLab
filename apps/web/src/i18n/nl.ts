@@ -36,6 +36,7 @@ import { otherProjectsNl } from "./other-projects/nl";
 import { storyNl } from "./story/nl";
 import { layoutNl } from "./layout/nl";
 import { simlabNl } from "./simlab/nl";
+import { replayVehicleNl } from "./replay-vehicle/nl";
 import { streetPhotosNl } from "./street-photos/nl";
 import { pluginAdminNl } from "./plugin-admin/nl";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const nl: Messages = {
   "home.emptyCreate": "Maak een project om lijnen te tekenen en te testen.",
   "home.emptyViewer": "Projecten die met je gedeeld worden, verschijnen hier.",
   "home.duplicated": "Kopie gemaakt: {name}",
+  "home.copying": "{name} wordt gekopieerd…",
+  "home.copyFailed": "{name} kon niet worden gekopieerd: {reason}",
   "home.archivedNotice": "{name} gearchiveerd. Je vindt het onder Gearchiveerd.",
   "home.deletedNotice": "{name} naar de prullenbak verplaatst.",
 
@@ -286,6 +289,9 @@ export const nl: Messages = {
   "project.publicNote": "Openbaar project. Kaartgegevens © OpenStreetMap-bijdragers, ODbL.",
   "project.notFound": "Project niet gevonden",
   "project.notFoundHint": "Het is misschien verwijderd, of je hebt geen toegang meer.",
+  "create.phone.title": "Groter scherm nodig",
+  "create.phone.hint":
+    "Tekenen en bewerken zijn niet beschikbaar op telefoons. Open dit project op een tablet of computer om Maken te gebruiken.",
   "project.toHome": "Terug naar projecten",
 
   "save.saved": "Opgeslagen",
@@ -295,6 +301,9 @@ export const nl: Messages = {
   "session.staleToken":
     "Uw wijzigingen worden niet meer opgeslagen, omdat de server opnieuw is gestart terwijl deze pagina open was. Laad de pagina opnieuw om verder te werken.",
   "session.reload": "Pagina opnieuw laden",
+  "update.ready":
+    "MobSimLab is bijgewerkt terwijl deze pagina open was. Laad de pagina opnieuw om de nieuwe versie te gebruiken.",
+  "update.later": "Later",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} heeft {drawing} opgeslagen terwijl jij het aanpaste. Welke versie moet het project houden?",
@@ -337,7 +346,7 @@ export const nl: Messages = {
   "create.noArea":
     "Nog geen studiegebied. Importeer eerst straten en bevolking uit OpenStreetMap voor routes en reizigersschattingen.",
   "create.setArea": "Gebied instellen in GIS",
-  "create.chooseFirst": "Kies een wegroute of een spoorroute om te beginnen.",
+  "create.chooseFirst": "Kies wat u wilt tekenen om te beginnen.",
   "create.readOnlyTitle": "Alleen bekijken",
   "create.readOnly": "Je kunt dit project bekijken maar niet wijzigen. Vraag de eigenaar om bewerkrechten.",
 
@@ -684,6 +693,7 @@ export const nl: Messages = {
   ...storyNl,
   ...layoutNl,
   ...simlabNl,
+  ...replayVehicleNl,
   ...demandSimpleNl,
   ...scenariosUiNl,
   ...prefsPagesNl,

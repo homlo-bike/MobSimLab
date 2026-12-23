@@ -69,6 +69,16 @@
       "sources": [
         "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
       ]
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-stadler-citylink-german-wikipedia-floor"
+      ],
+      "rationale": "No operator figure found; the article states that all Citylink versions share one layout: a centre body on two bogies with two end bodies resting on it (three body sections); Chemnitz axle arrangement Bo'(2'2')Bo'."
     }
   },
   "minRadiusHorizontal": {
@@ -121,6 +131,16 @@
     "high": 47.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
+    ],
+    "rationale": "Vossloh pre-delivery sheet: 234 standees plus 2 spaces for wheelchairs."
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -138,6 +158,20 @@
     "sources": [
       "city-bahn-chemnitz-citylink-dual-system-vehicle"
     ]
+  },
+  "maxAcceleration": {
+    "value": 1.16,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 10 catalogue trams and light rail vehicles (Bombardier Flexity Berlin (GT8-08ZR (long, bidirectional)) 0.65, Siemens Combino (D1 class) 1.3, Siemens Combino (D2 class) 1.3, Vossloh Citylink (VBK NET 2012) 0.6, Siemens S70 (Metro Transit Minneapolis/St. Paul) 1.34, Siemens S70 Ultra Short (UTA TRAX) 1.34, Siemens S700 (Metro Transit Minneapolis/St. Paul) 1.34, Siemens S700 (San Diego MTS Trolley) 1.34, Vossloh Citylink (Sheffield Class 399) 1.15, Vossloh Citylink (SFM Mallorca) 1.2); the range is the lowest and highest of them.",
+    "low": 0.6,
+    "central": 1.16,
+    "high": 1.34,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "dual",
@@ -175,10 +209,39 @@
       "city-bahn-chemnitz-citylink-dual-system-vehicle"
     ]
   },
+  "costRecords": [
+    {
+      "item": "8 Citylink electro-diesel tram-trains for Verkehrsverbund Mittelsachsen (Chemnitz model)",
+      "value": 42300000,
+      "currency": "EUR",
+      "priceBaseYear": 2012,
+      "region": "Germany",
+      "note": "Contract signed 14 August 2012 for 8 vehicles with an option for 2 more; German Wikipedia adds that an option for 4 more worth EUR 23.7m was exercised in June 2015 (12 in total). Whole order.",
+      "sources": [
+        "railway-gazette-inte-chemnitz-orders-electro-diesel-tram-trai"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_Citylink",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-chemnitz.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to the side elevation in Vossloh Kiepe's Hybrid Tram Train Citylink data sheet for Chemnitz, scaled to its 37.2 m body; the catalogue's 37.93 m over couplers puts the body 365 mm in from each end. Distinguishing features drawn: the first-generation Citylink in three sections, Bo'2'2'Bo', with a long doorless centre section on two trailer trucks; the original Vossloh cab with a raised cab roof, a raked windscreen and a big rounded cab side window at cab A, and the crew door at cab B as on this side of the elevation; on each end section one low double door and one raised double door with a step plate, a window under each destination display, hopper windows at the cab ends; five windows on the centre section, hoppers in the outer two; the bi-mode roof: a diesel generator set and coolers over each end section, smaller boxes on the centre section and one folded pantograph at its A end. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://applrguk.co.uk/media/files/lr%20vossloh%20chemnitz_tram_train_chemnitz_757_e.pdf",
+      "https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Twelve bidirectional bi-mode tram-trains for the Chemnitz model: 600 V DC under the city tram wires and diesel-electric on unelectrified branch lines (two 350 kW diesel generator sets). Traction motors 4 x 145 kW; 100 km/h under EBO. Seats 87, of which 16 folding; standing places quoted without a density. Tare weight 68 t with supplies. Entry height 435 / 600 mm. Operator figures (as built) are used over Vossloh's 2012 pre-delivery data sheet, which gave 37.2 m and 67 t.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

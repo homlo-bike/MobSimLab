@@ -19,6 +19,17 @@ export const simlabIg: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Ike ijide, {period}",
   "simlab.step.road": "Oge ọnụ ụzọ okporo ụzọ, {peak}",
   "simlab.step.ridership": "Ọnụ ọgụgụ ndị njem",
+  "simlab.step.ferry": "Ụgbọ mmiri, {period}",
+  "simlab.ferry.roundTrip": "Okirikiri zuru ezu",
+  "simlab.ferry.trips": "Njem {n} n'oge a",
+  "simlab.ferry.vessels": "Ụgbọ mmiri",
+  "simlab.ferry.berthWaits": "Nchere ọdụ",
+  "simlab.ferry.berthWaitsHint": "n'otu nnwale, ngụkọta nkeji {min}",
+  "simlab.ferry.pierWaits": "{pier}: nchere {waits} n'otu nnwale, ngụkọta nkeji {min} (ebe ọdụ: {berths}).",
+  "simlab.ferry.left":
+    "Mgbe oge ahụ gachara, ụgbọ mmiri ka na-egbu oge nkeji {min} n'nkezi: nkwụsị na nsọtụ dị mkpụmkpụ ịkwụghachi.",
+  "simlab.ferry.method":
+    "E mere ụzọ ụgbọ mmiri ọ bụla ugboro {runs} na mbido egbu oge nke nnwale ụgbọ oloko; mbido gafere {late} na-agụ dị ka egbu oge. Ụgbọ mmiri na-echere n'èzí mgbe ebe ọdụ niile juru. Ụzọ ndị na-ekerịta ọdụ nwere ebe ọdụ ya n'otu n'otu.",
   "simlab.ridership.full":
     "Njem {trips} kwa ụbọchị, {transit} n'ime ha site na ụgbọ njem ọha (mpaghara {zones}).",
   "simlab.ridership.quick":
@@ -31,6 +42,9 @@ export const simlabIg: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Gaa n’ihu",
   "simlab.saved": "Ịme ka ọ dị ka echekwara",
   "simlab.none": "Enweghị ịme ka ọ dị ka echekwara ugbu a.",
+  "simlab.tag": "Ọnọdụ: {name}",
+  "simlab.tagHidden":
+    "Maapụ enweghị ike ịgbanwe gaa n'ọnọdụ ọsọ a, {name}: e debela ya n'ebe nchekwa ma ọ bụ hichapụ ya.",
   "simlab.status.paused": "Akwụsịtụrụ",
   "simlab.stopFirst": "Buru ụzọ kwụsị ya",
   "simlab.replay": "Ngosi ọzọ",

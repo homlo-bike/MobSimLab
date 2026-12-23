@@ -36,6 +36,7 @@ import { otherProjectsTa } from "./other-projects/ta";
 import { storyTa } from "./story/ta";
 import { layoutTa } from "./layout/ta";
 import { simlabTa } from "./simlab/ta";
+import { replayVehicleTa } from "./replay-vehicle/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const ta: Messages = {
   "home.emptyCreate": "வழித்தடங்களை வரைந்து சோதிக்கத் தொடங்க ஒரு திட்டத்தை உருவாக்குங்கள்.",
   "home.emptyViewer": "உங்களுடன் பகிரப்பட்ட திட்டங்கள் இங்கே தோன்றும்.",
   "home.duplicated": "நகல் உருவாக்கப்பட்டது: {name}",
+  "home.copying": "{name} நகலெடுக்கப்படுகிறது…",
+  "home.copyFailed": "{name} நகலெடுக்க முடியவில்லை: {reason}",
   "home.archivedNotice": "{name} காப்பகப்படுத்தப்பட்டது. அதைக் காப்பகப்படுத்தப்பட்டவை பகுதியில் காணலாம்.",
   "home.deletedNotice": "{name} குப்பைத்தொட்டிக்கு நகர்த்தப்பட்டது.",
 
@@ -286,6 +289,9 @@ export const ta: Messages = {
   "project.publicNote": "பொதுத் திட்டம். வரைபடத் தரவு © OpenStreetMap பங்களிப்பாளர்கள், ODbL.",
   "project.notFound": "திட்டம் கிடைக்கவில்லை",
   "project.notFoundHint": "அது நீக்கப்பட்டிருக்கலாம், அல்லது உங்களுக்கு இனி அணுகல் இல்லாமல் இருக்கலாம்.",
+  "create.phone.title": "பெரிய திரை தேவை",
+  "create.phone.hint":
+    "தொலைபேசிகளில் வரைதலும் திருத்தமும் கிடைக்காது. உருவாக்கு-வைப் பயன்படுத்த இந்தத் திட்டத்தை டேப்லெட் அல்லது கணினியில் திறக்கவும்.",
   "project.toHome": "திட்டங்களுக்குத் திரும்பு",
 
   "save.saved": "சேமிக்கப்பட்டது",
@@ -295,6 +301,9 @@ export const ta: Messages = {
   "session.staleToken":
     "இந்தப் பக்கம் திறந்திருந்தபோது சேவையகம் மீண்டும் தொடங்கியதால் உங்கள் மாற்றங்கள் இனி சேமிக்கப்படவில்லை. தொடர்ந்து வேலை செய்ய பக்கத்தை மீண்டும் ஏற்றவும்.",
   "session.reload": "பக்கத்தை மீண்டும் ஏற்று",
+  "update.ready":
+    "இந்தப் பக்கம் திறந்திருந்தபோது MobSimLab புதுப்பிக்கப்பட்டது. புதிய பதிப்பைப் பயன்படுத்த பக்கத்தை மீண்டும் ஏற்றவும்.",
+  "update.later": "பின்னர்",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "நீங்கள் {drawing} ஐ மாற்றிக்கொண்டிருந்தபோது {who} அதைச் சேமித்தார். திட்டம் எதை வைத்திருக்க வேண்டும்?",
@@ -337,7 +346,7 @@ export const ta: Messages = {
   "create.noArea":
     "இன்னும் ஆய்வுப் பகுதி இல்லை. வழித்தட நிர்ணயம் மற்றும் பயணிகள் மதிப்பீடுகளுக்கு முதலில் OpenStreetMap இலிருந்து தெருக்களையும் மக்கள்தொகையையும் இறக்குமதி செய்யுங்கள்.",
   "create.setArea": "GIS இல் பகுதியை அமை",
-  "create.chooseFirst": "தொடங்க தெரு வழித்தடம் அல்லது ரயில் வழித்தடத்தைத் தேர்ந்தெடுக்கவும்.",
+  "create.chooseFirst": "தொடங்க, எதை வரைய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.",
   "create.readOnlyTitle": "பார்வைக்கு மட்டும்",
   "create.readOnly":
     "இந்தத் திட்டத்தைப் பார்க்கலாம் ஆனால் மாற்ற முடியாது. உரிமையாளரிடம் திருத்துநர் அணுகலைக் கேளுங்கள்.",
@@ -687,6 +696,7 @@ export const ta: Messages = {
   ...storyTa,
   ...layoutTa,
   ...simlabTa,
+  ...replayVehicleTa,
   ...demandSimpleTa,
   ...scenariosUiTa,
   ...prefsPagesTa,

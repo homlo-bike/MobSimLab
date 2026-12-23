@@ -106,6 +106,35 @@ export interface VesselType {
   under_keel_m?: number | null;
 }
 
+/** A ferry of the vehicle catalogue (vehicles/ferry/), as the ferry tool offers it (kits/vessels.ts). */
+export interface CatalogueVessel {
+  /** Catalogue file name, also the side view's id. */
+  id: string;
+  name: string;
+  /** The ferry plugin's vessel type (`monohull`, `catamaran`, `hydrofoil`). */
+  vessel_type: string;
+  length_m: number;
+  service_speed_kn: number;
+  passengers: number;
+  /** Null when the catalogue has none: the plugin's `ferry.draught_m` / `ferry.air_draft_m` apply. */
+  draught_m: number | null;
+  air_draft_m: number | null;
+}
+
+/** A cabin of the vehicle catalogue (vehicles/cable-car/), as the cable car tool offers it (kits/cabins.ts). */
+export interface CatalogueCabin {
+  /** Catalogue file name, also the side view's id. */
+  id: string;
+  name: string;
+  /** The aerial-lift plugin's ropeway system (`mgd`, `2s`, `3s`, `funitel`, `pulsed`, `reversible`). */
+  ropeway_system: string;
+  length_m: number;
+  /** Places per cabin, seated and standing. */
+  places: number;
+  /** Highest line speed of the system the cabin runs on, m/s: caps the plugin's line speed. */
+  max_line_speed_ms: number;
+}
+
 export interface Pier {
   name: string;
   lonlat: LonLat;
@@ -152,6 +181,12 @@ export interface WaterLock {
   line: LonLat[];
 }
 
+/** A breakwater, mole or groyne from OpenStreetMap: a leg must not sail through it. */
+export interface WaterBreakwater {
+  name: string;
+  line: LonLat[];
+}
+
 /** What lies around a ferry line (`mode_kits::water_checks::Surroundings`). */
 export interface Surroundings {
   /** `[west, south, east, north]` the data covers. */
@@ -161,6 +196,8 @@ export interface Surroundings {
   rivers: LonLat[][];
   bridges: WaterBridge[];
   locks: WaterLock[];
+  /** Absent in surroundings fetched before breakwaters were checked. */
+  breakwaters?: WaterBreakwater[];
   /** Depths (m below sea level, GEBCO) at the points the kit asked for. */
   depths: { lonlat: LonLat; depth_m: number | null }[];
 }

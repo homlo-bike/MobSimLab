@@ -98,4 +98,9 @@ export const fleetPt = {
   "fleet.deleteUnit": "Excluir o veículo da frota {number}",
   "fleet.unknownVehicle": "Veículo não está mais disponível",
   "fleet.sideViewAlt": "Vista lateral de {name}",
+  "fleet.sideViewOpen": "Ampliar {name}",
+  "fleet.sideViewSize": "Comprimento {length} · altura {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · altura {height}",
+  "fleet.sideViewLength": "Comprimento {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

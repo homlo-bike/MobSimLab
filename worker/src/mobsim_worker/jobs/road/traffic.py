@@ -33,6 +33,7 @@ from typing import Any
 
 import structlog
 
+from mobsim_worker.jobs.road.crossings import is_crossing_light
 from mobsim_worker.jobs.road.network import RoadNet, Stopped, run_tool, sumo_tool
 from mobsim_worker.jobs.road.osm import Way, way_of_edge
 
@@ -260,6 +261,8 @@ def approach_capacity(net: RoadNet, rates: Mapping[str, float]) -> dict[str, flo
         node = net.edge(eid).getToNode().getID()
         others = [o for o in by_node[node] if o != eid]
         tls_id = c.getTLSID()
+        if tls_id and is_crossing_light(tls_id):
+            return SATURATION_VPH  # A level crossing: open most of the time, nothing to give way to.
         if tls_id:
             phases = program(tls_id)
             k = int(c.getTLLinkIndex())

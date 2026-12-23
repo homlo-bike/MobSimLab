@@ -472,6 +472,82 @@
       check: unverified
       rationale: EN 50388-1 minimum inductive power factor about 0.95. Value to be checked.
 
+- id: ocl-25kv-60hz
+  label: Overhead contact line, 25 kV 60 Hz AC
+  collection: ocl
+  current: ac
+  typical_modes:
+    - high_speed_rail
+  attributes:
+    nominal_v:
+      central: 25000
+      basis: cited
+      sources:
+        - en-50163
+        - iec-60850
+      check: unverified
+      rationale: "EN 50163 / IEC 60850 table of supply voltages: Umin1/Umax1 bound permanent operation, Umin2/Umax2 the short-time limits (durations defined in the standard). Values to be checked against the current edition."
+    u_min2_v:
+      central: 17500
+      basis: cited
+      sources:
+        - en-50163
+        - iec-60850
+      check: unverified
+      rationale: "EN 50163 / IEC 60850 table of supply voltages: Umin1/Umax1 bound permanent operation, Umin2/Umax2 the short-time limits (durations defined in the standard). Values to be checked against the current edition."
+    u_min1_v:
+      central: 19000
+      basis: cited
+      sources:
+        - en-50163
+        - iec-60850
+      check: unverified
+      rationale: "EN 50163 / IEC 60850 table of supply voltages: Umin1/Umax1 bound permanent operation, Umin2/Umax2 the short-time limits (durations defined in the standard). Values to be checked against the current edition."
+    u_max1_v:
+      central: 27500
+      basis: cited
+      sources:
+        - en-50163
+        - iec-60850
+      check: unverified
+      rationale: "EN 50163 / IEC 60850 table of supply voltages: Umin1/Umax1 bound permanent operation, Umin2/Umax2 the short-time limits (durations defined in the standard). Values to be checked against the current edition."
+    u_max2_v:
+      central: 29000
+      basis: cited
+      sources:
+        - en-50163
+        - iec-60850
+      check: unverified
+      rationale: "EN 50163 / IEC 60850 table of supply voltages: Umin1/Umax1 bound permanent operation, Umin2/Umax2 the short-time limits (durations defined in the standard). Values to be checked against the current edition."
+    frequency_hz:
+      central: 60
+      basis: cited
+      sources:
+        - jr-central-tokaido-shinkansen-supply
+      check: secondary
+      rationale: "60 Hz where the public grid runs at 60 Hz (Tokaido, Sanyo and Kyushu Shinkansen in Japan). EN 50163 gives the voltage limits for 50 Hz; they are taken as the same at 60 Hz."
+    contact_wire_height_m: *id002
+    pantograph_head_mm:
+      central: 1600
+      basis: cited
+      sources:
+        - tsi-loc-pas
+        - en-50367
+      check: unverified
+      rationale: "TSI LOC&PAS / EN 50367: 1600 mm European head; 1950 mm accepted on some lines."
+      options:
+        - 1600
+        - 1950
+    min_power_factor:
+      low: 0.9
+      central: 0.95
+      high: 0.95
+      basis: cited
+      sources:
+        - en-50388-1
+      check: unverified
+      rationale: EN 50388-1 minimum inductive power factor about 0.95. Value to be checked.
+
 - id: trolley-600v-dc
   label: Trolleybus twin-wire overhead line, 600 V DC
   collection: trolley
@@ -633,6 +709,46 @@
       check: unverified
       rationale: "Older metros on 600 V DC conductor rail (for example Toronto subway and Glasgow Subway, per the vehicle catalogue) use top contact; take the position from the line."
       options: [top, side, bottom]
+
+- id: third-rail-650v-dc
+  label: Conductor rail (third rail), 650 V DC
+  collection: third-rail
+  current: dc
+  typical_modes:
+    - metro
+  attributes:
+    nominal_v:
+      central: 650
+      basis: cited
+      sources:
+        - translink-expo-line-power-rail
+      check: secondary
+      rationale: "Vancouver SkyTrain Expo and Millennium lines (linear induction motor trains): the power rail supplies about 650 V DC. Not an EN 50163 nominal voltage."
+    u_min1_v:
+      central: 430
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: Not in EN 50163; scaled from the 750 V DC ratio (2/3 of nominal).
+    u_max1_v:
+      central: 780
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: Not in EN 50163; scaled from the 750 V DC ratio (1.2 × nominal).
+    conductor_rail_contact:
+      central: side
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: "SkyTrain power rails are mounted beside the track; take the position from the line."
+      options:
+        - top
+        - side
+        - bottom
 
 - id: third-rail-750v-dc
   label: Conductor rail (third rail), 750 V DC

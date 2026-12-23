@@ -1,4 +1,4 @@
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -156,6 +156,134 @@ describe("simulation street tiles loading", () => {
     expect(run.rows[0].input).toEqual({
       ridershipNote: "the streets of the demand model's zones could not be loaded",
     });
+    await su.end();
+  });
+
+  it("takes the riders of the latest full simulation with a Ridership step as the project's", async () => {
+    const project = (
+      await request(app.getHttpServer())
+        .post("/api/projects")
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ name: "Riders", modes: ["bus"] })
+    ).body.project.id as string;
+    const su = await db.superuser();
+    const saved = async (scope: string, finished: string, riders: number | null) => {
+      const { rows } = await su.query(
+        `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
+         VALUES ($1, 'simulation', 'done', $2, '{}', '{}', $3, $4) RETURNING id`,
+        [
+          project,
+          JSON.stringify({ simulation: { scope: { kind: scope }, checks: { ridership: true } } }),
+          alice.id,
+          finished,
+        ],
+      );
+      const id = rows[0].id as string;
+      if (riders !== null)
+        await su.query(
+          `INSERT INTO simulation.run_replay_part (run_id, part, data) VALUES ($1, 'ridership-result', $2)`,
+          [id, gzipSync(JSON.stringify({ totals: { trips: riders }, transit: { lines: [] }, zones: [] }))],
+        );
+      return id;
+    };
+    const runs = app.get(RunsService);
+    const actor = { userId: alice.id } as never;
+    expect(await runs.latestRidership(actor, project)).toBeNull();
+    const full = await saved("full", "2026-12-01T10:00:00Z", 100);
+    // A later test of one period, and a later full simulation without riders, leave it as it is.
+    await saved("period", "2026-12-02T10:00:00Z", 5);
+    await saved("full", "2026-12-03T10:00:00Z", null);
+    // A part that cannot be read is passed over.
+    const broken = await saved("full", "2026-12-04T10:00:00Z", null);
+    await su.query(
+      `INSERT INTO simulation.run_replay_part (run_id, part, data) VALUES ($1, 'ridership-result', $2)`,
+      [broken, Buffer.from("not gzip")],
+    );
+    expect(await runs.latestRidership(actor, project)).toEqual({
+      id: full,
+      finishedAt: "2026-12-01T10:00:00.000Z",
+      status: "done",
+      result: { totals: { trips: 100 }, transit: { lines: [] }, zones: [] },
+    });
+    // Every member reads it as a part of the simulation.
+    const part = await request(app.getHttpServer())
+      .get(`/api/projects/${project}/simulation-runs/${full}/parts/ridership-result`)
+      .set("Cookie", alice.cookie);
+    expect(part.status).toBe(200);
+    expect(part.body).toEqual({ totals: { trips: 100 }, transit: { lines: [] }, zones: [] });
+    await su.end();
+  });
+
+  it("designs lines from a full simulation that kept the demand model's trips, and says when one did not", async () => {
+    const project = (
+      await request(app.getHttpServer())
+        .post("/api/projects")
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ name: "Design", modes: ["bus"] })
+    ).body.project.id as string;
+    const su = await db.superuser();
+    const simulation = async (status: string, trips: boolean) => {
+      const { rows } = await su.query(
+        `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
+         VALUES ($1, 'simulation', $2, $3, '{}', '{}', $4, now()) RETURNING id`,
+        [
+          project,
+          status,
+          JSON.stringify({ simulation: { scope: { kind: "full" }, checks: { ridership: true } } }),
+          alice.id,
+        ],
+      );
+      const id = rows[0].id as string;
+      if (trips)
+        await su.query(
+          `INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'od.omx', 'application/x-hdf5', $2)`,
+          [id, Buffer.from("omx")],
+        );
+      return id;
+    };
+    const design = (id: string) =>
+      request(app.getHttpServer())
+        .post(`/api/projects/${project}/simulation-runs`)
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ kind: "line_design", params: { demandRunId: id, fleetLimit: 10 } });
+    const basis = async () =>
+      (
+        await request(app.getHttpServer())
+          .get(`/api/projects/${project}/simulation-runs/line-design/basis`)
+          .set("Cookie", alice.cookie)
+      ).body.basis;
+    expect(await basis()).toBeNull();
+    const { rows: demand } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, created_by, finished_at)
+       VALUES ($1, 'demand', 'done', '{}', '{}', '', $2, '2026-11-01T10:00:00Z') RETURNING id`,
+      [project, alice.id],
+    );
+    await su.query(
+      `INSERT INTO simulation.run_file (run_id, name, media_type, content) VALUES ($1, 'od.omx', 'application/x-hdf5', $2)`,
+      [demand[0].id, Buffer.from("omx")],
+    );
+    // A demand run until a full simulation keeps its trips; a simulation that kept none is passed over.
+    expect(await basis()).toMatchObject({ id: demand[0].id, kind: "demand" });
+    const kept = await simulation("done", true);
+    await simulation("done", false);
+    expect(await basis()).toMatchObject({ id: kept, kind: "simulation" });
+    const started = await design(kept);
+    expect(started.status).toBe(201);
+    expect(started.body.run.network).toEqual({ kind: "line_design", demandRunId: kept });
+    const without = await design(await simulation("done", false));
+    expect(without.status).toBe(400);
+    expect(without.body.message).toMatch(/kept no demand model trips/);
+    const running = await design(await simulation("running", false));
+    expect(running.status).toBe(400);
+    expect(running.body.message).toMatch(/simulation has not finished/);
+    const other = await design("00000000-0000-4000-8000-000000000099");
+    expect(other.status).toBe(404);
     await su.end();
   });
 });

@@ -36,6 +36,7 @@ import { otherProjectsSw } from "./other-projects/sw";
 import { storySw } from "./story/sw";
 import { layoutSw } from "./layout/sw";
 import { simlabSw } from "./simlab/sw";
+import { replayVehicleSw } from "./replay-vehicle/sw";
 import { streetPhotosSw } from "./street-photos/sw";
 import { pluginAdminSw } from "./plugin-admin/sw";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const sw: Messages = {
   "home.emptyCreate": "Unda mradi ili kuanza kuchora njia na kuzijaribu.",
   "home.emptyViewer": "Miradi iliyoshirikiwa nawe itaonekana hapa.",
   "home.duplicated": "Nakala imetengenezwa: {name}",
+  "home.copying": "Inanakili {name}…",
+  "home.copyFailed": "Imeshindwa kunakili {name}: {reason}",
   "home.archivedNotice": "{name} imehifadhiwa kumbukumbu. Iitafute chini ya Imehifadhiwa kumbukumbu.",
   "home.deletedNotice": "{name} imehamishiwa kwenye pipa.",
 
@@ -283,6 +286,9 @@ export const sw: Messages = {
   "project.publicNote": "Mradi wa umma. Data ya ramani © wachangiaji wa OpenStreetMap, ODbL.",
   "project.notFound": "Mradi haukupatikana",
   "project.notFoundHint": "Huenda umefutwa, au huna ufikiaji tena.",
+  "create.phone.title": "Skrini kubwa inahitajika",
+  "create.phone.hint":
+    "Kuchora na kuhariri hakupatikani kwenye simu. Fungua mradi huu kwenye kompyuta kibao au kompyuta ili kutumia Unda.",
   "project.toHome": "Rudi kwenye miradi",
 
   "save.saved": "Imehifadhiwa",
@@ -292,6 +298,8 @@ export const sw: Messages = {
   "session.staleToken":
     "Mabadiliko yako hayahifadhiwi tena kwa sababu seva ilianzishwa upya ukurasa huu ukiwa wazi. Pakia upya ukurasa ili kuendelea kufanya kazi.",
   "session.reload": "Pakia upya ukurasa",
+  "update.ready": "MobSimLab imesasishwa ukurasa huu ukiwa wazi. Pakia upya ukurasa ili kutumia toleo jipya.",
+  "update.later": "Baadaye",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} alihifadhi {drawing} wakati ukiibadilisha. Mradi uhifadhi ipi?",
   "save.someone": "Mtu mwingine",
@@ -333,7 +341,7 @@ export const sw: Messages = {
   "create.noArea":
     "Bado hakuna eneo la utafiti. Leta kwanza barabara na idadi ya watu kutoka OpenStreetMap kwa njia na makadirio ya abiria.",
   "create.setArea": "Weka eneo kwenye GIS",
-  "create.chooseFirst": "Chagua njia ya barabarani au njia ya reli kuanza.",
+  "create.chooseFirst": "Chagua cha kuchora ili kuanza.",
   "create.readOnlyTitle": "Kutazama tu",
   "create.readOnly":
     "Unaweza kuutazama mradi huu lakini si kuubadilisha. Mwombe mmiliki ufikiaji wa Mhariri.",
@@ -678,6 +686,7 @@ export const sw: Messages = {
   ...storySw,
   ...layoutSw,
   ...simlabSw,
+  ...replayVehicleSw,
   ...demandSimpleSw,
   ...scenariosUiSw,
   ...prefsPagesSw,

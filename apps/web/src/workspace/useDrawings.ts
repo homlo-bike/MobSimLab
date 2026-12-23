@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Drawing, DrawingConflict, type DrawingKind, DrawingSaveError } from "../projects/drawings";
-import { DRAFT_MAX_AGE_MS, type DraftStore, indexedDbDrafts } from "./localDraft";
+import {
+  DISCARDED_MAX_AGE_MS,
+  DRAFT_MAX_AGE_MS,
+  type DiscardedDraft,
+  type DraftStore,
+  type LocalDraft,
+  indexedDbDrafts,
+} from "./localDraft";
 import { engineErrorText } from "../i18n/engine";
 
 /** How the project's drawings stand against the server, worst first. */
@@ -38,6 +45,11 @@ interface Entry {
   timer: ReturnType<typeof setTimeout> | undefined;
   /** Writes the local draft a moment after the last change. */
   draftTimer: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * Another key the draft brought back still sits under (a closed tab's, when moving it here failed), removed once
+   * this tab writes or forgets its own draft of the kind; null: the key without a tab, of older drafts.
+   */
+  staleTab?: string | null;
 }
 
 /** One change the person can undo: a drawing before and after it. */
@@ -228,6 +240,10 @@ export function useDrawings(
   const held = useRef(new Set<DrawingKind>());
   const pressed = useRef(false);
   const [changed, setChanged] = useState<RemoteChange | null>(null);
+  // Kinds whose last draft the device refused to keep.
+  const unkept = useRef(new Set<DrawingKind>());
+  // Changes dropped with Use theirs, kept on this device for a while to bring back.
+  const [discarded, setDiscarded] = useState<DiscardedDraft[]>([]);
 
   /** Keep the unsaved document on this device; forget it once the server has it. */
   const keepDraft = (kind: DrawingKind, e: Entry) => {
@@ -237,12 +253,52 @@ export function useDrawings(
     e.draftTimer = setTimeout(() => {
       e.draftTimer = undefined;
       const pending = e.dirty || e.inFlight || e.clash !== undefined || !!e.error;
-      const done = pending
-        ? store.put(pid, { kind, doc: e.doc, baseVersion: e.version, at: Date.now() })
-        : store.remove(pid, kind);
-      done.catch(() => undefined);
+      if (pending) writeDraft(kind, e.doc, e.version);
+      else {
+        store.remove(pid, kind, store.tab).catch(() => undefined);
+        forgetStale(kind, e);
+        // Nothing of this kind waits any more, so nothing is missing on the device either.
+        if (unkept.current.delete(kind)) tick();
+      }
     }, DRAFT_DELAY_MS);
   };
+
+  /**
+   * Purpose: write this tab's draft of a kind now, and note whether the device took it, so the save details never
+   * say changes are kept on this device when they are not (a full disk, a private window).
+   */
+  const writeDraft = (kind: DrawingKind, doc: unknown, baseVersion: number | null) => {
+    const { drafts: store, projectId: pid } = live.current;
+    if (!store) return;
+    const mine = session.current;
+    store.put(pid, { kind, doc, baseVersion, at: Date.now(), tab: store.tab }).then(
+      () => {
+        if (session.current !== mine) return;
+        // The copy under this tab is newer now than one left under another key.
+        const e = entries.current.get(kind);
+        if (e) forgetStale(kind, e);
+        if (!unkept.current.delete(kind)) return;
+        tick();
+      },
+      () => {
+        if (session.current !== mine || unkept.current.has(kind)) return;
+        unkept.current.add(kind);
+        tick();
+      },
+    );
+  };
+
+  /** Purpose: remove the other key a brought-back draft of a kind still sits under, if any. */
+  const forgetStale = (kind: DrawingKind, e: Entry) => {
+    const { drafts: store, projectId: pid } = live.current;
+    if (!store || e.staleTab === undefined) return;
+    store.remove(pid, kind, e.staleTab ?? undefined).catch(() => undefined);
+    e.staleTab = undefined;
+  };
+
+  // The save's callbacks reach the latest keepDraft through this, as with loadRemoteRef.
+  const keepDraftRef = useRef(keepDraft);
+  keepDraftRef.current = keepDraft;
 
   const entry = (kind: DrawingKind) => {
     let e = entries.current.get(kind);
@@ -286,7 +342,7 @@ export function useDrawings(
           e.failures = 0;
           e.error = null;
           if (e.dirty) push(kind);
-          else keepDraft(kind, e);
+          else keepDraftRef.current(kind, e);
           // Someone else saved meanwhile: their version is newer than this one only if they saved after.
           loadRemoteRef.current(kind);
           tick();
@@ -296,6 +352,24 @@ export function useDrawings(
           e.inFlight = false;
           e.sending = null;
           e.dirty = true;
+          // Someone saved the very same drawing (this person's other tab, say): nothing to choose between, so
+          // this window takes the server's version and goes on.
+          if (err instanceof DrawingConflict && err.current && JSON.stringify(err.current.doc) === json) {
+            const cur = err.current;
+            e.version = cur.version;
+            e.savedAt = cur.updatedAt ?? null;
+            e.json = json;
+            e.saved = cur.doc;
+            e.failures = 0;
+            e.error = null;
+            e.dirty = JSON.stringify(e.doc) !== json;
+            okAt.current = Date.now();
+            if (e.dirty) push(kind);
+            else keepDraftRef.current(kind, e);
+            loadRemoteRef.current(kind);
+            tick();
+            return;
+          }
           if (err instanceof DrawingConflict) e.clash = err.current;
           else if (err instanceof DrawingSaveError && !err.retry) e.error = err.message;
           else {
@@ -420,7 +494,11 @@ export function useDrawings(
         now.generation++;
         undoStack.current = undoStack.current.filter((x) => x.kind !== kind);
         redoStack.current = redoStack.current.filter((x) => x.kind !== kind);
-        setChanged((c) => ({ kind, by: d.updatedBy?.displayName ?? want.by, n: (c?.n ?? 0) + 1 }));
+        setChanged((c) => ({
+          kind,
+          by: d.updatedBy?.agent?.client ?? d.updatedBy?.displayName ?? want.by,
+          n: (c?.n ?? 0) + 1,
+        }));
         tick();
       },
       () => undefined,
@@ -462,6 +540,11 @@ export function useDrawings(
     };
   }, []);
 
+  // The project this hook has been told it may edit, which loads it again once (see the load below).
+  const [editableFor, setEditableFor] = useState<string | null>(editable ? projectId : null);
+  if (editable && editableFor !== projectId) setEditableFor(projectId);
+  const editableSeen = editableFor === projectId;
+
   // Load on open; on leaving the project, send what is still waiting.
   useEffect(() => {
     const mine = ++session.current;
@@ -474,9 +557,21 @@ export function useDrawings(
     setLoaded(false);
     setLoadError(null);
     setRestored(0);
+    unkept.current = new Set();
+    setDiscarded([]);
     const store = live.current.drafts;
-    const local =
-      store && live.current.editable ? store.list(projectId).catch(() => []) : Promise.resolve([]);
+    // Other tabs leave this tab's drafts of the project alone while it has the project open.
+    const leave = store && live.current.editable ? store.enter(projectId) : () => undefined;
+    const local: Promise<BroughtBack[]> =
+      store && live.current.editable ? leftDrafts(store, projectId).catch(() => []) : Promise.resolve([]);
+    // Read once the drafts are sorted, which may have kept older drafts of closed tabs as dropped changes.
+    if (store && live.current.editable)
+      void local
+        .then(() => keptDiscarded(store, projectId))
+        .then(
+          (d) => session.current === mine && setDiscarded(d),
+          () => undefined,
+        );
     Promise.all([live.current.api.drawings(projectId), local]).then(
       ([all, kept]) => {
         if (session.current !== mine) return;
@@ -495,10 +590,13 @@ export function useDrawings(
           const e = entry(draft.kind);
           const json = JSON.stringify(draft.doc);
           if (Date.now() - draft.at > DRAFT_MAX_AGE_MS || json === e.json) {
-            store?.remove(projectId, draft.kind).catch(() => undefined);
+            store?.remove(projectId, draft.kind, draft.tab).catch(() => undefined);
+            if (draft.staleTab !== undefined && draft.staleTab !== draft.tab)
+              store?.remove(projectId, draft.kind, draft.staleTab ?? undefined).catch(() => undefined);
             continue;
           }
           back++;
+          if (draft.staleTab !== undefined) e.staleTab = draft.staleTab;
           const server = all[draft.kind];
           if ((server?.version ?? null) === draft.baseVersion) {
             // The server still has the version the change started from: it is simply unsaved.
@@ -521,23 +619,38 @@ export function useDrawings(
     );
     const map = entries;
     return () => {
+      const writes: Promise<void>[] = [];
       for (const [k, e] of map.current) {
         clearTimeout(e.timer);
         // The draft is written now rather than lost with the timer.
         if (e.draftTimer !== undefined && (e.dirty || e.inFlight)) {
           clearTimeout(e.draftTimer);
-          live.current.drafts
-            ?.put(projectId, { kind: k, doc: e.doc, baseVersion: e.version, at: Date.now() })
-            .catch(() => undefined);
+          const store = live.current.drafts;
+          if (store)
+            writes.push(
+              store
+                .put(projectId, {
+                  kind: k,
+                  doc: e.doc,
+                  baseVersion: e.version,
+                  at: Date.now(),
+                  tab: store.tab,
+                })
+                .catch(() => undefined),
+            );
         }
         if (e.dirty && !e.inFlight && e.clash === undefined && !e.removal && live.current.editable)
           void live.current.api.saveDrawing(projectId, k, e.doc, e.version).catch(() => undefined);
       }
+      // Other tabs may take this tab's drafts over once it has left, so only after the last ones are written.
+      void Promise.all(writes).then(leave);
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the session counter is meant to be read when the cleanup runs
       session.current++;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- loaded once per project and retry; `push` reads the entries when it runs
-  }, [projectId, attempt]);
+    // Loaded again once the project turns out to be editable (the caller cannot tell before the project has
+    // loaded), so the drafts on this device come back; not again when it stops being editable.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loaded once per project, retry and first edit right; `push` reads the entries when it runs
+  }, [projectId, attempt, editableSeen]);
 
   const unsaved = [...entries.current.values()].some((e) => e.dirty || e.inFlight);
   useEffect(() => {
@@ -583,7 +696,7 @@ export function useDrawings(
     clash: clashAt
       ? ({
           kind: clashAt[0],
-          by: clashAt[1].clash?.updatedBy?.displayName ?? null,
+          by: clashAt[1].clash?.updatedBy?.agent?.client ?? clashAt[1].clash?.updatedBy?.displayName ?? null,
           at: clashAt[1].clash?.updatedAt ?? null,
         } satisfies DrawingClash)
       : null,
@@ -659,6 +772,26 @@ export function useDrawings(
         push(k);
       }
     },
+    /** Changes dropped with Use theirs in the last 7 days, newest first, which can be brought back. */
+    discarded: [...discarded].sort((a, b) => b.at - a.at),
+    /**
+     * Purpose: bring back the changes of a kind dropped with Use theirs: they replace the drawing (as a change that
+     * can be undone, and the version they replace stays in the version history) and are forgotten on this device.
+     */
+    /** Whether dropped changes can be brought back now: not by a viewer, nor while their drawing has a clash. */
+    canBringBack: (d: DiscardedDraft) => editable && entries.current.get(d.kind)?.clash === undefined,
+    bringBack: (d: DiscardedDraft) => {
+      const kind = d.kind;
+      if (!live.current.editable || entries.current.get(kind)?.clash !== undefined) return;
+      if (UNDOABLE.has(kind)) record(kind, d.doc);
+      apply(kind, d.doc);
+      entry(kind).generation++;
+      setDiscarded((all) => all.filter((x) => x !== d));
+      live.current.drafts?.removeDiscarded(projectId, d).catch(() => undefined);
+      tick();
+    },
+    /** Whether this tab's unsaved changes are kept on this device (false: the device refused them, or has no room). */
+    keptOnDevice: live.current.drafts !== null && unkept.current.size === 0,
     /** Purpose: after a clash, save this person's drawing over the other one. */
     keepMine: () => {
       if (!clashAt) return;
@@ -669,10 +802,26 @@ export function useDrawings(
       e.dirty = true;
       push(k);
     },
-    /** Purpose: after a clash, drop this person's changes and open the other drawing. */
+    /**
+     * Purpose: after a clash, drop this person's changes and open the other drawing. The dropped changes are kept on
+     * this device for 7 days, to bring back.
+     */
     takeTheirs: () => {
       if (!clashAt) return;
-      const [, e] = clashAt;
+      const [kind, e] = clashAt;
+      const store = live.current.drafts;
+      if (JSON.stringify(e.doc) !== JSON.stringify(e.clash?.doc ?? null)) {
+        // Offered to bring back at once, so they stay at hand while the page is open even if the device refuses them.
+        const d: DiscardedDraft = { kind, doc: e.doc, at: Date.now() };
+        setDiscarded((all) => [...all, d]);
+        const mine = session.current;
+        if (!store) unkept.current.add(kind);
+        store?.putDiscarded(projectId, d).catch(() => {
+          if (session.current !== mine) return;
+          unkept.current.add(kind);
+          tick();
+        });
+      }
       e.doc = e.clash?.doc ?? null;
       e.json = JSON.stringify(e.doc);
       e.saved = e.doc;
@@ -689,6 +838,112 @@ export function useDrawings(
 }
 
 export type Drawings = ReturnType<typeof useDrawings>;
+
+/** At most this many dropped changes of one kind are kept, and as many older drafts left by closed tabs. */
+const MAX_DISCARDED_PER_KIND = 3;
+
+/** A draft brought back, with the other key it still sits under when moving it to this tab's key failed. */
+type BroughtBack = LocalDraft & { staleTab?: string | null };
+
+/**
+ * Purpose: the drafts of a project this tab brings back: its own, and those of tabs that are closed (or crashed) or
+ * no longer have the project open, which it takes over (kept under this tab, then removed from the other) while no
+ * other tab does the same. Drafts of a tab that has the project open are left to it. When the browser has no Web
+ * Locks to tell which tabs are open, every tab's drafts are taken over, as before tabs kept theirs apart (a tab
+ * keeps its id across reloads, so its own come back either way). When there is more than one draft of a kind, the
+ * newest comes back and the others are kept as dropped changes, to bring back by hand (those past the 30 days a
+ * draft is kept are dropped). A step that fails leaves the draft where it was; it never keeps the others back.
+ */
+async function leftDrafts(store: DraftStore, projectId: string): Promise<BroughtBack[]> {
+  return store.exclusive(projectId, async () => {
+    const [all, open] = await Promise.all([store.list(projectId), store.openTabs(projectId)]);
+    const now = Date.now();
+    const left = all.filter((d) => d.tab === store.tab || !d.tab || open === null || !open.has(d.tab));
+    const newest = new Map<DrawingKind, BroughtBack>();
+    // Older drafts of this tab already kept as dropped changes, before their key took a newer draft.
+    const keptFirst = new Set<LocalDraft>();
+    const keepLeft = (d: LocalDraft) =>
+      store.putDiscarded(projectId, { kind: d.kind, doc: d.doc, at: d.at, keptAt: now, left: true });
+    // A draft is removed only once its copy is kept: a device that refuses the copy keeps the draft as it was.
+    for (const d of [...left].sort((a, b) => b.at - a.at)) {
+      if (keptFirst.has(d)) continue;
+      const top = newest.get(d.kind);
+      if (!top) {
+        if (d.tab === store.tab) {
+          newest.set(d.kind, d);
+          continue;
+        }
+        // The copy goes under this tab's key: an older draft of this tab there is kept first, or the copy waits.
+        const own = left.find((x) => x.kind === d.kind && x.tab === store.tab);
+        if (own && now - own.at <= DRAFT_MAX_AGE_MS) {
+          const ok = await keepLeft(own).then(
+            () => true,
+            () => false,
+          );
+          if (!ok) {
+            newest.set(d.kind, { ...d, staleTab: d.tab ?? null });
+            continue;
+          }
+          keptFirst.add(own);
+        }
+        const mine: BroughtBack = { ...d, tab: store.tab };
+        const copied = await store.put(projectId, mine).then(
+          () => true,
+          () => false,
+        );
+        const removed =
+          copied &&
+          (await store.remove(projectId, d.kind, d.tab).then(
+            () => true,
+            () => false,
+          ));
+        // Whichever key is not this tab's is removed later, once this tab writes or forgets its own draft.
+        newest.set(
+          d.kind,
+          copied
+            ? removed
+              ? mine
+              : { ...mine, staleTab: d.tab ?? null }
+            : { ...d, staleTab: d.tab ?? null },
+        );
+        continue;
+      }
+      // This tab's own older draft sits under the key the newer one was just copied to: that key stays.
+      const keyHoldsNewer = d.tab === store.tab && top.tab === store.tab;
+      const drop = () => (keyHoldsNewer ? Promise.resolve() : store.remove(projectId, d.kind, d.tab));
+      if (now - d.at > DRAFT_MAX_AGE_MS) {
+        await drop().catch(() => undefined);
+        continue;
+      }
+      // Kept with the time it was written, and counted apart from changes dropped with Use theirs; the 7 days count
+      // from now.
+      await keepLeft(d)
+        .then(drop)
+        .catch(() => undefined);
+    }
+    return [...newest.values()];
+  });
+}
+
+/**
+ * Purpose: the dropped changes still kept; those kept longer than 7 days, and beyond 3 of a kind (counting changes
+ * dropped with Use theirs and older drafts of closed tabs apart), are forgotten.
+ */
+async function keptDiscarded(store: DraftStore, projectId: string): Promise<DiscardedDraft[]> {
+  const all = [...(await store.discarded(projectId))].sort((a, b) => b.at - a.at);
+  const now = Date.now();
+  const perKind = new Map<string, number>();
+  const kept: DiscardedDraft[] = [];
+  for (const d of all) {
+    const group = `${d.kind}${d.left ? "~left" : ""}`;
+    const n = (perKind.get(group) ?? 0) + 1;
+    perKind.set(group, n);
+    if (now - (d.keptAt ?? d.at) > DISCARDED_MAX_AGE_MS || n > MAX_DISCARDED_PER_KIND)
+      store.removeDiscarded(projectId, d).catch(() => undefined);
+    else kept.push(d);
+  }
+  return kept;
+}
 
 /** The device's draft store, opened once. */
 let shared: DraftStore | null | undefined;

@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "019b4878-6a10-7c42-8b3e-4a2e6c8d3b02",
+  "name": "Damen Ferry 1806 (Standard)",
+  "manufacturer": "Damen Shipyards Group",
+  "builder": "Damen Shipyards Group",
+  "model": "Ferry 1806",
+  "variant": "Standard",
+  "family": "Ferry",
+  "manufacturerCountry": "Netherlands",
+  "type": "ferry-monohull",
+  "mode": "ferry",
+  "vesselType": {
+    "value": "monohull",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ],
+    "rationale": "Steel commuter ferry; the sheet's side elevation and deck plan show a single hull."
+  },
+  "length": {
+    "value": 18.15,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "width": {
+    "value": 5.75,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "height": {
+    "value": 4.85,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ],
+    "rationale": "Draught 1.00 m plus air draught 3.85 m."
+  },
+  "draught": {
+    "value": 1.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "airDraught": {
+    "value": 3.85,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "seats": {
+    "value": 110,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "standingQuoted": {
+    "value": 20,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "passengerCapacity": {
+    "value": 130,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ],
+    "rationale": "110 seated plus 20 standing passengers."
+  },
+  "minCrew": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "serviceSpeedKn": {
+    "value": 8.5,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "power": {
+    "value": 178,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ],
+    "rationale": "Two Volvo D5A TA main engines of 89 kW each."
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 2000,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-ferry-1806-product-sheet"
+    ]
+  },
+  "notes": "Small steel commuter ferry with a steel and aluminium superstructure and the wheelhouse forward; an optional air-conditioning package reduces the seats.",
+  "schematic": {
+    "file": "vehicles/_schematics/damen_ferry-1806.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Steel monohull: long glazed saloon (11 bays, raked aft panel) under a flat roof running aft over the open deck, forward wheelhouse as the highest point, bulwark gates fore and aft, two rubbing strakes, keel skeg, shaft, propeller and rudder. Positions read off Damen's side elevation (a rendering, not a dimensioned drawing) against the moulded length; the mast is drawn lowered to the 3.85 m air draught; the livery is the neutral default.",
+    "references": [
+      "https://medialibrary.damen.com/m/639f2fde0365bcee/original/damen-ferry-1806-std-ds-damen-product-sheet.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
+  },
+  "trademarkNotice": "Manufacturer, model and vessel names are trademarks of their owners and are used for identification only."
+}

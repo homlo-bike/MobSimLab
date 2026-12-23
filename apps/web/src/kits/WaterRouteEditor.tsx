@@ -11,6 +11,8 @@ import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { loadKits } from "./engine";
+import { catalogueVessel, catalogueVessels } from "./vesselCatalogue";
+import { VehicleSideView } from "../features/fleet/VehicleSideView";
 import { type WaterDoc, waterSaved, waterSettingsOf } from "./lineSave";
 import { fmtDur, fmtInt, fmtLen } from "./format";
 import { waterIssueFixes } from "./kitFixes";
@@ -153,6 +155,8 @@ export function WaterRouteEditor({
 
   const found = findMode(doc.mode) ?? findMode(tool.modes[0] ?? "");
   const color = found?.mode.colour ?? "#0e7490";
+  // The catalogue vessel the line runs, if the planner picked one of the vessel type.
+  const picked = catalogueVessel(doc.vesselId, doc.vessel);
   const values = useMemo(
     () => projectValues(doc.mode, doc.vessel, preferences),
     [doc.mode, doc.vessel, preferences],
@@ -160,7 +164,7 @@ export function WaterRouteEditor({
   const { vessel, layover, pax } = useMemo(
     () => waterSettingsOf(doc, values),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the settings follow these fields of the drawing only
-    [doc.vessel, doc.speedKn, doc.layoverS, doc.paxPerCall, values],
+    [doc.vessel, doc.vesselId, doc.speedKn, doc.layoverS, doc.paxPerCall, values],
   );
 
   // The route checks' surroundings: OpenStreetMap water, bridges and locks around the piers and via points,
@@ -290,15 +294,37 @@ export function WaterRouteEditor({
         pier === i,
         !full && pier !== i,
       );
+      // A pier dragged to a new place is not a click on it as well.
+      let dragged = false;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (dragged) {
+          dragged = false;
+          return;
+        }
+        const { mode } = latest.current;
+        // Adding via points or a zone, a click on a pier marker is a point where it was clicked, as on the
+        // water around it: at zoom 10–11 the markers cover the water near the piers, and those clicks were lost
+        // (Beirut test).
+        if (mode !== "pier") {
+          const box = map.getCanvasContainer().getBoundingClientRect();
+          const at = map.unproject([e.clientX - box.left, e.clientY - box.top]);
+          addPoint.current([at.lng, at.lat]);
+          return;
+        }
         setPierShown(i);
         // In pier mode, clicking an existing pier calls there again (a loop or a return visit).
-        if (latest.current.mode === "pier")
-          setDoc((d) => ({ ...d, calls: [...d.calls, { pier: i, via: [] }] }));
+        setDoc((d) => ({ ...d, calls: [...d.calls, { pier: i, via: [] }] }));
       });
       const mk = new Marker({ element: el, draggable: true }).setLngLat(p.lonlat).addTo(map);
+      mk.on("dragstart", () => {
+        dragged = true;
+      });
       mk.on("dragend", () => {
+        // The click that ends the drag comes straight after; a later click is a click again.
+        setTimeout(() => {
+          dragged = false;
+        }, 0);
         const q = mk.getLngLat();
         setDoc((d) => ({
           ...d,
@@ -312,10 +338,11 @@ export function WaterRouteEditor({
 
   const latest = useRef({ mode, leg, otherStops });
   latest.current = { mode, leg, otherStops };
+  // A click on the map, or in via and zone mode on a pier marker: a new pier, a via point or a zone corner.
+  const addPoint = useRef<(p: LonLat) => void>(() => {});
   useEffect(() => {
     if (!map) return;
-    const onClick = (e: MapMouseEvent) => {
-      const p: LonLat = [e.lngLat.lng, e.lngLat.lat];
+    addPoint.current = (p: LonLat) => {
       const { mode, leg } = latest.current;
       if (mode === "pier")
         setDoc((d) => {
@@ -347,6 +374,7 @@ export function WaterRouteEditor({
         });
       else setDraft((z) => [...z, p]);
     };
+    const onClick = (e: MapMouseEvent) => addPoint.current([e.lngLat.lng, e.lngLat.lat]);
     map.on("click", onClick);
     return () => {
       map.off("click", onClick);
@@ -424,7 +452,7 @@ export function WaterRouteEditor({
           value={`${doc.mode}|${doc.vessel}`}
           onChange={(e) => {
             const [m, v] = e.target.value.split("|");
-            setDoc({ ...doc, mode: m!, vessel: v!, speedKn: null, paxPerCall: null });
+            setDoc({ ...doc, mode: m!, vessel: v!, speedKn: null, paxPerCall: null, vesselId: null });
           }}
         >
           {modes.flatMap((md) =>
@@ -436,6 +464,44 @@ export function WaterRouteEditor({
           )}
         </select>
       </label>
+      {catalogueVessels(doc.vessel).length > 0 && (
+        <label className="flex flex-col gap-1">
+          <span className="text-xs font-medium text-slate-600">{t("ferry.vesselModel")}</span>
+          <select
+            className="rounded-lg border border-slate-300 px-2 py-1.5"
+            value={picked?.id ?? ""}
+            onChange={(e) =>
+              setDoc({ ...doc, vesselId: e.target.value || null, speedKn: null, paxPerCall: null })
+            }
+          >
+            <option value="">{t("ferry.vesselTypical")}</option>
+            {catalogueVessels(doc.vessel).map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {picked && (
+        <>
+          <p className="text-xs text-slate-600">
+            {t("ferry.vesselFacts", {
+              pax: fmtInt(picked.passengers),
+              kn: picked.service_speed_kn,
+            })}
+            {picked.draught_m != null && picked.air_draft_m != null && (
+              <> {t("ferry.vesselDepth", { draught: picked.draught_m, air: picked.air_draft_m })}</>
+            )}
+          </p>
+          <VehicleSideView
+            vehicleId={picked.id}
+            name={picked.name}
+            lengthM={picked.length_m}
+            colour={color}
+          />
+        </>
+      )}
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1">
           <span className="text-xs font-medium text-slate-600">{t("ferry.every")}</span>

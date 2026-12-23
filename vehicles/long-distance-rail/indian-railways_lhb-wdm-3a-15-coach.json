@@ -1,0 +1,373 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-702a-81f0-ae82559bc43a",
+  "legacyId": "indian-railways-lhb-wdm-3a-15-coach",
+  "name": "Indian Railways LHB coaches with WDM-3A (AC chair car day train, 15 coaches)",
+  "manufacturer": "Indian Railways",
+  "builder": "Indian Railways (LHB coaches by RCF Kapurthala, ICF Chennai and MCF Raebareli; WDM-3A by BLW Varanasi)",
+  "model": "LHB coaches with WDM-3A",
+  "variant": "AC chair car day train, 15 coaches",
+  "family": "LHB coach",
+  "manufacturerCountry": "India",
+  "type": "loco-hauled-set",
+  "mode": "long_distance_rail",
+  "yearIntroduced": 2000,
+  "operators": [
+    "Indian Railways",
+    "Bangladesh Railway (LHB coaches)",
+    "Mozambique Ports and Railways (Cape-gauge LHB coaches)"
+  ],
+  "length": {
+    "value": 377.132,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-lhb-coach"
+    ],
+    "rationale": "WDM-3A 17.132 m over couplers (English Wikipedia) plus fifteen LHB coaches of 24.0 m coupler to coupler (English Wikipedia; 23.54 m over body per IRIMEE), 17.132 + 15 x 24.0 = 377.132 m."
+  },
+  "width": {
+    "value": 3.24,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-lhb-coach"
+    ]
+  },
+  "height": {
+    "value": 4.185,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-indian-locomotive-class-wdm-3a"
+    ]
+  },
+  "weightEmpty": {
+    "value": 742.5,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "indian-railways-inst-lhb-coach-salient-features"
+    ],
+    "rationale": "WDM-3A 112.8 t (English Wikipedia) + 2 power cars (WLRRM) at 53 t + 13 chair cars at the IRIMEE maximum tare of 40.287 t = 742.5 t; chair cars may weigh up to about 1 t less."
+  },
+  "floorHeight": {
+    "value": 1320,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-lhb-coach"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 16,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "indian-railways-inst-lhb-coach-salient-features"
+      ],
+      "rationale": "One WDM-3A locomotive, two LHB power cars, one executive chair car and twelve AC chair cars."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 17.132,
+          "wheels": [
+            3.308,
+            13.824
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.0,
+          "wheels": [
+            4.55,
+            19.45
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-lhb-coach"
+      ],
+      "rationale": "WDM-3A 17.132 m over couplers with 10.516 m pivot centres (English Wikipedia), centred; each LHB coach 24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia), centred. Lengths over couplers, so the sections add up to the train length with no gaps. The power cars are drawn on the same 24 m LHB shell."
+    }
+  },
+  "doorsPerSide": {
+    "value": 26,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "indian-railways-inst-lhb-coach-salient-features"
+    ],
+    "rationale": "IRIMEE gives each LHB coach 4 body side doors, one at each end on each side, so 2 per side on each of the 13 passenger coaches; the power cars and the locomotive have no passenger doors."
+  },
+  "seats": {
+    "value": 992,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "indian-railways-inst-lhb-coach-salient-features"
+    ]
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: chair cars are fully reserved and Indian Railways counts no standing places in them, so 0; the high value allows about 1 m2 in each of the two end vestibules of the 13 passenger coaches at 4 pers/m2.",
+    "low": 0,
+    "central": 0,
+    "high": 104,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: standard LHB chair cars have hinged doors with steps and no wheelchair space; Indian Railways adds accessible coaches (the divyangjan compartment of a guard-and-luggage car) only in some formations.",
+    "low": 0,
+    "central": 0,
+    "high": 2,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-indian-locomotive-class-wdm-3a"
+    ]
+  },
+  "power": {
+    "value": 2312,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-indian-locomotive-class-wdm-3a"
+    ],
+    "rationale": "WDM-3A maximum 3,100 hp (English Wikipedia), 3,100 x 0.7457 = 2,312 kW; site-rated 2,900 hp (2,163 kW). The coaches are unpowered; the power cars feed only the train's lighting and air conditioning."
+  },
+  "maxAcceleration": {
+    "value": 0.2,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. 2,312 kW for 742.5 t (3.1 kW/t), well below the locomotive-hauled sets in the catalogue (Railjet about 14.7 kW/t, 0.59 estimated); a long single-locomotive diesel train starts at roughly 0.15-0.3 m/s2.",
+    "low": 0.15,
+    "central": 0.2,
+    "high": 0.3,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-indian-locomotive-class-wdm-3a"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 5000,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-indian-locomotive-class-wdm-3a"
+    ]
+  },
+  "trackGauge": {
+    "value": 1676,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-lhb-coach"
+    ]
+  },
+  "livery": {
+    "operator": "Indian Railways (Shatabdi chair cars)",
+    "primary": "#2E4E8F",
+    "secondary": "#C9CDD3",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-lhb-coach"
+    ],
+    "rationale": "approximation of the blue and grey Shatabdi livery of LHB chair cars"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/LHB_coach",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/indian-railways_lhb-wdm-3a-15-coach.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this train. Distinguishing features drawn: WDM-3A (ALCO DL560C) hood unit on a frame with walkway handrails, low short hood leading, raised cab with side window and door, long hood with engine-room doors, radiator grilles and fan at its end, exhaust stack, fuel tank between two three-axle trimount bogies; LHB shells with rounded roof ends, grey lower body and cantrail band, roof-mounted AC packages at both ends, one hinged door at each end of each side with a small toilet window beside it, 10 windows on the executive chair car and 12 on the chair cars, FIAT bogies 14.9 m apart; end-on-generation power cars at both ends with louvred generator panels, a roller-shutter luggage door and guard's door. No dimensioned drawing found for the coach side; searched IRIMEE, RDSO (not reachable) and Indian Railways pages. Lengths, pivots, axle spacings and the door layout are published; window counts and positions were estimated from photos, and the WDM-3A hood details are simplified. Livery: Shatabdi blue and grey, approximate.",
+    "references": [
+      "https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf",
+      "https://en.wikipedia.org/wiki/LHB_coach",
+      "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-3A"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
+  },
+  "notes": "A representative Indian day-train formation on a non-electrified line: one WDM-3A diesel-electric locomotive (17.132 m over couplers), two LHB power cars (end-on generation, WLRRM), one executive AC chair car (56 seats) and twelve AC chair cars (78 seats each); 17.132 + 15 x 24.0 = 377.132 m. Seats 56 + 12 x 78 = 992. Each passenger coach has two hinged doors per side, one at each end; the power cars have none for passengers. Width and floor are the coaches'; height is the locomotive's (the chair cars are 4,039 mm). Top speed is the WDM-3A's 120 km/h; the LHB coaches are designed for 160 km/h. The WDP-4D (135 km/h) is the newer choice of locomotive, but its dimensioned diagram book could not be reached. LHB coaches have been exported to Bangladesh (120 coaches, a further 200 ordered) and Mozambique (Cape gauge).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

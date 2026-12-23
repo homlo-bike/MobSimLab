@@ -43,6 +43,16 @@
       "imhd-sk-iveco-crossway-le-12m-vehicle-type-descr"
     ]
   },
+  "weightEmpty": {
+    "value": 11.35,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-vehicles-iveco-crossway-le-12m-hlohovec"
+    ],
+    "rationale": "Sibling batch: Iveco Crossway LE 12 Line, built 2021-22, 235 kW (same spec/year as Arriva BA 8701-8780), listed on imhd.sk Hlohovec page. The Bratislava page has no weight."
+  },
   "floorHeight": {
     "value": 320,
     "unit": "mm",
@@ -89,6 +99,16 @@
       ],
       "rationale": "Front overhang 2 725 mm, wheelbase 6 030 mm, rear overhang 3 295 mm (12 050 mm)."
     }
+  },
+  "turningCircle": {
+    "value": 21.44,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-bus-crossway-le-line-diesel-c9-t7-10-8-12-13"
+    ],
+    "rationale": "Wall-to-wall diameter, as for most buses in the catalogue. The Iveco datasheet (Crossway LE Line diesel Euro VI step E, 10.8/12/13 m) gives for the 12 m bus a turning radius of 8,870 mm kerb-to-kerb and 10,720 mm wall-to-wall; doubled: 17.74 m kerb-to-kerb, 21.44 m wall-to-wall. Read from a search snippet only."
   },
   "doorsPerSide": {
     "value": 2,
@@ -139,6 +159,16 @@
     "sources": [
       "imhd-sk-iveco-crossway-le-12m-vehicle-type-descr"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-iveco-crossway-le-12m-vehicle-type-descr"
+    ],
+    "rationale": "imhd.sk Arriva BA page describes one combined pram/wheelchair space opposite door 2 with manual ramp (singular wording; count not stated explicitly)."
   },
   "topSpeed": {
     "value": 100,

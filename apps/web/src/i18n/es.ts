@@ -36,6 +36,7 @@ import { otherProjectsEs } from "./other-projects/es";
 import { storyEs } from "./story/es";
 import { layoutEs } from "./layout/es";
 import { simlabEs } from "./simlab/es";
+import { replayVehicleEs } from "./replay-vehicle/es";
 import { streetPhotosEs } from "./street-photos/es";
 import { pluginAdminEs } from "./plugin-admin/es";
 import type { Messages } from "./en";
@@ -191,6 +192,8 @@ export const es: Messages = {
   "home.emptyCreate": "Crea un proyecto para empezar a dibujar líneas y probarlas.",
   "home.emptyViewer": "Aquí aparecerán los proyectos que compartan contigo.",
   "home.duplicated": "Copia creada: {name}",
+  "home.copying": "Copiando {name}…",
+  "home.copyFailed": "No se pudo copiar {name}: {reason}",
   "home.archivedNotice": "{name} archivado. Lo encontrarás en Archivados.",
   "home.deletedNotice": "{name} se movió a la papelera.",
 
@@ -286,6 +289,9 @@ export const es: Messages = {
   "project.publicNote": "Proyecto público. Datos del mapa © colaboradores de OpenStreetMap, ODbL.",
   "project.notFound": "No se encontró el proyecto",
   "project.notFoundHint": "Puede que se haya eliminado o que ya no tengas acceso.",
+  "create.phone.title": "Se necesita una pantalla más grande",
+  "create.phone.hint":
+    "Dibujar y editar no están disponibles en teléfonos. Abra este proyecto en una tableta o un ordenador para usar Crear.",
   "project.toHome": "Volver a los proyectos",
 
   "save.saved": "Guardado",
@@ -295,6 +301,9 @@ export const es: Messages = {
   "session.staleToken":
     "Tus cambios ya no se guardan porque el servidor se reinició mientras esta página estaba abierta. Vuelve a cargar la página para seguir trabajando.",
   "session.reload": "Volver a cargar la página",
+  "update.ready":
+    "MobSimLab se actualizó mientras esta página estaba abierta. Recarga la página para usar la nueva versión.",
+  "update.later": "Más tarde",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} guardó {drawing} mientras lo cambiabas. ¿Qué versión debe conservar el proyecto?",
   "save.someone": "Otra persona",
@@ -336,7 +345,7 @@ export const es: Messages = {
   "create.noArea":
     "Todavía no hay zona de estudio. Importa primero calles y población de OpenStreetMap para el trazado y la estimación de viajeros.",
   "create.setArea": "Definir zona en SIG",
-  "create.chooseFirst": "Elige una ruta por calle o una ruta ferroviaria para empezar.",
+  "create.chooseFirst": "Elige qué dibujar para empezar.",
   "create.readOnlyTitle": "Solo lectura",
   "create.readOnly": "Puedes ver este proyecto pero no cambiarlo. Pide al propietario acceso de editor.",
 
@@ -682,6 +691,7 @@ export const es: Messages = {
   ...storyEs,
   ...layoutEs,
   ...simlabEs,
+  ...replayVehicleEs,
   ...demandSimpleEs,
   ...scenariosUiEs,
   ...prefsPagesEs,

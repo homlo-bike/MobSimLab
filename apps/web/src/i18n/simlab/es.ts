@@ -19,6 +19,17 @@ export const simlabEs: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Capacidad, {period}",
   "simlab.step.road": "Hora punta de calle, {peak}",
   "simlab.step.ridership": "Demanda de viajeros",
+  "simlab.step.ferry": "Ferris, {period}",
+  "simlab.ferry.roundTrip": "Vuelta completa",
+  "simlab.ferry.trips": "{n} viajes en el período",
+  "simlab.ferry.vessels": "Buques",
+  "simlab.ferry.berthWaits": "Esperas de atraque",
+  "simlab.ferry.berthWaitsHint": "por ejecución, {min} min en total",
+  "simlab.ferry.pierWaits": "{pier}: {waits} esperas por ejecución, {min} min en total (atraques: {berths}).",
+  "simlab.ferry.left":
+    "Tras el período, los buques siguen con {min} min de retraso de media: la escala en los extremos es demasiado corta para recuperar.",
+  "simlab.ferry.method":
+    "Cada línea de ferri se ejecutó {runs} veces con las salidas tardías de la prueba ferroviaria; una salida con más de {late} de retraso cuenta como tarde. Un buque espera frente al muelle mientras todos sus atraques están ocupados. Las líneas que comparten un muelle tienen cada una sus atraques.",
   "simlab.ridership.full": "{trips} viajes al día, {transit} de ellos en transporte público ({zones} zonas).",
   "simlab.ridership.quick":
     "Estimación rápida: {trips} viajes al día, {transit} de ellos en transporte público ({zones} zonas, agrupadas para ir más rápido).",
@@ -30,6 +41,9 @@ export const simlabEs: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "Reanudar",
   "simlab.saved": "Simulaciones guardadas",
   "simlab.none": "Aún no hay simulaciones guardadas.",
+  "simlab.tag": "Escenario: {name}",
+  "simlab.tagHidden":
+    "El mapa no puede cambiar al escenario de esta simulación, {name}: se ha archivado o eliminado.",
   "simlab.status.paused": "En pausa",
   "simlab.stopFirst": "Deténgala primero",
   "simlab.replay": "Repetición",

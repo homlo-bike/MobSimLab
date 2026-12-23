@@ -2,7 +2,7 @@ import { outsideDrawings } from "../area/outside";
 import { type Map as MapLibreMap } from "maplibre-gl";
 import { type MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useI18n } from "../../i18n/i18n";
+import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { fetchStreetTile } from "../street-lines/engine";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
@@ -32,6 +32,7 @@ import type {
   LonLat,
   Network,
   RailEngineLoader,
+  RailView,
   SwitchChoice,
   Level,
 } from "./types";
@@ -61,6 +62,7 @@ import { useRailTakeover } from "./useRailTakeover";
 import { useRailMapLayers } from "./useRailMapLayers";
 import { useRailPicking } from "./useRailPicking";
 import { useRailPublish } from "./useRailPublish";
+import { pinSwitches } from "./switchPins";
 import { useRailBuild, useRailEngine } from "./useRailBuild";
 import { useRailDrawing, useRailDrawingSaves } from "./useRailDrawing";
 import { useRailTools, useToolInHand } from "./useRailTools";
@@ -141,8 +143,6 @@ interface Props {
   onBusy?: (busy: boolean) => void;
 }
 
-export type { Selection } from "./editorState";
-
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line
  * and track drawing mockup. The planner places stations, draws tracks between their connection
@@ -182,10 +182,21 @@ export function RailwayEditor({
   onBusy,
 }: Props) {
   const { t } = useI18n();
-  const { doc, setDoc, draft, setDraft, latestRef, pendingStub, planned, plannedRail, newMode } =
-    useRailDrawing({
-      initial,
-    });
+  const {
+    doc,
+    setDoc,
+    draft,
+    setDraft,
+    latestRef,
+    pendingStub,
+    pendingTurnout,
+    turnoutsDropped,
+    planned,
+    plannedRail,
+    newMode,
+  } = useRailDrawing({
+    initial,
+  });
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const { tool, setTool, resumed } = useToolInHand(optsKey);
   const [sel, setSel] = useState<Selection | null>(null);
@@ -215,6 +226,10 @@ export function RailwayEditor({
   useEffect(() => {
     if (afterHint) setNote(afterHint.text);
   }, [afterHint, setNote]);
+  // A new turnout removed because its branch was not drawn says so, after the hint of the tool that comes next.
+  useEffect(() => {
+    if (turnoutsDropped) setAfterHint({ text: tNow("rail.say.turnoutRemoved") });
+  }, [turnoutsDropped]);
   const [picking, setPicking] = useState<string | null>(null);
 
   const { engine, ready, loadedTiles } = useRailEngine({ loadEngine, optsKey, setError });
@@ -235,7 +250,7 @@ export function RailwayEditor({
     tiles: loadedTiles,
   });
 
-  const { holding, released, hold } = useRailDrawingSaves({
+  const { holding, released, hold, keepQuiet } = useRailDrawingSaves({
     map,
     doc,
     draft,
@@ -283,6 +298,22 @@ export function RailwayEditor({
     return { doc: { ...withTrains, tracks: [...doc.tracks, { ...draft, end }] }, draftId: draft.id };
   }, [doc, withTrains, draft, cursor]);
 
+  // Each switch pinned where the full build put it, so that a later change to its track's curves leaves it there
+  // (switchPins.ts); only when the build is of the drawing as it stands, and saved with the next change.
+  const pinBuilt = useCallback(
+    (built: Network, v: RailView) => {
+      const now = latestRef.current?.doc;
+      if (!now || latestRef.current?.draft || holding.current) return;
+      if (built.switches !== now.switches || built.tracks !== now.tracks || built.stations !== now.stations)
+        return;
+      const pinned = pinSwitches(now, v);
+      if (pinned === now) return;
+      setDoc(pinned);
+      // What `setDoc` keeps (it may give the ids anew) is what is not saved for this alone.
+      if (latestRef.current?.doc) keepQuiet(latestRef.current.doc);
+    },
+    [latestRef, holding, keepQuiet, setDoc],
+  );
   const { view, checking, lastView, drawnView, loadAllTerrain } = useRailBuild({
     map,
     engine,
@@ -301,6 +332,7 @@ export function RailwayEditor({
     initial,
     resumed,
     onTopologyChange,
+    onFullBuild: pinBuilt,
   });
 
   const { published, publication, linesStale, networkIssues, networkCheck, publish } = useRailPublish({
@@ -467,6 +499,7 @@ export function RailwayEditor({
     pxToM,
     showIssues,
     branchOf,
+    pendingTurnout,
     editTracks,
     local,
   });
@@ -502,6 +535,7 @@ export function RailwayEditor({
     anchorAt,
     toolChange,
     branchOf,
+    pendingTurnout,
   });
 
   const panelActions = useRailPanelActions({

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70214 3965">
+<title>Macosa Renfe class 592 (592.0, 3-car)</title>
+<polygon points="0,2965 0,615 60,445 260,315 23080,315 23080,2965" fill="#F2F2F2" class="line-colour" stroke="#1f2933" stroke-width="30"/>
+<rect x="260" y="315" width="22670" height="450" fill="#6b7075"/>
+<rect x="0" y="775" width="23080" height="60" fill="#D3202F"/>
+<polygon points="4700,315 5200,65 8900,0 9100,315" fill="#6b7075" stroke="#222222" stroke-width="30"/>
+<rect x="7900" y="35" width="1100" height="280" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<polygon points="12500,315 13000,65 16700,0 16900,315" fill="#6b7075" stroke="#222222" stroke-width="30"/>
+<rect x="15700" y="35" width="1100" height="280" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="10600" y="65" width="300" height="250" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="0" y="2365" width="23080" height="150" fill="#D3202F"/>
+<rect x="0" y="2545" width="23080" height="50" fill="#8E2A7A"/>
+<rect x="0" y="765" width="1600" height="750" fill="#D3202F"/>
+<polygon points="1600,2515 1600,2365 2300,1515 1600,1515 1300,2365" fill="#D3202F"/>
+<rect x="0" y="2515" width="1600" height="450" fill="#D3202F"/>
+<rect x="250" y="915" width="800" height="700" fill="#1f2a36"/>
+<rect x="1250" y="865" width="700" height="2050" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="1400" y="965" width="400" height="550" fill="#1f2a36"/>
+<rect x="0" y="2665" width="500" height="400" fill="#3a3a3a"/>
+<rect x="2600" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="4300" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="6000" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="9600" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="11850" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="14100" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="17300" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="19000" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="20700" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="8025" y="865" width="950" height="2400" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="8250" y="1015" width="500" height="1050" fill="#1f2a36"/>
+<rect x="8025" y="2745" width="950" height="40" fill="#e8b400"/>
+<rect x="15825" y="865" width="950" height="2400" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="16050" y="1015" width="500" height="1050" fill="#1f2a36"/>
+<rect x="15825" y="2745" width="950" height="40" fill="#e8b400"/>
+<rect x="5400" y="2965" width="2400" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="9200" y="2965" width="6400" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="2200" y="3015" width="3000" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="2450" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2450" cy="3545" r="110" fill="#8a8a8a"/>
+<circle cx="4950" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="4950" cy="3545" r="110" fill="#8a8a8a"/>
+<rect x="17900" y="3015" width="3000" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="18150" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="18150" cy="3545" r="110" fill="#8a8a8a"/>
+<circle cx="20650" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="20650" cy="3545" r="110" fill="#8a8a8a"/>
+<polygon points="23797,2965 23797,465 23947,315 46267,315 46417,465 46417,2965" fill="#F2F2F2" class="line-colour" stroke="#1f2933" stroke-width="30"/>
+<rect x="23947" y="315" width="22320" height="450" fill="#6b7075"/>
+<rect x="23797" y="775" width="22620" height="60" fill="#D3202F"/>
+<polygon points="26947,315 27447,65 31147,0 31347,315" fill="#6b7075" stroke="#222222" stroke-width="30"/>
+<rect x="30147" y="35" width="1100" height="280" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<polygon points="35597,315 36097,65 39797,0 39997,315" fill="#6b7075" stroke="#222222" stroke-width="30"/>
+<rect x="38797" y="35" width="1100" height="280" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="23797" y="2365" width="22620" height="150" fill="#D3202F"/>
+<rect x="23797" y="2545" width="22620" height="50" fill="#8E2A7A"/>
+<rect x="24697" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="26547" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="28397" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="31897" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="34497" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="37097" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="40497" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="42297" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="44097" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="30272" y="865" width="950" height="2400" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="30497" y="1015" width="500" height="1050" fill="#1f2a36"/>
+<rect x="30272" y="2745" width="950" height="40" fill="#e8b400"/>
+<rect x="38922" y="865" width="950" height="2400" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="39147" y="1015" width="500" height="1050" fill="#1f2a36"/>
+<rect x="38922" y="2745" width="950" height="40" fill="#e8b400"/>
+<rect x="31697" y="2965" width="5900" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="25797" y="3015" width="3000" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="26047" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="26047" cy="3545" r="110" fill="#8a8a8a"/>
+<circle cx="28547" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="28547" cy="3545" r="110" fill="#8a8a8a"/>
+<rect x="41397" y="3015" width="3000" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="41647" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="41647" cy="3545" r="110" fill="#8a8a8a"/>
+<circle cx="44147" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="44147" cy="3545" r="110" fill="#8a8a8a"/>
+<polygon points="70214,2965 70214,615 70154,445 69954,315 47134,315 47134,2965" fill="#F2F2F2" class="line-colour" stroke="#1f2933" stroke-width="30"/>
+<rect x="47284" y="315" width="22670" height="450" fill="#6b7075"/>
+<rect x="47134" y="775" width="23080" height="60" fill="#D3202F"/>
+<polygon points="65514,315 65014,65 61314,0 61114,315" fill="#6b7075" stroke="#222222" stroke-width="30"/>
+<rect x="61214" y="35" width="1100" height="280" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<polygon points="57714,315 57214,65 53514,0 53314,315" fill="#6b7075" stroke="#222222" stroke-width="30"/>
+<rect x="53414" y="35" width="1100" height="280" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="59314" y="65" width="300" height="250" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="47134" y="2365" width="23080" height="150" fill="#D3202F"/>
+<rect x="47134" y="2545" width="23080" height="50" fill="#8E2A7A"/>
+<rect x="68614" y="765" width="1600" height="750" fill="#D3202F"/>
+<polygon points="68614,2515 68614,2365 67914,1515 68614,1515 68914,2365" fill="#D3202F"/>
+<rect x="68614" y="2515" width="1600" height="450" fill="#D3202F"/>
+<rect x="69164" y="915" width="800" height="700" fill="#1f2a36"/>
+<rect x="68264" y="865" width="700" height="2050" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="68414" y="965" width="400" height="550" fill="#1f2a36"/>
+<rect x="69714" y="2665" width="500" height="400" fill="#3a3a3a"/>
+<rect x="66464" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="64764" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="63064" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="59464" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="57214" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="54964" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="51764" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="50064" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="48364" y="915" width="1150" height="900" fill="#1f2a36"/>
+<rect x="61239" y="865" width="950" height="2400" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="61464" y="1015" width="500" height="1050" fill="#1f2a36"/>
+<rect x="61239" y="2745" width="950" height="40" fill="#e8b400"/>
+<rect x="53439" y="865" width="950" height="2400" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="53664" y="1015" width="500" height="1050" fill="#1f2a36"/>
+<rect x="53439" y="2745" width="950" height="40" fill="#e8b400"/>
+<rect x="62414" y="2965" width="2400" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="54614" y="2965" width="6400" height="620" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="65014" y="3015" width="3000" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="67764" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="67764" cy="3545" r="110" fill="#8a8a8a"/>
+<circle cx="65264" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="65264" cy="3545" r="110" fill="#8a8a8a"/>
+<rect x="49314" y="3015" width="3000" height="500" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="52064" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="52064" cy="3545" r="110" fill="#8a8a8a"/>
+<circle cx="49564" cy="3545" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="49564" cy="3545" r="110" fill="#8a8a8a"/>
+<rect x="23080" y="615" width="717" height="2200" fill="#444444"/>
+<rect x="23080" y="2815" width="717" height="120" fill="#3a3a3a"/>
+<rect x="46417" y="615" width="717" height="2200" fill="#444444"/>
+<rect x="46417" y="2815" width="717" height="120" fill="#3a3a3a"/>
+</svg>

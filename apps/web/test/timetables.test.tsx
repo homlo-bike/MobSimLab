@@ -271,6 +271,41 @@ describe("vehicle blocks", () => {
       [1, 6 * H],
       [2, 7 * H],
     ]);
+    // A train that runs both lines is in the fleet of the line the planner gives it, once; each line counts only
+    // its own trips of it, and the depot runs go to the line it belongs to (DAM-N3, code review).
+    const shared = {
+      vehicle: 5,
+      line: "M2",
+      runs: [
+        r("M2", "pull_out", 7 * H),
+        r("M1", "service", 8 * H),
+        r("M2", "service", 9 * H),
+        r("M2", "service", 10 * H),
+      ],
+    };
+    const m1 = railBlocks([shared], "M1", "M1", "metro");
+    const m2 = railBlocks([shared], "M2", "M2", "metro");
+    expect(m1).toHaveLength(1);
+    expect(m1[0]!.shared).toBe(true);
+    expect(fleetRow("M1", "metro", m1, 0.15)).toMatchObject({
+      blocks: 0,
+      fleet: 0,
+      trips: 1,
+      serviceKm: 5,
+      emptyKm: 0,
+    });
+    expect(fleetRow("M2", "metro", m2, 0.15)).toMatchObject({
+      blocks: 1,
+      fleet: 2,
+      trips: 2,
+      serviceKm: 10,
+      emptyKm: 5,
+    });
+    // Each wait goes to the run after it, so the two lines' hours add up to the train's day (07:00 to 10:10).
+    expect(fleetRow("M1", "metro", m1, 0.15).vehicleHours).toBeCloseTo(1);
+    expect(
+      fleetRow("M1", "metro", m1, 0.15).vehicleHours + fleetRow("M2", "metro", m2, 0.15).vehicleHours,
+    ).toBeCloseTo(11400 / 3600);
   });
 });
 

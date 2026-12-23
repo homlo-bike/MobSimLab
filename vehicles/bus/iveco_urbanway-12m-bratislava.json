@@ -99,6 +99,16 @@
       "rationale": "Wheelbase 6 120 mm (imhd.sk); front overhang 2 723 mm from the Iveco Urbanway 12 m Euro VI sheet (ivecocr.cz, read through a search-result extract, host not reachable here)."
     }
   },
+  "turningCircle": {
+    "value": 21.57,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-bus-urbanway-12-m-cursor-9-diesel-e6-urbanwa"
+    ],
+    "rationale": "Outer-contour (wall-to-wall) turning RADIUS 10,785 mm, doubled to 21.57 m. The sheet is for the 12 m Urbanway with the Cursor 9 engine. The DPB bus has the Tector 7 engine but the same body, length (12,000 mm) and wheelbase (6,120 mm), so the geometry should match. Same sheet: outer track (kerb-to-kerb) radius 9,000 mm, which gives an 18.0 m kerb-to-kerb diameter. Only a search snippet was seen: the PDF now redirects to ivecobus.com, which the proxy blocks."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -148,6 +158,16 @@
     "sources": [
       "imhd-sk-iveco-urbanway-12m-vehicle-type-descript"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-iveco-urbanway-12m-vehicle-type-descript"
+    ],
+    "rationale": "One wheelchair space opposite door 2. The source names a single space for a pram and a wheelchair."
   },
   "topSpeed": {
     "value": 80,

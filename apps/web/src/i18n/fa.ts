@@ -36,6 +36,7 @@ import { otherProjectsFa } from "./other-projects/fa";
 import { storyFa } from "./story/fa";
 import { layoutFa } from "./layout/fa";
 import { simlabFa } from "./simlab/fa";
+import { replayVehicleFa } from "./replay-vehicle/fa";
 import { streetPhotosFa } from "./street-photos/fa";
 import { pluginAdminFa } from "./plugin-admin/fa";
 import type { Messages } from "./en";
@@ -187,6 +188,8 @@ export const fa: Messages = {
   "home.emptyCreate": "یک پروژه بسازید تا ترسیم خطوط و آزمایش آن‌ها را شروع کنید.",
   "home.emptyViewer": "پروژه‌هایی که با شما به اشتراک گذاشته شوند اینجا نمایش داده می‌شوند.",
   "home.duplicated": "رونوشت ساخته شد: {name}",
+  "home.copying": "در حال کپی {name}…",
+  "home.copyFailed": "کپی {name} ممکن نشد: {reason}",
   "home.archivedNotice": "{name} بایگانی شد. آن را در بایگانی‌شده پیدا کنید.",
   "home.deletedNotice": "{name} به سطل زباله منتقل شد.",
 
@@ -281,6 +284,9 @@ export const fa: Messages = {
   "project.publicNote": "پروژهٔ عمومی. داده‌های نقشه © مشارکت‌کنندگان OpenStreetMap، ‏ODbL.",
   "project.notFound": "پروژه پیدا نشد",
   "project.notFoundHint": "ممکن است حذف شده باشد یا دیگر به آن دسترسی نداشته باشید.",
+  "create.phone.title": "صفحه‌نمایش بزرگ‌تر لازم است",
+  "create.phone.hint":
+    "ترسیم و ویرایش در تلفن همراه در دسترس نیست. برای استفاده از «ساختن»، این پروژه را در تبلت یا رایانه باز کنید.",
   "project.toHome": "بازگشت به پروژه‌ها",
 
   "save.saved": "ذخیره شد",
@@ -290,6 +296,9 @@ export const fa: Messages = {
   "session.staleToken":
     "تغییرات شما دیگر ذخیره نمی‌شوند، چون سرور در حالی که این صفحه باز بود دوباره راه‌اندازی شد. برای ادامهٔ کار صفحه را دوباره بارگیری کنید.",
   "session.reload": "بارگیری دوبارهٔ صفحه",
+  "update.ready":
+    "MobSimLab در زمانی که این صفحه باز بود به‌روز شد. برای استفاده از نسخهٔ جدید، صفحه را دوباره بارگذاری کنید.",
+  "update.later": "بعداً",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} هنگامی که شما {drawing} را تغییر می‌دادید ذخیره کرد. کدام را نگه داریم؟",
   "save.someone": "شخص دیگری",
@@ -331,7 +340,7 @@ export const fa: Messages = {
   "create.noArea":
     "هنوز محدودهٔ مطالعه‌ای نیست. ابتدا خیابان‌ها و جمعیت را از OpenStreetMap وارد کنید تا مسیریابی و برآورد مسافر در دسترس باشد.",
   "create.setArea": "تعیین محدوده در GIS",
-  "create.chooseFirst": "برای شروع، خطوط خیابانی یا ریلی را انتخاب کنید.",
+  "create.chooseFirst": "برای شروع، انتخاب کنید چه چیزی بکشید.",
   "create.readOnlyTitle": "فقط مشاهده",
   "create.readOnly":
     "می‌توانید این پروژه را ببینید ولی نمی‌توانید تغییرش دهید. از مالک نقش ویرایشگر بخواهید.",
@@ -673,6 +682,7 @@ export const fa: Messages = {
   ...storyFa,
   ...layoutFa,
   ...simlabFa,
+  ...replayVehicleFa,
   ...demandSimpleFa,
   ...scenariosUiFa,
   ...prefsPagesFa,

@@ -19,6 +19,18 @@ export const simlabTe: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "సామర్థ్యం, {period}",
   "simlab.step.road": "రోడ్డు గరిష్ఠం, {peak}",
   "simlab.step.ridership": "ప్రయాణికుల సంఖ్య",
+  "simlab.step.ferry": "ఫెర్రీలు, {period}",
+  "simlab.ferry.roundTrip": "పూర్తి రాకపోకలు",
+  "simlab.ferry.trips": "వ్యవధిలో {n} ప్రయాణాలు",
+  "simlab.ferry.vessels": "నౌకలు",
+  "simlab.ferry.berthWaits": "బెర్త్ నిరీక్షణలు",
+  "simlab.ferry.berthWaitsHint": "ఒక్కో రన్‌కు, మొత్తం {min} నిమి",
+  "simlab.ferry.pierWaits":
+    "{pier}: ఒక్కో రన్‌కు {waits} నిరీక్షణలు, మొత్తం {min} నిమి (బెర్త్‌లు: {berths}).",
+  "simlab.ferry.left":
+    "వ్యవధి తర్వాత కూడా నౌకలు సగటున {min} నిమి ఆలస్యంగా ఉన్నాయి: చివరల్లో విరామం ఆలస్యాన్ని పూడ్చడానికి సరిపోదు.",
+  "simlab.ferry.method":
+    "ప్రతి ఫెర్రీ మార్గం రైలు పరీక్షలోని ఆలస్య బయలుదేరికలతో {runs} సార్లు నడిచింది; {late} కంటే ఎక్కువ ఆలస్యమైన బయలుదేరిక ఆలస్యంగా లెక్కిస్తారు. రేవు బెర్త్‌లన్నీ నిండి ఉన్నంత వరకు నౌక బయట వేచి ఉంటుంది. ఒక రేవును పంచుకునే ప్రతి మార్గానికీ దాని బెర్త్‌లు ఉంటాయి.",
   "simlab.ridership.full": "రోజుకు {trips} ప్రయాణాలు, వాటిలో {transit} ప్రజా రవాణాలో ({zones} జోన్లు).",
   "simlab.ridership.quick":
     "త్వరిత అంచనా: రోజుకు {trips} ప్రయాణాలు, వాటిలో {transit} ప్రజా రవాణాలో ({zones} జోన్లు, వేగం కోసం కలిపినవి).",
@@ -30,6 +42,8 @@ export const simlabTe: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "కొనసాగించు",
   "simlab.saved": "సేవ్ చేసిన సిమ్యులేషన్లు",
   "simlab.none": "సేవ్ చేసిన సిమ్యులేషన్లు ఇంకా లేవు.",
+  "simlab.tag": "సన్నివేశం: {name}",
+  "simlab.tagHidden": "మ్యాప్ ఈ రన్ సన్నివేశం {name}కి మారలేదు: అది ఆర్కైవ్ చేయబడింది లేదా తొలగించబడింది.",
   "simlab.status.paused": "పాజ్ అయింది",
   "simlab.stopFirst": "ముందు ఆపండి",
   "simlab.replay": "రీప్లే",

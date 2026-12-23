@@ -43,6 +43,30 @@
       "wp-british-rail-class-195"
     ]
   },
+  "weightEmpty": {
+    "value": 128.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "northern-the-class-195-diesel-multiple-unit-speci"
+    ],
+    "rationale": "Derived: design-stage tare axle loads DMSL 10.91 t + MS 10.24 t + DMS 10.94 t, x 4 axles per car = 128.4 t. The sheet notes these are calculated, not weighed, values."
+  },
+  "floorHeight": {
+    "value": 780,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 15 catalogue commuter and regional trains (Siemens Class 717 (6-car) 1100, Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 800, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 780, Alstom Coradia LINT 41 (erixx (2-car)) 598, Siemens Class 185 (3-car) 1247, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 730, Siemens Mireo Plus B (SFBW Ortenau (2-car)) 610, Siemens Mireo Plus H (2-car) 800, Stadler FLIRT Akku (NAH.SH 2-car) 780, Stadler FLIRT (Class 755/4 bi-mode (Greater Anglia 4-car)) 960, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 960, Stadler FLIRT H2 (SBCTA (California)) 610, Stadler GTW 2/6 (diesel (Akiem lease fleet, NL authorisation)) 830, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 495, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 440); the range is the lowest and highest of them.",
+    "low": 440,
+    "central": 780,
+    "high": 1247,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 3,
@@ -100,6 +124,20 @@
     "high": 42.7,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 160,
     "unit": "km/h",
@@ -145,10 +183,41 @@
       "wp-british-rail-class-195"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Northern CAF Civity order: 25 two-car + 30 three-car Class 195 DMUs and 31 three-car + 12 four-car Class 331 EMUs (98 trains)",
+      "value": 492000000,
+      "currency": "GBP",
+      "priceBaseYear": 2016,
+      "region": "United Kingdom",
+      "note": "GBP 492 million order placed January 2016 for the combined 195/331 fleet, financed by Eversholt Rail; not per unit and not split by class. Three more Class 195 were added in 2018 (101 trains, often quoted as GBP 500 million). Trade press; host blocked, value read in search extract.",
+      "sources": [
+        "railway-gazette-inte-northern-s-pacer-replacement-multiple-un"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/British_Rail_Class_195",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/caf_class-195-1.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: Civity UK cab: a nose that leans back from the coupler to the roof in one smooth curve, a triangular side window behind the windscreen and a cab roof box; narrow crew door with a drop window right behind the cab; two pairs of sliding-plug double doors per car, on the end cars 6.9 m and 16.2 m behind the coupler face, on the middle car 6.2 m from each end; small rounded windows, 1.24 m wide on a 1.78 m pitch: 2 + 4 + 3 on each end car and 3 + 4 + 3 on the middle car; passenger information display above the windows between the doors; HVAC box in the middle of each roof, no pantograph (diesel); bogies 4.1 m behind the nose and 3.675 m from the inner car ends, 16 m apart; short bar couplings with gangway bellows between the cars. Car lengths, bogie centres and wheelbase from the dimensioned elevation in the CAF vehicle specification; doors, windows, cab and roof equipment measured from it. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://cdn.prgloo.com/media/download/10c154dc2f474e71b25d0844cc7b56c5",
+      "https://www.orr.gov.uk/sites/default/files/om/interoperability-authorisation-three-class-195-1-2019-06-10.pdf",
+      "https://en.wikipedia.org/wiki/British_Rail_Class_195",
+      "https://en.wikipedia.org/wiki/British_Rail_Class_331"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "total = seats (no standing figure published). doorsPerSide derived: 2 double-leaf plug doors per side per car × 3 cars. Maximum speed 100 mph (160 km/h).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

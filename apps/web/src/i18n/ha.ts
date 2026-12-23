@@ -36,6 +36,7 @@ import { otherProjectsHa } from "./other-projects/ha";
 import { storyHa } from "./story/ha";
 import { layoutHa } from "./layout/ha";
 import { simlabHa } from "./simlab/ha";
+import { replayVehicleHa } from "./replay-vehicle/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const ha: Messages = {
   "home.emptyCreate": "Ƙirƙiri aiki don fara zana layuka da gwada su.",
   "home.emptyViewer": "Ayyukan da aka raba da kai za su bayyana a nan.",
   "home.duplicated": "An yi kwafi: {name}",
+  "home.copying": "Ana kwafin {name}…",
+  "home.copyFailed": "An kasa kwafin {name}: {reason}",
   "home.archivedNotice": "An ajiye {name}. Nemo shi ƙarƙashin An ajiye.",
   "home.deletedNotice": "An mayar da {name} cikin kwandon shara.",
 
@@ -284,6 +287,9 @@ export const ha: Messages = {
   "project.publicNote": "Aikin jama'a. Bayanan taswira © masu ba da gudummawa ga OpenStreetMap, ODbL.",
   "project.notFound": "Ba a sami aikin ba",
   "project.notFoundHint": "Wataƙila an share shi, ko kuma ba ka da dama yanzu.",
+  "create.phone.title": "Ana buƙatar babban allo",
+  "create.phone.hint":
+    "Zane da gyara ba sa samuwa a waya. Buɗe wannan aikin a kwamfutar hannu ko kwamfuta don amfani da Ƙirƙira.",
   "project.toHome": "Koma ayyuka",
 
   "save.saved": "An adana",
@@ -293,6 +299,9 @@ export const ha: Messages = {
   "session.staleToken":
     "Ba a ƙara adana canje-canjenku saboda sabar ta sake farawa yayin da wannan shafi ke buɗe. Sake loda shafin don ci gaba da aiki.",
   "session.reload": "Sake loda shafi",
+  "update.ready":
+    "An sabunta MobSimLab yayin da wannan shafin yake buɗe. Sake loda shafin don amfani da sabon sigar.",
+  "update.later": "Daga baya",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} ya adana {drawing} yayin da kake canza shi. Wanne ne aikin zai riƙe?",
   "save.someone": "Wani daban",
@@ -334,7 +343,7 @@ export const ha: Messages = {
   "create.noArea":
     "Babu yankin nazari tukuna. Shigo da tituna da yawan jama'a daga OpenStreetMap da farko don tsara hanyoyi da ƙididdigar fasinjoji.",
   "create.setArea": "Saita yanki a GIS",
-  "create.chooseFirst": "Zaɓi hanyar titi ko hanyar dogo don farawa.",
+  "create.chooseFirst": "Zaɓi abin da za ka zana don farawa.",
   "create.readOnlyTitle": "Kallo kawai",
   "create.readOnly":
     "Za ka iya kallon wannan aikin amma ba za ka iya canza shi ba. Nemi damar Mai gyara daga mamallaki.",
@@ -679,6 +688,7 @@ export const ha: Messages = {
   ...storyHa,
   ...layoutHa,
   ...simlabHa,
+  ...replayVehicleHa,
   ...demandSimpleHa,
   ...scenariosUiHa,
   ...prefsPagesHa,

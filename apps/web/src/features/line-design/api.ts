@@ -115,7 +115,16 @@ export interface SavedOptions {
   version: number;
 }
 
+/** The run a line design takes its trips from: the latest full simulation that kept them, else a demand run. */
+export interface DesignBasis {
+  id: string;
+  kind: "simulation" | "demand";
+  finishedAt: string | null;
+}
+
 export interface LineDesignApi {
+  /** The run a new design takes its trips from; null when there is none. */
+  basis(): Promise<DesignBasis | null>;
   list(): Promise<LineDesignRun[]>;
   get(id: string): Promise<LineDesignRunDetail>;
   start(params: LineDesignParams): Promise<LineDesignRunDetail>;
@@ -130,6 +139,7 @@ export function projectLineDesigns(projectId: string, csrf: string): LineDesignA
   const base = `/api/projects/${encodeURIComponent(projectId)}/simulation-runs`;
   const one = (id: string) => `${base}/${encodeURIComponent(id)}`;
   return {
+    basis: async () => (await get<{ basis: DesignBasis | null }>(`${base}/line-design/basis`)).basis,
     list: async () =>
       ((await get<{ runs?: { kind: string }[] }>(base)).runs ?? []).filter(
         (r): r is LineDesignRun => r.kind === "line_design",

@@ -1,4 +1,4 @@
-import { ACCOUNT_SESSION, agentSession, OTHER_PROJECT } from "./agent-call";
+import { ACCOUNT_SESSION, agentSession, OTHER_PROJECT, stopIfCallerGone } from "./agent-call";
 import { sql } from "kysely";
 import { createHash } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
@@ -200,6 +200,8 @@ export class ScenariosService {
         },
         tx,
       );
+      // Last before the commit: an agent that hung up meanwhile has the change rolled back, not saved unheard.
+      stopIfCallerGone();
       return { ...row, doc: row.doc as ScenarioDoc };
     });
   }
@@ -244,6 +246,8 @@ export class ScenariosService {
         },
         tx,
       );
+      // Last before the commit: an agent that hung up meanwhile has the change rolled back, not saved unheard.
+      stopIfCallerGone();
       return { ...row, doc: row.doc as ScenarioDoc };
     });
   }

@@ -19,6 +19,8 @@ day type and the whole service day. It chains the engines the Sim Lab already ha
 * ``road`` per street peak, when *Simulate street peaks* is on: the street lines and the background traffic in
   SUMO (``jobs/road/job.py``), at most two (the second's street lines come in the scenario's ``second``),
   with conflicts between vehicles when *Count conflicts* is on. Its replay is saved as a part of the run.
+* ``ferry`` per period of the day (the test's period in a test of one period), when the run has ferry lines
+  (``ferries``): each line's timetable run with late starts and the piers' berths (``jobs/ferry.py``).
 
 Each finished step is listed in the result (``steps_done``) with what it found, so a paused run that is
 started again goes on with the next step instead of starting over. Pausing and stopping take effect between
@@ -36,6 +38,7 @@ from typing import Any
 
 from mobsim_worker.jobs.calendar import DAY_TYPES, run_calendar
 from mobsim_worker.jobs.capacity import CapacityKernel, Outcome, Reporter, run_capacity
+from mobsim_worker.jobs.ferry import run_ferries
 from mobsim_worker.jobs.sweep import VERDICTS
 
 #: Seconds between two frames of the rail movement.
@@ -61,8 +64,15 @@ RIDERSHIP_PART = "ridership-result"
 #: Saves a part of the run (its name and gzipped JSON) as soon as its step is done.
 SavePart = Callable[[str, bytes], None]
 
-#: Runs the demand model for the Ridership step: reporter → outcome, result.
-RidershipRunner = Callable[[Any], tuple[str, dict[str, Any]]]
+#: Runs the demand model for the Ridership step: reporter → outcome, result, and its car trips as the road
+#: simulator's matrix (``demand_matrix.car_matrix``), or None when it gave none.
+RidershipRunner = Callable[[Any], tuple[str, dict[str, Any], dict[str, Any] | None]]
+
+#: Reads a part the run saved (gzipped JSON), or None when it has none of that name.
+LoadPart = Callable[[str], bytes | None]
+
+#: The part that keeps the Ridership step's car trips for the street peaks, so a resumed run still has them.
+CARS_PART = "ridership-cars"
 
 
 class _StepReporter:
@@ -89,7 +99,7 @@ def steps_of(
         settings: The stored input: ``scope`` (``full``, or ``period`` with ``from_s`` and ``to_s``),
             ``checks`` (``max_capacity``, ``ridership``, ``street_peaks``, ``conflicts``), ``plan`` (the
             calendar plan), ``periods`` (the periods of the day: ``id``, ``from_s``, ``to_s``) and
-            ``street_peaks`` (same).
+            ``street_peaks`` (same); ``ferries`` the ferry lines (``jobs/ferry.py``).
         has_rail: Whether the project has rail service to run.
         has_road: Whether the run has street lines and street tiles for the road simulator.
         has_ridership: Whether the run has a demand model input for the Ridership step.
@@ -99,6 +109,7 @@ def steps_of(
     """
     checks = settings.get("checks") or {}
     scope = settings.get("scope") or {"kind": "full"}
+    has_ferry = bool(settings.get("ferries"))
     steps: list[dict[str, Any]] = []
     # The riders come first: the steps after them can use them.
     if has_ridership:
@@ -110,6 +121,8 @@ def steps_of(
             steps.append({"key": "movement:test", "kind": "movement", "day_type": "weekday", **window})
         if has_road and checks.get("street_peaks"):
             steps.append({"key": "road:test", "kind": "road", "peak": "test", **window})
+        if has_ferry:
+            steps.append({"key": "ferry:test", "kind": "ferry", "period": "test", **window})
         return steps
     plan = settings.get("plan") or {}
     if plan and (has_rail or plan.get("periods")):
@@ -155,6 +168,17 @@ def steps_of(
                     "to_s": float(p["to_s"]),
                 }
             )
+    if has_ferry:
+        for p in settings.get("periods") or []:
+            steps.append(
+                {
+                    "key": f"ferry:{p['id']}",
+                    "kind": "ferry",
+                    "period": str(p["id"]),
+                    "from_s": float(p["from_s"]),
+                    "to_s": float(p["to_s"]),
+                }
+            )
     return steps
 
 
@@ -169,6 +193,8 @@ def run_simulation(
     tiles: list[str] | None = None,
     before: Mapping[str, Any] | None = None,
     ridership: RidershipRunner | None = None,
+    load_part: LoadPart | None = None,
+    rail_lines: Callable[[], str] | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run a simulation, or go on with a paused one.
 
@@ -186,12 +212,19 @@ def run_simulation(
         scenario: The road simulator's scenario (street lines, depots, street setup, traffic), or None.
         tiles: The street tiles the scenario needs.
         before: The result saved when the run was paused: its finished steps are not run again.
-        ridership: Runs the demand model for the Ridership step; None without a demand model input.
+        ridership: Runs the demand model for the Ridership step; None without a demand model input. Its car
+            trips are the street peaks' background traffic when the scenario has no car matrix of its own.
+        load_part: Reads a saved part, for the car trips of a Ridership step done before the run was paused.
+        rail_lines: The rail lines the kernels run now (with the Ridership step's dwells once it has run), for
+            the trams of a street peak: a scenario's ``trams`` of ``{"from_rail": true}`` becomes this run's
+            railway (``network``, these lines and ``params``), so the street peaks' trams run the same
+            timetable as the rail steps. Without rail, the trams are left out.
 
     Returns:
         ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
         keys), ``ridership`` (the summary of the demand model's result, or null), ``calendar`` (the calendar
-        run's result), ``capacity`` (per period), ``road`` (per street peak, without its replay), ``parts``
+        run's result), ``capacity`` (per period), ``road`` (per street peak, without its replay), ``ferry``
+        (per period, when the run has ferry lines), ``parts``
         (the saved parts' names), ``ridership_note`` (why the Ridership step did not run, when it did not) and
         ``verdict`` (the worst of the rail verdicts, or null).
     """
@@ -207,6 +240,7 @@ def run_simulation(
         "calendar": prior.get("calendar"),
         "capacity": dict(prior.get("capacity") or {}),
         "road": dict(prior.get("road") or {}),
+        "ferry": dict(prior.get("ferry") or {}),
         "parts": list(prior.get("parts") or []),
         "checks": {
             k: bool(checks.get(k)) for k in ("max_capacity", "ridership", "street_peaks", "conflicts")
@@ -236,6 +270,15 @@ def run_simulation(
             return kernel(own)
         return factory(net, own) if own is not None else factory(net)  # type: ignore[misc]
 
+    # Each street peak's run starts its warm-up before the peak (the road job's ``warmup_s``, 30 min by
+    # default), and its background cars drive from then on.
+    warmup = float(dict(settings.get("road") or {}).get("warmup_s", 1800.0))
+    road_windows = [(float(s["from_s"]) - warmup, float(s["to_s"])) for s in steps if s["kind"] == "road"]
+    cars: dict[str, Any] | None = None
+    if CARS_PART in result["parts"] and load_part is not None:
+        saved = load_part(CARS_PART)
+        cars = json.loads(gzip.decompress(saved)) if saved else None
+
     total = len(steps)
     for n, step in enumerate(steps, start=1):
         if step["key"] in result["steps_done"]:
@@ -250,7 +293,7 @@ def run_simulation(
             if ridership is None:  # steps_of leaves the step out without a demand model input
                 continue
             try:
-                outcome, found = ridership(inner)
+                outcome, found, matrix = ridership(inner)
             except (ValueError, RuntimeError) as e:
                 # The demand model refused its input, or this worker has none: the rest of the simulation runs
                 # without it, and the note says why.
@@ -264,6 +307,11 @@ def run_simulation(
                 if RIDERSHIP_PART not in result["parts"]:
                     result["parts"].append(RIDERSHIP_PART)
                 result["ridership"] = {k: found[k] for k in RIDERSHIP_SUMMARY if k in found}
+                cars = _peak_cars(matrix, road_windows)
+                if cars is not None:
+                    save_part(CARS_PART, gzip.compress(json.dumps(cars).encode()))
+                    if CARS_PART not in result["parts"]:
+                        result["parts"].append(CARS_PART)
         elif kind == "calendar":
             outcome, cal = run_calendar(
                 calendar_kernel if has_rail else None,
@@ -294,6 +342,16 @@ def run_simulation(
             result["capacity"][step["period"]] = cap
         elif kind == "road":
             wanted = _peak_scenario(scenario or {}, settings, step["peak"])
+            traffic = dict(wanted.get("traffic") or {})
+            if cars is not None and not traffic.get("matrix"):
+                # The street peaks drive the Ridership step's car trips (cars an hour between its zones).
+                wanted["traffic"] = {**traffic, "matrix": cars}
+            asked = wanted.get("trams")
+            if isinstance(asked, Mapping) and asked.get("from_rail"):
+                if has_rail and rail_lines is not None and rail_lines():
+                    wanted["trams"] = {"topology": network, "lines": rail_lines(), "params": params}
+                else:
+                    wanted.pop("trams", None)
             if checks.get("conflicts"):
                 wanted["conflicts"] = wanted.get("conflicts") or {}
             else:
@@ -311,10 +369,28 @@ def run_simulation(
                 name = f"road-{step['peak']}"
                 save_part(name, replay)
                 result["parts"].append(name)
+        elif kind == "ferry":
+            result["ferry"][step["period"]] = run_ferries(
+                list(settings.get("ferries") or []), params, step["from_s"], step["to_s"]
+            )
         result["steps_done"].append(step["key"])
         result["verdict"] = _verdict(result)
         reporter.report({**shown, "done": True}, result)
     return "done", result
+
+
+def _peak_cars(matrix: Mapping[str, Any] | None, windows: list[tuple[float, float]]) -> dict[str, Any] | None:
+    """The car matrix's periods that overlap a street peak; None without a matrix, peak or car trip in it."""
+    if not matrix or not windows:
+        return None
+    periods = [
+        p
+        for p in matrix.get("periods") or []
+        if any(float(p["from_s"]) < b and a < float(p["to_s"]) for a, b in windows) and p.get("trips")
+    ]
+    if not periods:
+        return None
+    return {"zones": list(matrix.get("zones") or []), "periods": periods}
 
 
 def _peak_scenario(scenario: Mapping[str, Any], settings: Mapping[str, Any], peak: str) -> dict[str, Any]:

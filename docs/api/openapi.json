@@ -7381,7 +7381,8 @@
                       "depot",
                       "map-pin",
                       "street",
-                      "junction"
+                      "junction",
+                      "simulation-run"
                     ]
                   },
                   "objectId": {
@@ -7448,6 +7449,11 @@
                   "label": {
                     "type": "string",
                     "maxLength": 200
+                  },
+                  "requestKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   }
                 },
                 "required": [
@@ -8314,7 +8320,7 @@
           "Projects"
         ],
         "summary": "Copy into a new project the caller owns",
-        "description": "Who may call it: Owners, Admins and Users.",
+        "description": "With the header `Prefer: respond-async` the answer is 202 `{ job }` at once and the copy is made after; ask `GET /api/projects/{id}/duplicate/jobs/{job}` how it is going.\n\nWho may call it: Owners, Admins and Users.",
         "x-mobsimlab-action": "projects.create",
         "parameters": [
           {
@@ -8373,6 +8379,59 @@
           {
             "session": [],
             "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/duplicate/jobs/{job}": {
+      "get": {
+        "operationId": "Projects_duplicateJob",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "How copying a project is going",
+        "description": "For a copy started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.\n\nWho may call it: Owners, Admins and Users.",
+        "x-mobsimlab-action": "projects.create",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ state: \"running\", seconds }`, `{ state: \"done\", project }` or `{ state: \"failed\", statusCode, message, msg }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
           }
         ]
       }
@@ -9587,6 +9646,165 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/mslab/jobs/{job}": {
+      "get": {
+        "operationId": "Mslab_exportJobState",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "How saving the project as a `.mslab` file is going",
+        "description": "For a save started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. The file is kept 15 minutes after it is made.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ state: \"running\", seconds }`, `{ state: \"done\", bytes, fileName }` or `{ state: \"failed\", statusCode, message, msg }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "Mslab_cancelExportJob",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "Cancel saving the project as a `.mslab` file",
+        "description": "For a save started with the header `Prefer: respond-async`. The file is removed once it is made, or at once when it is already made.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Nothing (204)."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/mslab/jobs/{job}/file": {
+      "get": {
+        "operationId": "Mslab_exportJobFile",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "Download the `.mslab` file a save job made",
+        "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The `.mslab` file, as an attachment.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                }
               }
             }
           },
@@ -11158,7 +11376,7 @@
           "Simulation runs"
         ],
         "summary": "Start a run on the background worker",
-        "description": "Body: `{ kind: \"capacity\", network, params, sweep }`, where `network` is `{ kind: \"example\" }` or `{ kind: \"files\", topology, topologyName, lines, linesName }`; or `{ kind: \"road\", params, scenario }` for the road simulation; or `{ kind: \"calendar\", network, params, plan }` for many years, a date or a row of dates. `{ kind: \"demand\", bundle, values, summary }` for the demand model. `{ kind: \"line_design\", params }` for street lines and headways designed from a demand run. `{ kind: \"simulation\", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "Body: `{ kind: \"capacity\", network, params, sweep }`, where `network` is `{ kind: \"example\" }` or `{ kind: \"files\", topology, topologyName, lines, linesName }`; or `{ kind: \"road\", params, scenario }` for the road simulation; or `{ kind: \"calendar\", network, params, plan }` for many years, a date or a row of dates. `{ kind: \"demand\", bundle, values, summary }` for the demand model. `{ kind: \"line_design\", params }` for street lines and headways designed from a demand run. `{ kind: \"simulation\", network, params, plan, simulation, scenario, tag }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for; `tag` is the project scenario `{ id, name }` it runs, kept with the run and never changed.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -12926,6 +13144,260 @@
                             ],
                             "additionalProperties": false
                           },
+                          "level_crossings": {
+                            "maxItems": 500,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "way": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                "street": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "lonlat": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "number",
+                                      "minimum": -180,
+                                      "maximum": 180
+                                    },
+                                    {
+                                      "type": "number",
+                                      "minimum": -85,
+                                      "maximum": 85
+                                    }
+                                  ],
+                                  "items": false,
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                "protection": {
+                                  "type": "string",
+                                  "enum": [
+                                    "barriers",
+                                    "traffic_signals"
+                                  ]
+                                },
+                                "closures": {
+                                  "maxItems": 5000,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "way",
+                                "street",
+                                "lonlat",
+                                "protection",
+                                "closures"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "trams": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "topology": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  },
+                                  "params": {
+                                    "type": "object",
+                                    "properties": {
+                                      "warmup_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "recovery_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "min_buffer_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "occupancy_limit_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "spare_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "late_threshold_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "stability_runs": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "delayed_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "primary_delay_mean_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "primary_delay_max_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "residual_delay_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "seed": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "signalling": {
+                                        "type": "object",
+                                        "properties": {
+                                          "route_setting_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "sight_reaction_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "release_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "sighting_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "overlap_release_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "approach_release_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "barrier_closing_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "signal_closing_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "moving_block_margin_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "supervision_tolerance_kmh": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "emergency_brake_factor": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "ato_brake_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "terminal_separation_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          }
+                                        },
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "topology",
+                                  "lines",
+                                  "params"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "from_rail": {
+                                    "type": "boolean",
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "from_rail"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
                           "second": {
                             "type": "object",
                             "properties": {
@@ -14445,7 +14917,7 @@
                             "type": "string",
                             "format": "uuid",
                             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                            "description": "a finished demand run of this project, whose trips the lines serve"
+                            "description": "a finished demand run, or full simulation with its Ridership step, of this project, whose trips the lines serve"
                           },
                           "mode": {
                             "default": "bus",
@@ -15558,6 +16030,138 @@
                                 "id",
                                 "from_s",
                                 "to_s"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "ferries": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "maxLength": 100
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "maxLength": 200
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "maxLength": 20
+                                },
+                                "headway_s": {
+                                  "type": "number",
+                                  "minimum": 60,
+                                  "maximum": 172800
+                                },
+                                "layover_s": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 172800
+                                },
+                                "turn_s": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 172800
+                                },
+                                "stops": {
+                                  "minItems": 2,
+                                  "maxItems": 200,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      "pier": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 199
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "pier"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "piers": {
+                                  "minItems": 1,
+                                  "maxItems": 200,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      "berths": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 50
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "berths"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "directions": {
+                                  "minItems": 2,
+                                  "maxItems": 2,
+                                  "type": "array",
+                                  "items": {
+                                    "minItems": 2,
+                                    "maxItems": 200,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "stop": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 199
+                                        },
+                                        "run_s": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 172800
+                                        },
+                                        "dwell_s": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 172800
+                                        }
+                                      },
+                                      "required": [
+                                        "stop",
+                                        "run_s",
+                                        "dwell_s"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "headway_s",
+                                "layover_s",
+                                "turn_s",
+                                "stops",
+                                "piers",
+                                "directions"
                               ],
                               "additionalProperties": false
                             }
@@ -17063,6 +17667,260 @@
                                 ],
                                 "additionalProperties": false
                               },
+                              "level_crossings": {
+                                "maxItems": 500,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    },
+                                    "way": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "street": {
+                                      "type": "string",
+                                      "maxLength": 300
+                                    },
+                                    "lonlat": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": -180,
+                                          "maximum": 180
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": -85,
+                                          "maximum": 85
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    },
+                                    "protection": {
+                                      "type": "string",
+                                      "enum": [
+                                        "barriers",
+                                        "traffic_signals"
+                                      ]
+                                    },
+                                    "closures": {
+                                      "maxItems": 5000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "array",
+                                        "prefixItems": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          }
+                                        ],
+                                        "items": false,
+                                        "minItems": 2,
+                                        "maxItems": 2
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "way",
+                                    "street",
+                                    "lonlat",
+                                    "protection",
+                                    "closures"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "trams": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "topology": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 8388608
+                                      },
+                                      "lines": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 8388608
+                                      },
+                                      "params": {
+                                        "type": "object",
+                                        "properties": {
+                                          "warmup_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "recovery_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "min_buffer_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "occupancy_limit_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "spare_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "late_threshold_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "stability_runs": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                          },
+                                          "delayed_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "primary_delay_mean_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "primary_delay_max_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "residual_delay_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "seed": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "signalling": {
+                                            "type": "object",
+                                            "properties": {
+                                              "route_setting_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "sight_reaction_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "release_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "sighting_m": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "overlap_release_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "approach_release_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "barrier_closing_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "signal_closing_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "moving_block_margin_m": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "supervision_tolerance_kmh": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "emergency_brake_factor": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "ato_brake_share": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "terminal_separation_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "topology",
+                                      "lines",
+                                      "params"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "from_rail": {
+                                        "type": "boolean",
+                                        "const": true
+                                      }
+                                    },
+                                    "required": [
+                                      "from_rail"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
                               "second": {
                                 "type": "object",
                                 "properties": {
@@ -17564,7 +18422,34 @@
                             "type": "null"
                           }
                         ]
-                      }
+                      },
+                      "tag": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "dwellPlan": {}
                     },
                     "required": [
                       "kind",
@@ -17944,7 +18829,7 @@
           "Simulation runs"
         ],
         "summary": "A saved part of a simulation's replay",
-        "description": "The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "The movement of a day type (`movement-<day type>`), a street peak's replay (`road-<peak>`) or the demand model's result of the Ridership step (`ridership-result`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -18317,6 +19202,51 @@
                   "type": "string",
                   "contentMediaType": "application/octet-stream"
                 }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/simulation-runs/line-design/basis": {
+      "get": {
+        "operationId": "Runs_designBasis",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "The run a line design takes its trips from",
+        "description": "The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },

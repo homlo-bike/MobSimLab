@@ -17,9 +17,13 @@ export const otherProjectsDe: OtherProjectsMessages = {
   "otherProjects.full": "Höchstens {n} andere Projekte können gezeigt werden.",
   "otherProjects.snapshot": "Momentaufnahme vom {date}:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} Linie",
   "otherProjects.count.lines.other": "{count} Linien",
+  "otherProjects.count.stops.one": "{count} Haltestelle",
   "otherProjects.count.stops.other": "{count} Haltestellen",
+  "otherProjects.count.stations.one": "{count} Bahnhof",
   "otherProjects.count.stations.other": "{count} Bahnhöfe",
+  "otherProjects.count.depots.one": "{count} Betriebshof",
   "otherProjects.count.depots.other": "{count} Betriebshöfe",
   "otherProjects.readOnly":
     "Schreibgeschützt. Klicken Sie auf eine Linie, Haltestelle, einen Bahnhof, Betriebshof oder ein Gleis, um zu sehen, was es ist. Neue Haltestellen und Bahnhöfe rasten an seinen Haltestellen und Bahnhöfen ein.",

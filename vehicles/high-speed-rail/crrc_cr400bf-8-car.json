@@ -42,6 +42,30 @@
       "wp-china-railway-cr400bf"
     ]
   },
+  "weightEmpty": {
+    "value": 445,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "china-emu-cn-cr400bf-main-technical-parameters-china"
+    ],
+    "rationale": "Kerb (ready-to-run, 整备质量) mass of the whole set. No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
+  },
+  "floorHeight": {
+    "value": 1220,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1220,
+    "high": 1240,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 8,
@@ -52,6 +76,20 @@
         "wp-china-railway-cr400bf"
       ]
     }
+  },
+  "doorsPerSide": {
+    "value": 13,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 4 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 209 m; the range uses the lowest and highest of them.",
+    "low": 10,
+    "central": 13,
+    "high": 14,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 576,
@@ -95,6 +133,20 @@
       "wp-china-railway-cr400bf"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412, XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car) 2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 350,
     "unit": "km/h",
@@ -112,6 +164,16 @@
     "sources": [
       "wp-china-railway-cr400bf"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.49,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "china-emu-cn-cr400bf-main-technical-parameters-china"
+    ],
+    "rationale": "Rated starting acceleration 1.764 km/h/s / 3.6 (listed as a calibration value, not in-service performance). No manufacturer or operator figure found (CRRC and China Railway sites not reached; zh.wikipedia blocked); value from an enthusiast database that states it is not an official source."
   },
   "energySource": {
     "value": "overhead-ac",
@@ -144,6 +206,23 @@
     "url": "https://en.wikipedia.org/wiki/China_Railway_CR400BF",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/crrc_cr400bf-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: shorter, blunt nose with a rounded convex top and a full, rounded snout at buffer height (no protruding chin, unlike the CR400AF); very large dark windscreen covering most of the upper nose, reaching far forward and low; stripe that runs under the window band, rises along the windscreen's lower edge and frames a separate teardrop cab side window (\"eye\") behind the windscreen, rounded at the lower front and pointed at the upper rear; window band on the cab car starting right behind the eye window, two windows ahead of the cab-car door; headlights as a narrow strip along the windscreen's lower edge; one single plug door at each end of the middle cars; on the cab cars one door behind the cab; deep plain skirts, leading bogie well back from the nose; low pantograph fairings on cars 3 and 6. Car lengths over couplers, bogie centres (17.8 m), wheelbase and the pantograph cars from the china-emu.cn data table; no manufacturer drawing found; door and window positions from photographs. The catalogue has no livery for it, so the colours are neutral.",
+    "references": [
+      "https://china-emu.cn/Trains/Model/CR400BF-0/",
+      "https://en.wikipedia.org/wiki/China_Railway_CR400BF",
+      "https://china-emu.cn/EN/Trains/Model/para-12001-101-43.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Seated layout 576 = 10 business + 28 first + 538 standard (a 556-seat layout is also listed). Service speed 350 km/h; design 400 km/h. Traction power 10.14 MW under 25 kV. End cars 27.089 m and intermediate cars 25.65 m per the article (not listed per car here). Axle load given only as <17 t. Year of entry into service not read from the source; livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

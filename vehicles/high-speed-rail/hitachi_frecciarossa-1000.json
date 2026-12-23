@@ -74,40 +74,52 @@
       ]
     }
   },
-  "seats": {
-    "value": 457,
+  "doorsPerSide": {
+    "value": 14,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-frecciarossa-1000",
-      "wikipedia-etr-1000"
-    ]
+      "hitachi-rail-etr1000-frecciarossa-technical-outline"
+    ],
+    "rationale": "14 doors per side including one dedicated PRM door."
+  },
+  "seats": {
+    "value": 455,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "hitachi-rail-etr1000-frecciarossa-technical-outline"
+    ],
+    "rationale": "Maker's technical outline gives 455 seats; replaces 457."
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 2,
     "unit": "count",
     "assumed": false,
     "basis": "documented",
     "sources": [
+      "hitachi-rail-etr1000-frecciarossa-technical-outline",
       "wikipedia-etr-1000",
       "wp-frecciarossa-1000"
     ],
-    "rationale": "Total 457 minus 457 seats."
+    "rationale": "Total 457 minus 455 seats."
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 0.5,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
+      "hitachi-rail-etr1000-frecciarossa-technical-outline",
       "wikipedia-etr-1000",
       "wp-frecciarossa-1000"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "2 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7,
     "distribution": "triangular"
   },
   "totalCapacityQuoted": {
@@ -186,6 +198,19 @@
       "wp-frecciarossa-1000"
     ]
   },
+  "costRecords": [
+    {
+      "item": "50 Frecciarossa 1000 (ETR 1000) eight-car trainsets",
+      "value": 1540000000,
+      "currency": "EUR",
+      "priceBaseYear": 2010,
+      "region": "Italy",
+      "note": "Contract awarded to Bombardier/AnsaldoBreda by Trenitalia in September 2010 for 50 trains; about EUR 30.8 million per train.",
+      "sources": [
+        "railway-technology-frecciarossa-1000-very-high-speed-train"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Trenitalia",
     "primary": "#D2001E",
@@ -202,6 +227,28 @@
     "url": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_frecciarossa-1000.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: long, low nose (about 6.3 m) rising in one smooth convex line from a low, rounded tip to the roof; black windscreen strip along the upper nose, a black sweep that starts low near the nose tip and rises along the cab side into the dark window band, a thin silver line above it; red upper body and red stripe under the window band, silver lower body that rises over the nose tip; grey roof fairing along every car; small cab side window and crew door outline behind the cab; one silver door panel at each car end (cab cars only at the inner end), car 3 (bistro) with a door about two thirds along instead of at its far end: 14 doors per side; nine large windows per middle car, five in the business part of car 3; bogie centres about 3.9 m from the car ends; folded pantographs over the outer bogies of cars 2 and 4 and the inner bogies of cars 5 and 7. Measured from Trenitalia's official car-by-car side views (CIFI congress paper, 2015): door, window, bogie and pantograph positions as fractions of each car, nose profile and livery bands. Those views draw every car the same length, so the 202 m train is split into eight equal car slots; door width (900 mm), bogie wheelbase (2850 mm), height and 14 doors per side from Hitachi Rail's technical outline. Colours from the catalogue livery.",
+    "references": [
+      "https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf",
+      "https://www.hitachirail.com/products-and-solutions/rolling-stock/high-speed-trains/etr1000-frecciarossa/",
+      "https://www.cifi.it/UplDocumenti/AV_Freccia1000/ANSALDOBREDA%20Il%20Frecciarossa%201000.pdf",
+      "https://en.wikipedia.org/wiki/Frecciarossa_1000",
+      "https://www.fsitaliane.it/content/fsitaliane/en/innovation/transport-technology/frecciarossa-1000.html",
+      "https://www.ferrovie.it/portale/articoli/782/pdf",
+      "https://www.ferrovie.it/portale/articoli/2996/pdf",
+      "https://www.cifi.it/UplDocumenti/Padova17032017/6.%20Canetta_Bombardier.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Eight-car (4M4T) ETR 1000: 457 seats (10 Executive, 69 Business, 76 Premium, 300 Standard) plus 2 wheelchair places; total = seats (no standing figure published). maxSpeedKmh = 300 is the service speed; design commercial speed 360 km/h (Italian Wikipedia: homologated 360 km/h), design maximum 400 km/h. Length 202 m (202.02 m in the Italian article). Empty mass 454 t, in-service mass 501 t. Power 9.8 MW (up to 10 MW). 15 kV 16.7 Hz listed as not active, so not entered. 28 doors in total (per side not stated).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
