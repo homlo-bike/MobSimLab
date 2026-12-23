@@ -66,11 +66,11 @@ describe("an agent's station on a drawn track (Syria, 23 Dec 2026)", () => {
     expect(r.findings.filter((f) => f.severity === "error")).toEqual([]);
   });
 
-  it("takes the track's direction over a rotation_deg the agent gave", async () => {
+  it("takes the track's exact direction over a rotation_deg near it, and drops an asked curve", async () => {
     const r = await railwayChange(
       oneTrack(-60),
       null,
-      { action: "add_station", lonlat: along(-60, 1500), rotation_deg: 0, curve_radius_m: 800 },
+      { action: "add_station", lonlat: along(-60, 1500), rotation_deg: -50, curve_radius_m: 800 },
       heights,
     );
     const st = r.doc.stations.find((s) => s.id === r.made)!;
@@ -100,6 +100,41 @@ describe("an agent's station on a drawn track (Syria, 23 Dec 2026)", () => {
       heights,
     );
     expect(r.doc.stations.find((s) => s.id === r.made)!.rotation_deg).toBe(10);
+  });
+
+  it("beside a track (another line's station 20 m off), stays its own but turned along it", async () => {
+    const r = await railwayChange(
+      oneTrack(30),
+      null,
+      { action: "add_station", lonlat: along(30, 1500, 20) },
+      heights,
+    );
+    const st = r.doc.stations.find((s) => s.id === r.made)!;
+    expect(r.doc.tracks).toHaveLength(1);
+    expect(r.made_ids).toBeUndefined();
+    expect(sameLine(st.rotation_deg, 30)).toBeLessThan(0.5);
+  });
+
+  it("with a rotation_deg across the track (an interchange), stays its own as asked", async () => {
+    const r = await railwayChange(
+      oneTrack(30),
+      null,
+      { action: "add_station", lonlat: along(30, 1500), rotation_deg: 120 },
+      heights,
+    );
+    const st = r.doc.stations.find((s) => s.id === r.made)!;
+    expect(r.doc.tracks).toHaveLength(1);
+    expect(st.rotation_deg).toBe(120);
+  });
+
+  it("with a rotation_deg along the track the other way, goes on it", async () => {
+    const r = await railwayChange(
+      oneTrack(30),
+      null,
+      { action: "add_station", lonlat: along(30, 1500), rotation_deg: 215 },
+      heights,
+    );
+    expect(r.made_ids).toHaveLength(2);
   });
 
   it("away from every track, is placed as before", async () => {
