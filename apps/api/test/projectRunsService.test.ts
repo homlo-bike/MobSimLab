@@ -362,6 +362,7 @@ const CALLS: [string, (s: Svc) => Promise<unknown>][] = [
   ["railwayEdit", (s) => s.railwayEdit(ACTOR, P, { action: "add_station" }, VERSION("railway"))],
   ["projectScenarios", (s) => s.projectScenarios(ACTOR, P, { action: "list" })],
   ["railwayExisting", (s) => s.railwayExisting(ACTOR, P, { limit: 5 })],
+  ["railwayPins", (s) => s.railwayPins(ACTOR, P, EXAMPLE.railway!.doc)],
   ["railwayChecks", (s) => s.railwayChecks(ACTOR, P, "stage-2", { from: 0, count: 10 } as never)],
   ["designChecks", (s) => s.designChecks(ACTOR, P, { parts: ["street"], line: "L1" })],
   ["railwayPublish", (s) => s.railwayPublish(ACTOR, P, VERSION("railway"), "stage-2")],

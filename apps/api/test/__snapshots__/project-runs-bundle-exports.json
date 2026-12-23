@@ -23,6 +23,7 @@
   "railwayChecks": "function",
   "railwayEdit": "function",
   "railwayExisting": "function",
+  "railwayPins": "function",
   "railwayPublish": "function",
   "roadParquet": "function",
   "roadRun": "function",
