@@ -94,6 +94,8 @@ describe("population layers", () => {
     // WorldPop: one Luxembourg grid, half a person per 100 m cell.
     const worldpop = {
       entry: async (iso3: string, year?: number) => {
+        worldpopEntries++;
+        await worldpopGate;
         if (worldpopDown) throw new WorldPopError("WorldPop request timed out", 504);
         return {
           iso3,
@@ -149,6 +151,9 @@ describe("population layers", () => {
   let overpassDown = false;
   /** When set, WorldPop times out as it did for the Syria rebuild. */
   let worldpopDown = false;
+  /** WorldPop answers once this settles (imports held while it is pending), and how often it was asked. */
+  let worldpopGate: Promise<void> = Promise.resolve();
+  let worldpopEntries = 0;
   /** When set, GHSL does not answer either. */
   let ghslDown = false;
   const base = () => `/api/projects/${project}/population`;
@@ -561,6 +566,33 @@ describe("population layers", () => {
     } finally {
       worldpopDown = false;
       ghslDown = false;
+    }
+  });
+
+  it("runs one WorldPop import at a time, the next one waiting its turn (Webtop, 23 Dec)", async () => {
+    let open = () => {};
+    worldpopGate = new Promise<void>((r) => (open = r));
+    try {
+      const before = worldpopEntries;
+      const first = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      const second = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      expect(first.status).toBe(201);
+      expect(second.status).toBe(201);
+      let waiting: { status: string; progress: { step: string } | null } | undefined;
+      for (let i = 0; i < 50 && waiting?.progress?.step !== "waiting"; i++) {
+        await new Promise((r) => setTimeout(r, 100));
+        waiting = (await as("alice").get(`${base()}/layers/${second.body.layer.id}`)).body.layer;
+      }
+      // The second waits with the step "waiting" while the first is under way: WorldPop was asked once.
+      expect(waiting).toMatchObject({ status: "importing", progress: { step: "waiting" } });
+      expect(worldpopEntries - before).toBe(1);
+      open();
+      expect(await waitReady(first.body.layer.id)).toMatchObject({ status: "ready" });
+      expect(await waitReady(second.body.layer.id)).toMatchObject({ status: "ready" });
+      expect(worldpopEntries - before).toBe(2);
+    } finally {
+      open();
+      worldpopGate = Promise.resolve();
     }
   });
 
