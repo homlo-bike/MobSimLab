@@ -300,8 +300,7 @@ export const yo: Messages = {
     "A ṣe àtúnṣe MobSimLab nígbà tí ojú-ìwé yìí ṣí sílẹ̀. Tún ojú-ìwé náà gbé láti lo ẹ̀dà tuntun.",
   "update.later": "Nígbà míì",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} tọ́jú {drawing} nígbà tí o ń yí i padà. Èwo ni iṣẹ́ àkànṣe náà kí ó pa mọ́ (èkejì wà nínú ìtàn ẹ̀yà, tàbí ọjọ́ 7 lórí ẹ̀rọ yìí)?",
+  "save.conflict": "{who} tọ́jú {drawing} nígbà tí o ń yí i padà. Èwo ni iṣẹ́ àkànṣe náà kí ó pa mọ́?",
   "save.someone": "Ẹlòmíràn",
   "save.keepMine": "Pa tèmi mọ́",
   "save.takeTheirs": "Lo tiwọn",

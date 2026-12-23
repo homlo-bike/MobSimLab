@@ -305,7 +305,7 @@ export const nl: Messages = {
   "update.later": "Later",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
-    "{who} heeft {drawing} opgeslagen terwijl jij het aanpaste. Welke versie moet het project houden (de andere blijft in de versiegeschiedenis of 7 dagen op dit apparaat)?",
+    "{who} heeft {drawing} opgeslagen terwijl jij het aanpaste. Welke versie moet het project houden?",
   "save.someone": "Iemand anders",
   "save.keepMine": "Mijn versie houden",
   "save.takeTheirs": "Hun versie gebruiken",

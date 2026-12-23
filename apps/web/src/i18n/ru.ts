@@ -303,7 +303,7 @@ export const ru: Messages = {
   "update.later": "Позже",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
-    "{who}: сохранено ({drawing}), пока вы вносили изменения. Какую версию оставить в проекте (другая остаётся в истории версий или 7 дней на этом устройстве)?",
+    "{who}: сохранено ({drawing}), пока вы вносили изменения. Какую версию оставить в проекте?",
   "save.someone": "Другой участник",
   "save.keepMine": "Оставить мою",
   "save.takeTheirs": "Взять их версию",

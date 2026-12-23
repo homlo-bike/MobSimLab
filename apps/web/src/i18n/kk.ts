@@ -301,8 +301,7 @@ export const kk: Messages = {
     "Бұл бет ашық тұрғанда MobSimLab жаңартылды. Жаңа нұсқаны пайдалану үшін бетті қайта жүктеңіз.",
   "update.later": "Кейінірек",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "Сіз {drawing} өзгертіп жатқанда {who} оны сақтады. Жобада қайсысы қалсын (екіншісі нұсқалар тарихында немесе 7 күн осы құрылғыда қалады)?",
+  "save.conflict": "Сіз {drawing} өзгертіп жатқанда {who} оны сақтады. Жобада қайсысы қалсын?",
   "save.someone": "Басқа біреу",
   "save.keepMine": "Менікі қалсын",
   "save.takeTheirs": "Олардікін алу",

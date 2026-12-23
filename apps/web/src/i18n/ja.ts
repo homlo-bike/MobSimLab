@@ -300,8 +300,7 @@ export const ja: Messages = {
     "このページを開いている間に MobSimLab が更新されました。新しいバージョンを使うにはページを再読み込みしてください。",
   "update.later": "後で",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "あなたが{drawing}を変更している間に{who}が保存しました。どちらを残しますか（もう一方はバージョン履歴か、このデバイスに 7 日間残ります）？",
+  "save.conflict": "あなたが{drawing}を変更している間に{who}が保存しました。どちらを残しますか？",
   "save.someone": "他のユーザー",
   "save.keepMine": "自分のものを残す",
   "save.takeTheirs": "相手のものを使う",

@@ -397,11 +397,13 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     expect(h.result.current.doc("railway")).toEqual({ stations: ["new"] });
     await waitFor(() => expect(store.railway?.doc).toEqual({ stations: ["new"] }));
     await waitFor(() => expect(h.result.current.discarded).toHaveLength(3));
+    // Each with the time it was written, not the time this tab took it over.
     expect(h.result.current.discarded.map((d) => (d.doc as { stations: string[] }).stations[0])).toEqual([
       "old",
-      "oldest",
       "dropped",
+      "oldest",
     ]);
+    expect(h.result.current.discarded[0]?.at).toBe(now - 60_000);
     await waitFor(() => expect(drafts.all.size).toBe(0));
   });
 
@@ -439,7 +441,7 @@ describe("unsaved changes kept on this device (#136.2)", () => {
     expect(h.result.current.keptOnDevice).toBe(true);
   });
 
-  it("without Web Locks, leaves other tabs' changes alone and brings back only its own", async () => {
+  it("without Web Locks, brings back every tab's changes, as before tabs kept theirs apart", async () => {
     const { api } = fakeApi({
       railway: drawing("railway", { stations: [] }, 4),
       depots: drawing("depots", { depots: [] }, 2),
@@ -462,10 +464,96 @@ describe("unsaved changes kept on this device (#136.2)", () => {
       tab: "tab-2",
     });
     const h = await openWith(api, drafts);
-    expect(h.result.current.restored).toBe(1);
-    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    expect(h.result.current.restored).toBe(2);
+    expect(h.result.current.doc("railway")).toEqual({ stations: [1] });
     expect(h.result.current.doc("depots")).toEqual({ depots: [1] });
-    expect(drafts.all.has("p1/railway@tab-1")).toBe(true);
+    expect(drafts.all.has("p1/railway@tab-1")).toBe(false);
+  });
+
+  it("brings back a closed tab's changes even when removing its old copy fails, and removes it later", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const drafts = memoryDrafts("tab-2");
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: [1] },
+      baseVersion: 4,
+      at: Date.now(),
+      tab: "tab-1",
+    });
+    await drafts.put("p1", {
+      kind: "depots",
+      doc: { depots: [1] },
+      baseVersion: null,
+      at: Date.now(),
+      tab: "tab-1",
+    });
+    const remove = drafts.remove;
+    drafts.remove = vi.fn(async (p, k, t) => {
+      if (t === "tab-1" && k === "railway") throw new Error("the device said no");
+      return remove(p, k, t);
+    });
+    const h = await openWith(api, drafts);
+    expect(h.result.current.restored).toBe(2);
+    expect(h.result.current.doc("railway")).toEqual({ stations: [1] });
+    drafts.remove = remove;
+    await waitFor(() => expect(store.railway?.doc).toEqual({ stations: [1] }));
+    // Once saved, neither copy is left to come back as an old clash.
+    await waitFor(() => expect(drafts.all.has("p1/railway@tab-1")).toBe(false));
+    expect(drafts.all.has("p1/railway@tab-2")).toBe(false);
+  });
+
+  it("removes a closed tab's draft it could not take over, once this tab has saved the change", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const drafts = memoryDrafts("tab-2");
+    await drafts.put("p1", {
+      kind: "railway",
+      doc: { stations: [1] },
+      baseVersion: 4,
+      at: Date.now(),
+      tab: "tab-1",
+    });
+    drafts.failWrites = true;
+    const h = await openWith(api, drafts);
+    drafts.failWrites = false;
+    expect(h.result.current.doc("railway")).toEqual({ stations: [1] });
+    await waitFor(() => expect(store.railway?.doc).toEqual({ stations: [1] }));
+    await waitFor(() => expect(drafts.all.has("p1/railway@tab-1")).toBe(false));
+  });
+
+  it("does not let older drafts of closed tabs push out changes dropped with Use theirs", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const drafts = memoryDrafts("tab-9");
+    const now = Date.now();
+    for (const i of [1, 2, 3])
+      await drafts.putDiscarded("p1", {
+        kind: "railway",
+        doc: { stations: [`dropped${i}`] },
+        at: now - i * 3600_000,
+      });
+    for (const i of [1, 2, 3, 4, 5])
+      await drafts.put("p1", {
+        kind: "railway",
+        doc: { stations: [`tab${i}`] },
+        baseVersion: 4,
+        at: now - i * 1000,
+        tab: `tab-${i}`,
+      });
+    const h = await openWith(api, drafts);
+    await waitFor(() => expect(h.result.current.discarded).toHaveLength(6));
+    const names = h.result.current.discarded.map((d) => (d.doc as { stations: string[] }).stations[0]);
+    expect(names.filter((n) => n?.startsWith("dropped"))).toEqual(["dropped1", "dropped2", "dropped3"]);
+  });
+
+  it("offers Use theirs' dropped changes while the page is open even when the device refuses them", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: ["theirs"] }, 6) });
+    const drafts = memoryDrafts();
+    await drafts.put("p1", { kind: "railway", doc: { stations: ["mine"] }, baseVersion: 4, at: Date.now() });
+    const h = await openWith(api, drafts);
+    drafts.failWrites = true;
+    act(() => h.result.current.takeTheirs());
+    expect(h.result.current.discarded).toHaveLength(1);
+    await waitFor(() => expect(h.result.current.keptOnDevice).toBe(false));
+    expect(drafts.dropped.size).toBe(0);
   });
 
   it("keeps the newer copy taken over from a closed tab when this tab had an older one", async () => {

@@ -300,8 +300,7 @@ export const bn: Messages = {
     "এই পৃষ্ঠা খোলা থাকার সময় MobSimLab হালনাগাদ হয়েছে। নতুন সংস্করণ ব্যবহার করতে পৃষ্ঠাটি আবার লোড করুন।",
   "update.later": "পরে",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "আপনি পরিবর্তন করার সময় {who} {drawing} সংরক্ষণ করেছেন। প্রকল্পে কোনটি রাখা হবে (অন্যটি সংস্করণের ইতিহাসে বা ৭ দিন এই ডিভাইসে থাকে)?",
+  "save.conflict": "আপনি পরিবর্তন করার সময় {who} {drawing} সংরক্ষণ করেছেন। প্রকল্পে কোনটি রাখা হবে?",
   "save.someone": "অন্য কেউ",
   "save.keepMine": "আমারটা রাখুন",
   "save.takeTheirs": "তাঁদেরটা ব্যবহার করুন",

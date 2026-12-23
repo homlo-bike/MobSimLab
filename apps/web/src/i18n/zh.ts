@@ -291,8 +291,7 @@ export const zh: Messages = {
   "update.ready": "此页面打开期间 MobSimLab 已更新。请重新加载页面以使用新版本。",
   "update.later": "稍后",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "在你修改{drawing}时，{who}保存了它。项目应保留哪一个版本（另一个会保留在版本历史中，或在此设备上保留 7 天）？",
+  "save.conflict": "在你修改{drawing}时，{who}保存了它。项目应保留哪一个版本？",
   "save.someone": "其他人",
   "save.keepMine": "保留我的",
   "save.takeTheirs": "使用对方的",

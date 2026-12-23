@@ -300,8 +300,7 @@ export const sw: Messages = {
   "update.ready": "MobSimLab imesasishwa ukurasa huu ukiwa wazi. Pakia upya ukurasa ili kutumia toleo jipya.",
   "update.later": "Baadaye",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} alihifadhi {drawing} wakati ukiibadilisha. Mradi uhifadhi ipi (lingine linabaki kwenye historia ya matoleo, au siku 7 kwenye kifaa hiki)?",
+  "save.conflict": "{who} alihifadhi {drawing} wakati ukiibadilisha. Mradi uhifadhi ipi?",
   "save.someone": "Mtu mwingine",
   "save.keepMine": "Weka yangu",
   "save.takeTheirs": "Tumia yao",

@@ -302,8 +302,7 @@ export const tr: Messages = {
     "Bu sayfa açıkken MobSimLab güncellendi. Yeni sürümü kullanmak için sayfayı yeniden yükleyin.",
   "update.later": "Daha sonra",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "Siz {drawing} üzerinde değişiklik yaparken {who} kaydetti. Hangisi kalsın (diğeri sürüm geçmişinde ya da 7 gün bu cihazda kalır)?",
+  "save.conflict": "Siz {drawing} üzerinde değişiklik yaparken {who} kaydetti. Hangisi kalsın?",
   "save.someone": "Başka biri",
   "save.keepMine": "Benimkini koru",
   "save.takeTheirs": "Onlarınkini al",

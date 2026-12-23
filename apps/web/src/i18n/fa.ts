@@ -299,8 +299,7 @@ export const fa: Messages = {
     "MobSimLab در زمانی که این صفحه باز بود به‌روز شد. برای استفاده از نسخهٔ جدید، صفحه را دوباره بارگذاری کنید.",
   "update.later": "بعداً",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} هنگامی که شما {drawing} را تغییر می‌دادید ذخیره کرد. کدام را نگه داریم (دیگری در تاریخچهٔ نسخه‌ها یا ۷ روز روی این دستگاه می‌ماند)؟",
+  "save.conflict": "{who} هنگامی که شما {drawing} را تغییر می‌دادید ذخیره کرد. کدام را نگه داریم؟",
   "save.someone": "شخص دیگری",
   "save.keepMine": "نگه‌داشتن نسخهٔ من",
   "save.takeTheirs": "گرفتن نسخهٔ آن‌ها",

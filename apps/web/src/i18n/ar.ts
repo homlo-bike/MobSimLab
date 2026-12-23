@@ -294,8 +294,7 @@ export const ar: Messages = {
   "update.ready": "تم تحديث MobSimLab أثناء فتح هذه الصفحة. أعد تحميل الصفحة لاستخدام الإصدار الجديد.",
   "update.later": "لاحقًا",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "حفظ {who} {drawing} بينما كنت تغيّره. أيّ نسخة يجب أن يحتفظ بها المشروع (تبقى الأخرى في سجل الإصدارات أو على هذا الجهاز لمدة 7 أيام)؟",
+  "save.conflict": "حفظ {who} {drawing} بينما كنت تغيّره. أيّ نسخة يجب أن يحتفظ بها المشروع؟",
   "save.someone": "شخص آخر",
   "save.keepMine": "الاحتفاظ بنسختي",
   "save.takeTheirs": "استخدام نسختهم",

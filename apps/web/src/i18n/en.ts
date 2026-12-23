@@ -296,8 +296,7 @@ export const en = {
   "update.ready": "MobSimLab was updated while this page was open. Reload the page to use the new version.",
   "update.later": "Later",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} saved the {drawing} while you were changing it. Which one should the project keep (the other stays in the version history, or on this device for 7 days)?",
+  "save.conflict": "{who} saved the {drawing} while you were changing it. Which one should the project keep?",
   "save.someone": "Someone else",
   "save.keepMine": "Keep mine",
   "save.takeTheirs": "Use theirs",

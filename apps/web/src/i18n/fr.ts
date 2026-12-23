@@ -305,7 +305,7 @@ export const fr: Messages = {
   "update.later": "Plus tard",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
-    "{who} a enregistré {drawing} pendant que vous le modifiiez. Quelle version le projet doit-il garder (l'autre reste dans l'historique des versions, ou 7 jours sur cet appareil) ?",
+    "{who} a enregistré {drawing} pendant que vous le modifiiez. Quelle version le projet doit-il garder ?",
   "save.someone": "Quelqu’un d’autre",
   "save.keepMine": "Garder la mienne",
   "save.takeTheirs": "Prendre la sienne",

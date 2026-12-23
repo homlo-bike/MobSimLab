@@ -303,8 +303,7 @@ export const uk: Messages = {
     "MobSimLab оновився, поки ця сторінка була відкрита. Перезавантажте сторінку, щоб користуватися новою версією.",
   "update.later": "Пізніше",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} зберіг(ла) зміни, поки ви змінювали {drawing}. Яку версію залишити (інша лишається в історії версій або 7 днів на цьому пристрої)?",
+  "save.conflict": "{who} зберіг(ла) зміни, поки ви змінювали {drawing}. Яку версію залишити?",
   "save.someone": "Хтось інший",
   "save.keepMine": "Залишити мою",
   "save.takeTheirs": "Взяти їхню",

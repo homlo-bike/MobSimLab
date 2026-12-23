@@ -302,8 +302,7 @@ export const ha: Messages = {
     "An sabunta MobSimLab yayin da wannan shafin yake buɗe. Sake loda shafin don amfani da sabon sigar.",
   "update.later": "Daga baya",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} ya adana {drawing} yayin da kake canza shi. Wanne ne aikin zai riƙe (ɗayan yana cikin tarihin sigogi, ko kwana 7 a wannan na'urar)?",
+  "save.conflict": "{who} ya adana {drawing} yayin da kake canza shi. Wanne ne aikin zai riƙe?",
   "save.someone": "Wani daban",
   "save.keepMine": "Riƙe nawa",
   "save.takeTheirs": "Yi amfani da nasu",

@@ -304,8 +304,7 @@ export const es: Messages = {
     "MobSimLab se actualizó mientras esta página estaba abierta. Recarga la página para usar la nueva versión.",
   "update.later": "Más tarde",
   "lazy.failed": "This part of the app did not load.",
-  "save.conflict":
-    "{who} guardó {drawing} mientras lo cambiabas. ¿Qué versión debe conservar el proyecto (la otra queda en el historial de versiones o 7 días en este dispositivo)?",
+  "save.conflict": "{who} guardó {drawing} mientras lo cambiabas. ¿Qué versión debe conservar el proyecto?",
   "save.someone": "Otra persona",
   "save.keepMine": "Conservar la mía",
   "save.takeTheirs": "Usar la suya",
