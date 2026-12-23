@@ -311,6 +311,8 @@ impl Path {
 #[derive(Clone, Debug)]
 struct RunInfo {
     plan_index: usize,
+    /// Index of its line in the planned lines.
+    line: usize,
     routes: Vec<RouteId>,
     /// Stops: (position, min dwell, planned arrival, planned departure).
     stops: Vec<(f64, f64, f64, f64)>,
@@ -532,6 +534,7 @@ impl<'m> NetworkSim<'m> {
                 };
                 out.push(RunInfo {
                     plan_index: i,
+                    line: pr.line,
                     routes: pr.run.routes.clone(),
                     stops,
                     end_m,
