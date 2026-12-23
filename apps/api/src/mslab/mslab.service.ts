@@ -355,6 +355,15 @@ export class MslabService {
   ) {}
 
   /**
+   * Purpose: refuse a caller who may not save the project as a file: 404 when they may not open it, 403 when they
+   * see it only because it is public. Checked again when a file made earlier is downloaded.
+   */
+  async assertMaySave(actor: ProjectActor, id: string): Promise<void> {
+    if ((await this.projects.get(actor, id)).viaPublic)
+      throw new ForbiddenException("public projects are read-only; ask the owner for access");
+  }
+
+  /**
    * Purpose: the project as a `.mslab` file. Members may save a copy; people who see the project only because it
    * is public may not (403), as they may not duplicate it.
    * Inputs: `includeRuns` adds the finished simulation runs, `includeMap` the viewer's map data and
@@ -376,8 +385,7 @@ export class MslabService {
     includeHistory = true,
     fetched: FetchedChoice = ALL_FETCHED,
   ): Promise<SavedMslab> {
-    if ((await this.projects.get(actor, id)).viaPublic)
-      throw new ForbiddenException("public projects are read-only; ask the owner for access");
+    await this.assertMaySave(actor, id);
     const p = await this.db
       .selectFrom("project.project")
       .select([

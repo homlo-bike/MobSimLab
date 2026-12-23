@@ -300,7 +300,26 @@ describe("projects home", () => {
   });
 
   it("saves a project as a .mslab file, with its runs when asked", async () => {
-    stubApi(owner);
+    const calls = stubApi(owner);
+    const fetchStub = globalThis.fetch;
+    const job = "0b7c3a52-7f6e-4d1a-9c55-2f0d3c9d4e11";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === `/api/projects/${P1}/mslab?runs=true`) {
+          calls.push({
+            url,
+            method: "GET",
+            body: undefined,
+            headers: (init?.headers as Record<string, string>) ?? {},
+          });
+          return new Response(JSON.stringify({ job }), { status: 202 });
+        }
+        if (url === `/api/projects/${P1}/mslab/jobs/${job}`)
+          return new Response(JSON.stringify({ state: "done", bytes: 1234, fileName: "lakeside.mslab" }));
+        return fetchStub(url, init);
+      }),
+    );
     render(<App />);
     fireEvent.contextMenu(await screen.findByText("Lakeside network"));
     fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
@@ -313,11 +332,82 @@ describe("projects home", () => {
       clicked.push(this);
     });
     fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
+    // While the file is made, the dialog says so and a click beside it does not close it.
+    expect(within(dlg).getByRole("status").textContent).toBe("Saving the file…");
+    fireEvent.keyDown(dlg, { key: "Escape" });
+    expect(screen.getByRole("dialog", { name: "Save as .mslab file" })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull(), {
+      timeout: 5000,
+    });
     click.mockRestore();
+    const asked = calls.find((c) => c.url.includes("/mslab?"));
+    expect(asked?.headers.Prefer).toBe("respond-async");
     expect(clicked.map((a) => [a.getAttribute("href"), a.hasAttribute("download")])).toEqual([
-      [`/api/projects/${P1}/mslab?runs=true`, true],
+      [`/api/projects/${P1}/mslab/jobs/${job}/file`, true],
     ]);
+  });
+
+  it("cancels the save on the server when Cancel is pressed while the file is made", async () => {
+    stubApi(owner, {});
+    const fetchOk = globalThis.fetch;
+    const job = "5d1e8f02-3a4b-4c6d-8e9f-0a1b2c3d4e5f";
+    const sent: { url: string; method: string }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (/\/mslab(\?|$)/.test(url)) return new Response(JSON.stringify({ job }), { status: 202 });
+        if (url.includes("/mslab/jobs/")) {
+          sent.push({ url, method: init?.method ?? "GET" });
+          return init?.method === "DELETE"
+            ? new Response(null, { status: 204 })
+            : new Response(JSON.stringify({ state: "running", seconds: 1 }));
+        }
+        return fetchOk(url, init);
+      }),
+    );
+    render(<App />);
+    fireEvent.contextMenu(await screen.findByText("Lakeside network"));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
+    const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
+    fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
+    await waitFor(() => expect(sent.length).toBeGreaterThan(0), { timeout: 5000 });
+    fireEvent.click(within(dlg).getByRole("button", { name: "Cancel" }));
+    await waitFor(() =>
+      expect(sent).toContainEqual({ url: `/api/projects/${P1}/mslab/jobs/${job}`, method: "DELETE" }),
+    );
     expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull();
+  });
+
+  it("keeps the save dialog open with the server's reason when the file cannot be made", async () => {
+    stubApi(owner, {});
+    const fetchOk = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) =>
+        /\/mslab(\?|$)/.test(url)
+          ? new Response(
+              JSON.stringify({
+                statusCode: 502,
+                message: "OpenStreetMap is unavailable right now, so the map data cannot be saved",
+              }),
+              { status: 502 },
+            )
+          : fetchOk(url, init),
+      ),
+    );
+    render(<App />);
+    fireEvent.contextMenu(await screen.findByText("Lakeside network"));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
+    const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
+    expect((await within(dlg).findByRole("alert")).textContent?.startsWith("Not saved: ")).toBe(true);
+    expect(click).not.toHaveBeenCalled();
+    click.mockRestore();
+    // The dialog stays, and the planner can try again.
+    expect((within(dlg).getByRole("button", { name: "Save file" }) as HTMLButtonElement).disabled).toBe(
+      false,
+    );
   });
 
   it("opens a .mslab file as a new project and says what was left out", async () => {
@@ -461,7 +551,7 @@ describe("projects home", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save test area" }));
     await waitFor(() => expect(create.disabled).toBe(false));
     fireEvent.click(create);
-    expect(await screen.findByText("Choose a street route or a rail route to start.")).toBeTruthy();
+    expect(await screen.findByText("Choose what to draw to start.")).toBeTruthy();
     expect(screen.queryByText("What do you want to build first?")).toBeNull();
     expect(window.location.pathname).toBe(`/projects/${NEW}/create`);
     expect(calls.find((c) => c.method === "POST" && c.url === "/api/projects")?.body).toEqual({
@@ -673,7 +763,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/create?new=1`);
     render(<App />);
     expect(await screen.findByRole("complementary", { name: "Rail route" })).toBeTruthy();
-    expect(screen.queryByText("Choose a street route or a rail route to start.")).toBeNull();
+    expect(screen.queryByText("Choose what to draw to start.")).toBeNull();
   });
 
   it("asks which drawing to keep when someone else saved first", async () => {
@@ -1187,9 +1277,7 @@ describe("project workspace, as a whole", () => {
     stubApi(owner, { [`GET /api/projects/${NEW}/drawings`]: { drawings: {} } });
     window.history.replaceState(null, "", `/projects/${NEW}/create?new=1`);
     render(<App />);
-    expect(
-      await screen.findByText("Choose a street route or a rail route to start.", {}, { timeout: 5000 }),
-    ).toBeTruthy();
+    expect(await screen.findByText("Choose what to draw to start.", {}, { timeout: 5000 })).toBeTruthy();
   });
 
   it("reopens the Create tool last used in this browser, when the project plans its mode", async () => {
