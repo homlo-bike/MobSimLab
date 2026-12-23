@@ -942,6 +942,27 @@ export function stationOnTrack(
   };
 }
 
+/**
+ * Purpose: the direction of a track at a chainage, as a station's rotation: degrees counter-clockwise from east,
+ * looking along the track's chainage, rounded to a hundredth. For a station that goes beside a track rather than on
+ * it (near a track's end, in a switch), so it is at least turned along the line.
+ * Inputs: the last build's view, the track, the chainage (m) and the conversion from degrees to local metres.
+ * Output: the rotation, or null when the view has no such track.
+ */
+export function trackHeadingDeg(
+  view: EditView,
+  track: number,
+  s: number,
+  toLocal: (ll: LonLat) => XY,
+): number | null {
+  const v = view.tracks.find((x) => x.id === track);
+  if (!v || v.centre.length < 2) return null;
+  const line = measured(v.centre.map(toLocal));
+  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
+  const { dir } = pointAt(line, s / scale);
+  return Math.round(((Math.atan2(dir[1], dir[0]) * 180) / Math.PI) * 100) / 100;
+}
+
 /** A curve this wide or wider leaves a station on it straight, m (the engine draws a station straight past 20 km). */
 const STRAIGHT_STATION_M = 20_000;
 
