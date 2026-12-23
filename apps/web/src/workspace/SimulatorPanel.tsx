@@ -59,6 +59,8 @@ export type SimulatorPanelProps = {
   preferences: PreferencesDoc | null;
   railway: P<typeof SimLabTest>["railway"];
   streetLines: { lines: NonNullable<P<typeof SimLabTest>["streetLines"]> } | null;
+  /** The plugin tools' lines by key (the tools that are on): the ferry lines run in the simulation. */
+  pluginLines: P<typeof SimLabTest>["pluginLines"];
   depotsDoc: { depots: NonNullable<P<typeof SimLabTest>["depots"]> } | null;
   setups: P<typeof SimLabTest>["setups"];
   junctionSetups: P<typeof SimLabTest>["junctions"];
@@ -114,6 +116,7 @@ export function SimulatorPanel({
   preferences,
   railway,
   streetLines,
+  pluginLines,
   depotsDoc,
   setups,
   junctionSetups,
@@ -138,6 +141,7 @@ export function SimulatorPanel({
         currency={costCurrency}
         onOpenPreferences={() => onTab("preferences")}
         streetLines={streetLines?.lines}
+        pluginLines={pluginLines}
         depots={depotsDoc?.depots}
         setups={setups}
         junctions={junctionSetups}

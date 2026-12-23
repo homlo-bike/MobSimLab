@@ -122,6 +122,38 @@ describe("bridges and locks for the ferry route checks", () => {
       },
     ]);
   });
+
+  it("gives the breakwaters, moles and groynes, which the query asks for", () => {
+    expect(crossingsQuery([35.4, 33.8, 35.7, 34.2])).toContain('way["man_made"~"^(breakwater|groyne)$"]');
+    const g = [
+      { lat: 33.905, lon: 35.51 },
+      { lat: 33.91, lon: 35.52 },
+    ];
+    const json = JSON.stringify({
+      elements: [
+        {
+          type: "way",
+          id: 1,
+          tags: { man_made: "breakwater", name: "Beirut port main breakwater" },
+          geometry: g,
+        },
+        { type: "way", id: 2, tags: { man_made: "groyne" }, geometry: g },
+        { type: "way", id: 3, tags: { man_made: "breakwater" }, geometry: [g[0]] },
+      ],
+    });
+    const line = [
+      [35.51, 33.905],
+      [35.52, 33.91],
+    ];
+    expect(waterCrossings(json)).toEqual({
+      bridges: [],
+      locks: [],
+      breakwaters: [
+        { name: "Beirut port main breakwater", line },
+        { name: "", line },
+      ],
+    });
+  });
 });
 
 describe("GEBCO water depths", () => {

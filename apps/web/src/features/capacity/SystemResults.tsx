@@ -10,7 +10,7 @@ const pct = (x: number) => (Number.isFinite(x) ? `${Math.round(x * 100)} %` : "â
 const count = (x: number) => new Intl.NumberFormat().format(Math.round(x));
 const mins = (s: number) => (s / 60).toFixed(s < 600 ? 1 : 0);
 
-function Metric({ label, value, hint }: { label: string; value: string; hint?: string }) {
+export function Metric({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="rounded-lg bg-slate-50 px-2.5 py-2">
       <dt className="text-xs text-slate-500">{label}</dt>

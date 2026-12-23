@@ -19,6 +19,17 @@ export const simlabFr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Capacité, {period}",
   "simlab.step.road": "Pointe routière, {peak}",
   "simlab.step.ridership": "Fréquentation",
+  "simlab.step.ferry": "Ferries, {period}",
+  "simlab.ferry.roundTrip": "Rotation",
+  "simlab.ferry.trips": "{n} traversées sur la période",
+  "simlab.ferry.vessels": "Navires",
+  "simlab.ferry.berthWaits": "Attentes à quai",
+  "simlab.ferry.berthWaitsHint": "par passage, {min} min au total",
+  "simlab.ferry.pierWaits": "{pier} : {waits} attentes par passage, {min} min au total (postes : {berths}).",
+  "simlab.ferry.left":
+    "Après la période, les navires ont encore {min} min de retard en moyenne : l’escale aux terminus est trop courte pour rattraper.",
+  "simlab.ferry.method":
+    "Chaque ligne de ferry a tourné {runs} fois avec les départs en retard du test ferroviaire ; un départ de plus de {late} de retard compte comme en retard. Un navire attend au large tant que tous les postes du quai sont pris. Les lignes qui partagent un quai en ont chacune les postes.",
   "simlab.ridership.full":
     "{trips} déplacements par jour, dont {transit} en transports en commun ({zones} zones).",
   "simlab.ridership.quick":

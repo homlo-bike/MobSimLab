@@ -19,6 +19,17 @@ export const simlabKo: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "수용 능력, {period}",
   "simlab.step.road": "도로 피크, {peak}",
   "simlab.step.ridership": "이용객 수",
+  "simlab.step.ferry": "페리, {period}",
+  "simlab.ferry.roundTrip": "왕복 1회",
+  "simlab.ferry.trips": "기간 내 {n}회 운항",
+  "simlab.ferry.vessels": "선박",
+  "simlab.ferry.berthWaits": "선석 대기",
+  "simlab.ferry.berthWaitsHint": "실행당, 총 {min}분",
+  "simlab.ferry.pierWaits": "{pier}: 실행당 {waits}회 대기, 총 {min}분 (선석: {berths}).",
+  "simlab.ferry.left":
+    "기간이 끝난 뒤에도 선박이 평균 {min}분 늦습니다: 종점 정박 시간이 짧아 만회하지 못합니다.",
+  "simlab.ferry.method":
+    "각 페리 노선을 철도 테스트의 지연 출발로 {runs}회 실행했습니다. {late}보다 늦은 출발은 지연으로 셉니다. 선석이 모두 차 있으면 선박은 부두 밖에서 기다립니다. 부두를 함께 쓰는 노선은 각각 그 부두의 선석을 씁니다.",
   "simlab.ridership.full": "하루 {trips}회 통행, 그중 대중교통 {transit}회 ({zones}개 존).",
   "simlab.ridership.quick":
     "빠른 추정: 하루 {trips}회 통행, 그중 대중교통 {transit}회 ({zones}개 존, 속도를 위해 묶음).",

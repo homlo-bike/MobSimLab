@@ -19,6 +19,17 @@ export const simlabId: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Kapasitas, {period}",
   "simlab.step.road": "Puncak jalan, {peak}",
   "simlab.step.ridership": "Jumlah penumpang",
+  "simlab.step.ferry": "Feri, {period}",
+  "simlab.ferry.roundTrip": "Satu putaran",
+  "simlab.ferry.trips": "{n} perjalanan dalam periode",
+  "simlab.ferry.vessels": "Kapal",
+  "simlab.ferry.berthWaits": "Antre tambatan",
+  "simlab.ferry.berthWaitsHint": "per putaran uji, total {min} mnt",
+  "simlab.ferry.pierWaits": "{pier}: {waits} antrean per putaran uji, total {min} mnt (tambatan: {berths}).",
+  "simlab.ferry.left":
+    "Setelah periode, kapal rata-rata masih terlambat {min} mnt: singgah di ujung terlalu singkat untuk mengejar.",
+  "simlab.ferry.method":
+    "Setiap lintasan feri dijalankan {runs} kali dengan keberangkatan terlambat dari uji rel; keberangkatan lebih dari {late} terlambat dihitung terlambat. Kapal menunggu di luar dermaga selama semua tambatannya terisi. Lintasan yang berbagi dermaga masing-masing memiliki tambatannya.",
   "simlab.ridership.full":
     "{trips} perjalanan sehari, {transit} di antaranya dengan transportasi umum ({zones} zona).",
   "simlab.ridership.quick":

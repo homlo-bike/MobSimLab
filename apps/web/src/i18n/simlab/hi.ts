@@ -18,6 +18,17 @@ export const simlabHi: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "क्षमता, {period}",
   "simlab.step.road": "सड़क का चरम, {peak}",
   "simlab.step.ridership": "सवारी",
+  "simlab.step.ferry": "फ़ेरी, {period}",
+  "simlab.ferry.roundTrip": "पूरा चक्कर",
+  "simlab.ferry.trips": "अवधि में {n} यात्राएँ",
+  "simlab.ferry.vessels": "जहाज़",
+  "simlab.ferry.berthWaits": "बर्थ की प्रतीक्षा",
+  "simlab.ferry.berthWaitsHint": "प्रति रन, कुल {min} मिनट",
+  "simlab.ferry.pierWaits": "{pier}: प्रति रन {waits} प्रतीक्षाएँ, कुल {min} मिनट (बर्थ: {berths})।",
+  "simlab.ferry.left":
+    "अवधि के बाद भी जहाज़ औसतन {min} मिनट देर से हैं: छोरों पर ठहराव देरी पूरी करने के लिए बहुत छोटा है।",
+  "simlab.ferry.method":
+    "हर फ़ेरी लाइन रेल परीक्षण की देर से रवानगी के साथ {runs} बार चलाई गई; {late} से अधिक देर वाली रवानगी देर मानी जाती है। जब तक घाट की सभी बर्थ भरी हों, जहाज़ बाहर प्रतीक्षा करता है। एक घाट साझा करने वाली लाइनों में से हर एक को उसकी बर्थ मिलती हैं।",
   "simlab.ridership.full":
     "प्रतिदिन {trips} यात्राएँ, जिनमें से {transit} सार्वजनिक परिवहन से ({zones} ज़ोन)।",
   "simlab.ridership.quick":

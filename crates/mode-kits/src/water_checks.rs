@@ -1,9 +1,11 @@
-//! Route checks of the water route kit (ADR-0036 §6): whether a ferry leg crosses land, passes under a
-//! bridge lower than the vessel or one that opens, goes through a lock, or crosses open water shallower than
-//! the vessel needs.
+//! Route checks of the water route kit (ADR-0036 §6): whether a ferry leg crosses land or a breakwater,
+//! passes under a bridge lower than the vessel or one that opens, goes through a lock, or crosses open water
+//! shallower than the vessel needs.
 //!
-//! Land, bridges and locks come from OpenStreetMap: the app fetches the water areas, sea, rivers, bridges and
-//! locks around the line and hands them in as [`Surroundings`]. Depth comes from GEBCO (a global grid of about
+//! Land, breakwaters, bridges and locks come from OpenStreetMap: the app fetches the water areas, sea,
+//! rivers, breakwaters, bridges and locks around the line and hands them in as [`Surroundings`]. A breakwater
+//! or mole is too narrow for the land check's samples (and the sea's simplified shoreline often cuts it off),
+//! so a leg is checked for crossing its line. Depth comes from GEBCO (a global grid of about
 //! 450 m) and is only asked for on open sea away from the piers, where that grid means something: the kit
 //! lists those points ([`depth_points`]), the app fetches their depths and builds again with them. Rivers,
 //! lakes and harbours are not checked for depth.
@@ -55,6 +57,15 @@ pub struct Lock {
     pub line: Vec<LonLat>,
 }
 
+/// A breakwater, mole or groyne from OpenStreetMap.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Breakwater {
+    #[serde(default)]
+    pub name: String,
+    /// The breakwater's way (its outline when it is mapped as an area).
+    pub line: Vec<LonLat>,
+}
+
 /// The depth at one of the points the kit asked for.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct DepthAt {
@@ -82,6 +93,9 @@ pub struct Surroundings {
     pub bridges: Vec<Bridge>,
     #[serde(default)]
     pub locks: Vec<Lock>,
+    /// Breakwaters, moles and groynes.
+    #[serde(default)]
+    pub breakwaters: Vec<Breakwater>,
     /// Depths at the points the kit asked for (`WaterView::depth_points`); points without one are not checked.
     #[serde(default)]
     pub depths: Vec<DepthAt>,
@@ -186,6 +200,30 @@ fn crosses(a: Xy, b: Xy, c: Xy, d: Xy) -> bool {
     ((d1 > 0.0) != (d2 > 0.0)) && ((d3 > 0.0) != (d4 > 0.0))
 }
 
+/// Purpose: where segments `a`–`b` and `c`–`d` cross, or `None` when they do not.
+fn crossing(a: Xy, b: Xy, c: Xy, d: Xy) -> Option<Xy> {
+    if !crosses(a, b, c, d) {
+        return None;
+    }
+    let (r, q) = ([b[0] - a[0], b[1] - a[1]], [d[0] - c[0], d[1] - c[1]]);
+    let den = r[0] * q[1] - r[1] * q[0];
+    if den == 0.0 {
+        return None;
+    }
+    let t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den;
+    Some(geo::lerp(a, b, t))
+}
+
+/// Purpose: the points where polyline `p` crosses polyline `q`.
+fn crossings(p: &[Xy], q: &[Xy]) -> Vec<Xy> {
+    p.windows(2)
+        .flat_map(|a| {
+            q.windows(2)
+                .filter_map(move |b| crossing(a[0], a[1], b[0], b[1]))
+        })
+        .collect()
+}
+
 /// Purpose: whether two polylines cross anywhere.
 fn lines_cross(p: &[Xy], q: &[Xy]) -> bool {
     p.windows(2)
@@ -276,6 +314,12 @@ pub fn check(
         |line: &[LonLat]| -> Vec<Xy> { line.iter().map(|&p| geo::to_local(origin, p)).collect() };
     let bridges: Vec<(&Bridge, Vec<Xy>)> = s.bridges.iter().map(|b| (b, local(&b.line))).collect();
     let locks: Vec<(&Lock, Vec<Xy>)> = s.locks.iter().map(|l| (l, local(&l.line))).collect();
+    let breakwaters: Vec<(&Breakwater, Vec<Xy>)> = s
+        .breakwaters
+        .iter()
+        .filter(|b| b.line.len() >= 2)
+        .map(|b| (b, local(&b.line)))
+        .collect();
     let has_water = !(s.areas.is_empty() && s.sea.is_empty() && s.rivers.is_empty());
     let mut issues = Vec::new();
     for (i, path) in legs.iter().enumerate() {
@@ -286,6 +330,7 @@ pub fn check(
         let leg = (i + 1).to_string();
 
         // Land: the samples outside every water, away from the piers' shores.
+        let mut on_land = false;
         if has_water {
             let mut land = 0.0;
             for (_, p) in samples(&xy, LAND_STEP_M) {
@@ -297,11 +342,36 @@ pub fn check(
                 }
             }
             if land >= LAND_MIN_M {
+                on_land = true;
                 issues.push(
                     Issue::new(
                         Level::Warning,
                         "route.land",
                         msg!("kits.route.land", leg = leg.clone(), length = fmt_m(land)),
+                    )
+                    .at_section(i),
+                );
+            }
+        }
+
+        // Breakwaters the leg sails through, away from the piers (a pier often stands on a mole's end). Once
+        // the leg crosses land, that finding says it already.
+        if !on_land {
+            let through = breakwaters.iter().find(|(_, line)| {
+                crossings(&xy, line)
+                    .iter()
+                    .any(|&p| geo::dist(p, a) >= PIER_SHORE_M && geo::dist(p, b) >= PIER_SHORE_M)
+            });
+            if let Some((bw, _)) = through {
+                issues.push(
+                    Issue::new(
+                        Level::Warning,
+                        "route.breakwater",
+                        msg!(
+                            "kits.route.breakwater",
+                            leg = leg.clone(),
+                            breakwater = named(&bw.name, msg!("kits.route.a_breakwater"))
+                        ),
                     )
                     .at_section(i),
                 );
@@ -464,6 +534,48 @@ mod tests {
         // Round the island: no land.
         let round = vec![ll(0.0, 0.0), ll(2_500.0, 1_000.0), ll(5_000.0, 0.0)];
         assert!(check(&[round], &s, Sizes::default(), &[], O).is_empty());
+    }
+
+    #[test]
+    fn a_leg_through_a_breakwater_is_found_away_from_its_piers() {
+        let mut s = sea_with_island();
+        s.sea.truncate(1);
+        // A mole 20 m wide off the shore at x 2.5 km, mapped as a line: the land check's samples miss it.
+        s.breakwaters = vec![Breakwater {
+            name: "Outer mole".into(),
+            line: vec![ll(2_500.0, -800.0), ll(2_500.0, 800.0)],
+        }];
+        let straight = vec![ll(0.0, 0.0), ll(5_000.0, 0.0)];
+        let out = check(&[straight], &s, Sizes::default(), &[], O);
+        assert_eq!(codes(&out), vec!["route.breakwater"]);
+        assert_eq!(out[0].section, Some(0));
+        assert!(
+            out[0].msg.to_string().contains("Outer mole"),
+            "{:?}",
+            out[0].msg
+        );
+        // Round the mole's end: nothing.
+        let round = vec![ll(0.0, 0.0), ll(2_500.0, 1_000.0), ll(5_000.0, 0.0)];
+        assert!(check(&[round], &s, Sizes::default(), &[], O).is_empty());
+        // From a pier on the mole itself: the leg leaves the mole there, which is no finding.
+        let from_mole = vec![ll(2_500.0, 50.0), ll(5_000.0, 0.0)];
+        assert!(check(&[from_mole], &s, Sizes::default(), &[], O).is_empty());
+        let to_mole = vec![ll(0.0, 0.0), ll(2_520.0, 0.0)];
+        assert!(check(&[to_mole], &s, Sizes::default(), &[], O).is_empty());
+    }
+
+    #[test]
+    fn a_leg_already_on_land_is_not_told_about_the_breakwater_too() {
+        let mut s = sea_with_island();
+        s.breakwaters = vec![Breakwater {
+            name: String::new(),
+            line: vec![ll(2_500.0, -800.0), ll(2_500.0, 800.0)],
+        }];
+        let leg = vec![ll(0.0, 0.0), ll(5_000.0, 0.0)];
+        assert_eq!(
+            codes(&check(&[leg], &s, Sizes::default(), &[], O)),
+            vec!["route.land"]
+        );
     }
 
     #[test]

@@ -19,6 +19,17 @@ export const simlabIt: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "Capacità, {period}",
   "simlab.step.road": "Punta stradale, {peak}",
   "simlab.step.ridership": "Passeggeri",
+  "simlab.step.ferry": "Traghetti, {period}",
+  "simlab.ferry.roundTrip": "Giro completo",
+  "simlab.ferry.trips": "{n} corse nel periodo",
+  "simlab.ferry.vessels": "Navi",
+  "simlab.ferry.berthWaits": "Attese all’ormeggio",
+  "simlab.ferry.berthWaitsHint": "per prova, {min} min in tutto",
+  "simlab.ferry.pierWaits": "{pier}: {waits} attese per prova, {min} min in tutto (ormeggi: {berths}).",
+  "simlab.ferry.left":
+    "Dopo il periodo le navi sono ancora in ritardo di {min} min in media: la sosta ai capolinea è troppo breve per recuperare.",
+  "simlab.ferry.method":
+    "Ogni linea di traghetto è stata eseguita {runs} volte con le partenze in ritardo della prova ferroviaria; una partenza con più di {late} di ritardo conta come in ritardo. Una nave attende al largo finché tutti gli ormeggi del pontile sono occupati. Le linee che condividono un pontile ne hanno ciascuna gli ormeggi.",
   "simlab.ridership.full":
     "{trips} spostamenti al giorno, di cui {transit} con il trasporto pubblico ({zones} zone).",
   "simlab.ridership.quick":

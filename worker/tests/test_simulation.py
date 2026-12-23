@@ -447,3 +447,44 @@ def test_every_part_name_is_one_the_database_takes() -> None:
     assert RIDERSHIP_PART in parts
     assert "ridership-cars" in parts
     assert all(PART_NAME.match(name) for name in parts), sorted(parts)
+
+
+def line() -> dict[str, Any]:
+    """A ferry line between two piers 20 min apart, every 30 min."""
+    leg = [{"stop": 0, "run_s": 0, "dwell_s": 0}, {"stop": 1, "run_s": 1200, "dwell_s": 0}]
+    back = [{"stop": 1, "run_s": 0, "dwell_s": 0}, {"stop": 0, "run_s": 1200, "dwell_s": 0}]
+    return {
+        "name": "F1",
+        "headway_s": 1800,
+        "layover_s": 600,
+        "turn_s": 300,
+        "stops": [{"name": "A", "pier": 0}, {"name": "B", "pier": 1}],
+        "piers": [{"name": "A", "berths": 1}, {"name": "B", "berths": 1}],
+        "directions": [leg, back],
+    }
+
+
+def test_ferry_lines_run_in_every_period_of_a_full_simulation() -> None:
+    s = settings() | {"ferries": [line()]}
+    keys = [x["key"] for x in steps_of(s, has_rail=True, has_road=True)]
+    assert keys[-2:] == ["ferry:am", "ferry:pm"]
+    s["plan"]["periods"] = []
+    outcome, result = run_simulation(None, None, s, Reporter(), lambda n, d: None)
+    assert outcome == "done"
+    assert result["steps_done"] == ["ferry:am", "ferry:pm"]
+    assert result["ferry"]["am"]["lines"][0]["name"] == "F1"
+    assert result["ferry"]["am"]["lines"][0]["trips"] == 8
+    assert result["verdict"] is None
+
+
+def test_a_period_test_runs_its_ferry_lines_in_that_period() -> None:
+    s = settings() | {"scope": {"kind": "period", "from_s": 7 * 3600, "to_s": 8 * 3600}, "ferries": [line()]}
+    steps = steps_of(s, has_rail=False, has_road=False)
+    assert [x["key"] for x in steps] == ["ferry:test"]
+    outcome, result = run_simulation(None, None, s, Reporter(), lambda n, d: None)
+    assert outcome == "done"
+    assert result["ferry"]["test"]["lines"][0]["trips"] == 4
+
+
+def test_without_ferry_lines_there_is_no_ferry_step() -> None:
+    assert not [x for x in steps_of(settings() | {"ferries": []}, True, True) if x["kind"] == "ferry"]

@@ -18,6 +18,17 @@ export const simlabUr: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "گنجائش، {period}",
   "simlab.step.road": "سڑک کا رش، {peak}",
   "simlab.step.ridership": "مسافروں کی تعداد",
+  "simlab.step.ferry": "فیریاں، {period}",
+  "simlab.ferry.roundTrip": "مکمل چکر",
+  "simlab.ferry.trips": "مدت میں {n} سفر",
+  "simlab.ferry.vessels": "جہاز",
+  "simlab.ferry.berthWaits": "برتھ کا انتظار",
+  "simlab.ferry.berthWaitsHint": "فی رن، کل {min} منٹ",
+  "simlab.ferry.pierWaits": "{pier}: فی رن {waits} انتظار، کل {min} منٹ (برتھیں: {berths})۔",
+  "simlab.ferry.left":
+    "مدت کے بعد جہاز اوسطاً اب بھی {min} منٹ لیٹ ہیں: سروں پر رکنے کا وقت تاخیر پوری کرنے کے لیے کم ہے۔",
+  "simlab.ferry.method":
+    "ہر فیری لائن ریل ٹیسٹ کی دیر سے روانگیوں کے ساتھ {runs} بار چلائی گئی؛ {late} سے زیادہ دیر والی روانگی لیٹ شمار ہوتی ہے۔ جب تک گھاٹ کی سب برتھیں بھری ہوں جہاز باہر انتظار کرتا ہے۔ جو لائنیں ایک گھاٹ بانٹتی ہیں ہر ایک کو اس کی برتھیں ملتی ہیں۔",
   "simlab.ridership.full": "روزانہ {trips} سفر، جن میں سے {transit} پبلک ٹرانسپورٹ سے ({zones} زون)۔",
   "simlab.ridership.quick":
     "فوری اندازہ: روزانہ {trips} سفر، جن میں سے {transit} پبلک ٹرانسپورٹ سے ({zones} زون، رفتار کے لیے یکجا)۔",

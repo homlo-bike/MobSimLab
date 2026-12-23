@@ -8,6 +8,7 @@ import type { CalendarResult } from "../calendar-run/api";
 import type { RunResult, RunStatus as CapacityStatus, ServerNetwork } from "../capacity/server";
 import type { RoadResult, RoadScenario } from "../road-sim/types";
 import type { DwellPlan } from "./archive";
+import type { FerryResult, FerryRunLine } from "./ferries";
 
 /** A simulation can also wait, paused, between two of its steps. */
 export type RunStatus = CapacityStatus | "paused";
@@ -25,6 +26,8 @@ export interface SimulationSettings {
   checks: { max_capacity: boolean; ridership: boolean; street_peaks: boolean; conflicts: boolean };
   periods: SimWindow[];
   street_peaks: SimWindow[];
+  /** The ferry lines, run as their timetables in every period (./ferries.ts). */
+  ferries?: FerryRunLine[];
   frame_s?: number;
   road?: { warmup_s?: number; seed?: number; step_s?: number };
 }
@@ -32,7 +35,7 @@ export interface SimulationSettings {
 /** One step of a simulation (worker/src/mobsim_worker/jobs/simulation.py `steps_of`). */
 export interface SimStep {
   key: string;
-  kind: "ridership" | "calendar" | "movement" | "capacity" | "road";
+  kind: "ridership" | "calendar" | "movement" | "capacity" | "road" | "ferry";
   day_type?: string;
   period?: string;
   peak?: string;
@@ -56,6 +59,8 @@ export interface SimResult {
   calendar: CalendarResult | null;
   capacity: Record<string, RunResult>;
   road: Record<string, RoadResult>;
+  /** The ferry lines' runs per period (absent in a simulation saved before ferries ran). */
+  ferry?: Record<string, FerryResult>;
   parts: string[];
   checks: SimulationSettings["checks"];
   verdict: string | null;

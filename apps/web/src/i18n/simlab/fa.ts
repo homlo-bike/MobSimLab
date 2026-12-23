@@ -19,6 +19,17 @@ export const simlabFa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "ظرفیت، {period}",
   "simlab.step.road": "اوج خیابان، {peak}",
   "simlab.step.ridership": "تعداد مسافران",
+  "simlab.step.ferry": "کشتی‌های مسافری، {period}",
+  "simlab.ferry.roundTrip": "رفت‌وبرگشت کامل",
+  "simlab.ferry.trips": "{n} سفر در دوره",
+  "simlab.ferry.vessels": "شناورها",
+  "simlab.ferry.berthWaits": "انتظار برای اسکله",
+  "simlab.ferry.berthWaitsHint": "در هر اجرا، در مجموع {min} دقیقه",
+  "simlab.ferry.pierWaits": "{pier}: {waits} انتظار در هر اجرا، در مجموع {min} دقیقه (جایگاه‌ها: {berths}).",
+  "simlab.ferry.left":
+    "پس از دوره، شناورها هنوز به‌طور میانگین {min} دقیقه تأخیر دارند: توقف در دو سر خط برای جبران کوتاه است.",
+  "simlab.ferry.method":
+    "هر خط کشتی {runs} بار با حرکت‌های دیرهنگام آزمون ریلی اجرا شد؛ حرکتی که بیش از {late} دیر باشد دیرکرد به شمار می‌آید. شناور تا وقتی همه جایگاه‌های اسکله پرند بیرون از آن منتظر می‌ماند. خط‌هایی که اسکله‌ای مشترک دارند هر کدام جایگاه‌های آن را دارند.",
   "simlab.ridership.full": "{trips} سفر در روز، {transit} مورد با حمل‌ونقل عمومی ({zones} ناحیه).",
   "simlab.ridership.quick":
     "برآورد سریع: {trips} سفر در روز، {transit} مورد با حمل‌ونقل عمومی ({zones} ناحیه، برای سرعت ادغام‌شده).",

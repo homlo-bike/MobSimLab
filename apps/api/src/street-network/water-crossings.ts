@@ -1,6 +1,7 @@
 /**
- * Bridges and locks for the ferry route checks (ADR-0036 §6): OSM road and railway bridges with the height a
- * vessel can pass under them, and the locks of canals and rivers, inside a bounding box. The water route kit
+ * Bridges, locks and breakwaters for the ferry route checks (ADR-0036 §6): OSM road and railway bridges with the
+ * height a vessel can pass under them, the locks of canals and rivers, and breakwaters, moles and groynes (too
+ * narrow for the land check), inside a bounding box. The water route kit
  * checks which a ferry leg passes (crates/mode-kits/src/water_checks.rs).
  * Data © OpenStreetMap contributors, ODbL.
  */
@@ -21,12 +22,19 @@ export interface WaterLock {
   line: Pt[];
 }
 
+export interface WaterBreakwater {
+  name: string;
+  /** The breakwater's way (its outline when mapped as an area). */
+  line: Pt[];
+}
+
 export interface WaterCrossings {
   bridges: WaterBridge[];
   locks: WaterLock[];
+  breakwaters: WaterBreakwater[];
 }
 
-/** Purpose: Overpass QL for the bridges and locks of a box, with their geometry. */
+/** Purpose: Overpass QL for the bridges, locks and breakwaters of a box, with their geometry. */
 export function crossingsQuery(b: Bbox): string {
   const box = [b[1], b[0], b[3], b[2]].map((v) => v.toFixed(6)).join(",");
   return (
@@ -37,6 +45,7 @@ export function crossingsQuery(b: Bbox): string {
     `node["waterway"="lock_gate"](${box});` +
     `way["lock"="yes"](${box});` +
     `way["waterway"="lock_gate"](${box});` +
+    `way["man_made"~"^(breakwater|groyne)$"](${box});` +
     `);out tags geom;`
   );
 }
@@ -70,14 +79,20 @@ export function metres(v: string | undefined): number | null {
   return m ? Number(m[1]!.replace(",", ".")) : null;
 }
 
-/** Purpose: the bridges and locks from an Overpass JSON answer. */
+/** Purpose: the bridges, locks and breakwaters from an Overpass JSON answer. */
 export function waterCrossings(json: string): WaterCrossings {
   const els = (JSON.parse(json) as { elements?: El[] }).elements ?? [];
   const bridges: WaterBridge[] = [];
   const locks: WaterLock[] = [];
+  const breakwaters: WaterBreakwater[] = [];
   for (const e of els) {
     const t = e.tags ?? {};
     const name = t.lock_name ?? t["bridge:name"] ?? t.name ?? "";
+    if ((t.man_made === "breakwater" || t.man_made === "groyne") && !t.bridge) {
+      const line = pts(e.geometry);
+      if (line.length >= 2) breakwaters.push({ name, line });
+      continue;
+    }
     if (t.waterway === "lock_gate" || t.lock === "yes") {
       const line =
         e.type === "node" && e.lat !== undefined && e.lon !== undefined
@@ -99,5 +114,5 @@ export function waterCrossings(json: string): WaterCrossings {
       metres(t["bridge:clearance"]);
     bridges.push({ name, line, clearance_m: clearance, movable });
   }
-  return { bridges, locks };
+  return { bridges, locks, breakwaters };
 }
