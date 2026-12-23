@@ -16,8 +16,6 @@ import { type ProjectActor, ProjectsService } from "../projects/projects.service
 import { narrowToToken } from "../iam/api-tokens";
 
 /** A project id no project has, so an empty list of projects still makes valid SQL. */
-/** How long after a comment the same comment again counts as a resend of it, not a new one (seconds). */
-export const RESEND_WINDOW_S = 300;
 const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
 
 /**
@@ -189,8 +187,8 @@ export class CommentsService {
   /**
    * Purpose: add a comment: a new thread on an object, or a reply to a thread (`parentId`, its first comment).
    * Owners, Editors and Commenters. A reply takes the object of its thread. A new thread on a map pin, street or
-   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says. The same
-   * comment sent again within RESEND_WINDOW_S (a retry after a lost answer) gives back the one already saved.
+   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.  A draft sent
+   * again with the same `requestKey` (a retry after a lost answer) gives back the comment already saved.
    * Audit `comment.added`.
    */
   async add(
@@ -204,6 +202,8 @@ export class CommentsService {
       mentions?: CommentMentions;
       at?: CommentPoint;
       label?: string;
+      /** The key of the draft it is sent from: the same key again gives back the comment already saved. */
+      requestKey?: string;
     },
   ): Promise<ProjectComment> {
     const added = await this.db.transaction().execute(async (tx) => {
@@ -225,30 +225,22 @@ export class CommentsService {
         const label = input.label?.trim().slice(0, 200);
         place = { lng: input.at[0], lat: input.at[1], object_label: label || null };
       }
-      // A phone on a slow link can give up on a comment the server already saved, and the person then sends it
-      // again (two identical map pins, 23 Dec 2026). The same text from the same writer on the same thread or spot
-      // within RESEND_WINDOW_S is that resend: answer with the comment already saved instead of a second one.
-      await sql`SELECT pg_advisory_xact_lock(hashtext(${`comment-add:${projectId}:${actor.userId}`}))`.execute(
-        tx,
-      );
-      let same = tx
-        .selectFrom("collab.comment")
-        .select("id")
-        .where("project_id", "=", projectId)
-        .where("author_id", "=", actor.userId)
-        .where("connection_id", "is not distinct from", actor.agent?.connectionId ?? null)
-        .where("body", "=", input.body)
-        .where("object_type", "=", objectType)
-        .where("created_at", ">", sql<Date>`now() - make_interval(secs => ${RESEND_WINDOW_S})`);
-      same = input.parentId
-        ? same.where("parent_id", "=", input.parentId)
-        : same.where("parent_id", "is", null);
-      same =
-        objectType === "map-pin" && place
-          ? same.where("lng", "=", place.lng).where("lat", "=", place.lat)
-          : same.where("object_id", "=", objectId);
-      const resent = await same.orderBy("created_at", "desc").executeTakeFirst();
-      if (resent) return { id: resent.id, resent: true };
+      // A phone on a slow link can give up on a comment the server already saved, and the person then sends the
+      // same draft again (two identical map pins, 23 Dec 2026). A draft's key makes that resend give back the
+      // comment already saved. The lock makes a second copy sent at once wait for the first.
+      if (input.requestKey) {
+        await sql`SELECT pg_advisory_xact_lock(hashtext(${`comment-add:${projectId}:${actor.userId}:${input.requestKey}`}))`.execute(
+          tx,
+        );
+        const resent = await tx
+          .selectFrom("collab.comment")
+          .select("id")
+          .where("project_id", "=", projectId)
+          .where("author_id", "=", actor.userId)
+          .where("request_key", "=", input.requestKey)
+          .executeTakeFirst();
+        if (resent) return { id: resent.id, resent: true };
+      }
       const count = await tx
         .selectFrom("collab.comment")
         .select((eb) => eb.fn.countAll<number>().as("n"))
@@ -272,6 +264,7 @@ export class CommentsService {
           agent_name: actor.agent ? actor.agent.client.slice(0, 200) || "agent" : null,
           mention_users: mentions.people,
           mention_agents: mentions.agents,
+          request_key: input.requestKey ?? null,
           ...(place ?? {}),
         })
         .returning("id")

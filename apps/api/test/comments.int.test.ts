@@ -410,30 +410,42 @@ describe("comments", () => {
     expect(list.find((c) => c.objectType === "depot")).toMatchObject({ at: null, label: null });
   });
 
-  it("answers a resent comment with the one already saved instead of saving it twice", async () => {
+  it("answers a draft sent again with the comment already saved instead of saving it twice", async () => {
     const before = (await as("bob").get(url())).body.comments.length as number;
-    const pin = { objectType: "map-pin", objectId: "new", body: "Bridge needed here", at: [36.4, 33.6] };
-    const first = await as("bob").post(url(), pin);
-    expect(first.status).toBe(201);
-    // The phone gave up waiting and sends the same pin again: the same comment comes back.
-    const again = await as("bob").post(url(), { ...pin, objectId: "other" });
-    expect(again.status).toBe(201);
+    const key = "6f9a8b1e-2c3d-4e5f-8a9b-0c1d2e3f4a5b";
+    const pin = {
+      objectType: "map-pin",
+      objectId: "new",
+      body: "Bridge needed here",
+      at: [36.4, 33.6],
+      requestKey: key,
+    };
+    // The phone gave up waiting and sends the same draft again, twice at once: one pin comes back each time.
+    const [first, again] = await Promise.all([as("bob").post(url(), pin), as("bob").post(url(), pin)]);
+    expect([first.status, again.status]).toEqual([201, 201]);
     expect(again.body.comment.id).toBe(first.body.comment.id);
-    // A reply sent twice is one reply too.
-    const reply = { objectType: "map-pin", objectId: "x", body: "Agreed", parentId: first.body.comment.id };
+    expect((await as("bob").post(url(), pin)).body.comment.id).toBe(first.body.comment.id);
+    // A reply sent twice from its draft is one reply.
+    const reply = {
+      objectType: "map-pin",
+      objectId: "x",
+      body: "Agreed",
+      parentId: first.body.comment.id,
+      requestKey: "7a0b9c2f-3d4e-4f60-9b0c-1d2e3f4a5b6c",
+    };
     const r1 = await as("bob").post(url(), reply);
     expect((await as("bob").post(url(), reply)).body.comment.id).toBe(r1.body.comment.id);
-    // Other text, another spot, another thread or another person each make a new comment.
+    // The same words from another draft, or without a key, are a new comment; so is another person's draft.
     const others = [
-      await as("bob").post(url(), { ...pin, body: "Bridge needed here too" }),
-      await as("bob").post(url(), { ...pin, at: [36.41, 33.6] }),
-      await as("bob").post(url(), { objectType: "track", objectId: "9", body: pin.body }),
+      await as("bob").post(url(), { ...reply, requestKey: "8b1c0d3a-4e5f-4071-8c1d-2e3f4a5b6c7d" }),
+      await as("bob").post(url(), { ...reply, requestKey: undefined }),
       await as("alice").post(url(), pin),
     ];
     for (const o of others) expect(o.status).toBe(201);
     const ids = new Set([first.body.comment.id, r1.body.comment.id, ...others.map((o) => o.body.comment.id)]);
-    expect(ids.size).toBe(6);
-    expect((await as("bob").get(url())).body.comments.length).toBe(before + 6);
+    expect(ids.size).toBe(5);
+    expect((await as("bob").get(url())).body.comments.length).toBe(before + 5);
+    expect((await as("bob").post(url(), { ...pin, requestKey: "not-a-key" })).status).toBe(400);
   });
 
   it("lets an agent delete only the comments it wrote itself", async () => {
