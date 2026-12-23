@@ -73,6 +73,33 @@ yutong-ic12e:
     checked_via: none
     note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
 alstom-citadis-401-luas:
+- field: consist.suspendedModules
+  value: 3
+  unit: count
+  basis: documented
+  rationale: Of the seven modules (cab, suspended, bogie, suspended, bogie, suspended, cab), the three short ones between
+    the bogie modules are suspended; four bogies in all, as on the Alstom side diagram.
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin
+    publisher: Alstom Transport (2003 product sheet)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Bogie positions on the dimensioned side diagram of the 40 m version.
+- field: consist.articulations
+  value: 6
+  unit: count
+  basis: documented
+  rationale: Seven modules joined by six articulations.
+  source:
+    url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+    title: CITADIS in Dublin
+    publisher: Alstom Transport (2003 product sheet)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Module plan on the side diagram of the 40 m version.
 - field: floorHeight
   value: 350
   unit: mm
@@ -428,25 +455,26 @@ stadler-citylink-avg:
     note: Entrance height read from a search-result extract of the document, 2026-11-16.
 stadler-dt8-16-stuttgart-2car:
 - field: floorHeight
-  value: 1000
+  value: 970
   unit: mm
-  basis: documented
-  rationale: The SSB DT 8 family has a 1000 mm floor (high-floor Stadtbahn platforms); taken as the same for the DT 8.16.
-  source: &dt8
-    url: https://en.wikipedia.org/wiki/SSB_DT_8
-    title: SSB DT 8
-    publisher: Wikipedia
-    accessed: '2026-11-16'
-    kind: secondary
-    checked_via: search-snippet
-    note: Floor height of the DT 8 family read from a search-result extract of the page, 2026-11-16.
+  basis: cited
+  rationale: Floor height 970 mm above rail at the doors, from Stadler's DT 8.16 data sheet; replaces the 1000 mm of the
+    older DT 8 family.
+  source: &dt816
+    url: https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf
+    title: Tailor-made light rail vehicle for SSB (DT 8.16)
+    publisher: Stadler
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Floor height on the data sheet's side elevation, as the side view is drawn.
 stadler-dt8-16-stuttgart-4car:
 - field: floorHeight
-  value: 1000
+  value: 970
   unit: mm
-  basis: documented
-  rationale: The SSB DT 8 family has a 1000 mm floor (high-floor Stadtbahn platforms); taken as the same for the DT 8.16.
-  source: *dt8
+  basis: cited
+  rationale: Two coupled DT 8.16 units; floor height 970 mm as for one unit (Stadler's data sheet).
+  source: *dt816
 vossloh-citylink-fgv-4100:
 - field: width
   value: 2.55
@@ -570,6 +598,32 @@ siemens-mireo-plus-h-2-car:
     checked_via: direct
     note: Read from the data sheet, 2026-12-22.
 siemens-s70-ultra-short-salt-lake-city:
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+    title: S70 Ultra Short – Salt Lake City (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:0ba2f66dc64e7369c4fe242e7825eaa53a6492e1/salt-lake-city-s70-data-sheet.pdf
+    title: S70 Ultra Short – Salt Lake City (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
 - field: height
   value: 3.75
   unit: m
@@ -828,3 +882,126 @@ yutong-zk6890hg:
     kind: primary
     checked_via: direct
     note: Read from the product page, 2026-12-22.
+siemens-s70-twin-cities:
+- field: floorHeight
+  value: 356
+  unit: mm
+  basis: cited
+  rationale: Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The
+    platform check and the side view use the door threshold.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+    title: "S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+    title: "S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:8bdeb615058534866abb0890338b4cfcc1110406/twin-cities-s70-data-sheet.pdf
+    title: "S70 Low-Floor Light Rail Vehicle – Minneapolis/St. Paul, Minnesota (data sheet)"
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+siemens-s700-minneapolis:
+- field: floorHeight
+  value: 356
+  unit: mm
+  basis: cited
+  rationale: Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The
+    platform check and the side view use the door threshold.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+    title: S700 Light Rail Vehicle – Minneapolis/St. Paul (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+    title: S700 Light Rail Vehicle – Minneapolis/St. Paul (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:95ab2a35-be61-4de5-8b61-e422ef3f06e9/minn-stpaul-s700-data-sheet-en.pdf
+    title: S700 Light Rail Vehicle – Minneapolis/St. Paul (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+siemens-s700-san-diego:
+- field: floorHeight
+  value: 356
+  unit: mm
+  basis: cited
+  rationale: Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The
+    platform check and the side view use the door threshold.
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+    title: S700 Light Rail Vehicle – San Diego (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.articulations
+  value: 2
+  unit: count
+  basis: cited
+  rationale: Double-articulated, three sections on three trucks (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+    title: S700 Light Rail Vehicle – San Diego (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.
+- field: consist.suspendedModules
+  value: 0
+  unit: count
+  basis: cited
+  rationale: Each of the three sections sits on its own truck (Bo'+2'+Bo').
+  source:
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:7cffff9c-d96d-4493-8528-4b1f0594a6d5/San-Diego-S700-Data-Sheet_original.pdf
+    title: S700 Light Rail Vehicle – San Diego (data sheet)
+    publisher: Siemens Mobility
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: Threshold height and three-section Bo'+2'+Bo' layout from the data sheet.

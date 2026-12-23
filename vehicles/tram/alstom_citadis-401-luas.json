@@ -53,6 +53,26 @@
         "alstom-irish-transport-minister-applauds-succes"
       ],
       "rationale": "Seven body modules (cab, suspended, bogie, suspended, bogie, suspended, cab), counted on side photos of cars 4003, 4006 and 4008; the 30 m Citadis 301 had five, and the 2007 extension added one 10 m pair of modules. Replaces the five from the Citadis type list."
+    },
+    "suspendedModules": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "alstom-transport-citadis-in-dublin"
+      ],
+      "rationale": "Of the seven modules (cab, suspended, bogie, suspended, bogie, suspended, cab), the three short ones between the bogie modules are suspended; four bogies in all, as on the Alstom side diagram."
+    },
+    "articulations": {
+      "value": 6,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "alstom-transport-citadis-in-dublin"
+      ],
+      "rationale": "Seven modules joined by six articulations."
     }
   },
   "doorsPerSide": {

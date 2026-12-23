@@ -69,10 +69,10 @@
   url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
   licence: Publisher's terms; facts cited only
   access: free
-  retrieved: '2026-12-22'
+  retrieved: '2026-12-23'
   checked_via: direct
   kind: primary
-  note: Dimensioned side and plan diagram of the 40 m version, read 2026-12-22.
+  note: Bogie positions on the dimensioned side diagram of the 40 m version.
 - id: auto-che-com-yutong-zk6122h9-bus-240
   title: Yutong ZK6122H9 Bus (#240)
   publisher: Auto-Che.com (Chinese vehicle type-approval database)
@@ -1126,6 +1126,16 @@
   kind: primary
   date: '2016-05-25'
   note: Read from the document, 2026-12-22.
+- id: stadler-tailor-made-light-rail-vehicle-for-ssb-d
+  title: Tailor-made light rail vehicle for SSB (DT 8.16)
+  publisher: Stadler
+  url: https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Floor height on the data sheet's side elevation, as the side view is drawn.
 - id: stadler-tramlink-low-floor-light-rail-vehicle-ba
   title: TRAMLINK low floor light rail vehicle – Baselland Transport AG
   publisher: Stadler
@@ -1951,16 +1961,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-ssb-dt-8
-  title: SSB DT 8
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/SSB_DT_8
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-11-16'
-  checked_via: search-snippet
-  kind: secondary
-  note: Floor height of the DT 8 family read from a search-result extract of the page, 2026-11-16.
 - id: wp-stadler-variobahn
   title: Stadler Variobahn
   publisher: Wikipedia

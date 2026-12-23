@@ -52,13 +52,14 @@
     ]
   },
   "floorHeight": {
-    "value": 381,
+    "value": 356,
     "unit": "mm",
     "assumed": false,
     "basis": "cited",
     "sources": [
       "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
-    ]
+    ],
+    "rationale": "Threshold height at the low-floor doors (356 mm); the import's figure was the low-floor centre. The platform check and the side view use the door threshold."
   },
   "consist": {
     "bidirectional": {
@@ -90,6 +91,26 @@
       "sources": [
         "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
       ]
+    },
+    "articulations": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Double-articulated, three sections on three trucks (Bo'+2'+Bo')."
+    },
+    "suspendedModules": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Each of the three sections sits on its own truck (Bo'+2'+Bo')."
     }
   },
   "minRadiusHorizontal": {

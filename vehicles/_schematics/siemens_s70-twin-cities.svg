@@ -38,7 +38,7 @@
 <rect x="6826.5" y="-2550" width="753.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="6996.5" y="-2380" width="413.5" height="1250" rx="40" fill="#1f2a36"/>
 <line x1="6826.5" x2="6826.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
-<rect x="6053" y="-396" width="1547" height="40" fill="#e8b400"/>
+<rect x="6053" y="-356" width="1547" height="40" fill="#e8b400"/>
 <rect x="7733" y="-2559" width="1725" height="1413" rx="50" fill="#1f2a36"/>
 <line x1="8567" x2="8567" y1="-2559" y2="-1146" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
 <rect x="9536" y="-2570" width="1580" height="2214" fill="#3a4656"/>
@@ -47,7 +47,7 @@
 <rect x="10326.0" y="-2550" width="770.0" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="10496.0" y="-2380" width="430.0" height="1250" rx="40" fill="#1f2a36"/>
 <line x1="10326.0" x2="10326.0" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
-<rect x="9536" y="-396" width="1580" height="40" fill="#e8b400"/>
+<rect x="9536" y="-356" width="1580" height="40" fill="#e8b400"/>
 <rect x="11171" y="-2559" width="701" height="1413" rx="50" fill="#1f2a36"/>
 <path d="M1150,-200 L800,-330 L720,-560 L760,-1800 C800,-2400 1000,-2900 1280,-3015 C1500,-3420 1900,-3560 2540,-3560 L11984,-3560 L11984,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 </g>
@@ -70,7 +70,7 @@
 <rect x="6826.5" y="-2550" width="753.5" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="6996.5" y="-2380" width="413.5" height="1250" rx="40" fill="#1f2a36"/>
 <line x1="6826.5" x2="6826.5" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
-<rect x="6053" y="-396" width="1547" height="40" fill="#e8b400"/>
+<rect x="6053" y="-356" width="1547" height="40" fill="#e8b400"/>
 <rect x="7733" y="-2559" width="1725" height="1413" rx="50" fill="#1f2a36"/>
 <line x1="8567" x2="8567" y1="-2559" y2="-1146" class="line-colour-stroke" stroke="#d0d3d4" stroke-width="50"/>
 <rect x="9536" y="-2570" width="1580" height="2214" fill="#3a4656"/>
@@ -79,7 +79,7 @@
 <rect x="10326.0" y="-2550" width="770.0" height="2174" fill="none" stroke="#cfd4d9" stroke-width="40"/>
 <rect x="10496.0" y="-2380" width="430.0" height="1250" rx="40" fill="#1f2a36"/>
 <line x1="10326.0" x2="10326.0" y1="-2570" y2="-356" stroke="#111111" stroke-width="25"/>
-<rect x="9536" y="-396" width="1580" height="40" fill="#e8b400"/>
+<rect x="9536" y="-356" width="1580" height="40" fill="#e8b400"/>
 <rect x="11171" y="-2559" width="701" height="1413" rx="50" fill="#1f2a36"/>
 <path d="M1150,-200 L800,-330 L720,-560 L760,-1800 C800,-2400 1000,-2900 1280,-3015 C1500,-3420 1900,-3560 2540,-3560 L11984,-3560 L11984,-200 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
 </g>
