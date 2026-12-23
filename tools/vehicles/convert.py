@@ -206,6 +206,7 @@ PUBLISHER_PREFIX = {
     "Wikipedia": "wp",
     "Wikipedia (German)": "wp-de",
     "Wikipedia (Hungarian)": "wp-hu",
+    "Wikipedia (Russian)": "wp-ru",
     "Wikipédia (fr)": "wp-fr",
     "Chinese Wikipedia": "wp-zh",
 }

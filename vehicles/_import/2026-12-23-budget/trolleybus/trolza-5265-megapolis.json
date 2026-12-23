@@ -31,7 +31,10 @@
     "tractionPowerKw": 180
   },
   "energy": {
-    "supply": "overhead_wire"
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_600"
+    ]
   },
   "operators": [
     "Mosgortrans (Moscow)",

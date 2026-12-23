@@ -415,16 +415,6 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: dongguan-times-
-  title: 佛山首条专有路权有轨电车线正式调试 南海新交通力争明年年中试运营
-  publisher: Dongguan Times (timedg.com)
-  url: https://pub.timedg.com/a/2020-12/21/AP610da4cde4b0a86f2ebde2f4.html
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: search-snippet
-  kind: secondary
-  note: 'Search snippet read 2026-12-23: three modules, rated load (车辆定员) 312, at most 396, 524 with a fourth module.'
 - id: electrive-com-byd-puts-500th-electric-bus-on-japanese
   title: BYD puts 500th electric bus on Japanese roads
   publisher: electrive.com
@@ -1241,27 +1231,6 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
-- id: railway-gazette-inte-crrc-rolls-out-tram-equipped-with-automa
-  title: CRRC rolls out tram equipped with automatic train control
-  publisher: Railway Gazette International
-  url: https://railwaygazette.com/modes/crrc-rolls-out-tram-equipped-with-automatic-train-control/44974.article
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  date: '2017-08-08'
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: railway-gazette-inte-foshan-tram-line-extended
-  title: Foshan tram line extended
-  publisher: Railway Gazette International (Metro Report International)
-  url: https://www.railwaygazette.com/urban-rail/foshan-tram-line-extended/63076.article
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: railway-gazette-inte-intercity-new-generation-emu-prepared-fo
   title: Intercity New Generation EMU prepared for testing
   publisher: Railway Gazette International
@@ -1753,17 +1722,6 @@
   checked_via: search-snippet
   kind: primary
   note: Floor height read from a search-result extract of the document, 2026-11-16.
-- id: sina-
-  title: 南海新交通力争明年年中试运营
-  publisher: Sina (Foshan Daily)
-  url: https://finance.sina.com.cn/tech/2020-12-21/doc-iiznezxs7996029.shtml
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Read 2026-12-23: 100% low-floor trams in three-module sets, 396 passengers, up to 524 with four modules;
-    built at CRRC''s Foshan plant.'
 - id: skoda-electric-a-s-dvounapravovy-12-m-nizkopodlazni-trolejb
   title: Dvounápravový 12 m nízkopodlažní trolejbus Škoda 26Tr – Product list
   publisher: ŠKODA ELECTRIC a.s. (Škoda Group)
@@ -2310,19 +2268,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wikipedia-5265
-  title: Тролза-5265 «Мегаполис»
-  publisher: Wikipedia (Russian)
-  url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Read 2026-12-23: family infobox (2005-2019, 1,077 built, 10.58 t, 60 km/h, 0-50 km/h in 22 s, 19-38 seats,
-    nominal 85 at 5 pers/m2, full 100 at 8 pers/m2, 12,660 x 2,550 x 3,470 mm, wheelbase 5,900 mm, 100 % low floor,
-    three double doors, 180 kW, IGBT control) and the variant table (5265.00 built 2006-2017 with 22 seats, 19 with
-    a ticket machine; emergency off-wire running 0.5-2 km, 15 km from 2014).'
 - id: wikipedia-british-rail-class-399
   title: British Rail Class 399
   publisher: Wikipedia (en)
@@ -2837,16 +2782,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-line-1-nanhai-tram
-  title: Line 1 (Nanhai Tram)
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/Line_1_(Nanhai_Tram)
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-22'
-  checked_via: direct
-  kind: secondary
-  note: Looked up for the catalogue import, 2026-10-27.
 - id: wp-london-underground-2009-stock
   title: London Underground 2009 Stock
   publisher: Wikipedia
@@ -2977,6 +2912,19 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-ru-5265
+  title: Тролза-5265 «Мегаполис»
+  publisher: Wikipedia (Russian)
+  url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Read 2026-12-23: family infobox (2005-2019, 1,077 built, 10.58 t, 60 km/h, 0-50 km/h in 22 s, 19-38 seats,
+    nominal 85 at 5 pers/m2, full 100 at 8 pers/m2, 12,660 x 2,550 x 3,470 mm, wheelbase 5,900 mm, 100 % low floor,
+    three double doors, 180 kW, IGBT control) and the variant table (5265.00 built 2006-2017 with 22 seats, 19 with
+    a ticket machine; emergency off-wire running 0.5-2 km, 15 km from 2014).'
 - id: wp-sbb-rabe-501
   title: SBB RABe 501
   publisher: Wikipedia
@@ -3250,17 +3198,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-zh-1
-  title: 南海有轨电车1号线
-  publisher: Chinese Wikipedia
-  url: https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B5%B7%E6%9C%89%E8%BD%A8%E7%94%B5%E8%BD%A61%E5%8F%B7%E7%BA%BF
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Read 2026-12-23: infobox 电气化方式 DC750 伏特 接触网供电, 1,435 mm gauge, three-car sets; CRRC Sifang supplied 16
-    three-module trams.'
 - id: wp-zh-crh6
   title: 和谐号CRH6型电力动车组
   publisher: Chinese Wikipedia

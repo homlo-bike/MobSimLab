@@ -51,7 +51,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "floorHeight": {
@@ -75,7 +75,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-5265"
+        "wp-ru-5265"
       ]
     },
     "cars": {
@@ -84,7 +84,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-5265"
+        "wp-ru-5265"
       ]
     },
     "sections": {
@@ -101,7 +101,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-5265"
+        "wp-ru-5265"
       ],
       "rationale": "Two axles 5.9 m apart (Russian Wikipedia); the 2.65 m front overhang, with the front door ahead of the front axle and the rear door behind the rear axle, is read off side photos against the 11.7 m length."
     }
@@ -112,7 +112,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "seats": {
@@ -121,7 +121,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "standingQuoted": {
@@ -130,7 +130,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ],
     "rationale": "Total 85 minus 22 seats."
   },
@@ -140,7 +140,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "standingArea": {
@@ -149,7 +149,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ],
     "rationale": "63 standing places at the quoted 5 pers/m2."
   },
@@ -159,7 +159,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "topSpeed": {
@@ -168,7 +168,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "power": {
@@ -177,15 +177,15 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "energySource": {
-    "value": "overhead",
+    "value": "overhead-dc",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ]
   },
   "supplySystems": {
@@ -195,7 +195,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-5265"
+      "wp-ru-5265"
     ],
     "rationale": "The Russian Wikipedia infobox gives an operating voltage of 550 V, the nominal of Russian and Ukrainian trolleybus networks, which are fed at 600 V DC; recorded as the 600 V DC twin-wire system."
   },
