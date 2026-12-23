@@ -35,6 +35,16 @@
     ],
     "rationale": "Width is not published for the 4100 series. The Mallorca Citylink, built by Vossloh to largely the same metre-gauge design, is 2.55 m wide; that width is used."
   },
+  "height": {
+    "value": 3.67,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "vossloh-kiepe-tram-train-citylink-mallorca-spain-data"
+    ],
+    "rationale": "Sister variant: Vossloh Citylink Mallorca, described as largely the Alicante 4100 design (same 37 m, metre gauge, 6 x 140 kW); no Alicante figure published."
+  },
   "weightEmpty": {
     "value": 57,
     "unit": "t",

@@ -33,6 +33,16 @@
       "siemens-mobility-avenio-tram-tz-munich-germany-data-sheet"
     ]
   },
+  "height": {
+    "value": 3.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-avenio-tram-munich-germany-first-eight-v"
+    ],
+    "rationale": "Sister batch: the Siemens sheet for the first eight Munich four-section Avenios (same 36.85 m length and platform) gives 3,550 mm; the sheet for the 2019 option gives no height."
+  },
   "weightEmpty": {
     "value": 45,
     "unit": "t",
@@ -224,7 +234,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn to the side elevation of the four-section car in Siemens' data sheet for the Munich Avenio TZ (MORS-B10017-01), which shows the left side, without doors; the car runs one way with doors on the right only, so the drawing shows the right side, mirrored, with the driving cab at the right. The door side is checked against the door-side elevation in Siemens' sheet for the first eight Munich cars (same body and length) and photos of 2803. Distinguishing features drawn: four sections, each on one central truck behind a rounded frame, the frame panel over each truck cut up; a wide centre bellows and two narrower ones; eight double doors, two per section either side of the truck, each leaf with a tall upper pane and a low pane in a rounded frame; two windows with top-hung vents over each truck; the raked Avenio cab at both ends (driving cab with the sliding side window at the front, the auxiliary cab at the rear), with the large rounded cab side window; the TZ roof equipment, with the fairings that hang over the side wall on three sections, and the single-arm pantograph at the rear end of the second section, drawn folded within the 3 600 mm default height. No operator livery: the body takes the line colour. Assumed: the tow coupler pin at the front, which the elevation shows beyond the nose, is left out (36.85 m is taken nose to nose).",
+    "note": "Drawn to the side elevation of the four-section car in Siemens' data sheet for the Munich Avenio TZ (MORS-B10017-01), which shows the left side, without doors; the car runs one way with doors on the right only, so the drawing shows the right side, mirrored, with the driving cab at the right. The door side is checked against the door-side elevation in Siemens' sheet for the first eight Munich cars (same body and length) and photos of 2803. Distinguishing features drawn: four sections, each on one central truck behind a rounded frame, the frame panel over each truck cut up; a wide centre bellows and two narrower ones; eight double doors, two per section either side of the truck, each leaf with a tall upper pane and a low pane in a rounded frame; two windows with top-hung vents over each truck; the raked Avenio cab at both ends (driving cab with the sliding side window at the front, the auxiliary cab at the rear), with the large rounded cab side window; the TZ roof equipment, with the fairings that hang over the side wall on three sections, and the single-arm pantograph at the rear end of the second section, drawn folded within the catalogue's 3 550 mm height (Siemens sheet for the first eight cars), which the pantograph reaches; the roof line is about 3 500 mm. No operator livery: the body takes the line colour. Assumed: the tow coupler pin at the front, which the elevation shows beyond the nose, is left out (36.85 m is taken nose to nose).",
     "references": [
       "https://assets.new.siemens.com/siemens/assets/api/uuid:cc8e5045-622e-415a-b009-9c2ddc927c4a/siemens-mobility-avenio-munichtz-datasheet-en.pdf",
       "https://assets.new.siemens.com/siemens/assets/api/uuid:fe5785e6-6b17-4498-8eb5-d1c688870536/avenio-munich-uk.pdf",

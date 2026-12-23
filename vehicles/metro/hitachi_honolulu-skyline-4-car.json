@@ -34,6 +34,20 @@
       "wp-hitachi-rail-italy-driverless-metro"
     ]
   },
+  "height": {
+    "value": 4.1,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "slideshare-honolulu-rail-transit-engineering-honolu"
+    ],
+    "rationale": "Stated as \"Height: 4.1m\" (with length 20 m and width 3 m) on the \"The Trains\" slide of a 2012 presentation on the technical aspects of the Honolulu Authority for Rapid Transportation project, from the AnsaldoBreda contract stage. No dimensioned drawing was found to check it (searched HART, Hitachi Rail, the Draft EIS appendices and the FTA project pages); it is above the 3.4-3.85 m range Wikipedia gives for the driverless-metro family, so treat it as a planning figure.",
+    "low": 3.6,
+    "central": 4.1,
+    "high": 4.1,
+    "distribution": "triangular"
+  },
   "weightEmpty": {
     "value": 132,
     "unit": "t",
@@ -230,7 +244,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Drawn by hand for this vehicle. Distinguishing features drawn: blunt cab ends with an upright face, a large-radius roof edge and a white bumper block with a black grille band protruding at the bottom; a large black glazed area wrapping from the windscreen back about 3.3 m along the cab side; the green band low along the whole train, rising into a broad green block under the cab glazing and stepping down behind it; three double doors per car side (Hitachi Rail's Honolulu page), each leaf with a tall window; one continuous black glazed band per car running from the cab glazing to each car end, with the paired windows (single at the car ends) and the doors set into it and the green band below; black full-height gangway covers between the four cars; two air-conditioning units on each roof and two powered bogies per car (HART: all axles powered) with third-rail shoes. White and green are the catalogue's approximate livery; the rainbow stripe is not drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated from photos against the 78,200 mm length Hitachi gives. Height not in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found).",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn: blunt cab ends with an upright face, a large-radius roof edge and a white bumper block with a black grille band protruding at the bottom; a large black glazed area wrapping from the windscreen back about 3.3 m along the cab side; the green band low along the whole train, rising into a broad green block under the cab glazing and stepping down behind it; three double doors per car side (Hitachi Rail's Honolulu page), each leaf with a tall window; one continuous black glazed band per car running from the cab glazing to each car end, with the paired windows (single at the car ends) and the doors set into it and the green band below; black full-height gangway covers between the four cars; two air-conditioning units on each roof and two powered bogies per car (HART: all axles powered) with third-rail shoes. White and green are the catalogue's approximate livery; the rainbow stripe is not drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated from photos against the 78,200 mm length Hitachi gives. The frame is the 4,100 mm height stated in a 2012 HART technical presentation (AnsaldoBreda stage; no drawing found to check it), reached by the roof air-conditioning units; doors and windows keep their drawn heights and the extra height is in the white band above the windows and the roof; floor height 1,100 mm is assumed (no figure found).",
     "references": [
       "https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/",
       "https://railway-news.com/hitachi-unveil-honolulu-metro-cars/",
