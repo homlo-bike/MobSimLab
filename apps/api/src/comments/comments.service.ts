@@ -241,6 +241,8 @@ export class CommentsService {
               .where("project_id", "=", projectId)
               .where("id", "=", objectId)
               .where("kind", "=", "simulation")
+              // Holds the run until the comment is saved: a delete of the run waits, and then takes its threads.
+              .forKeyShare()
               .executeTakeFirst()
           : undefined;
         if (!run) throw new BadRequestException(NO_SUCH_RUN);

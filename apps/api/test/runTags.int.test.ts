@@ -190,7 +190,8 @@ describe("scenario tags and comments of simulation runs", () => {
       expect(
         (await as("carol").post(url, { objectType: "simulation-run", objectId, body: "?" })).status,
       ).toBe(400);
-    expect((await as("alice").del(runs(`/${id}`))).status).toBe(200);
+    // The run's id in capitals is the same run, and its threads still go with it.
+    expect((await as("alice").del(runs(`/${id.toUpperCase()}`))).status).toBe(200);
     const after = await as("alice").get(url);
     expect(after.body.comments.filter((c: { objectId: string }) => c.objectId === id)).toHaveLength(0);
   });

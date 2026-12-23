@@ -487,6 +487,15 @@ describe("mslab project files", () => {
     expect(threads.map((c) => [c.objectType, c.objectId])).toEqual([["simulation-run", runs[0]!.id]]);
     // Without its run, a run's thread is left out.
     const noRuns = (await as("alice").download(`/api/projects/${source}/mslab`)).body as Buffer;
+    const noRunsFiles = readZip(noRuns, {
+      zipBytes: 1e9,
+      entries: 1000,
+      fileBytes: 1e9,
+      totalBytes: 1e9,
+      maxRatio: 1e9,
+    });
+    // Not even in the file: its text and author's name stay out of a file without the run.
+    expect(noRunsFiles.get("collab/comments.json")).toBeUndefined();
     const openedNoRuns = await as("bob").upload("/api/projects/import", noRuns);
     expect(openedNoRuns.status).toBe(201);
     expect(

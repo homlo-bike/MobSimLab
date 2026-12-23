@@ -1,5 +1,6 @@
 import { createGzip, gunzipSync, gzipSync } from "node:zlib";
 import { agentUsage } from "../agents/agent-call";
+import { LiveHub } from "../collab/live.hub";
 import {
   BadRequestException,
   ConflictException,
@@ -444,6 +445,8 @@ export class RunsService implements OnApplicationBootstrap {
     @Optional() private readonly kept?: ProjectDataCache,
     // Absent in some tests: road runs are then flat (the worker says so).
     @Optional() private readonly terrain?: TerrainService,
+    // Absent in some tests: open pages then see a deleted run's comments go at their next read.
+    @Optional() private readonly live?: LiveHub,
   ) {}
 
   /**
@@ -723,12 +726,12 @@ export class RunsService implements OnApplicationBootstrap {
    */
   async remove(actor: ProjectActor, projectId: string, runId: string): Promise<void> {
     await this.projects.authorize(actor, projectId, "edit");
-    const jobId = await this.db.transaction().execute(async (tx) => {
+    const gone = await this.db.transaction().execute(async (tx) => {
       const r = await tx
         .deleteFrom("simulation.run")
         .where("project_id", "=", projectId)
         .where("id", "=", runId)
-        .returning(["status", "input", "job_id", "result"])
+        .returning(["id", "status", "input", "job_id", "result"])
         .executeTakeFirst();
       if (!r) throw new NotFoundException("run not found");
       // The run's comment threads go with it (their replies with their first comment).
@@ -736,7 +739,8 @@ export class RunsService implements OnApplicationBootstrap {
         .deleteFrom("collab.comment")
         .where("project_id", "=", projectId)
         .where("object_type", "=", "simulation-run")
-        .where("object_id", "=", runId)
+        // The run's id as stored (lowercase), whatever case the request gave it in.
+        .where("object_id", "=", r.id)
         .where("parent_id", "is", null)
         .returning("id")
         .execute();
@@ -760,8 +764,11 @@ export class RunsService implements OnApplicationBootstrap {
         },
         tx,
       );
-      return r.status === "queued" ? r.job_id : null;
+      return { job: r.status === "queued" ? r.job_id : null, threads: threads.length };
     });
+    // Open pages drop the run's threads from the console and the bell.
+    if (gone.threads) this.live?.comments(projectId);
+    const jobId = gone.job;
     if (jobId)
       await this.queue.cancel(jobId).catch((e: unknown) => {
         this.log.warn(`could not cancel job ${jobId}: ${e instanceof Error ? e.message : String(e)}`);
