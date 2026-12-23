@@ -39,6 +39,43 @@
       "yutong-zk6186hg-premium-low-entry-brt"
     ]
   },
+  "weightEmpty": {
+    "value": 17.32,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at 18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle's 18.17 m; the range is the lowest and highest of them.",
+    "low": 16.86,
+    "central": 17.32,
+    "high": 18.27,
+    "distribution": "triangular"
+  },
+  "weightLoaded": {
+    "value": 27.5,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+    ]
+  },
+  "floorHeight": {
+    "value": 340,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+    ],
+    "rationale": "Not published. Low-entry body with ECAS; the low-floor and low-entry articulated buses in the catalogue state 320-340 mm at the doors.",
+    "low": 320,
+    "central": 340,
+    "high": 380,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 1,
@@ -59,6 +96,26 @@
       ],
       "rationale": "Not attributed to one source in the import; see notes."
     }
+  },
+  "turningCircle": {
+    "value": 21.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+    ],
+    "rationale": "Minimum turning diameter, given as at most 21.5 m; kerb or wall basis not stated. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+    ],
+    "rationale": "Three passenger doors on the kerb (co-driver) side. The brochure also lists doors on the driver's side for median BRT stations, which the catalogue does not count."
   },
   "seats": {
     "value": 45,
@@ -102,6 +159,16 @@
       "yutong-zk6186hg-premium-low-entry-brt"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+    ],
+    "rationale": "The brochure describes a rear ramp and a wheelchair area and shows one marked wheelchair space."
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -110,6 +177,16 @@
     "sources": [
       "yutong-zk6186hg-premium-low-entry-brt"
     ]
+  },
+  "power": {
+    "value": 294,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
+    ],
+    "rationale": "The brochure names the engine (Weichai WP12.400E50, 11.596 l, 1920 Nm) but gives no power. In Weichai's naming the 400 is the rating in metric horsepower: 400 PS = 294 kW."
   },
   "energySource": {
     "value": "diesel",
@@ -127,6 +204,28 @@
     "sources": [
       "yutong-zk6186hg-premium-low-entry-brt"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_zk6186hg.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: flat Yutong city-bus front with a rounded roof corner; three double doors on the kerb side, in the front overhang right behind the windscreen, between the front and middle axles, and on the rear section ahead of the rear axle; three axles with the joint behind the middle axle; continuous dark window band with a black top edge, sweeping down behind door 1; two roof air-conditioning units and an engine box on the rear roof; rear engine louvres and exhaust. The maker's brochure gives length, doors and a top-view plan (for the variant with driver-side doors) but no axle positions; door, axle and joint positions estimated from the maker's kerb-side photo against the published length. Livery assumed.",
+    "references": [
+      "https://en.yutong.com/af-res/res/2025/5/9/product/cpzl/1920795049642299392.pdf",
+      "https://en.yutong.com/af/products/ZK6186HG.shtml",
+      "https://en.yutong.com/products/ZK6186HG.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Diesel articulated city/BRT bus, Euro V EEV, 300 l fuel tank; diesel inferred from the Euro V engine and fuel tank listed on the page (Yutong lists it among its city buses, apart from its e-buses). 45 seats, 121 passengers; standing 76 is total minus seats. Tyres 275/70R22.5.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

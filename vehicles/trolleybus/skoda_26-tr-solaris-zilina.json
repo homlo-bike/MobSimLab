@@ -90,6 +90,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 21.4,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "skoda-electric-a-s-dvounapravovy-12-m-nizkopodlazni-trolejb"
+    ],
+    "rationale": "The Škoda Electric 26Tr product sheet gives an outer turning-circle diameter of 21 400 mm and an inner diameter of 8 060 mm. The English label says 'Outer turning circle diameter'. The Czech label says 'Vnější obrysový poloměr' (literally 'outer contour radius'), but 21.4 m can only be a diameter for a 12 m bus. 'Obrysový' (outer body contour) means wall-to-wall. This is the generic 26Tr sheet (Solaris Urbino body, 160 kW). Žilina's 26 Tr uses the same Škoda equipment on a Solaris body, with the same 5 900 mm wheelbase per imhd.sk. The Ostrava operator DPO lists 21.4 m as well (snippet)."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -130,6 +140,16 @@
     "central": 15.0,
     "high": 20.0,
     "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-26-tr-solaris-vehicle-type-descrip"
+    ],
+    "rationale": "imhd.sk (Žilina) names one area for a pram and a wheelchair opposite door 2. The count of 1 is read from the singular wording, and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,
