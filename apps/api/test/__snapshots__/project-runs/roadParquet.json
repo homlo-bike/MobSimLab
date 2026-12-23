@@ -1,0 +1,12 @@
+{
+  "name": "road-run-07-00-09-00-parquet.zip",
+  "type": "application/zip",
+  "data": {
+    "events.parquet": "6b7672e3e7b0b316",
+    "hotspots.parquet": "32cf6a7a4225c785",
+    "lines.parquet": "4463c94108c42812",
+    "stop_times.parquet": "9fe37153e1ee1328",
+    "trajectories.parquet": "ea443654a2e9d982"
+  },
+  "note": null
+}

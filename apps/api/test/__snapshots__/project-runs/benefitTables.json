@@ -1,0 +1,45 @@
+{
+  "estimate": {
+    "rows": "<array 3e6e5b97cf118e6a>",
+    "notes": "<array 7bba599e2a9a15f5>",
+    "draws": 200,
+    "stations": "<object f21bc21801cc1945>",
+    "gdpPerCapita": null
+  },
+  "riders": {
+    "street:0": "<array eaa32a6d3d308eba>",
+    "street:1": "<array 2590560a71757c17>",
+    "street:2": "<array ce4fc09869d73774>",
+    "street:3": "<array 37059b24694254ec>",
+    "street:4": "<array 0a9418306969f107>",
+    "street:5": "<array ac7137064b828064>",
+    "street:6": "<array 9e6354b009cfa86b>",
+    "street:7": "<array 261f2d4812ed3187>",
+    "rail:line2": "<array b9118e37fb4dec47>",
+    "rail:line3": "<array 4596d5b7bdbe9c12>",
+    "rail:line4": "<array 8fe7c75fcf3fdceb>",
+    "rail:line6": "<array e70db277e6d1f669>",
+    "plugin:cable-car": "<array 93712e8c4b461642>"
+  },
+  "demandRidership": false,
+  "coverage": { "people": 413795.7767485799, "jobs": 0 },
+  "costs": {
+    "estimate": "<object 2a5554b510b29b7b>",
+    "construction": "<array bdc993ae19a941fe>",
+    "operating": "<array cf8b9db012751815>",
+    "currency": "SYP",
+    "country": "SY",
+    "income": "LIC",
+    "rate": 1,
+    "prices": "<object d548d1c034be2c02>",
+    "perIntl": 4,
+    "perUsd": 10,
+    "notes": "<array 4f53cda18c2baa0c>"
+  },
+  "notes": [
+    "28 of 88 map tiles round the stations were left out, as on the page",
+    "No World Bank employment ratio: 45 % of residents are counted as workers.",
+    "No World Bank GDP per person: GDP, earnings and land values are zero.",
+    "Job-years need the country's GDP per person."
+  ]
+}

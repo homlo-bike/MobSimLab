@@ -1,0 +1,13 @@
+{
+  "name": "damascus-network-geojson.zip",
+  "type": "application/zip",
+  "data": {
+    "depots.geojson": "ff2ed70993b5a1f8",
+    "rail_lines.geojson": "f6d08bcfa74129d4",
+    "rail_stations.geojson": "5f38dd9b12c1292e",
+    "rail_tracks.geojson": "5d6b185a49b77b3b",
+    "street_lines.geojson": "c35a2afdb02b0c1a",
+    "street_stops.geojson": "12988a5f401cb51b"
+  },
+  "note": null
+}
