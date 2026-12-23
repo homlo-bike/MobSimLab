@@ -158,6 +158,23 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/vossloh_citylink-fgv-4100.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn to Stadler Rail Valencia's side render of the Alicante Citylink (APPLRG presentation, May 2016), scaled to the catalogue's 37.01 m over couplers; checked against Commons photos of 4105 and 4159. Distinguishing features drawn: the three-section metre-gauge Citylink, Bo'2'2'Bo', with a doorless centre section on two trailer trucks; the Alicante cab, a smoothly curved nose with the windscreen wrapping round into a large raked cab side window; on each end section two low double doors with full-height glazing, the window band dropping lower over the whole door area (doors and the big window between them), two windows over the motor truck and a short window beside the bellows; a continuous window band with six panes on the centre section; a 750 V DC roof with low covers, no diesel, and a single-arm pantograph on end section A by the bellows. No operator livery: the body takes the line colour.",
+    "references": [
+      "https://applrguk.co.uk/media/files/LR-Applrg-Stadler-Sheffield-Tramtrain-25-May-2016pdf",
+      "https://commons.wikimedia.org/wiki/File:FGV_Tram_Alicante_4105_Sangueta_2014-09-13.jpg",
+      "https://commons.wikimedia.org/wiki/File:J29_482_Hp_Mercado,_ET_4159.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
+  },
   "notes": "Nine single-system metre-gauge tram-trains ordered from Alstom in 2003 and built by Vossloh after it took over the Albuixech factory; in service since July 2007. Seats and standing places are the 2003 order figures (99 + 204 = 303); FGV's fleet page quotes 315 passengers and a mass of 57 t without saying whether empty. Body width is not published for this series; the 2.55 m of Vossloh's metre-gauge Citylink (Mallorca) is used.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
