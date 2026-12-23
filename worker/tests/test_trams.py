@@ -1,0 +1,277 @@
+"""Trams in the road run (``road/trams.py``): the rail kernel hands trams to SUMO on its street stretches."""
+
+from __future__ import annotations
+
+import json
+import math
+import sys
+import types
+from pathlib import Path
+from typing import Any
+
+import pytest
+from road_fixture import DLAT, DLON, depot, line, lonlat, tiles
+
+from mobsim_worker.jobs.road import trams
+from mobsim_worker.jobs.road.trams import Path as StreetPath
+
+H = 3600.0
+TOPOLOGY = Path(__file__).parents[2] / "crates/rail-model/tests/data/tram_signals.json"
+
+
+def test_local_metres_go_back_to_degrees() -> None:
+    origin = lonlat(0, 2)
+    assert trams.from_local(origin, 0.0, 0.0) == pytest.approx(origin)
+    lon, lat = trams.from_local(origin, 200.0, 200.0)
+    # The test town's grid is 200 m (within a metre) east and north.
+    assert (lon - origin[0]) / DLON == pytest.approx(1.0, abs=0.005)
+    assert (lat - origin[1]) / DLAT == pytest.approx(1.0, abs=0.005)
+
+
+def test_each_track_of_a_street_stretch_gets_its_centre_line() -> None:
+    topo = TOPOLOGY.read_text()
+    kernel = [{"id": "sr3-1002-0", "line": 0}, {"id": "sr3-1002-0", "line": 1}, {"id": "gone", "line": 0}]
+    streets = trams.streets_of(topo, kernel)
+    assert [(s.index, s.line, s.way, s.running) for s in streets] == [
+        (0, 0, 1002, "reserved"),
+        (1, 1, 1002, "reserved"),
+    ]
+    origin = json.loads(topo)["origin"]
+    for st in streets:
+        # Cut at the stretch's ends (chainage 225 to 410 m): about 185 m of street.
+        xy = [_metres(origin, p) for p in st.line_lonlat]
+        length = sum(math.dist(a, b) for a, b in zip(xy, xy[1:], strict=False))
+        assert 160.0 < length < 215.0, length
+
+
+def _metres(origin: list[float], p: tuple[float, float]) -> tuple[float, float]:
+    k = math.cos(math.radians(origin[1]))
+    return ((p[0] - origin[0]) * 111_320.0 * k, (p[1] - origin[1]) * 111_320.0)
+
+
+def test_a_portal_is_free_only_with_room_on_the_tram_s_lane() -> None:
+    class Libsumo:
+        TraCIException = RuntimeError
+
+        def __init__(self, at: dict[str, list[tuple[float, float]]]) -> None:
+            self.at = at
+            self.lane = self
+            self.vehicle = self
+            self.cars: dict[str, tuple[float, float]] = {}
+
+        def getLastStepVehicleIDs(self, lane: str) -> list[str]:  # noqa: N802 (libsumo's names)
+            out = []
+            for k, car in enumerate(self.at.get(lane, [])):
+                vid = f"{lane}:{k}"
+                self.cars[vid] = car
+                out.append(vid)
+            return out
+
+        def getLanePosition(self, vid: str) -> float:  # noqa: N802
+            return self.cars[vid][0]
+
+        def getLength(self, vid: str) -> float:  # noqa: N802
+            return self.cars[vid][1]
+
+    path = StreetPath(edges=["a", "b"], from_pos=80.0, to_pos=50.0, lengths=[100.0, 200.0], lanes=[1, 1])
+    assert trams._entry_free(Libsumo({}), path, 50.0)
+    # A car behind the portal is no matter; one just past it, or on the next edge within reach, is.
+    assert trams._entry_free(Libsumo({"a_1": [(70.0, 5.0)]}), path, 50.0)
+    assert not trams._entry_free(Libsumo({"a_1": [(90.0, 5.0)]}), path, 50.0)
+    assert not trams._entry_free(Libsumo({"b_1": [(25.0, 5.0)]}), path, 50.0)
+    assert trams._entry_free(Libsumo({"b_1": [(45.0, 5.0)]}), path, 50.0)
+    # Another lane does not hold the tram.
+    assert trams._entry_free(Libsumo({"a_0": [(90.0, 5.0)]}), path, 50.0)
+
+
+# --- The road run with trams: a stand-in for the rail kernel, the real SUMO. ---
+
+#: The stretch along Main Street, in the kernel's metres: from 100 m to 700 m east of its west end.
+STRETCH_M = 600.0
+#: The tram's stop on it, from its west end.
+STOP_M = 300.0
+#: The tram's authority stops short of the street's end until then.
+HOLD_UNTIL = 7 * H + 240.0
+HOLD_AT_M = 450.0
+
+
+def _topology() -> str:
+    """A track along Main Street (row 2 of the test town), street-running from 100 m to 700 m."""
+    section = {
+        "id": "t3.0.0",
+        "source": {"kind": "track", "ref": 3, "index": 0, "chainage_m": [0.0, 800.0]},
+        "from": "a",
+        "to": "b",
+        "length_m": 800.0,
+        "geometry": [[0.0, 0.0], [400.0, 0.0], [800.0, 0.0]],
+    }
+    run = {
+        "id": "sr3",
+        "track": 3,
+        "from_m": 100.0,
+        "to_m": 700.0,
+        "sections": ["t3.0.0"],
+        "running": "mixed",
+        "street": {"way": 111, "name": "Main Street"},
+        "stops": [],
+    }
+    return json.dumps({"origin": list(lonlat(0, 2)), "sections": [section], "street_running": [run]})
+
+
+class FakeKernel:
+    """One tram, eastbound along the stretch from 7:01; the kernel's side of ``StreetCoSim``."""
+
+    made: list[FakeKernel] = []
+
+    def __init__(self, topology: str, lines: str, params: str) -> None:
+        self.t = 0.0
+        self.head = -150.0
+        self.v = 10.0
+        self.out = False
+        self.done = False
+        self.events: list[dict[str, Any]] = []
+        self.open: dict[tuple[int, int], bool] = {}
+        self.reports: list[tuple[float, float, float, bool]] = []
+        self.max_head_held = 0.0
+        FakeKernel.made.append(self)
+
+    def stretches(self) -> str:
+        return json.dumps([{"id": "sr3", "line": 0, "parts": []}])
+
+    def run_until(self, t: float) -> None:
+        self.t = t
+
+    def time(self) -> float:
+        return self.t
+
+    def authority(self) -> float:
+        return HOLD_AT_M if self.t < HOLD_UNTIL else STRETCH_M + 100.0
+
+    def step(self) -> None:
+        self.t += 0.5
+        if self.done or self.t < 7 * H + 60.0:
+            return
+        if not self.out:
+            nxt = self.head + self.v * 0.5
+            if nxt > 0.0 and not self.open.get((0, 0), False):
+                return  # Held at the portal.
+            self.head = nxt
+            if self.head > 0.0:
+                self.out = True
+                self.events.append(
+                    {"HandedOut": {"t": self.t, "train": 7, "stretch": 0, "end": 0, "speed_mps": 10}}
+                )
+        elif self.head >= STRETCH_M - 1.0:
+            self.out = False
+            self.done = True
+            self.events.append({"TakenBack": {"t": self.t, "train": 7, "stretch": 0, "speed_mps": 5}})
+
+    def set_entry_open(self, stretch: int, end: int, is_open: bool) -> None:
+        self.open[(stretch, end)] = is_open
+
+    def drive_on_street(self, train: int, ds: float, v: float, at_stop: bool) -> bool:
+        assert train == 7 and self.out
+        self.head += ds
+        self.v = v
+        self.reports.append((self.t, ds, v, at_stop))
+        if self.t < HOLD_UNTIL:
+            self.max_head_held = max(self.max_head_held, self.head)
+        return True
+
+    def street_trains(self) -> str:
+        if self.done or self.t < 7 * H + 60.0:
+            return "[]"
+        view = {
+            "train": 7,
+            "stretch": 0,
+            "end": 0,
+            "out": self.out,
+            "head_m": self.head,
+            "length_m": STRETCH_M,
+            "authority_m": self.authority(),
+            "speed_mps": self.v,
+            "max_speed_mps": 14.0,
+            "length_train_m": 30.0,
+            # A stop right at the portal, already behind the tram when it is handed out.
+            "stops": [[0.0, 20.0, 0.0], [STOP_M, 20.0, 0.0], [STRETCH_M, 0.0, 0.0]],
+        }
+        return json.dumps([view])
+
+    def street_events(self) -> str:
+        out, self.events = self.events, []
+        return json.dumps(out)
+
+
+def test_the_kernel_s_tram_runs_along_the_street_in_the_traffic(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pytest.importorskip("libsumo")
+    from test_road import SCENARIO, Recorder  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    FakeKernel.made = []
+    monkeypatch.setitem(sys.modules, "mobsim_kernels", types.SimpleNamespace(StreetCoSim=FakeKernel))
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "trams": {"topology": _topology(), "lines": "{}", "params": {}},
+    }
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.25 * H, "warmup_s": 0, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    assert result["run"]["teleports"] == 0
+    (n,) = [n for n in result["notes"] if n["msg"]["key"] == "road.note.trams"]
+    assert n["msg"]["args"]["matched"] == 1 and n["msg"]["args"]["edges"] >= 3
+    (st,) = result["trams"]
+    # Main Street is two-way: matched both ways; the tram ran in SUMO, none was left to the kernel.
+    assert st["id"] == "sr3" and st["matched"] == [0, 1] and st["running"] == "mixed"
+    assert st["trams"] == 1 and st["kernel_only"] == 0
+    k = FakeKernel.made[0]
+    assert k.done, "the tram reached the far end and was taken back"
+    driven = sum(r[1] for r in k.reports)
+    assert driven == pytest.approx(STRETCH_M, abs=15.0)
+    # It stood at its stop, and kept within its authority while that was short.
+    assert any(r[3] for r in k.reports)
+    assert k.max_head_held <= HOLD_AT_M + 2.0
+    # The tram is not counted among the cars.
+    assert all(not str(v).startswith(trams.PREFIX) for v in result.get("vehicles", []))
+
+
+def test_without_a_rail_kernel_the_run_goes_on_without_trams(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pytest.importorskip("libsumo")
+    from test_road import SCENARIO, Recorder  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    monkeypatch.setitem(sys.modules, "mobsim_kernels", None)
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "trams": {"topology": _topology(), "lines": "{}", "params": {}},
+    }
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.1 * H, "warmup_s": 0, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    (n,) = [n for n in result["notes"] if n["msg"]["key"] == "road.note.tramsLeftOut"]
+    assert "rail kernel" in n["msg"]["args"]["why"]
+    assert "trams" not in result
+
+
+def test_the_kernel_keeps_the_road_run_s_time() -> None:
+    """The hook runs after SUMO's step to ``t``: the kernel steps to ``t`` too, not a step ahead."""
+
+    class Libsumo:
+        TraCIException = RuntimeError
+
+    k = FakeKernel("", "", "")
+    t = trams.Trams(kernel=k, streets=[], begin=7 * H)
+    t.start()
+    assert k.time() == 7 * H
+    for n in range(1, 5):
+        t.step(Libsumo(), 7 * H + 0.5 * n, 0.5)
+        assert k.time() == 7 * H + 0.5 * n

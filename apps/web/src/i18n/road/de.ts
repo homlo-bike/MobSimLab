@@ -283,4 +283,9 @@ export const roadDe = {
   "road.levelCrossings.unnamed": "Bahnübergang",
   "road.note.levelCrossings":
     "Bahnübergänge: {n} Stellen, an denen Züge die Straße schließen, {skipped} ausgelassen (nicht an einer Straße des Laufs).",
+  "road.note.trams":
+    "Straßenbahnen: {matched} von {stretches} straßenbündigen Abschnitten im Verkehr gefahren ({edges} Straßenkanten mit Straßenbahnspur); anderswo folgen die Bahnen allein der Bahnsimulation.",
+  "road.note.tramsLeftOut": "Straßenbahnen sind nicht in diesem Lauf: {why}.",
+  "road.note.tramsStopped":
+    "Straßenbahnen: die Bahn konnte nicht weiterfahren ({why}); der Lauf ging ohne sie weiter.",
 } satisfies RoadMessages;

@@ -272,4 +272,8 @@ export const roadJa = {
   "road.levelCrossings.unnamed": "踏切",
   "road.note.levelCrossings":
     "踏切：列車が道路を閉鎖する {n} か所、{skipped} か所は除外（運行の道路上にない）。",
+  "road.note.trams":
+    "路面電車：{stretches} の併用軌道区間のうち {matched} 区間を交通の中で走行（{edges} の道路エッジに電車レーンを追加）。それ以外では電車は鉄道シミュレーションのみに従います。",
+  "road.note.tramsLeftOut": "この実行には路面電車が含まれていません：{why}。",
+  "road.note.tramsStopped": "路面電車：鉄道が続行できませんでした（{why}）。実行は電車なしで続きました。",
 } satisfies RoadMessages;

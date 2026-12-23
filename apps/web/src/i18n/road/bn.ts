@@ -273,4 +273,8 @@ export const roadBn = {
   "road.levelCrossings.unnamed": "লেভেল ক্রসিং",
   "road.note.levelCrossings":
     "লেভেল ক্রসিং: {n}টি জায়গা যেখানে ট্রেন রাস্তা বন্ধ করে, {skipped}টি বাদ (রানের কোনো রাস্তায় নয়)।",
+  "road.note.trams":
+    "ট্রাম: {stretches}টি রাস্তার অংশের মধ্যে {matched}টি যানবাহনের মধ্যে চালানো হয়েছে ({edges}টি রাস্তার অংশে ট্রাম লেন দেওয়া হয়েছে); অন্যত্র ট্রাম শুধু রেল সিমুলেশন অনুসরণ করে।",
+  "road.note.tramsLeftOut": "এই রানে ট্রাম নেই: {why}।",
+  "road.note.tramsStopped": "ট্রাম: রেলপথ চালিয়ে যেতে পারেনি ({why}); রান তাদের ছাড়াই চলেছে।",
 } satisfies RoadMessages;
