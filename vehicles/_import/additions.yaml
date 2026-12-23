@@ -1717,6 +1717,42 @@ bombardier-art-mark-ii-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 crrc-changchun-mtr-kwun-tong-8-car:
+- field: height
+  value: 3.7275
+  unit: m
+  basis: cited
+  rationale: Overall height with the pantograph and air conditioners (3,727.5 mm); the 3,698 mm figure used before
+    is the height without them. The catalogue gives the overall height, as for the other trains.
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: educated-guess
+  rationale: Car lengths of 23.09 m (A control cars) and 21.6 m (B and C motor cars) are cited and add up to the
+    175.78 m train, so the sections have no gaps between them. Bogie positions are an estimate, as no drawing was
+    found - 15 m bogie centres on every car, placed 3.3 m from the car ends on the B and C cars and 4.8 m from the
+    cab end on the A cars, whose cab end overhangs further.
+  value:
+  - {length: 23.09, wheels: [4.8, 19.8], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 21.6, wheels: [3.3, 18.3], joint: coupler}
+  - {length: 23.09, wheels: [3.29, 18.29]}
+  source:
+    url: https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+    title: MTR CNR Changchun EMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: standingDensityQuoted
   value: 6
   unit: pers/m2

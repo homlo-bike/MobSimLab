@@ -22,7 +22,7 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "caf_class-195-0": {"cars": 2},
   "caf_class-195-1": {"cars": 3},
   "caf_class-331-1": {"cars": 4},
-  "crrc_changchun-mtr-kwun-tong-8-car": {"cars": 8, "car_lengths_m": [23.09, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 23.09]},
+  "crrc_changchun-mtr-kwun-tong-8-car": {"cars": 8, "car_lengths_m": [23.09, 21.6, 21.6, 21.6, 21.6, 21.6, 21.6, 23.09], "sections": [{"length": 23.09, "wheels": [4.8, 19.8], "joint": "coupler"}, {"length": 21.6, "wheels": [3.3, 18.3], "joint": "coupler"}, {"length": 21.6, "wheels": [3.3, 18.3], "joint": "coupler"}, {"length": 21.6, "wheels": [3.3, 18.3], "joint": "coupler"}, {"length": 21.6, "wheels": [3.3, 18.3], "joint": "coupler"}, {"length": 21.6, "wheels": [3.3, 18.3], "joint": "coupler"}, {"length": 21.6, "wheels": [3.3, 18.3], "joint": "coupler"}, {"length": 23.09, "wheels": [3.29, 18.29]}]},
   "crrc_cr400af-8-car": {"cars": 8, "car_lengths_m": [27.91, 25.65, 25.65, 25.65, 25.65, 25.65, 25.65, 27.91]},
   "crrc_cr400af-a-16-car": {"cars": 16},
   "crrc_cr400bf-8-car": {"cars": 8},

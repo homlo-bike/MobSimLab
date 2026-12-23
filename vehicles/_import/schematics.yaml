@@ -293,6 +293,29 @@ caf-class-331-1:
     result: approved
     date: "2026-12-22"
     rounds: 1
+crrc-changchun-mtr-kwun-tong-8-car:
+  file: vehicles/_schematics/crrc_changchun-mtr-kwun-tong-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the C-Train''s rounded cab end with a black front mask over the windscreen,
+    a cab side door directly behind the cab, next to the first passenger door, five 1.4 m double sliding doors per
+    side on every car with thresholds at 1.1 m, one large saloon window between each pair of doors above a dark
+    stripe (the red stripe in neutral colours), low air-conditioning units at both ends of each car''s roof, and a
+    lowered single-arm pantograph on each of the three C cars. Car lengths, car types, floor height, door count and
+    heights are from the Wikipedia infobox and car table. No dimensioned drawing found; searched the manufacturer,
+    operator and trade press (mtr.com.hk and railwaygazette.com could not be opened from here). Estimates: the car
+    order A-C-B-C-B-C-B-A (only the car types are documented), the pantograph and roof-unit positions, door and window
+    positions and the bogie positions (15 m centres) are taken from photos.'
+  references:
+  - https://www.railpictures.net/photo/777089/
+  - https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU
+  - https://commons.wikimedia.org/wiki/File:CNR_Changchun_C6554_EMU.jpg
+  - https://commons.wikimedia.org/wiki/Category:C-stocks_(MTR)
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 crrc-cr400af-8-car:
   file: vehicles/_schematics/crrc_cr400af-8-car.svg
   author: MobSimLab contributors
