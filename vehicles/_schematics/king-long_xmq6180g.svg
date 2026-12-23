@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17900 3140">
+<title>King Long XMQ6180G (18 m high-floor diesel articulated city/BRT bus)</title>
+<rect x="8250" y="260" width="500" height="2510" fill="#444444"/>
+<line x1="8350" y1="260" x2="8350" y2="2770" stroke="#222222" stroke-width="18"/>
+<line x1="8450" y1="260" x2="8450" y2="2770" stroke="#222222" stroke-width="18"/>
+<line x1="8550" y1="260" x2="8550" y2="2770" stroke="#222222" stroke-width="18"/>
+<line x1="8650" y1="260" x2="8650" y2="2770" stroke="#222222" stroke-width="18"/>
+<path d="M8750,2810 L8750,180 L17550,180 Q17840,200 17860,480 L17900,2240 L17900,2810 Z" fill="#e8eaed" class="line-colour" stroke="#1f2933" stroke-width="30"/>
+<path d="M40,2810 L0,2240 L0,430 Q20,180 300,180 L8250,180 L8250,2810 Z" fill="#e8eaed" class="line-colour" stroke="#1f2933" stroke-width="30"/>
+<rect x="8900" y="420" width="7500" height="1270" fill="#1f2a36"/>
+<rect x="500" y="420" width="7600" height="1270" fill="#1f2a36"/>
+<rect x="8765" y="1840" width="9060" height="130" fill="#5b6670"/>
+<rect x="8765" y="2610" width="9060" height="160" fill="#5b6670"/>
+<rect x="35" y="1840" width="8200" height="130" fill="#5b6670"/>
+<rect x="35" y="2610" width="8200" height="160" fill="#5b6670"/>
+<path d="M17570,420 L17740,420 L17840,2190 L17570,2190 Z" fill="#1f2a36"/>
+<line x1="15000" y1="420" x2="15000" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<line x1="13700" y1="420" x2="13700" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<line x1="12400" y1="420" x2="12400" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<line x1="9600" y1="420" x2="9600" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<line x1="5000" y1="420" x2="5000" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<line x1="3500" y1="420" x2="3500" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<line x1="1700" y1="420" x2="1700" y2="1690" stroke="#e8eaed" class="line-colour-stroke" stroke-width="80"/>
+<rect x="250" y="1890" width="1300" height="700" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="300" y1="1970" x2="1500" y2="1970" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="300" y1="2100" x2="1500" y2="2100" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="300" y1="2230" x2="1500" y2="2230" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="300" y1="2360" x2="1500" y2="2360" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="300" y1="2490" x2="1500" y2="2490" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="16450" y="440" width="1100" height="2370" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="17000" y1="440" x2="17000" y2="2810" stroke="#111111" stroke-width="25"/>
+<rect x="16540" y="560" width="370" height="1500" fill="#1f2a36"/>
+<rect x="17090" y="560" width="370" height="1500" fill="#1f2a36"/>
+<rect x="16450" y="2220" width="1100" height="40" fill="#e8b400"/>
+<rect x="10500" y="440" width="1200" height="2370" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="11100" y1="440" x2="11100" y2="2810" stroke="#111111" stroke-width="25"/>
+<rect x="10590" y="560" width="420" height="1500" fill="#1f2a36"/>
+<rect x="11190" y="560" width="420" height="1500" fill="#1f2a36"/>
+<rect x="10500" y="2220" width="1200" height="40" fill="#e8b400"/>
+<rect x="6100" y="440" width="1200" height="2370" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="6700" y1="440" x2="6700" y2="2810" stroke="#111111" stroke-width="25"/>
+<rect x="6190" y="560" width="420" height="1500" fill="#1f2a36"/>
+<rect x="6790" y="560" width="420" height="1500" fill="#1f2a36"/>
+<rect x="6100" y="2220" width="1200" height="40" fill="#e8b400"/>
+<path d="M10300,180 L10400,0 L14600,0 L14700,180 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M1500,180 L1600,0 L5600,0 L5700,180 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="420" y="20" width="200" height="260" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="16600" y="240" width="1100" height="230" fill="#1f2a36"/>
+<path d="M14580,2810 L14580,2290 Q15230,1890 15880,2290 L15880,2810 Z" fill="#3a3a3a"/>
+<circle cx="15230" cy="2662" r="478" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15230" cy="2662" r="170" fill="#8a8a8a"/>
+<path d="M8780,2810 L8780,2290 Q9430,1890 10080,2290 L10080,2810 Z" fill="#3a3a3a"/>
+<circle cx="9430" cy="2662" r="478" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="9430" cy="2662" r="170" fill="#8a8a8a"/>
+<path d="M2780,2810 L2780,2290 Q3430,1890 4080,2290 L4080,2810 Z" fill="#3a3a3a"/>
+<circle cx="3430" cy="2662" r="478" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3430" cy="2662" r="170" fill="#8a8a8a"/>
+</svg>

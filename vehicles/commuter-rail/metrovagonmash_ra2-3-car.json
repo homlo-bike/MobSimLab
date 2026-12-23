@@ -1,0 +1,265 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7411-8e98-046d3034cbb6",
+  "legacyId": "metrovagonmash-ra2-3-car",
+  "name": "Metrovagonmash RA2 (model 750.05, 3-car (two powered head cars and a trailer))",
+  "manufacturer": "Metrovagonmash",
+  "builder": "Metrovagonmash",
+  "model": "RA2",
+  "variant": "model 750.05, 3-car (two powered head cars and a trailer)",
+  "family": "RA2",
+  "manufacturerCountry": "Russia",
+  "type": "dmu",
+  "mode": "commuter_rail",
+  "yearIntroduced": 2005,
+  "operators": [
+    "Russian Railways",
+    "Ulaanbaatar Railbus",
+    "Ukrainian Railways"
+  ],
+  "length": {
+    "value": 70.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-russian-railways-series-2"
+    ]
+  },
+  "width": {
+    "value": 3.14,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-2"
+    ]
+  },
+  "height": {
+    "value": 4.35,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-ra2-of-russia"
+    ],
+    "rationale": "Estimate: the railbus is built to the 1-VM loading gauge; side photos against the 3.14 m width put the roof air-conditioning units at about 4.35 m above the rail.",
+    "low": 4.2,
+    "central": 4.35,
+    "high": 4.6,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 125,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-russian-railways-series-2"
+    ]
+  },
+  "floorHeight": {
+    "value": 1300,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-2"
+    ],
+    "rationale": "Estimate: the cab-end doors serve 1,100 mm high platforms; photos show the floor a little above platform level, with steps folding out for low platforms.",
+    "low": 1150,
+    "central": 1300,
+    "high": 1400,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-2",
+        "loco-info-com-russian-railways-series-2"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 3,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-2"
+      ]
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikipedia-2",
+        "loco-info-com-russian-railways-series-2"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.0,
+          "wheels": [
+            3.5,
+            19.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.0,
+          "wheels": [
+            3.5,
+            19.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.0,
+          "wheels": [
+            3.5,
+            19.5
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wikimedia-commons-category-ra2-of-russia"
+      ],
+      "rationale": "Estimate: three cars of equal length (70 m ÷ 3 = 23.3 m over couplers, about 23.0 m of body and 0.5 m gangway gaps); bogie centres about 16 m apart, as read off side photos."
+    }
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-2"
+    ],
+    "rationale": "Head cars have one passenger door each (\"in the middle\" of the passenger part, per the article; photos show it after three windows, about 9 m from the cab); the trailer has one at each end: 1 + 2 + 1 = 4 per side. The opening just behind the cab is a crew door (photos)."
+  },
+  "seats": {
+    "value": 222,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-2"
+    ]
+  },
+  "standingQuoted": {
+    "value": 378,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-2"
+    ],
+    "rationale": "Total 600 minus 222 seats."
+  },
+  "standingArea": {
+    "value": 94.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-2"
+    ],
+    "rationale": "378 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 63.0,
+    "central": 94.5,
+    "high": 126.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 600,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-2"
+    ]
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-2"
+    ]
+  },
+  "power": {
+    "value": 700,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-russian-railways-series-2"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-russian-railways-series-2"
+    ]
+  },
+  "trackGauge": {
+    "value": 1520,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-2"
+    ]
+  },
+  "livery": {
+    "operator": "Russian Railways",
+    "primary": "#B9BEC4",
+    "secondary": "#D2232A",
+    "windows": "#1A1A1A",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "commons-wikimedia-or-russian-railways"
+    ],
+    "rationale": "approximation of the RZD grey sides with red doors, red cab and red swoosh"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/RA2_multiple_unit",
+    "scope": "model",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/metrovagonmash_ra2-3-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: two powered head cars and a trailer joined by enclosed gangways; raked cab front leaning back about 1.3 m to the roof, red cab with a red swoosh running down the grey side; on each head car a narrow crew door behind the cab side window, three windows and the one passenger door, then windows up to the gangway, on the trailer a door at each end, all single plug-sliding doors with windows and fold-out steps for low platforms; even row of rounded windows; MTU power pack under each head car's floor with a roof radiator and exhaust housing above it; roof air conditioners on every car; SA-3 couplers at the ends. Set length 70.0 m (loco-info); no dimensioned drawing found (searched Metrovagonmash, Transmashholding, Russian Wikipedia, railgallery); car lengths, bogie centres, door and window positions, height and floor height are estimated from photos; the livery is approximate. Door count from Russian Wikipedia: one exit in each head car (\"in the middle\" of its passenger part) and two at the ends of the trailer; photos place the head-car door after three windows, about 9 m from the cab, and the drawing follows the photos.",
+    "references": [
+      "https://loco-info.com/view.aspx?id=14125",
+      "https://ru.wikipedia.org/wiki/%D0%A0%D0%902",
+      "https://commons.wikimedia.org/wiki/File:RA2_Tula_(30992217942).jpg",
+      "https://commons.wikimedia.org/wiki/Category:RA2_of_Russia"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
+  },
+  "notes": "Russian railbus for suburban lines, also run on the Ulaanbaatar Railbus in Mongolia. Seats 222 = 68 + 86 + 68; total 600 for the 3-car set. Each head car carries an MTU power pack (350 kW, Voith hydraulic transmission) under the floor and one powered bogie. Doors with retractable steps serve both high and low platforms.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

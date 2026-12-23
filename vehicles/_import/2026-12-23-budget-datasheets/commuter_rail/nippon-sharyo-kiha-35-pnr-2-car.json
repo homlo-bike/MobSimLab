@@ -1,0 +1,93 @@
+{
+  "id": "nippon-sharyo-kiha-35-pnr-2-car",
+  "mode": "commuter_rail",
+  "category": "dmu",
+  "simulatorCategory": "Diesel Multiple Unit",
+  "name": "KiHa 35",
+  "variant": "PNR KiHa 350 2-car set (ex-Kanto Railway, ex-JNR)",
+  "family": "KiHa 35 series",
+  "producer": "Nippon Sharyo (also Niigata Tekko, Fuji Heavy Industries, Teikoku Sharyo, Tokyu Car)",
+  "manufacturerCountry": "Japan",
+  "yearIntroduced": 1961,
+  "dimensions": {
+    "lengthM": 40.0,
+    "widthM": 2.929,
+    "heightM": 3.945,
+    "floorHeightMm": 1225
+  },
+  "consist": {
+    "cars": 2,
+    "bidirectional": true,
+    "gangway": true
+  },
+  "doors": {
+    "doorsPerSide": 6,
+    "doorWidthMm": 1200
+  },
+  "capacity": {
+    "seated": 116,
+    "total": 264
+  },
+  "performance": {
+    "maxSpeedKmh": 95,
+    "tractionPowerKw": 265
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "infrastructure": {
+    "gaugeMm": 1067
+  },
+  "operators": [
+    "Philippine National Railways"
+  ],
+  "livery": {
+    "operator": "Philippine National Railways",
+    "primary": "#ECE9DF",
+    "secondary": "#2B4A8B",
+    "windows": "#1A1A1A",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PNR_Naga_Station_platform,_train_(Tabuco,_Naga,_Camarines_Sur;_04-15-2023).jpg",
+    "description": "approximation of the cream body with navy pinstripes and an orange cab front (ex-Kanto Railway)"
+  },
+  "sources": [
+    {
+      "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A",
+      "title": "国鉄キハ35系気動車",
+      "publisher": "Wikipedia (Japanese)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and text read directly 2026-12-23: 20,000 mm long, 2,929 mm wide (body 2,800 mm), 3,945 mm high, floor 1,225 mm (step 970 mm), three 1,300 mm double doors per side (1,200 mm clear), KiHa 35 capacity 132 with 58 seats, 95 km/h, one DMH17H diesel of 180 PS per car; six Kanto Railway KiHa 350 cars went to PNR in 2015. 2-car: 116 seats, 264 total, 2 x 132 kW = 265 kW.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.floorHeightMm",
+        "doors.doorsPerSide",
+        "doors.doorWidthMm",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock",
+      "title": "List of Philippine National Railways rolling stock",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly 2026-12-23: KiHa 350 DMU, 6 cars in 3 two-car sets, top speed 95 km/h, ex-Kanto Railway; one set in service on the Bicol Commuter at Naga.",
+      "fields": [
+        "consist.cars",
+        "energy.supply"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "JNR commuter diesel railcar of 1961-66 with three wide outside-hung double doors per side and long bench seats, later Kanto Railway Joso Line KiHa 350, sent to PNR in 2015. Two single-cab KiHa 35 cars back to back. One set uses an ex-KiHa 36 (62 seats); the figures are for two KiHa 35 cars. Engine power is the JNR original (DMH17H, 180 PS per car)."
+}

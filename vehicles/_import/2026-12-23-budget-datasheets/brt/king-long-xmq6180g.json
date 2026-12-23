@@ -1,0 +1,79 @@
+{
+  "id": "king-long-xmq6180g",
+  "mode": "brt",
+  "category": "brt_articulated_bus",
+  "simulatorCategory": "18 m Articulated BRT Bus",
+  "name": "XMQ6180G",
+  "variant": "18 m high-floor diesel articulated city/BRT bus",
+  "family": "XMQ6180",
+  "producer": "King Long",
+  "manufacturerCountry": "China",
+  "dimensions": {
+    "lengthM": 17.9,
+    "widthM": 2.55,
+    "heightM": 3.14
+  },
+  "consist": {
+    "cars": 1,
+    "articulations": 1
+  },
+  "capacity": {
+    "seated": 49
+  },
+  "performance": {
+    "maxSpeedKmh": 85,
+    "tractionPowerKw": 221
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://www.chinabuses.org/product/buses/15.html",
+      "title": "King Long Bus XMQ6180G",
+      "publisher": "chinabuses.org",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Technical parameter table read directly, 2026-12-23: length 17,900 mm, width 2,550 mm, height 3,140 mm, Cummins ISLe+300 diesel 221 kW, GVW 27,500 kg.",
+      "fields": [
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "performance.tractionPowerKw",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://auto-che.com/v/xmq/xmq6180g-186-king-long.html",
+      "title": "King Long XMQ6180G Articulated bus (#186)",
+      "publisher": "auto-che.com",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Chinese type-approval batch #186, read directly 2026-12-23: 17,900 x 2,550 x 3,030/3,150 mm, wheelbase 5,800 + 6,000 mm, overhangs 2,670 / 3,430 mm, passenger capacity 160/10-50 (rated total including the driver / seat range including the driver), 85 km/h, three passenger doors.",
+      "fields": [
+        "dimensions.lengthM",
+        "consist.articulations",
+        "performance.maxSpeedKmh"
+      ]
+    },
+    {
+      "url": "https://www.king-long.com/col11/1947",
+      "title": "Brand-new modeling 18m BRT manifests urban style",
+      "publisher": "King Long",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "King Long press page on its 18 m BRT (XMQ6180 family), read 2026-12-23: maximum seating 49 (EU standard).",
+      "fields": [
+        "capacity.seated"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Diesel 18 m articulated city and BRT bus with three doors on the kerb side and a high floor with steps. Seats 49: King Long's maximum for its 18 m BRT, which matches the type approval's top of 10-50 seats less the driver. Total 159 is the type approval's 160 less the driver. Wheelbases 5.8 m + 6.0 m, overhangs 2.67 m and 3.43 m (type approval). Engines in the approval: Cummins ISLe 300 (221 kW), Weichai WP12 or MAN D2066 options."
+}
