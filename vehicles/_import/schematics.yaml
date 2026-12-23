@@ -92,6 +92,29 @@ alstom-metropolis-sydney-6-car:
     result: approved
     date: '2026-12-23'
     rounds: 2
+alstom-mp14-paris-8-car:
+  file: vehicles/_schematics/alstom_mp14-paris-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Distinguishing features drawn: the MP 14''s vertical black front, eight 15 m cars joined by full-width
+    open gangways (the "boa" train), three 1.6 m double doors per car side with one large window between each pair
+    and windows at the car ends, rubber-tyred bogies with third-rail collector shoes, and the catalogue livery (white
+    body with a grey band low on the body and a thin grey roof line). The sky-blue roof line and door bands of the
+    real livery are left out because they are not in the catalogue livery. No dimensioned drawing found; searched
+    Alstom, RATP and Île-de-France Mobilités documents and the trade press. Estimates: car lengths rounded from
+    15.04 m to 15.0 m to match the 120 m train; door, window and bogie positions (2.85 m from the car ends), door
+    width and tyre size are taken from photos.'
+  references:
+  - https://alstom.com/sites/alstom.com/files/2024/06/24/20240624_PR_Metro_Line_14_Extension_FR.pdf
+  - https://fr.wikipedia.org/wiki/MP_14
+  - https://en.wikipedia.org/wiki/MP_14_(Paris_M%C3%A9tro)
+  - https://commons.wikimedia.org/wiki/File:MP14_RATP_Ligne_14.jpg
+  - https://commons.wikimedia.org/wiki/Category:MP_14_CA_(L14)
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 alstom-regiolis-b85000-6-car:
   file: vehicles/_schematics/alstom_regiolis-b85000-6-car.svg
   author: MobSimLab contributors
