@@ -1,0 +1,28 @@
+{
+  "network": {
+    "kind": "files",
+    "topology": "<425791 chars of JSON d62e1589717d7dff>",
+    "topologyName": "railway.json",
+    "lines": "<2853 chars of JSON 290fa682b1ede9b3>",
+    "linesName": "service-lines.json"
+  },
+  "params": { "delayed_share": 0.3, "primary_delay_mean_s": 120, "primary_delay_max_s": 600 },
+  "plan": {
+    "mode": "years",
+    "day_types": "<object 6844a5abf9791bce>",
+    "periods": "<array 7466abe7c8480fc0>",
+    "fixed_per_year": "<object e8522d49500ada95>",
+    "currency": "SYP",
+    "weather": "<object f10f1648f9b81bed>"
+  },
+  "cannotRun": [],
+  "missing": [],
+  "problem": null,
+  "notes": [
+    "28 of 88 map tiles round the stations were left out, as on the page",
+    "No World Bank employment ratio: 45 % of residents are counted as workers.",
+    "No World Bank GDP per person: GDP, earnings and land values are zero.",
+    "Job-years need the country's GDP per person.",
+    "the run has no level crossings where some streets did not load (unexpected data call streetTile)"
+  ]
+}

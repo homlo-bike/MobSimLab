@@ -1,0 +1,107 @@
+{
+  "got": [
+    { "name": "indicators", "answer": { "gdp": 1 } },
+    { "name": "countryAt", "answer": { "iso2": "SY", "name": "Syria" } },
+    { "name": "economy", "answer": { "currency": "SYP" } },
+    { "name": "appraisal", "answer": { "grid": null } },
+    { "name": "heights", "answer": [700, 700] },
+    { "name": "terrainTiles", "answer": [{ "key": "t", "heights": [1] }] },
+    { "name": "water", "answer": { "areas": [] } },
+    { "name": "waterCrossings", "answer": { "crossings": [] } },
+    {
+      "name": "profiles",
+      "answer": {
+        "spacingM": 20,
+        "lines": [
+          { "lengthM": 120, "samples": [{ "distM": 0 }, { "distM": 120 }], "buildings": [{ "id": 3 }] }
+        ]
+      }
+    },
+    {
+      "name": "profiles",
+      "answer": {
+        "spacingM": 20,
+        "lines": [{ "lengthM": 120, "samples": [{ "distM": 0 }, { "distM": 120 }] }]
+      }
+    },
+    { "name": "depths", "answer": [-12, -12] },
+    { "name": "populationGrid", "answer": { "cells": [] } },
+    { "name": "railArea", "answer": { "ways": [], "area": [] } },
+    { "name": "streetTile", "answer": { "streets": [] } },
+    { "name": "population", "answer": { "year": 2020, "populations": {} } },
+    { "name": "buildingTile", "answer": [{ "id": 1 }] },
+    { "name": "buildingTile", "answer": [] },
+    { "name": "placeTile", "answer": [{ "id": 2 }] },
+    { "name": "osmAreas", "answer": [{ "name": "Damascus" }] },
+    { "name": "nope", "error": "no data call nope" }
+  ],
+  "calls": [
+    ["projects.drawings", "<actor>", "p1"],
+    ["plugins.forProject", "<actor>", "p1"],
+    ["benefits.indicators", "SY"],
+    ["economy.countryAt", 36.3, 33.5],
+    ["economy.economy", "SY", 2024],
+    ["economy.appraisalFacts", "SY"],
+    [
+      "terrain.points",
+      [
+        [36.3, 33.5],
+        [36.31, 33.5]
+      ],
+      "p1"
+    ],
+    ["terrain.tileHeights", "p1", [{ "key": "t" }]],
+    ["streets.water", [36.2, 33.4, 36.3, 33.5], "p1"],
+    ["streets.waterCrossings", [36.2, 33.4, 36.3, 33.5]],
+    [
+      "terrain.profilesWithSources",
+      [
+        [
+          [36.3, 33.5],
+          [36.31, 33.5]
+        ]
+      ],
+      20,
+      "p1"
+    ],
+    [
+      "terrain.buildings",
+      [
+        [
+          [36.3, 33.5],
+          [36.31, 33.5]
+        ]
+      ],
+      "p1"
+    ],
+    [
+      "terrain.profilesWithSources",
+      [
+        [
+          [36.3, 33.5],
+          [36.31, 33.5]
+        ]
+      ],
+      20,
+      "p1"
+    ],
+    [
+      "gebco.depths",
+      [
+        [35.5, 33.9],
+        [35.5, 33.9]
+      ]
+    ],
+    ["people.gridFor", [36.2, 33.4, 36.3, 33.5], "p1"],
+    ["streets.railAreaWithImport", "p1"],
+    ["details.isMain", "p1", 4, 5],
+    ["streets.tile", 4, 5, "p1", null, false],
+    ["benefits.population", [{ "id": "z", "ring": [] }]],
+    ["details.isMain", "p1", 4, 5],
+    ["streets.buildingTile", 4, 5, "p1", null],
+    ["details.isMain", "p1", 9, 5],
+    ["details.isMain", "p1", 4, 5],
+    ["streets.placeTile", 4, 5, "p1", null],
+    ["benefits.areasAt", 36.3, 33.5, false]
+  ]
+}

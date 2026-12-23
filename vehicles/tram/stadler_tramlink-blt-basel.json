@@ -200,6 +200,17 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-tramlink-low-floor-light-rail-vehicle-ba"
+    ],
+    "rationale": "Stadler's data sheet gives a supply voltage of 1,500 V DC; the ten trams run the Waldenburgerbahn (BLT line 19), which kept its 1,500 V DC overhead line when it was regauged to metre gauge."
+  },
   "trackGauge": {
     "value": 1000,
     "unit": "mm",
@@ -242,6 +253,6 @@
       "rounds": 2
     }
   },
-  "notes": "Seven-section bidirectional metre-gauge Tramlink for BLT (10 units, delivery 2022). Capacity 265 at 4 persons/m² with 88 seats (+16 folding seats not counted). Five double and two single doors per side (7). Power 6 × 100 kW. Entrance height 400 mm. The data sheet prints the supply voltage as 1,500 V DC; this was not cross-checked, so supplySystems is left empty. Uses real-axle bogies; the number of suspended modules is not stated.",
+  "notes": "Seven-section bidirectional metre-gauge Tramlink for BLT (10 units, delivery 2022). Capacity 265 at 4 persons/m² with 88 seats (+16 folding seats not counted). Five double and two single doors per side (7). Power 6 × 100 kW. Entrance height 400 mm. The data sheet gives a supply voltage of 1,500 V DC, the Waldenburgerbahn's (BLT line 19), which the trams run. Uses real-axle bogies; the number of suspended modules is not stated.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

@@ -11,6 +11,7 @@ import { OPEN_ELEVATION_SOURCE, OpenElevationClient } from "../gateway/open-elev
 import { TERRAIN_TILES_SOURCE, TerrainTilesClient } from "../gateway/terrain-tiles.client";
 import { OverpassClient } from "../gateway/overpass.client";
 import { GeodataReader } from "../geodata/geodata-reader";
+import type { HeightCursor } from "../geodata/shared-data";
 import { type BuildingCrossing, buildingQuery, crossings } from "./buildings";
 
 /** Where the heights come from, shown next to every result that uses them (06-gis §4, C-09). */
@@ -181,8 +182,12 @@ export function mainSource(sources: HeightSource[]): HeightSource {
   return best ?? TERRAIN_SOURCE;
 }
 
-/** Heights kept a point at a time that one move takes into their tiles (`movePoints`). */
-const MOVE_POINTS_BATCH = 20_000;
+/**
+ * Heights kept a point at a time that one move takes into their tiles (`movePoints`). Small enough that each of
+ * its statements stays well within the 20 s limit while the database is busy with other work (20,000 took 18 s
+ * during an import on the Webtop, 23 Dec 2026).
+ */
+const MOVE_POINTS_BATCH = 5_000;
 /** Longest one round of moving keeps starting new batches, ms; the next round starts a minute later. */
 const MOVE_POINTS_BUDGET_MS = 5_000;
 const MOVE_POINTS_AGAIN_MS = 60_000;
@@ -207,8 +212,8 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly writeTurns = new Turns(HEIGHTS_AT_ONCE);
   /** The next round of moving heights kept a point at a time into their tiles (`movePoints`). */
   private moveTimer: ReturnType<typeof setTimeout> | undefined;
-  /** Where the walk through the projects is (`movePoints`): the last project looked at, null at the start. */
-  private moveAfter: string | null = null;
+  /** Where the walk through the projects is (`movePoints`): the project and the last key read in it. */
+  private moveAt: HeightCursor = { project: null, key: null };
   /** Whether this pass through the projects left points it could not move. */
   private moveLeft = false;
   private readonly log = new Logger("terrain");
@@ -258,8 +263,8 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
    * Purpose: move heights still kept a point at a time (one project.data_use row and one geo.shared_data row per
    * point, before #829) into the projects' tiles, a batch at a time until `budgetMs` has passed. #829 moved them
    * only when they were read again, so the 18.9 million rows on the Webtop (4.7 GB, writes up to 32 s, 23 Dec)
-   * stayed. The projects are walked in ID order, one at a time, and a project whose points cannot be moved is
-   * passed over, so it never holds up the others. A point is forgotten once its tile holds it, or when its tile is
+   * stayed. The projects are walked in ID order, one at a time, and each project's points in key order; points
+   * that cannot be moved are stepped over, so they never hold up the rest. A point is forgotten once its tile holds it, or when its tile is
    * full (it is then read live, as any point beyond `MAX_TILE_HEIGHTS`); the copies nothing points at then go with
    * the hourly sweep. Output: "more" while the walk is under way, "done" after a pass that left nothing, "stuck"
    * after a pass that left points it could not move (tried again later). Throws when the store cannot be read.
@@ -269,17 +274,18 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
     if (!kept) return "done";
     const until = Date.now() + budgetMs;
     for (;;) {
-      const batch = await kept.heightPoints(this.moveAfter, MOVE_POINTS_BATCH);
+      const batch = await kept.heightPoints(this.moveAt, MOVE_POINTS_BATCH);
       if (!batch) {
         // The end of a pass through the projects: the next pass starts from the first again.
         const left = this.moveLeft;
-        this.moveAfter = null;
+        this.moveAt = { project: null, key: null };
         this.moveLeft = false;
         return left ? "stuck" : "done";
       }
       const { projectId, points } = batch;
       if (points.length === 0) {
-        this.moveAfter = projectId;
+        // This project has no more: on to the next.
+        this.moveAt = { project: projectId, key: null };
         if (Date.now() >= until) return "more";
         continue;
       }
@@ -313,11 +319,10 @@ export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
         if (tile && (tile.has(key) || tile.size >= MAX_TILE_HEIGHTS)) gone.push(key);
       }
       if (gone.length) await kept.forget(projectId, "height", gone);
-      if (gone.length < points.length) {
-        // Some of this project's points could not be moved: on to the next project, and this one next pass.
-        this.moveLeft = true;
-        this.moveAfter = projectId;
-      }
+      // Some of this project's points could not be moved: they are tried again next pass.
+      if (gone.length < points.length) this.moveLeft = true;
+      // On from the last point read, past those moved (gone, but in the index until the table is vacuumed).
+      this.moveAt = { project: projectId, key: points[points.length - 1]![0] };
       if (Date.now() >= until) return "more";
     }
   }
