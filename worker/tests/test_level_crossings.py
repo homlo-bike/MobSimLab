@@ -178,3 +178,106 @@ def test_buses_and_cars_wait_at_the_closed_crossing(tmp_path: Path) -> None:
     assert any(h["kind"] == "level_crossing" for h in result["hotspots"])
     ln = result["lines"][0]
     assert ln["problem"] is None and ln["trips_run"] == ln["trips"] > 0
+
+
+class _Lights:
+    """A stand-in for libsumo with one crossing light (``lc_1``) and no queue."""
+
+    def __init__(self) -> None:
+        self.shown: list[str] = []
+        outer = self
+
+        class TrafficLight:
+            def getIDList(self) -> list[str]:  # noqa: N802 (libsumo's names)
+                return [f"{LC_TLS_PREFIX}1"]
+
+            def getRedYellowGreenState(self, tl: str) -> str:  # noqa: N802
+                return "GG"
+
+            def getControlledLanes(self, tl: str) -> list[str]:  # noqa: N802
+                return ["in_0"]
+
+            def setRedYellowGreenState(self, tl: str, s: str) -> None:  # noqa: N802
+                outer.shown.append(s)
+
+        class Lane:
+            def getLastStepHaltingNumber(self, lane: str) -> int:  # noqa: N802
+                return 0
+
+        self.trafficlight = TrafficLight()
+        self.lane = Lane()
+
+
+def test_with_the_railway_in_the_run_its_trains_close_the_crossing() -> None:
+    data = merge_tiles(tiles())
+    # The timetable would close it from 100 to 160 s; the kernel's trains close it from 200 to 260 s.
+    placed, _ = place(data, [_crossing("lc1", 2.5, [[100, 160]])])
+    kernel = {t: "open" for t in range(0, 400, 10)}
+    kernel.update({200: "closing", 210: "closed", 220: "closed", 230: "closed", 240: "closed", 250: "closed"})
+    now = {"t": 0}
+    # The kernel names the crossing by its topology id; others it knows are not in the run.
+    c = CrossingControl(placed, 0.0, 400.0, live=lambda: {"lc1": kernel[now["t"]], "lc9": "closed"})
+    sumo = _Lights()
+    for t in range(0, 400, 10):
+        now["t"] = t
+        c.step(sumo, float(t), 10.0)
+    assert sumo.shown == ["GG", "yy", "rr", "GG"]
+    (r,) = c.results({})
+    assert r["from_trains"] is True
+    assert r["closures"] == 1 and r["closed_s"] == pytest.approx(60.0)
+
+
+def test_a_crossing_the_kernel_does_not_know_keeps_the_timetable() -> None:
+    data = merge_tiles(tiles())
+    placed, _ = place(data, [_crossing("lc1", 2.5, [[100, 160]])])
+    c = CrossingControl(placed, 0.0, 400.0, live=lambda: {"lc9": "closed"})
+    sumo = _Lights()
+    for t in range(0, 400, 10):
+        c.step(sumo, float(t), 10.0)
+    assert sumo.shown == ["GG", "yy", "rr", "GG"]
+    (r,) = c.results({})
+    assert r["from_trains"] is False and r["closures"] == 1 and r["closed_s"] == pytest.approx(60.0)
+
+
+def test_when_the_kernel_stops_the_timetable_closes_the_crossing_again() -> None:
+    data = merge_tiles(tiles())
+    placed, _ = place(data, [_crossing("lc1", 2.5, [[100, 160], [300, 330]])])
+    states: dict[int, dict[str, str] | None] = {t: {"lc1": "open"} for t in range(0, 400, 10)}
+    states.update({t: {"lc1": "closed"} for t in (50, 60)})
+    # The kernel stops at 120 s, while closed: that closure ends there, then the timetable's count. The
+    # timetable's closure under way then (100 to 160 s) is left out: it would turn red without warning.
+    states.update({t: {"lc1": "closed"} for t in (110,)})
+    states.update({t: None for t in range(120, 400, 10)})
+    now = {"t": 0}
+    c = CrossingControl(placed, 0.0, 400.0, live=lambda: states[now["t"]])
+    sumo = _Lights()
+    for t in range(0, 400, 10):
+        now["t"] = t
+        c.step(sumo, float(t), 10.0)
+    assert sumo.shown == ["GG", "rr", "GG", "rr", "GG", "yy", "rr", "GG"]
+    (r,) = c.results({})
+    assert r["closures"] == 3 and r["closed_s"] == pytest.approx(20.0 + 10.0 + 30.0)
+
+
+def test_a_closure_still_under_way_counts_up_to_the_run_s_last_step() -> None:
+    data = merge_tiles(tiles())
+    placed, _ = place(data, [_crossing("lc1", 2.5, [])])
+    c = CrossingControl(placed, 0.0, 400.0, live=lambda: {"lc1": "closed"})
+    sumo = _Lights()
+    for t in (100, 110, 120):
+        c.step(sumo, float(t), 10.0)
+    (r,) = c.results({})
+    assert r["closures"] == 1 and r["closed_s"] == pytest.approx(20.0)
+
+
+def test_a_place_keeps_the_timetable_unless_the_kernel_knows_all_its_lines() -> None:
+    data = merge_tiles(tiles())
+    placed, _ = place(data, [_crossing("lc1", 2.5, [[100, 160]]), _crossing("lc2", 2.5, [[200, 230]])])
+    (x,) = placed
+    assert x.ids == ["lc1", "lc2"]
+    c = CrossingControl(placed, 0.0, 400.0, live=lambda: {"lc1": "open"})
+    sumo = _Lights()
+    for t in range(0, 400, 10):
+        c.step(sumo, float(t), 10.0)
+    (r,) = c.results({})
+    assert r["from_trains"] is False and r["closures"] == 2

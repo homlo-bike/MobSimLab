@@ -11,6 +11,10 @@ them) with the times its trains close the street. Here:
   kept apart from the lights of junctions nearby. During the run it is green while the street is open,
   yellow for ``YELLOW_S`` when it closes (the warning lights) and red until it opens again. Vehicles queue
   at it as at a red light.
+- **Trains of the railway run.** When the railway runs with the road run (its trams in the streets), the
+  rail kernel's own trains close the crossings it knows, as they come (``live``): yellow while its barriers
+  are lowering, red while closed. Crossings it does not know keep the timetable's closures, and so do all
+  of them if the kernel stops.
 - **What it cost.** Each crossing reports its closures in the run, how long it was closed and its longest
   queue; the street line vehicles' time lost there shows among the places they lost time.
 
@@ -20,7 +24,7 @@ alone.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -87,6 +91,10 @@ class Crossing:
     max_queue: int = 0
     lanes: list[str] = field(default_factory=list)
     links: int = 0
+    from_trains: bool = False
+    """Closed by the rail kernel's trains in this run, not by the timetable."""
+    closed_since: float | None = None
+    """When the current closure by the kernel's trains began, s."""
 
 
 def merge(closures: Sequence[tuple[float, float]]) -> list[tuple[float, float]]:
@@ -252,12 +260,15 @@ class CrossingControl:
         begin: float,
         end: float,
         report: tuple[float, float] | None = None,
+        live: Callable[[], Mapping[str, str] | None] | None = None,
     ) -> None:
         """Drive copies of the crossings for one run from ``begin`` to ``end`` (s).
 
         ``report`` is the period the results count (closures, time closed, queues), as the lines' results
-        do; absent: the whole run.
+        do; absent: the whole run. ``live`` gives the rail kernel's crossings now, by topology id (``open``,
+        ``closing`` or ``closed``; None once it has stopped): a crossing it knows follows its trains.
         """
+        self.live = live
         self.begin, self.end = begin, end
         self.report_from, self.report_to = report if report is not None else (begin, end)
         self.crossings = [
@@ -273,6 +284,8 @@ class CrossingControl:
         self._state: dict[str, str] = {}
         self._next: dict[str, int] = {}
         self._ready = False
+        self._fell_back: set[str] = set()
+        self._last_t: float | None = None
         self._next_count = begin
         self.missing: list[str] = []
 
@@ -305,6 +318,32 @@ class CrossingControl:
             return "y" if t - x.closures[i][0] < YELLOW_S else "r"
         return "G"
 
+    def _from_trains(self, x: Crossing, states: Mapping[str, str], t: float) -> str | None:
+        """``G``, ``y`` or ``r`` from the kernel's trains; None unless it knows all the crossing's ids.
+
+        A place where the kernel knows only some of its railway lines keeps the timetable for all of them.
+        """
+        if not x.ids or any(i not in states for i in x.ids):
+            return None
+        known = [states[i] for i in x.ids]
+        if not x.from_trains:
+            # From now on the kernel's trains close it: the timetable's closures no longer count.
+            x.from_trains = True
+            x.closed_in_run, x.closed_s = 0, 0.0
+        s = "r" if "closed" in known else "y" if "closing" in known else "G"
+        if s != "G" and x.closed_since is None:
+            x.closed_since = t
+        elif s == "G" and x.closed_since is not None:
+            self._count(x, x.closed_since, t)
+            x.closed_since = None
+        return s
+
+    def _count(self, x: Crossing, a: float, b: float) -> None:
+        lo, hi = self.report_from, self.report_to
+        if b > lo and a < hi:
+            x.closed_in_run += 1
+            x.closed_s += min(b, hi) - max(a, lo)
+
     def step(self, libsumo: Any, t: float, step_s: float) -> None:
         """Set each crossing's light for ``t``; now and then count the vehicles waiting at it."""
         if not self._ready:
@@ -313,8 +352,24 @@ class CrossingControl:
         if count:
             self._next_count += QUEUE_EVERY_S
             count = self.report_from <= t < self.report_to
+        self._last_t = t
+        states = self.live() if self.live is not None else None
         for x in self.crossings:
-            s = self.signal(x, t)
+            s = self._from_trains(x, states, t) if states is not None else None
+            if s is None:
+                if x.from_trains and states is None and x.tl not in self._fell_back:
+                    # The kernel stopped: count its closure up to now, then the timetable's from now on.
+                    self._fell_back.add(x.tl)
+                    if x.closed_since is not None:
+                        self._count(x, x.closed_since, t)
+                        x.closed_since = None
+                    # A timetable closure already under way is left out: the light would turn red at once,
+                    # without the warning.
+                    x.closures = [(c0, c1) for c0, c1 in x.closures if c0 >= t]
+                    self._next[x.tl] = 0
+                    for c0, c1 in x.closures:
+                        self._count(x, c0, c1)
+                s = self.signal(x, t)
             if self._state.get(x.tl) != s:
                 self._state[x.tl] = s
                 libsumo.trafficlight.setRedYellowGreenState(x.tl, s * x.links)
@@ -325,6 +380,10 @@ class CrossingControl:
         """Each crossing in the run: closures, minutes closed, longest queue and the lines' time lost."""
         out = []
         for x in self.crossings:
+            if x.closed_since is not None:
+                # Still closed when the run ended: up to its last step.
+                self._count(x, x.closed_since, self._last_t if self._last_t is not None else self.end)
+                x.closed_since = None
             lost, lines = lost_by_tl.get(x.tl, (0.0, []))
             out.append(
                 {
@@ -332,6 +391,7 @@ class CrossingControl:
                     "street": x.street,
                     "lonlat": list(x.lonlat),
                     "protection": x.protection,
+                    "from_trains": x.from_trains,
                     "closures": x.closed_in_run,
                     "closed_s": round(x.closed_s, 1),
                     "max_queue": x.max_queue,

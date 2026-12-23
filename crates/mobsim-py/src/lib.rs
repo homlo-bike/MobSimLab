@@ -342,6 +342,12 @@ impl PyStreetCoSim {
     fn street_events(&mut self) -> PyResult<String> {
         serde_json::to_string(&self.sim.street_events()).map_err(json_err)
     }
+
+    /// Purpose: each level crossing's state now, as JSON (`CrossingView`: `id`, and `state`
+    /// `open`, `closing` or `closed`).
+    fn crossing_states(&self) -> PyResult<String> {
+        serde_json::to_string(&self.sim.crossing_states()).map_err(json_err)
+    }
 }
 
 #[pymodule]

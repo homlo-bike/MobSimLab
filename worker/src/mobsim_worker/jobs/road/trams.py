@@ -485,6 +485,23 @@ class Trams:
         st.trams += 1
         self.out[train] = _Out(vid=vid, street=st, path=path, ratio=ratio, last_m=0.0)
 
+    def crossing_states(self) -> dict[str, str] | None:
+        """Each level crossing's state now, by its topology id: ``open``, ``closing`` or ``closed``.
+
+        The kernel has one crossing per railway section a crossing lies on (``id@section``); a crossing is
+        as closed as the most closed of them. None once the kernel has stopped (``error``).
+        """
+        if self.error is not None:
+            return None
+        rank = {"open": 0, "closing": 1, "closed": 2}
+        out: dict[str, str] = {}
+        for x in json.loads(self.kernel.crossing_states()):
+            key = str(x["id"]).split("@", 1)[0]
+            state = str(x["state"])
+            if rank.get(state, 0) > rank.get(out.get(key, "open"), 0) or key not in out:
+                out[key] = state
+        return out
+
     def results(self) -> list[dict[str, Any]]:
         """Per street-running stretch: trams handed to SUMO, portal waits, trams the kernel drove."""
         return [

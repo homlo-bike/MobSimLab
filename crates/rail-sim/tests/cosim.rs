@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use rail_model::{examples, InfraSpec, Model, TrainProtection};
+use rail_model::{examples, InfraSpec, LevelCrossingSpec, Model, TrainProtection};
 use rail_plan::{plan, Plan, PlanParams};
 use rail_sim::network::cosim::{stretches_from_topology, StreetEvent, Stretch};
 use rail_sim::network::{NetParams, NetworkSim, Status};
@@ -217,4 +217,53 @@ fn a_tram_the_road_simulation_drives_past_a_stop_still_calls_there() {
     assert!(birch
         .iter()
         .all(|c| c.arrive_s.is_some() && c.depart_s.is_some()));
+}
+
+#[test]
+fn level_crossings_on_the_street_close_for_the_trams_the_road_simulation_drives() {
+    let mut spec = tram_line();
+    spec.level_crossings.push(LevelCrossingSpec {
+        id: "mill-lane".into(),
+        track: "e1".into(),
+        position_m: 600.0,
+        rail_zone_m: 5.0,
+        approach_m: 300.0,
+        warning_time_s: 20.0,
+        protection: "barriers".into(),
+        street_way: 1,
+        street_name: "Mill Lane".into(),
+        keep_clear_m: 3.0,
+        bus: true,
+        special_measures: vec![],
+        reopen_s: None,
+    });
+    let m = Model::compile(&spec).unwrap();
+    let p = plan(&m, &[common::metro_m1()], &PlanParams::default()).unwrap();
+    let mut s = sim(&m, &p);
+    let mut seen = Vec::new();
+    let mut last = "open";
+    while s.time() < 9.0 * 3600.0 {
+        road_step(&mut s, 6.0, 0.5);
+        s.step().unwrap();
+        let states = s.crossing_states();
+        assert_eq!(states.len(), 1);
+        assert_eq!(states[0].id, "mill-lane");
+        let now = states[0].state;
+        if now != last {
+            seen.push((last, now));
+            last = now;
+        }
+    }
+    // Each closure warns first, then closes, then opens again: as many as the interlocking counts.
+    let closures = seen.iter().filter(|x| *x == &("closed", "open")).count();
+    assert!(closures > 20, "{closures} closures");
+    assert!(
+        seen.iter().all(|x| matches!(
+            x,
+            ("open", "closing") | ("closing", "closed") | ("closed", "open")
+        )),
+        "{seen:?}"
+    );
+    let counted = s.interlocking().closures.len();
+    assert!(counted.abs_diff(closures) <= 1, "{counted} vs {closures}");
 }
