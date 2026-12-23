@@ -108,8 +108,13 @@ export async function decodeValuesAsync(
 
 /** Purpose: whether a point falls on a tile (inside its outer edges). */
 export function covers(t: Omit<DemTile, "values">, lon: number, lat: number): boolean {
-  const [w, s, e, n] = tileBounds(t);
-  return lon >= w && lon <= e && lat >= s && lat <= n;
+  // The edges of tileBounds, worked out here without making an array: this runs for every height asked for.
+  return (
+    lon >= t.originLon - t.stepLon / 2 &&
+    lon <= t.originLon + (t.width - 0.5) * t.stepLon &&
+    lat >= t.originLat - (t.height - 0.5) * t.stepLat &&
+    lat <= t.originLat + t.stepLat / 2
+  );
 }
 
 /**
@@ -127,21 +132,20 @@ export function sample(t: DemTile, lon: number, lat: number): number | null {
   const y1 = Math.min(y0 + 1, t.height - 1);
   const tx = fx - x0;
   const ty = fy - y0;
-  const px = (x: number, y: number) => t.values[y * t.width + x]!;
-  const ws: Array<[number, number]> = [
-    [px(x0, y0), (1 - tx) * (1 - ty)],
-    [px(x1, y0), tx * (1 - ty)],
-    [px(x0, y1), (1 - tx) * ty],
-    [px(x1, y1), tx * ty],
-  ];
+  const v = t.values;
+  // The four neighbours and their weights, in the same order as before, without arrays: this runs for every height.
   let sum = 0;
   let wsum = 0;
-  for (const [v, wt] of ws) {
-    if (!Number.isNaN(v) && wt > 0) {
-      sum += v * wt;
+  const add = (z: number, wt: number) => {
+    if (!Number.isNaN(z) && wt > 0) {
+      sum += z * wt;
       wsum += wt;
     }
-  }
+  };
+  add(v[y0 * t.width + x0]!, (1 - tx) * (1 - ty));
+  add(v[y0 * t.width + x1]!, tx * (1 - ty));
+  add(v[y1 * t.width + x0]!, (1 - tx) * ty);
+  add(v[y1 * t.width + x1]!, tx * ty);
   if (wsum > 0) return Math.round((sum / wsum) * 100) / 100;
   return null;
 }
