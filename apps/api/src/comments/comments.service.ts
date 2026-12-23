@@ -16,6 +16,8 @@ import { type ProjectActor, ProjectsService } from "../projects/projects.service
 import { narrowToToken } from "../iam/api-tokens";
 
 /** A project id no project has, so an empty list of projects still makes valid SQL. */
+/** How long after a comment the same comment again counts as a resend of it, not a new one (seconds). */
+export const RESEND_WINDOW_S = 300;
 const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
 
 /**
@@ -187,7 +189,8 @@ export class CommentsService {
   /**
    * Purpose: add a comment: a new thread on an object, or a reply to a thread (`parentId`, its first comment).
    * Owners, Editors and Commenters. A reply takes the object of its thread. A new thread on a map pin, street or
-   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.
+   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says. The same
+   * comment sent again within RESEND_WINDOW_S (a retry after a lost answer) gives back the one already saved.
    * Audit `comment.added`.
    */
   async add(
@@ -203,7 +206,7 @@ export class CommentsService {
       label?: string;
     },
   ): Promise<ProjectComment> {
-    const id = await this.db.transaction().execute(async (tx) => {
+    const added = await this.db.transaction().execute(async (tx) => {
       await this.projects.commentAccess(actor, projectId, tx, true);
       const mentions = await this.checkMentions(tx, projectId, input.mentions);
       let objectType = input.objectType;
@@ -222,6 +225,30 @@ export class CommentsService {
         const label = input.label?.trim().slice(0, 200);
         place = { lng: input.at[0], lat: input.at[1], object_label: label || null };
       }
+      // A phone on a slow link can give up on a comment the server already saved, and the person then sends it
+      // again (two identical map pins, 23 Dec 2026). The same text from the same writer on the same thread or spot
+      // within RESEND_WINDOW_S is that resend: answer with the comment already saved instead of a second one.
+      await sql`SELECT pg_advisory_xact_lock(hashtext(${`comment-add:${projectId}:${actor.userId}`}))`.execute(
+        tx,
+      );
+      let same = tx
+        .selectFrom("collab.comment")
+        .select("id")
+        .where("project_id", "=", projectId)
+        .where("author_id", "=", actor.userId)
+        .where("connection_id", "is not distinct from", actor.agent?.connectionId ?? null)
+        .where("body", "=", input.body)
+        .where("object_type", "=", objectType)
+        .where("created_at", ">", sql<Date>`now() - make_interval(secs => ${RESEND_WINDOW_S})`);
+      same = input.parentId
+        ? same.where("parent_id", "=", input.parentId)
+        : same.where("parent_id", "is", null);
+      same =
+        objectType === "map-pin" && place
+          ? same.where("lng", "=", place.lng).where("lat", "=", place.lat)
+          : same.where("object_id", "=", objectId);
+      const resent = await same.orderBy("created_at", "desc").executeTakeFirst();
+      if (resent) return { id: resent.id, resent: true };
       const count = await tx
         .selectFrom("collab.comment")
         .select((eb) => eb.fn.countAll<number>().as("n"))
@@ -264,10 +291,10 @@ export class CommentsService {
         },
         tx,
       );
-      return c.id;
+      return { id: c.id, resent: false };
     });
-    this.changed(projectId);
-    return this.one(projectId, id, actor);
+    if (!added.resent) this.changed(projectId);
+    return this.one(projectId, added.id, actor);
   }
 
   /**

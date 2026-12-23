@@ -410,6 +410,32 @@ describe("comments", () => {
     expect(list.find((c) => c.objectType === "depot")).toMatchObject({ at: null, label: null });
   });
 
+  it("answers a resent comment with the one already saved instead of saving it twice", async () => {
+    const before = (await as("bob").get(url())).body.comments.length as number;
+    const pin = { objectType: "map-pin", objectId: "new", body: "Bridge needed here", at: [36.4, 33.6] };
+    const first = await as("bob").post(url(), pin);
+    expect(first.status).toBe(201);
+    // The phone gave up waiting and sends the same pin again: the same comment comes back.
+    const again = await as("bob").post(url(), { ...pin, objectId: "other" });
+    expect(again.status).toBe(201);
+    expect(again.body.comment.id).toBe(first.body.comment.id);
+    // A reply sent twice is one reply too.
+    const reply = { objectType: "map-pin", objectId: "x", body: "Agreed", parentId: first.body.comment.id };
+    const r1 = await as("bob").post(url(), reply);
+    expect((await as("bob").post(url(), reply)).body.comment.id).toBe(r1.body.comment.id);
+    // Other text, another spot, another thread or another person each make a new comment.
+    const others = [
+      await as("bob").post(url(), { ...pin, body: "Bridge needed here too" }),
+      await as("bob").post(url(), { ...pin, at: [36.41, 33.6] }),
+      await as("bob").post(url(), { objectType: "track", objectId: "9", body: pin.body }),
+      await as("alice").post(url(), pin),
+    ];
+    for (const o of others) expect(o.status).toBe(201);
+    const ids = new Set([first.body.comment.id, r1.body.comment.id, ...others.map((o) => o.body.comment.id)]);
+    expect(ids.size).toBe(6);
+    expect((await as("bob").get(url())).body.comments.length).toBe(before + 6);
+  });
+
   it("lets an agent delete only the comments it wrote itself", async () => {
     const comments = app.get(CommentsService);
     const su = await db.superuser();
