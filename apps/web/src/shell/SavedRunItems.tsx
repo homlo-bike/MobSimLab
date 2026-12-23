@@ -32,6 +32,7 @@ export function SavedRunItems<R extends Run>({
   tone,
   when,
   open,
+  badge,
 }: {
   runs: readonly R[];
   viewingId: string | undefined;
@@ -40,6 +41,8 @@ export function SavedRunItems<R extends Run>({
   tone: Record<string, string>;
   when: (iso: string) => string;
   open: (run: R) => void;
+  /** Something to show before a run's status, such as its open comment threads. */
+  badge?: (run: R) => ReactNode;
 }) {
   const { t } = useI18n();
   return (
@@ -56,6 +59,7 @@ export function SavedRunItems<R extends Run>({
           >
             <span className="flex items-center justify-between gap-2">
               <span className="font-medium">{title(r)}</span>
+              {badge?.(r)}
               <span className={`tag border ${tone[r.status] ?? ""}`}>{statusText(r)}</span>
             </span>
             <span className="block text-xs text-slate-500">

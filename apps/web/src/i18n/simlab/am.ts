@@ -39,6 +39,8 @@ export const simlabAm: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "ቀጥል",
   "simlab.saved": "የተቀመጡ ማስመሰሎች",
   "simlab.none": "እስካሁን የተቀመጠ ማስመሰል የለም።",
+  "simlab.tag": "ሁኔታ፦ {name}",
+  "simlab.tagHidden": "ካርታው ወደዚህ ሩጫ ሁኔታ {name} መቀየር አይችልም፦ ተመዝግቦ ተቀምጧል ወይም ተሰርዟል።",
   "simlab.status.paused": "ለአፍታ ቆሟል",
   "simlab.stopFirst": "መጀመሪያ ያቁሙት",
   "simlab.replay": "ድጋሚ ማጫወት",

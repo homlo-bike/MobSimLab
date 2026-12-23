@@ -40,6 +40,8 @@ export const simlabAr: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "استئناف",
   "simlab.saved": "المحاكاة المحفوظة",
   "simlab.none": "لا توجد محاكاة محفوظة بعد.",
+  "simlab.tag": "السيناريو: {name}",
+  "simlab.tagHidden": "لا تستطيع الخريطة التبديل إلى سيناريو هذا التشغيل، {name}: فقد أُرشف أو حُذف.",
   "simlab.status.paused": "متوقفة مؤقتًا",
   "simlab.stopFirst": "أوقفها أولًا",
   "simlab.replay": "الإعادة",

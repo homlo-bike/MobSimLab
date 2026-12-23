@@ -40,6 +40,8 @@ export const simlabUr: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "دوبارہ شروع کریں",
   "simlab.saved": "محفوظ سمیولیشنز",
   "simlab.none": "ابھی کوئی محفوظ سمیولیشن نہیں۔",
+  "simlab.tag": "منظرنامہ: {name}",
+  "simlab.tagHidden": "نقشہ اس رن کے منظرنامے {name} پر نہیں جا سکتا: اسے آرکائیو یا حذف کر دیا گیا ہے۔",
   "simlab.status.paused": "رکی ہوئی",
   "simlab.stopFirst": "پہلے اسے روکیں",
   "simlab.replay": "ری پلے",

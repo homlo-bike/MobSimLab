@@ -40,6 +40,9 @@ export const simlabJa: Record<keyof typeof simlabEn, string> = {
   "simlab.resume": "再開",
   "simlab.saved": "保存済みシミュレーション",
   "simlab.none": "保存済みのシミュレーションはまだありません。",
+  "simlab.tag": "シナリオ: {name}",
+  "simlab.tagHidden":
+    "この実行のシナリオ「{name}」はアーカイブまたは削除されたため、地図を切り替えられません。",
   "simlab.status.paused": "一時停止中",
   "simlab.stopFirst": "先に停止してください",
   "simlab.replay": "リプレイ",

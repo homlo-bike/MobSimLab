@@ -437,7 +437,8 @@ describe("mslab project files", () => {
     try {
       const r = await su.query(
         `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, result, created_by, finished_at)
-         VALUES ($1, 'simulation', 'done', '{"network":{"kind":"none"}}', '{"rail":null}', '{"rail":null,"road":null}',
+         VALUES ($1, 'simulation', 'done', '{"network":{"kind":"none"},"tag":{"id":"default","name":"Phase 1"}}',
+                 '{"rail":null}', '{"rail":null,"road":null}',
                  '{"parts":["movement-weekday"]}', $2, now()) RETURNING id`,
         [source, browsers.alice!.id],
       );
@@ -449,6 +450,16 @@ describe("mslab project files", () => {
     } finally {
       await su.end();
     }
+    // A thread on the run comes with the run, on the run's new id.
+    expect(
+      (
+        await as("alice").post(`/api/projects/${source}/comments`, {
+          objectType: "simulation-run",
+          objectId: sim,
+          body: "Phase 1 run",
+        })
+      ).status,
+    ).toBe(201);
     const file = (await as("alice").download(`/api/projects/${source}/mslab?runs=true`)).body as Buffer;
     const inFile = readZip(file, {
       zipBytes: 1e9,
@@ -468,6 +479,19 @@ describe("mslab project files", () => {
       kind: string;
     }[];
     expect(runs.map((r) => r.kind)).toEqual(["simulation"]);
+    expect((runs[0] as { tag?: unknown }).tag).toEqual({ id: "default", name: "Phase 1" });
+    const threads = (await as("bob").get(`/api/projects/${id}/comments`)).body.comments as {
+      objectType: string;
+      objectId: string;
+    }[];
+    expect(threads.map((c) => [c.objectType, c.objectId])).toEqual([["simulation-run", runs[0]!.id]]);
+    // Without its run, a run's thread is left out.
+    const noRuns = (await as("alice").download(`/api/projects/${source}/mslab`)).body as Buffer;
+    const openedNoRuns = await as("bob").upload("/api/projects/import", noRuns);
+    expect(openedNoRuns.status).toBe(201);
+    expect(
+      (await as("bob").get(`/api/projects/${openedNoRuns.body.project.id}/comments`)).body.comments,
+    ).toEqual([]);
     const back = await as("bob").get(
       `/api/projects/${id}/simulation-runs/${runs[0]!.id}/parts/movement-weekday`,
     );

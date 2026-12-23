@@ -80,6 +80,8 @@ export const commentsAr = {
   "comments.group.street": "الشوارع",
   "comments.kind.junction": "تقاطع",
   "comments.group.junction": "التقاطعات",
+  "comments.kind.simulation-run": "تشغيل محاكاة",
+  "comments.group.simulation-run": "تشغيلات المحاكاة",
   "comments.pin.new": "دبوس تعليق جديد",
   "comments.pin.close": "إغلاق",
   "comments.pin.add": "إضافة دبوس تعليق",

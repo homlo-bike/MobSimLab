@@ -136,6 +136,15 @@ export interface NewLineDesignRun {
  * A simulation of the Sim Lab (./sim-lab.ts): one period or the full simulation of the project, with the checks
  * the planner leaves on, and the movement of every vehicle saved for the replay. It can be paused and resumed.
  */
+/** The scenario every project has from the start (web `features/scenarios/model.ts` `DEFAULT_ID`). */
+export const DEFAULT_SCENARIO = "default";
+
+/** The project scenario (stage) a simulation ran: its id and its name when the run started. */
+export interface RunTag {
+  id: string;
+  name: string;
+}
+
 export interface NewSimulationRun {
   kind: "simulation";
   /** The rail network, or null when the project has no rail service to run. */
@@ -145,6 +154,8 @@ export interface NewSimulationRun {
   simulation: SimulationSettings;
   /** The street lines for the street peaks, or null when the project has none. */
   scenario: RoadScenario | null;
+  /** The project scenario (stage) chosen under Map layers when the simulation started: its tag, never changed. */
+  tag?: RunTag | null;
   /**
    * The Ridership step's demand model input, built by the API (`ProjectRunsService.demandRun`) when the
    * simulation has Ridership on; never sent by the page. `quick` in a test of one period (worker
@@ -216,6 +227,8 @@ export interface RunSummary {
   lineDesignParams?: LineDesignParams;
   /** Simulations only: what is run and checked. */
   simulation?: SimulationSettings;
+  /** Simulations only: the project scenario it ran, or null for a simulation started before runs had tags. */
+  tag?: RunTag | null;
   /** Simulations only: a pause was asked for; the run stops after the step it is on. */
   pauseRequested: boolean;
   /** Name of the agent connection that started the run, or null when a person did. */
@@ -261,6 +274,8 @@ interface StoredInput {
   demand?: { values: Record<string, number>; quick: boolean; gbfsUrl?: string; observed?: ObservedDemand };
   /** Simulations: why the Ridership step has no input. */
   ridershipNote?: string;
+  /** Simulations: the project scenario (stage) it ran; kept as it was when the run started. */
+  tag?: RunTag;
 }
 
 /** A file a run saved next to its result. */
@@ -704,7 +719,7 @@ export class RunsService implements OnApplicationBootstrap {
   /**
    * Purpose: delete a saved run and its result for everyone. A run that is still going is stopped: a queued
    * job is cancelled, and a running worker finds the run gone at its next step and stops.
-   * Side effects: deletes `simulation.run`, audit `simulation.run_deleted` (settings and how it had ended).
+   * Side effects: deletes `simulation.run` and the run's comment threads, audit `simulation.run_deleted` (settings and how it had ended).
    */
   async remove(actor: ProjectActor, projectId: string, runId: string): Promise<void> {
     await this.projects.authorize(actor, projectId, "edit");
@@ -716,6 +731,15 @@ export class RunsService implements OnApplicationBootstrap {
         .returning(["status", "input", "job_id", "result"])
         .executeTakeFirst();
       if (!r) throw new NotFoundException("run not found");
+      // The run's comment threads go with it (their replies with their first comment).
+      const threads = await tx
+        .deleteFrom("collab.comment")
+        .where("project_id", "=", projectId)
+        .where("object_type", "=", "simulation-run")
+        .where("object_id", "=", runId)
+        .where("parent_id", "is", null)
+        .returning("id")
+        .execute();
       const verdict = runVerdict(r.result);
       await this.audit.append(
         {
@@ -731,6 +755,7 @@ export class RunsService implements OnApplicationBootstrap {
             status: r.status,
             verdict,
             ...(r.input as StoredInput),
+            ...(threads.length ? { commentThreads: threads.length } : {}),
           },
         },
         tx,
@@ -1151,6 +1176,7 @@ export class RunsService implements OnApplicationBootstrap {
     const roadTiles = streets?.tiles ?? [];
     const tiles = simulationTiles(roadTiles, demand ? zoneTiles : []);
     const rail = input.network ? await this.resolveNetwork(projectId, input.network) : null;
+    const tag = input.tag ? await this.projectTag(actor, projectId, input.tag) : null;
     const stored: StoredInput = {
       network: rail?.stored ?? { kind: "none" },
       params: input.params,
@@ -1169,6 +1195,7 @@ export class RunsService implements OnApplicationBootstrap {
           }
         : {}),
       ...(ridershipNote ? { ridershipNote } : {}),
+      ...(tag ? { tag } : {}),
     };
     const id = await this.db.transaction().execute(async (tx) => {
       if (via) await this.holdToLimit(tx, via);
@@ -1214,6 +1241,7 @@ export class RunsService implements OnApplicationBootstrap {
             params: stored.params,
             simulation: s,
             streetLines: scenario ? scenario.lines.length : 0,
+            ...(stored.tag ? { tag: stored.tag } : {}),
             ...(demand ? { ridership: { quick: demand.quick } } : {}),
             ...(via ? { agent: agentNote(via) } : {}),
           },
@@ -1229,6 +1257,27 @@ export class RunsService implements OnApplicationBootstrap {
       });
     else await this.enqueue(id);
     return this.get(actor, projectId, id);
+  }
+
+  /**
+   * Purpose: the tag of a new simulation: the project scenario (stage) chosen under Map layers, with its name as
+   * the project's list of scenarios has it. A project that never made a scenario has only its first one
+   * (`DEFAULT_SCENARIO`), named by the page in the planner's language.
+   * Errors: 400 when the project has no such scenario.
+   */
+  private async projectTag(actor: ProjectActor, projectId: string, asked: RunTag): Promise<RunTag> {
+    const doc = (await this.projects.drawings(actor, projectId, "scenarios")).scenarios?.doc as
+      { list?: { id?: unknown; name?: unknown }[] } | undefined;
+    const list = Array.isArray(doc?.list) ? doc.list : [];
+    if (!list.length) {
+      if (asked.id !== DEFAULT_SCENARIO) throw new BadRequestException("the project has no such scenario");
+      return { id: asked.id, name: asked.name };
+    }
+    const found = list.find((s) => s?.id === asked.id);
+    if (!found) throw new BadRequestException("the project has no such scenario");
+    const name =
+      typeof found.name === "string" && found.name.trim() ? found.name.trim().slice(0, 200) : asked.name;
+    return { id: asked.id, name };
   }
 
   /**
@@ -1778,6 +1827,7 @@ export class RunsService implements OnApplicationBootstrap {
       ...(input.plan ? { plan: shownPlan(input.plan) } : {}),
       ...(input.lineDesignParams ? { lineDesignParams: input.lineDesignParams } : {}),
       ...(input.simulation ? { simulation: input.simulation } : {}),
+      ...(r.kind === "simulation" ? { tag: input.tag ?? null } : {}),
       agent: r.agent_name,
       verdict: runVerdict(r.result),
       error: r.error,

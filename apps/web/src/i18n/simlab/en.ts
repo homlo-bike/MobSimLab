@@ -43,6 +43,8 @@ export const simlabEn = {
   "simlab.resume": "Resume",
   "simlab.saved": "Saved simulations",
   "simlab.none": "No saved simulations yet.",
+  "simlab.tag": "Scenario: {name}",
+  "simlab.tagHidden": "The map can't switch to this run's scenario, {name}: it has been archived or deleted.",
   "simlab.status.paused": "Paused",
   "simlab.stopFirst": "Stop it first",
   "simlab.replay": "Replay",

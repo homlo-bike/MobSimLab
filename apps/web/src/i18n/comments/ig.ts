@@ -80,6 +80,8 @@ export const commentsIg = {
   "comments.group.street": "Okporo ụzọ",
   "comments.kind.junction": "Nkwụkọ ụzọ",
   "comments.group.junction": "Nkwụkọ ụzọ",
+  "comments.kind.simulation-run": "Ọsọ ịme anwansị",
+  "comments.group.simulation-run": "Ọsọ ịme anwansị",
   "comments.pin.new": "Ntụtụ nkọwa ọhụrụ",
   "comments.pin.close": "Mechie",
   "comments.pin.add": "Tinye ntụtụ nkọwa",

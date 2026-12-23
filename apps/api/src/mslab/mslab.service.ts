@@ -928,6 +928,8 @@ export class MslabService {
                 // A map pin, street or junction thread only shows where its point is.
                 (c.at !== undefined ||
                   !PLACED_OBJECT_TYPES.includes(c.objectType as (typeof COMMENT_OBJECT_TYPES)[number])) &&
+                // A thread on a simulation run comes only with its run.
+                (c.objectType !== "simulation-run" || runs.some((r) => r.m.id === c.objectId)) &&
                 c.body.trim()
               ) {
                 comments.push(c);
@@ -1054,6 +1056,8 @@ export class MslabService {
                   computed_at: r.computedAt,
                 })
                 .execute();
+            // The runs' new ids by their ids in the file, for the comments on them.
+            const newRunIds = new Map<string, string>();
             for (const r of runs) {
               // New ids: the same file may be opened more than once on one instance.
               const run = await tx
@@ -1075,6 +1079,7 @@ export class MslabService {
                 })
                 .returning("id")
                 .executeTakeFirstOrThrow();
+              newRunIds.set(r.m.id, run.id);
               if (r.replay)
                 await tx
                   .insertInto("simulation.run_replay")
@@ -1099,7 +1104,10 @@ export class MslabService {
                 .values({
                   project_id: p.id,
                   object_type: c.objectType,
-                  object_id: c.objectId,
+                  object_id:
+                    c.objectType === "simulation-run"
+                      ? (newRunIds.get(c.objectId) ?? c.objectId)
+                      : c.objectId,
                   parent_id: c.parentId ? newIds.get(c.parentId)! : null,
                   body: c.body,
                   author_id: null,
