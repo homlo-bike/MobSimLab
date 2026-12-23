@@ -1735,6 +1735,27 @@ export async function railwayCheck(
   }
 }
 
+/**
+ * Purpose: the railway with each switch pinned where it is built (`switchPins.ts`), for a railway saved whole or
+ * patched by hand (an agent's edit_project_data), which the railway tools and the editor would otherwise leave
+ * unpinned, so its switches drift when their tracks' curves change (Syria, 23 Dec 2026). Built as the railway
+ * tool builds it. Output: the pinned railway, or null when every switch is pinned already (or there is none).
+ */
+export async function railwayPinned(
+  railway: Network | null,
+  heights: HeightsSource,
+  streetTile?: StreetTileFetcher,
+): Promise<Network | null> {
+  if (!railway || !needsPins(railway)) return null;
+  const e = naming(await loadRailEngine());
+  try {
+    const pinned = pinSwitches(railway, (await buildIt(e, railway, heights, streetTile)).view);
+    return pinned === railway ? null : pinned;
+  } finally {
+    e.dispose();
+  }
+}
+
 /** What publishing the railway's timetable gives. */
 export interface RailPublishDone {
   /** The published trains to save as the project's `rail-timetable`; null when publishing failed. */

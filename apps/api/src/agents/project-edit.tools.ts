@@ -1,4 +1,4 @@
-import { ConflictException } from "@nestjs/common";
+import { ConflictException, Logger } from "@nestjs/common";
 import { z } from "zod";
 import { agentAccess } from "./agent-call";
 import { DRAWING_KINDS, MAX_DRAWING_BYTES, type DrawingKind } from "../projects/drawings";
@@ -29,7 +29,13 @@ const BAND = z.object({
 });
 
 /** Purpose: register edit_project_data, in today's place among the project tools. */
-export function registerProjectEditTools(h: RunToolHost, d: { projects: ProjectsService }): void {
+/** Where a railway saved by hand without its switch pins is told of (edit_project_data). */
+const pinLog = new Logger("edit_project_data");
+
+export function registerProjectEditTools(
+  h: RunToolHost,
+  d: { projects: ProjectsService; projectRuns?: ProjectRunsService },
+): void {
   const { server, run } = h;
   const actor: ProjectActor = { userId: h.userId, role: h.role, ipHash: null, requestId: h.requestId };
 
@@ -141,7 +147,26 @@ export function registerProjectEditTools(h: RunToolHost, d: { projects: Projects
               "change stations and tracks with add_rail_station, change_rail_station, add_rail_track and " +
               "change_rail_track, which place them by lonlat and check them",
           );
-        const bytes = Buffer.byteLength(JSON.stringify(checked.data));
+        // Switches pinned where they are built, as the railway tools and the editor save them: unpinned, they slide
+        // along their tracks when the tracks' curves change (Syria, 23 Dec 2026). A build that fails saves the
+        // railway as it is; the next railway tool change or editor build pins it.
+        let data = checked.data;
+        if (a.kind === "railway" && d.projectRuns) {
+          let pinned: unknown;
+          try {
+            pinned = await d.projectRuns.railwayPins(actor, a.project_id, data);
+          } catch (e) {
+            // Saved unpinned, but not unseen: a missing run build or failing builds would leave every bulk save so.
+            pinLog.warn(
+              `edit_project_data saved the railway of project ${a.project_id} without switch pins: ` +
+                (e instanceof Error ? e.message : String(e)),
+            );
+            pinned = null;
+          }
+          const fits = pinned ? DRAWING_KINDS.railway.schema.safeParse(pinned) : null;
+          if (fits?.success) data = fits.data;
+        }
+        const bytes = Buffer.byteLength(JSON.stringify(data));
         if (bytes > MAX_DRAWING_BYTES)
           throw new ProjectToolError(
             `the ${a.kind} document would be ${bytes} bytes, more than the ${MAX_DRAWING_BYTES} a part may hold`,
@@ -155,7 +180,7 @@ export function registerProjectEditTools(h: RunToolHost, d: { projects: Projects
             },
             a.project_id,
             a.kind,
-            checked.data,
+            data,
             a.base_version,
           );
         } catch (e) {
