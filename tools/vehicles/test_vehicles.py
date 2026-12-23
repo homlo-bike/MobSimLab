@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 import check  # noqa: E402
 import convert  # noqa: E402
+from catalogue import core_gaps  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -174,8 +175,8 @@ def test_addition_adds_cost_records_with_their_source() -> None:
     order = {"item": "10 trams", "value": 30e6, "currency": "EUR", "priceBaseYear": 2020, "region": "Germany"}
     src = {"url": "https://example.org/order", "title": "Order", "publisher": "Ex", "accessed": "2026-12-22"}
     reg = convert.Register()
-    convert.apply_additions(rec, [{"field": "costRecords", "value": [order], "source": src}], reg)
-    assert rec["costRecords"] == [order | {"note": None, "sources": [reg.entries()[0]["id"]]}]
+    convert.apply_additions(rec, [{"field": "costRecords", "value": order, "source": src}], reg)
+    assert rec["costRecords"] == [order | {"sources": [reg.entries()[0]["id"]]}]
 
 
 def test_duplicate_yaml_key_fails() -> None:
@@ -188,7 +189,25 @@ def test_every_generated_file_comes_from_an_import() -> None:
     for f in [*(REPO / "vehicles").glob("*/*.json"), *(REPO / "vehicles/_drafts").glob("*/*.json")]:
         if f.parent.name == "schema":
             continue
-        assert json.loads(f.read_text(encoding="utf-8"))["legacyId"] in imported, f
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        # Hand-written vehicles (the ferries) have no legacyId and are not rebuilt by convert.py.
+        if "legacyId" in rec or f.parent.name != "ferry":
+            assert rec["legacyId"] in imported, f
+
+
+def test_ferries_have_their_own_core_fields() -> None:
+    ferry = json.loads((REPO / "vehicles/ferry/damen_fast-ferry-4212.json").read_text(encoding="utf-8"))
+    assert core_gaps(ferry) == []
+    del ferry["serviceSpeedKn"]
+    assert core_gaps(ferry) == ["serviceSpeedKn"]
+    # A ferry needs no standing places; a bus does.
+    assert "standingQuoted" in core_gaps({**ferry, "mode": "bus"})
+
+
+def test_ferry_without_vessel_fields_fails_the_schema(repo: Path) -> None:
+    path = repo / "vehicles/ferry/damen_ferry-1806.json"
+    edit(path, lambda r: r.pop("passengerCapacity"))
+    assert any("passengerCapacity" in p for p in check.check(repo))
 
 
 def test_wikipedia_links_cover_known_vehicles() -> None:

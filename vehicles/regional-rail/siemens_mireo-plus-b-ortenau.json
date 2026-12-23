@@ -235,7 +235,7 @@
       "currency": "EUR",
       "priceBaseYear": 2020,
       "region": "Germany",
-      "note": "About EUR 77 million for the March 2020 order of 20 trains, including energy costs and 29.5 years of maintenance by Siemens; seven more units were called off later (27 in total). Not a per-train price.",
+      "note": "About EUR 77 million for the March 2020 order of 20 trains, including energy costs and 29.5 years of maintenance by Siemens; seven more units were called off later (27 in total). Not a per-train price. No manufacturer figure found: Siemens sheets and releases (assets.new.siemens.com) confirm 20 then 27 trains but give no value.",
       "sources": [
         "wp-de-siemens-mireo"
       ]

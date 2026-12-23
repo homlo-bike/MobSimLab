@@ -41,6 +41,17 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: alexander-dennis-enviro500ev-the-global-people-mover-hong
+  title: Enviro500EV - The global people-mover (Hong Kong specification, 11/23)
+  publisher: Alexander Dennis
+  url: https://www.alexander-dennis.com/site-content/uploads/2023/10/Enviro500EV-Hong-Kong-2023-11.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Accessibility  Up to two wheelchair spaces accessed via manual ramp at front door'' and ''Lower
+    deck with 27 fixed seats and 2 wheelchair spaces'''
 - id: alstom-alstom-to-deliver-7-additional-trams-to
   title: Alstom to deliver 7 additional trams to Dublin, Ireland
   publisher: Alstom
@@ -135,6 +146,18 @@
   checked_via: direct
   kind: secondary
   note: Read from the database entry (Chinese MIIT type-approval bulletin 240), 2026-12-22.
+- id: avem-association-pou-27-bus-hybrides-van-hool-pour-metz-metro
+  title: 27 bus hybrides Van Hool pour Metz Métropole
+  publisher: AVEM - Association pour l'Avenir du Véhicule Electro-Mobile
+  url: https://www.avem.fr/2011/04/22/27-bus-hybrides-van-hool-pour-metz-metropole/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: secondary
+  note: 'quote (snippet): ''Metz métropole devra débourser 855.000 euros hors taxe pour chaque véhicule''; Wikipedia
+    FR snippet: ''Le prix unitaire de chaque véhicule est de 855 000 Euros HT''; 27 bus bi-articulés, option sur
+    9 supplémentaires'
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com
@@ -197,6 +220,26 @@
   checked_via: none
   kind: secondary
   note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- id: bus-blickpunkt-busne-bustest-01-2020-man-lion-s-city-12
+  title: Bustest 01/2020 – MAN Lion's City 12
+  publisher: bus blickpunkt / busnetz.de
+  url: https://www.busnetz.de/files/Bustest_01_2020.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: secondary
+  note: 'snippet: ''Wendekreis 21.494 mm'''
+- id: byd-japan-byd-japan-press-release-2020-12-16
+  title: BYD Japan press release 2020-12-16
+  publisher: BYD Japan
+  url: https://byd.co.jp/news/uploads/20201216_pressrelease.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: ''希望小売価格は 3,850 万円（税抜）に設定、2025 年までの 5 年間で 2,000 台の販売を計画しています。'' (byd.co.jp blocked by proxy)'
 - id: caf-caf-secures-two-tram-contracts-in-hungar
   title: CAF secures two tram contracts in Hungary and Spain
   publisher: CAF
@@ -289,6 +332,17 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
+- id: daimler-buses-merced-capacity-capacity-l-technische-daten
+  title: CapaCity & CapaCity L – Technische Daten
+  publisher: Daimler Buses / Mercedes-Benz Bus Österreich
+  url: https://www.mercedes-benz-bus.com/at/de/models/capacity/facts-capacity.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Wendekreis [mm] 22 926 (CapaCity) / 24 466 (CapaCity L); Wendekreis BOKraft [mm] 25 000''. Sibling
+    variant (current generation).'
 - id: daimler-truck-ag-technical-data-and-equipment-of-the-setr
   title: Technical data and equipment of the Setra S 531 DT
   publisher: Daimler Truck AG
@@ -633,6 +687,17 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-skoda-27-tr-solaris-imhd-sk-presov
+  title: Škoda 27 Tr Solaris • imhd.sk Prešov
+  publisher: imhd.sk
+  url: https://imhd.sk/po/vehicle-type-description/1074/%C5%A0koda-27-Tr-Solaris
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: ''Weight of unloaded vehicle 18310 kg''; ''Gross vehicle weight 26130 kg''; ''Traction battery capacity
+    51 kWh, dojazd 12 km''; Prešov fleet 805–810 (6 vehicles), sibling of the Bratislava batch'
 - id: imhd-sk-skoda-30-tr-sor-vehicle-type-description
   title: Škoda 30 Tr SOR – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -693,6 +758,28 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-vehicles-iveco-crossway-le-12m-hlohovec
+  title: Vehicles › Iveco Crossway LE 12M (Hlohovec)
+  publisher: imhd.sk
+  url: https://imhd.sk/hc/vehicle-type-description/1016/Iveco-Crossway-LE-12M
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: ''Weight of unloaded vehicle 11 350 kg''; ''Gross vehicle weight 17 900 kg''; variant ''Iveco Crossway
+    LE 12 Line'', 2021/2022'
+- id: irizar-e-mobility-irizar-e-mobility-carries-on-reaping-suc
+  title: Irizar e-mobility carries on reaping success in France. They have just signed a contract for 15 Irizar
+    ie tram zero emissions buses for the city of Aix en Provence
+  publisher: Irizar e-mobility
+  url: https://irizar-emobility.com/en/events-and-latest-news/news/irizar-e-mobility-carries-on-reaping-success-in-france-they-have-just-signed-a-contract-for-15-irizar-ie-tram-zero-emissions-buses-for-the-city-of-aix-en-provence-lang-en
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Seating for 22 (1 PRM, 4 priority seats and 1 space for a pram)'''
 - id: irizar-e-mobility-irizar-ie-tram-12-m-ficha-tecnica
   title: Irizar ie tram 12 m – ficha técnica
   publisher: Irizar e-mobility
@@ -703,6 +790,51 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: iveco-bus-crossway-le-line-diesel-c9-t7-10-8-12-13
+  title: CROSSWAY LE Line - DIESEL C9-T7 - 10.8/12/13 m (Iveco Bus datasheet, third-party mirror)
+  publisher: Iveco Bus (mirror bahnbus.lima-city.de)
+  url: https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: ''TURNING RADIUS (CURB TO CURB) 7,300 mm 8,870 mm 10,070 mm'' and wall-to-wall ''9,140 10,720
+    11,930 mm''; same figures in ivecocr.cz City datasheet snippet. Both hosts blocked.'
+- id: iveco-bus-urbanway-12-m-cursor-9-diesel-e6-urbanwa
+  title: Urbanway 12 m Cursor 9 Diesel E6 (URBANWAY 12M C9 CZ, 03/2015)
+  publisher: Iveco Bus
+  url: https://www.iveco.com/ivecobus/cz-cz/collections/technical_sheets/Documents/Iveco_Bus_Update/Urbanway/diesel/Urbanway_12_m_Cursor_9_Diesel_E6.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: ''Vnější obrysový poloměr zatáčení 10 785 mm; Vnější stopový poloměr zatáčení 9 000 mm''. A later
+    dual 12/18 m sheet (12,093 mm length) gives ''External turning circle 10,785 mm'' and ''Kerb-to-kerb turning
+    radius 8,982 mm'', so 10,785 is a radius despite its label.'
+- id: iveco-bus-urbanway-18-c9-diesel-2017-cz-footer-urb
+  title: URBANWAY 18 C9 DIESEL 2017 CZ (footer URBANWAY 18 m CZ, 11/2019)
+  publisher: Iveco Bus
+  url: https://www.iveco.com/ivecobus/cz-cz/collections/technical_sheets/Documents/Iveco Bus 2021/Urbanway/URBANWAY_18_C9_DIESEL_2017_CZ.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: ''vnější stopový poloměr zatáčení 10 260 mm''. The Italian sheet IvecoBus-Urbanway-Cursor9-18m-tec-DTUR092020.pdf
+    (tplitalia.it, blocked) gives, per snippet, turning radius 10,247 mm and wall-to-wall radius 11,750 mm.'
+- id: iveco-czech-republic-iveco-bus-evadys-rear-door-e2re-c9-euro
+  title: Iveco Bus Evadys Rear Door E2RE C9 Euro VI Step E datasheet (2021-02)
+  publisher: Iveco Czech Republic
+  url: https://www.ivecocr.cz/data/files/filemanager/275/ts-iveco-bus-evadys-rear-door-e2re-c9-euro-vi-step-e-2021-v2021-02-2275.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: floor height 1,142 mm; front/middle door access height 344/344 mm; door widths 800/1200 mm; length
+    12 097 mm (12 m). Host blocked.'
 - id: jreast-co-jp-jr-east
   title: JR East
   publisher: jreast.co.jp
@@ -713,6 +845,28 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: karsan-e-jest-catalogue-en-15-6-26
+  title: e-JEST catalogue (EN, 15-6-26)
+  publisher: Karsan
+  url: https://cdn.karsan.com/Delivery/Public/File/e-jest-catalog-15-6-26-en_57p9dodpp5.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Body Type Monocoque Space Frame - Original Low Floor (270 mm Step Height)''; the UK spec page
+    also gives a 270 mm step height.'
+- id: karsan-karsan-atak-diesel-brochure-karsan-atak
+  title: Karsan Atak Diesel brochure (KARSAN ATAK DİZEL 11.02.2022)
+  publisher: Karsan
+  url: https://cdn.karsan.com/Delivery/Public/File/Atak_Diesel_Brochure_EN.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'spec table p.18: ''Turning Radius (Kerb to kerb) (mm) 6.312''; ''Step height, Door 1 (mm) 340 & 270 (with
+    Kneeling)'''
 - id: karsan-otomotiv-e-jest-specs
   title: e-JEST specs
   publisher: Karsan Otomotiv
@@ -733,6 +887,17 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: land-transport-guru-60-electric-buses-procured-by-lta
+  title: 60 Electric Buses Procured by LTA
+  publisher: Land Transport Guru
+  url: https://landtransportguru.net/electric-buses-procured-by-lta/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: ''BYD (Singapore) Pte. Ltd. ... 20 ... BYD K9 ... S$17,246,317.00'' ; landtransportguru.net/byd-k9-gemilang/:
+    ''S$17.25 million (inclusive of charging infrastructure)'''
 - id: land-transport-guru-byd-k9-gemilang
   title: BYD K9 (Gemilang)
   publisher: Land Transport Guru
@@ -753,6 +918,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: land-transport-guru-yutong-zk6128bevg-e12
+  title: Yutong ZK6128BEVG (E12)
+  publisher: Land Transport Guru
+  url: https://landtransportguru.net/yutong-e12/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: ''Like most single-deck buses in Singapore, the Yutong E12 buses are configured with two doors'''
 - id: landtransportguru-ne-land-transport-authority-singapore-all-p
   title: Land Transport Authority (Singapore), all public bus operators
   publisher: landtransportguru.net
@@ -846,6 +1021,17 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: mercedes-benz-buses-the-citaro-technical-data-and-equipment
+  title: THE CITARO. Technical data and equipment at a glance.
+  publisher: Mercedes-Benz Buses (Daimler Buses)
+  url: https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'table rows: ''Turning circle [mm] 22.970 | 17.284 | 22.970 | 21.568'' (Citaro | Citaro K | Citaro G | Citaro
+    LE); ''Track circle minimal [mm] 19.160 | 13.138 | 19.160 | 17.411'''
 - id: mercedes-benz-buses-the-ecitaro-technical-data-and-equipment
   title: The eCitaro. Technical data and equipment at a glance.
   publisher: Mercedes-Benz Buses (Daimler Buses)
@@ -888,6 +1074,18 @@
   kind: primary
   date: '2023-08-29'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: mtr-corporation-mtr-tenders-contracts-contracts-awarded
+  title: MTR > Tenders & Contracts (contracts awarded September 2023)
+  publisher: MTR Corporation
+  url: https://www.mtr.com.hk/en/corporate/tenders/Sep23.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: ''K2489-23E | Selective | Procurement of 35 Double-decker Electric Buses | Alexander Dennis (Asia
+    Pacific) Limited | HK$184,318,173 | 4 Sep 2023''. Scope from https://www.mtr.com.hk/en/corporate/tenders/K2489-23E.html
+    (snippet). mtr.com.hk blocked by proxy.'
 - id: national-transport-a-luas-green-line-trams-are-getting-bigger
   title: Luas Green Line trams are getting bigger
   publisher: National Transport Authority (Ireland)
@@ -919,6 +1117,17 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: pelican-bus-coach-yutong-e12-specification
+  title: Yutong E12 specification
+  publisher: Pelican Bus & Coach (Yutong UK)
+  url: https://pelicanyutong.co.uk/?p=1941
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: 'snippet: unladen weight 13,750 kg, max allowed weight 18,600 kg, 12,170 x 2,550 x 3,330 mm. Corroborated
+    direct at https://en.wikipedia.org/wiki/Yutong_E10 infobox: ''Curb weight ... E12 13,750 kilograms (13.75 t)'''
 - id: pkp-intercity-s-a-karta-projektu-zakup-20-elektrycznych-ze
   title: Karta projektu - zakup 20 elektrycznych zespolow trakcyjnych (FLIRT)
   publisher: PKP Intercity S.A.
@@ -929,6 +1138,26 @@
   checked_via: search-snippet
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: qaztehna-yutong-zk6126hg-diesel
+  title: Yutong ZK6126HG Diesel
+  publisher: QazTehna (Yutong assembler and distributor, Kazakhstan)
+  url: https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6126hg-diesel/?lang=en
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: ''Curb weight (kg.) 11 700; Maximum weight (kg) 18 500'''
+- id: qaztehna-yutong-zk6890hg-diesel
+  title: Yutong ZK6890HG Diesel
+  publisher: QazTehna (Yutong assembler and distributor, Kazakhstan)
+  url: https://qaztehna.kz/products/gorodskie-avtobusy/yutong-zk6890hg-dizel/?lang=en
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: ''Length/width/height (mm.) 8940/2420/3140'''
 - id: railway-gazette-inte-amsterdam-orders-23-metro-trains
   title: Amsterdam orders 23 metro trains
   publisher: Railway Gazette International
@@ -1481,6 +1710,84 @@
   checked_via: search-snippet
   kind: primary
   note: Floor height read from a search-result extract of the document, 2026-11-16.
+- id: skoda-electric-a-s-dvounapravovy-12-m-nizkopodlazni-trolejb
+  title: Dvounápravový 12 m nízkopodlažní trolejbus Škoda 26Tr – Product list
+  publisher: ŠKODA ELECTRIC a.s. (Škoda Group)
+  url: https://admin.skodagroup.com/wp-content/uploads/2021/06/Product-list-Trolleybus-26TR.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Vnější obrysový poloměr / Outer turning circle diameter 21 400 mm; Vnitřní obrysový poloměr /
+    Inner turning circle diameter 8 060 mm''; same sheet: ''Celková pohotovostní hmotnost / Curb weight 10 900 kg'',
+    ''Jmenovitý výkon: 160 kW'''
+- id: skoda-electric-a-s-dvounapravovy-12-m-nizkopodlazni-trolejb-2
+  title: Dvounápravový 12 m nízkopodlažní trolejbus Škoda 30Tr – Product list
+  publisher: ŠKODA ELECTRIC a.s. (Škoda Group)
+  url: https://admin.skodagroup.com/wp-content/uploads/2021/06/Product-list-Trolleybus-30TR.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Vnější obrysový poloměr / Outer turning circle diameter 24 000 mm''; same sheet ''Curb weight
+    10 800 kg'', ''Nominal power: 160 kW'', ''Number of seats 32 + 1'', ''Total passenger capacity 94'''
+- id: skoda-group-skoda-solaris-24m-skoda-group
+  title: Škoda Solaris 24m | Škoda Group
+  publisher: Škoda Group
+  url: https://www.skodagroup.com/reference/skoda-solaris-24m
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Outer contour radius 11 398 mm; Internal contour radius 4 450 mm''; ''Total operating weight 23
+    400 kg ± 3 %*''; ''Height from boarding edge of the door 320 mm''; ''Guaranteed range 11 km''. Same values in
+    the linked PDF trolejbus_38tr_24M_Produktovy-list_Skoda_A4_CZ_PREVIEW.pdf (''Vnější obrysový poloměr 11 398
+    mm''). The radius was doubled to get the diameter.'
+- id: skoda-group-trolejbus-skoda-27tr-nizkopodlazni-produ
+  title: Trolejbus Škoda 27Tr nízkopodlažní – produktový list
+  publisher: Škoda Group
+  url: https://admin.skodagroup.com/wp-content/uploads/2024/02/trolejbus_27tr_18M_jeden_motor_Produktovy-list_Skoda_A4_CZ_01_PREVIEW.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Vnější obrysový poloměr 22 800 mm; Vnitřní obrysový poloměr 8 000 mm''; also ''Jmenovitý výkon:
+    250 kW'', ''Výška nástupní hrany u všech dveří 320 mm'''
+- id: solaris-bus-coach-solaris-urbino-18-electric-technical-dat
+  title: Solaris Urbino 18 electric – technical data (Omnibusspiegel 2024)
+  publisher: Solaris Bus & Coach
+  url: https://www.solarisbus.com/public/assets/content/pojazdy/2024/Solaris_Urbiono_18_electric_omnibusspiegel.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Turning radius Min. 11,475 mm''; ''Entrance height 320 mm'''
+- id: sor-libchavy-sor-ns-12-electric-electric-city-bus-dat
+  title: SOR NS 12 electric – Electric city bus (data sheet, 23.10.2019)
+  publisher: SOR Libchavy
+  url: https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Get on height 340 mm'''
+- id: sor-libchavy-spol-s-sor-ns-12-cng-katalogovy-list
+  title: SOR NS 12 CNG – katalogový list
+  publisher: SOR Libchavy spol. s r.o.
+  url: https://www.sor.cz/wp-content/uploads/2021/11/Kat-SOR-NS-12-CNG.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Obrysový poloměr zatáčení 10,9 m (NS 12) / 12 m (NS 18)''; ''Rozvor náprav 5 900 mm''; ''Nástupní
+    výška 330 mm''. Sibling (CNG bus on the same body). The radius was doubled to get the diameter.'
 - id: stadler-citylink-tram-train-das-projekt-vehicle
   title: CITYLINK Tram-Train – Das Projekt (vehicle data)
   publisher: Stadler
@@ -2008,6 +2315,16 @@
   checked_via: direct
   kind: secondary
   note: Read from the document, 2026-12-22.
+- id: wp-alexander-dennis-enviro500ev
+  title: Alexander Dennis Enviro500EV
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500EV
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: 'quote: infobox ''Doors: 2 doors''; text: ''feature dual doors and air conditioning as standard'''
 - id: wp-alstom-citadis
   title: Alstom Citadis
   publisher: Wikipedia
@@ -2758,6 +3075,68 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: yutong-bus-co-ltd-yutong-zk6890hgq-brochure-january-2022-e
+  title: Yutong ZK6890HGQ brochure (January 2022 edition)
+  publisher: Yutong Bus Co., Ltd.
+  url: https://en.yutong.com/res/res/2026/1/28/product/cpzl/2016325674423422976.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''The primary step comes as a standard facility at a height as low as 250mm with kneeling function'''
+- id: yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed
+  title: ZK6126HG Specifications (November 2025 edition)
+  publisher: Yutong Bus Co., Ltd. (Yutong Philippines)
+  url: https://www.yutong.ph/static/res/2025/12/22/product/cpzl/4007ed752ac84c7e905582c7afb8e795.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Rated power (kW/rpm) 199; Rated torque 1100; Displacement (L) 7.2; Emission Euro V'''
+- id: yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob
+  title: ZK6186HG Premium Low-Entry BRT Bus (October 2024 edition)
+  publisher: Yutong Bus Co., Ltd.
+  url: https://en.yutong.com/af-res/res/2025/5/9/product/cpzl/1920795049642299392.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Engine WP12.400E50; EURO V EEV; Displacement (L) 11.596; Max. Torque (N.m/rpm) 1920/1000~1400'''
+- id: yutong-bus-co-yutong-ic-series-2026-high-standard-batt
+  title: Yutong IC Series 2026 - High Standard Battery Electric Intercity Bus (January 2026 edition)
+  publisher: Yutong Bus Co.
+  url: https://en.yutong.com/res/res/2026/4/17/e-coach/2044963793385164800.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''The vehicle has a curb weight of 13,200 kg and a max bearing capacity of 19,500 kg under standard
+    conditions.'''
+- id: yutong-bus-co-yutong-t-series-new-generation-high-end
+  title: Yutong T Series - New generation high-end battery electric tourist coach (March 2026 edition)
+  publisher: Yutong Bus Co.
+  url: https://en.yutong.com/res/res/2026/6/16/e-coach/2066814250738913280.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote (T15E column): ''Motor rated power (kW) 250/430''; https://en.yutong.com/products/T15E-param.shtml:
+    ''Motor rated power (kW) 250/500;430/700'''
+- id: yutong-bus-co-yutong-t15e-technical-parameters
+  title: Yutong T15E technical parameters
+  publisher: Yutong Bus Co.
+  url: https://en.yutong.com/products/T15E-param.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: 'quote: ''Min. turning diameter (m) ≤21'''
 - id: yutong-yutong-t15e-technical-parameters
   title: Yutong T15E technical parameters
   publisher: Yutong (Netherlands)
@@ -2829,6 +3208,16 @@
   checked_via: none
   kind: primary
   note: Link supplied by the project owner, 2026-10-27; not re-read in this repository.
+- id: zhengzhou-yutong-bus-t15e
+  title: T15E
+  publisher: Zhengzhou Yutong Bus Co., Ltd.
+  url: https://en.yutong.com/products/T15E.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Door positions read from the product photos.
 - id: zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus
   title: Yutong E12 | 12m Electric City Bus
   publisher: Zhengzhou Yutong Bus Co., Ltd.

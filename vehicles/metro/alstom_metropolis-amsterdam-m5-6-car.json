@@ -209,7 +209,7 @@
       "currency": "EUR",
       "priceBaseYear": 2010,
       "region": "Netherlands",
-      "note": "Whole order of 23 trainsets announced 19 Feb 2010, with options for further sets; not a per-train price.",
+      "note": "Whole order of 23 trainsets announced 19 Feb 2010, with options for further sets; not a per-train price. Trade press figure for the base contract; Alstom's own 2010 press release page did not show the amount in the fetched text.",
       "sources": [
         "railway-gazette-inte-amsterdam-orders-23-metro-trains"
       ]

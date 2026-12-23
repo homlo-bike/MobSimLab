@@ -32,6 +32,20 @@ be compared at the same scale.
 - Draw the **whole unit** as the catalogue lists it (all cars of a 16-car train), to scale. The app
   scrolls long trains sideways; it never stretches a drawing.
 
+## Ferries
+
+Vessels (`vehicles/ferry/`) follow the same file, scale and style rules, with these differences:
+
+- The **bottom edge is the keel** (or the lowest part of the propulsion) at the vessel's `draught`, and the
+  vessel's `height` is from there to its highest fixed point, so `height` = `draught` + `airDraught` when both
+  are known. Draw the hull below the waterline (`height` − `draught` from the bottom) in the underframe colour
+  `#3a3a3a`, as bottom paint; draw no water line or water.
+- Drawn from the **starboard side**, **bow to the right**.
+- Instead of doors and running gear, draw the boarding gates or ramp openings that are visible from the side
+  (door colours, threshold marker at deck level), and the propulsion that shows below the hull (thrusters,
+  shafts, propellers, rudders, waterjets, retracted foils) in the wheel colours.
+- Masts, radar scanners and aerials are roof equipment; keep them within `height`.
+
 ## What must match the catalogue
 
 These are checked by `tools/vehicles/check.py` or by review, and must match the vehicle's JSON exactly:

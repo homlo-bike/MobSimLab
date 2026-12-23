@@ -482,9 +482,8 @@ def convert(
                 "sources": [sid],
             }
         )
-    costs += rec.get("costRecords", [])  # import first, then those from additions.yaml
-    if costs:
-        rec["costRecords"] = costs
+    if costs or rec.get("costRecords"):
+        rec["costRecords"] = costs + rec.get("costRecords", [])
     if raw.get("livery"):
         lv = raw["livery"]
         sids = []
@@ -538,10 +537,9 @@ def load_yaml(text: str) -> Any:
 def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Register) -> None:
     """Apply looked-up values from additions.yaml; they replace imported values of the same field.
 
-    An entry with ``remove: true`` deletes the imported field instead (for an import value that no
-    source states, such as a total capacity copied from the seat count); it needs no source. A
-    ``costRecords`` entry holds a list of published order values; they are added to the record's
-    cost records, each pointing at the entry's source.
+    An entry for ``costRecords`` adds one published price (``value`` in the costRecords shape) after the
+    imported ones. An entry with ``remove: true`` deletes the imported field instead (for an import value
+    that no source states, such as a total capacity copied from the seat count); it needs no source.
     """
     for a in adds:
         if a.get("remove"):
@@ -556,18 +554,13 @@ def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Regist
             note=a["source"].get("note", "Looked up for the catalogue import, 2026-10-27."),
         )
         if a["field"] == "costRecords":
-            rec.setdefault("costRecords", []).extend(
-                {
-                    "item": c["item"],
-                    "value": c["value"],
-                    "currency": c["currency"],
-                    "priceBaseYear": c["priceBaseYear"],
-                    "region": c.get("region"),
-                    "note": c.get("note"),
-                    "sources": [sid],
-                }
-                for c in a["value"]
-            )
+            # A published price: appended to the imported ones, in the costRecords shape. A price has no
+            # basis, range or rationale of its own (its note says what it covers), so refuse them rather
+            # than drop them.
+            extra = {"basis", "rationale", "low", "high", "unit"} & a.keys()
+            if extra:
+                raise ValueError(f"costRecords addition has {sorted(extra)}; put them in value.note")
+            rec.setdefault("costRecords", []).append({**a["value"], "sources": [sid]})
             continue
         q = quantity(a["value"], a.get("unit"), a.get("basis", "cited"), [sid], a.get("rationale"))
         if "low" in a:

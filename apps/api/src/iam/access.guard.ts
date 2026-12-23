@@ -60,7 +60,8 @@ export class AccessGuard implements CanActivate {
       runId: params.runId,
     });
     const targets = [ctx.getHandler(), ctx.getClass()];
-    if (this.reflector.getAllAndOverride<string>(RATE_LIMIT_KEY, targets) === "auth") {
+    const bucket = this.reflector.getAllAndOverride<string>(RATE_LIMIT_KEY, targets);
+    if (bucket === "auth") {
       const key = `auth:${ctx.getHandler().name}:${req.ip ?? "unknown"}`;
       await this.limit(ctx, key, this.config.rateLimits.authPerMinute);
     }
@@ -99,7 +100,11 @@ export class AccessGuard implements CanActivate {
       throw new ForbiddenException();
     }
     if (unsafe) {
-      await this.limit(ctx, `write:${req.session.actor.userId}`, this.config.rateLimits.writesPerMinute);
+      await this.limit(
+        ctx,
+        `${writeBucket(bucket)}:${req.session.actor.userId}`,
+        this.config.rateLimits.writesPerMinute,
+      );
     }
     return true;
   }
@@ -137,7 +142,12 @@ export class AccessGuard implements CanActivate {
       throw new ForbiddenException("this API token does not have the permission this needs");
     }
     if (!SAFE_METHODS.has(req.method)) {
-      await this.limit(ctx, `write:${t.actor.userId}`, this.config.rateLimits.writesPerMinute);
+      const bucket = this.reflector.getAllAndOverride<string>(RATE_LIMIT_KEY, targets);
+      await this.limit(
+        ctx,
+        `${writeBucket(bucket)}:${t.actor.userId}`,
+        this.config.rateLimits.writesPerMinute,
+      );
     }
     return true;
   }
@@ -178,4 +188,9 @@ export function sameOrigin(req: Request, expected: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Purpose: the per-user bucket of a request that is not a safe method: `read` for a POST that only reads. */
+function writeBucket(marked: string | undefined): "read" | "write" {
+  return marked === "read" ? "read" : "write";
 }

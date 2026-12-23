@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36300 13000">
+<title>Damen Fast Ferry 3612 Electric</title>
+<polygon points="21066,4200 18870,1215 19184,1132 21485,4200" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<line x1="19184" y1="47" x2="19184" y2="1382" stroke="#222222" stroke-width="60"/>
+<line x1="18200" y1="2175" x2="19497" y2="2175" stroke="#222222" stroke-width="60"/>
+<rect x="20125" y="2280" width="1674" height="110" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<rect x="19539" y="2781" width="1632" height="140" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<rect x="22008" y="3302" width="3849" height="130" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<polygon points="23535,4200 23640,3741 24163,3636 24309,4200" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<path class="line-colour" d="M18096,6016 Q19665,4346 20711,4200 L26150,4513 L27447,4826 L26945,6141 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="40"/>
+<polygon points="21087,5035 27301,4972 26819,5932 21506,5869" fill="#1f2a36"/>
+<line class="line-colour-stroke" x1="21966" y1="5035" x2="21966" y2="5890" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="23953" y1="5035" x2="23953" y2="5890" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="25983" y1="5035" x2="25983" y2="5890" stroke="#e8eaed" stroke-width="80"/>
+<path class="line-colour" d="M1883,6913 L1987,6850 Q12552,6391 18096,6057 L26987,6141 Q33472,7226 35250,7539 Q36192,8270 36296,9626 L2929,9626 L3870,7435 L2406,7268 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="40"/>
+<rect x="6067" y="7476" width="20752" height="1461" rx="250" fill="#1f2a36"/>
+<line class="line-colour-stroke" x1="6904" y1="7476" x2="6904" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="8891" y1="7476" x2="8891" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="10878" y1="7476" x2="10878" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="12908" y1="7476" x2="12908" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="14895" y1="7476" x2="14895" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="16945" y1="7476" x2="16945" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="18933" y1="7476" x2="18933" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="20920" y1="7476" x2="20920" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="22949" y1="7476" x2="22949" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<line class="line-colour-stroke" x1="24937" y1="7476" x2="24937" y2="8937" stroke="#e8eaed" stroke-width="70"/>
+<rect x="6904" y="7080" width="19874" height="167" fill="#1f2a36"/>
+<polygon class="line-colour" points="251,9626 251,8791 1046,8520 2929,8436 2929,9626" fill="#e8eaed" stroke="#1f2933" stroke-width="40"/>
+<rect x="29288" y="8123" width="2301" height="1461" fill="#cfd4d9" stroke="#1f2933" stroke-width="30"/>
+<path class="line-colour" d="M0,9626 L36300,9626 Q36300,11191 35878,12235 Q35459,13000 34497,13000 L16736,13000 Q6276,12026 941,11504 L941,10148 L0,10148 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="40"/>
+<path d="M941,11400 L36300,11400 Q36296,11817 35878,12235 Q35459,13000 34497,13000 L16736,13000 Q6276,12026 941,11504 Z" fill="#3a3a3a"/>
+<rect x="26900" y="8526" width="900" height="1100" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="26900" y="9586" width="900" height="40" fill="#e8b400"/>
+<rect x="150" y="8526" width="750" height="1100" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="150" y="9586" width="750" height="40" fill="#e8b400"/>
+<rect x="0" y="9626" width="36300" height="522" fill="#5b6670"/>
+<polygon points="2197,11776 3138,11776 3389,12130 3724,12652 3389,13000 2824,12861 2197,12444" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+</svg>

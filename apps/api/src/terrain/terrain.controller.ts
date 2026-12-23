@@ -17,6 +17,7 @@ import { OverpassError } from "../gateway/overpass.client";
 import { ProjectGate } from "../geodata/project-gate";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { Requires } from "../iam/requires";
+import { ReadRateLimit } from "../iam/rate-limit.service";
 import { BUILDING_SOURCE, MAX_SAMPLES, TerrainService, type LonLat, mainSource } from "./terrain.service";
 import { parseNamed as parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
@@ -73,6 +74,7 @@ export class TerrainController {
   })
   @HttpCode(200)
   @Requires("instance.read")
+  @ReadRateLimit()
   async depths(@Body() body: unknown, @Req() req: MslRequest) {
     const { points, projectId } = parse(depthsBody, body);
     const project = this.kept ? await this.gate?.readable(req, projectId) : undefined;
@@ -107,6 +109,7 @@ export class TerrainController {
   })
   @HttpCode(200)
   @Requires("instance.read")
+  @ReadRateLimit()
   async points(@Body() body: unknown, @Req() req: MslRequest) {
     const { points, projectId } = parse(pointsBody, body);
     const project = await this.gate?.readable(req, projectId);
@@ -136,6 +139,7 @@ export class TerrainController {
   })
   @HttpCode(200)
   @Requires("instance.read")
+  @ReadRateLimit()
   async profile(@Body() body: unknown, @Req() req: MslRequest) {
     const { lines, spacingM, buildings, projectId } = parse(profileBody, body);
     const project = await this.gate?.readable(req, projectId);
