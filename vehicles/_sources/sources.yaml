@@ -158,6 +158,17 @@
   note: 'quote (snippet): ''Metz métropole devra débourser 855.000 euros hors taxe pour chaque véhicule''; Wikipedia
     FR snippet: ''Le prix unitaire de chaque véhicule est de 855 000 Euros HT''; 27 bus bi-articulés, option sur
     9 supplémentaires'
+- id: bahnbilder-de-zwei-db-218-in-lindau-hbf
+  title: Zwei DB 218 in Lindau Hbf
+  publisher: bahnbilder.de
+  url: https://www.bahnbilder.de/bild/deutschland~dieselloks-92-80~br-1-218-lokportraits/553868/zwei-db-218-in-lindau-hbf.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: secondary
+  note: Class 218 height 4,275 mm and width 3,136 mm read from a search-result extract of the page (the page itself
+    refused automated access), 2026-12-23.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com
@@ -825,6 +836,17 @@
   kind: secondary
   note: 'quote: ''Weight of unloaded vehicle 11 350 kg''; ''Gross vehicle weight 17 900 kg''; variant ''Iveco Crossway
     LE 12 Line'', 2021/2022'
+- id: indian-railways-inst-lhb-coach-salient-features
+  title: LHB coach salient features
+  publisher: Indian Railways Institute of Mechanical and Electrical Engineering (IRIMEE)
+  url: https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: 'Read directly, 2026-12-23: length over body 23,540 mm, max tare 40.287 t, 78 passengers (2nd AC chair car),
+    56 (executive AC chair car), 4 body side doors, power car (WLRRM) 53 t and 0 passengers.'
 - id: irizar-e-mobility-irizar-e-mobility-carries-on-reaping-suc
   title: Irizar e-mobility carries on reaping success in France. They have just signed a contract for 15 Irizar
     ie tram zero emissions buses for the city of Aix en Provence
@@ -1047,6 +1069,28 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: loco-info-com-german-federal-railway-class-218
+  title: German Federal Railway class 218
+  publisher: loco-info.com
+  url: https://loco-info.com/view.aspx?id=15189
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Data table read directly, 2026-12-23: length 16.40 m, service weight 80 t, fuel 3,200 l, 1,839 kW (MTU
+    TB10), 140 km/h.'
+- id: loco-info-com-renfe-series-592
+  title: Renfe series 592
+  publisher: loco-info.com
+  url: https://loco-info.com/view.aspx?id=14548
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Data table read directly, 2026-12-23: length 70.21 m, empty weight 130.4 t, fuel 1,800 l, 840 kW, 120 km/h
+    (592.2: 940 kW, 140 km/h).'
 - id: london-underground-t-london-underground-rolling-stock-informa
   title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
   publisher: London Underground / Transport for London
@@ -1226,6 +1270,16 @@
   checked_via: direct
   kind: secondary
   note: 'quote: ''Length/width/height (mm.) 8940/2420/3140'''
+- id: railvolution-a-three-car-class-ra3-authorised
+  title: A Three-Car Class RA3 Authorised
+  publisher: Railvolution
+  url: https://www.railvolution.net/news/a-three-car-class-ra3-authorised
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Trade press report of 7 February 2020, read directly, 2026-12-23.
 - id: railway-gazette-inte-amsterdam-orders-23-metro-trains
   title: Amsterdam orders 23 metro trains
   publisher: Railway Gazette International
@@ -2363,6 +2417,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wikipedia-serie-592-de-renfe
+  title: Serie 592 de Renfe
+  publisher: Wikipedia (Spanish)
+  url: https://es.wikipedia.org/wiki/Serie_592_de_Renfe
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and Características section read directly, 2026-12-23.
 - id: wikipedia-skoda-15t
   title: Škoda 15T
   publisher: Wikipedia (Czech)
@@ -2646,6 +2710,17 @@
   checked_via: direct
   kind: secondary
   note: LINT 41 infobox read directly, 2026-12-22.
+- id: wp-de-db-baureihe-218
+  title: DB-Baureihe 218
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/DB-Baureihe_218
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: Länge über Puffer 16,400 mm, Drehzapfenabstand 8,600 mm, Drehgestellachsstand
+    2,800 mm, Dienstmasse 79 t.'
 - id: wp-de-db-baureihe-628
   title: DB-Baureihe 628
   publisher: Wikipedia (German)
@@ -2667,6 +2742,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-de-n-wagen
+  title: n-Wagen
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/N-Wagen
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox, description and the Verbleib (exports) table read directly, 2026-12-23.
 - id: wp-de-siemens-mireo
   title: Siemens Mireo
   publisher: Wikipedia (German)
@@ -2807,6 +2892,17 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-indian-locomotive-class-wdm-3a
+  title: Indian locomotive class WDM-3A
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-3A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: 17,132 mm over couplers, 2,900 mm wide, 4,185 mm high, 112.8 t, 120
+    km/h, 3,100 hp max, fuel 5,000 l, pivot centres 10,516 mm.'
 - id: wp-ja-17000-tokyo-metro-17000-series
   title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
   publisher: Wikipedia (Japanese)
@@ -2848,6 +2944,17 @@
   checked_via: direct
   kind: secondary
   note: Infobox read directly, 2026-12-23.
+- id: wp-lhb-coach
+  title: LHB coach
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/LHB_coach
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: 24 m coupler to coupler, width 3.24 m, height 4.039 m, floor 1,320 mm,
+    14.9 m bogie centres; exports to Bangladesh and Mozambique.'
 - id: wp-line-1-nanhai-tram
   title: Line 1 (Nanhai Tram)
   publisher: Wikipedia
@@ -2999,6 +3106,28 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-renfe-class-592
+  title: Renfe Class 592
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Renfe_Class_592
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: capacity 228/200 seated, car lengths 23,080 mm (motor) and 22,620 mm
+    (trailer).'
+- id: wp-ru-3
+  title: РА3
+  publisher: Wikipedia (Russian)
+  url: https://ru.wikipedia.org/wiki/%D0%A0%D0%903
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the technical data table (which cites the RA3 operating manual, part 1, pp. 63-65, and the Transmashholding
+    product page) read directly, 2026-12-23.
 - id: wp-ru-aksm-321-321
   title: AKSM-321 (АКСМ-321)
   publisher: Wikipedia (Russian)

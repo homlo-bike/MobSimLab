@@ -11298,9 +11298,387 @@ duewag-db-class-628-4:
   source:
     url: https://de.wikipedia.org/wiki/DB-Baureihe_628
     title: DB-Baureihe 628
+metrovagonmash-ra3-2-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two motor cars of 23.78 m between coupler axes (Russian Wikipedia, from the operating manual), joined by
+    a coupler with no gap left over. Bogie centres 15.0 m apart (published). Where they sit was read off a side-on
+    photo of car RA3-01801 (Wikimedia Commons, RA3-01801.jpg) against the published car length - the cab-end bogie
+    centre about 5.67 m behind the nose, which leaves about 3.11 m at the inner end; good to about 0.3 m.
+  value:
+  - {length: 23.78, wheels: [5.67, 20.67], joint: coupler}
+  - {length: 23.78, wheels: [3.11, 18.11]}
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A0%D0%903
+    title: РА3
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+macosa-renfe-592:
+- field: floorHeight
+  value: 1200
+  unit: mm
+  basis: educated-guess
+  low: 1100
+  high: 1300
+  rationale: 'Estimate: no floor height is published. The 592 is a high-floor broad-gauge DMU of 1981 with steps at
+    every door; photos show the floor about two steps above the lowest step. The range spans the high-floor coaches
+    and units in the catalogue (Railjet 1,250 mm, Siemens class 185 1,247 mm) and older Iberian high-floor stock.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: standingQuoted
+  value: 98
+  low: 87
+  high: 152
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: not published. 326 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1,
+    FLIRT H2, FLIRT Akku and LINT 41 in the catalogue, as for the class 185) x 70.214 m, minus 228 seats.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: maxAcceleration
+  value: 0.45
+  unit: m/s2
+  basis: educated-guess
+  low: 0.37
+  high: 0.6
+  rationale: 'Estimate: not published. The 592 has 840 kW for 130.4 t (6.4 kW/t), close to the RA3 (720 kW for
+    101.5 t, 7.1 kW/t, mean 0.37 m/s2 to 60 km/h) and below the Siemens class 185 (0.49) and Coradia LINT 41
+    (0.6) in the catalogue; the range is the lowest and highest of those three.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 0
+  unit: count
+  basis: educated-guess
+  low: 0
+  high: 2
+  rationale: 'Estimate: as built in 1981-84 the units have steps at every door and no wheelchair space; some
+    refurbished units may have gained one or two.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Car body lengths 23.08 m (motor) and 22.62 m (trailer) from English Wikipedia; the 1.434 m left over
+    from the 70.214 m unit length is split between the two couplers. Bogie positions are not published; they were
+    read off side photos (railpictures.net 564383 and Wikimedia Commons) against the car lengths and are good to
+    about 0.5 m.
+  value:
+  - {length: 23.08, wheels: [3.7, 19.4], joint: coupler}
+  - {length: 22.62, wheels: [3.5, 19.1], joint: coupler}
+  - {length: 23.08, wheels: [3.68, 19.38]}
+  source:
+    url: https://en.wikipedia.org/wiki/Renfe_Class_592
+    title: Renfe Class 592
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+deutsche-bundesbahn-n-wagen-class-218-4-coach:
+- field: length
+  value: 122.0
+  unit: m
+  basis: documented
+  rationale: Class 218 16.40 m over buffers (German Wikipedia and loco-info.com) plus four n-Wagen of 26.40 m over
+    buffers (German Wikipedia), 16.4 + 4 x 26.4 = 122.0 m.
+  source:
+    url: https://de.wikipedia.org/wiki/N-Wagen
+    title: n-Wagen
     publisher: Wikipedia (German)
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
     note: Infobox read directly, 2026-12-23; its 628.4 dimensions, masses, seats and floor height cite the TU Darmstadt
       rail vehicle lecture notes (Siemens, 2020).
+- field: consist.cars
+  value: 5
+  unit: count
+  basis: documented
+  rationale: One class 218 locomotive and four coaches (ABnrz + 3 Bnrz), the set this entry describes.
+  source:
+    url: https://de.wikipedia.org/wiki/N-Wagen
+    title: n-Wagen
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: weightEmpty
+  value: 221
+  unit: t
+  basis: educated-guess
+  low: 203
+  high: 239
+  rationale: 'Estimate: class 218 79 t (German Wikipedia) plus four n-Wagen at 31-40 t each (German Wikipedia gives
+    only that range for all types), central 35.5 t: 79 + 4 x 35.5 = 221 t, range 79 + 4 x 31 to 79 + 4 x 40.'
+  source:
+    url: https://de.wikipedia.org/wiki/DB-Baureihe_218
+    title: DB-Baureihe 218
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 1250
+  unit: mm
+  basis: educated-guess
+  low: 1150
+  high: 1300
+  rationale: 'Estimate: not published for the n-Wagen. They are UIC-type high-floor coaches with three steps at each
+    door; the Viaggio coaches of the Railjet in the catalogue have 1,250 mm, which is used here, with the range of
+    UIC coach floors.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: standingQuoted
+  value: 125
+  low: 108
+  high: 205
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: not published. 491 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1,
+    FLIRT H2, FLIRT Akku and LINT 41 in the catalogue, as for the class 185) x 105.6 m of coaches (the locomotive
+    carries no passengers), minus 366 seats.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: maxAcceleration
+  value: 0.4
+  unit: m/s2
+  basis: educated-guess
+  low: 0.3
+  high: 0.59
+  rationale: 'Estimate: not published. 1,839 kW for about 221 t (8.3 kW/t) with a diesel-hydraulic locomotive. The
+    locomotive-hauled sets in the catalogue (Railjet and Venture, both 0.59, estimated) have more power per tonne, so
+    a lower central value is taken; the range runs from about 0.3 m/s2 to theirs.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 0
+  unit: count
+  basis: educated-guess
+  low: 0
+  high: 1
+  rationale: 'Estimate: the n-Wagen as built have steps at every door and no wheelchair space; some later rebuilds
+    have one in a driving trailer, which this set does not include.'
+  source:
+    url: https://de.wikipedia.org/wiki/N-Wagen
+    title: n-Wagen
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: Class 218 16.40 m over buffers with 8.60 m bogie centres, centred; each n-Wagen 26.40 m over buffers with
+    19.00 m bogie centres, centred. Lengths over buffers, so the sections add up to the set length with no gaps.
+  value:
+  - {length: 16.4, wheels: [3.9, 12.5], joint: coupler}
+  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
+  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
+  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
+  - {length: 26.4, wheels: [3.7, 22.7]}
+  source:
+    url: https://de.wikipedia.org/wiki/N-Wagen
+    title: n-Wagen
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+indian-railways-lhb-wdm-3a-15-coach:
+- field: length
+  value: 377.132
+  unit: m
+  basis: documented
+  rationale: WDM-3A 17.132 m over couplers (English Wikipedia) plus fifteen LHB coaches of 24.0 m coupler to coupler
+    (English Wikipedia; 23.54 m over body per IRIMEE), 17.132 + 15 x 24.0 = 377.132 m.
+  source:
+    url: https://en.wikipedia.org/wiki/LHB_coach
+    title: LHB coach
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: consist.cars
+  value: 16
+  unit: count
+  basis: documented
+  rationale: One WDM-3A locomotive, two LHB power cars, one executive chair car and twelve AC chair cars.
+  source:
+    url: https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf
+    title: LHB coach salient features
+    publisher: Indian Railways Institute of Mechanical and Electrical Engineering (IRIMEE)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: doorsPerSide
+  value: 26
+  unit: count
+  basis: documented
+  rationale: IRIMEE gives each LHB coach 4 body side doors, one at each end on each side, so 2 per side on each of the
+    13 passenger coaches; the power cars and the locomotive have no passenger doors.
+  source:
+    url: https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf
+    title: LHB coach salient features
+    publisher: Indian Railways Institute of Mechanical and Electrical Engineering (IRIMEE)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: weightEmpty
+  value: 742.5
+  unit: t
+  basis: documented
+  rationale: WDM-3A 112.8 t (English Wikipedia) + 2 power cars (WLRRM) at 53 t + 13 chair cars at the IRIMEE maximum
+    tare of 40.287 t = 742.5 t; chair cars may weigh up to about 1 t less.
+  source:
+    url: https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf
+    title: LHB coach salient features
+    publisher: Indian Railways Institute of Mechanical and Electrical Engineering (IRIMEE)
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+- field: power
+  value: 2312
+  unit: kW
+  basis: documented
+  rationale: WDM-3A maximum 3,100 hp (English Wikipedia), 3,100 x 0.7457 = 2,312 kW; site-rated 2,900 hp (2,163 kW).
+    The coaches are unpowered; the power cars feed only the train's lighting and air conditioning.
+  source:
+    url: https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-3A
+    title: Indian locomotive class WDM-3A
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: standingQuoted
+  value: 0
+  low: 0
+  high: 104
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: chair cars are fully reserved and Indian Railways counts no standing places in them, so 0;
+    the high value allows about 1 m2 in each of the two end vestibules of the 13 passenger coaches at 4 pers/m2.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: maxAcceleration
+  value: 0.2
+  unit: m/s2
+  basis: educated-guess
+  low: 0.15
+  high: 0.3
+  rationale: 'Estimate: not published. 2,312 kW for 742.5 t (3.1 kW/t), well below the locomotive-hauled sets in the
+    catalogue (Railjet about 14.7 kW/t, 0.59 estimated); a long single-locomotive diesel train starts at roughly 0.15-0.3
+    m/s2.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 0
+  unit: count
+  basis: educated-guess
+  low: 0
+  high: 2
+  rationale: 'Estimate: standard LHB chair cars have hinged doors with steps and no wheelchair space; Indian Railways
+    adds accessible coaches (the divyangjan compartment of a guard-and-luggage car) only in some formations.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: WDM-3A 17.132 m over couplers with 10.516 m pivot centres (English Wikipedia), centred; each LHB coach
+    24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia), centred. Lengths over couplers, so the
+    sections add up to the train length with no gaps. The power cars are drawn on the same 24 m LHB shell.
+  value:
+  - {length: 17.132, wheels: [3.308, 13.824], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
+  - {length: 24.0, wheels: [4.55, 19.45]}
+  source:
+    url: https://en.wikipedia.org/wiki/LHB_coach
+    title: LHB coach
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct

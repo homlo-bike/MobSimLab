@@ -1,0 +1,105 @@
+{
+  "id": "deutsche-bundesbahn-n-wagen-class-218-4-coach",
+  "mode": "regional_rail",
+  "category": "loco_hauled_set",
+  "name": "n-Wagen (Silberling) set",
+  "variant": "ex-DB, class 218 + ABnrz + 3 Bnrz",
+  "family": "n-Wagen",
+  "producer": "Deutsche Bundesbahn (coaches by Wegmann, WMD, LHB, MaK and others; class 218 by Krupp, Henschel, Krauss-Maffei and MaK)",
+  "manufacturerCountry": "Germany",
+  "yearIntroduced": 1959,
+  "dimensions": {
+    "lengthM": 122.0,
+    "widthM": 2.825,
+    "heightM": 4.275
+  },
+  "consist": {
+    "cars": 5
+  },
+  "doors": {
+    "doorsPerSide": 8
+  },
+  "capacity": {
+    "seated": 366
+  },
+  "performance": {
+    "maxSpeedKmh": 140,
+    "tractionPowerKw": 1839
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 3200
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Trainkos (Kosovo, ex-DB coaches)",
+    "RAI (Iran, ex-DB coaches, until 2018)",
+    "TRI Train Rental (Germany)"
+  ],
+  "sources": [
+    {
+      "url": "https://de.wikipedia.org/wiki/N-Wagen",
+      "title": "n-Wagen",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox, description and the Verbleib (exports) table read directly, 2026-12-23.",
+      "fields": [
+        "dimensions.widthM",
+        "capacity.seated",
+        "doors.doorsPerSide",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://loco-info.com/view.aspx?id=15189",
+      "title": "German Federal Railway class 218",
+      "publisher": "loco-info.com",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Data table read directly, 2026-12-23: length 16.40 m, service weight 80 t, fuel 3,200 l, 1,839 kW (MTU TB10), 140 km/h.",
+      "fields": [
+        "performance.tractionPowerKw",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.fuelL"
+      ]
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_218",
+      "title": "DB-Baureihe 218",
+      "publisher": "Wikipedia (German)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23: Länge über Puffer 16,400 mm, Drehzapfenabstand 8,600 mm, Drehgestellachsstand 2,800 mm, Dienstmasse 79 t.",
+      "fields": []
+    },
+    {
+      "url": "https://www.bahnbilder.de/bild/deutschland~dieselloks-92-80~br-1-218-lokportraits/553868/zwei-db-218-in-lindau-hbf.html",
+      "title": "Zwei DB 218 in Lindau Hbf",
+      "publisher": "bahnbilder.de",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "search-snippet",
+      "note": "Class 218 height 4,275 mm and width 3,136 mm read from a search-result extract of the page (the page itself refused automated access), 2026-12-23.",
+      "fields": [
+        "dimensions.heightM"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "A typical ex-DB local train as resold abroad: one class 218 diesel-hydraulic locomotive (16.40 m over buffers) with one mixed-class ABnrz and three second-class Bnrz n-Wagen (26.40 m each over buffers), 16.4 + 4 x 26.4 = 122.0 m. Seats 30 first + 48 second class in the ABnrz and 96 in each Bnrz (2 folding seats per coach end not counted). Two double doors per side per coach near the bogies, at about the third points; the locomotive has no passenger doors. Width and floor are the coaches'; height is the locomotive's (the coaches are 4,050 mm). Top speed 140 km/h with disc-braked coaches (block-braked ones are limited to 120 km/h) and the 218 in its high gear. Power is the 218's MTU TB10 rating; later 218s have 1,986-2,060 kW. Ex-DB n-Wagen went to Kosovo (Trainkos, 10 coaches since 2017), Iran (RAI, 188, in service until 2018) and Cuba; the coach builders were the German wagon works, the locomotive a DB standard design.",
+  "livery": {
+    "operator": "Deutsche Bundesbahn",
+    "primary": "#B9BEC4",
+    "secondary": "#B3221F",
+    "windows": null,
+    "sourceUrl": "https://de.wikipedia.org/wiki/N-Wagen",
+    "description": "approximation of unpainted stainless-steel coaches (Silberling) behind a red class 218"
+  }
+}
