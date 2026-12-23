@@ -135,6 +135,8 @@ export const roadYo = {
     "A fi ìṣiṣẹ́ yìí pamọ́ kí a tó máa kọ àkókò iṣẹ́ sílẹ̀, nítorí náà àwọn ọkọ̀ rẹ̀ ní àwọ̀ ìlà wọn. Tún un ṣe láti rí wọn gẹ́gẹ́ bí wọ́n ṣe ń dé lásìkò.",
   "road.step.streets": "Ń gbé àwọn òpópónà wọlé: {done}/{of}…",
   "road.note.junctionSetup": "Àwọn oríta: {on} pẹ̀lú iná, {off} láìsí.",
+  "road.note.lightsJoined":
+    "Iná: oríta {set} tí a ṣètò, {net} nínú àwòṣe (àwọn oríta tí ó jìnà sí ara wọn ní mítà díẹ̀ ni a dàpọ̀ sí ọ̀kan).",
   "road.note.stopSigns": "Àwọn àmì ìdúró: {planner} tí o ṣètò, {osm} láti OpenStreetMap.",
   "road.note.priorityCrossings":
     "Àwọn ìkọjá tó ní àkọ́kọ́: oríta {junctions}, àwọn arìnrìn-àjò {people} ní wákàtí.",

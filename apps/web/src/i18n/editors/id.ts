@@ -1957,6 +1957,8 @@ export const editorsId = {
   "capacity.eachWay": "{n} kereta/jam tiap arah",
   "capacity.used": "Kapasitas terpakai",
   "capacity.usedHint": "lintas {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Lebih dari 100 %: kereta yang direncanakan butuh waktu lintasan lebih banyak daripada yang dimiliki jalur dalam satu jam.",
   "capacity.terminal": "terminal",
   "capacity.room": "Ruang untuk (perkiraan)",
   "capacity.roomValue": "{n} kereta/jam",

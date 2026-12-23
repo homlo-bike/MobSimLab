@@ -113,3 +113,24 @@ describe("trips of a system test that could not run", () => {
     expect(groups.find((x) => x.source === "system-test")?.items ?? []).toEqual([]);
   });
 });
+
+describe("capacity used over 100 % on a line card", () => {
+  it("says what over 100 % means, and nothing at or under it (Damascus T3, 126 %)", () => {
+    const over = point({ consumption: 1.26, terminal_share: 0.6, theoretical_per_hour: 6.3, trips: 34 });
+    const under = point({ consumption: 0.72, terminal_share: 0.85, verdict: "works" });
+    render(
+      <ChecksProvider>
+        <RunResults run={run(over)} lines={[card("T3", over), card("T1", under)]} notes={[]} loads={{}} />
+      </ChecksProvider>,
+    );
+    const t3 = screen.getByRole("article", { name: "Line T3" });
+    expect(within(t3).getByText("126 %")).toBeTruthy();
+    expect(
+      within(t3).getByText(
+        "Over 100 %: the planned trains need more track time than the line has in an hour.",
+      ),
+    ).toBeTruthy();
+    const t1 = screen.getByRole("article", { name: "Line T1" });
+    expect(within(t1).queryByText(/Over 100 %/)).toBeNull();
+  });
+});

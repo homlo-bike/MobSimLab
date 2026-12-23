@@ -137,6 +137,8 @@ export const roadTr = {
     "Bu çalıştırma sefer saatleri kaydedilmeden önce kaydedildi; araçlar hat rengini korur. Dakikliğe göre görmek için yeniden çalıştırın.",
   "road.step.streets": "Sokaklar yükleniyor: {done}/{of}…",
   "road.note.junctionSetup": "Kavşaklar: ışıklı {on}, ışıksız {off}.",
+  "road.note.lightsJoined":
+    "Işıklar: {set} kavşak ayarlandı, modelde {net} (birkaç metre aralıklı kavşaklar tek kavşakta birleşir).",
   "road.note.stopSigns": "Dur işaretleri: sizin koyduğunuz {planner}, OpenStreetMap’ten {osm}.",
   "road.note.priorityCrossings": "Öncelikli geçitler: {junctions} kavşak, saatte {people} yaya.",
   "road.note.gateOffStreet": "Garaj {depot}: kapı otobüs sokağına yakın değil.",

@@ -152,13 +152,17 @@ function LineCard({ line, limit, load }: { line: LineState; limit: number; load?
   // that ran; with none run there is nothing to measure.
   const ran = ranText(p, t, tn);
   const noneRan = p.unplaced > 0 && p.trips === 0;
-  const metric = (label: string, value: string, hint?: string) => (
+  const metric = (label: string, value: string, hint?: string, warn?: string) => (
     <div className="rounded-lg bg-slate-50 px-2.5 py-2">
       <dt className="text-xs text-slate-500">{label}</dt>
       <dd className="font-semibold">{value}</dd>
       {hint && <dd className="text-xs text-slate-500">{hint}</dd>}
+      {warn && <dd className="mt-0.5 text-xs font-medium text-amber-800">{warn}</dd>}
     </div>
   );
+  // UIC 406 consumption is not capped: over 100 % the plan asks for more track time than the hour has
+  // (Damascus T3: 126 % next to "Not enough capacity"), which the card says in words.
+  const used = Math.max(p.consumption, p.terminal_share);
   return (
     <article
       aria-label={t("capacity.line", { name: line.info.name })}
@@ -177,12 +181,13 @@ function LineCard({ line, limit, load }: { line: LineState; limit: number; load?
       <dl className="mt-2.5 grid grid-cols-2 gap-1.5">
         {metric(
           t("capacity.used"),
-          pct(Math.max(p.consumption, p.terminal_share)),
+          pct(used),
           t("capacity.usedHint", {
             line: pct(p.consumption),
             terminal: p.terminal || t("capacity.terminal"),
             share: pct(p.terminal_share),
           }),
+          used > 1.005 ? t("capacity.usedOver") : undefined,
         )}
         {metric(
           t("capacity.room"),

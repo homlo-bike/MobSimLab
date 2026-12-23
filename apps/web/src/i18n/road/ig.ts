@@ -135,6 +135,8 @@ export const roadIg = {
     "Edebere ọsọ a tupu e dekọọ oge ọrụ, ya mere ụgbọala ya nwere agba ahịrị ha. Megharịa ya ka ị hụ ha site n'idebe oge.",
   "road.step.streets": "Na-ebu okporo ụzọ: {done}/{of}…",
   "road.note.junctionSetup": "Nkwụsị ụzọ: {on} nwere ọkụ, {off} enweghị.",
+  "road.note.lightsJoined":
+    "Ọkụ: nkwụsị ụzọ {set} edobere, {net} n'ime ụdị ahụ (nkwụsị ụzọ dị mita ole na ole n'etiti na-ejikọ ọnụ).",
   "road.note.stopSigns": "Akara nkwụsị: {planner} i setịrị, {osm} site na OpenStreetMap.",
   "road.note.priorityCrossings":
     "Ebe a na-agafe nwere ihe mbụ: nkwụsị ụzọ {junctions}, ndị na-eje ije {people} n'awa.",

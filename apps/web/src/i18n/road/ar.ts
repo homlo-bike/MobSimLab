@@ -135,6 +135,8 @@ export const roadAr = {
     "حُفظ هذا التشغيل قبل تسجيل أوقات الخدمة، لذا تحتفظ مركباته بلون خطها. شغّله مجددًا لرؤيتها حسب الانضباط.",
   "road.step.streets": "جارٍ تحميل الشوارع: {done}/{of}…",
   "road.note.junctionSetup": "التقاطعات: {on} بإشارات، {off} بدونها.",
+  "road.note.lightsJoined":
+    "الإشارات: {set} تقاطعًا محددًا، {net} في النموذج (التقاطعات المتباعدة ببضعة أمتار تُدمج في تقاطع واحد).",
   "road.note.stopSigns": "إشارات التوقف: {planner} ضبطتها أنت، {osm} من OpenStreetMap.",
   "road.note.priorityCrossings": "المعابر ذات الأولوية: {junctions} تقاطعات، {people} مشاة في الساعة.",
   "road.note.gateOffStreet": "المستودع {depot}: البوابة ليست قرب شارع للحافلات.",

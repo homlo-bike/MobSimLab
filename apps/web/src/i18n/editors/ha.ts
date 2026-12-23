@@ -1954,6 +1954,8 @@ export const editorsHa = {
   "capacity.eachWay": "jirage {n}/awa kowace hanya",
   "capacity.used": "Ƙarfin da aka yi amfani da shi",
   "capacity.usedHint": "layi {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Sama da 100 %: jiragen da aka tsara suna buƙatar lokacin hanya fiye da abin da layin yake da shi a cikin awa ɗaya.",
   "capacity.terminal": "tasha ta ƙarshe",
   "capacity.room": "Wuri don (ƙiyasi)",
   "capacity.roomValue": "jirage {n}/awa",

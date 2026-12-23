@@ -1868,6 +1868,7 @@ export const editorsAm = {
   "capacity.eachWay": "በእያንዳንዱ አቅጣጫ {n} ባቡሮች/ሰዓት",
   "capacity.used": "ጥቅም ላይ የዋለ አቅም",
   "capacity.usedHint": "መስመር {line}፣ {terminal} {share}",
+  "capacity.usedOver": "ከ100 % በላይ፦ የታቀዱት ባቡሮች መስመሩ በሰዓት ካለው በላይ የሀዲድ ጊዜ ይፈልጋሉ።",
   "capacity.terminal": "መጨረሻ ጣቢያ",
   "capacity.room": "ቦታ ለ (ግምት)",
   "capacity.roomValue": "{n} ባቡሮች/ሰዓት",

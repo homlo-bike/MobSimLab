@@ -136,6 +136,8 @@ export const roadPt = {
     "Esta simulação foi salva antes de os horários de serviço serem registrados, então seus veículos mantêm a cor da linha. Execute-a de novo para vê-los por pontualidade.",
   "road.step.streets": "A carregar ruas: {done}/{of}…",
   "road.note.junctionSetup": "Cruzamentos: {on} com semáforos, {off} sem.",
+  "road.note.lightsJoined":
+    "Semáforos: {set} cruzamentos definidos, {net} no modelo (cruzamentos a poucos metros são unidos em um).",
   "road.note.stopSigns": "Sinais de stop: {planner} definidos por si, {osm} do OpenStreetMap.",
   "road.note.priorityCrossings":
     "Passagens com prioridade: {junctions} cruzamentos, {people} peões por hora.",

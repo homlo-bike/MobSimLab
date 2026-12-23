@@ -1,7 +1,7 @@
 import { Body, Controller, Get, HttpCode, HttpException, Optional, Post, Query, Req } from "@nestjs/common";
 import type { MslRequest } from "../auth/session.service";
 import { ProjectGate } from "../geodata/project-gate";
-import { factKey, keptFact, ProjectDataCache } from "../projects/data-cache";
+import { factKey, keptCountryFact, keptFact, ProjectDataCache } from "../projects/data-cache";
 import { z } from "zod";
 import { OverpassError } from "../gateway/overpass.client";
 import { WorldBankError } from "../gateway/worldbank.client";
@@ -55,8 +55,12 @@ export class BenefitsController {
   async indicators(@Query() q: unknown, @Req() req: MslRequest) {
     const { code, project } = parse(codeQuery, q);
     // Kept for the project (`?project=`), so the benefit tables read the same figures every time.
-    return keptFact(this.gate, this.kept, req, project, factKey.benefitIndicators(code), () =>
-      upstream(() => this.benefits.indicators(code)),
+    return keptCountryFact(
+      this.kept,
+      await this.gate?.readable(req, project),
+      code,
+      factKey.benefitIndicators,
+      () => upstream(() => this.benefits.indicators(code)),
     );
   }
 

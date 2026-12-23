@@ -137,6 +137,8 @@ export const roadHa = {
     "An ajiye wannan gudu kafin a fara rubuta lokutan aiki, don haka motocinsa suna da launin layinsu. Sake gudanar da shi don ganin su bisa kiyaye lokaci.",
   "road.step.streets": "Ana ɗora tituna: {done}/{of}…",
   "road.note.junctionSetup": "Mahaɗai: {on} da fitilu, {off} ba tare ba.",
+  "road.note.lightsJoined":
+    "Fitilu: mahaɗai {set} da aka saita, {net} a cikin samfurin (mahaɗai masu nisan mita kaɗan suna haɗuwa ɗaya).",
   "road.note.stopSigns": "Alamomin tsayawa: {planner} da kuka saita, {osm} daga OpenStreetMap.",
   "road.note.priorityCrossings": "Mararrabar fifiko: mahaɗai {junctions}, masu tafiya {people} a awa.",
   "road.note.gateOffStreet": "Wurin ajiye {depot}: ƙofa ba ta kusa da titin bas ba.",

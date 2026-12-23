@@ -131,6 +131,7 @@ export const roadZh = {
   "road.replay.noService": "此运行保存于记录运营时间之前，其车辆保持线路颜色。重新运行即可按准点情况查看。",
   "road.step.streets": "正在加载街道：{done}/{of}…",
   "road.note.junctionSetup": "路口：有信号灯 {on} 个，无信号灯 {off} 个。",
+  "road.note.lightsJoined": "信号灯：设置的路口 {set} 个，模型中 {net} 个（相距几米的路口会合并为一个）。",
   "road.note.stopSigns": "停车让行标志：您设置 {planner} 个，来自 OpenStreetMap {osm} 个。",
   "road.note.priorityCrossings": "优先过街：{junctions} 个路口，每小时 {people} 名行人。",
   "road.note.gateOffStreet": "车场 {depot}：大门不靠近公交街道。",

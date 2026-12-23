@@ -136,6 +136,8 @@ export const roadUr = {
     "یہ رن سروس اوقات ریکارڈ ہونے سے پہلے محفوظ ہوا، اس لیے گاڑیاں اپنی لائن کے رنگ میں ہیں۔ پابندیِ وقت کے مطابق دیکھنے کے لیے اسے دوبارہ چلائیں۔",
   "road.step.streets": "سڑکیں لوڈ ہو رہی ہیں: {done}/{of}…",
   "road.note.junctionSetup": "جنکشن: {on} سگنل کے ساتھ، {off} بغیر۔",
+  "road.note.lightsJoined":
+    "سگنل: {set} جنکشن مقرر، ماڈل میں {net} (چند میٹر کے فاصلے والے جنکشن ایک میں مل جاتے ہیں)۔",
   "road.note.stopSigns": "اسٹاپ سائن: {planner} آپ کے مقرر کردہ، {osm} OpenStreetMap سے۔",
   "road.note.priorityCrossings": "ترجیحی کراسنگ: {junctions} جنکشن، فی گھنٹہ {people} پیدل۔",
   "road.note.gateOffStreet": "ڈپو {depot}: گیٹ بس سڑک کے قریب نہیں۔",

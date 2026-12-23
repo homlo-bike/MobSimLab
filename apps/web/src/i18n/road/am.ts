@@ -132,6 +132,7 @@ export const roadAm = {
     "ይህ ሩጫ የአገልግሎት ሰዓቶች ከመመዝገባቸው በፊት ተቀምጧል፤ ተሽከርካሪዎቹ የመስመራቸውን ቀለም ይዘዋል። በሰዓት አክባሪነት ለማየት እንደገና ያሂዱት።",
   "road.step.streets": "መንገዶችን በመጫን ላይ፦ {done}/{of}…",
   "road.note.junctionSetup": "መገናኛዎች፦ {on} ከመብራት ጋር፣ {off} ያለ መብራት።",
+  "road.note.lightsJoined": "መብራቶች፦ {set} መገናኛዎች ተቀምጠዋል፣ በሞዴሉ ውስጥ {net} (ጥቂት ሜትሮች የሚራራቁ መገናኛዎች አንድ ይሆናሉ)።",
   "road.note.stopSigns": "የማቆሚያ ምልክቶች፦ {planner} በእርስዎ የተዘጋጁ፣ {osm} ከOpenStreetMap።",
   "road.note.priorityCrossings": "ቅድሚያ ያላቸው መሻገሪያዎች፦ {junctions} መገናኛዎች፣ በሰዓት {people} እግረኞች።",
   "road.note.gateOffStreet": "ዴፖ {depot}፦ በሩ ከአውቶቡስ መንገድ አጠገብ አይደለም።",

@@ -1941,6 +1941,8 @@ export const editorsHi = {
   "capacity.eachWay": "हर दिशा में {n} ट्रेनें/घंटा",
   "capacity.used": "उपयोग की गई क्षमता",
   "capacity.usedHint": "लाइन {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "100 % से अधिक: नियोजित ट्रेनों को एक घंटे में लाइन के पास जितना है उससे अधिक ट्रैक-समय चाहिए।",
   "capacity.terminal": "टर्मिनल",
   "capacity.room": "जगह (अनुमान)",
   "capacity.roomValue": "{n} ट्रेनें/घंटा",
