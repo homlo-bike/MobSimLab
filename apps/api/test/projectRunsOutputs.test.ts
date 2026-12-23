@@ -89,21 +89,30 @@ async function offline(name: string, args: unknown[]): Promise<unknown> {
 }
 
 /**
- * Purpose: a text or bytes with its dates and times taken out: the exports stamp when they were made (GeoPackage,
- * LandXML, IFC) and a GTFS feed runs for a year from today.
+ * Purpose: a text with the stamps of when it was made taken out, and nothing else: the ISO stamp in a GeoPackage's
+ * contents and an IFC header, and the LandXML header's date and time. Stop times, service dates asked for and ids
+ * stay as they are.
  */
-const undated = (b: string | Uint8Array) =>
-  (typeof b === "string" ? b : Buffer.from(b).toString("latin1"))
-    .replace(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?/g, "<date>")
-    .replace(/\b20\d{6}\b/g, "<date>")
-    .replace(/\b\d{2}:\d{2}:\d{2}\b/g, "<time>");
+const unstamped = (t: string) =>
+  t
+    .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/g, "<stamp>")
+    .replace(/(<LandXML\b[^>]*?) date="[^"]*" time="[^"]*"/, '$1 date="<date>" time="<time>"');
+
+/** The GTFS files whose dates run for a year from the day the feed is made. */
+const FROM_TODAY = new Set(["feed_info.txt", "calendar.txt", "calendar_dates.txt"]);
 
 /** Purpose: a value as JSON written the way the repository's Prettier writes .json files, for a file snapshot. */
 const asJson = async (v: unknown) =>
   format(JSON.stringify(v), { ...(await resolveConfig(__filename)), parser: "json" });
 
+/** Purpose: a short hash of a text (as UTF-8) or of bytes, with their made-at stamps taken out. */
 const hash = (b: string | Uint8Array) =>
-  createHash("sha256").update(undated(b), "latin1").digest("hex").slice(0, 16);
+  typeof b === "string"
+    ? createHash("sha256").update(unstamped(b), "utf8").digest("hex").slice(0, 16)
+    : createHash("sha256")
+        .update(unstamped(Buffer.from(b).toString("latin1")), "latin1")
+        .digest("hex")
+        .slice(0, 16);
 
 /**
  * Purpose: a stable fingerprint of a build's output: the outline of its first levels, below that a hash; texts and
@@ -114,7 +123,12 @@ function fingerprint(v: unknown, depth = 0): unknown {
     const b = Buffer.from(v);
     if (b.readUInt32LE(0) === 0x04034b50)
       return Object.fromEntries(
-        [...unzip(b)].sort(([a], [c]) => a.localeCompare(c)).map(([k, x]) => [k, hash(x)]),
+        [...unzip(b)]
+          .sort(([a], [c]) => a.localeCompare(c))
+          .map(([k, x]) => [
+            k,
+            FROM_TODAY.has(k) ? hash(x.toString("utf8").replace(/\b20\d{6}\b/g, "<date>")) : hash(x),
+          ]),
       );
     return `<${b.length} bytes ${hash(b)}>`;
   }

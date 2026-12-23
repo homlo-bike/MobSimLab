@@ -3,7 +3,7 @@
     "params": { "from_s": 25200, "to_s": 32400, "warmup_s": 1800, "seed": 1 },
     "scenario": {
       "driving_side": "right",
-      "lines": "<array f9965c870385e573>",
+      "lines": "<array e74cc8b6c8a9f1ad>",
       "depots": "<array 8e3553c574e02fc9>",
       "streets": "<array 4f53cda18c2baa0c>",
       "junctions": "<array 4f53cda18c2baa0c>",
@@ -22,7 +22,7 @@
   },
   "costTables": {
     "estimate": {
-      "items": "<array 480a8fb89816dd83>",
+      "items": "<array 1c2e1c289d58cbb3>",
       "lines": "<array 90344ae0a4c25a08>",
       "modes": "<array 803670ef84c4de12>",
       "notes": "<array 4f53cda18c2baa0c>"
@@ -50,7 +50,7 @@
       "rows": "<array 26100aa5cacd3398>",
       "notes": "<array 2a38eb032a8f3e3b>",
       "draws": 200,
-      "stations": "<object eb9dd7cc0016a6f2>",
+      "stations": "<object f21bc21801cc1945>",
       "gdpPerCapita": 1000
     },
     "riders": {
@@ -71,7 +71,7 @@
     "demandRidership": false,
     "coverage": { "people": 413795.7767485799, "jobs": 0 },
     "costs": {
-      "estimate": "<object abe84083fa503984>",
+      "estimate": "<object 2a5554b510b29b7b>",
       "construction": "<array bdc993ae19a941fe>",
       "operating": "<array cf8b9db012751815>",
       "currency": "SYP",
@@ -128,11 +128,11 @@
     },
     "grid": { "kgPerKwh": 0.6, "year": 2022 },
     "benefits": {
-      "estimate": "<object 28ced1696ec4caa5>",
+      "estimate": "<object 0ea090bc888e2bb0>",
       "riders": "<object 18959bcec0cbb94f>",
       "demandRidership": false,
       "coverage": "<object ce9e0a55074fbb0e>",
-      "costs": "<object 717cf4eecb009273>",
+      "costs": "<object ef8d1bc5ed0ad763>",
       "notes": "<array 7c208d90a11c8b91>"
     },
     "notes": []
@@ -142,7 +142,7 @@
     "currency": "SYP",
     "perIntl": 4,
     "zones": 0,
-    "estimate": { "rows": "<array 854c893ec69f2e1d>", "years": "<array 8e48bd100fc6c8da>", "draws": 200 },
+    "estimate": { "rows": "<array 854c893ec69f2e1d>", "years": "<array b6ecc57e477243a2>", "draws": 200 },
     "notes": [
       "28 of 88 map tiles round the stations were left out, as on the page",
       "No World Bank employment ratio: 45 % of residents are counted as workers."
@@ -153,14 +153,14 @@
     "rows": [
       "<object d0d5b0e6a5221d77>",
       "<object 2d7acce9efe7d294>",
-      "<object 0146630476fc3225>",
+      "<object 28260dad56981858>",
       "<object bd2366142254999f>",
       "<object bdc92ba94636ceb2>",
       "<object d5a93414d19a4d6e>",
       "<object 678f16fc3f6eccc6>",
       "<object 61b9b47aabce095c>",
       "<object 72bdf68e0eab839f>",
-      "<object dea6702f003876e0>",
+      "<object 66db4c63dbbd8f74>",
       "<object 888084bfde2fbd5d>",
       "<object fbe4427beb78042b>",
       "<object 44a1e89f242a2e5d>",
@@ -197,10 +197,10 @@
       "<object 969f1c4289361577>",
       "<object dc8c506f2661ab57>",
       "<object 5bd99e3caebb64cf>",
-      "<object c11a842931141adf>",
-      "<object f269874a4310be00>",
-      "<object 7d30ab14b140ece8>",
-      "<object 314fa50064f53f82>",
+      "<object 777571d9811c2f98>",
+      "<object ce8a610f3a92f839>",
+      "<object d11cae91009a5288>",
+      "<object bb68c9ed206a7821>",
       "<object a818f9a5d5ec1d5c>",
       "<object b763054dbd3c0505>",
       "<object f99331bfd3912f63>"
@@ -242,7 +242,7 @@
       "<object 55b0ee81194764e3>",
       "<object 8aea5fbb57b8815b>",
       "<object 5e3e3b03407f964a>",
-      "<object 6092198b490ec284>",
+      "<object 4394922b9a5bd8fd>",
       "<object afdf306eea2014f4>",
       "<object 50a5f0265978fd78>",
       "<object b74f1c17599c7c64>",
@@ -299,7 +299,7 @@
     "plan": {
       "mode": "date",
       "day_types": "<object 7fefff3a6120a0de>",
-      "periods": "<array bc11e1fc105b2162>",
+      "periods": "<array 359c6ff22854274e>",
       "fixed_per_year": "<object 76075801d723a511>",
       "currency": "SYP",
       "weather": "<object f10f1648f9b81bed>"
@@ -313,7 +313,7 @@
     ]
   },
   "demandRun": {
-    "bundle": "<314910 chars 27f0532fe2acc5af>",
+    "bundle": "<314910 chars 68b54122beae7822>",
     "values": {
       "demand.area_buffer_m": 2000,
       "demand.zone_max_count": 600,
@@ -460,7 +460,7 @@
   "gisExport gpkg": {
     "name": "damascus-network.gpkg",
     "type": "application/geopackage+sqlite3",
-    "data": "<1613824 bytes 46144a8b3694ba83>",
+    "data": "<1613824 bytes 696a4f19ba21bc8e>",
     "note": null
   },
   "gisExport shp": {
@@ -505,9 +505,9 @@
     "type": "application/zip",
     "data": {
       "depots.geojson": "ff2ed70993b5a1f8",
-      "rail_lines.geojson": "4ac3e949055bc8a8",
-      "rail_stations.geojson": "0dc19655d94d7610",
-      "rail_tracks.geojson": "1d084926fda51af8",
+      "rail_lines.geojson": "f6d08bcfa74129d4",
+      "rail_stations.geojson": "5f38dd9b12c1292e",
+      "rail_tracks.geojson": "5d6b185a49b77b3b",
       "street_lines.geojson": "c35a2afdb02b0c1a",
       "street_stops.geojson": "12988a5f401cb51b"
     },
@@ -516,7 +516,7 @@
   "gisExport kml": {
     "name": "damascus-network.kml",
     "type": "application/vnd.google-earth.kml+xml",
-    "data": "<2396006 chars b92b41037601338a>",
+    "data": "<2396006 chars ec150961080e8870>",
     "note": null
   },
   "alignmentExport landxml": {
@@ -528,13 +528,13 @@
   "alignmentExport ifc": {
     "name": "damascus-alignments.ifc",
     "type": "application/x-step",
-    "data": "<1742063 chars c7a5e142b0079e0e>",
+    "data": "<1742063 chars 937c45de56c31554>",
     "note": null
   },
   "timetableExport csv": {
     "name": "Damascus-timetables.csv",
     "type": "text/csv;charset=utf-8",
-    "data": "<38471661 chars 080a60548dbf2e85>",
+    "data": "<38471661 chars 2ab8ede547f006bc>",
     "note": null
   },
   "timetableExport gtfs": {
@@ -544,10 +544,10 @@
       "agency.txt": "b0ace730cdbe2518",
       "calendar_dates.txt": "7bc9e16db14a4433",
       "calendar.txt": "3cfbe03f743ecd55",
-      "feed_info.txt": "211495b5ecca9b10",
-      "frequencies.txt": "266901bea5b6ec0b",
+      "feed_info.txt": "c56f4fcce940189b",
+      "frequencies.txt": "f4142711c5611e1e",
       "routes.txt": "d5c7ecb4980bf4d0",
-      "stop_times.txt": "c088951101694a92",
+      "stop_times.txt": "bf7aa95ca17329dd",
       "stops.txt": "68f9ca3e7248c4aa",
       "trips.txt": "6328cf58075d373b"
     },
@@ -562,11 +562,11 @@
   "schematicMap svg": {
     "name": "damascus.svg",
     "type": "image/svg+xml",
-    "data": "<373113 chars 64b09c933ba2c3af>",
+    "data": "<373113 chars 98404e921ea7ebf5>",
     "note": null
   },
   "mapView": {
-    "svg": "<914953 chars b08dee63a1b7bbb7>",
+    "svg": "<914953 chars 71dd005c52fba1ab>",
     "notes": [],
     "counts": {
       "rail_tracks": 32,
