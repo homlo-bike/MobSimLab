@@ -282,6 +282,9 @@ export const bn: Messages = {
   "project.publicNote": "সর্বজনীন প্রকল্প। মানচিত্রের ডেটা © OpenStreetMap অবদানকারীরা, ODbL।",
   "project.notFound": "প্রকল্প পাওয়া যায়নি",
   "project.notFoundHint": "এটি মুছে ফেলা হয়ে থাকতে পারে, বা আপনার আর প্রবেশাধিকার নেই।",
+  "create.phone.title": "«তৈরি»-র জন্য বড় স্ক্রিন দরকার",
+  "create.phone.hint":
+    "ফোনে আঁকা ও সম্পাদনা করা যায় না। «তৈরি» ব্যবহার করতে এই প্রকল্পটি ট্যাবলেট বা কম্পিউটারে খুলুন।",
   "project.toHome": "প্রকল্পে ফিরে যান",
 
   "save.saved": "সংরক্ষিত",

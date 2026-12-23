@@ -281,6 +281,9 @@ export const fa: Messages = {
   "project.publicNote": "پروژهٔ عمومی. داده‌های نقشه © مشارکت‌کنندگان OpenStreetMap، ‏ODbL.",
   "project.notFound": "پروژه پیدا نشد",
   "project.notFoundHint": "ممکن است حذف شده باشد یا دیگر به آن دسترسی نداشته باشید.",
+  "create.phone.title": "«ساختن» به صفحه‌نمایش بزرگ‌تری نیاز دارد",
+  "create.phone.hint":
+    "ترسیم و ویرایش در تلفن همراه در دسترس نیست. برای استفاده از «ساختن»، این پروژه را در تبلت یا رایانه باز کنید.",
   "project.toHome": "بازگشت به پروژه‌ها",
 
   "save.saved": "ذخیره شد",

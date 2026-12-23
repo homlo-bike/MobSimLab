@@ -284,6 +284,9 @@ export const it: Messages = {
   "project.publicNote": "Progetto pubblico. Dati della mappa © contributori di OpenStreetMap, ODbL.",
   "project.notFound": "Progetto non trovato",
   "project.notFoundHint": "Potrebbe essere stato eliminato oppure non hai più accesso.",
+  "create.phone.title": "Crea richiede uno schermo più grande",
+  "create.phone.hint":
+    "Disegno e modifica non sono disponibili sui telefoni. Apri questo progetto su un tablet o un computer per usare Crea.",
   "project.toHome": "Torna ai progetti",
 
   "save.saved": "Salvato",

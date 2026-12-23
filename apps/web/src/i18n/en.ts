@@ -279,6 +279,9 @@ export const en = {
   "project.publicNote": "Public project. Map data © OpenStreetMap contributors, ODbL.",
   "project.notFound": "Project not found",
   "project.notFoundHint": "It may have been deleted, or you no longer have access.",
+  "create.phone.title": "Create needs a larger screen",
+  "create.phone.hint":
+    "Drawing and editing are not available on phones. Open this project on a tablet or computer to use Create.",
   "project.toHome": "Back to projects",
 
   "save.saved": "Saved",

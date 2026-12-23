@@ -284,6 +284,9 @@ export const tr: Messages = {
   "project.publicNote": "Herkese açık proje. Harita verileri © OpenStreetMap katkıcıları, ODbL.",
   "project.notFound": "Proje bulunamadı",
   "project.notFoundHint": "Silinmiş olabilir veya artık erişiminiz yok.",
+  "create.phone.title": "Oluştur daha büyük bir ekran gerektirir",
+  "create.phone.hint":
+    "Çizim ve düzenleme telefonlarda kullanılamaz. Oluştur'u kullanmak için bu projeyi bir tablet veya bilgisayarda açın.",
   "project.toHome": "Projelere dön",
 
   "save.saved": "Kaydedildi",

@@ -283,6 +283,9 @@ export const sw: Messages = {
   "project.publicNote": "Mradi wa umma. Data ya ramani © wachangiaji wa OpenStreetMap, ODbL.",
   "project.notFound": "Mradi haukupatikana",
   "project.notFoundHint": "Huenda umefutwa, au huna ufikiaji tena.",
+  "create.phone.title": "Unda inahitaji skrini kubwa zaidi",
+  "create.phone.hint":
+    "Kuchora na kuhariri hakupatikani kwenye simu. Fungua mradi huu kwenye kompyuta kibao au kompyuta ili kutumia Unda.",
   "project.toHome": "Rudi kwenye miradi",
 
   "save.saved": "Imehifadhiwa",

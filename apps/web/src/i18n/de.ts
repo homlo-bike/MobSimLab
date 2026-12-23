@@ -290,6 +290,9 @@ export const de: Messages = {
   "project.publicNote": "Öffentliches Projekt. Kartendaten © OpenStreetMap-Mitwirkende, ODbL.",
   "project.notFound": "Projekt nicht gefunden",
   "project.notFoundHint": "Es wurde vielleicht gelöscht, oder Sie haben keinen Zugriff mehr.",
+  "create.phone.title": "Erstellen braucht einen größeren Bildschirm",
+  "create.phone.hint":
+    "Zeichnen und Bearbeiten sind auf Telefonen nicht verfügbar. Öffnen Sie dieses Projekt auf einem Tablet oder Computer, um Erstellen zu nutzen.",
   "project.toHome": "Zurück zu den Projekten",
 
   "save.saved": "Gespeichert",

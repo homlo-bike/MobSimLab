@@ -285,6 +285,9 @@ export const pl: Messages = {
   "project.publicNote": "Projekt publiczny. Dane mapy © współtwórcy OpenStreetMap, ODbL.",
   "project.notFound": "Nie znaleziono projektu",
   "project.notFoundHint": "Mógł zostać usunięty albo nie masz już do niego dostępu.",
+  "create.phone.title": "Tworzenie wymaga większego ekranu",
+  "create.phone.hint":
+    "Rysowanie i edycja nie są dostępne na telefonach. Otwórz ten projekt na tablecie lub komputerze, aby użyć Tworzenia.",
   "project.toHome": "Wróć do projektów",
 
   "save.saved": "Zapisano",

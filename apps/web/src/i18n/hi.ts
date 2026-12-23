@@ -284,6 +284,9 @@ export const hi: Messages = {
   "project.publicNote": "सार्वजनिक परियोजना। मानचित्र डेटा © OpenStreetMap योगदानकर्ता, ODbL।",
   "project.notFound": "प्रोजेक्ट नहीं मिला",
   "project.notFoundHint": "हो सकता है इसे हटा दिया गया हो, या अब आपके पास पहुँच न हो।",
+  "create.phone.title": "बनाएँ के लिए बड़ी स्क्रीन चाहिए",
+  "create.phone.hint":
+    "फ़ोन पर ड्रॉ करना और संपादन उपलब्ध नहीं है। बनाएँ का उपयोग करने के लिए यह प्रोजेक्ट टैबलेट या कंप्यूटर पर खोलें।",
   "project.toHome": "प्रोजेक्ट पर वापस जाएँ",
 
   "save.saved": "सहेजा गया",

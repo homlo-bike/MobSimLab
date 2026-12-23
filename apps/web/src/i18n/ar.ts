@@ -277,6 +277,9 @@ export const ar: Messages = {
   "project.publicNote": "مشروع عام. بيانات الخريطة © مساهمو OpenStreetMap، ‏ODbL.",
   "project.notFound": "المشروع غير موجود",
   "project.notFoundHint": "ربما تم حذفه، أو لم يعد لديك وصول إليه.",
+  "create.phone.title": "يحتاج «إنشاء» إلى شاشة أكبر",
+  "create.phone.hint":
+    "الرسم والتحرير غير متاحين على الهواتف. افتح هذا المشروع على جهاز لوحي أو حاسوب لاستخدام «إنشاء».",
   "project.toHome": "العودة إلى المشاريع",
 
   "save.saved": "تم الحفظ",

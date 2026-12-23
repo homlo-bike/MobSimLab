@@ -91,6 +91,7 @@ import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
 import { useHeldWhileHidden } from "../shell/usePageVisible";
+import { isPhone } from "../shell/coarsePointer";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
@@ -311,6 +312,9 @@ export function Workspace({
 
   const onMap = MAP_TABS.includes(tab);
   const editable = project ? can.edit(project) : false;
+  const [phone] = useState(isPhone);
+  // A Create link opened on a phone: the page says Create needs a larger screen, and has no side panel.
+  const createOnPhone = phone && tab === "create";
   // Version history: the panel, and an earlier railway version shown on the map.
   const [historyOpen, setHistoryOpen] = useState(false);
   const [previewed, setPreviewed] = useState<DrawingVersion | null>(null);
@@ -793,7 +797,8 @@ export function Workspace({
     return <Icon size={size} />;
   };
   // Story mode is the Sim Lab map's: the bar shows Sim Lab chosen.
-  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x));
+  // Phones never show Create: its editor engines need more memory than a phone browser gives a tab.
+  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x) && !(phone && x === "create"));
   const barTab = tab === "story" ? "simulator" : tab;
   const tabs = (
     <TopTabs
@@ -845,7 +850,7 @@ export function Workspace({
       onGoToPeer={goToPeer}
       onTour={() => setTouring(true)}
       menu={
-        hasPanel
+        hasPanel && !createOnPhone
           ? {
               label: tabLabel(pluginTab ? pluginTab.id : tab),
               shown: panelShown,
@@ -890,6 +895,21 @@ export function Workspace({
     () => Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
     [pluginLines],
   );
+
+  if (createOnPhone && !missing)
+    return (
+      <div className="flex h-full flex-col">
+        {top}
+        <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+          <h1 className="text-xl font-semibold">{t("create.phone.title")}</h1>
+          <p className="max-w-md text-slate-600">{t("create.phone.hint")}</p>
+          <button type="button" className="btn btn-pri" onClick={() => onTab("simulator")}>
+            {tabLabel("simulator")}
+          </button>
+        </main>
+        {bottomTabs}
+      </div>
+    );
 
   if (missing)
     return (

@@ -285,6 +285,9 @@ export const id: Messages = {
   "project.publicNote": "Proyek publik. Data peta © kontributor OpenStreetMap, ODbL.",
   "project.notFound": "Proyek tidak ditemukan",
   "project.notFoundHint": "Mungkin sudah dihapus, atau Anda tidak lagi memiliki akses.",
+  "create.phone.title": "Buat memerlukan layar yang lebih besar",
+  "create.phone.hint":
+    "Menggambar dan mengedit tidak tersedia di ponsel. Buka proyek ini di tablet atau komputer untuk menggunakan Buat.",
   "project.toHome": "Kembali ke proyek",
 
   "save.saved": "Tersimpan",
