@@ -105,17 +105,21 @@ const STOP_LAST = 2;
  * Purpose: whether a vehicle is in service at time `t`, and how late it is, from its stops (`st`): in service
  * from reaching the first stop of its first trip until leaving the first stop after its last trip. The delay is
  * that of its last departure, or, once the planned departure of the stop it is heading to or standing at has
- * passed, the time since then if that is more. Null without stops.
+ * passed, the time since then if that is more. A stop it has no times for while a later stop has been reached
+ * (missing from the stop log) does not count. Null without stops.
  */
 export function serviceAt(st: readonly number[] | undefined, t: number): VehicleAt["service"] {
   const n = st ? Math.floor(st.length / 4) : 0;
   if (!st || n === 0) return null;
   const start = st[1]!;
   if (start < 0 || t < start) return { in_service: false, delay_s: 0 };
+  let reached = -1;
+  for (let i = 0; i < n; i++) if (st[i * 4 + 1]! >= 0 && st[i * 4 + 1]! <= t) reached = i;
   let delay = 0;
   for (let i = 0; i < n; i++) {
     const planned = st[i * 4]!;
     const left = st[i * 4 + 2]!;
+    if (left < 0 && st[i * 4 + 1]! < 0 && i < reached) continue;
     if (left >= 0 && left <= t) {
       if (st[i * 4 + 3] === STOP_LAST) return { in_service: false, delay_s: 0 };
       delay = left - planned;
