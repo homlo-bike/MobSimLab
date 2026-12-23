@@ -69,7 +69,9 @@ const PINNED: Record<string, Record<string, number>> = {
   // were run by 71 m units taken out as 179 m intercity trains (Webtop retest 2026-12-10).
   // IC1c 5 → 10 (Dec 2026): the CAF Class 195/1 that runs R1, R3 and S1 got its standing places (capacity 204 → 268),
   // so its planned load and mass grew, and the planner now publishes 10 IC1c trips with no change to the drawing.
-  "Syria N1": { IC1a: 8, R1: 17, R3: 22, S1: 57, IC1b: 6, IC1c: 10 },
+  // R1 17 → 16, R3 22 → 21, S1 57 → 59, IC1b 6 → 5, IC1c 10 → 8 (Dec 2026, B092 retest): the planner's repair step
+  // now tries every line that runs short each round and keeps the best day it finds, 117 trips in all where it ran 116.
+  "Syria N1": { IC1a: 8, R1: 16, R3: 21, S1: 59, IC1b: 5, IC1c: 8 },
 };
 
 /** A small edit: what it is, and the railway it gives. */
@@ -118,7 +120,7 @@ const KNOWN_NOT_RUNNING: Record<string, string> = {};
  */
 const KNOWN_OPEN: Record<string, string> = {
   "Syria N1: Al Kiswah moved -25 m along its platforms":
-    "B092: the day goes from 124 to 103 trips; R1 Damascus Qadam – Daraa from 19 to 8 and IC1a from 14 to 7.",
+    "B092: the day goes from 117 to 96 trips; R1 Damascus Qadam – Daraa from 16 to 11 and R3 from 21 to 14.",
 };
 
 beforeAll(async () => {
