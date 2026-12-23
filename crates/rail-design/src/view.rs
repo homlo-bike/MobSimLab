@@ -1463,13 +1463,22 @@ fn parts(dz: &Design, cache: &mut ViewCache, checks_only: bool) -> ViewParts {
         })
         .collect();
 
+    let drawn_switches: std::collections::HashMap<u32, &crate::model::Switch> =
+        dz.network.switches.iter().map(|w| (w.id, w)).collect();
     let switches: Vec<Value> = dz
         .switches
         .iter()
         .map(|s| {
-            json!({"id": s.id, "track": s.track, "label": s.label, "element": s.element, "kind": s.kind, "length_m": s.s1 - s.s0,
+            let mut v = json!({"id": s.id, "track": s.track, "label": s.label, "element": s.element, "kind": s.kind, "length_m": s.s1 - s.s0,
                    "diverging_speed_kmh": s.turnout.diverging_kmh, "crossing_ratio_n": s.turnout.n, "radius_m": s.turnout.radius,
-                   "s0": s.s0, "s1": s.s1})
+                   "s0": s.s0, "s1": s.s1});
+            // The pin a save gives the switch: where it was built, local m, with its chainage (`SwitchPin`).
+            let drawn = drawn_switches.get(&s.id).filter(|w| w.kind != crate::model::SwitchKind::Merge);
+            if let (Some(w), Some(g)) = (drawn, dz.track(s.track)) {
+                let p = crate::geom::at_s(&g.centre, w.s).p;
+                v["pin"] = json!({"x": p.x, "y": p.y, "s": w.s});
+            }
+            v
         })
         .collect();
 

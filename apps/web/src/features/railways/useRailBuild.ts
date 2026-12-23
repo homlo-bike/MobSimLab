@@ -93,6 +93,7 @@ export function useRailBuild({
   initial,
   resumed,
   onTopologyChange,
+  onFullBuild,
 }: {
   map: MapLibreMap | null;
   engine: MutableRefObject<RailEditorEngine | null>;
@@ -111,6 +112,8 @@ export function useRailBuild({
   initial: Network | null;
   resumed: MutableRefObject<boolean>;
   onTopologyChange: ((topology: unknown) => void) | undefined;
+  /** Called with each full build of the drawing (no track being drawn) and the drawing it was built from. */
+  onFullBuild?: (doc: Network, view: RailView) => void;
 }) {
   const { t } = useI18n();
   // The engine builds away from the page and answers later: the view is of the last build that came back,
@@ -122,6 +125,8 @@ export function useRailBuild({
   const builds = useRef(0);
   // The last full build's view: a quick build shows its checks until the next full one.
   const fullView = useRef<RailView | null>(null);
+  const fullBuilt = useRef(onFullBuild);
+  fullBuilt.current = onFullBuild;
   useEffect(() => {
     const e = engine.current;
     if (!ready || !shown || !e) return;
@@ -134,7 +139,10 @@ export function useRailBuild({
     const shownFull = (v: RailView) => {
       setError(null);
       setView(v.quick ? withChecksOf(v, fullView.current) : v);
-      if (!v.quick) fullView.current = v;
+      if (!v.quick) {
+        fullView.current = v;
+        if (shown.draftId === null) fullBuilt.current?.(shown.doc, v);
+      }
     };
     // The pause before the full build, cleared when the quick build already brought the checks.
     const pause: { t?: ReturnType<typeof setTimeout> } = {};

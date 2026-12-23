@@ -216,6 +216,19 @@ export interface Switch {
   osm_three_way?: boolean;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
+  /**
+   * Where the switch start lies on the map, local m, with the chainage `s` it had there: the engine puts the switch
+   * at the point of its track nearest the pin, so a change to the track's curves does not move it along the track
+   * (`crates/rail-design` `SwitchPin`). It holds only while `s` is the one it was taken with.
+   */
+  pin?: SwitchPin | null;
+}
+
+/** Where a switch start lies on the map, local m, with the chainage it had there (`Switch.pin`). */
+export interface SwitchPin {
+  x: number;
+  y: number;
+  s: number;
 }
 
 export type SignalKind = "main" | "block" | "shunting" | "distant" | "speed" | "speed_warning";
@@ -733,6 +746,8 @@ export interface SwitchView {
   track: number;
   s0: number;
   s1: number;
+  /** The pin a save gives the switch: where it was built, with its chainage; absent for a merge. */
+  pin?: SwitchPin;
 }
 
 export interface TurnoutOption {

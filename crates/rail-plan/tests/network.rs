@@ -78,6 +78,7 @@ fn crossover(id: u32, track: u32, s: f64) -> Switch {
         side: 1,
         direction: 1,
         flip: false,
+        pin: None,
     }
 }
 

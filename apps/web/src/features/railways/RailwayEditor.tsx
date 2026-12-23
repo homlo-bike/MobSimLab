@@ -32,6 +32,7 @@ import type {
   LonLat,
   Network,
   RailEngineLoader,
+  RailView,
   SwitchChoice,
   Level,
 } from "./types";
@@ -61,6 +62,7 @@ import { useRailTakeover } from "./useRailTakeover";
 import { useRailMapLayers } from "./useRailMapLayers";
 import { useRailPicking } from "./useRailPicking";
 import { useRailPublish } from "./useRailPublish";
+import { pinSwitches } from "./switchPins";
 import { useRailBuild, useRailEngine } from "./useRailBuild";
 import { useRailDrawing, useRailDrawingSaves } from "./useRailDrawing";
 import { useRailTools, useToolInHand } from "./useRailTools";
@@ -248,7 +250,7 @@ export function RailwayEditor({
     tiles: loadedTiles,
   });
 
-  const { holding, released, hold } = useRailDrawingSaves({
+  const { holding, released, hold, keepQuiet } = useRailDrawingSaves({
     map,
     doc,
     draft,
@@ -296,6 +298,22 @@ export function RailwayEditor({
     return { doc: { ...withTrains, tracks: [...doc.tracks, { ...draft, end }] }, draftId: draft.id };
   }, [doc, withTrains, draft, cursor]);
 
+  // Each switch pinned where the full build put it, so that a later change to its track's curves leaves it there
+  // (switchPins.ts); only when the build is of the drawing as it stands, and saved with the next change.
+  const pinBuilt = useCallback(
+    (built: Network, v: RailView) => {
+      const now = latestRef.current?.doc;
+      if (!now || latestRef.current?.draft || holding.current) return;
+      if (built.switches !== now.switches || built.tracks !== now.tracks || built.stations !== now.stations)
+        return;
+      const pinned = pinSwitches(now, v);
+      if (pinned === now) return;
+      setDoc(pinned);
+      // What `setDoc` keeps (it may give the ids anew) is what is not saved for this alone.
+      if (latestRef.current?.doc) keepQuiet(latestRef.current.doc);
+    },
+    [latestRef, holding, keepQuiet, setDoc],
+  );
   const { view, checking, lastView, drawnView, loadAllTerrain } = useRailBuild({
     map,
     engine,
@@ -314,6 +332,7 @@ export function RailwayEditor({
     initial,
     resumed,
     onTopologyChange,
+    onFullBuild: pinBuilt,
   });
 
   const { published, publication, linesStale, networkIssues, networkCheck, publish } = useRailPublish({
