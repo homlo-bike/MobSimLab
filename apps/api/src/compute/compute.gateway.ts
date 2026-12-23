@@ -219,33 +219,52 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       pending: 0,
       active: Date.now(),
     });
+    if (this.working() < this.limits.slots && !this.queue.length) this.start(socket, id);
+    else this.enqueue(socket, id);
+  }
+
+  /**
+   * Purpose: put a page's engine in line for a slot: a new one, or a running one its page woke (`message`).
+   * Output: false when the person already has {@link MAX_QUEUED_PER_USER} engines waiting; the engine is then
+   * ended and the page told the server is busy.
+   */
+  private enqueue(socket: Socket, id: string): boolean {
+    const data = socket.data as ComputeData;
+    const e = data.engines.get(id);
+    if (!e) return false;
     const busy = this.working();
-    if (busy < this.limits.slots && !this.queue.length) this.start(socket, id);
-    else if (
+    if (
       this.queue.filter((q) => (q.socket.data as ComputeData).userId === data.userId).length >=
       MAX_QUEUED_PER_USER
     ) {
-      data.engines.delete(id);
-      socket.emit("fail", {
+      this.end(
+        socket,
         id,
-        message: `the server is busy and ${MAX_QUEUED_PER_USER} of your calculations already wait; try again later`,
-      });
-    } else {
-      this.queue.push({ socket, id });
-      this.watchQueue();
-      this.log.info(`engine ${worker} waits for a free slot (${busy} of ${this.limits.slots} busy)`, {
-        module: "compute",
-        userId: data.userId,
-        channel: id,
-      });
+        `the server is busy and ${MAX_QUEUED_PER_USER} of your calculations already wait; try again later`,
+      );
+      return false;
     }
+    this.queue.push({ socket, id });
+    this.watchQueue();
+    this.log.info(
+      `engine ${e.worker} waits for a free slot${e.thread ? " to go on" : ""} (${busy} of ${this.limits.slots} busy)`,
+      { module: "compute", userId: data.userId, channel: id },
+    );
+    return true;
   }
 
-  /** Purpose: run a page's engine in a thread now, with the messages it got while it waited. */
+  /**
+   * Purpose: run a page's engine in a thread now, with the messages it got while it waited. An engine whose thread
+   * already runs (it waited to be woken, see `message`) gets its messages now.
+   */
   private start(socket: Socket, id: string): void {
     const data = socket.data as ComputeData;
     const e = data.engines.get(id);
-    if (!e || e.thread) return;
+    if (!e) return;
+    if (e.thread) {
+      this.wake(e);
+      return;
+    }
     try {
       e.thread = startEngineThread(
         e.worker,
@@ -278,11 +297,26 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     }
   }
 
+  /** Purpose: send a woken engine the messages its page sent while it waited for a slot. */
+  private wake(e: Running): void {
+    if (!e.thread) return;
+    e.active = Date.now();
+    for (const m of e.waiting.splice(0)) {
+      e.pending++;
+      e.thread.send(m);
+    }
+  }
+
+  /** Purpose: whether an engine is working now: a question of its page is unanswered or it talked this recently. */
+  private isWorking(e: Running, now = Date.now()): boolean {
+    return e.pending > 0 || now - e.active < this.activeMs;
+  }
+
   /** Purpose: how many engines are working now: one has a question unanswered or a message this recently. */
   private working(): number {
     const now = Date.now();
     let n = 0;
-    for (const e of this.threads) if (e.pending > 0 || now - e.active < this.activeMs) n++;
+    for (const e of this.threads) if (this.isWorking(e, now)) n++;
     return n;
   }
 
@@ -310,25 +344,40 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     const data = socket.data as ComputeData;
     const b = msgBody.safeParse(raw);
     if (!b.success) return;
-    const e = data.engines.get(b.data.id);
+    const id = b.data.id;
+    const e = data.engines.get(id);
     if (!e) {
-      socket.emit("fail", { id: b.data.id, message: "the calculation was stopped on the server" });
+      socket.emit("fail", { id, message: "the calculation was stopped on the server" });
       return;
     }
-    if (!e.thread) {
+    // An engine that is not working holds no slot (B110), so a new question wakes it only when a slot is free and
+    // no engine waits for one; otherwise it waits its turn as a new engine does. Woken without a slot, 4 to 6
+    // engines worked at once where 3 may (Syria, 22 Dec: "4 of 3 busy" 343 times in a day).
+    let queued = this.queue.some((q) => q.socket === socket && q.id === id);
+    if (
+      e.thread &&
+      !queued &&
+      !this.isWorking(e) &&
+      (this.queue.length > 0 || this.working() >= this.limits.slots)
+    ) {
+      if (!this.enqueue(socket, id)) return;
+      queued = true;
+    }
+    if (!e.thread || queued) {
       if (e.waiting.length >= MAX_WAITING_MESSAGES) {
-        this.end(
-          socket,
-          b.data.id,
-          "too many messages were sent while the calculation waited for the server",
-        );
+        this.end(socket, id, "too many messages were sent while the calculation waited for the server");
         return;
       }
       e.waiting.push(b.data.data);
+      // A running engine that waits to be woken is not idle: its page asked something.
+      if (e.thread) {
+        if (e.idle) clearTimeout(e.idle);
+        e.idle = this.idle(socket, id);
+      }
       return;
     }
     if (e.idle) clearTimeout(e.idle);
-    e.idle = this.idle(socket, b.data.id);
+    e.idle = this.idle(socket, id);
     e.pending++;
     e.active = Date.now();
     e.thread.send(b.data.data);
@@ -354,10 +403,10 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     if (e.thread) {
       e.thread.end();
       this.threads.delete(e);
-    } else {
-      const k = this.queue.findIndex((q) => q.socket === socket && q.id === id);
-      if (k >= 0) this.queue.splice(k, 1);
     }
+    // A running engine may wait in line too, to be woken (`message`).
+    const k = this.queue.findIndex((q) => q.socket === socket && q.id === id);
+    if (k >= 0) this.queue.splice(k, 1);
     this.startWaiting();
     const ms = Date.now() - e.started;
     if (why) {

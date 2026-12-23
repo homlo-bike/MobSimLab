@@ -90,6 +90,7 @@ import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
 import { chapterFrom, viewOf, withoutView } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
+import { useHeldWhileHidden } from "../shell/usePageVisible";
 import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
@@ -419,6 +420,10 @@ export function Workspace({
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
+  // The railway the map's backdrop layers (network, pinned layers, helpers, fleet homes) are built from: held while
+  // this page is in the background, so a tab left open there does not build it on the server again for each save
+  // made in another tab, only once for the latest when it is shown again (useHeldWhileHidden).
+  const backdropRailway = useHeldWhileHidden(railway);
   // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
   // planner rides and the shape the noise map needs.
   // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
@@ -605,7 +610,7 @@ export function Workspace({
   // The project's things drawn on every map tab, as the person's map layer list (Map layers) switches them.
   const pinContent = useMemo<ProjectContent>(
     () => ({
-      railway,
+      railway: backdropRailway,
       railPaths: (railLines as { line_paths?: LinePaths } | null)?.line_paths ?? null,
       streetLines: savedStreet,
       pluginLines: pluginSaved,
@@ -615,7 +620,17 @@ export function Workspace({
       depots: depotsDoc?.depots ?? NO_DEPOTS,
       comments: !!commentsApi,
     }),
-    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc, commentsApi],
+    [
+      backdropRailway,
+      railLines,
+      savedStreet,
+      pluginSaved,
+      setups,
+      junctionSetups,
+      regions,
+      depotsDoc,
+      commentsApi,
+    ],
   );
   // The story map (#290): its chapters, the one open, presenting it, and the layer list the map shows
   // (useStoryMap.ts).
@@ -1072,7 +1087,7 @@ export function Workspace({
                 streetLines={savedStreet}
                 fleet={fleetRaw ? fleet : null}
                 prefs={preferences?.values}
-                railway={railway}
+                railway={backdropRailway}
                 onOpenDepots={
                   editable
                     ? () => {
@@ -1100,7 +1115,7 @@ export function Workspace({
                 map={map}
                 buildings={isOn(stack, "helper:buildings")}
                 streets={isOn(stack, "helper:streets")}
-                railway={railway}
+                railway={backdropRailway}
                 streetLines={savedStreet}
                 colors={helperColors}
                 checkBuildings={checkBuildings}
@@ -1137,7 +1152,7 @@ export function Workspace({
                     ? (lineKey ?? chosen)
                     : null
                 }
-                railway={railway}
+                railway={backdropRailway}
                 // The line open in the street tool draws its own stops (its handles).
                 streetLines={
                   tab === "create" && editable && chosen === "street" && editedStreet !== null
