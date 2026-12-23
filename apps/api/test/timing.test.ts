@@ -123,6 +123,26 @@ describe("timing (performance plan, Step 0)", () => {
     setTimingLogger(null);
   });
 
+  it("names the request that blocked the thread although it ended before the block was noticed", () => {
+    const lines = capture();
+    // A handler that blocks answers first: its end runs before the watch's timer fires and reports the block.
+    const start = performance.now();
+    const end = begin("GET /api/projects/:id/terrain-tiles");
+    end();
+    noteBlock(start, start + BLOCK_REPORT_MS + 10);
+    const ctx = (lines.at(-1) as unknown as { context: { underWay: { label: string; ended?: boolean }[] } })
+      .context;
+    expect(ctx.underWay).toContainEqual(
+      expect.objectContaining({ label: "GET /api/projects/:id/terrain-tiles", ended: true }),
+    );
+    // What ended before the block began is not named.
+    const lines2 = capture();
+    noteBlock(performance.now() + 1, performance.now() + BLOCK_REPORT_MS + 20);
+    const ctx2 = (lines2.at(-1) as unknown as { context: { underWay: { label: string }[] } }).context;
+    expect(ctx2.underWay.map((a) => a.label)).not.toContain("GET /api/projects/:id/terrain-tiles");
+    setTimingLogger(null);
+  });
+
   it("says how much of a slow query was the wait for the API's blocked thread", () => {
     const lines = capture();
     watchEventLoop(false); // forgets the blocks of earlier tests

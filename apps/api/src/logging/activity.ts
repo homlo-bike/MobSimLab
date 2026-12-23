@@ -15,22 +15,52 @@ const active = new Map<number, Activity>();
 let nextId = 0;
 
 /**
+ * What ended in the last few seconds, oldest first. A request or tool call that blocks the thread usually ends
+ * before the block is noticed (the watch's timer fires only after it), so the block's report reads these too.
+ */
+const ended: { label: string; since: number; end: number }[] = [];
+const ENDED_KEPT_MS = 10_000;
+const ENDED_KEPT = 200;
+
+/**
  * Purpose: note that something starts, such as "GET /api/projects/:id" or "population import <id>".
  * Output: the function that notes its end; calling it again does nothing.
  */
 export function begin(label: string): () => void {
   const id = nextId++;
   active.set(id, { label, since: performance.now() });
-  return () => void active.delete(id);
+  return () => {
+    const a = active.get(id);
+    if (!a) return;
+    active.delete(id);
+    const end = performance.now();
+    ended.push({ ...a, end });
+    while (ended.length > ENDED_KEPT || (ended.length && ended[0]!.end < end - ENDED_KEPT_MS)) ended.shift();
+  };
 }
 
-/** Purpose: what is under way now, the longest-running first, at most `limit`, with how long each has run (ms). */
-export function underWay(limit = 10): { label: string; forMs: number }[] {
+/**
+ * Purpose: what is under way now, the longest-running first, at most `limit`, with how long each has run (ms).
+ * With `since` (a performance.now() time), also what ended at or after it, marked `ended: true`: what was under
+ * way during a block that is over now.
+ */
+export function underWay(limit = 10, since?: number): { label: string; forMs: number; ended?: true }[] {
   const now = performance.now();
-  return [...active.values()]
+  const running = [...active.values()].map((a) => ({ label: a.label, since: a.since, forMs: now - a.since }));
+  const done =
+    since === undefined
+      ? []
+      : ended
+          .filter((a) => a.end >= since)
+          .map((a) => ({ label: a.label, since: a.since, forMs: a.end - a.since, ended: true as const }));
+  return [...done, ...running]
     .sort((a, b) => a.since - b.since)
     .slice(0, limit)
-    .map((a) => ({ label: a.label, forMs: Math.round(now - a.since) }));
+    .map(({ label, forMs, ...a }) => ({
+      label,
+      forMs: Math.round(forMs),
+      ...("ended" in a ? { ended: true } : {}),
+    }));
 }
 
 /** Purpose: how many things are under way now. */

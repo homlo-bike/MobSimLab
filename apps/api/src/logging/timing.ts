@@ -256,7 +256,8 @@ export function noteBlock(start: number, end: number): void {
     logger.log("warn", `the API's thread was blocked for ${round(ms)} ms`, {
       module: "timing",
       blockedMs: round(ms),
-      underWay: underWay(),
+      // What ran during the block, including what ended since: the work that blocked usually ends first.
+      underWay: underWay(10, start),
       underWayCount: underWayCount(),
     });
 }
