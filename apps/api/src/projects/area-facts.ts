@@ -6,6 +6,7 @@ import { NagerClient } from "../gateway/nager.client";
 import { OpenMeteoClient } from "../gateway/openmeteo.client";
 import { factKey, ProjectDataCache } from "./data-cache";
 import { type Bbox, projectArea } from "./project-area";
+import { inBackground } from "../logging/activity";
 
 /** A country of the project area with the share of the area's sample points in it. */
 export interface AreaCountry {
@@ -138,7 +139,7 @@ export class AreaFactsService {
     if (this.tried.size > 10_000) this.tried.clear();
     this.tried.set(projectId, Date.now());
     this.running.add(projectId);
-    this.lookUpNow(projectId)
+    inBackground(`area facts ${projectId}`, () => this.lookUpNow(projectId))
       .catch((e: unknown) => this.log.warn(`Project ${projectId}: ${(e as Error).message}`))
       .finally(() => this.running.delete(projectId));
   }

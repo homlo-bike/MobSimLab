@@ -2,13 +2,20 @@ import { describe, expect, it } from "vitest";
 import Transport from "winston-transport";
 import type { LogEvent } from "kysely";
 import { createLogger, LOG_LINE, type LogLine } from "../src/logging/logger";
+import { begin, inBackground, underWay } from "../src/logging/activity";
+import { outsideRequest, requestLogContext } from "../src/logging/context";
 import {
+  blockedDuring,
+  BLOCK_REPORT_MS,
+  noteBlock,
   onQuery,
+  requestTiming,
   recordRequest,
   routeKey,
   setTimingLogger,
   SLOW_QUERY_MS,
   takeRouteSummary,
+  watchEventLoop,
   writeRouteSummary,
 } from "../src/logging/timing";
 
@@ -91,5 +98,67 @@ describe("timing (performance plan, Step 0)", () => {
       context: { routes: [{ route: "GET /api/x", count: 1 }] },
     });
     setTimingLogger(null);
+  });
+
+  it("names what was under way when the API's thread was blocked, and keeps short stalls quiet (23 Dec)", () => {
+    const lines = capture();
+    const endImport = begin("population import L1");
+    const endTool = begin("MCP tool get_project (agent)");
+    const now = performance.now();
+    noteBlock(now - 50, now);
+    noteBlock(now - 500, now);
+    expect(lines).toHaveLength(0);
+    noteBlock(now - BLOCK_REPORT_MS - 10, now);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatchObject({ level: "WARN", module: "timing" });
+    const ctx = (lines[0] as unknown as { context: { underWay: { label: string }[] } }).context;
+    expect(ctx.underWay.map((a) => a.label)).toEqual([
+      "population import L1",
+      "MCP tool get_project (agent)",
+    ]);
+    endImport();
+    endTool();
+    endTool();
+    expect(underWay().map((a) => a.label)).not.toContain("population import L1");
+    setTimingLogger(null);
+  });
+
+  it("says how much of a slow query was the wait for the API's blocked thread", () => {
+    const lines = capture();
+    watchEventLoop(false); // forgets the blocks of earlier tests
+    const now = performance.now();
+    noteBlock(now - 3_000, now - 1_000);
+    expect(blockedDuring(now - 2_500, now)).toBeCloseTo(1_500, 0);
+    expect(blockedDuring(now - 900, now)).toBe(0);
+    lines.length = 0; // the block's own line
+    onQuery(query("select 2", 2_500));
+    expect(lines).toHaveLength(1);
+    expect(lines[0]!.message).toMatch(
+      /slow database query: 2500 ms, of which the API's thread was blocked for 1[45]\d\d/,
+    );
+    expect(
+      (lines[0] as unknown as { context: { apiBlockedMs: number } }).context.apiBlockedMs,
+    ).toBeGreaterThan(1_400);
+    setTimingLogger(null);
+  });
+
+  it("does not count a background job's queries as the request's that started it", async () => {
+    let inside: ReturnType<typeof requestTiming>;
+    let job!: Promise<void>;
+    await new Promise<void>((done) =>
+      requestLogContext({} as never, {} as never, () => {
+        inside = requestTiming();
+        onQuery(query("select 3", 1));
+        job = inBackground("count", async () => {
+          await new Promise((r) => setTimeout(r, 1));
+          onQuery(query("select 4", 1));
+          onQuery(query("select 5", 1));
+        });
+        done();
+      }),
+    );
+    await job;
+    expect(inside!.dbQueries).toBe(1);
+    expect(outsideRequest(() => requestTiming())).toBeUndefined();
   });
 });
