@@ -173,6 +173,55 @@ describe("track editing", () => {
     });
   });
 
+  it("keeps what lies past a station dropped on a track where it was: switches, bridges, single track (Syria test)", () => {
+    // A switch and a bridge 300 m past, and a single-track stretch 400 m past, where the station goes, on the straight.
+    const base: Network = {
+      ...line(),
+      tracks: [
+        {
+          ...line().tracks[0]!,
+          structures: [{ from_m: 950, to_m: 1050, kind: "bridge" }],
+          single: [[1100, 1200]],
+        },
+      ],
+      switches: [
+        {
+          id: 9,
+          kind: "turnout",
+          track: 1,
+          s: 1000,
+          element: "db-ew-300-1-9",
+          side: 1,
+          direction: 1,
+          flip: false,
+        },
+      ],
+    };
+    const v = e.build(base, null)!;
+    const before = v.switches.find((w) => w.id === 9)!;
+    const [doc, id] = addStation(base, [700, 4], {
+      level: "street",
+      sides: 0,
+      islands: 1,
+      platformLength: 120,
+    });
+    const r = stationOnTrack(doc, editViewOf(v), id, 1, 700, local);
+    if ("error" in r) throw new Error(r.error);
+    const reach = 60 + v.params.track_beyond_platform_m;
+    const b = r.doc.tracks.find((t) => t.id === r.ids[1])!;
+    // The second track begins at the station's far end, so all of it is measured from there.
+    expect(r.doc.switches[0]).toMatchObject({ track: b.id });
+    expect(r.doc.switches[0]!.s).toBeCloseTo(1000 - 700 - reach, 6);
+    expect(b.structures).toEqual([{ from_m: 950 - 700 - reach, to_m: 1050 - 700 - reach, kind: "bridge" }]);
+    expect(b.single).toEqual([[1100 - 700 - reach, 1200 - 700 - reach]]);
+    // Built, the switch is where it was along the line (the track runs along x from 0).
+    const after = e.build(r.doc, null)!;
+    const moved = after.switches.find((w) => w.id === 9)!;
+    expect(moved.track).toBe(b.id);
+    const startX = local(after.tracks.find((t) => t.id === b.id)!.centre[0]!)[0];
+    expect(startX + moved.s0).toBeCloseTo(before.s0, 0);
+  });
+
   it("puts a station dropped on a curve onto it, following the curve and keeping the rest of it (Homlo)", () => {
     // The mode's transitions, and the planner's own: longer, shorter, none.
     const cases = [
