@@ -49,6 +49,7 @@ import {
 import { type NightBand, validNight } from "../features/street-lines/serviceBands";
 import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
 import { freeTrackEnds, joinAtFreeEnds } from "../features/railways/trackEnds";
+import { editViewOf, stationOnTrack, trackHeadingDeg } from "../features/railways/trackEdit";
 import {
   mergeAtFreeEnds,
   mergeLengthM,
@@ -491,6 +492,9 @@ export async function railwayExisting(
 /** Most findings given back. */
 export const MAX_FINDINGS = 60;
 
+/** A new station this close to a drawn track goes on it, m: as near as a switch's point must be (add_switch). */
+export const STATION_ON_TRACK_M = 30;
+
 /** Purpose: whether the findings list a build's issue (accepted ones and passes are left out). */
 const listed = (i: RailView["issues"][number]) => !i.accepted && i.severity !== "ok";
 
@@ -866,6 +870,28 @@ export async function railwayChange(
         doc = update(d, "stations", id, (s) => setProps(s, pickKeys(ask, STATION_KEYS) as Partial<Station>));
         made = id;
         checkPlatforms(id);
+        // On a drawn track: on its line, turned along it, and the track runs through it, as a station dropped on a
+        // track in the editor (B059 / O53). Without this an agent's station stayed at 0° beside the track and took
+        // a second save to turn (Syria, 23 Dec 2026). Where it cannot go on the track (too near its end, in a
+        // switch), it is at least turned along it, unless the agent gave rotation_deg.
+        const hit = e.nearestTrack(ask.lonlat, STATION_ON_TRACK_M);
+        if (hit && doc.tracks.some((t) => t.id === hit.track)) {
+          const ev = editViewOf(view);
+          // The track gives the station its direction and curve: a radius asked for is the track's there.
+          const plain = update(doc, "stations", id, (s) => {
+            const out = { ...s };
+            delete out.curve_radius_m;
+            return out;
+          });
+          const r = stationOnTrack(plain, ev, id, hit.track, hit.s, local);
+          if ("doc" in r) {
+            doc = r.doc;
+            madeIds = r.ids;
+          } else if (ask.rotation_deg === undefined) {
+            const heading = trackHeadingDeg(ev, hit.track, hit.s, local);
+            if (heading !== null) doc = update(doc, "stations", id, (s) => ({ ...s, rotation_deg: heading }));
+          }
+        }
         break;
       }
       case "change_station": {

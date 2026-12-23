@@ -2402,7 +2402,7 @@
     {
       "name": "add_rail_station",
       "title": "Add rail station",
-      "description": "Add a station to a project's railway, as the railway tool's Station tool does: placed at a map point, an island platform by default, the design's platform length, at street level. Set rotation_deg so the platforms follow the line. Then join it with add_rail_track. On a project without a railway, network_mode sets the railway's mode (default metro). Owners and Editors; saves the railway as a new version.",
+      "description": "Add a station to a project's railway, as the railway tool's Station tool does: placed at a map point, an island platform by default, the design's platform length, at street level. A point within 30 m of a drawn track puts it on the track, as dropping it there does: turned along the track (and its curve), the track running through it, made_ids the two tracks it was split into; where it cannot go on the track (near its end, in a switch) it is placed as asked but turned along the track unless rotation_deg is given. Elsewhere set rotation_deg so the platforms follow the line, then join it with add_rail_track. On a project without a railway, network_mode sets the railway's mode (default metro). Owners and Editors; saves the railway as a new version.",
       "inputSchema": {
         "type": "object",
         "properties": {
