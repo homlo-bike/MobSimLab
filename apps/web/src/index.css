@@ -661,6 +661,9 @@ html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
     position: absolute;
     top: 0;
     right: 100%;
+    /* As wide as its longest row: placed beside the narrow corner, it would otherwise shrink each group to one
+       button's width and stack the buttons in a column down over the map's credits. */
+    width: max-content;
     clear: none;
     float: none;
     /* The rows end at the bottom of the map too. A finger scrolls them on the buttons; the space beside the

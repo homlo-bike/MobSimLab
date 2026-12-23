@@ -97,7 +97,9 @@ export function useCreateTools({
   // The line as it was when it opened (null: a new line), so Cancel can put it back or Discard remove it.
   const [streetBefore, setStreetBefore] = useState<SavedStreetLine | null>(null);
   const switchStreet = (i: number | null) => {
-    setStreetBefore(i !== null && i >= 0 ? (savedStreet[i] ?? null) : null);
+    // Opened again while open (its comment clicked): the line keeps the starting point Cancel goes back to.
+    if (i === null || i !== editedStreet)
+      setStreetBefore(i !== null && i >= 0 ? (savedStreet[i] ?? null) : null);
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
     // A line the planner opens brings the map onto it once; opened again on a tab or tool switch, it keeps

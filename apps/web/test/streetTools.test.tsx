@@ -103,6 +103,8 @@ describe("Done and Cancel of a street line", () => {
     act(() => hook.result.current.saveStreet(line("B renamed", "b")));
     hook.rerender();
     expect(lines()[1]!.name).toBe("B renamed");
+    // Opened again while open (a click on its comment): Cancel still goes back to how it opened.
+    act(() => hook.result.current.switchStreet(1));
     act(() => hook.result.current.cancelStreet());
     expect(lines().map((l) => l.name)).toEqual(["A", "B"]);
     expect(hook.result.current.editedStreet).toBeNull();
