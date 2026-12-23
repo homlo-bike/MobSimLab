@@ -176,6 +176,8 @@ describe("heights for many points", () => {
     const reader = new GeodataReader(db, { onChange: () => {} } as never);
     const points: [number, number][] = [];
     for (let i = 0; i < 100_000; i++) points.push([36.0 + (i % 1200) / 3600, 35.4 - ((i * 13) % 900) / 3600]);
+    // Tiles read once first, so the timer cannot run while a tile is read: only the slices can let it.
+    await reader.heights("p1", points);
     let ticks = 0;
     const timer = setInterval(() => ticks++, 0);
     try {

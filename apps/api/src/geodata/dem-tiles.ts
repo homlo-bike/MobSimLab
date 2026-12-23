@@ -1,8 +1,8 @@
 import { promisify } from "node:util";
 import { deflateSync, inflate, inflateSync } from "node:zlib";
+import type { DemWindow } from "../gateway/copernicus-dem.client";
 
 const inflateAsync = promisify(inflate);
-import type { DemWindow } from "../gateway/copernicus-dem.client";
 
 /**
  * Elevation grids stored per project (06-gis §4, db/migrations/0017): a grid is cut into tiles of at most
