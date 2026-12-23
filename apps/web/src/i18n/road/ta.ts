@@ -285,14 +285,17 @@ export const roadTa = {
     "ஒவ்வொரு தெருவும் ரயில் கருவி கிராசிங்கிற்கு கருதும் அளவு மூடப்படுகிறது (உச்ச நேரத்திலும் வெளியிலும் மணிக்கு ரயில்கள்), ரயில்கள் சம இடைவெளியில்.",
   "road.levelCrossings.unnamed": "லெவல் கிராசிங்",
   "road.tramLines": "தெரு டிராம்கள்",
-  "road.tramLines.trams": "{n} டிராம்கள்",
+  "road.tramLines.trams.one": "{count} டிராம்",
+  "road.tramLines.trams.other": "{count} டிராம்கள்",
   "road.tramLines.onTime": "{on}% சரியான நேரம்",
-  "road.tramLines.late": "{late} வி. தாமதம்",
-  "road.tramLines.signals": "சிக்னலில் {signals} வி.",
-  "road.tramLines.traffic": "போக்குவரத்தில் {traffic} வி.",
-  "road.tramLines.conflicts": "{n} மோதல் அபாயங்கள்",
+  "road.tramLines.late": "{late} தாமதம்",
+  "road.tramLines.signals": "சிக்னலில் {signals}",
+  "road.tramLines.traffic": "போக்குவரத்தில் {traffic}",
+  "road.tramLines.conflicts.one": "{count} மோதல்",
+  "road.tramLines.conflicts.other": "{count} மோதல்கள்",
   "road.tramLines.note":
     "தெருக்களில் மட்டும், அறிக்கை காலத்தில்; இழந்த நேரம் ஒரு டிராமுக்கு. சரியான நேரம்: திட்டத்திற்குப் பின் அதிகபட்சம் 2 நிமிடத்தில் நிறுத்தத்தை விட்டது.",
+  "road.tramLines.legend": "தெரு டிராம்",
   "road.note.levelCrossings":
     "லெவல் கிராசிங்குகள்: ரயில்கள் தெருவை மூடும் {n} இடங்கள், {skipped} விடப்பட்டன (ஓட்டத்தின் தெருவில் இல்லை).",
   "road.note.trams":

@@ -277,14 +277,17 @@ export const roadTe = {
     "ప్రతి వీధి రైల్వే సాధనం క్రాసింగ్‌కు అనుకునే అన్ని సార్లు మూసివేయబడుతుంది (పీక్‌లో, బయట గంటకు రైళ్లు), రైళ్లు సమాన వ్యవధిలో.",
   "road.levelCrossings.unnamed": "లెవెల్ క్రాసింగ్",
   "road.tramLines": "వీధి ట్రామ్‌లు",
-  "road.tramLines.trams": "{n} ట్రామ్‌లు",
+  "road.tramLines.trams.one": "{count} ట్రామ్",
+  "road.tramLines.trams.other": "{count} ట్రామ్‌లు",
   "road.tramLines.onTime": "{on}% సమయానికి",
-  "road.tramLines.late": "{late} సె. ఆలస్యం",
-  "road.tramLines.signals": "సిగ్నళ్ల వద్ద {signals} సె.",
-  "road.tramLines.traffic": "ట్రాఫిక్‌లో {traffic} సె.",
-  "road.tramLines.conflicts": "{n} ఘర్షణలు",
+  "road.tramLines.late": "{late} ఆలస్యం",
+  "road.tramLines.signals": "సిగ్నళ్ల వద్ద {signals}",
+  "road.tramLines.traffic": "ట్రాఫిక్‌లో {traffic}",
+  "road.tramLines.conflicts.one": "{count} ఘర్షణ",
+  "road.tramLines.conflicts.other": "{count} ఘర్షణలు",
   "road.tramLines.note":
     "వీధుల్లో మాత్రమే, నివేదిక కాలంలో; కోల్పోయిన సమయం ఒక్కో ట్రామ్‌కు. సమయానికి: ప్రణాళిక తర్వాత గరిష్ఠంగా 2 నిమిషాల్లో స్టాప్ వదిలింది.",
+  "road.tramLines.legend": "వీధి ట్రామ్",
   "road.note.levelCrossings":
     "లెవెల్ క్రాసింగ్‌లు: రైళ్లు వీధిని మూసే {n} చోట్లు, {skipped} వదిలివేయబడ్డాయి (రన్ వీధిపై లేవు).",
   "road.note.trams":

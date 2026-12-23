@@ -283,14 +283,17 @@ export const roadFr = {
     "Chaque rue est fermée aussi souvent que l'outil ferroviaire le suppose pour le passage (trains par heure en pointe et hors pointe), les trains régulièrement espacés.",
   "road.levelCrossings.unnamed": "Passage à niveau",
   "road.tramLines": "Tramways de rue",
-  "road.tramLines.trams": "{n} tramways",
+  "road.tramLines.trams.one": "{count} tram",
+  "road.tramLines.trams.other": "{count} trams",
   "road.tramLines.onTime": "{on} % à l’heure",
-  "road.tramLines.late": "{late} s de retard",
-  "road.tramLines.signals": "{signals} s aux feux",
-  "road.tramLines.traffic": "{traffic} s dans le trafic",
-  "road.tramLines.conflicts": "{n} conflits",
+  "road.tramLines.late": "{late} de retard",
+  "road.tramLines.signals": "{signals} aux feux",
+  "road.tramLines.traffic": "{traffic} dans le trafic",
+  "road.tramLines.conflicts.one": "{count} conflit",
+  "road.tramLines.conflicts.other": "{count} conflits",
   "road.tramLines.note":
     "Dans les rues seulement, sur la période analysée ; temps perdu par tram. À l’heure : parti de l’arrêt au plus 2 min après l’horaire.",
+  "road.tramLines.legend": "Tramway de rue",
   "road.note.levelCrossings":
     "Passages à niveau : {n} endroits où les trains ferment la rue, {skipped} écartés (pas sur une rue de la simulation).",
   "road.note.trams":

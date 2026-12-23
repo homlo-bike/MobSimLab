@@ -275,14 +275,15 @@ export const roadVi = {
     "Mỗi đường bị đóng thường xuyên như công cụ đường sắt giả định cho giao cắt (số tàu mỗi giờ trong và ngoài giờ cao điểm), các tàu cách đều nhau.",
   "road.levelCrossings.unnamed": "Giao cắt đồng mức",
   "road.tramLines": "Tàu điện phố",
-  "road.tramLines.trams": "{n} tàu điện",
+  "road.tramLines.trams.other": "{count} tàu",
   "road.tramLines.onTime": "{on}% đúng giờ",
-  "road.tramLines.late": "trễ {late} giây",
-  "road.tramLines.signals": "{signals} giây ở đèn",
-  "road.tramLines.traffic": "{traffic} giây kẹt xe",
-  "road.tramLines.conflicts": "{n} xung đột",
+  "road.tramLines.late": "trễ {late}",
+  "road.tramLines.signals": "{signals} ở đèn",
+  "road.tramLines.traffic": "{traffic} kẹt xe",
+  "road.tramLines.conflicts.other": "{count} xung đột",
   "road.tramLines.note":
     "Chỉ trên đường phố, trong khoảng thời gian báo cáo; thời gian mất tính theo mỗi tàu. Đúng giờ: rời trạm muộn tối đa 2 phút so với kế hoạch.",
+  "road.tramLines.legend": "Tàu điện phố",
   "road.note.levelCrossings":
     "Giao cắt đồng mức: {n} nơi tàu đóng đường, {skipped} bị bỏ qua (không nằm trên đường của lần chạy).",
   "road.note.trams":

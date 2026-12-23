@@ -183,23 +183,26 @@ export const TRAM_COLOR = "#7c3aed";
  * Purpose: the replay with the railway's trams on the streets (`trams`) as lines and vehicles like the street
  * lines', so the map, the pop-ups and the picks treat them alike. Each tram line is a line of mode `tram` after
  * the street lines; each stay of a tram on a street is a vehicle drawn only while there (`only_on_track`): it
- * comes from the railway's own track and goes back to it. A replay without trams is returned as it is.
+ * comes from the railway's own track and goes back to it, so a tram's number counts its stays on streets, not
+ * the trams (one tram on two stretches has two numbers). The result has no `trams` left, so it is applied once.
+ * A replay without trams is returned as it is.
  */
 export function withTrams(r: Replay): Replay {
   if (!r.trams?.length) return r;
+  const { trams, ...rest } = r;
   const first = r.lines.reduce((m, l) => Math.max(m, l.index + 1), 0);
   const names = [...new Set(r.trams.map((x) => x.line))];
   const index = new Map(names.map((n, i) => [n, first + i]));
   const count = new Map<string, number>();
   return {
-    ...r,
+    ...rest,
     lines: [
       ...r.lines,
       ...names.map((name) => ({ index: index.get(name)!, name, color: TRAM_COLOR, mode: "tram" })),
     ],
     vehicles: [
       ...r.vehicles,
-      ...r.trams.map((x, i) => {
+      ...trams.map((x, i) => {
         const number = (count.get(x.line) ?? 0) + 1;
         count.set(x.line, number);
         const s: number[] = [];

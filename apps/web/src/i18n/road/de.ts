@@ -284,14 +284,17 @@ export const roadDe = {
     "Jede Straße wird so oft geschlossen, wie das Bahnwerkzeug für den Übergang annimmt (Züge pro Stunde in und außerhalb der Spitzen), die Züge gleichmäßig verteilt.",
   "road.levelCrossings.unnamed": "Bahnübergang",
   "road.tramLines": "Straßenbahnen",
-  "road.tramLines.trams": "{n} Straßenbahnen",
+  "road.tramLines.trams.one": "{count} Bahn",
+  "road.tramLines.trams.other": "{count} Bahnen",
   "road.tramLines.onTime": "{on} % pünktlich",
-  "road.tramLines.late": "{late} s verspätet",
-  "road.tramLines.signals": "{signals} s an Ampeln",
-  "road.tramLines.traffic": "{traffic} s im Verkehr",
-  "road.tramLines.conflicts": "{n} Konflikte",
+  "road.tramLines.late": "{late} verspätet",
+  "road.tramLines.signals": "{signals} an Ampeln",
+  "road.tramLines.traffic": "{traffic} im Verkehr",
+  "road.tramLines.conflicts.one": "{count} Konflikt",
+  "road.tramLines.conflicts.other": "{count} Konflikte",
   "road.tramLines.note":
     "Nur im Straßenraum, im ausgewerteten Zeitraum; verlorene Zeit je Bahn. Pünktlich: höchstens 2 min nach Plan von der Haltestelle abgefahren.",
+  "road.tramLines.legend": "Straßenbahn",
   "road.note.levelCrossings":
     "Bahnübergänge: {n} Stellen, an denen Züge die Straße schließen, {skipped} ausgelassen (nicht an einer Straße des Laufs).",
   "road.note.trams":

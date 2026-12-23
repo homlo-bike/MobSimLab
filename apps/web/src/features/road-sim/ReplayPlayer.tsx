@@ -10,7 +10,7 @@ import type { MessageKey } from "../../i18n/messages";
 import { engineErrorText } from "../../i18n/engine";
 import { clock } from "../journey-planner/format";
 import { VEHICLE_STATES, type VehicleState, type VehicleVisuals } from "../../workspace/preferences";
-import { hasServiceTimes, replaySpan } from "./replay";
+import { hasServiceTimes, replaySpan, TRAM_COLOR } from "./replay";
 import { ReplayDeck } from "./replayDeck";
 import { ReplayPicks } from "./ReplayPicks";
 import type { Replay } from "./types";
@@ -154,7 +154,7 @@ export function ReplayPlayer({
         aria-label={t("road.time")}
         onChange={(e) => setTime(Number(e.target.value))}
       />
-      <VehicleLegend visuals={visuals} />
+      <VehicleLegend visuals={visuals} trams={replay.vehicles.some((v) => v.only_on_track)} />
       {!hasServiceTimes(replay) && <p className="text-xs text-slate-600">{t("road.replay.noService")}</p>}
       {children}
       {deck && map && <ReplayPicks deck={deck} map={map} replay={replay} />}
@@ -170,8 +170,8 @@ const STATE_LABEL = {
   parked: "visuals.parked",
 } as const satisfies Record<VehicleState, MessageKey>;
 
-/** Purpose: what each vehicle colour of the replay means, with the project's delays. */
-function VehicleLegend({ visuals }: { visuals: VehicleVisuals }) {
+/** Purpose: what each vehicle colour of the replay means, with the project's delays, and the railway's trams. */
+function VehicleLegend({ visuals, trams }: { visuals: VehicleVisuals; trams: boolean }) {
   const { t } = useI18n();
   const text = (k: VehicleState) =>
     k === "on_time"
@@ -193,6 +193,16 @@ function VehicleLegend({ visuals }: { visuals: VehicleVisuals }) {
           {text(k)}
         </li>
       ))}
+      {trams && (
+        <li className="flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className="inline-block h-3 w-3 rounded-full border border-white shadow-[0_0_0_1px_rgba(15,23,42,.25)]"
+            style={{ background: TRAM_COLOR }}
+          />
+          {t("road.tramLines.legend")}
+        </li>
+      )}
     </ul>
   );
 }

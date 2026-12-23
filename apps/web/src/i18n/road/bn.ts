@@ -274,14 +274,17 @@ export const roadBn = {
     "প্রতিটি রাস্তা ততবার বন্ধ হয় যতবার রেল টুল ক্রসিংয়ের জন্য ধরে নেয় (পিকে ও পিকের বাইরে ঘণ্টায় ট্রেন), ট্রেনগুলো সমান ব্যবধানে।",
   "road.levelCrossings.unnamed": "লেভেল ক্রসিং",
   "road.tramLines": "রাস্তার ট্রাম",
-  "road.tramLines.trams": "{n}টি ট্রাম",
+  "road.tramLines.trams.one": "{count}টি ট্রাম",
+  "road.tramLines.trams.other": "{count}টি ট্রাম",
   "road.tramLines.onTime": "{on}% সময়মতো",
-  "road.tramLines.late": "{late} সে. দেরি",
-  "road.tramLines.signals": "সিগন্যালে {signals} সে.",
-  "road.tramLines.traffic": "যানজটে {traffic} সে.",
-  "road.tramLines.conflicts": "{n}টি সংঘাত",
+  "road.tramLines.late": "{late} দেরি",
+  "road.tramLines.signals": "সিগন্যালে {signals}",
+  "road.tramLines.traffic": "যানজটে {traffic}",
+  "road.tramLines.conflicts.one": "{count}টি সংঘাত",
+  "road.tramLines.conflicts.other": "{count}টি সংঘাত",
   "road.tramLines.note":
     "শুধু রাস্তায়, প্রতিবেদনের সময়ে; নষ্ট সময় প্রতি ট্রামে। সময়মতো: পরিকল্পনার সর্বোচ্চ ২ মিনিট পরে স্টপ ছেড়েছে।",
+  "road.tramLines.legend": "রাস্তার ট্রাম",
   "road.note.levelCrossings":
     "লেভেল ক্রসিং: {n}টি জায়গা যেখানে ট্রেন রাস্তা বন্ধ করে, {skipped}টি বাদ (রানের কোনো রাস্তায় নয়)।",
   "road.note.trams":

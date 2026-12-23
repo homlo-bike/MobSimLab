@@ -329,7 +329,7 @@ export function LevelCrossingsTable({
  * there, the time they lost at lights and in traffic, and the conflicts they were in.
  */
 export function TramLinesTable({ lines }: { lines: readonly RoadTramLineResult[] }) {
-  const { t } = useI18n();
+  const { t, tn } = useI18n();
   return (
     <section className="rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm">
       <h3 className="caps mb-1">{t("road.tramLines")}</h3>
@@ -338,24 +338,24 @@ export function TramLinesTable({ lines }: { lines: readonly RoadTramLineResult[]
           <li key={l.line} className="border-t border-slate-100 py-0.5">
             <bdi className="font-medium">{l.line}</bdi>
             {" · "}
-            {t("road.tramLines.trams", { n: l.trams })}
+            {tn("road.tramLines.trams", l.trams)}
             {l.punctuality !== null && l.mean_delay_s !== null && (
               <>
                 {" · "}
                 {t("road.tramLines.onTime", { on: Math.round(l.punctuality * 100) })}
                 {", "}
-                {t("road.tramLines.late", { late: Math.round(l.mean_delay_s) })}
+                {t("road.tramLines.late", { late: mins(l.mean_delay_s) })}
               </>
             )}
             <span className="text-slate-500">
               {" · "}
-              {t("road.tramLines.signals", { signals: Math.round(l.lost_signals_s) })}
+              {t("road.tramLines.signals", { signals: mins(l.lost_signals_s) })}
               {", "}
-              {t("road.tramLines.traffic", { traffic: Math.round(l.lost_traffic_s) })}
+              {t("road.tramLines.traffic", { traffic: mins(l.lost_traffic_s) })}
               {l.conflicts !== undefined && (
                 <>
                   {" · "}
-                  {t("road.tramLines.conflicts", { n: l.conflicts })}
+                  {tn("road.tramLines.conflicts", l.conflicts)}
                 </>
               )}
             </span>

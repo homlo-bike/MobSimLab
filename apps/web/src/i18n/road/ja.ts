@@ -273,14 +273,15 @@ export const roadJa = {
     "各道路は、鉄道ツールがその踏切に想定する頻度（ピーク時とそれ以外の1時間あたり列車本数）で閉鎖され、列車は等間隔です。",
   "road.levelCrossings.unnamed": "踏切",
   "road.tramLines": "路面電車",
-  "road.tramLines.trams": "{n} 編成",
+  "road.tramLines.trams.other": "{count} 編成",
   "road.tramLines.onTime": "定時 {on}%",
-  "road.tramLines.late": "{late} 秒遅れ",
-  "road.tramLines.signals": "信号で {signals} 秒",
-  "road.tramLines.traffic": "渋滞で {traffic} 秒",
-  "road.tramLines.conflicts": "衝突リスク {n} 件",
+  "road.tramLines.late": "{late} 遅れ",
+  "road.tramLines.signals": "信号で {signals}",
+  "road.tramLines.traffic": "渋滞で {traffic}",
+  "road.tramLines.conflicts.other": "錯綜 {count} 件",
   "road.tramLines.note":
     "道路上のみ、集計期間内。損失時間は 1 編成あたり。定時：計画より最大 2 分遅れまでに停留所を発車。",
+  "road.tramLines.legend": "路面電車",
   "road.note.levelCrossings":
     "踏切：列車が道路を閉鎖する {n} か所、{skipped} か所は除外（運行の道路上にない）。",
   "road.note.trams":

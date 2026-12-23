@@ -276,14 +276,15 @@ export const roadFa = {
     "هر خیابان به همان اندازه که ابزار راه‌آهن برای گذرگاه فرض می‌کند بسته می‌شود (قطار در ساعت در اوج و بیرون از آن)، با قطارهایی با فاصلهٔ یکسان.",
   "road.levelCrossings.unnamed": "گذرگاه هم‌سطح",
   "road.tramLines": "ترامواهای خیابانی",
-  "road.tramLines.trams": "{n} تراموا",
+  "road.tramLines.trams.other": "{count} تراموا",
   "road.tramLines.onTime": "{on}٪ به‌موقع",
-  "road.tramLines.late": "{late} ثانیه تأخیر",
-  "road.tramLines.signals": "{signals} ثانیه پشت چراغ",
-  "road.tramLines.traffic": "{traffic} ثانیه در ترافیک",
-  "road.tramLines.conflicts": "{n} تعارض",
+  "road.tramLines.late": "{late} تأخیر",
+  "road.tramLines.signals": "{signals} پشت چراغ",
+  "road.tramLines.traffic": "{traffic} در ترافیک",
+  "road.tramLines.conflicts.other": "{count} تداخل",
   "road.tramLines.note":
     "فقط در خیابان، در دورهٔ گزارش؛ زمان ازدست‌رفته برای هر تراموا. به‌موقع: حداکثر ۲ دقیقه پس از برنامه ایستگاه را ترک کرده است.",
+  "road.tramLines.legend": "ترامواى خیابانی",
   "road.note.levelCrossings":
     "گذرگاه‌های هم‌سطح: {n} جایی که قطارها خیابان را می‌بندند، {skipped} کنار گذاشته شد (روی خیابانی از اجرا نیست).",
   "road.note.trams":

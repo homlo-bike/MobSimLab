@@ -274,14 +274,15 @@ export const roadYo = {
     "Wọ́n ń ti òpópónà kọ̀ọ̀kan bí irinṣẹ́ ojú-irin ṣe rò fún ìkọjá náà (ọkọ̀ ojú-irin ní wákàtí nígbà ìkọ́jọpọ̀ àti lẹ́yìn rẹ̀), àwọn ọkọ̀ ojú-irin ní àlàfo kan náà.",
   "road.levelCrossings.unnamed": "Ìkọjá ojú-irin",
   "road.tramLines": "Tírámù pópó",
-  "road.tramLines.trams": "tírámù {n}",
+  "road.tramLines.trams.other": "tírámù {count}",
   "road.tramLines.onTime": "{on}% lásìkò",
-  "road.tramLines.late": "ìdádúró ìṣ. {late}",
-  "road.tramLines.signals": "ìṣ. {signals} ní iná",
-  "road.tramLines.traffic": "ìṣ. {traffic} nínú ọkọ̀",
-  "road.tramLines.conflicts": "ìkọlù {n}",
+  "road.tramLines.late": "ìdádúró {late}",
+  "road.tramLines.signals": "{signals} ní iná",
+  "road.tramLines.traffic": "{traffic} nínú ọkọ̀",
+  "road.tramLines.conflicts.other": "ìforígbárí {count}",
   "road.tramLines.note":
     "Ní ojú pópó nìkan, ní àkókò ìjábọ̀; àkókò tó sọnù jẹ́ fún tírámù kọ̀ọ̀kan. Lásìkò: ó kúrò ní ibùdó ní ìṣẹ́jú 2 lẹ́yìn ètò jùlọ.",
+  "road.tramLines.legend": "Tírámù pópó",
   "road.note.levelCrossings":
     "Àwọn ìkọjá ojú-irin: ibi {n} tí ọkọ̀ ojú-irin ń ti òpópónà, a fi {skipped} sílẹ̀ (kò sí lórí òpópónà ìṣàfihàn).",
   "road.note.trams":

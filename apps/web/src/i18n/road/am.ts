@@ -264,14 +264,17 @@ export const roadAm = {
     "እያንዳንዱ መንገድ የባቡር መሣሪያው ለመሻገሪያው የሚገምተውን ያህል ይዘጋል (በከፍተኛ ሰዓትና ከዚያ ውጭ በሰዓት ባቡሮች)፣ ባቡሮቹ በእኩል ልዩነት።",
   "road.levelCrossings.unnamed": "የባቡር መሻገሪያ",
   "road.tramLines": "የመንገድ ትራሞች",
-  "road.tramLines.trams": "{n} ትራሞች",
+  "road.tramLines.trams.one": "{count} ትራም",
+  "road.tramLines.trams.other": "{count} ትራሞች",
   "road.tramLines.onTime": "{on}% በሰዓቱ",
-  "road.tramLines.late": "{late} ሰ. ዘግይቷል",
-  "road.tramLines.signals": "በመብራት {signals} ሰ.",
-  "road.tramLines.traffic": "በትራፊክ {traffic} ሰ.",
-  "road.tramLines.conflicts": "{n} ግጭቶች",
+  "road.tramLines.late": "{late} ዘግይቷል",
+  "road.tramLines.signals": "በመብራት {signals}",
+  "road.tramLines.traffic": "በትራፊክ {traffic}",
+  "road.tramLines.conflicts.one": "{count} ግጭት",
+  "road.tramLines.conflicts.other": "{count} ግጭቶች",
   "road.tramLines.note":
     "በመንገድ ላይ ብቻ፣ በሪፖርቱ ጊዜ፤ የጠፋው ጊዜ ለእያንዳንዱ ትራም ነው። በሰዓቱ፦ ከዕቅዱ ቢበዛ 2 ደቂቃ ዘግይቶ ፌርማታውን ለቋል።",
+  "road.tramLines.legend": "የመንገድ ትራም",
   "road.note.levelCrossings":
     "የባቡር መሻገሪያዎች፦ ባቡሮች መንገዱን የሚዘጉባቸው {n} ቦታዎች፣ {skipped} ቀርተዋል (በሩጫው መንገድ ላይ አይደሉም)።",
   "road.note.trams":

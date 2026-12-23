@@ -59,6 +59,9 @@ describe("trams in a road run", () => {
     expect(trams[0]!.s).toEqual([
       854_100, 4_737_000, 90, 20, -1, 854_110, 4_737_000, 90, 25, -1, 854_120, 4_737_000, 90, 0, -1,
     ]);
+    // The trams are taken in once: applied again, nothing changes.
+    expect(r.trams).toBeUndefined();
+    expect(withTrams(r)).toBe(r);
     // A replay without trams is left as it is.
     const plain = { ...replay(), trams: undefined };
     expect(withTrams(plain)).toBe(plain);
@@ -93,7 +96,7 @@ describe("trams in a road run", () => {
             departures: 18,
             punctuality: 0.83,
             mean_delay_s: 41.4,
-            lost_signals_s: 52.2,
+            lost_signals_s: 152.2,
             lost_traffic_s: 17.6,
             conflicts: 3,
           },
@@ -111,9 +114,9 @@ describe("trams in a road run", () => {
     );
     expect(screen.getByText("Street trams")).toBeTruthy();
     expect(screen.getByText(/6 trams · 83% on time, 41 s late/)).toBeTruthy();
-    expect(screen.getByText(/52 s at lights, 18 s in traffic · 3 conflicts/)).toBeTruthy();
+    expect(screen.getByText(/2.5 min at lights, 18 s in traffic · 3 conflicts/)).toBeTruthy();
     // Without departures there, no punctuality; without conflicts counted, none shown.
-    expect(screen.getByText(/1 trams/)).toBeTruthy();
+    expect(screen.getByText(/ 1 tram(?!s)/)).toBeTruthy();
     expect(screen.queryAllByText(/on time/)).toHaveLength(1);
     expect(screen.queryAllByText(/conflicts/)).toHaveLength(1);
   });
