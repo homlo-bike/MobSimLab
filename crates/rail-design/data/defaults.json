@@ -451,6 +451,11 @@
    "collection": "ocl",
    "current": "ac"
   },
+  "ocl-25kv-60hz": {
+   "label": "Overhead contact line, 25 kV 60 Hz AC",
+   "collection": "ocl",
+   "current": "ac"
+  },
   "trolley-600v-dc": {
    "label": "Trolleybus twin-wire overhead line, 600 V DC",
    "collection": "trolley",
@@ -463,6 +468,11 @@
   },
   "third-rail-600v-dc": {
    "label": "Conductor rail (third rail), 600 V DC",
+   "collection": "third-rail",
+   "current": "dc"
+  },
+  "third-rail-650v-dc": {
+   "label": "Conductor rail (third rail), 650 V DC",
    "collection": "third-rail",
    "current": "dc"
   },

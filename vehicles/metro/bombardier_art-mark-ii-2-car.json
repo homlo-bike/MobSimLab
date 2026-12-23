@@ -213,6 +213,17 @@
       "wp-skytrain-vancouver-rolling-stock"
     ]
   },
+  "supplySystems": {
+    "value": [
+      "third-rail-650v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "translink-expo-line-power-rail-replacement-work"
+    ],
+    "rationale": "The Mark II cars run on the Expo and Millennium lines, whose power rail supplies about 650 V DC (TransLink); traction is by linear induction motors."
+  },
   "trackGauge": {
     "value": 1435,
     "unit": "mm",

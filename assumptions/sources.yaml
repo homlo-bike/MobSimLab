@@ -1671,3 +1671,23 @@
   access: free
   retrieved: 2026-12-08
   checked_via: none
+
+- id: jr-central-tokaido-shinkansen-supply
+  title: Tokaido Shinkansen electrification at 25 kV 60 Hz AC (25 kV AC railway electrification; N700S Series Shinkansen)
+  publisher: Wikipedia (secondary source)
+  url: https://en.wikipedia.org/wiki/25_kV_AC_railway_electrification
+  licence: CC BY-SA 4.0; numbers cited as facts
+  access: free
+  retrieved: 2026-12-23
+  checked_via: search-snippet
+  kind: secondary
+
+- id: translink-expo-line-power-rail
+  title: Expo Line power rail replacement work (the power rail supplies SkyTrain vehicles at about 650 V DC)
+  publisher: TransLink (The Buzzer blog)
+  url: https://buzzer.translink.ca/2015/01/expo-line-power-rail-replacement-work-late-night-shuttle-service-begins-jan-6/
+  licence: © TransLink; numbers cited as facts
+  access: free
+  retrieved: 2026-12-23
+  checked_via: search-snippet
+  kind: primary

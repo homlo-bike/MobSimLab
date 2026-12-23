@@ -108,7 +108,7 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "stadler_flirt-pkp-intercity-ed160": {"cars": 8},
   "stadler_glasgow-subway-4-car": {"cars": 4},
   "stadler_gtw-2-6-akiem": {"cars": 2},
-  "stadler_kiss-mav-6-car": {"cars": 6},
+  "stadler_kiss-mav-6-car": {"cars": 6, "sections": [{"length": 26.12, "wheels": [5.55, 23.3], "joint": "coupler"}, {"length": 25.0, "wheels": [2.82, 22.16], "joint": "coupler"}, {"length": 25.01, "wheels": [2.85, 22.18], "joint": "coupler"}, {"length": 25.01, "wheels": [2.82, 22.16], "joint": "coupler"}, {"length": 24.97, "wheels": [2.82, 22.15], "joint": "coupler"}, {"length": 26.08, "wheels": [2.82, 20.58]}]},
   "stadler_kiss-sbb-rabe-512": {"cars": 6},
   "stadler_smile-giruno-sbb": {"cars": 11},
   "stadler_tramlink-blt-basel": {"cars": 7},

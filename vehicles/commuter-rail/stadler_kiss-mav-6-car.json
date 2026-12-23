@@ -71,6 +71,64 @@
       "sources": [
         "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 26.12,
+          "wheels": [
+            5.55,
+            23.3
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.0,
+          "wheels": [
+            2.82,
+            22.16
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.01,
+          "wheels": [
+            2.85,
+            22.18
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 25.01,
+          "wheels": [
+            2.82,
+            22.16
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 24.97,
+          "wheels": [
+            2.82,
+            22.15
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.08,
+          "wheels": [
+            2.82,
+            20.58
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-rail-electric-double-decker-multiple-unit-kis"
+      ],
+      "rationale": "Measured off Stadler's to-scale side elevation of the 6-car train in the data sheet, against its 155.88 m length over couplers (about 53 px/m at 1,200 dpi). Car body ends at the gangway bellows and bogie centres midway between the wheel pairs, which are 2.5 m apart as the sheet gives. Six cars on their own two bogies, joined by gangways."
     }
   },
   "doorsPerSide": {
@@ -209,6 +267,22 @@
     "url": "https://en.wikipedia.org/wiki/Stadler_KISS",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_kiss-mav-6-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle, measured off Stadler's to-scale side elevation of the whole 6-car MÁV train in the data sheet against its 155.88 m length: car ends, gangways, bogie centres (2.5 m wheelbase, 920 mm wheels), the 12 double doors and every window. Distinguishing features drawn: KISS cab with a rounded raked nose, a swept windscreen band, a raised cab roof and a slanted cab side window; double-deck middle section of each car with the low floor (440 mm) between the bogies and single-level end sections raised over the bogies; upper-deck window band with small windows above the doors, lower-deck band, and windows at the intermediate floor in the end sections; roof wells at every car end with air-conditioning units beside a 0.6 m slope and raised roof boxes where the elevation has them; two lowered pantographs on the inner ends of the end cars; a grille cabinet and an oval window behind cab A and on car 6's front end, a cabinet door on car 1's rear end and a louvre grille under cab B's roof. The catalogue has no livery for this fleet, so the colours are neutral; door leaf glazing and bogie frame details are simplified.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/a1cb2823cc/kiss_mav_en.pdf",
+      "https://stadlerrail.com/api/docs/x/6fcb04cdd5/kiss_mav_hu.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
   },
   "notes": "Continuous power at the wheel 4000 kW (6000 kW maximum); starting acceleration 1.1 m/s2 below 54 km/h. Low floor 440 mm, high floor 1350 mm. Standing places are not on the data sheet.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
