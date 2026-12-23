@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28650 7700">
+<title>Damen Waterbus 2907 E3 Electric (Blue Amsterdam)</title>
+<rect x="21354" y="4" width="110" height="2464" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<rect x="22363" y="596" width="2252" height="90" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<rect x="23264" y="596" width="300" height="960" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<line x1="26121" y1="308" x2="26121" y2="1588" stroke="#222222" stroke-width="50"/>
+<polygon class="line-colour" points="5203,2676 5358,2468 20966,2468 23140,2548 23140,2900 5203,2900" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<line x1="7299" y1="2900" x2="7299" y2="4308" stroke="#5b6670" stroke-width="60"/>
+<polygon class="line-colour" points="7299,2900 23140,2900 24693,4308 24693,5028 7299,5028" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<path d="M10483,4308 L11182,3220 Q11415,2996 11803,2996 L21664,2996 L22596,4308 Z" fill="#1f2a36"/>
+<line class="line-colour-stroke" x1="11570" y1="2996" x2="11570" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<line class="line-colour-stroke" x1="13278" y1="2996" x2="13278" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<line class="line-colour-stroke" x1="14909" y1="2996" x2="14909" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<line class="line-colour-stroke" x1="16539" y1="2996" x2="16539" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<line class="line-colour-stroke" x1="18248" y1="2996" x2="18248" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<line class="line-colour-stroke" x1="19878" y1="2996" x2="19878" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<line class="line-colour-stroke" x1="21509" y1="2996" x2="21509" y2="4308" stroke="#e8eaed" stroke-width="140"/>
+<rect x="4271" y="3124" width="2873" height="1824" fill="#cfd4d9" stroke="#1f2933" stroke-width="30"/>
+<line x1="4814" y1="3220" x2="4814" y2="4868" stroke="#5b6670" stroke-width="25"/>
+<line x1="5513" y1="3220" x2="5513" y2="4868" stroke="#5b6670" stroke-width="25"/>
+<line x1="5901" y1="3220" x2="5901" y2="4868" stroke="#5b6670" stroke-width="25"/>
+<line x1="6290" y1="3220" x2="6290" y2="4868" stroke="#5b6670" stroke-width="25"/>
+<line x1="6678" y1="3220" x2="6678" y2="4868" stroke="#5b6670" stroke-width="25"/>
+<polygon class="line-colour" points="20966,2468 22053,1620 26323,1588 26991,1828 26587,3156 24693,4308 23140,2900" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<polygon points="23528,1876 26246,1844 26743,1908 26370,2948 24537,2948 24227,2548 23528,2548" fill="#1f2a36"/>
+<polygon class="line-colour" points="233,4308 280,3908 3572,3908 3572,4308 2485,4308 1631,5028 233,5028" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<polygon class="line-colour" points="24693,4308 25469,3956 27255,3860 28109,3908 28451,4308 28451,5028 24693,5028" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<rect x="25438" y="4068" width="963" height="960" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="25438" y="4988" width="963" height="40" fill="#e8b400"/>
+<path class="line-colour" d="M0,5028 L28650,5028 L28575,5588 Q28342,7028 27022,7348 Q18636,7460 10560,7428 Q4659,7028 776,6308 L776,5908 L0,5908 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<path d="M776,6100 L28420,6100 Q28342,7028 27022,7348 Q18636,7460 10560,7428 Q4659,7028 776,6308 Z" fill="#3a3a3a"/>
+<rect x="0" y="5028" width="28650" height="336" fill="#5b6670"/>
+<polygon points="2300,6540 3200,6540 3100,7240 2450,7240" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<ellipse cx="2700" cy="7380" rx="500" ry="200" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<ellipse cx="3350" cy="7380" rx="90" ry="305" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+</svg>

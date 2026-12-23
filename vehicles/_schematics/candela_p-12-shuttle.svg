@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11990 5300">
+<title>Candela P-12 Shuttle</title>
+<rect x="6115" y="232" width="1204" height="372" fill="#9aa0a6" stroke="#222222" stroke-width="25"/>
+<line x1="5537" y1="0" x2="5537" y2="976" stroke="#222222" stroke-width="50"/>
+<path class="line-colour" d="M48,2603 L144,1766 Q337,1301 1541,1208 L9004,976 Q10352,1022 11219,1859 L11315,2510 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<polygon points="1107,1812 8523,1534 9967,1534 10930,2324 1107,2510" fill="#1f2a36"/>
+<line class="line-colour-stroke" x1="2215" y1="1580" x2="2215" y2="2510" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="3419" y1="1580" x2="3419" y2="2510" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="4622" y1="1580" x2="4622" y2="2510" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="6115" y1="1580" x2="6115" y2="2510" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="6982" y1="1580" x2="6982" y2="2510" stroke="#e8eaed" stroke-width="80"/>
+<line class="line-colour-stroke" x1="8619" y1="1580" x2="8619" y2="2510" stroke="#e8eaed" stroke-width="80"/>
+<rect x="4911" y="1580" width="385" height="930" fill="#3a4656"/>
+<path class="line-colour" d="M0,2603 L9486,2510 L9486,4091 L0,4091 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<path d="M0,4091 L9486,4091 L9486,5114 Q8523,5300 6597,5300 L915,5300 Q144,5207 0,4928 Z" fill="#3a3a3a"/>
+<path class="line-colour" d="M9486,2603 L11797,2603 L11989,2882 L11989,4091 L9486,4091 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<path d="M9486,4091 L11989,4091 L11989,4928 Q11412,5114 10545,5114 L9486,5114 Z" fill="#3a3a3a"/>
+<rect x="11508" y="2563" width="482" height="40" fill="#e8b400"/>
+<polygon points="6693,4091 7078,4091 7174,5207 6597,5207" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="25"/>
+<polygon points="915,4184 1300,4184 1396,5207 819,5207" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="25"/>
+<ellipse cx="1107" cy="5068" rx="330" ry="130" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="25"/>
+</svg>

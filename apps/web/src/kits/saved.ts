@@ -26,6 +26,8 @@ export interface WaterNoiseShape {
   mode: string;
   /** Vessel type (the mode's context, such as `monohull`). */
   vessel: string;
+  /** Catalogue vessel the line runs (vehicles/ferry/), when the planner picked one. */
+  vessel_id?: string;
   /** Seconds between departures in each direction. */
   headway_s: number;
   /** The legs one way, in calling order. */

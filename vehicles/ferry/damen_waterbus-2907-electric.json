@@ -1,0 +1,227 @@
+{
+  "$schema": "../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "019b4878-6a10-7c41-9a2e-3f1d5b7c2a01",
+  "name": "Damen Waterbus 2907 E3 Electric (Blue Amsterdam)",
+  "manufacturer": "Damen Shipyards Group",
+  "builder": "Damen Shipyards Group",
+  "model": "Waterbus 2907 E3 Electric",
+  "variant": "Blue Amsterdam (yard number 537817)",
+  "family": "Waterbus",
+  "manufacturerCountry": "Netherlands",
+  "type": "ferry-catamaran",
+  "mode": "ferry",
+  "yearIntroduced": 2026,
+  "vesselType": {
+    "value": "catamaran",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "length": {
+    "value": 28.65,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "width": {
+    "value": 7.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "height": {
+    "value": 7.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ],
+    "rationale": "Draught 1.60 m plus the air draught of 6.1 m: keel to the top of the mast."
+  },
+  "draught": {
+    "value": 1.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "airDraught": {
+    "value": 6.1,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ],
+    "rationale": "Measured off the sheet's profile view against the 28.65 m moulded length (about 62 px per metre at 300 dpi): waterline to the top of the mast above the wheelhouse, 6.1 m. The mast may fold; the bridge check keeps the full height."
+  },
+  "seats": {
+    "value": 80,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ],
+    "rationale": "60 fixed and 4 folding seats inside, 16 folding seats outside."
+  },
+  "standingQuoted": {
+    "value": 50,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ],
+    "rationale": "130 passengers minus 80 seats."
+  },
+  "totalCapacityQuoted": {
+    "value": 130,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "passengerCapacity": {
+    "value": 130,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet",
+      "damen-waterbus-2907-electric-page"
+    ]
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "bicycleSpaces": {
+    "value": 65,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "minCrew": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "serviceSpeedKn": {
+    "value": 21,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet",
+      "damen-waterbus-2907-electric-page"
+    ],
+    "rationale": "Damen gives one speed: 40 km/h (21.6 kn) on the sheet and 21 kn as Speed max on the page. 21 kn is taken as the speed on open stretches; the ferry tool's speed zones bring it down in harbours and canals."
+  },
+  "maxSpeedKn": {
+    "value": 21.6,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ],
+    "rationale": "40 km/h on the sheet, 21.6 kn."
+  },
+  "topSpeed": {
+    "value": 40,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "power": {
+    "value": 750,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ],
+    "rationale": "Propulsion power 2 x 375 kW (permanent magnet motors on two azimuth thrusters)."
+  },
+  "energySource": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "batteryCapacity": {
+    "value": 426,
+    "unit": "kWh",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "regulatoryClass": {
+    "value": "Bureau Veritas hull attestation; ES-TRIN zone 2 (inland waterways)",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-waterbus-2907-electric-product-sheet"
+    ]
+  },
+  "notes": "Ultra-low wash carbon-fibre catamaran water bus with two 2.7 m wide boarding ramps, charged through two CCS2 connectors (2 x 500 A). The moulded length is given; the length over fenders is slightly longer. Damen's comparison table lists other layouts of the type (8.0 m beam, 150 passengers).",
+  "schematic": {
+    "file": "vehicles/_schematics/damen_waterbus-2907-electric.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Ultra-low-wash catamaran water bus: long flat roof overhanging the open aft deck, aft deck locker, seven-bay panoramic window band with a rounded aft end, raised wheelhouse forward with a raked aft face, mast and radar arch, long rocker keel, azimuth pod with a pulling propeller aft. Positions from Damen's dimensioned profile, the boarding gate from the deck plan; the livery is the neutral default.",
+    "references": [
+      "https://medialibrary.damen.com/m/6747c9a5bd0fe09f/original/waterbus-2907-e3-electric-damen-product-sheet.pdf",
+      "https://www.damen.com/vessels/ferries/city-ferries/waterbus-2907-e3-full-electric"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
+  },
+  "trademarkNotice": "Manufacturer, model and vessel names are trademarks of their owners and are used for identification only."
+}

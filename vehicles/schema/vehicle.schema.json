@@ -13,7 +13,6 @@
     "type",
     "mode",
     "length",
-    "topSpeed",
     "energySource",
     "trademarkNotice"
   ],
@@ -47,7 +46,8 @@
         "commuter_rail",
         "regional_rail",
         "long_distance_rail",
-        "high_speed_rail"
+        "high_speed_rail",
+        "ferry"
       ]
     },
     "yearIntroduced": { "type": "integer", "minimum": 1800, "maximum": 2100 },
@@ -159,6 +159,49 @@
     "rechargeTime": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "min" } } },
     "regenerativeBraking": { "$ref": "#/$defs/flag" },
 
+    "vesselType": {
+      "description": "Ferries: hull form, the ferry plugin's vessel_type context (ADR-0037 §1).",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "enum": ["monohull", "catamaran", "hydrofoil"] } }
+    },
+    "draught": {
+      "description": "Ferries: largest draught when loaded, keel or propulsion below the waterline (hullborne for a hydrofoil), m. The ferry tool's depth check uses it.",
+      "$ref": "#/$defs/length"
+    },
+    "airDraught": {
+      "description": "Ferries: height of the highest fixed point above the waterline at the draught above, m. The ferry tool's bridge check uses it.",
+      "$ref": "#/$defs/length"
+    },
+    "serviceSpeedKn": {
+      "description": "Ferries: speed in service, knots. The ferry tool's running time uses it.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kn" } }
+    },
+    "maxSpeedKn": {
+      "description": "Ferries: top speed, knots.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kn" } }
+    },
+    "passengerCapacity": {
+      "description": "Ferries: passengers the vessel is certified or built for, seated and standing. The ferry tool's capacity and dwell use it.",
+      "$ref": "#/$defs/count"
+    },
+    "minCrew": { "description": "Ferries: crew on board in service.", "$ref": "#/$defs/count" },
+    "regulatoryClass": {
+      "description": "Ferries: classification and rules the vessel is built to, as the source states them.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "string", "minLength": 1 } }
+    },
+    "waveLimitHs": {
+      "description": "Ferries: highest significant wave height the vessel operates in, m.",
+      "$ref": "#/$defs/length"
+    },
+    "chargingPower": {
+      "description": "Battery vessels: highest charging power, kW.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kW" } }
+    },
+
     "trackGauge": { "$ref": "#/$defs/millimetres" },
     "platformHeightCompatible": {
       "$ref": "#/$defs/quantity",
@@ -252,6 +295,13 @@
     "draftReason": { "description": "Present only on files in vehicles/_drafts/.", "type": "string" },
     "trademarkNotice": { "type": "string", "minLength": 1 }
   },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "ferry" } } },
+      "then": { "required": ["vesselType", "passengerCapacity", "serviceSpeedKn", "width"] },
+      "else": { "required": ["topSpeed"] }
+    }
+  ],
 
   "$defs": {
     "sourceIds": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" } },

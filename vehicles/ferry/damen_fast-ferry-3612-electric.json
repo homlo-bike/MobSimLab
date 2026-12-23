@@ -1,0 +1,184 @@
+{
+  "$schema": "../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "019b4878-6a10-7c44-8d5a-6c4a8eaf5d04",
+  "name": "Damen Fast Ferry 3612 Electric",
+  "manufacturer": "Damen Shipyards Group",
+  "builder": "Damen Shipyards Group",
+  "model": "Fast Ferry 3612 Electric",
+  "variant": "Full electric",
+  "family": "Fast Ferry",
+  "manufacturerCountry": "Netherlands",
+  "type": "ferry-catamaran",
+  "mode": "ferry",
+  "vesselType": {
+    "value": "catamaran",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "length": {
+    "value": 36.3,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "width": {
+    "value": 11.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "height": {
+    "value": 13.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ],
+    "rationale": "Draught 1.60 m plus the air draught of 11.4 m: keel to the top of the mast."
+  },
+  "draught": {
+    "value": 1.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "airDraught": {
+    "value": 11.4,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ],
+    "rationale": "Measured off the sheet's profile against its frame scale in metres: waterline to the top of the mast above the wheelhouse, 11.4 m."
+  },
+  "seats": {
+    "value": 200,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "passengerCapacity": {
+    "value": 200,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "bicycleSpaces": {
+    "value": 30,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "minCrew": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "serviceSpeedKn": {
+    "value": 23,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "power": {
+    "value": 1600,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ],
+    "rationale": "Propulsion power 2 x 800 kW continuous."
+  },
+  "energySource": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "batteryCapacity": {
+    "value": 1936,
+    "unit": "kWh",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ],
+    "rationale": "2 x 968 kWh of Toshiba LTO modules."
+  },
+  "regulatoryClass": {
+    "value": "Bureau Veritas hull attestation; HSC Code 2000",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-3612-electric-product-sheet"
+    ]
+  },
+  "notes": "Low-wash aluminium catamaran on one passenger deck with the wheelhouse above, charged through two MCS sockets (2 x 1500 A). The sheet's deck plan shows a 234-seat layout; the data table's 200 seats and passengers are used.",
+  "schematic": {
+    "file": "vehicles/_schematics/damen_fast-ferry-3612-electric.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Single-deck electric catamaran: long tapering roof, 11-pane window band (narrow aft pane) with a clerestory strip, raised wheelhouse with a curved aft fairing, raked mast and radar bars, forward deck box, side gate forward and quarter gate aft, azimuth thruster aft, no exhaust. Positions from Damen's dimensioned profile and deck plan; the livery is the neutral default.",
+    "references": [
+      "https://medialibrary.damen.com/m/4b00eacf634c0d4e/original/damen-fast-ferry-3612-electric-damen-product-sheet.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 3
+    }
+  },
+  "trademarkNotice": "Manufacturer, model and vessel names are trademarks of their owners and are used for identification only."
+}

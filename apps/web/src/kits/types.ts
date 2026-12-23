@@ -106,6 +106,21 @@ export interface VesselType {
   under_keel_m?: number | null;
 }
 
+/** A ferry of the vehicle catalogue (vehicles/ferry/), as the ferry tool offers it (kits/vessels.ts). */
+export interface CatalogueVessel {
+  /** Catalogue file name, also the side view's id. */
+  id: string;
+  name: string;
+  /** The ferry plugin's vessel type (`monohull`, `catamaran`, `hydrofoil`). */
+  vessel_type: string;
+  length_m: number;
+  service_speed_kn: number;
+  passengers: number;
+  /** Null when the catalogue has none: the plugin's `ferry.draught_m` / `ferry.air_draft_m` apply. */
+  draught_m: number | null;
+  air_draft_m: number | null;
+}
+
 export interface Pier {
   name: string;
   lonlat: LonLat;

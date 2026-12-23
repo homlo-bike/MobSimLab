@@ -1,0 +1,197 @@
+{
+  "$schema": "../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "019b4878-6a10-7c43-9c4f-5b3f7d9e4c03",
+  "name": "Damen Fast Ferry 4212 (Standard)",
+  "manufacturer": "Damen Shipyards Group",
+  "builder": "Damen Shipyards Group",
+  "model": "Fast Ferry 4212",
+  "variant": "Standard",
+  "family": "Fast Ferry",
+  "manufacturerCountry": "Netherlands",
+  "type": "ferry-catamaran",
+  "mode": "ferry",
+  "vesselType": {
+    "value": "catamaran",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-trading-fast-ferry-4212-07577"
+    ]
+  },
+  "length": {
+    "value": 42.2,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "width": {
+    "value": 11.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "height": {
+    "value": 14.4,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ],
+    "rationale": "Draught 1.6 m plus the air draught of 12.8 m: keel to the top of the mast."
+  },
+  "draught": {
+    "value": 1.6,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "airDraught": {
+    "value": 12.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ],
+    "rationale": "Measured off the sheet's profile against its 0-40 m frame scale: waterline to the top of the mast behind the wheelhouse, 12.8 m (whip aerials left out)."
+  },
+  "seats": {
+    "value": 445,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ],
+    "rationale": "295 seats on the main deck and 150 on the upper deck; every passenger is seated."
+  },
+  "passengerCapacity": {
+    "value": 445,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "minCrew": {
+    "value": 5,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "serviceSpeedKn": {
+    "value": 28,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-trading-fast-ferry-4212-07577"
+    ],
+    "rationale": "A Fast Ferry 4212 built in 2018: about 28 kn at 26 t deadweight."
+  },
+  "maxSpeedKn": {
+    "value": 40,
+    "unit": "kn",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "topSpeed": {
+    "value": 74,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ],
+    "rationale": "40 kn."
+  },
+  "power": {
+    "value": 5760,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 14000,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet"
+    ]
+  },
+  "regulatoryClass": {
+    "value": "Bureau Veritas I HULL MACH High Speed Craft Cat. A, Sea Area 2, AUT-UMS; IMO HSC Code 2000",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-fast-ferry-4212-product-sheet",
+      "damen-trading-fast-ferry-4212-07577"
+    ]
+  },
+  "waveLimitHs": {
+    "value": 2.38,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "damen-trading-fast-ferry-4212-07577"
+    ]
+  },
+  "notes": "Aluminium high-speed catamaran on two decks with four MTU 16V2000 M72 engines and four waterjets. The 2018 vessel in the Damen Trading listing carries 410 passengers at a 1.5 m draught.",
+  "schematic": {
+    "file": "vehicles/_schematics/damen_fast-ferry-4212.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Two-deck high-speed catamaran: aft deckhouse, sun-deck canopy and life raft, curved upper-saloon roof, wheelhouse on top with a raked mast and radar bars, double side door amidships and a single door aft, raked superstructure front over a wave-piercing bow, waterjets aft. Positions from Damen's dimensioned profile; the livery is the neutral default.",
+    "references": [
+      "https://medialibrary.damen.com/m/1407bcbee7f1904f/original/product-sheet-damen-fast-ferry-4212.pdf",
+      "https://medialibrary.damen.com/m/7455508d9bc1aada/original/used-fast-ferry-4212-for-sale-damen-trading-07577.pdf"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "trademarkNotice": "Manufacturer, model and vessel names are trademarks of their owners and are used for identification only."
+}
