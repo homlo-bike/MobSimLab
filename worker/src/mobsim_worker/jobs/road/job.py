@@ -312,6 +312,7 @@ def run_road(
         scenario.get("junctions", []),
         float(scenario.get("crossing_pedestrians_per_hour", DEFAULT_CROSSING_PEOPLE)),
     )
+    lit_here = osm.lit_junctions(data, scenario.get("junctions", []))
     lights_on, lights_off = osm.apply_junction_setup(data, scenario.get("junctions", []))
     if lights_on or lights_off:
         result["notes"].append(
@@ -426,6 +427,23 @@ def run_road(
         "osm_signals": osm_signals,
         "warnings": len(warnings),
     }
+    # Junctions only a few metres apart become one junction in the network (``--junctions.join``), so the
+    # network can hold fewer junctions with lights than were given lights (Damascus: 20 set, 19 in it).
+    # Junctions not found among the network's lights are left out of the count, not taken as joined.
+    served = [j for j in (net.light_junctions_of(lit_here) if lit_here else []) if j is not None]
+    joined = len(served) - len(set(served))
+    lit_in_net = len(lit_here) - joined
+    if joined > 0:
+        result["notes"].append(
+            note(
+                f"Traffic lights: the {len(lit_here):,} junctions you gave lights are {lit_in_net:,} "
+                "junctions in the traffic model, because junctions only a few metres apart are joined "
+                "into one.",
+                "road.note.lightsJoined",
+                set=len(lit_here),
+                net=lit_in_net,
+            )
+        )
     if osm_signals == 0 and lights_on == 0:
         result["notes"].append(
             note(

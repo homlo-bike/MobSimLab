@@ -137,6 +137,8 @@ export const roadPl = {
     "Ten przebieg zapisano, zanim rejestrowano czasy służby, więc pojazdy mają kolor swojej linii. Uruchom go ponownie, aby zobaczyć punktualność.",
   "road.step.streets": "Wczytywanie ulic: {done}/{of}…",
   "road.note.junctionSetup": "Skrzyżowania: {on} z sygnalizacją, {off} bez.",
+  "road.note.lightsJoined":
+    "Sygnalizacja: {set} skrzyżowań ustawionych, {net} w modelu (skrzyżowania o kilka metrów od siebie łączą się w jedno).",
   "road.note.stopSigns": "Znaki STOP: {planner} ustawionych przez Ciebie, {osm} z OpenStreetMap.",
   "road.note.priorityCrossings":
     "Przejścia z pierwszeństwem: {junctions} skrzyżowań, {people} pieszych na godzinę.",

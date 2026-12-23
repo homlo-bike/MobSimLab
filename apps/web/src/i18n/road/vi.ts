@@ -136,6 +136,8 @@ export const roadVi = {
     "Lần chạy này được lưu trước khi ghi lại giờ phục vụ, nên phương tiện giữ màu tuyến. Chạy lại để xem theo mức đúng giờ.",
   "road.step.streets": "Đang tải đường phố: {done}/{of}…",
   "road.note.junctionSetup": "Nút giao: {on} có đèn, {off} không.",
+  "road.note.lightsJoined":
+    "Đèn: {set} nút giao đã đặt, {net} trong mô hình (các nút giao cách nhau vài mét được gộp làm một).",
   "road.note.stopSigns": "Biển dừng: {planner} do bạn đặt, {osm} từ OpenStreetMap.",
   "road.note.priorityCrossings": "Lối qua ưu tiên: {junctions} nút giao, {people} người đi bộ mỗi giờ.",
   "road.note.gateOffStreet": "Depot {depot}: cổng không gần đường xe buýt.",

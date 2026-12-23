@@ -137,6 +137,8 @@ export const roadId = {
     "Run ini disimpan sebelum waktu layanan dicatat, jadi kendaraannya memakai warna jalurnya. Jalankan lagi untuk melihat ketepatan waktunya.",
   "road.step.streets": "Memuat jalan: {done}/{of}…",
   "road.note.junctionSetup": "Simpang: {on} berlampu, {off} tanpa lampu.",
+  "road.note.lightsJoined":
+    "Lampu: {set} simpang diatur, {net} dalam model (simpang yang berjarak beberapa meter digabung menjadi satu).",
   "road.note.stopSigns": "Rambu berhenti: {planner} Anda atur, {osm} dari OpenStreetMap.",
   "road.note.priorityCrossings": "Penyeberangan prioritas: {junctions} simpang, {people} pejalan per jam.",
   "road.note.gateOffStreet": "Depo {depot}: gerbang tidak dekat jalan bus.",

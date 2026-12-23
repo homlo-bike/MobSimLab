@@ -140,6 +140,8 @@ export const roadDe = {
     "Dieser Lauf wurde gespeichert, bevor Betriebszeiten erfasst wurden; seine Fahrzeuge behalten die Farbe ihrer Linie. Starten Sie ihn erneut, um sie nach Pünktlichkeit zu sehen.",
   "road.step.streets": "Straßen werden geladen: {done}/{of}…",
   "road.note.junctionSetup": "Knoten: {on} mit Ampeln, {off} ohne.",
+  "road.note.lightsJoined":
+    "Ampeln: {set} Knoten gesetzt, {net} im Modell (Knoten wenige Meter auseinander werden zu einem).",
   "road.note.stopSigns": "Stoppschilder: {planner} von Ihnen gesetzt, {osm} aus OpenStreetMap.",
   "road.note.priorityCrossings": "Vorrangquerungen: {junctions} Knoten, {people} Fußgänger pro Stunde.",
   "road.note.gateOffStreet": "Depot {depot}: Tor nicht nahe einer Busstraße.",

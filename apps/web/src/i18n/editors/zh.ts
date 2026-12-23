@@ -1811,6 +1811,7 @@ export const editorsZh = {
   "capacity.eachWay": "每方向 {n} 列/小时",
   "capacity.used": "已用能力",
   "capacity.usedHint": "区间 {line}，{terminal} {share}",
+  "capacity.usedOver": "超过 100 %：计划的列车所需的线路占用时间超过线路一小时所能提供的。",
   "capacity.terminal": "终点站",
   "capacity.room": "可容纳（估计）",
   "capacity.roomValue": "{n} 列/小时",

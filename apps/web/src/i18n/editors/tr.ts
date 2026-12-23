@@ -1927,6 +1927,8 @@ export const editorsTr = {
   "capacity.eachWay": "her yönde saatte {n} tren",
   "capacity.used": "Kullanılan kapasite",
   "capacity.usedHint": "hat {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "%100'ün üzerinde: planlanan trenler, hattın bir saatte sahip olduğundan fazla hat süresine ihtiyaç duyar.",
   "capacity.terminal": "uç durak",
   "capacity.room": "Yer var (tahmin)",
   "capacity.roomValue": "saatte {n} tren",

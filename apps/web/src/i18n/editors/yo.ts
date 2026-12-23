@@ -1908,6 +1908,8 @@ export const editorsYo = {
   "capacity.eachWay": "ọkọ̀ {n}/wákàtí ní ọ̀nà kọ̀ọ̀kan",
   "capacity.used": "Agbára tí a lò",
   "capacity.usedHint": "ojú ọ̀nà {line}, {terminal} {share}",
+  "capacity.usedOver":
+    "Ju 100 % lọ: àwọn ọkọ̀ ojú irin tí a ṣètò nílò àkókò ojú irin ju èyí tí ìlà náà ní ní wákàtí kan.",
   "capacity.terminal": "ìparí",
   "capacity.room": "Àyè fún (àfojúsùn)",
   "capacity.roomValue": "ọkọ̀ {n}/wákàtí",
