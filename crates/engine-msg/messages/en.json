@@ -155,6 +155,7 @@
   "rail.check.no_stabling": "The lines need about {trains} trains in the peak, and each needs a place overnight, but there is no storage track. Trains stand in platforms overnight or are missing for trips. Add storage tracks or a stabling yard near the terminals.",
   "rail.check.long_terminal_waits": "Outside the peaks, trains of {lines} wait up to about {minutes} min at their terminals between trips, longer than the {limit} min a train may wait there (Project preferences, longest wait at a terminal). The planner then sends them to a storage track after each trip and back, which needs room there and slots on the track. If trains may stand in the platform, raise that value.",
   "rail.check.trips_not_run": "{line}: {count} of {planned} planned trips could not run. The line's report says why.",
+  "rail.check.trips_held_here": "{count} planned trips of {lines} could not run because other trains held the track here. Add a passing place or another track here, or run the trips at other times.",
   "rail.check.capacity_over": "{from}–{to} is occupied {share} of {hour} by {trains} trains (UIC 406 compression), above the recommended {limit}. There is no margin left there, so delays spread. Run fewer trains, or add a loop or a second track.",
   "rail.check.capacity_busiest": "The busiest line section is {from}–{to}: occupied {share} of {hour} by {trains} trains (UIC 406 compression), within the recommended {limit}.",
   "rail.crossing.diamond": "Diamond crossing at {angle} on {level}: the two tracks share one piece of trackwork.",

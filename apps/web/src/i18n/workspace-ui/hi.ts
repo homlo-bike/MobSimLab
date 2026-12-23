@@ -47,6 +47,8 @@ export const workspaceUiHi = {
   "fix.removeCall": "ठहराव हटाएँ",
   "fix.setFleet": "बेड़ा {count} पर सेट करें",
   "checks.lastOpened": "पिछली बार खोलने के समय जैसी",
+  "checks.fixNext": "पहले इसे ठीक करें",
+  "checks.tripsLost": "छूटी यात्राएँ: {count}",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",

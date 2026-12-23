@@ -48,6 +48,8 @@ export const workspaceUiEn = {
   "fix.removeCall": "Remove call",
   "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "as when last open",
+  "checks.fixNext": "Fix next",
+  "checks.tripsLost": "Trips lost: {count}",
   "checks.ruleDetail": "Rule: {rule} · {cite}",
   "checkRule.stop_spacing": "Stop spacing",
   "checkRule.stop_near_junction": "Stop just before a junction",

@@ -49,6 +49,8 @@ export interface CheckItem {
    * line in the railway tool, also when that tool is closed or the check comes from another tool (the system test).
    */
   serviceLine?: string;
+  /** Planned trips that could not run because of it: the Checks list shows the costliest first, under "Fix next". */
+  tripsLost?: number;
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -239,6 +241,7 @@ export function usePublishChecks(
       i.advice ?? "",
       (i.fixes ?? []).map((f) => f.label),
       i.serviceLine ?? "",
+      i.tripsLost ?? 0,
     ]),
   );
   useEffect(() => {
