@@ -278,6 +278,15 @@ export const roadKk = {
   "road.levelCrossings.note":
     "Әр көше теміржол құралы өткел үшін болжайтындай жиі жабылады (шың кезінде және одан тыс сағатына пойыздар), пойыздар бірдей аралықпен.",
   "road.levelCrossings.unnamed": "Теміржол өткелі",
+  "road.tramLines": "Көше трамвайлары",
+  "road.tramLines.trams": "{n} трамвай",
+  "road.tramLines.onTime": "{on}% уақытында",
+  "road.tramLines.late": "{late} с кешігу",
+  "road.tramLines.signals": "бағдаршамда {signals} с",
+  "road.tramLines.traffic": "ағында {traffic} с",
+  "road.tramLines.conflicts": "{n} қақтығыс",
+  "road.tramLines.note":
+    "Тек көшелерде, есепті кезеңде; жоғалған уақыт әр трамвайға. Уақытында: аялдамадан кестеден ең көбі 2 мин кейін шықты.",
   "road.note.levelCrossings":
     "Теміржол өткелдері: пойыздар көшені жабатын {n} орын, {skipped} алынып тасталды (жүгіртудің көшесінде емес).",
   "road.note.trams":

@@ -279,6 +279,15 @@ export const roadUk = {
   "road.levelCrossings.note":
     "Кожну вулицю закривають так часто, як інструмент залізниці припускає для переїзду (поїздів на годину в пік і поза ним), поїзди йдуть рівномірно.",
   "road.levelCrossings.unnamed": "Переїзд",
+  "road.tramLines": "Вуличні трамваї",
+  "road.tramLines.trams": "{n} трамваїв",
+  "road.tramLines.onTime": "{on}% вчасно",
+  "road.tramLines.late": "запізнення {late} с",
+  "road.tramLines.signals": "{signals} с на світлофорах",
+  "road.tramLines.traffic": "{traffic} с у потоці",
+  "road.tramLines.conflicts": "{n} конфліктів",
+  "road.tramLines.note":
+    "Лише на вулицях, у звітний період; втрати часу на трамвай. Вчасно: відправився із зупинки не пізніше ніж за 2 хв після розкладу.",
   "road.note.levelCrossings":
     "Переїзди: {n} місць, де поїзди перекривають вулицю, {skipped} пропущено (не на вулиці моделювання).",
   "road.note.trams":

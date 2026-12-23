@@ -278,6 +278,15 @@ export const roadHa = {
   "road.levelCrossings.note":
     "Ana rufe kowane titi sau nawa kayan aikin layin dogo ya ɗauka don mahaɗar (jiragen ƙasa a sa'a lokacin cunkoso da waje da shi), jiragen a tazara ɗaya.",
   "road.levelCrossings.unnamed": "Mahaɗar dogo da titi",
+  "road.tramLines": "Taramun titi",
+  "road.tramLines.trams": "taramu {n}",
+  "road.tramLines.onTime": "{on}% a kan lokaci",
+  "road.tramLines.late": "jinkiri daƙ. {late}",
+  "road.tramLines.signals": "daƙ. {signals} a fitila",
+  "road.tramLines.traffic": "daƙ. {traffic} a cunkoso",
+  "road.tramLines.conflicts": "rikice-rikice {n}",
+  "road.tramLines.note":
+    "A titi kawai, a lokacin rahoto; lokacin da aka rasa na kowace taramu ne. A kan lokaci: ta bar tasha ba fiye da minti 2 bayan jadawali ba.",
   "road.note.levelCrossings":
     "Mahaɗar dogo da titi: wurare {n} da jiragen ƙasa ke rufe titi, an bar {skipped} (ba a kan titin gudanarwa ba).",
   "road.note.trams":

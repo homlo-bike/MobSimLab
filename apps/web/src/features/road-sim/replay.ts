@@ -6,7 +6,8 @@
  * or parked in its depot. Between two frames the position is interpolated, through the points it passed (`via`)
  * where the replay has them; a vehicle not yet out stands at its
  * depot slot, and one back in the depot at the slot it parked in, and it drives between the slot and its track,
- * so no vehicle appears or disappears on the map. Background cars are not in the replay.
+ * so no vehicle appears or disappears on the map, except the railway's trams, which come onto the streets from
+ * their own track and go back to it (`withTrams`). Background cars are not in the replay.
  * Replays of runs made before the stops were recorded have no service times: their vehicles keep their line's
  * colour.
  */
@@ -175,6 +176,50 @@ function alongCorners(flat: readonly number[], w: number): { at: LonLat; heading
   return null;
 }
 
+/** Colour of the railway's trams in the replay (the railway's lines have no colour in the road run). */
+export const TRAM_COLOR = "#7c3aed";
+
+/**
+ * Purpose: the replay with the railway's trams on the streets (`trams`) as lines and vehicles like the street
+ * lines', so the map, the pop-ups and the picks treat them alike. Each tram line is a line of mode `tram` after
+ * the street lines; each stay of a tram on a street is a vehicle drawn only while there (`only_on_track`): it
+ * comes from the railway's own track and goes back to it. A replay without trams is returned as it is.
+ */
+export function withTrams(r: Replay): Replay {
+  if (!r.trams?.length) return r;
+  const first = r.lines.reduce((m, l) => Math.max(m, l.index + 1), 0);
+  const names = [...new Set(r.trams.map((x) => x.line))];
+  const index = new Map(names.map((n, i) => [n, first + i]));
+  const count = new Map<string, number>();
+  return {
+    ...r,
+    lines: [
+      ...r.lines,
+      ...names.map((name) => ({ index: index.get(name)!, name, color: TRAM_COLOR, mode: "tram" })),
+    ],
+    vehicles: [
+      ...r.vehicles,
+      ...r.trams.map((x, i) => {
+        const number = (count.get(x.line) ?? 0) + 1;
+        count.set(x.line, number);
+        const s: number[] = [];
+        for (let k = 0; k + 3 < x.s.length; k += 4)
+          s.push(x.s[k]!, x.s[k + 1]!, x.s[k + 2]!, x.s[k + 3]!, -1);
+        return {
+          id: `tram:${i}`,
+          line: index.get(x.line)!,
+          number,
+          slot_out: null,
+          slot_in: null,
+          f0: x.f0,
+          s,
+          only_on_track: true,
+        };
+      }),
+    ],
+  };
+}
+
 /** Purpose: the first and last second the replay covers. */
 export function replaySpan(r: Replay): [number, number] {
   return [r.begin, r.begin + Math.max(0, r.frames - 1) * r.frame_s];
@@ -224,6 +269,8 @@ export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
       if (v.slot_out) out.push(atSlot(v.slot_out, null));
       continue;
     }
+    // A tram on a street is there only while on its track.
+    if (v.only_on_track && (f < v.f0 || f > v.f0 + n - 1)) continue;
     if (f < v.f0) {
       // Not out yet: parked at its slot, and out of it over the frame before its first.
       if (!v.slot_out) out.push(still(0, true));

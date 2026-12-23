@@ -277,6 +277,15 @@ export const roadPl = {
   "road.levelCrossings.note":
     "Każda ulica jest zamykana tak często, jak narzędzie kolejowe zakłada dla przejazdu (pociągi na godzinę w szczycie i poza nim), a pociągi jadą w równych odstępach.",
   "road.levelCrossings.unnamed": "Przejazd kolejowy",
+  "road.tramLines": "Tramwaje uliczne",
+  "road.tramLines.trams": "{n} tramwajów",
+  "road.tramLines.onTime": "{on}% punktualnie",
+  "road.tramLines.late": "{late} s opóźnienia",
+  "road.tramLines.signals": "{signals} s na światłach",
+  "road.tramLines.traffic": "{traffic} s w ruchu",
+  "road.tramLines.conflicts": "{n} konfliktów",
+  "road.tramLines.note":
+    "Tylko na ulicach, w badanym okresie; strata czasu na tramwaj. Punktualnie: odjazd z przystanku najwyżej 2 min po rozkładzie.",
   "road.note.levelCrossings":
     "Przejazdy kolejowe: {n} miejsc, gdzie pociągi zamykają ulicę, {skipped} pominięto (nie leżą na ulicy symulacji).",
   "road.note.trams":

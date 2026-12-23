@@ -280,6 +280,15 @@ export const roadEs = {
   "road.levelCrossings.note":
     "Cada calle se cierra tantas veces como supone la herramienta ferroviaria para el paso (trenes por hora en las puntas y fuera de ellas), con los trenes repartidos de forma regular.",
   "road.levelCrossings.unnamed": "Paso a nivel",
+  "road.tramLines": "Tranvías en calle",
+  "road.tramLines.trams": "{n} tranvías",
+  "road.tramLines.onTime": "{on} % puntuales",
+  "road.tramLines.late": "{late} s de retraso",
+  "road.tramLines.signals": "{signals} s en semáforos",
+  "road.tramLines.traffic": "{traffic} s en el tráfico",
+  "road.tramLines.conflicts": "{n} conflictos",
+  "road.tramLines.note":
+    "Solo en la calle, en el periodo analizado; tiempo perdido por tranvía. Puntual: salió de la parada como máximo 2 min después de lo previsto.",
   "road.note.levelCrossings":
     "Pasos a nivel: {n} lugares donde los trenes cierran la calle, {skipped} omitidos (no están en una calle de la simulación).",
   "road.note.trams":

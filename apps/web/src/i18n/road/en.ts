@@ -277,6 +277,15 @@ export const roadEn = {
   "road.levelCrossings.note":
     "Each street is closed as often as the railway tool assumes for the crossing (trains an hour in and outside the peaks), the trains evenly spaced.",
   "road.levelCrossings.unnamed": "Level crossing",
+  "road.tramLines": "Street trams",
+  "road.tramLines.trams": "{n} trams",
+  "road.tramLines.onTime": "{on}% on time",
+  "road.tramLines.late": "{late} s late",
+  "road.tramLines.signals": "{signals} s at lights",
+  "road.tramLines.traffic": "{traffic} s in traffic",
+  "road.tramLines.conflicts": "{n} conflicts",
+  "road.tramLines.note":
+    "On the streets only, in the reported period; time lost is per tram. On time: left the stop at most 2 min after the plan.",
   "road.note.levelCrossings":
     "Level crossings: {n} places where trains close the street, {skipped} left out (not on a street of the run).",
   "road.note.trams":

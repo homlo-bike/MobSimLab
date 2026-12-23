@@ -274,6 +274,15 @@ export const roadIg = {
   "road.levelCrossings.note":
     "A na-emechi okporo ụzọ ọ bụla ugboro ole ngwa ụgbọ oloko chere maka ebe ngafe ahụ (ụgbọ oloko kwa elekere n'oge mkpọchi na mpụga ya), ụgbọ oloko nwere oghere hà nhata.",
   "road.levelCrossings.unnamed": "Ebe ngafe ụgbọ oloko",
+  "road.tramLines": "Tram okporo ụzọ",
+  "road.tramLines.trams": "tram {n}",
+  "road.tramLines.onTime": "{on}% n'oge",
+  "road.tramLines.late": "igbu oge sek {late}",
+  "road.tramLines.signals": "sek {signals} n'ọkụ",
+  "road.tramLines.traffic": "sek {traffic} n'okporo",
+  "road.tramLines.conflicts": "esemokwu {n}",
+  "road.tramLines.note":
+    "N'okporo ụzọ naanị, n'oge akụkọ; oge furu efu bụ maka tram ọ bụla. N'oge: hapụrụ ebe nkwụsị n'ime nkeji 2 mgbe atụmatụ gasịrị.",
   "road.note.levelCrossings":
     "Ebe ngafe ụgbọ oloko: ebe {n} ụgbọ oloko na-emechi okporo ụzọ, ahapụrụ {skipped} (ọ nọghị n'okporo ụzọ nke ịgba ọsọ).",
   "road.note.trams":

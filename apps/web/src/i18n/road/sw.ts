@@ -281,6 +281,15 @@ export const roadSw = {
   "road.levelCrossings.note":
     "Kila barabara hufungwa mara nyingi kama zana ya reli inavyodhania kwa kivuko (treni kwa saa wakati wa kilele na nje yake), treni zikiwa kwa vipindi sawa.",
   "road.levelCrossings.unnamed": "Kivuko cha reli",
+  "road.tramLines": "Tramu za barabarani",
+  "road.tramLines.trams": "tramu {n}",
+  "road.tramLines.onTime": "{on}% kwa wakati",
+  "road.tramLines.late": "kuchelewa sek {late}",
+  "road.tramLines.signals": "sek {signals} kwenye taa",
+  "road.tramLines.traffic": "sek {traffic} msongamanoni",
+  "road.tramLines.conflicts": "migongano {n}",
+  "road.tramLines.note":
+    "Barabarani tu, katika kipindi cha ripoti; muda uliopotea ni kwa kila tramu. Kwa wakati: iliondoka kituoni si zaidi ya dakika 2 baada ya ratiba.",
   "road.note.levelCrossings":
     "Vivuko vya reli: sehemu {n} ambapo treni hufunga barabara, {skipped} zimeachwa (haziko kwenye barabara ya uigaji).",
   "road.note.trams":

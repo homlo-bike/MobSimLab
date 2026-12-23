@@ -275,6 +275,15 @@ export const roadMr = {
   "road.levelCrossings.note":
     "प्रत्येक रस्ता रेल्वे साधन फाटकासाठी जितक्या वेळा गृहीत धरते तितक्या वेळा बंद होतो (गर्दीच्या वेळी व बाहेर तासाला गाड्या), गाड्या समान अंतराने.",
   "road.levelCrossings.unnamed": "रेल्वे फाटक",
+  "road.tramLines": "रस्त्यावरील ट्राम",
+  "road.tramLines.trams": "{n} ट्राम",
+  "road.tramLines.onTime": "{on}% वेळेवर",
+  "road.tramLines.late": "{late} से. उशीर",
+  "road.tramLines.signals": "सिग्नलवर {signals} से.",
+  "road.tramLines.traffic": "वाहतुकीत {traffic} से.",
+  "road.tramLines.conflicts": "{n} संघर्ष",
+  "road.tramLines.note":
+    "फक्त रस्त्यांवर, अहवाल कालावधीत; गेलेला वेळ प्रति ट्राम. वेळेवर: नियोजनानंतर जास्तीत जास्त 2 मिनिटांत थांबा सोडला.",
   "road.note.levelCrossings":
     "रेल्वे फाटक: {n} ठिकाणी गाड्या रस्ता बंद करतात, {skipped} वगळले (रनच्या रस्त्यावर नाहीत).",
   "road.note.trams":

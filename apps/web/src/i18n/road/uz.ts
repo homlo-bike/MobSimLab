@@ -284,6 +284,15 @@ export const roadUz = {
   "road.levelCrossings.note":
     "Har bir ko'cha temir yo'l vositasi kesishma uchun taxmin qilganicha tez-tez yopiladi (tig'iz vaqtda va undan tashqari soatiga poyezdlar), poyezdlar teng oraliqda.",
   "road.levelCrossings.unnamed": "Temir yo'l kesishmasi",
+  "road.tramLines": "Ko‘cha tramvaylari",
+  "road.tramLines.trams": "{n} ta tramvay",
+  "road.tramLines.onTime": "{on}% o‘z vaqtida",
+  "road.tramLines.late": "{late} s kechikish",
+  "road.tramLines.signals": "svetoforda {signals} s",
+  "road.tramLines.traffic": "oqimda {traffic} s",
+  "road.tramLines.conflicts": "{n} ta to‘qnashuv xavfi",
+  "road.tramLines.note":
+    "Faqat ko‘chalarda, hisobot davrida; yo‘qotilgan vaqt har bir tramvayga. O‘z vaqtida: bekatdan rejadan ko‘pi bilan 2 daqiqa keyin jo‘nagan.",
   "road.note.levelCrossings":
     "Temir yo'l kesishmalari: poyezdlar ko'chani yopadigan {n} joy, {skipped} chiqarib tashlandi (ishga tushirish ko'chasida emas).",
   "road.note.trams":

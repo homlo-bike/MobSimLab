@@ -271,6 +271,15 @@ export const roadAr = {
   "road.levelCrossings.note":
     "يُغلق كل شارع بقدر ما تفترضه أداة السكك الحديدية للمزلقان (قطارات في الساعة في الذروة وخارجها)، والقطارات موزعة بانتظام.",
   "road.levelCrossings.unnamed": "مزلقان",
+  "road.tramLines": "ترام الشوارع",
+  "road.tramLines.trams": "{n} ترام",
+  "road.tramLines.onTime": "{on}٪ في الموعد",
+  "road.tramLines.late": "تأخير {late} ث",
+  "road.tramLines.signals": "{signals} ث عند الإشارات",
+  "road.tramLines.traffic": "{traffic} ث في الزحام",
+  "road.tramLines.conflicts": "{n} تعارضات",
+  "road.tramLines.note":
+    "في الشوارع فقط، خلال الفترة المرصودة؛ الوقت الضائع لكل ترام. في الموعد: غادر المحطة بعد الموعد المخطط بدقيقتين على الأكثر.",
   "road.note.levelCrossings":
     "المزلقانات: {n} أماكن تُغلق فيها القطارات الشارع، {skipped} مستبعدة (ليست على شارع في المحاكاة).",
   "road.note.trams":

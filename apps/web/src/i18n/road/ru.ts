@@ -278,6 +278,15 @@ export const roadRu = {
   "road.levelCrossings.note":
     "Каждая улица закрывается так часто, как инструмент железной дороги предполагает для переезда (поездов в час в пик и вне пика), поезда идут равномерно.",
   "road.levelCrossings.unnamed": "Переезд",
+  "road.tramLines": "Уличные трамваи",
+  "road.tramLines.trams": "{n} трамваев",
+  "road.tramLines.onTime": "{on}% вовремя",
+  "road.tramLines.late": "опоздание {late} с",
+  "road.tramLines.signals": "{signals} с на светофорах",
+  "road.tramLines.traffic": "{traffic} с в потоке",
+  "road.tramLines.conflicts": "{n} конфликтов",
+  "road.tramLines.note":
+    "Только на улицах, в отчётный период; потери времени на трамвай. Вовремя: отправился с остановки не позже 2 мин после расписания.",
   "road.note.levelCrossings":
     "Переезды: {n} мест, где поезда перекрывают улицу, {skipped} пропущено (не на улице моделирования).",
   "road.note.trams":
