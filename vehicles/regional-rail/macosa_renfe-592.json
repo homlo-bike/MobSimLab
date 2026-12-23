@@ -246,6 +246,25 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/macosa_renfe-592.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this unit. Distinguishing features drawn: flat, near-vertical cab ends with a rounded top corner, red cab end and a red stripe sweeping up into it, cab side window and cab door; a broad dark-grey roof hood with the camello humps: a louvred air-conditioning box over each door with a fairing about 4.5 m long; an exhaust outlet on each motor car; two narrow single-leaf plug doors per side on every car, splitting it into three saloons of three windows; steps below the doors; thin red line under the roof and the red and magenta stripe low on the side (Cercanias livery); Scharfenberg couplers. No dimensioned drawing found; searched Renfe, Via Libre, listadotren (blocked) and loco-info.com. Car lengths are published; door, window, hump and bogie positions were estimated from side photos (railpictures.net 564383 and Wikimedia Commons) and are good to about 0.5 m.",
+    "references": [
+      "https://loco-info.com/view.aspx?id=14548",
+      "https://www.railpictures.net/photo/564383/",
+      "https://es.wikipedia.org/wiki/Serie_592_de_Renfe",
+      "https://en.wikipedia.org/wiki/Renfe_Class_592",
+      "https://commons.wikimedia.org/wiki/File:J29_454_Bf_San_G%C3%A1briel,_9_592_010.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Original 592.0 three-car unit: two motor cars (23.08 m) and a trailer (22.62 m) that carries the auxiliary generator; 70.214 m over couplers. Four MAN engines, 840 kW in all, with Voith hydraulic transmission; 120 km/h (the rebuilt 592.2 has 940-1,000 kW and 140 km/h). Seats 228 as built; units refurbished for Cercanias have 200, Renfe's 2023 medium-distance fleet table gives 221, and the CP-leased units 196. Each car has two doors per side, which divide it into three saloons, with the roof air-conditioning housings (the 'humps' that give the 'camello' nickname) above the doors. Renfe leases units to Comboios de Portugal for the Porto-Vigo service.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

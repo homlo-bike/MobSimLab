@@ -234,6 +234,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/metrovagonmash_ra3-2-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this unit. Distinguishing features drawn: strongly raked nose with a large wraparound windscreen under a blue cab cap that runs back into the roof band; orange lower body, black window band and light-blue roof band (factory livery); cab side window and a crew door behind it; one central double sliding plug door per car with oval leaf windows; three wide windows on the cab side of the door and five narrower ones behind it; engine cooling block and roof boxes over the cab half and an HVAC unit at the inner end; exhaust stack; underfloor power pack; bogies 15.0 m apart. No dimensioned drawing found; searched Metrovagonmash and Transmashholding pages, Railvolution and Russian Wikipedia. Car length, height, floor and bogie dimensions are published; door, window, roof equipment and bogie positions were read off a side-on photo of car RA3-01801 and are good to about 0.3 m.",
+    "references": [
+      "https://www.railvolution.net/news/a-three-car-class-ra3-authorised",
+      "https://ru.wikipedia.org/wiki/%D0%A0%D0%903",
+      "https://commons.wikimedia.org/wiki/File:RA3-01801.jpg",
+      "https://commons.wikimedia.org/wiki/File:RA3-00501.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
+  },
   "notes": "Two motor cars with a cab each (models 753.10 and 753.11), 23.78 m each between coupler axes; a three-car set (with trailer 753.20, 229 seats) exists, but its length is not published. Seats 133 in the third-class layout (73 + 60), plus 5 folding seats; standing 98 at the Russian design density of 3 pers/m2 (229 at 7 pers/m2). Tare 101.5 t from the operating manual figures in Russian Wikipedia; Railvolution gives 135 t for the two-car set, so the lower, itemised figure is used. Two MTU 6H 1800 R83P engines of 360 kW, one per car; Russian Wikipedia gives Voith hydraulic transmission, Railvolution electric transmission. Mean acceleration 0.37 m/s2 to 60 km/h. One double sliding plug door per side per car in the middle of the car, plus a crew door behind each cab.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

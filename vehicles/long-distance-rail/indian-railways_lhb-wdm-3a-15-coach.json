@@ -351,6 +351,23 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/indian-railways_lhb-wdm-3a-15-coach.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this train. Distinguishing features drawn: WDM-3A (ALCO DL560C) hood unit on a frame with walkway handrails, low short hood leading, raised cab with side window and door, long hood with engine-room doors, radiator grilles and fan at its end, exhaust stack, fuel tank between two three-axle trimount bogies; LHB shells with rounded roof ends, grey lower body and cantrail band, roof-mounted AC packages at both ends, one hinged door at each end of each side with a small toilet window beside it, 10 windows on the executive chair car and 12 on the chair cars, FIAT bogies 14.9 m apart; end-on-generation power cars at both ends with louvred generator panels, a roller-shutter luggage door and guard's door. No dimensioned drawing found for the coach side; searched IRIMEE, RDSO (not reachable) and Indian Railways pages. Lengths, pivots, axle spacings and the door layout are published; window counts and positions were estimated from photos, and the WDM-3A hood details are simplified. Livery: Shatabdi blue and grey, approximate.",
+    "references": [
+      "https://rskr.irimee.in/sites/default/files/LHB%20Salient%20Features.pdf",
+      "https://en.wikipedia.org/wiki/LHB_coach",
+      "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-3A"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
+  },
   "notes": "A representative Indian day-train formation on a non-electrified line: one WDM-3A diesel-electric locomotive (17.132 m over couplers), two LHB power cars (end-on generation, WLRRM), one executive AC chair car (56 seats) and twelve AC chair cars (78 seats each); 17.132 + 15 x 24.0 = 377.132 m. Seats 56 + 12 x 78 = 992. Each passenger coach has two hinged doors per side, one at each end; the power cars have none for passengers. Width and floor are the coaches'; height is the locomotive's (the chair cars are 4,039 mm). Top speed is the WDM-3A's 120 km/h; the LHB coaches are designed for 160 km/h. The WDP-4D (135 km/h) is the newer choice of locomotive, but its dimensioned diagram book could not be reached. LHB coaches have been exported to Bangladesh (120 coaches, a further 200 ordered) and Mozambique (Cape gauge).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

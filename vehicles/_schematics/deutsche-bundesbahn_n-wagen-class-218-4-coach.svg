@@ -42,10 +42,7 @@
 <polygon points="16600,3225 16600,775 16750,475 17300,275 18100,225 41100,225 41900,275 42450,475 42600,775 42600,3225" fill="#B9BEC4" class="line-colour" stroke="#1f2933" stroke-width="30"/>
 <rect x="17300" y="275" width="24600" height="200" fill="#7b8086"/>
 <rect x="16600" y="3025" width="26000" height="200" fill="#3a3a3a"/>
-<rect x="16700" y="2850" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="16700" y="2700" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="16700" y="2550" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="16700" y="2400" width="25800" height="25" fill="#9ea4aa"/>
+<rect x="16630" y="2275" width="25940" height="750" fill="#aeb3b9"/>
 <rect x="18900" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="20850" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="22800" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
@@ -70,16 +67,17 @@
 <rect x="29146" y="1225" width="1450" height="950" fill="#1f2a36"/>
 <rect x="31134" y="1225" width="1450" height="950" fill="#1f2a36"/>
 <rect x="33122" y="1225" width="1450" height="950" fill="#1f2a36"/>
-<rect x="23300" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="24650" y="1025" width="10300" height="100" fill="#E8C300"/>
+<rect x="23400" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="24000" y1="3675" x2="24000" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="23450" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="24120" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="23300" y="3005" width="1400" height="40" fill="#e8b400"/>
-<rect x="34900" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="23530" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="24100" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="23400" y="3005" width="1200" height="40" fill="#e8b400"/>
+<rect x="35000" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="35600" y1="3675" x2="35600" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="35050" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="35720" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="34900" y="3005" width="1400" height="40" fill="#e8b400"/>
+<rect x="35130" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="35700" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="35000" y="3005" width="1200" height="40" fill="#e8b400"/>
 <rect x="16400" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="42600" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="25900" y="3225" width="7400" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
@@ -96,10 +94,7 @@
 <polygon points="43000,3225 43000,775 43150,475 43700,275 44500,225 67500,225 68300,275 68850,475 69000,775 69000,3225" fill="#B9BEC4" class="line-colour" stroke="#1f2933" stroke-width="30"/>
 <rect x="43700" y="275" width="24600" height="200" fill="#7b8086"/>
 <rect x="43000" y="3025" width="26000" height="200" fill="#3a3a3a"/>
-<rect x="43100" y="2850" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="43100" y="2700" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="43100" y="2550" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="43100" y="2400" width="25800" height="25" fill="#9ea4aa"/>
+<rect x="43030" y="2275" width="25940" height="750" fill="#aeb3b9"/>
 <rect x="45300" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="47250" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="49200" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
@@ -125,16 +120,16 @@
 <rect x="56430" y="1225" width="1200" height="950" fill="#1f2a36"/>
 <rect x="58100" y="1225" width="1200" height="950" fill="#1f2a36"/>
 <rect x="59770" y="1225" width="1200" height="950" fill="#1f2a36"/>
-<rect x="49700" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="49800" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="50400" y1="3675" x2="50400" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="49850" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="50520" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="49700" y="3005" width="1400" height="40" fill="#e8b400"/>
-<rect x="61300" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="49930" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="50500" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="49800" y="3005" width="1200" height="40" fill="#e8b400"/>
+<rect x="61400" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="62000" y1="3675" x2="62000" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="61450" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="62120" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="61300" y="3005" width="1400" height="40" fill="#e8b400"/>
+<rect x="61530" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="62100" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="61400" y="3005" width="1200" height="40" fill="#e8b400"/>
 <rect x="42800" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="69000" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="52300" y="3225" width="7400" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
@@ -151,10 +146,7 @@
 <polygon points="69400,3225 69400,775 69550,475 70100,275 70900,225 93900,225 94700,275 95250,475 95400,775 95400,3225" fill="#B9BEC4" class="line-colour" stroke="#1f2933" stroke-width="30"/>
 <rect x="70100" y="275" width="24600" height="200" fill="#7b8086"/>
 <rect x="69400" y="3025" width="26000" height="200" fill="#3a3a3a"/>
-<rect x="69500" y="2850" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="69500" y="2700" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="69500" y="2550" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="69500" y="2400" width="25800" height="25" fill="#9ea4aa"/>
+<rect x="69430" y="2275" width="25940" height="750" fill="#aeb3b9"/>
 <rect x="71700" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="73650" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="75600" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
@@ -180,16 +172,16 @@
 <rect x="82830" y="1225" width="1200" height="950" fill="#1f2a36"/>
 <rect x="84500" y="1225" width="1200" height="950" fill="#1f2a36"/>
 <rect x="86170" y="1225" width="1200" height="950" fill="#1f2a36"/>
-<rect x="76100" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="76200" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="76800" y1="3675" x2="76800" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="76250" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="76920" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="76100" y="3005" width="1400" height="40" fill="#e8b400"/>
-<rect x="87700" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="76330" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="76900" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="76200" y="3005" width="1200" height="40" fill="#e8b400"/>
+<rect x="87800" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="88400" y1="3675" x2="88400" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="87850" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="88520" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="87700" y="3005" width="1400" height="40" fill="#e8b400"/>
+<rect x="87930" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="88500" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="87800" y="3005" width="1200" height="40" fill="#e8b400"/>
 <rect x="69200" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="95400" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="78700" y="3225" width="7400" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
@@ -206,10 +198,7 @@
 <polygon points="95800,3225 95800,775 95950,475 96500,275 97300,225 120300,225 121100,275 121650,475 121800,775 121800,3225" fill="#B9BEC4" class="line-colour" stroke="#1f2933" stroke-width="30"/>
 <rect x="96500" y="275" width="24600" height="200" fill="#7b8086"/>
 <rect x="95800" y="3025" width="26000" height="200" fill="#3a3a3a"/>
-<rect x="95900" y="2850" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="95900" y="2700" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="95900" y="2550" width="25800" height="25" fill="#9ea4aa"/>
-<rect x="95900" y="2400" width="25800" height="25" fill="#9ea4aa"/>
+<rect x="95830" y="2275" width="25940" height="750" fill="#aeb3b9"/>
 <rect x="98100" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="100050" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
 <rect x="102000" y="125" width="350" height="150" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
@@ -235,16 +224,16 @@
 <rect x="109230" y="1225" width="1200" height="950" fill="#1f2a36"/>
 <rect x="110900" y="1225" width="1200" height="950" fill="#1f2a36"/>
 <rect x="112570" y="1225" width="1200" height="950" fill="#1f2a36"/>
-<rect x="102500" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="102600" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="103200" y1="3675" x2="103200" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="102650" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="103320" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="102500" y="3005" width="1400" height="40" fill="#e8b400"/>
-<rect x="114100" y="975" width="1400" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="102730" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="103300" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="102600" y="3005" width="1200" height="40" fill="#e8b400"/>
+<rect x="114200" y="975" width="1200" height="2700" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
 <line x1="114800" y1="3675" x2="114800" y2="975" stroke="#111111" stroke-width="25"/>
-<rect x="114250" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="114920" y="1175" width="430" height="900" fill="#1f2a36"/>
-<rect x="114100" y="3005" width="1400" height="40" fill="#e8b400"/>
+<rect x="114330" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="114900" y="1175" width="370" height="900" fill="#1f2a36"/>
+<rect x="114200" y="3005" width="1200" height="40" fill="#e8b400"/>
 <rect x="95600" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="121800" y="3075" width="200" height="300" fill="#3a3a3a"/>
 <rect x="105100" y="3225" width="7400" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
