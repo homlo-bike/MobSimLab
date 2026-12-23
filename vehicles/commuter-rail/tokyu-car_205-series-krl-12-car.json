@@ -22,7 +22,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "width": {
@@ -31,7 +31,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "height": {
@@ -40,7 +40,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "weightEmpty": {
@@ -49,7 +49,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ],
     "rationale": "Estimate from the 205-0 car masses, 23.6 t (Saha 205) to 34.4 t (Moha 204): 6 motor cars of about 33.5 t, 2 driving trailers of about 25.5 t and 4 trailers of 23.6 t make about 350 t; 8 motor cars make about 370 t.",
     "low": 330,
@@ -63,7 +63,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "consist": {
@@ -72,7 +72,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-205",
+        "wp-ja-205",
         "wp-205-series"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -91,7 +91,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-205",
+        "wp-ja-205",
         "wp-205-series"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -198,7 +198,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-205"
+        "wp-ja-205"
       ],
       "rationale": "Twelve cars of 20,000 mm over the coupler faces: 19.5 m of body each with 0.545 m between bodies; JNR 20 m cars (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body."
     }
@@ -218,7 +218,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-205",
+      "wp-ja-205",
       "wp-205-series"
     ],
     "rationale": "Not attributed to one source in the import; see notes."
@@ -229,7 +229,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "standingQuoted": {
@@ -238,7 +238,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "standingArea": {
@@ -247,7 +247,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ],
     "rationale": "1076 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 179.3,
@@ -261,7 +261,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "power": {
@@ -270,7 +270,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ],
     "rationale": "MT61 motors, 120 kW x 4 per motor car. The 12-car KCI sets are formed from JR sets and have 6 to 8 motor cars (for example 8 + 4 ex-Musashino/Yokohama sets, 4M4T + 2M2T = 6M6T); 6 x 480 kW = 2,880 kW, up to 8 x 480 kW.",
     "low": 2880,
@@ -301,7 +301,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "supplySystems": {
@@ -311,7 +311,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "trackGauge": {
@@ -320,7 +320,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-205"
+      "wp-ja-205"
     ]
   },
   "livery": {

@@ -22,7 +22,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -50,7 +50,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -60,7 +60,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -80,7 +80,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-17000-tokyo-metro-17000-series"
+        "wp-ja-17000-tokyo-metro-17000-series"
       ]
     },
     "cars": {
@@ -89,7 +89,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-17000-tokyo-metro-17000-series"
+        "wp-ja-17000-tokyo-metro-17000-series"
       ]
     }
   },
@@ -109,7 +109,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -119,7 +119,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Total 1210 minus 396 seats."
   },
@@ -129,7 +129,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "814 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 135.7,
@@ -143,7 +143,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -190,7 +190,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -200,7 +200,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -209,7 +209,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series",
+      "wp-ja-17000-tokyo-metro-17000-series",
       "wp-tokyo-metro-17000-series"
     ]
   },
@@ -220,7 +220,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series",
+      "wp-ja-17000-tokyo-metro-17000-series",
       "wp-tokyo-metro-17000-series"
     ]
   },
@@ -230,7 +230,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series",
+      "wp-ja-17000-tokyo-metro-17000-series",
       "wp-tokyo-metro-17000-series"
     ]
   },

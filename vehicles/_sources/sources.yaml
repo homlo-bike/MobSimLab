@@ -366,6 +366,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: commons-wikimedia-or-kenya-railways
+  title: Kenya Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:2022NairobiTerminus.jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: commons-wikimedia-or-myanma-railways
+  title: Myanma Railways
+  publisher: commons.wikimedia.org
+  url: https://commons.wikimedia.org/wiki/File:Train_in_yangon_Circular_Railway.jpg
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: null
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: commons-wikimedia-or-philippine-national-railways
   title: Philippine National Railways
   publisher: commons.wikimedia.org
@@ -396,6 +416,19 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: daily-nation-madaraka-express-adds-coaches-to-cater-f
+  title: Madaraka Express adds coaches to cater for Easter rush
+  publisher: Daily Nation (Nation Media Group)
+  url: https://nation.africa/kenya/news/madaraka-express-adds-coaches-to-cater-for-easter-rush-155570
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  date: '2019-04-06'
+  note: 'Read directly, 2026-12-23: the train was pulling nine economy coaches (1,062 passengers, so 118 per coach)
+    and two first-class coaches (138 passengers); each train can take up to 15 economy and 3 first-class coaches
+    (1,260 passengers).'
 - id: daimler-buses-merced-capacity-capacity-l-technische-daten
   title: CapaCity & CapaCity L – Technische Daten
   publisher: Daimler Buses / Mercedes-Benz Bus Österreich
@@ -447,6 +480,19 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge
+  title: 'Einsatzmerkblatt für Eisenbahnfahrzeuge: Diesel-Triebzug Baureihen 628 / 629 / 928'
+  publisher: Deutsche Bahn AG
+  url: https://www.deutschebahn.com/resource/blob/12724102/fefc746d8c9a0c570d9c30e7a59bf5c3/DB-628_928____2014-04-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  date: 2014-04
+  note: 'Rescue data sheet read directly, 2026-12-23: two-car set (VT 628 + VS 928), swing-plug doors at both cab
+    ends on both sides and one door per car at the short-coupled end on one side only, diagonally opposite; 960
+    l diesel tank (plus 240 l heating oil).'
 - id: deutsche-bahn-ag-sie-billion-euro-project-finished-on-time-ic
   title: 'Billion-euro project finished on time: ICE 4 fleet now complete (press release, 19 March 2024)'
   publisher: Deutsche Bahn AG / Siemens Mobility GmbH
@@ -944,6 +990,18 @@
   kind: primary
   note: 'snippet: floor height 1,142 mm; front/middle door access height 344/344 mm; door widths 800/1200 mm; length
     12 097 mm (12 m). Host blocked.'
+- id: jr-east-kiha-40-and-kiha-48-cars-to-myanma-railw
+  title: ミャンマー国鉄への車両譲渡について (KiHa 40 and KiHa 48 cars to Myanma Railways)
+  publisher: JR East
+  url: https://www.jreast.co.jp/press/2015/20150717.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: none
+  kind: primary
+  date: '2015-07-17'
+  note: Press release on the transfer of 13 KiHa 40 and 6 KiHa 48 cars to Myanmar; title and figures as given in
+    search results, not re-read here.
 - id: jreast-co-jp-jr-east
   title: JR East
   publisher: jreast.co.jp
@@ -2349,55 +2407,6 @@
   checked_via: direct
   kind: secondary
   note: Photos of the cars, used for the door and window layout.
-- id: wikipedia-17000-tokyo-metro-17000-series
-  title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
-  publisher: Wikipedia (Japanese)
-  url: https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wikipedia-203
-  title: 国鉄203系電車
-  publisher: Wikipedia (Japanese)
-  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Infobox and the PNR section read directly 2026-12-23: car 20,000 mm, 2,800 mm wide, 4,086 mm high, floor
-    1,200 mm; end car 48 seats + 88 standing, intermediate 54 + 90; at PNR re-formed into seven 4-car sets (one
-    driving car + three intermediate cars) hauled by a diesel locomotive at the head, with a generator in the driving
-    car. 4-car: 48 + 3 x 54 = 210 seats, 88 + 3 x 90 = 358 standing.'
-- id: wikipedia-205
-  title: 国鉄205系電車
-  publisher: Wikipedia (Japanese)
-  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Infobox read directly 2026-12-23: car 20,000 mm over couplers, body 2,800 mm wide, 4,086 mm high (4,140
-    mm over the lowered pantograph), floor 1,180 mm, 1,500 V DC overhead, 1,067 mm gauge, design speed 100 km/h;
-    205-0 capacity: end car 48 seats + 88 standing, intermediate car 54 seats + 90 standing. 12-car: 2 x 48 + 10
-    x 54 = 636 seats, 2 x 88 + 10 x 90 = 1,076 standing.'
-- id: wikipedia-35
-  title: 国鉄キハ35系気動車
-  publisher: Wikipedia (Japanese)
-  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-12-23'
-  checked_via: direct
-  kind: secondary
-  note: 'Infobox and text read directly 2026-12-23: 20,000 mm long, 2,929 mm wide (body 2,800 mm), 3,945 mm high,
-    floor 1,225 mm (step 970 mm), three 1,300 mm double doors per side (1,200 mm clear), KiHa 35 capacity 132 with
-    58 seats, 95 km/h, one DMH17H diesel of 180 PS per car; six Kanto Railway KiHa 350 cars went to PNR in 2015.
-    2-car: 116 seats, 264 total, 2 x 132 kW = 265 kW.'
 - id: wikipedia-british-rail-class-399
   title: British Rail Class 399
   publisher: Wikipedia (en)
@@ -2700,6 +2709,29 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-china-railways-25g-rolling-stock
+  title: China Railways 25G rolling stock
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/China_Railways_25G_rolling_stock
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: 25.5 m body, 26.6 m over couplers, width 3,105 mm, height 4,433 mm,
+    120 km/h service speed, 4 doors per car, 118 seats (hard seat) and 72 seats (soft seat); exported to the Mombasa–Nairobi
+    SGR.'
+- id: wp-china-railways-df11
+  title: China Railways DF11
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/China_Railways_DF11
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly, 2026-12-23: length 20.15 m, width 3.304 m, height 4.736 m, 138 t, Co''Co'', 3,040
+    kW at rail, 6,000 l fuel, built by CRRC Qishuyan.'
 - id: wp-d-class-melbourne-tram
   title: D-class Melbourne tram
   publisher: Wikipedia
@@ -2741,6 +2773,17 @@
   kind: secondary
   note: 'Infobox read directly, 2026-12-23: Länge über Puffer 16,400 mm, Drehzapfenabstand 8,600 mm, Drehgestellachsstand
     2,800 mm, Dienstmasse 79 t.'
+- id: wp-de-db-baureihe-628
+  title: DB-Baureihe 628
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/DB-Baureihe_628
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox read directly, 2026-12-23; its 628.4 dimensions, masses, seats and floor height cite the TU Darmstadt
+    rail vehicle lecture notes (Siemens, 2020).
 - id: wp-de-duewag-gelenkwagen
   title: Duewag-Gelenkwagen
   publisher: Wikipedia (German)
@@ -2804,6 +2847,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-de-tatra-kt4
+  title: Tatra KT4
+  publisher: Wikipedia (German)
+  url: https://de.wikipedia.org/wiki/Tatra_KT4
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the KT4D, livery and second-hand sections read directly, 2026-12-23.
 - id: wp-de-tatra-t3
   title: Tatra T3
   publisher: Wikipedia (German)
@@ -2916,6 +2969,76 @@
   kind: secondary
   note: 'Infobox read directly, 2026-12-23: 17,132 mm over couplers, 2,900 mm wide, 4,185 mm high, 112.8 t, 120
     km/h, 3,100 hp max, fuel 5,000 l, pivot centres 10,516 mm.'
+- id: wp-ja-17000-tokyo-metro-17000-series
+  title: 東京メトロ17000系電車 (Tokyo Metro 17000 series)
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-10-26'
+  checked_via: none
+  kind: secondary
+  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-ja-203
+  title: 国鉄203系電車
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox and the PNR section read directly 2026-12-23: car 20,000 mm, 2,800 mm wide, 4,086 mm high, floor
+    1,200 mm; end car 48 seats + 88 standing, intermediate 54 + 90; at PNR re-formed into seven 4-car sets (one
+    driving car + three intermediate cars) hauled by a diesel locomotive at the head, with a generator in the driving
+    car. 4-car: 48 + 3 x 54 = 210 seats, 88 + 3 x 90 = 358 standing.'
+- id: wp-ja-205
+  title: 国鉄205系電車
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox read directly 2026-12-23: car 20,000 mm over couplers, body 2,800 mm wide, 4,086 mm high (4,140
+    mm over the lowered pantograph), floor 1,180 mm, 1,500 V DC overhead, 1,067 mm gauge, design speed 100 km/h;
+    205-0 capacity: end car 48 seats + 88 standing, intermediate car 54 seats + 90 standing. 12-car: 2 x 48 + 10
+    x 54 = 636 seats, 2 x 88 + 10 x 90 = 1,076 standing.'
+- id: wp-ja-35
+  title: 国鉄キハ35系気動車
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Infobox and text read directly 2026-12-23: 20,000 mm long, 2,929 mm wide (body 2,800 mm), 3,945 mm high,
+    floor 1,225 mm (step 970 mm), three 1,300 mm double doors per side (1,200 mm clear), KiHa 35 capacity 132 with
+    58 seats, 95 km/h, one DMH17H diesel of 180 PS per car; six Kanto Railway KiHa 350 cars went to PNR in 2015.
+    2-car: 116 seats, 264 total, 2 x 132 kW = 265 kW.'
+- id: wp-ja-jnr-kiha-40-series-40-2
+  title: JNR KiHa 40 series (国鉄キハ40系気動車 (2代))
+  publisher: Wikipedia (Japanese)
+  url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F40%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A_(2%E4%BB%A3)
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Specification table (キハ40系気動車諸元表, column キハ40 2000番台) and the Myanmar and Thailand sections read directly,
+    2026-12-23.
+- id: wp-kiha-40-series
+  title: KiHa 40 series
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/KiHa_40_series
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox read directly, 2026-12-23.
 - id: wp-lhb-coach
   title: LHB coach
   publisher: Wikipedia
@@ -2988,6 +3111,17 @@
   checked_via: direct
   kind: secondary
   note: 'Infobox read directly 2026-12-23: 25 kV AC overhead, 1,676 mm broad gauge, top speed 110 km/h.'
+- id: wp-mombasanairobi-standard-gauge-railway
+  title: Mombasa–Nairobi Standard Gauge Railway
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Mombasa%E2%80%93Nairobi_Standard_Gauge_Railway
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: 'Rolling stock table read directly, 2026-12-23: 5 DF11 passenger locomotives (CRRC Qishuyan) and 25G passenger
+    coaches and support cars (CRRC Nanjing Puzhen); 120 km/h passenger line speed; standard gauge.'
 - id: wp-mp-14-paris-metro
   title: MP 14 (Paris Metro)
   publisher: Wikipedia
@@ -3095,6 +3229,16 @@
     nominal 85 at 5 pers/m2, full 100 at 8 pers/m2, 12,660 x 2,550 x 3,470 mm, wheelbase 5,900 mm, 100 % low floor,
     three double doors, 180 kW, IGBT control) and the variant table (5265.00 built 2006-2017 with 22 seats, 19 with
     a ticket machine; emergency off-wire running 0.5-2 km, 15 km from 2014).'
+- id: wp-ru-aksm-321-321
+  title: AKSM-321 (АКСМ-321)
+  publisher: Wikipedia (Russian)
+  url: https://ru.wikipedia.org/wiki/%D0%90%D0%9A%D0%A1%D0%9C-321
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the description and deliveries sections read directly, 2026-12-23.
 - id: wp-sbb-rabe-501
   title: SBB RABe 501
   publisher: Wikipedia
@@ -3266,6 +3410,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: wp-tatra-kt4
+  title: Tatra KT4
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Tatra_KT4
+  licence: CC BY-SA 4.0 (text); facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: Infobox and the KT4D delivery table read directly, 2026-12-23.
 - id: wp-tatra-t3
   title: Tatra T3
   publisher: Wikipedia
