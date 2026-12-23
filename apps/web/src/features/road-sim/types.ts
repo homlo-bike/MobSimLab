@@ -537,6 +537,7 @@ export interface PeakResult {
   priority?: PriorityResult;
   corridors?: CorridorResult[];
   level_crossings?: RoadCrossingResult[];
+  tram_lines?: RoadTramLineResult[];
   run: RoadResult["run"];
 }
 
@@ -553,6 +554,24 @@ export interface RoadHotspot {
   lost_s: number;
   /** The lines (their index) that lost time there. */
   lines: number[];
+}
+
+/** A tram line of the railway on the run's streets, in the reported period (worker `Trams.line_results`). */
+export interface RoadTramLineResult {
+  line: string;
+  /** Trams that drove on the streets. */
+  trams: number;
+  /** Departures from its stops on the streets. */
+  departures: number;
+  /** Share of those that left at most 2 min after the plan; null without departures. */
+  punctuality: number | null;
+  /** Mean lateness of those departures, s (0 when early on average); null without departures. */
+  mean_delay_s: number | null;
+  /** Time each tram stood at red lights, and in traffic, outside its stops, s. */
+  lost_signals_s: number;
+  lost_traffic_s: number;
+  /** Conflicts its trams were in (only runs that were asked to count them). */
+  conflicts?: number;
 }
 
 export interface RoadResult {
@@ -584,6 +603,8 @@ export interface RoadResult {
   corridors?: CorridorResult[];
   /** The level crossings where trains closed the street (only runs with level crossings). */
   level_crossings?: RoadCrossingResult[];
+  /** The railway's tram lines on the streets (only runs with trams in the streets). */
+  tram_lines?: RoadTramLineResult[];
   /** The second peak of a run of both peaks. */
   second?: PeakResult;
   run: {
@@ -664,6 +685,17 @@ export interface Replay {
      * 2 back at the first stop after the last trip). Absent in replays of runs made before it was recorded.
      */
     st?: number[];
+    /**
+     * Drawn only while on its track (its first to its last frame): a tram of the railway on a street, which
+     * comes from and goes back to its own track (`withTrams`).
+     */
+    only_on_track?: boolean;
   }[];
   events: RoadEvent[];
+  /**
+   * The railway's trams on the streets (worker `trams.Trams.tracks`): each stay on a street, with its line's
+   * name, first frame and four numbers per frame (lon·1e5, lat·1e5, heading °, speed km/h). Absent without
+   * trams in the run.
+   */
+  trams?: { line: string; f0: number; s: number[] }[];
 }

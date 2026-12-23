@@ -261,6 +261,15 @@ export const roadZh = {
   "road.levelCrossings.note":
     "每条街道按铁路工具为该道口假定的频率关闭（高峰和非高峰每小时列车数），列车均匀间隔。",
   "road.levelCrossings.unnamed": "平交道口",
+  "road.tramLines": "街道有轨电车",
+  "road.tramLines.trams.other": "{count} 列",
+  "road.tramLines.onTime": "准点 {on}%",
+  "road.tramLines.late": "晚点 {late}",
+  "road.tramLines.signals": "信号灯处 {signals}",
+  "road.tramLines.traffic": "车流中 {traffic}",
+  "road.tramLines.conflicts.other": "{count} 次冲突",
+  "road.tramLines.note": "仅限街道路段，统计时段内；损失时间按每列计。准点：比计划晚至多 2 分钟离站。",
+  "road.tramLines.legend": "街道有轨电车",
   "road.note.levelCrossings": "平交道口：{n} 处列车会封闭街道，{skipped} 处未纳入（不在本次运行的街道上）。",
   "road.note.trams":
     "有轨电车：{stretches} 段街面路段中有 {matched} 段在交通中运行（{edges} 条街道边增加了电车车道）；其他地方的电车仅按铁路模拟运行。",

@@ -277,6 +277,16 @@ export const roadId = {
   "road.levelCrossings.note":
     "Setiap jalan ditutup sesering yang diasumsikan alat perkeretaapian untuk perlintasan (kereta per jam pada jam sibuk dan di luarnya), dengan kereta berjarak merata.",
   "road.levelCrossings.unnamed": "Perlintasan sebidang",
+  "road.tramLines": "Trem jalan",
+  "road.tramLines.trams.other": "{count} trem",
+  "road.tramLines.onTime": "{on}% tepat waktu",
+  "road.tramLines.late": "terlambat {late}",
+  "road.tramLines.signals": "{signals} di lampu",
+  "road.tramLines.traffic": "{traffic} di lalu lintas",
+  "road.tramLines.conflicts.other": "{count} konflik",
+  "road.tramLines.note":
+    "Hanya di jalan, dalam periode laporan; waktu hilang per trem. Tepat waktu: berangkat dari halte paling lambat 2 menit setelah jadwal.",
+  "road.tramLines.legend": "Trem jalan",
   "road.note.levelCrossings":
     "Perlintasan sebidang: {n} tempat kereta menutup jalan, {skipped} tidak dimasukkan (tidak di jalan simulasi).",
   "road.note.trams":
