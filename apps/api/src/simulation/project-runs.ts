@@ -28,6 +28,7 @@ import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { sameJson } from "../agents/merge";
 import { wasmDir } from "../agents/wasm";
+import { CallerGoneError, callerGoneSignal } from "../agents/agent-call";
 import { RunsService } from "./runs.service";
 import { ProjectResultsService } from "../projects/results";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
@@ -321,7 +322,8 @@ export function projectRunsBuilt(): boolean {
 /**
  * Purpose: run one build function of the bundle in a thread of its own.
  * Inputs: the function's name, its arguments (structured-cloneable), and the data calls it may make.
- * Output: what it returns. Throws when the bundle is missing, the build failed or took too long.
+ * Output: what it returns. Throws when the bundle is missing, the build failed or took too long, or
+ * {@link CallerGoneError} when the agent the build is for hung up (the thread is stopped).
  */
 export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): Promise<T> {
   const dir = projectRunsDir();
@@ -330,6 +332,9 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
     throw new ServiceUnavailableException(
       `the run build for agents is missing (${bundle}); build it with pnpm --filter @mobsimlab/web build:runs`,
     );
+  // An agent that hung up waits for nothing: no build starts for it, and one running stops with its change.
+  const gone = callerGoneSignal();
+  if (gone?.aborted) return Promise.reject(new CallerGoneError());
   const t = new Worker(THREAD, {
     eval: true,
     workerData: {
@@ -353,6 +358,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      gone?.removeEventListener("abort", hungUp);
       void t.terminate();
       f();
     };
@@ -360,6 +366,8 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       () => finish(() => reject(new Error("building the run took too long and was stopped"))),
       BUILD_TIMEOUT_MS,
     );
+    const hungUp = () => finish(() => reject(new CallerGoneError()));
+    gone?.addEventListener("abort", hungUp);
     t.on("message", (m: FromThread) => {
       if ("call" in m)
         data(m.name, m.args).then(
@@ -984,7 +992,7 @@ export class ProjectRunsService {
     try {
       return await buildInThread<RoadRunBuilt>("roadRun", [docs, plugins, demand, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the road run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1010,7 +1018,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the cost estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1037,7 +1045,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the scenario comparison could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1090,7 +1098,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the benefit estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1119,7 +1127,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the network tables could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1148,7 +1156,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the fare revenue table could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1190,7 +1198,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1220,7 +1228,7 @@ export class ProjectRunsService {
       // Bytes come back from the thread as a Uint8Array of its own.
       return f && typeof f.data !== "string" ? { ...f, data: new Uint8Array(f.data) } : f;
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `${what} could not be made: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1317,7 +1325,7 @@ export class ProjectRunsService {
       );
       return { ...f, data: typeof f.data === "string" ? f.data : new Uint8Array(f.data) };
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the road run's Parquet tables could not be made: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1391,7 +1399,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<StreetLineDone>("streetLineChange", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the street line could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1447,7 +1455,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("fleetEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the fleet could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1515,7 +1523,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("noiseMap", [docs, plugins, { ...ask, runs }], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the noise map could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1569,7 +1577,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("pluginLineEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the plugin lines could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1607,7 +1615,7 @@ export class ProjectRunsService {
       );
       return { name: project.name, ...r };
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the other project could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1641,7 +1649,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("tableSettings", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the table settings could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1685,7 +1693,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("schematicEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the schematic could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1731,7 +1739,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the preferences could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1772,7 +1780,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("signalCorridors", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the corridor step could not be done: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1814,7 +1822,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("depotEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the depot step could not be done: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1860,7 +1868,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<RailwayDone>("railwayEdit", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the railway could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1915,7 +1923,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread("scenarioEdit", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(e instanceof Error ? e.message : String(e));
     }
     const { save, ...rest } = done;
@@ -1949,7 +1957,7 @@ export class ProjectRunsService {
     try {
       return await buildInThread("railwayExisting", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the existing railways could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -1978,7 +1986,7 @@ export class ProjectRunsService {
       );
       return r && { ...r, version: all.railway?.version ?? null };
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the railway could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2030,7 +2038,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the project could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2071,7 +2079,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the timetable could not be published: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2113,7 +2121,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<FileImportDone>("fileImport", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the file could not be imported: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2168,7 +2176,7 @@ export class ProjectRunsService {
           }
         : read;
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the streets could not be read: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2187,7 +2195,7 @@ export class ProjectRunsService {
     try {
       return await buildInThread<MapView>("mapView", [docs, plugins, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the map could not be drawn: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2211,7 +2219,7 @@ export class ProjectRunsService {
     try {
       done = await buildInThread<StreetLayoutChange>("streetLayout", [docs, ask], this.data(projectId));
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the street setup could not be changed: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2255,7 +2263,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the calendar run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );
@@ -2281,7 +2289,7 @@ export class ProjectRunsService {
         this.data(projectId),
       );
     } catch (e) {
-      if (e instanceof ServiceUnavailableException) throw e;
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
       throw new BadRequestException(
         `the demand run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );

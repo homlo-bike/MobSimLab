@@ -27,7 +27,13 @@ import { ChangeError } from "./scenario";
 import { ScenarioError, type ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
 import { HttpException } from "@nestjs/common";
-import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
+import {
+  CallerGoneError,
+  OTHER_PROJECT,
+  type ProposedPart,
+  proposedParts,
+  whileAnswering,
+} from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 import { WAITING_TOOLS, agentToolSlots } from "./tool-slots";
 
@@ -351,7 +357,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         need(scope);
         const before = proposedParts().length;
         // Each call has its own values: the library's, or those of the project a scenario it loads is linked to.
-        const v = await withValues(() => fn(args));
+        // A change is saved only while the agent still waits for the answer (agent-call.ts whileAnswering).
+        const v = await whileAnswering(() => withValues(() => fn(args)));
         if (v instanceof Raw) return { content: v.content };
         return json(asProposed(v, proposedParts().slice(before)));
       } catch (e) {
@@ -360,7 +367,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
           e instanceof ScenarioError ||
           e instanceof ChangeError ||
           e instanceof NetworkError ||
-          e instanceof WasmMissingError
+          e instanceof WasmMissingError ||
+          e instanceof CallerGoneError
         )
           return { content: [{ type: "text", text: e.message }], isError: true };
         // Refusals of the shared services (not found, role, conflict, run limit, queue down) go to the agent.

@@ -157,3 +157,59 @@ export async function agentUsage(
     computeMinutes: Math.round((Number(r?.seconds ?? 0) / 60) * 10) / 10,
   };
 }
+
+/**
+ * Why an agent's change was stopped: the agent hung up (its client timed out) before the tool had answered. Nothing
+ * of the change was saved, so the agent can read the project again and make it once more.
+ */
+export class CallerGoneError extends Error {
+  constructor() {
+    super(
+      "the agent hung up before this tool answered (its client timed out), so the change was stopped and nothing was saved; read the project again before making it once more",
+    );
+    this.name = "CallerGoneError";
+  }
+}
+
+/** The tool call an agent request is answering now; see {@link whileAnswering}. */
+interface Answering {
+  open: boolean;
+  signal: AbortSignal;
+}
+const answering = new AsyncLocalStorage<Answering>();
+
+/**
+ * Purpose: run one agent tool call so that what it saves is held to the agent still waiting for its answer.
+ * While `fn` runs, {@link stopIfCallerGone} throws once the agent's request has ended, which before the answer can
+ * only mean the agent hung up; work `fn` leaves running after it answers (a background import) is not held to it.
+ * Inputs: the tool's handler. Output: what it returns. Nothing changes without an agent request.
+ */
+export async function whileAnswering<T>(fn: () => Promise<T>): Promise<T> {
+  const signal = store.getStore()?.signal;
+  if (!signal) return fn();
+  const a: Answering = { open: true, signal };
+  try {
+    return await answering.run(a, fn);
+  } finally {
+    a.open = false;
+  }
+}
+
+/**
+ * Purpose: the signal that the agent hung up on the tool call running now, or undefined when no agent tool call is
+ * waiting for an answer (a person in the web app, or work left running after the answer).
+ */
+export function callerGoneSignal(): AbortSignal | undefined {
+  const a = answering.getStore();
+  return a?.open ? a.signal : undefined;
+}
+
+/**
+ * Purpose: stop an agent's change when the agent has hung up on it, so it is not saved for nobody to hear of: an
+ * agent that timed out took its change for lost and drew it again (Syria, 23 Dec 2026). Called before a save and
+ * at the end of a save's transaction, so a hang-up during the save rolls it back.
+ * Throws: {@link CallerGoneError}. Nothing without an agent tool call waiting for its answer.
+ */
+export function stopIfCallerGone(): void {
+  if (callerGoneSignal()?.aborted) throw new CallerGoneError();
+}

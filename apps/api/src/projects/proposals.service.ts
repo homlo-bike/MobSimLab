@@ -8,7 +8,7 @@ import {
   proposeDraft,
   type ProposalState,
 } from "../agents/edits";
-import { agentAccess, agentCall, noteProposed } from "../agents/agent-call";
+import { agentAccess, agentCall, noteProposed, stopIfCallerGone } from "../agents/agent-call";
 import { drawing, drawingQuery } from "./drawing-rows";
 import { DRAWING_KINDS, type DrawingKind } from "./drawings";
 import type { ProjectActor, ProjectDrawing, ProjectsCore } from "./projects.service";
@@ -91,6 +91,8 @@ export class ProjectProposalsService {
         { kind, proposal: r.proposalId, version: r.version, bytes: Buffer.byteLength(json), agent },
         tx,
       );
+      // Last before the commit: an agent that hung up during the save has it rolled back.
+      stopIfCallerGone();
       return { ...r, liveVersion: cur?.version ?? null };
     });
     noteProposed({
