@@ -853,8 +853,8 @@ siemens-class-717:
   note: Door, window, bogie and pantograph positions scaled from the Siemens Desiro City Class 717 data sheet side view against
     the 121,674 mm unit length (front doors about 6.6 m and 14.5 m from the nose, intermediate doors at about 30 % and 70
     % of the car, pantograph at the car-4 end of car 5 in a roof well); near-vertical cab with the Moorgate front egress door.
-    Car-body split, cab and roof-equipment detail, underframe and neutral colours are assumed, and the height is the 4,000
-    mm train default.
+    Car-body split, cab and roof-equipment detail, underframe and neutral colours are assumed. Height 3,790 mm (frame) to
+    the top of the roof equipment and 3,666 mm to the body roof line, both measured from the same sheet's side elevation.
   references:
   - https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf
   - https://en.wikipedia.org/wiki/British_Rail_Class_717

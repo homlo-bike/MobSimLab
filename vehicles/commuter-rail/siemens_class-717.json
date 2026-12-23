@@ -34,6 +34,20 @@
       "wp-british-rail-class-717"
     ]
   },
+  "height": {
+    "value": 3.79,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mobility-desiro-city-for-moorgate-services-class"
+    ],
+    "rationale": "Measured from the side elevation on page 2 of the Siemens Desiro City Moorgate data sheet: cars 1-3 (half the 121,674 mm unit) span 946 px, so 64.3 mm per px; rail to top of roof equipment is 59 px (3,794 mm), rail to body roof line 57 px (3,666 mm). Raster at 150 ppi, so about ±1 px (±65 mm) at each end. The sheet gives no height in figures.",
+    "low": 3.7,
+    "central": 3.79,
+    "high": 3.88,
+    "distribution": "triangular"
+  },
   "weightEmpty": {
     "value": 204,
     "unit": "t",
@@ -201,7 +215,7 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window, bogie and pantograph positions scaled from the Siemens Desiro City Class 717 data sheet side view against the 121,674 mm unit length (front doors about 6.6 m and 14.5 m from the nose, intermediate doors at about 30 % and 70 % of the car, pantograph at the car-4 end of car 5 in a roof well); near-vertical cab with the Moorgate front egress door. Car-body split, cab and roof-equipment detail, underframe and neutral colours are assumed, and the height is the 4,000 mm train default.",
+    "note": "Door, window, bogie and pantograph positions scaled from the Siemens Desiro City Class 717 data sheet side view against the 121,674 mm unit length (front doors about 6.6 m and 14.5 m from the nose, intermediate doors at about 30 % and 70 % of the car, pantograph at the car-4 end of car 5 in a roof well); near-vertical cab with the Moorgate front egress door. Car-body split, cab and roof-equipment detail, underframe and neutral colours are assumed. Height 3,790 mm (frame) to the top of the roof equipment and 3,666 mm to the body roof line, both measured from the same sheet's side elevation.",
     "references": [
       "https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf",
       "https://en.wikipedia.org/wiki/British_Rail_Class_717"

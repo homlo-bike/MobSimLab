@@ -1100,6 +1100,16 @@
   kind: primary
   date: '2020'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: siemens-mobility-desiro-city-for-moorgate-services-class
+  title: Desiro City for Moorgate services (Class 717) data sheet
+  publisher: Siemens Mobility
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: siemens-mobility-desiro-hc-double-deck-electrical-multipl
   title: Desiro HC double-deck electrical multiple units for Israel Railways (data sheet)
   publisher: Siemens Mobility
