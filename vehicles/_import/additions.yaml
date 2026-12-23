@@ -1223,6 +1223,23 @@ yutong-zk5120c:
     accessed: '2026-12-23'
     kind: primary
     checked_via: direct
+- field: weightEmpty
+  value: 12.4
+  low: 12.0
+  high: 12.9
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: Yutong publishes no empty weight, only the 18,400 kg maximum total mass (axles 6,550 + 11,850
+    kg) for 85 passengers. Gross minus a full load of 85 at 70 kg each (5.95 t) gives 12.45 t; at 65 to 75 kg a passenger
+    it is 12.9 to 12.0 t. This is close to the catalogue''s 12 m battery buses (12.35 to 14.0 t).'
+  source:
+    url: https://www.yutong.mx/products/ZK5120C-param.shtml
+    title: ZK5120C – especificaciones
+    publisher: Yutong México
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
+    note: The 2025 specification sheet linked there (Descargas) gives the same 18,400 kg and no empty weight.
 crrc-tangshan-porto-ct:
 - field: width
   value: 2.65
