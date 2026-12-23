@@ -62,7 +62,12 @@ export interface Drawing<T = unknown> {
   /** The version the next save must be based on. */
   version: number;
   updatedAt: string;
-  updatedBy: { id: string; displayName: string | null } | null;
+  /** Who saved it last, and the agent when one saved it for that person. */
+  updatedBy: {
+    id: string;
+    displayName: string | null;
+    agent?: { client: string; tool: string | null };
+  } | null;
 }
 
 /** Someone else saved the drawing first; `current` is what they saved (null if it was removed). */

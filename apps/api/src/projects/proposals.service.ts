@@ -158,6 +158,8 @@ export class ProjectProposalsService {
       updated_at: d.updatedAt,
       updated_by: userId,
       updated_by_name: null,
+      agent_client: null,
+      agent_tool: null,
       bytes: Buffer.byteLength(JSON.stringify(d.doc)),
     };
   }

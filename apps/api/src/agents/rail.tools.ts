@@ -32,6 +32,10 @@ export const CHECK_PARTS = [
 export type CheckPart = (typeof CHECK_PARTS)[number];
 /** Most switches, signals, diamond crossings, yards or level crossings one check_railway answer gives of each. */
 export const MAX_CHECK_PIECE = 500;
+/** Most findings one check_railway answer gives. */
+export const MAX_FINDINGS_PIECE = 1000;
+/** Most findings accept_rail_findings takes in one call. */
+export const MAX_ACCEPT = 5000;
 const DRAWN = ["switches", "signals", "diamonds", "yards", "level_crossings"] as const;
 
 /**
@@ -63,8 +67,21 @@ export function railwayCheckPiece(
   const paged = a.from !== undefined || a.count !== undefined;
   return {
     railway: r.summary,
+    ...(r.version !== undefined ? { railway_version: r.version } : {}),
     ...(want.has("findings")
-      ? { findings: r.findings, ...(r.truncated ? { findings_truncated: true } : {}) }
+      ? {
+          findings: r.findings,
+          ...(r.truncated ? { findings_truncated: true } : {}),
+          ...(r.findings_page
+            ? {
+                findings_total: r.findings_page.total,
+                findings_from: r.findings_page.from,
+                ...(r.findings_page.next_from !== undefined
+                  ? { findings_next_from: r.findings_page.next_from }
+                  : {}),
+              }
+            : {}),
+        }
       : {}),
     ...(want.has("line_problems") ? { line_problems: r.line_problems } : {}),
     ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
@@ -690,7 +707,11 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "class, the protection (barriers, traffic_signals, path_gates, marked) and whether it needs special safety " +
         "measures. A large railway's answer is long: name the parts to give with parts (the summary always comes), " +
         "and read the switches, signals, diamond crossings, yards and level crossings in pieces with from and count, " +
-        "which give the totals and next_from.",
+        "which give the totals and next_from. The findings come errors first, the first 60 by default; read them " +
+        "all in pieces with findings_from and findings_count, or only those about some stations, tracks or " +
+        "switches (elements), of some severities or within a box: the answer then gives findings_total and " +
+        "findings_next_from. Accepted findings leave the list, so after a change (railway_version moves on) read " +
+        "from 0 again: findings_next_from from before the change skips findings.",
       inputSchema: {
         project_id: projectId,
         scenario: scenarioId
@@ -721,6 +742,41 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           .max(MAX_CHECK_PIECE)
           .optional()
           .describe(`how many of each to give from from (at most ${MAX_CHECK_PIECE}; default all)`),
+        findings_from: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe("the position of the first finding to give, of those the filters keep (default 0)"),
+        findings_count: z
+          .number()
+          .int()
+          .min(1)
+          .max(MAX_FINDINGS_PIECE)
+          .optional()
+          .describe(
+            `how many findings to give from findings_from (at most ${MAX_FINDINGS_PIECE}; default 60)`,
+          ),
+        elements: z
+          .array(elementId)
+          .min(1)
+          .max(500)
+          .optional()
+          .describe("only the findings about these stations, tracks or switches, by id"),
+        severity: z
+          .array(z.enum(["error", "warning", "info"]))
+          .min(1)
+          .optional()
+          .describe("only the findings of these severities"),
+        within: z
+          .tuple([
+            z.number().min(-180).max(180),
+            z.number().min(-90).max(90),
+            z.number().min(-180).max(180),
+            z.number().min(-90).max(90),
+          ])
+          .optional()
+          .describe("only the findings within this box: [west, south, east, north] in degrees"),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -732,8 +788,32 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         parts?: CheckPart[];
         from?: number;
         count?: number;
+        findings_from?: number;
+        findings_count?: number;
+        elements?: number[];
+        severity?: string[];
+        within?: [number, number, number, number];
       }) => {
-        const r = await d.projectRuns.railwayChecks(actor, a.project_id, a.scenario);
+        const paged =
+          a.findings_from !== undefined ||
+          a.findings_count !== undefined ||
+          a.elements !== undefined ||
+          a.severity !== undefined ||
+          a.within !== undefined;
+        const r = await d.projectRuns.railwayChecks(
+          actor,
+          a.project_id,
+          a.scenario,
+          paged
+            ? {
+                ...(a.findings_from !== undefined ? { from: a.findings_from } : {}),
+                ...(a.findings_count !== undefined ? { count: a.findings_count } : {}),
+                ...(a.elements ? { elements: a.elements } : {}),
+                ...(a.severity ? { severity: a.severity } : {}),
+                ...(a.within ? { within: a.within } : {}),
+              }
+            : undefined,
+        );
         if (!r) return { railway: null, note: "The project has no railway drawn." };
         return railwayCheckPiece(r, a);
       },
@@ -962,7 +1042,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     {
       title: "Remove rail element",
       description:
-        "Remove a station, track, switch or signal from a project's railway, as the railway tool's Delete does: " +
+        "Remove a station, track, switch, signal or system changeover point from a project's railway, as the railway tool's Delete does: " +
         "tracks joined to a removed station keep their shape with a free end; a removed track takes its switches " +
         "with it. Owners and Editors.",
       inputSchema: {
@@ -1247,6 +1327,72 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     ),
   );
 
+  const changeoverProps = {
+    name: z.string().trim().max(60).optional(),
+    modes: z
+      .array(mode)
+      .max(7)
+      .optional()
+      .describe(
+        "the railway systems whose trains may pass; default (or empty) those of the tracks that join there",
+      ),
+    vehicles: z
+      .array(z.string().max(100))
+      .max(50)
+      .optional()
+      .describe(
+        "the trains (ids from check_railway's builds_with) that may pass; default (or empty) any of those systems",
+      ),
+  };
+
+  server.registerTool(
+    "add_rail_changeover",
+    {
+      title: "Add rail system changeover point",
+      description:
+        "Place a system changeover point, as the railway tool's Changeover tool does: where tracks of two railway " +
+        "systems join on purpose (a tram-train link, light rail onto a regional line). A join of two systems within " +
+        '25 m of it is then information, not the warning "joins … track of another system". Give near as the ' +
+        "join's place: the finding's at, or the track end where the two tracks meet. A different gauge stays an " +
+        "error. Remove one with remove_rail_element. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
+        near: lonlat.describe("where the two systems' tracks join, [longitude, latitude]"),
+        ...changeoverProps,
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("add_rail_changeover", a, { action: "add_changeover", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "change_rail_changeover",
+    {
+      title: "Change rail system changeover point",
+      description:
+        "Change a system changeover point of a project's railway: move it (near), or its name, systems or trains. " +
+        "check_railway's findings name changeover points by id. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
+        changeover: elementId.describe("the changeover point's id"),
+        near: lonlat.optional().describe("its new place, [longitude, latitude]"),
+        ...changeoverProps,
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("change_rail_changeover", a, { action: "change_changeover", ...rest(a) }),
+    ),
+  );
+
   server.registerTool(
     "reset_rail_signals",
     {
@@ -1359,6 +1505,36 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     },
     run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
       edit("accept_rail_finding", a, { action: "accept_finding", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "accept_rail_findings",
+    {
+      title: "Accept rail findings",
+      description:
+        "Accept many findings of the railway tool at once, each with its reason, as accept_rail_finding does one by " +
+        "one, and save the railway once (one new version for all of them). Pass each finding's accept field with " +
+        "its reason. A finding already accepted takes the new reason. Nothing is saved when a track is not there. " +
+        "Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        scenario: stage,
+        findings: z
+          .array(
+            findingAt.extend({
+              reason: z.string().trim().min(1).max(500).describe("why it is acceptable"),
+            }),
+          )
+          .min(1)
+          .max(MAX_ACCEPT)
+          .describe(`the findings' accept fields, each with its reason (at most ${MAX_ACCEPT})`),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("accept_rail_findings", a, { action: "accept_findings", ...rest(a) }),
     ),
   );
 

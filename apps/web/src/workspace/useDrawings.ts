@@ -420,7 +420,11 @@ export function useDrawings(
         now.generation++;
         undoStack.current = undoStack.current.filter((x) => x.kind !== kind);
         redoStack.current = redoStack.current.filter((x) => x.kind !== kind);
-        setChanged((c) => ({ kind, by: d.updatedBy?.displayName ?? want.by, n: (c?.n ?? 0) + 1 }));
+        setChanged((c) => ({
+          kind,
+          by: d.updatedBy?.agent?.client ?? d.updatedBy?.displayName ?? want.by,
+          n: (c?.n ?? 0) + 1,
+        }));
         tick();
       },
       () => undefined,
@@ -583,7 +587,7 @@ export function useDrawings(
     clash: clashAt
       ? ({
           kind: clashAt[0],
-          by: clashAt[1].clash?.updatedBy?.displayName ?? null,
+          by: clashAt[1].clash?.updatedBy?.agent?.client ?? clashAt[1].clash?.updatedBy?.displayName ?? null,
           at: clashAt[1].clash?.updatedAt ?? null,
         } satisfies DrawingClash)
       : null,

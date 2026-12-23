@@ -135,6 +135,9 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // Nest adds no JSON parser of its own once one is registered, so both are registered here.
   app.use("/api/projects/:id/drawings", json({ limit: "8mb", verify: refuseNulInJson }));
   app.use("/api/terrain", json({ limit: "2mb", verify: refuseNulInJson }));
+  // Agent tool calls: accept_rail_findings takes up to 5,000 findings with their reasons (about 0.6 MB), which
+  // the 100 kB default refused before the tool ran (Syria, 23 Dec 2026: about 2,000 curves).
+  app.use("/mcp", json({ limit: "2mb", verify: refuseNulInJson }));
   // The project area: up to 50 polygons of up to 2000 corners, sent twice by the estimate (the drawn area and the
   // saved one), about 5 MB of JSON. A region imported from OpenStreetMap alone has up to 1500 corners.
   app.use("/api/projects/:id/area", json({ limit: "8mb", verify: refuseNulInJson }));

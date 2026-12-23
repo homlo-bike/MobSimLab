@@ -47,6 +47,10 @@ export interface DesignChecksAsk {
   swept?: boolean;
   /** Also list the findings of rules the project turned off. */
   include_off?: boolean;
+  /** Position of the first finding to give, in the order errors, warnings, information (default 0). */
+  from?: number;
+  /** How many findings to give (default MAX_DESIGN_FINDINGS). */
+  count?: number;
 }
 
 export type FindingSeverity = "error" | "warning" | "info";
@@ -92,6 +96,10 @@ export interface DesignChecksDone {
   /** Findings of rules turned off, left out unless include_off. */
   turned_off: number;
   truncated?: boolean;
+  /** How many findings there are in all, the position of the first one given, and where the next piece starts. */
+  total: number;
+  from: number;
+  next_from?: number;
   /** What could not be checked, and why. */
   notes: string[];
 }
@@ -309,6 +317,10 @@ export async function designChecks(
   const counts: Record<FindingSeverity, number> = { error: 0, warning: 0, info: 0 };
   for (const f of findings) if (!f.off) counts[f.severity]++;
 
+  // The findings in pieces (Syria, 23 Dec 2026: 3,543 findings, of which only the first 300 could be read).
+  const from = ask.from ?? 0;
+  const end = Math.min(findings.length, from + (ask.count ?? MAX_DESIGN_FINDINGS));
+
   const applying = rulesForModes(ask.modes);
   // A rule found in a drawing of a mode the project does not list still shows, as in the panel.
   for (const id of found.keys())
@@ -325,10 +337,12 @@ export async function designChecks(
       setting: settings[r.id] ?? "as found",
       found: found.get(r.id) ?? 0,
     })),
-    findings: findings.slice(0, MAX_DESIGN_FINDINGS),
+    findings: findings.slice(from, end),
     counts,
     turned_off: turnedOff,
-    ...(findings.length > MAX_DESIGN_FINDINGS ? { truncated: true } : {}),
+    ...(end < findings.length ? { truncated: true, next_from: end } : {}),
+    total: findings.length,
+    from,
     notes,
   };
 }

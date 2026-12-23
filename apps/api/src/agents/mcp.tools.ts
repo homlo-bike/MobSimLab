@@ -32,7 +32,7 @@ import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 import { WAITING_TOOLS, agentToolSlots } from "./tool-slots";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.67.0";
+export const TOOLS_VERSION = "0.68.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -175,8 +175,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "version, send a JSON Patch or the whole document), and its bus-type street lines with add_street_line, " +
         "change_street_line and remove_street_line, routed on the streets as the street line tool routes them, and its " +
         "railway with add_rail_station, change_rail_station, add_rail_track, change_rail_track, remove_rail_element, " +
-        "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, reset_rail_signals, set_ and remove_rail_yard, " +
-        "set_rail_slip, accept_ and withdraw_rail_finding, add_, change_ and remove_rail_service_line, and " +
+        "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, add_ and change_rail_changeover, reset_rail_signals, set_ and remove_rail_yard, " +
+        "set_rail_slip, accept_rail_finding, accept_rail_findings (many in one save) and withdraw_rail_finding, add_, change_ and remove_rail_service_line, and " +
         "take_over_existing_railways (existing railways of its OpenStreetMap import as tracks; list_existing_railways " +
         "lists them and what a refreshed import changed under tracks taken over before), made by the " +
         "railway tool and answered with its findings (check_railway gives them for the saved railway, with the " +

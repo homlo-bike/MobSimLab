@@ -103,7 +103,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         });
       if (ask.action === "remove")
         throw new BadRequestException(
-          "the railway could not be changed: the railway has no station, track, switch or signal 99",
+          "the railway could not be changed: the railway has no station, track, switch, signal or changeover point 99",
         );
       return {
         version: 6,
@@ -936,6 +936,22 @@ describe("project scenario tools", () => {
     });
     await call("check_railway", { project_id: PROJECT, scenario: "s2" });
     expect((projectRuns.railwayChecks.mock.calls[0] as unknown[])[2]).toBe("s2");
+    expect((projectRuns.railwayChecks.mock.calls[0] as unknown[])[3]).toBeUndefined();
+    // Findings asked for in pieces or filtered go to the check as one ask.
+    await call("check_railway", {
+      project_id: PROJECT,
+      parts: ["findings"],
+      findings_from: 60,
+      findings_count: 1000,
+      elements: [1226],
+      severity: ["error"],
+    });
+    expect((projectRuns.railwayChecks.mock.calls[1] as unknown[])[3]).toEqual({
+      from: 60,
+      count: 1000,
+      elements: [1226],
+      severity: ["error"],
+    });
     await call("publish_rail_timetable", { project_id: PROJECT, base_version: 5, scenario: "s2" });
     expect((projectRuns.railwayPublish.mock.calls[0] as unknown[])[3]).toBe("s2");
   });
@@ -1081,7 +1097,7 @@ describe("railway tools", () => {
     );
     const gone = await call("remove_rail_element", { project_id: PROJECT, base_version: 5, id: 99 });
     expect(gone.isError).toBe(true);
-    expect(gone.text).toContain("no station, track, switch or signal 99");
+    expect(gone.text).toContain("no station, track, switch, signal or changeover point 99");
     const bad = await call("add_rail_track", {
       project_id: PROJECT,
       base_version: 5,
@@ -1134,6 +1150,26 @@ describe("railway tools", () => {
       ],
       ["withdraw_rail_finding", { finding: accept }, { action: "withdraw_finding", finding: accept }],
       [
+        "accept_rail_findings",
+        { findings: [{ ...accept, reason: "speed section km 1.2-1.9: 60 km/h" }] },
+        { action: "accept_findings", findings: [{ ...accept, reason: "speed section km 1.2-1.9: 60 km/h" }] },
+      ],
+      [
+        "add_rail_changeover",
+        { near: [36.3, 33.48], name: "Hauran link", modes: ["light_rail", "regional_rail"] },
+        {
+          action: "add_changeover",
+          near: [36.3, 33.48],
+          name: "Hauran link",
+          modes: ["light_rail", "regional_rail"],
+        },
+      ],
+      [
+        "change_rail_changeover",
+        { changeover: 12, vehicles: [] },
+        { action: "change_changeover", changeover: 12, vehicles: [] },
+      ],
+      [
         "add_rail_track",
         { from: { switch: 7, leg: 1 }, to: { lonlat: [36.3, 33.47] } },
         { action: "add_track", from: { switch: 7, leg: 1 }, to: { lonlat: [36.3, 33.47] } },
@@ -1168,6 +1204,13 @@ describe("railway tools", () => {
       reason: "x",
     });
     expect(bad.isError).toBe(true);
+    // Each of many findings needs its reason; nothing goes to the railway tool without one.
+    const calls = projectRuns.railwayEdit.mock.calls.length;
+    const noReason = await call("accept_rail_findings", { ...base, findings: [accept] });
+    expect(noReason.isError).toBe(true);
+    const none = await call("accept_rail_findings", { ...base, findings: [] });
+    expect(none.isError).toBe(true);
+    expect(projectRuns.railwayEdit.mock.calls.length).toBe(calls);
   });
 
   it("publish the timetable from the railway version the agent read", async () => {

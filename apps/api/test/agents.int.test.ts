@@ -267,11 +267,14 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "change_rail_switch",
         "add_rail_signal",
         "change_rail_signal",
+        "add_rail_changeover",
+        "change_rail_changeover",
         "reset_rail_signals",
         "set_rail_yard",
         "remove_rail_yard",
         "set_rail_slip",
         "accept_rail_finding",
+        "accept_rail_findings",
         "withdraw_rail_finding",
         "publish_rail_timetable",
         "list_existing_railways",
@@ -421,6 +424,22 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "write_report",
       ].sort(),
     );
+  });
+
+  it("takes about 2,000 findings to accept in one call, past the 100 kB default body limit", async () => {
+    const findings = Array.from({ length: 2000 }, (_, i) => ({
+      kind: "curve",
+      track: 900 + (i % 40),
+      x: 1234.5 + i,
+      y: -987.6 - i,
+      reason: `curve R=480 m in speed section km ${i}.4-${i}.9: 90 km/h (regional_rail, curves R 430-520 m)`,
+    }));
+    const args = { project_id: home, base_version: null, findings };
+    expect(JSON.stringify(args).length).toBeGreaterThan(200_000);
+    const r = await mcp(tokens.access_token, "tools/call", { name: "accept_rail_findings", arguments: args });
+    // The call reaches the tool (here refused: the project has no railway), not a 413 from the body parser.
+    expect(r.status).toBe(200);
+    expect(r.body.result.isError).toBe(true);
   });
 
   it("gives an account session only the tools that list, create, copy and open projects", async () => {
