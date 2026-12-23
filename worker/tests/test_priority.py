@@ -240,3 +240,38 @@ def test_the_results_put_each_line_and_light_with_and_without_priority() -> None
     assert row["run_cycle_s"] == 900.0 and row["without_run_cycle_s"] == 960.0
     assert row["when"] == "always"
     assert out["junctions"] == []
+
+
+def test_every_tram_in_the_streets_calls_unless_the_junction_is_off() -> None:
+    # No street line asks for priority; the trams do.
+    p = Priority([plan()], {}, {}, PriorityValues(), trams=True)
+    assert p.on and not p.for_lines
+    s = FakeSumo()
+    s.departed = ["tram:4:0", "L0v0"]
+    s.at(25.0)
+    s.next["tram:4:0"] = ("J", 0, 90.0, "G")
+    s.next["L0v0"] = ("J", 0, 90.0, "G")  # A bus of a line without priority does not call.
+    p.step(s, 25.0, 0.5)
+    assert p.lights["J"].stats.calls == 1 and p.lights["J"].stats.extended == 1
+    # A tram taken out of the run (the railway took it back) is forgotten.
+
+    class Gone(Exception):
+        pass
+
+    def gone(vid: str) -> list[Any]:
+        raise Gone(vid)
+
+    s.TraCIException = Gone  # type: ignore[attr-defined]
+    s.vehicle = SimpleNamespace(getNextTLS=gone)
+    p.step(s, 25.5, 0.5)
+    assert not p.active
+    # A junction set to off refuses the trams too.
+    p = Priority([plan()], {}, {"J": Override(off=True)}, PriorityValues(), trams=True)
+    s = FakeSumo()
+    s.departed = ["tram:4:0"]
+    s.at(25.0)
+    s.next["tram:4:0"] = ("J", 0, 50.0, "G")
+    p.step(s, 25.0, 0.5)
+    assert not p.lights
+    # Without the trams, a run whose lines ask for nothing has no priority.
+    assert not Priority([plan()], {}, {}, PriorityValues()).on

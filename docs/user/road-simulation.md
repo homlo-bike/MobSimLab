@@ -104,7 +104,7 @@ All six values are in **Project preferences → Parameters** (search for "Juncti
 
 ### Signal priority
 
-Turn on **Signal priority** for a street line under _Service_ in the street line tool: the line's buses and trams then get priority at every traffic light on their route. Pick whether **every vehicle** asks for it or **only late ones**: a vehicle is late when it left its last stop more than `road.tsp_late_min` (2 min) after its timetable. In the GIS tab a junction can follow the lines, have its own setting, or be off (see [Signal priority at a junction](gis-streets.md#signal-priority-at-a-junction)).
+Turn on **Signal priority** for a street line under _Service_ in the street line tool: the line's buses and trams then get priority at every traffic light on their route. Pick whether **every vehicle** asks for it or **only late ones**: a vehicle is late when it left its last stop more than `road.tsp_late_min` (2 min) after its timetable. In the GIS tab a junction can follow the lines, have its own setting, or be off (see [Signal priority at a junction](gis-streets.md#signal-priority-at-a-junction)). The railway's trams in the streets always ask for priority at the traffic lights on their way, with every action; a junction with its own setting or set to off applies it to the trams too. The trams' priority alone does not start the second run without priority, and that run keeps the trams' priority, so it compares only the lines' own.
 
 A vehicle calls the lights when it is `road.tsp_detect_m` (100 m) before the stop line, or the junction's own distance. The lights then do the first that fits, of the actions allowed:
 
