@@ -190,6 +190,8 @@ export const ja: Messages = {
   "home.emptyCreate": "プロジェクトを作成して、路線を描いて検証を始めましょう。",
   "home.emptyViewer": "共有されたプロジェクトはここに表示されます。",
   "home.duplicated": "コピーを作成しました：{name}",
+  "home.copying": "{name} をコピー中…",
+  "home.copyFailed": "{name} をコピーできませんでした: {reason}",
   "home.archivedNotice": "{name}をアーカイブしました。「アーカイブ済み」で確認できます。",
   "home.deletedNotice": "{name}をごみ箱に移動しました。",
 

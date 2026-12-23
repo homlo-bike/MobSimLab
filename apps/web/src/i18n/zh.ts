@@ -186,6 +186,8 @@ export const zh: Messages = {
   "home.emptyCreate": "创建一个项目，开始绘制线路并进行测试。",
   "home.emptyViewer": "与你共享的项目将显示在这里。",
   "home.duplicated": "已创建副本：{name}",
+  "home.copying": "正在复制 {name}…",
+  "home.copyFailed": "无法复制 {name}：{reason}",
   "home.archivedNotice": "已归档 {name}。可在“已归档”中找到。",
   "home.deletedNotice": "已将 {name} 移至回收站。",
 
