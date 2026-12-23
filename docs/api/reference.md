@@ -2468,6 +2468,21 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): `{ state: "running", seconds }`, `{ state: "done", bytes, fileName }` or `{ state: "failed", statusCode, message, msg }`.
 
+### `DELETE /api/projects/{id}/mslab/jobs/{job}`
+
+Cancel saving the project as a `.mslab` file
+
+For a save started with the header `Prefer: respond-async`. The file is removed once it is made, or at once when it is already made.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `job` | path | string | yes |  |
+
+Answer `204`: Nothing (204).
+
 ### `GET /api/projects/{id}/mslab/jobs/{job}/file`
 
 Download the `.mslab` file a save job made

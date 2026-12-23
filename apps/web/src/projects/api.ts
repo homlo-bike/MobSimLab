@@ -248,7 +248,7 @@ export function projectsApi(csrf: string) {
         })),
       ),
     /** Have the server make the `.mslab` file at `url` (from `mslabUrl`) and wait until it is ready. */
-    prepareMslab: (url: string, signal?: AbortSignal) => prepareMslab(url, signal),
+    prepareMslab: (url: string, signal?: AbortSignal) => prepareMslab(url, signal, csrf),
     /**
      * Where to download the project as a `.mslab` file (ADR-0021), with or without its simulation runs, and with
      * or without the map data of its area for the static viewer, and without the results or own vehicles when the
@@ -331,6 +331,8 @@ export type ProjectsApi = ReturnType<typeof projectsApi>;
 const IMPORT_POLL_MS = 3000;
 /** How often the app asks whether a `.mslab` file being saved is ready, ms. */
 const MSLAB_POLL_MS = 2000;
+/** Longest the app waits for a file to be made, s: past the server's own 30-minute limit, so it is a last resort. */
+const MSLAB_MAX_WAIT_S = 35 * 60;
 
 /**
  * Purpose: wait for an import the server goes on with after answering. A failed request while waiting (the
@@ -443,7 +445,7 @@ export type PreparedMslab = { url: string } | { blob: Blob; name: string };
  * that made the file in its first answer, the file. Throws with the server's message (and its message key, for
  * the app language), or with the HTTP status when the answer is not JSON.
  */
-export async function prepareMslab(url: string, signal?: AbortSignal): Promise<PreparedMslab> {
+export async function prepareMslab(url: string, signal?: AbortSignal, csrf?: string): Promise<PreparedMslab> {
   const res = await fetch(url, { credentials: "same-origin", headers: { Prefer: "respond-async" }, signal });
   const fail = (body: { message?: string | string[] }, status: number) => {
     const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
@@ -454,8 +456,32 @@ export async function prepareMslab(url: string, signal?: AbortSignal): Promise<P
     return { blob: await res.blob(), name: mslabFileName(res.headers.get("content-disposition")) };
   const { job } = (await res.json()) as { job: string };
   const jobUrl = `${url.split("?")[0]}/jobs/${encodeURIComponent(job)}`;
+  // Cancelled: the server stops waiting for the file and removes it, so a new save is not refused meanwhile.
+  const cancel = () =>
+    void fetch(jobUrl, {
+      method: "DELETE",
+      credentials: "same-origin",
+      headers: csrf ? { "X-CSRF-Token": csrf } : {},
+      keepalive: true,
+    }).catch(() => undefined);
+  signal?.addEventListener("abort", cancel, { once: true });
+  try {
+    return await waitForMslab(jobUrl, fail, signal);
+  } finally {
+    signal?.removeEventListener("abort", cancel);
+  }
+}
+
+/** Purpose: wait for a save job to end. Output: where to download its file; throws when it failed or took too long. */
+async function waitForMslab(
+  jobUrl: string,
+  fail: (body: { message?: string | string[] }, status: number) => Error,
+  signal?: AbortSignal,
+): Promise<PreparedMslab> {
+  const started = Date.now();
   let misses = 0;
   for (;;) {
+    if (Date.now() - started > MSLAB_MAX_WAIT_S * 1000) throw new Error("HTTP 504");
     await new Promise<void>((ok, no) => {
       if (signal?.aborted) return no(signal.reason);
       const stop = () => {

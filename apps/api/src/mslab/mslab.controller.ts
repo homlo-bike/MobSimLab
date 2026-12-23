@@ -4,6 +4,7 @@ import {
   Controller,
   ForbiddenException,
   Get,
+  Delete,
   HttpCode,
   HttpException,
   Logger,
@@ -49,11 +50,18 @@ interface ImportJob {
 }
 /**
  * How long a file made for a save started with `Prefer: respond-async` waits for the app to download it, ms. It
- * is removed sooner once downloaded, or when the person saves the same project again.
+ * is removed sooner once downloaded, or when the save is cancelled.
  */
 const EXPORT_JOB_KEEP_MS = 15 * 60 * 1000;
-/** Most files made for one person at the same time (a replaced save still runs until its file is made). */
+/** Longest a save may take before it is reported as failed, ms (a map-data save takes minutes, not this long). */
+const EXPORT_JOB_MAX_MS = 30 * 60 * 1000;
+/** Most saves one person may be waiting for at the same time. */
 const EXPORTS_PER_USER = 2;
+/**
+ * Most files made for one person at the same time, cancelled saves included: a cancelled save cannot be stopped
+ * and runs on until its file is made (then removed), so it still costs the server work.
+ */
+const EXPORTS_RUNNING_PER_USER = 4;
 
 /** A save as a `.mslab` file made after its request was answered: whose, which project, and how it ended. */
 interface ExportJob {
@@ -63,7 +71,9 @@ interface ExportJob {
   state: "running" | "done" | "failed";
   saved?: SavedMslab;
   error?: { statusCode: number; message: string; msg?: unknown };
-  /** Removes the job, and its file once it is made. */
+  /** Downloads of its file under way; the file is removed only once none is left. */
+  readers: number;
+  /** Removes the job, and its file once it is made and no download reads it. */
   drop: () => void;
 }
 
@@ -76,7 +86,7 @@ function jobError(e: unknown, fallback: string): { statusCode: number; message: 
   return { statusCode: e.getStatus(), message: m, ...(b.msg ? { msg: b.msg } : {}) };
 }
 
-/** Purpose: send a saved `.mslab` file as an attachment, from disk. */
+/** Purpose: send a saved `.mslab` file as an attachment, from disk. Side effect: opens the file at once. */
 function sendSaved(saved: SavedMslab, res: Response): ReturnType<typeof createReadStream> {
   const { fileName } = saved;
   res.setHeader("Content-Type", MSLAB_MEDIA_TYPE);
@@ -119,7 +129,9 @@ export class MslabController implements OnModuleDestroy {
   private readonly jobs = new Map<string, ImportJob>();
   /** Saves that answered before the file was made, by job ID (this process only). */
   private readonly exportJobs = new Map<string, ExportJob>();
-  /** Files being made for saves of each person, replaced ones included. */
+  /** Saves each person waits for that are still being made. */
+  private readonly waiting = new Map<string, number>();
+  /** Files being made for saves of each person, cancelled ones included. */
   private readonly making = new Map<string, number>();
 
   constructor(
@@ -200,9 +212,9 @@ export class MslabController implements OnModuleDestroy {
   /**
    * Purpose: make the file after the request is answered (202 `{ job }`). With map data a file takes minutes,
    * longer than a reverse proxy waits (504), and a failure must reach the app as a message, not as a broken
-   * download (Beirut test, bug 3). A new save of a project replaces the person's earlier save of it (a cancelled
-   * one goes on in the background, but its file is removed). At most EXPORTS_PER_USER files are made for one
-   * person at a time (429).
+   * download (Beirut test, bug 3). A save cancelled in the app is removed with DELETE `…/jobs/:job`; it runs on
+   * in the background, but its file is removed. A person may wait for at most EXPORTS_PER_USER saves at a time,
+   * and at most EXPORTS_RUNNING_PER_USER files are made for them, cancelled saves included (429).
    */
   private startExport(
     userId: string,
@@ -210,7 +222,10 @@ export class MslabController implements OnModuleDestroy {
     make: () => Promise<SavedMslab>,
     res: Response,
   ): { job: string } {
-    if ((this.making.get(userId) ?? 0) >= EXPORTS_PER_USER) {
+    if (
+      (this.waiting.get(userId) ?? 0) >= EXPORTS_PER_USER ||
+      (this.making.get(userId) ?? 0) >= EXPORTS_RUNNING_PER_USER
+    ) {
       res.setHeader("Retry-After", "10");
       throw new HttpException(
         {
@@ -220,37 +235,70 @@ export class MslabController implements OnModuleDestroy {
         429,
       );
     }
-    for (const j of [...this.exportJobs.values()])
-      if (j.userId === userId && j.projectId === projectId) j.drop();
     const id = randomUUID();
     let dropped = false;
-    let timer: NodeJS.Timeout | undefined;
+    let waited = true;
+    let keep: NodeJS.Timeout | undefined;
+    const bump = (m: Map<string, number>, by: number) => {
+      const n = (m.get(userId) ?? 0) + by;
+      if (n > 0) m.set(userId, n);
+      else m.delete(userId);
+    };
+    // No longer waited for: made, failed, timed out or cancelled.
+    const stopWaiting = () => {
+      if (!waited) return;
+      waited = false;
+      bump(this.waiting, -1);
+      clearTimeout(limit);
+    };
     const job: ExportJob = {
       userId,
       projectId,
       startedAt: Date.now(),
       state: "running",
+      readers: 0,
       drop: () => {
         if (dropped) return;
         dropped = true;
-        if (timer) clearTimeout(timer);
+        stopWaiting();
+        if (keep) clearTimeout(keep);
         this.exportJobs.delete(id);
-        void job.saved?.done();
+        if (job.readers === 0) void job.saved?.done();
       },
     };
+    const keepFor = () => {
+      if (!dropped) keep = setTimeout(job.drop, EXPORT_JOB_KEEP_MS).unref();
+    };
+    // A save that hangs (an OpenStreetMap fetch that never answers) is reported as failed instead of running on.
+    const limit = setTimeout(() => {
+      if (job.state !== "running") return;
+      job.state = "failed";
+      job.error = jobError(
+        new HttpException(
+          "Making the project file took more than 30 minutes; try again, or save it without map data",
+          504,
+        ),
+        "",
+      );
+      this.log.warn(`save ${id}: still not made after ${took()} s; reported as failed`);
+      stopWaiting();
+      keepFor();
+    }, EXPORT_JOB_MAX_MS).unref();
     this.exportJobs.set(id, job);
-    this.making.set(userId, (this.making.get(userId) ?? 0) + 1);
+    bump(this.waiting, 1);
+    bump(this.making, 1);
     const took = () => Math.round((Date.now() - job.startedAt) / 1000);
     void make()
       .then(
         (saved) => {
-          // Replaced, or the API is stopping: nobody will download it.
-          if (dropped) return void saved.done();
+          // Cancelled, timed out, or the API is stopping: nobody will download it.
+          if (dropped || job.state !== "running") return void saved.done();
           job.state = "done";
           job.saved = saved;
           this.log.log(`save ${id}: ${Math.round(saved.bytes / 1024 / 1024)} MB made in ${took()} s`);
         },
         (e: unknown) => {
+          if (job.state !== "running") return;
           job.state = "failed";
           job.error = jobError(e, "The project file could not be made");
           if (e instanceof HttpException)
@@ -260,10 +308,11 @@ export class MslabController implements OnModuleDestroy {
         },
       )
       .finally(() => {
-        const left = (this.making.get(userId) ?? 1) - 1;
-        if (left > 0) this.making.set(userId, left);
-        else this.making.delete(userId);
-        if (!dropped) timer = setTimeout(job.drop, EXPORT_JOB_KEEP_MS).unref();
+        bump(this.making, -1);
+        if (waited) {
+          stopWaiting();
+          keepFor();
+        }
       });
     res.status(202);
     return { job: id };
@@ -317,12 +366,39 @@ export class MslabController implements OnModuleDestroy {
     @Req() req: MslRequest,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const job = this.exportJob(id, jobId, req);
-    if (job.state !== "done" || !job.saved) throw new NotFoundException("save not found");
+    this.exportJob(id, jobId, req);
     await this.mslab.assertMaySave(this.actor(req), id);
+    // Looked up again after the wait: the job may have been cancelled or expired meanwhile.
+    const job = this.exportJob(id, jobId, req);
+    const saved = job.saved;
+    if (job.state !== "done" || !saved) throw new NotFoundException("save not found");
+    // The file stays until this download is over, even if the job is dropped meanwhile.
+    job.readers++;
+    const stream = sendSaved(saved, res);
+    stream.on("close", () => {
+      job.readers--;
+      if (job.readers === 0 && !this.exportJobs.has(jobId)) void saved.done();
+    });
     // Downloaded in full: the file has done its work. A download that broke off may be tried again.
     res.on("finish", () => job.drop());
-    return new StreamableFile(sendSaved(job.saved, res));
+    return new StreamableFile(stream);
+  }
+
+  /**
+   * Purpose: cancel a save started with `Prefer: respond-async` (the app's Cancel): it is no longer waited for,
+   * and its file is removed once made. 404 for a job that is not the caller's or no longer kept.
+   */
+  @Delete(":id/mslab/jobs/:job")
+  @ApiDoc({
+    summary: "Cancel saving the project as a `.mslab` file",
+    description:
+      "For a save started with the header `Prefer: respond-async`. The file is removed once it is made, or at once when it is already made.",
+    returns: "Nothing (204).",
+  })
+  @Requires("projects.read")
+  @HttpCode(204)
+  cancelExportJob(@Param("id") id: string, @Param("job") jobId: string, @Req() req: MslRequest): void {
+    this.exportJob(id, jobId, req).drop();
   }
 
   /**

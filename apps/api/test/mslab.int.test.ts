@@ -49,6 +49,7 @@ describe("mslab project files", () => {
           }),
       post: (path: string, body: object = {}) => write(request(server).post(path)).send(body),
       put: (path: string, body: object) => write(request(server).put(path)).send(body),
+      delete: (path: string) => write(request(server).delete(path)),
       upload: (path: string, file: Buffer) =>
         write(request(server).post(path)).set("Content-Type", "application/octet-stream").send(file),
     };
@@ -906,12 +907,20 @@ describe("mslab project files", () => {
     // Downloaded in full, the file is removed.
     expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${job}`)).status).toBe(404);
 
-    // A new save of the project replaces the person's earlier one.
+    // Two saves of the same project (two tabs) both go on.
     const first = (await start("alice")).body.job as string;
     const second = await start("alice");
     expect(second.status).toBe(202);
+    // Cancel: the save is no longer kept.
+    expect((await as("alice").delete(`/api/projects/${source}/mslab/jobs/${first}`)).status).toBe(204);
     expect((await as("alice").get(`/api/projects/${source}/mslab/jobs/${first}`)).status).toBe(404);
+    expect(
+      (await as("bob").delete(`/api/projects/${source}/mslab/jobs/${second.body.job as string}`)).status,
+    ).toBe(404);
+    const third = await start("alice");
+    expect(third.status).toBe(202);
     await outcome("alice", second.body.job as string);
+    await outcome("alice", third.body.job as string);
   });
 
   it("says how large a file it opens", async () => {

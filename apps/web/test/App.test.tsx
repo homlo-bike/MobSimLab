@@ -347,6 +347,37 @@ describe("projects home", () => {
     ]);
   });
 
+  it("cancels the save on the server when Cancel is pressed while the file is made", async () => {
+    stubApi(owner, {});
+    const fetchOk = globalThis.fetch;
+    const job = "5d1e8f02-3a4b-4c6d-8e9f-0a1b2c3d4e5f";
+    const sent: { url: string; method: string }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (/\/mslab(\?|$)/.test(url)) return new Response(JSON.stringify({ job }), { status: 202 });
+        if (url.includes("/mslab/jobs/")) {
+          sent.push({ url, method: init?.method ?? "GET" });
+          return init?.method === "DELETE"
+            ? new Response(null, { status: 204 })
+            : new Response(JSON.stringify({ state: "running", seconds: 1 }));
+        }
+        return fetchOk(url, init);
+      }),
+    );
+    render(<App />);
+    fireEvent.contextMenu(await screen.findByText("Lakeside network"));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Save as .mslab file" }));
+    const dlg = screen.getByRole("dialog", { name: "Save as .mslab file" });
+    fireEvent.click(within(dlg).getByRole("button", { name: "Save file" }));
+    await waitFor(() => expect(sent.length).toBeGreaterThan(0), { timeout: 5000 });
+    fireEvent.click(within(dlg).getByRole("button", { name: "Cancel" }));
+    await waitFor(() =>
+      expect(sent).toContainEqual({ url: `/api/projects/${P1}/mslab/jobs/${job}`, method: "DELETE" }),
+    );
+    expect(screen.queryByRole("dialog", { name: "Save as .mslab file" })).toBeNull();
+  });
+
   it("keeps the save dialog open with the server's reason when the file cannot be made", async () => {
     stubApi(owner, {});
     const fetchOk = globalThis.fetch;
