@@ -10130,15 +10130,20 @@ deutsche-bundesbahn-n-wagen-class-218-4-coach:
     checked_via: direct
 - field: consist.sections
   unit: m
-  basis: cited
-  rationale: Class 218 16.40 m over buffers with 8.60 m bogie centres, centred; each n-Wagen 26.40 m over buffers with
-    19.00 m bogie centres, centred. Lengths over buffers, so the sections add up to the set length with no gaps.
+  basis: documented
+  rationale: Body lengths, with the end buffers counted in the end sections. Class 218 16.40 m over buffers with
+    8.60 m bogie centres, centred, and 0.65 m buffers at each end, so the first section runs from the front buffer
+    to the body's rear end (15.75 m). Each n-Wagen 26.40 m over buffers with 19.00 m bogie centres, centred; its body
+    is 26.0 m with 0.2 m buffers at each end, so the bogies are 3.5 m from the body ends. The last coach keeps its
+    rear buffers (26.2 m). The gaps at the joints are the buffers (0.85 m behind the 218, 0.4 m between coaches),
+    and the sections plus the gaps add up to the 122.0 m set length. Buffer depths are read off side photos against
+    the published lengths.
   value:
-  - {length: 16.4, wheels: [3.9, 12.5], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7], joint: coupler}
-  - {length: 26.4, wheels: [3.7, 22.7]}
+  - {length: 15.75, wheels: [3.9, 12.5], joint: coupler}
+  - {length: 26.0, wheels: [3.5, 22.5], joint: coupler}
+  - {length: 26.0, wheels: [3.5, 22.5], joint: coupler}
+  - {length: 26.0, wheels: [3.5, 22.5], joint: coupler}
+  - {length: 26.2, wheels: [3.5, 22.5]}
   source:
     url: https://de.wikipedia.org/wiki/N-Wagen
     title: n-Wagen
@@ -10266,26 +10271,30 @@ indian-railways-lhb-wdm-3a-15-coach:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: WDM-3A 17.132 m over couplers with 10.516 m pivot centres (English Wikipedia), centred; each LHB coach
-    24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia), centred. Lengths over couplers, so the
-    sections add up to the train length with no gaps. The power cars are drawn on the same 24 m LHB shell.
+  rationale: Body lengths, with the end couplers counted in the end sections. WDM-3A 17.132 m over couplers with
+    10.516 m pivot centres (English Wikipedia), centred; the first section runs from the front coupler to the body's
+    rear end (16.65 m). Each LHB coach 24.0 m coupler to coupler with 14.9 m bogie centres (English Wikipedia),
+    centred, on a 23.54 m body (IRIMEE), so the bogies are 4.32 m from the body ends. The last coach keeps its rear
+    coupler (23.77 m). The gaps at the joints are the couplers (0.712 m behind the locomotive, 0.46 m between
+    coaches), and the sections plus the gaps add up to the 377.132 m train length. The power cars are drawn on the
+    same LHB shell.
   value:
-  - {length: 17.132, wheels: [3.308, 13.824], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45], joint: coupler}
-  - {length: 24.0, wheels: [4.55, 19.45]}
+  - {length: 16.65, wheels: [3.308, 13.824], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.54, wheels: [4.32, 19.22], joint: coupler}
+  - {length: 23.77, wheels: [4.32, 19.22]}
   source:
     url: https://en.wikipedia.org/wiki/LHB_coach
     title: LHB coach
