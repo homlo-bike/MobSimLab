@@ -30,20 +30,11 @@ import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
 import { type LaneEngineLoader, loadLaneEngine } from "../street-setup/lanes";
 
 import type { StreetLineInput } from "../journey-planner/network";
-import {
-  AUTO_DEPOT,
-  closestDepot,
-  depotFit,
-  depotGates,
-  type FitProblem,
-  lineVehicle,
-} from "../depots/model";
+import { AUTO_DEPOT, depotGates, type FitProblem, lineVehicle } from "../depots/model";
 import type { SavedDepot } from "../depots/types";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { DEFAULT_DELAYS } from "../street-setup/model";
-import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
-import { describeChoice, describeClash, nameForNewPlace, renamePlace } from "../naming/names";
-import { placesOtherThan, publishPlaces } from "../naming/registry";
+import { publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
 import {
   buildOf,
@@ -62,6 +53,8 @@ import {
 import { StreetConsoleMessages } from "./StreetConsoleMessages";
 import { useStreetMapLayers } from "./useStreetMapLayers";
 import { useStreetChecks } from "./useStreetChecks";
+import { depotProblem, useStreetDepots } from "./useStreetDepots";
+import { useStreetStops } from "./useStreetStops";
 import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
@@ -72,7 +65,6 @@ import type {
   JunctionWaits,
   LineView,
   LonLat,
-  PointKind,
   RoutingRules,
   StreetEngine,
   TileFetcher,
@@ -569,100 +561,26 @@ export function StreetLineEditor({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved line is the one the editor opened with
   }, [ready, lineLoaded, savedStale, hydrate]);
 
-  // A shared depot: the depot runs start at its exit gates and end at its entrance gates, again whenever
-  // the depot's gates change. A depot deleted from the project leaves the line without depot runs.
-  useEffect(() => {
-    if (!ready || pending.current || !gatesKey) return;
-    applied.current.gates = gatesKey;
-    if (gatesKey === "gone") run((e) => e.clearDepot(), false);
-    else {
-      const g = JSON.parse(gatesKey) as ReturnType<typeof depotGates>;
-      run((e) => e.setDepotGates(g.exits, g.entrances), false);
-    }
-  }, [gatesKey, ready, run]);
-
-  // The dead run on the streets from each depot the line's vehicle fits, for the depot step to choose the line's
-  // depot by (a depot near in a straight line can be far by road). Again when the line, its terminals' streets
-  // or the depots change.
-  const deadRuns = useMemo(() => {
-    const e = engine.current;
-    if (!ready || !profile || !e?.depotDeadRuns || !view.points.some((p) => p.kind !== "via")) return [];
-    const fit = depots
-      .filter((d) => depotFit(d, { profile, vehicle }) === null)
-      .map((d) => ({ id: d.id, exits: depotGates(d).exits }))
-      .filter((d) => d.exits.length > 0);
-    if (!fit.length) return [];
-    const runs = e.depotDeadRuns(fit);
-    return fit.flatMap((d, i) => {
-      const m = runs[i]?.length_m;
-      return typeof m === "number" ? [{ depot: d.id, exits: d.exits, m: Math.round(m) }] : [];
-    });
-  }, [ready, profile, vehicle, depots, view]);
-
-  // "Auto": the depot step's choice (every check, room, the shortest dead run, keeping the line's depot while
-  // it has room); without the step, the closest depot the line's vehicle fits, to its first end stop.
-  const closest = useMemo(() => {
-    if (!depotAuto || !profile) return null;
-    const from = (view.points.find((p) => p.kind === "end_stop") ?? view.points[0])?.lonlat;
-    if (!from) return null;
-    return closestDepot(
-      depots.filter((d) => depotFit(d, { profile, vehicle }) === null),
-      from,
-    );
-  }, [depotAuto, profile, vehicle, depots, view.points]);
-  const [stepPick, setStepPick] = useState<{ key: string; id: string | null } | null>(null);
-  const pickInput =
-    depotAuto && profile && rules && pickDepot
-      ? {
-          name: lineName,
-          profile,
-          vehicle,
-          rules,
-          timing,
-          points: view.points.map((p) => ({ lonlat: p.lonlat, kind: p.kind, name: null })),
-          depot: null,
-          depotId,
-          depotAuto: true,
-          depotStops: {},
-          view,
-          ...(deadRuns.length ? { deadRuns } : {}),
-        }
-      : null;
-  // The step reads the line's vehicles (its timetable) and terminals, and the depots.
-  const pickKey = pickInput
-    ? JSON.stringify([
-        profile?.mode,
-        profile?.length_m,
-        vehicle,
-        timing,
-        view.points.filter((p) => p.kind === "end_stop").map((p) => p.lonlat),
-        view.points.length > 1,
-        depots,
-        deadRuns,
-      ])
-    : null;
-  const pickNow = useRef(pickInput);
-  pickNow.current = pickInput;
-  useEffect(() => {
-    if (!pickKey || !pickDepot || !pickNow.current) return;
-    let live = true;
-    pickDepot(pickNow.current)
-      .then((id) => live && setStepPick({ key: pickKey, id }))
-      .catch(() => live && setStepPick({ key: pickKey, id: closest }));
-    return () => {
-      live = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the key holds what the step reads
-  }, [pickKey]);
-  // Until the step answers, the line keeps the depot it has (no back and forth with the closest one).
-  const autoPick = pickDepot ? (stepPick ? stepPick.id : depotId) : closest;
-  useEffect(() => {
-    if (!depotAuto || !profile || autoPick === depotId) return;
-    if (autoPick === null && view.points.length === 0) return;
-    setDepotId(autoPick);
-    if (autoPick === null) run((e) => e.clearDepot(), false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the pick; `depotId` is what it changes
-  }, [autoPick, depotAuto]);
+  // The line's depot: a shared depot's gates, the dead runs from each depot, and the choice with Auto.
+  const deadRuns = useStreetDepots({
+    engine,
+    ready,
+    pending,
+    applied,
+    run,
+    gatesKey,
+    profile,
+    vehicle,
+    rules,
+    timing,
+    lineName,
+    view,
+    depots,
+    depotId,
+    setDepotId,
+    depotAuto,
+    pickDepot,
+  });
 
   // Street setups from the GIS tab: bus lanes and separation change running times and checks.
   useEffect(() => {
@@ -890,14 +808,12 @@ export function StreetLineEditor({
   });
 
   // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
-  const latestDepots = useRef({
+  const depotLookup = {
     find: (id: string) => depots.find((d) => d.id === id),
-    fit: (d: SavedDepot): FitProblem => (profile ? depotFit(d, { profile, vehicle }) : null),
-  });
-  latestDepots.current = {
-    find: (id: string) => depots.find((d) => d.id === id),
-    fit: (d: SavedDepot): FitProblem => (profile ? depotFit(d, { profile, vehicle }) : null),
+    fit: (d: SavedDepot): FitProblem => depotProblem(d, profile, vehicle),
   };
+  const latestDepots = useRef(depotLookup);
+  latestDepots.current = depotLookup;
 
   const pickLine = useRef(onPickLine);
   pickLine.current = onPickLine;
@@ -1076,15 +992,6 @@ export function StreetLineEditor({
   // Other tools see this line's stops, so a station drawn next to one takes its name.
   useEffect(() => publishPlaces("street", stopPlaces(view)), [view]);
 
-  const groupingM = rules?.grouping_distance_m;
-
-  /** Purpose: name a point (empty: the street's name again) and remember it for saving. */
-  const nameIt = (e: StreetEngine, id: number, name: string) => {
-    if (name.trim()) named.current.set(id, name);
-    else named.current.delete(id);
-    return e.setName(id, name);
-  };
-
   // Save what the planner changed: points, kinds, names, depot, settings and timing. The route goes along
   // for the journey planner, but routing again on its own (new streets loaded) is not a change to save.
   const saveTo = useRef(onSave);
@@ -1207,43 +1114,15 @@ export function StreetLineEditor({
     saveTo.current?.({ ...(JSON.parse(lastKey.current) as Omit<SavedStreetLine, "view">), view });
   }, [view, savedKey]);
 
-  /** A via point that becomes a stop joins a stop nearby, or is named after what is around it. */
-  const setKind = (id: number, kind: PointKind) =>
-    run((e) => {
-      const was = latest.current.view.points.find((p) => p.id === id)?.kind;
-      let v = e.setKind(id, kind);
-      const p = v.points.find((q) => q.id === id);
-      if (was !== "via" || kind === "via" || !p) return v;
-      const places = [...placesOtherThan("street"), ...stopPlaces(v).filter((q) => q.id !== `street:${id}`)];
-      const features = preferTransitKind(featuresFromLabels(basemapLabels(map, p.lonlat), p.lonlat), "bus");
-      const choice = nameForNewPlace(p.lonlat, {
-        places,
-        features,
-        fallback: p.name,
-        radiusM: groupingM,
-        language: activeLanguage(),
-      });
-      if (choice.name !== p.name) v = nameIt(e, id, choice.name);
-      setNote(describeChoice(choice, "stop"));
-      return v;
-    });
-
-  /** Renaming a stop renames its whole station group; a name used farther away gets a number. */
-  const setPointName = (id: number, name: string) =>
-    run((e) => {
-      const v0 = latest.current.view;
-      if (!name.trim() || v0.points.find((p) => p.id === id)?.kind === "via") return nameIt(e, id, name);
-      const r = renamePlace(
-        `street:${id}`,
-        name,
-        [...placesOtherThan("street"), ...stopPlaces(v0)],
-        groupingM,
-      );
-      let v = v0;
-      for (const m of r.members) if (m.startsWith("street:")) v = nameIt(e, Number(m.slice(7)), r.name);
-      setNote(describeClash(r, groupingM), "warning");
-      return v;
-    });
+  // Naming a new stop and renaming a stop group.
+  const { setKind, setPointName } = useStreetStops({
+    map,
+    run,
+    latest,
+    named,
+    groupingM: rules?.grouping_distance_m,
+    setNote,
+  });
 
   const settings = (p: VehicleProfile, r: RoutingRules) => {
     setProfile(p);
@@ -1323,6 +1202,7 @@ export function StreetLineEditor({
 
   const zoomNotice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : null;
 
+  const vehicleLengthM = profile ? lineVehicle({ profile, vehicle }).length_m : 0;
   const sidePanel = profile && rules && (
     <LinePanel
       lineName={lineName}
@@ -1340,13 +1220,9 @@ export function StreetLineEditor({
       depotStops={shownDepot}
       depotId={depotId}
       depotAuto={depotAuto}
-      depots={depots.map((d) => ({ id: d.id, name: d.name, problem: depotFit(d, { profile, vehicle }) }))}
-      vehicleLengthM={lineVehicle({ profile, vehicle }).length_m}
-      doorChannelsDefault={defaultDoorChannels(
-        profile.mode,
-        lineVehicle({ profile, vehicle }).length_m,
-        prefs,
-      )}
+      depots={depots.map((d) => ({ id: d.id, name: d.name, problem: depotProblem(d, profile, vehicle) }))}
+      vehicleLengthM={vehicleLengthM}
+      doorChannelsDefault={defaultDoorChannels(profile.mode, vehicleLengthM, prefs)}
       showDepot={showDepot}
       showRoads={showRoads}
       swept={{ show: showSwept, busy: swept.busy, error: swept.error, checks: sweptList }}
