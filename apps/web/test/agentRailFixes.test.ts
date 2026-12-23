@@ -90,6 +90,21 @@ describe("accepting many findings in one change", () => {
     ]);
   });
 
+  it("drops an earlier acceptance that any new one names, as one by one does", () => {
+    // Gradient findings within 100 m are one: E is named by A, A by B, but E not by B.
+    const doc: Network = {
+      ...tight(),
+      accepted: [{ kind: "gradient", track: 1, x: 0, y: 0, reason: "E" }],
+    };
+    const asks = [
+      { kind: "gradient" as const, track: 1, x: 90, y: 0, reason: "A" },
+      { kind: "gradient" as const, track: 1, x: 180, y: 0, reason: "B" },
+    ];
+    const oneByOne = asks.reduce((d, a) => acceptFinding(d, a, a.reason), doc);
+    expect(oneByOne.accepted!.map((a) => a.reason)).toEqual(["B"]);
+    expect(acceptFindings(doc, asks).accepted!.map((a) => a.reason)).toEqual(["B"]);
+  });
+
   it("accepts every curve finding of a railway with one change", async () => {
     const before = await railwayCheck(tight(), null, heights, Infinity);
     const curves = before!.findings.filter((f) => f.accept?.kind === "curve");

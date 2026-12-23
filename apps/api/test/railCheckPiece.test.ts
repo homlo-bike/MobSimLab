@@ -69,6 +69,9 @@ describe("check_railway in parts (#O92)", () => {
       findings_from: 1000,
       findings_next_from: 2000,
     });
+    expect(railwayCheckPiece({ ...checks, version: 2834 }, { parts: ["findings"] })).toMatchObject({
+      railway_version: 2834,
+    });
     const end: RailwayChecked = { ...checks, findings_page: { total: 3543, from: 3000 } };
     expect(railwayCheckPiece(end, { parts: ["findings"] })).not.toHaveProperty("findings_next_from");
   });

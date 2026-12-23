@@ -596,8 +596,12 @@ export function acceptFindings(doc: Network, found: readonly AcceptedFinding[]):
     const same = (fresh.get(k) ?? []).filter((o) => !sameFinding(o, f));
     fresh.set(k, [...same, { kind: f.kind, track: f.track, x: f.x, y: f.y, reason: f.reason }]);
   }
+  // An earlier acceptance goes when any of the new ones names it, as accepting them one by one drops it (a new one
+  // replaced later in the list still took it out when it came).
+  const asked = new Map<string, AcceptAt[]>();
+  for (const f of found) asked.set(key(f), [...(asked.get(key(f)) ?? []), f]);
   const kept = (doc.accepted ?? []).filter(
-    (a) => tracks.has(a.track) && !(fresh.get(key(a)) ?? []).some((f) => sameFinding(a, f)),
+    (a) => tracks.has(a.track) && !(asked.get(key(a)) ?? []).some((f) => sameFinding(a, f)),
   );
   return { ...doc, accepted: [...kept, ...[...fresh.values()].flat()] };
 }

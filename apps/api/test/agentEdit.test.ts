@@ -103,7 +103,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         });
       if (ask.action === "remove")
         throw new BadRequestException(
-          "the railway could not be changed: the railway has no station, track, switch or signal 99",
+          "the railway could not be changed: the railway has no station, track, switch, signal or changeover point 99",
         );
       return {
         version: 6,
@@ -1097,7 +1097,7 @@ describe("railway tools", () => {
     );
     const gone = await call("remove_rail_element", { project_id: PROJECT, base_version: 5, id: 99 });
     expect(gone.isError).toBe(true);
-    expect(gone.text).toContain("no station, track, switch or signal 99");
+    expect(gone.text).toContain("no station, track, switch, signal or changeover point 99");
     const bad = await call("add_rail_track", {
       project_id: PROJECT,
       base_version: 5,

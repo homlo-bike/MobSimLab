@@ -1145,7 +1145,8 @@ export async function railwayChange(
       case "remove": {
         const view = e.build(doc, null);
         const kind = kindOf(doc, ask.id, view.signals);
-        if (!kind) throw new Error(`the railway has no station, track, switch or signal ${ask.id}`);
+        if (!kind)
+          throw new Error(`the railway has no station, track, switch, signal or changeover point ${ask.id}`);
         const at = (a: Anchor): [number, number] | null => {
           const c = view.connections.find((x) => sameAnchor(x.anchor, a));
           return c ? local(c.lonlat) : null;

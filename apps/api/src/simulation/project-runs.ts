@@ -201,6 +201,8 @@ export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
   catalogue: Record<string, unknown>;
   /** Present when the findings were asked for in pieces: how many match, the first one's position, the next's. */
   findings_page?: { total: number; from: number; next_from?: number };
+  /** The saved railway's version these checks are of, so pieces read across a change can be told apart. */
+  version?: number | null;
 };
 
 /** Which of the railway's findings to give (apps/web/src/server/railEdit.ts `FindingsPage`). */
@@ -1969,11 +1971,12 @@ export class ProjectRunsService {
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     try {
-      return await buildInThread(
+      const r = await buildInThread<RailwayChecked | null>(
         "railwayChecks",
         [docs, plugins, { ...(scenario ? { scenario } : {}), ...(findings ? { findings } : {}) }],
         this.data(projectId),
       );
+      return r && { ...r, version: all.railway?.version ?? null };
     } catch (e) {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(

@@ -43,7 +43,8 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
         "with set_project_values' checks. A street line finding's point is the point's position in the line's points, " +
         "counted from 0 as read_project_data's path counts; the finding's text counts points from 1, as the panel does. " +
         "Findings come errors first, the first 300 unless from and count ask for another piece; the answer gives " +
-        "their total and next_from while more follow.",
+        "their total and next_from while more follow. A change of the drawings (an accepted finding, a fix) changes " +
+        "the list, so read from 0 again after one: next_from from before the change skips findings.",
       inputSchema: {
         project_id: projectId,
         parts: z

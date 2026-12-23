@@ -67,6 +67,7 @@ export function railwayCheckPiece(
   const paged = a.from !== undefined || a.count !== undefined;
   return {
     railway: r.summary,
+    ...(r.version !== undefined ? { railway_version: r.version } : {}),
     ...(want.has("findings")
       ? {
           findings: r.findings,
@@ -709,7 +710,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "which give the totals and next_from. The findings come errors first, the first 60 by default; read them " +
         "all in pieces with findings_from and findings_count, or only those about some stations, tracks or " +
         "switches (elements), of some severities or within a box: the answer then gives findings_total and " +
-        "findings_next_from.",
+        "findings_next_from. Accepted findings leave the list, so after a change (railway_version moves on) read " +
+        "from 0 again: findings_next_from from before the change skips findings.",
       inputSchema: {
         project_id: projectId,
         scenario: scenarioId
