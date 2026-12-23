@@ -260,7 +260,7 @@ fn the_replay_moves_every_train_along_the_track_through_the_period() {
         .all(|(t, from)| track_ids.contains(&t.as_str()) && *from == 0.0));
     for tr in &r.trains {
         assert_eq!(tr.s.len(), r.frames * 3);
-        assert_eq!(tr.st.len() % 4, 0);
+        assert_eq!(tr.st.len() % 5, 0);
     }
     // Trains move: some train is somewhere else at the end of the period than at its start.
     let at = |tr: &rail_sim::capacity::ReplayTrain, k: usize| (tr.s[k * 3], tr.s[k * 3 + 1]);
@@ -271,8 +271,39 @@ fn the_replay_moves_every_train_along_the_track_through_the_period() {
         .any(|tr| tr.s.chunks(3).any(|x| x[2] > 30.0)));
     // A train with passenger calls ends its day with a last call, and arrives at its stops.
     let busy = r.trains.iter().find(|tr| !tr.st.is_empty()).unwrap();
-    assert_eq!(busy.st[busy.st.len() - 1], 2.0);
-    assert!(busy.st.chunks(4).filter(|c| c[1] >= 0.0).count() > 1);
+    assert_eq!(busy.st[busy.st.len() - 2], 2.0);
+    assert!(busy.st.chunks(5).filter(|c| c[1] >= 0.0).count() > 1);
+}
+
+#[test]
+fn every_call_of_the_replay_names_its_platform() {
+    let m = model();
+    let p = CapacityParams::default();
+    let r = replay(&m, &[metro_m1()], &p, 10.0).unwrap();
+    assert!(!r.stops.is_empty());
+    let calls: Vec<&[f64]> = r.trains.iter().flat_map(|tr| tr.st.chunks(5)).collect();
+    assert!(!calls.is_empty());
+    for c in &calls {
+        let k = c[4];
+        assert!(k >= 0.0 && (k as usize) < r.stops.len(), "call {c:?}");
+    }
+    // Each stop is a platform of the network, at that platform on the map, used by some call.
+    for (i, s) in r.stops.iter().enumerate() {
+        let pf = m.platforms.iter().find(|pf| pf.id == s.id).unwrap();
+        let station = &m.stations[pf.station as usize];
+        let group = &m.groups[station.group as usize];
+        assert_eq!(
+            (s.name.as_str(), s.group.as_str()),
+            (group.name.as_str(), group.key.as_str())
+        );
+        assert_eq!(s.platform, pf.label);
+        assert_eq!(r.tracks[s.track].0, m.tracks[pf.track].id);
+        assert!(s.chainage_m >= pf.from_m - 0.1 && s.chainage_m <= pf.to_m + 0.1);
+        assert!(calls.iter().any(|c| c[4] as usize == i));
+    }
+    // A terminus call and a call along the way are at different platforms.
+    let busy = r.trains.iter().find(|tr| tr.st.len() >= 10).unwrap();
+    assert_ne!(busy.st[4], busy.st[9]);
 }
 
 #[test]

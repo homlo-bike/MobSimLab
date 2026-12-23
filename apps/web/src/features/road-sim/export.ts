@@ -5,6 +5,7 @@
  */
 import type { Column } from "./parquet";
 import type { JunctionGroup, JunctionReport, Replay, RoadResult } from "./types";
+import { callStride } from "./replay";
 
 export interface RoadTable {
   /** File name without extension. */
@@ -287,9 +288,11 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
     const names = new Map(replay.lines.map((l) => [l.index, l.name]));
     const samples: { v: Replay["vehicles"][number]; i: number }[] = [];
     const stops: { v: Replay["vehicles"][number]; i: number }[] = [];
+    // Four numbers per stop in replays made before stops were recorded, five since (`callStride`).
+    const stride = callStride(replay);
     for (const v of replay.vehicles) {
       if (v.f0 >= 0) for (let i = 0; i + 4 < v.s.length; i += 5) samples.push({ v, i });
-      for (let i = 0; i + 3 < (v.st?.length ?? 0); i += 4) stops.push({ v, i });
+      for (let i = 0; i + 3 < (v.st?.length ?? 0); i += stride) stops.push({ v, i });
     }
     const reached = (x: number) => (x >= 0 ? x : null);
     tables.push(
@@ -307,7 +310,7 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
         vehicle: ["text", ({ v }) => v.id],
         line_index: ["int", ({ v }) => v.line],
         line: ["text", ({ v }) => names.get(v.line)],
-        stop_seq: ["int", ({ i }) => i / 4 + 1],
+        stop_seq: ["int", ({ i }) => i / stride + 1],
         kind: ["text", ({ v, i }) => STOP_KINDS[v.st![i + 3]!] ?? null],
         planned_departure_s: ["double", ({ v, i }) => v.st![i]],
         arrival_s: ["double", ({ v, i }) => reached(v.st![i + 1]!)],

@@ -111,7 +111,12 @@ fn trains_of_both_directions_share_a_single_track_stretch() {
 fn trips_that_cannot_run_are_an_error_of_the_timetable() {
     // Syria test, O91: 83 trips could not run while the result said "0 errors". Trains every
     // 2 minutes cannot all pass a single track along much of the line.
-    let p = rail_plan::publish_service(&tram(0.6), &[line(120.0)], "weekday").unwrap();
+    // An id other than the name, to tell which of the two the check carries.
+    let t1 = ServiceLine {
+        id: "line-7".into(),
+        ..line(120.0)
+    };
+    let p = rail_plan::publish_service(&tram(0.6), &[t1], "weekday").unwrap();
     let r = &p.lines[0];
     assert!(!r.unplaced.is_empty(), "{} trips: {:?}", r.trips, r.issues);
     let errors: Vec<_> = p
@@ -121,6 +126,14 @@ fn trips_that_cannot_run_are_an_error_of_the_timetable() {
         .collect();
     assert_eq!(errors.len(), 1, "{:?}", p.checks);
     assert_eq!(errors[0].severity, "error");
+    // It names the line by id, so choosing it in Checks opens the line; the other checks name none.
+    assert_eq!(errors[0].line.as_deref(), Some("line-7"));
+    assert_eq!(serde_json::to_value(errors[0]).unwrap()["line"], "line-7");
+    assert!(p
+        .checks
+        .iter()
+        .filter(|f| f.msg.key != "rail.check.trips_not_run")
+        .all(|f| f.line.is_none() && serde_json::to_value(f).unwrap().get("line").is_none()));
     let planned = (r.trips + r.unplaced.len()).to_string();
     assert!(
         errors[0]

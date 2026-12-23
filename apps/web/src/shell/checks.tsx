@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { focusCommentObject } from "../features/comments/focus";
 import { type CheckSetting, ruledSeverity } from "../workspace/checkRules";
 
 /** How serious a check is. */
@@ -43,6 +44,11 @@ export interface CheckItem {
    * finds again: its errors are what `useReportChecks` replaces.
    */
   drawing?: boolean;
+  /**
+   * Id of the railway service line the check is about (its trips could not all run): choosing the check opens the
+   * line in the railway tool, also when that tool is closed or the check comes from another tool (the system test).
+   */
+  serviceLine?: string;
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -137,6 +143,14 @@ export function ChecksProvider({
   const opener = useRef(onReopen);
   opener.current = onReopen;
   const reopen = useCallback((g: CheckGroup, item: CheckItem) => {
+    // A check about a service line opens the line in the railway tool, whichever tool reported it: the request
+    // waits until the railway tool is open and has the line, as for a comment on the line.
+    if (item.serviceLine !== undefined) {
+      pending.current = null;
+      focusCommentObject("service-line", item.serviceLine);
+      opener.current?.("rail", undefined);
+      return;
+    }
     pending.current = {
       until: Date.now() + 30_000,
       source: g.source,
@@ -224,6 +238,7 @@ export function usePublishChecks(
       i.rule ?? "",
       i.advice ?? "",
       (i.fixes ?? []).map((f) => f.label),
+      i.serviceLine ?? "",
     ]),
   );
   useEffect(() => {

@@ -69,6 +69,8 @@ class PlannedStop:
     bay: bool = False
     #: How long the vehicle stands there, s (``stop_dwell``).
     dwell: float = 0.0
+    #: Where the point is, as the scenario gives it (for the replay's stop table).
+    at: LonLat | None = None
 
 
 @dataclass
@@ -477,6 +479,7 @@ def _stop(
         lane=lane,
         pos=pos,
         bay=p.get("design") == "bay",
+        at=_pt(p["lonlat"]) if p.get("lonlat") else None,
     )
 
 
