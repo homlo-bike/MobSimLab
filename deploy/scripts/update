@@ -11,6 +11,8 @@
 #   6. once the new image runs, delete the oldest database backups and MobSimLab images beyond the newest few
 #      (see MOBSIMLAB_KEEP_BACKUPS and MOBSIMLAB_KEEP_IMAGES)
 # If step 4 or 5 fails, the previous image is put back and the script says so, and nothing is deleted.
+# The steps are always those of the commit being installed: when its copy of this script differs from this one, this
+# one runs that copy instead (from data/updates/update-script), so a fix to the update reaches the instance at once.
 #
 # Usage, from the folder with compose.yaml and .env:
 #   deploy/scripts/update              the latest main
@@ -34,7 +36,7 @@ set -euo pipefail
 
 # The whole script is one function that bash reads before running it: the update may change this file.
 main() {
-  cd "$(dirname "$0")/../.."
+  cd "${MOBSIMLAB_UPDATE_ROOT:-$(dirname "$0")/../..}"
   local root; root="$(pwd)"
   local ref="${1:-origin/main}"
   local backup_dir="${MOBSIMLAB_BACKUP_DIR:-data/backups}"
@@ -97,6 +99,24 @@ main() {
     want_build="$described"
   else
     fail "$short has no release tag (v…) in its history, so its version is unknown. Fetch the tags: git fetch --tags origin"
+  fi
+
+  # Run the update script of the commit being installed, not this checkout's copy: the checkout itself is never
+  # moved on (the build takes the commit with git archive), so a fix to this script never reached an instance that
+  # updates itself. On the Webtop the copy from before #828 ran for days and kept every backup: 102 of them, 180 GB
+  # (23 Dec). The commit's copy runs once, from data/updates, with the same arguments; it does not hand on again.
+  if [ -z "${MOBSIMLAB_UPDATE_HANDED_ON:-}" ]; then
+    local next="$root/data/updates/update-script"
+    if git show "$sha:deploy/scripts/update" > "$next.partial" 2>/dev/null && [ -s "$next.partial" ] \
+       && ! cmp -s "$next.partial" "$0"; then
+      mv -f "$next.partial" "$next"
+      chmod 700 "$next"
+      echo "Running the update script of $short: this checkout's copy differs from it."
+      trap - EXIT
+      exec 9>&-
+      MOBSIMLAB_UPDATE_HANDED_ON=1 MOBSIMLAB_UPDATE_ROOT="$root" exec bash "$next" "$@"
+    fi
+    rm -f "$next.partial"
   fi
 
   local name="${ref#origin/}"
@@ -241,12 +261,31 @@ DB_SETTINGS=(
 )
 
 apply_db_settings() {
-  local kv
+  local kv v
+  # The memory settings that need no restart, as compose.yaml starts PostgreSQL with them (MOBSIMLAB_PG_* in .env).
+  local settings=("${DB_SETTINGS[@]}")
+  v="$(env_value MOBSIMLAB_PG_EFFECTIVE_CACHE_SIZE)"; settings+=("effective_cache_size=${v:-4GB}")
+  v="$(env_value MOBSIMLAB_PG_WORK_MEM)"; settings+=("work_mem=${v:-16MB}")
+  v="$(env_value MOBSIMLAB_PG_MAINTENANCE_WORK_MEM)"; settings+=("maintenance_work_mem=${v:-512MB}")
   # One statement per line on standard input: ALTER SYSTEM may not run inside the one transaction of psql -c.
-  for kv in "${DB_SETTINGS[@]}"; do printf "ALTER SYSTEM SET %s = '%s';\n" "${kv%%=*}" "${kv#*=}"; done \
+  for kv in "${settings[@]}"; do printf "ALTER SYSTEM SET %s = '%s';\n" "${kv%%=*}" "${kv#*=}"; done \
     | { cat; echo "SELECT pg_reload_conf();"; } \
     | run_timeout 2 docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d postgres' \
-    > /dev/null
+    > /dev/null || return 1
+  # Which statements cost the most time (compose.yaml loads pg_stat_statements). Until the database container is
+  # recreated with it, the view cannot be read yet: say how, and carry on.
+  run_timeout 2 docker compose exec -T postgres sh -c \
+    'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d mobsimlab -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"' \
+    > /dev/null || echo "Note: the pg_stat_statements extension could not be created (see above)."
+  local loaded
+  loaded="$(run_timeout 2 docker compose exec -T postgres sh -c \
+    'psql -Atq -U "$POSTGRES_USER" -d postgres -c "SHOW shared_preload_libraries"' 2>/dev/null || true)"
+  case "$loaded" in
+    *pg_stat_statements*) ;;
+    *) echo "Note: PostgreSQL still runs with its old memory settings (shared_buffers) and without query statistics." \
+         "They take effect once the database container is recreated: docker compose up -d postgres" \
+         "(a short break for everyone, like an update)." ;;
+  esac
 }
 
 retry() {

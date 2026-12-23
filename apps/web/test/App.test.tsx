@@ -458,7 +458,8 @@ describe("projects home", () => {
     expect(create.disabled).toBe(true);
     expect(within(dlg).getByText(/A project needs an area before it is created/)).toBeTruthy();
     fireEvent.click(within(dlg).getByRole("button", { name: /Select area/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Save test area" }));
+    // The area window loads with the map only when it is opened.
+    fireEvent.click(await screen.findByRole("button", { name: "Save test area" }));
     await waitFor(() => expect(create.disabled).toBe(false));
     fireEvent.click(create);
     expect(await screen.findByText("Choose a street route or a rail route to start.")).toBeTruthy();

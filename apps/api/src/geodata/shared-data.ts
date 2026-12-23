@@ -229,6 +229,35 @@ export class SharedDataStore {
     }
   }
 
+  /**
+   * Purpose: up to `limit` heights one project still keeps a point at a time (key `lon,lat`, from before heights
+   * were kept a tile at a time, #829), for them to be moved into their tiles. Output: the project and its points
+   * with their bodies, or null when no project has any left (or the store cannot be read).
+   */
+  async heightPoints(limit: number): Promise<{ projectId: string; points: [string, string][] } | null> {
+    if (!this.db) return null;
+    try {
+      return await this.db.transaction().execute(async (tx) => {
+        await sql`SELECT set_config('statement_timeout', ${`${SWEEP_STATEMENT_S}s`}, true)`.execute(tx);
+        const first = await sql<{ project_id: string }>`
+          SELECT project_id FROM project.data_use
+          WHERE kind = 'height' AND key ~ ${HEIGHT_POINT_KEY} LIMIT 1`.execute(tx);
+        const projectId = first.rows[0]?.project_id;
+        if (!projectId) return null;
+        const rows = await sql<{ key: string; body: Buffer }>`
+          SELECT u.key, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+          WHERE u.project_id = ${projectId}::uuid AND u.kind = 'height' AND u.key ~ ${HEIGHT_POINT_KEY}
+          LIMIT ${limit}`.execute(tx);
+        return {
+          projectId,
+          points: rows.rows.map((r) => [r.key, r.body.toString("utf8")] as [string, string]),
+        };
+      });
+    } catch {
+      return null;
+    }
+  }
+
   /** Purpose: the GLO-30 byte ranges as a store for the Copernicus client; held for every project. */
   glo30(): RangeStore {
     return {
@@ -371,6 +400,9 @@ export class SharedDataStore {
 
 /** Longest one clean-up statement may run, s: a batch takes well under a second. */
 const SWEEP_STATEMENT_S = 20;
+
+/** The key of a height kept a point at a time: lon,lat to 5 decimals (terrain.service.ts `heightKey`). */
+const HEIGHT_POINT_KEY = "^-?[0-9]+\\.[0-9]{5},-?[0-9]+\\.[0-9]{5}$";
 
 /**
  * Purpose: hold a clean-up transaction to a time limit and to lookups through the indexes, a row at a time: a

@@ -156,6 +156,43 @@ describe("project data cache (#140 step 4)", () => {
     expect(rows.has(`${P}|height|7.20000,50.20000`)).toBe(false);
   });
 
+  it("moves heights kept a point at a time into their tiles in the background, without reading them live", async () => {
+    const dem = { elevation: vi.fn(async () => 1) };
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    rows.set(`${P}|height|7.10500,50.10500`, "72");
+    rows.set(`${P}|height|7.20000,50.20000`, "");
+    rows.set(`${P}|height|7.30000,50.30000`, "not a height");
+    // The store's view of the points left: those whose key is lon,lat, one project at a time.
+    c.heightPoints = async (limit) => {
+      const points = [...rows]
+        .filter(([key]) => /^[^|]+\|height\|-?\d+\.\d{5},-?\d+\.\d{5}$/.test(key))
+        .slice(0, limit)
+        .map(([key, body]) => [key.split("|")[2]!, body] as [string, string]);
+      return points.length ? { projectId: P, points } : null;
+    };
+    const terrain = new TerrainService(dem as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("done");
+    expect(dem.elevation).not.toHaveBeenCalled();
+    expect(JSON.parse(rows.get(`${P}|height|t:710,5010`)!)).toEqual({
+      "7.10000,50.10000": 71,
+      "7.10500,50.10500": 72,
+    });
+    expect(JSON.parse(rows.get(`${P}|height|t:720,5020`)!)).toEqual({ "7.20000,50.20000": null });
+    // Every point kept one by one is gone, the unreadable one too (read live when asked for again).
+    expect([...rows.keys()].filter((k) => !k.includes("|t:"))).toEqual([]);
+  });
+
+  it("stops moving when a tile cannot be written, instead of trying the same points again at once", async () => {
+    const { c, rows } = memoryCache();
+    rows.set(`${P}|height|7.10000,50.10000`, "71");
+    c.heightPoints = async () => ({ projectId: P, points: [["7.10000,50.10000", "71"]] });
+    c.changeOwn = async () => false;
+    const terrain = new TerrainService({} as never, {} as never, undefined, undefined, c);
+    expect(await terrain.movePoints(60_000)).toBe("stuck");
+    expect(rows.get(`${P}|height|7.10000,50.10000`)).toBe("71");
+  });
+
   it("fetches without a project, and keeps nothing", async () => {
     const { c, rows } = memoryCache();
     const fetch = vi.fn(async () => "x");

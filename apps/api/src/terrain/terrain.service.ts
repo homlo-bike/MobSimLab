@@ -1,5 +1,5 @@
 import { ProjectDataCache } from "../projects/data-cache";
-import { Injectable, Optional } from "@nestjs/common";
+import { Injectable, type OnApplicationBootstrap, type OnModuleDestroy, Optional } from "@nestjs/common";
 import { CopernicusDemClient, DemError, TERRAIN_SOURCE } from "../gateway/copernicus-dem.client";
 import { OPEN_ELEVATION_SOURCE, OpenElevationClient } from "../gateway/open-elevation.client";
 import { TERRAIN_TILES_SOURCE, TerrainTilesClient } from "../gateway/terrain-tiles.client";
@@ -181,8 +181,16 @@ export function mainSource(sources: HeightSource[]): HeightSource {
  * outside them are read live from the GLO-30 bucket; when that cannot be read, from Terrain Tiles on AWS, and when
  * that cannot be read either, from Open-Elevation (each fallback can be turned off).
  */
+/** Heights kept a point at a time that one move takes into their tiles (`movePoints`). */
+const MOVE_POINTS_BATCH = 20_000;
+/** Longest one round of moving keeps starting new batches, ms; the next round starts a minute later. */
+const MOVE_POINTS_BUDGET_MS = 5_000;
+const MOVE_POINTS_AGAIN_MS = 60_000;
+/** When a round moved nothing although points were left (a tile could not be written): try again in an hour. */
+const MOVE_POINTS_RETRY_MS = 60 * 60_000;
+
 @Injectable()
-export class TerrainService {
+export class TerrainService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly buildingCache = new Map<string, BuildingCrossing[]>();
   private readonly turns = new Turns(HEIGHTS_AT_ONCE);
   /** Heights of rail engine terrain tiles by project and tile, least recently used first (NaN: no data). */
@@ -191,6 +199,8 @@ export class TerrainService {
   private readonly tileWrites = new Map<string, Promise<void>>();
   /** Tile writes run at once for the whole server: each holds a database connection. */
   private readonly writeTurns = new Turns(HEIGHTS_AT_ONCE);
+  /** The next round of moving heights kept a point at a time into their tiles (`movePoints`). */
+  private moveTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -204,6 +214,79 @@ export class TerrainService {
     imported?.onChange?.((projectId) => {
       for (const k of this.keptTiles.keys()) if (k.startsWith(`${projectId}\u0000`)) this.keptTiles.delete(k);
     });
+  }
+
+  /** Purpose: start moving heights kept a point at a time into their tiles, a minute after the API starts. */
+  onApplicationBootstrap(): void {
+    if (this.kept) this.scheduleMove(MOVE_POINTS_AGAIN_MS);
+  }
+
+  onModuleDestroy(): void {
+    clearTimeout(this.moveTimer);
+  }
+
+  private scheduleMove(ms: number): void {
+    clearTimeout(this.moveTimer);
+    this.moveTimer = setTimeout(() => {
+      void this.movePoints(MOVE_POINTS_BUDGET_MS).then(
+        (r) => {
+          if (r !== "done") this.scheduleMove(r === "more" ? MOVE_POINTS_AGAIN_MS : MOVE_POINTS_RETRY_MS);
+        },
+        () => this.scheduleMove(MOVE_POINTS_RETRY_MS),
+      );
+    }, ms);
+    this.moveTimer.unref?.();
+  }
+
+  /**
+   * Purpose: move heights still kept a point at a time (one project.data_use row and one geo.shared_data row per
+   * point, before #829) into the project's tiles, a batch at a time until none are left or `budgetMs` has passed.
+   * #829 moved them only when they were read again, so the 18.9 million rows on the Webtop (4.7 GB, writes up to
+   * 32 s, 23 Dec) stayed. A point is forgotten once its tile holds it, or when its tile is full (it is then read
+   * live, as any point beyond `MAX_TILE_HEIGHTS`); the copies nothing points at then go with the hourly sweep.
+   * Output: "done" when none are left, "more" when some are, "stuck" when a batch moved none (tried again later).
+   */
+  async movePoints(budgetMs: number): Promise<"done" | "more" | "stuck"> {
+    const kept = this.kept;
+    if (!kept) return "done";
+    const until = Date.now() + budgetMs;
+    for (;;) {
+      const batch = await kept.heightPoints(MOVE_POINTS_BATCH);
+      if (!batch || batch.points.length === 0) return "done";
+      const { projectId, points } = batch;
+      const added = new Map<string, Map<string, number | null>>();
+      // Points whose kept height cannot be read: forgotten, and read live when asked for again.
+      const gone: string[] = [];
+      const tileOf = new Map<string, string>();
+      for (const [key, body] of points) {
+        const [lon, lat] = key.split(",").map(Number);
+        const h = body === "" ? null : Number(body);
+        if (!Number.isFinite(lon) || !Number.isFinite(lat) || (h !== null && !Number.isFinite(h))) {
+          gone.push(key);
+          continue;
+        }
+        const t = heightTileKey([lon!, lat!]);
+        tileOf.set(key, t);
+        let tile = added.get(t);
+        if (!tile) added.set(t, (tile = new Map()));
+        tile.set(key, h);
+      }
+      if (added.size) await this.keepTiles(projectId, added, []);
+      // What the tiles hold now: a point is forgotten when its tile holds it or is full.
+      const tiles = new Map(
+        [...(await kept.getOwn(projectId, "height", [...added.keys()]))].map(([t, body]) => [
+          t,
+          parseHeightTile(body),
+        ]),
+      );
+      for (const [key, t] of tileOf) {
+        const tile = tiles.get(t);
+        if (tile && (tile.has(key) || tile.size >= MAX_TILE_HEIGHTS)) gone.push(key);
+      }
+      if (gone.length === 0) return "stuck";
+      await kept.forget(projectId, "height", gone);
+      if (Date.now() >= until) return "more";
+    }
   }
 
   /**
