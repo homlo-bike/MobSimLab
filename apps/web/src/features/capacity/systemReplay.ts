@@ -14,7 +14,8 @@
  * first places it until then, and where it last places it afterwards.
  */
 import { type LayoutSection, layoutForVehicle } from "../fleet/vehicleLayout";
-import type { Replay } from "../road-sim/types";
+import type { Replay, ReplayStop } from "../road-sim/types";
+import { railStopId, streetStopId } from "../road-sim/stopIds";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
 import type { Locate } from "./place";
@@ -256,13 +257,66 @@ const sample = (at: LonLat, heading: number, speedKmh: number) => [
 ];
 
 /**
+ * The combined replay's stop table as it is made: each stop once, by its id in the project's network timetable,
+ * in order of first call.
+ */
+export class StopTable {
+  readonly stops: ReplayStop[] = [];
+  private readonly index = new Map<string, number>();
+
+  /** Purpose: the index of a stop in the table, added on first use. */
+  add(stop: ReplayStop): number {
+    let k = this.index.get(stop.id);
+    if (k === undefined) {
+      k = this.stops.length;
+      this.index.set(stop.id, k);
+      this.stops.push(stop);
+    }
+    return k;
+  }
+}
+
+/**
+ * Purpose: a rail replay's calls with their stop in the combined replay's stop table: each platform of the rail
+ * replay added to the table (by its network id, `rail:<platform edge id>`, placed on the map), and each call's
+ * fifth number made the platform's index in it. A replay made before platforms were recorded gives four numbers
+ * per call; each gets -1 (stop not known).
+ */
+export function railCalls(rail: RailReplay, locate: Locate, table: StopTable): (st: number[]) => number[] {
+  if (!rail.stops)
+    return (st) =>
+      Array.from({ length: Math.floor(st.length / 4) }, (_, i) => [...st.slice(i * 4, i * 4 + 4), -1]).flat();
+  const at = rail.stops.map((p) => {
+    const track = rail.tracks[p.track];
+    const lonlat = track ? locate(track[0], track[1] + p.chainage_m) : null;
+    return table.add({
+      id: railStopId(p.id),
+      name: p.name,
+      ...(p.platform ? { platform: p.platform } : {}),
+      at: lonlat,
+    });
+  });
+  return (st) => st.map((x, i) => (i % 5 === 4 ? (x >= 0 ? (at[x] ?? -1) : -1) : x));
+}
+
+/**
  * Purpose: the trains of a rail replay as replay vehicles on a common clock.
  * Inputs: the rail replay, where a chainage of a topology section is on the map, the common first frame (a
- * whole number of frames before or at the rail replay's), the index of its first line in the combined replay.
+ * whole number of frames before or at the rail replay's), the index of its first line in the combined replay,
+ * and optionally the combined replay's stop table (the calls then name their platform in it, five numbers each)
+ * and each rail line's catalogue train by line id.
  * Output: one vehicle per train that has a place on the map.
  */
-export function railVehicles(rail: RailReplay, locate: Locate, begin: number, lineBase: number): Vehicle[] {
+export function railVehicles(
+  rail: RailReplay,
+  locate: Locate,
+  begin: number,
+  lineBase: number,
+  stops?: StopTable,
+  catalogues?: Record<string, string>,
+): Vehicle[] {
   const shift = Math.round((rail.begin - begin) / rail.frame_s);
+  const calls = stops ? railCalls(rail, locate, stops) : (st: number[]) => st;
   const out: Vehicle[] = [];
   for (const tr of rail.trains) {
     const at: (LonLat | null)[] = [];
@@ -295,6 +349,8 @@ export function railVehicles(rail: RailReplay, locate: Locate, begin: number, li
       if (way) via[k - first] = way;
       last = p;
     }
+    // The train's catalogue type (one per line today; per train once lines run several types).
+    const catalogue = catalogues?.[rail.lines[tr.line]?.[0] ?? ""];
     out.push({
       id: `rail:${tr.vehicle}`,
       line: lineBase + tr.line,
@@ -304,7 +360,8 @@ export function railVehicles(rail: RailReplay, locate: Locate, begin: number, li
       f0: shift + first,
       s,
       ...(Object.keys(via).length ? { via } : {}),
-      st: tr.st,
+      ...(catalogue ? { catalogue } : {}),
+      st: calls(tr.st),
     });
   }
   return out;
@@ -564,6 +621,8 @@ export function streetVehicles(
     planned?: boolean;
     trips?: StreetTrip[];
     motion?: StreetMotion;
+    /** The combined replay's stop table: each call then names its stop in it (five numbers per call). */
+    stops?: StopTable;
   } = {},
 ): Vehicle[] {
   const steps = circuit(line);
@@ -603,6 +662,7 @@ export function streetVehicles(
         slot_in: park,
         f0: -1,
         s: [],
+        ...(line.vehicle ? { catalogue: line.vehicle } : {}),
       });
       continue;
     }
@@ -657,7 +717,8 @@ export function streetVehicles(
       f0,
       s,
       ...(Object.keys(via).length ? { via } : {}),
-      st: streetStops(mine, routes),
+      ...(line.vehicle ? { catalogue: line.vehicle } : {}),
+      st: streetStops(mine, routes, opts.stops ? streetStopOf(line, index, opts.stops) : undefined),
     });
   }
   return out;
@@ -726,21 +787,40 @@ function placeOnTrips(
 }
 
 /**
- * Purpose: a street vehicle's stops in the replay's form (four numbers each: planned departure, arrival,
- * departure, kind): the first stop of each trip (kind 1), its stops along the way (0), and the first stop
- * again after its last trip (2).
+ * Purpose: the index in the combined replay's stop table of a street line's stop at a step, added on first use:
+ * by its id in the project's network timetable (`s<line index>:street-<line name>:<point id>`).
  */
-function streetStops(trips: ReturnType<typeof runTrips>, ways: readonly Way[]): number[] {
+function streetStopOf(line: SavedStreetLine, index: number, table: StopTable): (step: Step) => number {
+  return (step) =>
+    table.add({ id: streetStopId(index, line.name, step.point), name: step.name, at: step.at });
+}
+
+/**
+ * Purpose: a street vehicle's stops in the replay's form (planned departure, arrival, departure, kind, and with
+ * `stopOf` the stop's index in the replay's stop table): the first stop of each trip (kind 1), its stops along
+ * the way (0), and the first stop again after its last trip (2). Four numbers each without `stopOf`, five with.
+ */
+function streetStops(
+  trips: ReturnType<typeof runTrips>,
+  ways: readonly Way[],
+  stopOf?: (step: Step) => number,
+): number[] {
   const st: number[] = [];
+  const call = (planned: number, arrive: number, depart: number, kind: number, step: Step) => {
+    st.push(planned, arrive, depart, kind);
+    if (stopOf) st.push(stopOf(step));
+  };
   trips.forEach((trip, k) => {
     const { steps, planned } = wayOf(ways, trip.turn);
-    st.push(trip.at, trip.start, trip.start, 1);
+    // A trip starts and ends at the first end stop, where the circuit's last step arrives.
+    const home = steps.at(-1)!;
+    call(trip.at, trip.start, trip.start, 1, home);
     for (let i = 0; i < steps.length - 1; i++)
       if (steps[i]!.stop && !steps[i]!.skip)
-        st.push(trip.at + planned[i]!, trip.arrive[i]!, trip.depart[i]!, 0);
+        call(trip.at + planned[i]!, trip.arrive[i]!, trip.depart[i]!, 0, steps[i]!);
     if (k === trips.length - 1) {
       const back = trip.arrive.at(-1)!;
-      st.push(trip.at + planned.at(-1)!, back, back, 2);
+      call(trip.at + planned.at(-1)!, back, back, 2, home);
     }
   });
   return st;
@@ -765,6 +845,8 @@ export function systemReplay(
     sizes?: Record<string, [number, number]>;
     /** Each rail line's train sections, front to back, all its units (by line id). */
     sections?: Record<string, LayoutSection[]>;
+    /** Each rail line's catalogue train (by line id). */
+    catalogues?: Record<string, string>;
   } | null,
   streets: readonly { line: SavedStreetLine; index: number; color: string; motion?: StreetMotion }[],
   p: StreetRunParams,
@@ -786,6 +868,8 @@ export function systemReplay(
   const frames = Math.floor((end - begin) / REPLAY_FRAME_S) + 1;
   const lines: Line[] = [];
   const vehicles: Vehicle[] = [];
+  // The stops every vehicle calls at: each call names one (its fifth number).
+  const stops = new StopTable();
   if (rail) {
     const r = rail;
     r.replay.lines.forEach(([id, name], i) => {
@@ -800,7 +884,7 @@ export function systemReplay(
         ...(sections?.length ? { sections } : {}),
       });
     });
-    vehicles.push(...railVehicles(r.replay, r.locate, begin, 0));
+    vehicles.push(...railVehicles(r.replay, r.locate, begin, 0, stops, r.catalogues));
   }
   for (const { line, index, color, motion } of streets) {
     const li = lines.length;
@@ -809,6 +893,7 @@ export function systemReplay(
       planned: opts.planned,
       trips: opts.planned ? undefined : opts.trips?.get(index),
       motion,
+      stops,
     });
     if (!own.length) continue;
     const [length_m, width_m] = lineSize(line);
@@ -824,5 +909,14 @@ export function systemReplay(
     vehicles.push(...own);
   }
   if (!vehicles.length) return null;
-  return { version: 1, begin, frame_s: REPLAY_FRAME_S, frames, lines, vehicles, events: [] };
+  return {
+    version: 1,
+    begin,
+    frame_s: REPLAY_FRAME_S,
+    frames,
+    lines,
+    vehicles,
+    stops: stops.stops,
+    events: [],
+  };
 }

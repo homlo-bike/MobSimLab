@@ -633,6 +633,22 @@ hyundai-rotem-canada-line-2-car:
     result: approved
     date: '2026-12-23'
     rounds: 1
+icf-memu-3-phase-8-car:
+  file: vehicles/_schematics/icf_memu-3-phase-8-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: driving motor coach at each end with a yellow, rounded cab front whose windscreen leans back into the roof, a cab side window and a guard''s door, a single narrow vertical-slat grille behind it and small low louvres on the plain equipment-room panel and a lowered pantograph with roof insulators over the cab end; six trailer coaches; grey body with a deep blue lower band and a thin blue line over the windows; two wide double-leaf doors per side on each coach, near the coach ends, with footsteps below; a long row of barred two-part windows; ICF-type bogies with 952 mm wheels; transformer and converter boxes under the motor coaches, roof ventilators on the trailers. Coach bodies 21.337 m and 22.297 m over buffers from the RCF data sheet. No dimensioned side drawing found (searched RCF, ICF, RDSO, Commons); door positions, bogie centres (14.63 m), pantograph place, height and the livery are estimated from photos.'
+  references:
+  - https://rcf.indianrailways.gov.in/uploads/ECORMEMU3PBFEB2302.PDF
+  - https://www.dtnext.in/tamilnadu/2018/06/29/icf-flags-off-its-first-stainless-steel-memu
+  - https://commons.wikimedia.org/wiki/File:3_Phase_MEMU_1.jpg
+  - https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units
+  - https://en.wikipedia.org/wiki/MEMU
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 indian-railways-lhb-wdm-3a-15-coach:
   file: vehicles/_schematics/indian-railways_lhb-wdm-3a-15-coach.svg
   author: MobSimLab contributors
@@ -779,6 +795,22 @@ karsan-e-jest:
     result: approved
     date: "2026-12-22"
     rounds: 2
+kawasaki-203-series-pnr-4-car:
+  file: vehicles/_schematics/kawasaki_203-series-pnr-4-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: four 20 m JNR commuter cars with four 1.3 m double doors per side and small door windows; dark blue PNR body with an orange waist band; one wide light-framed polycarbonate window unit per bay (centre mullion and mid-height sash bar), tall door windows; driving car A at the left with a flat front, a louvre fitted in the crew-door window and the generator''s bent exhaust pipe through the roof above the first passenger door; AU75 roof air conditioner on every car; no pantographs in use (the coaches are hauled by a diesel locomotive, not drawn); disused traction equipment still under the floor; bolster bogies 13.8 m apart. Car lengths and heights from the JNR data; no dimensioned drawing found (searched PNR, JR East, Japanese rail press); door, window and bogie positions follow the JNR 20 m four-door standard and photos; the livery is approximate.'
+  references:
+  - https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  - https://commons.wikimedia.org/wiki/File:01332jfVito_Cruz_railway_station_San_Antonio_Makati_Cityfvf_04.jpg
+  - https://commons.wikimedia.org/wiki/File:PNR_EMU_203_Blue_with_Polycarbonate_Windows_and_INKA_aircon_2020-12-30.jpg
+  - https://www.philstar.com/metro/2011/03/13/665364/pnr-get-50-coaches-japan
+  - https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 king-long-xmq6127:
   file: vehicles/_schematics/king-long_xmq6127.svg
   author: MobSimLab contributors
@@ -792,6 +824,21 @@ king-long-xmq6127:
     result: approved
     date: "2026-12-22"
     rounds: 1
+king-long-xmq6180g:
+  file: vehicles/_schematics/king-long_xmq6180g.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle, from the kerb (door) side, front to the right. Distinguishing features: 18 m two-section bus with the bellows about 0.7 m behind the middle axle; axles at 2.67, 8.47 and 14.47 m from the front (type approval wheelbases 5.8 + 6.0 m and overhangs); three double doors on the kerb side, the first ahead of the front axle, the second ahead of the middle axle and the third just behind the joint, all reaching down to the entrance steps of a high-floor bus; deep window band with thin pillars; near-upright front with a wrap-round windscreen and a destination box; air-conditioning pods on both sections; engine grille and exhaust stack at the rear corner. No dimensioned drawing found (searched King Long, chinabuses, type-approval listings); door and window positions and the floor height are estimated from photos; neutral colours as the catalogue has no livery.'
+  references:
+  - https://auto-che.com/v/xmq/xmq6180g-186-king-long.html
+  - https://www.chinabuses.org/product/buses/15.html
+  - https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6180G
+  - https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E5%BF%AB%E9%80%9F%E5%85%AC%E4%BA%A4(BRT)_%E9%87%91%E9%BE%99_XMQ6180G_%E7%AC%AC%E4%B8%80%E7%A0%81%E5%A4%B4_(14356836499).jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 kinki-sharyo-tokyo-metro-17000-8-car:
   file: vehicles/_schematics/kinki-sharyo_tokyo-metro-17000-8-car.svg
   author: MobSimLab contributors
@@ -924,6 +971,21 @@ mercedes-benz-sprinter-416-cdi-minibus:
     result: approved
     date: "2026-12-22"
     rounds: 1
+metrovagonmash-ra2-3-car:
+  file: vehicles/_schematics/metrovagonmash_ra2-3-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: two powered head cars and a trailer joined by enclosed gangways; raked cab front leaning back about 1.3 m to the roof, red cab with a red swoosh running down the grey side; on each head car a narrow crew door behind the cab side window, three windows and the one passenger door, then windows up to the gangway, on the trailer a door at each end, all single plug-sliding doors with windows and fold-out steps for low platforms; even row of rounded windows; MTU power pack under each head car''s floor with a roof radiator and exhaust housing above it; roof air conditioners on every car; SA-3 couplers at the ends. Set length 70.0 m (loco-info); no dimensioned drawing found (searched Metrovagonmash, Transmashholding, Russian Wikipedia, railgallery); car lengths, bogie centres, door and window positions, height and floor height are estimated from photos; the livery is approximate. Door count from Russian Wikipedia: one exit in each head car ("in the middle" of its passenger part) and two at the ends of the trailer; photos place the head-car door after three windows, about 9 m from the cab, and the drawing follows the photos.'
+  references:
+  - https://loco-info.com/view.aspx?id=14125
+  - https://ru.wikipedia.org/wiki/%D0%A0%D0%902
+  - https://commons.wikimedia.org/wiki/File:RA2_Tula_(30992217942).jpg
+  - https://commons.wikimedia.org/wiki/Category:RA2_of_Russia
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 3
 metrovagonmash-ra3-2-car:
   file: vehicles/_schematics/metrovagonmash_ra3-2-car.svg
   author: MobSimLab contributors
@@ -949,6 +1011,22 @@ niigata-kiha-40-2000:
   - https://www.jreast.co.jp/press/2015/20150717.pdf
   - https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F40%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A_(2%E4%BB%A3)
   - https://commons.wikimedia.org/wiki/File:Train_in_yangon_Circular_Railway.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
+nippon-sharyo-kiha-35-pnr-2-car:
+  file: vehicles/_schematics/nippon-sharyo_kiha-35-pnr-2-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: two single-cab 20 m railcars coupled back to back, cabs outward; three wide double doors per side hung outside the body from a rail above, reaching down past the body edge to the steps; two two-part sash windows between the crew door and door 1, then sash windows in fours between the doors; cream body with navy pinstripes and an orange cab front (PNR / ex-Kanto Railway); crew door and side window at each cab; roof air conditioners added by Kanto Railway and the engine exhaust stack; DMH17 engine and transmission under the floor; coil-spring DT22/TR51 bogies 13.8 m apart. Dimensions from the JNR data; no dimensioned drawing found (searched PNR, Kanto Railway, JNR diagrams online); door, window and bogie positions are estimated from photos; the livery is approximate.'
+  references:
+  - https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
+  - https://commons.wikimedia.org/wiki/File:PNR_Naga_Station_platform,_train_(Tabuco,_Naga,_Camarines_Sur;_04-15-2023).jpg
+  - https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock
+  - https://commons.wikimedia.org/wiki/File:Kantou_railway_kiha350.jpg
+  - https://tetsudo-ch.com/9162.html
   review:
     result: approved
     date: "2026-12-23"
@@ -1835,6 +1913,21 @@ talgo-avril-renfe-106:
     result: approved
     date: "2026-12-22"
     rounds: 2
+tokyu-car-205-series-krl-12-car:
+  file: vehicles/_schematics/tokyu-car_205-series-krl-12-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle. Distinguishing features: twelve 20 m stainless-steel cars, flat cab fronts with a black window mask at both ends; four 1.3 m double doors per side with windows in the leaves; large one-piece drop windows in pairs between the doors; KAI Commuter red band with a yellow line under the windows and a thin red line above them; crew door and cab side window on the driving cars; AU75 air conditioner in the middle of each roof and a lowered lozenge pantograph on the three MoHa 205 cars; underfloor equipment between bolsterless bogies 13.8 m apart. Dimensions from the JNR data; no dimensioned drawing found (searched JR East, KAI Commuter, Japanese rail press); which cars carry pantographs, door, window and bogie positions are estimated from the JNR 20 m four-door standard and photos; the livery is approximate.'
+  references:
+  - https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+  - https://commons.wikimedia.org/wiki/File:205-142F_Mangga_Dua.jpg
+  - https://media.jreast.co.jp/articles/1794
+  - https://en.wikipedia.org/wiki/205_series
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 1
 van-hool-exquicity-24-hybrid:
   file: vehicles/_schematics/van-hool_exquicity-24-hybrid.svg
   author: MobSimLab contributors
@@ -1851,6 +1944,22 @@ van-hool-exquicity-24-hybrid:
     result: approved
     date: "2026-12-22"
     rounds: 3
+volvo-b340m-gran-viale-brt-transmilenio:
+  file: vehicles/_schematics/volvo_b340m-gran-viale-brt-transmilenio.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-23"
+  note: 'Drawn by hand for this vehicle, from the left (station) side, front to the left: TransMilenio buses board at median stations on their left. Distinguishing features: high floor (0.9 m) with four double doors that start at floor level with no steps, two on each section; Gran Viale front with the windscreen curving back into a roof dome over the destination display; long dark window band, grey roof band and TransMilenio red body; axles at about 2.75, 8.7 and 15.4 m from the front and bellows about 1.2 m behind the middle axle; side grille of the mid-mounted engine between the front axles; no air conditioning (as on the Bogota fleet), only low roof hatches, and an exhaust stack ahead of the joint. Length and height from Marcopolo; no dimensioned drawing found (searched Marcopolo, Volvo Buses, TransMilenio); axle, door and window positions are estimated from photos; the livery is approximate. No side photo of the TransMilenio articulated bus could be fetched: door positions, axle positions and windows were checked against the catalogue text only; the roof (no air conditioning) follows a photo of a rigid Viale BRT in TransMilenio livery.'
+  references:
+  - https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale
+  - https://www.volvobuses.com/en/news/2018/nov/volvo-to-deliver-700-city-buses-to-bogota-colombia.html
+  - https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale
+  - https://commons.wikimedia.org/wiki/Category:Marcopolo_Viale_BRT
+  - https://commons.wikimedia.org/wiki/File:M86_Aeropuerto_TM.jpg
+  review:
+    result: approved
+    date: "2026-12-23"
+    rounds: 2
 vossloh-citylink-chemnitz:
   file: vehicles/_schematics/vossloh_citylink-chemnitz.svg
   author: MobSimLab contributors

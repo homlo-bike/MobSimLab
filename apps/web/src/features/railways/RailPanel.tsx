@@ -1,5 +1,6 @@
 import { useMemo, useRef } from "react";
 import { ObjectComments } from "../comments/Comments";
+import { focusCommentObject } from "../comments/focus";
 import { usePublishChecks } from "../../shell/checks";
 import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
 import { ruleOfMessage } from "../../workspace/checkRules";
@@ -157,6 +158,10 @@ export function RailPanel(props: Props) {
       text: issueText(i),
       ...(detail(i) ? { detail: detail(i) } : {}),
       ...(i.at || i.ref_id ? { onShow: () => latestActions.current.showIssue(i.at, i.ref_id) } : {}),
+      // A check about a service line (trips that could not run) opens the line, as a comment on it does.
+      ...(i.line !== undefined && !i.at && !i.ref_id
+        ? { serviceLine: i.line, onShow: () => focusCommentObject("service-line", i.line!) }
+        : {}),
       ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
       ...(i.accepted !== undefined ? { accepted: true } : {}),
       ...fixOf(i),

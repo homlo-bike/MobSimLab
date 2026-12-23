@@ -1,0 +1,98 @@
+{
+  "id": "icf-memu-3-phase-8-car",
+  "mode": "regional_rail",
+  "category": "emu",
+  "simulatorCategory": "Electric Multiple Unit",
+  "name": "MEMU",
+  "variant": "3-phase stainless-steel MEMU, 8-car (2 driving motor coaches + 6 trailers)",
+  "family": "MEMU",
+  "producer": "Integral Coach Factory",
+  "manufacturerCountry": "India",
+  "yearIntroduced": 2018,
+  "dimensions": {
+    "lengthM": 178.376,
+    "widthM": 3.245
+  },
+  "consist": {
+    "cars": 8,
+    "bidirectional": true
+  },
+  "capacity": {
+    "seated": 614,
+    "standing": 1788,
+    "total": 2402
+  },
+  "performance": {
+    "maxSpeedKmh": 110
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "ac_25k_50"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1676
+  },
+  "operators": [
+    "Indian Railways"
+  ],
+  "livery": {
+    "operator": "Indian Railways",
+    "primary": "#B9BFC6",
+    "secondary": "#1E56B0",
+    "windows": "#1A1A1A",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:3_Phase_MEMU_1.jpg",
+    "description": "approximation of the grey body with blue bands and a yellow cab front"
+  },
+  "sources": [
+    {
+      "url": "https://www.dtnext.in/tamilnadu/2018/06/29/icf-flags-off-its-first-stainless-steel-memu",
+      "title": "ICF flags off its first stainless steel MEMU",
+      "publisher": "DT Next",
+      "date": "2018-06-29",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "search-snippet",
+      "note": "Search-result extracts, 2026-12-23 (also in Business Standard and GKToday): 8-car rake of 2 DMCs and 6 TCs; DMC 55 seats + 171 standing, TC 84 seats + 241 standing; 2,402 in all, 614 seated.",
+      "fields": [
+        "consist.cars",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total"
+      ]
+    },
+    {
+      "url": "https://rcf.indianrailways.gov.in/uploads/ECORMEMU3PBFEB2302.PDF",
+      "title": "ECoR MEMU coach data sheet",
+      "publisher": "Rail Coach Factory, Kapurthala",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "primary",
+      "checked_via": "search-snippet",
+      "note": "Search-result extract, 2026-12-23 (host refuses this environment): MEMU DMC/TC, length over body 21,337 mm, over buffers 22,297 mm, maximum body width 3,245 mm. Length = 8 x 22.297 m.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/MEMU",
+      "title": "MEMU",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly 2026-12-23: 25 kV AC overhead, 1,676 mm broad gauge, top speed 110 km/h.",
+      "fields": [
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.supplySystems",
+        "infrastructure.gaugeMm"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Indian Railways mainline EMU for short and medium-distance services, built by ICF Chennai with 3-phase IGBT propulsion. 8-car rake: driving motor coach at each end (55 seats, 171 standing) and six trailer coaches (84 seats, 241 standing). Length is 8 coaches over buffers (22.297 m each)."
+}
