@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7372-b885-c81563b2a947",
+  "legacyId": "trolza-5265-megapolis",
+  "name": "Trolza 5265 Megapolis (5265.00)",
+  "manufacturer": "Trolza",
+  "builder": "Trolza",
+  "model": "5265 Megapolis",
+  "variant": "5265.00",
+  "family": "Trolza Megapolis",
+  "manufacturerCountry": "Russia",
+  "type": "trolleybus",
+  "mode": "trolleybus",
+  "yearIntroduced": 2006,
+  "operators": [
+    "Mosgortrans (Moscow)",
+    "Saint Petersburg, Odesa, Perm and other Russian and Ukrainian cities",
+    "TAMSE (Córdoba, Argentina)"
+  ],
+  "length": {
+    "value": 11.7,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "academic-ru-5265-copy-of-an-earlier-russian-wikipedi"
+    ]
+  },
+  "width": {
+    "value": 2.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "academic-ru-5265-copy-of-an-earlier-russian-wikipedi"
+    ]
+  },
+  "height": {
+    "value": 3.41,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "academic-ru-5265-copy-of-an-earlier-russian-wikipedi"
+    ]
+  },
+  "weightEmpty": {
+    "value": 10.58,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "floorHeight": {
+    "value": 330,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The source says only that the floor is low and step-free along the whole saloon.",
+    "low": 320,
+    "central": 330,
+    "high": 360,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ru-5265"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-ru-5265"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.7,
+          "wheels": [
+            2.65,
+            8.55
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-ru-5265"
+      ],
+      "rationale": "Two axles 5.9 m apart (Russian Wikipedia); the 2.65 m front overhang, with the front door ahead of the front axle and the rear door behind the rear axle, is read off side photos against the 11.7 m length."
+    }
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "seats": {
+    "value": 22,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "standingQuoted": {
+    "value": 63,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-ru-5265"
+    ],
+    "rationale": "Total 85 minus 22 seats."
+  },
+  "standingDensityQuoted": {
+    "value": 5,
+    "unit": "pers/m2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "standingArea": {
+    "value": 12.6,
+    "unit": "m2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-ru-5265"
+    ],
+    "rationale": "63 standing places at the quoted 5 pers/m2."
+  },
+  "totalCapacityQuoted": {
+    "value": 85,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "topSpeed": {
+    "value": 60,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "power": {
+    "value": 180,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-ru-5265"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "trolley-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-ru-5265"
+    ],
+    "rationale": "The Russian Wikipedia infobox gives an operating voltage of 550 V, the nominal of Russian and Ukrainian trolleybus networks, which are fed at 600 V DC; recorded as the 600 V DC twin-wire system."
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/trolza_5265-megapolis.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: fully low-floor two-axle body with three double doors (2-2-2: ahead of the front axle, between the axles, behind the rear axle); a continuous dark glazing band from the rear to the large, slightly raked, rounded windscreen; a full-length flat roof shroud with a rounded front cap, as on the Engels photo, carrying the pole base, and two poles laid back to rear retainers; wheel arches over the 5.9 m wheelbase; a dark skirt. Facing right. Door and axle places checked against a door-side photo of Novosibirsk car 1305 (transphoto.org); some builds, such as that car, have exposed equipment at the front of the roof instead of the full shroud. Assumed: no dimensioned drawing found (searched Russian Wikipedia, Commons, transphoto.org); overhangs, door and window positions estimated from photos; floor height (330 mm) estimated; neutral colours.",
+    "references": [
+      "https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265",
+      "https://dic.academic.ru/dic.nsf/ruwiki/1339176",
+      "https://commons.wikimedia.org/wiki/File:Trolza_Megapolis_5265,_Engels_Russia.jpg",
+      "https://transphoto.org/photo/2043043/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Russia's first fully low-floor trolleybus, two axles and three double doors, built by ZAO Trolza in Engels; the 5265.00 was built 2006-2017 and later Megapolis 2.0 versions (5265.02/.03/.08, longer, 28-34 seats, off-wire batteries) until 2019; 1,077 of the family in all, exported to Ukraine and Argentina. Dimensions are the 5265.00's from the earlier article version (11.7 x 2.5 x 3.41 m); the current infobox (12.66 x 2.55 x 3.47 m) covers the longer Megapolis 2.0 as well. Capacity: 22 seats and a nominal 85 places at 5 pers/m2 (100 at 8 pers/m2).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-75d3-9412-1666ef69f6e1",
+  "legacyId": "duewag-gt6-duesseldorf",
+  "name": "Duewag GT6 (Rheinbahn Düsseldorf, second-hand)",
+  "manufacturer": "Duewag",
+  "builder": "Duewag",
+  "model": "GT6",
+  "variant": "Rheinbahn Düsseldorf, second-hand",
+  "family": "Duewag-Gelenkwagen",
+  "manufacturerCountry": "Germany",
+  "type": "tram-articulated",
+  "mode": "tram",
+  "yearIntroduced": 1956,
+  "operators": [
+    "Rheinbahn (historical)",
+    "Societatea de Transport Public Timișoara (ex-Düsseldorf, retired 2017)",
+    "Szczecin and Poznań tram operators (ex-Düsseldorf)"
+  ],
+  "length": {
+    "value": 19.1,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "width": {
+    "value": 2.35,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "height": {
+    "value": 3.3,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. Roof height with the pantograph lowered of a 1950s high-floor articulated tram, between the catalogue's ČKD Tatra T3 (3.05 m) and Bombardier Flexity Berlin (3.45 m).",
+    "low": 3.05,
+    "central": 3.3,
+    "high": 3.45,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 20.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "floorHeight": {
+    "value": 880,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-rheinbahn-gt6"
+      ]
+    },
+    "bidirectional": {
+      "value": false,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-rheinbahn-gt6"
+      ]
+    },
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-rheinbahn-gt6"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.3,
+          "wheels": [
+            2.5
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 9.3,
+          "wheels": [
+            6.8
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-de-rheinbahn-gt6"
+      ],
+      "rationale": "B'2'B' (German Wikipedia) means a motor bogie under each end and a trailer bogie shared by both sections under the joint. The 19.1 m length split into two equal 9.3 m bodies with a 0.5 m joint; the motor bogie centres are estimated at 2.5 m from each end from photos, as no drawing was found."
+    }
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikimedia-commons-duwag-gt6-in-dusseldorf"
+    ],
+    "rationale": "Counted on a door-side photo of Düsseldorf GT6 car 2432 in this Commons category, which shows three double folding doors per side, one behind the cab, one ahead of the joint and one behind the joint, and none at the rear end."
+  },
+  "seats": {
+    "value": 44,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "standingQuoted": {
+    "value": 68,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "standingArea": {
+    "value": 17.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ],
+    "rationale": "68 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 11.3,
+    "central": 17.0,
+    "high": 22.7,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 67,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "power": {
+    "value": 190,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-rheinbahn-gt6"
+    ]
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/duewag_gt6-duesseldorf.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: two 9.3 m bodies joined by bellows over a shared trailer bogie (B'2'B'), with a motor bogie under each outer end; single-ended: the classic Duewag front with a raked PCC-style windscreen wrapping back over the cab side, a route-number box on the front of the roof and a door right behind the cab, and a rounded rear with wrap-round rear glazing; three two-leaf folding doors on the right side (behind the cab, ahead of the joint, behind the joint) and none at the rear, as on the door-side photo of car 2432; three large windows with top hoppers in each body; a waist band and a lower skirt band; folded scissor pantograph over the front door and a low roof cover along the front body. Facing right. Assumed: no dimensioned drawing found (searched German Wikipedia, Commons); bogie positions, door and window places and the 3.3 m height are estimated from photos; neutral colours, no livery record.",
+    "references": [
+      "https://de.wikipedia.org/wiki/Rheinbahn_GT6",
+      "https://de.wikipedia.org/wiki/Duewag-Gelenkwagen",
+      "https://commons.wikimedia.org/wiki/File:Gt6-rheinbahn.jpg",
+      "https://commons.wikimedia.org/wiki/Category:D%C3%BCwag_GT6_in_D%C3%BCsseldorf",
+      "https://en.sporvognsrejser.dk/tram/dusseldorf-articulated-tram-2501"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Classic Duewag six-axle single-ended articulated high-floor tram (B'2'B': two motor bogies and a shared trailer bogie under the joint), 95 built for Düsseldorf 1956-1965, the widest (2.35 m) of the type; retired there in 2003 and resold second-hand, like many Duewag articulated cars, to Romanian, Polish and other Eastern European networks. Empty mass 20.2-20.7 t (lower value used); power is the hourly rating of 2 x 95 kW (some cars 2 x 100 kW). Seats and standing places as quoted, without a density.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

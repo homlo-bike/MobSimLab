@@ -33,7 +33,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ]
   },
   "height": {
@@ -65,7 +65,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ],
     "rationale": "Estimate: the cab-end doors serve 1,100 mm high platforms; photos show the floor a little above platform level, with steps folding out for low platforms.",
     "low": 1150,
@@ -79,7 +79,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-2",
+        "wp-ru-2",
         "loco-info-com-russian-railways-series-2"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -90,7 +90,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-2"
+        "wp-ru-2"
       ]
     },
     "gangway": {
@@ -98,7 +98,7 @@
       "assumed": false,
       "basis": "documented",
       "sources": [
-        "wikipedia-2",
+        "wp-ru-2",
         "loco-info-com-russian-railways-series-2"
       ],
       "rationale": "Not attributed to one source in the import; see notes."
@@ -144,7 +144,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ],
     "rationale": "Head cars have one passenger door each (\"in the middle\" of the passenger part, per the article; photos show it after three windows, about 9 m from the cab); the trailer has one at each end: 1 + 2 + 1 = 4 per side. The opening just behind the cab is a crew door (photos)."
   },
@@ -154,7 +154,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ]
   },
   "standingQuoted": {
@@ -163,7 +163,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ],
     "rationale": "Total 600 minus 222 seats."
   },
@@ -173,7 +173,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ],
     "rationale": "378 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 63.0,
@@ -187,7 +187,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ]
   },
   "topSpeed": {
@@ -196,7 +196,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ]
   },
   "power": {
@@ -222,7 +222,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-2"
+      "wp-ru-2"
     ]
   },
   "livery": {

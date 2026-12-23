@@ -1,0 +1,252 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-718c-8bd8-80b64e3f55fb",
+  "legacyId": "yutong-zk5120c",
+  "name": "Yutong ZK5120C (Mexico City (STE))",
+  "manufacturer": "Yutong",
+  "builder": "Yutong",
+  "model": "ZK5120C",
+  "variant": "Mexico City (STE)",
+  "manufacturerCountry": "China",
+  "type": "trolleybus",
+  "mode": "trolleybus",
+  "yearIntroduced": 2019,
+  "operators": [
+    "Servicio de Transportes Eléctricos de la Ciudad de México"
+  ],
+  "length": {
+    "value": 12.07,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "height": {
+    "value": 3.77,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "weightEmpty": {
+    "value": 12.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ],
+    "rationale": "Estimate: Yutong publishes no empty weight, only the 18,400 kg maximum total mass (axles 6,550 + 11,850 kg) for 85 passengers. Gross minus a full load of 85 at 70 kg each (5.95 t) gives 12.45 t; at 65 to 75 kg a passenger it is 12.9 to 12.0 t. This is close to the catalogue's 12 m battery buses (12.35 to 14.0 t).",
+    "low": 12.0,
+    "central": 12.4,
+    "high": 12.9,
+    "distribution": "triangular"
+  },
+  "weightLoaded": {
+    "value": 18.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "floorHeight": {
+    "value": 330,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The maker's sheet says only low floor.",
+    "low": 320,
+    "central": 330,
+    "high": 360,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "yutong-mexico-zk5120c-especificaciones"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "yutong-mexico-zk5120c-especificaciones"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.07,
+          "wheels": [
+            2.6,
+            8.7
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "yutong-mexico-zk5120c-especificaciones"
+      ],
+      "rationale": "Two axles 6.1 m apart (maker's sheet); the 2.6 m front overhang with the front door ahead of the front axle is read off side photos of the Mexico City cars against the 12.07 m length."
+    }
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "seats": {
+    "value": 28,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "standingQuoted": {
+    "value": 57,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ],
+    "rationale": "Total 85 minus 28 seats."
+  },
+  "standingArea": {
+    "value": 14.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ],
+    "rationale": "57 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 9.5,
+    "central": 14.2,
+    "high": 19.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 85,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "topSpeed": {
+    "value": 60,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "power": {
+    "value": 215,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "energySource": {
+    "value": "dual",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "trolley-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-trolleybuses-in-mexico-city"
+    ]
+  },
+  "onboardEnergy": {
+    "value": "battery",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "batteryCapacity": {
+    "value": 127.51,
+    "unit": "kWh",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-mexico-zk5120c-especificaciones"
+    ]
+  },
+  "range": {
+    "value": 70,
+    "unit": "km",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "urban-transport-maga-first-new-yutong-trolleybus-for-mexico-c"
+    ]
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_zk5120c.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Distinguishing features drawn: modern 12 m two-axle low-floor body with two double doors (ahead of the front axle and between the axles); a large rounded windscreen reaching down to the glazing line, with a rounded front roof cap; a continuous dark glazing band with a pillar behind the rear window; a full-length body-coloured roof fairing (covering the traction batteries) with the pole base on it and two poles laid back to rear retainers; wheel arches over the 6.1 m wheelbase; a dark skirt. Facing right. Assumed: no dimensioned drawing found (searched Yutong México, Commons); overhangs and door positions estimated from photos; floor height (330 mm) estimated; the batteries are hidden under the roof fairing; neutral colours.",
+    "references": [
+      "https://www.yutong.mx/products/ZK5120C-param.shtml",
+      "https://www.urban-transport-magazine.com/en/first-new-yutong-trolleybus-for-mexico-city-officially-presented/",
+      "https://commons.wikimedia.org/wiki/File:Troleb%C3%BAs_circulando_en_Avenida_Balderas.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "12 m two-axle low-floor battery trolleybus (In Motion Charging) on the platform of Yutong's battery buses; Mexico City's STE ordered 63 from 2019, followed by larger orders. Maker's sheet: 28 seats plus the driver and up to 85 passengers in all (standing places derived as 85 - 28, no density stated); a trade report gives 84-90 passengers and 70 km/h. Two passenger doors. 127.51 kWh LFP battery, about 70 km off wire. Bought new; the trade report puts the contract at 290 million MXN (about 13.4 million EUR) and gives about 334,000 EUR per trolleybus, which matches 40 vehicles; spread over the 63 the order later grew to, it is about 213,000 EUR, so the price per trolleybus is about 213,000-334,000 EUR.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}
