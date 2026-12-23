@@ -10103,3 +10103,536 @@ indian-railways-lhb-wdm-3a-15-coach:
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
+
+# Budget BRT buses and commuter trains (2026-12-23): sourced values are in _import/2026-12-23-budget-datasheets/.
+king-long-xmq6180g:
+- field: totalCapacityQuoted
+  value: 159
+  unit: count
+  basis: documented
+  rationale: The type approval's rated 160 includes the driver; 160 − 1 = 159 passengers.
+  source:
+    url: https://auto-che.com/v/xmq/xmq6180g-186-king-long.html
+    title: King Long XMQ6180G Articulated bus (#186)
+    publisher: auto-che.com
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Chinese type-approval batch #186, read 2026-12-23: wheelbase 5,800 + 6,000 mm, overhangs 2,670 / 3,430 mm, capacity
+      160/10-50 (rated total / seats, both with the driver), three passenger doors.'
+- field: floorHeight
+  value: 880
+  unit: mm
+  basis: educated-guess
+  low: 750
+  high: 1000
+  rationale: 'Estimate: high floor with entrance steps (leaf-sprung chassis, mechanical gearbox); in side photos the window
+    sills are about 1.45 m above the road, and the floor of such buses sits about 0.55 m below the sill.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6180G
+    title: Category:King Long XMQ6180G
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Side photos of Xiamen BRT XMQ6180G buses (e.g. File:厦门快速公交(BRT) 金龙 XMQ6180G 第一码头 (14356836499).jpg), looked at 2026-12-23.
+- field: doorsPerSide
+  value: 3
+  unit: count
+  basis: documented
+  rationale: The type approval lists three passenger doors on the right (kerb) side.
+  source:
+    url: https://auto-che.com/v/xmq/xmq6180g-186-king-long.html
+    title: King Long XMQ6180G Articulated bus (#186)
+    publisher: auto-che.com
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Chinese type-approval batch #186, read 2026-12-23: wheelbase 5,800 + 6,000 mm, overhangs 2,670 / 3,430 mm, capacity
+      160/10-50 (rated total / seats, both with the driver), three passenger doors.'
+- field: consist.sections
+  value:
+  - length: 9.15
+    wheels:
+    - 2.67
+    - 8.47
+    joint: articulation
+  - length: 8.25
+    wheels:
+    - 4.82
+  unit: m
+  basis: documented
+  rationale: Front overhang 2.67 m, wheelbases 5.8 m and 6.0 m and rear overhang 3.43 m from the type approval; the joint
+    sits about 0.7 m behind the middle axle (side photos), with 0.5 m of bellows.
+  source:
+    url: https://auto-che.com/v/xmq/xmq6180g-186-king-long.html
+    title: King Long XMQ6180G Articulated bus (#186)
+    publisher: auto-che.com
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Chinese type-approval batch #186, read 2026-12-23: wheelbase 5,800 + 6,000 mm, overhangs 2,670 / 3,430 mm, capacity
+      160/10-50 (rated total / seats, both with the driver), three passenger doors.'
+volvo-b340m-gran-viale-brt-transmilenio:
+- field: topSpeed
+  value: 80
+  unit: km/h
+  basis: educated-guess
+  low: 70
+  high: 90
+  rationale: 'Estimate: Volvo publishes no top speed for the B340M; BRT articulated buses are usually governed to 70–90 km/h,
+    and TransMilenio''s trunk corridors are limited to 60 km/h.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale
+    title: Category:Marcopolo Gran Viale
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of TransMilenio and MIO Gran Viale BRT articulated buses, looked at 2026-12-23.
+- field: floorHeight
+  value: 900
+  unit: mm
+  basis: educated-guess
+  low: 850
+  high: 950
+  rationale: 'Estimate: TransMilenio median stations have platforms about 0.9 m high for level boarding, and the buses'' floors
+    are built to match.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale
+    title: Category:Marcopolo Gran Viale
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of TransMilenio and MIO Gran Viale BRT articulated buses, looked at 2026-12-23.
+- field: doorsPerSide
+  value: 4
+  unit: count
+  basis: educated-guess
+  low: 4
+  high: 5
+  rationale: 'Estimate: TransMilenio articulated buses have four double doors on the left (station) side, two on each section,
+    as photos show; some later buses add right-side doors, not counted here.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale
+    title: Category:Marcopolo Gran Viale
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of TransMilenio and MIO Gran Viale BRT articulated buses, looked at 2026-12-23.
+- field: consist.sections
+  value:
+  - length: 9.6
+    wheels:
+    - 2.75
+    - 8.7
+    joint: articulation
+  - length: 8.08
+    wheels:
+    - 5.2
+  unit: m
+  basis: documented
+  rationale: 'Estimate read off side photos against the 18.28 m length: front axle about 2.75 m behind the front, middle axle
+    5.95 m behind it, joint about 1.2 m behind the middle axle (0.6 m bellows), rear axle about 2.9 m from the rear.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale
+    title: Category:Marcopolo Gran Viale
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of TransMilenio and MIO Gran Viale BRT articulated buses, looked at 2026-12-23.
+metrovagonmash-ra2-3-car:
+- field: height
+  value: 4.35
+  unit: m
+  basis: educated-guess
+  low: 4.2
+  high: 4.6
+  rationale: 'Estimate: the railbus is built to the 1-VM loading gauge; side photos against the 3.14 m width put the roof
+    air-conditioning units at about 4.35 m above the rail.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:RA2_of_Russia
+    title: Category:RA2 of Russia
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Side photos of RA2 sets (e.g. File:RA2 Tula (30992217942).jpg), looked at 2026-12-23.
+- field: floorHeight
+  value: 1300
+  unit: mm
+  basis: educated-guess
+  low: 1150
+  high: 1400
+  rationale: 'Estimate: the cab-end doors serve 1,100 mm high platforms; photos show the floor a little above platform level,
+    with steps folding out for low platforms.'
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A0%D0%902
+    title: РА2
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Model 750.05 text read 2026-12-23: head cars have a door in the middle, trailers a door at each end; retractable
+      steps for low platforms; height within the 1-VM gauge.'
+- field: doorsPerSide
+  value: 4
+  unit: count
+  basis: cited
+  rationale: 'Head cars have one passenger door each ("in the middle" of the passenger part, per the article; photos show
+    it after three windows, about 9 m from the cab); the trailer has one at each end: 1 + 2 + 1 = 4 per side. The opening
+    just behind the cab is a crew door (photos).'
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A0%D0%902
+    title: РА2
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Model 750.05 text read 2026-12-23: head cars have a door in the middle, trailers a door at each end; retractable
+      steps for low platforms; height within the 1-VM gauge.'
+- field: consist.sections
+  value:
+  - length: 23.0
+    wheels:
+    - 3.5
+    - 19.5
+    joint: coupler
+  - length: 23.0
+    wheels:
+    - 3.5
+    - 19.5
+    joint: coupler
+  - length: 23.0
+    wheels:
+    - 3.5
+    - 19.5
+  unit: m
+  basis: documented
+  rationale: 'Estimate: three cars of equal length (70 m ÷ 3 = 23.3 m over couplers, about 23.0 m of body and 0.5 m gangway
+    gaps); bogie centres about 16 m apart, as read off side photos.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:RA2_of_Russia
+    title: Category:RA2 of Russia
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Side photos of RA2 sets (e.g. File:RA2 Tula (30992217942).jpg), looked at 2026-12-23.
+icf-memu-3-phase-8-car:
+- field: power
+  value: 2000
+  low: 1600
+  high: 2400
+  unit: kW
+  basis: documented
+  rationale: '3-phase MEMU motor coach: 4 traction motors of 250 kW (Indian Railways exam reference); 2 motor coaches in
+    the 8-car rake = 2,000 kW. The same page gives a confused rake total, so the range is kept wide.'
+  source:
+    url: https://sathee.iitk.ac.in/sathee-railway-exams/student-corner/railway-gk/rolling-stock/memu-units/
+    title: 'MEMU Units: Mainline Electric Multiple Units'
+    publisher: SATHEE (IIT Kanpur)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
+    note: 'Search snippet read 2026-12-23: motor rating 250 kW per motor, 4 motors per motor coach.'
+- field: weightEmpty
+  value: 352
+  low: 320
+  high: 390
+  unit: t
+  basis: educated-guess
+  rationale: 'No published tare weight found (RCF data sheets cannot be reached; a tare-weight table lists the 3-phase
+    MEMU coaches without readable figures). Estimate: 2 driving motor coaches of about 62 t and 6 stainless-steel trailers
+    of about 38 t = 352 t.'
+  source:
+    url: https://en.wikipedia.org/wiki/MEMU
+    title: MEMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: none
+- field: height
+  value: 4.25
+  unit: m
+  basis: educated-guess
+  low: 4.05
+  high: 4.45
+  rationale: 'Estimate: Indian broad-gauge EMU coaches stand about 4.0–4.1 m high at the roof; the lowered pantograph on the
+    driving motor coach adds about 0.2 m (photos).'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units
+    title: Category:Mainline Electric Multiple Units
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of 3-phase MEMU driving motor coaches (File:3 Phase MEMU 1.jpg) and rakes, looked at 2026-12-23.
+- field: floorHeight
+  value: 1250
+  unit: mm
+  basis: educated-guess
+  low: 1200
+  high: 1320
+  rationale: 'Estimate: Indian broad-gauge coaching stock has its floor about 1.25 m above the rail, with steps down to low
+    platforms (photos).'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units
+    title: Category:Mainline Electric Multiple Units
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of 3-phase MEMU driving motor coaches (File:3 Phase MEMU 1.jpg) and rakes, looked at 2026-12-23.
+- field: doorsPerSide
+  value: 16
+  unit: count
+  basis: educated-guess
+  low: 16
+  high: 24
+  rationale: 'Estimate: two wide passenger doorways per side on each coach, near the coach ends, as on the photos of ICF-built
+    MEMUs; 2 x 8 = 16.'
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units
+    title: Category:Mainline Electric Multiple Units
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of 3-phase MEMU driving motor coaches (File:3 Phase MEMU 1.jpg) and rakes, looked at 2026-12-23.
+- field: consist.sections
+  value:
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+    joint: coupler
+  - length: 21.337
+    wheels:
+    - 3.354
+    - 17.983
+  unit: m
+  basis: documented
+  rationale: Coach body 21,337 mm and 22,297 mm over buffers (RCF data sheet); bogie centres estimated 14.63 m apart, centred
+    on the body, as on ICF-design coaches; the 1.097 m gaps are the buffers and gangways.
+  source:
+    url: https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units
+    title: Category:Mainline Electric Multiple Units
+    publisher: Wikimedia Commons
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photos of 3-phase MEMU driving motor coaches (File:3 Phase MEMU 1.jpg) and rakes, looked at 2026-12-23.
+tokyu-car-205-series-krl-12-car:
+- field: power
+  value: 2880
+  low: 2880
+  high: 3840
+  unit: kW
+  basis: documented
+  rationale: 'MT61 motors, 120 kW x 4 per motor car. The 12-car KCI sets are formed from JR sets and have 6 to 8 motor
+    cars (for example 8 + 4 ex-Musashino/Yokohama sets, 4M4T + 2M2T = 6M6T); 6 x 480 kW = 2,880 kW, up to 8 x 480 kW.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+    title: 国鉄205系電車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: main motor output 120 kW x 4; 205-0 empty mass 23.6 t (Saha 205) to 34.4 t (Moha 204).'
+- field: weightEmpty
+  value: 350
+  low: 330
+  high: 370
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate from the 205-0 car masses, 23.6 t (Saha 205) to 34.4 t (Moha 204): 6 motor cars of about 33.5 t,
+    2 driving trailers of about 25.5 t and 4 trailers of 23.6 t make about 350 t; 8 motor cars make about 370 t.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+    title: 国鉄205系電車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: consist.sections
+  value:
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+  unit: m
+  basis: documented
+  rationale: 'Twelve cars of 20,000 mm over the coupler faces: 19.5 m of body each with 0.545 m between bodies; JNR 20 m cars
+    (101, 103, 201, 203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+    title: 国鉄205系電車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: 20,000 mm over the coupler faces, bolsterless bogies.'
+kawasaki-203-series-pnr-4-car:
+- field: consist.sections
+  value:
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+  unit: m
+  basis: documented
+  rationale: 'Four cars of 20,000 mm: 19.5 m of body each with 0.667 m between bodies; JNR 20 m cars (101, 103, 201, 203,
+    205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A
+    title: 国鉄203系電車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: 20,000 mm long, 4 doors per side.'
+nippon-sharyo-kiha-35-pnr-2-car:
+- field: weightEmpty
+  value: 64.0
+  low: 60.0
+  high: 66.0
+  unit: t
+  basis: documented
+  rationale: 'KiHa 35-0 empty mass 32.0 t per car, 2 cars = 64.0 t. Kanto Railway''s air conditioners and engine changes
+    may have changed it a little; the range allows for that.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
+    title: 国鉄キハ35系気動車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: empty mass 32.0 t (KiHa 35-0).'
+- field: consist.sections
+  value:
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+    joint: coupler
+  - length: 19.5
+    wheels:
+    - 2.85
+    - 16.65
+  unit: m
+  basis: documented
+  rationale: Two cars of 20,000 mm over couplers with 19,500 mm bodies (1.0 m between bodies); JNR 20 m cars (101, 103, 201,
+    203, 205 series, KiHa 35) put their bogie centres 13.8 m apart, centred on the body.
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
+    title: 国鉄キハ35系気動車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: 20,000 mm over couplers, body 19,500 mm, DT22C/TR51B bogies, three outside-hung double
+      doors per side.'
