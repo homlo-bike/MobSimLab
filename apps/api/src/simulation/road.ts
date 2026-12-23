@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { calendarParams } from "./calendar";
 import { TILE_ZOOM } from "../street-network/street-network.service";
 
 /**
@@ -399,6 +400,30 @@ export const roadScenario = z.object({
       }),
     )
     .max(500)
+    .optional(),
+  /**
+   * The railway, when its trams run along the run's streets (the topology's `street_running`): the worker's rail
+   * kernel runs its day and hands the trams to the road run on those streets (ADR-0007). The texts are checked
+   * by the kernel; here only their size.
+   */
+  trams: z
+    .union([
+      z.strictObject({
+        topology: z
+          .string()
+          .min(2)
+          .max(8 * 1024 * 1024),
+        lines: z
+          .string()
+          .min(2)
+          .max(8 * 1024 * 1024),
+        // The rail run's settings, bounded as every rail run's are.
+        params: calendarParams,
+      }),
+      // In a simulation of the Sim Lab: the simulation's own railway (its network, its lines with the
+      // Ridership step's dwells, its settings), so it is not sent twice and its trams keep its timetable.
+      z.strictObject({ from_rail: z.literal(true) }),
+    ])
     .optional(),
   /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
   second: z.object({ lines: z.array(line).max(200) }).optional(),

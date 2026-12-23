@@ -13222,6 +13222,181 @@
                               "additionalProperties": false
                             }
                           },
+                          "trams": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "topology": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  },
+                                  "params": {
+                                    "type": "object",
+                                    "properties": {
+                                      "warmup_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "recovery_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "min_buffer_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "occupancy_limit_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "spare_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "late_threshold_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "stability_runs": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "delayed_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "primary_delay_mean_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "primary_delay_max_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "residual_delay_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "seed": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "signalling": {
+                                        "type": "object",
+                                        "properties": {
+                                          "route_setting_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "sight_reaction_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "release_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "sighting_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "overlap_release_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "approach_release_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "barrier_closing_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "signal_closing_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "moving_block_margin_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "supervision_tolerance_kmh": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "emergency_brake_factor": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "ato_brake_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          },
+                                          "terminal_separation_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100000
+                                          }
+                                        },
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "topology",
+                                  "lines",
+                                  "params"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "from_rail": {
+                                    "type": "boolean",
+                                    "const": true
+                                  }
+                                },
+                                "required": [
+                                  "from_rail"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
                           "second": {
                             "type": "object",
                             "properties": {
@@ -17569,6 +17744,181 @@
                                   ],
                                   "additionalProperties": false
                                 }
+                              },
+                              "trams": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "topology": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 8388608
+                                      },
+                                      "lines": {
+                                        "type": "string",
+                                        "minLength": 2,
+                                        "maxLength": 8388608
+                                      },
+                                      "params": {
+                                        "type": "object",
+                                        "properties": {
+                                          "warmup_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "recovery_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "min_buffer_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "occupancy_limit_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "spare_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "late_threshold_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "stability_runs": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                          },
+                                          "delayed_share": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "primary_delay_mean_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "primary_delay_max_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "residual_delay_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "seed": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "signalling": {
+                                            "type": "object",
+                                            "properties": {
+                                              "route_setting_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "sight_reaction_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "release_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "sighting_m": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "overlap_release_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "approach_release_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "barrier_closing_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "signal_closing_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "moving_block_margin_m": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "supervision_tolerance_kmh": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "emergency_brake_factor": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "ato_brake_share": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              },
+                                              "terminal_separation_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 100000
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "topology",
+                                      "lines",
+                                      "params"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "from_rail": {
+                                        "type": "boolean",
+                                        "const": true
+                                      }
+                                    },
+                                    "required": [
+                                      "from_rail"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
                               },
                               "second": {
                                 "type": "object",

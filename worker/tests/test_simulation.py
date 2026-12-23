@@ -449,6 +449,44 @@ def test_every_part_name_is_one_the_database_takes() -> None:
     assert all(PART_NAME.match(name) for name in parts), sorted(parts)
 
 
+def test_the_street_peaks_trams_run_the_rail_steps_railway() -> None:
+    """A scenario's ``trams`` asks for this run's railway: its topology, its lines now and its settings."""
+    road = Road()
+    lines = {"now": '{"lines": [{"id": "T1", "dwell": "page"}]}'}
+    run_simulation(
+        Factory(),
+        '{"street_running": []}',
+        settings(max_capacity=False),
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [], "trams": {"from_rail": True}},
+        ["tile"],
+        rail_lines=lambda: lines["now"],
+    )
+    trams = road.calls[0][1]["trams"]
+    assert trams == {
+        "topology": '{"street_running": []}',
+        "lines": lines["now"],
+        "params": {"stability_runs": 1},
+    }
+
+
+def test_without_rail_the_street_peaks_have_no_trams() -> None:
+    road = Road()
+    run_simulation(
+        None,
+        None,
+        settings(max_capacity=False),
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [], "trams": {"from_rail": True}},
+        ["tile"],
+    )
+    assert "trams" not in road.calls[0][1]
+
+
 def line() -> dict[str, Any]:
     """A ferry line between two piers 20 min apart, every 30 min."""
     leg = [{"stop": 0, "run_s": 0, "dwell_s": 0}, {"stop": 1, "run_s": 1200, "dwell_s": 0}]

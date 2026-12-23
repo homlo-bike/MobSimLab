@@ -436,8 +436,8 @@ async function roadRailTopology(
   railway: Network | null,
   prefs: PreferencesDoc | null,
   api: Pick<CostApi, "heights"> & StreetTileApi,
-): Promise<{ topology: string | null; note: string | null }> {
-  if (drawnProblem(railway) !== null) return { topology: null, note: null };
+): Promise<{ topology: string | null; lines: string | null; note: string | null }> {
+  if (drawnProblem(railway) !== null) return { topology: null, lines: null, note: null };
   const missing: string[] = [];
   setProjectRailRules({
     values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
@@ -455,16 +455,22 @@ async function roadRailTopology(
     if (typeof built === "string")
       return {
         topology: null,
+        lines: null,
         note: built === "errors" ? "the railway drawing has errors: no level crossings" : null,
       };
     return {
       topology: built.topology,
+      lines: built.lines,
       note: missing.length
         ? `the run has no level crossings where some streets did not load (${missing[0]})`
         : null,
     };
   } catch (e) {
-    return { topology: null, note: `the railway could not be built (${errorText(e)}): no level crossings` };
+    return {
+      topology: null,
+      lines: null,
+      note: `the railway could not be built (${errorText(e)}): no level crossings`,
+    };
   } finally {
     setProjectRailRules(null);
   }
@@ -609,6 +615,8 @@ export async function roadRun(
       engine,
       stopDwells,
       railTopology: rail.topology,
+      railLines: rail.lines,
+      railParams: projectRunSettings(values),
     });
     return {
       params: {
