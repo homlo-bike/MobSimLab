@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/vehicle.schema.json",
+  "$schema": "../../schema/vehicle.schema.json",
   "schemaVersion": "1.0.0",
   "id": "01a17aa8-1c00-7a44-a779-9279130fb470",
   "legacyId": "stadler-kiss-mav-6-car",
@@ -42,6 +42,16 @@
     "sources": [
       "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
     ]
+  },
+  "weightEmpty": {
+    "value": 314,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-stadler-kiss-technical-table-version-ung"
+    ],
+    "rationale": "No manufacturer or operator figure found (Stadler sheet gives no mass); German Wikipedia (MÁV column) and Hungarian Wikipedia (MÁV 815 sorozat, üres tömeg) both give 314 t."
   },
   "floorHeight": {
     "value": 440,
@@ -89,6 +99,44 @@
     "sources": [
       "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
     ]
+  },
+  "standingQuoted": {
+    "value": 739,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: neither Stadler nor MAV quote standing places. The only double-deck unit in the catalogue with quoted standing, the SBB KISS RABe 512, carries 1,304 places on 151.88 m (8.59 per metre); 8.59 x 155.88 m - 600 seats = 739. Low: 4.65 places per metre, the median of the single-deck regional units (see stadler-flirt-bmu-greater-anglia-4-car), gives 125.",
+    "low": 125,
+    "central": 739,
+    "high": 739,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 184.8,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "739 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 123.2,
+    "central": 184.8,
+    "high": 246.3,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
+    ],
+    "rationale": "Multi-purpose areas take up to four wheelchairs; MÁV press releases (mavcsoport.hu node 141009) give the same figure."
   },
   "topSpeed": {
     "value": 160,
@@ -144,12 +192,24 @@
       "stadler-elektrischer-doppelstocktriebzug-kiss-ma"
     ]
   },
+  "costRecords": [
+    {
+      "item": "40 six-car KISS double-deck EMUs (MÁV class 815)",
+      "value": 232125000000,
+      "currency": "HUF",
+      "priceBaseYear": 2017,
+      "region": "Hungary",
+      "note": "Total procurement value of all 40 trains bought under the April 2017 framework agreement (several call-offs, EU-funded IKOP / IKOP Plusz); whole fleet, not per train. Operator states the KISS fleet was bought for 232.125 billion forint in total. Price base year is the framework year; call-offs ran to 2023.",
+      "sources": [
+        "mav-zrt-boviti-a-kerekparos-kapacitasat-a-mav-st"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_KISS",
     "scope": "family",
     "checked_via": "search"
   },
   "notes": "Continuous power at the wheel 4000 kW (6000 kW maximum); starting acceleration 1.1 m/s2 below 54 km/h. Low floor 440 mm, high floor 1350 mm. Standing places are not on the data sheet.",
-  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only.",
-  "draftReason": "Core fields not sourced: standingQuoted"
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

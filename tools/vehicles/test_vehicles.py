@@ -170,6 +170,15 @@ def test_addition_can_remove_an_imported_field() -> None:
     assert rec == {"consist": {}}
 
 
+def test_addition_adds_cost_records_with_their_source() -> None:
+    rec: dict = {}
+    order = {"item": "10 trams", "value": 30e6, "currency": "EUR", "priceBaseYear": 2020, "region": "Germany"}
+    src = {"url": "https://example.org/order", "title": "Order", "publisher": "Ex", "accessed": "2026-12-22"}
+    reg = convert.Register()
+    convert.apply_additions(rec, [{"field": "costRecords", "value": order, "source": src}], reg)
+    assert rec["costRecords"] == [order | {"sources": [reg.entries()[0]["id"]]}]
+
+
 def test_duplicate_yaml_key_fails() -> None:
     with pytest.raises(ValueError, match="duplicate key 'a'"):
         convert.load_yaml("a:\n- 1\nb: 2\na:\n- 3\n")

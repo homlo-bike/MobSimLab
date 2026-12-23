@@ -72,6 +72,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
+    ],
+    "rationale": "Six entrance areas on each train, two double doors per car and side on the three-car set (German Wikipedia gives the same)."
+  },
   "seats": {
     "value": 200,
     "unit": "count",
@@ -107,6 +117,20 @@
     "low": 20.8,
     "central": 31.2,
     "high": 41.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "bicycleSpaces": {
@@ -172,6 +196,19 @@
       "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
     ]
   },
+  "costRecords": [
+    {
+      "item": "57 three-car Mireo EMUs (DB class 463) for S-Bahn Rhein-Neckar",
+      "value": 270000000,
+      "currency": "EUR",
+      "priceBaseYear": 2017,
+      "region": "Germany",
+      "note": "Approx. EUR 270 million invested by the transport authorities in the whole 57-train fleet (owned by SFBW, leased to DB Regio); order placed 2017; not a per-train price. Joint press information of DB, the Baden-Württemberg transport ministry, ZSPNV Süd, VRN and Siemens (\"rund 270 Millionen Euro\").",
+      "sources": [
+        "deutsche-bahn-ag-sie-s-bahn-rhein-neckar-neufahrzeuge-bringen"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",

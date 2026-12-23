@@ -39,6 +39,44 @@
     "high": 2.95,
     "distribution": "triangular"
   },
+  "height": {
+    "value": 4.013,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 10 catalogue high-speed trains (CRRC CR400AF (8-car (4M4T)) 4.05, CRRC CR400AF-A (16-car (8M8T)) 4.05, CRRC CR400BF (8-car (4M4T)) 4.05, CRRC CRH380A (8-car (6M2T)) 3.7, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 4.08, Hitachi N700S Shinkansen (16-car) 3.6, Siemens ICE 4 (13-car (class 412, XXL)) 4.115, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 4.343, Siemens Velaro E (AVE S-103) (8-car) 3.89, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4.255); the range is the lowest and highest of them.",
+    "low": 3.6,
+    "central": 4.013,
+    "high": 4.343,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 921.1,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-eurostar-320-britische-baureihe-374-germ"
+    ],
+    "rationale": "Service mass without passengers 921.093 t for the 16-car set (infobox Dienstmasse ohne Fahrgaste). No manufacturer or operator figure found; the Siemens e320 data sheet gives no mass."
+  },
+  "floorHeight": {
+    "value": 1220,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 5 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 1240, Siemens ICE 4 (13-car (class 412, XXL)) 1220, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 1240, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 940, Talgo AVRIL (Renfe class 106 (standard gauge)) 760); the range is the lowest and highest of them.",
+    "low": 760,
+    "central": 1220,
+    "high": 1240,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -76,39 +114,56 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 24,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean doors per side per metre of length of 4 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.069, Siemens ICE 4 (13-car (class 412, XXL)) 0.064, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.050, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 0.059) times this vehicle's 400 m; the range uses the lowest and highest of them.",
+    "low": 20,
+    "central": 24,
+    "high": 28,
+    "distribution": "triangular"
+  },
   "seats": {
-    "value": 902,
+    "value": 894,
     "unit": "count",
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wp-british-rail-class-374"
-    ]
+      "siemens-mobility-gmb-velaro-e320-data-sheet"
+    ],
+    "rationale": "Maker's data sheet gives 894 seats; replaces 902."
   },
   "standingQuoted": {
-    "value": 0,
+    "value": 8,
     "unit": "count",
     "assumed": false,
     "basis": "documented",
     "sources": [
+      "siemens-mobility-gmb-velaro-e320-data-sheet",
       "wp-british-rail-class-374",
       "wp-siemens-velaro-ice-3neo-article-variant"
     ],
-    "rationale": "Total 902 minus 902 seats."
+    "rationale": "Total 902 minus 894 seats."
   },
   "standingArea": {
-    "value": 0.0,
+    "value": 2.0,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
+      "siemens-mobility-gmb-velaro-e320-data-sheet",
       "wp-british-rail-class-374",
       "wp-siemens-velaro-ice-3neo-article-variant"
     ],
-    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 0.0,
-    "central": 0.0,
-    "high": 0.0,
+    "rationale": "8 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 1.3,
+    "central": 2.0,
+    "high": 2.7,
     "distribution": "triangular"
   },
   "totalCapacityQuoted": {
@@ -121,6 +176,20 @@
       "wp-siemens-velaro-ice-3neo-article-variant"
     ],
     "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue high-speed trains (Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 2, Siemens ICE 4 (13-car (class 412, XXL)) 4, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 2, Siemens Velaro E (AVE S-103) (8-car) 2, Stadler SMILE (Giruno) (SBB RABe 501, 11-car) 4, Talgo AVRIL (Renfe class 106 (standard gauge)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 320,
@@ -139,6 +208,20 @@
     "sources": [
       "wp-british-rail-class-374"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.53,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 7 catalogue high-speed trains (CRRC CR400AF (8-car (4M4T)) 0.53, CRRC CR400AF-A (16-car (8M8T)) 0.53, CRRC CR400BF (8-car (4M4T)) 0.49, CRRC CRH380A (8-car (6M2T)) 0.39, Hitachi Frecciarossa 1000 (ETR 1000) (8-car) 0.7, Siemens ICE 4 (13-car (class 412, XXL)) 0.54, Siemens Velaro D (DB Class 407 (ICE 3neo predecessor, 8-car)) 0.53); the range is the lowest and highest of them.",
+    "low": 0.39,
+    "central": 0.53,
+    "high": 0.7,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead-multisystem",

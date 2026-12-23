@@ -1,0 +1,262 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7aa8-a580-01058e492545",
+  "legacyId": "alstom-mp14-paris-8-car",
+  "name": "Alstom MP 14 (8-car automated set (Line 14))",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "MP 14",
+  "variant": "8-car automated set (Line 14)",
+  "family": "Metropolis",
+  "manufacturerCountry": "France",
+  "type": "metro-automated",
+  "mode": "metro",
+  "yearIntroduced": 2020,
+  "operators": [
+    "RATP (Paris Metro Lines 14, 4 and 11)"
+  ],
+  "length": {
+    "value": 120,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "width": {
+    "value": 2.45,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "height": {
+    "value": 3.534,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.",
+    "low": 2.642,
+    "central": 3.534,
+    "high": 3.8,
+    "distribution": "triangular"
+  },
+  "weightEmpty": {
+    "value": 198.9,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle's 120 m; the range uses the lowest and highest of them.",
+    "low": 166.0,
+    "central": 198.9,
+    "high": 237.0,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1100,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1100,
+    "high": 1200,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "cars": {
+      "value": 8,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-mp-14-paris-metro"
+      ]
+    }
+  },
+  "doorsPerSide": {
+    "value": 24,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "seats": {
+    "value": 184,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
+    ],
+    "rationale": "184 fixed seats per 8-car Line 14 train; folding seats (76) are not included."
+  },
+  "standingQuoted": {
+    "value": 748,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio",
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "Total 932 minus 184 seats."
+  },
+  "standingArea": {
+    "value": 187.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio",
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "748 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 124.7,
+    "central": 187.0,
+    "high": 249.3,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 932,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
+    ],
+    "rationale": "2 UFR (wheelchair) spaces per 8-car train."
+  },
+  "topSpeed": {
+    "value": 100,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "power": {
+    "value": 3200,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "maxAcceleration": {
+    "value": 1.35,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "energySource": {
+    "value": "third-rail",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "third-rail-750v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "regenerativeBraking": {
+    "value": true,
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ]
+  },
+  "costRecords": [
+    {
+      "item": "Initial order of 8-car automated trains for Line 14",
+      "value": 500000000,
+      "currency": "EUR",
+      "priceBaseYear": 2015,
+      "region": "Paris, France",
+      "note": "About EUR 500 million for 35 eight-car trains (280 cars) under the EUR 2 billion framework contract awarded January 2015, as reported by Wikipedia (\"around\").",
+      "sources": [
+        "wp-mp-14-paris-metro"
+      ]
+    },
+    {
+      "item": "72 MP14 eight-car trains for Paris Métro Line 14",
+      "value": 1130000000,
+      "currency": "EUR",
+      "priceBaseYear": 2024,
+      "region": "France",
+      "note": "Funding by Île-de-France Mobilités for the 72 Line 14 trains as stated in June 2024 (trains ordered in tranches from 2015); whole-fleet figure, not per train. Year is the statement year, not a single order date. Includes the 35 trains of the 2015 initial order listed above.",
+      "sources": [
+        "alstom-le-mp14-le-metro-pneu-nouvelle-generatio"
+      ]
+    }
+  ],
+  "livery": {
+    "operator": "RATP / Île-de-France Mobilités",
+    "primary": "#FFFFFF",
+    "secondary": "#8C8C8C",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-mp-14-paris-metro"
+    ],
+    "rationale": "approximation of white with grey accents and light blue stripes (Île-de-France Mobilités livery)"
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/MP_14_(Paris_Metro)",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "notes": "Rubber-tyred metro: running pads outside 1,435 mm steel rails; current via side contact shoes on the guide bars (750 V DC), recorded as third_rail. doorsPerSide = 3 per side per car x 8 cars (derived). Max speed 100 km/h design, 80 km/h service. accelerationMs2 = 4.86 km/h/s maximum converted to m/s2 (derived); only an emergency deceleration (5 km/h/s) is given, so decelerationMs2 is null. Fully automated (driverless) on Line 14; no GoA grade stated, so automationGrade is empty. Figures from Wikipedia (secondary).",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

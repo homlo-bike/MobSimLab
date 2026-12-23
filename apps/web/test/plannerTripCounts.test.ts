@@ -64,7 +64,9 @@ const PROJECTS: Record<string, () => Promise<Project>> = {
 
 /** Weekday trips per line name, as published on the current planner. Update with a change that is meant to move them. */
 const PINNED: Record<string, Record<string, number>> = {
-  "Damascus example": { T1: 130, T2: 1, T3: 2, T4: 14, T5: 30 },
+  // T4 14 → 11 (Dec 2026): the PESA Swing that runs the Damascus trams got an estimated empty mass (44.4 t) in place
+  // of the mode default, with no change to the drawing.
+  "Damascus example": { T1: 130, T2: 1, T3: 2, T4: 11, T5: 30 },
   // Syria N1: 19 intercity trips, not 27, since a train is reused only for a line with the same train: the 8 more
   // were run by 71 m units taken out as 179 m intercity trains (Webtop retest 2026-12-10).
   // IC1c 5 → 10 (Dec 2026): the CAF Class 195/1 that runs R1, R3 and S1 got its standing places (capacity 204 → 268),

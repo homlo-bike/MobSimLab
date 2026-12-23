@@ -149,6 +149,20 @@
       "wp-toronto-rocket"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 88,
     "unit": "km/h",
@@ -220,6 +234,30 @@
       "wp-toronto-rocket"
     ]
   },
+  "costRecords": [
+    {
+      "item": "234 Toronto Rocket subway cars (base contract)",
+      "value": 710000000,
+      "currency": "CAD",
+      "priceBaseYear": 2006,
+      "region": "Canada",
+      "note": "Base contract signed 2006 for 234 cars (39 six-car trains); whole-contract figure as reported, not per train. No manufacturer or operator page with the value was reachable (bombardier.com and ttc.ca blocked); other press gives different scopes for the 2006 deal (e.g. US$473m incl. spares).",
+      "sources": [
+        "railway-gazette-inte-toronto-orders-more-rockets"
+      ]
+    },
+    {
+      "item": "Option for 186 further Toronto Rocket cars (31 six-car trains)",
+      "value": 398500000,
+      "currency": "CAD",
+      "priceBaseYear": 2010,
+      "region": "Canada",
+      "note": "Option approved by TTC on 6 May 2010 under the 2006 contract; 21 sets replace old stock, 10 for the Spadina extension. No manufacturer or operator page with the value was reachable (bombardier.com and ttc.ca blocked); other press gives different scopes for the 2006 deal (e.g. US$473m incl. spares).",
+      "sources": [
+        "railway-gazette-inte-toronto-orders-more-rockets"
+      ]
+    }
+  ],
   "livery": {
     "operator": "Toronto Transit Commission",
     "primary": "#C4C8CC",

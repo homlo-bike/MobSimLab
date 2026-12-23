@@ -72,6 +72,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 24,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "db-fernverkehr-ag-de-einsatzmerkblatt-ice-4-baureihe-412-12-a"
+    ],
+    "rationale": "Counted on the DB rescue-sheet side view of the 13-car set: two single-leaf doors per side on each of the 12 passenger cars, none on the restaurant car (12 x 2 = 24). German Wikipedia likewise gives two entrance areas per car except the dining car."
+  },
   "seats": {
     "value": 918,
     "unit": "count",
@@ -119,6 +129,16 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-ice-4"
+    ],
+    "rationale": "Four wheelchair spaces in the service car (car 9). No manufacturer or operator figure found."
+  },
   "topSpeed": {
     "value": 265,
     "unit": "km/h",
@@ -138,6 +158,16 @@
       "wp-ice-4",
       "wp-de-ice-4"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.54,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-ice-4"
+    ],
+    "rationale": "Maximum acceleration for the 13-car variant in the comparison table (0.53 m/s2 for 12-car). No manufacturer or operator figure found."
   },
   "energySource": {
     "value": "overhead-ac",
@@ -178,6 +208,19 @@
       "wp-de-ice-4"
     ]
   },
+  "costRecords": [
+    {
+      "item": "137 ICE 4 trains (7-, 12- and 13-car variants, incl. 50 13-car XXL)",
+      "value": 6000000000,
+      "currency": "EUR",
+      "priceBaseYear": 2011,
+      "region": "Germany",
+      "note": "DB CEO statement of total investment in the whole 137-train ICE 4 fleet (framework agreement 2011, orders up to 2018); not a per-variant or per-train price.",
+      "sources": [
+        "deutsche-bahn-ag-sie-billion-euro-project-finished-on-time-ic"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/ICE_4",
     "scope": "model",

@@ -34,6 +34,34 @@
       "wp-hitachi-rail-italy-driverless-metro"
     ]
   },
+  "weightEmpty": {
+    "value": 132,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-skyline-honolulu"
+    ],
+    "rationale": "Estimate from a sister vehicle or a not-tare figure (range +/-5 %): No manufacturer or operator figure found (honolulutransit.org blocked); Wikipedia gives 72,000 lb (33,000 kg) per car, so 4 x 33 t = 132 t. The article does not say the figure is tare.",
+    "low": 125.4,
+    "central": 132,
+    "high": 138.6,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1100,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1100,
+    "high": 1200,
+    "distribution": "triangular"
+  },
   "consist": {
     "cars": {
       "value": 4,
@@ -46,49 +74,63 @@
       ]
     }
   },
-  "seats": {
-    "value": 144,
+  "doorsPerSide": {
+    "value": 12,
     "unit": "count",
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wp-skyline-honolulu"
+      "hitachi-rail-honolulu-driverless-trains-technical-out"
     ],
-    "rationale": "Derived from the cited source; see notes."
+    "rationale": "Hitachi gives 3 doors per side per car; 3 x 4 cars = 12."
+  },
+  "seats": {
+    "value": 120,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "hitachi-rail-honolulu-driverless-trains-technical-out"
+    ],
+    "rationale": "Maker's technical outline gives 120 seats plus 68 flip-up seats, which are not counted here; replaces the 144 derived from 36 per car."
   },
   "standingQuoted": {
-    "value": 636,
+    "value": 522,
     "unit": "count",
     "assumed": false,
-    "basis": "documented",
+    "basis": "cited",
     "sources": [
-      "wp-skyline-honolulu"
+      "hitachi-rail-honolulu-driverless-trains-technical-out"
     ],
-    "rationale": "Total 780 minus 144 seats."
+    "rationale": "Standing capacity at train comfort load, as the maker quotes it; replaces 636."
   },
   "standingArea": {
-    "value": 159.0,
+    "value": 130.5,
     "unit": "m2",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wp-skyline-honolulu"
+      "hitachi-rail-honolulu-driverless-trains-technical-out"
     ],
-    "rationale": "636 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 106.0,
-    "central": 159.0,
-    "high": 212.0,
+    "rationale": "522 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 87.0,
+    "central": 130.5,
+    "high": 174.0,
     "distribution": "triangular"
   },
-  "totalCapacityQuoted": {
-    "value": 780,
+  "wheelchairSpaces": {
+    "value": 4,
     "unit": "count",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
-      "wp-skyline-honolulu"
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
     ],
-    "rationale": "Derived from the cited source; see notes."
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 105,
@@ -98,6 +140,34 @@
     "sources": [
       "wp-hitachi-rail-italy-driverless-metro"
     ]
+  },
+  "power": {
+    "value": 1689,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 13 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set) 26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile, 4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 23.85, Kawasaki C151C (6-car set (Singapore MRT)) 16.13) times this vehicle's 78.2 m; the range uses the lowest and highest of them.",
+    "low": 1056,
+    "central": 1689,
+    "high": 2154,
+    "distribution": "triangular"
+  },
+  "maxAcceleration": {
+    "value": 1.14,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean starting acceleration of 13 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1.2, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.2, Alstom MP 14 (8-car automated set (Line 14)) 1.35, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.3, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 0.9, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 0.9, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1.3, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 0.92, Siemens VAL 208 (2-car trainset) 1.3, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 1.3, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 0.89, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.2, Kawasaki C151C (6-car set (Singapore MRT)) 1.0); the range is the lowest and highest of them.",
+    "low": 0.89,
+    "central": 1.14,
+    "high": 1.35,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "third-rail",

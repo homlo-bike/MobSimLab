@@ -42,6 +42,34 @@
       "wp-kawasaki-heavy-industries-crrc-qingdao-s"
     ]
   },
+  "weightEmpty": {
+    "value": 230.1,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean empty mass per metre of length of 9 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 1.64, Alstom Metropolis Stock (Sydney Metro 6-car set) 1.98, Bombardier 2009 Stock (Victoria line 8-car) 1.48, Bombardier S8 Stock (8-car train (Metropolitan line)) 1.80, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1.49, Hyundai Rotem Canada Line EMU (2-car articulated unit) 1.90, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1.54, Siemens Inspiro (Metro Warszawskie 6-car) 1.38, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 1.71) times this vehicle's 138.86 m; the range uses the lowest and highest of them.",
+    "low": 192.1,
+    "central": 230.1,
+    "high": 274.3,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1100,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: median floor height of 11 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 1100, Alstom Metropolis Stock (Sydney Metro 6-car set) 1200, Bombardier 2009 Stock (Victoria line 8-car) 735, Bombardier S8 Stock (8-car train (Metropolitan line)) 1005, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 1105, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 1105, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie 6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 695); the range is the lowest and highest of them.",
+    "low": 695,
+    "central": 1100,
+    "high": 1200,
+    "distribution": "triangular"
+  },
   "consist": {
     "carLengths": {
       "value": [
@@ -142,6 +170,20 @@
       "wp-kawasaki-heavy-industries-crrc-qingdao-s"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 90,
     "unit": "km/h",
@@ -213,6 +255,19 @@
       "wp-kawasaki-heavy-industries-crrc-qingdao-s"
     ]
   },
+  "costRecords": [
+    {
+      "item": "Contract 151C, 12 six-car trains (72 cars) for the North-South and East-West lines",
+      "value": 136800000,
+      "currency": "SGD",
+      "priceBaseYear": 2015,
+      "region": "Singapore",
+      "note": "Awarded tender amount (alternative bid) from the LTA tender results published 22 Sep 2015; whole 12-train contract. No manufacturer or operator figure reachable (global.kawasaki.com blocked); Wikipedia cites the LTA tender page for the amount.",
+      "sources": [
+        "wp-kawasaki-heavy-industries-crrc-qingdao-s"
+      ]
+    }
+  ],
   "livery": {
     "operator": "SMRT Trains (LTA livery)",
     "primary": "#FFFFFF",

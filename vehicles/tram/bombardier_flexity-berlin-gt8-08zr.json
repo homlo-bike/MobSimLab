@@ -82,6 +82,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 5,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "bombardier-transport-flexity-berlin-deutschland-data-sheet-10"
+    ],
+    "rationale": "Sheet gives 4/5 double doors per side for the 5/7-module versions; 5 applies to the 7-module bidirectional GT8-08ZR (2008 prototype data)."
+  },
   "seats": {
     "value": 75,
     "unit": "count",
@@ -114,6 +124,20 @@
     "high": 55.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 10 catalogue trams and light rail vehicles (Alstom Citadis 401 (Luas Red Line (4000 class)) 2, Bombardier Flexity Outlook (Toronto (TTC LFLRV)) 2, Siemens Combino Supra (NF12B Budapest) 2, Stadler Tramlink (BLT Basel 7-section) 2, Siemens S70 (Metro Transit Minneapolis/St. Paul) 4, Siemens S70 Ultra Short (UTA TRAX) 2, Siemens S700 (Metro Transit Minneapolis/St. Paul) 4, Siemens S700 (San Diego MTS Trolley) 4, Stadler Citylink (MÁV Szeged–Hódmezővásárhely (electric/diesel)) 4, Vossloh Citylink (Chemnitz (electric/diesel)) 2); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -131,6 +155,16 @@
     "sources": [
       "wp-flexity-berlin"
     ]
+  },
+  "maxAcceleration": {
+    "value": 0.65,
+    "unit": "m/s2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "bombardier-transport-flexity-berlin-deutschland-data-sheet-10"
+    ],
+    "rationale": "Mean acceleration 0-70 km/h at full (total) weight for the 7-module bidirectional vehicle; a starting acceleration is not given, so this is a lower bound."
   },
   "energySource": {
     "value": "overhead-dc",
