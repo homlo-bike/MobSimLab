@@ -49,6 +49,61 @@ van-hool-exquicity-24-hybrid:
     checked_via: search-snippet
     note: 'quote (snippet): ''Metz métropole devra débourser 855.000 euros hors taxe pour chaque véhicule''; Wikipedia FR
       snippet: ''Le prix unitaire de chaque véhicule est de 855 000 Euros HT''; 27 bus bi-articulés, option sur 9 supplémentaires'
+- field: weightEmpty
+  value: 22.71
+  low: 22.1
+  high: 23.95
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at
+    18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle''s 23.82 m; the range is the lowest and highest of
+    them. The hybrid batteries and second joint probably put it near the top of the range.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: power
+  value: 274
+  low: 250
+  high: 320
+  unit: kW
+  basis: educated-guess
+  rationale: 'Estimate: mean power of articulated city buses and trolleybuses of 8 catalogue vehicles of the same type (Mercedes-Benz
+    CapaCity 260, Iveco Urbanway 18M 265, MAN Lion''s City 18 265, Otokar Kent C 18,75 270, Solaris Urbino 18 270, Yutong
+    ZK6186HG 294, Škoda 27 Tr Solaris 250, Solaris Trollino 24 320); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in articulated buses and trolleybuses among 7 catalogue vehicles of
+    the same type (Mercedes-Benz CapaCity 1, Iveco Urbanway 18M 1, Otokar Kent C 18,75 1, Solaris Urbino 18 1, Yutong ZK6186HG
+    1, Škoda 27 Tr Solaris 1, Solaris Trollino 24 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 higer-azure-12:
 - field: seats
   value: 42
@@ -105,6 +160,43 @@ higer-azure-12:
     kind: primary
     checked_via: direct
     note: 'quote: ''78 passengers, including 34 seats + 3 folding seat +1 wheelchair + 44 standing passengers.'''
+- field: weightEmpty
+  value: 13.39
+  low: 12.35
+  high: 13.84
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0
+    m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 12.0 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 yutong-e12:
 - field: seats
   value: 33
@@ -150,6 +242,62 @@ yutong-e12:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Like most single-deck buses in Singapore, the Yutong E12 buses are configured with two doors'''
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: power
+  value: 247
+  low: 160
+  high: 350
+  unit: kW
+  basis: educated-guess
+  rationale: 'Estimate: mean power of battery-electric 12 m city buses of 8 catalogue vehicles of the same type (Irizar ie
+    tram 185, BYD K8 200, BYD K9 300, Higer Azure 12 350, Mercedes-Benz eCitaro 250, Otokar e-Kent C 12 310, Solaris Urbino
+    12 electric 220, SOR NS 12 Electric 160); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1,
+    Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda
+    26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 yutong-ic12e:
 - field: seats
   value: 61
@@ -203,6 +351,40 @@ yutong-ic12e:
     kind: primary
     checked_via: direct
     note: 'quote: ''Passenger door 1-2'''
+- field: floorHeight
+  value: 345
+  low: 320
+  high: 370
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco
+    Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place
+    with a lift is the usual EU option for intercity coaches; the range allows none.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 alstom-citadis-401-luas:
 - field: seats
   value: 72
@@ -868,7 +1050,8 @@ yutong-v6-14-seat:
   basis: documented
   rationale: The brochure labels the figure "Turning Radius (m) ≤14". For a van with a 3850 mm wheelbase that can only be
     the diameter (a 14 m radius would be a 28 m circle, more than an 18 m articulated bus), so it is read as a turning-circle
-    diameter of at most 14 m.
+    diameter of at most 14 m. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall
+    circle about 3-4 m larger for a 12 m bus.
   source:
     url: https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf
     title: Yutong V6 Brochure 2025 (en)
@@ -882,7 +1065,7 @@ yutong-v6-14-seat:
   low: 380
   high: 690
   unit: mm
-  basis: documented
+  basis: educated-guess
   rationale: Height of the fixed step inside the sliding door, measured on the maker's side photo against the published 5990
     mm length; the saloon floor is about 690 mm and the deployable electric step about 150 mm.
   source:
@@ -893,6 +1076,42 @@ yutong-v6-14-seat:
     kind: primary
     checked_via: direct
     note: Measured on the side photo in the Standard Version section.
+- field: weightEmpty
+  value: 3.4
+  low: 2.63
+  high: 4.63
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily
+    A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m),
+    times this vehicle''s 5.99 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 0
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in minibuses among 2 catalogue vehicles of the same type (Karsan Atak
+    1, Karsan e-JEST 0); the range is the lowest and highest of them. Taken as 0: the V6 is a 14-seat van with a high floor
+    and no ramp in the brochure.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 # Bus top speed estimated (ADR-0026 second amendment, 2026-12-22): Yutong publishes none for these
 # export city buses. Central 80 km/h; low 69 and high 95 km/h span the published figures below.
 yutong-zk6126hg:
@@ -929,7 +1148,8 @@ yutong-zk6126hg:
   value: 21.5
   unit: m
   basis: cited
-  rationale: Minimum turning diameter; the sheet does not say kerb-to-kerb or wall-to-wall.
+  rationale: Minimum turning diameter; the sheet does not say kerb-to-kerb or wall-to-wall. Taken as wall-to-wall, the catalogue
+    basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus.
   source:
     url: https://www.yutong.ph/static/res/2025/12/22/product/cpzl/4007ed752ac84c7e905582c7afb8e795.pdf
     title: ZK6126HG Specifications (November 2025 edition)
@@ -1096,6 +1316,29 @@ yutong-zk6890hg:
     kind: primary
     checked_via: direct
     note: 'quote: ''The primary step comes as a standard facility at a height as low as 250mm with kneeling function'''
+- field: turningCircle
+  value: 17.6
+  low: 15.1
+  high: 20.2
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    8.94 m = 17.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 # Looked up 2026-12-22/23 for the buses, coaches, BRT vehicles and trolleybuses (catalogue audit of 22 Dec 2026).
 iveco-daily-rosero-p-city:
 - field: costRecords
@@ -1115,6 +1358,64 @@ iveco-daily-rosero-p-city:
     kind: secondary
     checked_via: direct
     note: 'quote: ''v druhej polovici roka 2008 boli zakúpené 4 takéto vozidlá vrátane prezentačného za cenu 10,243 mil. Sk'''
+- field: floorHeight
+  value: 298
+  low: 270
+  high: 325
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 2 catalogue vehicles of the same type (Karsan Atak 325, Karsan e-JEST 270);
+    the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in minibuses among 2 catalogue vehicles of the same type (Karsan Atak
+    1, Karsan e-JEST 0); the range is the lowest and highest of them. Ties go to 1, since both are city minibuses with a ramp
+    or lift option.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 15.0
+  low: 12.4
+  high: 17.5
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    6.95 m = 15.0 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 iveco-urbanway-12m-bratislava:
 - field: turningCircle
   value: 21.57
@@ -1150,13 +1451,14 @@ iveco-urbanway-12m-bratislava:
       plošiny a možnosťou pokľaknutia vozidla'''
 iveco-urbanway-18m-banska-bystrica:
 - field: turningCircle
-  value: 20.52
+  value: 23.45
   unit: m
-  basis: cited
-  rationale: 'Kerb-to-kerb diameter: outer track turning RADIUS 10,260 mm, doubled. Source is the Czech Iveco sheet for the
-    Urbanway 18 Cursor 9 diesel, the same variant as SAD Zvolen series 1 (2017). Only search snippets were seen because the
-    host is blocked. Related figures from other Iveco 18 m sheets, also search snippets: kerb-to-kerb radius 10,243-10,247
-    mm; wall-to-wall (outer contour) radius 11,703-11,750 mm, which gives about 23.4-23.5 m wall-to-wall.'
+  basis: documented
+  rationale: Wall-to-wall, the catalogue basis. The Czech Iveco sheet for the Urbanway 18 Cursor 9 diesel (the SAD Zvolen
+    series 1 variant, 2017) gives an outer track (kerb-to-kerb) turning RADIUS of 10,260 mm. Other Iveco 18 m sheets give
+    the outer contour (wall-to-wall) radius as 11,703-11,750 mm with kerb-to-kerb 10,243-10,247 mm, so the wall-to-wall diameter
+    is about 23.45 m (23.41-23.50). A geometric conversion of the 10,260 mm radius gives 23.7 m. Search snippets only, because
+    the host is blocked.
   source:
     url: https://www.iveco.com/ivecobus/cz-cz/collections/technical_sheets/Documents/Iveco Bus 2021/Urbanway/URBANWAY_18_C9_DIESEL_2017_CZ.pdf
     title: URBANWAY 18 C9 DIESEL 2017 CZ (footer URBANWAY 18 m CZ, 11/2019)
@@ -1183,14 +1485,14 @@ iveco-urbanway-18m-banska-bystrica:
       priestor pre kočík a invalidný vozík.'''
 karsan-atak-poprad:
 - field: turningCircle
-  value: 12.624
+  value: 16.25
   unit: m
-  basis: cited
-  rationale: 'Kerb-to-kerb: turning RADIUS 6,312 mm (kerb to kerb), doubled. From the 2022 Karsan Atak diesel brochure, which
-    gives a length of 8,315 mm. The SAD Poprad buses (2017-18) are 8,154 mm long but have the same 4,580 mm wheelbase, so
-    they are the earlier body of the same model. A third-party copy of an older Atak spec table, seen only as a search snippet
-    on blocked forum.metrouusor.com, gave kerb-to-kerb radius 6,664 mm and wall-to-wall radius 8,578 mm, which would be 13.33
-    m and 17.16 m diameters.'
+  basis: documented
+  rationale: Converted to wall-to-wall, the catalogue basis (the depot and swept-path model treats the circle as the outer
+    front body corner). The 2022 Karsan Atak diesel brochure gives a kerb-to-kerb turning RADIUS of 6,312 mm (12.624 m diameter).
+    An older Atak spec table (search snippet, forum.metrouusor.com) gives kerb-to-kerb 6,664 mm and wall-to-wall 8,578 mm,
+    a ratio of 1.287; 12.624 m x 1.287 = 16.25 m. A geometric conversion with the 4,580 mm wheelbase and typical overhangs
+    gives 15.5 m. The SAD Poprad buses (8,154 mm) have the same 4,580 mm wheelbase as the 8,315 mm brochure bus.
   source:
     url: https://cdn.karsan.com/Delivery/Public/File/Atak_Diesel_Brochure_EN.pdf
     title: Karsan Atak Diesel brochure (KARSAN ATAK DİZEL 11.02.2022)
@@ -1220,7 +1522,8 @@ karsan-e-jest:
   unit: m
   basis: cited
   rationale: Turning RADIUS 6,993 mm, doubled. Karsan does not say whether it is kerb-to-kerb or wall-to-wall. The UK 88 kWh
-    spec page and the 2026 105 kWh catalogue give the same value.
+    spec page and the 2026 105 kWh catalogue give the same value. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb
+    reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus.
   source:
     url: https://www.karsan.com/en-gb/electric-bus/e-jest/e-jest-specs
     title: Specs - e-JEST | Karsan
@@ -1272,13 +1575,32 @@ karsan-e-jest:
     kind: primary
     checked_via: direct
     note: 'equipment list: ''Outward Swing Passenger Door S'', ''Sliding Passenger Door'', ''Driver Door O'''
+- field: weightEmpty
+  value: 3.31
+  low: 2.56
+  high: 4.52
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily
+    A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m),
+    times this vehicle''s 5.845 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 man-lions-city-12c-presov:
 - field: turningCircle
   value: 21.494
   unit: m
   basis: cited
   rationale: Turning circle 21,494 mm from the same road test of the new Lion's City 12 (wheelbase 6,005 mm, same as the Prešov
-    bus). The test does not say kerb-to-kerb or wall-to-wall. Search snippet only.
+    bus). The test does not say kerb-to-kerb or wall-to-wall. Search snippet only. Taken as wall-to-wall, the catalogue basis;
+    a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus.
   source:
     url: https://www.busnetz.de/files/Bustest_01_2020.pdf
     title: Bustest 01/2020 – MAN Lion's City 12
@@ -1287,6 +1609,63 @@ man-lions-city-12c-presov:
     kind: secondary
     checked_via: search-snippet
     note: 'snippet: ''Wendekreis 21.494 mm'''
+- field: weightEmpty
+  value: 12.22
+  low: 11.01
+  high: 13.4
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean diesel/gas city-bus empty weight per metre of length of 6 catalogue vehicles of the same type
+    (Iveco Urbanway 12M 11.6 t at 12.0 m, Mercedes-Benz Citaro 10.967 t at 12.135 m, Scania Citywide LF 12M 12.82 t at 11.995
+    m, Solaris Urbino 12 hydrogen 13.2 t at 12.0 m, Yutong ZK6126HG 11.7 t at 12.17 m, Yutong ZK6890HG 9.1 t at 8.94 m), times
+    this vehicle''s 12.185 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1,
+    Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda
+    26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 mercedes-benz-citaro-c2-k-poprad:
 - field: turningCircle
   value: 17.284
@@ -1319,6 +1698,25 @@ mercedes-benz-citaro-c2-k-poprad:
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám vyčlenili priestor pre kočík a invalidný vozík. Nakladanie a vykladanie kočíkov a
       vozíkov uľahčili pomocou manuálne ovládanej výklopnej plošiny.'''
+- field: weightEmpty
+  value: 10.67
+  low: 9.61
+  high: 11.7
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean diesel/gas city-bus empty weight per metre of length of 6 catalogue vehicles of the same type
+    (Iveco Urbanway 12M 11.6 t at 12.0 m, Mercedes-Benz Citaro 10.967 t at 12.135 m, Scania Citywide LF 12M 12.82 t at 11.995
+    m, Solaris Urbino 12 hydrogen 13.2 t at 12.0 m, Yutong ZK6126HG 11.7 t at 12.17 m, Yutong ZK6890HG 9.1 t at 8.94 m), times
+    this vehicle''s 10.633 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 mercedes-benz-citaro-c2-poprad:
 - field: turningCircle
   value: 22.97
@@ -1362,6 +1760,29 @@ otokar-e-kent-c-12:
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám je vyčlenený priestor pre kočík, bicykel a invalidný vozík. Nakladanie a vykladanie
       invalidných vozíkov uľahčuje manuálne ovládaná výklopná plošina'''
+- field: turningCircle
+  value: 21.8
+  low: 19.3
+  high: 24.4
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    12.13 m = 21.8 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 otokar-kent-c-18-75:
 - field: wheelchairSpaces
   value: 1
@@ -1376,6 +1797,25 @@ otokar-kent-c-18-75:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám je vyčlenený priestor pre kočík, invalidný vozík a bicykel s upevňovacími prvkami.'''
+- field: turningCircle
+  value: 22.96
+  low: 21.5
+  high: 24.3
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: mean wall-to-wall turning circle of articulated buses and trolleybuses of 7 catalogue vehicles of
+    the same type (Mercedes-Benz CapaCity 22.926, Van Hool ExquiCity 24 24.3, Iveco Urbanway 18M 23.45, Solaris Urbino 18
+    22.95, Yutong ZK6186HG 21.5, Škoda 27 Tr Solaris 22.8, Solaris Trollino 24 22.796); the range is the lowest and highest
+    of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 solaris-urbino-12-hydrogen:
 - field: weightEmpty
   value: 13.2
@@ -1404,15 +1844,38 @@ solaris-urbino-12-hydrogen:
     kind: secondary
     checked_via: direct
     note: 'quote: ''Oproti druhým dverám je vyčlenený priestor pre kočík, invalidný vozík a bicykel.'''
+- field: turningCircle
+  value: 21.6
+  low: 19.1
+  high: 24.2
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 solaris-urbino-18-gen4:
 - field: turningCircle
   value: 22.95
   unit: m
-  basis: cited
-  rationale: From the electric sibling with the same body and wheelbases. The Solaris Urbino 18 electric (4th generation) sheet gives 'Turning radius Min. 11,475 mm',
-    doubled to 22.95 m; the basis is not stated but it is probably the outer envelope. It has the same 18,000 mm length, 5,900/6,000
-    mm wheelbases, 2,700/3,400 mm overhangs and 320 mm entrance height as the DPB diesel (wheelbases 5,900 and 6,000 mm per
-    imhd.sk). No diesel sheet was found.
+  basis: documented
+  rationale: From the electric sibling with the same body and wheelbases. The Solaris Urbino 18 electric (4th generation)
+    sheet gives 'Turning radius Min. 11,475 mm', doubled to 22.95 m; the basis is not stated but it is probably the outer
+    envelope. It has the same 18,000 mm length, 5,900/6,000 mm wheelbases, 2,700/3,400 mm overhangs and 320 mm entrance height
+    as the DPB diesel (wheelbases 5,900 and 6,000 mm per imhd.sk). No diesel sheet was found.
   source:
     url: https://www.solarisbus.com/public/assets/content/pojazdy/2024/Solaris_Urbiono_18_electric_omnibusspiegel.pdf
     title: Solaris Urbino 18 electric – technical data (Omnibusspiegel 2024)
@@ -1464,6 +1927,29 @@ sor-ns-12-electric:
     checked_via: direct
     note: 'quote: ''pri druhých dverách osadili manuálnu výklopnú plošinu pre cestujúcich na vozíku. Priestor pre detský kočík
       a invalidný vozík vyčlenili oproti druhým dverám.'''
+- field: turningCircle
+  value: 21.6
+  low: 19.1
+  high: 24.2
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 alexander-dennis-enviro500ev-hong-kong:
 - field: wheelchairSpaces
   value: 2
@@ -1514,13 +2000,55 @@ alexander-dennis-enviro500ev-hong-kong:
     note: 'snippet: ''K2489-23E | Selective | Procurement of 35 Double-decker Electric Buses | Alexander Dennis (Asia Pacific)
       Limited | HK$184,318,173 | 4 Sep 2023''. Scope from https://www.mtr.com.hk/en/corporate/tenders/K2489-23E.html (snippet).
       mtr.com.hk blocked by proxy.'
+- field: weightEmpty
+  value: 15.4
+  low: 12.35
+  high: 18.0
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric single-deck city-bus empty weight per metre of length of 4 catalogue vehicles
+    of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric
+    12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 12.0 m; the range is the lowest and highest of
+    them. No double-decker in the catalogue has a published weight, so the single-deck figure is raised by 15 % (range up
+    to 30 %) for the upper deck.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 byd-k8-japan:
 - field: turningCircle
-  value: 16.6
+  value: 20.0
   unit: m
-  basis: cited
-  rationale: Published minimum turning radius 8.3 m, doubled to 16.6 m diameter. Japanese 最小回転半径 is normally measured at the
-    outer front wheel track (close to kerb-to-kerb), not wall-to-wall. Snippet only.
+  basis: documented
+  rationale: 'Converted to wall-to-wall, the catalogue basis. BYD publishes a minimum turning radius of 8.3 m; the Japanese
+    figure is measured at the outer front wheel track (kerb-to-kerb), 16.6 m as a diameter. Working: wheelbase about 5.36
+    m and front overhang 2.3 m (typical proportions for a 10.5 m bus), outer tyre track 2.35 m, body width 2.5 m; rear-axle
+    centre radius = sqrt(8.3^2 - 5.36^2) - 1.18 = 5.17 m; outer front corner radius = sqrt((5.17 + 1.25)^2 + (5.36 + 2.3)^2)
+    = 10.0 m, so 20.0 m. Snippet only.'
   source:
     url: https://www.electrive.com/2026/05/13/byd-puts-500th-electric-bus-on-japanese-roads/
     title: BYD puts 500th electric bus on Japanese roads
@@ -1548,6 +2076,60 @@ byd-k8-japan:
     kind: primary
     checked_via: search-snippet
     note: 'snippet: ''希望小売価格は 3,850 万円（税抜）に設定、2025 年までの 5 年間で 2,000 台の販売を計画しています。'' (byd.co.jp blocked by proxy)'
+- field: weightEmpty
+  value: 11.71
+  low: 10.81
+  high: 12.11
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0
+    m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 10.5 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: doorsPerSide
+  value: 2
+  low: 2
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common door count of city buses under 11 m among 2 catalogue vehicles of the same type (Mercedes-Benz
+    Citaro K 2, Yutong ZK6890HG 2); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 byd-k9-gemilang-singapore:
 - field: costRecords
   value:
@@ -1567,11 +2149,71 @@ byd-k9-gemilang-singapore:
     checked_via: direct
     note: 'quote: ''BYD (Singapore) Pte. Ltd. ... 20 ... BYD K9 ... S$17,246,317.00'' ; landtransportguru.net/byd-k9-gemilang/:
       ''S$17.25 million (inclusive of charging infrastructure)'''
+- field: weightEmpty
+  value: 13.39
+  low: 12.35
+  high: 13.84
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0
+    m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 12.0 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 21.6
+  low: 19.1
+  high: 24.2
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 iveco-crossway-le-line-12m-arriva-bratislava:
 - field: weightEmpty
   value: 11.35
   unit: t
-  basis: cited
+  basis: documented
   rationale: 'Sibling batch: Iveco Crossway LE 12 Line, built 2021-22, 235 kW (same spec/year as Arriva BA 8701-8780), listed
     on imhd.sk Hlohovec page. The Bratislava page has no weight.'
   source:
@@ -1644,6 +2286,23 @@ iveco-evadys-12m:
     kind: primary
     checked_via: search-snippet
     note: 'snippet: wall-to-wall turning radius 10,770 mm; kerb-to-kerb 8,990 mm'
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place
+    with a lift is the usual EU option for intercity coaches; the range allows none.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 setra-s-531-dt:
 - field: floorHeight
   value: 370
@@ -1671,6 +2330,42 @@ setra-s-531-dt:
     kind: primary
     checked_via: direct
     note: 'quote: ''Anzahl Türen 2'' ; ''Türlage (A oder B) A'' ; ''Außenschwenktür (AST) ●'''
+- field: weightEmpty
+  value: 16.87
+  low: 13.19
+  high: 20.32
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean single-deck coach empty weight per metre of length of 4 catalogue vehicles of the same type (Iveco
+    Crossway LE Line 12M 11.35 t at 12.05 m, Iveco Evadys 13.2 t at 12.097 m, Yutong IC12E 13.2 t at 12.66 m, Yutong ZK6122H9
+    13.4 t at 12.0 m), times this vehicle''s 14.0 m; the range is the lowest and highest of them. No double-deck coach in
+    the catalogue has a published weight, so the single-deck figure is raised by 15 % (range up to 30 %) for the upper deck.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place
+    with a lift is the usual EU option for intercity coaches; the range allows none.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 yutong-t15e:
 - field: power
   value: 250
@@ -1691,7 +2386,8 @@ yutong-t15e:
   value: 21
   unit: m
   basis: cited
-  rationale: Minimum turning diameter <= 21 m (diameter given directly; kerb/wall basis not stated).
+  rationale: Minimum turning diameter <= 21 m (diameter given directly; kerb/wall basis not stated). Taken as wall-to-wall,
+    the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus.
   source:
     url: https://en.yutong.com/products/T15E-param.shtml
     title: Yutong T15E technical parameters
@@ -1714,6 +2410,58 @@ yutong-t15e:
     kind: primary
     checked_via: direct
     note: Door positions read from the product photos.
+- field: weightEmpty
+  value: 15.67
+  low: 14.08
+  high: 16.69
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean coach empty weight per metre of length of 4 catalogue vehicles of the same type (Iveco Crossway
+    LE Line 12M 11.35 t at 12.05 m, Iveco Evadys 13.2 t at 12.097 m, Yutong IC12E 13.2 t at 12.66 m, Yutong ZK6122H9 13.4
+    t at 12.0 m), times this vehicle''s 14.95 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 345
+  low: 320
+  high: 370
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco
+    Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place
+    with a lift is the usual EU option for intercity coaches; the range allows none.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 irizar-ie-tram-12-aixpress:
 - field: wheelchairSpaces
   value: 1
@@ -1732,11 +2480,29 @@ irizar-ie-tram-12-aixpress:
     kind: primary
     checked_via: direct
     note: 'quote: ''Seating for 22 (1 PRM, 4 priority seats and 1 space for a pram)'''
+- field: weightEmpty
+  value: 13.57
+  low: 12.51
+  high: 14.03
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0
+    m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 12.16 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 mercedes-benz-capacity:
 - field: turningCircle
   value: 22.926
   unit: m
-  basis: cited
+  basis: documented
   rationale: 'Mercedes-Benz Bus Austria CapaCity fact page: ''Wendekreis [mm] 22 926'' (with ''Wendekreis BOKraft [mm] 25
     000'' as the legal limit). This is the current CapaCity (19.725 m, based on Citaro C2, from 2014), a sibling or successor
     of the 19.54 m first-generation O 530 GL bought by Bratislava. The page does not say whether this is kerb-to-kerb or wall-to-wall.
@@ -1806,7 +2572,7 @@ skoda-27-tra-solaris:
 - field: weightEmpty
   value: 18.31
   unit: t
-  basis: cited
+  basis: documented
   rationale: Sibling fleet. Prešov's Škoda 27 TrA0 Solaris (2023–24, New Urbino 18 body, 250 kW, 2× Škoda TBS 5.1-17 traction
     batteries, 51 kWh, 12 km range) is the same generation and configuration as Bratislava's 27 TrA, which also has a 12 km
     range. imhd.sk gives no weight for the Bratislava batch. For comparison, the Škoda 2023 product sheet for the 27Tr without
@@ -1921,7 +2687,7 @@ sor-tns-12:
 - field: turningCircle
   value: 21.8
   unit: m
-  basis: cited
+  basis: documented
   rationale: Sibling body. SOR's NS 12 CNG brochure (the same NS 12 body family, with the same 5 900 mm wheelbase as the TNS
     12 per imhd.sk) gives an 'Obrysový poloměr zatáčení 10,9 m' (outer contour turning radius). Doubled, this is a 21.8 m
     diameter, on an outer-contour (wall-to-wall) basis. No TNS 12 datasheet exists on sor.cz, and the NS 12 electric sheet
@@ -1968,7 +2734,8 @@ yutong-zk6186hg:
   value: 21.5
   unit: m
   basis: cited
-  rationale: Minimum turning diameter, given as at most 21.5 m; kerb or wall basis not stated.
+  rationale: Minimum turning diameter, given as at most 21.5 m; kerb or wall basis not stated. Taken as wall-to-wall, the
+    catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus.
   source:
     url: https://en.yutong.com/af-res/res/2025/5/9/product/cpzl/1920795049642299392.pdf
     title: ZK6186HG Premium Low-Entry BRT Bus (October 2024 edition)
@@ -2033,6 +2800,25 @@ yutong-zk6186hg:
     kind: primary
     checked_via: direct
     note: No floor or entrance height in the brochure; ECAS air suspension listed.
+- field: weightEmpty
+  value: 17.32
+  low: 16.86
+  high: 18.27
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at
+    18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle''s 18.17 m; the range is the lowest and highest of
+    them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
 yutong-zk6122h9:
 - field: power
   value: 243
@@ -2079,3 +2865,551 @@ yutong-zk6122h9:
     kind: secondary
     checked_via: direct
     note: No step or floor height in the type-approval entry.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place
+    with a lift is the usual EU option for intercity coaches; the range allows none.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 21.33
+  low: 21
+  high: 21.54
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: mean wall-to-wall turning circle of coaches of 3 catalogue vehicles of the same type (Iveco Crossway
+    LE Line 12M 21.44, Iveco Evadys 21.54, Yutong T15E 21); the range is the lowest and highest of them. The Yutong IC12E
+    (19 m, basis not stated) is left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+solaris-urbino-12-electric-stoag:
+- field: weightEmpty
+  value: 13.39
+  low: 12.35
+  high: 13.84
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0
+    m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 12.0 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: doorsPerSide
+  value: 3
+  low: 1
+  high: 4
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common door count of 12 m city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 3, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 3, MAN Lion''s City 12 3, Mercedes-Benz Citaro 3, Otokar e-Kent
+    C 12 3, Scania Citywide LF 12M 3, Solaris Urbino 12 hydrogen 3, SOR NS 12 Electric 3, Yutong E12 2, Yutong ZK6126HG 2,
+    Škoda 26 Tr Solaris 3, Škoda 30 Tr SOR 4, SOR TNS 12 3); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1,
+    Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda
+    26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 21.6
+  low: 19.1
+  high: 24.2
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+man-lions-city-18-magdeburg:
+- field: weightEmpty
+  value: 17.2
+  low: 16.74
+  high: 18.14
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same
+    type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at
+    18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle''s 18.04 m; the range is the lowest and highest of
+    them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 323
+  low: 320
+  high: 330
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 320, Van Hool
+    ExquiCity 24 330, Iveco Urbanway 18M 320, Otokar Kent C 18,75 330, Solaris Urbino 18 320, Škoda 27 Tr Solaris 320, Solaris
+    Trollino 24 320); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in articulated buses and trolleybuses among 7 catalogue vehicles of
+    the same type (Mercedes-Benz CapaCity 1, Iveco Urbanway 18M 1, Otokar Kent C 18,75 1, Solaris Urbino 18 1, Yutong ZK6186HG
+    1, Škoda 27 Tr Solaris 1, Solaris Trollino 24 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 22.96
+  low: 21.5
+  high: 24.3
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: mean wall-to-wall turning circle of articulated buses and trolleybuses of 7 catalogue vehicles of
+    the same type (Mercedes-Benz CapaCity 22.926, Van Hool ExquiCity 24 24.3, Iveco Urbanway 18M 23.45, Solaris Urbino 18
+    22.95, Yutong ZK6186HG 21.5, Škoda 27 Tr Solaris 22.8, Solaris Trollino 24 22.796); the range is the lowest and highest
+    of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+yutong-u12dd:
+- field: weightEmpty
+  value: 15.37
+  low: 12.33
+  high: 17.97
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean battery-electric single-deck city-bus empty weight per metre of length of 4 catalogue vehicles
+    of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric
+    12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle''s 11.98 m; the range is the lowest and highest
+    of them. No double-decker in the catalogue has a published weight, so the single-deck figure is raised by 15 % (range
+    up to 30 %) for the upper deck.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 329
+  low: 320
+  high: 360
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway
+    12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania
+    Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR
+    360, SOR TNS 12 340); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: doorsPerSide
+  value: 2
+  low: 2
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common door count of double-deckers among 1 catalogue vehicles of the same type (Alexander Dennis
+    Enviro500EV 2); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: power
+  value: 254
+  low: 160
+  high: 350
+  unit: kW
+  basis: educated-guess
+  rationale: 'Estimate: mean power of battery-electric city buses (the Enviro500EV is the only double-decker) of 9 catalogue
+    vehicles of the same type (Alexander Dennis Enviro500EV 310, Irizar ie tram 185, BYD K8 200, BYD K9 300, Higer Azure 12
+    350, Mercedes-Benz eCitaro 250, Otokar e-Kent C 12 310, Solaris Urbino 12 electric 220, SOR NS 12 Electric 160); the range
+    is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 2
+  low: 2
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in double-deckers among 1 catalogue vehicles of the same type (Alexander
+    Dennis Enviro500EV 2); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+king-long-xmq6127:
+- field: weightEmpty
+  value: 12.58
+  low: 11.3
+  high: 13.4
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate: mean coach empty weight per metre of length of 4 catalogue vehicles of the same type (Iveco Crossway
+    LE Line 12M 11.35 t at 12.05 m, Iveco Evadys 13.2 t at 12.097 m, Yutong IC12E 13.2 t at 12.66 m, Yutong ZK6122H9 13.4
+    t at 12.0 m), times this vehicle''s 12.0 m; the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: floorHeight
+  value: 345
+  low: 320
+  high: 370
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco
+    Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: doorsPerSide
+  value: 2
+  low: 1
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common door count of coaches among 5 catalogue vehicles of the same type (Iveco Crossway LE Line
+    12M 2, Iveco Evadys 2, Yutong IC12E 2, Yutong T15E 2, Yutong ZK6122H9 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: power
+  value: 257
+  low: 235
+  high: 294
+  unit: kW
+  basis: educated-guess
+  rationale: 'Estimate: mean power of diesel coaches of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M
+    235, Iveco Evadys 294, Yutong ZK6122H9 243); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place
+    with a lift is the usual EU option for intercity coaches; the range allows none.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 21.33
+  low: 21
+  high: 21.54
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: mean wall-to-wall turning circle of coaches of 3 catalogue vehicles of the same type (Iveco Crossway
+    LE Line 12M 21.44, Iveco Evadys 21.54, Yutong T15E 21); the range is the lowest and highest of them. The Yutong IC12E
+    (19 m, basis not stated) is left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+mercedes-benz-sprinter-416-cdi-minibus:
+- field: floorHeight
+  value: 298
+  low: 270
+  high: 325
+  unit: mm
+  basis: educated-guess
+  rationale: 'Estimate: mean entrance height of 2 catalogue vehicles of the same type (Karsan Atak 325, Karsan e-JEST 270);
+    the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 0
+  high: 1
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in minibuses among 2 catalogue vehicles of the same type (Karsan Atak
+    1, Karsan e-JEST 0); the range is the lowest and highest of them. Ties go to 1, since both are city minibuses with a ramp
+    or lift option.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 14.5
+  low: 12.0
+  high: 17.1
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    6.59 m = 14.5 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+mercedes-benz-ecitaro-zvb:
+- field: doorsPerSide
+  value: 3
+  low: 1
+  high: 4
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common door count of 12 m city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 3, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 3, MAN Lion''s City 12 3, Mercedes-Benz Citaro 3, Otokar e-Kent
+    C 12 3, Scania Citywide LF 12M 3, Solaris Urbino 12 hydrogen 3, SOR NS 12 Electric 3, Yutong E12 2, Yutong ZK6126HG 2,
+    Škoda 26 Tr Solaris 3, Škoda 30 Tr SOR 4, SOR TNS 12 3); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1,
+    Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda
+    26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+scania-citywide-lf-12-cng-zvolen:
+- field: wheelchairSpaces
+  value: 1
+  low: 1
+  high: 2
+  unit: count
+  basis: educated-guess
+  rationale: 'Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie
+    tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1,
+    Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda
+    26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.
+- field: turningCircle
+  value: 21.6
+  low: 19.1
+  high: 24.2
+  unit: m
+  basis: educated-guess
+  rationale: 'Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses,
+    minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure
+    12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845
+    m, MAN Lion''s City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m
+    at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m,
+    Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x
+    11.995 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m,
+    basis not stated) are left out.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the same
+      type; the peers and working are in each value's rationale.

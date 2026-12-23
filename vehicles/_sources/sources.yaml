@@ -786,6 +786,17 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the
+  title: Estimates from same-type vehicles in the catalogue
+  publisher: MobSimLab project owner
+  url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: secondary
+  note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of the
+    same type; the peers and working are in each value's rationale.
 - id: mobsimlab-project-ow-estimates-supplied-by-the-project-owner
   title: Estimates supplied by the project owner
   publisher: MobSimLab project owner

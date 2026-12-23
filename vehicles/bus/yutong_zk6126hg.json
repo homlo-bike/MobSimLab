@@ -93,7 +93,7 @@
     "sources": [
       "yutong-bus-co-ltd-zk6126hg-specifications-november-2025-ed"
     ],
-    "rationale": "Minimum turning diameter; the sheet does not say kerb-to-kerb or wall-to-wall."
+    "rationale": "Minimum turning diameter; the sheet does not say kerb-to-kerb or wall-to-wall. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
   },
   "doorsPerSide": {
     "value": 2,

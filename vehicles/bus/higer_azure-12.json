@@ -39,6 +39,20 @@
       "higer-ireland-azure-12"
     ]
   },
+  "weightEmpty": {
+    "value": 13.39,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 12.0 m; the range is the lowest and highest of them.",
+    "low": 12.35,
+    "central": 13.39,
+    "high": 13.84,
+    "distribution": "triangular"
+  },
   "weightLoaded": {
     "value": 19.5,
     "unit": "t",
@@ -47,6 +61,20 @@
     "sources": [
       "epd-international-hi-azure12-electric-bus-epd-ies-0025966"
     ]
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {

@@ -90,6 +90,20 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 22.96,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean wall-to-wall turning circle of articulated buses and trolleybuses of 7 catalogue vehicles of the same type (Mercedes-Benz CapaCity 22.926, Van Hool ExquiCity 24 24.3, Iveco Urbanway 18M 23.45, Solaris Urbino 18 22.95, Yutong ZK6186HG 21.5, Škoda 27 Tr Solaris 22.8, Solaris Trollino 24 22.796); the range is the lowest and highest of them.",
+    "low": 21.5,
+    "central": 22.96,
+    "high": 24.3,
+    "distribution": "triangular"
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",

@@ -147,6 +147,20 @@
       "imhd-sk-iveco-evadys-vehicle-type-description"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",

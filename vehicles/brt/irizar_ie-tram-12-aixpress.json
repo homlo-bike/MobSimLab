@@ -42,6 +42,20 @@
       "irizar-e-mobility-irizar-ie-tram-12-m-ficha-tecnica"
     ]
   },
+  "weightEmpty": {
+    "value": 13.57,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 12.16 m; the range is the lowest and highest of them.",
+    "low": 12.51,
+    "central": 13.57,
+    "high": 14.03,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 320,
     "unit": "mm",

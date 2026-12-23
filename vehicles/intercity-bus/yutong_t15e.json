@@ -39,6 +39,20 @@
       "yutong-yutong-t15e-technical-parameters"
     ]
   },
+  "weightEmpty": {
+    "value": 15.67,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean coach empty weight per metre of length of 4 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 11.35 t at 12.05 m, Iveco Evadys 13.2 t at 12.097 m, Yutong IC12E 13.2 t at 12.66 m, Yutong ZK6122H9 13.4 t at 12.0 m), times this vehicle's 14.95 m; the range is the lowest and highest of them.",
+    "low": 14.08,
+    "central": 15.67,
+    "high": 16.69,
+    "distribution": "triangular"
+  },
   "weightLoaded": {
     "value": 25.5,
     "unit": "t",
@@ -47,6 +61,20 @@
     "sources": [
       "yutong-yutong-t15e-technical-parameters"
     ]
+  },
+  "floorHeight": {
+    "value": 345,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 345,
+    "high": 370,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -76,7 +104,7 @@
     "sources": [
       "yutong-bus-co-yutong-t15e-technical-parameters"
     ],
-    "rationale": "Minimum turning diameter <= 21 m (diameter given directly; kerb/wall basis not stated)."
+    "rationale": "Minimum turning diameter <= 21 m (diameter given directly; kerb/wall basis not stated). Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
   },
   "doorsPerSide": {
     "value": 2,
@@ -129,6 +157,20 @@
     "sources": [
       "yutong-yutong-t15e-technical-parameters"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 100,

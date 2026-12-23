@@ -85,7 +85,7 @@
     "value": 21.8,
     "unit": "m",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "sor-libchavy-spol-s-sor-ns-12-cng-katalogovy-list"
     ],

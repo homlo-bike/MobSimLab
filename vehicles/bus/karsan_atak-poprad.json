@@ -82,14 +82,14 @@
     }
   },
   "turningCircle": {
-    "value": 12.624,
+    "value": 16.25,
     "unit": "m",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "karsan-karsan-atak-diesel-brochure-karsan-atak"
     ],
-    "rationale": "Kerb-to-kerb: turning RADIUS 6,312 mm (kerb to kerb), doubled. From the 2022 Karsan Atak diesel brochure, which gives a length of 8,315 mm. The SAD Poprad buses (2017-18) are 8,154 mm long but have the same 4,580 mm wheelbase, so they are the earlier body of the same model. A third-party copy of an older Atak spec table, seen only as a search snippet on blocked forum.metrouusor.com, gave kerb-to-kerb radius 6,664 mm and wall-to-wall radius 8,578 mm, which would be 13.33 m and 17.16 m diameters."
+    "rationale": "Converted to wall-to-wall, the catalogue basis (the depot and swept-path model treats the circle as the outer front body corner). The 2022 Karsan Atak diesel brochure gives a kerb-to-kerb turning RADIUS of 6,312 mm (12.624 m diameter). An older Atak spec table (search snippet, forum.metrouusor.com) gives kerb-to-kerb 6,664 mm and wall-to-wall 8,578 mm, a ratio of 1.287; 12.624 m x 1.287 = 16.25 m. A geometric conversion with the 4,580 mm wheelbase and typical overhangs gives 15.5 m. The SAD Poprad buses (8,154 mm) have the same 4,580 mm wheelbase as the 8,315 mm brochure bus."
   },
   "doorsPerSide": {
     "value": 2,

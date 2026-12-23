@@ -47,7 +47,7 @@
     "value": 18.31,
     "unit": "t",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "imhd-sk-skoda-27-tr-solaris-imhd-sk-presov"
     ],

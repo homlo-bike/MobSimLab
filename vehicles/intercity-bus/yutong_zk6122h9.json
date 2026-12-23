@@ -93,6 +93,20 @@
       "rationale": "Not attributed to one source in the import; see notes."
     }
   },
+  "turningCircle": {
+    "value": 21.33,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean wall-to-wall turning circle of coaches of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 21.44, Iveco Evadys 21.54, Yutong T15E 21); the range is the lowest and highest of them. The Yutong IC12E (19 m, basis not stated) is left out.",
+    "low": 21,
+    "central": 21.33,
+    "high": 21.54,
+    "distribution": "triangular"
+  },
   "doorsPerSide": {
     "value": 1,
     "unit": "count",
@@ -144,6 +158,20 @@
     "sources": [
       "auto-che-com-yutong-zk6122h9-bus-240"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 125,

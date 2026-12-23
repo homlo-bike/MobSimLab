@@ -42,11 +42,25 @@
       "yutong-yutong-v6-brochure-2025-en"
     ]
   },
+  "weightEmpty": {
+    "value": 3.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m), times this vehicle's 5.99 m; the range is the lowest and highest of them.",
+    "low": 2.63,
+    "central": 3.4,
+    "high": 4.63,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 440,
     "unit": "mm",
-    "assumed": false,
-    "basis": "documented",
+    "assumed": true,
+    "basis": "educated-guess",
     "sources": [
       "yutong-yutong-v6-brochure-2025-en"
     ],
@@ -88,7 +102,7 @@
     "sources": [
       "yutong-yutong-v6-brochure-2025-en"
     ],
-    "rationale": "The brochure labels the figure \"Turning Radius (m) ≤14\". For a van with a 3850 mm wheelbase that can only be the diameter (a 14 m radius would be a 28 m circle, more than an 18 m articulated bus), so it is read as a turning-circle diameter of at most 14 m."
+    "rationale": "The brochure labels the figure \"Turning Radius (m) ≤14\". For a van with a 3850 mm wheelbase that can only be the diameter (a 14 m radius would be a 28 m circle, more than an 18 m articulated bus), so it is read as a turning-circle diameter of at most 14 m. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
   },
   "doorsPerSide": {
     "value": 1,
@@ -136,6 +150,20 @@
     "low": 0.0,
     "central": 0.0,
     "high": 0.0,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in minibuses among 2 catalogue vehicles of the same type (Karsan Atak 1, Karsan e-JEST 0); the range is the lowest and highest of them. Taken as 0: the V6 is a 14-seat van with a high floor and no ramp in the brochure.",
+    "low": 0,
+    "central": 0,
+    "high": 1,
     "distribution": "triangular"
   },
   "topSpeed": {

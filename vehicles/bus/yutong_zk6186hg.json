@@ -39,6 +39,20 @@
       "yutong-zk6186hg-premium-low-entry-brt"
     ]
   },
+  "weightEmpty": {
+    "value": 17.32,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean combustion articulated-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz CapaCity 18.548 t at 19.54 m, Iveco Urbanway 18M 18.01 t at 17.91 m, Otokar Kent C 18,75 17.45 t at 18.75 m, Solaris Urbino 18 16.699 t at 18.0 m), times this vehicle's 18.17 m; the range is the lowest and highest of them.",
+    "low": 16.86,
+    "central": 17.32,
+    "high": 18.27,
+    "distribution": "triangular"
+  },
   "weightLoaded": {
     "value": 27.5,
     "unit": "t",
@@ -91,7 +105,7 @@
     "sources": [
       "yutong-bus-co-ltd-zk6186hg-premium-low-entry-brt-bus-octob"
     ],
-    "rationale": "Minimum turning diameter, given as at most 21.5 m; kerb or wall basis not stated."
+    "rationale": "Minimum turning diameter, given as at most 21.5 m; kerb or wall basis not stated. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
   },
   "doorsPerSide": {
     "value": 3,

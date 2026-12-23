@@ -94,7 +94,7 @@
     "value": 22.95,
     "unit": "m",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "solaris-bus-coach-solaris-urbino-18-electric-technical-dat"
     ],

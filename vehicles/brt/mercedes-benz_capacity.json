@@ -85,7 +85,7 @@
     "value": 22.926,
     "unit": "m",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "daimler-buses-merced-capacity-capacity-l-technische-daten"
     ],

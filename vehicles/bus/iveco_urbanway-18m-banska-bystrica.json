@@ -83,14 +83,14 @@
     }
   },
   "turningCircle": {
-    "value": 20.52,
+    "value": 23.45,
     "unit": "m",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "iveco-bus-urbanway-18-c9-diesel-2017-cz-footer-urb"
     ],
-    "rationale": "Kerb-to-kerb diameter: outer track turning RADIUS 10,260 mm, doubled. Source is the Czech Iveco sheet for the Urbanway 18 Cursor 9 diesel, the same variant as SAD Zvolen series 1 (2017). Only search snippets were seen because the host is blocked. Related figures from other Iveco 18 m sheets, also search snippets: kerb-to-kerb radius 10,243-10,247 mm; wall-to-wall (outer contour) radius 11,703-11,750 mm, which gives about 23.4-23.5 m wall-to-wall."
+    "rationale": "Wall-to-wall, the catalogue basis. The Czech Iveco sheet for the Urbanway 18 Cursor 9 diesel (the SAD Zvolen series 1 variant, 2017) gives an outer track (kerb-to-kerb) turning RADIUS of 10,260 mm. Other Iveco 18 m sheets give the outer contour (wall-to-wall) radius as 11,703-11,750 mm with kerb-to-kerb 10,243-10,247 mm, so the wall-to-wall diameter is about 23.45 m (23.41-23.50). A geometric conversion of the 10,260 mm radius gives 23.7 m. Search snippets only, because the host is blocked."
   },
   "doorsPerSide": {
     "value": 4,

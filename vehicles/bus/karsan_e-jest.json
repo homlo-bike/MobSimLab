@@ -39,6 +39,20 @@
       "karsan-otomotiv-e-jest-specs"
     ]
   },
+  "weightEmpty": {
+    "value": 3.31,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m), times this vehicle's 5.845 m; the range is the lowest and highest of them.",
+    "low": 2.56,
+    "central": 3.31,
+    "high": 4.52,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 270,
     "unit": "mm",
@@ -92,7 +106,7 @@
     "sources": [
       "karsan-otomotiv-e-jest-specs"
     ],
-    "rationale": "Turning RADIUS 6,993 mm, doubled. Karsan does not say whether it is kerb-to-kerb or wall-to-wall. The UK 88 kWh spec page and the 2026 105 kWh catalogue give the same value."
+    "rationale": "Turning RADIUS 6,993 mm, doubled. Karsan does not say whether it is kerb-to-kerb or wall-to-wall. The UK 88 kWh spec page and the 2026 105 kWh catalogue give the same value. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
   },
   "doorsPerSide": {
     "value": 1,

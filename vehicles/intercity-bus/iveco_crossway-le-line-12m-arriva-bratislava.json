@@ -47,7 +47,7 @@
     "value": 11.35,
     "unit": "t",
     "assumed": false,
-    "basis": "cited",
+    "basis": "documented",
     "sources": [
       "imhd-sk-vehicles-iveco-crossway-le-12m-hlohovec"
     ],

@@ -554,7 +554,12 @@ def apply_additions(rec: dict[str, Any], adds: list[dict[str, Any]], reg: Regist
             note=a["source"].get("note", "Looked up for the catalogue import, 2026-10-27."),
         )
         if a["field"] == "costRecords":
-            # A published price: appended to the imported ones, in the costRecords shape.
+            # A published price: appended to the imported ones, in the costRecords shape. A price has no
+            # basis, range or rationale of its own (its note says what it covers), so refuse them rather
+            # than drop them.
+            extra = {"basis", "rationale", "low", "high", "unit"} & a.keys()
+            if extra:
+                raise ValueError(f"costRecords addition has {sorted(extra)}; put them in value.note")
             rec.setdefault("costRecords", []).append({**a["value"], "sources": [sid]})
             continue
         q = quantity(a["value"], a.get("unit"), a.get("basis", "cited"), [sid], a.get("rationale"))
