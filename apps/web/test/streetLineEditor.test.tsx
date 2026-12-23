@@ -361,13 +361,18 @@ describe("Street line editor", () => {
     expect(screen.getByText("Via point 4")).toBeTruthy();
   });
 
-  it("adds a stop, named like a via point made a stop, where the planner clicks with Add stop", async () => {
+  it("adds a stop where the planner clicks with Add stop, the line's first and last stops its end stops", async () => {
     const { engine, handlers } = await opened();
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
     // A new line opens with Add stop in hand.
     act(() => handlers.get("click")!({ lngLat: { lng: 7.415, lat: 43.733 }, point: { x: 10, y: 10 } }));
     expect(engine.insertPoint).toHaveBeenCalledWith(3, [7.415, 43.733], "via");
-    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "stop"));
+    // Added after the line's last stop: the line's first and last stops are its end stops.
+    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "end_stop"));
+    // One more: it is the new last end stop, and the one it passed a plain stop.
+    act(() => handlers.get("click")!({ lngLat: { lng: 7.416, lat: 43.733 }, point: { x: 20, y: 10 } }));
+    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(5, "end_stop"));
+    expect(engine.setKind).toHaveBeenCalledWith(4, "stop");
   });
 
   it("pulls a via point out of the line, but not when a point's marker is dragged", async () => {

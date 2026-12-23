@@ -586,7 +586,16 @@ export function StreetLineEditor({
     groupingM: rules?.grouping_distance_m,
     setNote,
   });
-  toStop.current = (id) => setKind(id, "stop");
+  // Add stop: the line's first and last stops are its end stops. A stop added at an end becomes an end stop, and the
+  // end stop it passes (not the line's other end) becomes a plain stop.
+  toStop.current = (id) => {
+    const stops = latest.current.view.points.filter((p) => p.kind !== "via" || p.id === id);
+    const at = stops.findIndex((p) => p.id === id);
+    const end = at === 0 || at === stops.length - 1;
+    setKind(id, end ? "end_stop" : "stop");
+    const passed = !end || stops.length < 3 ? undefined : at === 0 ? stops[1] : stops[stops.length - 2];
+    if (passed?.kind === "end_stop") setKind(passed.id, "stop");
+  };
 
   const settings = (p: VehicleProfile, r: RoutingRules) => {
     setProfile(p);
