@@ -50,6 +50,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
+import { useReportChecks } from "../../shell/checks";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
 import {
   calendarFrom,
@@ -211,6 +212,11 @@ export function SimLabTest({
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cannotRun, setCannotRun] = useState<string[]>([]);
+  // The drawing's errors when it refused to run: listed here and put in the Checks list, which has the railway's
+  // only once the railway tool has run in the page (it said "0 errors" while this refused, SIM-1).
+  const [drawnErrors, setDrawnErrors] = useState<string[]>([]);
+  const reportChecks = useReportChecks();
+  const engineText = useEngineText();
   const iso = today.toISOString().slice(0, 10);
   const plan = useCalendarPlan({
     railway,
@@ -373,12 +379,24 @@ export function SimLabTest({
     if (!api || !hasLines) return;
     setError(null);
     setCannotRun([]);
+    setDrawnErrors([]);
     try {
       const input = await plan.prepare(buildDrawn, () => setStatus(t("calrun.building")));
-      if (input === "errors") {
+      if ("errors" in input) {
         setError(t("capacity.drawn.errors"));
+        const texts = input.errors.map((i) => engineText(i));
+        setDrawnErrors(texts);
+        // Without their design rule: the project's check settings must not hide or soften an error that stops the
+        // build, or Checks would again say "0 errors" while the run refuses.
+        reportChecks(
+          "rail",
+          t("checks.railway"),
+          texts.map((text) => ({ severity: "error" as const, text })),
+        );
         return;
       }
+      // Built without errors: errors reported by an earlier run, or left from the railway tool, are gone.
+      if (input.railBuilt) reportChecks("rail", t("checks.railway"), []);
       setCannotRun(input.cannotRun);
       let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
@@ -559,6 +577,13 @@ export function SimLabTest({
             </div>
           )}
           {api && !canRun && <p className="text-sm text-slate-600">{t("calrun.viewer")}</p>}
+          {drawnErrors.length > 0 && (
+            <ul data-testid="drawn-errors" className="list-disc ps-5 text-sm text-red-800">
+              {drawnErrors.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
+          )}
           {cannotRun.length > 0 && (
             <ul data-testid="cannot-run" className="list-disc ps-5 text-sm text-amber-900">
               {cannotRun.map((n, i) => (

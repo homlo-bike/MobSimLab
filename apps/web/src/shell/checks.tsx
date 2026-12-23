@@ -38,6 +38,11 @@ export interface CheckItem {
   advice?: string;
   /** Changes that mend it (only while its tool is open). */
   fixes?: CheckFix[];
+  /**
+   * A finding of building the drawing itself (the railway's design checks), which a run that builds the drawing
+   * finds again: its errors are what `useReportChecks` replaces.
+   */
+  drawing?: boolean;
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -53,6 +58,11 @@ export interface CheckGroup {
 
 interface Store {
   publish: (source: string, label: string, items: CheckItem[], context?: string) => void;
+  /**
+   * The errors of a closed tool's drawing, found by something else that built it (a run): they replace the errors
+   * the tool had when it closed (none: the drawing has none now), until the tool reports its own.
+   */
+  report: (source: string, label: string, errors: CheckItem[]) => void;
   retire: (source: string) => void;
   groups: CheckGroup[];
   /** Opens a closed tool again and shows the check once its tool reports it; null when tools cannot be opened. */
@@ -98,6 +108,23 @@ export function ChecksProvider({
       }
     }
   }, []);
+  const report = useCallback((source: string, label: string, errors: CheckItem[]) => {
+    setGroups((gs) => {
+      const i = gs.findIndex((g) => g.source === source);
+      // The open tool's own checks are current.
+      if (i >= 0 && gs[i]!.live) return gs;
+      // The build's errors take the place of the errors the tool had when it closed; its warnings, information
+      // and accepted findings stay as they were.
+      // Other findings of the tool (its network check, an engine message) are not the build's: they stay.
+      const items = [
+        ...errors.map((x) => ({ ...x, onShow: undefined, fixes: undefined, drawing: true })),
+        ...(i >= 0 ? gs[i]!.items.filter((x) => !(x.drawing && x.severity === "error")) : []),
+      ];
+      if (!items.length) return i < 0 ? gs : gs.filter((_, k) => k !== i);
+      const next = { ...(i >= 0 ? gs[i]! : {}), source, label, items, live: false };
+      return i < 0 ? [...gs, next] : gs.map((g, k) => (k === i ? next : g));
+    });
+  }, []);
   const retire = useCallback((source: string) => {
     setGroups((gs) =>
       gs.map((g) =>
@@ -121,8 +148,8 @@ export function ChecksProvider({
   // The project's settings: a rule turned off is left out, and its errors and warnings show as the project chose.
   const shown = useMemo(() => applyCheckSettings(groups, settings), [groups, settings]);
   const store = useMemo(
-    () => ({ publish, retire, groups: shown, reopen: onReopen ? reopen : null }),
-    [publish, retire, shown, reopen, onReopen],
+    () => ({ publish, report, retire, groups: shown, reopen: onReopen ? reopen : null }),
+    [publish, report, retire, shown, reopen, onReopen],
   );
   return <ChecksContext.Provider value={store}>{children}</ChecksContext.Provider>;
 }
@@ -152,6 +179,18 @@ export function applyCheckSettings(
 export function useCheckGroups(): CheckGroup[] {
   return useContext(ChecksContext)?.groups ?? [];
 }
+
+/**
+ * Purpose: put the errors of a closed tool's drawing, found by something else that built it, in the Checks list (so
+ * it does not say "0 errors" while a run refuses the drawing for its errors, SIM-1), in place of the errors the tool
+ * had when it closed; an empty list says the drawing has none now. The tool's own checks replace them once it is
+ * open. A no-op outside a project.
+ */
+export function useReportChecks(): (source: string, label: string, errors: CheckItem[]) => void {
+  return useContext(ChecksContext)?.report ?? noReport;
+}
+
+const noReport = () => {};
 
 /** Purpose: open a check's tool again and show the check; null when the project cannot (outside a project). */
 export function useReopenCheck(): ((group: CheckGroup, item: CheckItem) => void) | null {

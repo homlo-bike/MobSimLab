@@ -88,8 +88,11 @@ const DAY_IN_KEY: Record<DayTypeId, MessageKey> = {
 const WAIT_KEY = TERMINAL_WAIT_PREF;
 const SPARE_KEY = SPARE_PREF;
 const int = (v: number) => new Intl.NumberFormat("en").format(Math.round(v));
-const hours = (s: number) =>
-  `${withUnit(Math.floor(s / 3600), "h")} ${withUnit(String(Math.round((s % 3600) / 60)).padStart(2, "0"), "min")}`;
+/** Purpose: a duration in hours and minutes, rounded to the minute first (17 h 59.6 min read "17 h 60 min"). */
+const hours = (s: number) => {
+  const min = Math.round(s / 60);
+  return `${withUnit(Math.floor(min / 60), "h")} ${withUnit(String(min % 60).padStart(2, "0"), "min")}`;
+};
 
 /** Purpose: every line's trips and blocks on one day type (the API's exports read it too). */
 export function linesOn(

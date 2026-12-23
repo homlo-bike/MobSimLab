@@ -29,6 +29,11 @@ export interface BlockRun {
   departS: number;
   arriveS: number;
   km: number;
+  /**
+   * A run of a train shared with other lines that is not this line's: another line's trip, or a depot run of a train
+   * that belongs to another line. Listed with the block, left out of this line's trips, hours and km.
+   */
+  other?: boolean;
 }
 
 /** The runs one vehicle makes in a day. */
@@ -39,6 +44,8 @@ export interface VehicleBlock {
   line: string;
   mode: string;
   runs: BlockRun[];
+  /** The train belongs to another line (the one it runs most): it is in that line's fleet, not this one's. */
+  shared?: boolean;
 }
 
 /** What a block amounts to. */
@@ -71,6 +78,7 @@ export function blockSummary(b: VehicleBlock): BlockSummary {
     emptyKm: 0,
   };
   for (const r of b.runs) {
+    if (r.other) continue;
     const s = Math.max(0, r.arriveS - r.departS);
     if (r.kind === "service") {
       out.trips++;
@@ -115,6 +123,8 @@ export function fleetRow(
   let seconds = 0;
   let serviceKm = 0;
   let emptyKm = 0;
+  // A train shared with other lines is in the fleet of the line it belongs to only.
+  const own = blocks.filter((b) => !b.shared).length;
   for (const b of blocks) {
     const s = blockSummary(b);
     trips += s.trips;
@@ -126,11 +136,11 @@ export function fleetRow(
   return {
     line,
     mode,
-    blocks: blocks.length,
+    blocks: own,
     units: Math.max(1, Math.round(units)),
     spareShare: share,
     // A small tolerance keeps 20 × 1.15 at 23, not 24.
-    fleet: blocks.length ? Math.ceil(blocks.length * (1 + share) - 1e-9) * Math.max(1, Math.round(units)) : 0,
+    fleet: own ? Math.ceil(own * (1 + share) - 1e-9) * Math.max(1, Math.round(units)) : 0,
     trips,
     vehicleHours: seconds / 3600,
     serviceKm,
@@ -146,6 +156,9 @@ function layoverSeconds(b: VehicleBlock): number {
     const next = b.runs[i]!;
     // Between a pull-in and the next pull-out the vehicle is in the depot.
     if (prev.kind === "pull_in" && next.kind === "pull_out") continue;
+    // A wait belongs to the run after it: to that trip's line, or a depot run's line (the train's own), so each
+    // wait of a shared train counts in one line.
+    if (next.other) continue;
     s += Math.max(0, next.departS - prev.arriveS);
   }
   return s;
@@ -158,25 +171,37 @@ export function railBlocks(
   lineName: string,
   mode: string,
 ): VehicleBlock[] {
-  return blocks
-    .filter((b) => b.runs.some((r) => r.kind === "service" && r.line === lineId))
-    .map((b) => b.runs)
-    .sort((a, b) => (a[0]?.depart_s ?? 0) - (b[0]?.depart_s ?? 0))
-    .map((runs, i) => ({
-      n: i + 1,
-      line: lineName,
-      mode,
-      runs: runs.map((r) => ({
-        kind: r.kind,
-        trip: r.trip,
-        direction: r.direction,
-        from: r.from,
-        to: r.to,
-        departS: r.depart_s,
-        arriveS: r.arrive_s,
-        km: r.km,
-      })),
-    }));
+  return (
+    blocks
+      .filter((b) => b.runs.some((r) => r.kind === "service" && r.line === lineId))
+      .sort((a, b) => (a.runs[0]?.depart_s ?? 0) - (b.runs[0]?.depart_s ?? 0))
+      // A train shared by several lines belongs to the one it runs most (`line`; older publications without it: to
+      // each line it runs). It counts in that line's fleet only, and each line counts only its own trips of it, with
+      // the depot runs going to the line it belongs to (DAM-N3).
+      .map((b, i) => {
+        const shared = b.line !== undefined && b.line !== lineId;
+        return {
+          n: i + 1,
+          line: lineName,
+          mode,
+          ...(shared ? { shared } : {}),
+          runs: b.runs.map((r) => {
+            const other = r.kind === "service" ? r.line !== lineId : shared;
+            return {
+              kind: r.kind,
+              trip: r.trip,
+              direction: r.direction,
+              from: r.from,
+              to: r.to,
+              departS: r.depart_s,
+              arriveS: r.arrive_s,
+              km: r.km,
+              ...(other ? { other } : {}),
+            };
+          }),
+        };
+      })
+  );
 }
 
 /** Purpose: departures at the first stop of a frequency pattern, as the journey planner expands them. */

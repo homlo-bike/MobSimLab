@@ -105,8 +105,11 @@ const NO_CALENDAR: ServiceCalendar = {};
 const LINE_FOCUS = ["service-line"] as const;
 
 /** Purpose: a time of day from seconds after midnight, such as 07:00. */
-const clock = (s: number) =>
-  `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.round((s % 3600) / 60)).padStart(2, "0")}`;
+const clock = (s: number) => {
+  // Rounded to the minute first, so 07:59:40 reads 08:00, not 07:60.
+  const min = Math.round(s / 60);
+  return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+};
 
 const field = "rounded border border-slate-300 bg-slate-50 px-2 py-1";
 

@@ -16,7 +16,7 @@ import { lineFacts } from "../tables/lineFacts";
 import { activePlugins } from "../../plugins/registry";
 import type { ServerNetwork } from "../capacity/server";
 import type { CapacityParams } from "../capacity/types";
-import type { Network, PublishOptions, RailEngineLoader } from "../railways/types";
+import type { IssueView, Network, PublishOptions, RailEngineLoader } from "../railways/types";
 import { calendarFrom, simulationYearsFrom } from "../../workspace/calendar";
 import { climateFrom } from "../../workspace/climate";
 import { networkPolylines, weightedClimates } from "../../workspace/climateZones";
@@ -62,6 +62,8 @@ export interface CalendarInput {
   cannotRun: string[];
   /** The railway editor's topology export, for where a train is on the map; null without rail. */
   topology: string | null;
+  /** The drawn railway was built, and had no errors (it is not built without a service line ready). */
+  railBuilt: boolean;
 }
 
 /**
@@ -70,7 +72,7 @@ export interface CalendarInput {
  * how to build the run's network and plan.
  * Inputs: the drawn railway, street lines, project preferences, Tables figures and currency, and which dates.
  * Outputs: the periods, the day figures, whether a climate is set, and `prepare`, which builds the drawn
- * network and the plan ("errors" when the drawn railway has errors).
+ * network and the plan (`{ errors }` when the drawn railway has errors: those errors, to show them).
  */
 export function useCalendarPlan({
   railway,
@@ -194,7 +196,7 @@ export function useCalendarPlan({
     buildDrawn: typeof buildDrawnNetwork = buildDrawnNetwork,
     onBuilding?: () => void,
     fetchStreets: StreetTileFetcher = (x, y) => fetchStreetTile(x, y),
-  ): Promise<CalendarInput | "errors"> => {
+  ): Promise<CalendarInput | { errors: IssueView[] }> => {
     let network: ServerNetwork | null = null;
     let topology: string | null = null;
     let dayLines: DrawnNetwork["dayLines"];
@@ -204,11 +206,20 @@ export function useCalendarPlan({
       onBuilding?.();
       // With the streets under the railway, so the trains close the streets at its level crossings, as on the server.
       const streetsNote: string[] = [];
-      const built = await buildDrawn(railway, undefined, undefined, prefs, cal, {
-        fetch: fetchStreets,
-        failed: (why) => streetsNote.push(`${why} ${tNow("rail.crossingsWhereLoaded")}`),
-      });
-      if (built === "errors") return "errors";
+      let errors: IssueView[] = [];
+      const built = await buildDrawn(
+        railway,
+        undefined,
+        undefined,
+        prefs,
+        cal,
+        {
+          fetch: fetchStreets,
+          failed: (why) => streetsNote.push(`${why} ${tNow("rail.crossingsWhereLoaded")}`),
+        },
+        (e) => (errors = e),
+      );
+      if (built === "errors") return { errors };
       if (typeof built !== "string") {
         cannotRun = [...built.cannotRun, ...streetsNote];
         switches = switchesIn(built.topology);
@@ -238,7 +249,14 @@ export function useCalendarPlan({
       months ? weatherPlan(weather, base) : undefined,
       dayLines,
     );
-    return { network, plan, params: { ...projectRunSettings(prefs), ...base }, cannotRun, topology };
+    return {
+      network,
+      plan,
+      params: { ...projectRunSettings(prefs), ...base },
+      cannotRun,
+      topology,
+      railBuilt: network !== null,
+    };
   };
 
   return { periods, figures, months, rail, prepare };

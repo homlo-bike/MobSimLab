@@ -1,6 +1,6 @@
 import { canBuildAway, loadRailEngine, loadRailEngineAway } from "../railways/engine";
 import { engineLines } from "../railways/serviceLines";
-import type { Network, RailEngineLoader } from "../railways/types";
+import type { IssueView, Network, RailEngineLoader } from "../railways/types";
 import { dayEngineLines } from "../timetables/railPublish";
 import { DAY_TYPES, type DayTypeId, type ServiceCalendar } from "../../workspace/calendar";
 import { defaultHeights, type HeightsFetcher } from "../tables/railBuild";
@@ -29,6 +29,11 @@ export interface DrawnNetwork {
 /** Why the drawn railway cannot be tested: nothing drawn, no service line ready, or errors in the drawing. */
 export type DrawnProblem = "noTrack" | "noLines" | "errors";
 
+/** Purpose: the errors of a built railway (accepted findings are information, not errors). */
+export function errorIssues(issues: readonly IssueView[]): IssueView[] {
+  return issues.filter((i) => i.severity === "error" && i.accepted === undefined);
+}
+
 /** Purpose: what keeps the drawn railway from the test before it is built, or null. */
 export function drawnProblem(railway: Network | null | undefined): DrawnProblem | null {
   if (!railway || !railway.tracks.length) return "noTrack";
@@ -42,7 +47,8 @@ export function drawnProblem(railway: Network | null | undefined): DrawnProblem 
  * Inputs: the railway document; the engine loader and height source (tests inject them); the project's
  * preference values (running values of the lines); the project calendar, for the service of every day type;
  * the streets under the railway (a run on the server), so its topology has the level crossings the railway tool
- * finds and the trains close the streets at them.
+ * finds and the trains close the streets at them; and who hears the drawing's errors when it has some, so they can
+ * be shown (the Checks list has the railway's only once the railway tool has run in the page, SIM-1).
  * Output: the network, or a problem when nothing can be tested. Throws when the terrain heights did not load.
  * Side effects: loads the rail engine (WebAssembly) and fetches terrain heights (and street tiles).
  */
@@ -53,6 +59,7 @@ export async function buildDrawnNetwork(
   values?: Readonly<Record<string, number>> | null,
   cal?: ServiceCalendar,
   streets?: StreetsUnder,
+  onErrors?: (errors: IssueView[]) => void,
 ): Promise<DrawnNetwork | DrawnProblem> {
   const problem = drawnProblem(railway);
   if (problem || !railway) return problem ?? "noTrack";
@@ -65,7 +72,10 @@ export async function buildDrawnNetwork(
       const { view, failed } = await buildWithTerrainAway(e, railway, fetchHeights);
       // The trains would run as if the line were flat.
       if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
-      if (view.counts.errors > 0) return "errors";
+      if (view.counts.errors > 0) {
+        onErrors?.(errorIssues(view.issues));
+        return "errors";
+      }
       const topology = await e.topology();
       // As lineCannotRunNotes, with the weekday planned in the worker.
       const weekday = engineLines(railway, railway.lines ?? [], values);
@@ -84,7 +94,10 @@ export async function buildDrawnNetwork(
   try {
     // Throws when the heights did not load: the trains would run as if the line were flat.
     const view = await buildWithTerrain(engine, railway, fetchHeights, streets);
-    if (view.counts.errors > 0) return "errors";
+    if (view.counts.errors > 0) {
+      onErrors?.(errorIssues(view.issues));
+      return "errors";
+    }
     const topology = JSON.stringify(engine.topology());
     const cannotRun = await lineCannotRunNotes(
       engine,

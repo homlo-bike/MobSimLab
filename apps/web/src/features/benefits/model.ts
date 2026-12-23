@@ -323,6 +323,14 @@ export function prepareValues(prefs: PrepareInput["prefs"]): Record<string, numb
   );
 }
 
+/**
+ * Purpose: the project's values the estimate's draws read (`benefit.*`), so a change of any other value, such as a
+ * unit cost, keeps them.
+ */
+export function benefitValues(prefs: EstimateInput["prefs"]): Record<string, number> {
+  return Object.fromEntries(Object.entries(prefs ?? {}).filter(([k]) => k.startsWith("benefit.")));
+}
+
 /** Purpose: the people, jobs and places of every station's zone, and the buildings near the lines. */
 export function prepare(input: PrepareInput): Prepared {
   const { prefs, country, regions } = input;
@@ -750,19 +758,92 @@ export function shareOfTotal(own: readonly number[], total: number): number[] {
   return own.map((v) => (sum > 0 ? (total * Math.max(0, v)) / sum : 0));
 }
 
+/** The metrics worked out from the spending, which `finishEstimate` adds to a core. */
+const SPENDING_METRICS: readonly Metric[] = [
+  "construction_gdp",
+  "operation_gdp",
+  "construction_jobs",
+  "operation_jobs",
+];
+
+/** One scope of the estimate: a line, a mode's lines or the whole network. */
+interface Scope {
+  id: string;
+  scope: Row["scope"];
+  name: string;
+  mode: string | null;
+  color: string;
+  lines: NetLine[];
+  /** Each zone's access without the scope's lines. */
+  before: ZoneAccess[];
+}
+
+/** What the benefit estimate works out without the spending: the draws over every zone and building. */
+export interface EstimateCore {
+  input: Omit<EstimateInput, "spending">;
+  draws: number;
+  /** Each line, then each mode, then the total. */
+  scopes: Scope[];
+  /** Per scope, the draws of each metric the spending does not change (GDP growth split between the lines). */
+  results: Record<Metric, number[]>[];
+  fns: Record<FormulaId, Compiled>;
+}
+
+/**
+ * Purpose: the benefit estimate (`estimateCore`, then `finishEstimate` with the spending): the same result in one
+ * call.
+ */
 export function estimate(input: EstimateInput): Estimate {
-  const { prepared: P, prefs, country } = input;
-  const notes = [...P.notes];
-  const draws = Math.max(20, input.draws ?? 200);
-  const fns = Object.fromEntries(
+  return finishEstimate(estimateCore(input), input.spending);
+}
+
+/** Purpose: the estimate's formulas, from the project's benefits document or the defaults. */
+function compiledFormulas(doc: BenefitsDoc | null | undefined): Record<FormulaId, Compiled> {
+  return Object.fromEntries(
     FORMULAS.map((f) => [
       f.id,
       compile(
-        formulaText(input.doc, f.id),
+        formulaText(doc, f.id),
         f.vars.map((x) => x.name),
       ).fn,
     ]),
   ) as Record<FormulaId, Compiled>;
+}
+
+/**
+ * Purpose: one draw's value of a parameter, by key and mode: the same value for the same draw in every pass
+ * (seeded by the key and the draw), so the spending part drawn on its own agrees with the rest.
+ */
+function drawParams(prefs: EstimateInput["prefs"], d: number): (key: string, mode?: string) => number {
+  const memo = new Map<string, number>();
+  return (key: string, mode = "*") => {
+    const k = `${key}|${mode}`;
+    let v = memo.get(k);
+    if (v === undefined) {
+      v = triangular(paramValue(key, mode, prefs), seeded(hash(k) ^ Math.imul(d + 1, 2654435761))());
+      memo.set(k, v);
+    }
+    return v;
+  };
+}
+
+/** Purpose: the country's GDP per worker (GDP per person over the share of people who work). */
+function gdpPerWorker(country: CountryFigures): number {
+  const workers =
+    country.employmentRatio15 !== null ? country.employmentRatio15 * (1 - (country.under15 ?? 0.18)) : 0.45;
+  return (country.gdpPerCapita ?? 0) / Math.max(0.05, workers);
+}
+
+/**
+ * Purpose: the part of the estimate that does not depend on the spending: the draws over every zone and building
+ * (about 40 s on the Damascus network's 60,000 buildings). Kept while only costs change, so a unit cost edit
+ * works out the spending part alone (it froze the Tables tab for 42 s, DAM-N6).
+ * Inputs: as `estimate`, without the spending; of `prefs`, only the `benefit.*` values are read.
+ */
+export function estimateCore(input: Omit<EstimateInput, "spending">): EstimateCore {
+  const { prepared: P, prefs } = input;
+  const draws = Math.max(20, input.draws ?? 200);
+  const fns = compiledFormulas(input.doc);
   const all = input.access.get("all");
   const none = input.access.get("none");
   if (!all || !none) throw new Error("access for the whole network and for no network is needed");
@@ -770,20 +851,7 @@ export function estimate(input: EstimateInput): Estimate {
   const lines = P.net.lines;
   const modes = [...new Set(lines.map((l) => l.mode))];
   const inner = central("benefit.uplift_inner_share", "*", prefs);
-  const nationalWorkers =
-    country.employmentRatio15 !== null ? country.employmentRatio15 * (1 - (country.under15 ?? 0.18)) : 0.45;
-  const nationalGdpPerWorker = (country.gdpPerCapita ?? 0) / Math.max(0.05, nationalWorkers);
 
-  interface Scope {
-    id: string;
-    scope: Row["scope"];
-    name: string;
-    mode: string | null;
-    color: string;
-    lines: NetLine[];
-    before: ZoneAccess[];
-    spendKeys: string[];
-  }
   const scopes: Scope[] = [];
   for (const l of lines)
     scopes.push({
@@ -794,7 +862,6 @@ export function estimate(input: EstimateInput): Estimate {
       color: l.color,
       lines: [l],
       before: input.access.get(`-line:${l.id}`) ?? none,
-      spendKeys: [l.id],
     });
   for (const m of modes) {
     const ls = lines.filter((l) => l.mode === m);
@@ -806,7 +873,6 @@ export function estimate(input: EstimateInput): Estimate {
       color: ls[0]?.color ?? "#475569",
       lines: ls,
       before: input.access.get(`-mode:${m}`) ?? none,
-      spendKeys: [...ls.map((l) => l.id), `:${m}`],
     });
   }
   scopes.push({
@@ -817,8 +883,231 @@ export function estimate(input: EstimateInput): Estimate {
     color: "#0f172a",
     lines,
     before: none,
-    spendKeys: [...input.spending.keys()],
   });
+
+  // For land value: per scope, each building's best line (by central uplift × decay).
+  const upKey = (homes: boolean) => (homes ? "benefit.uplift.residential" : "benefit.uplift.commercial");
+  const bestNear = (s: Scope) => {
+    const ids = new Set(s.lines.map((l) => l.id));
+    const mode = new Map(s.lines.map((l) => [l.id, l.mode]));
+    const out: { b: BuildingRec; mode: string; d: number; r: number; w: number }[] = [];
+    for (const b of P.buildings) {
+      let best: { mode: string; d: number; r: number; w: number } | null = null;
+      for (const n of b.near) {
+        if (!ids.has(n.line)) continue;
+        const m = mode.get(n.line)!;
+        const w =
+          decay(n.d, n.r, inner) *
+          (b.homes * central(upKey(true), m, prefs) + (1 - b.homes) * central(upKey(false), m, prefs));
+        if (!best || w > best.w) best = { mode: m, d: n.d, r: n.r, w };
+      }
+      // The decay does not change between draws: worked out once.
+      if (best) out.push({ b, mode: best.mode, d: best.d, r: best.r, w: decay(best.d, best.r, inner) });
+    }
+    return out;
+  };
+  const near = scopes.map(bestNear);
+
+  // Station shares of each line (a station served by k lines gives each 1/k of its people).
+  const stationLines = new Map(P.zones.map((z) => [z.id, z.lines.length || 1]));
+
+  const results = scopes.map(
+    () => Object.fromEntries(METRICS.map((m) => [m, [] as number[]])) as Record<Metric, number[]>,
+  );
+  for (let d = 0; d < draws; d++) {
+    const p = drawParams(prefs, d);
+    const labour = p("benefit.labour_income_share");
+    const ratio = p("benefit.value_per_m2_gdp_ratio");
+    const commercial = p("benefit.commercial_value_factor");
+    const taxRate = p("benefit.property_tax_rate");
+    // The uplifts of each mode in this draw, looked up once instead of for every building.
+    const uplift = new Map(modes.map((m) => [m, [p(upKey(true), m), p(upKey(false), m)] as const]));
+    // Effective tax rate of regions with a tax revenue: revenue ÷ estimated value of the whole region.
+    const regionRate = new Map<string, number>();
+    const valuePerM2 = (b: BuildingRec, homes: boolean) => {
+      const own = b.region?.values.landValuePerM2;
+      if (usable(own)) return own;
+      return b.gdpPerCapita * ratio * (homes ? 1 : commercial);
+    };
+    for (const [id, k] of P.regionStock) {
+      const r = P.buildings.find((b) => b.region?.id === id)?.region;
+      if (!r || !usable(r.values.taxRevenuePerYear) || k.covered <= 0) continue;
+      const own = r.values.landValuePerM2;
+      const vh = usable(own) ? own : (r.values.gdpPerCapita ?? input.country.gdpPerCapita ?? 0) * ratio;
+      const vw = usable(own) ? own : vh * commercial;
+      const value = (k.homes * vh + k.work * vw) / Math.min(1, k.covered);
+      if (value > 0) regionRate.set(id, r.values.taxRevenuePerYear / value);
+    }
+
+    scopes.forEach((s, si) => {
+      const R = results[si]!;
+      // Ridership.
+      let daily = 0;
+      let annual = 0;
+      for (const l of s.lines) {
+        let ld = 0;
+        for (const id of l.stations) {
+          const z = P.zones[zoneIdx.get(id) ?? -1];
+          if (!z) continue;
+          const k = stationLines.get(id) ?? 1;
+          ld += fns.ridership_daily({
+            pop: z.pop / k,
+            jobs: z.jobs / k,
+            students: z.students / k,
+            resident_share: p("benefit.ridership.resident_share", l.mode),
+            trips_per_user: p("benefit.ridership.trips_per_user", l.mode),
+          });
+        }
+        daily += ld;
+        annual += fns.ridership_annual({
+          daily: ld,
+          days_per_year: p("benefit.ridership.days_per_year", l.mode),
+        });
+      }
+      R.ridership_daily.push(daily);
+      R.ridership_annual.push(annual);
+      // GDP growth and earnings, over every zone.
+      let gdp = 0;
+      let earn = 0;
+      const agglomeration = p("benefit.elasticity_agglomeration");
+      const jobAccess = p("benefit.elasticity_job_access");
+      P.zones.forEach((z, i) => {
+        const b = s.before[i]!;
+        const a = all[i]!;
+        if (z.jobs > 0 && b.ed > 0 && a.ed > 0)
+          gdp += fns.gdp({
+            gdp: z.jobs * z.gdpPerWorker,
+            ed_before: b.ed,
+            ed_after: a.ed,
+            elasticity: agglomeration,
+          });
+        if (z.workers > 0 && b.expJobs > 0 && a.expJobs > 0)
+          earn += fns.earnings({
+            workers: z.workers,
+            wage: z.gdpPerWorker * labour,
+            access_before: b.expJobs,
+            access_after: a.expJobs,
+            elasticity: jobAccess,
+          });
+      });
+      R.gdp.push(gdp);
+      R.earnings.push(earn);
+      // Land value and property tax.
+      let land = 0;
+      let tax = 0;
+      for (const { b, mode, d: dist, w } of near[si]!) {
+        const up = uplift.get(mode)!;
+        for (const homes of [true, false]) {
+          const share = homes ? b.homes : 1 - b.homes;
+          if (share <= 0) continue;
+          const vars: Vars = {
+            floor_area: b.floor * share,
+            value_per_m2: valuePerM2(b, homes),
+            uplift: homes ? up[0] : up[1],
+            decay: w,
+            distance: dist,
+          };
+          const v = fns.land_value(vars);
+          land += v;
+          tax += fns.property_tax({
+            uplift_value: v,
+            tax_rate: (b.region && regionRate.get(b.region.id)) ?? taxRate,
+          });
+        }
+      }
+      R.land_value.push(land);
+      R.property_tax.push(tax);
+    });
+  }
+
+  // GDP growth of the lines adds up to the network's: each draw's total is split between the lines by what each
+  // adds on its own (the network with and without it), and a mode gets the sum of its lines.
+  const totalAt = scopes.findIndex((s) => s.scope === "total");
+  const lineAt = scopes.flatMap((s, i) => (s.scope === "line" ? [i] : []));
+  if (totalAt >= 0 && lineAt.length)
+    for (let d = 0; d < draws; d++) {
+      const split = shareOfTotal(
+        lineAt.map((i) => results[i]!.gdp[d] ?? 0),
+        results[totalAt]!.gdp[d] ?? 0,
+      );
+      lineAt.forEach((i, k) => (results[i]!.gdp[d] = split[k]!));
+      scopes.forEach((s, i) => {
+        if (s.scope !== "mode") return;
+        results[i]!.gdp[d] = lineAt
+          .filter((j) => scopes[j]!.mode === s.mode)
+          .reduce((sum, j) => sum + results[j]!.gdp[d]!, 0);
+      });
+    }
+  return { input, draws, scopes, results, fns };
+}
+
+/**
+ * Purpose: the benefit estimate from its core and the spending: the stimulated economy (construction and
+ * operation GDP and job-years), drawn with the same draws as the core, then every metric's range per scope.
+ * Quick: a unit cost edit works out only this.
+ */
+export function finishEstimate(core: EstimateCore, spending: Map<string, Spending>): Estimate {
+  const { input, draws, scopes, fns } = core;
+  const { prepared: P, prefs, country } = input;
+  const notes = [...P.notes];
+  const all = input.access.get("all")!;
+  const zoneIdx = new Map(P.zones.map((z, i) => [z.id, i]));
+  const lines = P.net.lines;
+  const nationalGdpPerWorker = gdpPerWorker(country);
+  // What each scope spends: its lines, a mode's shared items, and everything for the total.
+  const spendKeys = (s: Scope) =>
+    s.scope === "line"
+      ? [s.id]
+      : s.scope === "mode"
+        ? [...s.lines.map((l) => l.id), `:${s.mode}`]
+        : [...spending.keys()];
+  const keys = scopes.map(spendKeys);
+  // The core's draws stay as they are (it is kept for the next cost edit): the spending metrics go in new lists.
+  const results = core.results.map((R) => ({
+    ...R,
+    ...(Object.fromEntries(SPENDING_METRICS.map((m) => [m, [] as number[]])) as Record<Metric, number[]>),
+  }));
+  for (let d = 0; d < draws; d++) {
+    const p = drawParams(prefs, d);
+    const uCost = seeded(0x5eed ^ Math.imul(d + 1, 40503))();
+    const cost = (t: Triple) => triangular(t, uCost);
+    scopes.forEach((_, si) => {
+      const R = results[si]!;
+      let cg = 0;
+      let og = 0;
+      for (const key of keys[si]!) {
+        const sp = spending.get(key);
+        if (!sp) continue;
+        cg += fns.construction_gdp({
+          civil: cost(sp.civil) + (sp.contingency ? cost(sp.contingency) : 0),
+          systems: cost(sp.systems),
+          vehicles: cost(sp.vehicles),
+          domestic_civil: p("benefit.domestic_share.civil"),
+          domestic_systems: p("benefit.domestic_share.systems"),
+          domestic_vehicles: p("benefit.domestic_share.vehicles"),
+          multiplier: p("benefit.va_multiplier.construction"),
+        });
+        og += fns.operation_gdp({
+          operating: cost(sp.operating),
+          domestic_operating: p("benefit.domestic_share.operating"),
+          multiplier: p("benefit.va_multiplier.operation"),
+        });
+      }
+      R.construction_gdp.push(cg);
+      R.operation_gdp.push(og);
+      const gpw = nationalGdpPerWorker;
+      R.construction_jobs.push(
+        gpw > 0
+          ? fns.construction_jobs({
+              construction_gdp: cg,
+              gdp_per_worker: gpw,
+              productivity: p("benefit.construction_productivity_ratio"),
+            })
+          : 0,
+      );
+      R.operation_jobs.push(gpw > 0 ? fns.operation_jobs({ operation_gdp: og, gdp_per_worker: gpw }) : 0);
+    });
+  }
 
   // People and places (no draws).
   const group = (z: (typeof P.zones)[number], k: AccessKind) =>
@@ -856,200 +1145,6 @@ export function estimate(input: EstimateInput): Estimate {
     return { pop, jobsNear, before, after, gaining };
   };
 
-  // For land value: per scope, each building's best line (by central uplift × decay).
-  const upKey = (homes: boolean) => (homes ? "benefit.uplift.residential" : "benefit.uplift.commercial");
-  const bestNear = (s: Scope) => {
-    const ids = new Set(s.lines.map((l) => l.id));
-    const mode = new Map(s.lines.map((l) => [l.id, l.mode]));
-    const out: { b: BuildingRec; mode: string; d: number; r: number }[] = [];
-    for (const b of P.buildings) {
-      let best: { mode: string; d: number; r: number; w: number } | null = null;
-      for (const n of b.near) {
-        if (!ids.has(n.line)) continue;
-        const m = mode.get(n.line)!;
-        const w =
-          decay(n.d, n.r, inner) *
-          (b.homes * central(upKey(true), m, prefs) + (1 - b.homes) * central(upKey(false), m, prefs));
-        if (!best || w > best.w) best = { mode: m, d: n.d, r: n.r, w };
-      }
-      if (best) out.push({ b, mode: best.mode, d: best.d, r: best.r });
-    }
-    return out;
-  };
-  const near = scopes.map(bestNear);
-
-  // Station shares of each line (a station served by k lines gives each 1/k of its people).
-  const stationLines = new Map(P.zones.map((z) => [z.id, z.lines.length || 1]));
-
-  const results = scopes.map(
-    () => Object.fromEntries(METRICS.map((m) => [m, [] as number[]])) as Record<Metric, number[]>,
-  );
-  for (let d = 0; d < draws; d++) {
-    const memo = new Map<string, number>();
-    const p = (key: string, mode = "*") => {
-      const k = `${key}|${mode}`;
-      let v = memo.get(k);
-      if (v === undefined) {
-        v = triangular(paramValue(key, mode, prefs), seeded(hash(k) ^ Math.imul(d + 1, 2654435761))());
-        memo.set(k, v);
-      }
-      return v;
-    };
-    const uCost = seeded(0x5eed ^ Math.imul(d + 1, 40503))();
-    const cost = (t: Triple) => triangular(t, uCost);
-    const labour = p("benefit.labour_income_share");
-    const ratio = p("benefit.value_per_m2_gdp_ratio");
-    const commercial = p("benefit.commercial_value_factor");
-    const taxRate = p("benefit.property_tax_rate");
-    // Effective tax rate of regions with a tax revenue: revenue ÷ estimated value of the whole region.
-    const regionRate = new Map<string, number>();
-    const valuePerM2 = (b: BuildingRec, homes: boolean) => {
-      const own = b.region?.values.landValuePerM2;
-      if (usable(own)) return own;
-      return b.gdpPerCapita * ratio * (homes ? 1 : commercial);
-    };
-    for (const [id, k] of P.regionStock) {
-      const r = P.buildings.find((b) => b.region?.id === id)?.region;
-      if (!r || !usable(r.values.taxRevenuePerYear) || k.covered <= 0) continue;
-      const own = r.values.landValuePerM2;
-      const vh = usable(own) ? own : (r.values.gdpPerCapita ?? country.gdpPerCapita ?? 0) * ratio;
-      const vw = usable(own) ? own : vh * commercial;
-      const value = (k.homes * vh + k.work * vw) / Math.min(1, k.covered);
-      if (value > 0) regionRate.set(id, r.values.taxRevenuePerYear / value);
-    }
-
-    scopes.forEach((s, si) => {
-      const R = results[si]!;
-      // Ridership.
-      let daily = 0;
-      let annual = 0;
-      for (const l of s.lines) {
-        let ld = 0;
-        for (const id of l.stations) {
-          const z = P.zones[zoneIdx.get(id) ?? -1];
-          if (!z) continue;
-          const k = stationLines.get(id) ?? 1;
-          ld += fns.ridership_daily({
-            pop: z.pop / k,
-            jobs: z.jobs / k,
-            students: z.students / k,
-            resident_share: p("benefit.ridership.resident_share", l.mode),
-            trips_per_user: p("benefit.ridership.trips_per_user", l.mode),
-          });
-        }
-        daily += ld;
-        annual += fns.ridership_annual({
-          daily: ld,
-          days_per_year: p("benefit.ridership.days_per_year", l.mode),
-        });
-      }
-      R.ridership_daily.push(daily);
-      R.ridership_annual.push(annual);
-      // GDP growth and earnings, over every zone.
-      let gdp = 0;
-      let earn = 0;
-      P.zones.forEach((z, i) => {
-        const b = s.before[i]!;
-        const a = all[i]!;
-        if (z.jobs > 0 && b.ed > 0 && a.ed > 0)
-          gdp += fns.gdp({
-            gdp: z.jobs * z.gdpPerWorker,
-            ed_before: b.ed,
-            ed_after: a.ed,
-            elasticity: p("benefit.elasticity_agglomeration"),
-          });
-        if (z.workers > 0 && b.expJobs > 0 && a.expJobs > 0)
-          earn += fns.earnings({
-            workers: z.workers,
-            wage: z.gdpPerWorker * labour,
-            access_before: b.expJobs,
-            access_after: a.expJobs,
-            elasticity: p("benefit.elasticity_job_access"),
-          });
-      });
-      R.gdp.push(gdp);
-      R.earnings.push(earn);
-      // Land value and property tax.
-      let land = 0;
-      let tax = 0;
-      for (const { b, mode, d: dist, r } of near[si]!) {
-        const w = decay(dist, r, inner);
-        for (const homes of [true, false]) {
-          const share = homes ? b.homes : 1 - b.homes;
-          if (share <= 0) continue;
-          const vars: Vars = {
-            floor_area: b.floor * share,
-            value_per_m2: valuePerM2(b, homes),
-            uplift: p(upKey(homes), mode),
-            decay: w,
-            distance: dist,
-          };
-          const up = fns.land_value(vars);
-          land += up;
-          tax += fns.property_tax({
-            uplift_value: up,
-            tax_rate: (b.region && regionRate.get(b.region.id)) ?? taxRate,
-          });
-        }
-      }
-      R.land_value.push(land);
-      R.property_tax.push(tax);
-      // Stimulated economy.
-      let cg = 0;
-      let og = 0;
-      for (const key of s.spendKeys) {
-        const sp = input.spending.get(key);
-        if (!sp) continue;
-        cg += fns.construction_gdp({
-          civil: cost(sp.civil) + (sp.contingency ? cost(sp.contingency) : 0),
-          systems: cost(sp.systems),
-          vehicles: cost(sp.vehicles),
-          domestic_civil: p("benefit.domestic_share.civil"),
-          domestic_systems: p("benefit.domestic_share.systems"),
-          domestic_vehicles: p("benefit.domestic_share.vehicles"),
-          multiplier: p("benefit.va_multiplier.construction"),
-        });
-        og += fns.operation_gdp({
-          operating: cost(sp.operating),
-          domestic_operating: p("benefit.domestic_share.operating"),
-          multiplier: p("benefit.va_multiplier.operation"),
-        });
-      }
-      R.construction_gdp.push(cg);
-      R.operation_gdp.push(og);
-      const gpw = nationalGdpPerWorker;
-      R.construction_jobs.push(
-        gpw > 0
-          ? fns.construction_jobs({
-              construction_gdp: cg,
-              gdp_per_worker: gpw,
-              productivity: p("benefit.construction_productivity_ratio"),
-            })
-          : 0,
-      );
-      R.operation_jobs.push(gpw > 0 ? fns.operation_jobs({ operation_gdp: og, gdp_per_worker: gpw }) : 0);
-    });
-  }
-
-  // GDP growth of the lines adds up to the network's: each draw's total is split between the lines by what each
-  // adds on its own (the network with and without it), and a mode gets the sum of its lines.
-  const totalAt = scopes.findIndex((s) => s.scope === "total");
-  const lineAt = scopes.flatMap((s, i) => (s.scope === "line" ? [i] : []));
-  if (totalAt >= 0 && lineAt.length)
-    for (let d = 0; d < draws; d++) {
-      const split = shareOfTotal(
-        lineAt.map((i) => results[i]!.gdp[d] ?? 0),
-        results[totalAt]!.gdp[d] ?? 0,
-      );
-      lineAt.forEach((i, k) => (results[i]!.gdp[d] = split[k]!));
-      scopes.forEach((s, i) => {
-        if (s.scope !== "mode") return;
-        results[i]!.gdp[d] = lineAt
-          .filter((j) => scopes[j]!.mode === s.mode)
-          .reduce((sum, j) => sum + results[j]!.gdp[d]!, 0);
-      });
-    }
-
   const rows: Row[] = scopes.map((s, i) => ({
     id: s.id,
     scope: s.scope,
@@ -1062,6 +1157,7 @@ export function estimate(input: EstimateInput): Estimate {
     access: accessRow(s),
   }));
   if (!nationalGdpPerWorker) notes.push({ key: "ben.note.noJobYears" });
+  const stationLines = new Map(P.zones.map((z) => [z.id, z.lines.length || 1]));
   const stationName = new Map(P.net.stations.map((s) => [s.id, s.name]));
   const stations: Estimate["stations"] = {};
   for (const l of lines) {

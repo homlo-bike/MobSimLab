@@ -144,8 +144,13 @@ pub struct LineReport {
     pub outbound_s: Option<f64>,
     /// Running time of the first return trip, s.
     pub return_s: Option<f64>,
-    /// Trains the line needs (distinct vehicles of its trips).
+    /// Trains the line needs (distinct vehicles of its trips). A train that also runs trips of other
+    /// lines counts in each of them: for the fleet, see `fleet_trains`.
     pub trains: usize,
+    /// The trains whose block is the line's ([`VehicleBlock::line`]): each train of the day counts in
+    /// one line, so the lines' fleets add up to the network's (a train shared by three tram lines was
+    /// bought three times in the costs, DAM-N3).
+    pub fleet_trains: usize,
     /// What went wrong or was changed, in words (English).
     pub issues: Vec<String>,
     /// The same as messages, one per entry of `issues`, for the app to show in the user's language.
@@ -263,6 +268,9 @@ pub struct BlockRun {
 pub struct VehicleBlock {
     /// Train number in the plan.
     pub vehicle: usize,
+    /// The line the train belongs to: the one it runs passenger trips of for longest (the first in
+    /// input order on a tie); empty for a train without passenger trips.
+    pub line: String,
     /// Runs in time order.
     pub runs: Vec<BlockRun>,
 }
@@ -1058,6 +1066,7 @@ pub fn publish_service_with(
                 outbound_s: first(0),
                 return_s: first(1),
                 trains: trains.len(),
+                fleet_trains: 0,
                 issues: Vec::new(),
                 issue_msgs: Vec::new(),
                 stations,
@@ -1222,13 +1231,17 @@ pub fn publish_service_with(
         params.max_idle_s,
         params.min_buffer_s,
     );
+    let blocks = vehicle_blocks(&m, &p, &ids);
+    for r in &mut reports {
+        r.fleet_trains = blocks.iter().filter(|b| b.line == r.id).count();
+    }
     Ok(ServicePublication {
         timetable: jt.timetable,
         lines: reports,
         notes,
         note_msgs,
         section_trains,
-        blocks: vehicle_blocks(&m, &p, &ids),
+        blocks,
         checks,
     })
 }
@@ -1252,8 +1265,23 @@ fn vehicle_blocks(m: &Model, p: &crate::Plan, ids: &[&str]) -> Vec<VehicleBlock>
         .into_iter()
         .map(|(vehicle, mut runs)| {
             runs.sort_by(|a, b| a.depart_s().total_cmp(&b.depart_s()));
+            // Time on passenger trips per line, by input order.
+            let mut service = vec![0.0f64; ids.len()];
+            for r in runs.iter().filter(|r| r.kind == RunKind::Service) {
+                if let Some(t) = service.get_mut(r.line) {
+                    *t += (r.arrive_s() - r.depart_s()).max(1.0);
+                }
+            }
+            let main = service.iter().enumerate().filter(|(_, &t)| t > 0.0).fold(
+                None::<(usize, f64)>,
+                |best, (i, &t)| match best {
+                    Some((_, b)) if b >= t => best,
+                    _ => Some((i, t)),
+                },
+            );
             VehicleBlock {
                 vehicle,
+                line: main.map_or(String::new(), |(i, _)| ids[i].to_string()),
                 runs: runs
                     .into_iter()
                     .map(|r| {
