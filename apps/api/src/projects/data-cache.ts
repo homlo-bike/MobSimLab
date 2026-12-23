@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { Inject, Injectable, Optional } from "@nestjs/common";
 import type { MslRequest } from "../auth/session.service";
 import { DATABASE, type Database } from "../db/database";
-import { type ProjectSharedKind, SharedDataStore } from "../geodata/shared-data";
+import { type HeightCursor, type ProjectSharedKind, SharedDataStore } from "../geodata/shared-data";
 
 /** What a project's data cache holds: OpenStreetMap tiles, terrain heights, location facts. */
 export type CacheKind = "osm" | "height" | "facts";
@@ -93,14 +93,14 @@ export class ProjectDataCache {
   }
 
   /**
-   * Purpose: up to `limit` heights the first project after `after` still keeps a point at a time, or null when no
+   * Purpose: up to `limit` heights a project still keeps a point at a time, from where `at` says, or null when no
    * project is left (`SharedDataStore.heightPoints`). Throws when the store cannot be read.
    */
   async heightPoints(
-    after: string | null,
+    at: HeightCursor,
     limit: number,
   ): Promise<{ projectId: string; points: [string, string][] } | null> {
-    return this.shared.heightPoints(after, limit);
+    return this.shared.heightPoints(at, limit);
   }
 
   /** Purpose: stop keeping the project's answers for `keys` (kept another way now). */

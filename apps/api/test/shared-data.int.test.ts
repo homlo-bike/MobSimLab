@@ -256,6 +256,47 @@ describe("shared map data", () => {
     expect(theirs.map((r) => r.copy)).toEqual([`project/${b}/${kept[0]!.key}`]);
   });
 
+  it("walks the heights kept a point at a time in key order, after the last key read, leaving tiles out", async () => {
+    const p = await newProject("Points");
+    const keep = async (key: string, body: string) => {
+      const id = (
+        await su.query(
+          `INSERT INTO geo.shared_data (kind, key, body) VALUES ('height', $1, convert_to($2, 'UTF8')) RETURNING id`,
+          [`walk/${p}/${key}`, body],
+        )
+      ).rows[0].id as string;
+      await su.query(
+        `INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'height', $2, $3)`,
+        [p, key, id],
+      );
+    };
+    await keep("7.20000,50.20000", "72");
+    await keep("7.10000,50.10000", "71");
+    await keep("t:710,5010", "{}");
+    await keep("-7.30000,50.30000", "");
+    const store = new SharedDataStore(app.get<Database>(DATABASE));
+    // From before the project's first key: its points in the database's key order, two at a time, and no tile.
+    const first = await store.heightPoints({ project: p, key: "" }, 2);
+    expect(first?.projectId).toBe(p);
+    const points = ["-7.30000,50.30000", "7.10000,50.10000", "7.20000,50.20000"];
+    expect(first?.points.map(([k]) => k)).toEqual(
+      (
+        await su.query(
+          `SELECT key FROM project.data_use WHERE project_id = $1 AND key NOT LIKE 't:%' ORDER BY key LIMIT 2`,
+          [p],
+        )
+      ).rows.map((r) => r.key),
+    );
+    const next = await store.heightPoints({ project: p, key: first!.points[1]![0] }, 2);
+    expect(next?.points).toHaveLength(1);
+    expect(new Set([...first!.points, ...next!.points].map(([k]) => k))).toEqual(new Set(points));
+    const body = new Map([...first!.points, ...next!.points]);
+    expect(body.get("7.10000,50.10000")).toBe("71");
+    expect(body.get("-7.30000,50.30000")).toBe("");
+    // Past the last point: none left in this project.
+    expect((await store.heightPoints({ project: p, key: next!.points[0]![0] }, 2))?.points).toEqual([]);
+  });
+
   it("cleans up only the copies listed as maybe unused, and lists those held before", async () => {
     const p = await newProject("Sweep");
     const copy = async (key: string, days: number): Promise<string> =>
