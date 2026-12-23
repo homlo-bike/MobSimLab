@@ -471,4 +471,30 @@ describe("projects service", () => {
     // Once the first copy is done, the next one goes through.
     expect((await projects.duplicate(alice(), src)).name).toBe("Renamed meanwhile (copy)");
   });
+
+  it("finishes a copy when the project is saved while it is being made", async () => {
+    const src = (await projects.create(alice(), { name: "Saved during copy" })).id;
+    // Hold the copy at its plugin rows, after it has read the project, and save to the project meanwhile: the save
+    // moves the head of the project's audit chain after the copy's snapshot.
+    const other = await db.superuser();
+    try {
+      await other.query("BEGIN");
+      await other.query("LOCK TABLE project.plugin IN EXCLUSIVE MODE");
+      const copy = projects.duplicate(alice(), src);
+      for (let i = 0; i < 100; i++) {
+        const { rows } = await other.query(
+          "SELECT count(*)::int AS n FROM pg_stat_activity WHERE wait_event_type = 'Lock' AND query ILIKE '%project.plugin%'",
+        );
+        if (rows[0].n > 0) break;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      await projects.update(alice(), src, { name: "Saved while copying" });
+      await other.query("COMMIT");
+      // The copy shows the project as it was when the copy started.
+      expect((await copy).name).toBe("Saved during copy (copy)");
+    } finally {
+      await other.end();
+    }
+    expect(await actions(src)).toEqual(["project.created", "project.updated", "project.duplicated"]);
+  });
 });

@@ -536,12 +536,14 @@ export class ProjectsService {
           await sql`UPDATE project.drawing SET doc = replace(doc::text, ${from}, ${to})::jsonb
           WHERE project_id = ${p.id}::uuid`.execute(tx);
         extracts = copies.filter((c) => c[2] === "osm").map((c) => [c[0], c[1]]);
-        await this.log(actor, id, "project.duplicated", null, { copyId: p.id }, tx);
         await this.log(actor, p.id, "project.created", null, { name: copyName, copiedFrom: id }, tx);
         await grantMadeProject(tx, p.id);
         await grantTokenProject(tx, p.id);
         return p.id;
       });
+    // On the source's audit chain in a transaction of its own: under REPEATABLE READ, appending to a chain head that
+    // a save to the source moved while the copy ran fails with "could not serialize access" and rolls the copy back.
+    await this.log(actor, id, "project.duplicated", null, { copyId: newId }, this.db);
     const dirs = geodataDirs(geodataSettings());
     for (const [from, to] of extracts) {
       try {
