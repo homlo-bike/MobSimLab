@@ -98,4 +98,10 @@ export const fleetZu = {
   "fleet.deleteTypeConfirm": "Susa zonke izimoto zeqembu ezingu-{count} zika-{name}?",
   "fleet.deleteUnit": "Susa imoto yeqembu {number}",
   "fleet.unknownVehicle": "Imoto ayisatholakali",
+  "fleet.sideViewAlt": "Ukubuka uhlangothi kwe-{name}",
+  "fleet.sideViewOpen": "Khulisa {name}",
+  "fleet.sideViewSize": "Ubude {length} · ukuphakama {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · ukuphakama {height}",
+  "fleet.sideViewLength": "Ubude {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

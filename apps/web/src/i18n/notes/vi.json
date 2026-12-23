@@ -359,7 +359,8 @@
     "1a185e53": "kiểm tra quãng đi bộ chuyển tuyến",
     "b6150b53": "kiểm tra sân ga trên đường cong hoặc dốc",
     "cc693d4f": "kiểm tra chiều dài điểm dừng",
-    "e0851404": "kiểm tra lên xe không bậc"
+    "e0851404": "kiểm tra lên xe không bậc",
+    "76d82bd6": "tăng tốc trong mô phỏng đường bộ"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -863,7 +864,7 @@
     "bbebe1aa": "Sân ga trong hào hở dưới đường phố với cầu thang, thang máy và cầu bộ hành hoặc sảnh ở cao độ mặt đường; nằm giữa ga đồng mức và hộp ga ngầm tầng một, gần với ga trên cao.",
     "bbefacc4": "Tuyến trolleybus hai dây; 750 V DC cho hệ thống mới, 600 V DC trên mạng lưới cũ.",
     "bc1470c9": "Ga mà người lập quy hoạch đánh dấu là tái sử dụng công trình hiện có (hộp ga, sảnh hoặc sân ga cũ): sửa chữa, chống thấm, an toàn phòng cháy, lối tiếp cận và hoàn thiện thay vì công trình mới. Khoảng một phần tư chi phí ga ngầm tầng một mới; giá trị cao cho công trình sâu hoặc hư hại nặng.",
-    "56ad4459": "Chỉ một nghiên cứu, nên các kết quả dùng giá trị này được ghi là tham khảo. Đo khi tàu đi qua đối với phà biển lớn (ro-pax, 4.8–9.3 kn) tại cảng Livorno. Các bài báo cho công suất âm trên mỗi mét nguồn đường, LW/m: 84.3 dB(A) (Fredianelli và cộng sự 2020, Hình 8) và 83.1 dB(A) sau khi hiệu chỉnh theo khoảng cách và tốc độ (Nastasi và cộng sự 2020, Hình 6), mà các tác giả nói là 'không được nhầm với mức công suất âm của con tàu đang di chuyển'. Lõi tính toán nhận công suất âm của chính con tàu, nên MobSimLab quy đổi bằng Lw = LW/m + 10 log10(v T), cùng mức phơi nhiễm âm từ một nguồn điểm ở tốc độ v như từ nguồn đường trong thời gian lấy trung bình T: ở 5 kn (2.57 m/s) mà bài báo thứ nhất giả định và thời gian đi qua trung bình của phà 109 ± 38 s, v T = 280 (182–378) m, cho 108 dB(A) (105–112 với độ bất định của LW/m). Đây là phà lớn, nên chủ sản phẩm đã chọn (2026-11-16) giữ giá trị tạm bên dưới cho buýt đường thủy, tàu hai thân và tàu cánh ngầm cho đến khi có nguồn đề cập đến tàu nhỏ. Sau đó công suất âm tăng theo tốc độ như noise.ferry_cruise_speed_slope_db cho (Nastasi và cộng sự 2020).",
+    "172a2e66": "Chỉ một nghiên cứu, nên các kết quả dùng giá trị này được ghi là tham khảo. Đo khi tàu đi qua đối với phà biển lớn (ro-pax, 4.8–9.3 kn) tại cảng Livorno. Các bài báo cho công suất âm trên mỗi mét nguồn đường, LW/m: 84.3 dB(A) (Fredianelli và cộng sự 2020, Hình 8) và 83.1 dB(A) sau khi hiệu chỉnh theo khoảng cách và tốc độ (Nastasi và cộng sự 2020, Hình 6), mà các tác giả nói là 'không được nhầm với mức công suất âm của con tàu đang di chuyển'. Lõi tính toán nhận công suất âm của chính con tàu, nên MobSimLab quy đổi bằng Lw = LW/m + 10 log10(v T), cùng mức phơi nhiễm âm từ một nguồn điểm ở tốc độ v như từ nguồn đường trong thời gian lấy trung bình T: ở 5 kn (2.57 m/s) mà bài báo thứ nhất giả định và thời gian đi qua trung bình của phà 109 ± 38 s, v T = 280 (182–378) m, cho 108 dB(A) (105–112 với độ bất định của LW/m). Đây là các phà lớn, nên xe buýt đường thủy dùng số đo tàu nhỏ bên dưới, còn tàu hai thân và tàu cánh ngầm giữ một giá trị tạm (chủ sản phẩm, 2026-11-16) cho đến khi có nguồn bao quát chúng. Sau đó công suất âm tăng theo tốc độ như noise.ferry_cruise_speed_slope_db cho (Nastasi và cộng sự 2020).",
     "bcc004d1": "Giữa 0 và 1: 1 là logit đa thức thông thường; giá trị thấp hơn làm ô tô và vận tải công cộng (hoặc đi bộ và xe đạp) thay thế cho nhau gần hơn so với các phương thức thuộc các nhánh khác. TAG unit M2.1 cho các giá trị minh họa khoảng 0.5 đến 0.8 cho lựa chọn phương thức nằm dưới lựa chọn điểm đến.",
     "bd048e2a": "Đường ray bản bê tông hoặc đá ba lát cho 300 km/h, 25 kV, ETCS cấp 2.",
     "bd4b4a92": "Thông số sức kéo LRV điển hình.",
@@ -1317,6 +1318,7 @@
     "3453908d": "Xe buýt sàn thấp có chức năng hạ thấp hạ cửa khoảng 70 mm; với vỉa nâng khoảng 160 đến 180 mm, bậc còn lại vượt bằng một tấm dốc ngắn.",
     "742ffc18": "BRT Standard đòi hỏi lên xe ngang sân đỗ: sân đỗ cao bằng sàn xe buýt, chỉ có khe hở nhỏ.",
     "6797b117": "Đường sắt hiện có được thay mới tương đương: ray, tà vẹt và đá ba lát mới trên nền đường hiện có; nền đường, cấp điện và tín hiệu giữ nguyên. Network Rail thay mới đường chính tuyến với khoảng 0,91 triệu £ mỗi km đường ray (2013/14) và Trafikverket cho khoảng 7,6 triệu SEK mỗi km đường ray (1999–2016): khoảng 2–3,5 triệu US$ mỗi km tuyến đường đôi theo PPP 2023.",
-    "1f47842e": "Đường sắt hiện có được nâng cấp trên mặt đất: gia cố nền đường, làm mới thoát nước, mở rộng đường cong và xóa đường ngang. Đường ray, cấp điện và tín hiệu mới được tính là hệ thống đường sắt. Cùng với chúng khoảng 11 triệu US$ mỗi km tuyến, cùng mức với nâng cấp Warszawa–Gdynia (E65, khoảng 7,7 triệu € mỗi km tuyến năm 2008)."
+    "1f47842e": "Đường sắt hiện có được nâng cấp trên mặt đất: gia cố nền đường, làm mới thoát nước, mở rộng đường cong và xóa đường ngang. Đường ray, cấp điện và tín hiệu mới được tính là hệ thống đường sắt. Cùng với chúng khoảng 11 triệu US$ mỗi km tuyến, cùng mức với nâng cấp Warszawa–Gdynia (E65, khoảng 7,7 triệu € mỗi km tuyến năm 2008).",
+    "5ae13ef2": "Tổn thất ở hộp số hoặc bộ biến tần và động cơ, trục và thiết bị phụ trợ chiếm khoảng 10 đến 20 % công suất định mức của xe buýt đô thị khi tăng tốc. Cùng với khối lượng vận hành, tỷ lệ này giới hạn gia tốc trên tốc độ đi bộ: a = min(gia tốc khởi hành, tỷ lệ × công suất / (khối lượng × tốc độ))."
   }
 }

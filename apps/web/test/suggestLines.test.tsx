@@ -224,6 +224,27 @@ describe("Suggest lines", () => {
     expect(screen.getByText(/no full route was found/)).toBeTruthy();
   });
 
+  it("drafts lines from the latest full simulation's trips before any demand run", async () => {
+    const list = vi.fn(async () => []);
+    render(
+      <SuggestLines
+        map={fakeMap().map}
+        lines={[]}
+        preferences={null}
+        simulated={{ finishedAt: "2026-12-20T10:00:00Z", result: result() }}
+        demandRuns={{ ...runs(null), list } as never}
+        area={undefined}
+        onAdd={() => {}}
+        onClose={() => {}}
+        loadEngine={async () => fakeEngine()}
+        fetchTile={async () => "<osm/>"}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
+    await screen.findByText(/From the simulation of/, {}, SLOW);
+    expect(list).not.toHaveBeenCalled();
+  });
+
   it("estimates trips from where people live without a demand run, and says so", async () => {
     const { map } = fakeMap();
     const grid = { x0: 8.5, y0: 47.37, dx: 0.01, dy: 0.01, nx: 8, ny: 6, people: Array(48).fill(2000) };

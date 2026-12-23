@@ -1,0 +1,216 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7d52-bfae-536d235d331d",
+  "legacyId": "duewag-db-class-628-4",
+  "name": "Duewag DB Class 628.4 (2-car, second-hand (ex-DB Regio))",
+  "manufacturer": "Duewag",
+  "builder": "Duewag",
+  "model": "DB Class 628.4",
+  "variant": "2-car, second-hand (ex-DB Regio)",
+  "family": "DB Class 628",
+  "manufacturerCountry": "Germany",
+  "type": "dmu",
+  "mode": "regional_rail",
+  "yearIntroduced": 1992,
+  "operators": [
+    "DB Regio (original operator)",
+    "Regio Călători (Romania, second-hand)",
+    "InterRegional Călători (Romania, second-hand)",
+    "Arriva vlaky (Czech Republic, class 845, second-hand)"
+  ],
+  "length": {
+    "value": 46.4,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "width": {
+    "value": 2.85,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "weightEmpty": {
+    "value": 70.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "floorHeight": {
+    "value": 1210,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "consist": {
+    "bidirectional": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+      ]
+    },
+    "carLengths": {
+      "value": [
+        23.2,
+        23.2
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-de-db-baureihe-628",
+        "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+      ]
+    },
+    "gangway": {
+      "value": true,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+      ]
+    }
+  },
+  "minRadiusHorizontal": {
+    "value": 125,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+    ]
+  },
+  "seats": {
+    "value": 124,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "standingQuoted": {
+    "value": 92,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ],
+    "rationale": "Not published. 4.65 passenger places per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue) x 46.4 m = 216, minus 124 seats.",
+    "low": 84,
+    "central": 92,
+    "high": 127,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 23.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ],
+    "rationale": "92 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 15.3,
+    "central": 23.0,
+    "high": 30.7,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "power": {
+    "value": 485,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 960,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "deutsche-bahn-ag-einsatzmerkblatt-fur-eisenbahnfahrzeuge"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-db-baureihe-628"
+    ]
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/duewag_db-class-628-4.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Measured from the side views in Deutsche Bahn's rescue data sheet for class 628/928 (about 82.5 px/m against the 46.4 m length): bogie centres 4.4, 19.5, 26.9 and 42.0 m (15.1 m apart, 1.9 m wheelbase, 770 mm wheels), doors, window bays, grilles and underfloor equipment. Distinguishing features drawn: VS 928 driving trailer (cab A, left) and VT 628 power car joined by a full-height gangway; raked front with the long sloping cab roof; a single-leaf cab door at each outer end and a double door at the coupled end of the VS only (the doors are diagonally opposite, so the VT coupled end shows none on this side); window bays VS 1+8, VT narrow+8+1; radiator grilles in the VT side wall, the underfloor power pack and tank on the VT, exhaust box on the VT roof, roof hatches and rods; buffers and ploughs. Assumed: the catalogue has no height for the 628.4, so the viewBox uses the 4,000 mm default (the body top at 3.76 m is from the data sheet drawing); the catalogue has no livery, so the colours are neutral. Checked against text only: floor height (1,210 mm) and seats.",
+    "references": [
+      "https://www.deutschebahn.com/resource/blob/12724102/fefc746d8c9a0c570d9c30e7a59bf5c3/DB-628_928____2014-04-data.pdf",
+      "https://de.wikipedia.org/wiki/DB-Baureihe_628"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Two-car diesel-hydraulic DMU (2'B'+2'2'): one powered car (VT 628.4, MTU 12V 183 TD 12, 485 kW, Voith transmission) and one driving trailer (VS 928.4). 309 built by Duewag and others 1992-1996 for Deutsche Bundesbahn/DB; being retired in Germany, many sold second-hand to Romania (Regio Călători, InterRegional Călători, Arriva Romania), Czech Republic (Arriva vlaky as class 845, GW Train Regio, RegioJet) and Luxembourg. Seats: 112 second class plus 12 first class; 22 folding seats are not counted. Length over buffers 46.40 m (car bodies 22.44 m each); car lengths split the length evenly. Doors: a single door at each cab end on both sides, and a double door at the short-coupled end of each car on one side only, diagonally opposite, so 3 doors per side over the unit. Floor 1,210 mm above rail; two steps behind each door to low platforms. Bogie centres 15.10 m, wheels 770 mm. No published height for the 628.4 (4.154 m is given for the 628.1), so height is left empty. No air conditioning on most units.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

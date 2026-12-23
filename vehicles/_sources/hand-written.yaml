@@ -1,0 +1,108 @@
+# Sources of hand-written catalogue vehicles (CC BY 4.0): kept by hand, not rewritten by
+# tools/vehicles/convert.py (which rewrites sources.yaml). Same entry shape as assumptions/sources.yaml.
+# Only facts are taken from these sources; no text, drawings or photos are copied.
+- id: damen-waterbus-2907-electric-product-sheet
+  title: Waterbus 2907 E3 Electric product sheet ("Blue Amsterdam", yard number 537817)
+  publisher: Damen Shipyards Group
+  url: https://medialibrary.damen.com/m/6747c9a5bd0fe09f/original/waterbus-2907-e3-electric-damen-product-sheet.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Data table and dimensioned profile, plan and deck views; heights measured off the profile against the moulded length.
+- id: damen-waterbus-2907-electric-page
+  title: Waterbus 2907 Electric
+  publisher: Damen Shipyards Group
+  url: https://www.damen.com/vessels/ferries/city-ferries/waterbus-2907-e3-full-electric
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+- id: damen-ferry-1806-product-sheet
+  title: Ferry 1806 Standard product sheet
+  publisher: Damen Shipyards Group
+  url: https://medialibrary.damen.com/m/639f2fde0365bcee/original/damen-ferry-1806-std-ds-damen-product-sheet.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Data table, side elevation and deck plan.
+- id: damen-fast-ferry-4212-product-sheet
+  title: Fast Ferry 4212 Standard product sheet
+  publisher: Damen Shipyards Group
+  url: https://medialibrary.damen.com/m/1407bcbee7f1904f/original/product-sheet-damen-fast-ferry-4212.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Data table and dimensioned profile with a 0-40 m frame scale; heights measured off the profile.
+- id: damen-trading-fast-ferry-4212-07577
+  title: Fast Ferry 4212 for sale, full specification (built 2018, listing 07577)
+  publisher: Damen Trading & Chartering
+  url: https://medialibrary.damen.com/m/7455508d9bc1aada/original/used-fast-ferry-4212-for-sale-damen-trading-07577.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Figures of a vessel in service (speed at 26 t deadweight, passengers, wave height); photos looked at for the side view.
+- id: damen-fast-ferry-3612-electric-product-sheet
+  title: Fast Ferry 3612 Full electric product sheet
+  publisher: Damen Shipyards Group
+  url: https://medialibrary.damen.com/m/4b00eacf634c0d4e/original/damen-fast-ferry-3612-electric-damen-product-sheet.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Data table and dimensioned profile with a frame scale in metres; heights measured off the profile.
+- id: candela-p12-shuttle-page
+  title: P-12 Shuttle, technical specifications and questions
+  publisher: Candela
+  url: https://candela.com/pro-series/p-12-shuttle/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+- id: candela-faq
+  title: Frequently asked questions (P-12 Shuttle section)
+  publisher: Candela
+  url: https://candela.com/faq/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+- id: poma-pure-book
+  title: PURE book (PURE cabin presentation with overall dimensions)
+  publisher: POMA
+  url: https://www.poma.net/wp-content/uploads/2026/04/PURE-book.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Bilingual (French and English) book; page 24 has the dimensioned end, door-side, door-opening and interior views.
+- id: poma-pure-page
+  title: The PURE Cabin
+  publisher: POMA
+  url: https://www.poma.net/en/poma-carriers/the-pure-cabin/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+- id: poma-urban-ropeways-brochure
+  title: Urban transport brochure (monocable and multicable systems)
+  publisher: POMA
+  url: https://www.poma.net/wp-content/uploads/2022/06/Brochure-urbaine-EN.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary

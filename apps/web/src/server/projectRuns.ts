@@ -55,7 +55,7 @@ import { resultToJson } from "../projects/results";
 import type { ScenariosDoc } from "../features/tables/scenarioModel";
 import { CURRENT, type NoiseMapAsk, noiseChoices, noiseInputs, noiseSummary } from "./noiseRun";
 import { SPAN_TERRAIN_SPACING_M } from "../kits/lineSave";
-import type { Surroundings, WaterBridge, WaterLock } from "../kits/types";
+import type { Surroundings, WaterBreakwater, WaterBridge, WaterLock } from "../kits/types";
 import type { TerrainProfiles } from "../terrain/terrain";
 import { demandTiles, MAX_DEMAND_TILES } from "../features/demand/api";
 import { estimateZones, lineCapacities, makeBundle, withStepFree } from "../features/demand/bundle";
@@ -209,7 +209,9 @@ import {
   type StreetLayoutRead,
 } from "./streetLayout";
 import {
+  type FindingsPage,
   MAX_FINDINGS,
+  pageFindings,
   type RailArea,
   type RailEditAsk,
   type RailEditDone,
@@ -218,6 +220,7 @@ import {
   railwayChange,
   railwayExisting as existingRailways,
   railwayCheck,
+  railwayPinned,
   railwayPublishing,
 } from "./railEdit";
 import { railwayIn, type StageAsk, type StageDone, stageOf, stageResult } from "./railStages";
@@ -291,7 +294,7 @@ import { initSync as initStreets } from "../wasm/street-routing/street_routing_w
 import { initSync as initGeometry, StreetGeometry } from "../wasm/street-geometry/street_geometry_wasm.js";
 import type { SweptOutput } from "../features/street-setup/lanes";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
-import { lineToolId } from "../kits/saved";
+import { lineToolId, pluginLineOf } from "../kits/saved";
 import {
   PLUGINS,
   pluginsOfProject,
@@ -396,7 +399,7 @@ export interface RoadRunAsk {
   lines?: string[];
 }
 
-/** A finished demand run the project picked for ridership (Demand section), as the API has it. */
+/** The riders of the latest full simulation's Ridership step, as the API has them. */
 export interface DemandRunIn {
   id: string;
   finishedAt: string | null;
@@ -420,6 +423,58 @@ export interface RoadRunBuilt {
   unknownLines: string[];
   /** Why the dwells from passengers are left out, when they are. */
   dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
+}
+
+/**
+ * Purpose: the railway's track topology with its level crossings, for a road run: built with the streets under
+ * it, as the Simulator tab's run builds it, so the trains close the streets at the crossings in the road run.
+ * Inputs: the project's railway and preference values; the API's heights and street tiles.
+ * Output: the topology (JSON text, or null without a railway) and a note when some or all crossings are missing.
+ */
+async function roadRailTopology(
+  railway: Network | null,
+  prefs: PreferencesDoc | null,
+  api: Pick<CostApi, "heights"> & StreetTileApi,
+): Promise<{ topology: string | null; lines: string | null; note: string | null }> {
+  if (drawnProblem(railway) !== null) return { topology: null, lines: null, note: null };
+  const missing: string[] = [];
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    const built = await buildDrawnNetwork(
+      railway,
+      loadRailEngine,
+      (points) => api.heights(points),
+      prefs?.values,
+      undefined,
+      { fetch: (x, y) => api.streetTile(x, y), failed: (why) => missing.push(why) },
+    );
+    if (typeof built === "string")
+      return {
+        topology: null,
+        lines: null,
+        note: built === "errors" ? "the railway drawing has errors: no level crossings" : null,
+      };
+    return {
+      topology: built.topology,
+      lines: built.lines,
+      note: missing.length
+        ? `the run has no level crossings where some streets did not load (${missing[0]})`
+        : null,
+    };
+  } catch (e) {
+    return {
+      topology: null,
+      lines: null,
+      note: `the railway could not be built (${errorText(e)}): no level crossings`,
+    };
+  } finally {
+    setProjectRailRules(null);
+  }
 }
 
 /** Purpose: the open project's service day, own vehicles and plugins, set for one build and reset after. */
@@ -481,8 +536,8 @@ function usedRidership(
  * Purpose: build a road run of the project as the Simulator tab's Run button does: its street lines (the ones
  * asked for), their depots with their layouts checked by the depot engine, the GIS tab's street and junction
  * setups, the cars' emission class, and each line's dwells from passengers (the Tables tab's ridership estimate,
- * the demand run the project picked, and the planner's own boardings).
- * Inputs: the project's documents, its plugins, the demand run it picked for ridership (or null), what to run,
+ * the latest full simulation's riders, and the planner's own boardings).
+ * Inputs: the project's documents, its plugins, the latest full simulation's riders (or null), what to run,
  * and the page's data calls answered by the API. Output: the run's settings and scenario. Throws when the depot
  * engine was not loaded.
  */
@@ -491,10 +546,13 @@ export async function roadRun(
   plugins: readonly ProjectPlugin[],
   demandRun: DemandRunIn | null,
   ask: RoadRunAsk,
-  api: BenefitsApi,
+  api: BenefitsApi & Pick<CostApi, "heights"> & StreetTileApi,
 ): Promise<RoadRunBuilt> {
   if (!depotReady) throw new Error("the depot engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const rail = await inProject(prefs, docs.fleet, plugins, () =>
+    roadRailTopology((docs.railway ?? null) as Network | null, prefs, api),
+  );
   return inProject(prefs, docs.fleet, plugins, async () => {
     const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
       []) as SavedStreetLine[];
@@ -557,6 +615,9 @@ export async function roadRun(
       picked,
       engine,
       stopDwells,
+      railTopology: rail.topology,
+      railLines: rail.lines,
+      railParams: projectRunSettings(values),
     });
     return {
       params: {
@@ -571,6 +632,7 @@ export async function roadRun(
       noDepot: built.noDepot,
       unknownLines,
       dwellNote,
+      crossingsNote: rail.note,
     };
   });
 }
@@ -910,7 +972,7 @@ export interface BenefitTablesBuilt {
   estimate: BenefitEstimate | null;
   /** Weekday riders of each line (low, medium, high), as the service table and the calendar runs read them. */
   riders: Record<string, Triple> | null;
-  /** Whether the demand run the project picked gives the ridership (else the formulas do). */
+  /** Whether the latest full simulation's riders give the ridership (else the formulas do). */
   demandRidership: boolean;
   /**
    * People and jobs within walking reach of the stations and stops: every 50 m cell within a station's
@@ -927,9 +989,9 @@ export interface BenefitTablesBuilt {
  * Purpose: the Tables tab's benefit estimate of the project as the benefit tables work it out: the network's
  * timetable (street lines, published trains, plugin lines), each station's zone from the buildings, places,
  * WorldPop population and the GIS tab's regions, the travel times with and without each line from the journey
- * planner, the cost tables' spending and country, and the ridership of the demand run the project picked.
- * Inputs: the project's documents, its plugins, the area's main country (or null), the demand run it picked (or
- * null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
+ * planner, the cost tables' spending and country, and the riders of the latest full simulation.
+ * Inputs: the project's documents, its plugins, the area's main country (or null), the latest full simulation's
+ * riders (or null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
  * the engines were not loaded.
  */
 export async function benefitTables(
@@ -1128,8 +1190,8 @@ function faresFrom(docs: ProjectDocs, benefits: BenefitTablesBuilt): FaresWorked
   const sd = (docs.schematic ?? null) as SchematicDoc | null;
   const benefitsDoc = (docs.benefits ?? null) as BenefitsDoc | null;
   const plugin = Object.values(pluginLinesOn(docs))
-    .map((x) => x.line)
-    .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+    .map(pluginLineOf)
+    .filter((l): l is PluginLineInput => l !== null);
   const net = schematicNetwork(
     (docs.railway ?? null) as Network | null,
     (docs["street-lines"] ?? null) as StreetLinesDoc | null,
@@ -1235,7 +1297,7 @@ export interface AppraisalTablesBuilt {
 /**
  * Purpose: the Tables tab's appraisal of the project as the page works it out: the cost tables' estimate and
  * prices, the benefit tables' estimate, the fare revenue table's input, the energy section's estimate, the
- * country's facts (income, grid, consumption), the demand run the project picked, the GIS tab's regions, the
+ * country's facts (income, grid, consumption), the latest full simulation's riders, the GIS tab's regions, the
  * appraisal settings, and crowding and reliability against the base scenario from the saved system tests.
  * The GIS tab's last access-to-opportunities result is not saved with the project, so access by income band is
  * left out (said in `notes`).
@@ -1801,8 +1863,8 @@ export async function schematicMap(
       const notes: string[] = [];
       const saved = pluginLinesOn(docs);
       const plugin = Object.values(saved)
-        .map((x) => x.line)
-        .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+        .map(pluginLineOf)
+        .filter((l): l is PluginLineInput => l !== null);
       const base = withPluginVehicles(
         schematicNetwork(railway, (docs["street-lines"] ?? null) as StreetLinesDoc | null, plugin, values),
         pluginVehicleFacts(saved, values),
@@ -2480,6 +2542,8 @@ async function streetLineChangeIn(
   if (reroute) {
     line.view = await routeOnStreets(line, api);
     delete line.routedWith;
+    // Measured to the old route's end stops: the depot step estimates until the line is next opened.
+    delete line.deadRuns;
   }
   const t = fullTiming(line.timing);
   const s = lineStats(line.view, t);
@@ -2712,24 +2776,70 @@ export async function depotEdit(
 export async function railwayChecks(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  ask: Pick<StageAsk, "scenario">,
+  ask: Pick<StageAsk, "scenario"> & { findings?: FindingsPage },
   api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
-): Promise<Awaited<ReturnType<typeof railwayCheck>>> {
+): Promise<RailwayChecksDone> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   const where = stageOf(docs.scenarios, { scenario: ask.scenario });
-  return withRailRules(docs, () =>
+  const r = await withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayCheck(
         railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base),
         prefs,
         railHeights(api),
-        MAX_FINDINGS,
+        // Asked for in pieces or filtered: every finding, so the piece and the totals are of all of them.
+        ask.findings ? Infinity : MAX_FINDINGS,
+        api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
+      ),
+    ),
+  );
+  if (!r || !ask.findings) return r;
+  const page = pageFindings(r.findings, ask.findings);
+  const rest = { ...r };
+  delete rest.truncated;
+  return {
+    ...rest,
+    findings: page.findings,
+    findings_page: {
+      total: page.total,
+      from: page.from,
+      ...(page.next_from !== undefined ? { next_from: page.next_from } : {}),
+    },
+  };
+}
+
+/**
+ * Purpose: the project's railway with its switches pinned where they are built (`railEdit.ts` `railwayPinned`), for
+ * a railway an agent saves whole or patched (edit_project_data), with the project's rail rules, vehicles and
+ * plugins in force. Output: the pinned railway, or null when nothing needed pinning. Throws when the rail engine
+ * was not loaded.
+ */
+export async function railwayPins(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  _ask: Record<string, never>,
+  api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
+): Promise<Network | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      railwayPinned(
+        (docs.railway ?? null) as Network | null,
+        railHeights(api),
         api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
       ),
     ),
   );
 }
+
+/** The railway's checks for an agent, with where its findings' piece is when they were asked for in pieces. */
+export type RailwayChecksDone =
+  | (NonNullable<Awaited<ReturnType<typeof railwayCheck>>> & {
+      findings_page?: { total: number; from: number; next_from?: number };
+    })
+  | null;
 
 /**
  * Purpose: publish the railway's timetable as the railway tool's Publish does, for an agent (`railEdit.ts`), with
@@ -2987,8 +3097,10 @@ export async function streetLayout(
 export interface PluginLineApi extends WaterApi {
   /** Terrain profiles of lines at a spacing, with the OpenStreetMap buildings each passes over. */
   profiles(lines: LonLat[][], spacingM: number, buildings: boolean): Promise<TerrainProfiles>;
-  /** OpenStreetMap bridges and locks of a box. */
-  waterCrossings(box: WaterBox): Promise<{ bridges: WaterBridge[]; locks: WaterLock[] }>;
+  /** OpenStreetMap bridges, locks and breakwaters of a box (an older server sends no breakwaters). */
+  waterCrossings(
+    box: WaterBox,
+  ): Promise<{ bridges: WaterBridge[]; locks: WaterLock[]; breakwaters?: WaterBreakwater[] }>;
   /** GEBCO depths at points, kept with the project. */
   depths(points: LonLat[]): Promise<(number | null)[]>;
 }
@@ -3027,6 +3139,7 @@ export async function pluginLineEdit(
           rivers: water.rivers.map((r) => r.line),
           bridges: crossings.bridges,
           locks: crossings.locks,
+          breakwaters: crossings.breakwaters ?? [],
         };
       },
       depths: (points) => api.depths(points),

@@ -82,4 +82,8 @@ export const adviceZu = {
   "advice.road.spot.junction": "Ukuma, {place}: kulahleke imizuzu engu-{min} sekukonke ({lines})",
   "advice.road.spot.junctionFix":
     "Izimoto zima ngaphakathi kwalesi siphambano, zilinde ukujika noma ukuthi indlela yokuphuma ivuleke. Umzila wazo kuze kube lapho, noma isigaba sokujika esehlukile emarobhothini, kuyasiza.",
+  "advice.road.spot.level_crossing":
+    "Ukulinda izitimela e-{place}: imizuzu engu-{min} ilahlekile isiyonke ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Imigqa ilinda lapha ngenkathi izithiyo zehlisiwe ngenxa yezitimela. Ibhuloho noma umhubhe womgwaqo noma ojantshi, noma umzila odlula komunye umgwaqo, kugwema ukulinda.",
 } satisfies AdviceMessages;

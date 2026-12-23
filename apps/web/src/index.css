@@ -708,3 +708,15 @@ html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
 .scroll-fade[data-more-left][data-more-right] {
   mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
 }
+
+/* Safari on iPhone and iPad zooms the whole page into a text field whose text is under 16 px when it gets focus,
+   and does not zoom back out. On touch screens every text field gets at least 16 px text, which stops the zoom
+   and keeps pinch zoom on for people who need it. Outside any layer, so it wins over text-sm and the like. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    font-size: max(16px, 1em);
+  }
+}

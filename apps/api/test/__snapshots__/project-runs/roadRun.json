@@ -1,0 +1,21 @@
+{
+  "params": { "from_s": 25200, "to_s": 32400, "warmup_s": 1800, "seed": 1 },
+  "scenario": {
+    "driving_side": "right",
+    "lines": "<array df198982890b47c7>",
+    "depots": "<array 1d765ae1fb785c2a>",
+    "streets": "<array 4f53cda18c2baa0c>",
+    "junctions": "<array 4f53cda18c2baa0c>",
+    "traffic": "<object d8cb9da273833a35>",
+    "trolley_charge_kw": 120,
+    "crossing_pedestrians_per_hour": 90,
+    "car_emission_class": "HBEFA4/PC_petrol_Euro-4",
+    "junction_report": "<object bd24e2ec068bce41>",
+    "signal_priority": "<object e5dc5947318e6d1f>"
+  },
+  "skipped": [],
+  "noDepot": [],
+  "unknownLines": [],
+  "dwellNote": null,
+  "crossingsNote": null
+}

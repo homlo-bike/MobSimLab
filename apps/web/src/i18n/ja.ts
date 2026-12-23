@@ -36,6 +36,7 @@ import { otherProjectsJa } from "./other-projects/ja";
 import { storyJa } from "./story/ja";
 import { layoutJa } from "./layout/ja";
 import { simlabJa } from "./simlab/ja";
+import { replayVehicleJa } from "./replay-vehicle/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const ja: Messages = {
   "home.emptyCreate": "プロジェクトを作成して、路線を描いて検証を始めましょう。",
   "home.emptyViewer": "共有されたプロジェクトはここに表示されます。",
   "home.duplicated": "コピーを作成しました：{name}",
+  "home.copying": "{name} をコピー中…",
+  "home.copyFailed": "{name} をコピーできませんでした: {reason}",
   "home.archivedNotice": "{name}をアーカイブしました。「アーカイブ済み」で確認できます。",
   "home.deletedNotice": "{name}をごみ箱に移動しました。",
 
@@ -282,6 +285,9 @@ export const ja: Messages = {
   "project.publicNote": "公開プロジェクト。地図データ © OpenStreetMap 貢献者、ODbL。",
   "project.notFound": "プロジェクトが見つかりません",
   "project.notFoundHint": "削除されたか、アクセス権がなくなった可能性があります。",
+  "create.phone.title": "大きな画面が必要です",
+  "create.phone.hint":
+    "スマートフォンでは描画と編集はできません。「作成」を使うには、タブレットまたはパソコンでこのプロジェクトを開いてください。",
   "project.toHome": "プロジェクトに戻る",
 
   "save.saved": "保存済み",
@@ -291,6 +297,9 @@ export const ja: Messages = {
   "session.staleToken":
     "このページを開いている間にサーバーが再起動したため、変更が保存されなくなっています。作業を続けるにはページを再読み込みしてください。",
   "session.reload": "ページを再読み込み",
+  "update.ready":
+    "このページを開いている間に MobSimLab が更新されました。新しいバージョンを使うにはページを再読み込みしてください。",
+  "update.later": "後で",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "あなたが{drawing}を変更している間に{who}が保存しました。どちらを残しますか？",
   "save.someone": "他のユーザー",
@@ -332,7 +341,7 @@ export const ja: Messages = {
   "create.noArea":
     "対象地域がまだありません。経路探索と旅客推計のため、まず OpenStreetMap から道路と人口を取り込んでください。",
   "create.setArea": "GIS で地域を設定",
-  "create.chooseFirst": "道路路線か鉄道路線を選んで開始してください。",
+  "create.chooseFirst": "描くものを選んで開始してください。",
   "create.readOnlyTitle": "閲覧のみ",
   "create.readOnly":
     "このプロジェクトは閲覧できますが変更はできません。所有者に編集者の権限を依頼してください。",
@@ -672,6 +681,7 @@ export const ja: Messages = {
   ...storyJa,
   ...layoutJa,
   ...simlabJa,
+  ...replayVehicleJa,
   ...demandSimpleJa,
   ...scenariosUiJa,
   ...prefsPagesJa,

@@ -82,6 +82,20 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 21.6,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses, minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure 12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845 m, MAN Lion's City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m, Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x 11.995 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m, basis not stated) are left out.",
+    "low": 19.1,
+    "central": 21.6,
+    "high": 24.2,
+    "distribution": "triangular"
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -132,6 +146,20 @@
       "imhd-sk-scania-citywide-lf-12m-cng-vehicle-type"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1, Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda 26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 2,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",
@@ -175,6 +203,22 @@
     "url": "https://en.wikipedia.org/wiki/Scania_Citywide",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/scania_citywide-lf-12-cng-zvolen.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tall CNG tank housing covering the roof from just behind the windscreen to beyond the middle door, then a lower sloped fairing over the rear; sharp roof edge overhanging the flat windscreen; flush black glazing band from the roof edge down to a straight window line; doors in the front overhang, in the second half of the wheelbase and behind the rear axle; plain body-colour lower side. Door and axle positions from the 2-2-2 door-layout side view in the official Scania Citywide LF brochure.",
+    "references": [
+      "https://www.scania.com/content/dam/www/market/master/products/buses-and-coaches/pdfs/product-brochure-scania-citywide-lf.pdf",
+      "https://imhd.sk/zv/popis-typu-vozidla/1067/Scania-Citywide-LF-12M-CNG"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "4 buses delivered 2023 (in service from November 2023). Scania OC09 104 Euro 6 CNG engine, 206 kW, ZF 6-speed automatic. Empty weight given as approximate (~12,820 kg). Capacity excludes the driver. imhd.sk: Citywide presented 2011, production of Scania complete buses in Słupsk ended at the end of 2023. Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

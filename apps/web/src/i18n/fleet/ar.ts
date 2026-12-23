@@ -95,4 +95,10 @@ export const fleetAr = {
   "fleet.deleteTypeConfirm": "حذف كل مركبات الأسطول من نوع {name} ({count})؟",
   "fleet.deleteUnit": "حذف مركبة الأسطول {number}",
   "fleet.unknownVehicle": "المركبة لم تعد متاحة",
+  "fleet.sideViewAlt": "منظر جانبي لـ {name}",
+  "fleet.sideViewOpen": "تكبير {name}",
+  "fleet.sideViewSize": "الطول {length} · الارتفاع {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · الارتفاع {height}",
+  "fleet.sideViewLength": "الطول {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

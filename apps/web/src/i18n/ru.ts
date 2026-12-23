@@ -36,6 +36,7 @@ import { otherProjectsRu } from "./other-projects/ru";
 import { storyRu } from "./story/ru";
 import { layoutRu } from "./layout/ru";
 import { simlabRu } from "./simlab/ru";
+import { replayVehicleRu } from "./replay-vehicle/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const ru: Messages = {
   "home.emptyCreate": "Создайте проект, чтобы рисовать линии и проверять их.",
   "home.emptyViewer": "Здесь появятся проекты, к которым вам дали доступ.",
   "home.duplicated": "Создана копия: {name}",
+  "home.copying": "Копирование {name}…",
+  "home.copyFailed": "Не удалось скопировать {name}: {reason}",
   "home.archivedNotice": "«{name}» перемещён в архив. Он находится в разделе «В архиве».",
   "home.deletedNotice": "«{name}» перемещён в корзину.",
 
@@ -284,6 +287,9 @@ export const ru: Messages = {
   "project.publicNote": "Публичный проект. Данные карты © участники OpenStreetMap, ODbL.",
   "project.notFound": "Проект не найден",
   "project.notFoundHint": "Возможно, он удалён или у вас больше нет доступа.",
+  "create.phone.title": "Нужен экран побольше",
+  "create.phone.hint":
+    "Рисование и редактирование недоступны на телефонах. Откройте этот проект на планшете или компьютере, чтобы открыть «Создание».",
   "project.toHome": "Назад к проектам",
 
   "save.saved": "Сохранено",
@@ -293,6 +299,9 @@ export const ru: Messages = {
   "session.staleToken":
     "Ваши изменения больше не сохраняются, потому что сервер перезапустился, пока эта страница была открыта. Перезагрузите страницу, чтобы продолжить работу.",
   "session.reload": "Перезагрузить страницу",
+  "update.ready":
+    "MobSimLab обновился, пока эта страница была открыта. Перезагрузите страницу, чтобы пользоваться новой версией.",
+  "update.later": "Позже",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who}: сохранено ({drawing}), пока вы вносили изменения. Какую версию оставить в проекте?",
@@ -335,7 +344,7 @@ export const ru: Messages = {
   "create.noArea":
     "Исследуемой территории пока нет. Сначала импортируйте улицы и население из OpenStreetMap для построения маршрутов и оценки пассажиропотока.",
   "create.setArea": "Задать территорию в ГИС",
-  "create.chooseFirst": "Чтобы начать, выберите уличный или рельсовый маршрут.",
+  "create.chooseFirst": "Чтобы начать, выберите, что рисовать.",
   "create.readOnlyTitle": "Только просмотр",
   "create.readOnly":
     "Вы можете смотреть этот проект, но не изменять его. Попросите владельца дать права редактора.",
@@ -681,6 +690,7 @@ export const ru: Messages = {
   ...storyRu,
   ...layoutRu,
   ...simlabRu,
+  ...replayVehicleRu,
   ...demandSimpleRu,
   ...scenariosUiRu,
   ...prefsPagesRu,

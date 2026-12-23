@@ -1,0 +1,13 @@
+{
+  "structure": "flat",
+  "currency": "SYP",
+  "perIntl": 4,
+  "zones": 0,
+  "estimate": { "rows": "<array e0ecdcbe686bbd90>", "years": "<array 248c23d50dcb7ee2>", "draws": 200 },
+  "notes": [
+    "28 of 88 map tiles round the stations were left out, as on the page",
+    "No World Bank employment ratio: 45 % of residents are counted as workers.",
+    "No World Bank GDP per person: GDP, earnings and land values are zero.",
+    "Job-years need the country's GDP per person."
+  ]
+}

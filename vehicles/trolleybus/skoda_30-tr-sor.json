@@ -90,6 +90,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 24.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "skoda-electric-a-s-dvounapravovy-12-m-nizkopodlazni-trolejb-2"
+    ],
+    "rationale": "The Škoda Electric 30Tr product sheet labels this row in English 'Outer turning circle diameter' 24 000 mm (Czech 'Vnější obrysový poloměr'). 'Obrysový' means outer contour, i.e. wall-to-wall. The value is large for a 12.18 m bus, though plausible for the SOR NB 12 body, which has a long wheelbase. No inner value is given. For comparison, SOR's current NS 12 body gives a 10.9 m outer radius (21.8 m diameter), but that is a different body."
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -139,6 +149,16 @@
     "sources": [
       "imhd-sk-skoda-30-tr-sor-vehicle-type-description"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-skoda-30-tr-sor-vehicle-type-description"
+    ],
+    "rationale": "imhd.sk (Bratislava) names one area for a pram and a wheelchair opposite door 3. The count of 1 is read from the singular wording, and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,
@@ -201,6 +221,22 @@
     "url": "https://en.wikipedia.org/wiki/%C5%A0koda_30Tr_SOR",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/skoda_30-tr-sor.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: SOR NB 12 based body with an upright front and very large windscreen; four doors: narrow single-leaf door 1 in the front overhang, door 2 right behind the front axle, door 3 just ahead of the rear axle, door 4 behind it; low roof box behind the windscreen, then a tall boxy traction-equipment housing over the middle of the roof with the trolley-pole bases at its rear end above the rear axle; poles lying back to the hooks over the rear end; black glazing band with a straight lower edge; plain lower body. Axle positions from the official Škoda Electric rescue handbook (figure 61, 30Tr); that figure shows the 3-door version, so the four doors of the Bratislava vehicles are placed from imhd.sk photos.",
+    "references": [
+      "https://admin.skodagroup.com/wp-content/uploads/2021/06/Skoda-Electric-Prirucka-zachranare-trolejbusy.pdf",
+      "https://imhd.sk/ba/popis-typu-vozidla/738/%C5%A0koda-30-Tr-SOR"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Figures for the version without auxiliary power unit. The 30 TrDG variant has a diesel generator APU (28 seats, 32 standing, 12.78 t kerb weight). Traction converter input 600 V DC. Floor 360 mm (320 mm at door sill, 240 mm kneeling). Wheelbase 6180 mm. Capacity excludes the driver and two further places listed separately (+1+2).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

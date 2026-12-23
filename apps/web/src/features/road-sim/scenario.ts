@@ -9,6 +9,7 @@ import type { TrafficCount } from "../traffic-counts/types";
 import type { SignalCorridor } from "../signal-plan/types";
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
+import { layoutForVehicle } from "../fleet/vehicleLayout";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
 import { projectServiceDay } from "../journey-planner/network";
 import { fittingTurns, plannedTrips, type ShortTurn, timingBands } from "../street-lines/serviceBands";
@@ -18,6 +19,7 @@ import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
 import { lineServiceDay, vehicleById } from "../street-lines/service";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
+import { scenarioCrossings, scenarioTrams } from "./crossings";
 import type { StopDwellHours } from "./dwells";
 import { central } from "./params";
 import type { Energy, RoadDepot, RoadLine, RoadScenario, SignalPlan } from "./types";
@@ -128,6 +130,11 @@ export function roadLine(
       energy,
       battery_kwh: energy === "other" ? null : central("road.battery_capacity_kwh", mode, prefs),
       hvac_kw: central("energy.hvac_power_kw", mode, prefs),
+      accel_ms2: within(central("mode.acceleration_ms2", mode, prefs), 0.1, 3),
+      decel_ms2: within(central("mode.service_braking_ms2", mode, prefs), 0.1, 5),
+      wheel_power_kw: wheelPower(line, prefs),
+      sections: layoutForVehicle(line.vehicle, 1, { mode, length_m: veh.length_m, width_m: veh.width_m })
+        .sections,
     },
     dwell_s: t.dwellS,
     layover_s: t.layoverMin * 60,
@@ -167,6 +174,26 @@ export function runningMass(line: SavedStreetLine, prefs: PreferencesDoc["values
   const empty = (1 - Math.min(1, central("road.passenger_load_share", mode, prefs))) * places;
   const mass = line.profile.weight_t - (empty * central("road.passenger_mass_kg", mode, prefs)) / 1000;
   return Math.max(1, Math.round(mass * 10) / 10);
+}
+
+/**
+ * Purpose: the power that reaches a line vehicle's wheels when it speeds up (kW): the catalogue vehicle's rated
+ * power times `road.traction_efficiency`. Null when the line has no catalogue vehicle or the vehicle no power,
+ * and the run then uses the starting acceleration at every speed.
+ */
+export function wheelPower(
+  line: SavedStreetLine,
+  prefs: PreferencesDoc["values"] | undefined,
+): number | null {
+  const kw = vehicleById(line.vehicle)?.power_kw;
+  if (typeof kw !== "number" || !Number.isFinite(kw) || kw <= 0) return null;
+  const p = Math.round(kw * central("road.traction_efficiency", line.profile.mode, prefs) * 10) / 10;
+  return p >= 1 ? Math.min(p, 2000) : null;
+}
+
+/** Purpose: a project value kept within what the road run accepts (a preference of 0 or 9 must not stop it). */
+function within(v: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, v));
 }
 
 /** Purpose: a depot for the road run: its driving network and a slot for each vehicle of its lines. */
@@ -345,6 +372,22 @@ export function buildScenario(input: {
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
   engine: DepotReports | null;
   /**
+   * The railway tool's track topology (JSON text, built with the streets under it): its level crossings close
+   * the streets for the trains in the run. Absent or empty: no level crossings.
+   */
+  railTopology?: string | null;
+  /**
+   * The railway's service lines (JSON text) and its run settings: with a topology that runs trams along streets,
+   * the rail kernel hands its trams to the road run there (ADR-0007). Absent: no trams in the streets.
+   */
+  railLines?: string | null;
+  railParams?: Record<string, unknown>;
+  /**
+   * A simulation of the Sim Lab, which sends the railway itself: the scenario only asks for its trams
+   * (`{ from_rail: true }`), and the worker gives them the simulation's railway.
+   */
+  tramsFromRail?: boolean;
+  /**
    * The dwell at each stop of a line in each hour of the run from the people boarding and alighting
    * (`dwells.ts`), or null to keep the line's dwell; absent: every line keeps its dwell.
    */
@@ -387,6 +430,9 @@ export function buildScenario(input: {
     ? laidOut.filter((d) => used.has(d.id)).map((d) => roadDepot(d, lines, prefs, engine))
     : [];
   const side = lines.find((l) => l.rules?.traffic_side)?.rules.traffic_side ?? "right";
+  const peaks = projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]);
+  const levelCrossings = scenarioCrossings(input.railTopology, peaks);
+  const trams = scenarioTrams(input.railTopology, input.railLines, input.railParams ?? {});
   return {
     scenario: {
       driving_side: side,
@@ -421,7 +467,7 @@ export function buildScenario(input: {
           local: central("street.peak_cars_local_vph", "*", prefs),
         },
         off_peak_share: central("road.off_peak_traffic_share", "*", prefs),
-        peaks: projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]),
+        peaks,
         ...matrixTraffic(input.background, prefs),
       },
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
@@ -445,6 +491,8 @@ export function buildScenario(input: {
       },
       ...signalPlan(input.corridors ?? [], input.lines, prefs),
       ...(second.length ? { second: { lines: second } } : {}),
+      ...(levelCrossings.length ? { level_crossings: levelCrossings } : {}),
+      ...(trams ? { trams: input.tramsFromRail ? { from_rail: true as const } : trams } : {}),
       ...(input.conflicts
         ? {
             conflicts: {

@@ -58,6 +58,7 @@ import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
 import { shortTrips } from "./shortTrips";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { useHeldWhileHidden } from "../../shell/usePageVisible";
 import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 const NO_STREET_LINES: readonly StreetLineInput[] = [];
@@ -486,19 +487,19 @@ export function JourneyPlanner({
     ensureLayers(map);
     return () => removeLayers(map);
   }, [map]);
-  useEffect(() => {
-    if (map) drawNetwork(map, timetable ?? EMPTY_TT);
-  }, [map, timetable]);
-  // Rides are drawn along their street line or the railway's tracks, walks along the streets.
+  // Lines and rides are drawn along their street line, the railway's tracks or the ferry's legs, walks along
+  // the streets.
   const [tracks, setTracks] = useState<LonLat[][]>([]);
   const railKey = drawnRail && railway?.tracks?.length ? JSON.stringify(railway) : "";
+  // Not built again for each save made in another tab while this page is in the background: once, when shown.
+  const shownKey = useHeldWhileHidden(railKey);
   useEffect(() => {
-    if (!railKey) {
+    if (!shownKey) {
       setTracks([]);
       return;
     }
     let live = true;
-    void buildRailView(JSON.parse(railKey) as Network, loadRail)
+    void buildRailView(JSON.parse(shownKey) as Network, loadRail)
       .then((view) => {
         if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
       })
@@ -506,12 +507,16 @@ export function JourneyPlanner({
     return () => {
       live = false;
     };
-  }, [railKey, loadRail]);
+  }, [shownKey, loadRail]);
   const rideSources: RideSources = useMemo(() => {
     const lines = new Map<string, LineView>();
     streetLines.forEach((l, i) => lines.set(`s${i}:street-${l.name}`, l.view));
-    return lines.size || tracks.length ? { street: lines, tracks } : NO_RIDE_SOURCES;
-  }, [streetLines, tracks]);
+    const plugin = new Map(pluginLines.filter((l) => l.legPaths).map((l) => [`plugin:${l.id}`, l]));
+    return lines.size || tracks.length || plugin.size ? { street: lines, tracks, plugin } : NO_RIDE_SOURCES;
+  }, [streetLines, tracks, pluginLines]);
+  useEffect(() => {
+    if (map) drawNetwork(map, timetable ?? EMPTY_TT, rideSources);
+  }, [map, timetable, rideSources]);
   const walkPaths = streetWalks.walks?.paths;
   const parkPaths = parkRoutes?.paths;
   useEffect(() => {

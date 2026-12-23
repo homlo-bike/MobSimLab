@@ -80,6 +80,8 @@ export const commentsYo = {
   "comments.group.street": "Àwọn òpópónà",
   "comments.kind.junction": "Oríta",
   "comments.group.junction": "Àwọn oríta",
+  "comments.kind.simulation-run": "Ìṣiṣẹ́ àfarawé",
+  "comments.group.simulation-run": "Àwọn ìṣiṣẹ́ àfarawé",
   "comments.pin.new": "Pínì àsọyé tuntun",
   "comments.pin.close": "Pa á dé",
   "comments.pin.add": "Fi pínì àsọyé kún un",

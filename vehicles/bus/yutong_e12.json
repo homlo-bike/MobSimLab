@@ -39,6 +39,30 @@
       "zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus"
     ]
   },
+  "weightEmpty": {
+    "value": 13.75,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "pelican-bus-coach-yutong-e12-specification"
+    ],
+    "rationale": "UK-specification E12 (422 kWh, matches file battery 422.87 kWh). Pelican spec page gives unladen 13,750 kg (snippet only - host blocked); Wikipedia infobox gives the same 13,750 kg (read). ZEMO certificate reportedly lists a measured 13,852 kg (snippet)."
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -67,6 +91,16 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus"
     ]
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "land-transport-guru-yutong-zk6128bevg-e12"
+    ],
+    "rationale": "Singapore E12 (sibling, same ZK6128BEVG type, 375 kWh battery) has front entrance and middle exit doors. Wikipedia gives \"1, 2 or 3\" doors depending on market."
   },
   "seats": {
     "value": 33,
@@ -113,6 +147,20 @@
       "zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1, Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda 26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 2,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -121,6 +169,20 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-e12-12m-electric-city-bus"
     ]
+  },
+  "power": {
+    "value": 247,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean power of battery-electric 12 m city buses of 8 catalogue vehicles of the same type (Irizar ie tram 185, BYD K8 200, BYD K9 300, Higer Azure 12 350, Mercedes-Benz eCitaro 250, Otokar e-Kent C 12 310, Solaris Urbino 12 electric 220, SOR NS 12 Electric 160); the range is the lowest and highest of them.",
+    "low": 160,
+    "central": 247,
+    "high": 350,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "battery",
@@ -144,6 +206,23 @@
     "url": "https://en.wikipedia.org/wiki/Yutong_E10",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_e12.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tall squared battery pod with vent louvres from 1.6 to 5.5 m and a lower pod directly behind it ending just past the rear axle, leaving the rear overhang roof clear; upright front with a large windscreen and a black destination band; separate driver's window; deep black glazing band whose lower edge sits high (about 1.55 m); door 1 in the front overhang and door 2 between the axles; louvred service hatch in the rear corner. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://en.yutong.com/products/E12.shtml",
+      "https://en.yutong.com/products/ZK6128BEVG.shtml",
+      "https://commons.wikimedia.org/wiki/Category:Yutong_E12"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Manufacturer page lists \"No. of passengers 61\" without a seated/standing split; capacity depends on the market layout. Turning circle is the published minimum turning diameter (19 m). Wheelbase 6000 mm; overhangs not published, so axle positions are left empty. Battery 422.87 kWh, liquid cooled (LFP per secondary sources). Range and charging time not published on this page.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { CopernicusDemClient, cellName } from "../src/gateway/copernicus-dem.client";
 import { GeodataService } from "../src/geodata/geodata.service";
+import { DATABASE, type Database } from "../src/db/database";
 import { SharedDataStore } from "../src/geodata/shared-data";
 import { tilesFor } from "../src/street-network/street-network.service";
 import { createApp, testConfig } from "./support/app";
@@ -188,5 +189,169 @@ describe("shared map data", () => {
     const win = await fresh.window(cellName(7.5, 50.5), [7, 50, 7.4, 50.4]);
     expect(win?.values.some((v) => !Number.isNaN(v))).toBe(true);
     expect(bucketRanges).toHaveLength(afterImportA);
+  });
+  it("keeps a project's live heights in tiles of its own, one copy a tile, never handed to another project", async () => {
+    const a = await newProject("Ridge");
+    const b = await newProject("Plain");
+    const p1 = [7 + 0.5 / W, 51 - 6.5 / W];
+    const p2 = [p1[0]! + 0.00002, p1[1]!];
+    const rowsOf = async (project: string) =>
+      (
+        await su.query(
+          `SELECT u.key, s.key AS copy, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+           WHERE u.project_id = $1 AND u.kind = 'height' ORDER BY u.key`,
+          [project],
+        )
+      ).rows as { key: string; copy: string; body: Buffer }[];
+
+    // A point kept one by one before tiles came, as the instance held it: read, then moved into its tile.
+    const legacy = await su.query(
+      `INSERT INTO geo.shared_data (kind, key, body) VALUES ('height', $1, convert_to('123', 'UTF8')) RETURNING id`,
+      [`${p2[0]!.toFixed(5)},${p2[1]!.toFixed(5)}`],
+    );
+    await su.query(
+      `INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'height', $2, $3)`,
+      [a, `${p2[0]!.toFixed(5)},${p2[1]!.toFixed(5)}`, legacy.rows[0].id],
+    );
+
+    const first = await post("/api/terrain/points", { points: [p1], projectId: a });
+    expect(first.body.liveCount).toBe(1);
+    const second = await post("/api/terrain/points", { points: [p1, p2], projectId: a });
+    expect(second.body.liveCount).toBe(0);
+    expect(second.body.elevationsM).toEqual([first.body.elevationsM[0], 123]);
+    const kept = await rowsOf(a);
+    expect(kept).toHaveLength(1);
+    expect(kept[0]!.key).toMatch(/^t:/);
+    expect(kept[0]!.copy).toBe(`project/${a}/${kept[0]!.key}`);
+    expect(Object.keys(JSON.parse(kept[0]!.body.toString("utf8")))).toHaveLength(2);
+    // The copy the second request replaced is gone: one copy of the tile, not one a request.
+    const copies = await su.query(`SELECT count(*)::int AS n FROM geo.shared_data WHERE key LIKE $1`, [
+      `project/${a}/%`,
+    ]);
+    expect(copies.rows[0].n).toBe(1);
+
+    // Two requests adding to the same tile at once both keep theirs, still in one copy.
+    const p3 = [p1[0]! + 0.00004, p1[1]!];
+    const p4 = [p1[0]! + 0.00006, p1[1]!];
+    await Promise.all([
+      post("/api/terrain/points", { points: [p3], projectId: a }),
+      post("/api/terrain/points", { points: [p4], projectId: a }),
+    ]);
+    const both = await rowsOf(a);
+    expect(both).toHaveLength(1);
+    expect(Object.keys(JSON.parse(both[0]!.body.toString("utf8")))).toHaveLength(4);
+    const copiesAfter = await su.query(`SELECT count(*)::int AS n FROM geo.shared_data WHERE key LIKE $1`, [
+      `project/${a}/%`,
+    ]);
+    expect(copiesAfter.rows[0].n).toBe(1);
+
+    // Another project in the same area reads its own heights (from the GLO-30 ranges already held) and is never
+    // pointed at the first project's tile.
+    const ranges = bucketRanges.length;
+    const other = await post("/api/terrain/points", { points: [p1], projectId: b });
+    expect(other.body.liveCount).toBe(1);
+    expect(other.body.elevationsM).toEqual([first.body.elevationsM[0]]);
+    expect(bucketRanges).toHaveLength(ranges);
+    const theirs = await rowsOf(b);
+    expect(theirs.map((r) => r.copy)).toEqual([`project/${b}/${kept[0]!.key}`]);
+  });
+
+  it("walks the heights kept a point at a time in key order, after the last key read, leaving tiles out", async () => {
+    const p = await newProject("Points");
+    const keep = async (key: string, body: string) => {
+      const id = (
+        await su.query(
+          `INSERT INTO geo.shared_data (kind, key, body) VALUES ('height', $1, convert_to($2, 'UTF8')) RETURNING id`,
+          [`walk/${p}/${key}`, body],
+        )
+      ).rows[0].id as string;
+      await su.query(
+        `INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'height', $2, $3)`,
+        [p, key, id],
+      );
+    };
+    await keep("7.20000,50.20000", "72");
+    await keep("7.10000,50.10000", "71");
+    await keep("t:710,5010", "{}");
+    await keep("-7.30000,50.30000", "");
+    const store = new SharedDataStore(app.get<Database>(DATABASE));
+    // From before the project's first key: its points in the database's key order, two at a time, and no tile.
+    const first = await store.heightPoints({ project: p, key: "" }, 2);
+    expect(first?.projectId).toBe(p);
+    const points = ["-7.30000,50.30000", "7.10000,50.10000", "7.20000,50.20000"];
+    expect(first?.points.map(([k]) => k)).toEqual(
+      (
+        await su.query(
+          `SELECT key FROM project.data_use WHERE project_id = $1 AND key NOT LIKE 't:%' ORDER BY key LIMIT 2`,
+          [p],
+        )
+      ).rows.map((r) => r.key),
+    );
+    const next = await store.heightPoints({ project: p, key: first!.points[1]![0] }, 2);
+    expect(next?.points).toHaveLength(1);
+    expect(new Set([...first!.points, ...next!.points].map(([k]) => k))).toEqual(new Set(points));
+    const body = new Map([...first!.points, ...next!.points]);
+    expect(body.get("7.10000,50.10000")).toBe("71");
+    expect(body.get("-7.30000,50.30000")).toBe("");
+    // Past the last point: none left in this project.
+    expect((await store.heightPoints({ project: p, key: next!.points[0]![0] }, 2))?.points).toEqual([]);
+  });
+
+  it("cleans up only the copies listed as maybe unused, and lists those held before", async () => {
+    const p = await newProject("Sweep");
+    const copy = async (key: string, days: number): Promise<string> =>
+      (
+        await su.query(
+          `INSERT INTO geo.shared_data (kind, key, data_date, body)
+           VALUES ('height', $1, now() - make_interval(days => $2), '\\x01') RETURNING id`,
+          [key, days],
+        )
+      ).rows[0].id as string;
+    const use = (id: string, key: string) =>
+      su.query(
+        `INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'height', $2, $3)`,
+        [p, key, id],
+      );
+    // Held before 0054: not listed by the trigger, found by the listing of the old IDs.
+    const heldUnused = await copy("sweep/held-unused", 30);
+    const heldUsed = await copy("sweep/held-used", 30);
+    await use(heldUsed, "sweep/held-used");
+    await su.query(`DELETE FROM geo.shared_data_check WHERE shared_id = any($1::bigint[])`, [
+      [heldUnused, heldUsed],
+    ]);
+    await su.query(`UPDATE geo.shared_data_sweep SET listed_to = $1::bigint - 1, list_end = $2`, [
+      heldUnused,
+      heldUsed,
+    ]);
+    // New since: listed when kept, and again when a project stops pointing at it.
+    const fresh = await copy("sweep/fresh", 0);
+    const left = await copy("sweep/left", 30);
+    await use(left, "sweep/left");
+    const kept = await copy("sweep/kept", 30);
+    await use(kept, "sweep/kept");
+    await su.query(`DELETE FROM project.data_use WHERE shared_id = $1`, [left]);
+    const listed = await su.query(
+      `SELECT shared_id FROM geo.shared_data_check WHERE shared_id = any($1::bigint[])`,
+      [[fresh, left, kept]],
+    );
+    // The copy kept is listed once (new), the one left twice (new, then left).
+    expect(listed.rows.map((r) => String(r.shared_id)).sort()).toEqual([fresh, left, left, kept].sort());
+
+    const store = new SharedDataStore(app.get<Database>(DATABASE));
+    await (store as unknown as { sweep(): Promise<void> }).sweep();
+
+    const still = await su.query(`SELECT id FROM geo.shared_data WHERE id = any($1::bigint[]) ORDER BY id`, [
+      [heldUnused, heldUsed, fresh, left, kept],
+    ]);
+    expect(still.rows.map((r) => String(r.id))).toEqual([heldUsed, fresh, kept]);
+    // Only the copy too young to look at stays listed; the one in use is listed again when its pointer goes.
+    const after = await su.query(
+      `SELECT shared_id FROM geo.shared_data_check WHERE shared_id = any($1::bigint[])`,
+      [[heldUnused, heldUsed, fresh, left, kept]],
+    );
+    expect(after.rows.map((r) => String(r.shared_id))).toEqual([fresh]);
+    expect((await su.query(`SELECT listed_to = list_end AS done FROM geo.shared_data_sweep`)).rows).toEqual([
+      { done: true },
+    ]);
   });
 });

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11700 3410">
+<title>Trolza 5265 Megapolis (5265.00)</title>
+<defs><clipPath id="trolza_5265-megapolis-c0"><path d="M110,3130 L0,3010 L0,820 C0,600 90,500 320,490 L11300,490 C11550,500 11640,600 11660,760 L11700,2300 L11700,2990 C11700,3090 11650,3130 11550,3130 Z"/></clipPath></defs>
+<path d="M300,490 L300,340 C300,315 320,300 350,300 L10700,300 C11050,310 11300,380 11450,490 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30" class="line-colour"/>
+<rect x="7400" y="230" width="800" height="80" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<rect x="250" y="300" width="250" height="190" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<line x1="7800" y1="230" x2="120" y2="210" stroke="#222222" stroke-width="90"/>
+<line x1="7800" y1="230" x2="120" y2="210" stroke="#9aa0a6" stroke-width="45"/>
+<line x1="7800" y1="180" x2="120" y2="120" stroke="#222222" stroke-width="90"/>
+<line x1="7800" y1="180" x2="120" y2="120" stroke="#9aa0a6" stroke-width="45"/>
+<rect x="40" y="70" width="200" height="190" fill="#9aa0a6" stroke="#222222" stroke-width="30"/>
+<g clip-path="url(#trolza_5265-megapolis-c0)">
+<rect x="-50" y="450" width="11800" height="2730" fill="#e8eaed" class="line-colour"/>
+<path d="M150,660 L11350,660 C11520,670 11600,760 11620,900 L11680,2200 L150,2200 Z" fill="#1f2a36"/>
+<rect x="-50" y="2950" width="11800" height="180" fill="#5b6670"/>
+</g>
+<path d="M2550,660 L2550,2200 M4000,660 L4000,2200 M8400,660 L8400,2200 M11000,660 L11000,2200" fill="none" stroke="#e8eaed" stroke-width="90" class="line-colour-stroke"/>
+<path d="M2590,3130 A570,570 0 0 1 3710,3130 Z" fill="#1b1b1b"/>
+<path d="M8490,3130 A570,570 0 0 1 9610,3130 Z" fill="#1b1b1b"/>
+<circle cx="3150" cy="2930" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="3150" cy="2930" r="260" fill="#8a8a8a"/>
+<circle cx="3150" cy="2930" r="90" fill="#3a3a3a"/>
+<circle cx="9050" cy="2930" r="470" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="9050" cy="2930" r="260" fill="#8a8a8a"/>
+<circle cx="9050" cy="2930" r="90" fill="#3a3a3a"/>
+<rect x="1250" y="620" width="1200" height="2510" fill="#3a4656"/>
+<rect x="1270" y="640" width="560" height="2470" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1870" y="640" width="560" height="2470" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1330" y="700" width="440" height="2100" fill="#1f2a36"/>
+<rect x="1930" y="700" width="440" height="2100" fill="#1f2a36"/>
+<line x1="1850" y1="620" x2="1850" y2="3130" stroke="#111111" stroke-width="25"/>
+<rect x="1250" y="3080" width="1200" height="40" fill="#e8b400"/>
+<rect x="5600" y="620" width="1200" height="2510" fill="#3a4656"/>
+<rect x="5620" y="640" width="560" height="2470" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="6220" y="640" width="560" height="2470" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5680" y="700" width="440" height="2100" fill="#1f2a36"/>
+<rect x="6280" y="700" width="440" height="2100" fill="#1f2a36"/>
+<line x1="6200" y1="620" x2="6200" y2="3130" stroke="#111111" stroke-width="25"/>
+<rect x="5600" y="3080" width="1200" height="40" fill="#e8b400"/>
+<rect x="9750" y="620" width="1200" height="2510" fill="#3a4656"/>
+<rect x="9770" y="640" width="560" height="2470" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="10370" y="640" width="560" height="2470" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="9830" y="700" width="440" height="2100" fill="#1f2a36"/>
+<rect x="10430" y="700" width="440" height="2100" fill="#1f2a36"/>
+<line x1="10350" y1="620" x2="10350" y2="3130" stroke="#111111" stroke-width="25"/>
+<rect x="9750" y="3080" width="1200" height="40" fill="#e8b400"/>
+<rect x="11590" y="2500" width="110" height="200" fill="#cfd4d9"/>
+<path d="M110,3130 L0,3010 L0,820 C0,600 90,500 320,490 L11300,490 C11550,500 11640,600 11660,760 L11700,2300 L11700,2990 C11700,3090 11650,3130 11550,3130 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+</svg>

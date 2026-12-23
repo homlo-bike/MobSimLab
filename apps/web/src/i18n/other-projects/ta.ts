@@ -17,9 +17,13 @@ export const otherProjectsTa: OtherProjectsMessages = {
   "otherProjects.full": "அதிகபட்சம் {n} பிற திட்டங்களைக் காட்டலாம்.",
   "otherProjects.snapshot": "{date} ஸ்னாப்ஷாட்:",
   "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} வழித்தடம்",
   "otherProjects.count.lines.other": "{count} வழித்தடங்கள்",
+  "otherProjects.count.stops.one": "{count} நிறுத்தம்",
   "otherProjects.count.stops.other": "{count} நிறுத்தங்கள்",
+  "otherProjects.count.stations.one": "{count} நிலையம்",
   "otherProjects.count.stations.other": "{count} நிலையங்கள்",
+  "otherProjects.count.depots.one": "{count} பணிமனை",
   "otherProjects.count.depots.other": "{count} பணிமனைகள்",
   "otherProjects.readOnly":
     "படிக்க மட்டும். ஒரு வழித்தடம், நிறுத்தம், நிலையம், பணிமனை அல்லது தண்டவாளத்தைக் கிளிக் செய்து அது என்ன என்று பாருங்கள். புதிய நிறுத்தங்களும் நிலையங்களும் அதன் நிறுத்தங்களிலும் நிலையங்களிலும் ஒட்டிக்கொள்ளும்.",

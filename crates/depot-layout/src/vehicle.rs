@@ -24,7 +24,8 @@ pub struct VehicleSpec {
     /// Axle positions from the front, m, when the catalogue has them.
     #[serde(default)]
     pub axles_m: Option<Vec<f64>>,
-    /// Kerb-to-kerb turning circle (diameter), m, when the catalogue has it.
+    /// Wall-to-wall turning circle (diameter of the outer front corner's path), m, when the
+    /// catalogue has it. `body()` reads it so: the corner is `axles[1]` ahead of the rear axle.
     #[serde(default)]
     pub turning_circle_m: Option<f64>,
 }

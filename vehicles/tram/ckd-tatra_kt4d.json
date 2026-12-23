@@ -1,0 +1,217 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7edf-be05-202c1bf694ca",
+  "legacyId": "ckd-tatra-kt4d",
+  "name": "ČKD Tatra KT4D (single-ended, standard gauge, second-hand (ex-GDR cities))",
+  "manufacturer": "ČKD Tatra",
+  "builder": "ČKD Tatra",
+  "model": "KT4D",
+  "variant": "single-ended, standard gauge, second-hand (ex-GDR cities)",
+  "family": "KT4",
+  "manufacturerCountry": "Czechoslovakia",
+  "type": "tram-articulated",
+  "mode": "tram",
+  "yearIntroduced": 1976,
+  "operators": [
+    "BVG Berlin (until 2021)",
+    "Oradea Transport Local",
+    "ViP Potsdam"
+  ],
+  "length": {
+    "value": 18.11,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "width": {
+    "value": 2.2,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "height": {
+    "value": 3.1,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "weightEmpty": {
+    "value": 20.3,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-tatra-kt4"
+      ]
+    },
+    "bidirectional": {
+      "value": false,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-tatra-kt4"
+      ]
+    },
+    "cars": {
+      "value": 2,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-tatra-kt4"
+      ]
+    }
+  },
+  "doorsPerSide": {
+    "value": 4,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-kt4"
+    ]
+  },
+  "seats": {
+    "value": 26,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "standingQuoted": {
+    "value": 105,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4",
+      "wp-tatra-kt4"
+    ]
+  },
+  "standingArea": {
+    "value": 26.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-tatra-kt4",
+      "wp-tatra-kt4"
+    ],
+    "rationale": "105 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 17.5,
+    "central": 26.2,
+    "high": 35.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 131,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "topSpeed": {
+    "value": 65,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4",
+      "wp-tatra-kt4"
+    ]
+  },
+  "power": {
+    "value": 160,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4",
+      "wp-tatra-kt4"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ]
+  },
+  "livery": {
+    "operator": "as delivered (Prague colours)",
+    "primary": "#eadebd",
+    "secondary": "#c8102e",
+    "windows": "#1f2a36",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-tatra-kt4"
+    ],
+    "rationale": "approximation of the ivory body with a broad red band below the windows in which most KT4D were delivered"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/ckd-tatra_kt4d.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle from the door (right) side, cab at the right, in the ivory and red colours most KT4D were delivered in. Distinguishing features drawn: short articulated high-floor tram of two body halves on one bogie each (no bogie under the joint), bellows in the middle; four double folding doors, each half with a door near the joint and one at its outer end, a narrow window between each joint-side door and the bellows, two windows between the doors of each half, two windows between door 1 and the slightly raked windscreen; folded pantograph over the middle of the front half; roof boxes at the joint end of each half and over the cab. Body 18,110 mm, width and height from Wikipedia; bogie centres 8,900 mm and 1,900 mm wheelbase from German Wikipedia. Estimated from angled photos (about 0.3 to 0.5 m): door, window and roof-box positions. Assumed: the floor height at the doors (880 mm, not published) and that the 3,100 mm height is to the roof, so the folded pantograph is flattened onto the roof to stay inside the frame.",
+    "references": [
+      "https://www.berliner-zeitung.de/mensch-metropole/abschied-fuer-immer-am-freitag-rollen-zum-letzten-mal-tatra-bahnen-durch-berlin-li.156711",
+      "https://de.wikipedia.org/wiki/Tatra_KT4",
+      "https://en.wikipedia.org/wiki/Tatra_KT4",
+      "https://commons.wikimedia.org/wiki/File:Th%C3%BCringerwaldbahn_KT4D_tram_nr_302,_,_Waltershausen,_DDR_Aug_1989.jpg",
+      "https://commons.wikimedia.org/wiki/File:Berlin,_Tatra_KT4.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Short articulated four-axle, single-ended high-floor tram (two body halves on two Bo bogies, no bogie under the joint). 1,042 KT4D were delivered to East German cities 1974-1990; since the early 2000s many have been sold second-hand to Central and Eastern Europe (Berlin retired its last KT4D in May 2021 and sold them to Poland and Ukraine, among others). Body length 18,110 mm, 19,015 mm over couplers; bogie centres 8,900 mm, bogie wheelbase 1,900 mm; 4 x 40 kW motors. Seats 26-38 and standing 83-105 (German Wikipedia) or 105-168 (English Wikipedia) depending on version and loading rule; the catalogue uses 26 seats and 105 standing, the value both sources share. Four folding doors on the right side only. Top speed 55-65 km/h depending on version. Also built for metre gauge (1,000 mm); 600 V DC overhead. Floor height not published.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

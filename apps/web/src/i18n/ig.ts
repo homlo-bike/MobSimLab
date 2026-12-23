@@ -36,6 +36,7 @@ import { otherProjectsIg } from "./other-projects/ig";
 import { storyIg } from "./story/ig";
 import { layoutIg } from "./layout/ig";
 import { simlabIg } from "./simlab/ig";
+import { replayVehicleIg } from "./replay-vehicle/ig";
 import { streetPhotosIg } from "./street-photos/ig";
 import { pluginAdminIg } from "./plugin-admin/ig";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const ig: Messages = {
   "home.emptyCreate": "Mepụta ọrụ ka ịmalite ise ahịrị ma nwalee ha.",
   "home.emptyViewer": "Ọrụ ekeresoro gị ga-apụta ebe a.",
   "home.duplicated": "E mere otu oyiri: {name}",
+  "home.copying": "Na-eme mbipụta {name}…",
+  "home.copyFailed": "Enweghị ike ime mbipụta {name}: {reason}",
   "home.archivedNotice": "E debere {name} n'ebe nchekwa. Chọta ya n'okpuru Edebere n'ebe nchekwa.",
   "home.deletedNotice": "E bugara {name} n'ime ihe mkpofu.",
 
@@ -284,6 +287,9 @@ export const ig: Messages = {
   "project.publicNote": "Ọrụ ọha. Data maapụ © ndị na-enye aka na OpenStreetMap, ODbL.",
   "project.notFound": "Achọtaghị ọrụ ahụ",
   "project.notFoundHint": "Ọ nwere ike ịbụ na ehichapụla ya, ma ọ bụ na ịnweghị ohere ọzọ.",
+  "create.phone.title": "Achọrọ ihuenyo buru ibu",
+  "create.phone.hint":
+    "Ise ihe na idezi adịghị na ekwentị. Mepee ọrụ a na tablet ma ọ bụ kọmputa iji jiri Mepụta.",
   "project.toHome": "Laghachi na ọrụ",
 
   "save.saved": "Echekwara",
@@ -293,6 +299,8 @@ export const ig: Messages = {
   "session.staleToken":
     "A naghị echekwa mgbanwe gị ọzọ n'ihi na sava malitere ọzọ mgbe ibe a mepere emepe. Bugharịa ibe ahụ ka ị gaa n'ihu na-arụ ọrụ.",
   "session.reload": "Bugharịa ibe",
+  "update.ready": "Emelitere MobSimLab mgbe ibe a meghere. Bugharịa ibe ahụ ka ị jiri ụdị ọhụrụ ahụ.",
+  "update.later": "Emechaa",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} chekwara {drawing} mgbe ị na-agbanwe ya. Kedu nke ọrụ ahụ ga-edebe?",
   "save.someone": "Onye ọzọ",
@@ -334,7 +342,7 @@ export const ig: Messages = {
   "create.noArea":
     "Enwebeghị mpaghara ọmụmụ. Buru ụzọ bubata okporo ụzọ na ọnụ ọgụgụ ndị mmadụ site na OpenStreetMap maka nhazi ụzọ na atụmatụ ndị njem.",
   "create.setArea": "Debe mpaghara na GIS",
-  "create.chooseFirst": "Họrọ ụzọ okporo ụzọ ma ọ bụ ụzọ ígwè ka ịmalite.",
+  "create.chooseFirst": "Họrọ ihe ị ga-ese ka ịmalite.",
   "create.readOnlyTitle": "Naanị ilele",
   "create.readOnly":
     "Ị nwere ike ilele ọrụ a mana ị nweghị ike ịgbanwe ya. Rịọ onye nwe ya maka ohere Onye ndezi.",
@@ -679,6 +687,7 @@ export const ig: Messages = {
   ...storyIg,
   ...layoutIg,
   ...simlabIg,
+  ...replayVehicleIg,
   ...demandSimpleIg,
   ...scenariosUiIg,
   ...prefsPagesIg,

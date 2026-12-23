@@ -7,7 +7,11 @@ Fails if any catalogue file:
 - cites a source id that is in no source register;
 - lists a supply system that ``assumptions/supply-systems.yaml`` does not define (once it exists);
 - has a derived capacity value that does not match its inputs;
-- points at a schematic that does not exist or is not named after the catalogue file;
+- points at a schematic that does not exist or is not named after the catalogue file, or whose SVG breaks
+  ``vehicles/_schematics/README.md`` (size, allowed elements, ids, line-colour shapes, viewBox), or
+  whose references are only Wikipedia or Wikimedia pages;
+- lists ``consist.sections`` that do not add up to its length, put a wheel outside its section, or
+  miss a joint between sections;
 - is in the catalogue (not ``_drafts/``) with a core field missing or assumed (ADR-0026; standing
   places, and a bus's top speed, may be assumed with a range and rationale).
 
@@ -24,9 +28,11 @@ import argparse
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET  # noqa: S405 (only parses the repository's own SVG files)
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -35,9 +41,91 @@ sys.path.insert(0, str(Path(__file__).parent))
 from catalogue import MODE_FOLDERS, core_gaps  # noqa: E402
 
 SUPPLY_SYSTEMS = "assumptions/supply-systems.yaml"
-REGISTERS = ("vehicles/_sources/sources.yaml", "assumptions/sources.yaml")
+# sources.yaml is rewritten by convert.py; hand-written vehicles (ferries, cable cars) keep theirs in
+# hand-written.yaml.
+REGISTERS = (
+    "vehicles/_sources/sources.yaml",
+    "vehicles/_sources/hand-written.yaml",
+    "assumptions/sources.yaml",
+)
 SOURCE_KEYS = {"id", "title", "publisher", "url", "licence", "access", "retrieved", "checked_via"}
 FILE_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*_[a-z0-9]+(-[a-z0-9]+)*\.json$")
+
+SVG_NS = "{http://www.w3.org/2000/svg}"
+SVG_MAX_BYTES = 60_000
+SVG_ELEMENTS = {
+    "svg",
+    "title",
+    "g",
+    "path",
+    "rect",
+    "circle",
+    "ellipse",
+    "line",
+    "polyline",
+    "polygon",
+    "defs",
+    "clipPath",
+    "use",
+}
+# Heights the README tells drawers to use when the vehicle has none, by mode.
+DEFAULT_HEIGHT_MM = {
+    "bus": 3400,
+    "trolleybus": 3400,
+    "brt": 3400,
+    "intercity_bus": 3700,
+    "tram": 3600,
+    "light_rail": 3600,
+    "metro": 3700,
+}
+
+
+def check_svg(svg: Path, rec: dict[str, Any]) -> list[str]:
+    """Problems with a side-view SVG against vehicles/_schematics/README.md."""
+    out: list[str] = []
+    raw = svg.read_bytes()
+    if len(raw) > SVG_MAX_BYTES:
+        out.append(f"schematic is {len(raw)} bytes (at most {SVG_MAX_BYTES})")
+    try:
+        root = ET.fromstring(raw)  # noqa: S314 (a repository file, under 60 KB, checked before review)
+    except ET.ParseError as e:
+        return out + [f"schematic is not well-formed XML: {e}"]
+    if root.tag != f"{SVG_NS}svg":
+        return out + ["schematic root is not an SVG element in the SVG namespace"]
+    if not any("line-colour" in (el.get("class") or "").split() for el in root.iter()):
+        out.append('schematic has no class="line-colour" shape for the line colour')
+    for el in root.iter():
+        name = el.tag.removeprefix(SVG_NS)
+        if el.get("id") and not el.get("id", "").startswith(f"{svg.stem}-"):
+            out.append(f"schematic id {el.get('id')} does not start with {svg.stem}-")
+        if name not in SVG_ELEMENTS:
+            out.append(f"schematic uses <{name}>, which is not allowed")
+        for attr, value in el.attrib.items():
+            key = attr.rsplit("}", 1)[-1]
+            if key.startswith("on") or key == "style":
+                out.append(f"schematic <{name}> has a {key} attribute, which is not allowed")
+            if key == "href" and not value.startswith("#"):
+                out.append(f"schematic <{name}> links to {value}; only #ids in the same file are allowed")
+    box = root.get("viewBox", "").replace(",", " ").split()
+    try:
+        x, y, w, h = (float(v) for v in box)
+    except ValueError:
+        return out + ["schematic has no viewBox of four numbers"]
+    try:
+        length = float(rec["length"]["value"]) * 1000
+        height = (
+            float(rec["height"]["value"]) * 1000
+            if rec.get("height")
+            else DEFAULT_HEIGHT_MM.get(rec.get("mode", ""), 4000)
+        )
+    except (KeyError, TypeError, ValueError):
+        return out + ["schematic viewBox not checked: the vehicle has no valid length or height"]
+    if (x, y) != (0, 0) or abs(w - length) > 1 or abs(h - height) > 1:
+        out.append(
+            f"schematic viewBox is {root.get('viewBox')}; expected 0 0 {length:.0f} {height:.0f} "
+            "(length and height in mm)"
+        )
+    return out
 
 
 def load_sources(root: Path) -> tuple[set[str], list[str]]:
@@ -52,7 +140,7 @@ def load_sources(root: Path) -> tuple[set[str], list[str]]:
             missing = SOURCE_KEYS - entry.keys()
             if missing:
                 problems.append(f"{rel}: {entry.get('id')}: missing {sorted(missing)}")
-            if entry.get("id") in ids and rel == REGISTERS[0]:
+            if entry.get("id") in ids and rel != REGISTERS[-1]:
                 problems.append(f"{rel}: duplicate id {entry['id']}")
             ids.add(entry.get("id"))
     return ids, problems
@@ -99,6 +187,47 @@ def check_derived(rec: dict[str, Any]) -> list[str]:
     return problems
 
 
+SECTION_GAP_MAX_M = 1.5  # bellows or coupler gap allowed per joint (vehicles/_schematics/README.md, Sections)
+
+
+def check_sections(rec: dict[str, Any]) -> list[str]:
+    """Check consist.sections against the vehicle's length and its own joints."""
+    sections = ((rec.get("consist") or {}).get("sections") or {}).get("value")
+    ok = isinstance(sections, list) and all(
+        isinstance(sec, dict)
+        and isinstance(sec.get("length"), (int, float))
+        and isinstance(sec.get("wheels"), list)
+        and all(isinstance(w, (int, float)) for w in sec["wheels"])
+        for sec in sections
+    )
+    if not sections or not ok:
+        return []  # the schema check reports a malformed list
+    out = []
+    for i, sec in enumerate(sections):
+        out += [
+            f"consist.sections[{i}]: wheel at {w} m is outside the {sec['length']} m section"
+            for w in sec["wheels"]
+            if w > sec["length"]
+        ]
+        last = i == len(sections) - 1
+        if last and "joint" in sec:
+            out.append(f"consist.sections[{i}]: the last section has a joint")
+        if not last and "joint" not in sec:
+            out.append(f"consist.sections[{i}]: no joint to the next section")
+    try:
+        length = rec["length"]["value"]
+    except (KeyError, TypeError):
+        return out
+    spare = length - sum(sec["length"] for sec in sections)
+    joints = len(sections) - 1
+    if spare < -0.05 or spare > SECTION_GAP_MAX_M * joints + 0.05:
+        out.append(
+            f"consist.sections add up to {length - spare:.2f} m; the vehicle is {length} m long "
+            f"(joints may take up to {SECTION_GAP_MAX_M} m each)"
+        )
+    return out
+
+
 def check(root: Path) -> list[str]:
     """Run every check on the catalogue under ``root``; return the problems found."""
     schema = json.loads((root / "vehicles/schema/vehicle.schema.json").read_text(encoding="utf-8"))
@@ -132,12 +261,20 @@ def check(root: Path) -> list[str]:
                     if s not in supply_ids
                 ]
             out += check_derived(rec)
+            out += check_sections(rec)
             if "schematic" in rec:
                 svg = rec["schematic"]["file"]
                 if not (root / svg).is_file():
                     out.append(f"schematic {svg} does not exist")
                 elif Path(svg).stem != path.stem:
                     out.append(f"schematic {svg} is not named {path.stem}.svg")
+                else:
+                    out += check_svg(root / svg, rec)
+                if not any(not _wiki(u) for u in rec["schematic"].get("references", [])):
+                    out.append(
+                        "schematic references are only Wikipedia or Wikimedia; add the drawings, data "
+                        "sheets or other sources found (vehicles/_schematics/README.md, Research first)"
+                    )
             gaps = core_gaps(rec)
             if draft and "draftReason" not in rec:
                 out.append("draft without draftReason")
@@ -145,6 +282,12 @@ def check(root: Path) -> list[str]:
                 out.append(f"core fields not sourced: {', '.join(gaps)} (move to vehicles/_drafts/)")
             problems += [f"{rel}: {p}" for p in out]
     return problems
+
+
+def _wiki(url: str) -> bool:
+    host = urlparse(url).hostname or ""
+    wikis = ("wikipedia.org", "wikimedia.org", "wikidata.org")
+    return any(host == d or host.endswith("." + d) for d in wikis)
 
 
 def main(argv: list[str] | None = None) -> int:

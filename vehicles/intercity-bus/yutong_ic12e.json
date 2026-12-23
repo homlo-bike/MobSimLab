@@ -39,6 +39,16 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
   },
+  "weightEmpty": {
+    "value": 13.2,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-bus-co-yutong-ic-series-2026-high-standard-batt"
+    ],
+    "rationale": "Curb weight 13,200 kg from Yutong IC Series 2026 brochure (IC12E column/text)."
+  },
   "weightLoaded": {
     "value": 19.5,
     "unit": "t",
@@ -47,6 +57,20 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
+  },
+  "floorHeight": {
+    "value": 345,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 3 catalogue vehicles of the same type (Iveco Crossway LE Line 12M 320, Iveco Evadys 344, Setra S 531 DT 370); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 345,
+    "high": 370,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -76,6 +100,16 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
+  },
+  "doorsPerSide": {
+    "value": 2,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
+    ],
+    "rationale": "The 2026 brochure lists \"Passenger door 1-2\" (one or two doors by order). The two-door layout of the side view (door 1 in the front overhang, door 2 ahead of the rear axle), checked against the maker's photos, is taken."
   },
   "seats": {
     "value": 61,
@@ -121,6 +155,20 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -129,6 +177,16 @@
     "sources": [
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
     ]
+  },
+  "power": {
+    "value": 215,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
+    ],
+    "rationale": "Standard motor rated/peak 215/350 kW; optional 250/350 kW."
   },
   "energySource": {
     "value": "battery",
@@ -158,6 +216,29 @@
       "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit",
       "zhengzhou-yutong-bus-yutong-ic12e-2026-technical-parameters"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_ic12e.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: raised-floor intercity body; tall wrap-round windscreen with a black upper band; door 1 in the front overhang with an entry staircase; a tall black pane behind door 1 whose bottom edge curves down towards the front wheel; glazing band from about 1.55 m to the roof; low smooth battery fairing along almost the whole roof; door 2 just ahead of the rear axle; long body-colour skirt with service flaps between the axles. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites. Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://en.yutong.com/products/IC12E.shtml",
+      "https://en.yutong.com/products/IC12E_2026-param.shtml",
+      "https://en.yutong.com/z/2026NME/images/pdf/IC12E.pdf",
+      "https://commons.wikimedia.org/wiki/Category:Yutong_IC12E"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "Brochure: maximum number of passengers 61; the parameter page says 'up to 59+1+1' seats, so seated is left empty. Battery 399.92 kWh standard, 465.99 kWh optional; range up to 675 km (SORT2) with the larger battery. Rated power 215/250/430 kW by configuration.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

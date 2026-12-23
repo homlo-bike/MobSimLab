@@ -36,6 +36,7 @@ import { otherProjectsBn } from "./other-projects/bn";
 import { storyBn } from "./story/bn";
 import { layoutBn } from "./layout/bn";
 import { simlabBn } from "./simlab/bn";
+import { replayVehicleBn } from "./replay-vehicle/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const bn: Messages = {
   "home.emptyCreate": "লাইন আঁকা ও পরীক্ষা শুরু করতে একটি প্রকল্প তৈরি করুন।",
   "home.emptyViewer": "আপনার সাথে শেয়ার করা প্রকল্প এখানে দেখা যাবে।",
   "home.duplicated": "একটি অনুলিপি তৈরি হয়েছে: {name}",
+  "home.copying": "{name} অনুলিপি করা হচ্ছে…",
+  "home.copyFailed": "{name} অনুলিপি করা যায়নি: {reason}",
   "home.archivedNotice": "{name} আর্কাইভ করা হয়েছে। আর্কাইভ করা-তে খুঁজুন।",
   "home.deletedNotice": "{name} রিসাইকেল বিনে সরানো হয়েছে।",
 
@@ -282,6 +285,9 @@ export const bn: Messages = {
   "project.publicNote": "সর্বজনীন প্রকল্প। মানচিত্রের ডেটা © OpenStreetMap অবদানকারীরা, ODbL।",
   "project.notFound": "প্রকল্প পাওয়া যায়নি",
   "project.notFoundHint": "এটি মুছে ফেলা হয়ে থাকতে পারে, বা আপনার আর প্রবেশাধিকার নেই।",
+  "create.phone.title": "বড় স্ক্রিন দরকার",
+  "create.phone.hint":
+    "ফোনে আঁকা ও সম্পাদনা করা যায় না। «তৈরি» ব্যবহার করতে এই প্রকল্পটি ট্যাবলেট বা কম্পিউটারে খুলুন।",
   "project.toHome": "প্রকল্পে ফিরে যান",
 
   "save.saved": "সংরক্ষিত",
@@ -291,6 +297,9 @@ export const bn: Messages = {
   "session.staleToken":
     "এই পৃষ্ঠা খোলা থাকার সময় সার্ভার পুনরায় চালু হয়েছে, তাই আপনার পরিবর্তনগুলি আর সংরক্ষিত হচ্ছে না। কাজ চালিয়ে যেতে পৃষ্ঠাটি পুনরায় লোড করুন।",
   "session.reload": "পৃষ্ঠা পুনরায় লোড করুন",
+  "update.ready":
+    "এই পৃষ্ঠা খোলা থাকার সময় MobSimLab হালনাগাদ হয়েছে। নতুন সংস্করণ ব্যবহার করতে পৃষ্ঠাটি আবার লোড করুন।",
+  "update.later": "পরে",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "আপনি পরিবর্তন করার সময় {who} {drawing} সংরক্ষণ করেছেন। প্রকল্পে কোনটি রাখা হবে?",
   "save.someone": "অন্য কেউ",
@@ -332,7 +341,7 @@ export const bn: Messages = {
   "create.noArea":
     "এখনও কোনো গবেষণা এলাকা নেই। রুট নির্ধারণ ও যাত্রী অনুমানের জন্য আগে OpenStreetMap থেকে রাস্তা ও জনসংখ্যা আমদানি করুন।",
   "create.setArea": "GIS-এ এলাকা নির্ধারণ করুন",
-  "create.chooseFirst": "শুরু করতে রাস্তার রুট বা রেল রুট বেছে নিন।",
+  "create.chooseFirst": "শুরু করতে কী আঁকবেন তা বেছে নিন।",
   "create.readOnlyTitle": "শুধু দেখার জন্য",
   "create.readOnly":
     "আপনি এই প্রকল্প দেখতে পারেন কিন্তু বদলাতে পারবেন না। মালিকের কাছে সম্পাদকের প্রবেশাধিকার চান।",
@@ -672,6 +681,7 @@ export const bn: Messages = {
   ...storyBn,
   ...layoutBn,
   ...simlabBn,
+  ...replayVehicleBn,
   ...demandSimpleBn,
   ...scenariosUiBn,
   ...prefsPagesBn,

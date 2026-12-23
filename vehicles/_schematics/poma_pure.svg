@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2370 2912">
+<title>POMA PURE (10 places)</title>
+<path id="poma_pure-shell" class="line-colour" d="M374,223 C100,258 0,493 0,1057 L0,2114 C0,2701 200,2912 449,2912 L1921,2912 C2170,2912 2370,2701 2370,2114 L2370,1057 C2370,493 2270,258 1996,223 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<path d="M399,263 C137,301 50,517 50,1057 L50,2114 C50,2466 162,2607 374,2611 L1996,2611 C2208,2607 2320,2466 2320,2114 L2320,1057 C2320,517 2233,301 1971,263 Z" fill="#1f2a36"/>
+<path class="line-colour" d="M412,235 L1958,235 L1958,2625 L412,2625 Z M462,270 L462,2611 L1908,2611 L1908,270 Z" fill="#e8eaed" fill-rule="evenodd" stroke="#1f2933" stroke-width="20"/>
+<rect x="462" y="270" width="716" height="2341" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="516" y="317" width="607" height="1667" rx="60" fill="#1f2a36"/>
+<rect x="1192" y="270" width="716" height="2341" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1247" y="317" width="607" height="1667" rx="60" fill="#1f2a36"/>
+<line x1="1185" y1="270" x2="1185" y2="2611" stroke="#111111" stroke-width="25"/>
+<rect x="412" y="2677" width="1546" height="40" fill="#e8b400"/>
+<rect x="337" y="211" width="1696" height="38" fill="#5b6670"/>
+<path id="poma_pure-roof" class="line-colour" d="M294,216 C449,70 748,5 1185,0 C1622,5 1921,70 2076,216 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<rect x="1123" y="5" width="124" height="112" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<rect x="0" y="1855" width="75" height="122" fill="#3a3a3a"/>
+<rect x="2295" y="1855" width="75" height="122" fill="#3a3a3a"/>
+</svg>

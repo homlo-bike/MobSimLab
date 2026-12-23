@@ -36,6 +36,7 @@ import { otherProjectsTr } from "./other-projects/tr";
 import { storyTr } from "./story/tr";
 import { layoutTr } from "./layout/tr";
 import { simlabTr } from "./simlab/tr";
+import { replayVehicleTr } from "./replay-vehicle/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const tr: Messages = {
   "home.emptyCreate": "Hat çizmeye ve test etmeye başlamak için bir proje oluşturun.",
   "home.emptyViewer": "Sizinle paylaşılan projeler burada görünür.",
   "home.duplicated": "Kopya oluşturuldu: {name}",
+  "home.copying": "{name} kopyalanıyor…",
+  "home.copyFailed": "{name} kopyalanamadı: {reason}",
   "home.archivedNotice": "{name} arşivlendi. Arşivlenenler'de bulabilirsiniz.",
   "home.deletedNotice": "{name} çöp kutusuna taşındı.",
 
@@ -284,6 +287,9 @@ export const tr: Messages = {
   "project.publicNote": "Herkese açık proje. Harita verileri © OpenStreetMap katkıcıları, ODbL.",
   "project.notFound": "Proje bulunamadı",
   "project.notFoundHint": "Silinmiş olabilir veya artık erişiminiz yok.",
+  "create.phone.title": "Daha büyük ekran gerekli",
+  "create.phone.hint":
+    "Çizim ve düzenleme telefonlarda kullanılamaz. Oluştur'u kullanmak için bu projeyi bir tablet veya bilgisayarda açın.",
   "project.toHome": "Projelere dön",
 
   "save.saved": "Kaydedildi",
@@ -293,6 +299,9 @@ export const tr: Messages = {
   "session.staleToken":
     "Bu sayfa açıkken sunucu yeniden başlatıldığı için değişiklikleriniz artık kaydedilmiyor. Çalışmaya devam etmek için sayfayı yeniden yükleyin.",
   "session.reload": "Sayfayı yeniden yükle",
+  "update.ready":
+    "Bu sayfa açıkken MobSimLab güncellendi. Yeni sürümü kullanmak için sayfayı yeniden yükleyin.",
+  "update.later": "Daha sonra",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "Siz {drawing} üzerinde değişiklik yaparken {who} kaydetti. Hangisi kalsın?",
   "save.someone": "Başka biri",
@@ -334,7 +343,7 @@ export const tr: Messages = {
   "create.noArea":
     "Henüz çalışma alanı yok. Rota ve yolcu tahminlerinin kullanılabilmesi için önce OpenStreetMap'ten sokakları ve nüfusu içe aktarın.",
   "create.setArea": "Alanı CBS'de belirle",
-  "create.chooseFirst": "Başlamak için karayolu veya raylı hatları seçin.",
+  "create.chooseFirst": "Başlamak için ne çizeceğinizi seçin.",
   "create.readOnlyTitle": "Yalnızca görüntüleme",
   "create.readOnly": "Bu projeyi görebilirsiniz ama değiştiremezsiniz. Sahibinden düzenleyici rolü isteyin.",
 
@@ -678,6 +687,7 @@ export const tr: Messages = {
   ...storyTr,
   ...layoutTr,
   ...simlabTr,
+  ...replayVehicleTr,
   ...demandSimpleTr,
   ...scenariosUiTr,
   ...prefsPagesTr,

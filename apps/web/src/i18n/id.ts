@@ -36,6 +36,7 @@ import { otherProjectsId } from "./other-projects/id";
 import { storyId } from "./story/id";
 import { layoutId } from "./layout/id";
 import { simlabId } from "./simlab/id";
+import { replayVehicleId } from "./replay-vehicle/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
 import type { Messages } from "./en";
@@ -189,6 +190,8 @@ export const id: Messages = {
   "home.emptyCreate": "Buat proyek untuk mulai menggambar jalur dan mengujinya.",
   "home.emptyViewer": "Proyek yang dibagikan kepada Anda akan muncul di sini.",
   "home.duplicated": "Salinan dibuat: {name}",
+  "home.copying": "Menyalin {name}…",
+  "home.copyFailed": "Tidak dapat menyalin {name}: {reason}",
   "home.archivedNotice": "{name} diarsipkan. Temukan di Diarsipkan.",
   "home.deletedNotice": "{name} dipindahkan ke tempat sampah.",
 
@@ -285,6 +288,9 @@ export const id: Messages = {
   "project.publicNote": "Proyek publik. Data peta © kontributor OpenStreetMap, ODbL.",
   "project.notFound": "Proyek tidak ditemukan",
   "project.notFoundHint": "Mungkin sudah dihapus, atau Anda tidak lagi memiliki akses.",
+  "create.phone.title": "Perlu layar lebih besar",
+  "create.phone.hint":
+    "Menggambar dan mengedit tidak tersedia di ponsel. Buka proyek ini di tablet atau komputer untuk menggunakan Buat.",
   "project.toHome": "Kembali ke proyek",
 
   "save.saved": "Tersimpan",
@@ -294,6 +300,9 @@ export const id: Messages = {
   "session.staleToken":
     "Perubahan Anda tidak lagi disimpan karena server dimulai ulang saat halaman ini terbuka. Muat ulang halaman untuk melanjutkan.",
   "session.reload": "Muat ulang halaman",
+  "update.ready":
+    "MobSimLab diperbarui saat halaman ini terbuka. Muat ulang halaman untuk memakai versi baru.",
+  "update.later": "Nanti",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} menyimpan saat Anda mengubah {drawing}. Mana yang ingin disimpan?",
   "save.someone": "Orang lain",
@@ -335,7 +344,7 @@ export const id: Messages = {
   "create.noArea":
     "Belum ada wilayah studi. Impor jalan dan penduduk dari OpenStreetMap terlebih dahulu agar rute dan perkiraan penumpang tersedia.",
   "create.setArea": "Tetapkan wilayah di GIS",
-  "create.chooseFirst": "Pilih jalur jalan atau jalur rel untuk memulai.",
+  "create.chooseFirst": "Pilih apa yang akan digambar untuk memulai.",
   "create.readOnlyTitle": "Hanya lihat",
   "create.readOnly":
     "Anda dapat melihat proyek ini tetapi tidak mengubahnya. Minta peran editor kepada pemiliknya.",
@@ -680,6 +689,7 @@ export const id: Messages = {
   ...storyId,
   ...layoutId,
   ...simlabId,
+  ...replayVehicleId,
   ...demandSimpleId,
   ...scenariosUiId,
   ...prefsPagesId,

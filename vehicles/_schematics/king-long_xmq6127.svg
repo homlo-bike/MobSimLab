@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12000 3755">
+<title>King Long XMQ6127 (Diesel coach (2005 UK specification))</title>
+<g transform="translate(0 3755)">
+<defs><clipPath id="king-long_xmq6127-c0"><path d="M150,-380 L40,-520 L0,-800 L0,-3200 C0,-3550 200,-3740 600,-3755 L11700,-3755 C11920,-3740 12000,-3640 12000,-3450 L12000,-500 L11930,-380 Z"/></clipPath></defs>
+<g clip-path="url(#king-long_xmq6127-c0)">
+<rect x="-50" y="-3850" width="12100" height="3500" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-1150 L280,-1150 L280,-3500 L-50,-3500 Z" fill="#1f2a36"/>
+<path d="M1300,-1850 L11650,-1850 L11650,-3450 L1300,-3450 C1250,-3450 1250,-3400 1250,-3350 L1250,-1900 Z" fill="#1f2a36"/>
+<rect x="-50" y="-700" width="12100" height="320" fill="#5b6670"/>
+</g>
+<line x1="2800" x2="2800" y1="-3450" y2="-1860" stroke="#111111" stroke-width="40"/>
+<line x1="4400" x2="4400" y1="-3450" y2="-1860" stroke="#111111" stroke-width="40"/>
+<line x1="6600" x2="6600" y1="-3450" y2="-1860" stroke="#111111" stroke-width="40"/>
+<line x1="8200" x2="8200" y1="-3450" y2="-1860" stroke="#111111" stroke-width="40"/>
+<line x1="9800" x2="9800" y1="-3450" y2="-1860" stroke="#111111" stroke-width="40"/>
+<line x1="11400" x2="11400" y1="-3450" y2="-1860" stroke="#111111" stroke-width="40"/>
+<rect x="3300" y="-1600" width="1600" height="850" fill="none" stroke="#1f2933" stroke-width="25"/>
+<rect x="6150" y="-1600" width="1450" height="850" fill="none" stroke="#1f2933" stroke-width="25"/>
+<line x1="10700" x2="11800" y1="-800" y2="-800" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-910" y2="-910" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-1020" y2="-1020" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-1130" y2="-1130" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-1240" y2="-1240" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-1350" y2="-1350" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-1460" y2="-1460" stroke="#3a3a3a" stroke-width="35"/>
+<line x1="10700" x2="11800" y1="-1570" y2="-1570" stroke="#3a3a3a" stroke-width="35"/>
+<path d="M150,-380 L40,-520 L0,-800 L0,-3200 C0,-3550 200,-3740 600,-3755 L11700,-3755 C11920,-3740 12000,-3640 12000,-3450 L12000,-500 L11930,-380 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M40,-1000 L380,-980 L380,-880 L40,-890 Z" fill="#cfd4d9"/>
+<path d="M2020,-500 A580,580 0 0 1 3180,-500 Z" fill="#1b1b1b"/>
+<circle cx="2600" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2600" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="2600" cy="-500" r="100" fill="#3a3a3a"/>
+<path d="M8020,-500 A580,580 0 0 1 9180,-500 Z" fill="#1b1b1b"/>
+<circle cx="8600" cy="-500" r="485" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="8600" cy="-500" r="275" fill="#8a8a8a"/>
+<circle cx="8600" cy="-500" r="100" fill="#3a3a3a"/>
+<rect x="330" y="-3300" width="900" height="2920" fill="#3a4656"/>
+<rect x="370" y="-3260" width="820" height="2840" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="430" y="-3200" width="700" height="1686" fill="#1f2a36"/>
+<rect x="270" y="-380" width="1020" height="40" fill="#e8b400"/>
+<rect x="5000" y="-3150" width="1000" height="2770" fill="#3a4656"/>
+<rect x="5040" y="-3110" width="920" height="2690" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="5100" y="-3050" width="800" height="1593" fill="#1f2a36"/>
+<rect x="4940" y="-380" width="1120" height="40" fill="#e8b400"/>
+</g>
+</svg>

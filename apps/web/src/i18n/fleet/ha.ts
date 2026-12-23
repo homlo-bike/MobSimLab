@@ -98,4 +98,10 @@ export const fleetHa = {
   "fleet.deleteTypeConfirm": "A share duk ababen hawa {count} na runduna na {name}?",
   "fleet.deleteUnit": "Share abin hawa na runduna {number}",
   "fleet.unknownVehicle": "Abin hawan ba ya samuwa yanzu",
+  "fleet.sideViewAlt": "Kallon gefe na {name}",
+  "fleet.sideViewOpen": "Ƙara girman {name}",
+  "fleet.sideViewSize": "Tsawo {length} · tsayi {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · tsayi {height}",
+  "fleet.sideViewLength": "Tsawo {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

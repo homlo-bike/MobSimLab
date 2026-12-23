@@ -15,6 +15,8 @@ export const mslabHi = {
   "static.empty":
     "इस साइट में अभी कोई परियोजना नहीं है। .mslab फ़ाइलें इसके projects फ़ोल्डर में रखें और tools/add-projects.mjs चलाएँ।",
   "mslab.save": "फ़ाइल सहेजें",
+  "mslab.saving": "फ़ाइल सहेजी जा रही है…",
+  "mslab.saveFailed": "सहेजा नहीं गया: {reason}",
   "savedFiles.title": "सहेजी गई प्रोजेक्ट फ़ाइलें",
   "savedFiles.intro":
     "चुनें कि सहेजी गई .mslab फ़ाइल में क्या रहे। फ़ाइल से खोला गया प्रोजेक्ट यह डेटा तुरंत उपयोग करता है। आकार फ़ाइल को संपीड़ित करने से पहले के हैं।",

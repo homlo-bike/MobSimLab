@@ -57,6 +57,16 @@
       "imhd-sk-iveco-evadys-vehicle-type-description"
     ]
   },
+  "floorHeight": {
+    "value": 344,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-czech-republic-iveco-bus-evadys-rear-door-e2re-c9-euro"
+    ],
+    "rationale": "Entrance (first-step) height at front/middle doors 344/344 mm for Evadys Rear Door 12 m Euro VI step E (Feb 2021 datasheet); passenger floor itself is 1,142 mm. Snippet only."
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -76,6 +86,16 @@
         "imhd-sk-iveco-evadys-vehicle-type-description"
       ]
     }
+  },
+  "turningCircle": {
+    "value": 21.54,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-czech-republic-iveco-bus-evadys-rear-door-e2re-c9-euro"
+    ],
+    "rationale": "Wall-to-wall diameter, as for most buses in the catalogue. The datasheet gives a turning radius of 10,770 mm wall-to-wall and 8,990 mm kerb-to-kerb; doubled, 21.54 m and 17.98 m."
   },
   "doorsPerSide": {
     "value": 2,
@@ -127,6 +147,20 @@
       "imhd-sk-iveco-evadys-vehicle-type-description"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: only one coach in the catalogue gives a count (Iveco Crossway LE Line 12M 1). One wheelchair place with a lift is the usual EU option for intercity coaches; the range allows none.",
+    "low": 0,
+    "central": 1,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -157,6 +191,21 @@
     "url": "https://fr.wikipedia.org/wiki/Iveco_Bus_Evadys",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/iveco_evadys-12m.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: high-floor intercity coach with a high window line (about 1.9 m) and flush black glazing up to the roof edge; the black band sweeps down in a long curve towards door 1 at the front; tall windscreen above a black lower front; single-leaf door 1 in the front overhang; narrow single-leaf door 2 just ahead of the rear axle; luggage-bay flaps between the axles; louvred engine grille in the rear overhang; long A/C pod over the middle of the roof; 6.2 m wheelbase. No dimensioned side drawing found; searched the maker's site and brochures, operator pages, imhd.sk, the trade press and enthusiast sites (the Iveco site redirects to a blocked host). Door, axle and window positions estimated from side photos against the published length.",
+    "references": [
+      "https://imhd.sk/pn/popis-typu-vozidla/1120/Iveco-Evadys"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "Two coaches (2023-2024) on suburban and long-distance lines of the Piešťany depot listed by imhd.sk (operator not named in the source). Engine 8,709 cm³, 294 kW, automatic gearbox; diesel assumed from the engine data (fuel not stated explicitly). Capacity 53 seats + 1 standing as published. Livery not described.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -201,6 +201,17 @@ describe("road run tables", () => {
     ]);
   });
 
+  it("reads the stop times of a replay with a stop table, five numbers per stop, as before", () => {
+    const v = replay.vehicles[0]!;
+    const five = {
+      ...replay,
+      stops: [{ id: "road:0:0", name: "A", at: null }],
+      vehicles: [{ ...v, st: [28_800, 28_805, 28_830, 1, 0, 29_400, -1, -1, 0, 0] }],
+    };
+    const stops = (r: typeof replay) => roadTables(result, r).find((t) => t.name === "stop_times")!;
+    expect(stops(five)).toEqual(stops(replay));
+  });
+
   it("downloads the tables as a zip, also when the replay does not load", async () => {
     const save = vi.fn();
     const { rerender } = render(

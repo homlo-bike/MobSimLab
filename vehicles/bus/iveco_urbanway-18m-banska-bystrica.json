@@ -82,6 +82,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 23.45,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "iveco-bus-urbanway-18-c9-diesel-2017-cz-footer-urb"
+    ],
+    "rationale": "Wall-to-wall, the catalogue basis. The Czech Iveco sheet for the Urbanway 18 Cursor 9 diesel (the SAD Zvolen series 1 variant, 2017) gives an outer track (kerb-to-kerb) turning RADIUS of 10,260 mm. Other Iveco 18 m sheets give the outer contour (wall-to-wall) radius as 11,703-11,750 mm with kerb-to-kerb 10,243-10,247 mm, so the wall-to-wall diameter is about 23.45 m (23.41-23.50). A geometric conversion of the 10,260 mm radius gives 23.7 m. Search snippets only, because the host is blocked."
+  },
   "doorsPerSide": {
     "value": 4,
     "unit": "count",
@@ -132,6 +142,16 @@
       "imhd-sk-iveco-urbanway-18m-vehicle-type-descript"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-iveco-urbanway-18m-vehicle-type-descript"
+    ],
+    "rationale": "Series 1: standing capacity is 97, or 91 when a wheelchair is carried. There is one space for a pram and a wheelchair opposite door 2."
+  },
   "topSpeed": {
     "value": 93,
     "unit": "km/h",
@@ -173,6 +193,21 @@
     "url": "https://fr.wikipedia.org/wiki/Iveco_Bus_Urbanway",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/iveco_urbanway-18m-banska-bystrica.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: white body with a red lower band (catalogue livery); flush black glazing band reaching up to a thin white roof edge on both sections; tall windscreen; A/C pods near the front of each section; door 1 in the front overhang, door 2 mid-wheelbase, the joint right behind the middle axle, a short pane then door 3, door 4 behind the rear axle. Door, axle and joint positions from the imhd.sk side-view schematic; the Iveco technical sheets could not be reached (the maker's site redirects to a blocked host).",
+    "references": [
+      "https://imhd.sk/bb/popis-typu-vozidla/862/Iveco-Urbanway-18M"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 4
+    }
   },
   "notes": "Series 1 (2017, 5 vehicles; 3 sold to DPMP Prešov in 2025). FPT Cursor 9 Euro 6 diesel 265 kW, Voith DIWA.6. Floor 320 mm (door 1), 330 mm (doors 2-3), 340 mm (door 4). Wheelbases 5,355 and 6,675 mm. Standing 97 (91 with a wheelchair). Series 3 mild hybrid (2023): length 18,003 mm, height 3,165 mm, 42 + 1 seats, 106 standing, 148 + 1 total, 1 kWh 48 V battery. Capacity excludes the driver. Two body sections with one articulation (front and rear section joined by a covered joint).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

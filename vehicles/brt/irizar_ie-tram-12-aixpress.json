@@ -42,6 +42,20 @@
       "irizar-e-mobility-irizar-ie-tram-12-m-ficha-tecnica"
     ]
   },
+  "weightEmpty": {
+    "value": 13.57,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 12.16 m; the range is the lowest and highest of them.",
+    "low": 12.51,
+    "central": 13.57,
+    "high": 14.03,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 320,
     "unit": "mm",
@@ -140,6 +154,16 @@
     ],
     "rationale": "78 standing places at the quoted 4 pers/m2."
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "irizar-e-mobility-irizar-e-mobility-carries-on-reaping-suc"
+    ],
+    "rationale": "Irizar's press release on the Aix-en-Provence contract gives the Aix layout as \"Seating for 22 (1 PRM ...)\". PRM here is read as the single wheelchair/reduced-mobility place. That reading is supported by the 2021 Irizar FR catalogue: the 12 m layout A has \"Zone fauteuil roulant 1\" (layout B has 3, and the generic text says \"Une ou deux zones fauteuils roulants\")."
+  },
   "topSpeed": {
     "value": 70,
     "unit": "km/h",
@@ -181,6 +205,24 @@
     "url": "https://nl.wikipedia.org/wiki/Irizar_ie_tram",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/irizar_ie-tram-12-aixpress.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: tram-like nose with a strongly convex profile and a huge wrap-round windscreen curving into the roof; light frame band outlining the nose; rounded rear; one continuous black glazing band with a rounded top line; large rounded wheel arches; door 1 just behind the windscreen ahead of the front axle, a wide door 2 between the axles and door 3 behind the rear axle; smooth full-length roof fairing over the batteries. Axle positions from the official Irizar data sheet (wheelbase 5,955 mm, overhangs 2,805 and 3,400 mm); the sheet has seat plans only, so doors and windows are estimated from photos.",
+    "references": [
+      "https://www.irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_EN.pdf",
+      "https://irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_ES.pdf",
+      "https://railwaygazette.com/modes/irizar-signs-aix-en-provence-electric-bus-contract/46890.article",
+      "https://commons.wikimedia.org/wiki/Category:Irizar_ie_tram"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 1
+    }
   },
   "notes": "15 buses ordered in 2018 by RDT 13 for the 7.2 km L'Aixpress route (19 stops, every 5 min), deliveries due April-September 2019; charged at opportunity charging stations and overnight at the Pont de l'Arc depot (charging power/time not given). Standing at 4 per m². Dimensions, floor height, turning circle and nominal motor power (185 kW synchronous) are from the current Irizar ie tram 12 m data sheet (battery options 90/470/510 kWh; pantograph up to 300-450 kW, Combo2 150 kW; max. 105 passengers), which may differ from the 2019 Aix vehicles; their battery size is not published. Axle positions derived from the sheet: front overhang 2,805 mm, wheelbase 5,955 mm. Total capacity not published; seated + standing = 100.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -14,6 +14,7 @@ import {
   writePartInfo,
 } from "./partial-download";
 import { TryAgain, withRetries } from "./retry";
+import { type BandedRing, bandRing, inBandedRing } from "../shared/rings";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -59,23 +60,71 @@ interface IndexFeature {
   properties: { id: string; name: string; parent?: string; urls?: { pbf?: string } };
   geometry: { type: "Polygon"; coordinates: Ring[] } | { type: "MultiPolygon"; coordinates: Ring[][] } | null;
 }
+type GeofabrikIndex = { features?: IndexFeature[] };
 
-/** Purpose: whether a point is inside a ring (even-odd). */
-function inRing(r: Ring, x: number, y: number): boolean {
-  let inside = false;
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    const [xi, yi] = r[i]!;
-    const [xj, yj] = r[j]!;
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
+/** A region of the index with its box worked out once, and its rings banded on first use. */
+interface PreparedRegion {
+  region: GeofabrikRegion;
+  /** `[west, south, east, north]` round the region's outer rings. */
+  box: [number, number, number, number];
+  geometry: NonNullable<IndexFeature["geometry"]>;
+  polys: { outer: BandedRing; holes: BandedRing[] }[] | null;
 }
 
-/** Purpose: whether a point is inside a (multi)polygon with holes. */
-function inGeometry(g: NonNullable<IndexFeature["geometry"]>, x: number, y: number): boolean {
-  const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-  return polys.some(
-    (rings) => rings.length > 0 && inRing(rings[0]!, x, y) && !rings.slice(1).some((h) => inRing(h, x, y)),
+/** The prepared regions of each index read (the client reads it at most daily; old ones are freed with it). */
+const prepared = new WeakMap<GeofabrikIndex, PreparedRegion[]>();
+
+/** Purpose: the regions of an index that have a download, each with its box and size (`PreparedRegion`). */
+function prepare(index: GeofabrikIndex): PreparedRegion[] {
+  const had = prepared.get(index);
+  if (had) return had;
+  const out: PreparedRegion[] = [];
+  for (const f of index.features ?? []) {
+    const g = f.geometry;
+    const pbf = f.properties?.urls?.pbf;
+    if (!g || !pbf) continue;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    for (const p of polys)
+      for (const [x, y] of p[0] ?? []) {
+        minX = Math.min(minX, x);
+        maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y);
+        maxY = Math.max(maxY, y);
+      }
+    const lat = (((minY + maxY) / 2) * Math.PI) / 180;
+    out.push({
+      region: {
+        id: f.properties.id,
+        name: f.properties.name,
+        parent: f.properties.parent ?? null,
+        pbfUrl: pbf,
+        bboxKm2: Math.round((maxX - minX) * 111.32 * Math.cos(lat) * (maxY - minY) * 111.32),
+      },
+      box: [minX, minY, maxX, maxY],
+      geometry: g,
+      polys: null,
+    });
+  }
+  prepared.set(index, out);
+  return out;
+}
+
+/** Purpose: whether a point is inside a prepared region (its polygons, less their holes). */
+function inRegion(p: PreparedRegion, x: number, y: number): boolean {
+  const [w, s, e, n] = p.box;
+  if (x < w || x > e || y < s || y > n) return false;
+  if (!p.polys) {
+    const g = p.geometry;
+    p.polys = (g.type === "Polygon" ? [g.coordinates] : g.coordinates)
+      .filter((rings) => rings.length > 0)
+      .map((rings) => ({ outer: bandRing(rings[0]!), holes: rings.slice(1).map(bandRing) }));
+  }
+  return p.polys.some(
+    ({ outer, holes }) => inBandedRing(outer, x, y) && !holes.some((h) => inBandedRing(h, x, y)),
   );
 }
 
@@ -85,7 +134,7 @@ function inGeometry(g: NonNullable<IndexFeature["geometry"]>, x: number, y: numb
  * and the middles of its sides are all inside the region.
  */
 export function regionsHolding(
-  index: { features?: IndexFeature[] },
+  index: GeofabrikIndex,
   b: [number, number, number, number],
 ): GeofabrikRegion[] {
   const [w, s, e, n] = b;
@@ -103,30 +152,11 @@ export function regionsHolding(
     [e, my],
   ];
   const out: GeofabrikRegion[] = [];
-  for (const f of index.features ?? []) {
-    const g = f.geometry;
-    const pbf = f.properties?.urls?.pbf;
-    if (!g || !pbf || !probes.every(([x, y]) => inGeometry(g, x, y))) continue;
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-    for (const p of polys)
-      for (const [x, y] of p[0] ?? []) {
-        minX = Math.min(minX, x);
-        maxX = Math.max(maxX, x);
-        minY = Math.min(minY, y);
-        maxY = Math.max(maxY, y);
-      }
-    const lat = (((minY + maxY) / 2) * Math.PI) / 180;
-    out.push({
-      id: f.properties.id,
-      name: f.properties.name,
-      parent: f.properties.parent ?? null,
-      pbfUrl: pbf,
-      bboxKm2: Math.round((maxX - minX) * 111.32 * Math.cos(lat) * (maxY - minY) * 111.32),
-    });
+  for (const p of prepare(index)) {
+    // A region whose box does not hold the box cannot hold it: most of the world is left out here.
+    const [rw, rs, re, rn] = p.box;
+    if (w < rw || e > re || s < rs || n > rn) continue;
+    if (probes.every(([x, y]) => inRegion(p, x, y))) out.push(p.region);
   }
   return out.sort((a, b2) => a.bboxKm2 - b2.bboxKm2);
 }
@@ -143,30 +173,53 @@ export const CONTINENTS = new Set([
   "south-america",
 ]);
 
+/** Longest the region lookup runs before it pauses to let the server answer other requests, ms. */
+const SLICE_MS = 10;
+
 /**
  * Purpose: the regions that together hold a polygon that no single country holds (a corridor across a border):
  * for points along its edges, about every `stepDeg`, the region holding the point, preferring one already in
  * `chosen`, else the smallest that is not a continent. Points no such region holds (open sea) are skipped.
  * Inputs: the parsed index, the ring, the ids already chosen for other polygons. Output: the regions, each once.
+ * Side effects: none; it pauses every `SLICE_MS` so a long border never holds up the server.
  */
-export function regionsCovering(
-  index: { features?: IndexFeature[] },
+export async function regionsCovering(
+  index: GeofabrikIndex,
   ring: readonly [number, number][],
   chosen: ReadonlySet<string> = new Set(),
   stepDeg = 0.02,
-): GeofabrikRegion[] {
-  const pts: [number, number][] = [];
+): Promise<GeofabrikRegion[]> {
+  // Countries and smaller regions only, smallest first, as `regionsHolding` orders them.
+  const regions = prepare(index)
+    .filter((p) => !CONTINENTS.has(p.region.id))
+    .sort((a, b) => a.region.bboxKm2 - b.region.bboxKm2);
+  const out = new Map<string, GeofabrikRegion>();
+  let tested = 0;
+  let sliceStart = performance.now();
   for (let i = 0; i + 1 < ring.length; i++) {
     const [ax, ay] = ring[i]!;
     const [bx, by] = ring[i + 1]!;
     const n = Math.min(200, Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / stepDeg)));
-    for (let k = 0; k < n; k++) pts.push([ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]);
-  }
-  const out = new Map<string, GeofabrikRegion>();
-  for (const [x, y] of pts) {
-    const held = regionsHolding(index, [x, y, x, y]).filter((r) => !CONTINENTS.has(r.id));
-    const pick = held.find((r) => out.has(r.id) || chosen.has(r.id)) ?? held[0];
-    if (pick) out.set(pick.id, pick);
+    for (let k = 0; k < n; k++) {
+      const x = ax + ((bx - ax) * k) / n;
+      const y = ay + ((by - ay) * k) / n;
+      let pick: GeofabrikRegion | undefined;
+      let first: GeofabrikRegion | undefined;
+      for (const p of regions) {
+        if (!inRegion(p, x, y)) continue;
+        first ??= p.region;
+        if (out.has(p.region.id) || chosen.has(p.region.id)) {
+          pick = p.region;
+          break;
+        }
+      }
+      pick ??= first;
+      if (pick) out.set(pick.id, pick);
+      if (++tested % 64 === 0 && performance.now() - sliceStart > SLICE_MS) {
+        await new Promise<void>((r) => setImmediate(r));
+        sliceStart = performance.now();
+      }
+    }
   }
   return [...out.values()];
 }

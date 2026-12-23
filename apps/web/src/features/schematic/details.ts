@@ -21,7 +21,7 @@ import {
   useRailBuild,
 } from "../tables/railBuild";
 import { project, type Pt } from "./layout";
-import { distanceM, type SchematicLine, type SchematicNetwork, type SectionLevel } from "./lines";
+import { distanceM, onWater, type SchematicLine, type SchematicNetwork, type SectionLevel } from "./lines";
 import { roundTripS } from "../railways/tripTime";
 
 /**
@@ -400,14 +400,16 @@ export function pluginVehicleFacts(
 
 /**
  * Purpose: the ground along a line, for the strip map's height profile. Inputs: the line (null when no strip
- * map is open) and the height source. Output: null while loading. Side effects: fetches terrain heights.
+ * map is open) and the height source. Output: null while loading, and for a line on water the whole way.
+ * Side effects: fetches terrain heights.
  */
 export function useLineProfile(
   line: SchematicLine | null,
   fetchHeights: HeightsFetcher = defaultHeights,
 ): LineProfile | null {
   const [profile, setProfile] = useState<LineProfile | null>(null);
-  const paths = JSON.stringify(line?.paths ?? null);
+  // A ferry has no ground under it: the strip map says it is on water and nothing is fetched.
+  const paths = JSON.stringify(line && !onWater(line) ? line.paths : null);
   useEffect(() => {
     let live = true;
     setProfile(null);

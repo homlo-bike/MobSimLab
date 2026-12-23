@@ -12,6 +12,7 @@ import { demandLineLoad, type LineLoad, type LoadLine, type LoadShares, lineLoad
 import { dwellModel, stopDwells, trainsPerHour } from "../capacity/dwells";
 import type { LineInfo } from "../capacity/types";
 import { engineLines } from "../railways/serviceLines";
+import { projectServiceDay } from "../journey-planner/network";
 import { projectRunSettings } from "../capacity/projectSettings";
 import { type StreetRunner, runStreetsOnServer } from "../capacity/replayClient";
 import {
@@ -33,6 +34,7 @@ import {
 import type { Network } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { paramNumber, sameNameStationM } from "../../workspace/preferences";
+import type { LineStopBoardings } from "../road-sim/replayRiders";
 import type { SimulationDetail } from "./api";
 
 /** What the summary is worked out from, besides the simulation. */
@@ -42,7 +44,7 @@ export interface ArchiveInputs {
   prefs: Record<string, number> | undefined;
   /** What the Tables tab's ridership estimate needs; without it (and without the others) there are no loads. */
   ridership: RidershipInput | null;
-  /** The demand model run picked for ridership: its boardings by stop replace the estimate. */
+  /** The latest full simulation's demand model riders: their boardings by stop replace the estimate. */
   demandRidership: DemandRidership | null;
   /** The planner's own weekday boardings per station or stop. */
   ownBoardings: Boardings | undefined;
@@ -110,7 +112,7 @@ function loadShares(prefs: Record<string, number> | undefined): LoadShares {
 
 /**
  * Purpose: the riders of each line, and the stops the drawn trains stand longer at, from the Tables tab's
- * estimate, the demand run picked for ridership and the planner's own boardings, as the system test worked them
+ * estimate, the latest full simulation's riders and the planner's own boardings, as the system test worked them
  * out. Output: per drawn rail line its boardings and the dwell at each of its stations in the period.
  */
 async function ridersOf(input: ArchiveInputs, infos: readonly LineInfo[]) {
@@ -132,7 +134,7 @@ async function ridersOf(input: ArchiveInputs, infos: readonly LineInfo[]) {
     };
     return lineBoardings(names, est, input.ownBoardings, linesAt);
   };
-  return { plans, boardingsOf };
+  return { plans, boardingsOf, linesAt };
 }
 
 /**
@@ -166,6 +168,109 @@ export async function simulationDwells(
   }
   return out;
 }
+
+/** The worker's dwell plan (worker/src/mobsim_worker/jobs/dwells.py): what each station's dwell is worked out from. */
+export interface DwellPlan {
+  window: { from_s: number; to_s: number };
+  shares: { peak_hour: number; peak_direction: number };
+  day: { first_s: number; last_s: number; peaks: [number, number][] };
+  lines: {
+    id: string;
+    sequences: string[][];
+    loop: boolean;
+    boardings: Record<string, number>;
+    /** Stations with the planner's own number, which the demand model does not replace. */
+    own: string[];
+    /** Lines that call at each station, among which the demand model's boardings there are shared. */
+    lines_at: Record<string, number>;
+    train_length_m: number;
+    usual_s: number;
+    model: ReturnType<typeof dwellModel>;
+    first_s: number;
+    last_s: number;
+    peak_headway_s: number;
+    offpeak_headway_s: number;
+    peaks?: [number, number][];
+  }[];
+}
+
+/**
+ * Purpose: what the server works each station's dwell out from once the simulation's Ridership step has run
+ * (its boardings in place of the estimate), as `simulationDwells` works it out here. Null without rail lines.
+ */
+export async function simulationDwellPlan(
+  input: ArchiveInputs,
+  w: { from_s: number; to_s: number },
+): Promise<DwellPlan | null> {
+  const { railway, prefs } = input;
+  if (!railway) return null;
+  const { plans, boardingsOf, linesAt } = await ridersOf(input, []);
+  const byId = new Map(plans.filter((p) => p.key.startsWith("rail:")).map((p) => [p.id, p]));
+  const own = new Set(Object.keys(input.ownBoardings ?? {}).map(normName));
+  const shares = loadShares(prefs);
+  const day = projectServiceDay();
+  const lines: DwellPlan["lines"] = [];
+  for (const l of engineLines(railway, railway.lines ?? [], prefs)) {
+    const p = byId.get(l.id);
+    if (!p) continue;
+    const names = [...new Set(p.sequences.flat())];
+    lines.push({
+      id: l.id,
+      sequences: p.sequences,
+      loop: p.loop,
+      boardings: boardingsOf(p),
+      own: names.filter((n) => own.has(normName(n))),
+      lines_at: Object.fromEntries(names.map((n) => [n, linesAt(n)])),
+      train_length_m: l.vehicle.length_m * l.units,
+      usual_s: l.dwell_s ?? paramNumber("mode.dwell_s", prefs, l.mode),
+      model: dwellModel(prefs, l.mode),
+      first_s: l.first_s,
+      last_s: l.last_s,
+      peak_headway_s: l.peak_headway_s,
+      offpeak_headway_s: l.offpeak_headway_s,
+      ...(l.peaks ? { peaks: l.peaks } : {}),
+    });
+  }
+  if (!lines.length) return null;
+  return {
+    window: w,
+    shares: { peak_hour: shares.peakHour, peak_direction: shares.peakDirection },
+    day: { first_s: day.firstS, last_s: day.lastS, peaks: day.peaks },
+    lines,
+  };
+}
+
+/**
+ * Purpose: each line's weekday boardings at each of its stops, as the passenger loads count them (the planner's
+ * own number shared among the lines that call there, else the latest full simulation's demand model, else the
+ * Tables tab's estimate), with where each comes from. For the replay's station pop-up.
+ * Output: by line key (`rail:<id>`, `street:<index>`, the network timetable's route ids), by stop name.
+ */
+export async function simulationBoardings(
+  input: ArchiveInputs,
+): Promise<Record<string, Record<string, LineStopBoardings>>> {
+  const { plans, boardingsOf } = await ridersOf(input, []);
+  const own = new Set(Object.keys(input.ownBoardings ?? {}).map(normName));
+  const demand = new Set(Object.keys(input.demandRidership?.stops ?? {}).map(normName));
+  const out: Record<string, Record<string, LineStopBoardings>> = {};
+  for (const p of plans) {
+    const line: Record<string, LineStopBoardings> = {};
+    for (const [name, weekday] of Object.entries(boardingsOf(p))) {
+      const n = normName(name);
+      line[name] = { weekday, source: own.has(n) ? "own" : demand.has(n) ? "demand" : "estimate" };
+    }
+    out[p.key] = line;
+  }
+  return out;
+}
+
+const normName = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
 
 /**
  * Purpose: every line's passenger load in a period of a simulation: the demand run's riders on each section

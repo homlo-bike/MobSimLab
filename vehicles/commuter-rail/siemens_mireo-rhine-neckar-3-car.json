@@ -72,6 +72,16 @@
       ]
     }
   },
+  "doorsPerSide": {
+    "value": 6,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
+    ],
+    "rationale": "Six entrance areas on each train, two double doors per car and side on the three-car set (German Wikipedia gives the same)."
+  },
   "seats": {
     "value": 200,
     "unit": "count",
@@ -107,6 +117,20 @@
     "low": 20.8,
     "central": 31.2,
     "high": 41.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 2,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 3 catalogue commuter and regional trains (Siemens Mireo Plus H (2-car) 2, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 2, Stadler KISS (MÁV-START Budapest suburban (6-car double-deck)) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 2,
+    "high": 4,
     "distribution": "triangular"
   },
   "bicycleSpaces": {
@@ -172,10 +196,39 @@
       "siemens-mireo-rhine-neckar-s-bahn-for-db-regio-a"
     ]
   },
+  "costRecords": [
+    {
+      "item": "57 three-car Mireo EMUs (DB class 463) for S-Bahn Rhein-Neckar",
+      "value": 270000000,
+      "currency": "EUR",
+      "priceBaseYear": 2017,
+      "region": "Germany",
+      "note": "Approx. EUR 270 million invested by the transport authorities in the whole 57-train fleet (owned by SFBW, leased to DB Regio); order placed 2017; not a per-train price. Joint press information of DB, the Baden-Württemberg transport ministry, ZSPNV Süd, VRN and Siemens (\"rund 270 Millionen Euro\").",
+      "sources": [
+        "deutsche-bahn-ag-sie-s-bahn-rhein-neckar-neufahrzeuge-bringen"
+      ]
+    }
+  ],
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Siemens_Mireo",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_mireo-rhine-neckar-3-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the rounded Mireo nose with its raised cab hood stepping down to the roof, the row of tall roof fairings on all three cars (four boxes and a long run on car 1, one long fairing on the middle car, five on car 3) with small boxes by the joints, the lowered pantograph on the middle car next to car 3, double doors, the paired window in the middle car and Jacobs bogies under both joints. Car lengths, door, window, bogie, joint, fairing and pantograph positions, and the 3.57 m body roof, are scaled from the side view on the Siemens Mireo S-Bahn Rhein-Neckar data sheet against the 69,860 mm length; the roof equipment reaches the catalogue height of 4.208 m. Fairing heights other than the tallest, nose detail, underframe and the neutral colours are assumed.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf",
+      "https://en.wikipedia.org/wiki/Siemens_Mireo"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Three-car Mireo (wheel arrangement Bo'2'2'Bo', Jacobs bogies) for the Rhine-Neckar S-Bahn (57 trains ordered 2017). total = seats (no standing figure published). Width, height and weight (112 t) are the family values for three-car Mireo sets from Wikipedia. floorHeightMm is the entrance height (800 mm). Up to 26 bicycles in the multipurpose areas. Six entrance areas per train (sides not specified), so doorsPerSide is empty. Service start year not stated in the sources read.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

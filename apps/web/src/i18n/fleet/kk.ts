@@ -97,4 +97,10 @@ export const fleetKk = {
   "fleet.deleteTypeConfirm": "{name} түріндегі барлық {count} парк көлігі жойылсын ба?",
   "fleet.deleteUnit": "{number} парк көлігін жою",
   "fleet.unknownVehicle": "Көлік енді қолжетімсіз",
+  "fleet.sideViewAlt": "{name} бүйірлік көрінісі",
+  "fleet.sideViewOpen": "{name} үлкейту",
+  "fleet.sideViewSize": "Ұзындығы {length} · биіктігі {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · биіктігі {height}",
+  "fleet.sideViewLength": "Ұзындығы {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

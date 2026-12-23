@@ -98,6 +98,12 @@ export const fleetEn = {
   "fleet.deleteTypeConfirm": "Delete all {count} fleet vehicles of {name}?",
   "fleet.deleteUnit": "Delete fleet vehicle {number}",
   "fleet.unknownVehicle": "Vehicle no longer available",
+  "fleet.sideViewAlt": "Side view of {name}",
+  "fleet.sideViewOpen": "Enlarge {name}",
+  "fleet.sideViewSize": "Length {length} · height {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · height {height}",
+  "fleet.sideViewLength": "Length {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 };
 
 /** A language's fleet messages: every key of the English ones. */

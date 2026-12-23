@@ -36,6 +36,7 @@ import { otherProjectsPt } from "./other-projects/pt";
 import { storyPt } from "./story/pt";
 import { layoutPt } from "./layout/pt";
 import { simlabPt } from "./simlab/pt";
+import { replayVehiclePt } from "./replay-vehicle/pt";
 import { streetPhotosPt } from "./street-photos/pt";
 import { pluginAdminPt } from "./plugin-admin/pt";
 import type { Messages } from "./en";
@@ -190,6 +191,8 @@ export const pt: Messages = {
   "home.emptyCreate": "Crie um projeto para começar a desenhar linhas e testá-las.",
   "home.emptyViewer": "Os projetos compartilhados com você aparecerão aqui.",
   "home.duplicated": "Cópia criada: {name}",
+  "home.copying": "A copiar {name}…",
+  "home.copyFailed": "Não foi possível copiar {name}: {reason}",
   "home.archivedNotice": "{name} foi arquivado. Ele está em Arquivados.",
   "home.deletedNotice": "{name} foi movido para a lixeira.",
 
@@ -285,6 +288,9 @@ export const pt: Messages = {
   "project.publicNote": "Projeto público. Dados do mapa © colaboradores do OpenStreetMap, ODbL.",
   "project.notFound": "Projeto não encontrado",
   "project.notFoundHint": "Ele pode ter sido excluído, ou você não tem mais acesso.",
+  "create.phone.title": "Tela maior necessária",
+  "create.phone.hint":
+    "Desenhar e editar não estão disponíveis em celulares. Abra este projeto em um tablet ou computador para usar Criar.",
   "project.toHome": "Voltar aos projetos",
 
   "save.saved": "Salvo",
@@ -294,6 +300,9 @@ export const pt: Messages = {
   "session.staleToken":
     "As suas alterações já não estão a ser guardadas porque o servidor reiniciou enquanto esta página estava aberta. Recarregue a página para continuar.",
   "session.reload": "Recarregar página",
+  "update.ready":
+    "O MobSimLab foi atualizado enquanto esta página estava aberta. Recarregue a página para usar a nova versão.",
+  "update.later": "Mais tarde",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} salvou {drawing} enquanto você fazia alterações. Qual versão o projeto deve manter?",
@@ -336,7 +345,7 @@ export const pt: Messages = {
   "create.noArea":
     "Ainda não há área de estudo. Importe primeiro as ruas e a população do OpenStreetMap para o roteamento e as estimativas de passageiros.",
   "create.setArea": "Definir área no SIG",
-  "create.chooseFirst": "Escolha uma rota de rua ou uma rota ferroviária para começar.",
+  "create.chooseFirst": "Escolha o que desenhar para começar.",
   "create.readOnlyTitle": "Somente leitura",
   "create.readOnly": "Você pode ver este projeto, mas não alterá-lo. Peça ao proprietário acesso de Editor.",
 
@@ -681,6 +690,7 @@ export const pt: Messages = {
   ...storyPt,
   ...layoutPt,
   ...simlabPt,
+  ...replayVehiclePt,
   ...demandSimplePt,
   ...scenariosUiPt,
   ...prefsPagesPt,

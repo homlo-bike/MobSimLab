@@ -97,4 +97,10 @@ export const fleetEs = {
   "fleet.deleteTypeConfirm": "¿Eliminar los {count} vehículos de flota de {name}?",
   "fleet.deleteUnit": "Eliminar el vehículo de flota {number}",
   "fleet.unknownVehicle": "Vehículo ya no disponible",
+  "fleet.sideViewAlt": "Vista lateral de {name}",
+  "fleet.sideViewOpen": "Ampliar {name}",
+  "fleet.sideViewSize": "Longitud {length} · altura {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · altura {height}",
+  "fleet.sideViewLength": "Longitud {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

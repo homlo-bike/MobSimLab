@@ -104,8 +104,8 @@ function hostOf(url: string): string {
 /**
  * Overpass client over one or more servers: asks them in order and the next one when a server is down, busy or
  * slow, so one dead public server does not stop the tools (B093). A server that just failed is asked last for a
- * minute. A query the server rejects (a 4xx answer other than 429) and a cancelled request are not asked again
- * elsewhere.
+ * minute. A query the server rejects as wrong (400) and a cancelled request are not asked again elsewhere; a server
+ * that refuses this one (403 when it blocks this server, 404 for a moved address) is passed over.
  */
 export class OverpassClient {
   private readonly servers: OverpassServer[];
@@ -455,7 +455,9 @@ class OverpassServer {
       });
       if (RETRY_STATUS.has(res.status))
         throw new OverpassError(`retry: Overpass answered ${res.status}`, 502);
-      if (!res.ok) throw new OverpassError(`Overpass answered ${res.status}`, 502, res.status < 500);
+      // Only a 400 says the query itself is wrong (another server would say the same). Any other refusal (403
+      // when a server blocks this one, 404 for a moved address) is about this server: the next one is asked.
+      if (!res.ok) throw new OverpassError(`Overpass answered ${res.status}`, 502, res.status === 400);
       const declared = Number(res.headers.get("content-length") ?? 0);
       if (declared > this.o.maxBytes) throw new OverpassError("Overpass response too large", 502);
       const body = await res.text();

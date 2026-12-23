@@ -81,6 +81,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 16.25,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "karsan-karsan-atak-diesel-brochure-karsan-atak"
+    ],
+    "rationale": "Converted to wall-to-wall, the catalogue basis (the depot and swept-path model treats the circle as the outer front body corner). The 2022 Karsan Atak diesel brochure gives a kerb-to-kerb turning RADIUS of 6,312 mm (12.624 m diameter). An older Atak spec table (search snippet, forum.metrouusor.com) gives kerb-to-kerb 6,664 mm and wall-to-wall 8,578 mm, a ratio of 1.287; 12.624 m x 1.287 = 16.25 m. A geometric conversion with the 4,580 mm wheelbase and typical overhangs gives 15.5 m. The SAD Poprad buses (8,154 mm) have the same 4,580 mm wheelbase as the 8,315 mm brochure bus."
+  },
   "doorsPerSide": {
     "value": 2,
     "unit": "count",
@@ -131,6 +141,16 @@
       "imhd-sk-karsan-atak-vehicle-type-description"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-karsan-atak-diesel-brochure-karsan-atak"
+    ],
+    "rationale": "Every passenger layout in the Karsan Atak diesel brochure has one wheelchair place, reached by a ramp at the rear door. imhd.sk does not mention a wheelchair space for the SAD Poprad buses."
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -161,6 +181,22 @@
     "url": "https://nl.wikipedia.org/wiki/Karsan_ATAK",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/karsan_atak-poprad.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: short 8.2 m midibus with a rounded roof edge; flush black glazing band with a straight lower edge that dips down to the low windscreen, followed by the Atak's signature light stripe curving under the windscreen; single-leaf door 1 in the short front overhang, double door 2 just ahead of the rear axle; louvred engine grille in the rear overhang; small A/C unit. Door positions checked against the dimensioned side view of the e-ATAK (same body) in the official Karsan catalogue; axles from the catalogue data.",
+    "references": [
+      "https://cdn.karsan.com/Delivery/Public/File/e-atak-catalog-30-10-25-en_bu7tac8e5w.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/866/Karsan-Atak"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
   },
   "notes": "Low-entry midibus; SAD Poprad vehicles 2017-2018, withdrawn 2023. FPT NEF4 Euro 6 diesel 137 kW, Allison 2100 automatic. Height 3,007 mm with air conditioning. Floor 325 mm (door 1), 330 mm (door 2). Wheelbase 4,580 mm. Capacity excludes the driver. The battery-electric e-ATAK (8,315 mm, 220 kWh, up to 300 km, max. 52 passengers per Karsan) has no published top speed and is not covered by this entry.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

@@ -22,7 +22,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -50,7 +50,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -60,7 +60,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -80,7 +80,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-17000-tokyo-metro-17000-series"
+        "wp-ja-17000-tokyo-metro-17000-series"
       ]
     },
     "cars": {
@@ -89,7 +89,7 @@
       "assumed": false,
       "basis": "cited",
       "sources": [
-        "wikipedia-17000-tokyo-metro-17000-series"
+        "wp-ja-17000-tokyo-metro-17000-series"
       ]
     }
   },
@@ -109,7 +109,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -119,7 +119,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Total 1210 minus 396 seats."
   },
@@ -129,7 +129,7 @@
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "814 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
     "low": 135.7,
@@ -143,9 +143,23 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
+  },
+  "wheelchairSpaces": {
+    "value": 4,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces of 6 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 2, Alstom MP 14 (8-car automated set (Line 14)) 2, Bombardier 2009 Stock (Victoria line 8-car) 4, Bombardier S8 Stock (8-car train (Metropolitan line)) 4, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 20, Hyundai Rotem Canada Line EMU (2-car articulated unit) 4); the range is the lowest and highest of them.",
+    "low": 2,
+    "central": 4,
+    "high": 20,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 120,
@@ -156,13 +170,27 @@
       "wp-tokyo-metro-17000-series"
     ]
   },
+  "power": {
+    "value": 3524,
+    "unit": "kW",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean traction power per metre of length of 11 catalogue metro trains with the same kind of power supply (Alstom Metropolis (Amsterdam M5 6-car) 27.54, Alstom Metropolis Stock (Sydney Metro 6-car set) 26.34, Alstom MP 14 (8-car automated set (Line 14)) 26.67, Bombardier 2009 Stock (Victoria line 8-car) 13.51, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 20.20, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 22.49, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 21.16, Siemens Inspiro (Metro Warszawskie 6-car) 21.73, Siemens VAL 208 (2-car trainset) 19.89, Stadler Class J (Berlin U-Bahn large profile, 4-car) 20.56, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 20.75) times this vehicle's 160.94 m; the range uses the lowest and highest of them.",
+    "low": 2174,
+    "central": 3524,
+    "high": 4432,
+    "distribution": "triangular"
+  },
   "maxAcceleration": {
     "value": 0.92,
     "unit": "m/s2",
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -172,7 +200,7 @@
     "assumed": false,
     "basis": "documented",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series"
+      "wp-ja-17000-tokyo-metro-17000-series"
     ],
     "rationale": "Derived from the cited source; see notes."
   },
@@ -181,7 +209,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series",
+      "wp-ja-17000-tokyo-metro-17000-series",
       "wp-tokyo-metro-17000-series"
     ]
   },
@@ -192,7 +220,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series",
+      "wp-ja-17000-tokyo-metro-17000-series",
       "wp-tokyo-metro-17000-series"
     ]
   },
@@ -202,7 +230,7 @@
     "assumed": false,
     "basis": "cited",
     "sources": [
-      "wikipedia-17000-tokyo-metro-17000-series",
+      "wp-ja-17000-tokyo-metro-17000-series",
       "wp-tokyo-metro-17000-series"
     ]
   },
@@ -221,6 +249,24 @@
     "url": "https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series",
     "scope": "model",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/kinki-sharyo_tokyo-metro-17000-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn are eight 20 m stainless cars (20.47 m cab cars) with four 1,300 mm double doors per car side at the Japanese 4,820 mm door pitch, each leaf with a tall window; two tall panes between each pair of doors and a single window at the car ends; an almost upright cab front with rounded top corners, a black mask wrapping round the corner, a narrow crew door with a window right behind the cab and a silver lower front over the coupler; a gold cantrail stripe and a gold waist stripe that drops behind the cab; an air-conditioning unit on every roof; folded single-arm pantographs on the four M cars (2, 4, 5 and 7, from the formation table); bogies at 13,800 mm centres and dense underfloor equipment. Car lengths, height 3,635 mm, floor height 1,140 mm and four doors per side per car are from the catalogue; door pitch and bogie centres are the Japanese 20 m commuter-car standard and the window, crew-door and stripe details are estimated from photos (no dimensioned drawing found; Tokyo Metro's 17000 series specification page could not be opened from here, as tokyometro.jp refused). Silver and gold are the catalogue's approximate livery; the orange-brown front panel and the second, brown stripe are not drawn.",
+    "references": [
+      "https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/yur-fuk_17000/index.html",
+      "https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17188.jpg",
+      "https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_17105.jpg",
+      "https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
   },
   "notes": "8-car sets (17180 series numbers) built by Kinki Sharyo; 10-car sets by Hitachi. lengthM = 2 x 20.47 m end cars + 6 x 20.00 m intermediate cars (overall lengths, derived). emptyWeightT = sum of the per-car tare weights in the Japanese formation table (derived). Total 1,210 is the stated 8-car train capacity; seated = 2 x 45 + 6 x 51 from the formation table (derived). doorsPerSide = 4 per side per car x 8 cars (derived). Acceleration 3.3 km/h/s and service deceleration 3.5 km/h/s from the Japanese article, converted to m/s2 (derived; the English article gives 1 m/s2 for both). Max speed 120 km/h design; 80 km/h on Tokyo Metro lines, up to 110 km/h on through-service lines. Traction power per train not stated. Figures from Wikipedia (secondary).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

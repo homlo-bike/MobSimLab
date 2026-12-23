@@ -81,6 +81,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 21.57,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "iveco-bus-urbanway-12-m-cursor-9-diesel-e6-urbanwa"
+    ],
+    "rationale": "Outer-contour (wall-to-wall) turning RADIUS 10,785 mm, doubled to 21.57 m. The sheet is for the 12 m Urbanway with the Cursor 9 engine. The DPB bus has the Tector 7 engine but the same body, length (12,000 mm) and wheelbase (6,120 mm), so the geometry should match. Same sheet: outer track (kerb-to-kerb) radius 9,000 mm, which gives an 18.0 m kerb-to-kerb diameter. Only a search snippet was seen: the PDF now redirects to ivecobus.com, which the proxy blocks."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -131,6 +141,16 @@
       "imhd-sk-iveco-urbanway-12m-vehicle-type-descript"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-iveco-urbanway-12m-vehicle-type-descript"
+    ],
+    "rationale": "One wheelchair space opposite door 2. The source names a single space for a pram and a wheelchair."
+  },
   "topSpeed": {
     "value": 80,
     "unit": "km/h",
@@ -174,6 +194,21 @@
     "url": "https://cs.wikipedia.org/wiki/Iveco_Urbanway_12M",
     "scope": "model",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/iveco_urbanway-12m-bratislava.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: one continuous flush black glazing band from the windscreen to the tall rear corner glass, reaching up to a thin body-colour roof edge; large windscreen with the destination display in the same black band; long A/C pod over the front half of the roof and a small box near the rear; doors in the front overhang, in the second half of the wheelbase (three window bays behind door 1) and behind the rear axle; deep body-colour skirt below a straight window line. Door, axle and pillar positions from the imhd.sk side-view schematic of the DPB vehicles; the Iveco technical sheets could not be reached (the maker's site redirects to a blocked host).",
+    "references": [
+      "https://imhd.sk/ba/popis-typu-vozidla/790/Iveco-Urbanway-12M"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 3
+    }
   },
   "notes": "DPB fleet 1041-1070 and 4041-4050 (2014-2015, first series vehicles from the Vysoké Mýto plant). FPT Tector 7 Euro 6 diesel 210 kW, Voith DIWA.6. Height 3,066 mm with air conditioning (2,845 mm without). Floor at doors 320/330/340 mm. Wheelbase 6,120 mm. Empty weight 11,600 kg for #1041-1060 (11,550 kg for the others). Capacity excludes the driver.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

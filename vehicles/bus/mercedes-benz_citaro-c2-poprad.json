@@ -81,6 +81,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 22.97,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "mercedes-benz-buses-the-citaro-technical-data-and-equipment"
+    ],
+    "rationale": "Citaro 12 m (3-door solo) turning circle 22,970 mm (outer envelope, wall-to-wall). Kerb-to-kerb ('Track circle minimal') is 19,160 mm. Same 12,135 mm length and 5,900 mm wheelbase as the SAD Poprad buses."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -131,6 +141,16 @@
       "imhd-sk-mercedes-benz-citaro-c2-vehicle-type-des"
     ]
   },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-mercedes-benz-citaro-c2-vehicle-type-des"
+    ],
+    "rationale": "One space for a pram and a wheelchair opposite door 2, with a manual ramp."
+  },
   "topSpeed": {
     "value": 95,
     "unit": "km/h",
@@ -172,6 +192,22 @@
     "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/mercedes-benz_citaro-c2-poprad.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: raised white roof cap over the front (A/C) and over the engine at the rear, flush black glazing reaching almost to the roof between them, the C2 window line rising over each wheel arch, white arch surrounds breaking the blue lower body, tall upright windscreen, three double doors (front overhang, mid-wheelbase, rear overhang) and a short rear pane. Door and axle positions from the dimensioned side view in the official Mercedes-Benz Citaro facts sheet.",
+    "references": [
+      "https://www.mercedes-benz-bus.com/int/en/models/citaro/facts-citaro.pdf",
+      "https://imhd.sk/tatry/popis-typu-vozidla/954/Mercedes-Benz-Citaro-C2"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
   },
   "notes": "SAD Poprad series 1 (2020, 6 vehicles): Mercedes-Benz OM 936 h Euro 6D diesel with recuperation module, 220 kW, ZF EcoLife 6-speed. Height 3,120 mm with air conditioning (3,095 mm without). Wheelbase 5,900 mm. Capacity given by the source as approximate (seats 32 + 1, standing ~74, total ~106 + 1). imhd.sk states the second Citaro generation was presented in 2011.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

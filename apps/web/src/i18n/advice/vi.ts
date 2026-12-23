@@ -78,4 +78,7 @@ export const adviceVi = {
   "advice.road.spot.junction": "Đứng trong {place}: mất tổng cộng {min} phút ({lines})",
   "advice.road.spot.junctionFix":
     "Xe đứng trong nút giao này, chờ rẽ hoặc chờ lối ra thông. Làn riêng tới đó, hoặc pha rẽ riêng ở đèn, sẽ giúp ích.",
+  "advice.road.spot.level_crossing": "Chờ tàu tại {place}: mất tổng cộng {min} phút ({lines})",
+  "advice.road.spot.level_crossingFix":
+    "Các tuyến chờ ở đây khi rào chắn hạ xuống cho tàu. Cầu vượt hoặc hầm chui cho đường hoặc đường sắt, hoặc đi qua đường khác, sẽ tránh được việc chờ.",
 } satisfies AdviceMessages;

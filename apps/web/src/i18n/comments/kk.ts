@@ -80,6 +80,8 @@ export const commentsKk = {
   "comments.group.street": "Көшелер",
   "comments.kind.junction": "Қиылыс",
   "comments.group.junction": "Қиылыстар",
+  "comments.kind.simulation-run": "Симуляция",
+  "comments.group.simulation-run": "Симуляциялар",
   "comments.pin.new": "Жаңа пікір белгісі",
   "comments.pin.close": "Жабу",
   "comments.pin.add": "Пікір белгісін қосу",

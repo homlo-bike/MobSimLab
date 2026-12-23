@@ -80,6 +80,8 @@ export const commentsId = {
   "comments.group.street": "Jalan",
   "comments.kind.junction": "Persimpangan",
   "comments.group.junction": "Persimpangan",
+  "comments.kind.simulation-run": "Jalannya simulasi",
+  "comments.group.simulation-run": "Jalannya simulasi",
   "comments.pin.new": "Pin komentar baru",
   "comments.pin.close": "Tutup",
   "comments.pin.add": "Tambah pin komentar",

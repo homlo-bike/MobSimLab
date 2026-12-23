@@ -119,13 +119,14 @@ export class AccessService {
       "walk",
       doc.project_id,
     );
+    const dem = await this.analysis.demandFor(doc, area, o.demand);
     const streets = nearStopsNote(nearStops, 960);
     const raw = JSON.parse(
       await w.ptal(
         JSON.stringify({
           stops: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
           routes,
-          demand: o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null,
+          demand: dem.points,
           cell_m: 100,
           study_area: area,
           walk_m_per_min: PTAL_WALK_M_PER_MIN,
@@ -163,8 +164,9 @@ export class AccessService {
         "the TfL method (not the project's walk speed), so results compare with published PTAL maps",
       demand:
         raw.demand_kind === "points"
-          ? "the demand points given (weights summed)"
-          : "street points on a 100 m grid weighted by walkable street length, a stand-in until the population layer is used",
+          ? dem.label!
+          : `street points on a 100 m grid weighted by walkable street length, as ${dem.note ?? "no demand was given"}`,
+      demand_source: dem.source,
       demand_total: round(raw.total, 0),
       study_area: area.map((v) => round(v, 5)),
       stops_off_network: raw.stops_off_network,
@@ -225,17 +227,18 @@ export class AccessService {
 
     const reachM = (minutes / 60) * speed * 1000;
     const profile = o.mode === "cycle" ? "cycle" : "walk";
-    const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
     // Too many street tiles to load at once (#M005): measure the area in pieces, each loading the streets within
     // walking reach of its own part, and merge.
     // Counted from the tile ranges: a study area may be as large as the world, and listing its tiles ran the
     // API out of memory (code review 2026-12-21, H2).
     const areaTiles = tileCount(area);
-    if (!demandIn && areaTiles > MAX_PIECE_TILES)
+    if (!o.demand && areaTiles > MAX_PIECE_TILES)
       throw new NetworkError(
         `The analysis needs ${areaTiles} street tiles measured; at most ${MAX_PIECE_TILES} (about 50 km × 50 km) ` +
           "are measured in pieces. Set a smaller study area (set_study_area), or give demand points.",
       );
+    const dem = await this.analysis.demandFor(doc, area, o.demand);
+    const demandIn = dem.points;
     const pieces =
       areaTiles > MAX_TILES
         ? walkPieces(
@@ -402,8 +405,9 @@ export class AccessService {
       destinations_source: source,
       demand:
         raw.demand_kind === "points"
-          ? "the demand points given (weights summed)"
-          : "street points on a 200 m grid weighted by walkable street length, a stand-in until the population layer is used",
+          ? dem.label!
+          : `street points on a 200 m grid weighted by walkable street length, as ${dem.note ?? "no demand was given"}`,
+      demand_source: dem.source,
       demand_total: round(total, 0),
       origins_off_network: raw.origins_off_network,
       destinations_off_network: Object.fromEntries(

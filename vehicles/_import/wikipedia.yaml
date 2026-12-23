@@ -10,6 +10,8 @@
 mercedes-benz-capacity: {url: "https://nl.wikipedia.org/wiki/Mercedes-Benz_CapaCity", scope: model, checked_via: search}
 van-hool-exquicity-24-hybrid: {url: "https://fr.wikipedia.org/wiki/Van_Hool_ExquiCity", scope: family, checked_via: source}
 irizar-ie-tram-12-aixpress: {url: "https://nl.wikipedia.org/wiki/Irizar_ie_tram", scope: model, checked_via: search}
+king-long-xmq6180g: {url: "https://en.wikipedia.org/wiki/King_Long", scope: family, checked_via: search}
+volvo-b340m-gran-viale-brt-transmilenio: {url: "https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale", scope: model, checked_via: source}
 
 # bus
 alexander-dennis-enviro500ev-hong-kong: {url: "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500_MMC", scope: family, checked_via: search}
@@ -36,12 +38,19 @@ solaris-urbino-18-gen4: {url: "https://en.wikipedia.org/wiki/Solaris_Urbino_18",
 sor-ns-12-electric: {url: "https://cs.wikipedia.org/wiki/SOR_NS_12", scope: model, checked_via: search}
 yutong-e12: {url: "https://en.wikipedia.org/wiki/Yutong_E10", scope: model, checked_via: search}
 yutong-u12dd: {url: "https://nl.wikipedia.org/wiki/Yutong_U12DD", scope: model, checked_via: search}
+yutong-v6-14-seat: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6126hg: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6186hg: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6890hg: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
 
 # intercity bus
 iveco-crossway-le-line-12m-arriva-bratislava: {url: "https://en.wikipedia.org/wiki/Irisbus_Crossway", scope: family, checked_via: search}
 iveco-evadys-12m: {url: "https://fr.wikipedia.org/wiki/Iveco_Bus_Evadys", scope: model, checked_via: search}
-mci-j4500-charge: {url: "https://en.wikipedia.org/wiki/MCI_J-Series", scope: family, checked_via: search}
 setra-s-531-dt: {url: "https://cs.wikipedia.org/wiki/Setra_S_531_DT", scope: model, checked_via: search}
+king-long-xmq6127: {url: "https://en.wikipedia.org/wiki/King_Long", scope: family, checked_via: search}
+yutong-ic12e: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-t15e: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
+yutong-zk6122h9: {url: "https://en.wikipedia.org/wiki/Yutong", scope: family, checked_via: search}
 
 # trolleybus
 skoda-26-tr-solaris-zilina: {url: "https://sk.wikipedia.org/wiki/%C5%A0koda_26Tr_Solaris", scope: model, checked_via: search}
@@ -52,10 +61,8 @@ sor-tns-12: {url: "https://cs.wikipedia.org/wiki/SOR_TNS_12", scope: model, chec
 
 # tram
 alstom-citadis-401-luas: {url: "https://en.wikipedia.org/wiki/Alstom_Citadis", scope: family, checked_via: source}
-alstom-citadis-502-luas: {url: "https://en.wikipedia.org/wiki/Alstom_Citadis", scope: family, checked_via: source}
 bombardier-flexity-berlin-gt8-08zr: {url: "https://en.wikipedia.org/wiki/Flexity_Berlin", scope: model, checked_via: source}
 bombardier-flexity-outlook-toronto: {url: "https://en.wikipedia.org/wiki/Flexity_Outlook_(Toronto)", scope: model, checked_via: source}
-caf-urbos-3-budapest-9-module: {url: "https://hu.wikipedia.org/wiki/CAF_Urbos", scope: family, checked_via: source}
 pesa-swing-120na-warsaw: {url: "https://en.wikipedia.org/wiki/Pesa_Swing", scope: family, checked_via: source}
 siemens-avenio-munich-4-car: {url: "https://en.wikipedia.org/wiki/Siemens_Avenio", scope: family, checked_via: search}
 siemens-combino-d1-melbourne: {url: "https://en.wikipedia.org/wiki/D-class_Melbourne_tram", scope: model, checked_via: source}
@@ -69,11 +76,10 @@ stadler-tramlink-blt-basel: {url: "https://en.wikipedia.org/wiki/Stadler_Tramlin
 stadler-variobahn-london-tramlink: {url: "https://en.wikipedia.org/wiki/Stadler_Variobahn", scope: family, checked_via: source}
 
 # light rail
-crrc-tangshan-porto-ct: {url: "https://en.wikipedia.org/wiki/Porto_Metro", scope: fleet, checked_via: source}
-siemens-s70-twin-cities-3car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s70-ultra-short-salt-lake-city-2car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s700-minneapolis-4car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s700-san-diego-3car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s70-twin-cities: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s70-ultra-short-salt-lake-city: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s700-minneapolis: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s700-san-diego: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
 stadler-citylink-avg: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-rsb-neckar-alb: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-saarbahn: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
@@ -96,13 +102,9 @@ bombardier-london-s8-stock-8-car: {url: "https://en.wikipedia.org/wiki/London_Un
 bombardier-toronto-rocket-4-car: {url: "https://en.wikipedia.org/wiki/Toronto_Rocket", scope: model, checked_via: source}
 bombardier-toronto-rocket-6-car: {url: "https://en.wikipedia.org/wiki/Toronto_Rocket", scope: model, checked_via: source}
 crrc-changchun-mtr-kwun-tong-8-car: {url: "https://en.wikipedia.org/wiki/MTR_CNR_Changchun_EMU", scope: model, checked_via: source}
-crrc-puzhen-shanghai-13a01-6-car: {url: "https://en.wikipedia.org/wiki/Shanghai_Metro_AC18", scope: model, checked_via: source}
 hitachi-honolulu-skyline-4-car: {url: "https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro", scope: family, checked_via: source}
-hitachi-new-taipei-c610-4-car: {url: "https://en.wikipedia.org/wiki/New_Taipei_Metro_C610", scope: model, checked_via: source}
 hyundai-rotem-canada-line-2-car: {url: "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock", scope: fleet, checked_via: source}
-kawasaki-crrc-c151c-6-car: {url: "https://en.wikipedia.org/wiki/Kawasaki_Heavy_Industries_%26_CRRC_Qingdao_Sifang_C151C", scope: model, checked_via: source}
 kinki-sharyo-tokyo-metro-17000-8-car: {url: "https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series", scope: model, checked_via: source}
-siemens-crrc-zhuzhou-guangzhou-b1-3-car: {url: "https://en.wikipedia.org/wiki/B1_(Guangzhou_Metro_car)", scope: model, checked_via: source}
 siemens-inspiro-warsaw-6-car: {url: "https://en.wikipedia.org/wiki/Siemens_Inspiro", scope: family, checked_via: source}
 siemens-val-208-2-car: {url: "https://en.wikipedia.org/wiki/VAL_208", scope: model, checked_via: source}
 stadler-bvg-j-4-car: {url: "https://en.wikipedia.org/wiki/BVG_Class_J", scope: model, checked_via: source}
@@ -110,10 +112,14 @@ stadler-glasgow-subway-4-car: {url: "https://en.wikipedia.org/wiki/Glasgow_Subwa
 
 # commuter rail
 crrc-crh6f-8-car: {url: "https://en.wikipedia.org/wiki/CRH6", scope: family, checked_via: source}
+kawasaki-203-series-pnr-4-car: {url: "https://en.wikipedia.org/wiki/203_series", scope: model, checked_via: source}
+metrovagonmash-ra2-3-car: {url: "https://en.wikipedia.org/wiki/RA2_multiple_unit", scope: model, checked_via: search}
+nippon-sharyo-kiha-35-pnr-2-car: {url: "https://en.wikipedia.org/wiki/KiHa_35", scope: model, checked_via: search}
 siemens-class-717: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_717", scope: model, checked_via: source}
 siemens-mireo-rhine-neckar-3-car: {url: "https://en.wikipedia.org/wiki/Siemens_Mireo", scope: family, checked_via: source}
 stadler-flirt-ns-4-car: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
 stadler-kiss-mav-6-car: {url: "https://en.wikipedia.org/wiki/Stadler_KISS", scope: family, checked_via: search}
+tokyu-car-205-series-krl-12-car: {url: "https://en.wikipedia.org/wiki/205_series", scope: model, checked_via: source}
 
 # regional rail
 alstom-regiolis-b85000-6-car: {url: "https://fr.wikipedia.org/wiki/Coradia_Polyvalent", scope: family, checked_via: source}
@@ -121,6 +127,7 @@ caf-class-195-0: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_195", s
 caf-class-195-1: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_195", scope: model, checked_via: source}
 caf-class-331-1: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_331", scope: model, checked_via: source}
 crrc-crh6a-8-car: {url: "https://en.wikipedia.org/wiki/CRH6", scope: family, checked_via: source}
+icf-memu-3-phase-8-car: {url: "https://en.wikipedia.org/wiki/MEMU", scope: family, checked_via: source}
 siemens-class-185: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_185", scope: model, checked_via: source}
 siemens-desiro-hc-rrx-4-car: {url: "https://de.wikipedia.org/wiki/Siemens_Desiro_HC", scope: family, checked_via: search}
 stadler-flirt-akku-nah-sh: {url: "https://de.wikipedia.org/wiki/Stadler_Flirt_Akku", scope: family, checked_via: search}
@@ -132,15 +139,17 @@ siemens-mireo-plus-h-2-car: {url: "https://de.wikipedia.org/wiki/Siemens_Mireo",
 stadler-flirt-bmu-greater-anglia-4-car: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_755", scope: model, checked_via: source}
 stadler-flirt-class-756-1-4-car: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_756", scope: model, checked_via: source}
 stadler-flirt-h2-sbcta: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
+macosa-renfe-592: {url: "https://es.wikipedia.org/wiki/Serie_592_de_Renfe", scope: model, checked_via: source}
+metrovagonmash-ra3-2-car: {url: "https://ru.wikipedia.org/wiki/%D0%A0%D0%903", scope: model, checked_via: source}
+deutsche-bundesbahn-n-wagen-class-218-4-coach: {url: "https://de.wikipedia.org/wiki/N-Wagen", scope: family, checked_via: source}
 
 # long-distance rail
-alstom-icng-8-car: {url: "https://en.wikipedia.org/wiki/NS_Intercity_Nieuwe_Generatie", scope: model, checked_via: source}
-caf-class-397: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_397", scope: model, checked_via: source}
 hitachi-class-800-0: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_800", scope: model, checked_via: source}
 jr-east-e657-series: {url: "https://en.wikipedia.org/wiki/E657_series", scope: model, checked_via: source}
 obb-railjet: {url: "https://de.wikipedia.org/wiki/Railjet_1._Generation", scope: model, checked_via: source}
 siemens-venture-via-rail: {url: "https://en.wikipedia.org/wiki/Siemens_Venture", scope: family, checked_via: source}
 stadler-flirt-pkp-intercity-ed160: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
+indian-railways-lhb-wdm-3a-15-coach: {url: "https://en.wikipedia.org/wiki/LHB_coach", scope: family, checked_via: source}
 
 # high-speed rail
 crrc-cr400af-8-car: {url: "https://en.wikipedia.org/wiki/China_Railway_CR400AF", scope: model, checked_via: source}
@@ -152,6 +161,5 @@ jr-central-n700s: {url: "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
 siemens-ice-4-13-car: {url: "https://en.wikipedia.org/wiki/ICE_4", scope: model, checked_via: source}
 siemens-velaro-d-db-class-407: {url: "https://de.wikipedia.org/wiki/DB-Baureihe_407", scope: model, checked_via: search}
 siemens-velaro-e-renfe-s103: {url: "https://en.wikipedia.org/wiki/Renfe_Class_103", scope: model, checked_via: source}
-siemens-velaro-e320-class-374: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_374", scope: model, checked_via: source}
 stadler-smile-giruno-sbb: {url: "https://en.wikipedia.org/wiki/SBB_RABe_501", scope: model, checked_via: source}
 talgo-avril-renfe-106: {url: "https://en.wikipedia.org/wiki/Talgo_AVRIL", scope: model, checked_via: source}

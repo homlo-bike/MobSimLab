@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18150 4850">
+<title>Damen Ferry 1806 (Standard)</title>
+<polygon points="13637,339 13742,77 13973,77 13952,339" fill="#9aa0a6" stroke="#222222" stroke-width="20"/>
+<polygon class="line-colour" points="52,727 13008,706 14476,832 14476,937 52,937" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<line x1="126" y1="937" x2="126" y2="2070" stroke="#5b6670" stroke-width="45"/>
+<polygon class="line-colour" points="2465,937 14476,937 15420,2070 15420,2437 2465,2437" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<polygon points="2518,2280 3042,1000 13689,1000 13794,2332 13427,2385 3567,2385" fill="#1f2a36"/>
+<line class="line-colour-stroke" x1="4039" y1="1000" x2="4039" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="5035" y1="1000" x2="5035" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="6032" y1="1000" x2="6032" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="7049" y1="1000" x2="7049" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="8056" y1="1000" x2="8056" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="9074" y1="1000" x2="9074" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="10070" y1="1000" x2="10070" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="11098" y1="1000" x2="11098" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="12084" y1="1000" x2="12084" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<line class="line-colour-stroke" x1="13092" y1="1000" x2="13092" y2="2385" stroke="#e8eaed" stroke-width="55"/>
+<polygon class="line-colour" points="12693,706 13480,308 17099,287 17183,413 16941,560 16574,1598 15525,2070 14896,1231 14476,832" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<polygon points="14948,560 16868,560 16522,1546 16207,1567 16207,1231 14948,1231" fill="#1f2a36"/>
+<line class="line-colour-stroke" x1="16207" y1="560" x2="16207" y2="1567" stroke="#e8eaed" stroke-width="45"/>
+<rect class="line-colour" x="52" y="2070" width="2413" height="1049" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<rect class="line-colour" x="15420" y="2070" width="2675" height="1049" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<rect x="52" y="2070" width="18043" height="367" fill="#5b6670"/>
+<rect x="1259" y="2154" width="1133" height="944" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="1825" y1="2154" x2="1825" y2="3098" stroke="#111111" stroke-width="25"/>
+<rect x="1259" y="3079" width="1133" height="40" fill="#e8b400"/>
+<rect x="15756" y="2154" width="1185" height="944" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="16343" y1="2154" x2="16343" y2="3098" stroke="#111111" stroke-width="25"/>
+<rect x="15756" y="3079" width="1185" height="40" fill="#e8b400"/>
+<path class="line-colour" d="M0,3119 L18150,3119 L18127,3381 Q15525,4483 12903,4693 L3986,4798 Q1888,4378 52,3958 Z" fill="#e8eaed" stroke="#1f2933" stroke-width="30"/>
+<path d="M52,3853 L18106,3434 Q15525,4483 12903,4693 L3986,4798 Q1888,4378 52,3958 Z" fill="#3a3a3a"/>
+<rect x="0" y="3098" width="18150" height="45" fill="#1f2933"/>
+<rect x="21" y="3581" width="18127" height="40" fill="#1f2933"/>
+<line x1="839" y1="4430" x2="3986" y2="4640" stroke="#1b1b1b" stroke-width="60"/>
+<ellipse cx="892" cy="4483" rx="70" ry="300" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="200" y="4116" width="450" height="703" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<polygon points="5000,4680 13000,4680 15500,4380 15500,4850 5000,4850" fill="#3a3a3a"/>
+</svg>

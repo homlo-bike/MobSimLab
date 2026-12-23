@@ -97,4 +97,10 @@ export const fleetUk = {
   "fleet.deleteTypeConfirm": "Видалити всі одиниці парку типу {name} ({count})?",
   "fleet.deleteUnit": "Видалити одиницю парку {number}",
   "fleet.unknownVehicle": "Транспортний засіб більше недоступний",
+  "fleet.sideViewAlt": "Вигляд збоку: {name}",
+  "fleet.sideViewOpen": "Збільшити: {name}",
+  "fleet.sideViewSize": "Довжина {length} · висота {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · висота {height}",
+  "fleet.sideViewLength": "Довжина {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

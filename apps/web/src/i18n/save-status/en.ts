@@ -16,6 +16,11 @@ export const saveStatusEn = {
   "save.conflictShort": "Save conflict",
   "save.kept.one": "{count} drawing is kept on this device until it is saved.",
   "save.kept.other": "{count} drawings are kept on this device until they are saved.",
+  "save.notKept.one": "{count} drawing is not kept on this device: keep this page open until it is saved.",
+  "save.notKept.other":
+    "{count} drawings are not kept on this device: keep this page open until they are saved.",
+  "save.discarded": "Changes you dropped (Use theirs)",
+  "save.bringBack": "Bring back: {drawing} ({time})",
   "save.details": "Saving and connection",
   "save.connection": "Connection",
   "save.changes": "Changes",

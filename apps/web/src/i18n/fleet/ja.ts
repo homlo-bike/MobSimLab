@@ -96,4 +96,10 @@ export const fleetJa = {
   "fleet.deleteTypeConfirm": "{name} の保有車両 {count} 両をすべて削除しますか？",
   "fleet.deleteUnit": "車両 {number} を削除",
   "fleet.unknownVehicle": "この車両は利用できなくなりました",
+  "fleet.sideViewAlt": "{name} の側面図",
+  "fleet.sideViewOpen": "{name} を拡大",
+  "fleet.sideViewSize": "長さ {length} · 高さ {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · 高さ {height}",
+  "fleet.sideViewLength": "長さ {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

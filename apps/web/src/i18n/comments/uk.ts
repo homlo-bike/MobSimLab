@@ -80,6 +80,8 @@ export const commentsUk = {
   "comments.group.street": "Вулиці",
   "comments.kind.junction": "Перехрестя",
   "comments.group.junction": "Перехрестя",
+  "comments.kind.simulation-run": "Запуск симуляції",
+  "comments.group.simulation-run": "Запуски симуляції",
   "comments.pin.new": "Нова мітка з коментарем",
   "comments.pin.close": "Закрити",
   "comments.pin.add": "Додати мітку з коментарем",

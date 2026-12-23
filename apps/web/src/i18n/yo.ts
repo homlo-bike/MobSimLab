@@ -36,6 +36,7 @@ import { otherProjectsYo } from "./other-projects/yo";
 import { storyYo } from "./story/yo";
 import { layoutYo } from "./layout/yo";
 import { simlabYo } from "./simlab/yo";
+import { replayVehicleYo } from "./replay-vehicle/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -188,6 +189,8 @@ export const yo: Messages = {
   "home.emptyCreate": "Ṣẹ̀dá iṣẹ́ àkànṣe láti bẹ̀rẹ̀ sí ní ya àwọn ìlà kí o sì dán wọn wò.",
   "home.emptyViewer": "Àwọn iṣẹ́ àkànṣe tí a pín fún ọ yóò hàn níbí.",
   "home.duplicated": "A ṣe ẹ̀dà kan: {name}",
+  "home.copying": "A ń ṣe ẹ̀dà {name}…",
+  "home.copyFailed": "A kò lè ṣe ẹ̀dà {name}: {reason}",
   "home.archivedNotice": "A pa {name} mọ́. Wá a lábẹ́ Tí a pamọ́.",
   "home.deletedNotice": "A gbé {name} lọ sínú àpò ìdọ̀tí.",
 
@@ -282,6 +285,9 @@ export const yo: Messages = {
   "project.publicNote": "Iṣẹ́ àkànṣe gbogbo ènìyàn. Dátà máàpù © àwọn olùkópa OpenStreetMap, ODbL.",
   "project.notFound": "A kò rí iṣẹ́ àkànṣe náà",
   "project.notFoundHint": "Ó lè jẹ́ pé a ti pa á rẹ́, tàbí o kò ní ààyè mọ́.",
+  "create.phone.title": "Iboju to tobi ju nilo",
+  "create.phone.hint":
+    "Yiya ati ṣiṣatunkọ ko si lori foonu. Ṣii iṣẹ akanṣe yii lori tabulẹti tabi kọmputa lati lo Ṣẹ̀dá.",
   "project.toHome": "Padà sí àwọn iṣẹ́ àkànṣe",
 
   "save.saved": "A ti tọ́jú",
@@ -291,6 +297,9 @@ export const yo: Messages = {
   "session.staleToken":
     "A kò tún ń fi àwọn àyípadà rẹ pamọ́ mọ́ nítorí pé sáfà tún bẹ̀rẹ̀ nígbà tí ojú-ìwé yìí ṣí sílẹ̀. Tún ojú-ìwé náà gbé láti máa bá iṣẹ́ lọ.",
   "session.reload": "Tún ojú-ìwé gbé",
+  "update.ready":
+    "A ṣe àtúnṣe MobSimLab nígbà tí ojú-ìwé yìí ṣí sílẹ̀. Tún ojú-ìwé náà gbé láti lo ẹ̀dà tuntun.",
+  "update.later": "Nígbà míì",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} tọ́jú {drawing} nígbà tí o ń yí i padà. Èwo ni iṣẹ́ àkànṣe náà kí ó pa mọ́?",
   "save.someone": "Ẹlòmíràn",
@@ -332,7 +341,7 @@ export const yo: Messages = {
   "create.noArea":
     "Kò tíì sí agbègbè ìwádìí. Kọ́kọ́ gbé àwọn òpópónà àti iye ènìyàn wọlé láti OpenStreetMap fún ìṣètò ọ̀nà àti ìṣirò èrò.",
   "create.setArea": "Ṣètò agbègbè nínú GIS",
-  "create.chooseFirst": "Yan ọ̀nà òpópónà tàbí ọ̀nà ojú irin láti bẹ̀rẹ̀.",
+  "create.chooseFirst": "Yan ohun tí o fẹ́ yà láti bẹ̀rẹ̀.",
   "create.readOnlyTitle": "Wíwò nìkan",
   "create.readOnly": "O lè wo iṣẹ́ àkànṣe yìí ṣùgbọ́n o kò lè yí i padà. Béèrè ààyè Olóòtú lọ́wọ́ olùní.",
 
@@ -676,6 +685,7 @@ export const yo: Messages = {
   ...storyYo,
   ...layoutYo,
   ...simlabYo,
+  ...replayVehicleYo,
   ...demandSimpleYo,
   ...scenariosUiYo,
   ...prefsPagesYo,

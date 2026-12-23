@@ -8,6 +8,7 @@ import { projectServiceDay, type PluginLineInput, type ServiceDay } from "../jou
 import type { SavedPluginLine, SpanNoiseShape } from "../../kits/saved";
 import { distanceKm } from "../../map/geo";
 import { activePlugins, findMode, type Plugin, type Range } from "../../plugins/registry";
+import { catalogueCabin } from "../../kits/cabinCatalogue";
 
 /** Plugin modes that run cabins on a rope. */
 export const ROPEWAY_MODES: ReadonlySet<string> = new Set(["cable_car", "aerial_tramway"]);
@@ -104,8 +105,12 @@ export function ropewayLines(
     const central = (key: string, fallback: number) =>
       ropewayValue(`ropeway.${key}`, x.mode, x.system, fallback, prefs, plugins);
     const doc = (saved.doc ?? {}) as { lineSpeed?: unknown };
+    // The catalogue cabin the line runs, if any: its places, and its highest line speed as a cap.
+    const cabin = catalogueCabin(x.cabin_id, x.system);
     const speed =
-      typeof doc.lineSpeed === "number" && doc.lineSpeed > 0 ? doc.lineSpeed : central("line_speed_ms", 6);
+      typeof doc.lineSpeed === "number" && doc.lineSpeed > 0
+        ? doc.lineSpeed
+        : Math.min(central("line_speed_ms", 6), cabin?.max_line_speed_ms ?? Infinity);
     const continuous = x.operation === "continuous";
     // As the straight spans kit counts them: cabins spaced along both sides of the moving rope, or the two
     // cabins of an aerial tramway.
@@ -130,7 +135,7 @@ export function ropewayLines(
       lastS: day.lastS,
       inService,
       fleet,
-      placesPerCabin: central("cabin_capacity", 10),
+      placesPerCabin: cabin?.places ?? central("cabin_capacity", 10),
       tripsPerDay,
       cabinHoursPerDay: (inService * serviceS) / 3600,
       cabinKmPerDay: (tripsPerDay * lengthM) / 1000,

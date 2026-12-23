@@ -104,6 +104,8 @@ export interface Step {
   end: boolean;
   stop: boolean;
   name: string;
+  /** The point's id in the line's route (for the replay's stop table). */
+  point: number;
   /** Where the point is, and the leg's route to it (for the replay on the map). */
   at: LonLat;
   coords: LonLat[];
@@ -191,6 +193,7 @@ export function circuit(line: SavedStreetLine): Step[] | null {
       end,
       stop,
       name: stopName(p),
+      point: p.id,
       at: p.lonlat,
       coords: leg.coords,
       leg: legIndex,

@@ -60,6 +60,10 @@ export const roadEn = {
   "road.kpi.energy": "Energy",
   "road.kpi.lowest": "Lowest battery charge",
   "road.kpi.ranOut": "Out of charge",
+  "road.kpi.depotOut": "Depot run out",
+  "road.kpi.depotIn": "Depot run back",
+  "road.kpi.drawn": "{km} km · drawn {drawn} km",
+  "road.kpi.rerouted": "Rerouted in traffic",
   "road.kpi.dwell": "Dwell, line / mean",
   "road.kpi.longestDwell": "Longest dwell",
   "road.events": "Events",
@@ -133,6 +137,8 @@ export const roadEn = {
     "This run was saved before service times were recorded, so its vehicles keep their line's colour. Run it again to see them by punctuality.",
   "road.step.streets": "Loading streets: {done}/{of}…",
   "road.note.junctionSetup": "Junctions: {on} with lights, {off} without.",
+  "road.note.lightsJoined":
+    "Lights: {set} junctions set, {net} in the model (junctions a few metres apart are joined into one).",
   "road.note.stopSigns": "Stop signs: {planner} set by you, {osm} from OpenStreetMap.",
   "road.note.priorityCrossings": "Priority crossings: {junctions} junctions, {people} walkers an hour.",
   "road.note.gateOffStreet": "Depot {depot}: gate not near a bus street.",
@@ -265,7 +271,65 @@ export const roadEn = {
     "GEH compares counted and simulated cars an hour, so that small and large flows are judged alike. TAG M3.1 asks for a GEH below 5 at more than 85% of counts.",
   "road.note.matrixCut": "The matrix asks for more than {max} cars, so {share}% of its trips were kept.",
   "road.note.countsNotFound": "Counts not found: {n}",
+  "road.levelCrossings": "Level crossings",
+  "road.levelCrossings.row": "{closures} closures, closed {min} min, up to {queue} vehicles waiting.",
+  "road.levelCrossings.lost": "lines waited {min}",
+  "road.levelCrossings.note":
+    "Each street is closed as often as the railway tool assumes for the crossing (trains an hour in and outside the peaks), the trains evenly spaced.",
+  "road.levelCrossings.unnamed": "Level crossing",
+  "road.tramLines": "Street trams",
+  "road.tramLines.trams.one": "{count} tram",
+  "road.tramLines.trams.other": "{count} trams",
+  "road.tramLines.onTime": "{on}% on time",
+  "road.tramLines.late": "{late} late",
+  "road.tramLines.signals": "{signals} at lights",
+  "road.tramLines.traffic": "{traffic} in traffic",
+  "road.tramLines.conflicts.one": "{count} conflict",
+  "road.tramLines.conflicts.other": "{count} conflicts",
+  "road.tramLines.note":
+    "On the streets only, in the reported period; time lost is per tram. On time: left the stop at most 2 min after the plan.",
+  "road.tramLines.legend": "Street tram",
+  "road.note.levelCrossings":
+    "Level crossings: {n} places where trains close the street, {skipped} left out (not on a street of the run).",
+  "road.note.trams":
+    "Trams: {matched} of {stretches} street-running stretches driven in the traffic ({edges} street edges given tram lanes); trams elsewhere follow the railway alone.",
+  "road.note.tramsLeftOut": "Trams are not in this run: {why}.",
+  "road.note.tramsStopped": "Trams: the railway could not go on ({why}); the run went on without them.",
+  "road.replay.pick.vehicle": "Vehicle",
+  "road.replay.pick.station": "Station",
+  "road.replay.pick.choose": "Which one?",
+  "road.replay.station.platform": "Platform {platform}",
+  "road.replay.station.platforms.one": "platform {list}",
+  "road.replay.station.platforms.other": "platforms {list}",
+  "road.replay.station.stops.one": "{count} stop",
+  "road.replay.station.stops.other": "{count} stops",
+  "road.replay.station.stop": "Stop",
+  "road.replay.station.now": "now",
+  "road.replay.station.inMin": "in {n} min",
+  "road.replay.station.late": "{n} min late",
+  "road.replay.station.onTime": "on time",
+  "road.replay.station.estimated": "{text}, estimated",
+  "road.replay.station.facilities": "Facilities",
+  "road.replay.station.next": "Next departures",
+  "road.replay.station.rerun": "Re-run the simulation to see stop names.",
+  "road.replay.station.none": "No more departures in this replay.",
+  "road.replay.station.lines": "Lines here",
+  "road.replay.station.passengers": "Average daily passengers",
+  "road.replay.station.total": "All",
+  "road.replay.station.weekendDay": "Weekend day",
+  "road.replay.station.source": "From {list}",
+  "road.replay.station.source.own": "your own figure",
+  "road.replay.station.source.demand": "the demand model",
+  "road.replay.station.source.estimate": "the Tables estimate",
 };
 
 /** A language's road simulation messages: every key of the English ones. */
-export type RoadMessages = Record<keyof typeof roadEn, string>;
+type RoadKey = keyof typeof roadEn;
+type RoadPlural = RoadKey extends infer K ? (K extends `${infer B}.other` ? B : never) : never;
+type RoadPluralForm = `${RoadPlural}.${"zero" | "one" | "two" | "few" | "many"}`;
+/**
+ * A language's road messages: every key, except that each language lists only the plural forms its grammar
+ * needs (`x.one`, `x.few` and so on beside the required `x.other`).
+ */
+export type RoadMessages = Record<Exclude<RoadKey, RoadPluralForm>, string> &
+  Partial<Record<RoadPluralForm, string>>;

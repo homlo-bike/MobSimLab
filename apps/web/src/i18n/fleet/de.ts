@@ -98,4 +98,10 @@ export const fleetDe = {
   "fleet.deleteTypeConfirm": "Alle {count} Flottenfahrzeuge vom Typ {name} löschen?",
   "fleet.deleteUnit": "Flottenfahrzeug {number} löschen",
   "fleet.unknownVehicle": "Fahrzeug nicht mehr verfügbar",
+  "fleet.sideViewAlt": "Seitenansicht von {name}",
+  "fleet.sideViewOpen": "{name} vergrößern",
+  "fleet.sideViewSize": "Länge {length} · Höhe {height}",
+  "fleet.sideViewCoupled": "{units} × {unit} = {length} · Höhe {height}",
+  "fleet.sideViewLength": "Länge {length}",
+  "fleet.sideViewCoupledLength": "{units} × {unit} = {length}",
 } satisfies FleetMessages;

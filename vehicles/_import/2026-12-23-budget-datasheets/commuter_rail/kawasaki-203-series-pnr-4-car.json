@@ -1,0 +1,88 @@
+{
+  "id": "kawasaki-203-series-pnr-4-car",
+  "mode": "commuter_rail",
+  "category": "loco_hauled_set",
+  "simulatorCategory": "Locomotive-hauled Set",
+  "name": "203 series",
+  "variant": "PNR 4-car coach set (ex-JR East EMU, hauled by a diesel locomotive)",
+  "family": "203 series",
+  "producer": "Kawasaki (also Tokyu Car, Nippon Sharyo, Kinki Sharyo)",
+  "manufacturerCountry": "Japan",
+  "yearIntroduced": 1982,
+  "dimensions": {
+    "lengthM": 80.0,
+    "widthM": 2.8,
+    "heightM": 4.086,
+    "floorHeightMm": 1200
+  },
+  "consist": {
+    "cars": 4,
+    "gangway": true
+  },
+  "doors": {
+    "doorsPerSide": 16
+  },
+  "capacity": {
+    "seated": 210,
+    "standing": 358
+  },
+  "performance": {
+    "maxSpeedKmh": 100
+  },
+  "energy": {
+    "supply": "diesel"
+  },
+  "infrastructure": {
+    "gaugeMm": 1067
+  },
+  "operators": [
+    "Philippine National Railways"
+  ],
+  "livery": {
+    "operator": "Philippine National Railways",
+    "primary": "#1F3C88",
+    "secondary": "#F07A2E",
+    "windows": "#1A1A1A",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:01332jfVito_Cruz_railway_station_San_Antonio_Makati_Cityfvf_04.jpg",
+    "description": "approximation of the PNR dark blue body with an orange waist band"
+  },
+  "sources": [
+    {
+      "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "title": "国鉄203系電車",
+      "publisher": "Wikipedia (Japanese)",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and the PNR section read directly 2026-12-23: car 20,000 mm, 2,800 mm wide, 4,086 mm high, floor 1,200 mm; end car 48 seats + 88 standing, intermediate 54 + 90; at PNR re-formed into seven 4-car sets (one driving car + three intermediate cars) hauled by a diesel locomotive at the head, with a generator in the driving car. 4-car: 48 + 3 x 54 = 210 seats, 88 + 3 x 90 = 358 standing.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.floorHeightMm",
+        "consist.cars",
+        "capacity.seated",
+        "capacity.standing",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock",
+      "title": "List of Philippine National Railways rolling stock",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read directly 2026-12-23: 203 series coaches, HEP, top speed 100 km/h, converted from EMUs to locomotive-hauled coaches as the PNR is not electrified. 20 m 4-door JNR commuter cars: 4 doors per side per car.",
+      "fields": [
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "doors.doorsPerSide"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Former JR East Joban Line aluminium EMU cars, given to PNR in 2011 and run in Metro Manila as unpowered coaches behind a diesel locomotive (the locomotive is not part of this unit or its length). Traction equipment was left in place but unused. Energy source diesel = the hauling locomotive."
+}

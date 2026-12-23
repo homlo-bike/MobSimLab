@@ -13,7 +13,6 @@
     "type",
     "mode",
     "length",
-    "topSpeed",
     "energySource",
     "trademarkNotice"
   ],
@@ -47,7 +46,9 @@
         "commuter_rail",
         "regional_rail",
         "long_distance_rail",
-        "high_speed_rail"
+        "high_speed_rail",
+        "ferry",
+        "cable_car"
       ]
     },
     "yearIntroduced": { "type": "integer", "minimum": 1800, "maximum": 2100 },
@@ -70,7 +71,8 @@
         "carLengths": { "$ref": "#/$defs/lengthList" },
         "axlePositions": { "$ref": "#/$defs/lengthList" },
         "bidirectional": { "$ref": "#/$defs/flag" },
-        "gangway": { "$ref": "#/$defs/flag" }
+        "gangway": { "$ref": "#/$defs/flag" },
+        "sections": { "$ref": "#/$defs/sectionLayout" }
       }
     },
     "minRadiusHorizontal": { "$ref": "#/$defs/length" },
@@ -101,6 +103,7 @@
     "serviceDeceleration": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "m/s2" } } },
 
     "energySource": {
+      "description": "rope: hauled by a haul rope driven from a station (cable car cabins).",
       "$ref": "#/$defs/quantity",
       "properties": {
         "value": {
@@ -118,6 +121,7 @@
             "supercapacitor",
             "third-rail",
             "dual",
+            "rope",
             "unknown"
           ]
         }
@@ -133,7 +137,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^(ocl|trolley|third-rail|fourth-rail)-(600v-dc|630v-dc|750v-dc|1000v-dc|1500v-dc|3000v-dc|15kv-16-7hz|25kv-50hz)$"
+            "pattern": "^(ocl|trolley|third-rail|fourth-rail)-(600v-dc|630v-dc|650v-dc|750v-dc|1000v-dc|1500v-dc|3000v-dc|15kv-16-7hz|25kv-50hz|25kv-60hz)$"
           }
         }
       }
@@ -157,6 +161,64 @@
     "range": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "km" } } },
     "rechargeTime": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "min" } } },
     "regenerativeBraking": { "$ref": "#/$defs/flag" },
+
+    "vesselType": {
+      "description": "Ferries: hull form, the ferry plugin's vessel_type context (ADR-0037 §1).",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "enum": ["monohull", "catamaran", "hydrofoil"] } }
+    },
+    "draught": {
+      "description": "Ferries: largest draught when loaded, keel or propulsion below the waterline (hullborne for a hydrofoil), m. The ferry tool's depth check uses it.",
+      "$ref": "#/$defs/length"
+    },
+    "airDraught": {
+      "description": "Ferries: height of the highest fixed point above the waterline at the draught above, m. The ferry tool's bridge check uses it.",
+      "$ref": "#/$defs/length"
+    },
+    "serviceSpeedKn": {
+      "description": "Ferries: speed in service, knots. The ferry tool's running time uses it.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kn" } }
+    },
+    "maxSpeedKn": {
+      "description": "Ferries: top speed, knots.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kn" } }
+    },
+    "passengerCapacity": {
+      "description": "Ferries: passengers the vessel is certified or built for, seated and standing. The ferry tool's capacity and dwell use it.",
+      "$ref": "#/$defs/count"
+    },
+    "minCrew": { "description": "Ferries: crew on board in service.", "$ref": "#/$defs/count" },
+    "regulatoryClass": {
+      "description": "Ferries: classification and rules the vessel is built to, as the source states them.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "string", "minLength": 1 } }
+    },
+    "waveLimitHs": {
+      "description": "Ferries: highest significant wave height the vessel operates in, m.",
+      "$ref": "#/$defs/length"
+    },
+    "chargingPower": {
+      "description": "Battery vessels: highest charging power, kW.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "kW" } }
+    },
+
+    "ropewaySystem": {
+      "description": "Cable cars: the ropeway system the cabin is built for, the aerial-lift plugin's ropeway_system context (mgd = monocable detachable gondola; 2s, 3s = bicable, tricable; funitel; pulsed; reversible = aerial tramway).",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "enum": ["mgd", "2s", "3s", "funitel", "pulsed", "reversible"] } }
+    },
+    "cabinCapacity": {
+      "description": "Cable cars: places per cabin, seated plus standing, as the maker publishes them (seats and standingQuoted give the split). The cable car tool's ropeway.cabin_capacity.",
+      "$ref": "#/$defs/count"
+    },
+    "maxLineSpeed": {
+      "description": "Cable cars: highest rope (line) speed of the ropeway system the cabin runs on, as the maker publishes it, m/s. The cable car tool's ropeway.line_speed_ms.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "m/s" } }
+    },
 
     "trackGauge": { "$ref": "#/$defs/millimetres" },
     "platformHeightCompatible": {
@@ -216,7 +278,7 @@
     "schematic": {
       "description": "Hand-drawn side view used instead of the one generated from the geometry fields. Optional; without it the app draws the vehicle from length, consist, doors and livery.",
       "type": "object",
-      "required": ["file", "author", "licence"],
+      "required": ["file", "author", "licence", "references", "review"],
       "additionalProperties": false,
       "properties": {
         "file": {
@@ -227,13 +289,44 @@
         "author": { "type": "string", "minLength": 1 },
         "licence": { "const": "CC-BY-4.0" },
         "created": { "type": "string", "format": "date" },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "references": {
+          "description": "Pages the drawing was checked against (photos, data sheets, articles); looked at, never traced or copied.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https://\\S+$" }
+        },
+        "review": {
+          "description": "Visual review (vehicles/_schematics/README.md): approved by a reviewer who did not draw it.",
+          "type": "object",
+          "required": ["result", "date", "rounds"],
+          "additionalProperties": false,
+          "properties": {
+            "result": { "const": "approved" },
+            "date": { "type": "string", "format": "date" },
+            "rounds": { "type": "integer", "minimum": 1 }
+          }
+        }
       }
     },
     "notes": { "type": "string" },
     "draftReason": { "description": "Present only on files in vehicles/_drafts/.", "type": "string" },
     "trademarkNotice": { "type": "string", "minLength": 1 }
   },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "ferry" } } },
+      "then": { "required": ["vesselType", "passengerCapacity", "serviceSpeedKn", "width"] }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "cable_car" } } },
+      "then": { "required": ["ropewaySystem", "cabinCapacity", "maxLineSpeed", "width", "height"] }
+    },
+    {
+      "if": { "properties": { "mode": { "enum": ["ferry", "cable_car"] } } },
+      "else": { "required": ["topSpeed"] }
+    }
+  ],
 
   "$defs": {
     "sourceIds": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" } },
@@ -284,6 +377,27 @@
     "lengthList": {
       "$ref": "#/$defs/quantity",
       "properties": { "value": { "type": "array", "items": { "type": "number" } }, "unit": { "const": "m" } }
+    },
+    "sectionLayout": {
+      "description": "Body sections from the front (cab A) back, for the side and top views (vehicles/_schematics/README.md, Sections). wheels: the section's own axles (road) or bogie centres (rail), in metres from the section's front; a Jacobs bogie shared by two sections sits under their joint and is listed in neither. joint: how the section joins the next one; the last section has none.",
+      "$ref": "#/$defs/quantity",
+      "properties": {
+        "unit": { "const": "m" },
+        "value": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["length", "wheels"],
+            "properties": {
+              "length": { "type": "number", "exclusiveMinimum": 0 },
+              "wheels": { "type": "array", "items": { "type": "number", "minimum": 0 } },
+              "joint": { "enum": ["articulation", "jacobs", "coupler"] }
+            }
+          }
+        }
+      }
     },
     "millimetres": {
       "$ref": "#/$defs/quantity",

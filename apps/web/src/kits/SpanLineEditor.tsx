@@ -11,6 +11,8 @@ import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { loadKits } from "./engine";
+import { catalogueCabin, catalogueCabins } from "./cabinCatalogue";
+import { VehicleSideView } from "../features/fleet/VehicleSideView";
 import {
   SPAN_TERRAIN_SPACING_M,
   type SpanDoc,
@@ -19,7 +21,7 @@ import {
   spanSystemOf,
   withTerrain,
 } from "./lineSave";
-import { fmtDur, fmtInt, fmtLen } from "./format";
+import { fmtDec, fmtDur, fmtInt, fmtLen } from "./format";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
 import { spanIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
@@ -168,10 +170,12 @@ export function SpanLineEditor({
     () => projectValues(doc.mode, doc.system, preferences),
     [doc.mode, doc.system, preferences],
   );
+  // The catalogue cabin the line runs, if the planner picked one of the ropeway system.
+  const picked = catalogueCabin(doc.cabinId, doc.system);
   const system = useMemo(
     () => spanSystemOf(doc, values, m),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the system follows these fields of the drawing only
-    [doc.system, doc.lineSpeed, doc.interval, doc.maxSpan, m, values],
+    [doc.system, doc.cabinId, doc.lineSpeed, doc.interval, doc.maxSpan, m, values],
   );
 
   // Terrain and buildings under each section, fetched when the stations move.
@@ -388,6 +392,7 @@ export function SpanLineEditor({
               lineSpeed: null,
               interval: null,
               maxSpan: null,
+              cabinId: null,
             });
           }}
         >
@@ -400,6 +405,40 @@ export function SpanLineEditor({
           )}
         </select>
       </label>
+      {catalogueCabins(doc.system).length > 0 && (
+        <label className="flex flex-col gap-1">
+          <span className="text-xs font-medium text-slate-600">{t("cable.cabinModel")}</span>
+          <select
+            className="rounded-lg border border-slate-300 px-2 py-1.5"
+            value={picked?.id ?? ""}
+            onChange={(e) => setDoc({ ...doc, cabinId: e.target.value || null, lineSpeed: null })}
+          >
+            <option value="">{t("cable.cabinTypical")}</option>
+            {catalogueCabins(doc.system).map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {picked && (
+        <>
+          <p className="text-xs text-slate-600">
+            {t("cable.cabinFacts", {
+              places: fmtInt(picked.places),
+              speed: fmtDec(picked.max_line_speed_ms),
+            })}
+          </p>
+          <VehicleSideView
+            vehicleId={picked.id}
+            name={picked.name}
+            lengthM={picked.length_m}
+            colour={color}
+            ground={false}
+          />
+        </>
+      )}
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1">
           <span className="text-xs font-medium text-slate-600">{t("cable.lineSpeed")}</span>
