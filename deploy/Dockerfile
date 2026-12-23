@@ -4,7 +4,9 @@
 #   docker build -f deploy/Dockerfile --build-arg MOBSIMLAB_BUILD="$(git describe --tags --always --match 'v*')" -t mobsimlab .
 # A build without MOBSIMLAB_BUILD stops in its first seconds: the About dialog would not know its version.
 
-ARG NODE_VERSION=22
+# Node 24 or later: its AsyncLocalStorage (the API's log and agent call context) no longer hooks every promise,
+# which took about 14% of the API's thread on Node 22 (Webtop profile, 23 Dec 2026). Keep .nvmrc the same.
+ARG NODE_VERSION=24
 ARG PYTHON_VERSION=3.12
 ARG RUST_VERSION=1.97
 ARG S6_OVERLAY_VERSION=3.2.1.0
@@ -12,7 +14,7 @@ ARG S6_OVERLAY_VERSION=3.2.1.0
 # build. To update one, change the version above and its digest here together:
 #   docker buildx imagetools inspect <image>:<tag>   (the first "Digest:" line, the multi-platform index)
 ARG RUST_DIGEST=sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3
-ARG NODE_DIGEST=sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
+ARG NODE_DIGEST=sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
 ARG PYTHON_DIGEST=sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
 
 # ---- Version check: the version and build the About dialog shows (apps/api/src/shared/buildVersion.ts). The

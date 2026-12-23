@@ -60,7 +60,7 @@ flowchart LR
 | Forms / validation | react-hook-form + Zod | MIT | Same Zod schemas generate API contracts |
 | Frontend logs | Pino (browser build) | MIT | Brief |
 | i18n | i18next | MIT | NFR-I18N-01 |
-| API | NestJS 10 on Node.js 22 LTS | MIT | Brief |
+| API | NestJS 10 on Node.js 24 LTS | MIT | Brief |
 | ORM / SQL | Kysely (typed SQL builder) + raw SQL for PostGIS | MIT | Full control over spatial SQL; no ORM magic over PostGIS (ADR-0009) |
 | DB migrations | `node-pg-migrate` (SQL files) | MIT | Plain SQL migrations reviewed like code |
 | Job queue | pg-boss | MIT | Queue in PostgreSQL; no extra service (ADR-0023) |

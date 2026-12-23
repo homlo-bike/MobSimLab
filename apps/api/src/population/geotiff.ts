@@ -286,7 +286,10 @@ export async function openGeoTiff(read: ByteReader): Promise<GeoTiff> {
       view = new DataView(out.buffer);
       le = false;
     } else {
-      const copy = bytes.slice(0, size);
+      // A copy of its own: `bytes` may be a Buffer (Deflate), whose slice shares memory and may start inside a
+      // larger ArrayBuffer (Node 24's zlib answers so), so a view over its `.buffer` would read the wrong bytes.
+      const copy = new Uint8Array(size);
+      copy.set(bytes.subarray(0, size));
       view = new DataView(copy.buffer);
       if (predictor === 2) {
         // Horizontal differencing of whole samples, row by row.
