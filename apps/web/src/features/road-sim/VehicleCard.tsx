@@ -132,6 +132,7 @@ export function VehicleCard({
   map,
   id,
   riders,
+  visuals: shownVisuals,
 }: {
   replay: Replay;
   deck: ReplayDeck;
@@ -139,6 +140,8 @@ export function VehicleCard({
   id: string;
   /** The riders of each link and hour saved with the run; absent until the run saves them (no crowding row). */
   riders?: HourLinkRiders;
+  /** The project's vehicle colours and delays, as the replay draws them; else those the replay was drawn with last. */
+  visuals?: VehicleVisuals;
 }) {
   const { t } = useI18n();
   const modeLabel = useModeLabel();
@@ -193,7 +196,7 @@ export function VehicleCard({
 
   if (!v) return null;
   const time = now ?? replay.begin;
-  const visuals = deck.visuals();
+  const visuals = shownVisuals ?? deck.visuals();
   const status = vehicleStatus(replay, v, time, calls);
   const delay = delayAt(calls, time);
   const live = vehiclesAt({ ...replay, vehicles: [v] }, time)[0];
