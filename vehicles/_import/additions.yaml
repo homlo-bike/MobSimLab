@@ -3938,30 +3938,6 @@ siemens-class-717:
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
-- field: height
-  value: 4.154
-  unit: m
-  basis: educated-guess
-  low: 3.71
-  high: 4.64
-  rationale: 'Estimate: mean height of 18 catalogue commuter and regional trains (CRRC CRH6F (8-car (4M4T)) 3.86,
-    Siemens Mireo (S-Bahn Rhein-Neckar 3-car) 4.208, Stadler FLIRT (NS 4-car (SNG/Sprinter FLIRT 3)) 4.12, Alstom
-    Coradia LINT 41 (erixx (2-car)) 4.34, Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode)
-    4.295, CAF Class 195/0 (2-car) 3.85, CAF Class 195/1 (3-car) 3.85, CAF Class 331/1 (4-car) 3.87, CRRC CRH6A
-    (8-car (4M4T)) 3.86, Siemens Class 185 (3-car) 3.71, Siemens Desiro HC (Rhein-Ruhr-Express 4-car) 4.64, Siemens
-    Mireo Plus B (SFBW Ortenau (2-car)) 4.22, Siemens Mireo Plus H (2-car) 4.25, Stadler FLIRT Akku (NAH.SH 2-car)
-    4.275, Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) 3.915, Stadler FLIRT H2 (SBCTA (California))
-    4.312, Stadler KISS (SBB IR-KISS RABe 512 (6-car double-deck)) 4.595, Stadler KISS (MÁV-START Budapest suburban
-    (6-car double-deck)) 4.595); the range is the lowest and highest of them.'
-  source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
 - field: wheelchairSpaces
   value: 2
   unit: count
@@ -8631,18 +8607,6 @@ bombardier-london-2009-stock-8-car:
     kind: primary
     checked_via: direct
 bombardier-london-s8-stock-8-car:
-- field: height
-  value: 3.682
-  unit: m
-  basis: cited
-  rationale: Car height 3,682 mm for all car types (also in the July 2010 S Stock sheet).
-  source:
-    url: https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf
-    title: London Underground Rolling Stock Information Sheets, 4th edition (S8 Stock)
-    publisher: London Underground / Transport for London
-    accessed: '2026-12-23'
-    kind: primary
-    checked_via: direct
 - field: weightEmpty
   value: 241.2
   unit: t
@@ -8831,19 +8795,6 @@ siemens-inspiro-warsaw-6-car:
     accessed: '2026-12-23'
     kind: secondary
     checked_via: direct
-- field: height
-  value: 3.645
-  unit: m
-  basis: cited
-  rationale: No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox
-    value, uncited there.
-  source:
-    url: https://de.wikipedia.org/wiki/Inspiro_Warschau
-    title: Inspiro Warschau
-    publisher: Wikipedia (de)
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
 - field: power
   value: 2560
   unit: kW
@@ -8996,30 +8947,6 @@ hyundai-rotem-canada-line-2-car:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
-- field: height
-  value: 3.534
-  unit: m
-  basis: educated-guess
-  low: 2.642
-  high: 3.8
-  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
-    Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier
-    S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645,
-    Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun
-    Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie
-    6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425,
-    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8,
-    Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7,
-    Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.'
-  source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
 - field: maxAcceleration
   value: 1.14
   unit: m/s2
@@ -9109,30 +9036,6 @@ hitachi-honolulu-skyline-4-car:
     (Kwun Tong line)) 1100, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 1140, Siemens Inspiro (Metro Warszawskie
     6-car) 1130, Stadler Class J (Berlin U-Bahn large profile, 4-car) 950, Stadler Metro Glasgow EMU (SPT Glasgow
     Subway) 695); the range is the lowest and highest of them.'
-  source:
-    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
-    title: Estimates from same-type vehicles in the catalogue
-    publisher: MobSimLab project owner
-    accessed: '2026-12-23'
-    kind: secondary
-    checked_via: direct
-    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
-      the same type; the peers and working are in each value's rationale.
-- field: height
-  value: 3.534
-  unit: m
-  basis: educated-guess
-  low: 2.642
-  high: 3.8
-  rationale: 'Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom
-    Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier
-    S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645,
-    Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun
-    Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie
-    6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425,
-    Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8,
-    Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7,
-    Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.'
   source:
     url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
     title: Estimates from same-type vehicles in the catalogue

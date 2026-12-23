@@ -34,20 +34,6 @@
       "wp-hitachi-rail-italy-driverless-metro"
     ]
   },
-  "height": {
-    "value": 3.534,
-    "unit": "m",
-    "assumed": true,
-    "basis": "educated-guess",
-    "sources": [
-      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
-    ],
-    "rationale": "Estimate: mean height of 16 catalogue metro trains (Alstom Metropolis (Amsterdam M5 6-car) 3.77, Alstom Metropolis Stock (Sydney Metro 6-car set) 3.7, Bombardier 2009 Stock (Victoria line 8-car) 2.883, Bombardier S8 Stock (8-car train (Metropolitan line)) 3.682, Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) 3.645, Bombardier Toronto Rocket (6-car set (Line 1 Yonge-University)) 3.645, CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) 3.698, Kinki Sharyo Tokyo Metro 17000 series (8-car set) 3.635, Siemens Inspiro (Metro Warszawskie 6-car) 3.645, Siemens VAL 208 (2-car trainset) 3.27, Stadler Class J (Berlin U-Bahn large profile, 4-car) 3.425, Stadler Metro Glasgow EMU (SPT Glasgow Subway) 2.642, CRRC 13A01 (AC18) (6-car Type A (Shanghai Line 13)) 3.8, Hitachi New Taipei Metro C610 (4-car set (Circular line)) 3.6, Kawasaki C151C (6-car set (Singapore MRT)) 3.7, Siemens B1 (3-car Type B (Guangzhou Line 3)) 3.8); the range is the lowest and highest of them.",
-    "low": 2.642,
-    "central": 3.534,
-    "high": 3.8,
-    "distribution": "triangular"
-  },
   "weightEmpty": {
     "value": 132,
     "unit": "t",
@@ -238,6 +224,25 @@
     "url": "https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/hitachi_honolulu-skyline-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn: blunt cab ends with an upright face, a large-radius roof edge and a white bumper block with a black grille band protruding at the bottom; a large black glazed area wrapping from the windscreen back about 3.3 m along the cab side; the green band low along the whole train, rising into a broad green block under the cab glazing and stepping down behind it; three double doors per car side (Hitachi Rail's Honolulu page), each leaf with a tall window; one continuous black glazed band per car running from the cab glazing to each car end, with the paired windows (single at the car ends) and the doors set into it and the green band below; black full-height gangway covers between the four cars; two air-conditioning units on each roof and two powered bogies per car (HART: all axles powered) with third-rail shoes. White and green are the catalogue's approximate livery; the rainbow stripe is not drawn. No dimensioned drawing found (searched Hitachi Rail, HART and honolulutransit.org; the HART presentation could not be opened from here), so car lengths (19.6 m end cars, 18.9 m middle cars), door, window and bogie positions are estimated from photos against the 78,200 mm length Hitachi gives. Height not in the catalogue, so the 3,700 mm metro default is used; floor height 1,100 mm is assumed (no figure found).",
+    "references": [
+      "https://www.hitachirail.com/products-and-solutions/rolling-stock/driverless-trains/honolulu/",
+      "https://railway-news.com/hitachi-unveil-honolulu-metro-cars/",
+      "https://planning.hawaii.gov/wp-content/uploads/HART-presentation.pdf",
+      "https://commons.wikimedia.org/wiki/File:Skyline_(06)_Arriving_at_Ahua_Station_westbound_2025-11-24.jpg",
+      "https://en.wikipedia.org/wiki/Hitachi_Rail_Italy_Driverless_Metro"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Capacity = 4 cars x 195 people (36 seated) per car as listed for each car (derived); the article also says \"nearly 800 passengers\" per train. No density basis stated. Length 78.2 m and width 3.05 m from the Driverless Metro systems table (the Skyline article gives 256 ft / 64 ft per car). Top contact third rail. Driverless operation; no GoA grade stated. Figures from Wikipedia (secondary).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

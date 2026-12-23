@@ -34,16 +34,6 @@
       "siemens-35-six-car-inspiro-metro-trains-metro-wa"
     ]
   },
-  "height": {
-    "value": 3.645,
-    "unit": "m",
-    "assumed": false,
-    "basis": "cited",
-    "sources": [
-      "wikipedia-inspiro-warschau"
-    ],
-    "rationale": "No manufacturer or operator figure found (Siemens datasheet gives no height); German Wikipedia infobox value, uncited there."
-  },
   "weightEmpty": {
     "value": 163,
     "unit": "t",
@@ -257,6 +247,24 @@
     "url": "https://en.wikipedia.org/wiki/Siemens_Inspiro",
     "scope": "family",
     "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/siemens_inspiro-warsaw-6-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the near-upright cab face leaning back about 200 mm with a tight rounded roof corner and a proud anticlimber block, the large tapered cab-side window wrapping round the corner, a dark window band (Warsaw's black band, shown in the neutral stripe colour) with one large rounded window per bay and plain end bays, fully glazed door leaves split at waist height, a compact HVAC unit with intake grille near one car end, a short valance skirt with separate equipment boxes, high-set bogie frames with motor housings on powered bogies, and rounded gangway bellows. Car lengths, door count and width (4 x 1,400 mm per car side), floor height (1,130 mm), wheel diameter (850 mm) and the Mc-T-M-M-T-Mc formation are from the Siemens Inspiro and Warsaw brochures, which have no side drawing; nose, window, door-glazing and roof-unit shapes were read off the brochure photos and a Wikimedia Commons platform photo. Bogie and door positions within each car, the third-rail shoe shape, underframe boxes, the height (3,700 mm metro default) and the neutral colours are assumed.",
+    "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:68efc7133287d03bf86a2acc6a3637d9b540ffad/metro-warsaw-en.pdf",
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf",
+      "https://commons.wikimedia.org/wiki/File:Siemens_Inspiro,_C15_Dworzec_Wileński,_Otwarcie_M2,_2015-03-08.jpg",
+      "https://en.wikipedia.org/wiki/Siemens_Inspiro"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Six-car Mc-T-M-M-T-Mc Inspiro for Warsaw (35 trains, first in service October 2013). Length approx. 117.8 m over couplers; tare approx. 163 t, total approx. 265 t at 7 passengers/m². Capacity 1,502 at 7 passengers/m² with 234 seats; standing = 1,502 − 234 = 1,268 (derived). Eight passenger doors per car, i.e. 4 per side × 6 cars = 24 per side (derived). Minimum curve radius 300 m on the service line and 60 m in the depot (60 m entered). Traction power, acceleration and braking not given in the sheet.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

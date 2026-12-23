@@ -221,20 +221,36 @@
     }
   ],
   "livery": {
-    "operator": "Nederlandse Spoorwegen (NS)",
-    "primary": "#FFC917",
+    "operator": "Nederlandse Spoorwegen",
+    "primary": "#FFFFFF",
     "secondary": "#003082",
     "assumed": true,
     "basis": "educated-guess",
     "sources": [
-      "treinreiziger-nl-nederlandse-spoorwegen-ns"
+      "stadler-flirt-for-ns-netherlands-vehicle-data-3"
     ],
-    "rationale": "approximation of NS yellow and blue; Sprinters carry partly white bodywork (since 2003)"
+    "rationale": "approximation of the NS Sprinter livery as on the photo in Stadler's FLIRT NS type sheet: white body, blue lower band and window surround, yellow doors"
   },
   "wikipedia": {
     "url": "https://en.wikipedia.org/wiki/Stadler_FLIRT",
     "scope": "family",
     "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/stadler_flirt-ns-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Distinguishing features drawn: the raked FLIRT 3 nose with its narrow windscreen edge and a separate cab side window, the cab door behind it, the cab-end roof raised about 0.3 m and ramping down at about 12.5 m, two pantographs on car 2 (one next to each joint), double doors, Jacobs bogies under the three joints and the NS Sprinter livery (white body, blue window band and lower band). Door, window, bogie, joint, cab door and pantograph positions and the nose profile are scaled from the 4-car side view on Stadler's FLIRT NS type sheet (80,700 mm taken as coupler to coupler); the wheelbases (2,500 motor, 2,700 Jacobs) and door width come from its data table. The coupler is not drawn, so the nose sits about 0.4 m inside the viewBox edge; the smaller roof equipment and exact livery proportions are assumed.",
+    "references": [
+      "https://stadlerrail.com/api/docs/x/3145dc2e7e/flirt_ns_en.pdf",
+      "https://en.wikipedia.org/wiki/Stadler_FLIRT"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "4-car column of the Stadler sheet: 170 second + 32 first class seats; 12 fold-up seats not counted. total = seats (no standing figure published). doorsPerSide derived: 2 entrance doors per car body and side × 4. Floor height is the low-floor value (PRM area 808 mm, high floor 1,180 mm). tractionPowerKw = maximum power at wheel.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

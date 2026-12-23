@@ -250,6 +250,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/kinki-sharyo_tokyo-metro-17000-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Drawn by hand for this vehicle. Distinguishing features drawn are eight 20 m stainless cars (20.47 m cab cars) with four 1,300 mm double doors per car side at the Japanese 4,820 mm door pitch, each leaf with a tall window; two tall panes between each pair of doors and a single window at the car ends; an almost upright cab front with rounded top corners, a black mask wrapping round the corner, a narrow crew door with a window right behind the cab and a silver lower front over the coupler; a gold cantrail stripe and a gold waist stripe that drops behind the cab; an air-conditioning unit on every roof; folded single-arm pantographs on the four M cars (2, 4, 5 and 7, from the formation table); bogies at 13,800 mm centres and dense underfloor equipment. Car lengths, height 3,635 mm, floor height 1,140 mm and four doors per side per car are from the catalogue; door pitch and bogie centres are the Japanese 20 m commuter-car standard and the window, crew-door and stripe details are estimated from photos (no dimensioned drawing found; Tokyo Metro's 17000 series specification page could not be opened from here, as tokyometro.jp refused). Silver and gold are the catalogue's approximate livery; the orange-brown front panel and the second, brown stripe are not drawn.",
+    "references": [
+      "https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/yur-fuk_17000/index.html",
+      "https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17188.jpg",
+      "https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_17105.jpg",
+      "https://en.wikipedia.org/wiki/Tokyo_Metro_17000_series"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
+  },
   "notes": "8-car sets (17180 series numbers) built by Kinki Sharyo; 10-car sets by Hitachi. lengthM = 2 x 20.47 m end cars + 6 x 20.00 m intermediate cars (overall lengths, derived). emptyWeightT = sum of the per-car tare weights in the Japanese formation table (derived). Total 1,210 is the stated 8-car train capacity; seated = 2 x 45 + 6 x 51 from the formation table (derived). doorsPerSide = 4 per side per car x 8 cars (derived). Acceleration 3.3 km/h/s and service deceleration 3.5 km/h/s from the Japanese article, converted to m/s2 (derived; the English article gives 1 m/s2 for both). Max speed 120 km/h design; 80 km/h on Tokyo Metro lines, up to 110 km/h on through-service lines. Traction power per train not stated. Figures from Wikipedia (secondary).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
