@@ -14,6 +14,12 @@ export const saveStatusId = {
   "save.conflictShort": "Konflik simpan",
   "save.kept.one": "{count} gambar disimpan di perangkat ini sampai tersimpan ke server.",
   "save.kept.other": "{count} gambar disimpan di perangkat ini sampai tersimpan ke server.",
+  "save.notKept.one":
+    "{count} gambar tidak tersimpan di perangkat ini: biarkan halaman ini terbuka sampai tersimpan ke server.",
+  "save.notKept.other":
+    "{count} gambar tidak tersimpan di perangkat ini: biarkan halaman ini terbuka sampai tersimpan ke server.",
+  "save.discarded": "Perubahan yang dibuang (Ambil milik mereka)",
+  "save.bringBack": "Kembalikan: {drawing} ({time})",
   "save.details": "Penyimpanan dan koneksi",
   "save.connection": "Koneksi",
   "save.changes": "Perubahan",
