@@ -45,6 +45,14 @@ function facts(rec) {
     ["Doors per side", value(rec.doorsPerSide) ?? "—"],
     ["Floor height", rec.floorHeight ? `${value(rec.floorHeight)} mm` : "—"],
     ["Energy", value(rec.energySource) ?? "—"],
+    ...(rec.mode === "ferry"
+      ? [
+          ["Vessel type", value(rec.vesselType) ?? "—"],
+          ["Draught", rec.draught ? `${value(rec.draught)} m (keel below the waterline)` : "—"],
+          ["Air draught", rec.airDraught ? `${value(rec.airDraught)} m (above the waterline)` : "—"],
+          ["Passengers", value(rec.passengerCapacity) ?? "—"],
+        ]
+      : []),
     ["Supply", value(rec.supplySystems)?.join(", ") ?? "—"],
     ["Operators", (rec.operators ?? []).map((o) => o.name ?? o).join(", ") || "—"],
     ["Wikipedia", rec.wikipedia?.url ?? "—"],

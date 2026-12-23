@@ -290,4 +290,53 @@ describe("the ferry editor", () => {
       expect((saved?.doc as WaterDoc | undefined)?.calls[1]!.via).toEqual([[35.504, 33.906]]);
     });
   });
+
+  it("runs the catalogue vessel picked in the list, and the typical vessel again when it is cleared", async () => {
+    const ferryTool = pluginTools().find((t) => t.id === "ferry")!;
+    const doc: WaterDoc = {
+      name: "Bay",
+      mode: "ferry",
+      vessel: "catamaran",
+      piers: [
+        { name: "Beirut", lonlat: piers[0]!, berths: 1, gangways: 1 },
+        { name: "Jounieh", lonlat: piers[2]!, berths: 1, gangways: 1 },
+      ],
+      calls: [
+        { pier: 0, via: [] },
+        { pier: 1, via: [] },
+      ],
+      zones: [],
+      headwayMin: 30,
+      layoverS: null,
+      paxPerCall: null,
+      speedKn: null,
+    };
+    const map = {
+      on: vi.fn(),
+      off: vi.fn(),
+      getZoom: () => 10.5,
+      getCanvasContainer: () => document.createElement("div"),
+      getCanvas: () => document.createElement("canvas"),
+      unproject: () => ({ lng: 35.5, lat: 33.9 }),
+    } as unknown as MapLibreMap;
+    render(
+      <WaterRouteEditor
+        map={map}
+        tool={ferryTool}
+        storageKey="k-catalogue-vessel"
+        initial={doc}
+        onSave={vi.fn()}
+        loadSurroundings={async () => {
+          throw new Error("offline");
+        }}
+        fetchDepths={async (p) => p.map(() => 20)}
+      />,
+    );
+    const speed = () => (screen.getByLabelText("Service speed (kn)") as HTMLInputElement).value;
+    const typical = speed();
+    fireEvent.change(screen.getByLabelText("Vessel"), { target: { value: "damen_fast-ferry-4212" } });
+    expect(speed()).toBe("28");
+    fireEvent.change(screen.getByLabelText("Vessel"), { target: { value: "" } });
+    expect(speed()).toBe(typical);
+  });
 });
