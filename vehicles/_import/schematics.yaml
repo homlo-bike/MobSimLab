@@ -1072,20 +1072,6 @@ stadler-dt8-16-stuttgart-2car:
     result: approved
     date: "2026-12-22"
     rounds: 1
-stadler-dt8-16-stuttgart-4car:
-  file: vehicles/_schematics/stadler_dt8-16-stuttgart-4car.svg
-  author: MobSimLab contributors
-  licence: CC-BY-4.0
-  created: "2026-12-22"
-  note: Door, bogie and window positions, the cab shape and where the yellow goes are assumed; the pantograph is on the first car of each unit, as published. Items 3 to 6, 8 and 9 of the visual review were checked against text only (no photo could be opened).
-  references:
-  - https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf
-  - https://www.ssb-ag.de/unternehmen/informationen-fakten/fahrzeuge/s-dt-816/
-  - https://de.wikipedia.org/wiki/SSB_DT_8
-  review:
-    result: approved
-    date: "2026-12-22"
-    rounds: 1
 stadler-flirt-akku-nah-sh:
   file: vehicles/_schematics/stadler_flirt-akku-nah-sh.svg
   author: MobSimLab contributors
