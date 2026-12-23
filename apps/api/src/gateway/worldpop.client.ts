@@ -1,6 +1,7 @@
 import { open, utimes } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { giveWay } from "../give-way";
 import { DownloadCache, fileNameOf } from "./download-cache";
 import { Lru } from "./lru";
 
@@ -480,16 +481,23 @@ export class WorldPopClient {
     await utimes(f.path, new Date(), new Date()).catch(() => undefined);
     const across = Math.ceil(h.width / h.tileWidth);
     const fh = await open(f.path, "r");
+    const pause = giveWay();
     try {
       for (let r = rowS; r < rowN; r++) {
         const fy = ftop - 1 - r;
-        for (let c = col0; c < col1; c++) {
+        const tileRow = Math.floor(fy / h.tileHeight) * across;
+        const inTile = (fy % h.tileHeight) * h.tileWidth;
+        const out = (r - grid.r0) * grid.nx - grid.c0;
+        // A row's cells a tile at a time: one await per tile, not per cell. Each await of a tile read before
+        // only went round the microtask queue, so the whole window ran as one block of the API's thread.
+        for (let c = col0; c < col1;) {
           const fx = c - fc;
-          const t = Math.floor(fy / h.tileHeight) * across + Math.floor(fx / h.tileWidth);
-          const tile = await this.tile(f, fh, t);
-          const v = tile[(fy % h.tileHeight) * h.tileWidth + (fx % h.tileWidth)]!;
-          grid.people[(r - grid.r0) * grid.nx + (c - grid.c0)]! += v;
+          const tx = Math.floor(fx / h.tileWidth);
+          const tile = await this.tile(f, fh, tileRow + tx);
+          const end = Math.min(col1, fc + (tx + 1) * h.tileWidth);
+          for (; c < end; c++) grid.people[out + c]! += tile[inTile + ((c - fc) % h.tileWidth)]!;
         }
+        await pause();
       }
     } finally {
       await fh.close();
