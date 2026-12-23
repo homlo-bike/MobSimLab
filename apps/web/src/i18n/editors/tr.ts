@@ -13,9 +13,6 @@ export const editorsTr = {
     "{gauge} mm · eksen aralığı {centres} m · R ≥ {minRadius} m ({radius} m) · ≤ {gradient} ‰ · {speed} km/sa · peronlar {platform} m × {height} mm · {power}",
   "rail.stations.other": "{count} istasyon",
   "rail.backToNetwork": "Geri",
-  "street.finishEditing": "Düzenlemeyi bitir",
-  "street.pickLine":
-    "Ayarlarını görmek için haritada veya listede bir hat seçin ya da yeni bir hat başlatın.",
   "rail.multi.mixed": "Farklı değerler",
   "rail.multi.mixedShort": "karışık",
   "rail.multi.tracks": "Seçilen hatlar: {count}",
@@ -753,6 +750,13 @@ export const editorsTr = {
   "street.osmUnavailable": "OpenStreetMap sokak verileri şu anda kullanılamıyor.",
   "street.tools": "Karayolu hattı araçları",
   "street.tool.add": "Nokta ekle",
+  "street.tool.stop": "Durak ekle",
+  "street.drawTools": "Hat çizim araçları",
+  "street.hint.stop":
+    "Sonraki durağı eklemek için bir sokağa dokunun. İki durak arasına durak eklemek için hatta dokunun.",
+  "street.done": "Tamam",
+  "street.cancel": "İptal",
+  "street.discardNew": "Vazgeç",
   "street.tool.depot": "Otobüs garajı",
   "street.hint.select":
     "Taşımak için bir noktayı sürükleyin; güzergâh yeniden hesaplanır. Panelde düzenlemek için bir noktaya dokunun.",
@@ -765,7 +769,6 @@ export const editorsTr = {
   "street.vehicleFacts": "{length} uzunluk · {speed} km/sa · {places} yer",
   "street.lines": "Projedeki karayolu hatları ({n})",
   "street.newLine": "Yeni hat",
-  "street.newLineDraft": "Yeni hat (henüz çizilmedi)",
   "street.deleteLine": "Hattı sil",
   "street.deleteConfirm": "“{name}” hattı silinsin mi? Bu işlem geri alınamaz.",
   "street.lineN": "Hat {n}",

@@ -14,9 +14,6 @@ export const editorsFr = {
   "rail.stations.one": "{count} station",
   "rail.stations.other": "{count} stations",
   "rail.backToNetwork": "Retour",
-  "street.finishEditing": "Terminer la modification",
-  "street.pickLine":
-    "Choisissez une ligne sur la carte ou dans la liste pour voir ses réglages, ou commencez-en une nouvelle.",
   "rail.multi.mixed": "Valeurs différentes",
   "rail.multi.mixedShort": "mixte",
   "rail.multi.tracks": "Voies sélectionnées : {count}",
@@ -794,6 +791,13 @@ export const editorsFr = {
   "street.osmUnavailable": "Les rues d’OpenStreetMap sont indisponibles pour le moment.",
   "street.tools": "Outils de ligne routière",
   "street.tool.add": "Ajouter un point",
+  "street.tool.stop": "Ajouter un arrêt",
+  "street.drawTools": "Outils de tracé de la ligne",
+  "street.hint.stop":
+    "Touchez une rue pour ajouter l’arrêt suivant. Touchez la ligne pour insérer un arrêt entre deux autres.",
+  "street.done": "Terminé",
+  "street.cancel": "Annuler",
+  "street.discardNew": "Abandonner",
   "street.tool.depot": "Dépôt de bus",
   "street.hint.select":
     "Faites glisser un point pour le déplacer ; l’itinéraire est recalculé. Touchez un point pour le modifier dans le panneau.",
@@ -806,7 +810,6 @@ export const editorsFr = {
   "street.vehicleFacts": "{length} de long · {speed} km/h · {places} places",
   "street.lines": "Lignes routières du projet ({n})",
   "street.newLine": "Nouvelle ligne",
-  "street.newLineDraft": "Nouvelle ligne (pas encore tracée)",
   "street.deleteLine": "Supprimer la ligne",
   "street.deleteConfirm": "Supprimer la ligne « {name} » ? Cette action est irréversible.",
   "street.lineN": "Ligne {n}",

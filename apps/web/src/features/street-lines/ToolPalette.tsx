@@ -1,51 +1,95 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
-import type { MessageKey } from "../../i18n/messages";
 import { MapToolButton, MapToolGroup } from "../../map/MapTools";
+import {
+  AddPointIcon,
+  AddStopIcon,
+  CreateLineIcon,
+  DepotIcon,
+  SelectIcon,
+  SuggestIcon,
+} from "../../shell/icons";
 
-/** Editing tools: select and move, add point, and place the bus depot. */
-export type Tool = "select" | "add" | "depot";
+/** Editing tools of an open line: select and move, add a stop, add a via point, and place the bus depot. */
+export type Tool = "select" | "stop" | "add" | "depot";
 
-const TOOLS: { id: Tool; label: MessageKey; key: string; icon: string }[] = [
-  { id: "select", label: "rail.tool.select", key: "V", icon: "M5 3l14 8-6 2-2 6z" },
-  {
-    id: "add",
-    label: "street.tool.add",
-    key: "P",
-    icon: "M5 19l6-6m0 0a3 3 0 104-4 3 3 0 00-4 4zM17 3v6m-3-3h6",
-  },
-  {
-    id: "depot",
-    label: "street.tool.depot",
-    key: "D",
-    icon: "M3 21V9l9-6 9 6v12M7 21v-7h10v7M7 17h10",
-  },
-];
+/** What the street route tools show: the list of lines, the suggestions, a line open (new or not), or the depots. */
+export type StreetMode = "lines" | "suggest" | "line" | "new" | "depots";
 
 interface Props {
   map: MapLibreMap | null;
-  tool: Tool;
-  onTool: (t: Tool) => void;
+  mode: StreetMode;
+  /** The open line's tool (mode "line" or "new"). */
+  tool?: Tool;
+  /** Picks a tool of the open line. */
+  onTool?: (t: Tool) => void;
+  /** Select with no line open: back to the plain list of lines. */
+  onSelect: () => void;
+  onNew: () => void;
+  /** Absent: the project cannot suggest lines, and the button is not shown. */
+  onSuggest?: () => void;
+  onDepots: () => void;
 }
 
 /**
- * Purpose: the street line tools as icon buttons under the map's zoom and north buttons, below the Create line
- * and Suggest lines buttons.
+ * Purpose: the street route tools as icon buttons under the map's zoom and north buttons, the same with or without a
+ * line open and while the line editor loads: Select, New line, Suggest lines and Bus depot; while a line is open,
+ * a second group with Add stop and Add point. Each button's name shows on hover or focus and is read out.
+ * Inputs: the map, what is shown, the open line's tool, and what each button does.
  */
-export function ToolPalette({ map, tool, onTool }: Props) {
-  const { t: tr } = useI18n();
+export function ToolPalette({ map, mode, tool, onTool, onSelect, onNew, onSuggest, onDepots }: Props) {
+  const { t } = useI18n();
+  const open = mode === "line" || mode === "new";
   return (
-    <MapToolGroup map={map} label={tr("street.tools")} order={20}>
-      {TOOLS.map((t) => (
+    <>
+      <MapToolGroup map={map} label={t("street.tools")} order={20}>
         <MapToolButton
-          key={t.id}
-          label={tr(t.label)}
-          shortcut={t.key}
-          icon={t.icon}
-          pressed={tool === t.id}
-          onClick={() => onTool(t.id)}
+          label={t("rail.tool.select")}
+          shortcut="V"
+          icon={<SelectIcon />}
+          pressed={open ? tool === "select" : mode === "lines"}
+          onClick={() => (open && onTool ? onTool("select") : onSelect())}
         />
-      ))}
-    </MapToolGroup>
+        <MapToolButton
+          label={t("street.newLine")}
+          icon={<CreateLineIcon />}
+          pressed={mode === "new"}
+          onClick={onNew}
+        />
+        {onSuggest && (
+          <MapToolButton
+            label={t("suggest.open")}
+            icon={<SuggestIcon />}
+            pressed={mode === "suggest"}
+            onClick={onSuggest}
+          />
+        )}
+        <MapToolButton
+          label={t("street.tool.depot")}
+          shortcut={open ? "D" : undefined}
+          icon={<DepotIcon />}
+          pressed={mode === "depots" || (open && tool === "depot")}
+          onClick={() => (open && onTool ? onTool("depot") : onDepots())}
+        />
+      </MapToolGroup>
+      {open && onTool && (
+        <MapToolGroup map={map} label={t("street.drawTools")} order={21}>
+          <MapToolButton
+            label={t("street.tool.stop")}
+            shortcut="S"
+            icon={<AddStopIcon />}
+            pressed={tool === "stop"}
+            onClick={() => onTool("stop")}
+          />
+          <MapToolButton
+            label={t("street.tool.add")}
+            shortcut="P"
+            icon={<AddPointIcon />}
+            pressed={tool === "add"}
+            onClick={() => onTool("add")}
+          />
+        </MapToolGroup>
+      )}
+    </>
   );
 }

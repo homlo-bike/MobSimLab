@@ -135,6 +135,10 @@ interface Props {
    * closest depot the vehicle fits.
    */
   pickDepot?: (line: Omit<SavedStreetLine, "routedWith">) => Promise<string | null>;
+  /** The map's New line: a new line in place of this one. */
+  onNewLine?: () => void;
+  /** The map's Suggest lines; absent, the project cannot suggest lines. */
+  onSuggest?: () => void;
   /** Opens the depot tool (Create tab), to draw a depot. */
   onOpenDepots?: () => void;
   /** Lane engine for the swept path check; tests inject a fake. */
@@ -188,6 +192,8 @@ export function StreetLineEditor({
   lineList = null,
   depots = NO_DEPOTS,
   onOpenDepots,
+  onNewLine,
+  onSuggest,
   defaultAreas = 1,
   loadLanes = loadLaneEngine,
 }: Props) {
@@ -260,8 +266,10 @@ export function StreetLineEditor({
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
   const [brtLayout, setBrtLayout] = useState<BrtLayout>(initial?.brt ?? {});
-  // Select and move in hand on opening, as in every Create tool.
-  const [tool, setTool] = useState<Tool>("select");
+  // Select and move in hand on opening a line, as in every Create tool; a new line starts with Add stop.
+  const [tool, setTool] = useState<Tool>(initial ? "select" : "stop");
+  // A new line keeps New line pressed on the map while it stays open, also once its first save gives it `initial`.
+  const [wasNew] = useState(!initial);
   const [selected, setSelected] = useState<number | null>(null);
   const [depotStops, setDepotStops] = useState<{ out?: number; in?: number }>(() => {
     const d = savedRoute0?.depotStops;
@@ -353,6 +361,8 @@ export function StreetLineEditor({
 
   // Latest values for map and keyboard handlers registered once.
   const latest = useRef({ tool, view, selected });
+  // Add stop makes the point it adds a stop with the stop naming below (set once that is made).
+  const toStop = useRef<((id: number) => void) | null>(null);
   latest.current = { tool, view, selected };
   // The palette's Bus depot opens the shared depot editor when the workspace has one; otherwise it places
   // the line's own depot gate. The panel's "move depot" still places the line's own gate either way.
@@ -362,6 +372,7 @@ export function StreetLineEditor({
     if (t === "depot" && openDepots.current) openDepots.current();
     else setTool(t);
   }, []);
+  const pickSelect = useCallback(() => setTool("select"), []);
 
   // The engine: loading it, giving it the saved line, applying each change, and routing a saved line again.
   const { run } = useStreetRoute({
@@ -531,6 +542,7 @@ export function StreetLineEditor({
     setDepotId,
     setDepotAuto,
     onPickLine,
+    toStop,
   });
 
   // Other tools see this line's stops, so a station drawn next to one takes its name.
@@ -574,6 +586,7 @@ export function StreetLineEditor({
     groupingM: rules?.grouping_distance_m,
     setNote,
   });
+  toStop.current = (id) => setKind(id, "stop");
 
   const settings = (p: VehicleProfile, r: RoutingRules) => {
     setProfile(p);
@@ -696,7 +709,16 @@ export function StreetLineEditor({
 
   return (
     <>
-      <ToolPalette map={map} tool={tool} onTool={pickTool} />
+      <ToolPalette
+        map={map}
+        mode={wasNew ? "new" : "line"}
+        tool={tool}
+        onTool={pickTool}
+        onSelect={pickSelect}
+        onNew={onNewLine ?? pickSelect}
+        {...(onSuggest ? { onSuggest } : {})}
+        onDepots={onOpenDepots ?? pickSelect}
+      />
       <StreetConsoleMessages
         source={source}
         hint={t(HINTS[tool])}

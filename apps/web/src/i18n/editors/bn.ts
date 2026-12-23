@@ -14,9 +14,6 @@ export const editorsBn = {
   "rail.stations.one": "{count}টি স্টেশন",
   "rail.stations.other": "{count}টি স্টেশন",
   "rail.backToNetwork": "ফিরুন",
-  "street.finishEditing": "সম্পাদনা শেষ করুন",
-  "street.pickLine":
-    "কোনো লাইনের সেটিংস দেখতে মানচিত্রে বা তালিকায় সেটি বেছে নিন, অথবা নতুন একটি শুরু করুন।",
   "rail.multi.mixed": "ভিন্ন ভিন্ন মান",
   "rail.multi.mixedShort": "মিশ্র",
   "rail.multi.tracks": "নির্বাচিত ট্র্যাক: {count}",
@@ -760,6 +757,13 @@ export const editorsBn = {
   "street.osmUnavailable": "OpenStreetMap রাস্তা এখন পাওয়া যাচ্ছে না।",
   "street.tools": "রাস্তার লাইন টুল",
   "street.tool.add": "বিন্দু যোগ করুন",
+  "street.tool.stop": "স্টপ যোগ করুন",
+  "street.drawTools": "লাইন আঁকার সরঞ্জাম",
+  "street.hint.stop":
+    "পরের স্টপ যোগ করতে একটি রাস্তায় ট্যাপ করুন। দুটি স্টপের মাঝে স্টপ বসাতে লাইনে ট্যাপ করুন।",
+  "street.done": "সম্পন্ন",
+  "street.cancel": "বাতিল",
+  "street.discardNew": "বাদ দিন",
   "street.tool.depot": "বাস ডিপো",
   "street.hint.select":
     "সরাতে একটি বিন্দু টেনে নিন; রুট আবার হিসাব হয়। প্যানেলে সম্পাদনা করতে বিন্দুতে ট্যাপ করুন।",
@@ -772,7 +776,6 @@ export const editorsBn = {
   "street.vehicleFacts": "দৈর্ঘ্য {length} · {speed} কিমি/ঘ · {places} স্থান",
   "street.lines": "প্রকল্পের সড়ক লাইন ({n})",
   "street.newLine": "নতুন লাইন",
-  "street.newLineDraft": "নতুন লাইন (এখনও আঁকা হয়নি)",
   "street.deleteLine": "লাইন মুছুন",
   "street.deleteConfirm": "লাইন “{name}” মুছবেন? এটি আর ফেরানো যাবে না।",
   "street.lineN": "লাইন {n}",

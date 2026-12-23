@@ -14,9 +14,6 @@ export const editorsTe = {
   "rail.stations.one": "{count} స్టేషన్",
   "rail.stations.other": "{count} స్టేషన్లు",
   "rail.backToNetwork": "వెనుకకు",
-  "street.finishEditing": "సవరణ ముగించు",
-  "street.pickLine":
-    "ఒక లైన్ సెట్టింగ్‌లు చూడడానికి మ్యాప్‌లో లేదా జాబితాలో దాన్ని ఎంచుకోండి, లేదా కొత్తది ప్రారంభించండి.",
   "rail.multi.mixed": "వేర్వేరు విలువలు",
   "rail.multi.mixedShort": "మిశ్రమం",
   "rail.multi.tracks": "ఎంచుకున్న ట్రాక్‌లు: {count}",
@@ -774,6 +771,13 @@ export const editorsTe = {
   "street.osmUnavailable": "OpenStreetMap వీధులు ప్రస్తుతం అందుబాటులో లేవు.",
   "street.tools": "వీధి మార్గ సాధనాలు",
   "street.tool.add": "బిందువులు జోడించండి",
+  "street.tool.stop": "స్టాప్ జోడించు",
+  "street.drawTools": "లైన్ గీసే సాధనాలు",
+  "street.hint.stop":
+    "తదుపరి స్టాప్ జోడించడానికి ఒక వీధిని తట్టండి. రెండు స్టాప్‌ల మధ్య స్టాప్ చేర్చడానికి లైన్‌ను తట్టండి.",
+  "street.done": "పూర్తయింది",
+  "street.cancel": "రద్దు చేయి",
+  "street.discardNew": "విస్మరించు",
   "street.tool.depot": "బస్ డిపో",
   "street.hint.select":
     "బిందువును జరపడానికి లాగండి; మార్గం మళ్లీ లెక్కించబడుతుంది. ప్యానెల్‌లో సవరించడానికి బిందువును నొక్కండి.",
@@ -786,7 +790,6 @@ export const editorsTe = {
   "street.vehicleFacts": "పొడవు {length} · {speed} కి.మీ/గం · {places} స్థానాలు",
   "street.lines": "ప్రాజెక్ట్‌లోని రహదారి మార్గాలు ({n})",
   "street.newLine": "కొత్త మార్గం",
-  "street.newLineDraft": "కొత్త మార్గం (ఇంకా గీయలేదు)",
   "street.deleteLine": "మార్గాన్ని తొలగించండి",
   "street.deleteConfirm": "మార్గం “{name}” తొలగించాలా? దీన్ని రద్దు చేయలేరు.",
   "street.lineN": "మార్గం {n}",

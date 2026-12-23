@@ -14,9 +14,6 @@ export const editorsZu = {
   "rail.stations.one": "isiteshi esingu-{count}",
   "rail.stations.other": "iziteshi ezingu-{count}",
   "rail.backToNetwork": "Emuva",
-  "street.finishEditing": "Qeda ukuhlela",
-  "street.pickLine":
-    "Khetha umugqa emephini noma ohlwini ukuze ubone izilungiselelo zawo, noma uqale omusha.",
   "rail.multi.mixed": "Amanani ahlukene",
   "rail.multi.mixedShort": "kuxutshiwe",
   "rail.multi.tracks": "Imizila ekhethiwe: {count}",
@@ -797,6 +794,13 @@ export const editorsZu = {
   "street.osmUnavailable": "Imigwaqo ye-OpenStreetMap ayitholakali okwamanje.",
   "street.tools": "Amathuluzi omugqa womgwaqo",
   "street.tool.add": "Engeza amaphoyinti",
+  "street.tool.stop": "Engeza isiteshi",
+  "street.drawTools": "Amathuluzi okudweba umzila",
+  "street.hint.stop":
+    "Thepha umgwaqo ukuze ungeze isiteshi esilandelayo. Thepha umzila ukuze ufake isiteshi phakathi kwezinye ezimbili.",
+  "street.done": "Kwenziwe",
+  "street.cancel": "Khansela",
+  "street.discardNew": "Lahla",
   "street.tool.depot": "Idepho lamabhasi",
   "street.hint.select":
     "Donsa iphoyinti ukuze ulihambise; umzila uyabalwa kabusha. Thepha iphoyinti ukuze ulihlele kuphaneli.",
@@ -809,7 +813,6 @@ export const editorsZu = {
   "street.vehicleFacts": "ubude {length} · {speed} km/h · izindawo {places}",
   "street.lines": "Imigqa yemigwaqo kuphrojekthi ({n})",
   "street.newLine": "Umugqa omusha",
-  "street.newLineDraft": "Umugqa omusha (awukadwetshwa)",
   "street.deleteLine": "Susa umugqa",
   "street.deleteConfirm": "Susa umugqa “{name}”? Lokhu angeke kuhlehliswe.",
   "street.lineN": "Umugqa {n}",

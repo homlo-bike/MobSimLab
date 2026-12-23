@@ -94,7 +94,10 @@ export function useCreateTools({
   // No line is open until one is picked or Create line is pressed, so its settings only show for it.
   const editedStreet: number | null =
     streetIndex === SUGGEST_LINES || streetIndex === null ? null : Math.min(streetIndex, savedStreet.length);
+  // The line as it was when it opened (null: a new line), so Cancel can put it back or Discard remove it.
+  const [streetBefore, setStreetBefore] = useState<SavedStreetLine | null>(null);
   const switchStreet = (i: number | null) => {
+    setStreetBefore(i !== null && i >= 0 ? (savedStreet[i] ?? null) : null);
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
     // A line the planner opens brings the map onto it once; opened again on a tab or tool switch, it keeps
@@ -130,6 +133,24 @@ export function useCreateTools({
     drawings.set("street-lines", { lines: [...savedStreet, ...added] } satisfies StreetLinesDoc);
   const deleteStreet = (i: number) => {
     drawings.set("street-lines", { lines: savedStreet.filter((_, k) => k !== i) } satisfies StreetLinesDoc);
+    switchStreet(null);
+  };
+  // Back to the list undoing what was changed in the open line: a line that was new is removed (if it was saved at
+  // all), any other is put back as it opened. Nothing changed: nothing is saved.
+  const cancelStreet = () => {
+    if (editedStreet === null) return;
+    const was = streetBefore;
+    const now = savedStreet[editedStreet];
+    if (was === null) {
+      if (now)
+        drawings.set("street-lines", {
+          lines: savedStreet.filter((_, k) => k !== editedStreet),
+        } satisfies StreetLinesDoc);
+    } else if (JSON.stringify(now) !== JSON.stringify(was)) {
+      drawings.set("street-lines", {
+        lines: savedStreet.map((l, k) => (k === editedStreet ? was : l)),
+      } satisfies StreetLinesDoc);
+    }
     switchStreet(null);
   };
   const otherStreet = useMemo(
@@ -226,6 +247,9 @@ export function useCreateTools({
     lastStreetLine,
     addStreetLines,
     deleteStreet,
+    cancelStreet,
+    // Whether the open line was new when it opened (Cancel then discards it).
+    streetIsNew: editedStreet !== null && streetBefore === null,
     otherStreet,
     savePluginLine,
     planned,

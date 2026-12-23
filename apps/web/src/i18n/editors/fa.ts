@@ -13,9 +13,6 @@ export const editorsFa = {
     "{gauge} میلی‌متر · فاصلهٔ محور {centres} متر · R ≥ {minRadius} متر ({radius} متر) · ≤ {gradient} ‰ · {speed} کیلومتر/ساعت · سکوها {platform} متر × {height} میلی‌متر · {power}",
   "rail.stations.other": "{count} ایستگاه",
   "rail.backToNetwork": "بازگشت",
-  "street.finishEditing": "پایان ویرایش",
-  "street.pickLine":
-    "برای دیدن تنظیمات یک خط، آن را روی نقشه یا در فهرست انتخاب کنید، یا خط تازه‌ای آغاز کنید.",
   "rail.multi.mixed": "مقادیر متفاوت",
   "rail.multi.mixedShort": "مختلط",
   "rail.multi.tracks": "خطوط ریلی انتخاب‌شده: {count}",
@@ -748,6 +745,13 @@ export const editorsFa = {
   "street.osmUnavailable": "داده‌های خیابان OpenStreetMap اکنون در دسترس نیست.",
   "street.tools": "ابزارهای خطوط خیابانی",
   "street.tool.add": "افزودن نقطه",
+  "street.tool.stop": "افزودن ایستگاه",
+  "street.drawTools": "ابزارهای رسم خط",
+  "street.hint.stop":
+    "برای افزودن ایستگاه بعدی روی یک خیابان بزنید. برای افزودن ایستگاه میان دو ایستگاه دیگر روی خط بزنید.",
+  "street.done": "انجام شد",
+  "street.cancel": "لغو",
+  "street.discardNew": "کنار گذاشتن",
   "street.tool.depot": "پایانه اتوبوس",
   "street.hint.select":
     "برای جابه‌جایی، نقطه را بکشید؛ مسیر دوباره محاسبه می‌شود. برای ویرایش در پنل، روی نقطه ضربه بزنید.",
@@ -760,7 +764,6 @@ export const editorsFa = {
   "street.vehicleFacts": "طول {length} · {speed} کیلومتر بر ساعت · {places} جا",
   "street.lines": "خطوط خیابانی پروژه ({n})",
   "street.newLine": "خط جدید",
-  "street.newLineDraft": "خط جدید (هنوز ترسیم نشده)",
   "street.deleteLine": "حذف خط",
   "street.deleteConfirm": "خط «{name}» حذف شود؟ این کار برگشت‌پذیر نیست.",
   "street.lineN": "خط {n}",

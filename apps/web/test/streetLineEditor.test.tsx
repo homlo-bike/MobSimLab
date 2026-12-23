@@ -361,6 +361,15 @@ describe("Street line editor", () => {
     expect(screen.getByText("Via point 4")).toBeTruthy();
   });
 
+  it("adds a stop, named like a via point made a stop, where the planner clicks with Add stop", async () => {
+    const { engine, handlers } = await opened();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    // A new line opens with Add stop in hand.
+    act(() => handlers.get("click")!({ lngLat: { lng: 7.415, lat: 43.733 }, point: { x: 10, y: 10 } }));
+    expect(engine.insertPoint).toHaveBeenCalledWith(3, [7.415, 43.733], "via");
+    await waitFor(() => expect(engine.setKind).toHaveBeenCalledWith(4, "stop"));
+  });
+
   it("pulls a via point out of the line, but not when a point's marker is dragged", async () => {
     const { engine, handlers, map } = await openedWithMap();
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
@@ -535,8 +544,13 @@ describe("Street line editor", () => {
   it("switches tools from the palette and the keyboard", async () => {
     await opened();
     const pressed = (name: RegExp) => screen.getByRole("button", { name }).getAttribute("aria-pressed");
-    // Select and move in hand on opening, as in every Create tool.
+    // A new line opens with Add stop in hand, and the line drawing tools beside it.
+    expect(pressed(/Add stop/)).toBe("true");
+    expect(screen.getByRole("toolbar", { name: "Line drawing tools" })).toBeTruthy();
+    fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
+    fireEvent.keyDown(window, { key: "s" });
+    expect(pressed(/Add stop/)).toBe("true");
     fireEvent.keyDown(window, { key: "p" });
     expect(pressed(/Add point/)).toBe("true");
     fireEvent.keyDown(window, { key: "v" });
@@ -624,6 +638,8 @@ describe("Street line editor", () => {
       ),
     );
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    // A new line opens with Add stop in hand; the line's sections show with Select.
+    fireEvent.keyDown(window, { key: "v" });
     fireEvent.click(await screen.findByRole("checkbox", { name: "Show swept paths" }));
     await waitFor(() => expect(swept).toHaveBeenCalledTimes(1));
     const [keys, , side, input] = swept.mock.calls[0]!;
@@ -1654,51 +1670,28 @@ describe("Street line vehicle and service", () => {
 });
 
 describe("Street line list", () => {
-  it("switches lines, starts a new one and asks before deleting", () => {
-    const onSelect = vi.fn();
-    const onNew = vi.fn();
+  it("keeps the line with Done, undoes it with Cancel and asks before deleting", () => {
+    const onDone = vi.fn();
+    const onCancel = vi.fn();
     const onDelete = vi.fn();
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
-    render(
-      <LineList
-        names={["Line 1", "Harbour"]}
-        current={1}
-        onSelect={onSelect}
-        onNew={onNew}
-        onDelete={onDelete}
-      />,
-    );
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
-    expect(onSelect).toHaveBeenCalledWith(0);
-    fireEvent.click(screen.getByRole("button", { name: "New line" }));
-    expect(onNew).toHaveBeenCalled();
+    render(<LineList name="Harbour" isNew={false} onDone={onDone} onCancel={onCancel} onDelete={onDelete} />);
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Delete line" }));
     expect(confirm).toHaveBeenCalledWith(expect.stringContaining("Harbour"));
-    expect(onDelete).toHaveBeenCalledWith(1);
+    expect(onDelete).toHaveBeenCalledTimes(1);
     confirm.mockRestore();
   });
 
-  it("finishes editing the line open and goes back to the list of lines", () => {
-    const onClose = vi.fn();
-    render(
-      <LineList
-        names={["Line 1"]}
-        current={0}
-        onSelect={vi.fn()}
-        onNew={vi.fn()}
-        onDelete={vi.fn()}
-        onClose={onClose}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Finish editing" }));
-    expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
-  it("shows a new line not drawn yet and offers no delete for it", () => {
-    render(<LineList names={["Line 1"]} current={1} onSelect={vi.fn()} onNew={vi.fn()} onDelete={vi.fn()} />);
-    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("1");
-    expect(screen.getByRole("option", { name: "New line (not drawn yet)" })).toBeTruthy();
-    expect((screen.getByRole("button", { name: "Delete line" }) as HTMLButtonElement).disabled).toBe(true);
+  it("offers Discard and no delete for a new line", () => {
+    const onCancel = vi.fn();
+    render(<LineList name="" isNew onDone={vi.fn()} onCancel={onCancel} onDelete={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Delete line" })).toBeNull();
   });
 });
 
@@ -1951,8 +1944,9 @@ describe("a saved street route", () => {
       ).toBeTruthy(),
     );
     expect(within(log).getByText("Starting routing…")).toBeTruthy();
-    expect(within(log).getByText(/Drag a point to move it/)).toBeTruthy();
+    // A new line opens with Add stop in hand: its hint.
+    expect(within(log).getByText(/Tap a street to add the next stop/)).toBeTruthy();
     // The hint is not over the map as well.
-    expect(screen.getAllByText(/Drag a point to move it/)).toHaveLength(1);
+    expect(screen.getAllByText(/Tap a street to add the next stop/)).toHaveLength(1);
   });
 });

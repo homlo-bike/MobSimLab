@@ -14,9 +14,6 @@ export const editorsTa = {
   "rail.stations.one": "{count} நிலையம்",
   "rail.stations.other": "{count} நிலையங்கள்",
   "rail.backToNetwork": "பின்",
-  "street.finishEditing": "திருத்துவதை முடி",
-  "street.pickLine":
-    "ஒரு வழித்தடத்தின் அமைப்புகளைக் காண அதை வரைபடத்தில் அல்லது பட்டியலில் தேர்ந்தெடுக்கவும், அல்லது புதியதைத் தொடங்கவும்.",
   "rail.multi.mixed": "வெவ்வேறு மதிப்புகள்",
   "rail.multi.mixedShort": "கலப்பு",
   "rail.multi.tracks": "தேர்ந்தெடுத்த தண்டவாளங்கள்: {count}",
@@ -798,6 +795,13 @@ export const editorsTa = {
   "street.osmUnavailable": "OpenStreetMap தெருக்கள் தற்போது கிடைக்கவில்லை.",
   "street.tools": "தெரு வழித்தடக் கருவிகள்",
   "street.tool.add": "புள்ளிகளைச் சேர்",
+  "street.tool.stop": "நிறுத்தம் சேர்",
+  "street.drawTools": "வழித்தடம் வரையும் கருவிகள்",
+  "street.hint.stop":
+    "அடுத்த நிறுத்தத்தைச் சேர்க்க ஒரு தெருவைத் தட்டவும். இரண்டு நிறுத்தங்களுக்கு இடையே நிறுத்தம் சேர்க்க வழித்தடத்தைத் தட்டவும்.",
+  "street.done": "முடிந்தது",
+  "street.cancel": "ரத்துசெய்",
+  "street.discardNew": "நிராகரி",
   "street.tool.depot": "பேருந்து பணிமனை",
   "street.hint.select":
     "புள்ளியை நகர்த்த இழுக்கவும்; வழித்தடம் மீண்டும் கணக்கிடப்படுகிறது. பலகத்தில் திருத்த புள்ளியைத் தட்டவும்.",
@@ -810,7 +814,6 @@ export const editorsTa = {
   "street.vehicleFacts": "நீளம் {length} · {speed} கி.மீ/ம · {places} இடங்கள்",
   "street.lines": "திட்டத்திலுள்ள சாலை வழித்தடங்கள் ({n})",
   "street.newLine": "புதிய வழித்தடம்",
-  "street.newLineDraft": "புதிய வழித்தடம் (இன்னும் வரையப்படவில்லை)",
   "street.deleteLine": "வழித்தடத்தை நீக்கு",
   "street.deleteConfirm": "வழித்தடம் “{name}” நீக்கவா? இதைத் திரும்பப் பெற முடியாது.",
   "street.lineN": "வழித்தடம் {n}",

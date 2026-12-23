@@ -14,9 +14,6 @@ export const editorsUz = {
   "rail.stations.one": "{count} ta stansiya",
   "rail.stations.other": "{count} ta stansiya",
   "rail.backToNetwork": "Orqaga",
-  "street.finishEditing": "Tahrirlashni yakunlash",
-  "street.pickLine":
-    "Sozlamalarini ko‘rish uchun xaritada yoki ro‘yxatda liniyani tanlang yoki yangisini boshlang.",
   "rail.multi.mixed": "Turli qiymatlar",
   "rail.multi.mixedShort": "aralash",
   "rail.multi.tracks": "Tanlangan yo‘llar: {count}",
@@ -782,6 +779,13 @@ export const editorsUz = {
   "street.osmUnavailable": "OpenStreetMap koʻchalari hozir mavjud emas.",
   "street.tools": "Koʻcha liniyasi vositalari",
   "street.tool.add": "Nuqta qoʻshish",
+  "street.tool.stop": "Bekat qo‘shish",
+  "street.drawTools": "Yo‘nalish chizish vositalari",
+  "street.hint.stop":
+    "Keyingi bekatni qo‘shish uchun ko‘chaga teging. Ikki bekat orasiga bekat qo‘yish uchun yo‘nalishga teging.",
+  "street.done": "Tayyor",
+  "street.cancel": "Bekor qilish",
+  "street.discardNew": "Tashlab yuborish",
   "street.tool.depot": "Avtobus parki",
   "street.hint.select":
     "Nuqtani surish uchun uni torting; yo‘nalish qayta hisoblanadi. Panelda tahrirlash uchun nuqtaga bosing.",
@@ -794,7 +798,6 @@ export const editorsUz = {
   "street.vehicleFacts": "uzunligi {length} · {speed} km/soat · {places} oʻrin",
   "street.lines": "Loyihadagi koʻcha liniyalari ({n})",
   "street.newLine": "Yangi liniya",
-  "street.newLineDraft": "Yangi liniya (hali chizilmagan)",
   "street.deleteLine": "Liniyani oʻchirish",
   "street.deleteConfirm": "“{name}” liniyasi oʻchirilsinmi? Buni qaytarib boʻlmaydi.",
   "street.lineN": "Liniya {n}",

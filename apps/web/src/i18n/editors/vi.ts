@@ -13,9 +13,6 @@ export const editorsVi = {
     "{gauge} mm · tim đường {centres} m · R ≥ {minRadius} m ({radius} m) · ≤ {gradient} ‰ · {speed} km/h · sân ga {platform} m × {height} mm · {power}",
   "rail.stations.other": "{count} ga",
   "rail.backToNetwork": "Quay lại",
-  "street.finishEditing": "Hoàn tất chỉnh sửa",
-  "street.pickLine":
-    "Chọn một tuyến trên bản đồ hoặc trong danh sách để xem cài đặt, hoặc bắt đầu tuyến mới.",
   "rail.multi.mixed": "Giá trị khác nhau",
   "rail.multi.mixedShort": "hỗn hợp",
   "rail.multi.tracks": "Đường ray đã chọn: {count}",
@@ -748,6 +745,13 @@ export const editorsVi = {
   "street.osmUnavailable": "Dữ liệu đường phố OpenStreetMap hiện không khả dụng.",
   "street.tools": "Công cụ tuyến đường phố",
   "street.tool.add": "Thêm điểm",
+  "street.tool.stop": "Thêm điểm dừng",
+  "street.drawTools": "Công cụ vẽ tuyến",
+  "street.hint.stop":
+    "Chạm vào một con đường để thêm điểm dừng tiếp theo. Chạm vào tuyến để chèn điểm dừng giữa hai điểm khác.",
+  "street.done": "Xong",
+  "street.cancel": "Hủy",
+  "street.discardNew": "Bỏ",
   "street.tool.depot": "Bãi xe buýt",
   "street.hint.select":
     "Kéo một điểm để di chuyển; tuyến sẽ được tính lại. Chạm vào một điểm để sửa trong bảng.",
@@ -760,7 +764,6 @@ export const editorsVi = {
   "street.vehicleFacts": "dài {length} · {speed} km/h · {places} chỗ",
   "street.lines": "Các tuyến đường bộ trong dự án ({n})",
   "street.newLine": "Tuyến mới",
-  "street.newLineDraft": "Tuyến mới (chưa vẽ)",
   "street.deleteLine": "Xóa tuyến",
   "street.deleteConfirm": "Xóa tuyến “{name}”? Không thể hoàn tác.",
   "street.lineN": "Tuyến {n}",

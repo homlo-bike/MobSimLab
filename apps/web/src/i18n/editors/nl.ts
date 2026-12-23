@@ -14,9 +14,6 @@ export const editorsNl = {
   "rail.stations.one": "{count} station",
   "rail.stations.other": "{count} stations",
   "rail.backToNetwork": "Terug",
-  "street.finishEditing": "Bewerken afronden",
-  "street.pickLine":
-    "Kies een lijn op de kaart of in de lijst om de instellingen te zien, of begin een nieuwe.",
   "rail.multi.mixed": "Verschillende waarden",
   "rail.multi.mixedShort": "gemengd",
   "rail.multi.tracks": "Geselecteerde sporen: {count}",
@@ -783,6 +780,13 @@ export const editorsNl = {
   "street.osmUnavailable": "Straten uit OpenStreetMap zijn nu niet beschikbaar.",
   "street.tools": "Gereedschap voor straatlijnen",
   "street.tool.add": "Punt toevoegen",
+  "street.tool.stop": "Halte toevoegen",
+  "street.drawTools": "Tekengereedschap voor de lijn",
+  "street.hint.stop":
+    "Tik op een straat om de volgende halte toe te voegen. Tik op de lijn om een halte tussen twee andere in te voegen.",
+  "street.done": "Klaar",
+  "street.cancel": "Annuleren",
+  "street.discardNew": "Verwerpen",
   "street.tool.depot": "Busremise",
   "street.hint.select":
     "Sleep een punt om het te verplaatsen; de route wordt opnieuw berekend. Tik op een punt om het in het paneel te bewerken.",
@@ -795,7 +799,6 @@ export const editorsNl = {
   "street.vehicleFacts": "{length} lang · {speed} km/h · {places} plaatsen",
   "street.lines": "Straatlijnen in het project ({n})",
   "street.newLine": "Nieuwe lijn",
-  "street.newLineDraft": "Nieuwe lijn (nog niet getekend)",
   "street.deleteLine": "Lijn verwijderen",
   "street.deleteConfirm": "De lijn ‘{name}’ verwijderen? Dit kan niet ongedaan worden gemaakt.",
   "street.lineN": "Lijn {n}",

@@ -14,9 +14,6 @@ export const editorsDe = {
   "rail.stations.one": "{count} Station",
   "rail.stations.other": "{count} Stationen",
   "rail.backToNetwork": "Zurück",
-  "street.finishEditing": "Bearbeitung beenden",
-  "street.pickLine":
-    "Wähle eine Linie auf der Karte oder in der Liste, um ihre Einstellungen zu sehen, oder beginne eine neue.",
   "rail.multi.mixed": "Unterschiedliche Werte",
   "rail.multi.mixedShort": "gemischt",
   "rail.multi.tracks": "Ausgewählte Gleise: {count}",
@@ -797,6 +794,13 @@ export const editorsDe = {
   "street.osmUnavailable": "Straßen aus OpenStreetMap sind gerade nicht verfügbar.",
   "street.tools": "Werkzeuge für Straßenlinien",
   "street.tool.add": "Punkt hinzufügen",
+  "street.tool.stop": "Haltestelle hinzufügen",
+  "street.drawTools": "Werkzeuge zum Zeichnen der Linie",
+  "street.hint.stop":
+    "Tippe auf eine Straße, um die nächste Haltestelle hinzuzufügen. Tippe auf die Linie, um eine Haltestelle zwischen zwei anderen einzufügen.",
+  "street.done": "Fertig",
+  "street.cancel": "Abbrechen",
+  "street.discardNew": "Verwerfen",
   "street.tool.depot": "Busdepot",
   "street.hint.select":
     "Ziehen Sie einen Punkt, um ihn zu verschieben; die Route wird neu berechnet. Tippen Sie auf einen Punkt, um ihn im Panel zu bearbeiten.",
@@ -809,7 +813,6 @@ export const editorsDe = {
   "street.vehicleFacts": "{length} lang · {speed} km/h · {places} Plätze",
   "street.lines": "Straßenlinien im Projekt ({n})",
   "street.newLine": "Neue Linie",
-  "street.newLineDraft": "Neue Linie (noch nicht gezeichnet)",
   "street.deleteLine": "Linie löschen",
   "street.deleteConfirm": "Die Linie „{name}“ löschen? Das lässt sich nicht rückgängig machen.",
   "street.lineN": "Linie {n}",
