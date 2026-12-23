@@ -18,6 +18,16 @@ export const simlabZh: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "容量，{period}",
   "simlab.step.road": "道路高峰，{peak}",
   "simlab.step.ridership": "客流量",
+  "simlab.step.ferry": "渡轮，{period}",
+  "simlab.ferry.roundTrip": "往返一周",
+  "simlab.ferry.trips": "时段内 {n} 个班次",
+  "simlab.ferry.vessels": "船只",
+  "simlab.ferry.berthWaits": "靠泊等待",
+  "simlab.ferry.berthWaitsHint": "每次运行，共 {min} 分钟",
+  "simlab.ferry.pierWaits": "{pier}：每次运行 {waits} 次等待，共 {min} 分钟（泊位：{berths}）。",
+  "simlab.ferry.left": "时段结束后船只平均仍晚点 {min} 分钟：两端停靠时间太短，无法追回。",
+  "simlab.ferry.method":
+    "每条渡轮线路按铁路测试的晚发车运行了 {runs} 次；晚于 {late} 的发船计为晚点。码头泊位全被占用时，船只在码头外等待。共用码头的线路各自拥有该码头的泊位。",
   "simlab.ridership.full": "每天 {trips} 次出行，其中 {transit} 次乘坐公共交通（{zones} 个小区）。",
   "simlab.ridership.quick":
     "快速估算：每天 {trips} 次出行，其中 {transit} 次乘坐公共交通（{zones} 个小区，为加快速度已合并）。",

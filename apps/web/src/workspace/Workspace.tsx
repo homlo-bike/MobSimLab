@@ -1548,6 +1548,7 @@ export function Workspace({
                   preferences={preferences}
                   railway={railway}
                   streetLines={streetLines}
+                  pluginLines={pluginSaved}
                   depotsDoc={depotsDoc}
                   setups={setups}
                   junctionSetups={junctionSetups}

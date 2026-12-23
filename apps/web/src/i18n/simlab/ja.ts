@@ -19,6 +19,16 @@ export const simlabJa: Record<keyof typeof simlabEn, string> = {
   "simlab.step.capacity": "容量、{period}",
   "simlab.step.road": "道路ピーク、{peak}",
   "simlab.step.ridership": "利用者数",
+  "simlab.step.ferry": "フェリー、{period}",
+  "simlab.ferry.roundTrip": "往復",
+  "simlab.ferry.trips": "期間内 {n} 便",
+  "simlab.ferry.vessels": "船舶",
+  "simlab.ferry.berthWaits": "着岸待ち",
+  "simlab.ferry.berthWaitsHint": "1回あたり、計 {min} 分",
+  "simlab.ferry.pierWaits": "{pier}：1回あたり {waits} 回待ち、計 {min} 分（バース数：{berths}）。",
+  "simlab.ferry.left": "期間後も船は平均 {min} 分遅れています：折り返し時間が短く、遅れを取り戻せません。",
+  "simlab.ferry.method":
+    "各フェリー路線を鉄道テストと同じ出発遅延で {runs} 回走らせました。{late} を超える遅れの出発は遅延と数えます。バースがすべて埋まっている間、船は桟橋の沖で待ちます。桟橋を共有する路線はそれぞれその桟橋のバースを使えます。",
   "simlab.ridership.full": "1日 {trips} トリップ、うち公共交通 {transit}（{zones} ゾーン）。",
   "simlab.ridership.quick":
     "簡易推計：1日 {trips} トリップ、うち公共交通 {transit}（{zones} ゾーン、高速化のため集約）。",
