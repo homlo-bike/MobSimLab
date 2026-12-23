@@ -1704,6 +1704,20 @@ bombardier-art-mark-ii-2-car:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 crrc-changchun-mtr-kwun-tong-8-car:
+- field: standingDensityQuoted
+  value: 6
+  unit: pers/m2
+  basis: cited
+  rationale: MTR heavy-rail trains are designed for an average of six standing persons per square metre; the 2,496
+    total (2,172 standing) is quoted at that density, so the standing area is 2,172 / 6 = 362 m2, not the 543 m2
+    (99% of the floor) that the default 4 pers/m2 gave.
+  source:
+    url: https://www.hyd.gov.hk/en/information_corner/replies_to_legco/2122/doc/3070.pdf
+    title: Replies to LegCo questions (Kwun Tong and Tseung Kwan O line train loading)
+    publisher: Highways Department, Hong Kong SAR Government
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: search-snippet
 - field: seats
   value: 324
   unit: count
@@ -7803,6 +7817,19 @@ vossloh-citylink-chemnitz:
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
 stadler-tramlink-blt-basel:
+- field: supplySystems
+  value:
+  - ocl-1500v-dc
+  basis: cited
+  rationale: Stadler's data sheet gives a supply voltage of 1,500 V DC; the ten trams run the Waldenburgerbahn (BLT
+    line 19), which kept its 1,500 V DC overhead line when it was regauged to metre gauge.
+  source:
+    url: https://stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf
+    title: TRAMLINK low floor light rail vehicle, Baselland Transport AG (data sheet)
+    publisher: Stadler Rail
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 - field: costRecords
   value:
     item: 10 Tramlink Be 6/8 vehicles for the Waldenburgerbahn

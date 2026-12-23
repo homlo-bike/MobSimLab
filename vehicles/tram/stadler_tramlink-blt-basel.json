@@ -200,6 +200,17 @@
     ],
     "rationale": "Not attributed to one source in the import; see notes."
   },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "stadler-tramlink-low-floor-light-rail-vehicle-ba"
+    ],
+    "rationale": "Stadler's data sheet gives a supply voltage of 1,500 V DC; the ten trams run the Waldenburgerbahn (BLT line 19), which kept its 1,500 V DC overhead line when it was regauged to metre gauge."
+  },
   "trackGauge": {
     "value": 1000,
     "unit": "mm",

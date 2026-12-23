@@ -126,19 +126,26 @@
     ],
     "rationale": "Total 2496 minus 324 seats."
   },
-  "standingArea": {
-    "value": 543.0,
-    "unit": "m2",
-    "assumed": true,
-    "basis": "educated-guess",
+  "standingDensityQuoted": {
+    "value": 6,
+    "unit": "pers/m2",
+    "assumed": false,
+    "basis": "cited",
     "sources": [
+      "highways-department-replies-to-legco-questions-kwun-tong-and"
+    ],
+    "rationale": "MTR heavy-rail trains are designed for an average of six standing persons per square metre; the 2,496 total (2,172 standing) is quoted at that density, so the standing area is 2,172 / 6 = 362 m2, not the 543 m2 (99% of the floor) that the default 4 pers/m2 gave."
+  },
+  "standingArea": {
+    "value": 362.0,
+    "unit": "m2",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "highways-department-replies-to-legco-questions-kwun-tong-and",
       "wp-mtr-cnr-changchun-emu"
     ],
-    "rationale": "2172 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
-    "low": 362.0,
-    "central": 543.0,
-    "high": 724.0,
-    "distribution": "triangular"
+    "rationale": "2172 standing places at the quoted 6 pers/m2."
   },
   "totalCapacityQuoted": {
     "value": 2496,

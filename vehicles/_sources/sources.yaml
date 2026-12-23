@@ -507,6 +507,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: highways-department-replies-to-legco-questions-kwun-tong-and
+  title: Replies to LegCo questions (Kwun Tong and Tseung Kwan O line train loading)
+  publisher: Highways Department, Hong Kong SAR Government
+  url: https://www.hyd.gov.hk/en/information_corner/replies_to_legco/2122/doc/3070.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: hitachi-rail-etr1000-frecciarossa-technical-outline
   title: ETR1000 Frecciarossa - Technical Outline
   publisher: Hitachi Rail
