@@ -906,9 +906,6 @@ export function Workspace({
         <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
           <h1 className="text-xl font-semibold">{t("create.phone.title")}</h1>
           <p className="max-w-md text-slate-600">{t("create.phone.hint")}</p>
-          <button type="button" className="btn btn-pri" onClick={() => onTab("simulator")}>
-            {tabLabel("simulator")}
-          </button>
         </main>
         {bottomTabs}
       </div>

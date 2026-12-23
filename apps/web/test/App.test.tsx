@@ -1297,7 +1297,8 @@ describe("project workspace, as a whole", () => {
       expect(screen.queryByRole("complementary", { name: "Rail route" })).toBeNull();
       expect(screen.queryByRole("tab", { name: "Create" })).toBeNull();
       expect(screen.queryByRole("button", { name: "Create" })).toBeNull();
-      fireEvent.click(within(screen.getByRole("main")).getByRole("button", { name: "Sim Lab" }));
+      expect(within(screen.getByRole("main")).queryByRole("button")).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Sim Lab" }));
       await waitFor(() => expect(window.location.pathname).toBe(`/projects/${P1}/simulator`));
       expect(screen.queryByRole("heading", { name: "Create needs a larger screen" })).toBeNull();
       // The tour leaves out its stops on Create, so it does not end on the notice.
