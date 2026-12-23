@@ -510,6 +510,21 @@ def test_stops_on_the_way_back_after_a_turn_lie_after_those_on_the_way_out(tmp_p
     assert placed[3][0] > placed[2][0]
 
 
+def test_a_stop_listed_twice_at_the_same_place_is_not_put_behind_itself(tmp_path: Path) -> None:
+    from road_fixture import lonlat  # noqa: PLC0415
+
+    net = _town_net(tmp_path)
+    route = net.match([list(lonlat(0.1, 2)), list(lonlat(1.8, 2))])
+    first = net.place(route, lonlat(1.3, 2), 0)
+    assert first is not None
+    # Found up to 1 m behind the stop before on its edge (SUMO refuses a stop behind it): moved up to it.
+    again = net.place(route, lonlat(1.3, 2), first.index, first.pos + 0.5)
+    assert again is not None and again.index == first.index and again.pos == first.pos + 0.5
+    # Further behind is not this edge's place.
+    later = net.place(route, lonlat(1.3, 2), first.index, first.pos + 5.0)
+    assert later is None or later.index > first.index
+
+
 def test_a_route_with_no_bus_path_names_the_streets_and_the_nearest_stop() -> None:
     from mobsim_worker.jobs.road.network import NoBusLink  # noqa: PLC0415
     from mobsim_worker.jobs.road.service import match_circuit  # noqa: PLC0415

@@ -803,7 +803,8 @@ class RoadNet:
 
         On the edge at ``start`` only at or past ``after`` (the stop before, m along it): a stop behind it
         there is one the line comes back to the other way, after turning, so it lies on a later edge of the
-        route (SUMO refuses a stop behind the one before on the same edge, and the whole run with it).
+        route (SUMO refuses a stop behind the one before on the same edge, and the whole run with it). A stop
+        up to ``BEHIND_M`` behind it is the same place listed twice, and is moved up to it.
 
         Returns:
             Where it is, or None when no edge of the route passes within ``MATCH_M``.
@@ -815,8 +816,10 @@ class RoadNet:
             if lane is None:
                 continue
             pos, dist = lane.getClosestLanePosAndDist((x, y))
-            if i == start and pos < after - BEHIND_M:
-                continue
+            if i == start:
+                if pos < after - BEHIND_M:
+                    continue
+                pos = max(pos, after)
             if dist <= MATCH_M and (best is None or dist < best.dist - 5.0):
                 best = Placed(i, lane.getID(), float(pos), float(dist))
                 if dist < 8.0:
