@@ -282,4 +282,7 @@ export const roadTe = {
     "ట్రామ్‌లు: {stretches} వీధి భాగాలలో {matched} ట్రాఫిక్‌లో నడిచాయి ({edges} వీధి అంచులకు ట్రామ్ లేన్ ఇవ్వబడింది); ఇతర చోట్ల ట్రామ్‌లు రైల్వే సిమ్యులేషన్‌ను మాత్రమే అనుసరిస్తాయి.",
   "road.note.tramsLeftOut": "ఈ రన్‌లో ట్రామ్‌లు లేవు: {why}.",
   "road.note.tramsStopped": "ట్రామ్‌లు: రైల్వే కొనసాగలేకపోయింది ({why}); రన్ అవి లేకుండా కొనసాగింది.",
+  "road.replay.pick.vehicle": "వాహనం",
+  "road.replay.pick.station": "స్టేషన్",
+  "road.replay.pick.choose": "ఏది?",
 } satisfies RoadMessages;
