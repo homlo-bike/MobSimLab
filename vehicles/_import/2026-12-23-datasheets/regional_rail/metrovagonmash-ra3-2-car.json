@@ -1,0 +1,100 @@
+{
+  "id": "metrovagonmash-ra3-2-car",
+  "mode": "regional_rail",
+  "category": "dmu",
+  "name": "RA3 Orlan",
+  "variant": "2-car",
+  "family": "RA rail bus",
+  "producer": "Metrovagonmash (Transmashholding)",
+  "manufacturerCountry": "Russia",
+  "yearIntroduced": 2019,
+  "dimensions": {
+    "lengthM": 47.56,
+    "widthM": 3.14,
+    "heightM": 4.69,
+    "floorHeightMm": 1300,
+    "emptyWeightT": 101.5,
+    "axleLoadT": 16
+  },
+  "consist": {
+    "cars": 2
+  },
+  "doors": {
+    "doorsPerSide": 2,
+    "wheelchairSpaces": 2
+  },
+  "capacity": {
+    "seated": 133,
+    "standing": 98,
+    "standingDensityPersM2": 3
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 720,
+    "accelerationMs2": 0.37
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 1400
+  },
+  "infrastructure": {
+    "gaugeMm": 1520
+  },
+  "operators": [
+    "Central Suburban Passenger Company (TsPPK)",
+    "Russian Railways (RZD)"
+  ],
+  "sources": [
+    {
+      "url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%903",
+      "title": "РА3",
+      "publisher": "Wikipedia (Russian)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and the technical data table (which cites the RA3 operating manual, part 1, pp. 63-65, and the Transmashholding product page) read directly, 2026-12-23.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.floorHeightMm",
+        "dimensions.emptyWeightT",
+        "dimensions.axleLoadT",
+        "consist.cars",
+        "doors.doorsPerSide",
+        "doors.wheelchairSpaces",
+        "capacity.standing",
+        "capacity.standingDensityPersM2",
+        "performance.accelerationMs2",
+        "energy.supply",
+        "energy.fuelL",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://www.railvolution.net/news/a-three-car-class-ra3-authorised",
+      "title": "A Three-Car Class RA3 Authorised",
+      "publisher": "Railvolution",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Trade press report of 7 February 2020, read directly, 2026-12-23.",
+      "fields": [
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "consist.cars"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Two motor cars with a cab each (models 753.10 and 753.11), 23.78 m each between coupler axes; a three-car set (with trailer 753.20, 229 seats) exists, but its length is not published. Seats 133 in the third-class layout (73 + 60), plus 5 folding seats; standing 98 at the Russian design density of 3 pers/m2 (229 at 7 pers/m2). Tare 101.5 t from the operating manual figures in Russian Wikipedia; Railvolution gives 135 t for the two-car set, so the lower, itemised figure is used. Two MTU 6H 1800 R83P engines of 360 kW, one per car; Russian Wikipedia gives Voith hydraulic transmission, Railvolution electric transmission. Mean acceleration 0.37 m/s2 to 60 km/h. One double sliding plug door per side per car in the middle of the car, plus a crew door behind each cab.",
+  "livery": {
+    "operator": "Metrovagonmash factory livery",
+    "primary": "#F05A1E",
+    "secondary": "#2F95DC",
+    "windows": "#1C1F24",
+    "sourceUrl": "https://www.railvolution.net/news/a-three-car-class-ra3-authorised",
+    "description": "approximation of the factory livery: orange lower body, black window band, light blue roof band and cab cap"
+  }
+}

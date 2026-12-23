@@ -1,0 +1,293 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-710b-9bef-cc37e7fde77e",
+  "legacyId": "deutsche-bundesbahn-n-wagen-class-218-4-coach",
+  "name": "Deutsche Bundesbahn n-Wagen (Silberling) set (ex-DB, class 218 + ABnrz + 3 Bnrz)",
+  "manufacturer": "Deutsche Bundesbahn",
+  "builder": "Deutsche Bundesbahn (coaches by Wegmann, WMD, LHB, MaK and others; class 218 by Krupp, Henschel, Krauss-Maffei and MaK)",
+  "model": "n-Wagen (Silberling) set",
+  "variant": "ex-DB, class 218 + ABnrz + 3 Bnrz",
+  "family": "n-Wagen",
+  "manufacturerCountry": "Germany",
+  "type": "loco-hauled-set",
+  "mode": "regional_rail",
+  "yearIntroduced": 1959,
+  "operators": [
+    "Trainkos (Kosovo, ex-DB coaches)",
+    "RAI (Iran, ex-DB coaches, until 2018)",
+    "TRI Train Rental (Germany)"
+  ],
+  "length": {
+    "value": 122.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-de-n-wagen"
+    ],
+    "rationale": "Class 218 16.40 m over buffers (German Wikipedia and loco-info.com) plus four n-Wagen of 26.40 m over buffers (German Wikipedia), 16.4 + 4 x 26.4 = 122.0 m."
+  },
+  "width": {
+    "value": 2.825,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-n-wagen"
+    ]
+  },
+  "height": {
+    "value": 4.275,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "bahnbilder-de-zwei-db-218-in-lindau-hbf"
+    ]
+  },
+  "weightEmpty": {
+    "value": 221,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-db-baureihe-218"
+    ],
+    "rationale": "Estimate: class 218 79 t (German Wikipedia) plus four n-Wagen at 31-40 t each (German Wikipedia gives only that range for all types), central 35.5 t: 79 + 4 x 35.5 = 221 t, range 79 + 4 x 31 to 79 + 4 x 40.",
+    "low": 203,
+    "central": 221,
+    "high": 239,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 1250,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published for the n-Wagen. They are UIC-type high-floor coaches with three steps at each door; the Viaggio coaches of the Railjet in the catalogue have 1,250 mm, which is used here, with the range of UIC coach floors.",
+    "low": 1150,
+    "central": 1250,
+    "high": 1300,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "cars": {
+      "value": 5,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-de-n-wagen"
+      ],
+      "rationale": "One class 218 locomotive and four coaches (ABnrz + 3 Bnrz), the set this entry describes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 16.4,
+          "wheels": [
+            3.9,
+            12.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.4,
+          "wheels": [
+            3.7,
+            22.7
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.4,
+          "wheels": [
+            3.7,
+            22.7
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.4,
+          "wheels": [
+            3.7,
+            22.7
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 26.4,
+          "wheels": [
+            3.7,
+            22.7
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-de-n-wagen"
+      ],
+      "rationale": "Class 218 16.40 m over buffers with 8.60 m bogie centres, centred; each n-Wagen 26.40 m over buffers with 19.00 m bogie centres, centred. Lengths over buffers, so the sections add up to the set length with no gaps."
+    }
+  },
+  "doorsPerSide": {
+    "value": 8,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-n-wagen"
+    ]
+  },
+  "seats": {
+    "value": 366,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-n-wagen"
+    ]
+  },
+  "standingQuoted": {
+    "value": 125,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. 491 passenger places at 4.65 per metre (range 4.49-5.41, from FLIRT 756/1, FLIRT H2, FLIRT Akku and LINT 41 in the catalogue, as for the class 185) x 105.6 m of coaches (the locomotive carries no passengers), minus 366 seats.",
+    "low": 108,
+    "central": 125,
+    "high": 205,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 31.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "125 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 20.8,
+    "central": 31.2,
+    "high": 41.7,
+    "distribution": "triangular"
+  },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-n-wagen"
+    ],
+    "rationale": "Estimate: the n-Wagen as built have steps at every door and no wheelchair space; some later rebuilds have one in a driving trailer, which this set does not include.",
+    "low": 0,
+    "central": 0,
+    "high": 1,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 140,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-german-federal-railway-class-218"
+    ]
+  },
+  "power": {
+    "value": 1839,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-german-federal-railway-class-218"
+    ]
+  },
+  "maxAcceleration": {
+    "value": 0.4,
+    "unit": "m/s2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. 1,839 kW for about 221 t (8.3 kW/t) with a diesel-hydraulic locomotive. The locomotive-hauled sets in the catalogue (Railjet and Venture, both 0.59, estimated) have more power per tonne, so a lower central value is taken; the range runs from about 0.3 m/s2 to theirs.",
+    "low": 0.3,
+    "central": 0.4,
+    "high": 0.59,
+    "distribution": "triangular"
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-german-federal-railway-class-218"
+    ]
+  },
+  "fuelCapacity": {
+    "value": 3200,
+    "unit": "L",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "loco-info-com-german-federal-railway-class-218"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-n-wagen"
+    ]
+  },
+  "livery": {
+    "operator": "Deutsche Bundesbahn",
+    "primary": "#B9BEC4",
+    "secondary": "#B3221F",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-de-n-wagen"
+    ],
+    "rationale": "approximation of unpainted stainless-steel coaches (Silberling) behind a red class 218"
+  },
+  "wikipedia": {
+    "url": "https://de.wikipedia.org/wiki/N-Wagen",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/deutsche-bundesbahn_n-wagen-class-218-4-coach.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this set. Distinguishing features drawn: class 218 with two raked cab ends, cab side windows and cab doors, louvred engine-room grilles, roof fan housing and exhaust in the middle, B'B' bogies 8.6 m apart; n-Wagen with rounded (Korbbogen) roof ends, plain stainless sides with a brushed lower panel, grey roof with one ventilator per seat bay, two double folding doors near the bogies at about the third points, a small toilet window and three windows at each end and six between the doors (1.2 m windows at 1.67 m pitch), the ABnrz with five wider first-class windows between the doors under a yellow first-class stripe, bogies 19.0 m apart. No dimensioned drawing found; searched DB and wagon-builder documents, loco-info.com and German Wikipedia. Lengths, pivots, bogie wheelbases and the seat-bay pitch are published; door and window positions were read off photos; the 218's grille layout is simplified.",
+    "references": [
+      "https://loco-info.com/view.aspx?id=15189",
+      "https://de.wikipedia.org/wiki/N-Wagen",
+      "https://de.wikipedia.org/wiki/DB-Baureihe_218",
+      "https://commons.wikimedia.org/wiki/File:Bn-Wendezug.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "A typical ex-DB local train as resold abroad: one class 218 diesel-hydraulic locomotive (16.40 m over buffers) with one mixed-class ABnrz and three second-class Bnrz n-Wagen (26.40 m each over buffers), 16.4 + 4 x 26.4 = 122.0 m. Seats 30 first + 48 second class in the ABnrz and 96 in each Bnrz (2 folding seats per coach end not counted). Two double doors per side per coach near the bogies, at about the third points; the locomotive has no passenger doors. Width and floor are the coaches'; height is the locomotive's (the coaches are 4,050 mm). Top speed 140 km/h with disc-braked coaches (block-braked ones are limited to 120 km/h) and the 218 in its high gear. Power is the 218's MTU TB10 rating; later 218s have 1,986-2,060 kW. Ex-DB n-Wagen went to Kosovo (Trainkos, 10 coaches since 2017), Iran (RAI, 188, in service until 2018) and Cuba; the coach builders were the German wagon works, the locomotive a DB standard design.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

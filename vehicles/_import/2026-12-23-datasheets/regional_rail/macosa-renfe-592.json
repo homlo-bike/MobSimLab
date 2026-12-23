@@ -1,0 +1,98 @@
+{
+  "id": "macosa-renfe-592",
+  "mode": "regional_rail",
+  "category": "dmu",
+  "name": "Renfe class 592",
+  "variant": "592.0, 3-car",
+  "family": "Camello",
+  "producer": "Macosa and Ateinsa (MAN engines)",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 1981,
+  "dimensions": {
+    "lengthM": 70.214,
+    "widthM": 2.86,
+    "heightM": 3.965,
+    "emptyWeightT": 130.4
+  },
+  "consist": {
+    "cars": 3
+  },
+  "doors": {
+    "doorsPerSide": 6
+  },
+  "capacity": {
+    "seated": 228
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 840
+  },
+  "energy": {
+    "supply": "diesel",
+    "fuelL": 1800
+  },
+  "infrastructure": {
+    "gaugeMm": 1668
+  },
+  "operators": [
+    "Renfe",
+    "Comboios de Portugal (leased)"
+  ],
+  "sources": [
+    {
+      "url": "https://es.wikipedia.org/wiki/Serie_592_de_Renfe",
+      "title": "Serie 592 de Renfe",
+      "publisher": "Wikipedia (Spanish)",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox and Características section read directly, 2026-12-23.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "dimensions.emptyWeightT",
+        "consist.cars",
+        "doors.doorsPerSide",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "infrastructure.gaugeMm"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Renfe_Class_592",
+      "title": "Renfe Class 592",
+      "publisher": "Wikipedia",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox read directly, 2026-12-23: capacity 228/200 seated, car lengths 23,080 mm (motor) and 22,620 mm (trailer).",
+      "fields": [
+        "capacity.seated"
+      ]
+    },
+    {
+      "url": "https://loco-info.com/view.aspx?id=14548",
+      "title": "Renfe series 592",
+      "publisher": "loco-info.com",
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Data table read directly, 2026-12-23: length 70.21 m, empty weight 130.4 t, fuel 1,800 l, 840 kW, 120 km/h (592.2: 940 kW, 140 km/h).",
+      "fields": [
+        "energy.fuelL"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Original 592.0 three-car unit: two motor cars (23.08 m) and a trailer (22.62 m) that carries the auxiliary generator; 70.214 m over couplers. Four MAN engines, 840 kW in all, with Voith hydraulic transmission; 120 km/h (the rebuilt 592.2 has 940-1,000 kW and 140 km/h). Seats 228 as built; units refurbished for Cercanias have 200, Renfe's 2023 medium-distance fleet table gives 221, and the CP-leased units 196. Each car has two doors per side, which divide it into three saloons, with the roof air-conditioning housings (the 'humps' that give the 'camello' nickname) above the doors. Renfe leases units to Comboios de Portugal for the Porto-Vigo service.",
+  "livery": {
+    "operator": "Renfe Cercanías",
+    "primary": "#F2F2F2",
+    "secondary": "#D3202F",
+    "windows": null,
+    "sourceUrl": "https://es.wikipedia.org/wiki/Serie_592_de_Renfe",
+    "description": "approximation of the Cercanías livery: white body, red cab ends and red stripe"
+  }
+}

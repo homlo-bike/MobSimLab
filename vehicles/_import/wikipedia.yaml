@@ -141,6 +141,9 @@ siemens-mireo-plus-h-2-car: {url: "https://de.wikipedia.org/wiki/Siemens_Mireo",
 stadler-flirt-bmu-greater-anglia-4-car: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_755", scope: model, checked_via: source}
 stadler-flirt-class-756-1-4-car: {url: "https://en.wikipedia.org/wiki/British_Rail_Class_756", scope: model, checked_via: source}
 stadler-flirt-h2-sbcta: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
+macosa-renfe-592: {url: "https://es.wikipedia.org/wiki/Serie_592_de_Renfe", scope: model, checked_via: source}
+metrovagonmash-ra3-2-car: {url: "https://ru.wikipedia.org/wiki/%D0%A0%D0%903", scope: model, checked_via: source}
+deutsche-bundesbahn-n-wagen-class-218-4-coach: {url: "https://de.wikipedia.org/wiki/N-Wagen", scope: family, checked_via: source}
 
 # long-distance rail
 alstom-icng-8-car: {url: "https://en.wikipedia.org/wiki/NS_Intercity_Nieuwe_Generatie", scope: model, checked_via: source}
@@ -150,6 +153,7 @@ jr-east-e657-series: {url: "https://en.wikipedia.org/wiki/E657_series", scope: m
 obb-railjet: {url: "https://de.wikipedia.org/wiki/Railjet_1._Generation", scope: model, checked_via: source}
 siemens-venture-via-rail: {url: "https://en.wikipedia.org/wiki/Siemens_Venture", scope: family, checked_via: source}
 stadler-flirt-pkp-intercity-ed160: {url: "https://en.wikipedia.org/wiki/Stadler_FLIRT", scope: family, checked_via: search}
+indian-railways-lhb-wdm-3a-15-coach: {url: "https://en.wikipedia.org/wiki/LHB_coach", scope: family, checked_via: source}
 
 # high-speed rail
 crrc-cr400af-8-car: {url: "https://en.wikipedia.org/wiki/China_Railway_CR400AF", scope: model, checked_via: source}
