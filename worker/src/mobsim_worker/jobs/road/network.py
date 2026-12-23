@@ -31,6 +31,8 @@ DENSIFY_M = 12.0
 
 #: Search radius when matching a route or a point to edges, m.
 MATCH_M = 30.0
+#: How far a stop may lie behind the stop before it on the same edge and still count as at the same place, m.
+BEHIND_M = 1.0
 
 LonLat = tuple[float, float]
 
@@ -794,8 +796,14 @@ class RoadNet:
         route.extend(piece[1:])
         return True
 
-    def place(self, route: Sequence[str], p: LonLat, start: int, look_ahead: int = 60) -> Placed | None:
+    def place(
+        self, route: Sequence[str], p: LonLat, start: int, after: float = -math.inf, look_ahead: int = 60
+    ) -> Placed | None:
         """Place a point on the route at or after edge index ``start``: the first edge that passes close by.
+
+        On the edge at ``start`` only at or past ``after`` (the stop before, m along it): a stop behind it
+        there is one the line comes back to the other way, after turning, so it lies on a later edge of the
+        route (SUMO refuses a stop behind the one before on the same edge, and the whole run with it).
 
         Returns:
             Where it is, or None when no edge of the route passes within ``MATCH_M``.
@@ -807,6 +815,8 @@ class RoadNet:
             if lane is None:
                 continue
             pos, dist = lane.getClosestLanePosAndDist((x, y))
+            if i == start and pos < after - BEHIND_M:
+                continue
             if dist <= MATCH_M and (best is None or dist < best.dist - 5.0):
                 best = Placed(i, lane.getID(), float(pos), float(dist))
                 if dist < 8.0:

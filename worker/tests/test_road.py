@@ -482,6 +482,34 @@ def test_a_break_in_a_matched_route_is_closed_with_a_bus_path(tmp_path: Path) ->
     assert all(net.follows(a, b) for a, b in zip(route, route[1:], strict=False))
 
 
+def test_stops_on_the_way_back_after_a_turn_lie_after_those_on_the_way_out(tmp_path: Path) -> None:
+    from road_fixture import lonlat  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.service import match_circuit  # noqa: PLC0415
+
+    net = _town_net(tmp_path)
+    # Out east along Main Street, turning back near its east end, and back west past two stops at the same
+    # places as the way out's (Damascus line O2 does this): those two are on the way back, after the turn,
+    # never behind the way out's last stop on its own street (SUMO refused the run, bug of 2026-12-23).
+    at = [(0.1, 2), (1.3, 2), (1.8, 2), (1.75, 2), (1.3, 2), (0.6, 2)]
+    kinds = ["end_stop", "stop", "stop", "stop", "stop", "stop"]
+    points = [
+        {"name": f"S{i}", "kind": k, "lonlat": list(lonlat(*p))}
+        for i, (p, k) in enumerate(zip(at, kinds, strict=True))
+    ]
+    legs = [
+        {"coords": [list(lonlat(*a)), list(lonlat(*b))]} for a, b in zip(at, at[1:] + at[:1], strict=True)
+    ]
+    m = match_circuit(net, {"points": points, "legs": legs})
+    assert not isinstance(m, dict), m
+    placed = [m.at[i] for i in range(len(points))]
+    # Each stop at or past the one before along the route: a later edge, or further along the same one.
+    assert all((a[0], a[2]) <= (b[0], b[2]) for a, b in zip(placed, placed[1:], strict=False)), placed
+    # The way back's stops are on another edge than the way out's at the same places.
+    assert placed[4][1] != placed[1][1]
+    assert placed[3][0] > placed[2][0]
+
+
 def test_a_route_with_no_bus_path_names_the_streets_and_the_nearest_stop() -> None:
     from mobsim_worker.jobs.road.network import NoBusLink  # noqa: PLC0415
     from mobsim_worker.jobs.road.service import match_circuit  # noqa: PLC0415
