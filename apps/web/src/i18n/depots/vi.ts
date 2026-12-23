@@ -5,8 +5,6 @@ export const depotsVi = {
   "drawing.depots": "bãi đỗ xe buýt",
   "create.depots": "Bãi đỗ",
   "depot.title": "Bãi đỗ xe buýt",
-  "depot.intro":
-    "Bãi đỗ cho các tuyến xe buýt, BRT, xe buýt điện bánh hơi và xe khách liên tỉnh, dùng chung cho mọi tuyến có xe vừa. Vẽ ranh giới, đặt cổng trên đó, vẽ các khu và để bố trí tự động lấp đầy chúng bằng các làn xuyên suốt.",
   "depot.failed": "Kiểm tra bãi đỗ thất bại: {error}",
   "depot.busy.layout": "Đang bố trí…",
   "depot.busy.size": "Đang tính quy mô bãi đỗ…",
@@ -47,6 +45,8 @@ export const depotsVi = {
   "depot.removeGate": "Xóa cổng {n}",
   "depot.removeZone": "Xóa vùng {n}",
   "depot.about": "Giới thiệu: {section}",
+  "depot.cornerDone": "Xong góc {n}",
+  "depot.laneDone": "Xong làn",
   "depot.accept": "Xong",
   "depot.discardNew": "Hủy bỏ",
   "depot.zones": "Khu",

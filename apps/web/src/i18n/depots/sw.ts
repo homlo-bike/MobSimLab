@@ -5,8 +5,6 @@ export const depotsSw = {
   "drawing.depots": "karakana za mabasi",
   "create.depots": "Karakana",
   "depot.title": "Karakana za mabasi",
-  "depot.intro":
-    "Karakana za njia za basi, BRT, basi la umeme la troli na basi la mikoani, zinazotumiwa pamoja na kila njia ambayo magari yake yanatosha. Chora mpaka, weka malango juu yake, chora kanda na uache mpangilio wa kiotomatiki uzijaze kwa vijia vya kupita.",
   "depot.failed": "Ukaguzi wa karakana umeshindwa: {error}",
   "depot.busy.layout": "Inapanga mpangilio…",
   "depot.busy.size": "Inakadiria ukubwa wa karakana…",
@@ -48,6 +46,8 @@ export const depotsSw = {
   "depot.removeGate": "Ondoa lango {n}",
   "depot.removeZone": "Ondoa eneo {n}",
   "depot.about": "Kuhusu: {section}",
+  "depot.cornerDone": "Kona {n} imekamilika",
+  "depot.laneDone": "Njia imekamilika",
   "depot.accept": "Imekamilika",
   "depot.discardNew": "Tupa",
   "depot.zones": "Kanda",

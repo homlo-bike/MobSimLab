@@ -5,8 +5,6 @@ export const depotsKo = {
   "drawing.depots": "도로 차고지",
   "create.depots": "차고지",
   "depot.title": "도로 차고지",
-  "depot.intro":
-    "버스, BRT, 트롤리버스, 시외버스 노선을 위한 차고지로, 차량이 들어가는 모든 노선이 함께 씁니다. 외곽선을 그리고, 그 위에 출입문을 두고, 구역을 그리면 자동 배치가 통과식 차로로 채웁니다.",
   "depot.failed": "차고지 검사 실패: {error}",
   "depot.busy.layout": "배치 중…",
   "depot.busy.size": "차고지 규모를 산정하는 중…",
@@ -48,6 +46,8 @@ export const depotsKo = {
   "depot.removeGate": "출입구 {n} 삭제",
   "depot.removeZone": "구역 {n} 삭제",
   "depot.about": "설명: {section}",
+  "depot.cornerDone": "모서리 {n} 완료",
+  "depot.laneDone": "차로 완료",
   "depot.accept": "완료",
   "depot.discardNew": "버리기",
   "depot.zones": "구역",

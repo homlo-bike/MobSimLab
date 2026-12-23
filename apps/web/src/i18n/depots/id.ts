@@ -5,8 +5,6 @@ export const depotsId = {
   "drawing.depots": "depo bus",
   "create.depots": "Depo",
   "depot.title": "Depo bus",
-  "depot.intro":
-    "Depo untuk trayek bus, BRT, bus listrik troli dan bus antarkota, dipakai bersama oleh semua trayek yang kendaraannya muat. Gambar batasnya, pasang gerbang di atasnya, gambar zona dan biarkan tata letak otomatis mengisinya dengan lajur tembus.",
   "depot.failed": "Pemeriksaan depo gagal: {error}",
   "depot.busy.layout": "Menata…",
   "depot.busy.size": "Menghitung ukuran depo…",
@@ -48,6 +46,8 @@ export const depotsId = {
   "depot.removeGate": "Hapus gerbang {n}",
   "depot.removeZone": "Hapus zona {n}",
   "depot.about": "Tentang: {section}",
+  "depot.cornerDone": "Selesai dengan sudut {n}",
+  "depot.laneDone": "Selesai dengan lajur",
   "depot.accept": "Selesai",
   "depot.discardNew": "Buang",
   "depot.zones": "Zona",

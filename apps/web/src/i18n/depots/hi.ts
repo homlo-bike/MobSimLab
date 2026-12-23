@@ -5,8 +5,6 @@ export const depotsHi = {
   "drawing.depots": "बस डिपो",
   "create.depots": "डिपो",
   "depot.title": "बस डिपो",
-  "depot.intro":
-    "बस, BRT, ट्रॉलीबस और इंटरसिटी बस लाइनों के डिपो, उन सभी लाइनों में साझा जिनके वाहन इनमें समा जाते हैं। सीमा बनाएँ, उस पर गेट रखें, ज़ोन बनाएँ और स्वचालित लेआउट को उन्हें आर-पार लेनों से भरने दें।",
   "depot.failed": "डिपो जाँच विफल: {error}",
   "depot.busy.layout": "व्यवस्था हो रही है…",
   "depot.busy.size": "डिपो का आकार निकाला जा रहा है…",
@@ -48,6 +46,8 @@ export const depotsHi = {
   "depot.removeGate": "गेट {n} हटाएँ",
   "depot.removeZone": "ज़ोन {n} हटाएँ",
   "depot.about": "इसके बारे में: {section}",
+  "depot.cornerDone": "कोना {n} पूरा",
+  "depot.laneDone": "लेन पूरी",
   "depot.accept": "हो गया",
   "depot.discardNew": "छोड़ें",
   "depot.zones": "ज़ोन",

@@ -5,8 +5,6 @@ export const depotsIg = {
   "drawing.depots": "ebe nchekwa bọs",
   "create.depots": "Ebe nchekwa",
   "depot.title": "Ebe nchekwa bọs",
-  "depot.intro":
-    "Ebe nchekwa maka ụzọ bọs, BRT, bọs nwere waya na bọs n'etiti obodo, nke ụzọ niile ụgbọ ha dabara na-eji ọnụ. See oke ya, tinye ọnụ ụzọ n'elu ya, see mpaghara ma hapụ nhazi akpaaka ka o jupụta ha n'ụzọ ngafe.",
   "depot.failed": "Nlele ebe a na-edebe dara: {error}",
   "depot.busy.layout": "Na-ahazi…",
   "depot.busy.size": "Na-atụ nha ebe nchekwa…",
@@ -48,6 +46,8 @@ export const depotsIg = {
   "depot.removeGate": "Wepụ ọnụ ụzọ {n}",
   "depot.removeZone": "Wepụ mpaghara {n}",
   "depot.about": "Maka: {section}",
+  "depot.cornerDone": "Emechara nkuku {n}",
+  "depot.laneDone": "Emechara ụzọ",
   "depot.accept": "Emechara",
   "depot.discardNew": "Tufuo",
   "depot.zones": "Mpaghara",

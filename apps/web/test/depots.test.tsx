@@ -446,6 +446,61 @@ describe("Depot tool", () => {
     expect(screen.getByRole("button", { name: "New depot" })).toBeTruthy();
   });
 
+  it("keeps keyboard focus on the corner handles as they are picked, added and removed", () => {
+    const engine = fakeEngine();
+    const { map, handlers } = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={engine} map={map} docs={docs} />);
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    for (const [lng, lat] of RING)
+      act(() => handlers.get("click")!({ lngLat: { lng, lat }, point: { x: 0, y: 0 } }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    // Enter picks corner 2: the handles are made again, and focus stays on corner 2.
+    screen.getByRole("button", { name: "Corner 2" }).focus();
+    fireEvent.keyDown(document.activeElement!, { key: "Enter" });
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Corner 2");
+    expect(document.activeElement?.getAttribute("aria-pressed")).toBe("true");
+    // Enter on a + adds a corner, which gets focus.
+    screen.getAllByRole("button", { name: "Add a corner" })[0]!.focus();
+    fireEvent.keyDown(document.activeElement!, { key: "Enter" });
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Corner 2");
+    expect(docs.at(-1)!.depots[0]!.boundary).toHaveLength(5);
+    // Delete removes it; focus moves to the corner now in its place.
+    fireEvent.keyDown(document.activeElement!, { key: "Delete" });
+    expect(docs.at(-1)!.depots[0]!.boundary).toHaveLength(4);
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Corner 2");
+    // The picked corner's own Done names the corner, apart from the panel's Done.
+    fireEvent.click(screen.getByRole("button", { name: "Corner 3" }));
+    expect(screen.getByRole("button", { name: "Done with corner 3" })).toBeTruthy();
+  });
+
+  it("does not let a name still waiting for its pause undo Cancel or Delete", () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap();
+    const docs: DepotsDoc[] = [];
+    render(<Harness engine={engine} map={map} docs={docs} />);
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    const name = docs.at(-1)!.depots[0]!.name;
+    // Typed, then Cancel before the pause ends and without leaving the field: the old name stays.
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(name) }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "Typed" } });
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(docs.at(-1)!.depots[0]!.name).toBe(name);
+    // Typed, then Delete: the depot stays deleted.
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(name) }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "Typed" } });
+    fireEvent.click(screen.getByRole("button", { name: "Delete depot" }));
+    expect(docs.at(-1)!.depots).toHaveLength(0);
+    // Cancel on a depot nothing changed in saves nothing.
+    fireEvent.click(screen.getByRole("button", { name: "New depot" }));
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    const saves = docs.length;
+    fireEvent.click(screen.getByRole("button", { name: /^Depot / }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(docs.length).toBe(saves);
+  });
+
   it("keeps each gate on its own edge when a corner is moved, added or removed", () => {
     const d: SavedDepot = {
       ...newDepot("D"),

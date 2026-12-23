@@ -5,8 +5,6 @@ export const depotsAr = {
   "drawing.depots": "مرائب الحافلات",
   "create.depots": "المرائب",
   "depot.title": "مرائب الحافلات",
-  "depot.intro":
-    "مرائب لخطوط الحافلات والحافلات سريعة التردد وحافلات الترولي والحافلات بين المدن، تتشاركها كل الخطوط التي تتسع لمركباتها. ارسم الحدود وضع عليها البوابات وارسم المناطق ودع التخطيط التلقائي يملؤها بممرات عبور.",
   "depot.failed": "فشل فحص المستودع: {error}",
   "depot.busy.layout": "جارٍ التخطيط…",
   "depot.busy.size": "جارٍ تحديد حجم المرأب…",
@@ -47,6 +45,8 @@ export const depotsAr = {
   "depot.removeGate": "احذف البوابة {n}",
   "depot.removeZone": "احذف المنطقة {n}",
   "depot.about": "حول: {section}",
+  "depot.cornerDone": "تم مع الزاوية {n}",
+  "depot.laneDone": "تم مع الممر",
   "depot.accept": "تم",
   "depot.discardNew": "تجاهل",
   "depot.zones": "المناطق",

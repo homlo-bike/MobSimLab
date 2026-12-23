@@ -5,8 +5,6 @@ export const depotsZh = {
   "drawing.depots": "道路车场",
   "create.depots": "车场",
   "depot.title": "道路车场",
-  "depot.intro":
-    "供公交、BRT、无轨电车和城际客车线路使用的车场，所有车辆尺寸合适的线路共享。绘制边界，在边界上放置大门，绘制分区，让自动布局用贯通式停车道填满它们。",
   "depot.failed": "车场检查失败：{error}",
   "depot.busy.layout": "正在布置…",
   "depot.busy.size": "正在计算车场规模…",
@@ -47,6 +45,8 @@ export const depotsZh = {
   "depot.removeGate": "删除出入口 {n}",
   "depot.removeZone": "删除区域 {n}",
   "depot.about": "关于：{section}",
+  "depot.cornerDone": "完成角点 {n}",
+  "depot.laneDone": "完成车道",
   "depot.accept": "完成",
   "depot.discardNew": "放弃",
   "depot.zones": "分区",

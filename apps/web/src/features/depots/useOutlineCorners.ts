@@ -70,13 +70,18 @@ export function useOutlineCorners({
   // The latest callbacks, so the handles are made again only when the outline or the pick changes.
   const latest = useRef({ onPick, onEdit });
   latest.current = { onPick, onEdit };
+  // The handle to give keyboard focus to once the handles are made again ("c2": corner 3, "m0": the first +), so
+  // a pick, an add or a removal made with the keyboard does not drop focus to the page (WCAG 2.4.3).
+  const refocus = useRef<string | null>(null);
   useEffect(() => {
     if (!map || !ring || ring.length < MIN_CORNERS) return;
     const markers: Marker[] = [];
+    const els: HTMLElement[] = [];
     const preview = (r: LonLat[] | null) => setDepotData(map, "draft", draftGeoJson(r ? [...r, r[0]!] : []));
     const removable = ring.length > MIN_CORNERS;
     ring.forEach((p, i) => {
       const el = handle(tNow("depot.corner", { n: i + 1 }), 24, picked === i, false);
+      el.dataset.handle = `c${i}`;
       // A click on a handle is not a click on the map (which would pick or move something else).
       el.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -91,13 +96,16 @@ export function useOutlineCorners({
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           e.stopPropagation();
+          refocus.current = `c${i}`;
           latest.current.onPick(picked === i ? null : i);
         } else if ((e.key === "Delete" || e.key === "Backspace") && removable) {
           e.preventDefault();
           e.stopPropagation();
+          refocus.current = `c${Math.min(i, ring.length - 2)}`;
           latest.current.onEdit({ kind: "remove", i });
         }
       });
+      els.push(el);
       const m = new Marker({ element: el, draggable: true }).setLngLat(p).addTo(map);
       m.on("drag", () => {
         const q = m.getLngLat();
@@ -112,6 +120,7 @@ export function useOutlineCorners({
     });
     edgeMidpoints(ring).forEach((p, i) => {
       const el = handle(tNow("depot.addCorner"), 22, false, true);
+      el.dataset.handle = `m${i}`;
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         latest.current.onEdit({ kind: "add", i, to: p });
@@ -121,8 +130,11 @@ export function useOutlineCorners({
         if (e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         e.stopPropagation();
+        // The new corner comes after corner i + 1, and is picked.
+        refocus.current = `c${i + 1}`;
         latest.current.onEdit({ kind: "add", i, to: p });
       });
+      els.push(el);
       const m = new Marker({ element: el, draggable: true }).setLngLat(p).addTo(map);
       m.on("drag", () => {
         const q = m.getLngLat();
@@ -135,7 +147,14 @@ export function useOutlineCorners({
       });
       markers.push(m);
     });
+    if (refocus.current) {
+      els.find((el) => el.dataset.handle === refocus.current)?.focus();
+      refocus.current = null;
+    }
     return () => {
+      // A handle with focus now gets it back on the handles made next (when no key press said which one).
+      const focused = els.find((el) => el === document.activeElement);
+      if (focused && !refocus.current) refocus.current = focused.dataset.handle ?? null;
       markers.forEach((m) => m.remove());
       preview(null);
     };

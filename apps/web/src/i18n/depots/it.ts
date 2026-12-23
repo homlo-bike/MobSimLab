@@ -5,8 +5,6 @@ export const depotsIt = {
   "drawing.depots": "depositi stradali",
   "create.depots": "Depositi",
   "depot.title": "Depositi stradali",
-  "depot.intro":
-    "Depositi per linee di autobus, BRT, filobus e autobus interurbani, condivisi da tutte le linee i cui veicoli ci stanno. Disegna il perimetro, mettici i cancelli, disegna le zone e lascia che la disposizione automatica le riempia di corsie passanti.",
   "depot.failed": "Controllo del deposito non riuscito: {error}",
   "depot.busy.layout": "Disposizione…",
   "depot.busy.size": "Dimensionamento del deposito…",
@@ -49,6 +47,8 @@ export const depotsIt = {
   "depot.removeGate": "Rimuovi varco {n}",
   "depot.removeZone": "Rimuovi zona {n}",
   "depot.about": "Informazioni: {section}",
+  "depot.cornerDone": "Fine angolo {n}",
+  "depot.laneDone": "Fine corsia",
   "depot.accept": "Fatto",
   "depot.discardNew": "Scarta",
   "depot.zones": "Zone",

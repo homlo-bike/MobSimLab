@@ -5,8 +5,6 @@ export const depotsPt = {
   "drawing.depots": "garagens rodoviárias",
   "create.depots": "Garagens",
   "depot.title": "Garagens rodoviárias",
-  "depot.intro":
-    "Garagens para linhas de ônibus, BRT, trólebus e ônibus intermunicipais, compartilhadas por todas as linhas cujos veículos cabem. Desenhe o contorno, coloque portões nele, desenhe zonas e deixe o arranjo automático preenchê-las com faixas de passagem.",
   "depot.failed": "Falha na verificação da garagem: {error}",
   "depot.busy.layout": "A dispor…",
   "depot.busy.size": "Dimensionando a garagem…",
@@ -48,6 +46,8 @@ export const depotsPt = {
   "depot.removeGate": "Remover portão {n}",
   "depot.removeZone": "Remover zona {n}",
   "depot.about": "Sobre: {section}",
+  "depot.cornerDone": "Concluir canto {n}",
+  "depot.laneDone": "Concluir faixa",
   "depot.accept": "Concluído",
   "depot.discardNew": "Descartar",
   "depot.zones": "Zonas",

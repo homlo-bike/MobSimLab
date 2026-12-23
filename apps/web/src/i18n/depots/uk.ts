@@ -5,8 +5,6 @@ export const depotsUk = {
   "drawing.depots": "автобусні парки",
   "create.depots": "Парки",
   "depot.title": "Автобусні парки",
-  "depot.intro":
-    "Парки для ліній автобуса, BRT, тролейбуса та міжміського автобуса, спільні для всіх ліній, чиї машини в них вміщуються. Намалюйте контур, поставте на ньому ворота, намалюйте зони, і автоматичне планування заповнить їх наскрізними рядами.",
   "depot.failed": "Перевірка депо не вдалася: {error}",
   "depot.busy.layout": "Розміщення…",
   "depot.busy.size": "Розрахунок розмірів парку…",
@@ -48,6 +46,8 @@ export const depotsUk = {
   "depot.removeGate": "Видалити ворота {n}",
   "depot.removeZone": "Видалити зону {n}",
   "depot.about": "Про розділ: {section}",
+  "depot.cornerDone": "Готово з кутом {n}",
+  "depot.laneDone": "Готово зі смугою",
   "depot.accept": "Готово",
   "depot.discardNew": "Скасувати створення",
   "depot.zones": "Зони",

@@ -406,9 +406,14 @@ export function DepotEditor({
       };
   }, [selectedId]);
   /** Purpose: back to the list of depots, keeping the changes made (`keep`) or undoing them. */
+  // Saves a name still waiting for its pause, before the depot is put back or deleted.
+  const flushName = useRef<(() => boolean) | null>(null);
   const closeDepot = (keep: boolean) => {
+    const named = flushName.current?.() ?? false;
     const b = before.current;
-    if (!keep && b) save(b.id, b.depot);
+    const now = b && latest.current.depots.find((d) => d.id === b.id);
+    // Put back only when something changed, so Cancel on an untouched depot is not a change.
+    if (!keep && b && (named || JSON.stringify(now ?? null) !== JSON.stringify(b.depot))) save(b.id, b.depot);
     setSelectedId(null);
     setLaneId(null);
     setTool({ kind: "idle" });
@@ -656,6 +661,7 @@ export function DepotEditor({
                 key={selected.id}
                 value={selected.name}
                 onCommit={(name) => save(selected.id, { ...selected, name })}
+                flush={flushName}
               />
             </label>
           </div>
@@ -701,7 +707,7 @@ export function DepotEditor({
                   onClick={() => editCorner({ kind: "remove", i: tool.index })}
                 />
                 <HintButton
-                  label={t("depot.done")}
+                  label={t("depot.cornerDone", { n: tool.index + 1 })}
                   icon={<CheckIcon />}
                   onClick={() => setTool({ kind: "idle" })}
                 />
@@ -935,7 +941,7 @@ export function DepotEditor({
                     />
                     <HintButton label={t("depot.removeLane")} icon={<TrashIcon />} onClick={removeLane} />
                     <HintButton
-                      label={t("depot.done")}
+                      label={t("depot.laneDone")}
                       icon={<CheckIcon />}
                       onClick={() => setLaneId(null)}
                     />
@@ -1114,6 +1120,7 @@ export function DepotEditor({
               type="button"
               className="btn inline-flex min-h-10 w-fit items-center gap-1.5 text-red-700"
               onClick={() => {
+                flushName.current?.();
                 save(selected.id, null);
                 before.current = null;
                 closeDepot(true);
@@ -1274,26 +1281,48 @@ const NAME_PAUSE_MS = 500;
  * Purpose: the depot's name field. What is typed stays in the field and is saved after a short pause, on leaving
  * the field or on Enter: saving each key changed the whole drawing (saved on the device, an undo step, the map and
  * the depot check again), which made typing lag.
- * Inputs: the saved name, and what saves a new one.
+ * Inputs: the saved name, what saves a new one, and a place to put what saves a waiting name now (for the panel
+ * to save it before it puts the depot back or deletes it).
  */
-function NameInput({ value, onCommit }: { value: string; onCommit: (name: string) => void }) {
+function NameInput({
+  value,
+  onCommit,
+  flush,
+}: {
+  value: string;
+  onCommit: (name: string) => void;
+  flush: { current: (() => boolean) | null };
+}) {
   const [text, setText] = useState(value);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // The latest values for the pause and for leaving the panel, so the last name typed is not lost.
   const now = useRef({ text, value, onCommit });
   now.current = { text, value, onCommit };
-  const commit = () => {
+  /** Saves the name typed, if it changed; whether it did. */
+  const commit = (): boolean => {
     clearTimeout(timer.current);
     timer.current = undefined;
     const { text: x, value: v, onCommit: f } = now.current;
-    if (x !== v) f(x);
+    if (x === v) return false;
+    // Saved: leaving the panel before the new name comes back does not save it again (over a Cancel or Delete).
+    now.current.value = x;
+    f(x);
+    return true;
   };
+  flush.current = commit;
   // The name changed elsewhere (undo, someone else): show it, unless a change typed here is still waiting.
   useEffect(() => {
     if (timer.current === undefined) setText(value);
   }, [value]);
   // Leaving the panel saves a name still waiting for its pause.
-  useEffect(() => () => commit(), []);
+  useEffect(
+    () => () => {
+      commit();
+      flush.current = null;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- saved once, on leaving
+    [],
+  );
   return (
     <input
       className="input mt-1 w-full"
@@ -1304,7 +1333,7 @@ function NameInput({ value, onCommit }: { value: string; onCommit: (name: string
         clearTimeout(timer.current);
         timer.current = setTimeout(commit, NAME_PAUSE_MS);
       }}
-      onBlur={commit}
+      onBlur={() => void commit()}
       onKeyDown={(e) => {
         if (e.key === "Enter") commit();
       }}

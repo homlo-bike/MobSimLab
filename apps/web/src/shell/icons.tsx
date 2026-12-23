@@ -496,3 +496,15 @@ export const LaneIcon = (p: P) => (
     <path d="M3 5h18M3 19h18" />
   </Icon>
 );
+/** A bus stop sign with a plus: add a stop. */
+export const AddStopIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M8 21V11M4 3h8v8H4zM6.5 6h3M16 14v6m-3-3h6" />
+  </Icon>
+);
+/** A garage with a door: a road depot. */
+export const DepotIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 21V9l9-6 9 6v12M7 21v-7h10v7M7 17h10" />
+  </Icon>
+);

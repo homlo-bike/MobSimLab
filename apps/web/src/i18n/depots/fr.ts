@@ -5,8 +5,6 @@ export const depotsFr = {
   "drawing.depots": "dépôts routiers",
   "create.depots": "Dépôts",
   "depot.title": "Dépôts routiers",
-  "depot.intro":
-    "Dépôts pour les lignes de bus, BHNS, trolleybus et cars interurbains, partagés par toutes les lignes dont les véhicules y entrent. Tracez le contour, placez-y des portails, tracez des zones et laissez la disposition automatique les remplir de voies traversantes.",
   "depot.failed": "Échec du contrôle du dépôt : {error}",
   "depot.busy.layout": "Agencement…",
   "depot.busy.size": "Dimensionnement du dépôt…",
@@ -50,6 +48,8 @@ export const depotsFr = {
   "depot.removeGate": "Supprimer la porte {n}",
   "depot.removeZone": "Supprimer la zone {n}",
   "depot.about": "À propos : {section}",
+  "depot.cornerDone": "Terminer le coin {n}",
+  "depot.laneDone": "Terminer la voie",
   "depot.accept": "Terminé",
   "depot.discardNew": "Abandonner",
   "depot.zones": "Zones",

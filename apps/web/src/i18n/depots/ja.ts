@@ -5,8 +5,6 @@ export const depotsJa = {
   "drawing.depots": "道路車庫",
   "create.depots": "車庫",
   "depot.title": "道路車庫",
-  "depot.intro":
-    "バス、BRT、トロリーバス、都市間バスの路線のための車庫。車両が収まるすべての路線で共有します。外周を描き、外周上に門を置き、ゾーンを描くと、自動配置が通り抜け式のレーンで埋めます。",
   "depot.failed": "車庫の検査に失敗しました：{error}",
   "depot.busy.layout": "配置中…",
   "depot.busy.size": "車庫の規模を算定しています…",
@@ -48,6 +46,8 @@ export const depotsJa = {
   "depot.removeGate": "ゲート {n} を削除",
   "depot.removeZone": "ゾーン {n} を削除",
   "depot.about": "説明：{section}",
+  "depot.cornerDone": "角 {n} を完了",
+  "depot.laneDone": "レーンを完了",
   "depot.accept": "完了",
   "depot.discardNew": "破棄",
   "depot.zones": "ゾーン",

@@ -5,8 +5,6 @@ export const depotsTe = {
   "drawing.depots": "బస్ డిపోలు",
   "create.depots": "డిపోలు",
   "depot.title": "బస్ డిపోలు",
-  "depot.intro":
-    "బస్, BRT, ట్రాలీబస్ మరియు ఇంటర్‌సిటీ బస్ మార్గాల డిపోలు, వాహనాలు సరిపోయే అన్ని మార్గాలు పంచుకుంటాయి. సరిహద్దు గీయండి, దానిపై గేట్లు ఉంచండి, జోన్లు గీయండి, స్వయంచాలక అమరిక వాటిని దాటిపోయే లేన్లతో నింపనివ్వండి.",
   "depot.failed": "డిపో తనిఖీ విఫలం: {error}",
   "depot.busy.layout": "అమరుస్తోంది…",
   "depot.busy.size": "డిపో పరిమాణం లెక్కిస్తోంది…",
@@ -49,6 +47,8 @@ export const depotsTe = {
   "depot.removeGate": "గేట్ {n} తీసివేయి",
   "depot.removeZone": "జోన్ {n} తీసివేయి",
   "depot.about": "గురించి: {section}",
+  "depot.cornerDone": "మూల {n} పూర్తయింది",
+  "depot.laneDone": "లేన్ పూర్తయింది",
   "depot.accept": "పూర్తయింది",
   "depot.discardNew": "విస్మరించు",
   "depot.zones": "జోన్లు",

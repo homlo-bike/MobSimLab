@@ -5,8 +5,6 @@ export const depotsPl = {
   "drawing.depots": "zajezdnie autobusowe",
   "create.depots": "Zajezdnie",
   "depot.title": "Zajezdnie autobusowe",
-  "depot.intro":
-    "Zajezdnie dla linii autobusowych, BRT, trolejbusowych i autobusów międzymiastowych, wspólne dla wszystkich linii, których pojazdy się mieszczą. Narysuj obrys, umieść na nim bramy, narysuj strefy i pozwól automatycznemu układowi wypełnić je przejazdowymi rzędami.",
   "depot.failed": "Kontrola zajezdni nie powiodła się: {error}",
   "depot.busy.layout": "Układanie…",
   "depot.busy.size": "Wymiarowanie zajezdni…",
@@ -48,6 +46,8 @@ export const depotsPl = {
   "depot.removeGate": "Usuń bramę {n}",
   "depot.removeZone": "Usuń strefę {n}",
   "depot.about": "Informacje: {section}",
+  "depot.cornerDone": "Zakończ narożnik {n}",
+  "depot.laneDone": "Zakończ pas",
   "depot.accept": "Gotowe",
   "depot.discardNew": "Odrzuć",
   "depot.zones": "Strefy",

@@ -5,8 +5,6 @@ export const depotsNl = {
   "drawing.depots": "busstallingen",
   "create.depots": "Stallingen",
   "depot.title": "Busstallingen",
-  "depot.intro":
-    "Stallingen voor bus-, BRT-, trolleybus- en streekbuslijnen, gedeeld door elke lijn waarvan de voertuigen erin passen. Teken de omtrek, zet er poorten op, teken zones en laat de automatische indeling ze vullen met doorrijsporen.",
   "depot.failed": "Remisecontrole mislukt: {error}",
   "depot.busy.layout": "Indelen…",
   "depot.busy.size": "Stalling wordt gedimensioneerd…",
@@ -48,6 +46,8 @@ export const depotsNl = {
   "depot.removeGate": "Poort {n} verwijderen",
   "depot.removeZone": "Zone {n} verwijderen",
   "depot.about": "Over: {section}",
+  "depot.cornerDone": "Klaar met hoek {n}",
+  "depot.laneDone": "Klaar met rijstrook",
   "depot.accept": "Klaar",
   "depot.discardNew": "Weggooien",
   "depot.zones": "Zones",

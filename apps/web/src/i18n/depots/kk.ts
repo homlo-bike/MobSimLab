@@ -5,8 +5,6 @@ export const depotsKk = {
   "drawing.depots": "автобус парктері",
   "create.depots": "Парктер",
   "depot.title": "Автобус парктері",
-  "depot.intro":
-    "Автобус, BRT, троллейбус және қалааралық автобус желілеріне арналған парктер; көліктері сыятын барлық желілер ортақ пайдаланады. Шекараны сызыңыз, оған қақпалар қойыңыз, аймақтар сызыңыз, ал автоматты орналастыру оларды өтпелі қатарлармен толтырсын.",
   "depot.failed": "Депо тексеруі сәтсіз: {error}",
   "depot.busy.layout": "Орналастырылуда…",
   "depot.busy.size": "Парк өлшемі есептелуде…",
@@ -50,6 +48,8 @@ export const depotsKk = {
   "depot.removeGate": "{n}-қақпаны жою",
   "depot.removeZone": "{n}-аймақты жою",
   "depot.about": "Анықтама: {section}",
+  "depot.cornerDone": "{n}-бұрыш дайын",
+  "depot.laneDone": "Жолақ дайын",
   "depot.accept": "Дайын",
   "depot.discardNew": "Бас тарту",
   "depot.zones": "Аймақтар",

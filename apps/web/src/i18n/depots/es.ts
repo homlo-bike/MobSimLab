@@ -5,8 +5,6 @@ export const depotsEs = {
   "drawing.depots": "cocheras de autobuses",
   "create.depots": "Cocheras",
   "depot.title": "Cocheras de autobuses",
-  "depot.intro":
-    "Cocheras para líneas de autobús, BRT, trolebús y autobús interurbano, compartidas por todas las líneas cuyos vehículos caben. Dibuje el contorno, coloque puertas en él, dibuje zonas y deje que la distribución automática las llene de carriles pasantes.",
   "depot.failed": "Falló la comprobación de la cochera: {error}",
   "depot.busy.layout": "Distribuyendo…",
   "depot.busy.size": "Dimensionando la cochera…",
@@ -50,6 +48,8 @@ export const depotsEs = {
   "depot.removeGate": "Quitar puerta {n}",
   "depot.removeZone": "Quitar zona {n}",
   "depot.about": "Acerca de: {section}",
+  "depot.cornerDone": "Terminar esquina {n}",
+  "depot.laneDone": "Terminar carril",
   "depot.accept": "Hecho",
   "depot.discardNew": "Descartar",
   "depot.zones": "Zonas",

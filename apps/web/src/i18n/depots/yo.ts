@@ -5,8 +5,6 @@ export const depotsYo = {
   "drawing.depots": "ibùdó ọkọ̀ bọ́ọ̀sì",
   "create.depots": "Àwọn ibùdó",
   "depot.title": "Àwọn ibùdó ọkọ̀ bọ́ọ̀sì",
-  "depot.intro":
-    "Ibùdó fún àwọn ọ̀nà bọ́ọ̀sì, BRT, bọ́ọ̀sì oníwáyà àti bọ́ọ̀sì láàárín ìlú, tí gbogbo ọ̀nà tí ọkọ̀ wọn bá wọ̀ ń lò papọ̀. Ya ààlà, fi àwọn ẹnu ọ̀nà sí orí rẹ̀, ya àwọn agbègbè kí ìtò aládàáṣe sì fi àwọn ọ̀nà ìkọjá kún wọn.",
   "depot.failed": "Àyẹ̀wò ibùdó kùnà: {error}",
   "depot.busy.layout": "Ń ṣètò…",
   "depot.busy.size": "Ó ń ṣírò ìwọ̀n ibùdó…",
@@ -48,6 +46,8 @@ export const depotsYo = {
   "depot.removeGate": "Yọ ẹnu-ọna {n} kuro",
   "depot.removeZone": "Yọ agbegbe {n} kuro",
   "depot.about": "Nipa: {section}",
+  "depot.cornerDone": "Igun {n} ti parí",
+  "depot.laneDone": "Ọ̀nà ti parí",
   "depot.accept": "Ó ti parí",
   "depot.discardNew": "Fagilé",
   "depot.zones": "Àwọn agbègbè",

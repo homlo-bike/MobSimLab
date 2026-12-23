@@ -5,8 +5,6 @@ export const depotsUr = {
   "drawing.depots": "بس ڈپو",
   "create.depots": "ڈپو",
   "depot.title": "بس ڈپو",
-  "depot.intro":
-    "بس، BRT، ٹرالی بس اور انٹرسٹی بس لائنوں کے ڈپو، جو ان سب لائنوں میں مشترک ہیں جن کی گاڑیاں ان میں سما جائیں۔ حد بندی بنائیں، اس پر دروازے رکھیں، زون بنائیں اور خودکار ترتیب کو انہیں آر پار لینوں سے بھرنے دیں۔",
   "depot.failed": "ڈپو کی جانچ ناکام: {error}",
   "depot.busy.layout": "ترتیب دی جا رہی ہے…",
   "depot.busy.size": "ڈپو کا سائز نکالا جا رہا ہے…",
@@ -48,6 +46,8 @@ export const depotsUr = {
   "depot.removeGate": "گیٹ {n} ہٹائیں",
   "depot.removeZone": "زون {n} ہٹائیں",
   "depot.about": "کے بارے میں: {section}",
+  "depot.cornerDone": "کونا {n} مکمل",
+  "depot.laneDone": "لین مکمل",
   "depot.accept": "ہو گیا",
   "depot.discardNew": "رد کریں",
   "depot.zones": "زون",

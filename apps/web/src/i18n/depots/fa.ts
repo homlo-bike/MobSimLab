@@ -5,8 +5,6 @@ export const depotsFa = {
   "drawing.depots": "پارکینگ‌های اتوبوس",
   "create.depots": "پارکینگ‌ها",
   "depot.title": "پارکینگ‌های اتوبوس",
-  "depot.intro":
-    "پارکینگ برای خطوط اتوبوس، BRT، اتوبوس برقی و اتوبوس بین‌شهری، مشترک میان همهٔ خطوطی که خودروهایشان جا می‌شوند. مرز را بکشید، دروازه‌ها را روی آن بگذارید، پهنه‌ها را بکشید و بگذارید چیدمان خودکار آن‌ها را با ردیف‌های عبوری پر کند.",
   "depot.failed": "بررسی دپو ناموفق بود: {error}",
   "depot.busy.layout": "در حال چیدمان…",
   "depot.busy.size": "در حال اندازه‌گذاری پارکینگ…",
@@ -48,6 +46,8 @@ export const depotsFa = {
   "depot.removeGate": "حذف دروازه {n}",
   "depot.removeZone": "حذف ناحیه {n}",
   "depot.about": "درباره: {section}",
+  "depot.cornerDone": "پایان گوشه {n}",
+  "depot.laneDone": "پایان خط پارک",
   "depot.accept": "انجام شد",
   "depot.discardNew": "دور انداختن",
   "depot.zones": "پهنه‌ها",

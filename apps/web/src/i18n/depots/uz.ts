@@ -5,8 +5,6 @@ export const depotsUz = {
   "drawing.depots": "avtobus parklari",
   "create.depots": "Parklar",
   "depot.title": "Avtobus parklari",
-  "depot.intro":
-    "Avtobus, BRT, trolleybus va shaharlararo avtobus yo'nalishlari uchun parklar; transport vositalari sig'adigan barcha yo'nalishlar umumiy foydalanadi. Chegarani chizing, unga darvozalar qo'ying, zonalar chizing va avtomatik joylashtirish ularni o'tuvchi qatorlar bilan to'ldirsin.",
   "depot.failed": "Depo tekshiruvi bajarilmadi: {error}",
   "depot.busy.layout": "Joylashtirilmoqda…",
   "depot.busy.size": "Park o'lchami hisoblanmoqda…",
@@ -52,6 +50,8 @@ export const depotsUz = {
   "depot.removeGate": "{n}-darvozani o‘chirish",
   "depot.removeZone": "{n}-zonani o‘chirish",
   "depot.about": "Haqida: {section}",
+  "depot.cornerDone": "{n}-burchak tayyor",
+  "depot.laneDone": "Yo‘lak tayyor",
   "depot.accept": "Tayyor",
   "depot.discardNew": "Bekor qilish",
   "depot.zones": "Zonalar",

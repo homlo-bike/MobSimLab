@@ -7,8 +7,6 @@ export const depotsEn = {
   "drawing.depots": "road depots",
   "create.depots": "Depots",
   "depot.title": "Road depots",
-  "depot.intro":
-    "Depots for bus, BRT, trolleybus and intercity bus lines, shared by every line whose vehicles fit. Draw the outline, put gates on it, draw zones and let the auto layout fill them with drive-through lanes.",
   "depot.failed": "Depot check failed: {error}",
   "depot.busy.layout": "Laying out…",
   "depot.busy.size": "Sizing the depot…",
@@ -49,6 +47,8 @@ export const depotsEn = {
   "depot.removeGate": "Remove gate {n}",
   "depot.removeZone": "Remove zone {n}",
   "depot.about": "About: {section}",
+  "depot.cornerDone": "Done with corner {n}",
+  "depot.laneDone": "Done with lane",
   "depot.accept": "Done",
   "depot.discardNew": "Discard",
   "depot.zones": "Zones",

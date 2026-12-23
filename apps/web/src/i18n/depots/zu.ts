@@ -5,8 +5,6 @@ export const depotsZu = {
   "drawing.depots": "iziteshi zokupaka amabhasi",
   "create.depots": "Iziteshi zokupaka",
   "depot.title": "Iziteshi zokupaka amabhasi",
-  "depot.intro":
-    "Iziteshi zokupaka zemizila yamabhasi, i-BRT, amabhasi entambo namabhasi aphakathi kwamadolobha, ezisetshenziswa ngokuhlanganyela yiyo yonke imizila izimoto zayo ezingena kuzo. Dweba umngcele, ubeke amasango kuwo, udwebe izindawo bese uvumela ukuhlela okuzenzakalelayo kuzigcwalise ngemizila yokudlula.",
   "depot.failed": "Ukuhlolwa kwedepho kuhlulekile: {error}",
   "depot.busy.layout": "Iyahlela…",
   "depot.busy.size": "Kulinganiswa usayizi wesiteshi…",
@@ -48,6 +46,8 @@ export const depotsZu = {
   "depot.removeGate": "Susa isango {n}",
   "depot.removeZone": "Susa indawo {n}",
   "depot.about": "Mayelana: {section}",
+  "depot.cornerDone": "Kuqediwe ikhona {n}",
+  "depot.laneDone": "Kuqediwe umzila",
   "depot.accept": "Kwenziwe",
   "depot.discardNew": "Lahla",
   "depot.zones": "Izindawo",

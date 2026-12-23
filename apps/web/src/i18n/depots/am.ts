@@ -5,8 +5,6 @@ export const depotsAm = {
   "drawing.depots": "የአውቶቡስ ማቆሚያ ጣቢያዎች",
   "create.depots": "ማቆሚያ ጣቢያዎች",
   "depot.title": "የአውቶቡስ ማቆሚያ ጣቢያዎች",
-  "depot.intro":
-    "ለአውቶቡስ፣ BRT፣ ትሮሊባስ እና የከተማ አቋራጭ አውቶቡስ መስመሮች የሚሆኑ ማቆሚያ ጣቢያዎች፣ ተሽከርካሪዎቻቸው የሚገቡ ሁሉም መስመሮች በጋራ ይጠቀማሉ። ወሰኑን ይሳሉ፣ በላዩ በሮችን ያስቀምጡ፣ ዞኖችን ይሳሉ እና ራስ-ሰር አቀማመጡ በማቋረጫ መስመሮች ይሙላቸው።",
   "depot.failed": "የዴፖ ፍተሻ አልተሳካም፦ {error}",
   "depot.busy.layout": "በማዘጋጀት ላይ…",
   "depot.busy.size": "የማቆሚያ ጣቢያው መጠን እየተሰላ ነው…",
@@ -47,6 +45,8 @@ export const depotsAm = {
   "depot.removeGate": "በር {n} አስወግድ",
   "depot.removeZone": "ዞን {n} አስወግድ",
   "depot.about": "ስለ፦ {section}",
+  "depot.cornerDone": "ማዕዘን {n} ተጠናቋል",
+  "depot.laneDone": "መስመር ተጠናቋል",
   "depot.accept": "ተጠናቋል",
   "depot.discardNew": "ተው",
   "depot.zones": "ዞኖች",

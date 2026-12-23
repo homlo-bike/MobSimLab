@@ -5,8 +5,6 @@ export const depotsHa = {
   "drawing.depots": "tashoshin ajiye bas",
   "create.depots": "Tashoshin ajiye",
   "depot.title": "Tashoshin ajiye bas",
-  "depot.intro":
-    "Tashoshin ajiye don hanyoyin bas, BRT, bas na waya da bas na tsakanin birane, wanda duk hanyoyin da motocinsu suka dace ke amfani da su tare. Zana iyaka, sanya kofofi a kai, zana yankuna kuma bari tsari na atomatik ya cika su da layukan wucewa.",
   "depot.failed": "Binciken wurin ajiya ya gaza: {error}",
   "depot.busy.layout": "Ana tsara shimfiɗa…",
   "depot.busy.size": "Ana kimanta girman tashar ajiye…",
@@ -48,6 +46,8 @@ export const depotsHa = {
   "depot.removeGate": "Cire ƙofa {n}",
   "depot.removeZone": "Cire yanki {n}",
   "depot.about": "Game da: {section}",
+  "depot.cornerDone": "An gama kusurwa {n}",
+  "depot.laneDone": "An gama layi",
   "depot.accept": "An gama",
   "depot.discardNew": "Watsar",
   "depot.zones": "Yankuna",

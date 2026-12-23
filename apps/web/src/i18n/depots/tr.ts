@@ -5,8 +5,6 @@ export const depotsTr = {
   "drawing.depots": "otobüs garajları",
   "create.depots": "Garajlar",
   "depot.title": "Otobüs garajları",
-  "depot.intro":
-    "Otobüs, BRT, troleybüs ve şehirlerarası otobüs hatları için garajlar; araçları sığan tüm hatlar ortak kullanır. Sınırı çizin, üzerine kapılar koyun, bölgeler çizin ve otomatik yerleşimin bunları geçişli şeritlerle doldurmasına izin verin.",
   "depot.failed": "Garaj denetimi başarısız: {error}",
   "depot.busy.layout": "Yerleştiriliyor…",
   "depot.busy.size": "Garaj boyutlandırılıyor…",
@@ -48,6 +46,8 @@ export const depotsTr = {
   "depot.removeGate": "Kapı {n} kaldır",
   "depot.removeZone": "Bölge {n} kaldır",
   "depot.about": "Hakkında: {section}",
+  "depot.cornerDone": "Köşe {n} tamam",
+  "depot.laneDone": "Şerit tamam",
   "depot.accept": "Tamam",
   "depot.discardNew": "Vazgeç",
   "depot.zones": "Bölgeler",

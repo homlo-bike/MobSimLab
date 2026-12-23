@@ -5,8 +5,6 @@ export const depotsMr = {
   "drawing.depots": "बस आगार",
   "create.depots": "आगार",
   "depot.title": "बस आगार",
-  "depot.intro":
-    "बस, BRT, ट्रॉलीबस आणि आंतरशहर बस मार्गांसाठी आगार, ज्या मार्गांची वाहने त्यात मावतात त्या सर्वांसाठी सामायिक. सीमा काढा, तिच्यावर दरवाजे ठेवा, विभाग काढा आणि स्वयंचलित मांडणीला ते आरपार रांगांनी भरू द्या.",
   "depot.failed": "डेपो तपासणी अयशस्वी: {error}",
   "depot.busy.layout": "मांडणी होत आहे…",
   "depot.busy.size": "आगाराचा आकार काढला जात आहे…",
@@ -49,6 +47,8 @@ export const depotsMr = {
   "depot.removeGate": "गेट {n} काढा",
   "depot.removeZone": "झोन {n} काढा",
   "depot.about": "याबद्दल: {section}",
+  "depot.cornerDone": "कोपरा {n} पूर्ण",
+  "depot.laneDone": "लेन पूर्ण",
   "depot.accept": "झाले",
   "depot.discardNew": "टाकून द्या",
   "depot.zones": "विभाग",

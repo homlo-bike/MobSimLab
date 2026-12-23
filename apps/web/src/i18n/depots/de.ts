@@ -5,8 +5,6 @@ export const depotsDe = {
   "drawing.depots": "Straßenbetriebshöfe",
   "create.depots": "Betriebshöfe",
   "depot.title": "Straßenbetriebshöfe",
-  "depot.intro":
-    "Betriebshöfe für Bus-, BRT-, Oberleitungsbus- und Fernbuslinien, gemeinsam genutzt von allen Linien, deren Fahrzeuge hineinpassen. Umriss zeichnen, Tore darauf setzen, Zonen zeichnen und vom automatischen Layout mit Durchfahrspuren füllen lassen.",
   "depot.failed": "Depotprüfung fehlgeschlagen: {error}",
   "depot.busy.layout": "Wird angeordnet…",
   "depot.busy.size": "Betriebshof wird bemessen…",
@@ -50,6 +48,8 @@ export const depotsDe = {
   "depot.removeGate": "Tor {n} entfernen",
   "depot.removeZone": "Zone {n} entfernen",
   "depot.about": "Info: {section}",
+  "depot.cornerDone": "Fertig mit Ecke {n}",
+  "depot.laneDone": "Fertig mit Spur",
   "depot.accept": "Fertig",
   "depot.discardNew": "Verwerfen",
   "depot.zones": "Zonen",
