@@ -282,7 +282,7 @@ export const ja: Messages = {
   "project.publicNote": "公開プロジェクト。地図データ © OpenStreetMap 貢献者、ODbL。",
   "project.notFound": "プロジェクトが見つかりません",
   "project.notFoundHint": "削除されたか、アクセス権がなくなった可能性があります。",
-  "create.phone.title": "「作成」には大きな画面が必要です",
+  "create.phone.title": "大きな画面が必要です",
   "create.phone.hint":
     "スマートフォンでは描画と編集はできません。「作成」を使うには、タブレットまたはパソコンでこのプロジェクトを開いてください。",
   "project.toHome": "プロジェクトに戻る",

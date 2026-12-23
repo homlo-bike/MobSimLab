@@ -286,7 +286,7 @@ export const zu: Messages = {
   "project.publicNote": "Iphrojekthi yomphakathi. Idatha yemephu © abanikeli be-OpenStreetMap, ODbL.",
   "project.notFound": "Iphrojekthi ayitholakalanga",
   "project.notFoundHint": "Kungenzeka isusiwe, noma awusenakho ukufinyelela.",
-  "create.phone.title": "Dala idinga isikrini esikhudlwana",
+  "create.phone.title": "Kudingeka isikrini esikhudlwana",
   "create.phone.hint":
     "Ukudweba nokuhlela akutholakali kumafoni. Vula le phrojekthi kuthebhulethi noma kukhompyutha ukuze usebenzise Dala.",
   "project.toHome": "Buyela kumaphrojekthi",

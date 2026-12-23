@@ -284,7 +284,7 @@ export const ha: Messages = {
   "project.publicNote": "Aikin jama'a. Bayanan taswira © masu ba da gudummawa ga OpenStreetMap, ODbL.",
   "project.notFound": "Ba a sami aikin ba",
   "project.notFoundHint": "Wataƙila an share shi, ko kuma ba ka da dama yanzu.",
-  "create.phone.title": "Ƙirƙira na buƙatar babban allo",
+  "create.phone.title": "Ana buƙatar babban allo",
   "create.phone.hint":
     "Zane da gyara ba sa samuwa a waya. Buɗe wannan aikin a kwamfutar hannu ko kwamfuta don amfani da Ƙirƙira.",
   "project.toHome": "Koma ayyuka",

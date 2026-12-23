@@ -95,9 +95,9 @@ test("Simulator: service lines, tracks and stations on the map", async ({ page, 
 
 test("Create", async ({ page, isMobile }) => {
   await openTab(page, "create");
-  // A phone does not open Create: it says Create needs a larger screen (Workspace.tsx, `isPhone`).
+  // A phone does not open Create: it says Larger screen needed (Workspace.tsx, `isPhone`).
   if (isMobile)
-    await expect(page.getByRole("heading", { name: "Create needs a larger screen" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Larger screen needed" })).toBeVisible();
   else await mapOnProject(page);
   await expect(page).toHaveScreenshot("create.png");
 });

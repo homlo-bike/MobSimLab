@@ -284,7 +284,7 @@ export const ru: Messages = {
   "project.publicNote": "Публичный проект. Данные карты © участники OpenStreetMap, ODbL.",
   "project.notFound": "Проект не найден",
   "project.notFoundHint": "Возможно, он удалён или у вас больше нет доступа.",
-  "create.phone.title": "Для «Создания» нужен экран побольше",
+  "create.phone.title": "Нужен экран побольше",
   "create.phone.hint":
     "Рисование и редактирование недоступны на телефонах. Откройте этот проект на планшете или компьютере, чтобы открыть «Создание».",
   "project.toHome": "Назад к проектам",

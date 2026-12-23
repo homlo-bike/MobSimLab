@@ -284,7 +284,7 @@ export const ig: Messages = {
   "project.publicNote": "Ọrụ ọha. Data maapụ © ndị na-enye aka na OpenStreetMap, ODbL.",
   "project.notFound": "Achọtaghị ọrụ ahụ",
   "project.notFoundHint": "Ọ nwere ike ịbụ na ehichapụla ya, ma ọ bụ na ịnweghị ohere ọzọ.",
-  "create.phone.title": "Mepụta chọrọ ihuenyo buru ibu",
+  "create.phone.title": "Achọrọ ihuenyo buru ibu",
   "create.phone.hint":
     "Ise ihe na idezi adịghị na ekwentị. Mepee ọrụ a na tablet ma ọ bụ kọmputa iji jiri Mepụta.",
   "project.toHome": "Laghachi na ọrụ",

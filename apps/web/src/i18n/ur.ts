@@ -284,7 +284,7 @@ export const ur: Messages = {
   "project.publicNote": "عوامی منصوبہ۔ نقشے کا ڈیٹا © OpenStreetMap کے معاونین، ODbL۔",
   "project.notFound": "منصوبہ نہیں ملا",
   "project.notFoundHint": "ہو سکتا ہے یہ حذف ہو گیا ہو، یا اب آپ کو اس تک رسائی نہ ہو۔",
-  "create.phone.title": "«بنائیں» کے لیے بڑی اسکرین درکار ہے",
+  "create.phone.title": "بڑی اسکرین درکار ہے",
   "create.phone.hint":
     "فون پر ڈرائنگ اور ترمیم دستیاب نہیں ہیں۔ «بنائیں» استعمال کرنے کے لیے یہ پروجیکٹ ٹیبلیٹ یا کمپیوٹر پر کھولیں۔",
   "project.toHome": "منصوبوں پر واپس",
