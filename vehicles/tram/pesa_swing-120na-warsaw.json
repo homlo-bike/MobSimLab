@@ -117,7 +117,7 @@
       "sources": [
         "transphoto-org-reference-for-the-pesa-swing-120na-warsa"
       ],
-      "rationale": "No maker drawing was found. Section lengths and bogie centres were measured on rectified side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/) against the 30.12 m length (28.12 m of bodies plus four 0.5 m bellows), good to about 0.3 m. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
+      "rationale": "No maker drawing was found. Section lengths and bogie centres were read off the reviewed side view (vehicles/_schematics), which was drawn to the 30.12 m length from side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/): 28.12 m of bodies plus four 0.5 m bellows. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
     }
   },
   "doorsPerSide": {

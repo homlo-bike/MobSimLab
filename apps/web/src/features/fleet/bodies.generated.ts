@@ -49,7 +49,7 @@ export const BODIES: Record<string, BodyCatalogueFacts> = {
   "iveco_crossway-le-line-12m-arriva-bratislava": {"cars": 1, "articulations": 0, "sections": [{"length": 12.05, "wheels": [2.725, 8.755]}]},
   "iveco_daily-rosero-p-city": {"cars": 1, "articulations": 0},
   "iveco_evadys-12m": {"cars": 1, "articulations": 0},
-  "iveco_urbanway-12m-bratislava": {"cars": 1, "articulations": 0, "sections": [{"length": 12.0, "wheels": [2.723, 8.843]}]},
+  "iveco_urbanway-12m-bratislava": {"cars": 1, "articulations": 0, "sections": [{"length": 12.0, "wheels": [2.72, 8.84]}]},
   "iveco_urbanway-18m-banska-bystrica": {"cars": 2, "articulations": 1},
   "karsan_atak-poprad": {"cars": 1, "articulations": 0},
   "karsan_e-jest": {"cars": 1, "articulations": 0, "axles_m": [1.2, 4.95]},

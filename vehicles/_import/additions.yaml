@@ -3922,16 +3922,17 @@ iveco-urbanway-12m-bratislava:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "Wheelbase 6 120 mm (imhd.sk); front overhang 2 723 mm from the Iveco Urbanway 12 m Euro VI sheet (ivecocr.cz, read through a search-result extract, host not reachable here)."
+  rationale: "Front overhang 2 720 mm and wheelbase 6 120 mm from Iveco's Urbanway 12 m diesel sheet (12 090 mm bus, 3 250 mm rear overhang). The Bratislava buses are 12 000 mm long with the same 6 120 mm wheelbase (imhd.sk, https://imhd.sk/ba/popis-typu-vozidla/790/Iveco-Urbanway-12M), so the front axle is kept at 2.72 m and the 90 mm difference is left to the rear overhang."
   value:
-  - {length: 12.0, wheels: [2.723, 8.843]}
+  - {length: 12.0, wheels: [2.72, 8.84]}
   source:
-    url: "https://imhd.sk/ba/vehicle-type-description/790/Iveco-Urbanway-12M"
-    title: "Iveco Urbanway 12M (vehicle type)"
-    publisher: "imhd.sk (Slovak public transport fleet database)"
-    accessed: "2026-12-22"
-    kind: "secondary"
-    checked_via: "direct"
+    url: "https://www.ivecobus.com/czech/-/media/IvecoBus/International/pdf/schede-tecniche/urbanway/URBANWAY-Diesel-12m.pdf"
+    title: "URBANWAY 12 m Low Floor Cursor 9 Diesel Euro VI/E (technical sheet)"
+    publisher: "Iveco Bus"
+    accessed: "2026-12-23"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "snippet: 'Overall length 12,090 mm; Front overhang 2,720 mm; Rear overhang 3,250 mm', wheelbase 6,120 mm. The host is not reachable from this environment, 2026-12-23."
 - field: turningCircle
   value: 21.57
   unit: m
@@ -4733,12 +4734,12 @@ iveco-crossway-le-line-12m-arriva-bratislava:
   - {length: 12.05, wheels: [2.725, 8.755]}
   source:
     url: "https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf"
-    title: "Crossway LE Line diesel C9/T7 10.8/12/13 m (technical sheet)"
-    publisher: "Iveco Bus"
+    title: "CROSSWAY LE Line - DIESEL C9-T7 - 10.8/12/13 m (Iveco Bus datasheet, third-party mirror)"
+    publisher: "Iveco Bus (mirror bahnbus.lima-city.de)"
     accessed: "2026-12-22"
     kind: "primary"
     checked_via: "search-snippet"
-    note: "Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this environment."
+    note: "snippet: 'TURNING RADIUS (CURB TO CURB) 7,300 mm 8,870 mm 10,070 mm' and wall-to-wall '9,140 10,720 11,930 mm'; for the 12 m bus front overhang 2,725 mm, wheelbase 6,030 mm, rear overhang 3,295 mm, overall 12,050 mm. Same figures in ivecocr.cz City datasheet snippet. Both hosts blocked."
 - field: weightEmpty
   value: 11.35
   unit: t
@@ -7174,7 +7175,7 @@ pesa-swing-120na-warsaw:
 - field: consist.sections
   unit: m
   basis: documented
-  rationale: "No maker drawing was found. Section lengths and bogie centres were measured on rectified side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/) against the 30.12 m length (28.12 m of bodies plus four 0.5 m bellows), good to about 0.3 m. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
+  rationale: "No maker drawing was found. Section lengths and bogie centres were read off the reviewed side view (vehicles/_schematics), which was drawn to the 30.12 m length from side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/): 28.12 m of bodies plus four 0.5 m bellows. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
   value:
   - {length: 5.76, wheels: [3.935], joint: articulation}
   - {length: 6.43, wheels: [], joint: articulation}
@@ -7186,7 +7187,7 @@ pesa-swing-120na-warsaw:
     title: "Reference for the PESA Swing (120Na Warsaw) side view"
     publisher: "transphoto.org"
     accessed: "2026-12-22"
-    kind: "primary"
+    kind: "secondary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 - field: supplySystems
