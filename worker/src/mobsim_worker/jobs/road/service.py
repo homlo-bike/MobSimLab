@@ -393,15 +393,17 @@ def match_circuit(net: RoadNet, line: Mapping[str, Any]) -> Matched | Note:
         return note("its route could not be matched to the streets", "road.problem.notMatched")
     at: dict[int, tuple[int, str, float]] = {}
     start = 0
+    after = -math.inf
     for i, p in enumerate(points):
         if p["kind"] == "via":
             continue
-        placed = net.place(edges, _pt(p["lonlat"]), start)
+        placed = net.place(edges, _pt(p["lonlat"]), start, after)
         if placed is None:
             stop = str(p.get("name") or i + 1)
             return note(f"stop {stop} is not on the matched route", "road.problem.stopOffRoute", stop=stop)
         at[i] = (placed.index, placed.lane, placed.pos)
         start = placed.index
+        after = placed.pos
     # The start point again, at the end: search backwards from the last edge.
     p0 = _pt(points[0]["lonlat"])
     end = None
