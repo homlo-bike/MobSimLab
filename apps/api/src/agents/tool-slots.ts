@@ -38,7 +38,6 @@ export const QUICK_READS: ReadonlySet<string> = new Set([
   "list_scenarios",
   "read_project_data",
   "read_story",
-  "read_signal_corridors",
   "read_other_project_layers",
 ]);
 
