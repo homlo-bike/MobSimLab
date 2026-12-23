@@ -14,6 +14,12 @@ export const saveStatusHa = {
   "save.conflictShort": "Rikicin adanawa",
   "save.kept.one": "Zane {count} yana kan wannan na'urar har sai an adana shi.",
   "save.kept.other": "Zane-zane {count} suna kan wannan na'urar har sai an adana su.",
+  "save.notKept.one":
+    "Ba a ajiye zane {count} a wannan na'urar ba: bar wannan shafi a buɗe har sai an adana shi.",
+  "save.notKept.other":
+    "Ba a ajiye zane-zane {count} a wannan na'urar ba: bar wannan shafi a buɗe har sai an adana su.",
+  "save.discarded": "Canje-canjen da ka watsar (Yi amfani da nasu)",
+  "save.bringBack": "Dawo da: {drawing} ({time})",
   "save.details": "Adanawa da haɗi",
   "save.connection": "Haɗi",
   "save.changes": "Canje-canje",

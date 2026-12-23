@@ -14,6 +14,12 @@ export const saveStatusYo = {
   "save.conflictShort": "Ìforígbárí ìfipamọ́",
   "save.kept.one": "Àwòrán {count} wà lórí ẹ̀rọ yìí títí tí yóò fi fipamọ́.",
   "save.kept.other": "Àwọn àwòrán {count} wà lórí ẹ̀rọ yìí títí tí wọn yóò fi fipamọ́.",
+  "save.notKept.one":
+    "A kò lè pa àwòrán {count} mọ́ sórí ẹ̀rọ yìí: fi ojú-ewé yìí sílẹ̀ ní ṣíṣí títí tí yóò fi fipamọ́.",
+  "save.notKept.other":
+    "A kò lè pa àwọn àwòrán {count} mọ́ sórí ẹ̀rọ yìí: fi ojú-ewé yìí sílẹ̀ ní ṣíṣí títí tí wọn yóò fi fipamọ́.",
+  "save.discarded": "Àwọn àyípadà tí o jù sílẹ̀ (Lo tiwọn)",
+  "save.bringBack": "Mú padà: {drawing} ({time})",
   "save.details": "Ìfipamọ́ àti ìsopọ̀",
   "save.connection": "Ìsopọ̀",
   "save.changes": "Àwọn àyípadà",

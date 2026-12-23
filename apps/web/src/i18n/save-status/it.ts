@@ -14,6 +14,12 @@ export const saveStatusIt = {
   "save.conflictShort": "Conflitto di salvataggio",
   "save.kept.one": "{count} disegno resta su questo dispositivo finché non viene salvato.",
   "save.kept.other": "{count} disegni restano su questo dispositivo finché non vengono salvati.",
+  "save.notKept.one":
+    "{count} disegno non è conservato su questo dispositivo: tieni aperta la pagina finché non viene salvato.",
+  "save.notKept.other":
+    "{count} disegni non sono conservati su questo dispositivo: tieni aperta la pagina finché non vengono salvati.",
+  "save.discarded": "Modifiche scartate (Prendi la loro)",
+  "save.bringBack": "Recupera: {drawing} ({time})",
   "save.details": "Salvataggio e connessione",
   "save.connection": "Connessione",
   "save.changes": "Modifiche",

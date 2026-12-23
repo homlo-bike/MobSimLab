@@ -14,6 +14,12 @@ export const saveStatusDe = {
   "save.conflictShort": "Speicherkonflikt",
   "save.kept.one": "{count} Zeichnung bleibt auf diesem Gerät, bis sie gespeichert ist.",
   "save.kept.other": "{count} Zeichnungen bleiben auf diesem Gerät, bis sie gespeichert sind.",
+  "save.notKept.one":
+    "{count} Zeichnung wird nicht auf diesem Gerät gehalten: Lassen Sie die Seite offen, bis sie gespeichert ist.",
+  "save.notKept.other":
+    "{count} Zeichnungen werden nicht auf diesem Gerät gehalten: Lassen Sie die Seite offen, bis sie gespeichert sind.",
+  "save.discarded": "Verworfene Änderungen (Die andere übernehmen)",
+  "save.bringBack": "Zurückholen: {drawing} ({time})",
   "save.details": "Speichern und Verbindung",
   "save.connection": "Verbindung",
   "save.changes": "Änderungen",

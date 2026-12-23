@@ -14,6 +14,12 @@ export const saveStatusEs = {
   "save.conflictShort": "Conflicto al guardar",
   "save.kept.one": "{count} dibujo se conserva en este dispositivo hasta que se guarde.",
   "save.kept.other": "{count} dibujos se conservan en este dispositivo hasta que se guarden.",
+  "save.notKept.one":
+    "{count} dibujo no se conserva en este dispositivo: deja esta página abierta hasta que se guarde.",
+  "save.notKept.other":
+    "{count} dibujos no se conservan en este dispositivo: deja esta página abierta hasta que se guarden.",
+  "save.discarded": "Cambios descartados (Usar la suya)",
+  "save.bringBack": "Recuperar: {drawing} ({time})",
   "save.details": "Guardado y conexión",
   "save.connection": "Conexión",
   "save.changes": "Cambios",

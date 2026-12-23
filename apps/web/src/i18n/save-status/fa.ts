@@ -14,6 +14,12 @@ export const saveStatusFa = {
   "save.conflictShort": "تداخل در ذخیره",
   "save.kept.one": "{count} نقشه تا ذخیره شدن روی این دستگاه نگه داشته می‌شود.",
   "save.kept.other": "{count} نقشه تا ذخیره شدن روی این دستگاه نگه داشته می‌شوند.",
+  "save.notKept.one":
+    "{count} نقشه روی این دستگاه نگه داشته نمی‌شود: تا ذخیره شدن این صفحه را باز نگه دارید.",
+  "save.notKept.other":
+    "{count} نقشه روی این دستگاه نگه داشته نمی‌شوند: تا ذخیره شدن این صفحه را باز نگه دارید.",
+  "save.discarded": "تغییرات کنارگذاشته‌شده (گرفتن نسخهٔ آن‌ها)",
+  "save.bringBack": "بازگرداندن: {drawing} ({time})",
   "save.details": "ذخیره و اتصال",
   "save.connection": "اتصال",
   "save.changes": "تغییرات",
