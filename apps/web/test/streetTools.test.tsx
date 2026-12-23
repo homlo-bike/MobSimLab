@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-li
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ToolPalette } from "../src/features/street-lines/ToolPalette";
+import { Section } from "../src/features/street-lines/panelParts";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { useCreateTools } from "../src/workspace/useCreateTools";
 
@@ -126,5 +127,21 @@ describe("Done and Cancel of a street line", () => {
     hook.rerender();
     act(() => hook.result.current.switchStreet(null));
     expect(lines().map((l) => l.name)).toEqual(["A", "Kept"]);
+  });
+});
+
+describe("Line panel section notes", () => {
+  it("hides a section's explanation behind its (?) button", () => {
+    render(
+      <Section title="Depot runs" note="Vehicles start and end the day in the depot.">
+        <p>body</p>
+      </Section>,
+    );
+    const help = screen.getByRole("button", { name: "About: Depot runs" });
+    expect(help.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByText("Vehicles start and end the day in the depot.").hidden).toBe(true);
+    fireEvent.click(help);
+    expect(help.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText("Vehicles start and end the day in the depot.").hidden).toBe(false);
   });
 });

@@ -489,7 +489,7 @@ describe("Street line editor panel buttons", () => {
     fireEvent.click(screen.getByText("Street 3"));
     fireEvent.click(screen.getByRole("button", { name: "Clear line" }));
     expect(engine.clear).toHaveBeenCalled();
-    expect(screen.getByText(/^No points yet/)).toBeTruthy();
+    expect(screen.getByText(/^No stops yet/)).toBeTruthy();
   });
 });
 

@@ -1,4 +1,6 @@
+import { useId, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
+import { HelpIcon } from "../../shell/icons";
 import { withUnit } from "../../i18n/units";
 import { formatLength } from "./geojson";
 import type { LineView } from "./types";
@@ -17,13 +19,66 @@ export function clock(s: number): string {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-/** Purpose: a section of the line panel: a small heading over its content. */
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/**
+ * Purpose: a section of the line panel: a small heading over its content, with its explanation (`note`) behind a
+ * (?) button beside the heading.
+ */
+export function Section({
+  title,
+  note,
+  children,
+}: {
+  title: string;
+  note?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-2 border-t border-slate-200 pt-3">
-      <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{title}</h3>
+      <HelpHead title={title} note={note}>
+        <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{title}</h3>
+      </HelpHead>
       {children}
     </section>
+  );
+}
+
+/**
+ * Purpose: a heading with its explanation hidden behind a (?) button, shown and hidden again with it, so the panel
+ * stays short (the depot panel's sections do the same). Without a note: the heading alone.
+ */
+export function HelpHead({
+  title,
+  note,
+  children,
+}: {
+  title: string;
+  note?: string;
+  children: React.ReactNode;
+}) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (!note) return <>{children}</>;
+  return (
+    <div>
+      <div className="flex items-center gap-1">
+        {children}
+        <button
+          type="button"
+          // As tall as the heading, so the (?) does not push the section down (the button stays 40 px to tap).
+          className="icon-btn -my-3 text-slate-500"
+          aria-label={t("depot.about", { section: title })}
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <HelpIcon size={16} />
+        </button>
+      </div>
+      <p id={id} hidden={!open} className="text-xs text-slate-600">
+        {note}
+      </p>
+    </div>
   );
 }
 

@@ -919,8 +919,8 @@ describe("Street line saved with the project", () => {
     );
     await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
     await waitFor(() => expect(screen.getByText(/unavailable right now/)).toBeTruthy());
-    // Its points, not "No points yet", with why it cannot be changed yet.
-    expect(screen.queryByText(/No points yet/)).toBeNull();
+    // Its points, not "No stops yet", with why it cannot be changed yet.
+    expect(screen.queryByText(/No stops yet/)).toBeNull();
     expect(screen.getByText("Street 1")).toBeTruthy();
     expect(
       screen.getByText(/shown as saved\. It can be changed once the streets around it have loaded/),
