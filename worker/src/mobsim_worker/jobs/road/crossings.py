@@ -285,6 +285,7 @@ class CrossingControl:
         self._next: dict[str, int] = {}
         self._ready = False
         self._fell_back: set[str] = set()
+        self._last_t: float | None = None
         self._next_count = begin
         self.missing: list[str] = []
 
@@ -318,10 +319,13 @@ class CrossingControl:
         return "G"
 
     def _from_trains(self, x: Crossing, states: Mapping[str, str], t: float) -> str | None:
-        """``G``, ``y`` or ``r`` from the kernel's trains, None when it knows none of the crossing's ids."""
-        known = [states[i] for i in x.ids if i in states]
-        if not known:
+        """``G``, ``y`` or ``r`` from the kernel's trains; None unless it knows all the crossing's ids.
+
+        A place where the kernel knows only some of its railway lines keeps the timetable for all of them.
+        """
+        if not x.ids or any(i not in states for i in x.ids):
             return None
+        known = [states[i] for i in x.ids]
         if not x.from_trains:
             # From now on the kernel's trains close it: the timetable's closures no longer count.
             x.from_trains = True
@@ -348,6 +352,7 @@ class CrossingControl:
         if count:
             self._next_count += QUEUE_EVERY_S
             count = self.report_from <= t < self.report_to
+        self._last_t = t
         states = self.live() if self.live is not None else None
         for x in self.crossings:
             s = self._from_trains(x, states, t) if states is not None else None
@@ -358,9 +363,12 @@ class CrossingControl:
                     if x.closed_since is not None:
                         self._count(x, x.closed_since, t)
                         x.closed_since = None
+                    # A timetable closure already under way is left out: the light would turn red at once,
+                    # without the warning.
+                    x.closures = [(c0, c1) for c0, c1 in x.closures if c0 >= t]
+                    self._next[x.tl] = 0
                     for c0, c1 in x.closures:
-                        if c1 > t:
-                            self._count(x, max(c0, t), c1)
+                        self._count(x, c0, c1)
                 s = self.signal(x, t)
             if self._state.get(x.tl) != s:
                 self._state[x.tl] = s
@@ -373,7 +381,8 @@ class CrossingControl:
         out = []
         for x in self.crossings:
             if x.closed_since is not None:
-                self._count(x, x.closed_since, self.end)
+                # Still closed when the run ended: up to its last step.
+                self._count(x, x.closed_since, self._last_t if self._last_t is not None else self.end)
                 x.closed_since = None
             lost, lines = lost_by_tl.get(x.tl, (0.0, []))
             out.append(
