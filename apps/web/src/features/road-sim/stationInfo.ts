@@ -129,8 +129,8 @@ function callingAt(r: Replay, stationId: string): { v: Replay["vehicles"][number
  * within the replay leaves at its planned departure plus the vehicle's delay now (`estimated`); calls it passed
  * without a recorded stop are left out, and so are those it has not reached once its track has ended (or when
  * it never left), as it will not get there. The destination is the last stop of a network trip through this
- * stop and the next (`destinations`) that the vehicle itself calls at before its trip ends (lines sharing stops
- * have several), else the stop where the replay's trip ends. Empty in a replay without stop references. A stop
+ * stop and the next (`destinations`) that the vehicle itself calls at before its trip ends, the one it reaches last
+ * (lines sharing stops and short turns give several), else the stop where the replay's trip ends. Empty in a replay without stop references. A stop
  * is named as the replay names it, else as the network does.
  */
 export function stationDepartures(
@@ -165,14 +165,19 @@ export function stationDepartures(
       const next = calls[i + 1];
       const nextStop = next?.stop != null ? stops[next.stop] : undefined;
       const end = tripEnd(calls, i);
-      const ahead = new Set(
-        calls
-          .slice(i + 1, end < 0 ? undefined : end + 1)
-          .flatMap((x) => (x.stop !== null ? [stops[x.stop]!.id] : [])),
-      );
-      const via = nextStop
-        ? destinations.get(pair(stop.id, nextStop.id))?.find((x) => ahead.has(x.id))
-        : undefined;
+      // Where each stop ahead is reached last before the trip ends: of the network's destinations the vehicle
+      // calls at, the one it reaches last (a full trip, not the short turn sharing its first stops).
+      const ahead = new Map<string, number>();
+      const last = end < 0 ? calls.length - 1 : end;
+      for (let j = i + 1; j <= last; j++) {
+        const x = calls[j]!.stop;
+        if (x !== null) ahead.set(stops[x]!.id, j);
+      }
+      let via: { id: string; name: string } | undefined;
+      for (const x of (nextStop && destinations.get(pair(stop.id, nextStop.id))) || []) {
+        const at = ahead.get(x.id);
+        if (at !== undefined && (via === undefined || at > ahead.get(via.id)!)) via = x;
+      }
       const endCall = end >= 0 ? calls[end]! : undefined;
       const endStop = endCall?.stop != null ? stops[endCall.stop] : undefined;
       out.push({

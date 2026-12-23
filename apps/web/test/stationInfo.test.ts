@@ -216,6 +216,14 @@ describe("the next departures from a station", () => {
       frequency_patterns: [],
     });
     expect(stationDepartures(r, "a", T7 - M, net).map((x) => x.destination)).toEqual(["D"]);
+    // A short turn A→B listed before the full trip A→B→D: the full-trip vehicle goes on to D.
+    const short = destinationsOf({
+      ...TIMETABLE,
+      stops: ["A", "B", "D"].map((id) => ({ stop_id: id, stop_name: id, stop_lat: 0, stop_lon: 0 })),
+      trips: [tt("short", ["A", "B"]), tt("full", ["A", "B", "D"])],
+      frequency_patterns: [],
+    });
+    expect(stationDepartures(r, "a", T7 - M, short).map((x) => x.destination)).toEqual(["D"]);
   });
 
   it("leaves out calls a vehicle will not reach once its track has ended, or when it never left", () => {
