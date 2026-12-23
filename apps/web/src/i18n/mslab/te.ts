@@ -15,6 +15,8 @@ export const mslabTe = {
   "static.empty":
     "ఈ సైట్‌లో ఇంకా ప్రాజెక్టులు లేవు. .mslab ఫైళ్లను projects ఫోల్డర్‌లో ఉంచి tools/add-projects.mjs ను నడపండి.",
   "mslab.save": "ఫైల్ సేవ్ చేయండి",
+  "mslab.saving": "ఫైల్ సేవ్ అవుతోంది…",
+  "mslab.saveFailed": "సేవ్ కాలేదు: {reason}",
   "savedFiles.title": "సేవ్ చేసిన ప్రాజెక్ట్ ఫైళ్లు",
   "savedFiles.intro":
     "సేవ్ చేసిన .mslab ఫైల్‌లో ఏమి ఉండాలో ఎంచుకోండి. ఫైల్ నుండి తెరిచిన ప్రాజెక్ట్ ఈ డేటాను వెంటనే ఉపయోగిస్తుంది. పరిమాణాలు ఫైల్ కుదింపుకు ముందువి.",

@@ -15,6 +15,8 @@ export const mslabVi = {
   "static.empty":
     "Trang này chưa có dự án nào. Hãy đặt tệp .mslab vào thư mục projects rồi chạy tools/add-projects.mjs.",
   "mslab.save": "Lưu tệp",
+  "mslab.saving": "Đang lưu tệp…",
+  "mslab.saveFailed": "Không thể lưu: {reason}",
   "savedFiles.title": "Tệp dự án đã lưu",
   "savedFiles.intro":
     "Chọn những gì tệp .mslab đã lưu chứa. Dự án mở từ tệp sẽ dùng ngay dữ liệu này. Kích thước tính trước khi nén tệp.",

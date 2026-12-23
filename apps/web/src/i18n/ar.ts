@@ -329,7 +329,7 @@ export const ar: Messages = {
   "create.noArea":
     "لا توجد منطقة دراسة بعد. استورد الشوارع والسكان من OpenStreetMap أولًا لحساب المسارات وتقدير أعداد الركاب.",
   "create.setArea": "تحديد المنطقة في GIS",
-  "create.chooseFirst": "اختر خطًا على الشوارع أو خطًا سككيًا للبدء.",
+  "create.chooseFirst": "اختر ما تريد رسمه للبدء.",
   "create.readOnlyTitle": "عرض فقط",
   "create.readOnly": "يمكنك الاطلاع على هذا المشروع دون تغييره. اطلب من المالك صلاحية المحرّر.",
 

@@ -15,6 +15,8 @@ export const mslabBn = {
   "static.empty":
     "এই সাইটে এখনও কোনো প্রকল্প নেই। .mslab ফাইলগুলো projects ফোল্ডারে রাখুন এবং tools/add-projects.mjs চালান।",
   "mslab.save": "ফাইল সংরক্ষণ করুন",
+  "mslab.saving": "ফাইল সংরক্ষণ করা হচ্ছে…",
+  "mslab.saveFailed": "সংরক্ষিত হয়নি: {reason}",
   "savedFiles.title": "সংরক্ষিত প্রকল্প ফাইল",
   "savedFiles.intro":
     "একটি সংরক্ষিত .mslab ফাইলে কী থাকবে তা বেছে নিন। ফাইল থেকে খোলা প্রকল্প এই ডেটা সঙ্গে সঙ্গে ব্যবহার করে। আকারগুলো ফাইল সংকোচনের আগের।",

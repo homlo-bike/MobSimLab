@@ -15,6 +15,8 @@ export const mslabSw = {
   "static.empty":
     "Tovuti hii bado haina miradi. Weka faili za .mslab kwenye folda yake ya projects na uendeshe tools/add-projects.mjs.",
   "mslab.save": "Hifadhi faili",
+  "mslab.saving": "Inahifadhi faili…",
+  "mslab.saveFailed": "Haijahifadhiwa: {reason}",
   "savedFiles.title": "Faili za mradi zilizohifadhiwa",
   "savedFiles.intro":
     "Chagua kile faili ya .mslab iliyohifadhiwa itakachobeba. Mradi uliofunguliwa kutoka kwenye faili hutumia data hii mara moja. Ukubwa ni kabla ya faili kubanwa.",

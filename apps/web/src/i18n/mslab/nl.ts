@@ -15,6 +15,8 @@ export const mslabNl = {
   "static.empty":
     "Deze site heeft nog geen projecten. Zet .mslab-bestanden in de map projects en voer tools/add-projects.mjs uit.",
   "mslab.save": "Bestand opslaan",
+  "mslab.saving": "Bestand wordt opgeslagen…",
+  "mslab.saveFailed": "Niet opgeslagen: {reason}",
   "savedFiles.title": "Opgeslagen projectbestanden",
   "savedFiles.intro":
     "Kies wat een opgeslagen .mslab-bestand bevat. Een project dat uit het bestand wordt geopend, gebruikt deze gegevens meteen. Groottes zijn vóór compressie van het bestand.",

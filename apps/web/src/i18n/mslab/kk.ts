@@ -15,6 +15,8 @@ export const mslabKk = {
   "static.empty":
     "Бұл сайтта әзірге жоба жоқ. .mslab файлдарын projects қалтасына салып, tools/add-projects.mjs іске қосыңыз.",
   "mslab.save": "Файлды сақтау",
+  "mslab.saving": "Файл сақталуда…",
+  "mslab.saveFailed": "Сақталмады: {reason}",
   "savedFiles.title": "Сақталатын жоба файлдары",
   "savedFiles.intro":
     "Сақталған .mslab файлында не болатынын таңдаңыз. Файлдан ашылған жоба бұл деректерді бірден пайдаланады. Өлшемдер файл сығылғанға дейінгі.",

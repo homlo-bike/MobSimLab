@@ -15,6 +15,8 @@ export const mslabYo = {
   "static.empty":
     "Kò sí iṣẹ́ àkànṣe kankan lórí ojú-òpó yìí síbẹ̀. Fi àwọn fáìlì .mslab sínú fódà projects rẹ̀ kí o sì ṣiṣẹ́ tools/add-projects.mjs.",
   "mslab.save": "Fi fáìlì pamọ́",
+  "mslab.saving": "Ó ń fi fáìlì pamọ́…",
+  "mslab.saveFailed": "A kò tọ́jú: {reason}",
   "savedFiles.title": "Àwọn fáìlì iṣẹ́ àkànṣe tí a fipamọ́",
   "savedFiles.intro":
     "Yan ohun tí fáìlì .mslab tí a fipamọ́ yóò ní. Iṣẹ́ àkànṣe tí a ṣí láti inú fáìlì máa ń lo dátà yìí lẹ́sẹ̀kẹsẹ̀. Ìwọ̀n jẹ́ ṣáájú kí a tó fún fáìlì pọ̀.",

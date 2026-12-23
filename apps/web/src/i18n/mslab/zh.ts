@@ -12,6 +12,8 @@ export const mslabZh = {
   "mslab.map": "包含静态查看器的地图数据：项目区域的街道、建筑、人口和国家数据（文件更大；可能需要几分钟）",
   "static.empty": "此站点还没有项目。请将 .mslab 文件放入 projects 文件夹，然后运行 tools/add-projects.mjs。",
   "mslab.save": "保存文件",
+  "mslab.saving": "正在保存文件…",
+  "mslab.saveFailed": "未保存：{reason}",
   "savedFiles.title": "保存的项目文件",
   "savedFiles.intro":
     "选择保存的 .mslab 文件包含哪些内容。从文件打开的项目会立即使用这些数据。大小为文件压缩前的大小。",

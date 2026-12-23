@@ -337,7 +337,7 @@ export const ha: Messages = {
   "create.noArea":
     "Babu yankin nazari tukuna. Shigo da tituna da yawan jama'a daga OpenStreetMap da farko don tsara hanyoyi da ƙididdigar fasinjoji.",
   "create.setArea": "Saita yanki a GIS",
-  "create.chooseFirst": "Zaɓi hanyar titi ko hanyar dogo don farawa.",
+  "create.chooseFirst": "Zaɓi abin da za ka zana don farawa.",
   "create.readOnlyTitle": "Kallo kawai",
   "create.readOnly":
     "Za ka iya kallon wannan aikin amma ba za ka iya canza shi ba. Nemi damar Mai gyara daga mamallaki.",

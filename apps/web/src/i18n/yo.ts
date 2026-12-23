@@ -335,7 +335,7 @@ export const yo: Messages = {
   "create.noArea":
     "Kò tíì sí agbègbè ìwádìí. Kọ́kọ́ gbé àwọn òpópónà àti iye ènìyàn wọlé láti OpenStreetMap fún ìṣètò ọ̀nà àti ìṣirò èrò.",
   "create.setArea": "Ṣètò agbègbè nínú GIS",
-  "create.chooseFirst": "Yan ọ̀nà òpópónà tàbí ọ̀nà ojú irin láti bẹ̀rẹ̀.",
+  "create.chooseFirst": "Yan ohun tí o fẹ́ yà láti bẹ̀rẹ̀.",
   "create.readOnlyTitle": "Wíwò nìkan",
   "create.readOnly": "O lè wo iṣẹ́ àkànṣe yìí ṣùgbọ́n o kò lè yí i padà. Béèrè ààyè Olóòtú lọ́wọ́ olùní.",
 

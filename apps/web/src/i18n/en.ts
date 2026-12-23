@@ -330,7 +330,7 @@ export const en = {
   "create.noArea":
     "No study area yet. Import streets and population from OpenStreetMap first for routing and passenger estimates.",
   "create.setArea": "Set area in GIS",
-  "create.chooseFirst": "Choose a street route or a rail route to start.",
+  "create.chooseFirst": "Choose what to draw to start.",
   "create.readOnlyTitle": "View only",
   "create.readOnly": "You can look at this project but not change it. Ask the owner for Editor access.",
 
