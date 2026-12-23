@@ -97,7 +97,7 @@ Two layers:
 
 ### 3.5 Rate limiting and abuse controls
 
-- Per-IP and per-user token buckets in PostgreSQL (`iam.take_token`, an unlogged table, so limits hold across processes): auth endpoints 10/min per client address, writes 120/min per user (both configurable), imports 5/h, simulation runs per user configurable. Refusals return 429 with `Retry-After`. Behind a TLS proxy the operator sets `MOBSIMLAB_TRUSTED_PROXIES`; without it the TCP peer is the client address and `X-Forwarded-For` is ignored.
+- Per-IP and per-user token buckets in PostgreSQL (`iam.take_token`, an unlogged table, so limits hold across processes): auth endpoints 10/min per client address, writes 120/min per user (both configurable; POSTs that only read, the terrain heights, profiles and depths, have their own bucket of the same size, so a large railway's height requests do not use up the user's writes), imports 5/h, simulation runs per user configurable. Refusals return 429 with `Retry-After`. Behind a TLS proxy the operator sets `MOBSIMLAB_TRUSTED_PROXIES`; without it the TCP peer is the client address and `X-Forwarded-For` is ignored.
 - Resource quotas per project: max area for OSM import, max upload size, max concurrent runs, max run duration.
 
 ### 3.6 Secrets and credentials
@@ -128,7 +128,7 @@ Non-root user, read-only root filesystem, `cap_drop: ALL`, `no-new-privileges`, 
 
 ### 3.10 Privacy
 
-- Personal data stored: OIDC issuer/subject, email, display name, avatar URL, group claims, IP addresses in audit (hashed with a rotating salt after 30 days).
+- Personal data stored: OIDC issuer/subject, email, display name, avatar URL, group claims, IP addresses in audit (hashed with a rotating salt after 30 days). Browser warnings and errors in the logs carry the browser's user agent, viewport, pixel ratio, touch and device memory with the user ID, kept for the 30 days logs are kept, to tell which device a crash was on.
 - `PRIVACY.md` generated from a template describing this. User data export (JSON) and erasure (pseudonymise `created_by` to a tombstone ID while keeping audit integrity) available to admins.
 - No telemetry by default. No third-party scripts in the UI.
 

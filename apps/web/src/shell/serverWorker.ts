@@ -40,8 +40,27 @@ export interface WorkerLike {
 
 const log = getLogger("compute");
 
+/** Most engines the server runs at once for one page (the API's MAX_ENGINES, apps/api/src/compute). */
+export const MAX_PAGE_ENGINES = 8;
+
+/** How long an engine waits for one of the page's slots before it fails as the server would have. */
+export const SLOT_WAIT_MS = 2 * 60 * 1000;
+
 let socket: Socket | null = null;
+/** Engines that asked for a thread on the server and have not ended. */
 const open = new Map<string, ServerWorker>();
+/**
+ * Engines waiting for one of the page's slots, oldest first. The server refuses a ninth engine for a page
+ * ("at most 8 calculations can run at once for one page"), and the Simulator page asked for more than that at
+ * once (phone crash, 23 Dec 2026: 31 unhandled refusals in an hour): an engine past the limit now waits here
+ * until one ends, instead of failing.
+ */
+const waiting: ServerWorker[] = [];
+
+/** Purpose: start the waiting engines that have a slot now. */
+function startWaiting(): void {
+  while (waiting.length && open.size < MAX_PAGE_ENGINES) waiting.shift()?.start();
+}
 
 /** Purpose: the page's connection to the server's engines, made on first use. */
 function connection(): Socket {
@@ -50,6 +69,7 @@ function connection(): Socket {
   s.on("msg", (m: { id: string; data: unknown }) => open.get(m.id)?.receive(decodeMessage(m.data)));
   s.on("fail", (m: { id: string; message: string }) => open.get(m.id)?.fail(m.message));
   // The server's threads end with the connection: every engine under way stops.
+  // Engines that were waiting for a slot had no thread there; those that start now are sent once it is back.
   s.on("disconnect", () => {
     for (const w of [...open.values()]) w.fail("the connection to the server was lost");
   });
@@ -64,29 +84,71 @@ function connection(): Socket {
 let counter = 0;
 
 /** An engine on the server, used like a Web Worker. */
-class ServerWorker implements WorkerLike {
+export class ServerWorker implements WorkerLike {
   onmessage: ((e: MessageEvent) => void) | null = null;
   onerror: ((e: ErrorEvent) => void) | null = null;
   private readonly id = `${Date.now().toString(36)}-${(counter++).toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   private ended = false;
+  private started = false;
+  /** Messages posted while the engine waits for a slot, sent in order once it starts. */
+  private held: unknown[] = [];
+  private waitTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly socket = connection();
 
-  constructor(worker: ComputeWorkerName) {
+  constructor(private readonly worker: ComputeWorkerName) {
+    if (open.size < MAX_PAGE_ENGINES && !waiting.length) this.start();
+    else {
+      waiting.push(this);
+      this.waitTimer = setTimeout(
+        () => this.fail(`at most ${MAX_PAGE_ENGINES} calculations can run at once for one page`),
+        SLOT_WAIT_MS,
+      );
+      log.debug(
+        { worker, channel: this.id, waiting: waiting.length },
+        "engine waits for a free slot of the page",
+      );
+    }
+  }
+
+  /** Purpose: ask the server for the engine's thread, and send what was posted while it waited. */
+  start(): void {
+    if (this.ended || this.started) return;
+    this.started = true;
+    if (this.waitTimer) clearTimeout(this.waitTimer);
+    this.waitTimer = null;
     open.set(this.id, this);
-    this.socket.emit("open", { id: this.id, worker });
-    log.debug({ worker, channel: this.id }, "engine started on the server");
+    this.socket.emit("open", { id: this.id, worker: this.worker });
+    log.debug({ worker: this.worker, channel: this.id }, "engine started on the server");
+    for (const data of this.held.splice(0)) this.send(data);
+  }
+
+  private send(data: unknown): void {
+    this.socket.emit("msg", { id: this.id, data: encodeMessage(data) });
   }
 
   postMessage(data: unknown): void {
     if (this.ended) return;
-    this.socket.emit("msg", { id: this.id, data: encodeMessage(data) });
+    if (this.started) this.send(data);
+    else this.held.push(data);
   }
 
   terminate(): void {
     if (this.ended) return;
+    const started = this.started;
+    this.release();
+    if (started) this.socket.emit("close", { id: this.id });
+    startWaiting();
+  }
+
+  /** Purpose: end the engine on the page's side: out of the slots or out of the queue. */
+  private release(): void {
     this.ended = true;
+    this.held = [];
+    if (this.waitTimer) clearTimeout(this.waitTimer);
+    this.waitTimer = null;
     open.delete(this.id);
-    this.socket.emit("close", { id: this.id });
+    const k = waiting.indexOf(this);
+    if (k >= 0) waiting.splice(k, 1);
   }
 
   /** Purpose: hand a message of the engine to the page. */
@@ -97,10 +159,10 @@ class ServerWorker implements WorkerLike {
   /** Purpose: say that the engine stopped, as a Web Worker's error does. */
   fail(message: string): void {
     if (this.ended) return;
-    this.ended = true;
-    open.delete(this.id);
+    this.release();
     log.warn({ channel: this.id, error: message }, "engine on the server stopped");
     this.onerror?.({ message } as ErrorEvent);
+    startWaiting();
   }
 }
 

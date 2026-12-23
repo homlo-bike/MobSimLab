@@ -177,6 +177,25 @@ describe("an engine in a worker", () => {
     await expect(two.buildPins("doc")).rejects.toThrow(/whole views/);
   });
 
+  it("leaves no unhandled rejection when a setting before a light build fails (phone crash, 23 Dec 2026)", async () => {
+    const refused = new Error("at most 8 calculations can run at once for one page");
+    const c = new CachedDesignerAway(async (call) => {
+      if (call.method === "set_values") throw refused;
+      return "{}";
+    });
+    c.change("values\u0000{}", { method: "set_values", args: ["{}"] });
+    const unhandled: unknown[] = [];
+    const seen = (e: unknown) => unhandled.push(e);
+    process.on("unhandledRejection", seen);
+    try {
+      await expect(c.buildLayers("doc", "[]")).rejects.toBe(refused);
+      await new Promise((r) => setTimeout(r, 0));
+      expect(unhandled).toEqual([]);
+    } finally {
+      process.off("unhandledRejection", seen);
+    }
+  });
+
   it("tells an engine started again the tiles and the build before the next call (B108)", async () => {
     const one = away();
     const two = away();
