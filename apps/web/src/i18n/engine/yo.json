@@ -689,5 +689,7 @@
   "api.tokens.not_found": "kò sí àmì API bẹ́ẹ̀",
   "api.projects.version_not_kept": "a kò tọ́jú ẹ̀yà yẹn mọ́",
   "api.projects.version_cannot_open": "ìṣàfilọ́lẹ̀ kò lè ṣí ẹ̀yà yìí mọ́",
-  "api.projects.version_preview_railway_only": "àwọn ẹ̀yà ọ̀nà ọkọ̀ ojú irin nìkan ni a lè wò lórí máàpù"
+  "api.projects.version_preview_railway_only": "àwọn ẹ̀yà ọ̀nà ọkọ̀ ojú irin nìkan ni a lè wò lórí máàpù",
+  "api.simulation.no_such_scenario": "iṣẹ́ náà kò ní irú ìṣẹ̀lẹ̀ bẹ́ẹ̀",
+  "api.comments.no_such_run": "iṣẹ́ náà kò ní irú ìṣiṣẹ́ àfarawé bẹ́ẹ̀"
 }
