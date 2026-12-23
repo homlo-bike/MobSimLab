@@ -78,10 +78,10 @@ stadler-variobahn-london-tramlink: {url: "https://en.wikipedia.org/wiki/Stadler_
 
 # light rail
 crrc-tangshan-porto-ct: {url: "https://en.wikipedia.org/wiki/Porto_Metro", scope: fleet, checked_via: source}
-siemens-s70-twin-cities-3car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s70-ultra-short-salt-lake-city-2car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s700-minneapolis-4car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
-siemens-s700-san-diego-3car: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s70-twin-cities: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s70-ultra-short-salt-lake-city: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s700-minneapolis: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
+siemens-s700-san-diego: {url: "https://en.wikipedia.org/wiki/Siemens_S700_and_S70", scope: family, checked_via: search}
 stadler-citylink-avg: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-rsb-neckar-alb: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}
 stadler-citylink-saarbahn: {url: "https://en.wikipedia.org/wiki/Stadler_Citylink", scope: family, checked_via: search}

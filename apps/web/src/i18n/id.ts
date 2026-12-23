@@ -294,6 +294,9 @@ export const id: Messages = {
   "session.staleToken":
     "Perubahan Anda tidak lagi disimpan karena server dimulai ulang saat halaman ini terbuka. Muat ulang halaman untuk melanjutkan.",
   "session.reload": "Muat ulang halaman",
+  "update.ready":
+    "MobSimLab diperbarui saat halaman ini terbuka. Muat ulang halaman untuk memakai versi baru.",
+  "update.later": "Nanti",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} menyimpan saat Anda mengubah {drawing}. Mana yang ingin disimpan?",
   "save.someone": "Orang lain",

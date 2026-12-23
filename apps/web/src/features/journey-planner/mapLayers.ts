@@ -1,5 +1,6 @@
 import { STOP_RULES } from "../../map/stopRules";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import { NO_RIDE_SOURCES, ridePath, type RideSources } from "./rides";
 import type { Journey, Leg, LonLat, Timetable } from "./types";
 
 type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: object };
@@ -19,33 +20,58 @@ const LAYERS = [
   "jp-journey",
 ];
 
-/** Purpose: every pattern as a straight-segment line in its route colour (no shapes in the contract yet). */
-export function networkToGeoJson(tt: Timetable): FeatureCollection {
-  const stops = new Map(tt.stops.map((s) => [s.stop_id, [s.stop_lon, s.stop_lat]]));
+/**
+ * Purpose: every pattern as a line in its route colour, each stretch between two stops along the street line,
+ * the railway's tracks or the ferry's legs where `sources` knows the way, else straight (imported feeds).
+ */
+export function networkToGeoJson(tt: Timetable, sources: RideSources = NO_RIDE_SOURCES): FeatureCollection {
+  const stops = new Map(tt.stops.map((s) => [s.stop_id, s]));
   const colour = new Map(tt.routes.map((r) => [r.route_id, `#${r.route_color ?? "475569"}`]));
   const seen = new Set<string>();
   const features: Feature[] = [];
-  for (const p of tt.frequency_patterns) {
-    const coords = p.stops.map((s) => stops.get(s.stop_id)).filter((c) => c !== undefined);
-    const key = `${p.route_id}:${[...p.stops.map((s) => s.stop_id)].sort().join(",")}`;
-    if (seen.has(key) || coords.length < 2) continue;
+  // Each stretch is worked out once: the railway's lines share their stretches, and a national network has
+  // hundreds of patterns over the same tracks (a path along the tracks searches the whole track graph).
+  const stretches = new Map<string, LonLat[] | null>();
+  const add = (routeId: string, ids: readonly string[], key: string) => {
+    const known = ids.flatMap((id) => {
+      const s = stops.get(id);
+      return s ? [s] : [];
+    });
+    if (seen.has(key) || known.length < 2) return;
     seen.add(key);
+    const coords: LonLat[] = [[known[0]!.stop_lon, known[0]!.stop_lat]];
+    for (let k = 1; k < known.length; k++) {
+      const [a, b] = [known[k - 1]!, known[k]!];
+      const place = (s: typeof a) => ({
+        name: s.stop_name,
+        stop_id: s.stop_id,
+        lon: s.stop_lon,
+        lat: s.stop_lat,
+      });
+      const along = routeId.startsWith("lines:")
+        ? `lines|${a.stop_lon},${a.stop_lat}|${b.stop_lon},${b.stop_lat}`
+        : `${routeId}|${a.stop_id}|${b.stop_id}`;
+      let path = stretches.get(along);
+      if (path === undefined) {
+        path = ridePath({ route_id: routeId, from: place(a), to: place(b) }, sources);
+        stretches.set(along, path);
+      }
+      if (path && path.length >= 2) coords.push(...path.slice(1));
+      else coords.push([b.stop_lon, b.stop_lat]);
+    }
     features.push({
       type: "Feature",
-      properties: { color: colour.get(p.route_id) ?? "#475569" },
+      properties: { color: colour.get(routeId) ?? "#475569" },
       geometry: { type: "LineString", coordinates: coords },
     });
+  };
+  for (const p of tt.frequency_patterns) {
+    const ids = p.stops.map((s) => s.stop_id);
+    add(p.route_id, ids, `${p.route_id}:${[...ids].sort().join(",")}`);
   }
   for (const t of tt.trips) {
-    const coords = t.stop_times.map((s) => stops.get(s.stop_id)).filter((c) => c !== undefined);
-    const key = `${t.route_id}:${t.stop_times.map((s) => s.stop_id).join(",")}`;
-    if (seen.has(key) || coords.length < 2) continue;
-    seen.add(key);
-    features.push({
-      type: "Feature",
-      properties: { color: colour.get(t.route_id) ?? "#475569" },
-      geometry: { type: "LineString", coordinates: coords },
-    });
+    const ids = t.stop_times.map((s) => s.stop_id);
+    add(t.route_id, ids, `${t.route_id}:${ids.join(",")}`);
   }
   return { type: "FeatureCollection", features };
 }
@@ -170,8 +196,8 @@ export function removeLayers(map: MapLibreMap): void {
   for (const id of SOURCES) if (map.getSource?.(id)) map.removeSource(id);
 }
 
-export function drawNetwork(map: MapLibreMap, tt: Timetable): void {
-  (map.getSource("jp-network") as GeoJSONSource | undefined)?.setData(networkToGeoJson(tt) as never);
+export function drawNetwork(map: MapLibreMap, tt: Timetable, sources: RideSources = NO_RIDE_SOURCES): void {
+  (map.getSource("jp-network") as GeoJSONSource | undefined)?.setData(networkToGeoJson(tt, sources) as never);
   (map.getSource("jp-stops") as GeoJSONSource | undefined)?.setData(stopsToGeoJson(tt) as never);
 }
 

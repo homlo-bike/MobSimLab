@@ -1219,6 +1219,8 @@ export const editorsUz = {
   "schematic.row.level": "Sathi",
   "schematic.row.elevationLoading": "Yer balandliklari yuklanmoqda…",
   "schematic.row.elevationNone": "Bu yerda yer balandliklari mavjud emas.",
+  "schematic.row.elevationWater":
+    "Liniya butun yo‘l bo‘ylab suv ustidan o‘tadi, shuning uchun ko‘rsatiladigan yer yo‘q.",
   "schematic.timeNote":
     "Liniya ustidagi daqiqalar: bekatlar orasidagi taxminiy yurish vaqti, to‘xtash vaqtisiz.",
   "schematic.openStrip": "{line} liniya sxemasini ochish",

@@ -1204,6 +1204,7 @@ export const editorsTe = {
   "schematic.row.level": "స్థాయి",
   "schematic.row.elevationLoading": "నేల ఎత్తులు లోడ్ అవుతున్నాయి…",
   "schematic.row.elevationNone": "ఇక్కడ నేల ఎత్తులు అందుబాటులో లేవు.",
+  "schematic.row.elevationWater": "ఈ లైన్ మొత్తం దారి నీటిపైనే నడుస్తుంది, కాబట్టి చూపడానికి నేల లేదు.",
   "schematic.timeNote": "లైన్ పై నిమిషాలు: ఆగే సమయం లేకుండా స్టాప్‌ల మధ్య అంచనా ప్రయాణ సమయం.",
   "schematic.openStrip": "{line} స్ట్రిప్ మ్యాప్ తెరవండి",
   "schematic.popup.stops": "స్టాప్‌లు",

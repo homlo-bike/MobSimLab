@@ -496,6 +496,69 @@ fn external_distance(r: f64, ls: f64, d: f64) -> f64 {
         .fold(f64::INFINITY, f64::min)
 }
 
+/// Purpose: the straight leads out of the start anchor and into the end anchor, m, as asked (`start`, `end`)
+/// but no longer than the room ahead of them. A lead that reached past the point it leads to sent the
+/// track out beyond that point and back to it, drawn stretched far out of a station or a turnout, with its
+/// lead grip out there too (Homlo, 22 Dec 2026): a lead dragged too long, a point moved close to the
+/// station, or the design's shortest lead on a short track. Such a lead stops a metre short of the point;
+/// two leads with no point between them are shortened alike until neither reaches past the other (pure).
+fn straight_leads(
+    t: &Track,
+    a: &ResolvedAnchor,
+    e: Option<&ResolvedAnchor>,
+    start: f64,
+    end: f64,
+) -> (f64, f64) {
+    // How far ahead of an anchor, along its lead, a point lies (None without a lead there).
+    let ahead = |r: &ResolvedAnchor, q: P2| r.dir.map(|d| q.sub(r.p).dot(d));
+    let first = t.points.first().map(|q| P2::new(q.x, q.y));
+    let last = t.points.last().map(|q| P2::new(q.x, q.y));
+    // Room short of the point ahead: the lead stops a metre before it.
+    let cap = |lead: f64, room: Option<f64>| match room {
+        Some(room) if room > 2.0 && lead > room - 1.0 => room - 1.0,
+        _ => lead,
+    };
+    match (first, last) {
+        (Some(f), Some(l)) => (
+            cap(start, ahead(a, f)),
+            e.map_or(end, |e| cap(end, ahead(e, l))),
+        ),
+        _ => {
+            let Some(e) = e else {
+                return (start, end);
+            };
+            match (a.dir, e.dir) {
+                (Some(da), Some(de)) if ahead(a, e.p) > Some(2.0) && ahead(e, a.p) > Some(2.0) => {
+                    // Each lead's far point stays at least a metre ahead of the other's, seen from its own
+                    // anchor: both shortened by the same share until they do.
+                    let fits = |f: f64| {
+                        let ls = a.p.add(da.mul(start * f));
+                        let le = e.p.add(de.mul(end * f));
+                        le.sub(ls).dot(da) >= 1.0 && ls.sub(le).dot(de) >= 1.0
+                    };
+                    if fits(1.0) {
+                        return (start, end);
+                    }
+                    let (mut lo, mut hi) = (0.0, 1.0);
+                    for _ in 0..40 {
+                        let m = (lo + hi) / 2.0;
+                        if fits(m) {
+                            lo = m;
+                        } else {
+                            hi = m;
+                        }
+                    }
+                    ((start * lo).max(1.0), (end * lo).max(1.0))
+                }
+                _ => (
+                    cap(start, ahead(a, e.p)),
+                    cap(end, e.dir.and(ahead(e, a.p))),
+                ),
+            }
+        }
+    }
+}
+
 /// Purpose: fit the alignment and derive its tracks, levels and ramps.
 /// Output: the geometry with the fitting's own findings (radius, sharp turns, ramps).
 pub fn fit(inp: &FitInput) -> TrackGeo {
@@ -586,6 +649,13 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         }),
         (e, _) => e,
     };
+    let (lead_start, lead_end) = straight_leads(
+        t,
+        &a,
+        e_anchor.as_ref(),
+        (t.lead_start_m - ease_start_len).max(1.0),
+        (t.lead_end_m - ease_end_len).max(1.0),
+    );
     let mut verts = Vec::new();
     let mut radii: Vec<Option<f64>> = Vec::new();
     let mut kinds = Vec::new();
@@ -607,7 +677,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     );
     if let Some(d) = a.dir {
         push(
-            a.p.add(d.mul((t.lead_start_m - ease_start_len).max(1.0))),
+            a.p.add(d.mul(lead_start)),
             t.radius_start_m,
             VertexKind::LeadStart,
             first_level,
@@ -626,7 +696,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     if let Some(e) = e_anchor {
         if let Some(d) = e.dir {
             push(
-                e.p.add(d.mul((t.lead_end_m - ease_end_len).max(1.0))),
+                e.p.add(d.mul(lead_end)),
                 t.radius_end_m,
                 VertexKind::LeadEnd,
                 last_level,
@@ -1259,6 +1329,122 @@ mod tests {
             keep_clear: &[],
             street_half_width: &[],
         })
+    }
+
+    fn anchored(x: f64, y: f64, dx: f64, dy: f64) -> ResolvedAnchor {
+        ResolvedAnchor {
+            dir: Some(P2::new(dx, dy)),
+            ..free(x, y)
+        }
+    }
+
+    fn fit_anchored(t: &Track, start: ResolvedAnchor, end: Option<ResolvedAnchor>) -> TrackGeo {
+        fit(&FitInput {
+            track: t,
+            start,
+            end,
+            params: defaults().mode(RailMode::Metro),
+            storage_radius: 190.0,
+            embedded: false,
+            keep_clear: &[],
+            street_half_width: &[],
+        })
+    }
+
+    fn pi(x: f64, y: f64) -> Pi {
+        Pi {
+            x,
+            y,
+            radius_m: None,
+            transition_m: None,
+            level: None,
+        }
+    }
+
+    #[test]
+    fn a_lead_past_the_next_point_stops_short_of_it() {
+        // Out of a station heading east, the first point 60 m ahead and off to the north: a 200 m lead used to
+        // run the track 140 m past the point and back to it (Homlo, 22 Dec 2026).
+        let mut t = track(vec![pi(60.0, 300.0)], 1);
+        t.lead_start_m = 200.0;
+        let g = fit_anchored(&t, anchored(0.0, 0.0, 1.0, 0.0), Some(free(60.0, 900.0)));
+        let lead = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        assert!((g.verts[lead].x - 59.0).abs() < 1e-9, "{:?}", g.verts[lead]);
+        assert!(
+            g.centre.iter().all(|q| q.p.x < 60.5),
+            "the track runs past the point"
+        );
+        assert!(g.length < 1000.0, "{}", g.length);
+    }
+
+    #[test]
+    fn a_lead_short_of_the_next_point_is_kept() {
+        let mut t = track(vec![pi(300.0, 300.0)], 1);
+        t.lead_start_m = 120.0;
+        let g = fit_anchored(&t, anchored(0.0, 0.0, 1.0, 0.0), Some(free(300.0, 900.0)));
+        let lead = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        assert!((g.verts[lead].x - 120.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn leads_facing_each_other_do_not_cross() {
+        // Two turnouts 40 m apart along one line, both leads 80 m: they crossed and the track went out and back.
+        let mut t = track(vec![], 1);
+        t.lead_start_m = 80.0;
+        t.lead_end_m = 80.0;
+        let g = fit_anchored(
+            &t,
+            anchored(0.0, 0.0, 1.0, 0.0),
+            Some(anchored(40.0, 4.0, -1.0, 0.0)),
+        );
+        let s = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        let e = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadEnd)
+            .unwrap();
+        assert!(
+            g.verts[e].x - g.verts[s].x >= 1.0 - 1e-6,
+            "{:?} {:?}",
+            g.verts[s],
+            g.verts[e]
+        );
+        assert!(g.length < 60.0, "{}", g.length);
+    }
+
+    #[test]
+    fn leads_of_an_s_bend_that_fit_are_kept() {
+        // Offset anchors whose leads do not reach past each other keep them (Syria, track 1082).
+        let mut t = track(vec![], 2);
+        t.lead_start_m = 128.0;
+        t.lead_end_m = 128.0;
+        let d = P2::new(0.77, 0.64).unit();
+        let g = fit_anchored(
+            &t,
+            anchored(0.0, 0.0, d.x, d.y),
+            Some({
+                let e = P2::new(-0.74, -0.67).unit();
+                anchored(317.0, 275.0, e.x, e.y)
+            }),
+        );
+        let s = g
+            .kinds
+            .iter()
+            .position(|k| *k == VertexKind::LeadStart)
+            .unwrap();
+        assert!((g.verts[s].dist(P2::new(0.0, 0.0)) - 128.0).abs() < 1e-6);
     }
 
     #[test]

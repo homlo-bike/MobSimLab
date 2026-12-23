@@ -63,6 +63,27 @@
   checked_via: search-snippet
   kind: primary
   note: Floor height read from a search-result extract of the document, 2026-11-16.
+- id: alstom-irish-transport-minister-applauds-succes
+  title: Irish Transport Minister applauds successful tram extension programme
+  publisher: Alstom
+  url: https://www.alstom.com/press-releases-news/2008/6/Irish-Transport-Minister-applauds-successful-tram-extension-programme-20080605
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: The added 10 m module is stated in a search-result extract, 2026-12-22; the module count is from Commons
+    photos (File:Citadis 401 LUAS red line n°4003.jpg, File:Luas tram 4008 at The Point.jpg).
+- id: alstom-transport-citadis-in-dublin
+  title: CITADIS in Dublin
+  publisher: Alstom Transport (2003 product sheet)
+  url: https://trampicturebook.de/tram/download/alstom/CITADIS_Dublin_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Bogie positions on the dimensioned side diagram of the 40 m version.
 - id: auto-che-com-yutong-zk6122h9-bus-240
   title: Yutong ZK6122H9 Bus (#240)
   publisher: Auto-Che.com (Chinese vehicle type-approval database)
@@ -95,6 +116,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: bombardier-transport-flexity-berlin-deutschland-data-sheet-10
+  title: FLEXITY Berlin, Deutschland (data sheet 10332/LRV/09-2008/de)
+  publisher: Bombardier Transportation
+  url: https://trampicturebook.de/tram/download/bombadier/Flexity-Berlin.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Read from the dimensioned side and plan views on page 2, 2026-12-22.
 - id: brit-brief-china-s-300k-electric-bus-set-to-hit-uk
   title: China's £300k Electric Bus Set to Hit UK Roads Soon
   publisher: Brit Brief
@@ -1413,6 +1444,16 @@
   kind: primary
   date: '2016-05-25'
   note: Read from the document, 2026-12-22.
+- id: stadler-tailor-made-light-rail-vehicle-for-ssb-d
+  title: Tailor-made light rail vehicle for SSB (DT 8.16)
+  publisher: Stadler
+  url: https://a.storyblok.com/f/269997/x/3ea014bbd1/tailor-made-lrv-ssb-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Floor height on the data sheet's side elevation, as the side view is drawn.
 - id: stadler-tramlink-low-floor-light-rail-vehicle-ba
   title: TRAMLINK low floor light rail vehicle – Baselland Transport AG
   publisher: Stadler
@@ -2248,16 +2289,6 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
-- id: wp-ssb-dt-8
-  title: SSB DT 8
-  publisher: Wikipedia
-  url: https://en.wikipedia.org/wiki/SSB_DT_8
-  licence: CC BY-SA 4.0 (text); facts cited only
-  access: free
-  retrieved: '2026-11-16'
-  checked_via: search-snippet
-  kind: secondary
-  note: Floor height of the DT 8 family read from a search-result extract of the page, 2026-11-16.
 - id: wp-stadler-variobahn
   title: Stadler Variobahn
   publisher: Wikipedia

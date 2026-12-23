@@ -1255,6 +1255,7 @@ export const editorsUk = {
   "schematic.row.level": "Рівень",
   "schematic.row.elevationLoading": "Завантаження висот рельєфу…",
   "schematic.row.elevationNone": "Висоти рельєфу тут недоступні.",
+  "schematic.row.elevationWater": "Лінія на всьому шляху йде по воді, тому рельєф не показано.",
   "schematic.timeNote": "Хвилини над лінією: орієнтовний час руху між зупинками, без стоянки.",
   "schematic.openStrip": "Відкрити схему лінії {line}",
   "schematic.popup.stops": "Зупинки",

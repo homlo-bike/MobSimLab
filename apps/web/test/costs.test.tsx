@@ -483,6 +483,24 @@ describe("estimate", () => {
     expect(e.items.some((x) => x.category === "overheads")).toBe(true);
   });
 
+  it("buys a train shared with other lines once, with its own line, and rounds 20 × 1.15 to 23 (DAM-N3)", () => {
+    const vehicles = (r: LineReport, prefs: Record<string, number> = {}) =>
+      estimate({
+        railway: railway(),
+        view: railView(),
+        reports: { M1: r },
+        streetLines: [],
+        prefs,
+        prices: UNIT,
+      }).items.find((x) => x.category === "vehicles")!;
+    // 6 trains run M1's trips; 4 of them are M1's own, the other 2 belong to lines they run longer.
+    const shared = vehicles({ ...REPORT, trains: 6, fleet_trains: 4 });
+    const spare = libraryValue("mode.spare_share", "metro")[1];
+    expect(shared.quantity).toBe(Math.ceil(4 * (1 + spare) - 1e-9));
+    // 20 × (1 + 0.15) is 23.000000000000004 in floating point: still 23 trains, as in the Vehicle blocks table.
+    expect(vehicles({ ...REPORT, trains: 20 }, { "mode.spare_share.metro": 0.15 }).quantity).toBe(23);
+  });
+
   it("converts to the country's currency: PPP for construction, the exchange rate for vehicles", () => {
     const base = rail();
     const local = estimate({

@@ -162,6 +162,24 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/pesa_swing-120na-warsaw.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Single-ended, so drawn from the door side with the cab facing right. No maker elevation could be reached (PESA publishes none and its site is not reachable from here), so this is drawn from near side-on photos of 3136 (door side) and 3122 (other side), each rectified along its length with a one-dimensional perspective fit (end tips over 30.12 m, bellows centres shared by both photos, equal double-door widths, constant window height for the perspective), and checked against 3133; positions are good to about 0.3 m. Distinguishing features drawn: five sections, the three bogie sections (cab, middle, rear) each with a louvred wheel-arch fairing over its bogie and the two longer sections between them suspended; doors on this side only: a single door at the very rear and one behind the cab, two double doors on each suspended section; the Swing cab with a black lower front and bumper, a raked windscreen under a rounded roof cap and a cab side window between the cab door and the windscreen; the cab section's windows set lower than the others; low roof covers on the bogie sections and the pantograph, drawn folded, at the rear of the middle section and overhanging the joint to the fourth. No operator livery: the body takes the service line colour.",
+    "references": [
+      "https://transphoto.org/photo/1295004/",
+      "https://transphoto.org/photo/747886/",
+      "https://transphoto.org/photo/1050221/",
+      "https://transphoto.org/model/1648/"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
   "notes": "Five-section, 100 % low-floor Swing 120Na of the 2010 Warsaw order (180 + 6 Duo units). Length 30.12 m (Polish Wikipedia 120Na entry; same as the English infobox). Capacity 40 seated + 161 standing = 201 and power 4 × 105 kW are family figures from the English infobox that match this 30.12 m version; the Polish article lists 40 + 4 seats for the 120Na and no standing figure. Standing density, doors, weight and supply voltage not stated.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }
