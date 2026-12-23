@@ -39,8 +39,10 @@ describe("duplicating a project that outlasts the proxy", () => {
     expect(proxyGaveUp(err)).toBe(false);
   });
 
-  it("counts only a proxy's 502, 503 and 504 without a JSON answer", () => {
+  it("counts only a proxy's 504 without a JSON answer", () => {
     expect(proxyGaveUp(Object.assign(new Error("x"), { status: 504 }))).toBe(true);
+    // 502 and 503: the API was not reached, so no copy was started.
+    expect(proxyGaveUp(Object.assign(new Error("x"), { status: 502 }))).toBe(false);
     expect(proxyGaveUp(Object.assign(new Error("x"), { status: 500 }))).toBe(false);
     expect(proxyGaveUp(new Error("x"))).toBe(false);
   });
