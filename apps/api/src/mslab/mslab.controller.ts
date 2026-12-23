@@ -117,26 +117,51 @@ export class MslabController {
     const q = exportQuery.safeParse(query ?? {});
     const pid = uuid.safeParse(id);
     if (!q.success || !pid.success) throw new BadRequestException("not a valid request");
-    const saved = await this.mslab.export(
-      this.actor(req),
-      pid.data,
-      q.data.runs === "true",
-      q.data.map === "true",
-      q.data.results !== "false",
-      q.data.vehicles !== "false",
-      q.data.comments !== "false",
-      q.data.history !== "false",
-      {
-        facts: q.data.facts !== "false",
-        economy: q.data.economy !== "false",
-        otherFetched: q.data.otherFetched !== "false",
-        liveTiles: q.data.liveTiles !== "false",
-        elevation: q.data.elevation !== "false",
-        population: q.data.population !== "false",
-        uploads: q.data.uploads !== "false",
-        osm: q.data.osm !== "false",
-      },
-    );
+    // A caller that hangs up (a reverse proxy giving up after 90 s) stops the save; before, each retry left a full
+    // save running and its file behind in /tmp, which is memory in the container (Webtop, 2026-12-23).
+    const hungUp = new AbortController();
+    const onClose = () => {
+      if (!res.writableFinished) hungUp.abort();
+    };
+    res.on("close", onClose);
+    let saved: Awaited<ReturnType<MslabService["export"]>>;
+    try {
+      saved = await this.mslab.export(
+        this.actor(req),
+        pid.data,
+        q.data.runs === "true",
+        q.data.map === "true",
+        q.data.results !== "false",
+        q.data.vehicles !== "false",
+        q.data.comments !== "false",
+        q.data.history !== "false",
+        {
+          facts: q.data.facts !== "false",
+          economy: q.data.economy !== "false",
+          otherFetched: q.data.otherFetched !== "false",
+          liveTiles: q.data.liveTiles !== "false",
+          elevation: q.data.elevation !== "false",
+          population: q.data.population !== "false",
+          uploads: q.data.uploads !== "false",
+          osm: q.data.osm !== "false",
+        },
+        hungUp.signal,
+      );
+    } catch (e) {
+      res.off("close", onClose);
+      if (hungUp.signal.aborted) {
+        this.log.warn(`export of ${pid.data} stopped: the caller hung up`);
+        return;
+      }
+      throw e;
+    }
+    res.off("close", onClose);
+    if (hungUp.signal.aborted || res.destroyed) {
+      // Hung up as the file was finished: nobody will read it.
+      this.log.warn(`export of ${pid.data} not sent: the caller hung up`);
+      await saved.done();
+      return;
+    }
     const { fileName } = saved;
     res.setHeader("Content-Type", MSLAB_MEDIA_TYPE);
     res.setHeader("Content-Length", String(saved.bytes));

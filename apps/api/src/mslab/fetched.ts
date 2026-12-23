@@ -122,6 +122,20 @@ const factsFile = z.object({
 const LIVE_MAX_ENTRIES = 200_000;
 /** The most entries a live-fetched file may hold when read: files written before the split hold more. */
 const LIVE_READ_MAX_ENTRIES = 2_000_000;
+/** Rows of live-fetched copies read at a time for a file: at least, at most, and the bytes a read aims at. */
+const LIVE_PAGE_MIN_ROWS = 200;
+const LIVE_PAGE_MAX_ROWS = 20_000;
+const LIVE_PAGE_BYTES = 8 * 1024 * 1024;
+
+/**
+ * Purpose: how many rows of live-fetched copies to read next, so a read holds about LIVE_PAGE_BYTES.
+ * Inputs: the rows and bytes (keys and bodies) of the last read. Output: a row count within the bounds.
+ */
+export function livePageRows(rows: number, bytes: number): number {
+  const per = Math.max(1, bytes / Math.max(1, rows));
+  return Math.min(LIVE_PAGE_MAX_ROWS, Math.max(LIVE_PAGE_MIN_ROWS, Math.floor(LIVE_PAGE_BYTES / per)));
+}
+
 const liveFile = z.object({
   kind: z.enum(["osm", "height"]),
   entries: z
@@ -304,6 +318,7 @@ export class MslabFetchedService {
    * Inputs: the project, its area polygons (GLO-30 tiles outside the full-detail ones are saved at about 90 m),
    * which kinds to save, and `take`, which writes a kind's files when they still fit and says whether it did; a
    * kind that no longer fits is left out and named in the summary. The largest kind (the map extract) comes last.
+   * `signal` stops it between reads (the caller hung up).
    * Output: how many files were written and what they hold. Side effects: none of its own.
    */
   async files(
@@ -311,6 +326,7 @@ export class MslabFetchedService {
     polygons: readonly AreaPolygon[],
     choice: FetchedChoice,
     write: (part: [string, Buffer][]) => boolean,
+    signal?: AbortSignal,
   ): Promise<{ count: number; summary: FetchedSummary }> {
     let count = 0;
     const summary: FetchedSummary = {
@@ -356,7 +372,7 @@ export class MslabFetchedService {
 
     for (const kind of ["osm", "height"] as const) {
       if (!(kind === "osm" ? choice.liveTiles : choice.elevation)) continue;
-      const part = await this.liveFiles(projectId, kind);
+      const part = await this.liveFiles(projectId, kind, signal);
       if (
         part.count &&
         take(kind === "osm" ? "street tiles fetched live" : "heights fetched live", part.files)
@@ -364,6 +380,7 @@ export class MslabFetchedService {
         summary[kind === "osm" ? "liveTiles" : "liveHeights"] = part.count;
     }
 
+    signal?.throwIfAborted();
     if (choice.elevation || choice.uploads) {
       const part = await this.elevationFiles(projectId, polygons, choice);
       if (part.tiles && take("elevation", part.files)) {
@@ -372,12 +389,14 @@ export class MslabFetchedService {
       }
     }
 
+    signal?.throwIfAborted();
     if (choice.population || choice.uploads) {
       const part = await this.populationFiles(projectId, choice);
       if (part.layers.length && take("population layers", part.files)) summary.populationLayers = part.layers;
     }
 
     // Last, as it is the largest: the other kinds stay when it no longer fits.
+    signal?.throwIfAborted();
     if (choice.osm) {
       const part = await this.osmFiles(projectId);
       if (part && take("map extract", part.files)) {
@@ -424,6 +443,7 @@ export class MslabFetchedService {
   private async liveFiles(
     projectId: string,
     kind: LiveKind,
+    signal?: AbortSignal,
   ): Promise<{ files: [string, Buffer][]; count: number }> {
     const files: [string, Buffer][] = [];
     let entries: FetchedLiveFile["entries"] = [];
@@ -439,7 +459,12 @@ export class MslabFetchedService {
       bytes = 0;
     };
     let after = "";
+    // Rows per read: few for street tiles (kilobytes each), many for heights (a few bytes each). Read 200 at a
+    // time, the 2.9 million heights of the Syria Mobility Concept took 14,800 queries and the save over 90 s, so
+    // the Webtop's proxy hung up before the file was sent (2026-12-23). Sized from the last page's bytes.
+    let limit = LIVE_PAGE_MIN_ROWS;
     for (;;) {
+      signal?.throwIfAborted();
       const rows = await this.db
         .selectFrom("project.data_use as u")
         .innerJoin("geo.shared_data as s", "s.id", "u.shared_id")
@@ -448,10 +473,13 @@ export class MslabFetchedService {
         .where("u.kind", "=", kind)
         .where("u.key", ">", after)
         .orderBy("u.key")
-        .limit(200)
+        .limit(limit)
         .execute();
       if (!rows.length) break;
       after = rows[rows.length - 1]!.key;
+      let pageBytes = 0;
+      for (const r of rows) pageBytes += r.body.length + r.key.length;
+      limit = livePageRows(rows.length, pageBytes);
       for (const r of rows) {
         if (r.key.length > 250) continue;
         // At most LIVE_MAX_ENTRIES a file too: a project with many small height answers wrote one file of

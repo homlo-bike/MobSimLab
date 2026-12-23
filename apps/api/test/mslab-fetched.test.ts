@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { decodeValues, encodeValues } from "../src/geodata/dem-tiles";
-import { coarseTile, factGroup, parseFetched } from "../src/mslab/fetched";
+import { coarseTile, factGroup, livePageRows, parseFetched } from "../src/mslab/fetched";
 
 /** The fetched data of a `.mslab` file (format 1.6): coarser elevation outside full detail, and the second check. */
 describe("mslab fetched data", () => {
@@ -15,6 +15,16 @@ describe("mslab fetched data", () => {
     // A whole stored tile: 256 → 86 samples a side.
     const big = coarseTile(encodeValues(new Float32Array(256 * 256)), 256, 256)!;
     expect([big.width, big.height]).toEqual([86, 86]);
+  });
+
+  it("reads many small heights at a time and few large street tiles", () => {
+    // 200 heights of about 40 bytes (key and body): the next read takes the most rows.
+    expect(livePageRows(200, 200 * 40)).toBe(20_000);
+    // Street tiles of about 15 kB: about 8 MB a read.
+    expect(livePageRows(200, 200 * 15_000)).toBe(559);
+    // Very large tiles never drop below 200 rows; an empty read keeps the smallest per-row size.
+    expect(livePageRows(200, 200 * 5_000_000)).toBe(200);
+    expect(livePageRows(0, 0)).toBe(20_000);
   });
 
   it("sorts the kept facts into the switches of Saved project files", () => {

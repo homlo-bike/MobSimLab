@@ -832,6 +832,40 @@ describe("mslab project files", () => {
     expect(JSON.parse(bare.get("manifest.json")!.toString()).formatVersion).toBe("1.5.0");
   });
 
+  it("carries every height of a project that holds many, in several reads", async () => {
+    // More than one read of the largest size (20,000 rows), so the keyset paging is crossed twice.
+    const su = await db.superuser();
+    try {
+      await su.query(
+        `WITH s AS (
+           INSERT INTO geo.shared_data (kind, key, body)
+           SELECT 'height', 'many/' || lpad(n::text, 6, '0'), convert_to(n::text, 'UTF8')
+           FROM generate_series(1, 45000) n RETURNING id, key)
+         INSERT INTO project.data_use (project_id, kind, key, shared_id) SELECT $1, 'height', key, id FROM s`,
+        [source],
+      );
+      const res = await as("alice").download(`/api/projects/${source}/mslab?liveTiles=false&osm=false`);
+      expect(res.status).toBe(200);
+      const files = readZip(res.body as Buffer, {
+        zipBytes: 1e9,
+        entries: 5000,
+        fileBytes: 1e9,
+        totalBytes: 1e9,
+        maxRatio: 1e9,
+      });
+      const keys = [...files.keys()]
+        .filter((n) => n.startsWith("fetched/live-height-"))
+        .flatMap((n) => (JSON.parse(files.get(n)!.toString()).entries as { key: string }[]).map((e) => e.key))
+        .filter((k) => k.startsWith("many/"));
+      expect(keys).toHaveLength(45000);
+      expect(new Set(keys).size).toBe(45000);
+    } finally {
+      await su.query("DELETE FROM project.data_use WHERE project_id = $1 AND key LIKE 'many/%'", [source]);
+      await su.query("DELETE FROM geo.shared_data WHERE kind = 'height' AND key LIKE 'many/%'");
+      await su.end();
+    }
+  });
+
   it("refuses files it cannot open, with a plain reason", async () => {
     const bad = await as("bob").upload("/api/projects/import", Buffer.from("hello"));
     expect(bad.status).toBe(400);
