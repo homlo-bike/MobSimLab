@@ -42,6 +42,20 @@
       "stoag-stadtwerke-obe-technical-data-electric-buses"
     ]
   },
+  "weightEmpty": {
+    "value": 13.39,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean battery-electric city-bus empty weight per metre of length of 4 catalogue vehicles of the same type (Mercedes-Benz eCitaro 14.0 t at 12.135 m, Otokar e-Kent C 12 13.95 t at 12.13 m, SOR NS 12 Electric 12.35 t at 12.0 m, Yutong E12 13.75 t at 12.17 m), times this vehicle's 12.0 m; the range is the lowest and highest of them.",
+    "low": 12.35,
+    "central": 13.39,
+    "high": 13.84,
+    "distribution": "triangular"
+  },
   "weightLoaded": {
     "value": 18.0,
     "unit": "t",
@@ -50,6 +64,20 @@
     "sources": [
       "stoag-stadtwerke-obe-technical-data-electric-buses"
     ]
+  },
+  "floorHeight": {
+    "value": 329,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean entrance height of 12 catalogue vehicles of the same type (Irizar ie tram 320, Iveco Urbanway 12M 320, Mercedes-Benz Citaro K 320, Mercedes-Benz Citaro 320, Mercedes-Benz eCitaro 320, Otokar e-Kent C 12 330, Scania Citywide LF 12M 333, Solaris Urbino 12 hydrogen 320, SOR NS 12 Electric 340, Škoda 26 Tr Solaris 320, Škoda 30 Tr SOR 360, SOR TNS 12 340); the range is the lowest and highest of them.",
+    "low": 320,
+    "central": 329,
+    "high": 360,
+    "distribution": "triangular"
   },
   "consist": {
     "articulations": {
@@ -72,6 +100,34 @@
       ],
       "rationale": "Not attributed to one source in the import; see notes."
     }
+  },
+  "turningCircle": {
+    "value": 21.6,
+    "unit": "m",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: wall-to-wall diameter from a straight-line fit of turning circle against length over 15 rigid buses, minibuses and trolleybuses in the catalogue (Irizar ie tram 21.374 m at 12.16 m, BYD K8 20.0 m at 10.5 m, Higer Azure 12 22.2 m at 12.0 m, Iveco Urbanway 12M 21.57 m at 12.0 m, Karsan Atak 16.25 m at 8.154 m, Karsan e-JEST 13.986 m at 5.845 m, MAN Lion's City 12 21.494 m at 12.185 m, Mercedes-Benz Citaro K 17.284 m at 10.633 m, Mercedes-Benz Citaro 22.97 m at 12.135 m, Mercedes-Benz eCitaro 21.214 m at 12.135 m, Yutong V6 14 m at 5.99 m, Yutong ZK6126HG 21.5 m at 12.17 m, Škoda 26 Tr Solaris 21.4 m at 12.0 m, Škoda 30 Tr SOR 24.0 m at 12.18 m, SOR TNS 12 21.8 m at 12.0 m): 5.82 + 1.318 x 12.0 m = 21.6 m. The range is the largest miss of the fit, 2.6 m, either side. The Yutong E12, U12DD and IC12E (19 m, basis not stated) are left out.",
+    "low": 19.1,
+    "central": 21.6,
+    "high": 24.2,
+    "distribution": "triangular"
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common door count of 12 m city buses among 15 catalogue vehicles of the same type (Irizar ie tram 3, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 3, MAN Lion's City 12 3, Mercedes-Benz Citaro 3, Otokar e-Kent C 12 3, Scania Citywide LF 12M 3, Solaris Urbino 12 hydrogen 3, SOR NS 12 Electric 3, Yutong E12 2, Yutong ZK6126HG 2, Škoda 26 Tr Solaris 3, Škoda 30 Tr SOR 4, SOR TNS 12 3); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 3,
+    "high": 4,
+    "distribution": "triangular"
   },
   "seats": {
     "value": 24,
@@ -114,6 +170,20 @@
     "sources": [
       "stoag-stadtwerke-obe-technical-data-electric-buses"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in city buses among 15 catalogue vehicles of the same type (Irizar ie tram 1, BYD K8 2, BYD K9 2, Higer Azure 12 1, Iveco Urbanway 12M 1, Mercedes-Benz Citaro K 1, Mercedes-Benz Citaro 1, Otokar e-Kent C 12 1, Solaris Urbino 12 hydrogen 1, SOR NS 12 Electric 1, Yutong ZK6126HG 1, Yutong ZK6890HG 1, Škoda 26 Tr Solaris 1, Škoda 30 Tr SOR 1, SOR TNS 12 1); the range is the lowest and highest of them.",
+    "low": 1,
+    "central": 1,
+    "high": 2,
+    "distribution": "triangular"
   },
   "topSpeed": {
     "value": 75,

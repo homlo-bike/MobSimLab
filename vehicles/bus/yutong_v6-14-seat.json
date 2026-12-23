@@ -42,6 +42,34 @@
       "yutong-yutong-v6-brochure-2025-en"
     ]
   },
+  "weightEmpty": {
+    "value": 3.4,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: mean minibus empty weight per metre of length of 3 catalogue vehicles of the same type (Iveco Daily A50C / Rošero-P City 3.4 t at 6.95 m, Karsan Atak 6.304 t at 8.154 m, Mercedes-Benz Sprinter 416 CDI 2.89 t at 6.59 m), times this vehicle's 5.99 m; the range is the lowest and highest of them.",
+    "low": 2.63,
+    "central": 3.4,
+    "high": 4.63,
+    "distribution": "triangular"
+  },
+  "floorHeight": {
+    "value": 440,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "yutong-yutong-v6-brochure-2025-en"
+    ],
+    "rationale": "Height of the fixed step inside the sliding door, measured on the maker's side photo against the published 5990 mm length; the saloon floor is about 690 mm and the deployable electric step about 150 mm.",
+    "low": 380,
+    "central": 440,
+    "high": 690,
+    "distribution": "triangular"
+  },
   "consist": {
     "articulations": {
       "value": 0,
@@ -65,6 +93,26 @@
       ],
       "rationale": "Not attributed to one source in the import; see notes."
     }
+  },
+  "turningCircle": {
+    "value": 14,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "yutong-yutong-v6-brochure-2025-en"
+    ],
+    "rationale": "The brochure labels the figure \"Turning Radius (m) ≤14\". For a van with a 3850 mm wheelbase that can only be the diameter (a 14 m radius would be a 28 m circle, more than an 18 m articulated bus), so it is read as a turning-circle diameter of at most 14 m. Taken as wall-to-wall, the catalogue basis; a kerb-to-kerb reading would make the wall-to-wall circle about 3-4 m larger for a 12 m bus."
+  },
+  "doorsPerSide": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "yutong-yutong-v6-brochure-2025-en"
+    ],
+    "rationale": "One sliding passenger door on the kerb side (the alternative is one outward-swing door); the cab door beside the driver is not a passenger door."
   },
   "seats": {
     "value": 14,
@@ -104,6 +152,20 @@
     "high": 0.0,
     "distribution": "triangular"
   },
+  "wheelchairSpaces": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: most common wheelchair spaces in minibuses among 2 catalogue vehicles of the same type (Karsan Atak 1, Karsan e-JEST 0); the range is the lowest and highest of them. Taken as 0: the V6 is a 14-seat van with a high floor and no ramp in the brochure.",
+    "low": 0,
+    "central": 0,
+    "high": 1,
+    "distribution": "triangular"
+  },
   "topSpeed": {
     "value": 100,
     "unit": "km/h",
@@ -131,6 +193,27 @@
       "yutong-yutong-v6-passenger-van-14-15-seater-shu",
       "yutong-yutong-v6-brochure-2025-en"
     ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Yutong",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/yutong_v6-14-seat.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: high-roof van with a long sloping bonnet and a raked windscreen meeting the bonnet about 1.06 m from the front; cab door with its window (not a passenger door); one sliding passenger door behind it, drawn closed; tinted saloon glazing in two large panes ending in a rounded rear corner; black lower sill strip along the side; vertical rear lamp; small 16-inch wheels at 990 and 4840 mm. Overhangs and wheelbase from the dimensioned top views in the Yutong V6 brochure; door, window and bonnet positions read off the brochure's side photo against the published length. Livery assumed.",
+    "references": [
+      "https://en.yutong.com/res/res/2025/12/17/product/cpzl/2001210704006352896.pdf",
+      "https://en.yutong.com/products/qkv6.shtml"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
   },
   "notes": "Microbus (shuttle van) of the kind used for informal fixed-route services. 2.3 l DDi23 turbo-diesel, 120 kW, 400 Nm, Euro III, V or VI. Layouts 13+1 and 14+1 seats (also 7 and 9 seats); the 14+1 layout is taken. Maximum speed 100 km/h with steel wheels, 140 km/h with aluminium wheels; 100 km/h is taken. Wheelbase 3850 mm; interior height 1890 mm. No standing places are published (seated van).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."

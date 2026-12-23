@@ -81,6 +81,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 16.25,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "karsan-karsan-atak-diesel-brochure-karsan-atak"
+    ],
+    "rationale": "Converted to wall-to-wall, the catalogue basis (the depot and swept-path model treats the circle as the outer front body corner). The 2022 Karsan Atak diesel brochure gives a kerb-to-kerb turning RADIUS of 6,312 mm (12.624 m diameter). An older Atak spec table (search snippet, forum.metrouusor.com) gives kerb-to-kerb 6,664 mm and wall-to-wall 8,578 mm, a ratio of 1.287; 12.624 m x 1.287 = 16.25 m. A geometric conversion with the 4,580 mm wheelbase and typical overhangs gives 15.5 m. The SAD Poprad buses (8,154 mm) have the same 4,580 mm wheelbase as the 8,315 mm brochure bus."
+  },
   "doorsPerSide": {
     "value": 2,
     "unit": "count",
@@ -130,6 +140,16 @@
     "sources": [
       "imhd-sk-karsan-atak-vehicle-type-description"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "karsan-karsan-atak-diesel-brochure-karsan-atak"
+    ],
+    "rationale": "Every passenger layout in the Karsan Atak diesel brochure has one wheelchair place, reached by a ramp at the rear door. imhd.sk does not mention a wheelchair space for the SAD Poprad buses."
   },
   "topSpeed": {
     "value": 100,

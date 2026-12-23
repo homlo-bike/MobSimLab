@@ -81,6 +81,16 @@
       ]
     }
   },
+  "turningCircle": {
+    "value": 21.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "sor-libchavy-spol-s-sor-ns-12-cng-katalogovy-list"
+    ],
+    "rationale": "Sibling body. SOR's NS 12 CNG brochure (the same NS 12 body family, with the same 5 900 mm wheelbase as the TNS 12 per imhd.sk) gives an 'Obrysový poloměr zatáčení 10,9 m' (outer contour turning radius). Doubled, this is a 21.8 m diameter, on an outer-contour (wall-to-wall) basis. No TNS 12 datasheet exists on sor.cz, and the NS 12 electric sheet does not give the value."
+  },
   "doorsPerSide": {
     "value": 3,
     "unit": "count",
@@ -130,6 +140,16 @@
     "sources": [
       "imhd-sk-sor-tns-12-vehicle-type-description"
     ]
+  },
+  "wheelchairSpaces": {
+    "value": 1,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "imhd-sk-sor-tns-12-vehicle-type-description"
+    ],
+    "rationale": "imhd.sk (Bratislava) places the space for an 'invalidný vozík' (singular) opposite door 2, with a manual fold-out ramp. The count of 1 is read from the singular wording, and no explicit number is given."
   },
   "topSpeed": {
     "value": 65,

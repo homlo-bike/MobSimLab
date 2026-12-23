@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8940 3140">
+<title>Yutong ZK6890HG (9 m diesel city midibus (export))</title>
+<g transform="translate(8940 3140) scale(-1 1)">
+<defs><clipPath id="yutong_zk6890hg-c0"><path d="M80,-280 L20,-420 L0,-650 L0,-2750 C10,-2860 80,-2930 230,-2930 L8760,-2930 C8890,-2920 8940,-2860 8940,-2740 L8940,-440 L8880,-280 Z"/></clipPath></defs>
+<path d="M2500,-2930 L2650,-3140 L5600,-3140 L5750,-2930 Z" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<line x1="3000" x2="5250" y1="-3035" y2="-3035" stroke="#222222" stroke-width="40"/>
+<g clip-path="url(#yutong_zk6890hg-c0)">
+<rect x="-50" y="-3000" width="9050" height="2760" fill="#e8eaed" class="line-colour"/>
+<path d="M-50,-2930 L9000,-2930 L9000,-1350 L1450,-1350 L1450,-1000 L-50,-1000 Z" fill="#1f2a36"/>
+<rect x="-50" y="-2930" width="9050" height="230" fill="#111111"/>
+<path d="M-50,-1000 L360,-1000 L360,-560 L-50,-560 Z" fill="#111111"/>
+<rect x="1450" y="-1350" width="7550" height="90" fill="#5b6670"/>
+<rect x="-50" y="-470" width="9050" height="190" fill="#5b6670"/>
+</g>
+<line x1="2700" x2="2700" y1="-2700" y2="-1360" stroke="#111111" stroke-width="40"/>
+<line x1="3500" x2="3500" y1="-2700" y2="-1360" stroke="#111111" stroke-width="40"/>
+<line x1="6700" x2="6700" y1="-2700" y2="-1360" stroke="#111111" stroke-width="40"/>
+<line x1="7750" x2="7750" y1="-2700" y2="-1360" stroke="#111111" stroke-width="40"/>
+<line x1="8600" x2="8600" y1="-2700" y2="-1360" stroke="#111111" stroke-width="40"/>
+<path d="M230,-2700 L230,-1010" stroke="#e8eaed" class="line-colour-stroke" stroke-width="55" fill="none"/>
+<path d="M20,-820 L250,-800 L250,-620 L30,-640 Z" fill="#cfd4d9"/>
+<line x1="8250" x2="8750" y1="-1150" y2="-1150" stroke="#3a3a3a" stroke-width="30"/>
+<line x1="8250" x2="8750" y1="-1060" y2="-1060" stroke="#3a3a3a" stroke-width="30"/>
+<line x1="8250" x2="8750" y1="-970" y2="-970" stroke="#3a3a3a" stroke-width="30"/>
+<line x1="8250" x2="8750" y1="-880" y2="-880" stroke="#3a3a3a" stroke-width="30"/>
+<line x1="8250" x2="8750" y1="-790" y2="-790" stroke="#3a3a3a" stroke-width="30"/>
+<rect x="8650" y="-280" width="230" height="60" fill="#3a3a3a"/>
+<path d="M80,-280 L20,-420 L0,-650 L0,-2750 C10,-2860 80,-2930 230,-2930 L8760,-2930 C8890,-2920 8940,-2860 8940,-2740 L8940,-440 L8880,-280 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<path d="M1490,-433 A510,510 0 0 1 2510,-433 Z" fill="#1b1b1b"/>
+<circle cx="2000" cy="-433" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="2000" cy="-433" r="240" fill="#8a8a8a"/>
+<circle cx="2000" cy="-433" r="85" fill="#3a3a3a"/>
+<path d="M5840,-433 A510,510 0 0 1 6860,-433 Z" fill="#1b1b1b"/>
+<circle cx="6350" cy="-433" r="420" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="6350" cy="-433" r="240" fill="#8a8a8a"/>
+<circle cx="6350" cy="-433" r="85" fill="#3a3a3a"/>
+<rect x="400" y="-2680" width="1000" height="2340" fill="#3a4656"/>
+<rect x="440" y="-2640" width="440" height="2260" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="500" y="-2580" width="320" height="1980" fill="#1f2a36"/>
+<rect x="920" y="-2640" width="440" height="2260" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="980" y="-2580" width="320" height="1980" fill="#1f2a36"/>
+<line x1="900" x2="900" y1="-2680" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="380" y="-330" width="1040" height="40" fill="#e8b400"/>
+<rect x="4100" y="-2680" width="1500" height="2340" fill="#3a4656"/>
+<rect x="4140" y="-2640" width="690" height="2260" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4200" y="-2580" width="570" height="1980" fill="#1f2a36"/>
+<rect x="4870" y="-2640" width="690" height="2260" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4930" y="-2580" width="570" height="1980" fill="#1f2a36"/>
+<line x1="4850" x2="4850" y1="-2680" y2="-340" stroke="#111111" stroke-width="25"/>
+<rect x="4080" y="-330" width="1540" height="40" fill="#e8b400"/>
+</g>
+</svg>
