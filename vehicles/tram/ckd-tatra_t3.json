@@ -1,0 +1,213 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7291-b67d-2dd2d5dca499",
+  "legacyId": "ckd-tatra-t3",
+  "name": "ČKD Tatra T3 (Czechoslovak standard, second-hand)",
+  "manufacturer": "ČKD Tatra",
+  "builder": "ČKD Tatra",
+  "model": "T3",
+  "variant": "Czechoslovak standard, second-hand",
+  "family": "Tatra T3",
+  "manufacturerCountry": "Czech Republic",
+  "type": "tram-high-floor",
+  "mode": "tram",
+  "yearIntroduced": 1960,
+  "operators": [
+    "Dopravní podnik hl. m. Prahy (historical)",
+    "Czech, Slovak and former Soviet tram operators (second-hand market)"
+  ],
+  "length": {
+    "value": 14.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-t3"
+    ]
+  },
+  "width": {
+    "value": 2.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-t3"
+    ]
+  },
+  "height": {
+    "value": 3.05,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-t3"
+    ]
+  },
+  "weightEmpty": {
+    "value": 16.0,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "floorHeight": {
+    "value": 900,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "mobsimlab-project-ow-estimates-from-same-type-vehicles-in-the"
+    ],
+    "rationale": "Estimate: not published. The T3 is a high-floor car entered by two steps; the catalogue's high-floor trams have floors of 880 mm (Duewag GT6, Düsseldorf) and 970 mm (Stadler DT 8); the range runs from a little below the GT6 to the DT 8.",
+    "low": 850,
+    "central": 900,
+    "high": 970,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-tatra-t3"
+      ]
+    },
+    "bidirectional": {
+      "value": false,
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-tatra-t3"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-tatra-t3"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 14.0,
+          "wheels": [
+            3.8,
+            10.2
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "wp-de-tatra-t3"
+      ],
+      "rationale": "One 14.0 m body on two bogies 6.4 m apart (German Wikipedia), centred on the body as photos of the car show, so the bogie centres sit 3.8 m and 10.2 m from the front."
+    }
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "doorClearWidth": {
+    "value": 1343,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "seats": {
+    "value": 25,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "standingQuoted": {
+    "value": 75,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "standingArea": {
+    "value": 18.8,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-tatra-t3"
+    ],
+    "rationale": "75 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 12.5,
+    "central": 18.8,
+    "high": 25.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 65,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "power": {
+    "value": 160,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-de-tatra-t3"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tatra-t3"
+    ]
+  },
+  "notes": "Four-axle single-ended high-floor tram built by ČKD Tatra (Prague-Smíchov) from 1960, about 14,000 motor cars; still widely run and resold second-hand within Central and Eastern Europe, Russia, Ukraine and Central Asia, often after modernisation (T3R.P, T3M and others). Figures are for the Czechoslovak standard T3 (three doors): 14.0 m body (15.2 m over couplers), 25 seats and 75 standing places (Wikipedia gives no density; the German article's infobox gives 21 seats and 87 standing places instead, and the Soviet T3SU has 34 seats with two doors or fewer seats with three). Four 40 kW TE 022 motors (the English article's text says 44 kW). Bogie centres 6.4 m, bogie wheelbase 1.9 m. Runs in multiple of up to three cars.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

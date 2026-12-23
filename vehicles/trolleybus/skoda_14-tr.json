@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7bc9-9568-e477df3ab38a",
+  "legacyId": "skoda-14-tr",
+  "name": "Škoda 14 Tr (14 Tr 08/6, second-hand)",
+  "manufacturer": "Škoda",
+  "builder": "Škoda Ostrov",
+  "model": "14 Tr",
+  "variant": "14 Tr 08/6, second-hand",
+  "family": "Škoda 14Tr",
+  "manufacturerCountry": "Czech Republic",
+  "type": "trolleybus",
+  "mode": "trolleybus",
+  "yearIntroduced": 1981,
+  "operators": [
+    "Dopravný podnik Bratislava (historical)",
+    "Czech, Slovak, Ukrainian, Moldovan and Bulgarian trolleybus operators (second-hand market)"
+  ],
+  "length": {
+    "value": 11.34,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "width": {
+    "value": 2.5,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "height": {
+    "value": 3.41,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "weightEmpty": {
+    "value": 10.4,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "weightLoaded": {
+    "value": 16.0,
+    "unit": "t",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "floorHeight": {
+    "value": 750,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "consist": {
+    "articulations": {
+      "value": 0,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "imhd-sk-skoda-14-tr-vehicle-type-description"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "imhd-sk-skoda-14-tr-vehicle-type-description"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.34,
+          "wheels": [
+            2.6,
+            8.02
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "imhd-sk-skoda-14-tr-vehicle-type-description"
+      ],
+      "rationale": "Two axles 5.42 m apart (imhd.sk); the front overhang of about 2.6 m, which leaves room for the front door ahead of the front axle, is read off side photos against the 11.34 m length, giving a 3.32 m rear overhang."
+    }
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "seats": {
+    "value": 28,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "standingQuoted": {
+    "value": 52,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "standingArea": {
+    "value": 13.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ],
+    "rationale": "52 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 8.7,
+    "central": 13.0,
+    "high": 17.3,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 65,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "power": {
+    "value": 100,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "trolley-600v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "imhd-sk-skoda-14-tr-vehicle-type-description"
+    ]
+  },
+  "notes": "Two-axle high-floor trolleybus, the most numerous Czechoslovak type (over 3,200 built), widely resold second-hand to Eastern European, Balkan and former Soviet cities. Figures for the Bratislava 14 Tr 08/6 batch: 28 seats plus the driver and 52 standing places, quoted without a density; unladen mass given as 10,000 kg and 10,400 kg (higher used). Height 3,410 mm with the poles down. Wheelbase 5,420 mm; rigid LIAZ front axle and driven RÁBA rear axle. Some later 14 Tr and 14TrM cars take 750 V.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

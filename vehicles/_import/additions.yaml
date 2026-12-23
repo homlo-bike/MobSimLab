@@ -1057,19 +1057,53 @@ crrc-sifang-foshan-low-floor-tram:
   basis: educated-guess
   low: 45
   high: 75
-  rationale: No published figure; estimated for a 35.2 m low-floor tram with 380 places.
-  source: *id001
+  rationale: 'Estimate: no seat count is published. Reports give 312 places at the rated load and 396 at most; if
+    they are counted at 6 and 8 pers/m2 (the usual Chinese rated and crush loads), they imply 60 seats and 42 m2 of
+    standing floor, which fits a 35.2 m x 2.65 m tram. The range allows for other densities.'
+  source:
+    url: https://pub.timedg.com/a/2020-12/21/AP610da4cde4b0a86f2ebde2f4.html
+    title: 佛山首条专有路权有轨电车线正式调试 南海新交通力争明年年中试运营
+    publisher: Dongguan Times (timedg.com)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
+    note: 'Search snippet read 2026-12-23: three modules, rated load (车辆定员) 312, at most 396, 524 with a fourth
+      module.'
+- field: totalCapacityQuoted
+  value: 396
+  unit: count
+  basis: cited
+  rationale: Three-module trams with capacity for 396 passengers, 524 if lengthened to four modules; replaces the
+    380 of the 2017 roll-out report.
+  source:
+    url: https://finance.sina.com.cn/tech/2020-12-21/doc-iiznezxs7996029.shtml
+    title: 南海新交通力争明年年中试运营
+    publisher: Sina (Foshan Daily)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Read 2026-12-23: 100% low-floor trams in three-module sets, 396 passengers, up to 524 with four modules;
+      built at CRRC''s Foshan plant.'
 - field: energySource
-  value: supercapacitor
-  basis: educated-guess
-  source: *id001
-  rationale: Foshan's CRRC trams are reported to run catenary-free on supercapacitors charged at stops; not confirmed
-    for this vehicle.
-- field: onboardEnergy
-  value: supercapacitor
-  basis: educated-guess
-  source: *id001
-  rationale: Supercapacitor energy storage charged at stops (opportunity charging).
+  value: overhead-dc
+  basis: cited
+  rationale: Nanhai Tram Line 1 is electrified at 750 V DC through an overhead contact line (接触网供电); photos of
+    the line show catenary and pantographs. Replaces the earlier supercapacitor guess.
+  source: &foshan-zhwp
+    url: https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B5%B7%E6%9C%89%E8%BD%A8%E7%94%B5%E8%BD%A61%E5%8F%B7%E7%BA%BF
+    title: 南海有轨电车1号线
+    publisher: Chinese Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Read 2026-12-23: infobox 电气化方式 DC750 伏特 接触网供电, 1,435 mm gauge, three-car sets; CRRC Sifang
+      supplied 16 three-module trams.'
+- field: supplySystems
+  value:
+  - ocl-750v-dc
+  basis: cited
+  rationale: 750 V DC overhead contact line.
+  source: *foshan-zhwp
 - field: consist.cars
   value: 3
   unit: count
@@ -1279,6 +1313,182 @@ crrc-sifang-foshan-low-floor-tram:
     checked_via: direct
     note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
       the same type; the peers and working are in each value's rationale.
+ckd-tatra-t3:
+- field: floorHeight
+  value: 900
+  unit: mm
+  basis: educated-guess
+  low: 850
+  high: 970
+  rationale: 'Estimate: not published. The T3 is a high-floor car entered by two steps; the catalogue''s high-floor
+    trams have floors of 880 mm (Duewag GT6, Düsseldorf) and 970 mm (Stadler DT 8); the range runs from a little
+    below the GT6 to the DT 8.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: One 14.0 m body on two bogies 6.4 m apart (German Wikipedia), centred on the body as photos of the
+    car show, so the bogie centres sit 3.8 m and 10.2 m from the front.
+  value:
+  - {length: 14.0, wheels: [3.8, 10.2]}
+  source:
+    url: https://de.wikipedia.org/wiki/Tatra_T3
+    title: Tatra T3
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+duewag-gt6-duesseldorf:
+- field: height
+  value: 3.3
+  unit: m
+  basis: educated-guess
+  low: 3.05
+  high: 3.45
+  rationale: 'Estimate: not published. Roof height with the pantograph lowered of a 1950s high-floor articulated
+    tram, between the catalogue''s ČKD Tatra T3 (3.05 m) and Bombardier Flexity Berlin (3.45 m).'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: doorsPerSide
+  value: 4
+  unit: count
+  basis: educated-guess
+  low: 3
+  high: 4
+  rationale: 'Estimate: not stated in the sources read. Photos of Düsseldorf GT6 cars show a door behind the cab
+    and a double folding door ahead of the joint on the front section; the single-ended Duewag layout repeats
+    a door behind the joint and one at the rear. Some single-ended Duewag cars have three doors, hence the
+    range.'
+  source:
+    url: https://commons.wikimedia.org/wiki/File:Gt6-rheinbahn.jpg
+    title: Tramcars 2501 and 2432 (type GT6) of the Rheinbahn in Düsseldorf-Heerdt
+    publisher: Wikimedia Commons (Stefan Kunzmann)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: Photo, 2007, used as reference for the door and window layout of the front section.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: B'2'B' (German Wikipedia) means a motor bogie under each end and a trailer bogie shared by both
+    sections under the joint. The 19.1 m length split into two equal 9.3 m bodies with a 0.5 m joint; the
+    motor bogie centres are estimated at 2.5 m from each end from photos, as no drawing was found.
+  value:
+  - {length: 9.3, wheels: [2.5], joint: jacobs}
+  - {length: 9.3, wheels: [6.8]}
+  source:
+    url: https://de.wikipedia.org/wiki/Rheinbahn_GT6
+    title: Rheinbahn GT6
+    publisher: Wikipedia (German)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+skoda-14-tr:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 5.42 m apart (imhd.sk); the front overhang of about 2.6 m, which leaves room for the front
+    door ahead of the front axle, is read off side photos against the 11.34 m length, giving a 3.32 m rear
+    overhang.
+  value:
+  - {length: 11.34, wheels: [2.6, 8.02]}
+  source:
+    url: https://imhd.sk/ba/vehicle-type-description/33/Skoda-14-Tr
+    title: Škoda 14 Tr – vehicle type description
+    publisher: imhd.sk (Bratislava public transport information site)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+trolza-5265-megapolis:
+- field: supplySystems
+  value:
+  - trolley-600v-dc
+  basis: documented
+  rationale: The Russian Wikipedia infobox gives an operating voltage of 550 V, the nominal of Russian and Ukrainian
+    trolleybus networks, which are fed at 600 V DC; recorded as the 600 V DC twin-wire system.
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+    title: Тролза-5265 «Мегаполис»
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+- field: floorHeight
+  value: 330
+  unit: mm
+  basis: educated-guess
+  low: 320
+  high: 360
+  rationale: 'Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The source says only that the floor is low and step-free along the whole saloon.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 5.9 m apart (Russian Wikipedia); the 2.65 m front overhang, with the front door ahead of the
+    front axle and the rear door behind the rear axle, is read off side photos against the 11.7 m length.
+  value:
+  - {length: 11.7, wheels: [2.65, 8.55]}
+  source:
+    url: https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%BE%D0%BB%D0%B7%D0%B0-5265
+    title: Тролза-5265 «Мегаполис»
+    publisher: Wikipedia (Russian)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+yutong-zk5120c:
+- field: floorHeight
+  value: 330
+  unit: mm
+  basis: educated-guess
+  low: 320
+  high: 360
+  rationale: 'Estimate: median floor height of 5 low-floor trolleybuses in the catalogue (Škoda 26 Tr Solaris 320, Škoda 27 Tr Solaris 320, Škoda 30 Tr SOR 360, Solaris Trollino 24 320, SOR TNS 12 340); the range is the lowest and highest of them. The maker''s sheet says only low floor.'
+  source:
+    url: https://github.com/homlo-bike/MobSimLab/tree/main/vehicles
+    title: Estimates from same-type vehicles in the catalogue
+    publisher: MobSimLab project owner
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: The project owner asked on 2026-12-23 for missing values to be estimated, or averaged from vehicles of
+      the same type; the peers and working are in each value's rationale.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Two axles 6.1 m apart (maker's sheet); the 2.6 m front overhang with the front door ahead of the front
+    axle is read off side photos of the Mexico City cars against the 12.07 m length.
+  value:
+  - {length: 12.07, wheels: [2.6, 8.7]}
+  source:
+    url: https://www.yutong.mx/products/ZK5120C-param.shtml
+    title: ZK5120C – especificaciones
+    publisher: Yutong México
+    accessed: '2026-12-23'
+    kind: primary
+    checked_via: direct
 crrc-tangshan-porto-ct:
 - field: width
   value: 2.65
