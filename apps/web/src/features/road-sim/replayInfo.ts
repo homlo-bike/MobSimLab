@@ -3,12 +3,14 @@
  * (parked, on its way to service, in service, or returning to the depot), its next calls, how long until its
  * next arrival, the end of its service and its return to the depot, and an estimate of the riders on board.
  *
- * A vehicle's calls come from its `st` (see `Replay.vehicles[].st`). Replays today carry four numbers per call
- * and no stop reference, so a call's `stop` is null; once replays add the stop of each call as a fifth number,
- * `readCalls(st, 5)` fills it in and the pop-ups can name the stops and look up the riders of each link.
+ * A vehicle's calls come from its `st` (see `Replay.vehicles[].st`). A replay with a stop table (`Replay.stops`)
+ * carries five numbers per call, the fifth the call's stop, so the pop-ups can name the stops (`callStop`) and
+ * look up the riders of each link; a replay made before stops were recorded carries four, and a call's `stop` is
+ * null. `readCalls(st, callStride(replay))` reads either.
  * Nothing here draws anything.
  */
-import type { Replay } from "./types";
+import { callStride } from "./replay";
+import type { Replay, ReplayStop } from "./types";
 
 /** Call kinds in a replay vehicle's `st`. */
 export const CALL_ALONG = 0;
@@ -34,8 +36,8 @@ export interface Call {
 }
 
 /**
- * Purpose: a vehicle's calls from its `st`, `stride` numbers each (4 today; 5 once each call carries its stop).
- * A trailing incomplete call is ignored. Empty without `st`.
+ * Purpose: a vehicle's calls from its `st`, `stride` numbers each (`callStride`: 5 with the stop of each call, 4 in
+ * replays made before stops were recorded). A trailing incomplete call is ignored. Empty without `st`.
  */
 export function readCalls(st: readonly number[] | undefined, stride: 4 | 5 = 4): Call[] {
   if (!st) return [];
@@ -55,6 +57,19 @@ export function readCalls(st: readonly number[] | undefined, stride: 4 | 5 = 4):
     });
   }
   return out;
+}
+
+/** Purpose: a vehicle's calls, read as the replay records them (`callStride`). */
+export function vehicleCalls(r: Replay, v: ReplayVehicle): Call[] {
+  return readCalls(v.st, callStride(r));
+}
+
+/**
+ * Purpose: the stop of a call in the replay's stop table, to name it, give its platform and place it; null in a
+ * replay made before stops were recorded, or where the producer did not know the call's stop.
+ */
+export function callStop(r: Pick<Replay, "stops">, call: Pick<Call, "stop">): ReplayStop | null {
+  return call.stop === null ? null : (r.stops?.[call.stop] ?? null);
 }
 
 /**
@@ -112,7 +127,7 @@ export function vehicleStatus(
   r: Replay,
   v: ReplayVehicle,
   t: number,
-  calls: readonly Call[] = readCalls(v.st),
+  calls: readonly Call[] = readCalls(v.st, callStride(r)),
 ): VehicleStatus | null {
   const track = trackTimes(r, v);
   if (!track) return "parked";
@@ -220,7 +235,7 @@ export function vehicleTimes(
   r: Replay,
   v: ReplayVehicle,
   t: number,
-  calls: readonly Call[] = readCalls(v.st),
+  calls: readonly Call[] = readCalls(v.st, callStride(r)),
 ): VehicleTimes {
   const status = vehicleStatus(r, v, t, calls);
   const ahead = (at: number, estimated: boolean): Ahead => ({ at, in_s: at - t, estimated });

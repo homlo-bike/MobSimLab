@@ -103,26 +103,39 @@ export interface VehicleAt {
 const STOP_LAST = 2;
 
 /**
- * Purpose: whether a vehicle is in service at time `t`, and how late it is, from its stops (`st`): in service
- * from reaching the first stop of its first trip until leaving the first stop after its last trip. The delay is
- * that of its last departure, or, once the planned departure of the stop it is heading to or standing at has
- * passed, the time since then if that is more. A stop it has no times for while a later stop has been reached
- * (missing from the stop log) does not count. Null without stops.
+ * Purpose: how many numbers each call takes in the replay's vehicles' `st`: five in a replay with a stop table
+ * (the fifth is the call's stop), four in a replay made before stops were recorded.
  */
-export function serviceAt(st: readonly number[] | undefined, t: number): VehicleAt["service"] {
-  const n = st ? Math.floor(st.length / 4) : 0;
+export function callStride(r: Pick<Replay, "stops">): 4 | 5 {
+  return Array.isArray(r.stops) ? 5 : 4;
+}
+
+/**
+ * Purpose: whether a vehicle is in service at time `t`, and how late it is, from its stops (`st`, `stride`
+ * numbers per stop: `callStride`): in service from reaching the first stop of its first trip until leaving the
+ * first stop after its last trip. The delay is that of its last departure, or, once the planned departure of the
+ * stop it is heading to or standing at has passed, the time since then if that is more. A stop it has no times
+ * for while a later stop has been reached (missing from the stop log) does not count. Null without stops.
+ */
+export function serviceAt(
+  st: readonly number[] | undefined,
+  t: number,
+  stride: 4 | 5 = 4,
+): VehicleAt["service"] {
+  const n = st ? Math.floor(st.length / stride) : 0;
   if (!st || n === 0) return null;
   const start = st[1]!;
   if (start < 0 || t < start) return { in_service: false, delay_s: 0 };
   let reached = -1;
-  for (let i = 0; i < n; i++) if (st[i * 4 + 1]! >= 0 && st[i * 4 + 1]! <= t) reached = i;
+  for (let i = 0; i < n; i++) if (st[i * stride + 1]! >= 0 && st[i * stride + 1]! <= t) reached = i;
   let delay = 0;
   for (let i = 0; i < n; i++) {
-    const planned = st[i * 4]!;
-    const left = st[i * 4 + 2]!;
-    if (left < 0 && st[i * 4 + 1]! < 0 && i < reached) continue;
+    const o = i * stride;
+    const planned = st[o]!;
+    const left = st[o + 2]!;
+    if (left < 0 && st[o + 1]! < 0 && i < reached) continue;
     if (left >= 0 && left <= t) {
-      if (st[i * 4 + 3] === STOP_LAST) return { in_service: false, delay_s: 0 };
+      if (st[o + 3] === STOP_LAST) return { in_service: false, delay_s: 0 };
       delay = left - planned;
     } else {
       delay = Math.max(delay, t - planned);
@@ -238,9 +251,10 @@ export function replaySpan(r: Replay): [number, number] {
 export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
   const out: VehicleAt[] = [];
   const f = (t - r.begin) / r.frame_s;
+  const stride = callStride(r);
   for (const v of r.vehicles) {
     const n = Math.floor(v.s.length / 5);
-    const base = { id: v.id, line: v.line, number: v.number, service: serviceAt(v.st, t) };
+    const base = { id: v.id, line: v.line, number: v.number, service: serviceAt(v.st, t, stride) };
     const s = v.s;
     /** The vehicle's place at sample i (from its first frame), standing. */
     const still = (i: number, parked: boolean): VehicleAt => ({
