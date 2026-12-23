@@ -94,6 +94,7 @@ import type {
   SwitchKind,
   TakeoverLine,
   Track,
+  TrackHit,
   TrackUse,
   TunnelMethod,
   Yard,
@@ -483,6 +484,21 @@ async function buildIt(
  * Purpose: the engine, refusing a railway it cannot read with the element named (a station or track point
  * without its x, ...), not only the reader's position in the JSON text, so an agent can fix the document.
  */
+/**
+ * Purpose: refuse a switch aimed at an abandoned track. Abandoned tracks are drawn only, so the nearest track in use
+ * was taken instead, up to 30 m away (Syria, 23 Dec: two turnouts meant for abandoned track 688 went onto track 966).
+ * Inputs: the engine after a build, the point, the track in use found there, and how the point is named.
+ * Side effects: throws when an abandoned track is nearer to the point than the track in use, or the only one.
+ */
+function notAbandoned(e: RailEngine, at: LonLat, hit: TrackHit | null, what: string): void {
+  const gone = e.nearestAbandoned?.(at, 30);
+  if (!gone || (hit && hit.distance <= gone.distance)) return;
+  throw new Error(
+    `${what} is on abandoned track ${gone.track}, which is drawn only and takes no switches: ` +
+      `change its construction (change_rail_track) first, or give a point on a track in use`,
+  );
+}
+
 function naming(e: RailEngine): RailEngine {
   const build = e.build.bind(e);
   e.build = (doc, draft) => {
@@ -1077,6 +1093,7 @@ export async function railwayChange(
       case "add_switch": {
         const view = e.build(doc, null);
         const hit = e.nearestTrack(ask.near, 30);
+        notAbandoned(e, ask.near, hit, "near");
         if (!hit || !doc.tracks.some((t) => t.id === hit.track))
           throw new Error("no track within 30 m of near: give a point on a drawn track");
         const crossover = ask.kind === "crossover" || ask.kind === "scissors";
@@ -1133,6 +1150,7 @@ export async function railwayChange(
         const view = e.build(doc, null);
         const hits = ask.near.map((p, i) => {
           const hit = e.nearestTrack(p, 30);
+          notAbandoned(e, p, hit, `near[${i}]`);
           if (!hit || !doc.tracks.some((t) => t.id === hit.track))
             throw new Error(`no track within 30 m of near[${i}]: give a point on a drawn track`);
           if (hit.tracks !== 1)
