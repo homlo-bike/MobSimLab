@@ -3206,6 +3206,7 @@ Body (JSON):
 | `plan` | object | yes |  |
 | `simulation` | object | yes |  |
 | `scenario` | object \\| null | yes |  |
+| `dwellPlan` | object | no |  |
 
 Answer `201` (application/json): OK.
 
@@ -3379,6 +3380,20 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `runId` | path | string | yes |  |
 
 Answer `200` (application/octet-stream): OK.
+
+### `GET /api/projects/{id}/simulation-runs/line-design/basis`
+
+The run a line design takes its trips from
+
+The latest full simulation whose Ridership step kept the demand model's trips, else the latest finished demand run; null when there is neither.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
 
 ## Street photos
 

@@ -423,7 +423,7 @@ export const editorsKk = {
   "rail.hint.turnout":
     "Бағыттама (екі жолды желідегі екі жақты түйісу) қою үшін жолды басып, содан кейін тармақты сызыңыз.",
   "rail.hint.branch":
-    "Енді жаңа бағыттама тармағын салыңыз: ол баратын жерді басыңыз, аяқтау үшін екі рет басыңыз. Тағы бір бағыттама қою үшін сол жолды қайта басыңыз; Esc бағыттаманы тармақсыз қалдырады.",
+    "Енді жаңа бағыттама тармағын салыңыз: ол баратын жерді басыңыз, аяқтау үшін екі рет басыңыз. Бағыттаманы оның орнына сол жерге қою үшін сол жолды қайта басыңыз; Esc бағыттаманы алып тастайды.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -485,6 +485,7 @@ export const editorsKk = {
   "rail.say.missedStationEnd":
     "Жолды қосу үшін станцияның шетін дәл басыңыз. Шеттерді басу қиын болса, жақындатыңыз.",
   "rail.say.trackFinished": "Басқа құрал таңдалғандықтан, осы уақытқа дейін сызылған жол сақталды.",
+  "rail.say.turnoutRemoved": "Жаңа бағыттама алып тасталды, себебі оның тармағы салынбады.",
   "rail.say.clickTrackSignal": "Бағдаршам қою үшін жолды, станция жолын немесе бағыттама тармағын басыңыз.",
   "rail.signalsReset": "Бағдаршамдар жобадан құрылған күйге қайтарылды.",
   "rail.noiseFlows": "Әр жолда сағатына пойыздар (рельсті желілер сызылғанша үлгі қызмет)",
@@ -497,9 +498,9 @@ export const editorsKk = {
   "rail.handle.bend": "Иілу",
   "rail.handle.bendHint": "Жанға сүйреңіз. Қос түрту түзетеді.",
   "rail.handle.endParallel": "Ұшы: параллель",
-  "rail.handle.endParallelHint": "Тарылту үшін түртіңіз",
+  "rail.handle.endParallelHint": "Тарылту үшін сүйреңіз",
   "rail.handle.endTaper": "Ұшы: тарылған",
-  "rail.handle.endTaperHint": "Параллель үшін түртіңіз. Ұзындық үшін сүйреңіз.",
+  "rail.handle.endTaperHint": "Ұзындық үшін сүйреңіз",
   "rail.grip.radius": "R {radius} м",
   "rail.grip.taper": "Тарылу {length} м",
   "rail.shape": "Пішін",
@@ -614,7 +615,10 @@ export const editorsKk = {
   "rail.edit.splitInSwitch": "Бағыттамадан немесе өткелден 5 м ішінде жолды бөлуге болмайды.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Басқан жердің жанында бекетке жететін ұзындықтағы түзу немесе тұрақты қисық жоқ.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Бекет басқан жерден {m} м қашықтықта, сыятын жерге қойылды.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Бір жолды бөліктен 5 м ішінде жолды бөлуге болмайды.",
   "rail.edit.joinNoEnds": "Бұл жолдар ұшы ұшына түйіспейді.",
@@ -2092,8 +2096,10 @@ export const editorsKk = {
   "suggest.computing": "Бағыт жобалары сызылуда…",
   "suggest.fromDemand":
     "{date} сұраныс есебінен: қоғамдық көлік нашар қызмет көрсететін аймақтар арасындағы сапарлар.",
+  "suggest.fromSimulation":
+    "{date} модельдеуінен: қоғамдық көлік нашар қызмет көрсететін аймақтар арасындағы сапарлар.",
   "suggest.fromEstimate":
-    "Бағалау, калибрленбеген: аймақ орталықтары бар аяқталған сұраныс есебі жоқ, сондықтан сапарлар {area} ішінде адамдар тұратын жерлерден таратылады. Сұраныс есебі (Сұраныс бөлімі) жақсырақ жобалар береді.",
+    "Бағалау, калибрленбеген: аймақ орталықтары бар толық модельдеу де, сұраныс есебі де жоқ, сондықтан сапарлар {area} ішінде адамдар тұратын жерлерден таратылады. «Жолаушылар ағыны» қосулы толық модельдеу жақсырақ жобалар береді.",
   "suggest.areaProject": "жоба аумағы",
   "suggest.areaView": "карта көрінісі",
   "suggest.noArea": "Қарайтын аумақ жоқ: жоба аумағын сызыңыз немесе картаны жылжытыңыз.",

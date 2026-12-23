@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 129700 4000">
+<title>Hitachi Class 800/0 (5-car bi-mode (GWR))</title>
+<rect x="25310" y="550" width="1080" height="2350" fill="#444444"/>
+<rect x="51310" y="550" width="1080" height="2350" fill="#444444"/>
+<rect x="77310" y="550" width="1080" height="2350" fill="#444444"/>
+<rect x="103310" y="550" width="1080" height="2350" fill="#444444"/>
+<g transform="matrix(-1 0 0 1 25850 0)">
+<clipPath id="hitachi_class-800-0-c1"><path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-c1)">
+<rect x="450" y="240" width="25450" height="3760" fill="#0B3D2E" class="line-colour"/>
+<path d="M25960,3400 L24915,3400 C24750,2800 24585,2300 24420,1900 L24530,1000 L25960,1000 Z" fill="#f2c500"/>
+<path d="M24475,2000 C23870,1700 23320,1350 22935,1100 L22900,700 L22900,0 L24200,0 Z" fill="#1f2a36"/>
+<path d="M22750,1050 C22450,800 22050,750 21650,750 L21650,1200 C22050,1200 22450,1170 22750,1050 Z" fill="#1f2a36"/>
+<rect x="4335" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="6385" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="8435" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="10485" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="12535" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="14585" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<line x1="450" y1="2500" x2="23250" y2="2500" stroke="#5b6670" stroke-width="40"/>
+</g>
+<path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="20750" y="750" width="700" height="2000" fill="#0B3D2E" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
+<rect x="20900" y="950" width="400" height="500" fill="#1f2a36" rx="50"/>
+<rect x="17400" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="17670" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="17400" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="1970" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="2240" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="1970" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="12225" y="3100" width="4000" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4577" y="180" width="3000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="5077,160 6877,110 5677,80" fill="none" stroke="#222222" stroke-width="50"/>
+<defs><g id="hitachi_class-800-0-bogie1">
+<clipPath id="hitachi_class-800-0-bg2"><rect x="-100000" y="3100" width="400000" height="1000"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-bg2)">
+<circle cx="-1300" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<circle cx="1300" cy="3555" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/>
+<rect x="-450" y="3100" width="900" height="175" rx="78" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<path d="M-1580,3085 L-970,3085 L-660,3255 L660,3255 L970,3085 L1580,3085 L1580,3365 L1010,3365 L660,3665 L-660,3665 L-1010,3365 L-1580,3365 Z" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25" stroke-linejoin="round"/>
+<rect x="-1530" y="3355" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="-1300" cy="3555" r="130" fill="#8a8a8a"/>
+<rect x="1070" y="3355" width="460" height="400" rx="60" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="1300" cy="3555" r="130" fill="#8a8a8a"/>
+</g>
+</g></defs>
+<use href="#hitachi_class-800-0-bogie1" x="21250"/>
+<use href="#hitachi_class-800-0-bogie1" x="3650"/>
+</g>
+<g transform="translate(25850 0)">
+<clipPath id="hitachi_class-800-0-c2"><path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-c2)">
+<rect x="450" y="240" width="25100" height="3760" fill="#0B3D2E" class="line-colour"/>
+<rect x="5075" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="7125" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="9175" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="11225" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="13275" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="15325" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="17375" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="19425" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<line x1="450" y1="2500" x2="25550" y2="2500" stroke="#5b6670" stroke-width="40"/>
+</g>
+<path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2850" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3120" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="2850" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="22100" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="22370" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="22100" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="9500" y="3100" width="7000" height="480" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="10500" y1="3100" x2="10500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="11500" y1="3100" x2="11500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="12500" y1="3100" x2="12500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="13500" y1="3100" x2="13500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="14500" y1="3100" x2="14500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="15500" y1="3100" x2="15500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="12100" y="140" width="1800" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<use href="#hitachi_class-800-0-bogie1" x="4250"/>
+<use href="#hitachi_class-800-0-bogie1" x="21750"/>
+</g>
+<g transform="translate(51850 0)">
+<clipPath id="hitachi_class-800-0-c3"><path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-c3)">
+<rect x="450" y="240" width="25100" height="3760" fill="#0B3D2E" class="line-colour"/>
+<rect x="5075" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="7125" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="9175" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="11225" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="13275" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="15325" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="17375" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="19425" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<line x1="450" y1="2500" x2="25550" y2="2500" stroke="#5b6670" stroke-width="40"/>
+</g>
+<path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2850" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3120" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="2850" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="22100" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="22370" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="22100" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="9500" y="3100" width="7000" height="480" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="10500" y1="3100" x2="10500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="11500" y1="3100" x2="11500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="12500" y1="3100" x2="12500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="13500" y1="3100" x2="13500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="14500" y1="3100" x2="14500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="15500" y1="3100" x2="15500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="12100" y="140" width="1800" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<use href="#hitachi_class-800-0-bogie1" x="4250"/>
+<use href="#hitachi_class-800-0-bogie1" x="21750"/>
+</g>
+<g transform="translate(77850 0)">
+<clipPath id="hitachi_class-800-0-c4"><path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-c4)">
+<rect x="450" y="240" width="25100" height="3760" fill="#0B3D2E" class="line-colour"/>
+<rect x="5075" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="7125" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="9175" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="11225" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="13275" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="15325" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="17375" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="19425" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<line x1="450" y1="2500" x2="25550" y2="2500" stroke="#5b6670" stroke-width="40"/>
+</g>
+<path d="M800,300 L25200,300 Q25500,300 25500,600 L25500,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2850" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="3120" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="2850" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="22100" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="22370" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="22100" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="9500" y="3100" width="7000" height="480" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="10500" y1="3100" x2="10500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="11500" y1="3100" x2="11500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="12500" y1="3100" x2="12500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="13500" y1="3100" x2="13500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="14500" y1="3100" x2="14500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<line x1="15500" y1="3100" x2="15500" y2="3580" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="12100" y="140" width="1800" height="160" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<use href="#hitachi_class-800-0-bogie1" x="4250"/>
+<use href="#hitachi_class-800-0-bogie1" x="21750"/>
+</g>
+<g transform="translate(103850 0)">
+<clipPath id="hitachi_class-800-0-c5"><path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z"/></clipPath>
+<g clip-path="url(#hitachi_class-800-0-c5)">
+<rect x="450" y="240" width="25450" height="3760" fill="#0B3D2E" class="line-colour"/>
+<path d="M25960,3400 L24915,3400 C24750,2800 24585,2300 24420,1900 L24530,1000 L25960,1000 Z" fill="#f2c500"/>
+<path d="M24475,2000 C23870,1700 23320,1350 22935,1100 L22900,700 L22900,0 L24200,0 Z" fill="#1f2a36"/>
+<path d="M22750,1050 C22450,800 22050,750 21650,750 L21650,1200 C22050,1200 22450,1170 22750,1050 Z" fill="#1f2a36"/>
+<rect x="4335" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="6385" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="8435" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="10485" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="12535" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<rect x="14585" y="1500" width="1450" height="700" fill="#1f2a36" rx="60"/>
+<line x1="450" y1="2500" x2="23250" y2="2500" stroke="#5b6670" stroke-width="40"/>
+</g>
+<path d="M800,300 L21560,300 C22220,300 22605,450 23100,750 L25190,2300 C25630,2620 25850,2800 25834,3000 C25817,3180 25630,3250 25355,3240 L24585,3200 L24475,3100 L500,3100 L500,600 Q500,300 800,300 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="20750" y="750" width="700" height="2000" fill="#0B3D2E" class="line-colour" stroke="#cfd4d9" stroke-width="30"/>
+<rect x="20900" y="950" width="400" height="500" fill="#1f2a36" rx="50"/>
+<rect x="17400" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="17670" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="17400" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="1970" y="850" width="1000" height="2000" fill="#3a4656" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="2240" y="1000" width="460" height="650" fill="#1f2a36" rx="60"/>
+<rect x="1970" y="2850" width="1000" height="40" fill="#e8b400"/>
+<rect x="8225" y="3100" width="4000" height="400" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<rect x="4577" y="180" width="3000" height="120" fill="#9aa0a6" stroke="#222222" stroke-width="40"/>
+<polyline points="5077,160 6877,110 5677,80" fill="none" stroke="#222222" stroke-width="50"/>
+<use href="#hitachi_class-800-0-bogie1" x="21250"/>
+<use href="#hitachi_class-800-0-bogie1" x="3650"/>
+</g>
+</svg>

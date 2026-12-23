@@ -1,60 +1,9 @@
 use super::*;
 use crate::design::build;
+use crate::model::TrackUse;
 use crate::params::RailMode;
 use crate::sample::sample;
 use crate::signal::SignalKind;
-
-#[test]
-fn the_segments_near_a_stretch_leave_out_none_within_reach() {
-    // A long winding route, as a section of a national line has, and a stretch beside part of it.
-    let route: Vec<P2> = (0..5000)
-        .map(|i| {
-            let x = f64::from(i) * 7.0;
-            P2::new(x, 300.0 * (x / 900.0).sin())
-        })
-        .collect();
-    let blocks = block_boxes(&route);
-    let within = 3.5;
-    let whole = |q: P2| {
-        route
-            .windows(2)
-            .map(|w| dist2_to_segment(q, w[0], w[1]))
-            .fold(f64::INFINITY, f64::min)
-    };
-    for (from, side) in [
-        (0.0, 2.0),
-        (4_321.0, -3.0),
-        (20_000.0, 3.4),
-        (34_990.0, 60.0),
-    ] {
-        let stretch: Vec<P2> = (0..=400)
-            .map(|i| {
-                let x = from + f64::from(i) * 0.5;
-                P2::new(x, 300.0 * (x / 900.0).sin() + side)
-            })
-            .collect();
-        let mut close = Vec::new();
-        segments_near(
-            &route,
-            &blocks,
-            &BBox::of(stretch.iter().copied()),
-            within,
-            &mut close,
-        );
-        assert!(close.len() < 200, "{} segments kept", close.len());
-        for q in stretch {
-            let near = close
-                .iter()
-                .map(|w| dist2_to_segment(q, w[0], w[1]))
-                .fold(f64::INFINITY, f64::min);
-            // Whether the route is within reach is the same, and so is how near it is there.
-            assert_eq!(near.sqrt() < within, whole(q).sqrt() < within);
-            if whole(q).sqrt() < within {
-                assert_eq!(near, whole(q));
-            }
-        }
-    }
-}
 
 #[test]
 fn every_example_is_one_connected_graph_with_switch_movements() {
@@ -547,4 +496,42 @@ fn lineside_lines_get_distant_and_speed_signals() {
             SignalKind::Distant | SignalKind::Speed | SignalKind::SpeedWarning
         )));
     }
+}
+
+#[test]
+fn the_topology_kept_from_the_build_is_the_one_worked_out_again() {
+    // SYR-2: the topology is kept from the full build instead of worked out once more; it must be the same,
+    // with the errors of the finished design, also where the design has errors.
+    let mut with_errors = 0;
+    for m in RailMode::ALL {
+        let ok = sample(m, 7.0, 50.9);
+        let mut broken = ok.clone();
+        if let Some(sw) = broken.switches.first_mut() {
+            sw.element = "no-such-element".into();
+        }
+        for net in [ok, broken] {
+            let d = build(&net, None);
+            assert!(
+                d.topology.is_some(),
+                "{m:?}: a full build keeps its topology"
+            );
+            let kept = serde_json::to_value(&*built_topology(&d)).unwrap();
+            let again = serde_json::to_value(topology(&d)).unwrap();
+            assert_eq!(kept, again, "{m:?}");
+            with_errors += usize::from(kept["valid"] == false);
+        }
+    }
+    assert!(with_errors > 0, "the broken switches make design errors");
+    let quick = crate::design::build_geometry(
+        &sample(RailMode::Tram, 7.0, 50.9),
+        None,
+        &[],
+        &Default::default(),
+        &Default::default(),
+        &crate::terrain::Terrain::new(),
+    );
+    assert!(
+        quick.topology.is_none(),
+        "a quick build has no topology to keep"
+    );
 }

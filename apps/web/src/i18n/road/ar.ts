@@ -59,6 +59,10 @@ export const roadAr = {
   "road.kpi.energy": "الطاقة",
   "road.kpi.lowest": "أدنى شحن للبطارية",
   "road.kpi.ranOut": "نفد الشحن",
+  "road.kpi.depotOut": "رحلة الخروج من المستودع",
+  "road.kpi.depotIn": "رحلة العودة إلى المستودع",
+  "road.kpi.drawn": "{km} كم · المرسوم {drawn} كم",
+  "road.kpi.rerouted": "تغيير المسار في الزحام",
   "road.kpi.dwell": "التوقف، الخط / المتوسط",
   "road.kpi.longestDwell": "أطول توقف",
   "road.events": "الأحداث",
@@ -259,4 +263,12 @@ export const roadAr = {
     "يقارن GEH السيارات المعدودة والمحاكاة في الساعة بحيث تُقيَّم التدفقات الصغيرة والكبيرة بالمعيار نفسه. تطلب TAG M3.1 أن يكون GEH أقل من 5 لأكثر من 85% من العدّ.",
   "road.note.matrixCut": "تطلب المصفوفة أكثر من {max} سيارة، لذا احتُفظ بـ {share}% من رحلاتها.",
   "road.note.countsNotFound": "عدّادات غير موجودة: {n}",
+  "road.levelCrossings": "المزلقانات",
+  "road.levelCrossings.row": "{closures} إغلاقات، مغلق {min} دقيقة، حتى {queue} مركبات منتظرة.",
+  "road.levelCrossings.lost": "انتظرت الخطوط {min}",
+  "road.levelCrossings.note":
+    "يُغلق كل شارع بقدر ما تفترضه أداة السكك الحديدية للمزلقان (قطارات في الساعة في الذروة وخارجها)، والقطارات موزعة بانتظام.",
+  "road.levelCrossings.unnamed": "مزلقان",
+  "road.note.levelCrossings":
+    "المزلقانات: {n} أماكن تُغلق فيها القطارات الشارع، {skipped} مستبعدة (ليست على شارع في المحاكاة).",
 } satisfies RoadMessages;

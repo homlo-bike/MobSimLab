@@ -421,7 +421,7 @@ export const editorsMr = {
     "सुरू करण्यासाठी जोड बिंदू किंवा नकाशावर क्लिक करा, बिंदू जोडण्यासाठी क्लिक करा, संपवण्यासाठी जोड बिंदूवर क्लिक किंवा डबल-क्लिक करा. + / − पातळी बदलतात.",
   "rail.hint.turnout": "टर्नआउट (दुहेरी रुळावर दुहेरी जंक्शन) ठेवण्यासाठी रुळावर क्लिक करा, मग फाटा काढा.",
   "rail.hint.branch":
-    "आता नव्या रूळबदलाची शाखा काढा: ती जिथे जाते तिथे क्लिक करा, संपवण्यासाठी डबल-क्लिक करा. दुसरा रूळबदल ठेवण्यासाठी त्याच रुळावर पुन्हा क्लिक करा; Esc रूळबदल शाखेशिवाय ठेवते.",
+    "आता नव्या रूळबदलाची शाखा काढा: ती जिथे जाते तिथे क्लिक करा, संपवण्यासाठी डबल-क्लिक करा. रूळबदल त्याऐवजी तिथे ठेवण्यासाठी त्याच रुळावर पुन्हा क्लिक करा; Esc रूळबदल काढून टाकते.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -484,6 +484,7 @@ export const editorsMr = {
   "rail.say.missedStationEnd":
     "रूळ जोडण्यासाठी नेमके स्थानकाच्या टोकावर क्लिक करा. टोकांवर क्लिक करणे कठीण असल्यास झूम इन करा.",
   "rail.say.trackFinished": "आतापर्यंत काढलेला रूळ जतन केला, कारण दुसरे साधन निवडले गेले.",
+  "rail.say.turnoutRemoved": "नवा रूळबदल काढून टाकला, कारण त्याची शाखा काढली नाही.",
   "rail.say.clickTrackSignal": "सिग्नल ठेवण्यासाठी रूळ, स्थानकाचा रूळ किंवा स्विचच्या फाट्यावर क्लिक करा.",
   "rail.signalsReset": "सिग्नल रचनेतून तयार झालेल्या स्थितीत पुनर्संचयित केले.",
   "rail.noiseFlows": "प्रत्येक रुळावर दर तासाला गाड्या (रेल्वे मार्ग काढले जाईपर्यंत उदाहरण सेवा)",
@@ -496,9 +497,9 @@ export const editorsMr = {
   "rail.handle.bend": "वाकवा",
   "rail.handle.bendHint": "बाजूला ओढा. दोनदा टॅप सरळ करतो.",
   "rail.handle.endParallel": "टोक: समांतर",
-  "rail.handle.endParallelHint": "निमुळते करण्यासाठी टॅप",
+  "rail.handle.endParallelHint": "निमुळते करण्यासाठी ओढा",
   "rail.handle.endTaper": "टोक: निमुळते",
-  "rail.handle.endTaperHint": "समांतरसाठी टॅप. लांबीसाठी ओढा.",
+  "rail.handle.endTaperHint": "लांबीसाठी ओढा",
   "rail.grip.radius": "R {radius} मी",
   "rail.grip.taper": "निमुळतेपणा {length} मी",
   "rail.shape": "आकार",
@@ -609,7 +610,9 @@ export const editorsMr = {
   "rail.edit.splitInSwitch": "सांधा किंवा क्रॉसओव्हरच्या 5 मी आत रूळ विभागता येत नाही.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom": "क्लिकजवळ स्थानकासाठी पुरेसा लांब सरळ भाग किंवा स्थिर वक्र नाही.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "स्थानक क्लिकपासून {m} मी अंतरावर, जिथे ते बसते तिथे ठेवले.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "एकेरी रूळ भागाच्या 5 मी आत रूळ विभागता येत नाही.",
   "rail.edit.joinNoEnds": "हे रूळ टोकाला टोक मिळत नाहीत.",
@@ -2067,8 +2070,10 @@ export const editorsMr = {
   "suggest.computing": "मार्गांचे मसुदे काढत आहे…",
   "suggest.fromDemand":
     "{date} च्या मागणी रनमधून: झोनमधील असे प्रवास ज्यांना सार्वजनिक वाहतूक नीट सेवा देत नाही.",
+  "suggest.fromSimulation":
+    "{date} च्या सिम्युलेशनमधून: झोनमधील असे प्रवास ज्यांना सार्वजनिक वाहतूक नीट सेवा देत नाही.",
   "suggest.fromEstimate":
-    "अंदाज, कॅलिब्रेट न केलेला: झोन केंद्रांसह पूर्ण झालेला मागणी रन नाही, म्हणून प्रवास {area} मध्ये लोक राहतात तिथून पसरवले आहेत. मागणी रन (मागणी विभाग) चांगले मसुदे देतो.",
+    "अंदाज, कॅलिब्रेट न केलेला: झोन केंद्रांसह पूर्ण सिम्युलेशन किंवा मागणी रन नाही, म्हणून प्रवास {area} मध्ये लोक राहतात तिथून पसरवले आहेत. «प्रवासी संख्या» चालू ठेवून पूर्ण सिम्युलेशन चांगले मसुदे देते.",
   "suggest.areaProject": "प्रकल्प क्षेत्र",
   "suggest.areaView": "नकाशा दृश्य",
   "suggest.noArea": "पाहण्यासाठी क्षेत्र नाही: प्रकल्प क्षेत्र काढा किंवा नकाशा हलवा.",

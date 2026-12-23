@@ -17,6 +17,7 @@ use std::collections::{BTreeMap, HashSet};
 
 use crate::line::resolve;
 use crate::path::{departure_routes, find_path, reached_stations, Candidate, Place};
+use crate::trip_names::{clock, trip_of_part, TripNames};
 use crate::{
     journey_timetable, plan, Band, Call, Chain, Issue, LineSpec, Pick, PlanParams, RouteInfo,
     RunKind, Short, ShortTrips,
@@ -143,8 +144,13 @@ pub struct LineReport {
     pub outbound_s: Option<f64>,
     /// Running time of the first return trip, s.
     pub return_s: Option<f64>,
-    /// Trains the line needs (distinct vehicles of its trips).
+    /// Trains the line needs (distinct vehicles of its trips). A train that also runs trips of other
+    /// lines counts in each of them: for the fleet, see `fleet_trains`.
     pub trains: usize,
+    /// The trains whose block is the line's ([`VehicleBlock::line`]): each train of the day counts in
+    /// one line, so the lines' fleets add up to the network's (a train shared by three tram lines was
+    /// bought three times in the costs, DAM-N3).
+    pub fleet_trains: usize,
     /// What went wrong or was changed, in words (English).
     pub issues: Vec<String>,
     /// The same as messages, one per entry of `issues`, for the app to show in the user's language.
@@ -183,6 +189,10 @@ pub struct StationKm {
 pub struct ShiftedTrip {
     /// Trip id.
     pub trip: String,
+    /// The trip as people name it ("T1 06:12"), in English.
+    pub name: String,
+    /// The same as a message, for the app to show in the user's language.
+    pub name_msg: Msg,
     /// By how much, s (positive = later).
     pub by_s: f64,
 }
@@ -192,12 +202,20 @@ pub struct ShiftedTrip {
 pub struct UnplacedTrip {
     /// Trip id.
     pub trip: String,
+    /// The trip as people name it ("T1 06:12"), in English.
+    pub name: String,
+    /// The same as a message, for the app to show in the user's language.
+    pub name_msg: Msg,
     /// Why, in words (English).
     pub reason: String,
     /// The same as a message, for the app to show in the user's language.
     pub reason_msg: Msg,
-    /// The trip in the way, for a conflict.
+    /// The trip in the way, for a conflict (its id).
     pub blocked_by: Option<String>,
+    /// The trip in the way as people name it, in English.
+    pub blocked_by_name: Option<String>,
+    /// The same as a message, for the app to show in the user's language.
+    pub blocked_by_msg: Option<Msg>,
 }
 
 /// The published timetable and the per-line report.
@@ -250,6 +268,9 @@ pub struct BlockRun {
 pub struct VehicleBlock {
     /// Train number in the plan.
     pub vehicle: usize,
+    /// The line the train belongs to: the one it runs passenger trips of for longest (the first in
+    /// input order on a tie); empty for a train without passenger trips.
+    pub line: String,
     /// Runs in time order.
     pub runs: Vec<BlockRun>,
 }
@@ -683,18 +704,14 @@ fn issue_line(issue: &Issue, ids: &[&str]) -> Option<usize> {
         .map(|(i, _)| i)
 }
 
-fn clock(s: f64) -> String {
-    let m = (s / 60.0).round() as i64;
-    format!("{:02}:{:02}", m / 60, m % 60)
-}
-
-/// Purpose: a planner issue in words, with platforms named as the editor shows them.
-pub fn issue_message(issue: &Issue, m: &Model) -> Msg {
-    issue_text(issue, &PlatformNames { m })
+/// Purpose: a planner issue in words, with platforms named as the editor shows them and trips by
+/// line and departure (`trips`).
+pub fn issue_message(issue: &Issue, m: &Model, trips: &TripNames) -> Msg {
+    issue_text(issue, &PlatformNames { m }, trips)
 }
 
 /// Purpose: the issue in words for the editor.
-fn issue_text(issue: &Issue, names: &PlatformNames) -> Msg {
+fn issue_text(issue: &Issue, names: &PlatformNames, trips: &TripNames) -> Msg {
     match issue {
         Issue::NoPath {
             direction,
@@ -734,7 +751,7 @@ fn issue_text(issue: &Issue, names: &PlatformNames) -> Msg {
         Issue::Unplaced { trip, reason, .. } => {
             msg!(
                 "rail.plan.trip_not_run",
-                trip = trip,
+                trip = trips.name(trip),
                 reason = reason.clone()
             )
         }
@@ -743,17 +760,17 @@ fn issue_text(issue: &Issue, names: &PlatformNames) -> Msg {
         } else {
             "rail.plan.leaves_earlier"
         })
-        .arg("run", run)
+        .arg("run", trips.name(run))
         .arg("by", format!("{} s", by_s.abs().round())),
         Issue::PlatformChange { trip, usual, used } => msg!(
             "rail.plan.platform_change",
-            trip = trip,
+            trip = trips.name(trip),
             used = names.platform(used),
             usual = names.platform(usual)
         ),
         Issue::FarPullOut { trip, track, km } => msg!(
             "rail.plan.far_pull_out",
-            trip = trip,
+            trip = trips.name(trip),
             track = track,
             km = format!("{km:.0}")
         ),
@@ -973,6 +990,12 @@ pub fn publish_service_with(
 
     let ids: Vec<&str> = lines.iter().map(|l| l.id.as_str()).collect();
     let names = PlatformNames { m: &m };
+    let line_names: Vec<(String, String)> = plan_specs
+        .iter()
+        .zip(&part_of)
+        .map(|(spec, &i)| (spec.id.clone(), lines[i].name.clone()))
+        .collect();
+    let trip_names = TripNames::new(&p, &line_names);
     let mut reports: Vec<LineReport> = lines
         .iter()
         .enumerate()
@@ -1043,6 +1066,7 @@ pub fn publish_service_with(
                 outbound_s: first(0),
                 return_s: first(1),
                 trains: trains.len(),
+                fleet_trains: 0,
                 issues: Vec::new(),
                 issue_msgs: Vec::new(),
                 stations,
@@ -1056,8 +1080,7 @@ pub fn publish_service_with(
     // Many small shifts say little each; count them per line instead.
     let mut shifted = vec![0usize; lines.len()];
     // Trips that could not run, per line and reason (a busy day can drop hundreds for one reason).
-    let mut unplaced: Vec<BTreeMap<String, (Msg, Vec<String>)>> =
-        vec![BTreeMap::new(); lines.len()];
+    let mut unplaced: Vec<BTreeMap<String, (Msg, Vec<Msg>)>> = vec![BTreeMap::new(); lines.len()];
     // Trips that used another platform than usual, counted per line and station: one line each
     // instead of one per trip.
     let mut platform_changes: Vec<BTreeMap<String, usize>> = vec![BTreeMap::new(); lines.len()];
@@ -1071,8 +1094,11 @@ pub fn publish_service_with(
                     .any(|x| trip_of_part(&x.trip) == trip_of_part(run)) => {}
             (Issue::Shifted { run, by_s }, Some(i)) => {
                 shifted[i] += 1;
+                let name = trip_names.name(run);
                 reports[i].shifted.push(ShiftedTrip {
                     trip: run.clone(),
+                    name: name.english(),
+                    name_msg: name,
                     by_s: *by_s,
                 });
             }
@@ -1091,17 +1117,23 @@ pub fn publish_service_with(
                 },
                 Some(i),
             ) => {
+                let name = trip_names.name(trip);
+                let by = blocked_by.as_deref().map(|b| trip_names.name(b));
                 reports[i].unplaced.push(UnplacedTrip {
                     trip: trip.clone(),
+                    name: name.english(),
+                    name_msg: name.clone(),
                     reason: reason.english(),
                     reason_msg: reason.clone(),
                     blocked_by: blocked_by.clone(),
+                    blocked_by_name: by.as_ref().map(Msg::english),
+                    blocked_by_msg: by,
                 });
                 unplaced[i]
                     .entry(reason.english())
                     .or_insert_with(|| (reason.clone(), Vec::new()))
                     .1
-                    .push(trip.clone())
+                    .push(name)
             }
             (Issue::PlatformChange { used, .. }, Some(i)) => {
                 let at = names.station_of(used);
@@ -1109,12 +1141,12 @@ pub fn publish_service_with(
             }
             (_, Some(i)) => {
                 // The same note once (O21: a far empty run listed twice).
-                let m = issue_text(issue, &names);
+                let m = issue_text(issue, &names, &trip_names);
                 if !reports[i].issue_msgs.contains(&m) {
                     reports[i].issue_msgs.push(m);
                 }
             }
-            (_, None) => note_msgs.push(issue_text(issue, &names)),
+            (_, None) => note_msgs.push(issue_text(issue, &names, &trip_names)),
         }
     }
     // Where trains can come from: a depot whose trains cannot reach the line is a design problem
@@ -1131,12 +1163,16 @@ pub fn publish_service_with(
             blocked |= text.contains("conflict-free");
             no_train |= text.contains("stabling");
             reports[i].issue_msgs.push(if trips.len() == 1 {
-                msg!("rail.plan.trip_not_run", trip = &trips[0], reason = reason)
+                msg!(
+                    "rail.plan.trip_not_run",
+                    trip = trips[0].clone(),
+                    reason = reason
+                )
             } else {
                 msg!(
                     "rail.plan.trips_not_run",
                     count = trips.len().to_string(),
-                    first = &trips[0],
+                    first = trips[0].clone(),
                     reason = reason
                 )
             });
@@ -1195,13 +1231,17 @@ pub fn publish_service_with(
         params.max_idle_s,
         params.min_buffer_s,
     );
+    let blocks = vehicle_blocks(&m, &p, &ids);
+    for r in &mut reports {
+        r.fleet_trains = blocks.iter().filter(|b| b.line == r.id).count();
+    }
     Ok(ServicePublication {
         timetable: jt.timetable,
         lines: reports,
         notes,
         note_msgs,
         section_trains,
-        blocks: vehicle_blocks(&m, &p, &ids),
+        blocks,
         checks,
     })
 }
@@ -1225,8 +1265,23 @@ fn vehicle_blocks(m: &Model, p: &crate::Plan, ids: &[&str]) -> Vec<VehicleBlock>
         .into_iter()
         .map(|(vehicle, mut runs)| {
             runs.sort_by(|a, b| a.depart_s().total_cmp(&b.depart_s()));
+            // Time on passenger trips per line, by input order.
+            let mut service = vec![0.0f64; ids.len()];
+            for r in runs.iter().filter(|r| r.kind == RunKind::Service) {
+                if let Some(t) = service.get_mut(r.line) {
+                    *t += (r.arrive_s() - r.depart_s()).max(1.0);
+                }
+            }
+            let main = service.iter().enumerate().filter(|(_, &t)| t > 0.0).fold(
+                None::<(usize, f64)>,
+                |best, (i, &t)| match best {
+                    Some((_, b)) if b >= t => best,
+                    _ => Some((i, t)),
+                },
+            );
             VehicleBlock {
                 vehicle,
+                line: main.map_or(String::new(), |(i, _)| ids[i].to_string()),
                 runs: runs
                     .into_iter()
                     .map(|r| {
@@ -1317,18 +1372,6 @@ fn section_trains(m: &Model, p: &crate::Plan, ids: &[&str]) -> Vec<SectionTrains
             hours,
         })
         .collect()
-}
-
-/// Purpose: the stopping stations of a run with their distance from its origin along the path.
-/// The origin is at 0, intermediate stops at the run's stop positions and the destination at the end
-/// of the path; the rows match the stop times the journey timetable publishes for the run.
-/// Purpose: the trip a run belongs to: a part of a trip that reverses on the way is named
-/// `<trip>~<n>` by the planner. Output: the name without the part.
-fn trip_of_part(name: &str) -> &str {
-    match name.rsplit_once('~') {
-        Some((trip, n)) if !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()) => trip,
-        _ => name,
-    }
 }
 
 /// Purpose: the published trips of the parts of each trip that reverses on the way joined into
@@ -1425,6 +1468,9 @@ fn through_station_km(m: &Model, parts: &[&crate::PlannedRun]) -> Vec<StationKm>
     out
 }
 
+/// Purpose: the stopping stations of a run with their distance from its origin along the path.
+/// The origin is at 0, intermediate stops at the run's stop positions and the destination at the end
+/// of the path; the rows match the stop times the journey timetable publishes for the run.
 fn station_km(m: &Model, r: &crate::PlannedRun) -> Vec<StationKm> {
     let n = r.calls.len();
     let origin = r.run.start_m;

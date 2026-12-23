@@ -50,6 +50,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { RUN_STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 import { CloseIcon, StopIcon, SyncIcon, TrashIcon } from "../../shell/icons";
 import { ConsoleLine, ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
+import { useReportChecks } from "../../shell/checks";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
 import {
   calendarFrom,
@@ -70,7 +71,14 @@ import {
   type SimulationSettings,
   type SimulationsApi,
 } from "./api";
-import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoads } from "./archive";
+import {
+  type ArchiveInputs,
+  archiveSimulation,
+  type DwellPlan,
+  simulationDwellPlan,
+  simulationDwells,
+  simulationLoads,
+} from "./archive";
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
@@ -211,6 +219,11 @@ export function SimLabTest({
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cannotRun, setCannotRun] = useState<string[]>([]);
+  // The drawing's errors when it refused to run: listed here and put in the Checks list, which has the railway's
+  // only once the railway tool has run in the page (it said "0 errors" while this refused, SIM-1).
+  const [drawnErrors, setDrawnErrors] = useState<string[]>([]);
+  const reportChecks = useReportChecks();
+  const engineText = useEngineText();
   const iso = today.toISOString().slice(0, 10);
   const plan = useCalendarPlan({
     railway,
@@ -346,7 +359,7 @@ export function SimLabTest({
   };
 
   /** Purpose: the street lines of the street peaks, or null without street lines or the check. */
-  const roadScenario = async (): Promise<RoadScenario | null> => {
+  const roadScenario = async (railTopology?: string | null): Promise<RoadScenario | null> => {
     if (!checks.street_peaks || !streetLines.length) return null;
     const w = scope === "full" ? STREET_PEAKS[0] : periodWindow();
     const second = scope === "full" ? { from: STREET_PEAKS[1].from_s, to: STREET_PEAKS[1].to_s } : undefined;
@@ -365,6 +378,7 @@ export function SimLabTest({
       warmup: ROAD_WARMUP_S,
       ...(second ? { second } : {}),
       engine,
+      railTopology,
     });
     return built.scenario.lines.length ? built.scenario : null;
   };
@@ -373,13 +387,26 @@ export function SimLabTest({
     if (!api || !hasLines) return;
     setError(null);
     setCannotRun([]);
+    setDrawnErrors([]);
     try {
       const input = await plan.prepare(buildDrawn, () => setStatus(t("calrun.building")));
-      if (input === "errors") {
+      if ("errors" in input) {
         setError(t("capacity.drawn.errors"));
+        const texts = input.errors.map((i) => engineText(i));
+        setDrawnErrors(texts);
+        // Without their design rule: the project's check settings must not hide or soften an error that stops the
+        // build, or Checks would again say "0 errors" while the run refuses.
+        reportChecks(
+          "rail",
+          t("checks.railway"),
+          texts.map((text) => ({ severity: "error" as const, text })),
+        );
         return;
       }
+      // Built without errors: errors reported by an earlier run, or left from the railway tool, are gone.
+      if (input.railBuilt) reportChecks("rail", t("checks.railway"), []);
       setCannotRun(input.cannotRun);
+      let dwellPlan: DwellPlan | null = null;
       // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
       // the system test: worked out for the period run, or the morning peak of a full simulation.
       if (checks.ridership && input.network) {
@@ -387,8 +414,11 @@ export function SimLabTest({
         const w = scope === "full" ? { from_s: PERIODS[0].from, to_s: PERIODS[0].to } : periodWindow();
         const dwells = await simulationDwells(riders, w).catch(() => ({}));
         input.network = { ...input.network, lines: withStopDwells(input.network.lines, dwells) };
+        // The server works them out again from the simulation's own riders once its Ridership step has run.
+        dwellPlan = await simulationDwellPlan(riders, w).catch(() => null);
       }
-      const scenario = await roadScenario();
+      // The trains close the streets at the railway's level crossings in the road run too.
+      const scenario = await roadScenario(input.topology);
       setStatus(t("calrun.sending"));
       const settings: SimulationSettings = {
         scope: scope === "full" ? { kind: "full" } : { kind: "period", ...periodWindow() },
@@ -404,6 +434,7 @@ export function SimLabTest({
         plan: checks.ridership ? input.plan : withoutPassengers(input.plan),
         simulation: settings,
         scenario,
+        ...(dwellPlan ? { dwellPlan } : {}),
       });
       setFollowed(r);
       took(r);
@@ -555,6 +586,13 @@ export function SimLabTest({
             </div>
           )}
           {api && !canRun && <p className="text-sm text-slate-600">{t("calrun.viewer")}</p>}
+          {drawnErrors.length > 0 && (
+            <ul data-testid="drawn-errors" className="list-disc ps-5 text-sm text-red-800">
+              {drawnErrors.map((n, i) => (
+                <li key={i}>{n}</li>
+              ))}
+            </ul>
+          )}
           {cannotRun.length > 0 && (
             <ul data-testid="cannot-run" className="list-disc ps-5 text-sm text-amber-900">
               {cannotRun.map((n, i) => (

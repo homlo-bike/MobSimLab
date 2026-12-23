@@ -59,6 +59,10 @@ export const roadVi = {
   "road.kpi.energy": "Năng lượng",
   "road.kpi.lowest": "Mức pin thấp nhất",
   "road.kpi.ranOut": "Hết pin",
+  "road.kpi.depotOut": "Ra khỏi bãi xe",
+  "road.kpi.depotIn": "Về bãi xe",
+  "road.kpi.drawn": "{km} km · vẽ {drawn} km",
+  "road.kpi.rerouted": "Đổi tuyến khi kẹt xe",
   "road.kpi.dwell": "Dừng, tuyến / trung bình",
   "road.kpi.longestDwell": "Thời gian dừng lâu nhất",
   "road.events": "Sự kiện",
@@ -262,4 +266,12 @@ export const roadVi = {
     "GEH so sánh ô tô đếm được và mô phỏng mỗi giờ sao cho lưu lượng nhỏ và lớn được đánh giá như nhau. TAG M3.1 yêu cầu GEH dưới 5 ở hơn 85% số đếm.",
   "road.note.matrixCut": "Ma trận cần hơn {max} ô tô nên giữ {share}% số chuyến của nó.",
   "road.note.countsNotFound": "Không tìm thấy số đếm: {n}",
+  "road.levelCrossings": "Giao cắt đồng mức",
+  "road.levelCrossings.row": "{closures} lần đóng, đóng {min} phút, tối đa {queue} xe chờ.",
+  "road.levelCrossings.lost": "các tuyến đã chờ {min}",
+  "road.levelCrossings.note":
+    "Mỗi đường bị đóng thường xuyên như công cụ đường sắt giả định cho giao cắt (số tàu mỗi giờ trong và ngoài giờ cao điểm), các tàu cách đều nhau.",
+  "road.levelCrossings.unnamed": "Giao cắt đồng mức",
+  "road.note.levelCrossings":
+    "Giao cắt đồng mức: {n} nơi tàu đóng đường, {skipped} bị bỏ qua (không nằm trên đường của lần chạy).",
 } satisfies RoadMessages;

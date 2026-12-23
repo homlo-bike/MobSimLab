@@ -47,7 +47,7 @@ export type SimulatorPanelProps = {
   results: P<typeof SimLabTest>["results"];
   /** The project's Fleet: the street vehicles that get a depot home. */
   fleet: P<typeof SimLabTest>["fleet"];
-  /** The demand model run picked for ridership. */
+  /** The latest full simulation's demand model riders. */
   usedRidership: DemandRidership | null;
   networkTimetable: RidershipInput["timetable"];
   regions: RidershipInput["regions"];
@@ -76,7 +76,7 @@ export type SimulatorPanelProps = {
 
 /**
  * Purpose: the project's zones with their centres, for an uploaded car matrix (#286): the own zones of the
- * demand model (the middle of each ring) and the zones of the demand run picked in the Tables tab.
+ * demand model (the middle of each ring) and the zones of the latest full simulation's demand model.
  */
 export function zoneCentres(
   demand: DemandDoc | null | undefined,

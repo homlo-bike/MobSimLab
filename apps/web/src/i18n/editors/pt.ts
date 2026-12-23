@@ -428,7 +428,7 @@ export const editorsPt = {
   "rail.hint.turnout":
     "Clique em uma via para colocar um AMV (bifurcação dupla em via dupla) e depois desenhe o ramal.",
   "rail.hint.branch":
-    "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para colocar outro; Esc mantém o aparelho sem ramal.",
+    "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para pôr o aparelho lá em vez disso; Esc remove-o.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -492,6 +492,8 @@ export const editorsPt = {
   "rail.say.missedStationEnd":
     "Clique exatamente numa extremidade da estação para ligar a via a ela. Aproxime o mapa se for difícil acertar nas extremidades.",
   "rail.say.trackFinished": "A via desenhada até aqui foi guardada, porque foi escolhida outra ferramenta.",
+  "rail.say.turnoutRemoved":
+    "O novo aparelho de mudança de via foi removido, porque o seu ramal não foi desenhado.",
   "rail.say.clickTrackSignal":
     "Clique em uma via, uma via de estação ou um ramo de AMV para colocar um sinal.",
   "rail.signalsReset": "Sinais redefinidos para os gerados a partir do projeto.",
@@ -505,9 +507,9 @@ export const editorsPt = {
   "rail.handle.bend": "Curvar",
   "rail.handle.bendHint": "Arraste para o lado. Toque duplo endireita.",
   "rail.handle.endParallel": "Extremidade: paralela",
-  "rail.handle.endParallelHint": "Toque para afunilar",
+  "rail.handle.endParallelHint": "Arraste para afunilar",
   "rail.handle.endTaper": "Extremidade: afunilada",
-  "rail.handle.endTaperHint": "Toque para paralela. Arraste para comprimento.",
+  "rail.handle.endTaperHint": "Arraste para comprimento",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Afunilamento {length} m",
   "rail.shape": "Forma",
@@ -623,7 +625,10 @@ export const editorsPt = {
     "Uma via não pode ser dividida a menos de 5 m de um aparelho de mudança de via ou travessão.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Perto do clique não há reta nem curva constante longa o suficiente para a estação.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Colocada a {m} m do clique, onde a estação cabe.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Uma via não pode ser dividida a menos de 5 m de um troço de via única.",
   "rail.edit.joinNoEnds": "Estas vias não se encontram ponta com ponta.",
@@ -2105,8 +2110,10 @@ export const editorsPt = {
   "suggest.computing": "A esboçar linhas…",
   "suggest.fromDemand":
     "Da simulação de procura de {date}: viagens entre zonas mal servidas pelo transporte público.",
+  "suggest.fromSimulation":
+    "Da simulação de {date}: viagens entre zonas mal servidas pelo transporte público.",
   "suggest.fromEstimate":
-    "Estimativa não calibrada: não há nenhuma simulação de procura concluída com centros de zona, por isso as viagens são distribuídas a partir de onde as pessoas vivem em {area}. Uma simulação de procura (secção Procura) dá melhores esboços.",
+    "Estimativa não calibrada: não há nenhuma simulação completa nem simulação de procura com centros de zona, por isso as viagens são distribuídas a partir de onde as pessoas vivem em {area}. Uma simulação completa com «Passageiros» dá melhores esboços.",
   "suggest.areaProject": "a área do projeto",
   "suggest.areaView": "a vista do mapa",
   "suggest.noArea": "Não há área para observar: desenhe a área do projeto ou mova o mapa.",

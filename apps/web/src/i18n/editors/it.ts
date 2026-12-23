@@ -431,7 +431,7 @@ export const editorsIt = {
   "rail.hint.turnout":
     "Fai clic su un binario per posizionare una diramazione (o un bivio a doppio binario) e disegnane il ramo.",
   "rail.hint.branch":
-    "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per collocare un altro deviatoio; Esc tiene il deviatoio senza diramazione.",
+    "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per mettere invece lì il deviatoio; Esc lo toglie.",
   "rail.structures.title": "Structures",
   "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
@@ -497,6 +497,8 @@ export const editorsIt = {
     "Fai clic proprio su un'estremità della stazione per collegarvi il binario. Ingrandisci se le estremità sono difficili da colpire.",
   "rail.say.trackFinished":
     "Il binario disegnato finora è stato salvato, perché è stato scelto un altro strumento.",
+  "rail.say.turnoutRemoved":
+    "Il nuovo deviatoio è stato tolto, perché la sua diramazione non è stata disegnata.",
   "rail.say.clickTrackSignal":
     "Fai clic su un binario, un binario di stazione o il ramo deviato di un deviatoio per posizionare un segnale.",
   "rail.signalsReset": "Segnali ripristinati come generati dal progetto.",
@@ -511,9 +513,9 @@ export const editorsIt = {
   "rail.handle.bend": "Curva",
   "rail.handle.bendHint": "Trascina di lato. Doppio tocco raddrizza.",
   "rail.handle.endParallel": "Estremità: parallela",
-  "rail.handle.endParallelHint": "Tocca per restringere",
+  "rail.handle.endParallelHint": "Trascina per restringere",
   "rail.handle.endTaper": "Estremità: ristretta",
-  "rail.handle.endTaperHint": "Tocca per parallela. Trascina per lunghezza.",
+  "rail.handle.endTaperHint": "Trascina per lunghezza",
   "rail.grip.radius": "R {radius} m",
   "rail.grip.taper": "Restringimento {length} m",
   "rail.shape": "Forma",
@@ -630,7 +632,10 @@ export const editorsIt = {
     "Un binario non può essere diviso entro 5 m da uno scambio o da una comunicazione.",
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.edit.stationNoRoom":
+    "Vicino al clic non c’è un rettilineo o una curva costante abbastanza lunghi per la stazione.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationMoved": "Posizionata a {m} m dal clic, dove la stazione ci sta.",
   "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Un binario non può essere diviso entro 5 m da un tratto a binario semplice.",
   "rail.edit.joinNoEnds": "Questi binari non si incontrano estremità contro estremità.",
@@ -2119,8 +2124,10 @@ export const editorsIt = {
   "suggest.computing": "Abbozzo delle linee…",
   "suggest.fromDemand":
     "Dalla simulazione della domanda del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
+  "suggest.fromSimulation":
+    "Dalla simulazione del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
   "suggest.fromEstimate":
-    "Stima non calibrata: non c'è una simulazione della domanda conclusa con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione della domanda (sezione Domanda) dà abbozzi migliori.",
+    "Stima non calibrata: non c'è una simulazione completa né un calcolo della domanda con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione completa con «Passeggeri» dà abbozzi migliori.",
   "suggest.areaProject": "l'area del progetto",
   "suggest.areaView": "la vista della mappa",
   "suggest.noArea": "Non c'è un'area da esaminare: disegna l'area del progetto o sposta la mappa.",

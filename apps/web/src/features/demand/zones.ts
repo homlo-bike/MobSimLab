@@ -64,7 +64,7 @@ export interface DemandDoc {
   autoValues?: Record<string, ZoneValues>;
   /** The GBFS feed of the project's shared-bike scheme (https), read with the OpenStreetMap stations. */
   gbfsUrl?: string;
-  /** The demand run whose ridership the Tables tab, the service table and the system test use. */
+  /** The demand run an earlier version picked for ridership; no longer read (the latest simulation's riders are). */
   ridershipRun?: string;
   /** What the planner observed, to calibrate the model to (09 §2.3). */
   observed?: ObservedDoc;

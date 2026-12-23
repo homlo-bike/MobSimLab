@@ -7,6 +7,7 @@ import type { CalendarPlan } from "../calendar-run/model";
 import type { CalendarResult } from "../calendar-run/api";
 import type { RunResult, RunStatus as CapacityStatus, ServerNetwork } from "../capacity/server";
 import type { RoadResult, RoadScenario } from "../road-sim/types";
+import type { DwellPlan } from "./archive";
 import type { FerryResult, FerryRunLine } from "./ferries";
 
 /** A simulation can also wait, paused, between two of its steps. */
@@ -105,6 +106,8 @@ export interface NewSimulation {
   plan: CalendarPlan;
   simulation: SimulationSettings;
   scenario: RoadScenario | null;
+  /** With Ridership on: what the server works each station's dwell out from with the simulation's riders. */
+  dwellPlan?: DwellPlan;
 }
 
 export interface SimulationsApi {

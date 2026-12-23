@@ -314,8 +314,6 @@ export const economicsUz = {
   "dem.title": "Talab modeli",
   "dem.zones": "Zonalar",
   "dem.loading": "Zona ma’lumotlari yuklanmoqda… {pct}%",
-  "dem.run": "Ishga tushirish",
-  "dem.starting": "Boshlanmoqda…",
   "dem.stop": "To‘xtatish",
   "dem.data.failed": "{count} ta bino plitkasi yuklanmadi.",
   "dem.status.streets": "Ko‘chalar yuklanmoqda: {done}/{of}…",
@@ -345,15 +343,15 @@ export const economicsUz = {
   "dem.col.peak": "Eng yuqori soatlik yuk",
   "dem.col.busiest": "Eng band kunlik yuk",
   "dem.busiestStops": "Eng band bekatlar",
-  "dem.rid.label": "Loyiha yo‘lovchilari",
-  "dem.rid.title": "Loyiha yo‘lovchilari",
-  "dem.rid.used": "Ushbu ishga tushirishdagi chiqishlar barcha jadvallarda loyiha yo‘lovchilaridir.",
-  "dem.rid.other": "Loyiha yo‘lovchilarini boshqa ishga tushirish belgilaydi.",
-  "dem.rid.formula":
-    "Yo‘lovchilar formula bahosidan olingan. Uning o‘rniga ushbu ishga tushirish ishlatilsinmi?",
   "dem.rid.typedFirst": "Tizim testida kiritilgan chiqishlar hamon ustuvor.",
-  "dem.rid.back": "Formula bahosini ishlatish",
-  "dem.rid.use": "Ushbu ishga tushirishni ishlatish",
+  "dem.status.simulation": "{when} simulyatsiyasi.",
+  "dem.rid.simulation":
+    "Bu yoʻlovchilar oxirgi toʻliq simulyatsiyadan olingan va barcha jadvallarda loyihaning yoʻlovchilar oqimi hisoblanadi.",
+  "dem.rid.none":
+    "«Yoʻlovchilar oqimi» yoqilgan toʻliq simulyatsiya ishga tushirilmaguncha yoʻlovchilar formula bahosidan olinadi.",
+  "dem.rid.latest": "Simulyatsiyaga qaytish",
+  "dem.rid.earlier":
+    "Avvalgi talab hisobi, faqat maʼlumot uchun: u loyihaning yoʻlovchilar oqimini belgilamaydi.",
   "dem.csv.bad":
     "{rows} qatorlar o‘tkazib yuborildi: har biriga liniya yoki bekat, id yoki nom va chiqishlar kerak.",
   "dem.csv.badMore":

@@ -292,6 +292,8 @@ export const sw: Messages = {
   "session.staleToken":
     "Mabadiliko yako hayahifadhiwi tena kwa sababu seva ilianzishwa upya ukurasa huu ukiwa wazi. Pakia upya ukurasa ili kuendelea kufanya kazi.",
   "session.reload": "Pakia upya ukurasa",
+  "update.ready": "MobSimLab imesasishwa ukurasa huu ukiwa wazi. Pakia upya ukurasa ili kutumia toleo jipya.",
+  "update.later": "Baadaye",
   "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} alihifadhi {drawing} wakati ukiibadilisha. Mradi uhifadhi ipi?",
   "save.someone": "Mtu mwingine",

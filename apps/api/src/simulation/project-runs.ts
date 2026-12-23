@@ -84,6 +84,8 @@ export interface RoadRunBuilt {
   noDepot: { index: number; name: string }[];
   unknownLines: string[];
   dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
 }
 
 /** A street line change (apps/web/src/server/projectRuns.ts `StreetLineAsk`). */
@@ -338,6 +340,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
 
 /** Drawing kinds a road run reads. */
 const ROAD_DOCS = [
+  "railway",
   "street-lines",
   "depots",
   "street-setups",
@@ -933,7 +936,7 @@ export class ProjectRunsService {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(ROAD_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
-    const demand = await this.pickedDemandRun(actor, projectId, docs.demand);
+    const demand = await this.simulatedRidership(actor, projectId);
     try {
       return await buildInThread<RoadRunBuilt>("roadRun", [docs, plugins, demand, ask], this.data(projectId));
     } catch (e) {
@@ -1010,36 +1013,21 @@ export class ProjectRunsService {
   }
 
   /**
-   * Purpose: the project's ridership from the demand model: the newer of the riders of the latest full simulation
-   * with its Ridership step and the demand run the project picked (Demand section); either alone; or null (none,
-   * or deleted since). The page takes the same (Workspace `runRidership`).
+   * Purpose: the project's ridership from the demand model: the riders of the latest full simulation with its
+   * Ridership step, or null before one has run. The page takes the same (Workspace `runRidership`).
    */
-  private async pickedDemandRun(
+  private simulatedRidership(
     actor: ProjectActor,
     projectId: string,
-    demandDoc: unknown,
   ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
-    const ridershipRun = (demandDoc as { ridershipRun?: string | null } | null)?.ridershipRun ?? null;
-    const [simulated, picked] = await Promise.all([
-      this.runs.latestRidership(actor, projectId),
-      ridershipRun
-        ? this.runs.get(actor, projectId, ridershipRun).then(
-            (r) => ({ id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result }),
-            // A demand run deleted since it was picked: the page leaves it out too.
-            () => null,
-          )
-        : null,
-    ]);
-    if (simulated && picked?.status === "done" && (picked.finishedAt ?? "") > (simulated.finishedAt ?? ""))
-      return picked;
-    return simulated ?? picked;
+    return this.runs.latestRidership(actor, projectId);
   }
 
   /**
    * Purpose: the Tables tab's benefit estimate of the project, worked out as the benefit tables work it out from
    * the project's saved data (as after Recalculate), with the cost estimate it builds on: each station's zone from
    * the buildings, places, population and regions, the travel times with and without each line from the journey
-   * planner, and the ridership of the demand run the project picked.
+   * planner, and the riders of the latest full simulation.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
    */
@@ -1049,7 +1037,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<BenefitTablesBuilt>(
@@ -1078,7 +1066,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<NetworkTablesBuilt>(
@@ -1107,7 +1095,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<FareTablesBuilt>(
@@ -1137,8 +1125,8 @@ export class ProjectRunsService {
 
   /**
    * Purpose: the Tables tab's appraisal of the project, worked out as the page works it out from the project's
-   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the demand
-   * run the project picked, the appraisal settings, and the saved system tests for the base scenario.
+   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the latest
+   * full simulation's riders, the appraisal settings, and the saved system tests for the base scenario.
    * Inputs: the caller (must be able to read the project) and the project.
    * Throws: the projects service's refusal; 400 when the appraisal failed; 503 when the bundle is missing.
    */
@@ -1148,7 +1136,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand, archive] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
       this.testArchive(actor, projectId),
     ]);
     try {
@@ -2183,7 +2171,7 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     const [areaCountry, demand] = await Promise.all([
       this.areaCountry(projectId),
-      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.simulatedRidership(actor, projectId),
     ]);
     try {
       return await buildInThread<CalendarRunBuilt>(

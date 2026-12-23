@@ -217,6 +217,23 @@ pub struct Plan {
     pub stabling_start: BTreeMap<String, Vec<usize>>,
     /// Night stabling: per storage track, vehicles front (exit) first.
     pub stabling_end: BTreeMap<String, Vec<usize>>,
+    /// Every trip of the day by its id, placed or not: its line and clock-face departure, so that
+    /// messages can name a trip as people do ("T1 06:12") instead of by its id. Not serialised:
+    /// the runs already carry the times.
+    #[serde(skip)]
+    pub trip_starts: BTreeMap<String, TripStart>,
+}
+
+/// When and where a trip of the day starts, as planned (before any shift to keep clear of other
+/// trains).
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct TripStart {
+    /// The line (index of the planned lines).
+    pub line: usize,
+    /// Clock-face departure, s after midnight.
+    pub depart_s: f64,
+    /// The station it leaves from.
+    pub from: String,
 }
 
 impl Plan {

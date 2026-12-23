@@ -59,6 +59,10 @@ export const roadRu = {
   "road.kpi.energy": "Энергия",
   "road.kpi.lowest": "Минимальный заряд батареи",
   "road.kpi.ranOut": "Заряд закончился",
+  "road.kpi.depotOut": "Выезд из депо",
+  "road.kpi.depotIn": "Возврат в депо",
+  "road.kpi.drawn": "{km} км · по чертежу {drawn} км",
+  "road.kpi.rerouted": "Объезды в пробках",
   "road.kpi.dwell": "Стоянка, линия / средняя",
   "road.kpi.longestDwell": "Самая долгая стоянка",
   "road.events": "События",
@@ -266,4 +270,12 @@ export const roadRu = {
     "GEH сравнивает подсчитанные и смоделированные машины в час так, чтобы малые и большие потоки оценивались одинаково. TAG M3.1 требует GEH ниже 5 более чем у 85% подсчётов.",
   "road.note.matrixCut": "Матрица требует более {max} машин, поэтому сохранено {share}% её поездок.",
   "road.note.countsNotFound": "Подсчёты не найдены: {n}",
+  "road.levelCrossings": "Железнодорожные переезды",
+  "road.levelCrossings.row": "{closures} закрытий, закрыт {min} мин, до {queue} ожидающих машин.",
+  "road.levelCrossings.lost": "линии ждали {min}",
+  "road.levelCrossings.note":
+    "Каждая улица закрывается так часто, как инструмент железной дороги предполагает для переезда (поездов в час в пик и вне пика), поезда идут равномерно.",
+  "road.levelCrossings.unnamed": "Переезд",
+  "road.note.levelCrossings":
+    "Переезды: {n} мест, где поезда перекрывают улицу, {skipped} пропущено (не на улице моделирования).",
 } satisfies RoadMessages;

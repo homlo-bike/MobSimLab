@@ -1,7 +1,7 @@
 //! The track graph: the sections a built design is cut into, the nodes where their ends meet
 //! and the movements between them.
 
-use super::{length, outward, rd, End, Link, Node, Source, JOIN_M};
+use super::{length, outward, passes_through, rd, End, Link, Node, Source, JOIN_M};
 use crate::design::Design;
 use crate::geom::{nearest, slice, with_headings, Sample, P2};
 use crate::params::RailMode;
@@ -185,7 +185,7 @@ pub(super) fn links(segs: &[Seg], nodes: &[NodeAt]) -> (Vec<Link>, BTreeMap<usiz
                     outward(&segs[a.0].pts, a.1 == 0),
                     outward(&segs[b.0].pts, b.1 == 0),
                 );
-                if da.dot(db) < -0.5 {
+                if passes_through(da, db) {
                     links.push(Link {
                         node: n.0.clone(),
                         a: End {

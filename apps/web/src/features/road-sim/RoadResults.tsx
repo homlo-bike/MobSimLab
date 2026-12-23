@@ -15,6 +15,7 @@ import type {
   CarEmissions,
   Replay,
   RoadConflicts,
+  RoadCrossingResult,
   RoadEmissions,
   RoadEvent,
   RoadLineResult,
@@ -166,6 +167,9 @@ export function Results({
         <CorridorReport key={i} corridor={c} lines={result.lines} onShow={show} />
       ))}
       {result.counts && <CountReport fit={result.counts} traffic={result.traffic} onShow={show} />}
+      {result.level_crossings && result.level_crossings.length > 0 && (
+        <LevelCrossingsTable crossings={result.level_crossings} names={names} onShow={show} />
+      )}
       {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
       {result.emissions && result.emissions.total.car_km > 0 && (
         <CarEmissionsTable emissions={result.emissions} />
@@ -265,6 +269,60 @@ export function CarEmissionsTable({ emissions }: { emissions: RoadEmissions }) {
 }
 
 /**
+ * Purpose: the level crossings of a run: how often the trains closed each street, for how long, the longest
+ * queue and the time the lines waited there, each with a button that shows the place on the map.
+ */
+export function LevelCrossingsTable({
+  crossings,
+  names,
+  onShow,
+}: {
+  crossings: readonly RoadCrossingResult[];
+  /** Line names by index. */
+  names: ReadonlyMap<number, string>;
+  onShow?: (at: LonLat) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <section className="rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm">
+      <h3 className="caps mb-1">{t("road.levelCrossings")}</h3>
+      <ul className="space-y-0.5 text-xs">
+        {crossings.map((c, i) => (
+          <li key={i} className="flex flex-wrap items-baseline gap-x-2 border-t border-slate-100 py-0.5">
+            <span className="min-w-0 flex-1">
+              <bdi>{c.street || t("road.levelCrossings.unnamed")}</bdi>
+              {" · "}
+              {t("road.levelCrossings.row", {
+                closures: c.closures,
+                min: Math.round(c.closed_s / 60),
+                queue: c.max_queue,
+              })}
+              {c.lines_lost_s > 0 && (
+                <span className="text-slate-500">
+                  {" · "}
+                  {t("road.levelCrossings.lost", { min: mins(c.lines_lost_s) })} (
+                  <bdi>{c.lines.map((x) => names.get(x) ?? `${x + 1}`).join(", ")}</bdi>)
+                </span>
+              )}
+            </span>
+            {onShow && (
+              <button
+                type="button"
+                className="min-h-6 text-blue-700 underline"
+                onClick={() => onShow(c.lonlat)}
+              >
+                {t("road.conflicts.show")}
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-xs text-slate-500">{t("road.levelCrossings.note")}</p>
+    </section>
+  );
+}
+
+/**
  * Purpose: the conflicts between vehicles in a run: how many, of which kind, and the junctions and streets
  * with the most, each with a button that shows the place on the map.
  */
@@ -327,7 +385,7 @@ export function ConflictsTable({
 }
 
 /** Purpose: one line's measures. */
-function LineCard({ line }: { line: RoadLineResult }) {
+export function LineCard({ line }: { line: RoadLineResult }) {
   const { t } = useI18n();
   const rows: [string, string][] = [];
   if (!line.problem) {
@@ -358,6 +416,19 @@ function LineCard({ line }: { line: RoadLineResult }) {
       rows.push([t("road.kpi.energy"), `${e.kwh_per_km.toFixed(2)} kWh/km · ${e.kwh.toFixed(0)} kWh`]);
       if (e.min_charge_share !== null) rows.push([t("road.kpi.lowest"), pct(e.min_charge_share)]);
       rows.push([t("road.kpi.ranOut"), String(e.ran_out)]);
+    }
+    const runs = line.depot_runs;
+    if (runs) {
+      const km = (m: number) => (m / 1000).toFixed(1);
+      const run = (m: number | null, drawn: number | null) =>
+        m === null
+          ? "–"
+          : drawn === null
+            ? withUnit(km(m), "km")
+            : t("road.kpi.drawn", { km: km(m), drawn: km(drawn) });
+      rows.push([t("road.kpi.depotOut"), run(runs.out_m, runs.out_drawn_m)]);
+      rows.push([t("road.kpi.depotIn"), run(runs.in_m, runs.in_drawn_m)]);
+      if (runs.rerouted > 0) rows.push([t("road.kpi.rerouted"), String(runs.rerouted)]);
     }
   }
   return (

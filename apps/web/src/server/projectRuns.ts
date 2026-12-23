@@ -396,7 +396,7 @@ export interface RoadRunAsk {
   lines?: string[];
 }
 
-/** A finished demand run the project picked for ridership (Demand section), as the API has it. */
+/** The riders of the latest full simulation's Ridership step, as the API has them. */
 export interface DemandRunIn {
   id: string;
   finishedAt: string | null;
@@ -420,6 +420,52 @@ export interface RoadRunBuilt {
   unknownLines: string[];
   /** Why the dwells from passengers are left out, when they are. */
   dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
+}
+
+/**
+ * Purpose: the railway's track topology with its level crossings, for a road run: built with the streets under
+ * it, as the Simulator tab's run builds it, so the trains close the streets at the crossings in the road run.
+ * Inputs: the project's railway and preference values; the API's heights and street tiles.
+ * Output: the topology (JSON text, or null without a railway) and a note when some or all crossings are missing.
+ */
+async function roadRailTopology(
+  railway: Network | null,
+  prefs: PreferencesDoc | null,
+  api: Pick<CostApi, "heights"> & StreetTileApi,
+): Promise<{ topology: string | null; note: string | null }> {
+  if (drawnProblem(railway) !== null) return { topology: null, note: null };
+  const missing: string[] = [];
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    const built = await buildDrawnNetwork(
+      railway,
+      loadRailEngine,
+      (points) => api.heights(points),
+      prefs?.values,
+      undefined,
+      { fetch: (x, y) => api.streetTile(x, y), failed: (why) => missing.push(why) },
+    );
+    if (typeof built === "string")
+      return {
+        topology: null,
+        note: built === "errors" ? "the railway drawing has errors: no level crossings" : null,
+      };
+    return {
+      topology: built.topology,
+      note: missing.length
+        ? `the run has no level crossings where some streets did not load (${missing[0]})`
+        : null,
+    };
+  } catch (e) {
+    return { topology: null, note: `the railway could not be built (${errorText(e)}): no level crossings` };
+  } finally {
+    setProjectRailRules(null);
+  }
 }
 
 /** Purpose: the open project's service day, own vehicles and plugins, set for one build and reset after. */
@@ -481,8 +527,8 @@ function usedRidership(
  * Purpose: build a road run of the project as the Simulator tab's Run button does: its street lines (the ones
  * asked for), their depots with their layouts checked by the depot engine, the GIS tab's street and junction
  * setups, the cars' emission class, and each line's dwells from passengers (the Tables tab's ridership estimate,
- * the demand run the project picked, and the planner's own boardings).
- * Inputs: the project's documents, its plugins, the demand run it picked for ridership (or null), what to run,
+ * the latest full simulation's riders, and the planner's own boardings).
+ * Inputs: the project's documents, its plugins, the latest full simulation's riders (or null), what to run,
  * and the page's data calls answered by the API. Output: the run's settings and scenario. Throws when the depot
  * engine was not loaded.
  */
@@ -491,10 +537,13 @@ export async function roadRun(
   plugins: readonly ProjectPlugin[],
   demandRun: DemandRunIn | null,
   ask: RoadRunAsk,
-  api: BenefitsApi,
+  api: BenefitsApi & Pick<CostApi, "heights"> & StreetTileApi,
 ): Promise<RoadRunBuilt> {
   if (!depotReady) throw new Error("the depot engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const rail = await inProject(prefs, docs.fleet, plugins, () =>
+    roadRailTopology((docs.railway ?? null) as Network | null, prefs, api),
+  );
   return inProject(prefs, docs.fleet, plugins, async () => {
     const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
       []) as SavedStreetLine[];
@@ -557,6 +606,7 @@ export async function roadRun(
       picked,
       engine,
       stopDwells,
+      railTopology: rail.topology,
     });
     return {
       params: {
@@ -571,6 +621,7 @@ export async function roadRun(
       noDepot: built.noDepot,
       unknownLines,
       dwellNote,
+      crossingsNote: rail.note,
     };
   });
 }
@@ -910,7 +961,7 @@ export interface BenefitTablesBuilt {
   estimate: BenefitEstimate | null;
   /** Weekday riders of each line (low, medium, high), as the service table and the calendar runs read them. */
   riders: Record<string, Triple> | null;
-  /** Whether the demand run the project picked gives the ridership (else the formulas do). */
+  /** Whether the latest full simulation's riders give the ridership (else the formulas do). */
   demandRidership: boolean;
   /**
    * People and jobs within walking reach of the stations and stops: every 50 m cell within a station's
@@ -927,9 +978,9 @@ export interface BenefitTablesBuilt {
  * Purpose: the Tables tab's benefit estimate of the project as the benefit tables work it out: the network's
  * timetable (street lines, published trains, plugin lines), each station's zone from the buildings, places,
  * WorldPop population and the GIS tab's regions, the travel times with and without each line from the journey
- * planner, the cost tables' spending and country, and the ridership of the demand run the project picked.
- * Inputs: the project's documents, its plugins, the area's main country (or null), the demand run it picked (or
- * null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
+ * planner, the cost tables' spending and country, and the riders of the latest full simulation.
+ * Inputs: the project's documents, its plugins, the area's main country (or null), the latest full simulation's
+ * riders (or null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
  * the engines were not loaded.
  */
 export async function benefitTables(
@@ -1235,7 +1286,7 @@ export interface AppraisalTablesBuilt {
 /**
  * Purpose: the Tables tab's appraisal of the project as the page works it out: the cost tables' estimate and
  * prices, the benefit tables' estimate, the fare revenue table's input, the energy section's estimate, the
- * country's facts (income, grid, consumption), the demand run the project picked, the GIS tab's regions, the
+ * country's facts (income, grid, consumption), the latest full simulation's riders, the GIS tab's regions, the
  * appraisal settings, and crowding and reliability against the base scenario from the saved system tests.
  * The GIS tab's last access-to-opportunities result is not saved with the project, so access by income band is
  * left out (said in `notes`).
@@ -2480,6 +2531,8 @@ async function streetLineChangeIn(
   if (reroute) {
     line.view = await routeOnStreets(line, api);
     delete line.routedWith;
+    // Measured to the old route's end stops: the depot step estimates until the line is next opened.
+    delete line.deadRuns;
   }
   const t = fullTiming(line.timing);
   const s = lineStats(line.view, t);
