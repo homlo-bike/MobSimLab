@@ -187,6 +187,24 @@
     "scope": "family",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/king-long_xmq6180g.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle, from the kerb (door) side, front to the right. Distinguishing features: 18 m two-section bus with the bellows about 0.7 m behind the middle axle; axles at 2.67, 8.47 and 14.47 m from the front (type approval wheelbases 5.8 + 6.0 m and overhangs); three double doors on the kerb side, the first ahead of the front axle, the second ahead of the middle axle and the third just behind the joint, all reaching down to the entrance steps of a high-floor bus; deep window band with thin pillars; near-upright front with a wrap-round windscreen and a destination box; air-conditioning pods on both sections; engine grille and exhaust stack at the rear corner. No dimensioned drawing found (searched King Long, chinabuses, type-approval listings); door and window positions and the floor height are estimated from photos; neutral colours as the catalogue has no livery.",
+    "references": [
+      "https://auto-che.com/v/xmq/xmq6180g-186-king-long.html",
+      "https://www.chinabuses.org/product/buses/15.html",
+      "https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6180G",
+      "https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E5%BF%AB%E9%80%9F%E5%85%AC%E4%BA%A4(BRT)_%E9%87%91%E9%BE%99_XMQ6180G_%E7%AC%AC%E4%B8%80%E7%A0%81%E5%A4%B4_(14356836499).jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Diesel 18 m articulated city and BRT bus with three doors on the kerb side and a high floor with steps. Seats 49: King Long's maximum for its 18 m BRT, which matches the type approval's top of 10-50 seats less the driver. Total 159 is the type approval's 160 less the driver. Wheelbases 5.8 m + 6.0 m, overhangs 2.67 m and 3.43 m (type approval). Engines in the approval: Cummins ISLe 300 (221 kW), Weichai WP12 or MAN D2066 options.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

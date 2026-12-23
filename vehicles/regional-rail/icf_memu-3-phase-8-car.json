@@ -266,6 +266,25 @@
     "scope": "family",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/icf_memu-3-phase-8-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: driving motor coach at each end with a yellow, rounded cab front whose windscreen leans back into the roof, a cab side window and a guard's door, a single narrow vertical-slat grille behind it and small low louvres on the plain equipment-room panel and a lowered pantograph with roof insulators over the cab end; six trailer coaches; grey body with a deep blue lower band and a thin blue line over the windows; two wide double-leaf doors per side on each coach, near the coach ends, with footsteps below; a long row of barred two-part windows; ICF-type bogies with 952 mm wheels; transformer and converter boxes under the motor coaches, roof ventilators on the trailers. Coach bodies 21.337 m and 22.297 m over buffers from the RCF data sheet. No dimensioned side drawing found (searched RCF, ICF, RDSO, Commons); door positions, bogie centres (14.63 m), pantograph place, height and the livery are estimated from photos.",
+    "references": [
+      "https://rcf.indianrailways.gov.in/uploads/ECORMEMU3PBFEB2302.PDF",
+      "https://www.dtnext.in/tamilnadu/2018/06/29/icf-flags-off-its-first-stainless-steel-memu",
+      "https://commons.wikimedia.org/wiki/File:3_Phase_MEMU_1.jpg",
+      "https://commons.wikimedia.org/wiki/Category:Mainline_Electric_Multiple_Units",
+      "https://en.wikipedia.org/wiki/MEMU"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Indian Railways mainline EMU for short and medium-distance services, built by ICF Chennai with 3-phase IGBT propulsion. 8-car rake: driving motor coach at each end (55 seats, 171 standing) and six trailer coaches (84 seats, 241 standing). Length is 8 coaches over buffers (22.297 m each).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

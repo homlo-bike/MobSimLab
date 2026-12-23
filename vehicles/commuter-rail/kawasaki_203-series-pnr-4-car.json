@@ -199,6 +199,25 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/kawasaki_203-series-pnr-4-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: four 20 m JNR commuter cars with four 1.3 m double doors per side and small door windows; dark blue PNR body with an orange waist band; one wide light-framed polycarbonate window unit per bay (centre mullion and mid-height sash bar), tall door windows; driving car A at the left with a flat front, a louvre fitted in the crew-door window and the generator's bent exhaust pipe through the roof above the first passenger door; AU75 roof air conditioner on every car; no pantographs in use (the coaches are hauled by a diesel locomotive, not drawn); disused traction equipment still under the floor; bolster bogies 13.8 m apart. Car lengths and heights from the JNR data; no dimensioned drawing found (searched PNR, JR East, Japanese rail press); door, window and bogie positions follow the JNR 20 m four-door standard and photos; the livery is approximate.",
+    "references": [
+      "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84203%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "https://commons.wikimedia.org/wiki/File:01332jfVito_Cruz_railway_station_San_Antonio_Makati_Cityfvf_04.jpg",
+      "https://commons.wikimedia.org/wiki/File:PNR_EMU_203_Blue_with_Polycarbonate_Windows_and_INKA_aircon_2020-12-30.jpg",
+      "https://www.philstar.com/metro/2011/03/13/665364/pnr-get-50-coaches-japan",
+      "https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "Former JR East Joban Line aluminium EMU cars, given to PNR in 2011 and run in Metro Manila as unpowered coaches behind a diesel locomotive (the locomotive is not part of this unit or its length). Traction equipment was left in place but unused. Energy source diesel = the hauling locomotive.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

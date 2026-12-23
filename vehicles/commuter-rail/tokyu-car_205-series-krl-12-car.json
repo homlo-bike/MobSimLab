@@ -312,6 +312,24 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/tokyu-car_205-series-krl-12-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: twelve 20 m stainless-steel cars, flat cab fronts with a black window mask at both ends; four 1.3 m double doors per side with windows in the leaves; large one-piece drop windows in pairs between the doors; KAI Commuter red band with a yellow line under the windows and a thin red line above them; crew door and cab side window on the driving cars; AU75 air conditioner in the middle of each roof and a lowered lozenge pantograph on the three MoHa 205 cars; underfloor equipment between bolsterless bogies 13.8 m apart. Dimensions from the JNR data; no dimensioned drawing found (searched JR East, KAI Commuter, Japanese rail press); which cars carry pantographs, door, window and bogie positions are estimated from the JNR 20 m four-door standard and photos; the livery is approximate.",
+    "references": [
+      "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "https://commons.wikimedia.org/wiki/File:205-142F_Mangga_Dua.jpg",
+      "https://media.jreast.co.jp/articles/1794",
+      "https://en.wikipedia.org/wiki/205_series"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 1
+    }
+  },
   "notes": "Ex-JR East commuter EMU sent to Jakarta from 2013 to 2020 and run by KAI Commuter in 8, 10 and 12-car sets; this is a 12-car set of 4-door cars (2 driving trailers + 10 intermediate cars). Doors 1,300 mm wide double sliding (JNR 20 m 4-door standard). Height is over the lowered pantograph. Stainless steel body; the JNR design speed is 100 km/h.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

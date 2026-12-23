@@ -221,6 +221,25 @@
     "scope": "model",
     "checked_via": "search"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/nippon-sharyo_kiha-35-pnr-2-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle. Distinguishing features: two single-cab 20 m railcars coupled back to back, cabs outward; three wide double doors per side hung outside the body from a rail above, reaching down past the body edge to the steps; two two-part sash windows between the crew door and door 1, then sash windows in fours between the doors; cream body with navy pinstripes and an orange cab front (PNR / ex-Kanto Railway); crew door and side window at each cab; roof air conditioners added by Kanto Railway and the engine exhaust stack; DMH17 engine and transmission under the floor; coil-spring DT22/TR51 bogies 13.8 m apart. Dimensions from the JNR data; no dimensioned drawing found (searched PNR, Kanto Railway, JNR diagrams online); door, window and bogie positions are estimated from photos; the livery is approximate.",
+    "references": [
+      "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A",
+      "https://commons.wikimedia.org/wiki/File:PNR_Naga_Station_platform,_train_(Tabuco,_Naga,_Camarines_Sur;_04-15-2023).jpg",
+      "https://en.wikipedia.org/wiki/List_of_Philippine_National_Railways_rolling_stock",
+      "https://commons.wikimedia.org/wiki/File:Kantou_railway_kiha350.jpg",
+      "https://tetsudo-ch.com/9162.html"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "JNR commuter diesel railcar of 1961-66 with three wide outside-hung double doors per side and long bench seats, later Kanto Railway Joso Line KiHa 350, sent to PNR in 2015. Two single-cab KiHa 35 cars back to back. One set uses an ex-KiHa 36 (62 seats); the figures are for two KiHa 35 cars. Engine power is the JNR original (DMH17H, 180 PS per car).",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

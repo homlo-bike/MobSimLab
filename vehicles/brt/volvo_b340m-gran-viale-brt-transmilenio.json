@@ -198,6 +198,25 @@
     "scope": "model",
     "checked_via": "source"
   },
+  "schematic": {
+    "file": "vehicles/_schematics/volvo_b340m-gran-viale-brt-transmilenio.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle, from the left (station) side, front to the left: TransMilenio buses board at median stations on their left. Distinguishing features: high floor (0.9 m) with four double doors that start at floor level with no steps, two on each section; Gran Viale front with the windscreen curving back into a roof dome over the destination display; long dark window band, grey roof band and TransMilenio red body; axles at about 2.75, 8.7 and 15.4 m from the front and bellows about 1.2 m behind the middle axle; side grille of the mid-mounted engine between the front axles; no air conditioning (as on the Bogota fleet), only low roof hatches, and an exhaust stack ahead of the joint. Length and height from Marcopolo; no dimensioned drawing found (searched Marcopolo, Volvo Buses, TransMilenio); axle, door and window positions are estimated from photos; the livery is approximate. No side photo of the TransMilenio articulated bus could be fetched: door positions, axle positions and windows were checked against the catalogue text only; the roof (no air conditioning) follows a photo of a rigid Viale BRT in TransMilenio livery.",
+    "references": [
+      "https://pt.wikipedia.org/wiki/Marcopolo_Gran_Viale",
+      "https://www.volvobuses.com/en/news/2018/nov/volvo-to-deliver-700-city-buses-to-bogota-colombia.html",
+      "https://commons.wikimedia.org/wiki/Category:Marcopolo_Gran_Viale",
+      "https://commons.wikimedia.org/wiki/Category:Marcopolo_Viale_BRT",
+      "https://commons.wikimedia.org/wiki/File:M86_Aeropuerto_TM.jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
   "notes": "High-floor articulated BRT bus for TransMilenio's median stations (platform about 0.9 m), doors on the left side only. Volvo B340M mid-engined chassis (12-litre diesel, 340 hp), Marcopolo Gran Viale BRT body, built by Superpolo in Colombia for the later orders. Width 2.6 m is TransMilenio's articulated vehicle (the paper); Marcopolo's generic Gran Viale is 2.50 m. Length and height are Marcopolo's for the articulated Gran Viale; the TransMilenio paper rounds the length to 18.5 m.",
   "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
 }

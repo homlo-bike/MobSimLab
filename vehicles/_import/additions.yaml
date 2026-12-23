@@ -11462,11 +11462,11 @@ metrovagonmash-ra2-3-car:
     note: 'Model 750.05 text read 2026-12-23: head cars have a door in the middle, trailers a door at each end; retractable
       steps for low platforms; height within the 1-VM gauge.'
 - field: doorsPerSide
-  value: 6
+  value: 4
   unit: count
-  basis: documented
-  rationale: 'Head cars: a door behind the cab and one in the middle (photos; the Russian article names the middle door);
-    trailer: a door at each end. 2 + 2 + 2 = 6 per side.'
+  basis: cited
+  rationale: 'Head cars have one passenger door each, in the middle; the trailer has one at each end: 1 + 2 + 1 = 4 per
+    side. The opening just behind the cab is a crew door (photos).'
   source:
     url: https://ru.wikipedia.org/wiki/%D0%A0%D0%902
     title: РА2
