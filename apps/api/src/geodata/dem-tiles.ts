@@ -1,4 +1,7 @@
-import { deflateSync, inflateSync } from "node:zlib";
+import { promisify } from "node:util";
+import { deflateSync, inflate, inflateSync } from "node:zlib";
+
+const inflateAsync = promisify(inflate);
 import type { DemWindow } from "../gateway/copernicus-dem.client";
 
 /**
@@ -82,6 +85,24 @@ export function decodeValues(data: Uint8Array, width: number, height: number): F
   if (raw.byteLength !== width * height * 4) throw new Error("DEM tile has the wrong size");
   const out = new Float32Array(width * height);
   for (let i = 0; i < out.length; i++) out[i] = raw.readFloatLE(i * 4);
+  return out;
+}
+
+/**
+ * Purpose: tile values from storage, unpacked on libuv's thread pool rather than the API's own thread: a national
+ * railway's heights read thousands of tiles (Webtop, 23 Dec: 2,032 tile reads in 70 minutes). Output: as
+ * `decodeValues`. Throws when the data does not hold width × height values.
+ */
+export async function decodeValuesAsync(
+  data: Uint8Array,
+  width: number,
+  height: number,
+): Promise<Float32Array> {
+  const raw = await inflateAsync(data, { maxOutputLength: width * height * 4 + 1 });
+  if (raw.byteLength !== width * height * 4) throw new Error("DEM tile has the wrong size");
+  const out = new Float32Array(width * height);
+  const view = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  for (let i = 0; i < out.length; i++) out[i] = view.getFloat32(i * 4, true);
   return out;
 }
 

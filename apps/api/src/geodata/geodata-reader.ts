@@ -2,7 +2,7 @@ import { Inject, Injectable, Optional } from "@nestjs/common";
 import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { ProjectDataCache } from "../projects/data-cache";
-import { type DemTile, covers, decodeValues, sample, tileBounds } from "./dem-tiles";
+import { type DemTile, covers, decodeValuesAsync, sample, tileBounds } from "./dem-tiles";
 import { boxMeetsPolygons } from "../projects/area-polygons";
 import { GeodataService, importPolygons, type ImportRun } from "./geodata.service";
 import type { Box } from "./osm-tools";
@@ -219,7 +219,12 @@ export const TILE_FILTERS = {
 } as const;
 
 const TILE_MAX_BYTES = 256 * 1024 * 1024;
-const DEM_TILE_CACHE = 64;
+/**
+ * Most heights kept unpacked in memory, bytes (4 per height): about 1,000 tiles of 256 × 256. Only 64 tiles were
+ * kept before, so the heights of a long railway were read from the database and unpacked again and again (Webtop,
+ * 23 Dec: 2,032 tile reads in 70 minutes, a median of 817 ms each).
+ */
+const DEM_CACHE_BYTES = 256 * 1024 * 1024;
 /** Grids read together in one query by `heights`. */
 const DEM_READ_BATCH = 16;
 
@@ -251,6 +256,8 @@ export class GeodataReader {
     }>
   >();
   private readonly demData = new Map<string, Promise<Float32Array>>();
+  /** The size of each kept grid's heights, bytes, for DEM_CACHE_BYTES. */
+  private readonly demBytes = new Map<string, number>();
   private readonly osmRun = new Map<string, Promise<ImportRun | null>>();
 
   constructor(
@@ -582,7 +589,7 @@ export class GeodataReader {
 
   /**
    * Purpose: the values of several grids, from memory or read together in one query.
-   * Side effects: keeps the last DEM_TILE_CACHE grids read in memory.
+   * Side effects: keeps the grids read last in memory, up to DEM_CACHE_BYTES.
    */
   private async tilesValues(ts: DemIndexEntry[]): Promise<Float32Array[]> {
     const missing = ts.filter((t) => !this.demData.has(t.id));
@@ -595,10 +602,14 @@ export class GeodataReader {
         const p = read.then((rows) => {
           const data = rows.get(t.id);
           if (!data) throw new Error("DEM tile was removed");
-          return decodeValues(data, t.width, t.height);
+          return decodeValuesAsync(data, t.width, t.height);
         });
-        p.catch(() => this.demData.delete(t.id));
+        p.catch(() => {
+          this.demData.delete(t.id);
+          this.demBytes.delete(t.id);
+        });
         this.demData.set(t.id, p);
+        this.demBytes.set(t.id, t.width * t.height * 4);
       }
     }
     const out = await Promise.all(
@@ -609,8 +620,15 @@ export class GeodataReader {
         return p;
       }),
     );
-    while (this.demData.size > DEM_TILE_CACHE)
-      this.demData.delete(this.demData.keys().next().value as string);
+    // Oldest first, until the kept heights fit DEM_CACHE_BYTES; the tiles just read stay.
+    let bytes = 0;
+    for (const id of this.demData.keys()) bytes += this.demBytes.get(id) ?? 0;
+    for (const id of this.demData.keys()) {
+      if (bytes <= DEM_CACHE_BYTES || this.demData.size <= ts.length) break;
+      bytes -= this.demBytes.get(id) ?? 0;
+      this.demData.delete(id);
+      this.demBytes.delete(id);
+    }
     return out;
   }
 }

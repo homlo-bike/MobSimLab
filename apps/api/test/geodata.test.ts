@@ -15,7 +15,14 @@ import {
 } from "../src/gateway/geofabrik.client";
 import { extractVia, GeodataService } from "../src/geodata/geodata.service";
 import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
-import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
+import {
+  cutTiles,
+  decodeValues,
+  decodeValuesAsync,
+  encodeValues,
+  sample,
+  tileBounds,
+} from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
 import type { ProjectDataCache } from "../src/projects/data-cache";
@@ -742,6 +749,17 @@ describe("elevation tiles", () => {
     const v = Float32Array.from([1.5, Number.NaN, -3]);
     expect([...decodeValues(encodeValues(v), 3, 1)]).toEqual([1.5, Number.NaN, -3]);
     expect(() => decodeValues(encodeValues(v), 2, 1)).toThrow();
+  });
+
+  it("unpacks stored tiles off the API's thread with the same values", async () => {
+    const v = Float32Array.from({ length: 256 * 256 }, (_, i) => (i % 7 === 0 ? Number.NaN : i / 3 - 500));
+    const stored = encodeValues(v);
+    expect(await decodeValuesAsync(stored, 256, 256)).toEqual(decodeValues(stored, 256, 256));
+    // A Buffer that starts inside a larger one reads from its own first byte.
+    const inside = Buffer.concat([Buffer.alloc(13), stored]).subarray(13);
+    expect(await decodeValuesAsync(inside, 256, 256)).toEqual(decodeValues(stored, 256, 256));
+    await expect(decodeValuesAsync(stored, 255, 256)).rejects.toThrow();
+    await expect(decodeValuesAsync(stored, 256, 257)).rejects.toThrow("wrong size");
   });
 
   it("interpolates bilinearly, skipping no-data pixels", () => {
