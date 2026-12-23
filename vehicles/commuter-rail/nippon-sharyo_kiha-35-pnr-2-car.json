@@ -43,6 +43,20 @@
       "wikipedia-35"
     ]
   },
+  "weightEmpty": {
+    "value": 64.0,
+    "unit": "t",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-35"
+    ],
+    "rationale": "KiHa 35-0 empty mass 32.0 t per car, 2 cars = 64.0 t. Kanto Railway's air conditioners and engine changes may have changed it a little; the range allows for that.",
+    "low": 60.0,
+    "central": 64.0,
+    "high": 66.0,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 1225,
     "unit": "mm",

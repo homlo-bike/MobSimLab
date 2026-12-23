@@ -11465,8 +11465,9 @@ metrovagonmash-ra2-3-car:
   value: 4
   unit: count
   basis: cited
-  rationale: 'Head cars have one passenger door each, in the middle; the trailer has one at each end: 1 + 2 + 1 = 4 per
-    side. The opening just behind the cab is a crew door (photos).'
+  rationale: 'Head cars have one passenger door each ("in the middle" of the passenger part, per the article; photos show
+    it after three windows, about 9 m from the cab); the trailer has one at each end: 1 + 2 + 1 = 4 per side. The opening
+    just behind the cab is a crew door (photos).'
   source:
     url: https://ru.wikipedia.org/wiki/%D0%A0%D0%902
     title: РА2
@@ -11505,6 +11506,38 @@ metrovagonmash-ra2-3-car:
     checked_via: direct
     note: Side photos of RA2 sets (e.g. File:RA2 Tula (30992217942).jpg), looked at 2026-12-23.
 icf-memu-3-phase-8-car:
+- field: power
+  value: 2000
+  low: 1600
+  high: 2400
+  unit: kW
+  basis: documented
+  rationale: '3-phase MEMU motor coach: 4 traction motors of 250 kW (Indian Railways exam reference); 2 motor coaches in
+    the 8-car rake = 2,000 kW. The same page gives a confused rake total, so the range is kept wide.'
+  source:
+    url: https://sathee.iitk.ac.in/sathee-railway-exams/student-corner/railway-gk/rolling-stock/memu-units/
+    title: 'MEMU Units: Mainline Electric Multiple Units'
+    publisher: SATHEE (IIT Kanpur)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: search-snippet
+    note: 'Search snippet read 2026-12-23: motor rating 250 kW per motor, 4 motors per motor coach.'
+- field: weightEmpty
+  value: 352
+  low: 320
+  high: 390
+  unit: t
+  basis: educated-guess
+  rationale: 'No published tare weight found (RCF data sheets cannot be reached; a tare-weight table lists the 3-phase
+    MEMU coaches without readable figures). Estimate: 2 driving motor coaches of about 62 t and 6 stainless-steel trailers
+    of about 38 t = 352 t.'
+  source:
+    url: https://en.wikipedia.org/wiki/MEMU
+    title: MEMU
+    publisher: Wikipedia
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: none
 - field: height
   value: 4.25
   unit: m
@@ -11607,6 +11640,37 @@ icf-memu-3-phase-8-car:
     checked_via: direct
     note: Photos of 3-phase MEMU driving motor coaches (File:3 Phase MEMU 1.jpg) and rakes, looked at 2026-12-23.
 tokyu-car-205-series-krl-12-car:
+- field: power
+  value: 2880
+  low: 2880
+  high: 3840
+  unit: kW
+  basis: documented
+  rationale: 'MT61 motors, 120 kW x 4 per motor car. The 12-car KCI sets are formed from JR sets and have 6 to 8 motor
+    cars (for example 8 + 4 ex-Musashino/Yokohama sets, 4M4T + 2M2T = 6M6T); 6 x 480 kW = 2,880 kW, up to 8 x 480 kW.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+    title: 国鉄205系電車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: main motor output 120 kW x 4; 205-0 empty mass 23.6 t (Saha 205) to 34.4 t (Moha 204).'
+- field: weightEmpty
+  value: 350
+  low: 330
+  high: 370
+  unit: t
+  basis: educated-guess
+  rationale: 'Estimate from the 205-0 car masses, 23.6 t (Saha 205) to 34.4 t (Moha 204): 6 motor cars of about 33.5 t,
+    2 driving trailers of about 25.5 t and 4 trailers of 23.6 t make about 350 t; 8 motor cars make about 370 t.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A
+    title: 国鉄205系電車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
 - field: consist.sections
   value:
   - length: 19.5
@@ -11715,6 +11779,22 @@ kawasaki-203-series-pnr-4-car:
     checked_via: direct
     note: 'Infobox read 2026-12-23: 20,000 mm long, 4 doors per side.'
 nippon-sharyo-kiha-35-pnr-2-car:
+- field: weightEmpty
+  value: 64.0
+  low: 60.0
+  high: 66.0
+  unit: t
+  basis: documented
+  rationale: 'KiHa 35-0 empty mass 32.0 t per car, 2 cars = 64.0 t. Kanto Railway''s air conditioners and engine changes
+    may have changed it a little; the range allows for that.'
+  source:
+    url: https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84%E3%82%AD%E3%83%8F35%E7%B3%BB%E6%B0%97%E5%8B%95%E8%BB%8A
+    title: 国鉄キハ35系気動車
+    publisher: Wikipedia (Japanese)
+    accessed: '2026-12-23'
+    kind: secondary
+    checked_via: direct
+    note: 'Infobox read 2026-12-23: empty mass 32.0 t (KiHa 35-0).'
 - field: consist.sections
   value:
   - length: 19.5

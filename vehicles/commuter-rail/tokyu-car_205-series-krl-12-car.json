@@ -43,6 +43,20 @@
       "wikipedia-205"
     ]
   },
+  "weightEmpty": {
+    "value": 350,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-205"
+    ],
+    "rationale": "Estimate from the 205-0 car masses, 23.6 t (Saha 205) to 34.4 t (Moha 204): 6 motor cars of about 33.5 t, 2 driving trailers of about 25.5 t and 4 trailers of 23.6 t make about 350 t; 8 motor cars make about 370 t.",
+    "low": 330,
+    "central": 350,
+    "high": 370,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 1180,
     "unit": "mm",
@@ -249,6 +263,20 @@
     "sources": [
       "wikipedia-205"
     ]
+  },
+  "power": {
+    "value": 2880,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-205"
+    ],
+    "rationale": "MT61 motors, 120 kW x 4 per motor car. The 12-car KCI sets are formed from JR sets and have 6 to 8 motor cars (for example 8 + 4 ex-Musashino/Yokohama sets, 4M4T + 2M2T = 6M6T); 6 x 480 kW = 2,880 kW, up to 8 x 480 kW.",
+    "low": 2880,
+    "central": 2880,
+    "high": 3840,
+    "distribution": "triangular"
   },
   "maxAcceleration": {
     "value": 0.47,

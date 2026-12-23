@@ -48,6 +48,20 @@
     "high": 4.45,
     "distribution": "triangular"
   },
+  "weightEmpty": {
+    "value": 352,
+    "unit": "t",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-memu"
+    ],
+    "rationale": "No published tare weight found (RCF data sheets cannot be reached; a tare-weight table lists the 3-phase MEMU coaches without readable figures). Estimate: 2 driving motor coaches of about 62 t and 6 stainless-steel trailers of about 38 t = 352 t.",
+    "low": 320,
+    "central": 352,
+    "high": 390,
+    "distribution": "triangular"
+  },
   "floorHeight": {
     "value": 1250,
     "unit": "mm",
@@ -221,6 +235,20 @@
     "sources": [
       "wp-memu"
     ]
+  },
+  "power": {
+    "value": 2000,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "sathee-memu-units-mainline-electric-multiple-un"
+    ],
+    "rationale": "3-phase MEMU motor coach: 4 traction motors of 250 kW (Indian Railways exam reference); 2 motor coaches in the 8-car rake = 2,000 kW. The same page gives a confused rake total, so the range is kept wide.",
+    "low": 1600,
+    "central": 2000,
+    "high": 2400,
+    "distribution": "triangular"
   },
   "energySource": {
     "value": "overhead-ac",

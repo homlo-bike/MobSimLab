@@ -1602,6 +1602,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: sathee-memu-units-mainline-electric-multiple-un
+  title: 'MEMU Units: Mainline Electric Multiple Units'
+  publisher: SATHEE (IIT Kanpur)
+  url: https://sathee.iitk.ac.in/sathee-railway-exams/student-corner/railway-gk/rolling-stock/memu-units/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-23'
+  checked_via: search-snippet
+  kind: secondary
+  note: 'Search snippet read 2026-12-23: motor rating 250 kW per motor, 4 motors per motor coach.'
 - id: sbb-produktion-perso-einsatzmerkblatt-stadler-smile-giruno-ra
   title: Einsatzmerkblatt Stadler SMILE Giruno RABe 501 / EC250, Stand 06/2023
   publisher: SBB Produktion Personenverkehr / Deutsche Bahn AG
