@@ -248,7 +248,7 @@ export function projectsApi(csrf: string) {
         })),
       ),
     /** Have the server make the `.mslab` file at `url` (from `mslabUrl`) and wait until it is ready. */
-    prepareMslab: (url: string, signal?: AbortSignal) => prepareMslab(url, signal, csrf),
+    prepareMslab: (url: string, signal?: AbortSignal) => prepareMslab(url, csrf, signal),
     /**
      * Where to download the project as a `.mslab` file (ADR-0021), with or without its simulation runs, and with
      * or without the map data of its area for the static viewer, and without the results or own vehicles when the
@@ -445,7 +445,7 @@ export type PreparedMslab = { url: string } | { blob: Blob; name: string };
  * that made the file in its first answer, the file. Throws with the server's message (and its message key, for
  * the app language), or with the HTTP status when the answer is not JSON.
  */
-export async function prepareMslab(url: string, signal?: AbortSignal, csrf?: string): Promise<PreparedMslab> {
+export async function prepareMslab(url: string, csrf: string, signal?: AbortSignal): Promise<PreparedMslab> {
   const res = await fetch(url, { credentials: "same-origin", headers: { Prefer: "respond-async" }, signal });
   const fail = (body: { message?: string | string[] }, status: number) => {
     const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
@@ -461,7 +461,7 @@ export async function prepareMslab(url: string, signal?: AbortSignal, csrf?: str
     void fetch(jobUrl, {
       method: "DELETE",
       credentials: "same-origin",
-      headers: csrf ? { "X-CSRF-Token": csrf } : {},
+      headers: { "X-CSRF-Token": csrf },
       keepalive: true,
     }).catch(() => undefined);
   signal?.addEventListener("abort", cancel, { once: true });
