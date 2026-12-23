@@ -1,0 +1,210 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7894-a384-4a985e0095a3",
+  "legacyId": "king-long-xmq6180g",
+  "name": "King Long XMQ6180G (18 m high-floor diesel articulated city/BRT bus)",
+  "manufacturer": "King Long",
+  "builder": "King Long",
+  "model": "XMQ6180G",
+  "variant": "18 m high-floor diesel articulated city/BRT bus",
+  "family": "XMQ6180",
+  "manufacturerCountry": "China",
+  "type": "brt-articulated-bus",
+  "mode": "brt",
+  "length": {
+    "value": 17.9,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-king-long-xmq6180g-articulated-bus-186"
+    ]
+  },
+  "width": {
+    "value": 2.55,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "chinabuses-org-king-long-bus-xmq6180g"
+    ]
+  },
+  "height": {
+    "value": 3.14,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "chinabuses-org-king-long-bus-xmq6180g"
+    ]
+  },
+  "floorHeight": {
+    "value": 880,
+    "unit": "mm",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikimedia-commons-category-king-long-xmq6180g"
+    ],
+    "rationale": "Estimate: high floor with entrance steps (leaf-sprung chassis, mechanical gearbox); in side photos the window sills are about 1.45 m above the road, and the floor of such buses sits about 0.55 m below the sill.",
+    "low": 750,
+    "central": 880,
+    "high": 1000,
+    "distribution": "triangular"
+  },
+  "consist": {
+    "articulations": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "auto-che-com-king-long-xmq6180g-articulated-bus-186"
+      ]
+    },
+    "cars": {
+      "value": 1,
+      "unit": "count",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "chinabuses-org-king-long-bus-xmq6180g",
+        "auto-che-com-king-long-xmq6180g-articulated-bus-186",
+        "king-long-brand-new-modeling-18m-brt-manifests-urb"
+      ],
+      "rationale": "Not attributed to one source in the import; see notes."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.15,
+          "wheels": [
+            2.67,
+            8.47
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.25,
+          "wheels": [
+            4.82
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "auto-che-com-king-long-xmq6180g-articulated-bus-186"
+      ],
+      "rationale": "Front overhang 2.67 m, wheelbases 5.8 m and 6.0 m and rear overhang 3.43 m from the type approval; the joint sits about 0.7 m behind the middle axle (side photos), with 0.5 m of bellows."
+    }
+  },
+  "doorsPerSide": {
+    "value": 3,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "auto-che-com-king-long-xmq6180g-articulated-bus-186"
+    ],
+    "rationale": "The type approval lists three passenger doors on the right (kerb) side."
+  },
+  "seats": {
+    "value": 49,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "king-long-brand-new-modeling-18m-brt-manifests-urb"
+    ]
+  },
+  "standingQuoted": {
+    "value": 110,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "auto-che-com-king-long-xmq6180g-articulated-bus-186",
+      "king-long-brand-new-modeling-18m-brt-manifests-urb"
+    ],
+    "rationale": "Total 159 minus 49 seats."
+  },
+  "standingArea": {
+    "value": 27.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "auto-che-com-king-long-xmq6180g-articulated-bus-186",
+      "king-long-brand-new-modeling-18m-brt-manifests-urb"
+    ],
+    "rationale": "110 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 18.3,
+    "central": 27.5,
+    "high": 36.7,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 159,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "auto-che-com-king-long-xmq6180g-articulated-bus-186"
+    ],
+    "rationale": "The type approval's rated 160 includes the driver; 160 − 1 = 159 passengers."
+  },
+  "topSpeed": {
+    "value": 85,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "auto-che-com-king-long-xmq6180g-articulated-bus-186"
+    ]
+  },
+  "power": {
+    "value": 221,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "chinabuses-org-king-long-bus-xmq6180g"
+    ]
+  },
+  "energySource": {
+    "value": "diesel",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "chinabuses-org-king-long-bus-xmq6180g"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/King_Long",
+    "scope": "family",
+    "checked_via": "search"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/king-long_xmq6180g.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-23",
+    "note": "Drawn by hand for this vehicle, from the kerb (door) side, front to the right. Distinguishing features: 18 m two-section bus with the bellows about 0.7 m behind the middle axle; axles at 2.67, 8.47 and 14.47 m from the front (type approval wheelbases 5.8 + 6.0 m and overhangs); three double doors on the kerb side, the first ahead of the front axle, the second ahead of the middle axle and the third just behind the joint, all reaching down to the entrance steps of a high-floor bus; deep window band with thin pillars; near-upright front with a wrap-round windscreen and a destination box; air-conditioning pods on both sections; engine grille and exhaust stack at the rear corner. No dimensioned drawing found (searched King Long, chinabuses, type-approval listings); door and window positions and the floor height are estimated from photos; neutral colours as the catalogue has no livery.",
+    "references": [
+      "https://auto-che.com/v/xmq/xmq6180g-186-king-long.html",
+      "https://www.chinabuses.org/product/buses/15.html",
+      "https://commons.wikimedia.org/wiki/Category:King_Long_XMQ6180G",
+      "https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E5%BF%AB%E9%80%9F%E5%85%AC%E4%BA%A4(BRT)_%E9%87%91%E9%BE%99_XMQ6180G_%E7%AC%AC%E4%B8%80%E7%A0%81%E5%A4%B4_(14356836499).jpg"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-23",
+      "rounds": 2
+    }
+  },
+  "notes": "Diesel 18 m articulated city and BRT bus with three doors on the kerb side and a high floor with steps. Seats 49: King Long's maximum for its 18 m BRT, which matches the type approval's top of 10-50 seats less the driver. Total 159 is the type approval's 160 less the driver. Wheelbases 5.8 m + 6.0 m, overhangs 2.67 m and 3.43 m (type approval). Engines in the approval: Cummins ISLe 300 (221 kW), Weichai WP12 or MAN D2066 options.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}
