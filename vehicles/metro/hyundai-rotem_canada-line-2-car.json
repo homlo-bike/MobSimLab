@@ -163,8 +163,9 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; two doors per side per car are from the Wikipedia article. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).",
+    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 3,700 mm metro default is used. Floor height (1,100 mm) is assumed; two doors per side per car are from the Wikipedia article. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened). Railway Gazette's contract report gives 41 m per two-car set and 3.0 m width; the catalogue's 40 m is kept until the catalogue length is corrected. No maker or operator drawing could be found.",
     "references": [
+      "https://www.railwaygazette.com/canada-line-cars-ordered/25489.article",
       "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)_rolling_stock"
     ],
     "review": {

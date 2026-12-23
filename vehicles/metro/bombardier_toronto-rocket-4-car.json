@@ -229,13 +229,18 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; colours are the catalogue's approximate livery. Review items 4, 5, 6, 7, 8 checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: the cab's long convex sweep from roof to anticlimber with the black mask wrapping round the front corner, a cab door with a small square drop window and a long grab recess, one wide rounded window per bay between doors, two tall narrow windows in each double door, a low fluted roof fairing that stops short of the cab, flat full-width rubber gangways, dipped bogie frames with paddle shoes behind them, and separate underframe boxes and an air tank instead of skirts. Wheel diameter (711 mm), wheelbase, height, floor height (1,105 mm) and car lengths are from published Toronto Rocket data; the nose, window, cab-door and roof-fairing shapes and the cab-car door positions were read off Wikimedia Commons side photos (no dimensioned drawing found; transittoronto.ca and ttc.ca could not be opened from here). Underframe box sizes, the gangway-end window and the colours (the catalogue's approximate stainless livery) are assumed.",
     "references": [
+      "https://commons.wikimedia.org/wiki/File:Toronto_Rocket_Front.JPG",
+      "https://commons.wikimedia.org/wiki/File:Davisville_Yard_south_track_Rocket_5581.JPG",
+      "https://commons.wikimedia.org/wiki/File:Toronto_Rocket_train_at_Highway_407_Station.jpg",
+      "https://commons.wikimedia.org/wiki/File:Bombardier_(Alstom)_Toronto_Rocket.jpg",
+      "https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains",
       "https://en.wikipedia.org/wiki/Toronto_Rocket"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "rounds": 2
     }
   },

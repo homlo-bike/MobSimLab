@@ -201,14 +201,15 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Height not in the catalogue, so the 4,000 mm train default is used. Pantograph on the PTOS car as the formation names it; collector shoes for the 750 V DC section. Review items 4, 5, 6, 7 checked against text only (no photo could be opened).",
+    "note": "Door, window, bogie and pantograph positions scaled from the Siemens Desiro City Class 717 data sheet side view against the 121,674 mm unit length (front doors about 6.6 m and 14.5 m from the nose, intermediate doors at about 30 % and 70 % of the car, pantograph at the car-4 end of car 5 in a roof well); near-vertical cab with the Moorgate front egress door. Car-body split, cab and roof-equipment detail, underframe and neutral colours are assumed, and the height is the 4,000 mm train default.",
     "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:f3fefc372beb2112fe20b2704888468d2157dc27/db-desiro-city-moorgate-en.pdf",
       "https://en.wikipedia.org/wiki/British_Rail_Class_717"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
-      "rounds": 2
+      "date": "2026-12-23",
+      "rounds": 1
     }
   },
   "notes": "Dual-voltage: 25 kV 50 Hz AC overhead and 750 V DC third rail (Moorgate branch). total = seats (no standing figure published). doorsPerSide derived: 2 doors per side per car × 6. Power 1,200 kW at the wheels; maximum speed 85 mph (137 km/h).",

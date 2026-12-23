@@ -182,13 +182,14 @@
     "author": "MobSimLab contributors",
     "licence": "CC-BY-4.0",
     "created": "2026-12-22",
-    "note": "Door, window and bogie positions, the cab shape, roof equipment and underframe are assumed; neutral colours, as the catalogue has no livery for it. Two doors per side per car are assumed from the six entrance areas per train; car lengths from the family's 26 m end and 19 m middle cars scaled to the train length; pantograph car assumed. Review items 4, 6, 7, 8 checked against text only (no photo could be opened).",
+    "note": "Distinguishing features drawn: the rounded Mireo nose with its raised cab hood stepping down to the roof, the row of tall roof fairings on all three cars (four boxes and a long run on car 1, one long fairing on the middle car, five on car 3) with small boxes by the joints, the lowered pantograph on the middle car next to car 3, double doors, the paired window in the middle car and Jacobs bogies under both joints. Car lengths, door, window, bogie, joint, fairing and pantograph positions, and the 3.57 m body roof, are scaled from the side view on the Siemens Mireo S-Bahn Rhein-Neckar data sheet against the 69,860 mm length; the roof equipment reaches the catalogue height of 4.208 m. Fairing heights other than the tallest, nose detail, underframe and the neutral colours are assumed.",
     "references": [
+      "https://assets.new.siemens.com/siemens/assets/api/uuid:0d76ca96-27dc-4ca9-91d1-01bea6bfd8e6/datasheet-mireo-s-bahn-rhein-neckar-en.pdf",
       "https://en.wikipedia.org/wiki/Siemens_Mireo"
     ],
     "review": {
       "result": "approved",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "rounds": 2
     }
   },
