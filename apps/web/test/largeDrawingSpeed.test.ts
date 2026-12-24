@@ -11,6 +11,8 @@
  * what Tables runs (building the railway, planning every day type, the cost estimate). Machines differ, so every
  * time is measured in units of a fixed piece of JavaScript work timed on the same machine just before, and the
  * limits are several times what they are today: they catch a step that becomes many times slower, not noise.
+ * Times are the CPU time of the test's own thread, not the clock: on CI the API's tests run beside these, and
+ * a step that waited for the CPU for minutes read as 3 times slower than it was (PR 962, 24 Dec).
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -91,10 +93,20 @@ afterEach(() => {
   setProjectServiceDay(null);
 });
 
+/**
+ * Purpose: the CPU time this thread has used, ms. Other processes and test files running at the same time do not
+ * add to it, as they add to the clock. Where Node cannot give it, the clock.
+ */
+function now(): number {
+  if (typeof process.threadCpuUsage !== "function") return performance.now();
+  const u = process.threadCpuUsage();
+  return (u.user + u.system) / 1000;
+}
+
 /** Purpose: ms for a fixed piece of JavaScript work (sorting numbers), the best of three: the machine's unit. */
 function unit(): number {
   const once = () => {
-    const t = performance.now();
+    const t = now();
     let x = 0;
     for (let k = 0; k < 3; k++) {
       const a = Array.from({ length: 200_000 }, (_, i) => Math.sin(i * 7.1) * 1e6);
@@ -102,7 +114,7 @@ function unit(): number {
       x += a[1000]!;
     }
     if (!Number.isFinite(x)) throw new Error("unreachable");
-    return performance.now() - t;
+    return now() - t;
   };
   return Math.min(once(), once(), once());
 }
@@ -126,10 +138,11 @@ function onePointMoved(doc: Network): Network {
   return out;
 }
 
+/** Purpose: run `f` and the CPU time this thread spent on it, ms (`now`). */
 async function timed<T>(f: () => Promise<T> | T): Promise<[T, number]> {
-  const t = performance.now();
+  const t = now();
   const out = await f();
-  return [out, performance.now() - t];
+  return [out, now() - t];
 }
 
 describe("large drawings stay quick", () => {
