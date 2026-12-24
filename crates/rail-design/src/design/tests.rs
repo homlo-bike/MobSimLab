@@ -1,5 +1,6 @@
 use super::findings::group_gentle_curves;
 use super::*;
+use crate::geom::at_s;
 use crate::issue::Severity;
 use crate::model::{Level, Power};
 
