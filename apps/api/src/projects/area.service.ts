@@ -23,8 +23,11 @@ import { type ProjectActor, ProjectsService } from "./projects.service";
 /** What a planner sends to set the project area: the polygons drawn in the area window. */
 export const areaBody = z.strictObject({
   polygons: areaPolygons,
-  /** Queue the OpenStreetMap, elevation and population imports for the new area. */
-  import: z.boolean().default(true),
+  /**
+   * Queue the OpenStreetMap, elevation and population imports for the new area. Off unless asked for: the tools read
+   * map data live until the planner opts in (Homlo, 24 Dec 2026).
+   */
+  import: z.boolean().default(false),
 });
 export type AreaBody = z.infer<typeof areaBody>;
 

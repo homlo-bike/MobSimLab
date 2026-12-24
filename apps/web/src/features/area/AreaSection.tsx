@@ -214,6 +214,8 @@ export function AreaSection({
             initial={polygons}
             saved={polygons}
             projectName={projectName}
+            // A project that downloaded its map data keeps it in step with the area; one reading it live stays so.
+            initialDownload={!!view?.dataDate}
             estimate={api.estimate}
             onSave={save}
             onClose={() => setOpen(false)}

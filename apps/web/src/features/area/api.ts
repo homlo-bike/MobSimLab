@@ -92,7 +92,7 @@ export function projectAreaApi(projectId: string, csrf: string): ProjectAreaApi 
   const base = `/api/projects/${encodeURIComponent(projectId)}/area`;
   return {
     get: () => get<AreaView>(base),
-    set: (polygons, importData = true) => send("PUT", base, csrf, { polygons, import: importData }),
+    set: (polygons, importData = false) => send("PUT", base, csrf, { polygons, import: importData }),
     refresh: () => send("POST", `${base}/refresh`, csrf),
     estimate: areaEstimator(csrf),
   };

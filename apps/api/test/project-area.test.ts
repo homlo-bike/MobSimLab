@@ -59,9 +59,10 @@ describe("project area body", () => {
     expect(bufferedBox([0, 84.99, 1, 85], 5)[3]).toBe(85);
   });
 
-  it("accepts the polygons of the area window and queues the imports by default", () => {
+  it("accepts the polygons of the area window and queues the imports only when asked to", () => {
     const p = { id: "a1", name: "Aleppo", detail: "full", ring: square(37.1, 36.1, 0.1) };
-    expect(areaBody.parse({ polygons: [p] }).import).toBe(true);
+    expect(areaBody.parse({ polygons: [p] }).import).toBe(false);
+    expect(areaBody.parse({ polygons: [p], import: true }).import).toBe(true);
     expect(areaBody.parse({ polygons: [] }).polygons).toEqual([]);
     expect(areaBody.safeParse({ regions: [] }).success).toBe(false);
     expect(

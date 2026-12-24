@@ -344,6 +344,7 @@ describe("area window", () => {
         estimate={estimate}
         onSave={onSave}
         onClose={() => {}}
+        initialDownload
       />,
     );
     expect(screen.getByText("Editing the area of Syria intercity")).toBeTruthy();
@@ -382,6 +383,7 @@ describe("area window", () => {
         estimate={estimate}
         onSave={saved}
         onClose={() => {}}
+        initialDownload
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: /Homs/ }));
@@ -437,7 +439,7 @@ describe("area window", () => {
     await waitFor(() =>
       expect(onSave).toHaveBeenCalledWith(
         [{ id: expect.any(String), name: "Old City", detail: "full", ring: [...ring, ring[0]] }],
-        true,
+        false,
       ),
     );
   });
@@ -483,6 +485,7 @@ describe("area window", () => {
         estimate={estimate}
         onSave={onSave}
         onClose={() => {}}
+        initialDownload
       />,
     );
     const box = screen.getByRole("checkbox", { name: /Download map data/ }) as HTMLInputElement;
@@ -586,6 +589,28 @@ describe("Project preferences, Project area", () => {
     expect(screen.queryByRole("dialog", { name: "Project area" })).toBeNull();
     expect(screen.getByText("Elevation: already imported")).toBeTruthy();
     expect(screen.getByText("Population: could not start. The area is too big")).toBeTruthy();
+  });
+
+  it("keeps a project without downloaded map data live, until the planner opts in", async () => {
+    const api = fakeApi(view([damascus], { dataDate: null }));
+    // Saved live, the project still has no map data of its own.
+    vi.mocked(api.set).mockImplementation(async (polygons: AreaPolygon[]) => ({
+      ...view(polygons, { dataDate: null }),
+      imports: [],
+    }));
+    render(withConsole(<AreaSection api={api} editable projectName="Syria intercity" />));
+    fireEvent.click(await screen.findByRole("button", { name: /Edit area/ }));
+    let win = await screen.findByRole("dialog", { name: "Project area" });
+    const box = within(win).getByRole("checkbox", { name: /Download map data/ }) as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    fireEvent.click(within(win).getByRole("button", { name: "Save area" }));
+    await waitFor(() => expect(api.set).toHaveBeenCalledWith([damascus], false));
+    // Opting in from the preferences downloads the map data.
+    fireEvent.click(await screen.findByRole("button", { name: /Edit area/ }));
+    win = await screen.findByRole("dialog", { name: "Project area" });
+    fireEvent.click(within(win).getByRole("checkbox", { name: /Download map data/ }));
+    fireEvent.click(within(win).getByRole("button", { name: "Save area" }));
+    await waitFor(() => expect(api.set).toHaveBeenLastCalledWith([damascus], true));
   });
 
   it("asks to draw an area when there is none, and lets readers only look", async () => {
@@ -800,15 +825,15 @@ describe("new project", () => {
     return { api, set, project };
   };
 
-  /** Purpose: draw one polygon in the open area window and save it, live only when `live`. */
-  async function drawArea(live = false) {
+  /** Purpose: draw one polygon in the open area window and save it, opting in to the download when `download`. */
+  async function drawArea(download = false) {
     await waitFor(() => expect(maps[0]?.handlers.has("click")).toBe(true));
     await clickMap(36.2, 33.45);
     await clickMap(36.35, 33.45);
     await clickMap(36.35, 33.6);
     fireEvent.keyDown(document.body, { key: "Enter" });
     await screen.findByRole("button", { name: /Area 1/ });
-    if (live) fireEvent.click(screen.getByRole("checkbox", { name: /Download map data/ }));
+    if (download) fireEvent.click(screen.getByRole("checkbox", { name: /Download map data/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save area" }));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Save area" })).toBeNull());
   }
@@ -829,7 +854,7 @@ describe("new project", () => {
     expect(create.disabled).toBe(true);
     expect(screen.getByText(/A project needs an area before it is created/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
-    await drawArea();
+    await drawArea(true);
     await waitFor(() => expect(create.disabled).toBe(false));
     fireEvent.click(create);
     expect(await screen.findByText(/its area could not be saved: the server is busy/)).toBeTruthy();
@@ -842,7 +867,7 @@ describe("new project", () => {
     expect(set.mock.calls[1]![1]).toBe(true);
   });
 
-  it("opens the project made when the dialog is closed after its area was refused, and can skip the download", async () => {
+  it("opens the project made when the dialog is closed after its area was refused, and reads map data live by default", async () => {
     const { api, set, project } = fakeProjects();
     const onCreated = vi.fn();
     const onClose = vi.fn();
@@ -856,7 +881,7 @@ describe("new project", () => {
     );
     fireEvent.change(screen.getByLabelText("Project name"), { target: { value: "Homs buses" } });
     fireEvent.click(screen.getByRole("button", { name: /Select area/ }));
-    await drawArea(true);
+    await drawArea();
     expect(await screen.findByText(/live map data/)).toBeTruthy();
     // Opened again, the window keeps the choice.
     fireEvent.click(screen.getByRole("button", { name: /Change area/ }));
