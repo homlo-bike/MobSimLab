@@ -971,3 +971,109 @@ describe("street tiles cut from a project's import", () => {
     expect(await reader.tileXml("p1", "road", between)).toBe("<osm/>");
   });
 });
+
+describe("Downloaded Geofabrik regions kept within their limits", () => {
+  const GF = "https://download.geofabrik.de";
+  const DAY = 86_400_000;
+  const client = (dir: string, maxCacheBytes: number, fetchImpl?: typeof fetch) =>
+    new GeofabrikClient({
+      baseUrl: GF,
+      dir,
+      cacheDays: 7,
+      maxCacheBytes,
+      maxBytes: 1e6,
+      timeoutMs: 1000,
+      fetchImpl: fetchImpl ?? ((async () => new Response("no", { status: 500 })) as unknown as typeof fetch),
+      sleep: async () => {},
+    });
+  /** Purpose: a region file of `bytes` with its notes, last written `daysAgo` before `now`. */
+  const region = async (dir: string, name: string, bytes: number, now: number, daysAgo: number) => {
+    const path = join(dir, `${name}.osm.pbf`);
+    await writeFile(path, "x".repeat(bytes));
+    await writeFile(`${path}.source`, `${GF}/${name}-latest.osm.pbf`);
+    await writeFile(`${path}.md5`, "0  x\n");
+    const at = new Date(now - daysAgo * DAY);
+    await utimes(path, at, at);
+    return path;
+  };
+  const exists = (p: string) =>
+    readFile(p).then(
+      () => true,
+      () => false,
+    );
+
+  it("removes stale regions and the oldest beyond the size limit, with their notes", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const now = Date.now();
+      const stale = await region(dir, "syria", 10, now, 8);
+      const old = await region(dir, "lebanon", 60, now, 3);
+      const mid = await region(dir, "jordan", 30, now, 2);
+      const fresh = await region(dir, "cyprus", 50, now, 1);
+      const r = await client(dir, 100).prune(now);
+      // Syria is past its 7 days; Cyprus and Jordan fit 100 bytes; Lebanon, the oldest left, does not.
+      expect(r.removed.sort()).toEqual(["lebanon.osm.pbf", "syria.osm.pbf"]);
+      expect(r.keptBytes).toBe(80);
+      for (const p of [stale, old]) {
+        expect(await exists(p)).toBe(false);
+        expect(await exists(`${p}.source`)).toBe(false);
+        expect(await exists(`${p}.md5`)).toBe(false);
+      }
+      expect(await exists(mid)).toBe(true);
+      expect(await exists(fresh)).toBe(true);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("removes every region once cut when the limit is 0, but never one an import still reads", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const fetchImpl = (async (url: string) =>
+        url.endsWith(".pbf")
+          ? new Response("ABCDEFGHIJ", { status: 200, headers: { "content-length": "10" } })
+          : new Response("none", { status: 404 })) as unknown as typeof fetch;
+      const c = client(dir, 0, fetchImpl);
+      const got = await c.download({
+        id: "cyprus",
+        name: "Cyprus",
+        parent: "europe",
+        pbfUrl: `${GF}/europe/cyprus-latest.osm.pbf`,
+        bboxKm2: 1,
+      });
+      // Still held by the import that downloaded it: kept, though over the limit.
+      expect((await c.prune()).removed).toEqual([]);
+      expect(await exists(got.path)).toBe(true);
+      c.release(got.path);
+      expect((await c.prune()).removed).toEqual(["cyprus.osm.pbf"]);
+      expect(await exists(got.path)).toBe(false);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("removes a partial download too old to continue and keeps a recent one", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const now = Date.now();
+      const oldPart = join(dir, "germany.osm.pbf.part");
+      const newPart = join(dir, "france.osm.pbf.part");
+      for (const p of [oldPart, newPart]) {
+        await writeFile(p, "part");
+        await writeFile(`${p}.json`, "{}");
+      }
+      const at = new Date(now - 9 * DAY);
+      await utimes(oldPart, at, at);
+      await client(dir, 1e9).prune(now);
+      expect(await exists(oldPart)).toBe(false);
+      expect(await exists(`${oldPart}.json`)).toBe(false);
+      expect(await exists(newPart)).toBe(true);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("finds nothing to do when no region was downloaded yet", async () => {
+    expect(await client("/nonexistent/geofabrik", 0).prune()).toEqual({ removed: [], keptBytes: 0 });
+  });
+});

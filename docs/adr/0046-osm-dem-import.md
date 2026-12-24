@@ -44,7 +44,9 @@ a fallback, an Open-Elevation fallback, and every limit adjustable.
    `..._MIN_TILE_KM`, one request every `..._INTERVAL_S`, cached for `MOBSIMLAB_OSM_CACHE_DAYS`). Larger areas, up
    to `MOBSIMLAB_OSM_MAX_AREA_KM2`, come from Geofabrik: for each polygon the smallest region that holds it, so
    polygons in two countries download both countries (each downloaded once and kept
-   `MOBSIMLAB_GEOFABRIK_CACHE_DAYS`), each cut to the polygons and merged with osmium; the data timestamp is the
+   `MOBSIMLAB_GEOFABRIK_CACHE_DAYS`, within `MOBSIMLAB_GEOFABRIK_CACHE_MB` of disk, default 2,000: once an import has
+   cut its area, older and stale downloads beyond it are removed, never one an import is still reading; 2026-12-24),
+   each cut to the polygons and merged with osmium; the data timestamp is the
    oldest of them. Product owner's choice, 2026-11-19. Or the data comes from an uploaded `.osm.pbf` (up to `MOBSIMLAB_OSM_PBF_MAX_MB`). Every path
    ends in `osmium extract -s smart` to the area and `osm2pgsql --output=flex` with `tools/osm/mobsimlab-flex.lua`
    into a staging schema, copied into the `geo.osm_*` tables with the project and import id. The tag mapping is

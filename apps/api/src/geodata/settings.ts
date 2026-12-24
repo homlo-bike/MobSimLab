@@ -33,6 +33,11 @@ export interface GeodataSettings {
   /** How long a downloaded Geofabrik extract is reused before it is fetched again, days. */
   geofabrikCacheDays: number;
   /**
+   * Disk the downloaded Geofabrik extracts may keep between imports, MB; the oldest downloads are removed beyond it
+   * once an import has cut its area (0: each is removed as soon as its area is cut).
+   */
+  geofabrikCacheMb: number;
+  /**
    * The project area and file size limits of OSM and elevation imports are in config/data-limits.ts: an Admin may
    * change them while the server runs.
    */
@@ -70,6 +75,7 @@ const schema = z.object({
     z.url({ protocol: /^https$/ }).default("https://download.geofabrik.de"),
   ),
   MOBSIMLAB_GEOFABRIK_CACHE_DAYS: num(0, 365, 7),
+  MOBSIMLAB_GEOFABRIK_CACHE_MB: num(0, 1_000_000, 2_000),
   MOBSIMLAB_OSM_EXTRACT_MIRRORS: z.preprocess(
     (v) => (v === undefined || v === "" ? DEFAULT_EXTRACT_MIRRORS.join(",") : v),
     z.string().transform((v, ctx) => {
@@ -110,6 +116,7 @@ export function geodataSettings(env: NodeJS.ProcessEnv = process.env): GeodataSe
     geofabrikUrl: e.MOBSIMLAB_GEOFABRIK_URL.replace(/\/+$/, ""),
     extractMirrors: e.MOBSIMLAB_OSM_EXTRACT_MIRRORS,
     geofabrikCacheDays: e.MOBSIMLAB_GEOFABRIK_CACHE_DAYS,
+    geofabrikCacheMb: e.MOBSIMLAB_GEOFABRIK_CACHE_MB,
     dem: {
       maxUploadCells: e.MOBSIMLAB_DEM_UPLOAD_MAX_CELLS,
     },
