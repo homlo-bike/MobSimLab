@@ -1,3 +1,4 @@
+import { keptSessions } from "../auth/session.service";
 import { ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { sql } from "kysely";
 import { AuditService } from "../audit/audit.service";
@@ -211,6 +212,8 @@ export class UsersService {
         tx,
       );
     });
+    // The user's sessions kept in memory hold the role and status from before: read them again at once.
+    keptSessions.forgetUser(id);
   }
 
   private async assertAnotherOwner(tx: Database, exceptId: string): Promise<void> {
