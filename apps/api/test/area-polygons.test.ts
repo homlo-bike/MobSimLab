@@ -328,3 +328,77 @@ describe("what follows the polygons", () => {
     expect(polygonsKm2([{ ring: corridor }, { ring: corridor }, { ring: corridor }])).toBeCloseTo(whole, 1);
   });
 });
+
+describe("answers kept for areas asked about again", () => {
+  // A national area of many corners, as Syria's (48 polygons, 3,000 corners): slow to estimate and measure.
+  const ring = (cx: number, cy: number, n: number): [number, number][] => {
+    const r: [number, number][] = [];
+    for (let i = 0; i < n; i++) {
+      const a = (2 * Math.PI * i) / n;
+      const k = 1 + 0.3 * Math.sin(a * 17);
+      r.push([cx + 0.8 * k * Math.cos(a), cy + 0.6 * k * Math.sin(a)]);
+    }
+    r.push(r[0]!);
+    return r;
+  };
+  const national = (): AreaPolygon[] =>
+    [0, 1, 2].map((i) => ({
+      id: `p${i}`,
+      name: `P${i}`,
+      detail: i === 0 ? "full" : "main",
+      ring: ring(37 + i, 34.5 + i * 0.4, 600),
+    }));
+
+  it("gives the same estimate and size again, from its own copy", () => {
+    const first = estimateArea(national(), 2000);
+    const kept = structuredClone(first);
+    const km2 = polygonsKm2(national());
+    // A caller that changes its answer does not change the next caller's.
+    first.polygons[0]!.areaKm2 = -1;
+    expect(estimateArea(national(), 2000)).toEqual(kept);
+    expect(polygonsKm2(national())).toBe(km2);
+  });
+
+  it("answers again at once", () => {
+    estimateArea(national(), 2000);
+    polygonsKm2(national());
+    const t = performance.now();
+    for (let i = 0; i < 20; i++) {
+      estimateArea(national(), 2000);
+      polygonsKm2(national());
+    }
+    // Working them out takes hundreds of ms for this area; a kept answer a few ms (a generous bound for busy runners).
+    expect((performance.now() - t) / 20).toBeLessThan(25);
+  });
+
+  it("keeps the estimates of areas being drawn apart from the saved areas'", () => {
+    const saved = national();
+    estimateArea(saved, 2000);
+    // More drawing changes than answers are kept.
+    for (let i = 0; i < 70; i++)
+      estimateArea(
+        [{ id: "d", name: "D", detail: "main", ring: ring(30 + i * 0.01, 30, 8) }],
+        2000,
+        undefined,
+        {
+          preview: true,
+        },
+      );
+    const t = performance.now();
+    estimateArea(saved, 2000);
+    expect(performance.now() - t).toBeLessThan(25);
+  });
+
+  it("works the answer out again for other polygons, another limit or another earlier area", () => {
+    const a = national();
+    const moved = national().map((p) => ({
+      ...p,
+      ring: p.ring.map(([x, y]) => [x + 1, y] as [number, number]),
+    }));
+    expect(polygonsKm2(moved)).not.toBe(polygonsKm2(a));
+    expect(estimateArea(a, 10).limitBytes).toBe(10 * 1024 * 1024);
+    expect(estimateArea(a, 20).limitBytes).toBe(20 * 1024 * 1024);
+    expect(estimateArea(a, 2000, moved).added).toBeDefined();
+    expect(estimateArea(a, 2000).added).toBeUndefined();
+  });
+});

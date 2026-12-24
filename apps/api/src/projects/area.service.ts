@@ -197,7 +197,7 @@ export class ProjectAreaService {
     const method = (ps: readonly AreaPolygon[]) =>
       (largestPolygon(ps)?.km2 ?? 0) > max ? ("geofabrik" as const) : ("overpass" as const);
     return {
-      ...estimateArea(polygons, areaLimitMb(), previous),
+      ...estimateArea(polygons, areaLimitMb(), previous, { preview: true }),
       osm: {
         method: method(polygons),
         ...(previous?.length ? { previousMethod: method(previous) } : {}),
