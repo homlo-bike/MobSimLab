@@ -6,6 +6,7 @@ import { z } from "zod";
 import { DATABASE, type Database, type DB } from "../db/database";
 import { decodeValues, encodeValues, tileBounds } from "../geodata/dem-tiles";
 import { GeodataService } from "../geodata/geodata.service";
+import { decodeBody, encodeBody } from "../geodata/shared-data";
 import { type AreaPolygon, boxMeetsPolygons } from "../projects/area-polygons";
 import {
   FETCHED_CHUNK_BYTES,
@@ -481,18 +482,23 @@ export class MslabFetchedService {
         .execute();
       if (!rows.length) break;
       after = rows[rows.length - 1]!.key;
+      // The file holds each copy as text: street tiles are kept gzipped (shared-data.ts `encodeBody`), and a file
+      // written before then, or read by an older app, carries them as text.
+      const texts = rows.map((r) => decodeBody(r.body));
       let pageBytes = 0;
-      for (const r of rows) pageBytes += r.body.length + r.key.length;
+      rows.forEach((r, i) => (pageBytes += Buffer.byteLength(texts[i]!) + r.key.length));
       limit = livePageRows(rows.length, pageBytes);
-      for (const r of rows) {
-        if (r.key.length > 250) continue;
+      rows.forEach((r, i) => {
+        if (r.key.length > 250) return;
+        const body = texts[i]!;
+        const size = Buffer.byteLength(body);
         // At most LIVE_MAX_ENTRIES a file too: a project with many small height answers wrote one file of
         // more, which its own import then refused (Syria N1 copy 2 export, 2026-12-10).
-        if (bytes + r.body.length > FETCHED_CHUNK_BYTES || entries.length >= LIVE_MAX_ENTRIES) flush();
-        entries.push({ key: r.key, dataDate: r.data_date.toISOString(), body: r.body.toString("utf8") });
-        bytes += r.body.length + r.key.length + 60;
+        if (bytes + size > FETCHED_CHUNK_BYTES || entries.length >= LIVE_MAX_ENTRIES) flush();
+        entries.push({ key: r.key, dataDate: r.data_date.toISOString(), body });
+        bytes += size + r.key.length + 60;
         count++;
-      }
+      });
     }
     flush();
     return { files, count };
@@ -754,7 +760,7 @@ export class MslabFetchedService {
               // Not a key any tool asks for: only this project's pointer reaches the copy.
               key: `file/${projectId}/${e.key}`,
               data_date: new Date(e.dataDate),
-              body: Buffer.from(e.body, "utf8"),
+              body: encodeBody(file.kind, e.body),
             })),
           )
           .returning(["id", "key"])
