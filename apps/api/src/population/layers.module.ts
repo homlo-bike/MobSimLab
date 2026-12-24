@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { AuditService } from "../audit/audit.service";
 import { BenefitsModule } from "../benefits/benefits.module";
+import { JobQueueModule } from "../jobs/job-queue.module";
 import { ProjectDataCache } from "../projects/data-cache";
 import { ProjectsService } from "../projects/projects.service";
 import { PopulationLayersService } from "./layers.service";
@@ -12,7 +13,7 @@ import { PopulationModule } from "./population.module";
  * app's controllers, next to the session service it needs.
  */
 @Module({
-  imports: [PopulationModule, BenefitsModule],
+  imports: [PopulationModule, BenefitsModule, JobQueueModule],
   providers: [PopulationLayersService, AuditService, ProjectsService, ProjectDataCache],
   exports: [PopulationLayersService, PopulationModule, BenefitsModule],
 })

@@ -1,0 +1,5 @@
+#!/command/execlineb -P
+with-contenv
+cd /app/api
+nice -n 5
+node --max-old-space-size=2048 dist/jobs.js

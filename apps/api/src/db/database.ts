@@ -641,7 +641,8 @@ export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Da
     database: config.db.name,
     user: "mobsimlab_app",
     password: config.secrets.db_app_password,
-    max: 10,
+    // The jobs process has a pool of its own (ADR-0054), so its jobs never take the connections pages need.
+    max: config.dbPoolMax ?? 10,
     // A request waits this long for a connection when all are taken (by queries held up behind a lock, say), then
     // fails with an error instead of waiting, and the requests behind it, for good.
     connectionTimeoutMillis: poolWaitMs,
