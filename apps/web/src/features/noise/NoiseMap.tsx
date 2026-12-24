@@ -202,13 +202,15 @@ export function NoiseMap({
   );
   const kept = useSavedResult<SavedNoise>(results, "noise", inputs, canSave);
   // The noise map saved with the project shows on opening, with the choices it was worked out with, until the
-  // planner recalculates it.
-  const shownSaved = useRef(false);
+  // planner recalculates it. One a teammate saves for the same inputs while it is open replaces the saved one shown.
+  const shownSaved = useRef<SavedNoise | null | undefined>(undefined);
   useEffect(() => {
     const s = kept.saved;
-    if (!s || shownSaved.current) return;
-    shownSaved.current = true;
-    if (status.kind !== "idle") return;
+    if (!s || shownSaved.current === s.value) return;
+    const first = shownSaved.current === undefined;
+    const before = shownSaved.current;
+    shownSaved.current = s.value;
+    if (!(status.kind === "idle" || (!first && before && status === before.result))) return;
     const c = s.value.choices;
     setLevel(c.level);
     setMainId(c.mainId);
@@ -217,7 +219,7 @@ export function NoiseMap({
     setWithBuildings(c.withBuildings);
     setWithTerrain(c.withTerrain);
     setStatus(s.value.result);
-  }, [kept.saved, status.kind]);
+  }, [kept.saved, status]);
 
   // The finished road runs, once the simulated input is chosen.
   useEffect(() => {

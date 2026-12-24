@@ -401,6 +401,14 @@ export function BenefitTables({
     // A saved result read later, or saved by this effect, does not start it again.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a saved result read later, or saved by this effect, does not start it again
   }, [prepared, timetable, loadReach, keptAcc.loaded, recalc]);
+  // One a teammate saves for the same inputs while the tables are open shows at once (projects/results.ts).
+  const keptAccNow = keptAcc.saved;
+  useEffect(() => {
+    const s = keptAccNow;
+    if (!s || !prepared || s.inputs !== accInputs || !(s.value instanceof Map)) return;
+    if ([...s.value.values()].every((zones) => zones.length === prepared.zones.length)) setAcc(s.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a newly read saved result starts this
+  }, [keptAccNow]);
 
   const spending = useMemo(() => spendingFrom(costs?.estimate ?? null), [costs?.estimate]);
   // The draws over every zone and building read only the benefit values: a unit cost edit keeps them and works out

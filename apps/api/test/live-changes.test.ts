@@ -6,6 +6,7 @@ describe("parseChange", () => {
   it("reads the database's announcement", () => {
     expect(parseChange('{"p":"a1","k":"runs"}')).toEqual({ projectId: "a1", kind: "runs" });
     expect(parseChange('{"p":"a1","k":"population"}')).toEqual({ projectId: "a1", kind: "population" });
+    expect(parseChange('{"p":"a1","k":"results"}')).toEqual({ projectId: "a1", kind: "results" });
   });
 
   it("ignores what it does not know", () => {

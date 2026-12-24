@@ -211,16 +211,18 @@ export function WalkAnalysis({
   const keptCoverage = useSavedResult<SavedCoverage>(results, "walk-coverage", coverageInputs, canSave);
   const keptSpacing = useSavedResult<LineSpacing[]>(results, "stop-spacing", spacingInputs, canSave);
   // The saved coverage shows on opening with its walk rule and step-free choice, until it is worked out again.
-  const shownSaved = useRef(false);
+  // One a teammate saves for the same inputs while it is open replaces the saved one shown.
+  const shownSaved = useRef<SavedCoverage | null | undefined>(undefined);
   useEffect(() => {
     const s = keptCoverage.saved;
-    if (!s || shownSaved.current) return;
-    shownSaved.current = true;
-    if (coverage.kind !== "idle") return;
+    if (!s || shownSaved.current === s.value) return;
+    const before = shownSaved.current;
+    shownSaved.current = s.value;
+    if (!(coverage.kind === "idle" || (before && coverage === before.coverage))) return;
     setMinutes(s.value.coverage.minutes);
     setStepFree(s.value.stepFree);
     setCoverage(s.value.coverage);
-  }, [keptCoverage.saved, coverage.kind]);
+  }, [keptCoverage.saved, coverage]);
 
   useEffect(
     () => () => {
