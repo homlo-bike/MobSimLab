@@ -52,6 +52,7 @@ from mobsim_worker.jobs.road.network import (
     ToolTimeout,
     _nodes_by_osm,
     add_priority_crossings,
+    index_point_edges,
     netconvert,
     set_main_roads,
     write_crossing_walks,
@@ -578,7 +579,9 @@ def _tram_streets(
         return None
     import sumolib  # noqa: PLC0415
 
-    trams.match(sumolib.net.readNet(net_file, withInternal=False), streets)
+    net = sumolib.net.readNet(net_file, withInternal=False)
+    index_point_edges(net)
+    trams.match(net, streets)
     try:
         changed = trams.patch_network(net_file, workdir, streets, left_hand, should_stop)
     except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:

@@ -584,6 +584,53 @@ def _keep_allowed_outgoing(net: Any) -> None:
         edge.getAllowedOutgoing = allowed
 
 
+#: Half the side of the box a street edge of no length gets in sumolib's search index, m.
+POINT_EDGE_BOX_M = 0.01
+
+
+def index_point_edges(net: Any) -> int:
+    """Let sumolib's search index take street edges whose whole shape is one point.
+
+    netconvert can leave an edge whose shape (with its junctions) has all its points on one spot, such as a
+    very short way between two joined junctions. sumolib's ``Edge.getBoundingBox`` refuses such an edge with a
+    bare ``AssertionError``, and it is asked for every edge when the search index is first built
+    (``getNeighboringEdges``, which ``mapTrace`` uses): one such edge stopped every bus line of a street peak
+    from being matched (Damascus run, 24 Dec 2026), and every tram street from being placed. Such an edge
+    gets a box of ``POINT_EDGE_BOX_M`` around its point instead; the network itself is not changed.
+
+    Returns:
+        How many edges got a box.
+    """
+    boxed = 0
+    for edge in net.getEdges():
+        if all(_box(edge.getShape(j)) is not None for j in (True, False)):
+            continue
+
+        def box(includeJunctions: bool = True, _edge: Any = edge) -> tuple[float, float, float, float]:  # noqa: N803 (sumolib's name)
+            shape = _edge.getShape(includeJunctions)
+            got = _box(shape)
+            if got is not None:
+                return got
+            x, y = shape[0][0], shape[0][1]
+            d = POINT_EDGE_BOX_M
+            return (x - d, y - d, x + d, y + d)
+
+        edge.getBoundingBox = box
+        boxed += 1
+    return boxed
+
+
+def _box(shape: Sequence[Sequence[float]]) -> tuple[float, float, float, float] | None:
+    """The bounding box of a shape, or None when the shape is one point (or empty)."""
+    if not shape:
+        return None
+    xs = [float(p[0]) for p in shape]
+    ys = [float(p[1]) for p in shape]
+    if min(xs) == max(xs) and min(ys) == max(ys):
+        return None
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
 class RoadNet:
     """The SUMO network, read with sumolib, and the helpers that place routes and points on it."""
 
@@ -598,6 +645,7 @@ class RoadNet:
         #: Link states among vehicles alone where they differ from the network's (priority crossings).
         self.vehicle_states: dict[tuple[str, str], str] = {}
         _keep_allowed_outgoing(self.net)
+        index_point_edges(self.net)
 
     def vehicle_state(self, c: Any) -> str:
         """The state of a link among vehicles: who goes first between cars, leaving out people crossing."""

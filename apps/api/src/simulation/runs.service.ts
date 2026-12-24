@@ -381,6 +381,11 @@ export function gzipList(): { put: (i: number, text: string) => void; finish: ()
 /** Message for a run whose worker stopped without settling it (a crash, a restart). */
 export const WORKER_STOPPED = "the background worker stopped before the run finished; start it again";
 
+/** Why a simulation was paused when its worker stopped (as the worker says it, worker/.../runner.py). */
+export const SIMULATION_STOPPED =
+  "the server stopped this run before it finished (the worker restarted, or the run made no progress for " +
+  "6 hours); Resume goes on from where it stopped";
+
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 
 /** Purpose: a run's overall verdict from its result: a simulation's own, or its rail run's; null if none. */
@@ -1080,8 +1085,10 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   /**
-   * Purpose: resume a paused simulation: it is queued again and goes on with the step after the last one it
-   * finished. 409 when it is not paused. Side effects: queues a job, audit `simulation.run_resumed`.
+   * Purpose: resume a paused simulation, or one that failed in a step: it is queued again and goes on with the
+   * step after the last one it finished (a failed simulation keeps its finished steps, so only the failed step
+   * and those after it run again). 409 when it is neither. Side effects: queues a job, audit
+   * `simulation.run_resumed`.
    */
   async resume(actor: ProjectActor, projectId: string, runId: string): Promise<RunDetail> {
     await this.projects.authorize(actor, projectId, "edit");
@@ -1089,18 +1096,22 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       await this.holdUserToLimit(tx, actor.userId);
       const r = await tx
         .selectFrom("simulation.run")
-        .select(["status"])
+        .select(["status", "kind"])
         .where("project_id", "=", projectId)
         .where("id", "=", runId)
         .forUpdate()
         .executeTakeFirst();
       if (!r) throw new NotFoundException("run not found");
-      if (r.status !== "paused") throw new ConflictException("the simulation is not paused");
+      if (r.status !== "paused" && !(r.status === "failed" && r.kind === "simulation"))
+        throw new ConflictException("the simulation is not paused");
       await tx
         .updateTable("simulation.run")
         .set({
           status: "queued",
           pause_requested: false,
+          // A Stop pressed before the step failed or the worker stopped is over: left set, the worker would
+          // settle the resumed run as cancelled the moment it takes it, without its kept steps.
+          cancel_requested: false,
           progress: null,
           error: null,
           job_id: null,
@@ -1979,7 +1990,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       ...(input.simulation ? { simulation: input.simulation } : {}),
       ...(r.kind === "simulation" ? { tag: input.tag ?? null } : {}),
       agent: r.agent_name,
-      verdict: runVerdict(r.result),
+      // A failed simulation keeps its finished steps, but their verdict is not the run's.
+      verdict: r.status === "failed" ? null : runVerdict(r.result),
       error: r.error,
       cancelRequested: r.cancel_requested,
       pauseRequested: r.pause_requested,
@@ -2022,6 +2034,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       if (s === "completed") continue;
       if (r.kind === "simulation" && r.status === "running" && (await this.pauseStopped(r.id))) {
         r.status = "paused";
+        r.error = SIMULATION_STOPPED;
         continue;
       }
       if (await this.settle(r.id, "failed", WORKER_STOPPED)) {
@@ -2036,7 +2049,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   private async pauseStopped(id: string): Promise<boolean> {
     const r = await this.db
       .updateTable("simulation.run")
-      .set({ status: "paused", progress: null, pause_requested: false })
+      .set({ status: "paused", progress: null, pause_requested: false, error: SIMULATION_STOPPED })
       .where("id", "=", id)
       .where("status", "=", "running")
       .executeTakeFirst();
