@@ -187,6 +187,59 @@ describe("Sim Lab Test tab", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByRole("button", { name: "Run simulation" })).toBeTruthy();
   });
+
+  it("keeps the steps of a simulation that failed in a step, says why, and resumes it", async () => {
+    const result = {
+      steps: [],
+      steps_done: ["calendar"],
+      calendar: null,
+      capacity: {},
+      road: {},
+      parts: [],
+      checks: { max_capacity: true, ridership: true, street_peaks: true, conflicts: true },
+      verdict: null,
+      failed_step: "road:am",
+    };
+    const failed = sim({
+      status: "failed",
+      error: "Street peak am failed: an internal check failed (AssertionError)",
+      result,
+    });
+    const api = fakeApi([failed]);
+    render(
+      <SimLabTest
+        api={api}
+        canRun
+        railway={null}
+        preferences={PREFS}
+        tables={TABLES}
+        currency={null}
+        today={TODAY}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Street peak am failed");
+    fireEvent.click(screen.getByRole("button", { name: "Resume" }));
+    await waitFor(() => expect(api.resume).toHaveBeenCalledWith("s1"));
+  });
+
+  it("does not offer Resume for a simulation that failed before any step", async () => {
+    const api = fakeApi([sim({ status: "failed", error: "this worker cannot run it" })]);
+    render(
+      <SimLabTest
+        api={api}
+        canRun
+        railway={null}
+        preferences={PREFS}
+        tables={TABLES}
+        currency={null}
+        today={TODAY}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Full simulation/ }));
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Resume" })).toBeNull();
+  });
 });
 
 describe("a railway drawing with errors", () => {

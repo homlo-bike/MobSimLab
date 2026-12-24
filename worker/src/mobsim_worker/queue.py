@@ -49,6 +49,17 @@ UPDATE pgboss.job SET heartbeat_on = pgboss.job_now()
 WHERE name = %(name)s AND id = %(id)s::uuid AND state = 'active' AND retry_count = %(attempt)s
 """
 
+# pg-boss fails an active job once ``started_on + expire_seconds`` has passed, however its heartbeat beats
+# (``failJobsByTimeout``). A run that still makes progress moves that limit on, so only a run that has made no
+# progress for the whole of ``ahead`` is cut (Damascus run, 24 Dec 2026: a 10 h simulation was cut at 6 h).
+EXTEND = """
+UPDATE pgboss.job
+SET expire_seconds = GREATEST(
+  expire_seconds, CEIL(EXTRACT(EPOCH FROM (pgboss.job_now() - started_on)))::int + %(ahead)s
+)
+WHERE name = %(name)s AND id = %(id)s::uuid AND state = 'active' AND retry_count = %(attempt)s
+"""
+
 COMPLETE = """
 UPDATE pgboss.job SET state = 'completed', completed_on = pgboss.job_now(), output = %(output)s
 WHERE name = %(name)s AND id = %(id)s::uuid AND state = 'active' AND retry_count = %(attempt)s
@@ -132,6 +143,15 @@ class Queue:
             False if the job is no longer this worker's (it expired or was settled elsewhere).
         """
         return self._settle(TOUCH, job, None)
+
+    def extend(self, job: Job, ahead_s: int) -> bool:
+        """Move the job's time limit to ``ahead_s`` from now, unless it is later already.
+
+        Returns:
+            False if the job is no longer this worker's.
+        """
+        params = {"name": self.name, "id": job.id, "attempt": job.attempt, "ahead": int(ahead_s)}
+        return bool(self.conn.execute(EXTEND, params).rowcount)
 
     def complete(self, job: Job, output: dict[str, Any] | None = None) -> bool:
         """Mark the job completed.

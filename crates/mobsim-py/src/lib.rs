@@ -10,7 +10,9 @@ use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use rail_model::Model;
 use rail_plan::LineSpec;
-use rail_sim::capacity::{capacity_run_until, replay, sweep_headways, sweep_point, CapacityParams};
+use rail_sim::capacity::{
+    capacity_run_until, replay, sweep_headways, sweep_point_until, CapacityParams,
+};
 use rail_sim::capacity_input::{
     compile_network, example_lines_json, line_summaries, note_texts, parse_lines,
 };
@@ -125,6 +127,22 @@ struct PyCapacityRunner {
     notes: Vec<engine_msg::Msg>,
 }
 
+/// Purpose: ask a run's `should_stop` (a callable without arguments, or None) from inside the
+/// kernel. It takes the GIL again only while it is asked; what it raises is kept in `failed` and
+/// stops the run. Output: whether to stop.
+fn asked(should_stop: &Option<Py<PyAny>>, failed: &std::sync::Mutex<Option<PyErr>>) -> bool {
+    match should_stop {
+        None => false,
+        Some(f) => Python::attach(|py| match f.call0(py).and_then(|v| v.is_truthy(py)) {
+            Ok(b) => b,
+            Err(e) => {
+                *failed.lock().unwrap_or_else(|p| p.into_inner()) = Some(e);
+                true
+            }
+        }),
+    }
+}
+
 fn params(params_json: &str) -> PyResult<CapacityParams> {
     serde_json::from_str(params_json).map_err(json_err)
 }
@@ -171,17 +189,7 @@ impl PyCapacityRunner {
         should_stop: Option<Py<PyAny>>,
     ) -> PyResult<Option<String>> {
         let failed: std::sync::Mutex<Option<PyErr>> = std::sync::Mutex::new(None);
-        // `should_stop` takes the GIL again only while it is asked.
-        let stop = || match &should_stop {
-            None => false,
-            Some(f) => Python::attach(|py| match f.call0(py).and_then(|v| v.is_truthy(py)) {
-                Ok(b) => b,
-                Err(e) => {
-                    *failed.lock().unwrap_or_else(|p| p.into_inner()) = Some(e);
-                    true
-                }
-            }),
-        };
+        let stop = || asked(&should_stop, &failed);
         let p = params(params_json)?;
         // The kernel runs without the GIL, so the worker's heartbeat thread beats however long it takes.
         let r = py
@@ -203,20 +211,29 @@ impl PyCapacityRunner {
         serde_json::to_string(&sweep_headways(l, &params(params_json)?, works)).map_err(json_err)
     }
 
-    /// Purpose: one point of the frequency sweep. Output: JSON `Point`.
+    /// Purpose: one point of the frequency sweep. Output: JSON `Point`, or None when
+    /// `should_stop` (asked between the runs of the kernel, as in `run`) said yes.
     /// Runs without the GIL, so the worker's heartbeat thread beats while it runs.
+    #[pyo3(signature = (params_json, line, headway_s, should_stop=None))]
     fn sweep_point(
         &self,
         py: Python<'_>,
         params_json: &str,
         line: usize,
         headway_s: f64,
-    ) -> PyResult<String> {
+        should_stop: Option<Py<PyAny>>,
+    ) -> PyResult<Option<String>> {
+        let failed: std::sync::Mutex<Option<PyErr>> = std::sync::Mutex::new(None);
+        let stop = || asked(&should_stop, &failed);
         let p = params(params_json)?;
         let pt = py
-            .detach(|| sweep_point(&self.model, &self.lines, &p, line, headway_s))
+            .detach(|| sweep_point_until(&self.model, &self.lines, &p, line, headway_s, &stop))
             .map_err(|e| PyValueError::new_err(e.english()))?;
-        serde_json::to_string(&pt).map_err(json_err)
+        if let Some(e) = failed.into_inner().unwrap_or_else(|p| p.into_inner()) {
+            return Err(e);
+        }
+        pt.map(|pt| serde_json::to_string(&pt).map_err(json_err))
+            .transpose()
     }
 
     /// Purpose: where every train is, frame by frame, over the period as planned and run without
