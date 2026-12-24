@@ -58,3 +58,13 @@ def test_reads_the_number_of_worker_processes(tmp_path: Path) -> None:
     for bad in ("0", "many", "65"):
         with pytest.raises(ConfigError, match="MOBSIMLAB_SIM_WORKERS"):
             load_config({**env, "MOBSIMLAB_SIM_WORKERS": bad})
+
+
+def test_reads_how_much_the_worker_lowers_its_priority(tmp_path: Path) -> None:
+    (tmp_path / "db_worker_password").write_text(STRONG)
+    env = {"MOBSIMLAB_DB_HOST": "db", "MOBSIMLAB_SECRETS_DIR": str(tmp_path)}
+    assert load_config(env).sim_nice == 10
+    assert load_config({**env, "MOBSIMLAB_SIM_NICE": "0"}).sim_nice == 0
+    for bad in ("-1", "20", "low"):
+        with pytest.raises(ConfigError, match="MOBSIMLAB_SIM_NICE"):
+            load_config({**env, "MOBSIMLAB_SIM_NICE": bad})

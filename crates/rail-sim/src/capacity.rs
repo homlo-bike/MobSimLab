@@ -81,6 +81,11 @@ pub struct CapacityParams {
     pub residual_delay_s: f64,
     /// Seed of the random primary delays.
     pub seed: u64,
+    /// Most runs of the kernel side by side for one check (the clean run and the
+    /// stability runs); 0, the default, uses every core ([`crate::parallel::threads`]).
+    /// Results do not depend on it.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub threads: usize,
     /// The project's signalling and driving values; absent ones keep the kernels' defaults.
     #[serde(skip_serializing_if = "Signalling::is_empty")]
     pub signalling: Signalling,
@@ -170,6 +175,11 @@ impl Signalling {
     }
 }
 
+/// Purpose: whether a count is 0 (left out when the settings are written).
+fn is_zero(n: &usize) -> bool {
+    *n == 0
+}
+
 /// Purpose: replace `field` with `v` when it is a finite, non-negative number.
 fn set(field: &mut f64, v: Option<f64>) {
     if let Some(v) = v.filter(|v| v.is_finite() && *v >= 0.0) {
@@ -196,6 +206,7 @@ impl Default for CapacityParams {
             primary_delay_max_s: 180.0,
             residual_delay_s: 30.0,
             seed: 1,
+            threads: 0,
             signalling: Signalling::default(),
         }
     }
@@ -756,18 +767,18 @@ fn evaluate(
         }
         issues.push(rail_plan::service::issue_message(i, m, &trip_names));
     }
-    if stop() {
+    // The clean run (0) and the stability runs (1 …) side by side; each keeps
+    // its own seed, so the result is the same on any number of cores.
+    let Some(mut runs) = crate::parallel::map_until(1 + p.stability_runs, p.threads, stop, |k| {
+        let seed = (k > 0).then(|| p.seed.wrapping_mul(1_000_003).wrapping_add(k as u64 - 1));
+        run_kernel(m, &pl, lines.len(), p, seed)
+    }) else {
         return Ok(None);
-    }
-    let (clean, clean_problems, routes_locked) = run_kernel(m, &pl, lines.len(), p, None);
+    };
+    let (clean, clean_problems, routes_locked) = runs.remove(0);
     let mut disturbed: Vec<Vec<RunStats>> = Vec::new();
     let mut disturbed_problems: Vec<Vec<Msg>> = vec![Vec::new(); lines.len()];
-    for k in 0..p.stability_runs {
-        if stop() {
-            return Ok(None);
-        }
-        let seed = p.seed.wrapping_mul(1_000_003).wrapping_add(k as u64);
-        let (s, pr, _) = run_kernel(m, &pl, lines.len(), p, Some(seed));
+    for (s, pr, _) in runs {
         for (li, x) in pr.into_iter().enumerate() {
             disturbed_problems[li].extend(
                 x.into_iter()
