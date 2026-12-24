@@ -79,6 +79,24 @@
       "sources": [
         "imhd-sk-iveco-urbanway-12m-vehicle-type-descript"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.0,
+          "wheels": [
+            2.72,
+            8.84
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "iveco-bus-urbanway-12-m-low-floor-cursor-9-diesel"
+      ],
+      "rationale": "Front overhang 2 720 mm and wheelbase 6 120 mm from Iveco's Urbanway 12 m diesel sheet (12 090 mm bus, 3 250 mm rear overhang). The Bratislava buses are 12 000 mm long with the same 6 120 mm wheelbase (imhd.sk, https://imhd.sk/ba/popis-typu-vozidla/790/Iveco-Urbanway-12M), so the front axle is kept at 2.72 m and the 90 mm difference is left to the rear overhang."
     }
   },
   "turningCircle": {
