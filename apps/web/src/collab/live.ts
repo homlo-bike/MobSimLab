@@ -129,10 +129,10 @@ export function useProjectsFeed(enabled: boolean, onChange: () => void, connect:
 }
 
 /** What the server pings a change of, so pages read it at once (db/migrations/0049_live_changes.sql). */
-export type LiveChangeKind = "runs" | "imports" | "population";
-const LIVE_CHANGE_KINDS: readonly LiveChangeKind[] = ["runs", "imports", "population"];
+export type LiveChangeKind = "runs" | "imports" | "population" | "results";
+const LIVE_CHANGE_KINDS: readonly LiveChangeKind[] = ["runs", "imports", "population", "results"];
 const changeListeners = new Set<(kind: LiveChangeKind | null) => void>();
-const changeCounts: Record<LiveChangeKind, number> = { runs: 0, imports: 0, population: 0 };
+const changeCounts: Record<LiveChangeKind, number> = { runs: 0, imports: 0, population: 0, results: 0 };
 let changesUp = false;
 
 /** Purpose: pass a ping (or, with null, the connection coming up or going down) to the pages listening. */
