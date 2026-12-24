@@ -253,6 +253,15 @@ export function estimateArea(
   limitMb = DEFAULT_AREA_MAX_MB,
   previous?: readonly AreaPolygon[],
 ): AreaEstimate {
+  const key = `estimate|${limitMb}|${JSON.stringify(polygons)}|${previous ? JSON.stringify(previous) : ""}`;
+  return structuredClone(remembered(key, () => estimateAreaNow(polygons, limitMb, previous)));
+}
+
+function estimateAreaNow(
+  polygons: readonly AreaPolygon[],
+  limitMb: number,
+  previous?: readonly AreaPolygon[],
+): AreaEstimate {
   const tiles = areaTiles(polygons);
   const full = tiles.filter((t) => t.detail === "full").length;
   const main = tiles.length - full;
@@ -301,7 +310,34 @@ export function areaLimitMb(env: NodeJS.ProcessEnv = process.env): number {
 
 /** Purpose: the area some polygons cover together, km²: ground under several polygons counts once. */
 export function polygonsKm2(polygons: readonly { ring: readonly LonLat[] }[]): number {
-  return ringsAreaKm2(polygons.map((p) => p.ring));
+  if (polygons.length < 2) return ringsAreaKm2(polygons.map((p) => p.ring));
+  const rings = polygons.map((p) => p.ring);
+  return remembered(`km2|${JSON.stringify(rings)}`, () => ringsAreaKm2(rings));
+}
+
+/**
+ * Answers of `estimateArea` and `polygonsKm2` for the areas asked about lately, by their polygons. A national area
+ * (Syria, 48 polygons, 3,000 corners) took 0.7 to 1 s to estimate and 0.16 s to measure on the Webtop, and every
+ * read of the project's area, map data and population pages did it again on the API's thread (load test,
+ * 24 Dec 2026). An area changes rarely and is read all the time.
+ */
+const answers = new Map<string, unknown>();
+/** Areas whose answers are kept: a few per project people have open. */
+const ANSWERS_KEPT = 64;
+
+/** Purpose: the answer kept for `key`, or `make()`'s, kept (the oldest is dropped beyond `ANSWERS_KEPT`). */
+function remembered<T>(key: string, make: () => T): T {
+  if (answers.has(key)) {
+    const v = answers.get(key) as T;
+    // Most recently used last.
+    answers.delete(key);
+    answers.set(key, v);
+    return v;
+  }
+  const v = make();
+  answers.set(key, v);
+  if (answers.size > ANSWERS_KEPT) answers.delete(answers.keys().next().value!);
+  return v;
 }
 
 /**
