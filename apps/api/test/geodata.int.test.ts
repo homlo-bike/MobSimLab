@@ -10,6 +10,7 @@ import { terrarium } from "./support/terrarium";
 import { cellName } from "../src/gateway/copernicus-dem.client";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
+import { decodeBody } from "../src/geodata/shared-data";
 import { mainRoadsOnlyIn, mainRoadsOnlyTiles } from "../src/geodata/main-roads";
 import { DATABASE, type Database } from "../src/db/database";
 import { tilesFor } from "../src/street-network/street-network.service";
@@ -310,6 +311,21 @@ describe("geodata import", () => {
     const area = await as("alice").get(`/api/street-network/rail-area?project=${project}`);
     expect(area.status).toBe(200);
     expect(area.text).toContain('<way id="103"');
+    // The tiles cut from the import are kept gzipped (shared-data.ts `encodeBody`), and read back as they were cut.
+    const su1 = await db.superuser();
+    try {
+      const cut = await su1.query(
+        `SELECT u.key, s.body FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+         WHERE u.project_id = $1 AND u.kind = 'osm' AND u.key LIKE 'import:%' ORDER BY u.key`,
+        [project],
+      );
+      expect(cut.rows.length).toBeGreaterThan(0);
+      for (const r of cut.rows) expect(r.body.subarray(0, 2).toString("hex")).toBe("1f8b");
+      const road = cut.rows.find((r) => r.key.includes(":road:"));
+      expect(decodeBody(road.body)).toBe(streets.text);
+    } finally {
+      await su1.end();
+    }
     // A duplicate brings the import along: its features, its extract, and drawings that point at the copy.
     const imp = (await as("alice").get(`/api/projects/${project}/geodata`)).body.osm.current.id as string;
     const drawn = { origin: [0, 0], mode: "tram", stations: [], switches: [], tracks: [] };

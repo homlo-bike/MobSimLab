@@ -9,7 +9,7 @@ import type { AppConfig } from "../src/config/env";
 import { CopernicusDemClient, cellName } from "../src/gateway/copernicus-dem.client";
 import { GeodataService } from "../src/geodata/geodata.service";
 import { DATABASE, type Database } from "../src/db/database";
-import { SharedDataStore } from "../src/geodata/shared-data";
+import { decodeBody, SharedDataStore } from "../src/geodata/shared-data";
 import { tilesFor } from "../src/street-network/street-network.service";
 import { createApp, testConfig } from "./support/app";
 import { buildCog, W } from "./support/cog";
@@ -118,10 +118,14 @@ describe("shared map data", () => {
     const second = await get(`/api/street-network/tiles/14/${x}/${y}?project=${b}`);
     expect(second.text).toBe(first.text);
     expect(overpassQueries).toHaveLength(1);
-    const copies = await su.query(`SELECT id FROM geo.shared_data WHERE kind = 'osm' AND key = $1`, [
+    const copies = await su.query(`SELECT id, body FROM geo.shared_data WHERE kind = 'osm' AND key = $1`, [
       `road/${x}/${y}`,
     ]);
     expect(copies.rows).toHaveLength(1);
+    // The tile is kept gzipped, and reads back as the XML Overpass sent.
+    expect(copies.rows[0].body.subarray(0, 2).toString("hex")).toBe("1f8b");
+    expect(copies.rows[0].body.length).toBeLessThan(Buffer.byteLength(OSM_XML));
+    expect(decodeBody(copies.rows[0].body)).toContain("<osm");
     const uses = await su.query(`SELECT project_id FROM project.data_use WHERE shared_id = $1 ORDER BY 1`, [
       copies.rows[0].id,
     ]);
