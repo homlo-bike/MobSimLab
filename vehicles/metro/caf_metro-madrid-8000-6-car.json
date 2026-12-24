@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-78b8-98b4-984a4b62c485",
+  "legacyId": "caf-metro-madrid-8000-6-car",
+  "name": "CAF Serie 8000 (Metro de Madrid, 6-car M+R+S+S+R+M (wide-profile lines))",
+  "manufacturer": "CAF",
+  "builder": "CAF",
+  "model": "Serie 8000",
+  "variant": "Metro de Madrid, 6-car M+R+S+S+R+M (wide-profile lines)",
+  "family": "CAF Metro de Madrid 8000",
+  "manufacturerCountry": "Spain",
+  "type": "metro-consist",
+  "mode": "metro",
+  "yearIntroduced": 2001,
+  "operators": [
+    "Metro de Madrid"
+  ],
+  "length": {
+    "value": 110.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "width": {
+    "value": 2.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "height": {
+    "value": 3.8,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 6,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-serie-8000-metro-de-madrid"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 18.65,
+          "wheels": [
+            4.1,
+            15.6
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.8,
+          "wheels": [
+            3.0,
+            14.8
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.8,
+          "wheels": [
+            3.0,
+            14.8
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.8,
+          "wheels": [
+            3.0,
+            14.8
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.8,
+          "wheels": [
+            3.0,
+            14.8
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 18.65,
+          "wheels": [
+            3.05,
+            14.55
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "metro-de-madrid-pliego-de-prescripciones-tecnicas-manten"
+      ],
+      "rationale": "Six cars on the cited 110 m with 0.3 m gangways; cab cars 0.85 m longer than the others; bogie centres about 4.1 m from the nose and 3.0 m from the inner car ends, read off Metro de Madrid's tender drawing of the Serie 8000 (about ±0.3 m)."
+    }
+  },
+  "seats": {
+    "value": 156,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "standingQuoted": {
+    "value": 1114,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ],
+    "rationale": "Derived from the cited source; see notes."
+  },
+  "standingArea": {
+    "value": 278.5,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ],
+    "rationale": "1114 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 185.7,
+    "central": 278.5,
+    "high": 371.3,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 110,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "trackGauge": {
+    "value": 1445,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-serie-8000-metro-de-madrid"
+    ]
+  },
+  "wikipedia": {
+    "url": "https://es.wikipedia.org/wiki/Serie_8000",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/caf_metro-madrid-8000-6-car.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Dimensions and layout from Metro de Madrid's tender drawing and photo of the Serie 8000 and the door tender's 8 doors per car. Features: steeply raked front with a large sloping windscreen and cab door, wide gangways between the cars, four double doors a side per car with the end doors over the bogies, one large window between doors and a short window at each car end, pantographs on the two motor cars. Positions read off the enlarged drawing (about ±0.3 m). Assumed: car lengths (the drawing's figures cannot be read), window heights, the pantographs' places; neutral colours, as the catalogue has no livery for it.",
+    "references": [
+      "https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2024-08/6012400288_ppt_signed.pdf",
+      "https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2022-12/6012200054_pliego_de_prescripciones_tecnicas.pdf",
+      "https://es.wikipedia.org/wiki/Serie_8000"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "Built by CAF and Alstom. Six-car set M+R+S+S+R+M: M cars 22 seats and 171 standing, S and R cars 28 seats and 193 standing, so 156 seats and 1114 standing. Rigid overhead conductor at 1500 V DC (the 8400 subseries is dual 600/1500 V). Madrid Metro gauge 1445 mm; trains run on the left.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

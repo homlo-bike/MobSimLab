@@ -1,0 +1,77 @@
+{
+  "id": "alstom-citadis-302-metro-ligero-madrid",
+  "mode": "tram",
+  "category": "tram_low_floor",
+  "simulatorCategory": "30 m Tram",
+  "name": "Citadis 302",
+  "variant": "Metro Ligero (Madrid), 5 modules",
+  "family": "Citadis",
+  "producer": "Alstom",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2007,
+  "dimensions": {
+    "lengthM": 32.0,
+    "widthM": 2.4
+  },
+  "consist": {
+    "cars": 5
+  },
+  "capacity": {
+    "seated": 54,
+    "standing": 132,
+    "total": 186
+  },
+  "performance": {
+    "maxSpeedKmh": 70
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_750"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Metro Ligero Oeste and Metro de Madrid (Metro Ligero lines ML1-ML3)"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://es.wikipedia.org/wiki/Metro_Ligero_de_Madrid",
+      "title": "Metro Ligero de Madrid",
+      "publisher": "Wikipedia (Spanish)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's fleet section, 2026-12-22.",
+      "fields": [
+        "consist.cars",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "energy.supply",
+        "energy.supplySystems"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Citadis",
+      "title": "Citadis (list of systems)",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the Madrid row of the article's table of systems, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Five-module 100% low-floor tram, built in Alstom's Santa Perpètua plant. 54 seated and 132 standing (186); the English article gives 204 places on a 30 m length instead. 32 m and 2.40 m from the Citadis systems table (Madrid row). 750 V DC overhead line; trams run on the right."
+}

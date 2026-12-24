@@ -1,0 +1,221 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-709d-9fae-52f615d53b82",
+  "legacyId": "alstom-mi-09-rer-a",
+  "name": "Alstom MI 09 (RER A (RATP), 5-car double-deck unit)",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "MI 09",
+  "variant": "RER A (RATP), 5-car double-deck unit",
+  "family": "MI 2N",
+  "manufacturerCountry": "France",
+  "type": "emu-double-deck",
+  "mode": "commuter_rail",
+  "yearIntroduced": 2011,
+  "operators": [
+    "RATP (RER A)"
+  ],
+  "length": {
+    "value": 112.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "width": {
+    "value": 2.9,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "height": {
+    "value": 4.32,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 5,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-fr-mi-09"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.12,
+          "wheels": [
+            2.7,
+            19.42
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.12,
+          "wheels": [
+            2.7,
+            19.42
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.12,
+          "wheels": [
+            2.7,
+            19.42
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.12,
+          "wheels": [
+            2.7,
+            19.42
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.12,
+          "wheels": [
+            2.7,
+            19.42
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "railway-technology-c-mi09-double-deck-trains"
+      ],
+      "rationale": "Five cars of equal length on the cited 112 m with 0.35 m gangways (railway-technology.com and Wikipedia give about 22 m a car); bogie centres 2.7 m from the car ends, estimated."
+    }
+  },
+  "seats": {
+    "value": 474,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "standingQuoted": {
+    "value": 831,
+    "unit": "count",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-fr-mi-09"
+    ],
+    "rationale": "Total 1305 minus 474 seats."
+  },
+  "standingArea": {
+    "value": 207.8,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-fr-mi-09"
+    ],
+    "rationale": "831 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 138.5,
+    "central": 207.8,
+    "high": 277.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 1305,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "topSpeed": {
+    "value": 120,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "power": {
+    "value": 3900,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-multisystem",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc",
+      "ocl-25kv-50hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-mi-09"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-fr-mi-09"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wikipedia": {
+    "url": "https://fr.wikipedia.org/wiki/MI_09",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_mi-09-rer-a.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "No dimensioned drawing found (searched Alstom, RATP, IDFM and trade-press sources). Dimensions and layout from the cited figures: five double-deck cars, three 2 m double doors a side per car (railway-technology.com), pantographs on the end cars 1 and 5. Features: rounded front with a large windscreen and cab door, door bays at platform level with a small window above, lower and upper deck windows between the doors, single-level car ends over the bogies with the body stepped up over them and the lower deck hanging low between. Assumed: car lengths, door, window and bogie positions, the pantographs' places on the end cars; neutral colours, as the catalogue has no livery for it.",
+    "references": [
+      "https://www.railway-technology.com/?p=17025",
+      "https://www.alstom.com/fr/press-releases-news/2011/2/Alstom-presente-le-premier-train-pour-la-ligne-A-du-RER",
+      "https://en.wikipedia.org/wiki/MI_09",
+      "https://fr.wikipedia.org/wiki/MI_09"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "Built by the Alstom-Bombardier consortium. 474 seats, 1305 places in total; standing 831 is total minus seats. Doors 2 m wide. 1.5 kV DC in Paris, 25 kV 50 Hz on the SNCF branches.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

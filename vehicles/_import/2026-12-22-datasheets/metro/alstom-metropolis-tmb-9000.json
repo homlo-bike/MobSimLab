@@ -1,0 +1,95 @@
+{
+  "id": "alstom-metropolis-tmb-9000",
+  "mode": "metro",
+  "category": "metro_consist",
+  "simulatorCategory": "5-Car Metro",
+  "name": "Metropolis 9000 series",
+  "variant": "TMB Barcelona, 5-car (line L9)",
+  "family": "Alstom Metropolis",
+  "producer": "Alstom",
+  "manufacturerCountry": "Spain",
+  "yearIntroduced": 2006,
+  "dimensions": {
+    "lengthM": 85.86,
+    "widthM": 2.71,
+    "heightM": 3.859
+  },
+  "consist": {
+    "cars": 5
+  },
+  "doors": {
+    "doorsPerSide": 20
+  },
+  "capacity": {
+    "seated": 112,
+    "standing": 845,
+    "total": 959
+  },
+  "performance": {
+    "maxSpeedKmh": 80
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_1500"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "Transports Metropolitans de Barcelona (TMB)"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://www.tmb.cat/documents/20182/111197/Dossier+metro+autom%C3%A0tic+L9+castell%C3%A0.pdf/fb67a308-c9c6-4ef5-ad9f-4f6f30aa8e72",
+      "title": "Dossier metro automático L9",
+      "publisher": "Transports Metropolitans de Barcelona",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "primary",
+      "checked_via": "direct",
+      "note": "Read from the press dossier, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "consist.cars",
+        "doors.doorsPerSide",
+        "capacity.seated",
+        "capacity.standing",
+        "capacity.total"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series",
+      "title": "Barcelona Metro 9000 Series",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's infobox, 2026-12-22.",
+      "fields": [
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "performance.maxSpeedKmh",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://es.wikipedia.org/wiki/L%C3%ADnea_9_del_Metro_de_Barcelona",
+      "title": "Línea 9 del Metro de Barcelona",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-23",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Infobox, Electrificación: \"Catenaria rígida 1500V CC\", read 2026-12-23.",
+      "fields": [
+        "energy.supplySystems"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Five cars (MA1-MB1-R-MB2-MA2), four double doors per side per car. 112 seated and 845 standing; the total of 959 includes two wheelchair spaces. Length 85.860 m (TMB); Wikipedia gives 86.094 m. The series takes 1.2 kV and 1.5 kV DC; this entry covers line L9, electrified at 1.5 kV DC (es.wikipedia, Línea 9). Units on the 1.2 kV DC lines L2, L4 and L10 are not included, as the catalogue has no 1.2 kV DC supply."
+}

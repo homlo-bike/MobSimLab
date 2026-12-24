@@ -15,6 +15,27 @@ alexander-dennis-enviro500ev-hong-kong:
     result: approved
     date: "2026-12-22"
     rounds: 2
+alstom-citadis-302-metro-ligero-madrid:
+  file: vehicles/_schematics/alstom_citadis-302-metro-ligero-madrid.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: >-
+    Dimensions and layout from Alstom's dimensioned Citadis 302 drawing (Paris T2) with the cab modules shortened to Madrid's
+    32.0 m, checked against side photos of Metro Ligero trams. Features: five modules (cab, suspended, short
+    centre bogie module, suspended, cab), a single-leaf door behind each cab, two double doors on each
+    suspended module, no doors on the short centre bogie module, pantograph on the centre module, rounded Citadis nose
+    with a large windscreen. Assumed: exact door and window heights, roof cover lengths; neutral colours, as
+    the catalogue has no livery for it.
+  references:
+    - https://transphoto.org/photo/1287607/
+    - https://transphoto.org/photo/2117800/
+    - https://transphoto.org/photo/435494/
+    - https://es.wikipedia.org/wiki/Metro_Ligero_de_Madrid
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
 alstom-citadis-401-luas:
   file: vehicles/_schematics/alstom_citadis-401-luas.svg
   author: MobSimLab contributors
@@ -27,6 +48,25 @@ alstom-citadis-401-luas:
   - https://www.tii.ie/public-transport/luas/trams-and-depots/
   - https://commons.wikimedia.org/wiki/File:Luas_tram_4008_at_The_Point.jpg
   - https://commons.wikimedia.org/wiki/File:Citadis_401_LUAS_red_line_n%C2%B04003.jpg
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+alstom-citadis-402-paris-t3:
+  file: vehicles/_schematics/alstom_citadis-402-paris-t3.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: >-
+    Dimensions and layout from Alstom's dimensioned drawing of the 43.7 m Citadis 402 (module lengths, bogie centres, door and
+    window layout, pantograph on module NP). Features: seven modules, bogies under the two cab modules and the
+    two short bogie modules, a single-leaf door behind each cab, two double doors on each of the three
+    suspended modules, no doors on the two short bogie modules (NM, NP), rounded Citadis nose. Assumed: door and window
+    heights, roof cover lengths; neutral colours, as the catalogue has no livery for it.
+  references:
+    - https://transphoto.org/photo/1287605/
+    - https://transphoto.org/model/535/?lang=fr
+    - https://fr.wikipedia.org/wiki/Ligne_3a_du_tramway_d%27%C3%8Ele-de-France
   review:
     result: approved
     date: "2026-12-22"
@@ -92,6 +132,49 @@ alstom-metropolis-sydney-6-car:
     result: approved
     date: '2026-12-23'
     rounds: 2
+alstom-metropolis-tmb-9000:
+  file: vehicles/_schematics/alstom_metropolis-tmb-9000.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: >-
+    No dimensioned drawing found (searched Alstom, TMB, tender and trade-press sources). Dimensions and layout from TMB's L9/L10
+    dossier (85.86 m, five cars with a walk-through gangway, four double doors a side per car equally spaced
+    along the train for platform screen doors) and side photos of TMB 9000 trains. Features: near-vertical
+    front with a large windscreen, no cab side door, wide gangways, pantographs near the front of both end
+    cars, a narrow window between the cab window and the first door. Assumed: car lengths, bogie, window and pantograph positions; neutral colours, as the catalogue has
+    no livery for it.
+  references:
+    - https://www.tmb.cat/documents/20182/111197/Dossier+metro+autom%C3%A0tic+L9+castell%C3%A0.pdf/fb67a308-c9c6-4ef5-ad9f-4f6f30aa8e72
+    - https://transphoto.org/photo/631491/
+    - https://transphoto.org/photo/1911404/
+    - https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
+alstom-mi-09-rer-a:
+  file: vehicles/_schematics/alstom_mi-09-rer-a.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: >-
+    No dimensioned drawing found (searched Alstom, RATP, IDFM and trade-press sources). Dimensions and layout from the cited
+    figures: five double-deck cars, three 2 m double doors a side per car (railway-technology.com), pantographs
+    on the end cars 1 and 5. Features: rounded front with a large windscreen and cab door, door bays at
+    platform level with a small window above, lower and upper deck windows between the doors, single-level
+    car ends over the bogies with the body stepped up over them and the lower deck hanging low between.
+    Assumed: car lengths, door, window and bogie positions, the pantographs' places
+    on the end cars; neutral colours, as the catalogue has no livery for it.
+  references:
+    - https://www.railway-technology.com/?p=17025
+    - https://www.alstom.com/fr/press-releases-news/2011/2/Alstom-presente-le-premier-train-pour-la-ligne-A-du-RER
+    - https://en.wikipedia.org/wiki/MI_09
+    - https://fr.wikipedia.org/wiki/MI_09
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
 alstom-mp14-paris-8-car:
   file: vehicles/_schematics/alstom_mp14-paris-8-car.svg
   author: MobSimLab contributors
@@ -128,6 +211,26 @@ alstom-regiolis-b85000-6-car:
     result: approved
     date: "2026-12-22"
     rounds: 1
+alstom-tgv-euroduplex-sncf:
+  file: vehicles/_schematics/alstom_tgv-euroduplex-sncf.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: >-
+    No dimensioned drawing found (searched Alstom, SNCF and trade-press sources). Car lengths are the TGV
+    Duplex ones, which add up to the cited 200.19 m; door places from the side view on seat61's SNCF Duplex
+    seat map (one door a side per trailer at the end towards the bar car, none shown on the bar car). Features:
+    long raked power-car noses, two pantographs per power car, double-deck trailers on Jacobs bogies with
+    upper and lower window rows and single-level ends. Assumed: bogie and window positions within each car,
+    roof equipment; neutral colours, as the catalogue has no livery for it.
+  references:
+    - https://www.seat61.com/reference/trainseatplans/tgv-duplex-seat-map-2026.pdf
+    - https://www.alstom.com/fr/avelia-euroduplex-grande-capacite-tres-grande-vitesse
+    - https://fr.wikipedia.org/wiki/TGV_Euroduplex
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
 belkommunmash-aksm-321:
   file: vehicles/_schematics/belkommunmash_aksm-321.svg
   author: MobSimLab contributors
@@ -354,6 +457,26 @@ caf-class-331-1:
     result: approved
     date: "2026-12-22"
     rounds: 1
+caf-metro-madrid-8000-6-car:
+  file: vehicles/_schematics/caf_metro-madrid-8000-6-car.svg
+  author: MobSimLab contributors
+  licence: CC-BY-4.0
+  created: "2026-12-22"
+  note: >-
+    Dimensions and layout from Metro de Madrid's tender drawing and photo of the Serie 8000 and the door tender's 8 doors per
+    car. Features: steeply raked front with a large sloping windscreen and cab door, wide gangways between
+    the cars, four double doors a side per car with the end doors over the bogies, one large window between doors and
+    a short window at each car end, pantographs on the two motor cars. Positions read off the enlarged
+    drawing (about ±0.3 m). Assumed: car lengths (the drawing's figures cannot be read), window heights, the
+    pantographs' places; neutral colours, as the catalogue has no livery for it.
+  references:
+    - https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2024-08/6012400288_ppt_signed.pdf
+    - https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2022-12/6012200054_pliego_de_prescripciones_tecnicas.pdf
+    - https://es.wikipedia.org/wiki/Serie_8000
+  review:
+    result: approved
+    date: "2026-12-22"
+    rounds: 2
 ckd-tatra-kt4d:
   file: vehicles/_schematics/ckd-tatra_kt4d.svg
   author: MobSimLab contributors

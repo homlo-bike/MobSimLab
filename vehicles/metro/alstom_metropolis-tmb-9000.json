@@ -1,0 +1,221 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-772b-8598-c6d34ea8359f",
+  "legacyId": "alstom-metropolis-tmb-9000",
+  "name": "Alstom Metropolis 9000 series (TMB Barcelona, 5-car (line L9))",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "Metropolis 9000 series",
+  "variant": "TMB Barcelona, 5-car (line L9)",
+  "family": "Alstom Metropolis",
+  "manufacturerCountry": "Spain",
+  "type": "metro-consist",
+  "mode": "metro",
+  "yearIntroduced": 2006,
+  "operators": [
+    "Transports Metropolitans de Barcelona (TMB)"
+  ],
+  "length": {
+    "value": 85.86,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9"
+    ]
+  },
+  "width": {
+    "value": 2.71,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-barcelona-metro-9000-series"
+    ]
+  },
+  "height": {
+    "value": 3.859,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-barcelona-metro-9000-series"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 5,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "transports-metropoli-dossier-metro-automatico-l9"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 17.8,
+          "wheels": [
+            2.6,
+            15.2
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.55,
+          "wheels": [
+            2.6,
+            13.95
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.55,
+          "wheels": [
+            2.6,
+            13.95
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 16.55,
+          "wheels": [
+            2.6,
+            13.95
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 17.8,
+          "wheels": [
+            2.6,
+            15.2
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "transphoto-org-alstom-metropolis-s9000-photos"
+      ],
+      "rationale": "Five cars on the cited 85.86 m; end cars taken 1.25 m longer than the middle cars for the cab, bogie centres 2.6 m from the car ends, read off side photos of TMB 9000 trains."
+    }
+  },
+  "doorsPerSide": {
+    "value": 20,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9"
+    ]
+  },
+  "seats": {
+    "value": 112,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9"
+    ]
+  },
+  "standingQuoted": {
+    "value": 845,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9"
+    ]
+  },
+  "standingArea": {
+    "value": 211.2,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9"
+    ],
+    "rationale": "845 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 140.8,
+    "central": 211.2,
+    "high": 281.7,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 959,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9"
+    ]
+  },
+  "topSpeed": {
+    "value": 80,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-barcelona-metro-9000-series"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-barcelona-metro-9000-series"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-1500v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-linea-9-del-metro-de-barcelona"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "transports-metropoli-dossier-metro-automatico-l9",
+      "wp-barcelona-metro-9000-series",
+      "wp-linea-9-del-metro-de-barcelona"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_metropolis-tmb-9000.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "No dimensioned drawing found (searched Alstom, TMB, tender and trade-press sources). Dimensions and layout from TMB's L9/L10 dossier (85.86 m, five cars with a walk-through gangway, four double doors a side per car equally spaced along the train for platform screen doors) and side photos of TMB 9000 trains. Features: near-vertical front with a large windscreen, no cab side door, wide gangways, pantographs near the front of both end cars, a narrow window between the cab window and the first door. Assumed: car lengths, bogie, window and pantograph positions; neutral colours, as the catalogue has no livery for it.",
+    "references": [
+      "https://www.tmb.cat/documents/20182/111197/Dossier+metro+autom%C3%A0tic+L9+castell%C3%A0.pdf/fb67a308-c9c6-4ef5-ad9f-4f6f30aa8e72",
+      "https://transphoto.org/photo/631491/",
+      "https://transphoto.org/photo/1911404/",
+      "https://en.wikipedia.org/wiki/Barcelona_Metro_9000_Series"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "Five cars (MA1-MB1-R-MB2-MA2), four double doors per side per car. 112 seated and 845 standing; the total of 959 includes two wheelchair spaces. Length 85.860 m (TMB); Wikipedia gives 86.094 m. The series takes 1.2 kV and 1.5 kV DC; this entry covers line L9, electrified at 1.5 kV DC (es.wikipedia, Línea 9). Units on the 1.2 kV DC lines L2, L4 and L10 are not included, as the catalogue has no 1.2 kV DC supply.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

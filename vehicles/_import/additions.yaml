@@ -12798,3 +12798,101 @@ niigata-kiha-40-2000:
     kind: "primary"
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
+alstom-tgv-euroduplex-sncf:
+- field: standingQuoted
+  value: 0
+  low: 0
+  high: 0
+  unit: count
+  basis: educated-guess
+  rationale: Not published. TGV services are reservation-only, and the product owner set standing places on high-speed
+    and intercity trains to 0 (2026-12-22).
+  source:
+    url: https://fr.wikipedia.org/wiki/TGV_Euroduplex
+    title: TGV Euroduplex
+    publisher: Wikipédia (fr)
+    accessed: '2026-12-22'
+    kind: secondary
+    checked_via: direct
+    note: Read from the article's infobox, 2026-12-22.
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: TGV Duplex car lengths (power cars 22.15 m, end trailers 21.845 m, middle trailers 18.7 m on Jacobs bogies) add up to the cited 200.19 m over the couplers; the body lengths here leave the 0.36 m joints out, as drawn in the side view. Bogie places estimated.
+  value:
+  - {length: 21.97, wheels: [5.6, 18.95], joint: coupler}
+  - {length: 21.485, wheels: [2.52], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 18.34, wheels: [], joint: jacobs}
+  - {length: 21.485, wheels: [18.965], joint: coupler}
+  - {length: 21.97, wheels: [3.02, 16.37]}
+  source: {url: 'https://www.seat61.com/reference/trainseatplans/tgv-duplex-seat-map-2026.pdf', title: TGV Duplex 2N & Euroduplex seat map, publisher: seat61.com, accessed: '2026-12-22', kind: secondary, checked_via: direct, note: 'Side view of the 10-car train with door places, 2026-12-22.'}
+
+# Body sections for the hand-drawn side views (vehicles/_schematics/README.md), 2026-12-22.
+alstom-citadis-302-metro-ligero-madrid:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Module lengths and bogie centres from Alstom's dimensioned Citadis 302 drawing (Paris T2, 33.03 m); the two cab modules are shortened by 0.51 m each to Madrid's cited 32.0 m. Body lengths leave the 0.38 m articulations out, as drawn in the side view.
+  value:
+  - {length: 6.955, wheels: [4.859], joint: articulation}
+  - {length: 6.185, wheels: [], joint: articulation}
+  - {length: 4.2, wheels: [2.1], joint: articulation}
+  - {length: 6.185, wheels: [], joint: articulation}
+  - {length: 6.955, wheels: [2.096]}
+  source: {url: 'https://transphoto.org/photo/1287607/', title: Alstom Citadis 302 dimensioned side and plan drawing (Paris T2), publisher: Alstom (via transphoto.org), accessed: '2026-12-22', kind: primary, checked_via: direct, note: 'Module lengths and bogie centres read off the dimensioned drawing, 2026-12-22.'}
+alstom-citadis-402-paris-t3:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Module lengths and bogie centres from Alstom's dimensioned Citadis 402 drawing (43.7 m); the body lengths here leave the 0.38 m articulations out, as drawn in the side view.
+  value:
+  - {length: 7.236, wheels: [5.136], joint: articulation}
+  - {length: 6.184, wheels: [], joint: articulation}
+  - {length: 4.198, wheels: [2.099], joint: articulation}
+  - {length: 6.184, wheels: [], joint: articulation}
+  - {length: 4.198, wheels: [2.1], joint: articulation}
+  - {length: 6.185, wheels: [], joint: articulation}
+  - {length: 7.235, wheels: [2.099]}
+  source: {url: 'https://transphoto.org/photo/1287605/', title: Alstom Citadis 402 dimensioned side and plan drawing (43.7 m), publisher: Alstom (via transphoto.org), accessed: '2026-12-22', kind: primary, checked_via: direct, note: 'Module lengths and bogie centres read off the dimensioned drawing, 2026-12-22.'}
+alstom-metropolis-tmb-9000:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Five cars on the cited 85.86 m; end cars taken 1.25 m longer than the middle cars for the cab, bogie centres 2.6 m from the car ends, read off side photos of TMB 9000 trains.
+  value:
+  - {length: 17.8, wheels: [2.6, 15.2], joint: coupler}
+  - {length: 16.55, wheels: [2.6, 13.95], joint: coupler}
+  - {length: 16.55, wheels: [2.6, 13.95], joint: coupler}
+  - {length: 16.55, wheels: [2.6, 13.95], joint: coupler}
+  - {length: 17.8, wheels: [2.6, 15.2]}
+  source: {url: 'https://transphoto.org/model/4311?lang=en', title: Alstom Metropolis S9000 photos, publisher: transphoto.org, accessed: '2026-12-22', kind: secondary, checked_via: direct, note: 'Side photos of TMB 9000 trains, used with the TMB L9/L10 dossier, 2026-12-22.'}
+alstom-mi-09-rer-a:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Five cars of equal length on the cited 112 m with 0.35 m gangways (railway-technology.com and Wikipedia give about 22 m a car); bogie centres 2.7 m from the car ends, estimated.
+  value:
+  - {length: 22.12, wheels: [2.7, 19.42], joint: coupler}
+  - {length: 22.12, wheels: [2.7, 19.42], joint: coupler}
+  - {length: 22.12, wheels: [2.7, 19.42], joint: coupler}
+  - {length: 22.12, wheels: [2.7, 19.42], joint: coupler}
+  - {length: 22.12, wheels: [2.7, 19.42]}
+  source: {url: 'https://www.railway-technology.com/?p=17025', title: MI09 Double-Deck Trains, Paris, publisher: railway-technology.com, accessed: '2026-12-22', kind: secondary, checked_via: direct, note: 'Five cars, three 2 m doors per car side, 112 m long, 2026-12-22.'}
+caf-metro-madrid-8000-6-car:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: Six cars on the cited 110 m with 0.3 m gangways; cab cars 0.85 m longer than the others; bogie centres about 4.1 m from the nose and 3.0 m from the inner car ends, read off Metro de Madrid's tender drawing of the Serie 8000 (about ±0.3 m).
+  value:
+  - {length: 18.65, wheels: [4.1, 15.6], joint: coupler}
+  - {length: 17.8, wheels: [3.0, 14.8], joint: coupler}
+  - {length: 17.8, wheels: [3.0, 14.8], joint: coupler}
+  - {length: 17.8, wheels: [3.0, 14.8], joint: coupler}
+  - {length: 17.8, wheels: [3.0, 14.8], joint: coupler}
+  - {length: 18.65, wheels: [3.05, 14.55]}
+  source: {url: 'https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2024-08/6012400288_ppt_signed.pdf', title: 'Pliego de prescripciones técnicas: mantenimiento y reacondicionamiento de seguridad de unidades de material móvil (Serie 8000 drawing, p. 27)', publisher: Metro de Madrid, accessed: '2026-12-22', kind: primary, checked_via: direct, note: 'Car order, door and bogie layout read off the drawing, 2026-12-22.'}

@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7369-8396-d8d8ca5063a1",
+  "legacyId": "alstom-citadis-302-metro-ligero-madrid",
+  "name": "Alstom Citadis 302 (Metro Ligero (Madrid), 5 modules)",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "Citadis 302",
+  "variant": "Metro Ligero (Madrid), 5 modules",
+  "family": "Citadis",
+  "manufacturerCountry": "Spain",
+  "type": "tram-low-floor",
+  "mode": "tram",
+  "yearIntroduced": 2007,
+  "operators": [
+    "Metro Ligero Oeste and Metro de Madrid (Metro Ligero lines ML1-ML3)"
+  ],
+  "length": {
+    "value": 32.0,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-citadis-list-of-systems"
+    ]
+  },
+  "width": {
+    "value": 2.4,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-citadis-list-of-systems"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 5,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wikipedia-metro-ligero-de-madrid"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 6.955,
+          "wheels": [
+            4.859
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.185,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.2,
+          "wheels": [
+            2.1
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.185,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.955,
+          "wheels": [
+            2.096
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "alstom-alstom-citadis-302-dimensioned-side-and"
+      ],
+      "rationale": "Module lengths and bogie centres from Alstom's dimensioned Citadis 302 drawing (Paris T2, 33.03 m); the two cab modules are shortened by 0.51 m each to Madrid's cited 32.0 m. Body lengths leave the 0.38 m articulations out, as drawn in the side view."
+    }
+  },
+  "seats": {
+    "value": 54,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ]
+  },
+  "standingQuoted": {
+    "value": 132,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ]
+  },
+  "standingArea": {
+    "value": 33.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ],
+    "rationale": "132 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 22.0,
+    "central": 33.0,
+    "high": 44.0,
+    "distribution": "triangular"
+  },
+  "totalCapacityQuoted": {
+    "value": 186,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ]
+  },
+  "topSpeed": {
+    "value": 70,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-dc",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-750v-dc"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wikipedia-metro-ligero-de-madrid",
+      "wp-citadis-list-of-systems"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wikipedia": {
+    "url": "https://en.wikipedia.org/wiki/Citadis",
+    "scope": "family",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_citadis-302-metro-ligero-madrid.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "Dimensions and layout from Alstom's dimensioned Citadis 302 drawing (Paris T2) with the cab modules shortened to Madrid's 32.0 m, checked against side photos of Metro Ligero trams. Features: five modules (cab, suspended, short centre bogie module, suspended, cab), a single-leaf door behind each cab, two double doors on each suspended module, no doors on the short centre bogie module, pantograph on the centre module, rounded Citadis nose with a large windscreen. Assumed: exact door and window heights, roof cover lengths; neutral colours, as the catalogue has no livery for it.",
+    "references": [
+      "https://transphoto.org/photo/1287607/",
+      "https://transphoto.org/photo/2117800/",
+      "https://transphoto.org/photo/435494/",
+      "https://es.wikipedia.org/wiki/Metro_Ligero_de_Madrid"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "Five-module 100% low-floor tram, built in Alstom's Santa Perpètua plant. 54 seated and 132 standing (186); the English article gives 204 places on a 30 m length instead. 32 m and 2.40 m from the Citadis systems table (Madrid row). 750 V DC overhead line; trams run on the right.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}

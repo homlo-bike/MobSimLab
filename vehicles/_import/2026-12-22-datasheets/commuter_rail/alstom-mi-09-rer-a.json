@@ -1,0 +1,67 @@
+{
+  "id": "alstom-mi-09-rer-a",
+  "mode": "commuter_rail",
+  "category": "emu_double_deck",
+  "name": "MI 09",
+  "variant": "RER A (RATP), 5-car double-deck unit",
+  "family": "MI 2N",
+  "producer": "Alstom",
+  "manufacturerCountry": "France",
+  "yearIntroduced": 2011,
+  "dimensions": {
+    "lengthM": 112.0,
+    "widthM": 2.9,
+    "heightM": 4.32
+  },
+  "consist": {
+    "cars": 5
+  },
+  "capacity": {
+    "seated": 474,
+    "total": 1305
+  },
+  "performance": {
+    "maxSpeedKmh": 120,
+    "tractionPowerKw": 3900
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "dc_1500",
+      "ac_25k_50"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "RATP (RER A)"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://fr.wikipedia.org/wiki/MI_09",
+      "title": "MI 09",
+      "publisher": "Wikipédia (fr)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's infobox, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "consist.cars",
+        "capacity.seated",
+        "capacity.total",
+        "performance.maxSpeedKmh",
+        "performance.tractionPowerKw",
+        "energy.supply",
+        "energy.supplySystems"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Built by the Alstom-Bombardier consortium. 474 seats, 1305 places in total; standing 831 is total minus seats. Doors 2 m wide. 1.5 kV DC in Paris, 25 kV 50 Hz on the SNCF branches."
+}
