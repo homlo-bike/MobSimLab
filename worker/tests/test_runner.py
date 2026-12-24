@@ -255,6 +255,35 @@ def test_a_simulation_whose_job_is_lost_is_paused_with_the_reason(monkeypatch: A
     assert settled["result"] is not None
 
 
+def test_a_stopped_simulation_whose_worker_stops_stays_stopped(monkeypatch: Any) -> None:
+    # Review of the run fixes: a person's Stop, seen just before the worker stopped, became a resumable pause.
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    monkeypatch.setattr(runner, "CANCEL_CHECK_EVERY_S", 0.0)
+    conn = SimulationConn()
+    asked = threading.Event()
+
+    def stop_asked(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            return SimulationConn.execute(conn, sql, params)
+        conn.statements.append((sql, params))
+        return Rows((asked.is_set(), False))
+
+    conn.execute = stop_asked  # type: ignore[method-assign]
+    stopping = threading.Event()
+
+    def slow(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        asked.set()  # the person presses Stop while the street peak runs
+        assert reporter.should_stop()
+        stopping.set()  # and the worker is stopped before the step ends
+        return "stopped", {}, None
+
+    job = Job(id="00000000-0000-0000-0000-000000000007", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, FakeQueue(), job, stopping, road=slow) == "stopped"  # type: ignore[arg-type]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["status"] == "cancelled" and settled["error"] is None
+    assert settled["result"] is not None
+
+
 def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypatch: Any) -> None:
     monkeypatch.setattr(runner, "street_tiles", lambda network: ["road 1", "road 2", "zones only"])
     demand: list[Any] = []

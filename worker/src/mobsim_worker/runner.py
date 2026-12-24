@@ -504,8 +504,11 @@ def process(
             queue.complete(job, {"status": "cancelled"})
             bound.info("run cancelled", seconds=took())
             return "cancelled"
-        # A simulation keeps its finished steps and is paused, with the reason, so Resume goes on from there.
-        if kind == "simulation":
+        # A simulation keeps its finished steps and is paused, with the reason, so Resume goes on from there;
+        # one its person stopped stays stopped.
+        if kind == "simulation" and reporter.cancelled:
+            settle(conn, run_id, "cancelled", result, None)
+        elif kind == "simulation":
             settle(conn, run_id, "paused", result, PAUSED_STOPPED)
         else:
             settle(conn, run_id, "failed", result, STOPPED)
