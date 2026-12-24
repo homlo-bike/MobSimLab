@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { DATA_LIMITS, dataLimits } from "../config/data-limits";
 import { bandRing, inBandedRing, pointInRing, ringAreaKm2, ringsAreaKm2 } from "../shared/rings";
@@ -252,9 +253,11 @@ export function estimateArea(
   polygons: readonly AreaPolygon[],
   limitMb = DEFAULT_AREA_MAX_MB,
   previous?: readonly AreaPolygon[],
+  o: { preview?: boolean } = {},
 ): AreaEstimate {
-  const key = `estimate|${limitMb}|${JSON.stringify(polygons)}|${previous ? JSON.stringify(previous) : ""}`;
-  return structuredClone(remembered(key, () => estimateAreaNow(polygons, limitMb, previous)));
+  const key = `estimate|${limitMb}|${digest(JSON.stringify(polygons))}|${previous ? digest(JSON.stringify(previous)) : ""}`;
+  const kept = o.preview ? previews : answers;
+  return structuredClone(remembered(kept, key, () => estimateAreaNow(polygons, limitMb, previous)));
 }
 
 function estimateAreaNow(
@@ -278,7 +281,8 @@ function estimateAreaNow(
     added = { tiles: fresh.length, bytes: fresh.reduce((s, t) => s + BYTES_PER_TILE[t.detail], 0) };
   }
   return {
-    areaKm2: round(polygonsKm2(polygons)),
+    // Not `polygonsKm2`: a preview's size is not kept with the saved areas' (`previews`).
+    areaKm2: round(ringsAreaKm2(polygons.map((p) => p.ring))),
     tiles: { full, main },
     bytes,
     polygons: polygons.map((p) => ({
@@ -312,7 +316,7 @@ export function areaLimitMb(env: NodeJS.ProcessEnv = process.env): number {
 export function polygonsKm2(polygons: readonly { ring: readonly LonLat[] }[]): number {
   if (polygons.length < 2) return ringsAreaKm2(polygons.map((p) => p.ring));
   const rings = polygons.map((p) => p.ring);
-  return remembered(`km2|${JSON.stringify(rings)}`, () => ringsAreaKm2(rings));
+  return remembered(answers, `km2|${digest(JSON.stringify(rings))}`, () => ringsAreaKm2(rings));
 }
 
 /**
@@ -322,11 +326,21 @@ export function polygonsKm2(polygons: readonly { ring: readonly LonLat[] }[]): n
  * 24 Dec 2026). An area changes rarely and is read all the time.
  */
 const answers = new Map<string, unknown>();
-/** Areas whose answers are kept: a few per project people have open. */
+/**
+ * The estimates of areas being drawn (the area window's preview, `estimate(..., { preview: true })`), kept apart:
+ * each change of a drawing is a new area, and would otherwise push the saved areas' answers out.
+ */
+const previews = new Map<string, unknown>();
+/** Answers kept in each: a few per project people have open. Keys are digests, so each costs a few hundred bytes. */
 const ANSWERS_KEPT = 64;
 
+/** Purpose: a short key for some polygons' JSON (a national area's is megabytes). */
+function digest(json: string): string {
+  return createHash("sha256").update(json).digest("base64url");
+}
+
 /** Purpose: the answer kept for `key`, or `make()`'s, kept (the oldest is dropped beyond `ANSWERS_KEPT`). */
-function remembered<T>(key: string, make: () => T): T {
+function remembered<T>(answers: Map<string, unknown>, key: string, make: () => T): T {
   if (answers.has(key)) {
     const v = answers.get(key) as T;
     // Most recently used last.

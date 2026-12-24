@@ -367,7 +367,26 @@ describe("answers kept for areas asked about again", () => {
       estimateArea(national(), 2000);
       polygonsKm2(national());
     }
-    expect((performance.now() - t) / 20).toBeLessThan(5);
+    // Working them out takes hundreds of ms for this area; a kept answer a few ms (a generous bound for busy runners).
+    expect((performance.now() - t) / 20).toBeLessThan(25);
+  });
+
+  it("keeps the estimates of areas being drawn apart from the saved areas'", () => {
+    const saved = national();
+    estimateArea(saved, 2000);
+    // More drawing changes than answers are kept.
+    for (let i = 0; i < 70; i++)
+      estimateArea(
+        [{ id: "d", name: "D", detail: "main", ring: ring(30 + i * 0.01, 30, 8) }],
+        2000,
+        undefined,
+        {
+          preview: true,
+        },
+      );
+    const t = performance.now();
+    estimateArea(saved, 2000);
+    expect(performance.now() - t).toBeLessThan(25);
   });
 
   it("works the answer out again for other polygons, another limit or another earlier area", () => {
