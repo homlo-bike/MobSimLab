@@ -1,10 +1,26 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 afterEach(cleanup);
 
 const drawNoise = vi.fn();
+/** The live connection's `results` pings, driven by the tests (collab/live.ts). */
+const pings = vi.hoisted(() => ({ n: 0, listeners: new Set<() => void>() }));
+vi.mock("../src/collab/live", async (orig) => {
+  const react = await import("react");
+  return {
+    ...(await orig<object>()),
+    useLiveChange: () => {
+      const [, redraw] = react.useReducer((x: number) => x + 1, 0);
+      react.useEffect(() => {
+        pings.listeners.add(redraw);
+        return () => void pings.listeners.delete(redraw);
+      }, []);
+      return { pings: pings.n, up: true };
+    },
+  };
+});
 vi.mock("../src/features/noise/mapLayer", () => ({
   drawNoise: (...a: unknown[]) => drawNoise(...a),
   removeNoise: vi.fn(),
@@ -533,6 +549,41 @@ describe("noise map in the GIS tab", () => {
     // Worked out from other inputs (the design changed since), it shows as out of date.
     setup(undefined, undefined, RESULT, { popWaitMs: 0 }, false, reopen("older"));
     await waitFor(() => expect(consoleText()).toMatch(/Out of date/));
+  });
+
+  it("shows a noise map a teammate saved for the same inputs while it is open", async () => {
+    let kept: { value: SavedNoise; inputs: string } | null = null;
+    const first: ResultsApi = {
+      load: vi.fn(async () => null),
+      save: vi.fn(async (_kind, value, inputs) => {
+        kept = { value: value as SavedNoise, inputs };
+        return "2026-11-18T17:00:00.000Z";
+      }),
+    };
+    setup(undefined, undefined, RESULT, { popWaitMs: 0 }, false, first);
+    fireEvent.click(screen.getByRole("button", { name: "Compute noise map" }));
+    await waitFor(() => expect(first.save).toHaveBeenCalledTimes(1));
+    cleanup();
+    const value = resultFromJson<SavedNoise>(resultToJson(kept!.value))!;
+    // Opened with one worked out before the design changed: out of date.
+    let stored = { value, inputs: "older", computedAt: "2026-11-18T17:00:00.000Z" };
+    const results: ResultsApi = {
+      load: vi.fn(async () => stored) as unknown as ResultsApi["load"],
+      save: vi.fn(async () => null),
+      list: vi.fn(async () => [{ kind: "noise", inputs: stored.inputs }]),
+    };
+    const again = setup(undefined, undefined, RESULT, { popWaitMs: 0 }, false, results);
+    await waitFor(() => expect(consoleText()).toMatch(/Out of date/));
+    expect(screen.queryByText(/Saved with the project, worked out/)).toBeNull();
+    // A teammate works it out for the design as it is now: it shows without opening the tool again.
+    const theirs = resultFromJson<SavedNoise>(resultToJson(kept!.value))!;
+    stored = { value: theirs, inputs: kept!.inputs, computedAt: "2026-11-18T18:00:00.000Z" };
+    act(() => {
+      pings.n++;
+      for (const l of pings.listeners) l();
+    });
+    expect(await screen.findByText(/Saved with the project, worked out/)).toBeTruthy();
+    expect(again.estimate).not.toHaveBeenCalled();
   });
 
   it("can leave the buildings out", async () => {

@@ -286,7 +286,7 @@ impl<'a> Planner<'a> {
         let limit = shortest.cost * 1.5 + 1000.0;
         let way = |calls: &[Vec<Candidate>]| -> Option<FoundPath> {
             find_path_costed(self.m, start, calls, self.p.max_routes, &extra)
-                .map(&real)
+                .map(real)
                 .filter(|fp| fp.cost <= limit)
         };
         let last = self.cands[line][e as usize].len() - 1;

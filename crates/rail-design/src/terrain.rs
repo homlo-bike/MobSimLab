@@ -129,7 +129,7 @@ impl Terrain {
                 wsum += w;
             }
         }
-        (wsum > 1e-9).then(|| sum / wsum)
+        (wsum > 1e-9).then_some(sum / wsum)
     }
 }
 
