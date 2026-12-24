@@ -424,6 +424,7 @@ export function ConflictsTable({
       )}
       <p className="mt-1 text-xs text-slate-500">
         {t("road.conflicts.note", { ttc: l.ttc_s, drac: l.drac_mps2, pet: l.pet_s })}
+        {conflicts.scope === "lines" && <> {t("road.conflicts.scope")}</>}
       </p>
     </section>
   );

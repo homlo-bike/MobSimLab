@@ -350,6 +350,8 @@ def test_the_kernel_s_tram_runs_along_the_street_in_the_traffic(
     assert tl["mean_delay_s"] >= 0.0 and tl["punctuality"] in (0.0, 1.0)
     assert tl["lost_signals_s"] + tl["lost_traffic_s"] > 0.0
     assert "conflicts" in tl and tl["conflicts"] >= 0
+    # Conflicts are looked for around the trams too: SUMO gave the tram its SSM device.
+    assert f"ssm_{trams.PREFIX}" in (tmp_path / "tripinfo.xml").read_text()
     # And its track in the replay, at the replay's frames.
     doc = json.loads(gzip.decompress(replay))
     (track,) = doc["trams"]

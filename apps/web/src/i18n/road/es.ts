@@ -94,6 +94,7 @@ export const roadEs = {
   "road.conflicts.show": "Mostrar en el mapa",
   "road.conflicts.note":
     "Se cuenta un conflicto cuando dos vehículos quedan a menos de {ttc} s de una colisión, uno tendría que frenar más de {drac} m/s² para evitarla, o pasan por el mismo punto con menos de {pet} s de diferencia. Los conductores simulados circulan muy juntos: use las cifras para comparar diseños y escenarios, no para prever accidentes.",
+  "road.conflicts.scope": "Solo se cuentan los conflictos en los que participó un autobús o un tranvía.",
   "road.parquet": "Descargar Parquet",
   "road.parquet.note":
     "Un zip de tablas Parquet para Python, R, DuckDB y SIG: líneas, trayectorias, horas en las paradas, eventos y lugares donde se perdió tiempo. Las tablas con lugares son GeoParquet.",

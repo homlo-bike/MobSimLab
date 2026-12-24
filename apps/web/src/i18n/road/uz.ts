@@ -97,6 +97,7 @@ export const roadUz = {
   "road.conflicts.show": "Xaritada ko‘rsatish",
   "road.conflicts.note":
     "Ikki transport to‘qnashuvga {ttc} s dan yaqin kelganda, biri undan qochish uchun {drac} m/s² dan qattiqroq tormoz berishi kerak bo‘lganda yoki ikkalasi bir nuqtadan {pet} s ichida o‘tganda ziddiyat sanaladi. Simulyatsiyadagi haydovchilar yaqin yuradi: sonlardan avariyalarni bashorat qilish uchun emas, yechimlar va ssenariylarni taqqoslash uchun foydalaning.",
+  "road.conflicts.scope": "Faqat avtobus yoki tramvay ishtirok etgan to‘qnashuvlar sanaladi.",
   "road.parquet": "Parquet yuklab olish",
   "road.parquet.note":
     "Python, R, DuckDB va GIS uchun Parquet jadvallaridan iborat zip: liniyalar, transport trayektoriyalari, bekat vaqtlari, hodisalar va vaqt yo'qotilgan joylar. Joylari bor jadvallar GeoParquet formatida.",

@@ -95,6 +95,7 @@ export const roadIt = {
   "road.conflicts.show": "Mostra sulla mappa",
   "road.conflicts.note":
     "Si conta un conflitto quando due veicoli arrivano a meno di {ttc} s da una collisione, uno dovrebbe frenare oltre {drac} m/s² per evitarla, o passano per lo stesso punto entro {pet} s. I conducenti simulati si seguono da vicino: usa i numeri per confrontare soluzioni e scenari, non per prevedere incidenti.",
+  "road.conflicts.scope": "Si contano solo i conflitti in cui era coinvolto un autobus o un tram.",
   "road.parquet": "Scarica Parquet",
   "road.parquet.note":
     "Uno zip di tabelle Parquet per Python, R, DuckDB e GIS: linee, traiettorie, orari alle fermate, eventi e luoghi in cui si è perso tempo. Le tabelle con luoghi sono GeoParquet.",

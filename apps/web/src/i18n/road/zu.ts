@@ -95,6 +95,7 @@ export const roadZu = {
   "road.conflicts.show": "Bonisa ebalazweni",
   "road.conflicts.note":
     "Ukushayisana okuseduze kubalwa lapho izimoto ezimbili zisondela ekushayisaneni ngaphansi kwamasekhondi angu-{ttc}, enye kuzodingeka ibhuleke ngaphezu kuka-{drac} m/s² ukuze ikugweme, noma zidlula endaweni eyodwa phakathi kwamasekhondi angu-{pet}. Abashayeli bokulingisa balandelana eduze: sebenzisa izinombolo ukuqhathanisa imiklamo nezimo, hhayi ukubikezela izingozi.",
+  "road.conflicts.scope": "Kubalwa kuphela ukungqubuzana okubandakanya ibhasi noma ithilamu.",
   "road.parquet": "Landa i-Parquet",
   "road.parquet.note":
     "Ifayela le-zip lamathebula e-Parquet e-Python, i-R, i-DuckDB ne-GIS: imigqa, imizila yezimoto, izikhathi zezitobhi, izehlakalo nezindawo lapho isikhathi salahleka khona. Amathebula anezindawo ayi-GeoParquet.",

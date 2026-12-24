@@ -93,6 +93,7 @@ export const roadVi = {
   "road.conflicts.show": "Hiển thị trên bản đồ",
   "road.conflicts.note":
     "Một xung đột được tính khi hai xe còn cách va chạm dưới {ttc} giây, một xe phải phanh mạnh hơn {drac} m/s² để tránh, hoặc chúng đi qua cùng một điểm trong vòng {pet} giây. Người lái mô phỏng bám sát nhau: hãy dùng số liệu để so sánh phương án và kịch bản, không phải để dự báo tai nạn.",
+  "road.conflicts.scope": "Chỉ tính các xung đột có xe buýt hoặc tàu điện tham gia.",
   "road.parquet": "Tải Parquet",
   "road.parquet.note":
     "Một tệp zip gồm các bảng Parquet cho Python, R, DuckDB và GIS: tuyến, quỹ đạo xe, giờ tại điểm dừng, sự kiện và những nơi mất thời gian. Các bảng có vị trí là GeoParquet.",

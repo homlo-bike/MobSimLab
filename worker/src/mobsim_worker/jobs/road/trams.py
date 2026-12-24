@@ -410,6 +410,8 @@ class Trams:
     tracks: list[dict[str, Any]] = field(default_factory=list)
     #: SUMO ids of the trams that were in the run, with their line's name (for the conflicts).
     line_of: dict[str, str] = field(default_factory=dict)
+    #: Whether the run looks for conflicts: the trams then get SUMO's SSM device, as the line vehicles do.
+    ssm: bool = False
     _types: set[str] = field(default_factory=set)
     _n: int = 0
     _next_frame: float | None = None
@@ -616,6 +618,8 @@ class Trams:
             libsumo.vehicletype.setAccel(vtype, 1.0)
             libsumo.vehicletype.setDecel(vtype, BRAKE_MPS2)
             libsumo.vehicletype.setMinGap(vtype, 2.0)
+            if self.ssm:
+                libsumo.vehicletype.setParameter(vtype, "has.ssm.device", "true")
             self._types.add(vtype)
         k, pos = path.at(float(view["head_m"]) * ratio)
         self._n += 1

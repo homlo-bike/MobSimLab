@@ -95,6 +95,7 @@ export const roadJa = {
   "road.conflicts.show": "地図に表示",
   "road.conflicts.note":
     "2 台の車両が衝突まで {ttc} 秒未満に近づいたとき、一方が衝突を避けるのに {drac} m/s² を超える制動を要するとき、または同じ地点を {pet} 秒以内に通過したときに 1 件と数えます。シミュレーション上の運転者は車間が短いため、件数は設計やシナリオの比較に使い、事故の予測には使わないでください。",
+  "road.conflicts.scope": "バスまたは路面電車が関わったコンフリクトだけを数えます。",
   "road.parquet": "Parquetをダウンロード",
   "road.parquet.note":
     "Python、R、DuckDB、GIS 用の Parquet テーブルの zip です。路線、車両の軌跡、停留所での時刻、イベント、時間を失った場所が入ります。場所を含むテーブルは GeoParquet です。",

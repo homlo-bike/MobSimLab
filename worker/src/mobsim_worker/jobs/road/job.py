@@ -823,6 +823,7 @@ def _run_period(
     if street_trams is not None:
         # Measured in the reported period; sampled at the replay's frames (as ``sim.run_sumo`` takes them).
         street_trams.period = (from_s, to_s)
+        street_trams.ssm = isinstance(scenario.get("conflicts"), Mapping)
         street_trams.frame_s = sim.frame_interval(sum(len(pl.vehicles) for pl in runnable), end - begin)
         street_trams.frame_begin = begin
     # Signal priority for the lines that ask for it, and for every tram in the streets.
