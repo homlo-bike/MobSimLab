@@ -217,3 +217,41 @@ def test_a_stop_while_lines_sweep_side_by_side_keeps_their_points() -> None:
     assert outcome == "stopped"
     assert all(not x["sweeping"] for x in result["lines"])
     assert sum(len(x["sweep"]) for x in result["lines"]) < 7
+
+
+def test_a_line_that_deadlocks_stops_its_sweep_after_one_longer_headway() -> None:
+    # Damascus run, 24 Dec 2026: the trams locked each other up at Zahira at every frequency, and each line's
+    # sweep tried every longer headway (8 to 15 minutes each) down to 2 trams an hour.
+    dead = {"key": "rail.sim.deadlock", "args": {"t": "43600", "trains": "14, 42"}}
+
+    class Deadlocked(FakeKernel):
+        def run(self, params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None:
+            self.calls.append(("run", json.loads(params_json)))
+            stuck = point("not_enough_capacity") | {"problem_msgs": [dead]}
+            return json.dumps(
+                {
+                    "verdict": "not_enough_capacity",
+                    "lines": [{"line": "A", "name": "Line A", "planned": stuck}],
+                }
+            )
+
+        def sweep_headways(self, params_json: str, line: int, works: bool) -> str:
+            return json.dumps([600, 900, 1200, 1800])
+
+        def sweep_point(self, *args: Any, **kw: Any) -> str | None:
+            self.calls.append(("point", args[1], args[2]))
+            return json.dumps(point("not_enough_capacity", args[2]) | {"problem_msgs": [dead]})
+
+    k = Deadlocked()
+    outcome, result = run_capacity(k, {"from_s": 0, "to_s": 3600}, True, Recorder())
+    assert outcome == "done"
+    assert [p["headway_s"] for p in result["lines"][0]["sweep"]] == [600]
+
+    # A line that does not deadlock at the longer headway goes on as before.
+    class Freed(Deadlocked):
+        def sweep_point(self, *args: Any, **kw: Any) -> str | None:
+            self.calls.append(("point", args[1], args[2]))
+            return json.dumps(point("works" if args[2] >= 900 else "not_enough_capacity", args[2]))
+
+    _, result = run_capacity(Freed(), {"from_s": 0, "to_s": 3600}, True, Recorder())
+    assert [p["headway_s"] for p in result["lines"][0]["sweep"]] == [600, 900, 1200, 1800]
