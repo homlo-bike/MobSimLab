@@ -96,7 +96,8 @@ export const roadDe = {
   "road.conflicts.show": "Auf der Karte zeigen",
   "road.conflicts.note":
     "Ein Konflikt wird gezählt, wenn zwei Fahrzeuge einem Zusammenstoß näher als {ttc} s kommen, eines stärker als {drac} m/s² bremsen müsste, um ihn zu vermeiden, oder beide denselben Punkt innerhalb von {pet} s passieren. Simulierte Fahrer fahren dicht auf: Die Zahlen dienen dem Vergleich von Entwürfen und Szenarien, nicht der Vorhersage von Unfällen.",
-  "road.conflicts.scope": "Gezählt werden nur Konflikte, an denen ein Bus oder eine Straßenbahn beteiligt war.",
+  "road.conflicts.scope":
+    "Gezählt werden nur Konflikte, an denen ein Bus oder eine Straßenbahn beteiligt war.",
   "road.parquet": "Parquet herunterladen",
   "road.parquet.note":
     "Ein Zip mit Parquet-Tabellen für Python, R, DuckDB und GIS: Linien, Fahrverläufe, Haltezeiten, Ereignisse und Orte mit Zeitverlust. Tabellen mit Orten sind GeoParquet.",
