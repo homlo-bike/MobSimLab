@@ -27,7 +27,7 @@ export interface TestDatabase {
 export async function startDatabase(): Promise<TestDatabase> {
   const pw = () => randomBytes(24).toString("hex");
   const secrets = { db_migrator_password: pw(), db_app_password: pw(), db_worker_password: pw() };
-  const container = await new PostgreSqlContainer("postgis/postgis:17-3.5").start();
+  const container = await new PostgreSqlContainer("imresamu/postgis:17-3.5-bullseye").start();
   const superuserOf = async (database: string) => {
     const c = new Client({
       host: container.getHost(),

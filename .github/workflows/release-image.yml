@@ -2,8 +2,8 @@
 # so self-hosters can pull it instead of building it:  ghcr.io/homlo-bike/mobsimlab:<version>
 # Release:  git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha
 # To build the image of an existing tag again, run this workflow by hand with that tag.
-# linux/amd64 only: the database image in compose.yaml (postgis/postgis) has no arm64 build, so an arm64
-# install could not start. On Apple Silicon, Docker Desktop runs the amd64 images.
+# linux/amd64 and linux/arm64, each built and smoke-tested with Compose on its own runner, then published
+# under one version tag.
 name: Release image
 
 on:
@@ -38,6 +38,7 @@ jobs:
       matrix:
         include:
           - { platform: linux/amd64, runner: ubuntu-24.04, arch: amd64 }
+          - { platform: linux/arm64, runner: ubuntu-24.04-arm, arch: arm64 }
     steps:
       - name: Only version tags
         run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "not a version tag: $TAG"; exit 1; }'
