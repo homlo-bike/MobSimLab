@@ -1,0 +1,44 @@
+hash 49200aa3003f6a59
+  mode c426ee0aff4f6c40
+  params 560a6b4764c2b3ac
+  track_modes f4e05945993ed674
+  proj a617656c4e6c914b
+  stations ec17ebf107bdece7
+  tracks c933c7342bc9001d
+  abandoned 09612b07b5ecb5a5
+  switches 1d1bab16ca7a1ab0
+  crossings 725b944e8ae45ce8
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 1433b39371fcd225
+  issues 7d62308d58db3682
+  heights f859db779760b820
+  signals 87e81f1e4076002d
+  topology 5b5c98ef514dbfa5
+  network 8a2e10dad263c748
+  switch_choice 5b1c566fcfd9bcea
+
+issues 7
+  Warning rail.track.open_start ref 7 at 397.9,-164.7 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -450.7,1120.4 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.storage_short_unnamed ref 99 at -2000.0,0.0 | Storage track holds 115 m, shorter than one 165 m train.
+  Warning rail.crossing.overhead_systems ref 7 at -26.4,477.8 | The overhead lines of Regional rail (Overhead contact line, 25 kV 50 Hz AC) and Tram (Overhead contact line, 750 V DC) cross: the crossing needs an insulated crossing of the contact wires with a neutral section.
+  Warning rail.crossing.overhead_systems ref 6 at -30.5,484.1 | The overhead lines of Tram (Overhead contact line, 750 V DC) and Regional rail (Overhead contact line, 25 kV 50 Hz AC) cross: the crossing needs an insulated crossing of the contact wires with a neutral section.
+  Info rail.crossing.shared_diamond ref 7 at -26.4,477.8 | Regional rail and Tram cross at 90° on street level: one shared diamond with sleepers under both systems' rails. Only one train at a time may occupy it, from either line.
+  Info rail.crossing.shared_diamond ref 6 at -30.5,484.1 | Tram and Regional rail cross at 90° on street level: one shared diamond with sleepers under both systems' rails. Only one train at a time may occupy it, from either line.
+switches 2
+  4 Crossover Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 3 at 1374.7-1444.0 fits true
+  5 Turnout DB EW 54/60-300-1:9, curved crossing on track 3 at 1477.2-1510.3 fits true
+crossings 2
+  x3-7-0 Diamond [RegionalRail, Tram]
+  x7-6-0 Diamond [Tram, RegionalRail]
+tracks 4
+  3 x2 3460.9 m top 160.0 km/h
+  7 x2 1540.0 m top 60.0 km/h
+  99 x2 125.0 m top 25.0 km/h
+  6 x1 228.7 m top 25.0 km/h

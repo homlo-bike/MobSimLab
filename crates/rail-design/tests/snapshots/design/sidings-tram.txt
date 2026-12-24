@@ -1,0 +1,39 @@
+hash 7abef7f99bb54e99
+  mode 92fb107f039285d1
+  params bed01b0588421fa3
+  track_modes 434c7756c62d4145
+  proj a617656c4e6c914b
+  stations 23e6370f15f2cc53
+  tracks 3d4bb1ffe5347962
+  abandoned 09612b07b5ecb5a5
+  switches 6fb05a5c6ed0e8e1
+  crossings f1a83d1bde57ab14
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 2a750c8fee536dd4
+  issues fed6b34a6acc4f1a
+  heights f859db779760b820
+  signals b0e498ca0f94c97e
+  topology 5b5c98ef514dbfa5
+  network 5585401d386101a5
+  switch_choice 5b1c566fcfd9bcea
+
+issues 3
+  Warning rail.track.open_start ref 7 at 118.3,9.7 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -39.6,221.3 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Info rail.crossing.diamond ref 7 at 39.3,115.5 | Diamond crossing at 90° on street level: the two tracks share one piece of trackwork.
+switches 2
+  4 Crossover Crossover with Tram grooved-rail turnout R 50 m (about 1:6) at 3.00 m track centres on track 3 at 185.4-212.7 fits true
+  5 Turnout Tram grooved-rail turnout R 50 m (about 1:6) on track 3 at 232.7-246.6 fits true
+crossings 1
+  x3-7-0 Diamond [Tram, Tram]
+tracks 4
+  3 x2 578.4 m top 60.0 km/h
+  7 x2 264.0 m top 60.0 km/h
+  99 x2 215.5 m top 25.0 km/h
+  6 x1 83.2 m top 25.0 km/h

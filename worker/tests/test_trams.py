@@ -146,6 +146,84 @@ def test_a_tram_sumo_has_not_let_in_yet_is_left_alone() -> None:
     assert st.portal_wait_s == 0.5  # Its wait is counted as a wait at the portal.
 
 
+def test_a_tram_sumo_keeps_out_is_let_in_where_its_whole_length_is_on_the_street() -> None:
+    added: list[tuple[str, dict[str, Any]]] = []
+    removed: list[str] = []
+
+    class Kernel:
+        def drive_on_street(self, *a: Any) -> None: ...
+
+        def time(self) -> float:
+            return 1e9
+
+        def street_trains(self) -> str:
+            return "[]"
+
+        def street_events(self) -> str:
+            return "[]"
+
+    class Routes:
+        def add(self, *a: Any) -> None: ...
+
+    class Libsumo:
+        TraCIException = RuntimeError
+
+        def __init__(self) -> None:
+            self.vehicletype = self.vehicle = self.lane = self
+            self.route = Routes()
+
+        def copy(self, *a: Any) -> None: ...
+        def setVehicleClass(self, *a: Any) -> None: ...  # noqa: N802 (libsumo's names)
+        def setLength(self, *a: Any) -> None: ...  # noqa: N802
+        def setAccel(self, *a: Any) -> None: ...  # noqa: N802
+        def setDecel(self, *a: Any) -> None: ...  # noqa: N802
+        def setMinGap(self, *a: Any) -> None: ...  # noqa: N802
+        def setMaxSpeed(self, *a: Any) -> None: ...  # noqa: N802
+        def setStop(self, *a: Any, **kw: Any) -> None: ...  # noqa: N802
+        def add(self, vid: str, route: str, **kw: Any) -> None:
+            added.append((vid, kw))
+
+        def remove(self, vid: str) -> None:
+            removed.append(vid)
+
+        def getMaxSpeed(self, lane: str) -> float:  # noqa: N802
+            return 13.9
+
+        def getRoadID(self, vid: str) -> str:  # noqa: N802
+            return ""  # Damascus: a 30 m tram 8 m into an empty lane, kept out for an hour
+
+    # A 10 m edge at the portal, too short for the tram, then a long one.
+    path = StreetPath(edges=["a", "b"], from_pos=2.0, to_pos=200.0, lengths=[10.0, 300.0], lanes=[0, 0])
+    st = trams.Street(index=0, id="s", line=0, way=0, running="mixed", line_lonlat=[], paths={0: path})
+    t = trams.Trams(kernel=Kernel(), streets=[st], begin=0.0)
+    view = {"length_m": 208.0, "length_train_m": 30.0, "head_m": 3.0, "speed_mps": 5.0, "max_speed_mps": 10.0}
+    stops = [[5.0, 20.0, 0.0], [100.0, 20.0, 0.0]]
+    t._insert(Libsumo(), 1, st, path, {**view, "stops": stops})  # noqa: SLF001
+    assert [kw["departPos"] for _, kw in added] == ["5.00"]
+    for k in range(4):
+        t.step(Libsumo(), 10.0 + k * 0.5, 0.5)
+    # After REFIT_AFTER_S it goes in again with all of it on the long edge: its head 30 m into it.
+    assert len(added) == 2
+    assert removed == [added[0][0]]
+    assert added[1][1]["departPos"] == "30.00"
+    assert t.out[1].vid == added[1][0]
+    assert st.trams == 1  # The same tram.
+    for k in range(10):
+        t.step(Libsumo(), 12.0 + k * 0.5, 0.5)
+    assert len(added) == 2  # Once: then it waits for room in the traffic.
+
+
+def test_a_place_where_a_vehicle_is_wholly_on_one_edge_of_the_way() -> None:
+    path = StreetPath(
+        edges=["a", "b", "c"], from_pos=2.0, to_pos=50.0, lengths=[10.0, 20.0, 60.0], lanes=[0, 0, 0]
+    )
+    assert path.fitted(3.0, 5.0) == 3.0  # 5 m into "a": it fits
+    assert path.fitted(1.0, 5.0) == 3.0  # 3 m into "a": moved on to 5 m into it
+    assert path.fitted(1.0, 15.0) == 8.0 + 15.0  # "a" is too short: 15 m into "b"
+    assert path.fitted(1.0, 30.0) == 28.0 + 30.0  # only "c" is long enough
+    assert path.fitted(1.0, 55.0) == 1.0  # past the end of the way on "c": where it was
+
+
 def test_a_portal_is_free_only_with_room_on_the_tram_s_lane() -> None:
     class Libsumo:
         TraCIException = RuntimeError
