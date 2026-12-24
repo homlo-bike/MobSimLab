@@ -48,6 +48,8 @@ export const workspaceUiKo = {
   "fix.removeCall": "정차 삭제",
   "fix.setFleet": "차량 수를 {count}대로 설정",
   "checks.lastOpened": "마지막으로 열었을 때 기준",
+  "checks.fixNext": "먼저 고칠 것",
+  "checks.tripsLost": "잃은 운행: {count}",
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",

@@ -164,6 +164,7 @@ export function RailPanel(props: Props) {
         : {}),
       ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
       ...(i.accepted !== undefined ? { accepted: true } : {}),
+      ...(i.trips_lost ? { tripsLost: i.trips_lost } : {}),
       ...fixOf(i),
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the findings and the drawing they are of, see above

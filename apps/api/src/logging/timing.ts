@@ -1,5 +1,6 @@
 import { monitorEventLoopDelay, type IntervalHistogram } from "node:perf_hooks";
 import type { LogEvent } from "kysely";
+import { underWay, underWayCount } from "./activity";
 import { currentLogContext } from "./context";
 import type { AppLogger } from "./logger";
 
@@ -10,6 +11,9 @@ import type { AppLogger } from "./logger";
  * - A query that takes at least {@link SLOW_QUERY_MS} is a WARN line with its SQL (never its parameters).
  * - Every route's times are summed per minute and written as one INFO line, so a route's typical and worst times
  *   can be read without logging every request.
+ * - A block of the API's thread of at least {@link BLOCK_REPORT_MS} is a WARN line at once, naming what was under
+ *   way (activity.ts). A slow query that waited through a block says so: its time is then mostly that wait, not
+ *   the database's (Webtop, 23 Dec: thousands of "slow" lookups while PostgreSQL was idle).
  */
 
 /** A database query that takes at least this long is written as a WARN line (ms). */
@@ -76,12 +80,21 @@ export function onQuery(event: LogEvent): void {
     });
     return;
   }
-  if (ms >= SLOW_QUERY_MS)
-    logger.log("warn", `slow database query: ${round(ms)} ms`, {
-      module: "db",
-      durationMs: round(ms),
-      sql: event.query.sql.slice(0, SQL_CHARS),
-    });
+  if (ms >= SLOW_QUERY_MS) {
+    const end = performance.now();
+    const blocked = round(blockedDuring(end - ms, end));
+    logger.log(
+      "warn",
+      `slow database query: ${round(ms)} ms` +
+        (blocked > 0 ? `, of which the API's thread was blocked for ${blocked} ms` : ""),
+      {
+        module: "db",
+        durationMs: round(ms),
+        ...(blocked > 0 ? { apiBlockedMs: blocked } : {}),
+        sql: event.query.sql.slice(0, SQL_CHARS),
+      },
+    );
+  }
 }
 
 /** Times of one route within the current minute. */
@@ -190,20 +203,70 @@ export function writeRouteSummary(): void {
 /** The API's thread blocked at least this long in one go is a WARN line (ms). */
 export const BLOCKED_LOOP_MS = 200;
 
+/** A block of the API's thread at least this long is written at once, with what was under way (ms). */
+export const BLOCK_REPORT_MS = 1_000;
+
+/** How often the block watch looks (ms): a tick this much later than due means the thread was blocked. */
+const BLOCK_TICK_MS = 100;
+
+/** Most blocks kept to compare slow queries with. */
+const BLOCKS_KEPT = 100;
+
 let loopDelay: IntervalHistogram | null = null;
+let blockTimer: NodeJS.Timeout | null = null;
+/** The latest blocks of at least BLOCKED_LOOP_MS, oldest first, as performance.now() times. */
+const blocks: { start: number; end: number }[] = [];
 
 /**
  * Purpose: start or stop measuring how long the API's thread is blocked (work that makes every request wait).
- * Inputs: true to start, false to stop. Side effects: a Node.js event loop delay histogram.
+ * Inputs: true to start, false to stop. Side effects: a Node.js event loop delay histogram, and a timer that notes
+ * each block and writes the long ones at once (`noteBlock`).
  */
 export function watchEventLoop(on: boolean): void {
   if (on && !loopDelay) {
     loopDelay = monitorEventLoopDelay({ resolution: 20 });
     loopDelay.enable();
-  } else if (!on && loopDelay) {
-    loopDelay.disable();
+    let last = performance.now();
+    blockTimer = setInterval(() => {
+      const now = performance.now();
+      const late = now - last - BLOCK_TICK_MS;
+      last = now;
+      noteBlock(now - late, now);
+    }, BLOCK_TICK_MS).unref();
+  } else if (!on) {
+    loopDelay?.disable();
     loopDelay = null;
+    if (blockTimer) clearInterval(blockTimer);
+    blockTimer = null;
+    blocks.length = 0;
   }
+}
+
+/**
+ * Purpose: note that the API's thread was blocked from `start` to `end` (performance.now() times). Kept when at
+ * least BLOCKED_LOOP_MS, to compare slow queries with; written at once as a WARN line, with what was under way,
+ * when at least BLOCK_REPORT_MS.
+ */
+export function noteBlock(start: number, end: number): void {
+  const ms = end - start;
+  if (ms < BLOCKED_LOOP_MS) return;
+  blocks.push({ start, end });
+  if (blocks.length > BLOCKS_KEPT) blocks.shift();
+  if (ms >= BLOCK_REPORT_MS && logger)
+    logger.log("warn", `the API's thread was blocked for ${round(ms)} ms`, {
+      module: "timing",
+      blockedMs: round(ms),
+      // What ran during the block, including what ended since: the work that blocked usually ends first.
+      underWay: underWay(10, start),
+      underWayCount: underWayCount(),
+    });
+}
+
+/** Purpose: how long the API's thread was blocked between `start` and `end` (performance.now() times), ms. */
+export function blockedDuring(start: number, end: number): number {
+  let ms = 0;
+  for (const b of blocks) ms += Math.max(0, Math.min(end, b.end) - Math.max(start, b.start));
+  return ms;
 }
 
 /** Purpose: the event loop delay since the last call (p99 and max, ms), and start over; undefined when off. */

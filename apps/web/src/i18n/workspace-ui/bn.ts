@@ -47,6 +47,8 @@ export const workspaceUiBn = {
   "fix.removeCall": "থামা সরান",
   "fix.setFleet": "বহর {count}-এ সেট করুন",
   "checks.lastOpened": "শেষবার খোলার সময়ের মতো",
+  "checks.fixNext": "আগে এটি ঠিক করুন",
+  "checks.tripsLost": "বাদ পড়া ট্রিপ: {count}",
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",

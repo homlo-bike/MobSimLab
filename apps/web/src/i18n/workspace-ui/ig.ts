@@ -48,6 +48,8 @@ export const workspaceUiIg = {
   "fix.removeCall": "Wepụ nkwụsị",
   "fix.setFleet": "Tọọ ìgwè ụgbọ na {count}",
   "checks.lastOpened": "dịka ọ dị mgbe e mepere ya ikpeazụ",
+  "checks.fixNext": "Dozie nke a mbụ",
+  "checks.tripsLost": "Njem furu efu: {count}",
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
   "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",

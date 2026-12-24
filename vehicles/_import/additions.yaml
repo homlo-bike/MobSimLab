@@ -4406,6 +4406,20 @@ iveco-daily-rosero-p-city:
     checked_via: "direct"
     note: "Reference of the redrawn side view; positions read off that view, 2026-12-22."
 iveco-urbanway-12m-bratislava:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "Front overhang 2 720 mm and wheelbase 6 120 mm from Iveco's Urbanway 12 m diesel sheet (12 090 mm bus, 3 250 mm rear overhang). The Bratislava buses are 12 000 mm long with the same 6 120 mm wheelbase (imhd.sk, https://imhd.sk/ba/popis-typu-vozidla/790/Iveco-Urbanway-12M), so the front axle is kept at 2.72 m and the 90 mm difference is left to the rear overhang."
+  value:
+  - {length: 12.0, wheels: [2.72, 8.84]}
+  source:
+    url: "https://www.ivecobus.com/czech/-/media/IvecoBus/International/pdf/schede-tecniche/urbanway/URBANWAY-Diesel-12m.pdf"
+    title: "URBANWAY 12 m Low Floor Cursor 9 Diesel Euro VI/E (technical sheet)"
+    publisher: "Iveco Bus"
+    accessed: "2026-12-23"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "snippet: 'Overall length 12,090 mm; Front overhang 2,720 mm; Rear overhang 3,250 mm', wheelbase 6,120 mm. The host is not reachable from this environment, 2026-12-23."
 - field: turningCircle
   value: 21.57
   unit: m
@@ -5401,6 +5415,20 @@ byd-k9-gemilang-singapore:
     kind: "primary"
     checked_via: "direct"
 iveco-crossway-le-line-12m-arriva-bratislava:
+- field: consist.sections
+  unit: m
+  basis: cited
+  rationale: "Front overhang 2 725 mm, wheelbase 6 030 mm, rear overhang 3 295 mm (12 050 mm)."
+  value:
+  - {length: 12.05, wheels: [2.725, 8.755]}
+  source:
+    url: "https://www.bahnbus.lima-city.de/technischedaten/IVECO2025/CROSSWAY%20LE%20Line%20-%20DIESEL%20C9-T7%20-%20108-12-13m.pdf"
+    title: "CROSSWAY LE Line - DIESEL C9-T7 - 10.8/12/13 m (Iveco Bus datasheet, third-party mirror)"
+    publisher: "Iveco Bus (mirror bahnbus.lima-city.de)"
+    accessed: "2026-12-22"
+    kind: "primary"
+    checked_via: "search-snippet"
+    note: "snippet: 'TURNING RADIUS (CURB TO CURB) 7,300 mm 8,870 mm 10,070 mm' and wall-to-wall '9,140 10,720 11,930 mm'; for the 12 m bus front overhang 2,725 mm, wheelbase 6,030 mm, rear overhang 3,295 mm, overall 12,050 mm. Same figures in ivecocr.cz City datasheet snippet. Both hosts blocked."
 - field: weightEmpty
   value: 11.35
   unit: t
@@ -8387,6 +8415,24 @@ skoda-15t-forcity-prague:
     checked_via: "direct"
     note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 pesa-swing-120na-warsaw:
+- field: consist.sections
+  unit: m
+  basis: documented
+  rationale: "No maker drawing was found. Section lengths and bogie centres were read off the reviewed side view (vehicles/_schematics), which was drawn to the 30.12 m length from side photos (https://transphoto.org/photo/747886/, https://transphoto.org/photo/1050221/, https://transphoto.org/model/1648/): 28.12 m of bodies plus four 0.5 m bellows. The tram is single-ended; sections are listed from the driving cab, with the three bogie-carrying modules and two suspended ones."
+  value:
+  - {length: 5.76, wheels: [3.935], joint: articulation}
+  - {length: 6.43, wheels: [], joint: articulation}
+  - {length: 3.87, wheels: [2.03], joint: articulation}
+  - {length: 6.44, wheels: [], joint: articulation}
+  - {length: 5.62, wheels: [2.245]}
+  source:
+    url: "https://transphoto.org/photo/1295004/"
+    title: "Reference for the PESA Swing (120Na Warsaw) side view"
+    publisher: "transphoto.org"
+    accessed: "2026-12-22"
+    kind: "secondary"
+    checked_via: "direct"
+    note: "Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22."
 - field: supplySystems
   value:
   - ocl-600v-dc

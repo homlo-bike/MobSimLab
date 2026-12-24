@@ -48,6 +48,8 @@ export const workspaceUiNl = {
   "fix.removeCall": "Halteren verwijderen",
   "fix.setFleet": "Wagenpark instellen op {count}",
   "checks.lastOpened": "stand bij laatste keer openen",
+  "checks.fixNext": "Eerst oplossen",
+  "checks.tripsLost": "Verloren ritten: {count}",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",
   "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",

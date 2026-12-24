@@ -18,8 +18,9 @@ export function NotRunChecks({ lines }: { lines: readonly LineState[] }) {
     .map((l): CheckItem => {
       const p = l.planned;
       const name = l.info.name;
-      // Choosing the check opens the line in the railway tool (before, it opened nothing).
-      const line = { serviceLine: l.info.id };
+      // Choosing the check opens the line in the railway tool (before, it opened nothing); the trips it lost put
+      // it among the costliest checks.
+      const line = { serviceLine: l.info.id, tripsLost: p.unplaced };
       // Runs saved before the count of trips that ran was kept only know how many did not fit.
       if (p.trips === undefined)
         return { severity: "error", text: `${name}: ${tn("capacity.notFit", p.unplaced)}`, ...line };

@@ -1185,7 +1185,8 @@
   checked_via: search-snippet
   kind: primary
   note: 'snippet: ''TURNING RADIUS (CURB TO CURB) 7,300 mm 8,870 mm 10,070 mm'' and wall-to-wall ''9,140 10,720
-    11,930 mm''; same figures in ivecocr.cz City datasheet snippet. Both hosts blocked.'
+    11,930 mm''; for the 12 m bus front overhang 2,725 mm, wheelbase 6,030 mm, rear overhang 3,295 mm, overall 12,050
+    mm. Same figures in ivecocr.cz City datasheet snippet. Both hosts blocked.'
 - id: iveco-bus-urbanway-12-m-cursor-9-diesel-e6-urbanwa
   title: Urbanway 12 m Cursor 9 Diesel E6 (URBANWAY 12M C9 CZ, 03/2015)
   publisher: Iveco Bus
