@@ -2118,7 +2118,7 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
     // Speeds.
     for g in geos {
         if let Some(t) = net.tracks.iter().find(|t| t.id == g.id) {
-            let sp = speed_profile(dz, t, g);
+            let sp = speed_profile(dz, t, g, &[]);
             dz.speeds.insert(g.id, sp);
         }
     }

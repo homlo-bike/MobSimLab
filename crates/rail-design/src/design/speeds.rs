@@ -5,9 +5,6 @@ use super::{Design, SpeedProfile};
 use crate::alignment::TrackGeo;
 use crate::model::{Anchor, Track, TrackUse};
 
-/// Purpose: speed along a track: design speed capped by each curve, by the diverging speed when
-/// it starts from a switch leg, 25 km/h on storage track; stops at station and buffer ends; mode
-/// acceleration and braking between.
 /// Purpose: lower a track's permitted speed on stretches `(from, to, km/h)` of its chainage (a
 /// street's speed limit) and run its speed profile again.
 /// Side effects: replaces `dz.speeds` for the track.
@@ -19,15 +16,15 @@ pub(crate) fn cap_speeds(dz: &mut Design, track: u32, caps: &[(f64, f64, f64)]) 
     let all = dz.speed_caps.entry(track).or_default();
     all.extend_from_slice(caps);
     let all = all.clone();
-    let sp = speed_profile_capped(dz, &t, &g, &all);
+    let sp = speed_profile(dz, &t, &g, &all);
     dz.speeds.insert(track, sp);
 }
 
-pub(super) fn speed_profile(dz: &Design, t: &Track, g: &TrackGeo) -> SpeedProfile {
-    speed_profile_capped(dz, t, g, &[])
-}
-
-fn speed_profile_capped(
+/// Purpose: speed along a track: design speed capped by each curve, by the diverging speed when
+/// it starts from a switch leg, 25 km/h on storage track, and by the stretches `caps`
+/// (`(from, to, km/h)` of its chainage); stops at station and buffer ends; mode acceleration and
+/// braking between.
+pub(super) fn speed_profile(
     dz: &Design,
     t: &Track,
     g: &TrackGeo,
