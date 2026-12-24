@@ -197,7 +197,8 @@ describe("Sim Lab Test tab", () => {
       road: {},
       parts: [],
       checks: { max_capacity: true, ridership: true, street_peaks: true, conflicts: true },
-      verdict: null,
+      // The calendar's verdict, kept with its step: not the failed run's, so it is not shown.
+      verdict: "works",
       failed_step: "road:am",
     };
     const failed = sim({
@@ -219,6 +220,7 @@ describe("Sim Lab Test tab", () => {
     );
     fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
     expect((await screen.findByRole("alert")).textContent).toContain("Street peak am failed");
+    expect(screen.queryByText("Works as intended")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Resume" }));
     await waitFor(() => expect(api.resume).toHaveBeenCalledWith("s1"));
   });

@@ -1109,6 +1109,9 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
         .set({
           status: "queued",
           pause_requested: false,
+          // A Stop pressed before the step failed or the worker stopped is over: left set, the worker would
+          // settle the resumed run as cancelled the moment it takes it, without its kept steps.
+          cancel_requested: false,
           progress: null,
           error: null,
           job_id: null,
@@ -1987,7 +1990,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       ...(input.simulation ? { simulation: input.simulation } : {}),
       ...(r.kind === "simulation" ? { tag: input.tag ?? null } : {}),
       agent: r.agent_name,
-      verdict: runVerdict(r.result),
+      // A failed simulation keeps its finished steps, but their verdict is not the run's.
+      verdict: r.status === "failed" ? null : runVerdict(r.result),
       error: r.error,
       cancelRequested: r.cancel_requested,
       pauseRequested: r.pause_requested,

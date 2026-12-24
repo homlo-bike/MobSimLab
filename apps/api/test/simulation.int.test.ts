@@ -441,12 +441,18 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
       const id = res.body.run.id as string;
       await waitFor(id);
       // A simulation that failed after its first step, as the worker leaves one: it keeps that step.
+      // Stop was pressed before the step failed: Resume clears it, or the worker would cancel the resumed run
+      // as soon as it took it, and drop the kept steps.
       await su.query(
-        `UPDATE simulation.run SET status = 'failed', error = 'Calendar failed: x',
-           result = jsonb_set(result, '{steps_done}', '[]'::jsonb) || '{"failed_step": "calendar"}'::jsonb
+        `UPDATE simulation.run SET status = 'failed', error = 'Calendar failed: x', cancel_requested = true,
+           result = jsonb_set(result, '{steps_done}', '[]'::jsonb)
+             || '{"failed_step": "calendar", "verdict": "works"}'::jsonb
          WHERE id = $1`,
         [id],
       );
+      // The kept steps' verdict is not the failed run's.
+      const listed = (await as("alice").get(runs())).body.runs as { id: string; verdict: string | null }[];
+      expect(listed.find((x) => x.id === id)?.verdict).toBeNull();
       const resumed = await as("alice").post(`${runs()}/${id}/resume`);
       expect(resumed.status).toBe(200);
       expect(resumed.body.run).toMatchObject({ status: "queued", error: null });

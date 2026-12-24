@@ -1053,7 +1053,7 @@ function SimulationPanel({
           {sim.error}
         </p>
       )}
-      {r?.verdict && isVerdict(r.verdict) && (
+      {sim.status !== "failed" && r?.verdict && isVerdict(r.verdict) && (
         <p className="text-sm">
           <span className="font-semibold">{verdictText(r.verdict, t).title}</span>{" "}
           {verdictText(r.verdict, t).text}
