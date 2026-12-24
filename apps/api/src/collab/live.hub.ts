@@ -206,6 +206,9 @@ export class LiveHub {
 
   /** Pings waiting to be sent, by project and kind: a burst of changes (a run's progress) is one ping. */
   private readonly pending = new Map<string, ReturnType<typeof setTimeout>>();
+  /** Who in this process is told of each change (`watch`), and of announcements that may have been missed. */
+  private readonly watchers: Array<(projectId: string, kind: LiveChangeKind) => void> = [];
+  private readonly missers: Array<(since: Date) => void> = [];
 
   /**
    * Purpose: tell everyone with a project open that its simulation runs, imports or population layers changed, so
@@ -213,6 +216,7 @@ export class LiveHub {
    * reads what it may. Several changes within CHANGE_EVERY_MS are one ping, sent at the end of that time.
    */
   changed(projectId: string, kind: LiveChangeKind): void {
+    for (const fn of this.watchers) fn(projectId, kind);
     const key = `${projectId}\u0000${kind}`;
     if (this.pending.has(key)) return;
     const timer = setTimeout(() => {
@@ -221,6 +225,27 @@ export class LiveHub {
     }, CHANGE_EVERY_MS);
     timer.unref?.();
     this.pending.set(key, timer);
+  }
+
+  /**
+   * Purpose: be told in this process of each change the database announces, as it comes (a map data import the
+   * jobs process finished, ADR-0054, so the API drops what it kept of the project's data).
+   */
+  watch(fn: (projectId: string, kind: LiveChangeKind) => void): void {
+    this.watchers.push(fn);
+  }
+
+  /**
+   * Purpose: be told when the database's announcements may have been missed: the listening connection was lost
+   * and is back. `since` is when it was lost; what changed after it should be read again.
+   */
+  watchMissed(fn: (since: Date) => void): void {
+    this.missers.push(fn);
+  }
+
+  /** Purpose: say that announcements since `since` may have been missed (LiveChanges, listening again). */
+  missed(since: Date): void {
+    for (const fn of this.missers) fn(since);
   }
 
   /** Purpose: whether a person has the project open right now (a visitor of a public project, say). */
