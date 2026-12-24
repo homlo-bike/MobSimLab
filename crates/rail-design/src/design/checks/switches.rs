@@ -2,24 +2,27 @@
 
 use crate::alignment::TrackGeo;
 use crate::design::Design;
+use crate::geom::Sample;
 use crate::issue::{fmt_m, msg, Issue};
 use crate::model::{Anchor, Network, SwitchKind};
 
 /// Purpose: the smallest radius of a track's centre line between chainages `s0` and `s1`, or
 /// `None` when that stretch is straight (a switch there is a curved turnout when `Some`).
 fn min_radius(g: &TrackGeo, s0: f64, s1: f64) -> Option<f64> {
-    g.centre
-        .iter()
-        .filter(|q| q.s >= s0 - 0.5 && q.s <= s1 + 0.5 && q.k.abs() > 1e-7)
-        .map(|q| 1.0 / q.k.abs())
-        .reduce(f64::min)
+    curved(g, s0, s1).map(|q| 1.0 / q.k.abs()).reduce(f64::min)
 }
 
 /// Purpose: whether chainages `s0` to `s1` of a track are free of curves.
 fn on_straight(g: &TrackGeo, s0: f64, s1: f64) -> bool {
-    !g.centre
+    curved(g, s0, s1).next().is_none()
+}
+
+/// Purpose: the points of a track's centre line on a curve between chainages `s0` and `s1`, with half a
+/// metre's margin at each end (pure).
+fn curved(g: &TrackGeo, s0: f64, s1: f64) -> impl Iterator<Item = &Sample> {
+    g.centre
         .iter()
-        .any(|q| q.s >= s0 - 0.5 && q.s <= s1 + 0.5 && q.k.abs() > 1e-7)
+        .filter(move |q| q.s >= s0 - 0.5 && q.s <= s1 + 0.5 && q.k.abs() > 1e-7)
 }
 
 /// Purpose: whether chainages `s0` to `s1` of a double track reach where its tracks spread apart.
