@@ -47,6 +47,7 @@ fn line(
         stations: stations.iter().map(|s| s.to_string()).collect(),
         vehicle: v,
         units: 1,
+        other_vehicles: Vec::new(),
         mode: mode.into(),
         first_s: first_min * 60.0,
         last_s: 9.0 * 3600.0,

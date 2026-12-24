@@ -18,6 +18,7 @@ import { networkTrips, STOP_DEFAULTS, type StopSettings, type StreetRunParams } 
 import { lineMotionSpec, type Parking, REPLAY_FRAME_S, systemReplay } from "./systemReplay";
 import type { CapacityParams, RailReplay } from "./types";
 import { trainById } from "../railways/serviceLines";
+import { engineFleet, engineTrains } from "../railways/lineFleet";
 
 /** What the replay is made from. */
 export interface ReplayInput {
@@ -76,6 +77,11 @@ interface EngineLine {
   id: string;
   units?: number;
   vehicle?: { id?: string; length_m?: number; top_speed_kmh?: number };
+  other_vehicles?: {
+    vehicle: { id?: string; length_m?: number; top_speed_kmh?: number };
+    units?: number;
+    share: number;
+  }[];
 }
 
 /**
@@ -98,22 +104,28 @@ export function railLineFacts(
     { size: [number, number]; topKmh?: number; sections: LayoutSection[]; vehicle?: string }
   > = {};
   for (const l of lines) {
-    const len = l.vehicle?.length_m;
-    if (!l.id || !(typeof len === "number" && len > 0)) continue;
-    const train = l.vehicle?.id ? trainById(l.vehicle.id) : undefined;
-    const width = train?.width_m || TRAIN_WIDTH_M;
-    const units = Math.max(1, Math.round(l.units ?? 1));
+    // A mixed fleet: drawn as its longest and widest train. Its top speed is the fastest type's: each train of the
+    // replay runs with its own type's figures, and the movement checks allow the fastest (`trainsOf`).
+    const { longestM } = engineTrains(l);
+    if (!l.id || longestM === null) continue;
+    const fleet = engineFleet(l);
+    const speeds = fleet.map((f) => f.vehicle.top_speed_kmh ?? 0).filter((x) => x > 0);
+    const topKmh = speeds.length ? Math.max(...speeds) : null;
+    const widths = fleet.map((f) => (f.vehicle.id && trainById(f.vehicle.id)?.width_m) || TRAIN_WIDTH_M);
+    const lengthOf = (f: (typeof fleet)[number]) => (f.vehicle.length_m ?? 0) * f.units;
+    const longest = fleet.reduce((a, b) => (lengthOf(b) > lengthOf(a) ? b : a));
+    const train = longest.vehicle.id ? trainById(longest.vehicle.id) : undefined;
     out[l.id] = {
-      size: [len * units, width],
-      // The train's cars (all its units), so the map draws it bending between them.
-      sections: layoutForVehicle(l.vehicle?.id, units, {
+      size: [longestM, Math.max(...widths)],
+      // The longest train's cars (all its units), so the map draws it bending between them.
+      sections: layoutForVehicle(longest.vehicle.id, longest.units, {
         mode: train?.mode ?? "rail",
-        length_m: len,
-        width_m: width,
+        length_m: longest.vehicle.length_m ?? longestM / longest.units,
+        width_m: train?.width_m || TRAIN_WIDTH_M,
       }).sections,
-      ...(l.vehicle?.top_speed_kmh ? { topKmh: l.vehicle.top_speed_kmh } : {}),
-      // The catalogue train, for the replay's vehicles.
-      ...(l.vehicle?.id ? { vehicle: l.vehicle.id } : {}),
+      ...(topKmh ? { topKmh } : {}),
+      // The catalogue train (the longest of a mixed fleet), for the replay's vehicles.
+      ...(longest.vehicle.id ? { vehicle: longest.vehicle.id } : {}),
     };
   }
   return out;

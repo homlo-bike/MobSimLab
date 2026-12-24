@@ -65,6 +65,7 @@ fn all_stops() -> ServiceLine {
             capacity: 400.0,
         },
         units: 1,
+        other_vehicles: Vec::new(),
         mode: "regional_rail".into(),
         first_s: 6.0 * 3600.0,
         last_s: 8.0 * 3600.0,

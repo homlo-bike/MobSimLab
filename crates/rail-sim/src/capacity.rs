@@ -720,7 +720,9 @@ fn evaluate(
         min_buffer_s: p.min_buffer_s,
         ..PlanParams::default()
     });
-    let pl = plan(m, lines, &pp)?;
+    let mut pl = plan(m, lines, &pp)?;
+    // A mixed fleet: each train runs with its own type's figures.
+    rail_plan::fleet::give_types(lines, &mut pl);
     let ids: Vec<String> = lines.iter().map(|l| l.id.clone()).collect();
     let rep = report(
         m,
@@ -1132,7 +1134,8 @@ pub fn replay(
         min_buffer_s: p.min_buffer_s,
         ..PlanParams::default()
     });
-    let pl = plan(m, &cut_lines, &pp)?;
+    let mut pl = plan(m, &cut_lines, &pp)?;
+    rail_plan::fleet::give_types(&cut_lines, &mut pl);
     let np = p.signalling.net(NetParams::default());
     let mut sim = NetworkSim::new(m, &pl, np)?;
     let frame_s = frame_s.max(1.0);

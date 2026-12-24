@@ -91,6 +91,7 @@ fn line(stations: &[&str]) -> ServiceLine {
             capacity: 200.0,
         },
         units: 1,
+        other_vehicles: Vec::new(),
         mode: "tram".into(),
         first_s: 6.0 * 3600.0,
         last_s: 9.0 * 3600.0,

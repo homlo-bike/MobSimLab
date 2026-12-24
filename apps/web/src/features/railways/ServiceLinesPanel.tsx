@@ -10,6 +10,7 @@ import type { NightBand, ShortTurnTrips } from "../street-lines/serviceBands";
 import { type DayService, editDay, hasOwnDay, railWeekday, shownDay, withDay } from "../timetables/dayTypes";
 import { type DayTypeId, serviceDayFor, type ServiceCalendar } from "../../workspace/calendar";
 import { Notes, Num, Row, Section } from "./panelControls";
+import { OtherTrains, trainsByType } from "./OtherTrains";
 import { typingKey } from "../../shell/typing";
 import {
   hhmm,
@@ -20,6 +21,8 @@ import {
   removeLine,
   stopDwell,
   trainById,
+  fleetTrains,
+  trainsFor,
   updateLine,
   withStopDwell,
   reversesAt,
@@ -38,7 +41,8 @@ import {
   gradeStep,
   lineAccess,
 } from "./platformAccess";
-import { paramNumber } from "../../workspace/preferences";
+import { paramNumber, usedVehicles } from "../../workspace/preferences";
+import { useVehiclesOff } from "../../workspace/projectVehicles";
 import type {
   CatalogueTrain,
   LonLat,
@@ -473,6 +477,9 @@ function LineEditor({
   const [graph, setGraph] = useState(false);
   const mode = lineMode(doc, l);
   const train = trainById(l.vehicle);
+  // The trains the other train types may be chosen from: the line's mode, less those turned off.
+  const vehiclesOff = useVehiclesOff();
+  const trains = usedVehicles(trainsFor(mode), vehiclesOff, l.vehicle);
   const name = (id: number) => doc.stations.find((s) => s.id === id)?.name ?? t("rail.stationN", { id });
   const lonlat = (id: number) => view.stations.find((s) => s.id === id)?.lonlat ?? null;
   const length = train ? train.length_m * l.units : 0;
@@ -645,16 +652,30 @@ function LineEditor({
         />
       )}
 
-      {train && l.stations.length > 0 && (
-        <PlatformAccess
-          doc={doc}
-          line={l}
-          train={train}
-          designValues={designValues}
-          built={view.stations}
-          show={(id) => show(lonlat(id), id)}
-        />
-      )}
+      <OtherTrains
+        doc={doc}
+        view={view}
+        line={l}
+        set={set}
+        trains={trains}
+        report={report}
+        designValues={designValues}
+      />
+
+      {l.stations.length > 0 &&
+        // A mixed fleet: the check for each of its types, named.
+        fleetTrains(l).map((f, i, all) => (
+          <PlatformAccess
+            key={`${i}:${f.vehicle}`}
+            doc={doc}
+            line={{ ...l, units: f.units }}
+            train={f.train}
+            name={all.length > 1 ? f.train.name : null}
+            designValues={designValues}
+            built={view.stations}
+            show={(id) => show(lonlat(id), id)}
+          />
+        ))}
 
       <DayTypeChoice
         day={day}
@@ -753,6 +774,7 @@ function LineEditor({
         <div className="rounded bg-slate-100 p-2 text-xs" data-testid="line-report">
           <p>
             {tn("rail.line.trips", report.trips)} · {tn("rail.line.trains", report.trains)}
+            {trainsByType(l, report)}
             {report.outbound_s !== null && l.stations.length >= 2
               ? ` · ${name(l.stations[0]!)} → ${name(l.stations[l.stations.length - 1]!)} ${fmtTime(report.outbound_s)}`
               : ""}
@@ -843,6 +865,7 @@ function PlatformAccess({
   doc,
   line,
   train,
+  name,
   designValues,
   built,
   show,
@@ -850,6 +873,8 @@ function PlatformAccess({
   doc: Network;
   line: ServiceLine;
   train: CatalogueTrain;
+  /** The train type's name, for a line of several types. */
+  name: string | null;
   designValues: Readonly<Record<string, number>> | null;
   built: readonly StationView[];
   show: (station: number) => void;
@@ -865,7 +890,10 @@ function PlatformAccess({
   }
   return (
     <div className="flex flex-col gap-2" data-testid="platform-access">
-      <p className="text-xs font-semibold text-slate-700">{t("rail.access.title")}</p>
+      <p className="text-xs font-semibold text-slate-700">
+        {t("rail.access.title")}
+        {name ? ` · ${name}` : ""}
+      </p>
       {[...groups.values()].map((g) => {
         const s = g[0]!;
         return (

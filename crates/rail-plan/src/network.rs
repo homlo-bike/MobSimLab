@@ -613,7 +613,7 @@ pub fn check_lines(topology_json: &str, lines: &[ServiceLine]) -> Result<Vec<Fin
                     || (px == py && stops_on(xi) < stops_on(yi))
                     || (px == py
                         && stops_on(xi) == stops_on(yi)
-                        && x.vehicle.top_speed_kmh > y.vehicle.top_speed_kmh * 1.1)
+                        && x.pace_kmh() > y.pace_kmh() * 1.1)
             };
             let (fast, slow) = if faster(a, *la, b, *lb) {
                 (*la, *lb)

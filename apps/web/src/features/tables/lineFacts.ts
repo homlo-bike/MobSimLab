@@ -8,7 +8,8 @@ import type { EngineText } from "../../i18n/engine";
 import { BASE_PRICES } from "../costs/economy";
 import { estimate, type LineSummary } from "../costs/model";
 import { paramValue } from "../costs/params";
-import { lineMode, trainById } from "../railways/serviceLines";
+import { fleetCounts, fleetTrains, lineMode, trainById } from "../railways/serviceLines";
+import { weightedMean } from "../railways/lineFleet";
 import type { LineReport, Network, RailView } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { fullTiming } from "../street-lines/modes";
@@ -112,12 +113,19 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
     if (!s) continue;
     const r = reports[l.id];
     const train = trainById(l.vehicle);
-    const units = Math.max(1, Math.round(l.units));
+    // A mixed fleet: every type named, and the places a train has on average over the trains of each type.
+    const types = r ? fleetCounts(l, r) : fleetTrains(l).map((f, i) => ({ ...f, count: i === 0 ? 1 : 0 }));
     const stops = l.stations.filter((id) => railway!.stations.some((st) => st.id === id)).length;
     const running = !!r && r.trains > 0;
     const tripS = running ? oneWayS(r) : 0;
     const tripMin = tripS > 0 ? tripS / 60 : null;
-    const places = (train?.capacity ?? 0) * units;
+    const places = Math.round(
+      weightedMean(
+        types,
+        types.map((f) => f.count),
+        (f) => f.train.capacity * f.units,
+      ) ?? (train?.capacity ?? 0) * Math.max(1, Math.round(l.units)),
+    );
     out.push({
       id: s.id,
       kind: "rail",
@@ -137,7 +145,9 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       tripsPerDay: running ? r.trips : 0,
       inService: s.inService,
       fleet: s.fleet,
-      vehicle: train ? (units > 1 ? `${train.name} × ${units}` : train.name) : null,
+      vehicle: types.length
+        ? types.map((f) => (f.units > 1 ? `${f.train.name} × ${f.units}` : f.train.name)).join(" + ")
+        : null,
       placesPerVehicle: places,
       placesAssumed: false,
       capacityPerHour: running && l.peak_headway_min > 0 ? (60 / l.peak_headway_min) * places : 0,
