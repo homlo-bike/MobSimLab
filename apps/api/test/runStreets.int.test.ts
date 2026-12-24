@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
@@ -107,6 +108,53 @@ describe("simulation street tiles loading", () => {
     expect(JSON.parse(run.rows[0].network)).not.toHaveProperty("tiles_gz");
     expect(JSON.parse(gunzipSync(run.rows[0].data as Buffer).toString())).toEqual(expect.any(Array));
     expect(tile).toHaveBeenCalled();
+    await su.end();
+  });
+
+  it("queues a road run whose streets are loaded again without loading them, on Run again", async () => {
+    const project = (
+      await request(app.getHttpServer())
+        .post("/api/projects")
+        .set("Cookie", alice.cookie)
+        .set("Origin", config.publicUrl.origin)
+        .set("X-CSRF-Token", alice.csrf)
+        .send({ name: "Road again", modes: ["bus"] })
+    ).body.project.id as string;
+    // A road run whose streets are loaded: its network is "{}", its tiles are a shared set (0061).
+    const road = { lines: [{ legs: [{ coords: [[8.54, 47.37]] }] }], depots: [] };
+    const tiles = gzipSync(JSON.stringify(['<?xml version="1.0"?><osm version="0.6"></osm>']));
+    const tilesId = createHash("sha256").update(tiles).digest("hex");
+    const su = await db.superuser();
+    await su.query(`INSERT INTO simulation.street_tiles (id, data) VALUES ($1, $2) ON CONFLICT DO NOTHING`, [
+      tilesId,
+      tiles,
+    ]);
+    const { rows } = await su.query(
+      `INSERT INTO simulation.run (project_id, kind, input, network, lines, created_by, tiles_id)
+       VALUES ($1, 'road', '{}', '{}', $2, $3, $4) RETURNING id`,
+      [project, JSON.stringify(road), alice.id, tilesId],
+    );
+    const id = rows[0].id as string;
+    const tile = vi.spyOn(app.get(StreetNetworkService), "tile");
+    tile.mockClear();
+    const send = vi
+      .spyOn(app.get(RunQueue), "send")
+      .mockResolvedValue("00000000-0000-4000-8000-000000000003");
+    send.mockClear();
+    const runs = app.get(RunsService) as unknown as {
+      requeue(projectId: string, runId: string): Promise<void>;
+    };
+    await runs.requeue(project, id);
+
+    // Queued straight away with the streets it has; none loaded again.
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(tile).not.toHaveBeenCalled();
+    const run = await su.query(`SELECT status, job_id, tiles_id FROM simulation.run WHERE id = $1`, [id]);
+    expect(run.rows[0]).toMatchObject({
+      status: "queued",
+      job_id: "00000000-0000-4000-8000-000000000003",
+      tiles_id: tilesId,
+    });
     await su.end();
   });
 

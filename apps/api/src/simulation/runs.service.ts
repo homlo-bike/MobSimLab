@@ -468,6 +468,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   /** Runs found waiting for streets with no job at the last sweep (`failLost`), failed if still so at the next. */
   private lostOnce = new Set<string>();
   private sweep: ReturnType<typeof setInterval> | undefined;
+  private tilesSweep: ReturnType<typeof setInterval> | undefined;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -494,6 +495,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
   async onApplicationBootstrap(): Promise<void> {
     // On the queue the jobs process loads them, and a restart of the API does not touch them (`failLost`).
     if (this.jobs?.queued) return;
+    // Without the jobs process, this process keeps the street tile sets tidy.
+    this.tidyStreetTiles();
     try {
       await this.db
         .updateTable("simulation.run")
@@ -745,6 +748,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       .select(["kind", "lines", "input"])
       .where("id", "=", runId)
       .where("network", "=", "{}")
+      // A road run, or a demand run without bike points, keeps a network of "{}" once its streets are loaded too.
+      .where(streetsNotLoaded)
       .executeTakeFirst();
     if (stored?.kind === "demand") {
       const gbfsUrl = (stored.input as StoredInput).gbfsUrl;
@@ -1214,7 +1219,8 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
 
   /**
    * Purpose: save a simulation and queue it, or load the street tiles of its street lines first when it runs the
-   * street peaks. The run stores the rail network and street tiles in `network` (`{ rail, tiles_gz }`) and the
+   * street peaks. The run stores the rail network in `network` (`{ rail }`), its street tiles as a shared set
+   * (`tiles_id`, `street-tiles.ts`) and the
    * rail lines and street lines in `lines` (`{ rail, road }`), for worker `runner.py` `_simulation`.
    * Output: the queued run. Side effects as `start`.
    */
@@ -1430,24 +1436,38 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
     await this.failLost().catch((e: unknown) =>
       this.log.warn(`looking for lost street loadings: ${String(e)}`),
     );
-    void moveStreetTiles(this.db).then(
-      (n) => n && this.log.log(`moved the street tiles of ${n} runs to their shared sets`),
-      (e: unknown) => this.log.warn(`moving runs' street tiles to their shared sets: ${String(e)}`),
-    );
+    this.tidyStreetTiles();
     this.sweep = setInterval(() => {
       void this.failLost().catch((e: unknown) =>
         this.log.warn(`looking for lost street loadings: ${String(e)}`),
-      );
-      void dropUnusedStreetTiles(this.db).catch((e: unknown) =>
-        this.log.warn(`removing unused street tile sets: ${String(e)}`),
       );
     }, LOST_STREETS_SWEEP_MS);
     this.sweep.unref?.();
     await this.jobs.work<StreetsJob>(STREET_TILES_QUEUE, (job) => this.fromQueue(job));
   }
 
+  /**
+   * Purpose: in the one process that loads street tiles (the jobs process, else the API), move the tiles of runs
+   * kept before 0061 out of their networks once, in the background, and remove every few minutes the street tile
+   * sets no run points to any more (`street-tiles.ts`). Started once per process.
+   */
+  private tidyStreetTiles(): void {
+    if (this.tilesSweep) return;
+    void moveStreetTiles(this.db).then(
+      (n) => n && this.log.log(`moved the street tiles of ${n} runs to their shared sets`),
+      (e: unknown) => this.log.warn(`moving runs' street tiles to their shared sets: ${String(e)}`),
+    );
+    this.tilesSweep = setInterval(() => {
+      void dropUnusedStreetTiles(this.db).catch((e: unknown) =>
+        this.log.warn(`removing unused street tile sets: ${String(e)}`),
+      );
+    }, LOST_STREETS_SWEEP_MS);
+    this.tilesSweep.unref?.();
+  }
+
   onModuleDestroy(): void {
     clearInterval(this.sweep);
+    clearInterval(this.tilesSweep);
   }
 
   /**
@@ -1503,9 +1523,10 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
 
   /**
    * Purpose: load the OpenStreetMap street tiles of a queued demand or road run in the background (from the
-   * project's OSM import where it has one, as the street line tool does), store them gzipped in its network
-   * (worker `jobs/demand.py` `street_tiles`), for a demand run with the bike parkings and shared-bike stations of
-   * the same tiles and of the GBFS feed (`bikes`), and queue it. The run's progress counts the tiles (`streets`);
+   * project's OSM import where it has one, as the street line tool does), keep them gzipped as a shared set
+   * (`street-tiles.ts`, the run's `tiles_id`; worker `jobs/demand.py` `with_tiles`, `street_tiles`), with, for a
+   * demand run, the bike parkings and shared-bike stations of the same tiles and of the GBFS feed (`bikes`) in
+   * its network, and queue it. The run's progress counts the tiles (`streets`);
    * the log says when loading starts and how long it took. A run stopped meanwhile is left as it is; a run whose
    * streets cannot be loaded fails with the reason. Bike points that cannot be loaded are left out with a note
    * in the result. A simulation with a Ridership step has the street lines' tiles first (`roadTiles` of them,
