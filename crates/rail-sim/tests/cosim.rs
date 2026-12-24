@@ -274,11 +274,12 @@ fn level_crossings_on_the_street_close_for_the_trams_the_road_simulation_drives(
 fn trams_queued_behind_one_stuck_in_traffic_wait_for_the_road_not_a_deadlock() {
     let (m, p) = day();
     let mut s = sim(&m, &p);
-    // A jam on the street for longer than the kernel's deadlock timeout: the trams in it stand,
-    // and those behind them queue up on the railway.
-    let (jam, clear) = (7.0 * 3600.0, 7.0 * 3600.0 + 2.0 * 900.0);
+    // A jam on the street for well over the kernel's deadlock timeout: the trams in it stand,
+    // those behind them queue up on the railway, and once it clears trams wait long for the late
+    // ones to pass first.
+    let (jam, clear) = (7.0 * 3600.0, 7.0 * 3600.0 + 8.0 * 900.0);
     let mut back_after = 0;
-    while s.time() < 9.0 * 3600.0 {
+    while s.time() < clear + 2.0 * 3600.0 {
         if s.time() >= jam && s.time() < clear {
             for st in s.street_trains() {
                 if st.out {
@@ -329,4 +330,34 @@ fn a_run_that_starts_on_the_street_is_placed_along_the_whole_stretch() {
     }
     assert!(!first.is_empty());
     assert!(first.values().all(|h| *h > 0.0 && *h < 160.0), "{first:?}");
+}
+
+#[test]
+fn a_tram_too_close_to_stop_before_a_portal_that_shuts_goes_in() {
+    let (m, p) = day();
+    let mut s = sim(&m, &p);
+    // Shut the portal just as a tram runs up to it too fast to stop (a car came onto its lane).
+    let mut shut_on = None;
+    while s.time() < 9.0 * 3600.0 && shut_on.is_none() {
+        road_step(&mut s, 6.0, 0.5);
+        s.step().unwrap();
+        for st in s.street_trains() {
+            let bd = st.speed_mps * st.speed_mps / (2.0 * 1.2);
+            if !st.out && st.end == 0 && st.speed_mps > 5.0 && -st.head_m > 3.0 && -st.head_m < bd {
+                shut_on = Some(st.train);
+            }
+        }
+    }
+    let train = shut_on.expect("no tram ran up to the portal");
+    s.set_entry_open(0, 0, false);
+    let mut went_in = false;
+    for _ in 0..120 {
+        road_step(&mut s, 6.0, 0.5);
+        s.step().unwrap(); // No overspeed: it is not asked to stop short.
+        went_in |= s
+            .street_events()
+            .iter()
+            .any(|e| matches!(e, StreetEvent::HandedOut { train: t, .. } if *t == train));
+    }
+    assert!(went_in, "tram {train} did not go in");
 }

@@ -124,6 +124,9 @@ pub(super) struct TrainStreet {
     pub(super) driven: Option<Driven>,
     /// Standing at a portal because the street has no room.
     pub(super) held: bool,
+    /// The stretch it runs up to too fast to stop before its portal, which had room then: it goes
+    /// in even if the street has none by the time it gets there.
+    committed: Option<OnPath>,
 }
 
 impl TrainStreet {
@@ -131,6 +134,7 @@ impl TrainStreet {
     pub(super) fn new_path(&mut self) {
         self.on_path = None;
         self.driven = None;
+        self.committed = None;
     }
 }
 
@@ -523,7 +527,10 @@ pub(super) fn entry_limit(sim: &NetworkSim, ti: usize, eoa: f64) -> f64 {
         if o.s0 < tr.s - 1e-6 || o.s0 > eoa {
             continue;
         }
-        if !sim.street.open[o.stretch][usize::from(o.end)] && tr.street.out != Some(*o) {
+        if !sim.street.open[o.stretch][usize::from(o.end)]
+            && tr.street.out != Some(*o)
+            && tr.street.committed != Some(*o)
+        {
             return eoa.min(o.s0 + sim.p.eoa_margin_m).max(tr.s.min(eoa));
         }
         break;
@@ -599,6 +606,21 @@ pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
         .iter()
         .find(|o| tr.s > o.s0 + 1e-6 && tr.s < o.s1 - 1e-6)
         .copied();
+    // A tram that can no longer stop before the next portal, which has room now, goes in
+    // (Damascus: a car came onto the tram's lane as the tram ran up to the portal at 15 m/s, 26 m
+    // before it, and the railway stopped on the overspeed).
+    if let Some(o) = on_path.iter().find(|o| o.s0 >= tr.s - 1e-6).copied() {
+        let reach = tr.params.braking_distance(tr.v) + tr.v * sim.p.step_s;
+        if tr.v == 0.0 && o.s0 > tr.s + 1e-6 {
+            tr.street.committed = None; // It stopped short anyway: the portal asks again.
+        } else if tr.street.committed != Some(o)
+            && tr.v > 0.0
+            && o.s0 - tr.s < reach
+            && sim.street.open[o.stretch][usize::from(o.end)]
+        {
+            tr.street.committed = Some(o);
+        }
+    }
     // Out while it runs on the stretch; a run that ends there gives it back (the next one, the
     // other way, is handed out again when it leaves).
     let moving = matches!(tr.status, Status::Running | Status::Dwelling { .. });
@@ -624,6 +646,11 @@ pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
         }
         _ => {}
     }
+}
+
+/// Purpose: whether the road simulation drives trams on some street stretches.
+pub(super) fn has_street(sim: &NetworkSim) -> bool {
+    !sim.street.stretches.is_empty()
 }
 
 /// Purpose: whether the train stands because of the road (at a portal with no room, or in the
@@ -681,5 +708,69 @@ mod tests {
         };
         assert!(held(&mut s, 50.0), "in the street's traffic");
         assert!(!held(&mut s, 1.0), "at the end of its authority");
+    }
+
+    /// Purpose: a train that waits for one that gets on (runs, dwells, or the road holds it) is
+    /// not stuck; one that waits for a train that stands for good, or that has gone, is.
+    #[test]
+    fn a_train_waiting_for_one_that_gets_on_is_not_stuck() {
+        let mut spec = examples::metro_line();
+        spec.default_overlap_m = 0.0;
+        for t in &mut spec.tracks {
+            t.protection = TrainProtection::LineOfSight;
+        }
+        let m = Model::compile(&spec).unwrap();
+        let p = plan(
+            &m,
+            &[rail_plan::examples::metro_m1()],
+            &PlanParams::default(),
+        )
+        .unwrap();
+        let mut s = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+        s.set_street(vec![Stretch {
+            id: "sr-high-street".into(),
+            line: 0,
+            parts: vec![("e1".into(), 100.0, 800.0), ("ea2".into(), 0.0, 150.0)],
+        }]);
+        // The street has no room from 7:00: trams queue at its portal, until a train's authority
+        // ends behind another train.
+        let (ti, ahead) = loop {
+            s.set_entry_open(0, 0, s.time() < 7.0 * 3600.0);
+            s.step().unwrap();
+            let found = (0..s.trains.len()).find_map(|ti| {
+                (s.trains[ti].status == Status::Running)
+                    .then(|| s.authority(ti).2)
+                    .flatten()
+                    .map(|a| (ti, a))
+            });
+            if let Some(x) = found {
+                break x;
+            }
+            assert!(s.time() < 12.0 * 3600.0, "no train followed another");
+        };
+        s.trains[ti].v = 0.0;
+        let set = |s: &mut NetworkSim, status: Status, v: f64| {
+            s.trains[ahead].status = status;
+            s.trains[ahead].v = v;
+            s.trains[ahead].street.held = false;
+            s.waits_on_progress(ti)
+        };
+        assert!(set(&mut s, Status::Running, 3.0), "it runs");
+        assert!(
+            set(&mut s, Status::Dwelling { until: 1e9 }, 0.0),
+            "it dwells"
+        );
+        assert!(!set(&mut s, Status::Done, 0.0), "it has gone");
+        let stands = set(&mut s, Status::Running, 0.0);
+        let behind_it = s
+            .authority(ahead)
+            .2
+            .or_else(|| s.waits_for(ahead).map(|w| w.1));
+        assert_eq!(
+            stands,
+            behind_it.is_some_and(|x| x != ti && s.trains[x].v > 0.0)
+        );
+        s.trains[ahead].street.held = true;
+        assert!(s.waits_on_progress(ti), "the road holds it");
     }
 }

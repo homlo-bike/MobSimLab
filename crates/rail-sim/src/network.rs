@@ -895,14 +895,14 @@ impl<'m> NetworkSim<'m> {
     }
 
     /// Purpose: whether the standing train waits, through the trains ahead of it or that must pass
-    /// first, for one the road holds (co-simulation): it waits for the road's traffic, not for a
-    /// train that cannot move.
-    fn waits_for_road(&self, ti: usize) -> bool {
+    /// first, for one that gets on: one the road holds (co-simulation), one that runs, dwells or
+    /// waits for its departure. A train late through the road's traffic can keep the trains that
+    /// must let it pass first waiting long (Damascus: a tram an hour late from a jam, and the tram
+    /// waiting for its next run): they wait for it, not in a deadlock. Trains that wait for each
+    /// other, or for one that stands for good, do not get on.
+    fn waits_on_progress(&self, ti: usize) -> bool {
         let mut at = ti;
         for _ in 0..self.trains.len() {
-            if self.trains[at].v != 0.0 {
-                return false;
-            }
             let Some(next) = self
                 .authority(at)
                 .2
@@ -910,7 +910,11 @@ impl<'m> NetworkSim<'m> {
             else {
                 return false;
             };
-            if cosim::road_holds(&self.trains[next]) {
+            let tr = &self.trains[next];
+            if next == ti || tr.status == Status::Done {
+                return false;
+            }
+            if cosim::road_holds(tr) || tr.status != Status::Running || tr.v > 0.0 {
                 return true;
             }
             at = next;
@@ -1071,14 +1075,16 @@ impl<'m> NetworkSim<'m> {
                 moved = true;
             }
         }
-        // Nor is a train queued behind one the road holds: it waits for the road too.
-        // (Checked only for trains that have stood a while: the walk scans the trains ahead.)
-        if self.trains.iter().any(cosim::road_holds) {
+        // Nor is a train queued behind one that gets on: with the road's traffic, trains can be
+        // late by far more than the deadlock timeout. (Checked only for trains that have stood a
+        // while: the walk scans the trains ahead.)
+        if cosim::has_street(self) {
             for ti in 0..self.trains.len() {
                 let tr = &self.trains[ti];
                 if tr.status == Status::Running
+                    && tr.v == 0.0
                     && t - tr.still_since > 0.5 * self.p.deadlock_timeout_s
-                    && self.waits_for_road(ti)
+                    && self.waits_on_progress(ti)
                 {
                     self.trains[ti].still_since = t;
                 }
