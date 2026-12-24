@@ -65,6 +65,8 @@ export interface AreaView {
   bbox: [number, number, number, number] | null;
   /** When the area's map data was last downloaded, or null. */
   dataDate: string | null;
+  /** Whether the planner opted in to downloading the area's map data (an import was started, done or not). */
+  downloads?: boolean;
   /** The area's countries, looked up once; the first is the project's country. Null until looked up. */
   countries?: { main: AreaCountry | null; countries: AreaCountry[] } | null;
 }

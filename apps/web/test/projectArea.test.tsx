@@ -613,6 +613,16 @@ describe("Project preferences, Project area", () => {
     await waitFor(() => expect(api.set).toHaveBeenLastCalledWith([damascus], true));
   });
 
+  it("keeps the box ticked for a project whose first download has not finished", async () => {
+    const api = fakeApi(view([damascus], { dataDate: null, downloads: true }));
+    render(withConsole(<AreaSection api={api} editable projectName="Syria intercity" />));
+    fireEvent.click(await screen.findByRole("button", { name: /Edit area/ }));
+    const win = await screen.findByRole("dialog", { name: "Project area" });
+    expect(
+      (within(win).getByRole("checkbox", { name: /Download map data/ }) as HTMLInputElement).checked,
+    ).toBe(true);
+  });
+
   it("asks to draw an area when there is none, and lets readers only look", async () => {
     render(<AreaSection api={fakeApi(view([]))} editable />);
     expect(await screen.findByText(/No project area yet/)).toBeTruthy();
