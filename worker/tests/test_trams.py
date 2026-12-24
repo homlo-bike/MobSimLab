@@ -97,6 +97,49 @@ def test_a_tram_enters_the_street_no_faster_than_the_lane_and_its_top_speed_allo
     assert float(added["departSpeed"]) == pytest.approx(2.5 * 27 / 7, abs=0.01)
 
 
+def test_a_tram_sumo_has_not_let_in_yet_is_left_alone() -> None:
+    driven: list[Any] = []
+
+    class Kernel:
+        def drive_on_street(self, *a: Any) -> None:
+            driven.append(a)
+
+        def time(self) -> float:
+            return 10.0
+
+        def street_trains(self) -> str:
+            return "[]"
+
+        def street_events(self) -> str:
+            return "[]"
+
+    class Libsumo:
+        TraCIException = RuntimeError
+
+        def __init__(self) -> None:
+            self.vehicle = self
+
+        def getRoadID(self, vid: str) -> str:  # noqa: N802 (libsumo's names)
+            return ""  # Damascus: held back, "unpriorised junction too close"
+
+        def getDistance(self, vid: str) -> float:  # noqa: N802
+            return -1073741824.0  # SUMO's "no value"
+
+        def getSpeed(self, vid: str) -> float:  # noqa: N802
+            return -1073741824.0
+
+        def getStopState(self, vid: str) -> int:  # noqa: N802
+            return 0
+
+    path = StreetPath(edges=["e"], from_pos=0.0, to_pos=27.0, lengths=[100.0], lanes=[0])
+    st = trams.Street(index=0, id="s", line=0, way=0, running="mixed", line_lonlat=[], paths={0: path})
+    t = trams.Trams(kernel=Kernel(), streets=[st], begin=0.0, frame_s=1.0)
+    t.out[1] = trams._Out(vid="tram:1:1", street=st, path=path, ratio=1.0, last_m=0.0)  # noqa: SLF001
+    t.step(Libsumo(), 10.0, 0.5)
+    assert driven == []
+    assert t.out[1].samples == []
+
+
 def test_a_portal_is_free_only_with_room_on_the_tram_s_lane() -> None:
     class Libsumo:
         TraCIException = RuntimeError

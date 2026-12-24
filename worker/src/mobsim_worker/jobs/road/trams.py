@@ -434,6 +434,10 @@ class Trams:
             self._next_frame = nxt + self.frame_s
         for train, o in list(self.out.items()):
             try:
+                if not libsumo.vehicle.getRoadID(o.vid):
+                    # Not in yet: SUMO holds it back until the way in is safe (a minor junction too close
+                    # for its speed); its distance and place mean nothing until then.
+                    continue
                 d = float(libsumo.vehicle.getDistance(o.vid))
             except libsumo.TraCIException:
                 continue  # Gone from SUMO (arrived at the end of its way): the kernel drives it on.
