@@ -318,6 +318,9 @@ export const POPULATION_QUEUE: JobQueueSpec = {
   retryLimit: 2,
 };
 
+/** How often the jobs process looks for imports whose job ended without ending the import. */
+const LOST_IMPORT_SWEEP_MS = 5 * 60_000;
+
 /**
  * A population import on the queue. It names only its layer: the layer's options hold the area and choices, and
  * the layer stays the source of truth for status and progress. `tries` counts the tries after an outage that passes;
@@ -359,6 +362,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   readonly running = new Set<Promise<void>>();
   /** Imports that failed on an outage that passes, waiting to be started again, by layer. */
   private readonly retries = new Map<string, NodeJS.Timeout>();
+  /** The jobs process's look for lost imports (`workQueue`). */
+  private readonly sweeps: NodeJS.Timeout[] = [];
   /** The waits before each new try (`RETRY_AFTER_MS`; shorter in tests). */
   private readonly retryAfterMs: readonly number[] = RETRY_AFTER_MS;
   /** Imports running now, and those waiting for a turn (`POPULATION_IMPORTS_AT_ONCE`), oldest first. */
@@ -397,6 +402,7 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
 
   /** Imports waiting to be tried again stay failed when the server stops. */
   onModuleDestroy(): void {
+    for (const t of this.sweeps) clearInterval(t);
     for (const t of this.retries.values()) clearTimeout(t);
     this.retries.clear();
   }
@@ -791,17 +797,36 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
 
   /**
    * Purpose: in the jobs process (`src/jobs.ts`), take the population imports from their queue and run them, one
-   * at a time. Imports left `importing` with no job on the queue (an API that ran them itself stopped) are marked
-   * failed first, as a restart did before.
+   * at a time. Imports left `importing` with no job on the queue are marked failed (`failLost`) first and every
+   * few minutes after.
    */
   async workQueue(): Promise<void> {
     const queue = this.jobs;
     if (!queue?.queued) throw new Error("population imports are not on the queue (MOBSIMLAB_JOBS=queue)");
+    await this.failLost(queue);
+    // A job that ran out of tries (its jobs process stopped each time) leaves its layer importing: look again often.
+    const sweep = setInterval(
+      () =>
+        void this.failLost(queue).catch((e: unknown) =>
+          this.log.warn(`could not look for lost population imports: ${String(e)}`),
+        ),
+      LOST_IMPORT_SWEEP_MS,
+    );
+    sweep.unref();
+    this.sweeps.push(sweep);
+    await queue.work<PopulationJob>(POPULATION_QUEUE, (job, { again }) => this.fromQueue(job, again));
+  }
+
+  /**
+   * Purpose: mark failed the imports left `importing` with no job waiting, waiting for another try or running on the
+   * queue: started by an API that ran them itself and stopped, or whose job ran out of tries. Layers changed in the
+   * last minute are left alone: the API may not have queued their job yet.
+   */
+  private async failLost(queue: JobQueue): Promise<void> {
     const stale = await this.db
       .selectFrom("geo.population_layer")
       .select("id")
       .where("status", "=", "importing")
-      // A layer just made waits for the API to queue its job.
       .where("updated_at", "<", new Date(Date.now() - 60_000))
       .execute();
     for (const { id } of stale)
@@ -810,13 +835,12 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
           .updateTable("geo.population_layer")
           .set({
             status: "failed",
-            error: "The server restarted during the import; import it again",
+            error: "The import stopped before it ended; import it again",
             progress: null,
           })
           .where("id", "=", id)
           .where("status", "=", "importing")
           .execute();
-    await queue.work<PopulationJob>(POPULATION_QUEUE, (job, { again }) => this.fromQueue(job, again));
   }
 
   /**
@@ -856,6 +880,8 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         .where("id", "=", id)
         .executeTakeFirst();
       if (still?.status !== "importing") return false;
+      // Cells an earlier try stored before it stopped (a jobs process that ended mid-import) would clash.
+      await this.db.deleteFrom("geo.population_feature").where("layer_id", "=", id).execute();
       await run();
       return true;
     } finally {

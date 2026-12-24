@@ -41,8 +41,9 @@ export class JobQueue implements OnApplicationShutdown {
   }
 
   /**
-   * Purpose: put a job on its queue. `singletonKey` keeps one job per key queued or running (a layer, an import).
-   * Output: the pg-boss job ID, or null when one with the same key is already there. Throws when the queue cannot
+   * Purpose: put a job on its queue. `singletonKey` names the row the job is about (a layer, an import), for
+   * `dropWaiting` and `pending`; it does not stop a second job with the same key (the queues' standard policy).
+   * Output: the pg-boss job ID. Throws when the queue cannot
    * be reached.
    */
   async send<T extends object>(
@@ -110,15 +111,20 @@ export class JobQueue implements OnApplicationShutdown {
   private async queue(q: JobQueueSpec): Promise<PgBoss> {
     const boss = await this.started();
     if (!this.made.has(q.name)) {
-      if (!(await boss.getQueue(q.name)))
+      const settings = {
+        retryLimit: q.retryLimit,
+        retryDelay: 30,
+        expireInSeconds: q.expireInSeconds,
+        retentionSeconds: 7 * 24 * 3600,
+        deleteAfterSeconds: 7 * 24 * 3600,
+      };
+      // A queue made by an earlier build takes this build's settings.
+      if (await boss.getQueue(q.name)) await boss.updateQueue(q.name, settings);
+      else
         await boss.createQueue(q.name, {
-          retryLimit: q.retryLimit,
-          retryDelay: 30,
-          expireInSeconds: q.expireInSeconds,
-          // The jobs process beats every 30 s; a job of a process that stopped is taken again after 2 minutes.
+          ...settings,
+          // The jobs process beats every 60 s; a job of a process that stopped is taken again after 2 minutes.
           heartbeatSeconds: 120,
-          retentionSeconds: 7 * 24 * 3600,
-          deleteAfterSeconds: 7 * 24 * 3600,
         });
       this.made.add(q.name);
     }

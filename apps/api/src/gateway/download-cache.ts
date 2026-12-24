@@ -19,6 +19,18 @@ const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 /** Attempts at one download, each continuing where the last broke off. */
 const RESUME_TRIES = 3;
 
+/**
+ * Names this process's partial downloads apart from another process's that shares the cache folder: the API's
+ * are `<file>.part`, the jobs process's (ADR-0054) `<file>.part-jobs`, so the two never write the same partial
+ * file. Each continues its own after a restart.
+ */
+let partTag = "";
+
+/** Purpose: set this process's tag for its partial downloads (`src/jobs.ts`: "jobs"). Side effect: global. */
+export function setDownloadPartTag(tag: string): void {
+  partTag = tag ? `-${tag}` : "";
+}
+
 /** Settings of one provider's download folder. */
 export interface DownloadCacheOptions {
   /** Provider name in error messages ("WorldPop", "GHSL"). */
@@ -127,7 +139,7 @@ export class DownloadCache {
     await mkdir(this.o.cacheDir, { recursive: true });
     this.downloads.set(url, { receivedBytes: 0, totalBytes: null });
     try {
-      const part = `${path}.part`;
+      const part = `${path}.part${partTag}`;
       for (let tries = 1; ; tries++) {
         const have = await partToResume(part, url);
         const { res, finish } = await this.request(
@@ -159,7 +171,7 @@ export class DownloadCache {
     have: { bytes: number } | null,
   ): Promise<void> {
     const label = this.o.label;
-    const part = `${path}.part`;
+    const part = `${path}.part${partTag}`;
     const place = answerPlace(res, have);
     if (!place) {
       // The answer does not continue the partial file: the next attempt starts again.

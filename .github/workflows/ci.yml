@@ -310,7 +310,7 @@ jobs:
           # The jobs process (ADR-0054) started and made its queue.
           for _ in $(seq 1 20); do
             q=$(docker compose exec -T postgres psql -U postgres -d mobsimlab -tAc \
-              "select name from pgboss.queue where name = 'population-import'")
+              "select name from pgboss.queue where name = 'population-import'" || true)
             [ "$q" = population-import ] && break; sleep 3
           done
           test "$q" = population-import || { echo "the jobs process did not make its queue"; exit 1; }

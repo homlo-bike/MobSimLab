@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import { BUILD_INFO } from "./config/build-info";
 import { ConfigError, loadConfig } from "./config/env";
+import { setDownloadPartTag } from "./gateway/download-cache";
 import { JobsModule } from "./jobs/jobs.module";
 import { type AppLogger, LOGGER } from "./logging/logger";
 import { NestWinstonLogger } from "./logging/nest-logger";
@@ -16,6 +17,8 @@ const JOBS_DB_POOL = 5;
  * never hold up the API's thread. Side effects: exits with code 78 (EX_CONFIG) if the configuration is invalid.
  */
 async function bootstrap(): Promise<void> {
+  // The API shares the WorldPop and GHSL download folders: this process's partial files have names of their own.
+  setDownloadPartTag("jobs");
   let config;
   try {
     config = { ...loadConfig(), jobs: "queue" as const, dbPoolMax: JOBS_DB_POOL };
