@@ -661,7 +661,9 @@ export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Da
   // of its own, which logs; a query on it fails with the error as before.
   pool.on("error", () => undefined);
   pool.on("connect", (client) =>
-    client.on("error", (e) => new Logger("Database").warn(`Database connection closed: ${e.message}`)),
+    client.on("error", (e) =>
+      new Logger("Database").warn(`Database connection closed: ${e.message}`),
+    ),
   );
   // Every query is timed for its request and slow ones are logged (logging/timing.ts).
   return new Kysely<DB>({ dialect: new PostgresDialect({ pool }), log: onQuery });
