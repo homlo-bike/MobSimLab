@@ -282,6 +282,10 @@ jobs:
             --entrypoint node -w /app/api mobsimlab:ci dist/main.js
           code=$?
           test "$code" = 78 || { echo "expected exit 78, got $code"; exit 1; }
+          docker run --rm -e MOBSIMLAB_PUBLIC_URL=http://localhost:8080 -e MOBSIMLAB_DB_HOST=x \
+            --entrypoint node -w /app/api mobsimlab:ci dist/jobs.js
+          code=$?
+          test "$code" = 78 || { echo "expected exit 78 from the jobs process, got $code"; exit 1; }
       - name: Compose up with generated secrets
         env:
           MOBSIMLAB_IMAGE: mobsimlab:ci
@@ -303,6 +307,13 @@ jobs:
           docker compose exec -T postgres psql -U postgres -d mobsimlab -tAc "select name from meta.migration" \
             | grep -qx '0001_iam_audit.sql'
           curl -fsS http://127.0.0.1:8080/api/auth/me | grep -q '"mode":"setup"'
+          # The jobs process (ADR-0054) started and made its queue.
+          for _ in $(seq 1 20); do
+            q=$(docker compose exec -T postgres psql -U postgres -d mobsimlab -tAc \
+              "select name from pgboss.queue where name = 'population-import'")
+            [ "$q" = population-import ] && break; sleep 3
+          done
+          test "$q" = population-import || { echo "the jobs process did not make its queue"; exit 1; }
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/setup)
           test "$code" = 401 || { echo "expected 401 from /api/setup, got $code"; exit 1; }
           curl -fsS http://127.0.0.1:8080/.well-known/oauth-protected-resource/mcp | grep -q '"resource"'

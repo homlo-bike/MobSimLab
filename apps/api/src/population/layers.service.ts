@@ -46,6 +46,7 @@ import { type ProjectActor, ProjectsService } from "../projects/projects.service
 import { dataLimits } from "../config/data-limits";
 import type { AreaCountries } from "../projects/area-facts";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
+import { JobQueue, type JobQueueSpec } from "../jobs/job-queue";
 import { type Lattice, layerLattice } from "./lattice";
 import { POPULATION_SOURCE, PopulationService } from "./population.service";
 import {
@@ -306,8 +307,44 @@ export async function latticePoints(
   }
 }
 
+/**
+ * The population imports' queue (ADR-0054): one import at a time in a jobs process. A job whose jobs process stopped
+ * is taken again twice at most; an import may run for hours on a large area.
+ */
+export const POPULATION_QUEUE: JobQueueSpec = {
+  name: "population-import",
+  atOnce: POPULATION_IMPORTS_AT_ONCE,
+  expireInSeconds: 6 * 3600,
+  retryLimit: 2,
+};
+
+/**
+ * A population import on the queue. It names only its layer: the layer's options hold the area and choices, and
+ * the layer stays the source of truth for status and progress. `tries` counts the tries after an outage that passes;
+ * a later try (`tries` > 0) starts only if the layer is still failed.
+ */
+export interface PopulationJob {
+  layerId: string;
+  projectId: string;
+  /** Who started it, for the audit record of the layer it takes the place of. */
+  actor: ProjectActor;
+  replaces?: string;
+  tries: number;
+}
+
 /** Most points `primaryPoints` gives: the agent tools' own limit on demand points. */
 export const MAX_DEMAND_POINTS = 20_000;
+
+/** Purpose: the part of who started an import that its job keeps (plain values, stored as JSON). */
+function jobActor(a: ProjectActor): ProjectActor {
+  return {
+    userId: a.userId,
+    role: a.role,
+    ipHash: a.ipHash,
+    requestId: a.requestId,
+    ...(a.agent ? { agent: { ...a.agent } } : {}),
+  };
+}
 
 /** Purpose: a cell size in metres as degrees: whole multiples of 3 arc seconds, at least 3. */
 export function cellDegrees(cellM: number): number {
@@ -337,10 +374,15 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     private readonly worldpop: WorldPopClient,
     private readonly ghsl: GhslClient,
     @Optional() private readonly kept?: ProjectDataCache,
+    @Optional() private readonly jobs?: JobQueue,
   ) {}
 
-  /** Imports do not survive a restart: mark those left unfinished as failed. */
+  /**
+   * Imports run in this process do not survive a restart: mark those left unfinished as failed. Imports on the
+   * queue do survive it (`workQueue`).
+   */
   async onModuleInit(): Promise<void> {
+    if (this.jobs?.queued) return;
     await this.db
       .updateTable("geo.population_layer")
       .set({
@@ -662,42 +704,136 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     const pending = this.retries.get(id);
     if (pending) clearTimeout(pending);
     this.retries.delete(id);
-    const job = this.inTurn(id, run)
-      .then(async (ran) => {
-        if (!ran || !origin?.replaces) return;
-        // The new layer is ready whether or not the earlier one could be taken away.
-        await this.replace(actor, projectId, origin.replaces, id).catch((e: unknown) =>
-          this.log.warn(`population layer ${origin.replaces} was not replaced by ${id}: ${String(e)}`),
-        );
-      })
-      .catch(async (e: unknown) => {
-        const msg = e instanceof Error ? e.message : String(e);
-        const wait = isTemporary(e) ? this.retryAfterMs[tries] : undefined;
-        this.log.warn(
-          `population import ${id} failed: ${msg}` +
-            (wait === undefined ? "" : `; trying again in ${Math.round(wait / 1000)} s (try ${tries + 2})`),
-        );
-        await this.db.deleteFrom("geo.population_feature").where("layer_id", "=", id).execute();
-        await this.db
-          .updateTable("geo.population_layer")
-          .set({ status: "failed", error: msg.slice(0, 2000), progress: null, updated_at: new Date() })
-          .where("id", "=", id)
-          .execute();
-        if (wait === undefined) return;
-        // Failed meanwhile so the page says so; started again once Overpass's pause for a slow server is over.
-        const timer = setTimeout(() => {
-          this.retries.delete(id);
-          this.reopen(id)
-            .then((again) => again && this.launch(actor, projectId, id, run, origin, tries + 1))
-            .catch((err: unknown) =>
-              this.log.warn(`population import ${id} was not started again: ${String(err)}`),
-            );
-        }, wait);
-        timer.unref();
-        this.retries.set(id, timer);
-      })
+    const job = (
+      this.jobs?.queued
+        ? this.toQueue({ layerId: id, projectId, actor: jobActor(actor), replaces: origin?.replaces, tries })
+        : this.runImport(actor, projectId, id, run, origin, tries, (wait) => {
+            // Failed meanwhile so the page says so; started again once Overpass's pause for a slow server is over.
+            const timer = setTimeout(() => {
+              this.retries.delete(id);
+              this.reopen(id)
+                .then((again) => again && this.launch(actor, projectId, id, run, origin, tries + 1))
+                .catch((err: unknown) =>
+                  this.log.warn(`population import ${id} was not started again: ${String(err)}`),
+                );
+            }, wait);
+            timer.unref();
+            this.retries.set(id, timer);
+          })
+    )
+      .catch((e: unknown) =>
+        this.log.warn(`population import ${id} could not be marked failed: ${String(e)}`),
+      )
       .finally(() => this.running.delete(job));
     this.running.add(job);
+  }
+
+  /**
+   * Purpose: run one try of a layer's import once it has a turn, then let it take the place of the layer it
+   * replaces. On a failure the layer turns `failed` with the reason; on an outage that passes, `later` is given the
+   * wait before the next try (a few tries at most).
+   */
+  private async runImport(
+    actor: ProjectActor,
+    projectId: string,
+    id: string,
+    run: () => Promise<void>,
+    origin: AreaImportOrigin | undefined,
+    tries: number,
+    later: (waitMs: number) => unknown,
+  ): Promise<void> {
+    try {
+      const ran = await this.inTurn(id, run);
+      if (!ran || !origin?.replaces) return;
+      // The new layer is ready whether or not the earlier one could be taken away.
+      await this.replace(actor, projectId, origin.replaces, id).catch((e: unknown) =>
+        this.log.warn(`population layer ${origin.replaces} was not replaced by ${id}: ${String(e)}`),
+      );
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      const wait = isTemporary(e) ? this.retryAfterMs[tries] : undefined;
+      this.log.warn(
+        `population import ${id} failed: ${msg}` +
+          (wait === undefined ? "" : `; trying again in ${Math.round(wait / 1000)} s (try ${tries + 2})`),
+      );
+      await this.failed(id, msg);
+      if (wait !== undefined) await later(wait);
+    }
+  }
+
+  /** Purpose: mark a layer's import failed with the reason, without the cells it had stored. */
+  private async failed(id: string, msg: string): Promise<void> {
+    await this.db.deleteFrom("geo.population_feature").where("layer_id", "=", id).execute();
+    await this.db
+      .updateTable("geo.population_layer")
+      .set({ status: "failed", error: msg.slice(0, 2000), progress: null, updated_at: new Date() })
+      .where("id", "=", id)
+      .execute();
+  }
+
+  /**
+   * Purpose: put a layer's import on the queue for the jobs process (ADR-0054), first taking back a later try that
+   * waits for it (the person started it again now). The layer turns `failed` when the queue cannot be reached.
+   */
+  private async toQueue(job: PopulationJob, startAfterMs = 0): Promise<void> {
+    const queue = this.jobs!;
+    try {
+      if (!startAfterMs) await queue.dropWaiting(POPULATION_QUEUE, job.layerId);
+      await queue.send(POPULATION_QUEUE, job, {
+        singletonKey: job.layerId,
+        ...(startAfterMs ? { startAfterSeconds: Math.ceil(startAfterMs / 1000) } : {}),
+      });
+    } catch (e) {
+      this.log.warn(`population import ${job.layerId} could not be queued: ${String(e)}`);
+      if (!startAfterMs) await this.failed(job.layerId, "The import could not be started; start it again");
+    }
+  }
+
+  /**
+   * Purpose: in the jobs process (`src/jobs.ts`), take the population imports from their queue and run them, one
+   * at a time. Imports left `importing` with no job on the queue (an API that ran them itself stopped) are marked
+   * failed first, as a restart did before.
+   */
+  async workQueue(): Promise<void> {
+    const queue = this.jobs;
+    if (!queue?.queued) throw new Error("population imports are not on the queue (MOBSIMLAB_JOBS=queue)");
+    const stale = await this.db
+      .selectFrom("geo.population_layer")
+      .select("id")
+      .where("status", "=", "importing")
+      // A layer just made waits for the API to queue its job.
+      .where("updated_at", "<", new Date(Date.now() - 60_000))
+      .execute();
+    for (const { id } of stale)
+      if (!(await queue.pending(POPULATION_QUEUE, id)))
+        await this.db
+          .updateTable("geo.population_layer")
+          .set({
+            status: "failed",
+            error: "The server restarted during the import; import it again",
+            progress: null,
+          })
+          .where("id", "=", id)
+          .where("status", "=", "importing")
+          .execute();
+    await queue.work<PopulationJob>(POPULATION_QUEUE, (job, { again }) => this.fromQueue(job, again));
+  }
+
+  /**
+   * Purpose: run one population import from the queue. A later try starts only if the layer is still failed (the
+   * person may have started it again or deleted it meanwhile); a job taken again after its process stopped goes on
+   * while the layer is still importing.
+   */
+  private async fromQueue(job: PopulationJob, again: number): Promise<void> {
+    const { layerId: id, projectId, actor, tries } = job;
+    if (tries > 0 && again === 0 && !(await this.reopen(id))) return;
+    const l = await this.layer(projectId, id).catch(() => null);
+    const run = l && this.rerun(projectId, l);
+    if (!run) return;
+    const origin = job.replaces ? { replaces: job.replaces } : undefined;
+    await this.runImport(actor, projectId, id, run, origin, tries, (wait) =>
+      this.toQueue({ ...job, tries: tries + 1 }, wait),
+    );
   }
 
   /**
