@@ -143,6 +143,7 @@ def test_a_tram_sumo_has_not_let_in_yet_is_left_alone() -> None:
     t.step(Libsumo(), 10.0, 0.5)
     assert driven == [(1, 0.0, 0.0, False)]  # It waits at the portal: the kernel does not drive it on.
     assert t.out[1].samples == []
+    assert st.portal_wait_s == 0.5  # Its wait is counted as a wait at the portal.
 
 
 def test_a_portal_is_free_only_with_room_on_the_tram_s_lane() -> None:

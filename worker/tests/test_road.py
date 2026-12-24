@@ -836,11 +836,11 @@ def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_p
     assert em["streets"] and em["streets"][0]["co2_kg"] >= em["streets"][-1]["co2_kg"]
     assert sum(s["co2_kg"] for s in em["streets"]) <= total["co2_kg"] + 0.01
     assert "conflicts" not in plain
-    # An older diesel fleet, and conflicts counted (wide limits: the one bus is in a few in half an hour).
+    # An older diesel fleet, and conflicts counted.
     asked = {
         **base,
         "car_emission_class": "HBEFA4/PC_diesel_Euro-3",
-        "conflicts": {"ttc_s": 4.0, "drac_mps2": 1.0, "pet_s": 4.0},
+        "conflicts": {"ttc_s": 1.5, "drac_mps2": 3.4, "pet_s": 2.0},
     }
     (tmp_path / "b").mkdir()
     _, counted, _ = run_road(settings, asked, tiles(), Recorder(), str(tmp_path / "b"))
@@ -848,7 +848,8 @@ def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_p
     assert counted["emissions"]["total"]["nox_g"] > total["nox_g"]
     c = counted["conflicts"]
     assert c["total"] == sum(c["by_kind"].values()) > 0
-    # Only conflicts the bus was in: not every car watches the cars round it (memory, Damascus).
+    # Only conflicts the bus was in: not every car watches the cars round it (memory, Damascus); with the
+    # bus ahead or behind (a car close behind it has no device of its own).
     assert c["scope"] == "lines" and c["with_lines"] == c["total"]
     assert c["places"] and c["places"][0]["n"] >= c["places"][-1]["n"]
     assert all(p["kind"] in ("junction", "street") and len(p["lonlat"]) == 2 for p in c["places"])

@@ -220,7 +220,8 @@ def run_sumo(
         args += ["-a", files["additional"]]
     if files.get("ssm") and conflicts is not None:
         # The street line vehicles (and the trams, by their type: ``trams.Trams.ssm``) watch the vehicles
-        # round them; an encounter that passes a threshold is written with its place on the map. Not every
+        # round them; an encounter that passes a threshold is written with its place on the map, whichever of
+        # the two is ahead (two buses both write it: ``read_conflicts`` counts it once). Not every
         # car: SUMO keeps each step of an encounter until it ends, and cars queued side by side for an hour
         # took a city's morning peak past 14 GB (Damascus); conflicts with a bus or tram are the ones the
         # results report by line.
@@ -239,8 +240,6 @@ def run_sumo(
             "true",
             "--device.ssm.write-na",
             "false",
-            "--device.ssm.exclude-conflict-types",
-            "foe",
         ]
     watches = {v.id: Watch(v) for p in plans for v in p.vehicles}
     energy_ids = {v.id for p in plans if p.energy in ("battery", "trolleybus") for v in p.vehicles}

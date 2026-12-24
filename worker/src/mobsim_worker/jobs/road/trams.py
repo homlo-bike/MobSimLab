@@ -441,6 +441,8 @@ class Trams:
                     # for its speed); its distance and place mean nothing until then. It waits at the
                     # portal, so the kernel does not drive it on alone.
                     self.kernel.drive_on_street(train, 0.0, 0.0, False)
+                    if counted:
+                        o.street.portal_wait_s += step_s
                     continue
                 d = float(libsumo.vehicle.getDistance(o.vid))
             except libsumo.TraCIException:
