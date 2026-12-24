@@ -161,4 +161,10 @@ export const calendarHa = {
     "Makamashin ya haɗa da MWh {hvac} na dumama da sanyaya cikin abin hawa da MWh {switches} na dumama makunnan hanya.",
   "calrun.weatherMethod":
     "Ranakun zafi, zafi mai tsanani da ƙanƙara adadi ne da ake tsammani daga matsakaici da bazuwar kowane wata, don haka suna iya samun goma-goma. Ana kwaikwayon iyakokin zafi a sa'o'insu, makunnan da suka daskare kuma tsawon yini. Abin hawa-km, abin hawa-awa da fasinjoji ba sa canzawa a kowane yanayi.",
+  "proj.country": "Ƙasa",
+  "proj.countryFound":
+    "{code}, an samo daga taswira. Kalanda, yanayi, kuɗi da teburori suna bin ta. Rubuta wata lamba don canza ta.",
+  "proj.countryChosen": "{code}, an zaɓa a nan. Share ta ka adana don a sake samo ta daga taswira.",
+  "proj.countryNone":
+    "Ana samo ta daga abu na farko da aka zana a taswira, ko daga yankin aikin. Rubuta lamba mai harafi biyu kamar DE don saita ta.",
 } satisfies CalendarMessages;

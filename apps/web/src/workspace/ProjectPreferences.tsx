@@ -14,6 +14,7 @@ import {
 import { AreaSection } from "../features/area/AreaSection";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
+import { calendarFrom, withCalendar } from "./calendar";
 import { DELAY_PREFS, MAX_DELAY_SHARE, type PreferencesDoc, prefValue, withPref } from "./preferences";
 import { can, type Project, type ProjectsApi } from "../projects/api";
 import { ModePicker } from "../projects/ProjectDialogs";
@@ -112,11 +113,18 @@ export function ProjectPreferences({
   const [name, setName] = useState(project.name);
   const [description, setDescription] = useState(project.description);
   const [modes, setModes] = useState(project.modes);
+  // The project's country (ISO alpha-2): the calendar, weather, currency and tables follow it. Empty: found again.
+  const savedCountry = project.country?.code ?? "";
+  // Null until the planner types: a country found meanwhile shows, and is not sent back.
+  const [typedCountry, setCountryCode] = useState<string | null>(null);
+  const countryCode = typedCountry ?? savedCountry;
+  const countryChanged = countryCode.trim().toUpperCase() !== savedCountry;
   const [state, setState] = useState<"idle" | "saving" | "saved" | { error: string }>("idle");
   const dirty =
     name.trim() !== project.name ||
     description.trim() !== project.description ||
-    [...modes].sort().join() !== [...project.modes].sort().join();
+    [...modes].sort().join() !== [...project.modes].sort().join() ||
+    countryChanged;
   const save = async (e: FormEvent) => {
     e.preventDefault();
     setState("saving");
@@ -126,8 +134,14 @@ export function ProjectPreferences({
           name: name.trim(),
           description: description.trim(),
           modes,
+          ...(countryChanged ? { country: countryCode.trim().toUpperCase() || null } : {}),
         }),
       );
+      setCountryCode(null);
+      // The kept holidays were the old country's, unless Calendar and years names its own: fetched again.
+      const cal = calendarFrom(preferences);
+      if (countryChanged && !cal.country && cal.fetched && onPreferences)
+        onPreferences(withCalendar(preferences, { ...cal, fetched: undefined }));
       setState("saved");
     } catch (err) {
       setState({ error: engineErrorText(err) });
@@ -180,6 +194,28 @@ export function ProjectPreferences({
             />
             <div className={label}>{t("new.modes")}</div>
             <ModePicker value={modes} onChange={setModes} />
+            <label className={label} htmlFor="pp-country">
+              {t("proj.country")}
+            </label>
+            <div className="field max-w-[8rem]">
+              <input
+                id="pp-country"
+                maxLength={2}
+                pattern="[A-Za-z]{2}"
+                autoComplete="off"
+                placeholder={country?.toUpperCase() ?? "DE"}
+                aria-describedby="pp-country-hint"
+                value={countryCode}
+                onChange={(e) => setCountryCode(e.target.value.toUpperCase())}
+              />
+            </div>
+            <p id="pp-country-hint" className="mt-1 text-sm text-slate-500">
+              {project.country
+                ? t(project.country.source === "planner" ? "proj.countryChosen" : "proj.countryFound", {
+                    code: project.country.code,
+                  })
+                : t("proj.countryNone")}
+            </p>
           </fieldset>
           {editable ? (
             <div className="mt-5 flex items-center gap-3">

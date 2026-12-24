@@ -159,4 +159,10 @@ export const calendarTr = {
     "Enerjiye araç içi ısıtma ve klima için {hvac} MWh ve makas ısıtması için {switches} MWh dahildir.",
   "calrun.weatherMethod":
     "Sıcak, çok sıcak ve don günleri her ayın ortalaması ve yayılımından beklenen sayılardır, bu yüzden ondalıklı olabilir. Sıcaklık kısıtlamaları kendi saatlerinde, donmuş makaslar tüm gün boyunca simüle edilir. Araç-km, araç-saat ve yolcular her havada aynı kalır.",
+  "proj.country": "Ülke",
+  "proj.countryFound":
+    "{code}, haritadan bulundu. Takvim, hava, para birimi ve tablolar buna göre ayarlanır. Değiştirmek için başka bir kod yazın.",
+  "proj.countryChosen": "{code}, burada seçildi. Haritadan yeniden bulmak için alanı boşaltıp kaydedin.",
+  "proj.countryNone":
+    "Haritaya çizilen ilk öğeden veya proje alanından bulunur. Belirlemek için DE gibi iki harfli bir kod yazın.",
 } satisfies CalendarMessages;

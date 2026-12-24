@@ -161,4 +161,10 @@ export const calendarNl = {
     "De energie omvat {hvac} MWh voor verwarming en airconditioning aan boord en {switches} MWh voor wisselverwarming.",
   "calrun.weatherMethod":
     "Hete, zeer hete en vorstdagen zijn verwachte aantallen uit het gemiddelde en de spreiding van elke maand en kunnen dus decimalen hebben. Snelheidsbeperkingen wegens hitte worden over hun uren gesimuleerd, bevroren wissels over de hele dag. Voertuig-km, voertuiguren en reizigers blijven bij elk weer gelijk.",
+  "proj.country": "Land",
+  "proj.countryFound":
+    "{code}, gevonden op de kaart. Kalender, weer, valuta en tabellen volgen het. Typ een andere code om het te wijzigen.",
+  "proj.countryChosen": "{code}, hier gekozen. Maak het leeg en sla op om het weer op de kaart te vinden.",
+  "proj.countryNone":
+    "Gevonden uit het eerste wat op de kaart is getekend, of uit het projectgebied. Typ een code van twee letters, zoals DE, om het in te stellen.",
 } satisfies CalendarMessages;

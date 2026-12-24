@@ -119,6 +119,7 @@ import {
   type Selected,
   useDeviceOnline,
   useLive,
+  useProjectsFeed,
 } from "../collab/live";
 import { PeerOutlines } from "../collab/PeerOutlines";
 import { peopleOf } from "../collab/PeopleBar";
@@ -135,6 +136,7 @@ import { useCommentNotices } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
 import { ClimateKeeper } from "./ClimateKeeper";
+import { HolidaysKeeper } from "./HolidaysKeeper";
 
 /** The tour on a phone, which has no Create tab: without the stops that open Create. */
 const PHONE_TOUR = PROJECT_TOUR.filter((s) => s.tab !== "create");
@@ -288,6 +290,14 @@ export function Workspace({
     setMissing(false);
     api.get(projectId).then(setProject, () => setMissing(true));
   }, [api, projectId]);
+  // Until the project's country is known, read the project again when the server says it changed: the country
+  // is found from the first thing drawn or the area, and the calendar, tables and currency follow it.
+  useProjectsFeed(!!project && !project.country && !STATIC_VIEWER, () => {
+    api.get(projectId).then(
+      (p) => setProject((cur) => (cur?.id === p.id ? p : cur)),
+      () => undefined,
+    );
+  });
 
   // A project opens with the map on its area, or on its drawing when it has no area (Damascus bug 23).
   const areaView = useAreaZoom(
@@ -607,6 +617,7 @@ export function Workspace({
     setups,
     depotsDoc,
     areaView,
+    projectCountry: project?.country?.code ?? null,
   });
   // Street setups made before projects saved drawings were kept in this browser: move them to the project once.
   useEffect(() => {
@@ -1729,6 +1740,17 @@ export function Workspace({
                       <ImportsWatcher api={geodata} population={population} editable={editable} />
                     )}
                     {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
+                    {project && !STATIC_VIEWER && (
+                      <HolidaysKeeper
+                        country={placeCountry}
+                        preferences={preferences}
+                        onPreferences={
+                          editable && drawings.loaded
+                            ? (d: PreferencesDoc) => drawings.set("preferences", d)
+                            : undefined
+                        }
+                      />
+                    )}
                     {project && !STATIC_VIEWER && (
                       <ClimateKeeper
                         place={climateAt}

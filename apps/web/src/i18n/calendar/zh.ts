@@ -149,4 +149,8 @@ export const calendarZh = {
   "calrun.extraEnergy": "能耗包含车上供暖和空调 {hvac} MWh 以及道岔加热 {switches} MWh。",
   "calrun.weatherMethod":
     "炎热日、酷热日和霜冻日是由各月平均值和离散度得出的期望数，因此可能带小数。高温限速按其时段模拟，道岔冻结按全天模拟。车公里、车小时和乘客数在任何天气下都不变。",
+  "proj.country": "国家",
+  "proj.countryFound": "{code}，根据地图确定。日历、天气、货币和表格都以它为准。输入其他代码可更改。",
+  "proj.countryChosen": "{code}，在此选择。清空并保存即可重新根据地图确定。",
+  "proj.countryNone": "根据地图上绘制的第一个对象或项目区域确定。输入两个字母的代码（如 DE）进行设置。",
 } satisfies CalendarMessages;
