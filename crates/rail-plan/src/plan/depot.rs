@@ -70,11 +70,13 @@ impl<'a> Planner<'a> {
     }
 
     /// Purpose: whether train `v` is the kind of train line `line` runs (a train not yet given a
-    /// line is).
+    /// line is): the same train, and the same mixed fleet where a line has one.
     pub(super) fn serves(&self, v: usize, line: usize) -> bool {
-        self.vehicle_line
-            .get(&v)
-            .is_none_or(|&l| l == line || self.lines[l].train == self.lines[line].train)
+        self.vehicle_line.get(&v).is_none_or(|&l| {
+            l == line
+                || (self.lines[l].train == self.lines[line].train
+                    && self.lines[l].fleet == self.lines[line].fleet)
+        })
     }
 
     /// Purpose: a line's train on a storage track: its length and the gap to the next, m.

@@ -330,6 +330,19 @@ export interface TrainOfLine {
   id: string;
   units: number;
   vehicle: { length_m: number; top_speed_kmh: number };
+  /** Other train types of a mixed fleet; the replay does not say which type a train is. */
+  other_vehicles?: readonly { vehicle: { length_m: number; top_speed_kmh: number }; units?: number }[];
+}
+
+/** Purpose: the lengths a line's trains may have, m (one per type), and the fastest top speed of its types. */
+function trainsOf(l: TrainOfLine | undefined): { lengths: number[]; top: number | undefined } {
+  if (!l) return { lengths: [0], top: undefined };
+  const types = [{ vehicle: l.vehicle, units: l.units }, ...(l.other_vehicles ?? [])];
+  const tops = types.map((t) => t.vehicle.top_speed_kmh).filter((x) => x > 0);
+  return {
+    lengths: types.map((t) => t.vehicle.length_m * Math.max(1, t.units ?? 1)),
+    top: tops.length ? Math.max(...tops) : undefined,
+  };
 }
 
 /**
@@ -437,8 +450,8 @@ export function railReplayProblems(
 
   for (const tr of r.trains) {
     const line = lineOf.get(r.lines[tr.line]?.[0] ?? "");
-    const top = line?.vehicle.top_speed_kmh;
-    const length = line ? line.vehicle.length_m * Math.max(1, line.units) : 0;
+    const { lengths, top } = trainsOf(line);
+    const length = Math.max(...lengths);
     const seen = new Set<ProblemKind | "offTrack">();
     const once = (kind: ProblemKind, k: number, detail: string, key: ProblemKind | "offTrack" = kind) => {
       if (seen.has(key)) return;
@@ -475,7 +488,10 @@ export function railReplayProblems(
         const allowed = (Math.max(p.speed, q.speed) / 3.6) * r.frame_s * 1.2 + limits.jumpSlackM;
         const d = trackDistance(bySection, linksAt, q, p, allowed * 2 + length);
         // A train that reverses has its head at the other end: it moves by its own length.
-        if (d > allowed && !(Math.abs(d - length) <= allowed && Math.min(p.speed, q.speed) <= 5))
+        if (
+          d > allowed &&
+          !(lengths.some((len) => Math.abs(d - len) <= allowed) && Math.min(p.speed, q.speed) <= 5)
+        )
           once(
             "teleport",
             k,
@@ -487,8 +503,8 @@ export function railReplayProblems(
 
   // Trains on the same section: closer than the shorter train, or swapped order between two frames.
   const lengthOf = (tr: RailReplayLike["trains"][number]) => {
-    const l = lineOf.get(r.lines[tr.line]?.[0] ?? "");
-    return l ? l.vehicle.length_m * Math.max(1, l.units) : 0;
+    // A mixed fleet: its shortest type, so a train is not taken for running into another.
+    return Math.min(...trainsOf(lineOf.get(r.lines[tr.line]?.[0] ?? "")).lengths);
   };
   const reported = new Set<string>();
   for (let i = 0; i < r.trains.length; i++)

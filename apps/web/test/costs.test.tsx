@@ -501,6 +501,24 @@ describe("estimate", () => {
     expect(vehicles({ ...REPORT, trains: 20 }, { "mode.spare_share.metro": 0.15 }).quantity).toBe(23);
   });
 
+  it("still charges the car-km of a line whose trains all belong to other lines", () => {
+    const items = (r: LineReport) =>
+      estimate({
+        railway: railway(),
+        view: railView(),
+        reports: { M1: r },
+        streetLines: [],
+        prefs: {},
+        prices: UNIT,
+      }).items;
+    const carKm = (r: LineReport) => items(r).find((x) => x.param === "cost.opex.car_km")?.quantity;
+    // The Damascus trams shared by T1, T2 and T3 belong to T1: T2 owns none, but its trips still run its train-km.
+    const owned = carKm(REPORT);
+    expect(owned).toBeGreaterThan(0);
+    expect(carKm({ ...REPORT, fleet_trains: 0 })).toBeCloseTo(owned!);
+    expect(items({ ...REPORT, fleet_trains: 0 }).some((x) => x.category === "vehicles")).toBe(false);
+  });
+
   it("converts to the country's currency: PPP for construction, the exchange rate for vehicles", () => {
     const base = rail();
     const local = estimate({

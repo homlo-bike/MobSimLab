@@ -85,6 +85,31 @@ pub struct LineSpec {
     /// own; the other line's trips that turn short run on it, out and back.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub short: Option<Short>,
+    /// A line whose trains are of several types (a mixed fleet): each type with its own train
+    /// figures and number of trains, the main type first. `train` is then the slowest of them, so
+    /// every train keeps the timetable; after planning, each train runs with its own type's
+    /// figures ([`crate::fleet::give_types`]). Trains go from one line to another only where both
+    /// have the same train and the same fleet. Empty for a line of one type.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub fleet: Vec<FleetPart>,
+}
+
+/// One train type of a line with a mixed fleet ([`LineSpec::fleet`]).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct FleetPart {
+    /// Catalogue id of the type.
+    pub id: String,
+    /// Units coupled per train.
+    pub units: u32,
+    /// The type's own train figures (all its units).
+    pub train: TrainParams,
+    /// Trains of this type; None for the main type, which runs the rest.
+    #[serde(default)]
+    pub trains: Option<u32>,
+    /// The service line the fleet belongs to: two lines with the same types and numbers keep
+    /// their own trains, so each gets its numbers.
+    #[serde(default)]
+    pub line: String,
 }
 
 /// A short turn of a line, set on the line made for it ([`LineSpec::short`]).

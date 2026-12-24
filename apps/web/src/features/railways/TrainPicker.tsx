@@ -290,7 +290,7 @@ function problems(fit: TrainFit): (FitReason | FitNote)[] {
 }
 
 /** One line per problem of a train, with its check's icon; `only="bad"`: only what stands in its way. */
-function Problems({ t, fit, only }: { t: Translate; fit: TrainFit; only?: "bad" }) {
+export function Problems({ t, fit, only }: { t: Translate; fit: TrainFit; only?: "bad" }) {
   const items = only ? fit.reasons : problems(fit);
   return (
     <>

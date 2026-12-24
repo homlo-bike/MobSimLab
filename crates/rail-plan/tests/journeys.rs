@@ -54,6 +54,7 @@ fn shuttle(m: &Model) -> LineSpec {
         priority: 0,
         chain: None,
         short: None,
+        fleet: Vec::new(),
     }
 }
 

@@ -18,6 +18,7 @@ import { buildDrawnNetwork, drawnProblem } from "./drawn";
 import { loadWorkerEngine } from "./engine";
 import { topologyLocator } from "./place";
 import type { EngineLoader, RailReplay } from "./types";
+import { engineTrains } from "../railways/lineFleet";
 
 type LonLat = [number, number];
 
@@ -85,7 +86,9 @@ export function railHomes(
     const back = locate(sec, Math.max(0, along - 5)) ?? at;
     return { at, heading: bearing(back, ahead) };
   };
-  const lengthOf = (l: ServiceLine | undefined) => (l?.vehicle?.length_m ?? 30) * Math.max(1, l?.units ?? 1);
+  // A mixed fleet: room for its longest train.
+  const lengthOf = (l: ServiceLine | undefined) =>
+    (l ? engineTrains(l).longestM : null) ?? (l?.vehicle?.length_m ?? 30) * Math.max(1, l?.units ?? 1);
   // Occupied stretches of each section: [from, to] m.
   const busy = new Map<string, [number, number][]>();
   const out: RailHome[] = [];

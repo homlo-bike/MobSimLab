@@ -43,6 +43,10 @@ export interface VehicleBlock {
   /** Line name. */
   line: string;
   mode: string;
+  /** Units coupled on this train, where it differs by train (a rail line's mixed fleet); absent: the line's. */
+  units?: number;
+  /** Catalogue id of this train's type, where a rail plan gives it (a mixed fleet runs several). */
+  vehicleType?: string;
   runs: BlockRun[];
   /** The train belongs to another line (the one it runs most): it is in that line's fleet, not this one's. */
   shared?: boolean;
@@ -139,13 +143,35 @@ export function fleetRow(
     blocks: own,
     units: Math.max(1, Math.round(units)),
     spareShare: share,
-    // A small tolerance keeps 20 × 1.15 at 23, not 24.
-    fleet: own ? Math.ceil(own * (1 + share) - 1e-9) * Math.max(1, Math.round(units)) : 0,
+    fleet: ownedUnits(
+      blocks.filter((b) => !b.shared),
+      share,
+      Math.max(1, Math.round(units)),
+    ),
     trips,
     vehicleHours: seconds / 3600,
     serviceKm,
     emptyKm,
   };
+}
+
+/**
+ * Purpose: vehicles to own: per train type (a mixed fleet runs several), its trains plus spares rounded up, times its
+ * units coupled, as the cost tables count them.
+ */
+function ownedUnits(blocks: readonly VehicleBlock[], share: number, units: number): number {
+  const trains = new Map<string, { units: number; n: number }>();
+  for (const b of blocks) {
+    const u = b.units && b.units > 0 ? Math.round(b.units) : units;
+    const key = `${b.vehicleType ?? ""}|${u}`;
+    const t = trains.get(key) ?? { units: u, n: 0 };
+    t.n += 1;
+    trains.set(key, t);
+  }
+  let out = 0;
+  // A small tolerance keeps 20 × 1.15 at 23, not 24.
+  for (const { units: u, n } of trains.values()) out += Math.ceil(n * (1 + share) - 1e-9) * u;
+  return out;
 }
 
 /** Purpose: time a block stands at terminals between runs, s (not time in the depot). */
@@ -184,6 +210,8 @@ export function railBlocks(
           n: i + 1,
           line: lineName,
           mode,
+          ...(b.units ? { units: b.units } : {}),
+          ...(b.vehicle_type ? { vehicleType: b.vehicle_type } : {}),
           ...(shared ? { shared } : {}),
           runs: b.runs.map((r) => {
             const other = r.kind === "service" ? r.line !== lineId : shared;

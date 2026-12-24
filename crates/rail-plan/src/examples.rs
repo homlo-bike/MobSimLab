@@ -61,5 +61,6 @@ pub fn metro_m1() -> LineSpec {
         priority: 0,
         chain: None,
         short: None,
+        fleet: Vec::new(),
     }
 }

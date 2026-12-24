@@ -8,8 +8,16 @@
 import { cannotRunNotes } from "../railways/cannotRun";
 import { tNow } from "../../i18n/i18n";
 import { distanceM } from "../../map/geo";
-import { lineMode, engineLines, trainById } from "../railways/serviceLines";
-import type { Network, RailEngine, RailView, SectionTrains, ServiceLine } from "../railways/types";
+import { weightedMean } from "../railways/lineFleet";
+import { fleetCounts, fleetTrains, lineMode, engineLines } from "../railways/serviceLines";
+import type {
+  LineReport,
+  Network,
+  RailEngine,
+  RailView,
+  SectionTrains,
+  ServiceLine,
+} from "../railways/types";
 import { lineEnergy, roadLine } from "../road-sim/scenario";
 import type { RoadLine } from "../road-sim/types";
 import type { SavedStreetLine } from "../street-lines/saved";
@@ -288,6 +296,7 @@ export function timetabledRailSources(
   view: RailView,
   sectionTrains: readonly SectionTrains[],
   topology: { sections?: TopologySection[] } | null,
+  reports?: readonly LineReport[],
 ): NoiseLine[] {
   const sections = new Map((topology?.sections ?? []).map((s) => [s.id, s]));
   const lines = new Map<string, ServiceLine>((doc.lines ?? []).map((l) => [l.id, l]));
@@ -315,8 +324,15 @@ export function timetabledRailSources(
     const t = tracks.get(track);
     const l = lines.get(line);
     if (!src || !t || !l) continue;
-    const train = trainById(l.vehicle);
-    const length = (train?.length_m ?? view.train_length_m ?? 100) * Math.max(1, Math.round(l.units));
+    // A mixed fleet: the trains' mean length over the trains of each type (the source counts metres of train).
+    const r = reports?.find((x) => x.id === l.id);
+    const types = r ? fleetCounts(l, r) : fleetTrains(l).map((f, i) => ({ ...f, count: i === 0 ? 1 : 0 }));
+    const length =
+      weightedMean(
+        types,
+        types.map((f) => f.count),
+        (f) => f.train.length_m * f.units,
+      ) ?? (view.train_length_m ?? 100) * Math.max(1, Math.round(l.units));
     for (const [i, s] of trackStretches(parts).entries()) {
       const points = cutPolyline(src.points, s.from_m, s.to_m, t.length_m);
       if (points.length < 2) continue;
@@ -360,6 +376,7 @@ export function publishedRailSources(
       view,
       pub.section_trains ?? [],
       engine.topology() as { sections?: TopologySection[] } | null,
+      pub.lines,
     );
     if (lines.length) return { lines, notes: [] };
     // Lines published without trips say why (a train that stalls on a gradient too steep for it).

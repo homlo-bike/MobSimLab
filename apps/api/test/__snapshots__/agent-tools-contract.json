@@ -3374,6 +3374,30 @@
             "minimum": 1,
             "maximum": 8
           },
+          "other_vehicles": {
+            "description": "a mixed fleet: other train types the line runs besides vehicle, each with its number of trains (vehicle runs the rest of the trains the timetable needs); every trip is timed on the slowest type, each train keeps one type all day and runs with its own figures; [] makes the line one type again",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vehicle": { "type": "string", "maxLength": 100, "description": "catalogue train id" },
+                "units": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8,
+                  "description": "units coupled per train"
+                },
+                "trains": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 500,
+                  "description": "trains of this type the line runs"
+                }
+              },
+              "required": ["vehicle", "units", "trains"]
+            }
+          },
           "first_min": {
             "description": "first departure, minutes after midnight",
             "type": "integer",
@@ -3539,6 +3563,30 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 8
+          },
+          "other_vehicles": {
+            "description": "a mixed fleet: other train types the line runs besides vehicle, each with its number of trains (vehicle runs the rest of the trains the timetable needs); every trip is timed on the slowest type, each train keeps one type all day and runs with its own figures; [] makes the line one type again",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vehicle": { "type": "string", "maxLength": 100, "description": "catalogue train id" },
+                "units": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8,
+                  "description": "units coupled per train"
+                },
+                "trains": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 500,
+                  "description": "trains of this type the line runs"
+                }
+              },
+              "required": ["vehicle", "units", "trains"]
+            }
           },
           "first_min": {
             "description": "first departure, minutes after midnight",
