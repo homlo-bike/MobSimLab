@@ -333,3 +333,9 @@ export async function dayPublications(
     engine.dispose();
   }
 }
+
+/** Reads the street tiles the street line tool loads, from the API (`GET /api/street-network/tiles`). */
+export interface StreetTileApi {
+  /** OSM XML of tile x/y at zoom 14; the main roads only where the project holds the tile at main roads. */
+  streetTile(x: number, y: number): Promise<string>;
+}
