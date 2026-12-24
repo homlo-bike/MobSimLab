@@ -82,7 +82,7 @@ def test_a_tram_enters_the_street_no_faster_than_the_lane_and_its_top_speed_allo
             added.update(kw)
 
         def getMaxSpeed(self, lane: str) -> float:  # noqa: N802
-            return 13.89
+            return 13.896  # written rounded down: rounded up it is above the limit
 
     # Damascus: a 7 m stretch in the kernel is 27 m on the street, so the kernel's 14 m/s became 53 m/s;
     # SUMO refused the departure and stopped the whole run.
@@ -108,7 +108,8 @@ def test_a_tram_sumo_has_not_let_in_yet_is_left_alone() -> None:
             return 10.0
 
         def street_trains(self) -> str:
-            return "[]"
+            view = {"train": 1, "stretch": 0, "end": 0, "out": True, "speed_mps": 0.0, "head_m": 0.0}
+            return json.dumps([{**view, "authority_m": 50.0, "max_speed_mps": 3.0, "length_train_m": 30.0}])
 
         def street_events(self) -> str:
             return "[]"

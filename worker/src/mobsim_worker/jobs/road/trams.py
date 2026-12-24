@@ -499,6 +499,8 @@ class Trams:
             cap = math.sqrt(2.0 * BRAKE_MPS2 * max(0.0, room))
             top = float(x["max_speed_mps"]) * mine.ratio
             try:
+                if not libsumo.vehicle.getRoadID(mine.vid):
+                    continue  # Not in yet: a lower top speed now would put its departure speed above it.
                 libsumo.vehicle.setMaxSpeed(mine.vid, max(0.1, top))
                 libsumo.vehicle.setSpeed(mine.vid, cap if cap < top else -1.0)
             except libsumo.TraCIException:
@@ -623,7 +625,8 @@ class Trams:
             # can be several times longer on the street than in the kernel, and its speed with it.
             lane_max = libsumo.lane.getMaxSpeed(f"{path.edges[k]}_{path.lanes[k]}")
             top = float(view.get("max_speed_mps", view["speed_mps"])) * ratio
-            speed = max(0.0, min(float(view["speed_mps"]) * ratio, top, lane_max))
+            # Rounded down: written with two decimals, a speed rounded up is above the top speed again.
+            speed = math.floor(max(0.0, min(float(view["speed_mps"]) * ratio, top, lane_max)) * 100.0) / 100.0
             libsumo.route.add(route, path.edges[k:])
             libsumo.vehicle.add(
                 vid,
