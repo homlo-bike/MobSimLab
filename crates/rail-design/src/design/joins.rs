@@ -16,7 +16,7 @@ pub fn merge_at(net: &Network, track: u32, end: u8) -> Option<&crate::model::Swi
 }
 
 /// Two free ends this close meet, m: a drawing tolerance (a split leaves both ends on one point).
-pub const ENDS_MEET_M: f64 = 0.5;
+pub(crate) const ENDS_MEET_M: f64 = 0.5;
 
 /// Purpose: the first or last sample of a line.
 pub(super) fn end_sample(line: &[Sample], start: bool) -> Option<Sample> {
@@ -106,7 +106,7 @@ pub fn line_end_met(dz: &Design, id: u32, end: u8, at: P2) -> bool {
 }
 
 /// How near a system changeover point a join of two railway systems must be to be marked by it, m.
-pub const CHANGEOVER_M: f64 = 25.0;
+pub(crate) const CHANGEOVER_M: f64 = 25.0;
 
 /// What a track joins at a join of two railway systems.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -138,7 +138,7 @@ pub struct SystemJoin {
 /// an end at a station or switch of another mode, or a free end on the free end of a track of
 /// another mode (one join for the pair, on the track with the higher id).
 /// Inputs: the built design, and the track being drawn (its free ends join nothing yet).
-pub fn system_joins(dz: &Design, draft: Option<u32>) -> Vec<SystemJoin> {
+pub(crate) fn system_joins(dz: &Design, draft: Option<u32>) -> Vec<SystemJoin> {
     let net = &dz.network;
     let mut out = Vec::new();
     let mut free: Vec<(u32, RailMode, P2)> = Vec::new();
@@ -156,10 +156,7 @@ pub fn system_joins(dz: &Design, draft: Option<u32>) -> Vec<SystemJoin> {
             };
             let (other, what) = match a {
                 Anchor::Station { station, .. } => (
-                    net.stations
-                        .iter()
-                        .find(|s| s.id == *station)
-                        .map(|s| dz.station_mode(s)),
+                    net.station(*station).map(|s| dz.station_mode(s)),
                     JoinWhat::Station,
                 ),
                 Anchor::Switch { switch, .. } => (
@@ -203,7 +200,7 @@ pub fn system_joins(dz: &Design, draft: Option<u32>) -> Vec<SystemJoin> {
 
 /// Purpose: the system changeover point that marks a join of two railway systems at `p`, if any
 /// (the nearest one within [`CHANGEOVER_M`]).
-pub fn changeover_at(net: &Network, p: P2) -> Option<&crate::model::Changeover> {
+pub(crate) fn changeover_at(net: &Network, p: P2) -> Option<&crate::model::Changeover> {
     net.changeovers
         .iter()
         .map(|c| (c, P2::new(c.x, c.y).dist(p)))
@@ -253,7 +250,7 @@ fn met_end(dz: &Design, id: u32, e: u8) -> Option<(u32, u8)> {
 
 /// Rail tops fixed by imported design profiles may differ by this much where two tracks join, m:
 /// rounding of the given heights. A larger step cannot be run over.
-pub const JOIN_HEIGHT_TOLERANCE_M: f64 = 0.1;
+pub(crate) const JOIN_HEIGHT_TOLERANCE_M: f64 = 0.1;
 
 /// Purpose: the level at the start (`end` 0) or end (1) of a track; on a ramp running into that
 /// end, the level the ramp reaches there.

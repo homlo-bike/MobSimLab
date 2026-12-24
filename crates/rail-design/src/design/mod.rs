@@ -13,10 +13,8 @@ use std::collections::BTreeMap;
 
 mod joins;
 
-pub use joins::{
-    changeover_at, changeover_modes, ends_met, line_end_met, merge_at, system_joins, JoinWhat,
-    SystemJoin, CHANGEOVER_M, ENDS_MEET_M, JOIN_HEIGHT_TOLERANCE_M,
-};
+pub(crate) use joins::{changeover_at, system_joins, ENDS_MEET_M};
+pub use joins::{changeover_modes, ends_met, line_end_met, merge_at, JoinWhat, SystemJoin};
 use joins::{end_sample, join_levels};
 
 /// How two tracks cross.
