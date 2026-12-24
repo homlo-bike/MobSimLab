@@ -309,7 +309,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   async onApplicationBootstrap(): Promise<void> {
     // Imports on the queue outlive an API restart; the jobs process settles the ones it lost (`workQueue`).
     if (this.jobs?.queued) return;
-    void this.pruneDownloads();
+    // Before any import starts: a removal must not overlap a download and its cut.
+    await this.pruneDownloads();
     try {
       await sql`UPDATE geo.import SET status = 'failed', finished_at = now(),
                 error = 'The server restarted during the import. Start it again.'
@@ -787,7 +788,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     const jobs = this.jobs;
     if (!jobs?.queued) throw new Error("map data imports are not on the queue (MOBSIMLAB_JOBS=queue)");
     await this.failLost(jobs);
-    void this.pruneDownloads();
+    // Before the queues are worked: a removal must not overlap a download and its cut.
+    await this.pruneDownloads();
     this.sweep = setInterval(
       () =>
         void this.failLost(jobs).catch((e: unknown) =>
@@ -1120,10 +1122,12 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
       for (const f of await readdir(dir).catch(() => [] as string[]))
         if (f.startsWith("area-") && f !== `area-${run.id}.osm.pbf`) await rm(join(dir, f), { force: true });
     } finally {
-      await rm(work, { recursive: true, force: true });
-      if (held.length) {
-        for (const f of held) this.geofabrik.release(f);
-        await this.pruneDownloads();
+      // Given back first, so a failing clean-up of the work folder cannot keep them busy until a restart.
+      for (const f of held) this.geofabrik.release(f);
+      try {
+        await rm(work, { recursive: true, force: true });
+      } finally {
+        if (held.length) await this.pruneDownloads();
       }
     }
   }
