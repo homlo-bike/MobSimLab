@@ -2,7 +2,7 @@
  * The other train types of a service line (a mixed fleet), under its train in the line's settings: each with its
  * units coupled and its number of trains. The line's own train runs the rest of the trains its timetable needs.
  */
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { fmtM } from "./modes";
 import { accessRules } from "./platformAccess";
@@ -68,7 +68,17 @@ export function OtherTrains({
       ...x,
       other_vehicles: (x.other_vehicles ?? []).map((o, k) => (k === i ? { ...o, ...patch } : o)),
     }));
-  const remove = (i: number) =>
+  // A key per row that stays with it while its type changes (a select changed by arrow keys keeps its focus) and
+  // leaves with it when it is removed (the next row keeps its own typed numbers).
+  const keys = useRef<number[]>([]);
+  const nextKey = useRef(0);
+  while (keys.current.length < others.length) keys.current.push(nextKey.current++);
+  keys.current.length = others.length;
+  const remove = (i: number) => {
+    keys.current.splice(i, 1);
+    removeRow(i);
+  };
+  const removeRow = (i: number) =>
     set((x) => {
       const rest = (x.other_vehicles ?? []).filter((_, k) => k !== i);
       const out: ServiceLine = { ...x, other_vehicles: rest };
@@ -106,9 +116,8 @@ export function OtherTrains({
           const running = inService(i);
           const misfit = misfits.get(o.vehicle);
           return (
-            // Keyed by type and place: removing a row above does not hand its typed numbers to the next.
             <li
-              key={`${o.vehicle}:${i}`}
+              key={keys.current[i]}
               role="group"
               aria-label={name}
               className="space-y-1 rounded border border-slate-200 p-1.5"
