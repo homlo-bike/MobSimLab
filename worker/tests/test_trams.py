@@ -63,6 +63,40 @@ def test_a_matched_way_with_a_gap_between_its_edges_is_not_a_path() -> None:
     assert not trams.joined([edge("a", "b"), edge("x", "y")])
 
 
+def test_a_tram_enters_the_street_no_faster_than_the_lane_and_its_top_speed_allow() -> None:
+    added: dict[str, Any] = {}
+
+    class Libsumo:
+        TraCIException = RuntimeError
+
+        def __init__(self) -> None:
+            self.vehicletype = self.route = self.vehicle = self.lane = self
+
+        def copy(self, *a: Any) -> None: ...
+        def setVehicleClass(self, *a: Any) -> None: ...  # noqa: N802 (libsumo's names)
+        def setLength(self, *a: Any) -> None: ...  # noqa: N802
+        def setAccel(self, *a: Any) -> None: ...  # noqa: N802
+        def setDecel(self, *a: Any) -> None: ...  # noqa: N802
+        def setMinGap(self, *a: Any) -> None: ...  # noqa: N802
+        def add(self, vid: str, *a: Any, **kw: Any) -> None:
+            added.update(kw)
+
+        def getMaxSpeed(self, lane: str) -> float:  # noqa: N802
+            return 13.89
+
+    # Damascus: a 7 m stretch in the kernel is 27 m on the street, so the kernel's 14 m/s became 53 m/s;
+    # SUMO refused the departure and stopped the whole run.
+    path = StreetPath(edges=["e"], from_pos=0.0, to_pos=27.0, lengths=[100.0], lanes=[0])
+    st = trams.Street(index=0, id="s", line=0, way=0, running="mixed", line_lonlat=[], paths={0: path})
+    t = trams.Trams(kernel=None, streets=[st], begin=0.0)
+    view = {"length_m": 7.0, "length_train_m": 30.0, "head_m": 0.0, "speed_mps": 14.0, "max_speed_mps": 20.0}
+    t._insert(Libsumo(), 1, st, path, view)
+    assert float(added["departSpeed"]) == 13.89
+    view = {**view, "speed_mps": 3.0, "max_speed_mps": 2.5}
+    t._insert(Libsumo(), 2, st, path, view)
+    assert float(added["departSpeed"]) == pytest.approx(2.5 * 27 / 7, abs=0.01)
+
+
 def test_a_portal_is_free_only_with_room_on_the_tram_s_lane() -> None:
     class Libsumo:
         TraCIException = RuntimeError

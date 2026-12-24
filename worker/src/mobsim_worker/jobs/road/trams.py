@@ -614,6 +614,12 @@ class Trams:
         vid = f"{PREFIX}{train}:{self._n}"
         route = f"{vid}:route"
         try:
+            # No faster than the street allows or than the tram may go here (its top speed is set to that
+            # once it is in): SUMO refuses a departure above either and stops the whole run. A short stretch
+            # can be several times longer on the street than in the kernel, and its speed with it.
+            lane_max = libsumo.lane.getMaxSpeed(f"{path.edges[k]}_{path.lanes[k]}")
+            top = float(view.get("max_speed_mps", view["speed_mps"])) * ratio
+            speed = max(0.0, min(float(view["speed_mps"]) * ratio, top, lane_max))
             libsumo.route.add(route, path.edges[k:])
             libsumo.vehicle.add(
                 vid,
@@ -622,7 +628,7 @@ class Trams:
                 depart="now",
                 departLane=str(path.lanes[k]),
                 departPos=f"{pos:.2f}",
-                departSpeed=f"{max(0.0, float(view['speed_mps']) * ratio):.2f}",
+                departSpeed=f"{speed:.2f}",
                 arrivalPos=f"{path.to_pos:.2f}",
             )
             head = float(view["head_m"])
