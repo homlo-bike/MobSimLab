@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32000 3600">
+<title>Alstom Citadis 302 (Metro Ligero (Madrid), 5 modules)</title>
+<defs>
+<clipPath id="alstom_citadis-302-metro-ligero-madrid-c1"><path d="M6955,3395 L420,3395 C60,3355 0,2950 20,2550 C60,2100 430,950 900,450 Q1150,270 1500,300 L2000,320 L6955,320 Z"/></clipPath>
+<clipPath id="alstom_citadis-302-metro-ligero-madrid-c2"><path d="M7335,3395 L13520,3395 L13520,320 L7335,320 Z"/></clipPath>
+<clipPath id="alstom_citadis-302-metro-ligero-madrid-c3"><path d="M18480,3395 L24665,3395 L24665,320 L18480,320 Z"/></clipPath>
+<clipPath id="alstom_citadis-302-metro-ligero-madrid-c4"><path d="M13900,3395 L18100,3395 L18100,320 L13900,320 Z"/></clipPath>
+<clipPath id="alstom_citadis-302-metro-ligero-madrid-c5"><path d="M25045,3395 L31580,3395 C31940,3355 32000,2950 31980,2550 C31940,2100 31570,950 31100,450 Q30850,270 30500,300 L30000,320 L25045,320 Z"/></clipPath>
+</defs>
+<rect x="3609" y="3040" width="2500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="4059" cy="3305" r="295" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="4059" cy="3305" r="110" fill="#8a8a8a"/>
+<circle cx="5659" cy="3305" r="295" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5659" cy="3305" r="110" fill="#8a8a8a"/>
+<rect x="14750" y="3040" width="2500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="15200" cy="3305" r="295" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="15200" cy="3305" r="110" fill="#8a8a8a"/>
+<circle cx="16800" cy="3305" r="295" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="16800" cy="3305" r="110" fill="#8a8a8a"/>
+<rect x="25891" y="3040" width="2500" height="330" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="26341" cy="3305" r="295" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="26341" cy="3305" r="110" fill="#8a8a8a"/>
+<circle cx="27941" cy="3305" r="295" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="27941" cy="3305" r="110" fill="#8a8a8a"/>
+<rect x="6955" y="360" width="380" height="2990" fill="#444444"/>
+<line x1="7018" x2="7018" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="7082" x2="7082" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="7145" x2="7145" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="7208" x2="7208" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="7272" x2="7272" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<rect x="13520" y="360" width="380" height="2990" fill="#444444"/>
+<line x1="13583" x2="13583" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="13647" x2="13647" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="13710" x2="13710" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="13773" x2="13773" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="13837" x2="13837" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<rect x="18100" y="360" width="380" height="2990" fill="#444444"/>
+<line x1="18163" x2="18163" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="18227" x2="18227" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="18290" x2="18290" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="18353" x2="18353" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="18417" x2="18417" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<rect x="24665" y="360" width="380" height="2990" fill="#444444"/>
+<line x1="24728" x2="24728" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="24792" x2="24792" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="24855" x2="24855" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="24918" x2="24918" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<line x1="24982" x2="24982" y1="360" y2="3350" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#alstom_citadis-302-metro-ligero-madrid-c1)">
+<rect x="-50" y="120" width="7055" height="3480" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="3065" width="7055" height="330" fill="#5b6670"/>
+<rect x="3150" y="900" width="1850" height="1450" rx="70" fill="#1f2a36"/>
+<rect x="5100" y="900" width="1700" height="1450" rx="70" fill="#1f2a36"/>
+<path d="M-50,2450 C250,1900 520,900 980,480 L1900,480 L1900,2450 Z" fill="#1f2a36"/>
+</g>
+<path d="M6955,3395 L420,3395 C60,3355 0,2950 20,2550 C60,2100 430,950 900,450 Q1150,270 1500,300 L2000,320 L6955,320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="2025" y="900" width="850" height="2450" fill="#3a4656"/>
+<rect x="2065" y="940" width="770" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="1985" y="3230" width="930" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_citadis-302-metro-ligero-madrid-c2)">
+<rect x="7285" y="120" width="6285" height="3480" class="line-colour" fill="#e8eaed"/>
+<rect x="7285" y="3065" width="6285" height="330" fill="#5b6670"/>
+<rect x="9295" y="900" width="2265" height="1450" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M7335,3395 L13520,3395 L13520,320 L7335,320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="7845" y="900" width="1300" height="2450" fill="#3a4656"/>
+<rect x="7885" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="8515" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="8495" x2="8495" y1="900" y2="3350" stroke="#111111" stroke-width="25"/>
+<rect x="7805" y="3230" width="1380" height="40" fill="#e8b400"/>
+<rect x="11710" y="900" width="1300" height="2450" fill="#3a4656"/>
+<rect x="11750" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="12380" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="12360" x2="12360" y1="900" y2="3350" stroke="#111111" stroke-width="25"/>
+<rect x="11670" y="3230" width="1380" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_citadis-302-metro-ligero-madrid-c3)">
+<rect x="18430" y="120" width="6285" height="3480" class="line-colour" fill="#e8eaed"/>
+<rect x="18430" y="3065" width="6285" height="330" fill="#5b6670"/>
+<rect x="20440" y="900" width="2265" height="1450" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M18480,3395 L24665,3395 L24665,320 L18480,320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="18990" y="900" width="1300" height="2450" fill="#3a4656"/>
+<rect x="19030" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="19660" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="19640" x2="19640" y1="900" y2="3350" stroke="#111111" stroke-width="25"/>
+<rect x="18950" y="3230" width="1380" height="40" fill="#e8b400"/>
+<rect x="22855" y="900" width="1300" height="2450" fill="#3a4656"/>
+<rect x="22895" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="23525" y="940" width="590" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="23505" x2="23505" y1="900" y2="3350" stroke="#111111" stroke-width="25"/>
+<rect x="22815" y="3230" width="1380" height="40" fill="#e8b400"/>
+<g clip-path="url(#alstom_citadis-302-metro-ligero-madrid-c4)">
+<rect x="13850" y="120" width="4300" height="3480" class="line-colour" fill="#e8eaed"/>
+<rect x="13850" y="3065" width="4300" height="330" fill="#5b6670"/>
+<rect x="14050" y="900" width="1890" height="1450" rx="70" fill="#1f2a36"/>
+<rect x="16060" y="900" width="1890" height="1450" rx="70" fill="#1f2a36"/>
+</g>
+<path d="M13900,3395 L18100,3395 L18100,320 L13900,320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<g clip-path="url(#alstom_citadis-302-metro-ligero-madrid-c5)">
+<rect x="24995" y="120" width="7055" height="3480" class="line-colour" fill="#e8eaed"/>
+<rect x="24995" y="3065" width="7055" height="330" fill="#5b6670"/>
+<rect x="25200" y="900" width="1700" height="1450" rx="70" fill="#1f2a36"/>
+<rect x="27000" y="900" width="1850" height="1450" rx="70" fill="#1f2a36"/>
+<path d="M32050,2450 C31750,1900 31480,900 31020,480 L30100,480 L30100,2450 Z" fill="#1f2a36"/>
+</g>
+<path d="M25045,3395 L31580,3395 C31940,3355 32000,2950 31980,2550 C31940,2100 31570,950 31100,450 Q30850,270 30500,300 L30000,320 L25045,320 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="29125" y="900" width="850" height="2450" fill="#3a4656"/>
+<rect x="29165" y="940" width="770" height="2370" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29085" y="3230" width="930" height="40" fill="#e8b400"/>
+<rect x="2200" y="253" width="4500" height="67" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="8600" y="253" width="3700" height="67" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="19700" y="253" width="3700" height="67" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="25300" y="253" width="4500" height="67" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="15300" y="160" width="1400" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M15500,160 L16450,100 L15850,70" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="15250" y="40" width="1050" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+</svg>

@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110000 3800">
+<title>CAF Serie 8000 (Metro de Madrid, 6-car M+R+S+S+R+M (wide-profile lines))</title>
+<defs>
+<clipPath id="caf_metro-madrid-8000-6-car-c0"><path d="M18650,2980 L500,2980 Q0,2980 0,2580 L150,2200 C700,1200 1500,250 2600,250 L18650,250 Z"/></clipPath>
+<clipPath id="caf_metro-madrid-8000-6-car-c1"><path d="M18950,2980 L36750,2980 L36750,250 L18950,250 Z"/></clipPath>
+<clipPath id="caf_metro-madrid-8000-6-car-c2"><path d="M37050,2980 L54850,2980 L54850,250 L37050,250 Z"/></clipPath>
+<clipPath id="caf_metro-madrid-8000-6-car-c3"><path d="M55150,2980 L72950,2980 L72950,250 L55150,250 Z"/></clipPath>
+<clipPath id="caf_metro-madrid-8000-6-car-c4"><path d="M73250,2980 L91050,2980 L91050,250 L73250,250 Z"/></clipPath>
+<clipPath id="caf_metro-madrid-8000-6-car-c5"><path d="M91350,2980 L109500,2980 Q110000,2980 110000,2580 L109850,2200 C109300,1200 108500,250 107400,250 L91350,250 Z"/></clipPath>
+</defs>
+<rect x="2600" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="3050" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="3050" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="5150" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="5150" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="14100" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="14550" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="14550" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="16650" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="16650" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="20450" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="20900" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="20900" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="23000" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="23000" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="32250" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="32700" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="32700" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="34800" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="34800" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="38550" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="39000" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="39000" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="41100" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="41100" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="50350" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="50800" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="50800" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="52900" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="52900" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="56650" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="57100" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="57100" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="59200" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="59200" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="68450" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="68900" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="68900" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="71000" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="71000" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="74750" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="75200" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="75200" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="77300" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="77300" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="86550" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="87000" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="87000" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="89100" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="89100" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="104400" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="104850" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="104850" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="106950" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="106950" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="92900" y="2780" width="3000" height="500" rx="120" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="25"/>
+<circle cx="93350" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="93350" cy="3370" r="160" fill="#8a8a8a"/>
+<circle cx="95450" cy="3370" r="430" fill="#1b1b1b" stroke="#8a8a8a" stroke-width="30"/><circle cx="95450" cy="3370" r="160" fill="#8a8a8a"/>
+<rect x="18400" y="310" width="800" height="2610" fill="#444444"/>
+<line x1="18600" x2="18600" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="18800" x2="18800" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="19000" x2="19000" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<rect x="36500" y="310" width="800" height="2610" fill="#444444"/>
+<line x1="36700" x2="36700" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="36900" x2="36900" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="37100" x2="37100" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<rect x="54600" y="310" width="800" height="2610" fill="#444444"/>
+<line x1="54800" x2="54800" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="55000" x2="55000" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="55200" x2="55200" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<rect x="72700" y="310" width="800" height="2610" fill="#444444"/>
+<line x1="72900" x2="72900" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="73100" x2="73100" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="73300" x2="73300" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<rect x="90800" y="310" width="800" height="2610" fill="#444444"/>
+<line x1="91000" x2="91000" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="91200" x2="91200" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<line x1="91400" x2="91400" y1="310" y2="2920" stroke="#222222" stroke-width="18"/>
+<g clip-path="url(#caf_metro-madrid-8000-6-car-c0)">
+<rect x="-50" y="200" width="18750" height="3600" class="line-colour" fill="#e8eaed"/>
+<rect x="-50" y="2460" width="18750" height="300" fill="#5b6670"/>
+<rect x="4900" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="8800" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="12700" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="16600" y="950" width="1700" height="1050" rx="60" fill="#1f2a36"/>
+<path d="M250,2050 C800,1150 1450,500 2300,470 L2300,2050 Z" fill="#1f2a36"/>
+</g>
+<path d="M18650,2980 L500,2980 Q0,2980 0,2580 L150,2200 C700,1200 1500,250 2600,250 L18650,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="3450" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="3490" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="4120" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="4100" x2="4100" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="3410" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="7350" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="7390" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="8020" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="8000" x2="8000" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="7310" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="11250" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="11290" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="11920" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="11900" x2="11900" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="11210" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="15150" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="15190" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="15820" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="15800" x2="15800" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="15110" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="2400" y="770" width="650" height="1900" fill="#3a4656"/>
+<rect x="2440" y="810" width="570" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<g clip-path="url(#caf_metro-madrid-8000-6-car-c1)">
+<rect x="18900" y="200" width="17900" height="3600" class="line-colour" fill="#e8eaed"/>
+<rect x="18900" y="2460" width="17900" height="300" fill="#5b6670"/>
+<rect x="22765" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="26700" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="30635" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="19250" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="34550" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+</g>
+<path d="M18950,2980 L36750,2980 L36750,250 L18950,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="21300" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="21340" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="21970" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="21950" x2="21950" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="21260" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="25230" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="25270" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="25900" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="25880" x2="25880" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="25190" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="29170" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="29210" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="29840" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="29820" x2="29820" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="29130" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="33100" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="33140" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="33770" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="33750" x2="33750" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="33060" y="2650" width="1380" height="40" fill="#e8b400"/>
+<g clip-path="url(#caf_metro-madrid-8000-6-car-c2)">
+<rect x="37000" y="200" width="17900" height="3600" class="line-colour" fill="#e8eaed"/>
+<rect x="37000" y="2460" width="17900" height="300" fill="#5b6670"/>
+<rect x="40865" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="44800" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="48735" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="37350" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="52650" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+</g>
+<path d="M37050,2980 L54850,2980 L54850,250 L37050,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="39400" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="39440" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="40070" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="40050" x2="40050" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="39360" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="43330" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="43370" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="44000" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="43980" x2="43980" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="43290" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="47270" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="47310" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="47940" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="47920" x2="47920" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="47230" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="51200" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="51240" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="51870" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="51850" x2="51850" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="51160" y="2650" width="1380" height="40" fill="#e8b400"/>
+<g clip-path="url(#caf_metro-madrid-8000-6-car-c3)">
+<rect x="55100" y="200" width="17900" height="3600" class="line-colour" fill="#e8eaed"/>
+<rect x="55100" y="2460" width="17900" height="300" fill="#5b6670"/>
+<rect x="58965" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="62900" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="66835" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="55450" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="70750" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+</g>
+<path d="M55150,2980 L72950,2980 L72950,250 L55150,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="57500" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="57540" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="58170" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="58150" x2="58150" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="57460" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="61430" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="61470" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="62100" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="62080" x2="62080" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="61390" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="65370" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="65410" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="66040" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="66020" x2="66020" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="65330" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="69300" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="69340" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="69970" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="69950" x2="69950" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="69260" y="2650" width="1380" height="40" fill="#e8b400"/>
+<g clip-path="url(#caf_metro-madrid-8000-6-car-c4)">
+<rect x="73200" y="200" width="17900" height="3600" class="line-colour" fill="#e8eaed"/>
+<rect x="73200" y="2460" width="17900" height="300" fill="#5b6670"/>
+<rect x="77065" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="81000" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="84935" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="73550" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="88850" y="950" width="1900" height="1050" rx="60" fill="#1f2a36"/>
+</g>
+<path d="M73250,2980 L91050,2980 L91050,250 L73250,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="75600" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="75640" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="76270" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="76250" x2="76250" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="75560" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="79530" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="79570" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="80200" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="80180" x2="80180" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="79490" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="83470" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="83510" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="84140" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="84120" x2="84120" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="83430" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="87400" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="87440" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="88070" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="88050" x2="88050" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="87360" y="2650" width="1380" height="40" fill="#e8b400"/>
+<g clip-path="url(#caf_metro-madrid-8000-6-car-c5)">
+<rect x="91300" y="200" width="18750" height="3600" class="line-colour" fill="#e8eaed"/>
+<rect x="91300" y="2460" width="18750" height="300" fill="#5b6670"/>
+<rect x="95000" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="98900" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="102800" y="950" width="2300" height="1050" rx="60" fill="#1f2a36"/>
+<rect x="91700" y="950" width="1700" height="1050" rx="60" fill="#1f2a36"/>
+<path d="M109750,2050 C109200,1150 108550,500 107700,470 L107700,2050 Z" fill="#1f2a36"/>
+</g>
+<path d="M91350,2980 L109500,2980 Q110000,2980 110000,2580 L109850,2200 C109300,1200 108500,250 107400,250 L91350,250 Z" fill="none" stroke="#1f2933" stroke-width="30"/>
+<rect x="93550" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="93590" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="94220" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="94200" x2="94200" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="93510" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="97450" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="97490" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="98120" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="98100" x2="98100" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="97410" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="101350" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="101390" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="102020" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="102000" x2="102000" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="101310" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="105250" y="720" width="1300" height="1950" fill="#3a4656"/>
+<rect x="105290" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="105920" y="760" width="590" height="1870" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<line x1="105900" x2="105900" y1="720" y2="2670" stroke="#111111" stroke-width="25"/>
+<rect x="105210" y="2650" width="1380" height="40" fill="#e8b400"/>
+<rect x="106950" y="770" width="650" height="1900" fill="#3a4656"/>
+<rect x="106990" y="810" width="570" height="1820" fill="none" stroke="#cfd4d9" stroke-width="40"/>
+<rect x="14450" y="150" width="1400" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M14650,150 L15600,120 L14950,60" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="14400" y="20" width="1050" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<rect x="94150" y="150" width="1400" height="100" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+<path d="M94350,150 L95300,120 L94650,60" stroke="#222222" stroke-width="50" fill="none"/>
+<rect x="94100" y="20" width="1050" height="50" fill="#9aa0a6" stroke="#222222" stroke-width="50"/>
+</svg>

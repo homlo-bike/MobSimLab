@@ -1,0 +1,80 @@
+{
+  "id": "alstom-tgv-euroduplex-sncf",
+  "mode": "high_speed_rail",
+  "category": "high_speed_train",
+  "name": "TGV Euroduplex (2N2)",
+  "variant": "SNCF InOui, 556-seat layout (2 power cars + 8 double-deck trailers)",
+  "family": "Alstom TGV Duplex",
+  "producer": "Alstom",
+  "manufacturerCountry": "France",
+  "yearIntroduced": 2011,
+  "dimensions": {
+    "lengthM": 200.19,
+    "widthM": 2.904,
+    "heightM": 4.318
+  },
+  "consist": {
+    "cars": 10
+  },
+  "capacity": {
+    "seated": 556
+  },
+  "performance": {
+    "maxSpeedKmh": 320,
+    "tractionPowerKw": 9280
+  },
+  "energy": {
+    "supply": "overhead_wire",
+    "supplySystems": [
+      "ac_25k_50",
+      "dc_1500",
+      "ac_15k_16_7"
+    ]
+  },
+  "infrastructure": {
+    "gaugeMm": 1435
+  },
+  "operators": [
+    "SNCF Voyageurs (TGV InOui, Ouigo)"
+  ],
+  "livery": null,
+  "sources": [
+    {
+      "url": "https://fr.wikipedia.org/wiki/TGV_Euroduplex",
+      "title": "TGV Euroduplex",
+      "publisher": "Wikipédia (fr)",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's infobox, 2026-12-22.",
+      "fields": [
+        "dimensions.lengthM",
+        "dimensions.widthM",
+        "dimensions.heightM",
+        "capacity.seated",
+        "performance.maxSpeedKmh",
+        "energy.supply"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/TGV_2N2",
+      "title": "TGV 2N2 (Euroduplex)",
+      "publisher": "Wikipedia",
+      "date": null,
+      "accessed": "2026-12-22",
+      "kind": "secondary",
+      "checked_via": "direct",
+      "note": "Read from the article's infobox, 2026-12-22.",
+      "fields": [
+        "dimensions.widthM",
+        "capacity.seated",
+        "performance.tractionPowerKw",
+        "energy.supplySystems",
+        "consist.cars"
+      ]
+    }
+  ],
+  "quality": {},
+  "notes": "Double-deck high-speed set: 2 power cars and 8 double-deck trailers. SNCF sets seat 510 or 556 (fr) / 509 or 556 (en); the 556-seat layout is taken. 9280 kW under 25 kV 50 Hz, 6800 kW under 15 kV, 3680 kW under 1.5 kV DC. Reservation-only: no standing places."
+}

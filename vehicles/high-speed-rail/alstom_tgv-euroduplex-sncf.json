@@ -1,0 +1,239 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "01a17aa8-1c00-7876-b80a-c3e8fe9fd57c",
+  "legacyId": "alstom-tgv-euroduplex-sncf",
+  "name": "Alstom TGV Euroduplex (2N2) (SNCF InOui, 556-seat layout (2 power cars + 8 double-deck trailers))",
+  "manufacturer": "Alstom",
+  "builder": "Alstom",
+  "model": "TGV Euroduplex (2N2)",
+  "variant": "SNCF InOui, 556-seat layout (2 power cars + 8 double-deck trailers)",
+  "family": "Alstom TGV Duplex",
+  "manufacturerCountry": "France",
+  "type": "high-speed-train",
+  "mode": "high_speed_rail",
+  "yearIntroduced": 2011,
+  "operators": [
+    "SNCF Voyageurs (TGV InOui, Ouigo)"
+  ],
+  "length": {
+    "value": 200.19,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-tgv-euroduplex"
+    ]
+  },
+  "width": {
+    "value": 2.904,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-tgv-euroduplex",
+      "wp-tgv-2n2-euroduplex"
+    ]
+  },
+  "height": {
+    "value": 4.318,
+    "unit": "m",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-tgv-euroduplex"
+    ]
+  },
+  "consist": {
+    "cars": {
+      "value": 10,
+      "unit": "count",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "wp-tgv-2n2-euroduplex"
+      ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 21.97,
+          "wheels": [
+            5.6,
+            18.95
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.485,
+          "wheels": [
+            2.52
+          ],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 18.34,
+          "wheels": [],
+          "joint": "jacobs"
+        },
+        {
+          "length": 21.485,
+          "wheels": [
+            18.965
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 21.97,
+          "wheels": [
+            3.02,
+            16.37
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "seat61-com-tgv-duplex-2n-euroduplex-seat-map"
+      ],
+      "rationale": "TGV Duplex car lengths (power cars 22.15 m, end trailers 21.845 m, middle trailers 18.7 m on Jacobs bogies) add up to the cited 200.19 m over the couplers; the body lengths here leave the 0.36 m joints out, as drawn in the side view. Bogie places estimated."
+    }
+  },
+  "seats": {
+    "value": 556,
+    "unit": "count",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-tgv-euroduplex",
+      "wp-tgv-2n2-euroduplex"
+    ]
+  },
+  "standingQuoted": {
+    "value": 0,
+    "unit": "count",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-fr-tgv-euroduplex"
+    ],
+    "rationale": "Not published. TGV services are reservation-only, and the product owner set standing places on high-speed and intercity trains to 0 (2026-12-22).",
+    "low": 0,
+    "central": 0,
+    "high": 0,
+    "distribution": "triangular"
+  },
+  "standingArea": {
+    "value": 0.0,
+    "unit": "m2",
+    "assumed": true,
+    "basis": "educated-guess",
+    "sources": [
+      "wp-fr-tgv-euroduplex"
+    ],
+    "rationale": "0 standing places; the source states no density, so 4 pers/m2 is assumed (range 3-6 pers/m2, the spread of densities manufacturers quote).",
+    "low": 0.0,
+    "central": 0.0,
+    "high": 0.0,
+    "distribution": "triangular"
+  },
+  "topSpeed": {
+    "value": 320,
+    "unit": "km/h",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-tgv-euroduplex"
+    ]
+  },
+  "power": {
+    "value": 9280,
+    "unit": "kW",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tgv-2n2-euroduplex"
+    ]
+  },
+  "energySource": {
+    "value": "overhead-multisystem",
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-fr-tgv-euroduplex"
+    ]
+  },
+  "supplySystems": {
+    "value": [
+      "ocl-25kv-50hz",
+      "ocl-1500v-dc",
+      "ocl-15kv-16-7hz"
+    ],
+    "assumed": false,
+    "basis": "cited",
+    "sources": [
+      "wp-tgv-2n2-euroduplex"
+    ]
+  },
+  "trackGauge": {
+    "value": 1435,
+    "unit": "mm",
+    "assumed": false,
+    "basis": "documented",
+    "sources": [
+      "wp-fr-tgv-euroduplex",
+      "wp-tgv-2n2-euroduplex"
+    ],
+    "rationale": "Not attributed to one source in the import; see notes."
+  },
+  "wikipedia": {
+    "url": "https://fr.wikipedia.org/wiki/TGV_Euroduplex",
+    "scope": "model",
+    "checked_via": "source"
+  },
+  "schematic": {
+    "file": "vehicles/_schematics/alstom_tgv-euroduplex-sncf.svg",
+    "author": "MobSimLab contributors",
+    "licence": "CC-BY-4.0",
+    "created": "2026-12-22",
+    "note": "No dimensioned drawing found (searched Alstom, SNCF and trade-press sources). Car lengths are the TGV Duplex ones, which add up to the cited 200.19 m; door places from the side view on seat61's SNCF Duplex seat map (one door a side per trailer at the end towards the bar car, none shown on the bar car). Features: long raked power-car noses, two pantographs per power car, double-deck trailers on Jacobs bogies with upper and lower window rows and single-level ends. Assumed: bogie and window positions within each car, roof equipment; neutral colours, as the catalogue has no livery for it.",
+    "references": [
+      "https://www.seat61.com/reference/trainseatplans/tgv-duplex-seat-map-2026.pdf",
+      "https://www.alstom.com/fr/avelia-euroduplex-grande-capacite-tres-grande-vitesse",
+      "https://fr.wikipedia.org/wiki/TGV_Euroduplex"
+    ],
+    "review": {
+      "result": "approved",
+      "date": "2026-12-22",
+      "rounds": 2
+    }
+  },
+  "notes": "Double-deck high-speed set: 2 power cars and 8 double-deck trailers. SNCF sets seat 510 or 556 (fr) / 509 or 556 (en); the 556-seat layout is taken. 9280 kW under 25 kV 50 Hz, 6800 kW under 15 kV, 3680 kW under 1.5 kV DC. Reservation-only: no standing places.",
+  "trademarkNotice": "Manufacturer, model and operator names are trademarks of their owners and are used for identification only."
+}
