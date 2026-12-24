@@ -21,6 +21,7 @@ pub mod capacity;
 pub mod capacity_input;
 pub mod model;
 pub mod network;
+pub mod parallel;
 pub mod scenarios;
 pub mod sim;
 

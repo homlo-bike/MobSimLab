@@ -24,7 +24,7 @@ Owners and Editors of the project can also click **Run on the server and save**.
 - **Run again** (Owners and Editors) runs an open saved run again with its own network, period and settings and replaces its result; it moves to the top of the list with your name.
 - **Delete** (Owners and Editors) removes the run and its result for everyone, after you confirm. A run that is still going is stopped.
 
-Runs wait their turn: the server runs as many at the same time as it has background workers (`MOBSIMLAB_SIM_WORKERS` in `.env`, 1 by default), and the others show **Waiting** until a worker is free.
+Runs wait their turn: the server runs as many at the same time as it has background workers (`MOBSIMLAB_SIM_WORKERS` in `.env`, 1 by default), and the others show **Waiting** until a worker is free. A running simulation uses every core of the server: the runs of the rail kernel for one check (the clean run and the runs with random delays) go side by side, each with its own seed, so the result is the same on any number of cores. The worker runs at a lower priority (`MOBSIMLAB_SIM_NICE`, 10 by default), so the app and the database stay responsive; `MOBSIMLAB_SIM_THREADS` caps how many kernel runs go at once.
 
 The result is the same as in the browser: both use the same Rust code. The run in the browser stays as it was, instant and not saved. The server runs the rail lines, with the longer dwell at busy stations when passenger loads are on; street lines and passenger loads run in the browser only.
 

@@ -16,7 +16,11 @@ fn model() -> Model {
 #[test]
 fn a_stopped_run_ends_between_its_kernel_runs() {
     let m = model();
-    let p = CapacityParams::default();
+    // One run at a time, so the stop check is asked before each run, as a loop would.
+    let p = CapacityParams {
+        threads: 1,
+        ..CapacityParams::default()
+    };
     // Told to stop at the third question: the clean run and one stability run, then nothing more.
     let asked = std::cell::Cell::new(0);
     let stop = || {
@@ -43,7 +47,10 @@ fn a_stopped_run_ends_between_its_kernel_runs() {
 fn a_stopped_sweep_point_ends_between_its_kernel_runs() {
     let m = model();
     let lines = [metro_m1()];
-    let p = CapacityParams::default();
+    let p = CapacityParams {
+        threads: 1,
+        ..CapacityParams::default()
+    };
     // Pause and Stop reach a sweep point too, not only after it (Damascus run, 24 Dec 2026: a
     // point of 8 to 15 minutes could not be paused).
     let asked = std::cell::Cell::new(0);
@@ -63,6 +70,39 @@ fn a_stopped_sweep_point_ends_between_its_kernel_runs() {
             .unwrap(),
         sweep_point(&m, &lines, &p, 0, 240.0).unwrap()
     );
+}
+
+#[test]
+fn the_runs_side_by_side_give_the_same_result_as_one_after_another() {
+    // Each stability run keeps its seed, so the cores a run gets never change its result.
+    let m = model();
+    let one = CapacityParams {
+        threads: 1,
+        ..CapacityParams::default()
+    };
+    let four = CapacityParams {
+        threads: 4,
+        ..CapacityParams::default()
+    };
+    let a = capacity_run(&m, &[metro_m1()], &one).unwrap();
+    let b = capacity_run(&m, &[metro_m1()], &four).unwrap();
+    assert_eq!(a.lines, b.lines);
+    assert_eq!(a.verdict, b.verdict);
+    assert_eq!(a.fleet, b.fleet);
+    assert_eq!(a.issues, b.issues);
+    // The thread cap is not written with the settings, so results read as before.
+    assert!(!serde_json::to_string(&CapacityParams::default())
+        .unwrap()
+        .contains("threads"));
+    // Stopped while the runs go side by side, it ends without a result.
+    let asked = std::cell::Cell::new(0);
+    let stop = || {
+        asked.set(asked.get() + 1);
+        asked.get() >= 2
+    };
+    assert!(capacity_run_until(&m, &[metro_m1()], &four, &stop)
+        .unwrap()
+        .is_none());
 }
 
 #[test]
