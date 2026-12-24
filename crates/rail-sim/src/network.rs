@@ -850,27 +850,20 @@ impl<'m> NetworkSim<'m> {
         let Some(&(route, _, _)) = tr.path.routes.get(tr.next_route) else {
             return Some(msg!("rail.sim.wait.end_of_authority", run = run.clone()));
         };
-        let me = (ti, tr.k, tr.next_route);
-        for s in &self.m.routes[route as usize].tds {
-            let Some(q) = self.order.get(s) else { continue };
-            let next = self.order_next.get(s).copied().unwrap_or(0);
-            if let Some(x) = q.get(next) {
-                if (x.1, x.2, x.3) != me {
-                    let other = &self.trains[x.1];
-                    let name = other
-                        .runs
-                        .get(x.2)
-                        .map(|r| r.plan_index.to_string())
-                        .unwrap_or_default();
-                    return Some(msg!(
-                        "rail.sim.wait.section",
-                        run = run.clone(),
-                        section = &self.m.tds[*s as usize].id,
-                        other = name,
-                        train = other.vehicle.to_string()
-                    ));
-                }
-            }
+        if let Some((s, oi, ok)) = self.waits_for(ti) {
+            let other = &self.trains[oi];
+            let name = other
+                .runs
+                .get(ok)
+                .map(|r| r.plan_index.to_string())
+                .unwrap_or_default();
+            return Some(msg!(
+                "rail.sim.wait.section",
+                run = run.clone(),
+                section = &self.m.tds[s as usize].id,
+                other = name,
+                train = other.vehicle.to_string()
+            ));
         }
         Some(msg!(
             "rail.sim.wait.route",
@@ -881,6 +874,48 @@ impl<'m> NetworkSim<'m> {
                 .clone()
                 .unwrap_or_else(|| msg!("rail.sim.refused.not_asked"))
         ))
+    }
+
+    /// Purpose: the train that must pass first through a section of this train's next route (the
+    /// order the routes were set in): the section, that train and its run.
+    fn waits_for(&self, ti: usize) -> Option<(TdsId, usize, usize)> {
+        let tr = &self.trains[ti];
+        let &(route, _, _) = tr.path.routes.get(tr.next_route)?;
+        let me = (ti, tr.k, tr.next_route);
+        for s in &self.m.routes[route as usize].tds {
+            let Some(q) = self.order.get(s) else { continue };
+            let next = self.order_next.get(s).copied().unwrap_or(0);
+            if let Some(x) = q.get(next) {
+                if (x.1, x.2, x.3) != me {
+                    return Some((*s, x.1, x.2));
+                }
+            }
+        }
+        None
+    }
+
+    /// Purpose: whether the standing train waits, through the trains ahead of it or that must pass
+    /// first, for one the road holds (co-simulation): it waits for the road's traffic, not for a
+    /// train that cannot move.
+    fn waits_for_road(&self, ti: usize) -> bool {
+        let mut at = ti;
+        for _ in 0..self.trains.len() {
+            if self.trains[at].v != 0.0 {
+                return false;
+            }
+            let Some(next) = self
+                .authority(at)
+                .2
+                .or_else(|| self.waits_for(at).map(|w| w.1))
+            else {
+                return false;
+            };
+            if cosim::road_holds(&self.trains[next]) {
+                return true;
+            }
+            at = next;
+        }
+        false
     }
 
     fn names_of(&self, ti: usize) -> Msg {
@@ -911,9 +946,8 @@ impl<'m> NetworkSim<'m> {
     }
 
     /// Purpose: end of authority and the reason, in path coordinates.
-    /// Output: (end of authority, crossing that limits it).
-    /// Output: (end of authority, crossing that limits it, whether a train ahead limits it).
-    fn authority(&self, ti: usize) -> (f64, Option<usize>, bool) {
+    /// Output: (end of authority, crossing that limits it, the train ahead that limits it).
+    fn authority(&self, ti: usize) -> (f64, Option<usize>, Option<usize>) {
         let tr = &self.trains[ti];
         let mut eoa = 0.0f64.min(tr.s);
         for (q, &(_, _, end)) in tr.path.routes.iter().enumerate() {
@@ -930,7 +964,7 @@ impl<'m> NetworkSim<'m> {
         // train running up to it was cut short under it (Damascus test, 20:06: a train passed its
         // end of authority).
         let routes_end = eoa;
-        let mut behind = false;
+        let mut behind = None;
         for (oi, o) in self.trains.iter().enumerate() {
             if oi == ti {
                 continue;
@@ -957,7 +991,7 @@ impl<'m> NetworkSim<'m> {
                         let lim = rear - margin + self.p.eoa_margin_m;
                         if lim < eoa {
                             eoa = lim;
-                            behind = true;
+                            behind = Some(oi);
                         }
                     }
                 }
@@ -973,7 +1007,7 @@ impl<'m> NetworkSim<'m> {
                 if stop < eoa {
                     eoa = stop.max(tr.s.min(eoa));
                     limit = Some(lc);
-                    behind = false;
+                    behind = None;
                 }
                 break;
             }
@@ -1037,18 +1071,30 @@ impl<'m> NetworkSim<'m> {
                 moved = true;
             }
         }
+        // Nor is a train queued behind one the road holds: it waits for the road too.
+        // (Checked only for trains that have stood a while: the walk scans the trains ahead.)
+        if self.trains.iter().any(cosim::road_holds) {
+            for ti in 0..self.trains.len() {
+                let tr = &self.trains[ti];
+                if tr.status == Status::Running
+                    && t - tr.still_since > 0.5 * self.p.deadlock_timeout_s
+                    && self.waits_for_road(ti)
+                {
+                    self.trains[ti].still_since = t;
+                }
+            }
+        }
         // Trains that wait for each other while others still run are as stuck as a network
         // where nothing moves (Damascus test: the trains at Zahira waited for the rest of the
         // run, and the kernel did not say so).
-        let stuck: Vec<usize> = self
-            .trains
-            .iter()
-            .filter(|tr| {
+        let stuck: Vec<usize> = (0..self.trains.len())
+            .filter(|&ti| {
+                let tr = &self.trains[ti];
                 tr.status == Status::Running
                     && tr.v == 0.0
                     && t - tr.still_since > self.p.deadlock_timeout_s
             })
-            .map(|tr| tr.vehicle)
+            .map(|ti| self.trains[ti].vehicle)
             .collect();
         if moved || waiting.is_empty() {
             self.last_move = t;
@@ -1266,7 +1312,8 @@ impl<'m> NetworkSim<'m> {
             Status::Running => {}
             Status::Done => return Ok(()),
         }
-        let (eoa, crossing, behind) = self.authority(ti);
+        let (eoa, crossing, ahead) = self.authority(ti);
+        let behind = ahead.is_some();
         let p = self.p.clone();
         let tr = &mut self.trains[ti];
         tr.last_eoa = eoa;
