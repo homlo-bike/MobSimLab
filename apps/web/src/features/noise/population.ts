@@ -16,7 +16,9 @@ export interface PopulationSource {
   countries: string[];
   citation: string;
   /** A layer's answer whose box reaches past the layer: the source of the people outside it, and how many. */
-  outside?: Omit<PopulationSource, "outside"> & { people: number };
+  outside?: Omit<PopulationSource, "outside" | "outsidePending"> & { people: number };
+  /** The people past the layer are still downloading on the server: their cells are empty for now. */
+  outsidePending?: true;
 }
 
 /** The API's answer: the grid, or why there is none. */
@@ -135,11 +137,18 @@ export async function fetchPopulationOver(
         people: outs.reduce((sum, o) => sum + o.people, 0),
       }
     : undefined;
-  const { outside: _firstOutside, ...firstSource } = first;
+  const { outside: _firstOutside, outsidePending: _firstPending, ...firstSource } = first;
   void _firstOutside;
+  void _firstPending;
+  const pending = ready.some((a) => a.source.outsidePending);
   return {
     status: "ready",
     grid: { x0: gx0, y0: gy0, dx, dy, nx, ny, people },
-    source: { ...firstSource, countries, ...(outside ? { outside } : {}) },
+    source: {
+      ...firstSource,
+      countries,
+      ...(outside ? { outside } : {}),
+      ...(pending ? { outsidePending: true as const } : {}),
+    },
   };
 }

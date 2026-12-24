@@ -129,6 +129,22 @@ describe("people outside a project's population layer", () => {
     expect(a.grid.people.filter((v: number) => v === 0)).toHaveLength(a.grid.people.length / 2);
   });
 
+  it("waits only briefly for the live grid, and says when it is still downloading", async () => {
+    stored.fill = twoInArea;
+    const { svc, grid } = serviceWith(layerRow({ polygons: [{ ring: ring(AREA) }] }, AREA), 0.5);
+    grid.mockResolvedValue({
+      status: "loading",
+      reason: "downloading",
+      countries: ["LUX"],
+      progress: { receivedBytes: 1, totalBytes: 2 },
+    });
+    const a = await svc.gridFor(BOX, "p1", 60_000);
+    if (a.status !== "ready") throw new Error(a.status);
+    expect(grid).toHaveBeenCalledWith(BOX, 2_000);
+    expect(a.source.outside).toBeUndefined();
+    expect(a.source.outsidePending).toBe(true);
+  });
+
   it("uses the coverage box of an uploaded layer, and nothing for a layer without coverage", async () => {
     stored.fill = twoInArea;
     const box = serviceWith(layerRow({}, AREA), 0.5);

@@ -22,6 +22,12 @@ export const POPULATION_SOURCE = {
 export const MAX_SIDE_DEG = 0.3;
 /** How long a request waits for a country file still downloading before it answers `loading`. */
 const WAIT_MS = 20_000;
+/**
+ * How long a project layer's answer waits for the live grid of the cells past the layer, ms. Short, so a
+ * neighbouring country's file still downloading does not hold the request (the benefit tables ask for many
+ * boxes); the download goes on, and the answer says so in `source.outsidePending`.
+ */
+const OUTSIDE_WAIT_MS = 2_000;
 
 export type Bbox = [number, number, number, number];
 
@@ -40,7 +46,12 @@ export interface PopulationSourceInfo {
    * A project layer's answer whose box reaches past what the layer covers: where the people of the cells outside
    * it come from (the live grid's source), and how many they are. Absent when the layer covers the whole box.
    */
-  outside?: Omit<PopulationSourceInfo, "outside"> & { people: number };
+  outside?: Omit<PopulationSourceInfo, "outside" | "outsidePending"> & { people: number };
+  /**
+   * A project layer's answer whose box reaches past the layer while the live grid for those cells is still
+   * downloading: the cells stand empty for now, and asking again later fills them.
+   */
+  outsidePending?: true;
 }
 
 export type PopulationAnswer =
@@ -110,7 +121,8 @@ export class PopulationService {
    * WorldPop's 3-arc-second lattice when it has one, else WorldPop's live grid (`grid`). Where the box reaches
    * past what the layer covers (the polygons it was imported for, else its box), the cells the layer leaves
    * empty take the live grid's people, so a demand zone or catchment past the layer's edge is not counted as
-   * empty; the answer's `source.outside` names that source. When the live grid cannot answer, the layer's
+   * empty; the answer's `source.outside` names that source. The live grid is waited for at most
+   * OUTSIDE_WAIT_MS; still downloading, the answer says `source.outsidePending`. When it cannot answer, the layer's
    * cells stand alone, as before.
    * The caller checks that the person may read the project.
    */
@@ -140,15 +152,16 @@ export class PopulationService {
     const people: number[] = Array.from(l.people);
     const grid = { x0: l.x0, y0: l.y0, dx: l.dx, dy: l.dy, nx: l.nx, ny: l.ny, people };
     let outside: PopulationSourceInfo["outside"];
+    let pending = false;
     const holds = layerCoverage(options.polygons, boxOfEnvelope(layer.coverage_box));
     const empty = holds ? cellsOutside(grid, holds) : [];
     if (empty.length) {
       try {
-        const live = await this.grid(bbox, waitMs);
+        const live = await this.grid(bbox, Math.min(waitMs, OUTSIDE_WAIT_MS));
         if (live.status === "ready") {
           const added = fillCells(grid, empty, live.grid);
           if (added > 0) outside = { ...live.source, people: Math.round(added) };
-        }
+        } else if (live.status === "loading") pending = true;
       } catch (e) {
         this.log.warn(`People outside the layer ${layer.id} not read: ${(e as Error).message}`);
       }
@@ -168,6 +181,7 @@ export class PopulationService {
           : [],
         citation: layer.citation,
         ...(outside ? { outside } : {}),
+        ...(pending ? { outsidePending: true as const } : {}),
       },
     };
   }
