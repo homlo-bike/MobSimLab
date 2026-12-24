@@ -679,6 +679,8 @@ pub fn level_ramps(
     let n = levels.len().min(vert_s.len()).min(verts.len());
     let g = p.max_gradient().max(1e-4);
     let mut ramps: Vec<(Ramp, usize, P2)> = Vec::new();
+    // The same ramps as on flat ground, to fall back on.
+    let mut flat_ramps: Vec<Ramp> = Vec::new();
     for i in 1..n {
         if levels[i - 1] == levels[i] {
             continue;
@@ -733,19 +735,46 @@ pub fn level_ramps(
                 t.id,
             ));
         }
-        ramps.push((
-            Ramp {
-                s0: s0.clamp(0.0, length),
-                s1: s1.clamp(0.0, length),
-                from: levels[i - 1],
-                to: levels[i],
-                dh,
-                length: len,
-                gradient_permille: gradient * 1000.0,
-            },
-            i,
-            at,
-        ));
+        let ramp = Ramp {
+            s0: s0.clamp(0.0, length),
+            s1: s1.clamp(0.0, length),
+            from: levels[i - 1],
+            to: levels[i],
+            dh,
+            length: len,
+            gradient_permille: gradient * 1000.0,
+        };
+        let (f0, f1) = place(flat);
+        flat_ramps.push(Ramp {
+            s0: f0.clamp(0.0, length),
+            s1: f1.clamp(0.0, length),
+            length: flat,
+            gradient_permille: g * 1000.0,
+            ..ramp
+        });
+        ramps.push((ramp, i, at));
+    }
+    // Sized for the ground, two ramps may run into each other where on flat ground they don't (a
+    // short level stretch on a steep slope): those keep their flat-ground length and place, and the
+    // terrain check reports the steep ground.
+    if ground.is_some() {
+        let apart = |a: &Ramp, b: &Ramp| a.s1 <= b.s0 + 0.5 || b.s1 <= a.s0 + 0.5;
+        let mut changed = true;
+        while changed {
+            changed = false;
+            for x in 0..ramps.len() {
+                for y in x + 1..ramps.len() {
+                    if !apart(&ramps[x].0, &ramps[y].0) && apart(&flat_ramps[x], &flat_ramps[y]) {
+                        for k in [x, y] {
+                            if ramps[k].0 != flat_ramps[k] {
+                                ramps[k].0 = flat_ramps[k].clone();
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
     // A track whose level comes from its ends (both ends at a level, no point with a level of
     // its own, the track's level that of one end): one ramp at the gentlest gradient that fits the
@@ -1858,6 +1887,49 @@ mod tests {
             g.ramps[0].length
         );
         assert!(grade.abs() <= p.max_gradient() + 1e-3, "{grade}");
+    }
+
+    #[test]
+    fn ramps_on_steep_ground_do_not_run_into_each_other() {
+        // Street level, underground from 900 m to 1300 m, street level again from 1600 m.
+        let pi = |x: f64, level: Level| Pi {
+            x,
+            y: 0.0,
+            radius_m: None,
+            transition_m: None,
+            level: Some(level),
+        };
+        let t = track(
+            vec![
+                pi(900.0, Level::Underground),
+                pi(1300.0, Level::Underground),
+                pi(1600.0, Level::Street),
+            ],
+            1,
+        );
+        let mut g = fit_metro(&t, P2::new(2000.0, 0.0));
+        assert_eq!(g.ramps.len(), 2);
+        assert!(g
+            .issues
+            .iter()
+            .all(|i| !RAMP_FINDINGS.contains(&i.msg.key.as_str())));
+        let p = defaults().mode(RailMode::Metro);
+        for k in [p.max_gradient(), -p.max_gradient(), 0.02, -0.02] {
+            let mut on = g.clone();
+            let ground = |s: f64| 100.0 + k * s;
+            let found = ramps_on_ground(&mut on, &t, p, &[], &ground);
+            assert!(found.is_empty(), "{k}: {found:?} {:?}", on.ramps);
+            assert_eq!(on.ramps.len(), 2);
+            assert!(
+                on.ramps[0].s1 <= on.ramps[1].s0 + 0.5,
+                "{k}: {:?}",
+                on.ramps
+            );
+        }
+        // Flat ground gives the fitted ramps.
+        let fitted = g.ramps.clone();
+        ramps_on_ground(&mut g, &t, p, &[], &|_| 100.0);
+        assert_eq!(g.ramps, fitted);
     }
 
     #[test]
