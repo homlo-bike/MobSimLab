@@ -1,4 +1,6 @@
+use super::findings::group_gentle_curves;
 use super::*;
+use crate::issue::Severity;
 use crate::model::{Level, Power};
 
 #[test]
