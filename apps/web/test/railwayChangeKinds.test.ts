@@ -70,6 +70,8 @@ function crossing(): Network {
 
 /** Two stations 2 km apart with a double track between them, made as an agent makes them. */
 let line2: { doc: Network; a: number; b: number; track: number };
+/** The two stations alone, before the track (stations 1 and 2, each with one island: station tracks 1 and 2). */
+let stations2: Network;
 
 beforeAll(async () => {
   const a = await change(null, {
@@ -79,6 +81,7 @@ beforeAll(async () => {
     network_mode: "regional_rail",
   });
   const b = await change(a.doc, { action: "add_station", lonlat: deg(2000, 0), name: "East" });
+  stations2 = b.doc;
   const t = await change(b.doc, {
     action: "add_track",
     from: { station: a.made as number },
@@ -188,6 +191,174 @@ describe("tracks", () => {
     expect(r.doc.tracks).toHaveLength(2);
     expect(t).toMatchObject({ tracks: 1, level: "underground" });
     expect(t.points).toHaveLength(1);
+  });
+
+  it("add_track joins the station tracks named, double or single", async () => {
+    const double = await change(stations2, {
+      action: "add_track",
+      from: { station: line2.a, station_tracks: [2, 1] },
+      to: { station: line2.b, station_tracks: [1, 2] },
+    });
+    const d = double.doc.tracks.find((t) => t.id === double.made)!;
+    expect(d.start).toMatchObject({ type: "station", station: line2.a, tracks: [0, 1] });
+    expect(d.end).toMatchObject({ type: "station", station: line2.b, tracks: [0, 1] });
+    const single = await change(stations2, {
+      action: "add_track",
+      tracks: 1,
+      from: { station: line2.a, station_tracks: [2] },
+      to: { station: line2.b, station_tracks: [1] },
+    });
+    const s = single.doc.tracks.find((t) => t.id === single.made)!;
+    expect(s).toMatchObject({ tracks: 1 });
+    expect(s.start).toMatchObject({ type: "station", station: line2.a, tracks: [1] });
+    expect(s.end).toMatchObject({ type: "station", station: line2.b, tracks: [0] });
+  });
+
+  it("add_track takes a single track out of two station tracks by a short double track and a merge", async () => {
+    const r = await change(stations2, {
+      action: "add_track",
+      tracks: 1,
+      from: { station: line2.a, station_tracks: [1, 2] },
+      to: { lonlat: deg(1000, 400) },
+    });
+    expect(r.doc.tracks).toHaveLength(2);
+    expect(r.doc.switches.map((w) => w.kind)).toEqual(["merge"]);
+    const t = r.doc.tracks.find((x) => x.id === r.made)!;
+    expect(t.start).toMatchObject({ type: "switch", switch: r.doc.switches[0]!.id, leg: 0 });
+    expect(t.end).toMatchObject({ type: "free" });
+  });
+
+  it("add_track says which station tracks there are when the ones named do not fit", async () => {
+    await expect(
+      change(stations2, {
+        action: "add_track",
+        from: { station: line2.a, station_tracks: [1] },
+        to: { station: line2.b },
+      }),
+    ).rejects.toThrow(/a double track joins two adjacent station tracks; station_tracks names 1/);
+    await expect(
+      change(stations2, {
+        action: "add_track",
+        from: { station: line2.a, station_tracks: [5, 6] },
+        to: { station: line2.b },
+      }),
+    ).rejects.toThrow(
+      /station 1 West has no pair of adjacent station tracks 5 and 6 to join; it has 1 and 2/,
+    );
+    await expect(
+      change(stations2, {
+        action: "add_track",
+        tracks: 1,
+        from: { station: line2.a, station_tracks: [5, 6] },
+        to: { lonlat: deg(1000, 400) },
+      }),
+    ).rejects.toThrow(/station 1 West has no pair of adjacent station tracks 5 and 6 to join$/);
+  });
+
+  it("add_track starts from a switch's free leg, and says when there is no such switch or leg", async () => {
+    const single: Network = { ...oneTrack(), tracks: [{ ...oneTrack().tracks[0]!, tracks: 1 }] };
+    const sw = await change(single, { action: "add_switch", kind: "turnout", near: deg(1500, 0) });
+    const id = sw.made as number;
+    const r = await change(sw.doc, {
+      action: "add_track",
+      tracks: 1,
+      from: { switch: id, leg: 0 },
+      to: { lonlat: deg(2000, 300) },
+    });
+    expect(r.doc.tracks).toHaveLength(2);
+    expect(r.doc.tracks.find((t) => t.id === r.made)!.start).toEqual({ type: "switch", switch: id, leg: 0 });
+    await expect(
+      change(sw.doc, {
+        action: "add_track",
+        tracks: 1,
+        from: { switch: 999 },
+        to: { lonlat: deg(2000, 300) },
+      }),
+    ).rejects.toThrow(/no switch 999; its switches are: /);
+    await expect(
+      change(sw.doc, {
+        action: "add_track",
+        tracks: 1,
+        from: { switch: id, leg: 2 },
+        to: { lonlat: deg(2000, 300) },
+      }),
+    ).rejects.toThrow(`switch ${id} has no leg 2 to join`);
+  });
+
+  it("add_track carries on from a track's free end, or one line of a double track's end", async () => {
+    const r = await change(oneTrack(), {
+      action: "add_track",
+      tracks: 1,
+      from: { track: 10, end: "end", line: 0 },
+      to: { lonlat: deg(4000, 300) },
+    });
+    expect(r.doc.tracks).toHaveLength(2);
+    const t = r.doc.tracks.find((x) => x.id === r.made)!;
+    expect(t).toMatchObject({ tracks: 1 });
+    expect(t.start).toMatchObject({ type: "free" });
+    await expect(
+      change(oneTrack(), {
+        action: "add_track",
+        from: { track: 10, end: "end", line: 0 },
+        to: { lonlat: deg(4000, 300) },
+      }),
+    ).rejects.toThrow(/give tracks 1/);
+    const single: Network = { ...oneTrack(), tracks: [{ ...oneTrack().tracks[0]!, tracks: 1 }] };
+    await expect(
+      change(single, {
+        action: "add_track",
+        tracks: 1,
+        from: { track: 10, end: "end", line: 0 },
+        to: { lonlat: deg(4000, 300) },
+      }),
+    ).rejects.toThrow(/track 10 is a single track, with no lines to choose from/);
+    await expect(
+      change(line2.doc, {
+        action: "add_track",
+        from: { track: line2.track, end: "start" },
+        to: { lonlat: deg(-1000, 300) },
+      }),
+    ).rejects.toThrow(/is not a free end: it is joined to a station or switch/);
+  });
+
+  it("change_track joins a track's station end to other station tracks", async () => {
+    const r = await change(stations2, {
+      action: "add_track",
+      tracks: 1,
+      from: { station: line2.a, station_tracks: [1] },
+      to: { station: line2.b, station_tracks: [1] },
+    });
+    const id = r.made as number;
+    const c = await change(r.doc, {
+      action: "change_track",
+      track: id,
+      start_station_tracks: [2],
+      end_station_tracks: [2],
+    });
+    const t = c.doc.tracks.find((x) => x.id === id)!;
+    expect(t.start).toMatchObject({ type: "station", station: line2.a, tracks: [1] });
+    expect(t.end).toMatchObject({ type: "station", station: line2.b, tracks: [1] });
+    await expect(
+      change(r.doc, { action: "change_track", track: id, start_station_tracks: [1, 2] }),
+    ).rejects.toThrow(/a single track joins one station track; start_station_tracks names 2/);
+    await expect(
+      change(r.doc, { action: "change_track", track: id, end_station_tracks: [7] }),
+    ).rejects.toThrow(/station 2 has no station track 7 at this end; it has 1; 2/);
+    await expect(
+      change(oneTrack(), { action: "change_track", track: 10, start_station_tracks: [1, 2] }),
+    ).rejects.toThrow(/start_station_tracks: the track's start is not at a station/);
+  });
+
+  it("change_track moves a track's corner points", async () => {
+    const r = await change(oneTrack(), {
+      action: "change_track",
+      track: 10,
+      corners: [{ lonlat: deg(1500, 200), radius_m: 2000 }],
+    });
+    const t = r.doc.tracks[0]!;
+    expect(t.points).toHaveLength(1);
+    expect(t.points[0]).toMatchObject({ radius_m: 2000, level: "street" });
+    expect(Math.abs(t.points[0]!.y - 200)).toBeLessThan(5);
   });
 
   it("change_track changes a track's properties and refuses an unknown track", async () => {
@@ -384,6 +555,12 @@ describe("switches and signals", () => {
     ).rejects.toThrow(/no turnout "nope"/);
   });
 
+  it("add_switch makes a double junction on single track a turnout", async () => {
+    const single: Network = { ...oneTrack(), tracks: [{ ...oneTrack().tracks[0]!, tracks: 1 }] };
+    const r = await change(single, { action: "add_switch", kind: "double_junction", near: deg(1500, 0) });
+    expect(r.doc.switches[0]).toMatchObject({ kind: "turnout", track: 10 });
+  });
+
   it("add_switch puts a crossover on straight double track", async () => {
     const r = await change(oneTrack(), { action: "add_switch", kind: "crossover", near: deg(1500, 0) });
     expect(r.doc.switches).toHaveLength(1);
@@ -538,6 +715,13 @@ describe("service lines", () => {
     const l = byName.doc.lines!.find((x) => x.id === id)!;
     expect(l.peak_headway_min).toBe(7.5);
     expect(l.bands).toBeUndefined();
+    await expect(
+      change(r.doc, {
+        action: "change_line",
+        line: id,
+        short_turns: [{ at: line2.a, trips: { every: 2 } }],
+      }),
+    ).rejects.toThrow(/a short turn's station must be one of the line's stations/);
     await expect(change(r.doc, { action: "change_line", line: "nope", name: "x" })).rejects.toThrow(
       /no service line "nope"; its lines are: R1/,
     );
