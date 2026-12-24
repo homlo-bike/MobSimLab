@@ -36,6 +36,8 @@ import { vehicleVisualsFrom } from "../src/workspace/preferences";
 afterEach(() => {
   cleanup();
   picks = [];
+  // `layer()` reads the newest overlay: an overlay left from an earlier test must not stand in for this one's.
+  overlays.length = 0;
 });
 
 const H = 3600;
@@ -220,7 +222,12 @@ describe("the pop-up", () => {
       </ReplayNetwork.Provider>,
     );
     await screen.findByRole("slider");
-    await waitFor(() => expect(layer("replay-stations")).toBeTruthy());
+    // Ready once the pop-ups have handed the network's stations to this replay's overlay: that is the same
+    // pass of effects that makes them hear clicks. The player makes its overlay only after the slider shows,
+    // so waiting for the slider, or for a stations layer that is still empty, can let a click in too early.
+    await waitFor(() =>
+      expect((layer("replay-stations")?.props.data as unknown[] | undefined)?.length).toBe(2),
+    );
     return map;
   }
 
