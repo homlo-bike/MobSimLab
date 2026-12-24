@@ -1,0 +1,511 @@
+/**
+ * The project runs service's runs and Tables tab calculations (apps/api/src/simulation/project-runs.ts is the
+ * service): the road, calendar and demand runs and the six tables, with the documents each reads.
+ */
+import { gunzipSync } from "node:zlib";
+import { BadRequestException, ServiceUnavailableException } from "@nestjs/common";
+import { AreaFactsService } from "../../projects/area-facts";
+import { projectArea } from "../../projects/project-area";
+import { type Database } from "../../db/database";
+import { type ProjectActor, ProjectsService } from "../../projects/projects.service";
+import { PluginsService } from "../../plugins/plugins.service";
+import { CallerGoneError } from "../../agents/agent-call";
+import { RunsService } from "../runs.service";
+import { ProjectResultsService } from "../../projects/results";
+import { type DataCall, buildInThread } from "./thread";
+
+/** What a road run asks for (apps/web/src/server/projectRuns.ts `RoadRunAsk`). */
+export interface RoadRunAsk {
+  from_s: number;
+  to_s: number;
+  second?: { from_s: number; to_s: number };
+  warmup_s: number;
+  seed: number;
+  conflicts: boolean;
+  lines?: string[];
+}
+
+/** What the build gives back (apps/web/src/server/projectRuns.ts `RoadRunBuilt`). */
+export interface RoadRunBuilt {
+  params: {
+    from_s: number;
+    to_s: number;
+    warmup_s: number;
+    seed: number;
+    second?: { from_s: number; to_s: number };
+  };
+  scenario: unknown;
+  skipped: { index: number; name: string; problem: string }[];
+  noDepot: { index: number; name: string }[];
+  unknownLines: string[];
+  dwellNote: string | null;
+  /** Why some or all level crossings are left out of the run, when they are. */
+  crossingsNote?: string | null;
+}
+
+/** Drawing kinds a road run reads. */
+export const ROAD_DOCS = [
+  "railway",
+  "street-lines",
+  "depots",
+  "street-setups",
+  "junction-setups",
+  "preferences",
+  "fleet",
+  "rail-timetable",
+  "plugin-lines",
+  "regions",
+  "benefits",
+  "costs",
+  "demand",
+] as const;
+
+/** Drawing kinds the cost tables read. */
+export const COST_DOCS = [
+  "railway",
+  "street-lines",
+  "plugin-lines",
+  "preferences",
+  "fleet",
+  "regions",
+  "costs",
+] as const;
+
+/** What the cost tables work out (apps/web/src/server/projectRuns.ts `CostTablesBuilt`). */
+export interface CostTablesBuilt {
+  estimate: {
+    items: { category: string; mode: string; line: string | null; amount: [number, number, number] }[];
+    lines: unknown[];
+    modes: string[];
+    notes: string[];
+  };
+  construction: [number, number, number];
+  operating: [number, number, number];
+  currency: string | null;
+  country: string | null;
+  income: string | null;
+  rate: number;
+  prices: Record<string, unknown>;
+  perIntl: number;
+  perUsd: number;
+  notes: string[];
+}
+
+/** What the scenario comparison works out (apps/web/src/server/projectRuns.ts `ScenarioComparisonBuilt`). */
+export interface ScenarioComparisonBuilt {
+  designs: {
+    id: string | null;
+    name: string | null;
+    savedAt: string | null;
+    figures: Record<string, number>;
+    riders: [number, number, number] | null;
+    coverage: { people: number; jobs: number } | null;
+  }[];
+  currency: string;
+  rate: number;
+  notes: string[];
+}
+
+/** Drawing kinds the benefit tables read (with the cost tables' own). */
+export const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as const;
+
+/** Drawing kinds the scenario comparison reads: the benefit tables' own and the saved scenarios. */
+export const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
+
+/** What the benefit tables work out (apps/web/src/server/projectRuns.ts `BenefitTablesBuilt`). */
+export interface BenefitTablesBuilt {
+  estimate: {
+    rows: {
+      id: string;
+      scope: string;
+      name: string;
+      mode: string | null;
+      values: Record<string, number[]>;
+    }[];
+    draws: number;
+    stations: Record<string, Record<string, number>>;
+    gdpPerCapita?: number | null;
+  } | null;
+  riders: Record<string, [number, number, number]> | null;
+  demandRidership: boolean;
+  costs: CostTablesBuilt;
+  notes: string[];
+}
+
+/** What the network tables work out (apps/web/src/server/projectRuns.ts `NetworkTablesBuilt`). */
+export interface NetworkTablesBuilt {
+  facts: Record<string, unknown>[];
+  quantities: { rail: unknown[]; street: unknown[] };
+  riders: Record<string, [number, number, number]> | null;
+  energy: { lines: unknown[]; by_mode: Record<string, unknown>; total: unknown } | null;
+  grid: { kgPerKwh: number; year: number } | null;
+  benefits: BenefitTablesBuilt;
+  notes: string[];
+}
+
+/** Drawing kinds the fare revenue table reads (with the benefit tables' own). */
+export const FARE_DOCS = [...BENEFIT_DOCS, "schematic", "fares"] as const;
+
+/** What the fare revenue table works out (apps/web/src/server/projectRuns.ts `FareTablesBuilt`). */
+export interface FareTablesBuilt {
+  structure: string;
+  currency: string | null;
+  perIntl: number;
+  zones: number;
+  estimate: { rows: Record<string, unknown>[]; years: Record<string, unknown>[]; draws: number } | null;
+  notes: string[];
+}
+
+/** Drawing kinds the appraisal reads (with the fare revenue table's own). */
+export const APPRAISAL_DOCS = [...FARE_DOCS, "appraisal", "scenarios"] as const;
+
+/** Largest saved archive of system tests read for the appraisal, bytes of JSON. */
+export const MAX_ARCHIVE_TEXT = 64 * 1024 * 1024;
+
+/** What the appraisal works out (apps/web/src/server/projectRuns.ts `AppraisalTablesBuilt`). */
+export interface AppraisalTablesBuilt {
+  currency: string | null;
+  rows: Record<string, unknown>[] | null;
+  years: Record<string, unknown>[] | null;
+  tornado: Record<string, unknown>[] | null;
+  switching: Record<string, unknown>[] | null;
+  tests: Record<string, unknown>[] | null;
+  draws: number | null;
+  mca: Record<string, unknown> | null;
+  whoGains: Record<string, unknown> | null;
+  affordability: Record<string, unknown> | null;
+  confidence: Record<string, unknown> | null;
+  units: Record<string, unknown> | null;
+  previousModes: Record<string, unknown>[] | null;
+  base: string | null;
+  uncosted: string[];
+  notes: string[];
+}
+
+/** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
+export interface CalendarRunAsk {
+  mode: "years" | "date" | "days";
+  date?: string;
+  from?: string;
+  to?: string;
+}
+
+/** What the calendar run's build gives back (apps/web/src/server/projectRuns.ts `CalendarRunBuilt`). */
+export interface CalendarRunBuilt {
+  network: { kind: "files"; topology: string; topologyName: string; lines: string; linesName: string } | null;
+  params: unknown;
+  plan: unknown;
+  cannotRun: string[];
+  missing: string[];
+  problem: string | null;
+  notes: string[];
+}
+
+/** Drawing kinds a demand run reads. */
+export const DEMAND_DOCS = [...BENEFIT_DOCS, "street-setups"] as const;
+
+/** What the demand run's build gives back (apps/web/src/server/projectRuns.ts `DemandRunBuilt`). */
+export interface DemandRunBuilt {
+  bundle: string;
+  values: Record<string, number>;
+  summary: { zones: number; stops: number; lines: number };
+  gbfsUrl?: string;
+  observed?: unknown;
+  problem: string | null;
+  notes: string[];
+}
+
+/** The runs and Tables tab calculations of ProjectRunsService, which delegates to it. */
+export class ProjectRunsTables {
+  constructor(
+    private readonly projects: ProjectsService,
+    private readonly runs: RunsService,
+    private readonly plugins: PluginsService,
+    private readonly data: (projectId: string) => DataCall,
+    private readonly facts?: AreaFactsService,
+    private readonly db?: Database,
+    private readonly results?: ProjectResultsService,
+  ) {}
+
+  /**
+   * Purpose: a road run of the project, built as the Simulator tab's Run button builds it (its street lines,
+   * depots, street and junction setups, and dwells from passengers), ready for `RunsService.start`.
+   * Inputs: the caller (must be able to read the project), the project and what to run.
+   * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
+   */
+  async roadRun(actor: ProjectActor, projectId: string, ask: RoadRunAsk): Promise<RoadRunBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(ROAD_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const demand = await this.simulatedRidership(actor, projectId);
+    try {
+      return await buildInThread<RoadRunBuilt>("roadRun", [docs, plugins, demand, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the road run could not be built: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's cost estimate of the project, worked out as the cost tables work it out from the
+   * project's saved drawing (as after Recalculate): the railway built with its terrain heights, the street and
+   * plugin lines, and the country's prices in the project's currency.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
+   */
+  async costTables(actor: ProjectActor, projectId: string): Promise<CostTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(COST_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const areaCountry = await this.areaCountry(projectId);
+    try {
+      return await buildInThread<CostTablesBuilt>(
+        "costTables",
+        [docs, plugins, areaCountry],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the cost estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out from the project's
+   * saved data, with each design's weekday riders and walking coverage from the benefit tables: the current
+   * design and each saved scenario, each railway built with its terrain heights, with the medium costs in the
+   * project's currency (ADR-0035, agent extras). Takes minutes: the benefit tables run once per design.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the comparison failed; 503 when the bundle is missing.
+   */
+  async scenarioComparison(actor: ProjectActor, projectId: string): Promise<ScenarioComparisonBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(SCENARIO_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const areaCountry = await this.areaCountry(projectId);
+    try {
+      return await buildInThread<ScenarioComparisonBuilt>(
+        "scenarioComparison",
+        [docs, plugins, areaCountry],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the scenario comparison could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /** Purpose: the main country of the project area (ISO alpha-2) as kept for it, or null. */
+  private async areaCountry(projectId: string): Promise<string | null> {
+    if (!this.facts || !this.db) return null;
+    try {
+      const area = await projectArea(this.db, projectId);
+      const c = await this.facts.countries(projectId, area?.bbox ?? null);
+      return c?.main?.iso2 ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Purpose: the project's ridership from the demand model: the riders of the latest full simulation with its
+   * Ridership step, or null before one has run. The page takes the same (Workspace `runRidership`).
+   */
+  private simulatedRidership(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+    return this.runs.latestRidership(actor, projectId);
+  }
+
+  /**
+   * Purpose: the Tables tab's benefit estimate of the project, worked out as the benefit tables work it out from
+   * the project's saved data (as after Recalculate), with the cost estimate it builds on: each station's zone from
+   * the buildings, places, population and regions, the travel times with and without each line from the journey
+   * planner, and the riders of the latest full simulation.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
+   */
+  async benefitTables(actor: ProjectActor, projectId: string): Promise<BenefitTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(BENEFIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.simulatedRidership(actor, projectId),
+    ]);
+    try {
+      return await buildInThread<BenefitTablesBuilt>(
+        "benefitTables",
+        [docs, plugins, areaCountry, demand],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the benefit estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's network tables of the project (Summary, Infrastructure, Service and fleet with each
+   * line's riders, Energy), worked out as the page works them out from the project's saved data, with the benefit
+   * and cost estimates they read; the railway is built once for all of them.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the tables failed; 503 when the bundle is missing.
+   */
+  async networkTables(actor: ProjectActor, projectId: string): Promise<NetworkTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(BENEFIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.simulatedRidership(actor, projectId),
+    ]);
+    try {
+      return await buildInThread<NetworkTablesBuilt>(
+        "networkTables",
+        [docs, plugins, areaCountry, demand],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the network tables could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's fare revenue table of the project, worked out as the page works it out from the
+   * project's saved data (as after Recalculate): the benefit tables' boardings, the fare structure and values the
+   * project set, the Schematic tab's tariff zones and the cost tables' currency.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the table failed; 503 when the bundle is missing.
+   */
+  async fareTables(actor: ProjectActor, projectId: string): Promise<FareTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(FARE_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.simulatedRidership(actor, projectId),
+    ]);
+    try {
+      return await buildInThread<FareTablesBuilt>(
+        "fareTables",
+        [docs, plugins, areaCountry, demand],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the fare revenue table could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /** Purpose: the project's saved archive of system tests as JSON text, or null (none, or it cannot be read). */
+  private async testArchive(actor: ProjectActor, projectId: string): Promise<string | null> {
+    if (!this.results) return null;
+    try {
+      const got = await this.results.get(actor, projectId, "test-archive");
+      if (!got) return null;
+      return gunzipSync(got.body, { maxOutputLength: MAX_ARCHIVE_TEXT }).toString("utf8");
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's appraisal of the project, worked out as the page works it out from the project's
+   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the latest
+   * full simulation's riders, the appraisal settings, and the saved system tests for the base scenario.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the appraisal failed; 503 when the bundle is missing.
+   */
+  async appraisalTables(actor: ProjectActor, projectId: string): Promise<AppraisalTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(APPRAISAL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand, archive] = await Promise.all([
+      this.areaCountry(projectId),
+      this.simulatedRidership(actor, projectId),
+      this.testArchive(actor, projectId),
+    ]);
+    try {
+      return await buildInThread<AppraisalTablesBuilt>(
+        "appraisalTables",
+        [docs, plugins, areaCountry, demand, archive],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: a calendar run of the project, built as the Simulator tab's calendar run builds it: the Tables tab's
+   * figures from the saved data, each day type's rail service, the day counts of the project calendar with its
+   * climate, and the drawn railway for the worker's rail runs; ready for `RunsService.start`.
+   * Inputs: the caller (must be able to read the project), the project and what to run.
+   * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
+   */
+  async calendarRun(actor: ProjectActor, projectId: string, ask: CalendarRunAsk): Promise<CalendarRunBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(BENEFIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.simulatedRidership(actor, projectId),
+    ]);
+    try {
+      return await buildInThread<CalendarRunBuilt>(
+        "calendarRun",
+        [docs, plugins, areaCountry, demand, ask],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the calendar run could not be built: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: a demand run of the project, built as the Tables tab's Demand section builds it (zones with their
+   * people, jobs and students, the network's lines, the country's figures, street setups, the shared-bike feed
+   * and the observed figures), ready for `RunsService.start`.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
+   */
+  async demandRun(actor: ProjectActor, projectId: string): Promise<DemandRunBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(DEMAND_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const areaCountry = await this.areaCountry(projectId);
+    try {
+      return await buildInThread<DemandRunBuilt>(
+        "demandRun",
+        [docs, plugins, areaCountry],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException || e instanceof CallerGoneError) throw e;
+      throw new BadRequestException(
+        `the demand run could not be built: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+}

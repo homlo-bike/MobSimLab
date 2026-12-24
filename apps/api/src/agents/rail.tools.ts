@@ -9,8 +9,9 @@ import type { RunToolHost } from "./run.tools";
 /**
  * Agent tools that change a project's railway the way the Create tab's railway tool does (batch 5): stations,
  * tracks, removing elements and service lines, each built with the tool's engine and answered with its findings,
- * and the tool's checks of the saved railway. The bundle (`apps/web/src/server/railEdit.ts`) makes each change with
- * the tool's own document functions.
+ * and the tool's checks of the saved railway. The bundle (`apps/web/src/server/railEdit.ts`, whose `railwayChange`
+ * hands each kind of change to its handler in `apps/web/src/server/rail-edit/`: stations, tracks, switches and
+ * signals, service lines) makes each change with the tool's own document functions.
  */
 
 /** A railway change refused for the agent. */
