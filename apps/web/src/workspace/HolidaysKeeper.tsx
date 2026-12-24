@@ -84,7 +84,10 @@ export function HolidaysKeeper({
           // The country changed while the holidays were fetched: the next run fetches the new one's.
           if ((now.country ?? country ?? "").toUpperCase() !== code) return;
           let next = forCountry(now, code);
-          for (const [y, days] of got) if (!next.fetched?.[String(y)]) next = withFetched(next, y, days);
+          // An answer that is not a list of days (a proxy's error page, an older server) is not kept.
+          const lists = got.filter(([, days]) => Array.isArray(days));
+          if (!lists.length) return;
+          for (const [y, days] of lists) if (!next.fetched?.[String(y)]) next = withFetched(next, y, days);
           next = { ...next, fetchedFor: code };
           cur.onPreferences(withCalendar(cur.preferences, withCountryCustoms(next, code)));
         },

@@ -303,4 +303,20 @@ describe("HolidaysKeeper", () => {
     expect(calls.every((c) => c.startsWith("DE/"))).toBe(true);
     expect(weekendDays(weekendOf(calendarFrom(latest)))).toEqual([6, 0]);
   });
+
+  it("keeps nothing when the holidays answer is not a list of days", async () => {
+    const saved: PreferencesDoc[] = [];
+    const api = { holidays: async () => ({ error: "busy" }) as never };
+    render(
+      <HolidaysKeeper
+        country="DE"
+        preferences={{ values: {} }}
+        onPreferences={(d) => saved.push(d)}
+        api={api}
+        today={today}
+      />,
+    );
+    await act(() => new Promise((r) => setTimeout(r, 20)));
+    expect(saved.every((d) => !calendarFrom(d).fetched)).toBe(true);
+  });
 });
