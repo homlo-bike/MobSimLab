@@ -96,9 +96,16 @@ describe("simulation street tiles loading", () => {
 
     // Queued once, with its tiles.
     expect(send).toHaveBeenCalledTimes(1);
-    const run = await su.query(`SELECT status, network FROM simulation.run WHERE id = $1`, [id]);
+    const run = await su.query(
+      `SELECT r.status, r.network, t.data FROM simulation.run r
+       JOIN simulation.street_tiles t ON t.id = r.tiles_id WHERE r.id = $1`,
+      [id],
+    );
     expect(run.rows[0].status).toBe("queued");
-    expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null, tiles_gz: expect.any(String) });
+    // The tiles are kept once per distinct set, not in the network (db/migrations/0061).
+    expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null });
+    expect(JSON.parse(run.rows[0].network)).not.toHaveProperty("tiles_gz");
+    expect(JSON.parse(gunzipSync(run.rows[0].data as Buffer).toString())).toEqual(expect.any(Array));
     expect(tile).toHaveBeenCalled();
     await su.end();
   });
@@ -144,13 +151,13 @@ describe("simulation street tiles loading", () => {
 
     // Queued with the street line's tiles alone, and the note that says why there is no Ridership step.
     expect(send).toHaveBeenCalledTimes(1);
-    const run = await su.query(`SELECT status, input, network, lines FROM simulation.run WHERE id = $1`, [
-      id,
-    ]);
+    const run = await su.query(
+      `SELECT r.status, r.input, r.lines, t.data FROM simulation.run r
+       JOIN simulation.street_tiles t ON t.id = r.tiles_id WHERE r.id = $1`,
+      [id],
+    );
     expect(run.rows[0].status).toBe("queued");
-    const tiles = JSON.parse(
-      gunzipSync(Buffer.from(JSON.parse(run.rows[0].network).tiles_gz, "base64")).toString(),
-    ) as string[];
+    const tiles = JSON.parse(gunzipSync(run.rows[0].data as Buffer).toString()) as string[];
     expect(tiles).toHaveLength(roadTileList.length);
     expect(JSON.parse(run.rows[0].lines)).not.toHaveProperty("demand");
     expect(run.rows[0].input).toEqual({

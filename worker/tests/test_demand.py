@@ -728,3 +728,20 @@ def test_a_quick_run_gathers_the_zones_and_leaves_out_the_appraisal(monkeypatch:
     assert result["totals"]["by_mode"]["transit"] > 0
     assert sum(s["boardings"] for s in result["transit"]["stops"].values()) > 0
     assert files
+
+
+def test_a_run_pointing_to_a_tile_set_reads_the_same_tiles() -> None:
+    # 0061: the API keeps a run's tiles once per distinct set; the worker writes them back into its network.
+    from mobsim_worker.jobs.demand import street_tiles, with_tiles
+
+    tiles = ["<osm>a</osm>", "<osm>b</osm>"]
+    packed = gzip.compress(json.dumps(tiles).encode())
+    network = json.dumps({"rail": "topology", "road_tiles": 1})
+    joined = with_tiles(network, packed)
+    assert street_tiles(joined) == tiles
+    assert json.loads(joined)["rail"] == "topology" and json.loads(joined)["road_tiles"] == 1
+    assert street_tiles(with_tiles(network, memoryview(packed))) == tiles
+    # A run that points to no set, or one kept before 0061, is read as it is.
+    assert with_tiles(network, None) == network
+    old = json.dumps({"tiles_gz": base64.b64encode(packed).decode()})
+    assert street_tiles(with_tiles(old, None)) == tiles

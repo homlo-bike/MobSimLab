@@ -20,7 +20,7 @@ from psycopg.types.json import Jsonb
 
 from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
-from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles
+from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles, with_tiles
 from mobsim_worker.jobs.dwells import plan_dwells, with_stop_dwells
 from mobsim_worker.jobs.simulation import StepFailed
 from mobsim_worker.jobs.sweep import run_sweep
@@ -65,7 +65,8 @@ STOPPED = "the background worker was stopped before the run finished; start it a
 TAKE = """
 UPDATE simulation.run SET status = 'running', started_at = COALESCE(started_at, now())
 WHERE id = %(id)s::uuid AND status = 'queued'
-RETURNING kind, input, network, lines, cancel_requested, result
+RETURNING kind, input, network, lines, cancel_requested, result,
+  (SELECT data FROM simulation.street_tiles t WHERE t.id = tiles_id)
 """
 
 PROGRESS = """
@@ -235,7 +236,8 @@ def _simulation(
     """Run a simulation (``jobs/simulation.py``) or go on with a paused one, saving its parts when done.
 
     The run's ``network`` is ``{"rail": topology or null, "tiles_gz": street tiles, "road_tiles": count,
-    "bikes": bike points}`` and its ``lines`` ``{"rail": lines file or null, "road": scenario or null,
+    "bikes": bike points}`` (the street tiles written back in from the
+    run's tile set, ``with_tiles``) and its ``lines`` ``{"rail": lines file or null, "road": scenario or null,
     "demand": demand model bundle or null}``. The street tiles are the street lines' first (``road_tiles`` of
     them, all when it is missing), then those only the demand model's zones need; the road simulator takes the
     first, the demand model all.
@@ -391,7 +393,9 @@ def process(
         queue.complete(job, {"skipped": "the run is not queued"})
         log.info("run skipped", run=run_id, job=job.id)
         return "skipped"
-    kind, settings, network, lines, cancel_requested, before = row
+    kind, settings, network, lines, cancel_requested, before, *more = row
+    # The street tiles are kept once per distinct set (db/migrations/0061_run_street_tiles.sql).
+    network = with_tiles(network, more[0] if more else None)
     bound = log.bind(run=run_id, job=job.id, kind=kind)
     # How long the run waited for a worker: a wait the planner sees before anything happens.
     if job.queued_s >= SLOW_QUEUE_S:

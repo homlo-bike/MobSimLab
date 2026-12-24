@@ -80,6 +80,7 @@ import {
   parseFetched,
 } from "./fetched";
 import { grantTokenProject } from "../iam/api-tokens";
+import { takeTiles, withTiles } from "../simulation/street-tiles";
 
 // Off the main thread, so a large project file does not hold up other requests while it is packed.
 const gunzip = promisify(gunzipCb);
@@ -502,12 +503,15 @@ export class MslabService {
         const runs = await this.db
           .selectFrom("simulation.run as r")
           .leftJoin("simulation.run_replay as rp", "rp.run_id", "r.id")
+          // A file keeps each run whole: its street tiles go back into its network (`street-tiles.ts`).
+          .leftJoin("simulation.street_tiles as st", "st.id", "r.tiles_id")
           .select([
             "r.id",
             "r.kind",
             "r.status",
             "r.input",
             "r.network",
+            "st.data as tiles",
             "r.lines",
             "r.progress",
             "r.result",
@@ -563,7 +567,7 @@ export class MslabService {
           };
           if (saved.length) run.files = saved.map((f) => ({ name: f.name, mediaType: f.media_type }));
           add(FILES.run(r.id), run);
-          add(FILES.runNetwork(r.id), r.network);
+          add(FILES.runNetwork(r.id), withTiles(r.network, r.tiles));
           add(FILES.runLines(r.id), r.lines);
           if (r.replay) add(FILES.runReplay(r.id), r.replay);
           if (r.kind === "simulation") {
@@ -1069,6 +1073,8 @@ export class MslabService {
             const newRunIds = new Map<string, string>();
             for (const r of runs) {
               // New ids: the same file may be opened more than once on one instance.
+              // The run's street tiles are kept once per distinct set, as a run of this instance keeps them.
+              const net = await takeTiles(tx, r.network);
               const run = await tx
                 .insertInto("simulation.run")
                 .values({
@@ -1076,7 +1082,8 @@ export class MslabService {
                   kind: r.m.kind,
                   status: r.m.status,
                   input: r.input,
-                  network: r.network,
+                  network: net.network,
+                  tiles_id: net.tilesId,
                   lines: r.lines,
                   progress: r.progress,
                   result: r.result,
