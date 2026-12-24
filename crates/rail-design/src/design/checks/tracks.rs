@@ -81,9 +81,7 @@ pub(in crate::design) fn ends(
                 continue;
             }
             let name = net
-                .stations
-                .iter()
-                .find(|s| s.id == *station)
+                .station(*station)
                 .map_or_else(|| station.to_string(), |s| s.name.clone());
             iss.push(Issue::warning(
                 if t.tracks == 2 {
@@ -404,7 +402,7 @@ pub(in crate::design) fn storage_unreached(
                 continue;
             }
             let (Some(st), Some(lo), Some(hi)) = (
-                net.stations.iter().find(|s| s.id == *station),
+                net.station(*station),
                 tracks.iter().min(),
                 tracks.iter().max(),
             ) else {
