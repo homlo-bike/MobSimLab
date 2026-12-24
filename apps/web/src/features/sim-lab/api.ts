@@ -68,6 +68,10 @@ export interface SimResult {
   ridership?: SimRidership | null;
   /** Why the Ridership step did not run, when the check was on but the demand model could not be set up. */
   ridership_note?: string;
+  /** The step that failed, in a failed simulation: the steps done before it are kept, and Resume runs it again. */
+  failed_step?: string;
+  /** Seconds each finished step took (absent in a simulation saved before steps were timed). */
+  timings?: Record<string, number>;
 }
 
 /** What the Ridership step found: the day's trips, all and by mode. */

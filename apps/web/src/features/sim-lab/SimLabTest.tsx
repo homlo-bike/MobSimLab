@@ -731,6 +731,14 @@ function RidershipLine({ found }: { found: SimRidership }) {
 }
 
 /**
+ * Purpose: whether a simulation can go on with Resume: it is paused, or it failed in a step and kept the steps
+ * done before it (the step runs again, for instance once the problem is fixed).
+ */
+function resumes(sim: SimulationDetail): boolean {
+  return sim.status === "paused" || (sim.status === "failed" && Boolean(sim.result?.failed_step));
+}
+
+/**
  * Purpose: the steps of the simulation followed in this page, in the console: the step it is on with Pause
  * (Resume while paused) and Stop, then whether it is complete, paused or stopped. Without the console (App
  * settings) the same line and buttons show in the panel.
@@ -755,6 +763,7 @@ function SimConsole({
   const p: SimProgress | null = sim.progress;
   const step = p ? sim.result?.steps.find((s) => s.key === p.key) : undefined;
   const going = sim.status === "queued" || sim.status === "running";
+  const resumable = resumes(sim);
   const text =
     going && p && step
       ? t("simlab.step", { n: p.n, total: p.total, step: stepName(step) })
@@ -770,13 +779,14 @@ function SimConsole({
                 ? t("road.failed", { error: sim.error })
                 : null;
   if (!text) return null;
+  // A failed simulation is already settled: it can go on, but there is nothing to stop.
   const actions =
-    canRun && (going || sim.status === "paused")
+    canRun && (going || resumable)
       ? [
           going
             ? { label: t("simlab.pause"), run: () => onPause(sim) }
             : { label: t("simlab.resume"), run: () => onResume(sim), primary: true },
-          { label: t("road.stop"), run: () => onStop(sim) },
+          ...(sim.status === "failed" ? [] : [{ label: t("road.stop"), run: () => onStop(sim) }]),
         ]
       : [];
   const kind = sim.status === "failed" ? "error" : "system";
@@ -790,7 +800,7 @@ function SimConsole({
         actions={actions}
       />
     );
-  if (!going && sim.status !== "paused") return null;
+  if (!going && !resumable) return null;
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
       <span role="status">{text}</span>
@@ -1015,7 +1025,7 @@ function SimulationPanel({
           {t("simlab.tagHidden", { name: sim.tag.name })}
         </p>
       )}
-      {sim.status === "paused" && canRun && (
+      {resumes(sim) && canRun && (
         <button
           type="button"
           className="btn btn-pri min-h-11 w-full"
@@ -1038,7 +1048,12 @@ function SimulationPanel({
           {t("road.failed", { error: sim.error })}
         </p>
       )}
-      {r?.verdict && isVerdict(r.verdict) && (
+      {sim.status === "paused" && sim.error && (
+        <p role="status" className="text-sm text-amber-900">
+          {sim.error}
+        </p>
+      )}
+      {sim.status !== "failed" && r?.verdict && isVerdict(r.verdict) && (
         <p className="text-sm">
           <span className="font-semibold">{verdictText(r.verdict, t).title}</span>{" "}
           {verdictText(r.verdict, t).text}

@@ -22,6 +22,7 @@ from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles
 from mobsim_worker.jobs.dwells import plan_dwells, with_stop_dwells
+from mobsim_worker.jobs.simulation import StepFailed
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
 
@@ -41,6 +42,19 @@ HEARTBEAT_EVERY_S = 30.0
 
 #: Seconds between checks of ``cancel_requested`` while a run reports progress.
 CANCEL_CHECK_EVERY_S = 1.0
+
+#: A run that reports progress keeps its job: the job's time limit (6 h when it is queued,
+#: apps/api/src/simulation/queue.ts) is moved to this long after the latest progress, at most every
+#: ``EXTEND_EVERY_S``. Only a run with no progress at all for this long is cut.
+NO_PROGRESS_LIMIT_S = 6 * 3600
+EXTEND_EVERY_S = 300.0
+
+#: Why a simulation stopped when its job was taken from it or the worker stopped: it is paused, so Resume goes
+#: on from where it was.
+PAUSED_STOPPED = (
+    "the server stopped this run before it finished (the worker restarted, or the run made no progress for "
+    "6 hours); Resume goes on from where it stopped"
+)
 
 #: A run that waited at least this long for a worker is logged as a warning (seconds).
 SLOW_QUEUE_S = 10.0
@@ -129,6 +143,7 @@ class RunReporter:
         self.paused = False
         self.lost = False
         self._checked = -CANCEL_CHECK_EVERY_S
+        self._extended = clock()
         self._closed = threading.Event()
         self._timer: threading.Thread | None = None
 
@@ -163,8 +178,13 @@ class RunReporter:
                 return
 
     def report(self, step: dict[str, Any], result: dict[str, Any]) -> None:
-        """Save the current step and what the run has found so far."""
+        """Save the current step and what the run has found so far, and keep the job while it progresses."""
         self.conn.execute(PROGRESS, {"id": self.run_id, "progress": Jsonb(step), "result": Jsonb(result)})
+        now = self.clock()
+        if now - self._extended >= EXTEND_EVERY_S:
+            self._extended = now
+            if not self.queue.extend(self.job, NO_PROGRESS_LIMIT_S):
+                self.lost = True
 
     def should_stop(self) -> bool:
         """Whether to stop: the worker is stopping, the job was lost, or a planner cancelled or paused it."""
@@ -447,7 +467,9 @@ def process(
                 seconds=took(),
                 traceback="".join(traceback.format_exception(e))[-4000:],
             )
-            settle(conn, run_id, "failed", None, message)
+            # A simulation keeps the steps it finished before the failed one (``failed_step`` names it), so
+            # its results stay readable and Resume runs only what is left; other runs keep nothing.
+            settle(conn, run_id, "failed", e.result if isinstance(e, StepFailed) else None, message)
             queue.fail(job, message)
             return "failed"
         if outcome == "done":
@@ -482,7 +504,14 @@ def process(
             queue.complete(job, {"status": "cancelled"})
             bound.info("run cancelled", seconds=took())
             return "cancelled"
-        settle(conn, run_id, "failed", result, STOPPED)
+        # A simulation keeps its finished steps and is paused, with the reason, so Resume goes on from there;
+        # one its person stopped stays stopped.
+        if kind == "simulation" and reporter.cancelled:
+            settle(conn, run_id, "cancelled", result, None)
+        elif kind == "simulation":
+            settle(conn, run_id, "paused", result, PAUSED_STOPPED)
+        else:
+            settle(conn, run_id, "failed", result, STOPPED)
         queue.fail(job, STOPPED)
         bound.warning("run stopped", seconds=took(), lost=reporter.lost, worker_stopping=stop.is_set())
         return "stopped"

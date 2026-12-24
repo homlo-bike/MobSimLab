@@ -5,7 +5,7 @@ use rail_plan::examples::metro_m1;
 use rail_plan::{plan, Band, PlanParams};
 use rail_sim::capacity::{
     bottleneck_section, capacity_run, capacity_run_until, practical_maximum, replay,
-    sweep_headways, sweep_point, CapacityParams, SectionKind, Verdict,
+    sweep_headways, sweep_point, sweep_point_until, CapacityParams, SectionKind, Verdict,
 };
 use rail_sim::network::{NetParams, NetworkSim};
 
@@ -37,6 +37,32 @@ fn a_stopped_run_ends_between_its_kernel_runs() {
         .unwrap()
         .is_some());
     assert_eq!(asked.get(), 1 + p.stability_runs);
+}
+
+#[test]
+fn a_stopped_sweep_point_ends_between_its_kernel_runs() {
+    let m = model();
+    let lines = [metro_m1()];
+    let p = CapacityParams::default();
+    // Pause and Stop reach a sweep point too, not only after it (Damascus run, 24 Dec 2026: a
+    // point of 8 to 15 minutes could not be paused).
+    let asked = std::cell::Cell::new(0);
+    let stop = || {
+        asked.set(asked.get() + 1);
+        asked.get() >= 2
+    };
+    assert!(sweep_point_until(&m, &lines, &p, 0, 240.0, &stop)
+        .unwrap()
+        .is_none());
+    assert_eq!(asked.get(), 2);
+    // Never told to stop, it gives the same point as `sweep_point`.
+    let go_on = || false;
+    assert_eq!(
+        sweep_point_until(&m, &lines, &p, 0, 240.0, &go_on)
+            .unwrap()
+            .unwrap(),
+        sweep_point(&m, &lines, &p, 0, 240.0).unwrap()
+    );
 }
 
 #[test]

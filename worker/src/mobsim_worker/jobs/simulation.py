@@ -24,8 +24,12 @@ day type and the whole service day. It chains the engines the Sim Lab already ha
 
 Each finished step is listed in the result (``steps_done``) with what it found, so a paused run that is
 started again goes on with the next step instead of starting over. Pausing and stopping take effect between
-steps, or inside a step where the engine asks (the rail kernel between its runs, SUMO as it simulates); a
-step cut short is run again on resume.
+steps, or inside a step where the engine asks (the rail kernel between its runs, SUMO as it simulates). A
+capacity step cut short keeps what it found so far (``partial``) and goes on from its next sweep point on
+resume; any other step cut short is run again. How long each finished step took is kept in ``timings``.
+
+A step that fails raises ``StepFailed``, which carries the result with every step finished before it and
+the failed step's key (``failed_step``), so the run keeps them, and a message that names the step.
 """
 
 from __future__ import annotations
@@ -33,13 +37,18 @@ from __future__ import annotations
 import gzip
 import json
 import re
+import time
 from collections.abc import Callable, Mapping
 from typing import Any
+
+import structlog
 
 from mobsim_worker.jobs.calendar import DAY_TYPES, run_calendar
 from mobsim_worker.jobs.capacity import CapacityKernel, Outcome, Reporter, run_capacity
 from mobsim_worker.jobs.ferry import run_ferries
 from mobsim_worker.jobs.sweep import VERDICTS
+
+log = structlog.get_logger("mobsim_worker")
 
 #: Seconds between two frames of the rail movement.
 DEFAULT_FRAME_S = 10.0
@@ -75,15 +84,64 @@ LoadPart = Callable[[str], bytes | None]
 CARS_PART = "ridership-cars"
 
 
-class _StepReporter:
-    """Passes a step's own progress on with the simulation's step number, so the console shows both."""
+class StepFailed(Exception):  # noqa: N818 (it names what happened)
+    """A step of the simulation failed.
 
-    def __init__(self, outer: Reporter, step: dict[str, Any], result: dict[str, Any]) -> None:
+    The message names the step; ``result`` keeps the steps done before it.
+    """
+
+    def __init__(self, message: str, result: dict[str, Any]) -> None:
+        """Keep the message and the result the run had when the step failed."""
+        super().__init__(message)
+        self.result = result
+
+
+def readable(e: BaseException) -> str:
+    """An error's message, or what kind of error it was when it has none (a bare ``AssertionError``)."""
+    text = str(e).strip()
+    if text:
+        return text
+    if isinstance(e, AssertionError):
+        return "an internal check failed (AssertionError)"
+    return f"an unexpected error ({type(e).__name__})"
+
+
+#: How a step is named in a failed run's message.
+STEP_NAMES = {
+    "ridership": "Ridership",
+    "calendar": "Calendar",
+    "movement": "Movement",
+    "capacity": "Capacity",
+    "road": "Street peak",
+    "ferry": "Ferries",
+}
+
+
+def step_name(step: Mapping[str, Any]) -> str:
+    """The step's name with its day type, period or peak, such as ``Street peak am``."""
+    which = step.get("day_type") or step.get("period") or step.get("peak")
+    name = STEP_NAMES.get(str(step["kind"]), str(step["kind"]))
+    return f"{name} {which}" if which else name
+
+
+class _StepReporter:
+    """Passes a step's own progress on with the simulation's step number, so the console shows both.
+
+    With ``keep`` (the step's key), what the step has found so far is kept in the simulation's result as
+    ``partial``, so a resumed run can go on inside the step.
+    """
+
+    def __init__(
+        self, outer: Reporter, step: dict[str, Any], result: dict[str, Any], keep: str | None = None
+    ) -> None:
         self.outer = outer
         self.step = step
         self.result = result
+        self.keep = keep
 
     def report(self, step: dict[str, Any], result: dict[str, Any]) -> None:
+        if self.keep is not None and result.get("run"):
+            self.result["partial"] = {"key": self.keep, "found": result}
         self.outer.report({**self.step, "detail": step}, self.result)
 
     def should_stop(self) -> bool:
@@ -246,7 +304,10 @@ def run_simulation(
             k: bool(checks.get(k)) for k in ("max_capacity", "ridership", "street_peaks", "conflicts")
         },
         "verdict": prior.get("verdict"),
+        "timings": dict(prior.get("timings") or {}),
     }
+    if prior.get("partial"):
+        result["partial"] = prior["partial"]
     # Why the API could not give the Ridership step its input (the page says so; the riders then come from the
     # ridership estimate).
     if settings.get("ridership_note"):
@@ -279,19 +340,13 @@ def run_simulation(
         saved = load_part(CARS_PART)
         cars = json.loads(gzip.decompress(saved)) if saved else None
 
-    total = len(steps)
-    for n, step in enumerate(steps, start=1):
-        if step["key"] in result["steps_done"]:
-            continue
-        if reporter.should_stop():
-            return "stopped", result
-        shown = {"step": step["kind"], "key": step["key"], "n": n, "total": total}
-        reporter.report(shown, result)
-        inner = _StepReporter(reporter, shown, result)
+    def run_step(step: dict[str, Any], inner: _StepReporter) -> bool:
+        """Run one step; True when it was stopped before it finished."""
+        nonlocal cars
         kind = step["kind"]
         if kind == "ridership":
             if ridership is None:  # steps_of leaves the step out without a demand model input
-                continue
+                return False
             try:
                 outcome, found, matrix = ridership(inner)
             except (ValueError, RuntimeError) as e:
@@ -300,7 +355,7 @@ def run_simulation(
                 result["ridership_note"] = str(e)
             else:
                 if outcome != "done":
-                    return "stopped", result
+                    return True
                 # The whole result is a part of its own; the simulation's result keeps the summary, so each
                 # progress report of the later steps stays small.
                 save_part(RIDERSHIP_PART, gzip.compress(json.dumps(found).encode()))
@@ -320,7 +375,7 @@ def run_simulation(
                 network if has_rail else None,
             )
             if outcome != "done":
-                return "stopped", result
+                return True
             result["calendar"] = cal
         elif kind == "movement":
             own = None
@@ -334,12 +389,18 @@ def run_simulation(
             result["parts"].append(name)
         elif kind == "capacity":
             sweep = bool(checks.get("max_capacity"))
+            partial = result.get("partial") or {}
             outcome, cap = run_capacity(
-                kernel(), {**params, "from_s": step["from_s"], "to_s": step["to_s"]}, sweep, inner
+                kernel(),
+                {**params, "from_s": step["from_s"], "to_s": step["to_s"]},
+                sweep,
+                inner,
+                partial.get("found") if partial.get("key") == step["key"] else None,
             )
             if outcome != "done":
-                return "stopped", result
+                return True
             result["capacity"][step["period"]] = cap
+            result.pop("partial", None)
         elif kind == "road":
             wanted = _peak_scenario(scenario or {}, settings, step["peak"])
             traffic = dict(wanted.get("traffic") or {})
@@ -360,10 +421,10 @@ def run_simulation(
                 "params": {**dict(settings.get("road") or {}), "from_s": step["from_s"], "to_s": step["to_s"]}
             }
             if road is None:  # steps_of leaves road steps out without a road simulator
-                continue
+                return False
             ended, found, replay = road(road_settings, wanted, list(tiles or []), inner)
             if ended != "done":
-                return "stopped", result
+                return True
             result["road"][step["peak"]] = found
             if replay is not None:
                 name = f"road-{step['peak']}"
@@ -373,6 +434,36 @@ def run_simulation(
             result["ferry"][step["period"]] = run_ferries(
                 list(settings.get("ferries") or []), params, step["from_s"], step["to_s"]
             )
+        return False
+
+    total = len(steps)
+    for n, step in enumerate(steps, start=1):
+        if step["key"] in result["steps_done"]:
+            continue
+        if reporter.should_stop():
+            return "stopped", result
+        shown = {"step": step["kind"], "key": step["key"], "n": n, "total": total}
+        reporter.report(shown, result)
+        keep = step["key"] if step["kind"] == "capacity" else None
+        inner = _StepReporter(reporter, shown, result, keep)
+        started = time.monotonic()
+        try:
+            stopped = run_step(step, inner)
+        except Exception as e:
+            result["failed_step"] = step["key"]
+            log.warning(
+                "simulation step failed",
+                step=step["key"],
+                seconds=round(time.monotonic() - started, 1),
+                error=readable(e),
+                error_type=type(e).__name__,
+            )
+            raise StepFailed(f"{step_name(step)} failed: {readable(e)}", result) from e
+        if stopped:
+            return "stopped", result
+        seconds = round(time.monotonic() - started, 1)
+        result["timings"][step["key"]] = seconds
+        log.info("simulation step done", step=step["key"], seconds=seconds)
         result["steps_done"].append(step["key"])
         result["verdict"] = _verdict(result)
         reporter.report({**shown, "done": True}, result)

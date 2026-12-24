@@ -35,10 +35,15 @@ class FakeQueue:
     def __init__(self, alive: bool = True) -> None:
         self.alive = alive
         self.touches = 0
+        self.extended: list[int] = []
         self.settled: list[str] = []
 
     def touch(self, job: Job) -> bool:
         self.touches += 1
+        return self.alive
+
+    def extend(self, job: Job, ahead_s: int) -> bool:
+        self.extended.append(ahead_s)
         return self.alive
 
     def complete(self, job: Job, output: Any = None) -> bool:
@@ -185,6 +190,98 @@ def test_a_resumed_simulation_goes_on_with_the_next_step(monkeypatch: Any) -> No
     settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
     assert settled["result"].obj["steps_done"] == ["road:am", "road:pm"]
     assert settled["result"].obj["parts"] == ["road-am", "road-pm"]
+
+
+def test_a_failed_simulation_keeps_its_finished_steps(monkeypatch: Any) -> None:
+    # Damascus run, 24 Dec 2026: a failure in the street peak of the afternoon wiped every earlier result.
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    conn = SimulationConn()
+
+    def never_pause(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            return SimulationConn.execute(conn, sql, params)
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = never_pause  # type: ignore[method-assign]
+
+    def pm_fails(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        if settings["params"]["from_s"] == 16 * 3600:
+            raise AssertionError
+        return simulation_road(settings, scenario, tiles, reporter)
+
+    queue = FakeQueue()
+    job = Job(id="00000000-0000-0000-0000-000000000005", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, queue, job, threading.Event(), road=pm_fails) == "failed"  # type: ignore[arg-type]
+    message = "Street peak pm failed: an internal check failed (AssertionError)"
+    assert queue.settled == ["failed: " + message]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["status"] == "failed" and settled["error"] == message
+    kept = settled["result"].obj
+    assert kept["steps_done"] == ["road:am"] and kept["failed_step"] == "road:pm"
+    assert kept["road"] == {"am": {"peak": 25200.0}}
+
+
+def test_a_run_that_makes_progress_keeps_its_job_past_the_time_limit(monkeypatch: Any) -> None:
+    # Damascus run, 24 Dec 2026: the queue's 6 h limit cut a 10 h simulation that was still making progress.
+    monkeypatch.setattr(runner, "EXTEND_EVERY_S", 0.0)
+    queue = FakeQueue()
+    assert run(queue, 0.01, monkeypatch) == "done"
+    assert queue.extended and set(queue.extended) == {runner.NO_PROGRESS_LIMIT_S}
+
+
+def test_a_simulation_whose_job_is_lost_is_paused_with_the_reason(monkeypatch: Any) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    monkeypatch.setattr(runner, "HEARTBEAT_EVERY_S", 0.02)
+    conn = SimulationConn()
+
+    def never_pause(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            return SimulationConn.execute(conn, sql, params)
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = never_pause  # type: ignore[method-assign]
+
+    def slow(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        time.sleep(0.1)
+        return ("stopped" if reporter.should_stop() else "done"), {}, None
+
+    queue = FakeQueue(alive=False)
+    job = Job(id="00000000-0000-0000-0000-000000000006", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, queue, job, threading.Event(), road=slow) == "stopped"  # type: ignore[arg-type]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["status"] == "paused" and settled["error"] == runner.PAUSED_STOPPED
+    assert settled["result"] is not None
+
+
+def test_a_stopped_simulation_whose_worker_stops_stays_stopped(monkeypatch: Any) -> None:
+    # Review of the run fixes: a person's Stop, seen just before the worker stopped, became a resumable pause.
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    monkeypatch.setattr(runner, "CANCEL_CHECK_EVERY_S", 0.0)
+    conn = SimulationConn()
+    asked = threading.Event()
+
+    def stop_asked(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            return SimulationConn.execute(conn, sql, params)
+        conn.statements.append((sql, params))
+        return Rows((asked.is_set(), False))
+
+    conn.execute = stop_asked  # type: ignore[method-assign]
+    stopping = threading.Event()
+
+    def slow(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+        asked.set()  # the person presses Stop while the street peak runs
+        assert reporter.should_stop()
+        stopping.set()  # and the worker is stopped before the step ends
+        return "stopped", {}, None
+
+    job = Job(id="00000000-0000-0000-0000-000000000007", data={"runId": "r"}, attempt=0)
+    assert runner.process(conn, FakeQueue(), job, stopping, road=slow) == "stopped"  # type: ignore[arg-type]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["status"] == "cancelled" and settled["error"] is None
+    assert settled["result"] is not None
 
 
 def test_a_simulation_with_a_demand_input_runs_the_ridership_step_first(monkeypatch: Any) -> None:

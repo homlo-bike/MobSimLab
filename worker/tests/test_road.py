@@ -482,6 +482,58 @@ def test_a_break_in_a_matched_route_is_closed_with_a_bus_path(tmp_path: Path) ->
     assert all(net.follows(a, b) for a, b in zip(route, route[1:], strict=False))
 
 
+def test_a_street_edge_of_no_length_does_not_stop_matching(tmp_path: Path) -> None:
+    # Damascus run, 24 Dec 2026: netconvert left an edge whose shape is one point, sumolib's search index
+    # refused it with a bare AssertionError, and no bus line of the street peak could be matched.
+    from road_fixture import lonlat  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.network import index_point_edges  # noqa: PLC0415
+
+    def collapse(net: Any) -> Any:
+        edge = next(e for e in net.net.getEdges() if e.getFunction() == "")
+        x, y = edge.getShape()[0][:2]
+        edge.getShape = lambda includeJunctions=False: [(x, y), (x, y)]  # noqa: N803
+        return edge
+
+    route = [lonlat(0, 2), lonlat(1, 2), lonlat(2, 2)]
+    plain = _town_net(tmp_path / "plain")
+    expected = plain.match(route)
+
+    # As sumolib reads it, such an edge stops the search index from being built.
+    bare = _town_net(tmp_path / "bare")
+    collapse(bare)
+    with pytest.raises(AssertionError):
+        bare.match(route)
+
+    net = _town_net(tmp_path / "boxed")
+    collapse(net)
+    assert index_point_edges(net.net) == 1
+    assert net.match(route) == expected
+
+
+def test_index_point_edges_leaves_edges_with_a_length_alone() -> None:
+    from mobsim_worker.jobs.road.network import index_point_edges  # noqa: PLC0415
+
+    class Edge:
+        def __init__(self, shape: list[tuple[float, float]]) -> None:
+            self.shape = shape
+
+        def getShape(self, includeJunctions: bool = False) -> list[tuple[float, float]]:  # noqa: N802, N803
+            return self.shape
+
+    class Net:
+        def __init__(self) -> None:
+            self.edges = [Edge([(0, 0), (3, 4)]), Edge([(5, 5), (5, 5)])]
+
+        def getEdges(self) -> list[Edge]:  # noqa: N802
+            return self.edges
+
+    net = Net()
+    assert index_point_edges(net) == 1
+    assert not hasattr(net.edges[0], "getBoundingBox")
+    assert net.edges[1].getBoundingBox() == pytest.approx((4.99, 4.99, 5.01, 5.01))  # type: ignore[attr-defined]
+
+
 def test_stops_on_the_way_back_after_a_turn_lie_after_those_on_the_way_out(tmp_path: Path) -> None:
     from road_fixture import lonlat  # noqa: PLC0415
 

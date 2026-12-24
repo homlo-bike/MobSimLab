@@ -16,8 +16,10 @@ def point(verdict: str, headway: float = 0) -> dict[str, Any]:
 class FakeKernel:
     """Two lines: A works and fits up to 3 min, B does not work; every call is recorded."""
 
-    def __init__(self) -> None:
+    def __init__(self, stop_in_points: bool = False) -> None:
         self.calls: list[tuple[Any, ...]] = []
+        # Whether a sweep point asks ``should_stop`` (as the real kernel does between its runs).
+        self.stop_in_points = stop_in_points
 
     def lines(self) -> str:
         return json.dumps(
@@ -45,8 +47,16 @@ class FakeKernel:
         self.calls.append(("headways", line, works))
         return json.dumps([300, 240, 180, 120, 90, 60] if works else [600, 480])
 
-    def sweep_point(self, params_json: str, line: int, headway_s: float) -> str:
+    def sweep_point(
+        self,
+        params_json: str,
+        line: int,
+        headway_s: float,
+        should_stop: Callable[[], bool] | None = None,
+    ) -> str | None:
         self.calls.append(("point", line, headway_s))
+        if self.stop_in_points and should_stop is not None and should_stop():
+            return None
         fits = line == 1 or headway_s >= 180
         return json.dumps(point("works" if fits else "not_enough_capacity", headway_s))
 
@@ -104,6 +114,38 @@ def test_stops_between_steps_and_keeps_what_it_found() -> None:
     # Planning, line B and its two points were reported; line A's sweep never started.
     assert [len(x["sweep"]) for x in result["lines"]] == [2, 0]
     assert all(not x["sweeping"] for x in result["lines"])
+
+
+def test_a_pause_stops_inside_a_sweep_point() -> None:
+    # Damascus run, 24 Dec 2026: a sweep point took 8 to 15 minutes and Pause waited for it to end. The kernel
+    # now asks inside the point, and a point it stopped is not kept.
+    k = FakeKernel(stop_in_points=True)
+    outcome, result = run_capacity(k, {"from_s": 0, "to_s": 3600}, True, Recorder(stop_after=4))
+    assert outcome == "stopped"
+    assert [len(x["sweep"]) for x in result["lines"]] == [1, 0]
+    assert [c for c in k.calls if c[0] == "point"] == [("point", 1, 600), ("point", 1, 480)]
+
+
+def test_a_resumed_period_goes_on_from_the_next_sweep_point() -> None:
+    # Damascus run, 24 Dec 2026: Resume started the cut period over and lost 1 h 26 min of sweep points.
+    k = FakeKernel()
+    outcome, stopped = run_capacity(k, {"from_s": 0, "to_s": 3600}, True, Recorder(stop_after=6))
+    assert outcome == "stopped"
+    assert [len(x["sweep"]) for x in stopped["lines"]] == [2, 1]
+    assert stopped["lines"][0]["swept"] is True
+    again = FakeKernel()
+    outcome, result = run_capacity(again, {"from_s": 0, "to_s": 3600}, True, Recorder(), before=stopped)
+    assert outcome == "done"
+    # No period run and no point of line B again; line A goes on from its second headway.
+    assert [c for c in again.calls if c[0] in ("run", "point")] == [
+        ("point", 0, 240),
+        ("point", 0, 180),
+        ("point", 0, 120),
+        ("point", 0, 90),
+    ]
+    # The same result as a run that was never stopped.
+    _, whole = run_capacity(FakeKernel(), {"from_s": 0, "to_s": 3600}, True, Recorder())
+    assert result == whole
 
 
 def test_the_real_kernel_gives_the_browser_result() -> None:

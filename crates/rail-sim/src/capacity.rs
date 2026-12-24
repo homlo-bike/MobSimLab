@@ -988,6 +988,21 @@ pub fn sweep_point(
     line: usize,
     headway_s: f64,
 ) -> Result<Point, Msg> {
+    Ok(sweep_point_until(m, lines, p, line, headway_s, &|| false)?.expect("never stopped"))
+}
+
+/// Purpose: `sweep_point` that can be stopped: `stop` is asked between the
+/// runs of the kernel, as in `capacity_run_until`, so Pause and Stop take
+/// effect within one run instead of after the whole point.
+/// Output: `Ok(None)` when `stop` said yes.
+pub fn sweep_point_until(
+    m: &Model,
+    lines: &[LineSpec],
+    p: &CapacityParams,
+    line: usize,
+    headway_s: f64,
+    stop: &dyn Fn() -> bool,
+) -> Result<Option<Point>, Msg> {
     if line >= lines.len() {
         return Err(msg!("rail.sim.no_line", line = line.to_string()));
     }
@@ -1005,8 +1020,10 @@ pub fn sweep_point(
         }
         cut_lines.push(cut(l, p, (i == line).then_some(headway_s)));
     }
-    let (mut points, _, _) = evaluate(m, &cut_lines, p, &|| false)?.expect("never stopped");
-    Ok(points.swap_remove(at))
+    let Some((mut points, _, _)) = evaluate(m, &cut_lines, p, stop)? else {
+        return Ok(None);
+    };
+    Ok(Some(points.swap_remove(at)))
 }
 
 /// Purpose: the practical maximum from the planned point and the sweep: the
