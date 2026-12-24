@@ -644,6 +644,9 @@ describe("projects", () => {
       "project.member_added",
       "project.member_added",
       "project.updated",
+      // The country chosen, then cleared.
+      "project.updated",
+      "project.updated",
       "project.member_role_changed",
       "project.member_left",
       "project.visibility_changed",

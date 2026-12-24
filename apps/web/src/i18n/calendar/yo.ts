@@ -160,8 +160,7 @@ export const calendarYo = {
   "calrun.weatherMethod":
     "Àwọn ọjọ́ gbígbóná, gbígbóná gidigidi àti yìnyín jẹ́ iye tí a retí láti àròpín àti ìtànkálẹ̀ oṣù kọ̀ọ̀kan, nítorí náà wọ́n lè ní ẹ̀sẹ̀ ìdá. A ń ṣe àfarawé ìdínkù ooru ní wákàtí wọn, àwọn ìyípadà ọ̀nà tí ó dì ní gbogbo ọjọ́. Ọkọ̀-km, ọkọ̀-wákàtí àti àwọn èrò kò yí padà ní ojú ọjọ́ èyíkéyìí.",
   "proj.country": "Orílẹ̀-èdè",
-  "proj.countryFound":
-    "{code}, a rí i láti inú máàpù. Kàlẹ́ńdà, ojú ọjọ́, owó àti àwọn tábìlì ń tẹ̀lé e. Kọ kóòdù mìíràn láti yí i padà.",
+  "proj.countryFound": "{code}, a rí i láti inú máàpù. Kàlẹ́ńdà, ojú ọjọ́, owó àti àwọn tábìlì ń tẹ̀lé e.",
   "proj.countryChosen": "{code}, a yàn án níbí. Pa á rẹ́ kí o sì fi pamọ́ láti tún rí i láti inú máàpù.",
   "proj.countryNone":
     "A ń rí i láti ohun àkọ́kọ́ tí a yà sórí máàpù, tàbí agbègbè iṣẹ́ náà. Kọ kóòdù lẹ́tà méjì bíi DE láti ṣètò rẹ̀.",

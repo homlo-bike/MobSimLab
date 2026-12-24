@@ -163,7 +163,7 @@ export const calendarFr = {
     "Les jours chauds, très chauds et de gel sont des nombres attendus calculés à partir de la moyenne et de la dispersion de chaque mois ; ils peuvent donc avoir des décimales. Les limitations pour chaleur sont simulées sur leurs heures, les aiguillages gelés sur toute la journée. Les véhicules-km, véhicules-heures et voyageurs restent les mêmes par tous les temps.",
   "proj.country": "Pays",
   "proj.countryFound":
-    "{code}, trouvé d'après la carte. Le calendrier, la météo, la devise et les tableaux le suivent. Saisissez un autre code pour le changer.",
+    "{code}, trouvé d'après la carte. Le calendrier, la météo, la devise et les tableaux le suivent.",
   "proj.countryChosen":
     "{code}, choisi ici. Videz le champ et enregistrez pour le retrouver d'après la carte.",
   "proj.countryNone":

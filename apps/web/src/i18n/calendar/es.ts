@@ -162,7 +162,7 @@ export const calendarEs = {
     "Los días calurosos, muy calurosos y de helada son cifras esperadas a partir de la media y la dispersión de cada mes, por lo que pueden tener decimales. Las limitaciones por calor se simulan durante sus horas y los desvíos helados durante todo el día. Los vehículos-km, vehículos-hora y pasajeros son los mismos con cualquier tiempo.",
   "proj.country": "País",
   "proj.countryFound":
-    "{code}, obtenido del mapa. El calendario, el clima, la moneda y las tablas lo siguen. Escriba otro código para cambiarlo.",
+    "{code}, obtenido del mapa. El calendario, el clima, la moneda y las tablas lo siguen.",
   "proj.countryChosen": "{code}, elegido aquí. Vacíelo y guarde para obtenerlo de nuevo del mapa.",
   "proj.countryNone":
     "Se obtiene del primer elemento dibujado en el mapa o del área del proyecto. Escriba un código de dos letras, como DE, para fijarlo.",

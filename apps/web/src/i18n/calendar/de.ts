@@ -163,7 +163,7 @@ export const calendarDe = {
     "Heiße, sehr heiße und Frosttage sind Erwartungswerte aus Mittel und Streuung jedes Monats und können daher Nachkommastellen haben. Hitze-Langsamfahrstellen werden über ihre Stunden simuliert, eingefrorene Weichen über den ganzen Tag. Fahrzeug-km, Fahrzeugstunden und Fahrgäste bleiben bei jedem Wetter gleich.",
   "proj.country": "Land",
   "proj.countryFound":
-    "{code}, aus der Karte ermittelt. Kalender, Wetter, Währung und Tabellen richten sich danach. Geben Sie einen anderen Code ein, um es zu ändern.",
+    "{code}, aus der Karte ermittelt. Kalender, Wetter, Währung und Tabellen richten sich danach.",
   "proj.countryChosen":
     "{code}, hier gewählt. Leeren und speichern, um es wieder aus der Karte zu ermitteln.",
   "proj.countryNone":

@@ -161,8 +161,7 @@ export const calendarIg = {
   "calrun.weatherMethod":
     "Ụbọchị okpomọkụ, okpomọkụ dị ukwuu na oyi kpụkọrọ akpụkọ bụ ọnụ ọgụgụ a tụrụ anya site na nkezi na mgbasa nke ọnwa ọ bụla, ya mere ha nwere ike inwe ntụpọ. A na-eṅomi mmachi okpomọkụ n'awa ha, ihe mgbanwe ụzọ kpụrụ akpụ ụbọchị niile. Ụgbọ-km, ụgbọ-awa na ndị njem na-anọgide otu n'ihu igwe ọ bụla.",
   "proj.country": "Mba",
-  "proj.countryFound":
-    "{code}, a chọtara ya na maapụ. Kalenda, ihu igwe, ego na tebụl na-agbaso ya. Dee koodu ọzọ iji gbanwee ya.",
+  "proj.countryFound": "{code}, a chọtara ya na maapụ. Kalenda, ihu igwe, ego na tebụl na-agbaso ya.",
   "proj.countryChosen": "{code}, a họọrọ ya ebe a. Hichapụ ya ma chekwaa iji chọta ya ọzọ na maapụ.",
   "proj.countryNone":
     "A na-achọta ya site na ihe mbụ e sere na maapụ, ma ọ bụ mpaghara ọrụ ahụ. Dee koodu mkpụrụedemede abụọ dị ka DE iji tọọ ya.",

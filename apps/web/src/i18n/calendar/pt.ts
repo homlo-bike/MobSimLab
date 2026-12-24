@@ -161,8 +161,7 @@ export const calendarPt = {
   "calrun.weatherMethod":
     "Os dias quentes, muito quentes e de geada são números esperados a partir da média e da dispersão de cada mês, por isso podem ter casas decimais. As restrições por calor são simuladas durante as suas horas, as agulhas congeladas durante o dia inteiro. Os veículos-km, veículos-hora e passageiros mantêm-se com qualquer tempo.",
   "proj.country": "País",
-  "proj.countryFound":
-    "{code}, obtido do mapa. O calendário, o clima, a moeda e as tabelas seguem-no. Escreva outro código para o alterar.",
+  "proj.countryFound": "{code}, obtido do mapa. O calendário, o clima, a moeda e as tabelas seguem-no.",
   "proj.countryChosen": "{code}, escolhido aqui. Apague-o e guarde para o obter de novo do mapa.",
   "proj.countryNone":
     "Obtido do primeiro elemento desenhado no mapa ou da área do projeto. Escreva um código de duas letras, como DE, para o definir.",

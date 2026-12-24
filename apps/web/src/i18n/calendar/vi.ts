@@ -159,8 +159,7 @@ export const calendarVi = {
   "calrun.weatherMethod":
     "Ngày nóng, rất nóng và sương giá là số kỳ vọng từ trung bình và độ phân tán của từng tháng nên có thể có phần thập phân. Hạn chế do nóng được mô phỏng trong các giờ của nó, ghi đóng băng trong cả ngày. Xe-km, xe-giờ và hành khách giữ nguyên trong mọi thời tiết.",
   "proj.country": "Quốc gia",
-  "proj.countryFound":
-    "{code}, xác định từ bản đồ. Lịch, thời tiết, tiền tệ và các bảng theo quốc gia này. Nhập mã khác để thay đổi.",
+  "proj.countryFound": "{code}, xác định từ bản đồ. Lịch, thời tiết, tiền tệ và các bảng theo quốc gia này.",
   "proj.countryChosen": "{code}, đã chọn tại đây. Xóa trống và lưu để xác định lại từ bản đồ.",
   "proj.countryNone":
     "Được xác định từ đối tượng đầu tiên vẽ trên bản đồ hoặc từ khu vực dự án. Nhập mã hai chữ cái như DE để đặt.",

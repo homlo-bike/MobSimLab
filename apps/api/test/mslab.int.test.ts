@@ -114,6 +114,13 @@ describe("mslab project files", () => {
         (await as("alice").put(`/api/projects/${source}/drawings/${kind}`, { doc, baseVersion: null }))
           .status,
       ).toBe(200);
+    // Saving the railway finds the project's country at its first point and keeps that fact in the project, so the
+    // file carries what the project fetched (format 1.6).
+    await vi.waitFor(
+      async () =>
+        expect((await as("alice").get(`/api/projects/${source}`)).body.project.country).not.toBeNull(),
+      { timeout: 15_000, interval: 100 },
+    );
     const su = await db.superuser();
     try {
       const r = await su.query(
@@ -155,13 +162,14 @@ describe("mslab project files", () => {
       "ATTRIBUTION.md",
       "data/preferences.json",
       "data/railway.json",
+      "fetched/facts.json",
       "history/values.json",
       "manifest.json",
       "plugins.json",
       "project.json",
     ]);
     const manifest = JSON.parse(files.get("manifest.json")!.toString());
-    expect(manifest).toMatchObject({ format: "mslab", formatVersion: "1.5.0", includes: { runs: false } });
+    expect(manifest).toMatchObject({ format: "mslab", formatVersion: "1.6.0", includes: { runs: false } });
     // Saving the preferences recorded the change of the value, with who made it.
     expect(JSON.parse(files.get("history/values.json")!.toString()).entries).toEqual([
       expect.objectContaining({
@@ -171,9 +179,9 @@ describe("mslab project files", () => {
         after: { value: 0.25, reason: null },
       }),
     ]);
-    // Without the history, the file is one that the first MobSimLab readers still open.
+    // Without the history and the fetched facts, the file is one that the first MobSimLab readers still open.
     const older = readZip(
-      (await as("alice").download(`/api/projects/${source}/mslab?history=false`)).body as Buffer,
+      (await as("alice").download(`/api/projects/${source}/mslab?history=false&facts=false&economy=false&otherFetched=false`)).body as Buffer,
       { zipBytes: 1e9, entries: 1000, fileBytes: 1e9, totalBytes: 1e9, maxRatio: 1e9 },
     );
     expect(JSON.parse(older.get("manifest.json")!.toString())).toMatchObject({ formatVersion: "1.0.0" });
@@ -330,7 +338,8 @@ describe("mslab project files", () => {
       totalBytes: 1e9,
       maxRatio: 1e9,
     });
-    expect(JSON.parse(inFile.get("manifest.json")!.toString()).formatVersion).toBe("1.5.0");
+    // 1.6: the project keeps the facts of its country, found when the railway was saved.
+    expect(JSON.parse(inFile.get("manifest.json")!.toString()).formatVersion).toBe("1.6.0");
     expect(inFile.get(`runs/${demand}/files/od.omx`)!.toString()).toBe("OMX matrices");
     // The result lists only the files the .mslab holds.
     expect(JSON.parse(inFile.get(`runs/${demand}/run.json`)!.toString()).result.files).toEqual(["od.omx"]);

@@ -160,8 +160,7 @@ export const calendarUz = {
   "calrun.weatherMethod":
     "Issiq, juda issiq va ayozli kunlar har oyning o‘rtachasi va tarqoqligidan kutilgan sonlardir, shuning uchun kasr bo‘lishi mumkin. Issiq cheklovlari o‘z soatlarida, muzlagan strelkalar esa kun bo‘yi simulyatsiya qilinadi. Transport-km, transport-soat va yo‘lovchilar har qanday ob-havoda bir xil qoladi.",
   "proj.country": "Mamlakat",
-  "proj.countryFound":
-    "{code}, xaritadan aniqlandi. Taqvim, ob-havo, valyuta va jadvallar shunga mos. O'zgartirish uchun boshqa kod kiriting.",
+  "proj.countryFound": "{code}, xaritadan aniqlandi. Taqvim, ob-havo, valyuta va jadvallar shunga mos.",
   "proj.countryChosen":
     "{code}, shu yerda tanlangan. Xaritadan qayta aniqlash uchun maydonni tozalab saqlang.",
   "proj.countryNone":
