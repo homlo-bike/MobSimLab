@@ -137,16 +137,12 @@ pub(super) fn mode_of(net: &Network, t: &Track, depth: u8) -> RailMode {
     }
     match &t.start {
         Anchor::Station { station, .. } => net
-            .stations
-            .iter()
-            .find(|s| s.id == *station)
+            .station(*station)
             .and_then(|s| s.mode)
             .unwrap_or(net.mode),
         Anchor::Switch { switch, .. } if depth < 16 => net
-            .switches
-            .iter()
-            .find(|s| s.id == *switch)
-            .and_then(|s| net.tracks.iter().find(|p| p.id == s.track))
+            .switch(*switch)
+            .and_then(|s| net.track(s.track))
             .map_or(net.mode, |p| mode_of(net, p, depth + 1)),
         _ => net.mode,
     }
@@ -208,7 +204,7 @@ fn continue_at(
     let next = next?;
     let mut found: Option<P2> = None;
     for g in built.iter().filter(|g| g.id != t.id) {
-        let Some(nt) = net.tracks.iter().find(|x| x.id == g.id) else {
+        let Some(nt) = net.track(g.id) else {
             continue;
         };
         // The direction from the point into the other track.
@@ -261,7 +257,7 @@ fn continue_at(
 pub(super) fn refers_to_missing(a: &Anchor, net: &Network) -> bool {
     match a {
         Anchor::Free { .. } => false,
-        Anchor::Station { station, .. } => !net.stations.iter().any(|s| s.id == *station),
-        Anchor::Switch { switch, .. } => !net.switches.iter().any(|s| s.id == *switch),
+        Anchor::Station { station, .. } => net.station(*station).is_none(),
+        Anchor::Switch { switch, .. } => net.switch(*switch).is_none(),
     }
 }
