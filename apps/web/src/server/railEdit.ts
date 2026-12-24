@@ -6,7 +6,6 @@
  */
 import { needsPins, pinSwitches } from "../features/railways/switchPins";
 import { tNow } from "../i18n/i18n";
-import { ruleOfMessage } from "../workspace/checkRules";
 import { engineTextNow, type EngineText } from "../i18n/engine";
 import { pickConnection } from "../features/railways/connectionPick";
 import {
@@ -14,12 +13,10 @@ import {
   acceptFindings,
   addChangeover,
   addSignal,
-  addStation,
   addSwitch,
   autoLeads,
   deleteElement,
   emptyNetwork,
-  fallbackStationName,
   kindOf,
   type LeadRule,
   nextId,
@@ -36,21 +33,10 @@ import {
 import { sameAnchor } from "../features/railways/editorState";
 import { joinEnds, type JoinMade } from "../features/railways/joinEnds";
 import { loadRailEngine } from "../features/railways/engine";
-import { namedReadError } from "./jsonWhere";
-import {
-  addLine,
-  lineProblem,
-  removeLine,
-  trainById,
-  trainsFor,
-  turnStations,
-  updateLine,
-} from "../features/railways/serviceLines";
-import { MAX_LINE_TYPES } from "../features/railways/lineFleet";
-import { type NightBand, validNight } from "../features/street-lines/serviceBands";
-import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
+import { addLine, removeLine, trainById, trainsFor, updateLine } from "../features/railways/serviceLines";
+import type { NightBand } from "../features/street-lines/serviceBands";
+import type { HeightsSource } from "../features/railways/terrainTiles";
 import { freeTrackEnds, joinAtFreeEnds } from "../features/railways/trackEnds";
-import { editViewOf, stationOnTrack, trackHeadingDeg } from "../features/railways/trackEdit";
 import {
   mergeAtFreeEnds,
   mergeLengthM,
@@ -93,7 +79,6 @@ import type {
   OtherVehicle,
   ServiceLine,
   SignalKind,
-  Station,
   StationEnd,
   StorageRole,
   Structure,
@@ -108,6 +93,29 @@ import type {
 } from "../features/railways/types";
 import type { Changeover } from "../features/railways/types";
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
+import {
+  buildIt,
+  type Change,
+  checkLine as checkLineIn,
+  done,
+  line as lineIn,
+  LINE_KEYS,
+  local as localIn,
+  MAX_FINDINGS,
+  naming,
+  pickKeys,
+  points as pointsIn,
+  round,
+  setProps,
+  station as stationIn,
+  tidy,
+  track as trackIn,
+  TRACK_KEYS,
+  withConstruction,
+} from "./rail-edit/common";
+import { addStationChange, changeStationChange } from "./rail-edit/stations";
+
+export { MAX_FINDINGS, railFindings, STATION_NEAR_TRACK_M, STATION_ON_TRACK_M } from "./rail-edit/common";
 
 /** One end of a track an agent draws: a station (the end facing the track), or a point on the map. */
 export type TrackEndAsk =
@@ -493,71 +501,6 @@ export async function railwayExisting(
   }
 }
 
-/** Most findings given back. */
-export const MAX_FINDINGS = 60;
-
-/**
- * A new station this close to a drawn track's centre line goes on it, m: about the editor's 10 px snap, and inside
- * half a double track's station, so a station of another line beside the track is not taken onto it.
- */
-export const STATION_ON_TRACK_M = 10;
-/** A new station this close to a drawn track, and not on it, is turned along it when no rotation_deg is given, m. */
-export const STATION_NEAR_TRACK_M = 30;
-/** A rotation_deg within this of a track's direction (either way along it) is along the track, degrees. */
-const ALONG_TRACK_DEG = 15;
-
-/** Purpose: the angle between two directions as lines (a station turned 180° lies along the same line), 0–90°. */
-function lineAngleDeg(a: number, b: number): number {
-  const d = (((a - b) % 180) + 180) % 180;
-  return Math.min(d, 180 - d);
-}
-
-/** Purpose: whether the findings list a build's issue (accepted ones and passes are left out). */
-const listed = (i: RailView["issues"][number]) => !i.accepted && i.severity !== "ok";
-
-/** Purpose: the findings of a build, errors first, then warnings, then information, accepted ones left out. */
-export function railFindings(view: RailView, max = MAX_FINDINGS): RailFinding[] {
-  const rank: Record<string, number> = { error: 0, warning: 1, info: 2, ok: 3 };
-  return [...view.issues]
-    .filter(listed)
-    .sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9))
-    .slice(0, max)
-    .map((i) => ({
-      severity: i.severity,
-      text: engineTextNow({ text: i.text, msg: i.msg }),
-      element: i.ref_id,
-      at: i.at,
-      ...(i.accept ? { accept: i.accept } : {}),
-      ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
-    }));
-}
-
-const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
-
-/**
- * Purpose: build a railway with its terrain heights, as the editor does, and with `streets` the streets under it
- * for its level crossings. Output: the view, why the heights did not load (null when they did; the build is then
- * without them) and why some street tiles did not load (null when they all did).
- */
-async function buildIt(
-  e: RailEngine,
-  doc: Network,
-  heights: HeightsSource,
-  streets?: StreetTileFetcher,
-): Promise<{ view: RailView; terrain: string | null; streets: string | null }> {
-  let failed: string | null = null;
-  try {
-    const under = streets ? { fetch: streets, failed: (why: string) => (failed = why) } : undefined;
-    return { view: await buildWithTerrain(e, doc, heights, under), terrain: null, streets: failed };
-  } catch (err) {
-    return {
-      view: e.build(doc, null),
-      terrain: err instanceof Error ? err.message : String(err),
-      streets: null,
-    };
-  }
-}
-
 /**
  * Purpose: refuse a switch aimed at an abandoned track. Abandoned tracks are drawn only, so the nearest track in use
  * was taken instead, up to 30 m away (Syria, 23 Dec: two turnouts meant for abandoned track 688 went onto track 966).
@@ -572,134 +515,6 @@ function notAbandoned(e: RailEngine, at: LonLat, hit: TrackHit | null, what: str
       `change its construction (change_rail_track) first, or give a point on a track in use`,
   );
 }
-
-/**
- * Purpose: the engine, refusing a railway it cannot read with the element named (a station or track point
- * without its x, ...), not only the reader's position in the JSON text, so an agent can fix the document.
- */
-function naming(e: RailEngine): RailEngine {
-  const build = e.build.bind(e);
-  e.build = (doc, draft) => {
-    try {
-      return build(doc, draft);
-    } catch (err) {
-      throw new Error(namedReadError(doc, err), { cause: err });
-    }
-  };
-  return e;
-}
-
-/** Purpose: what the change and its build give back. */
-function done(
-  doc: Network,
-  view: RailView,
-  terrain: string | null,
-  made: number | string | null,
-  reach: { line: string; problem: string }[] = [],
-  max = MAX_FINDINGS,
-): RailEditDone {
-  return {
-    doc,
-    made,
-    summary: {
-      stations: doc.stations.length,
-      tracks: doc.tracks.length,
-      lines: doc.lines?.length ?? 0,
-      track_km: round(view.counts.track_km),
-      route_km: round(view.counts.route_km),
-      errors: view.counts.errors,
-      warnings: view.counts.warnings,
-    },
-    findings: railFindings(view, max),
-    ...(view.issues.filter(listed).length > max ? { truncated: true } : {}),
-    line_problems: [
-      ...(doc.lines ?? []).flatMap((l) => {
-        const p = lineProblem(doc, l);
-        return p ? [{ line: l.name, problem: tNow(p) }] : [];
-      }),
-      ...reach,
-    ],
-    terrain,
-  };
-}
-
-/**
- * Purpose: set what the project does with a track when asked: new construction drops `existing_track`, an existing
- * railway sets it. Output: the track, unchanged without the ask.
- */
-function withConstruction(t: Track, construction: TrackProps["construction"]): Track {
-  if (!construction) return t;
-  if (construction !== "new") return { ...t, existing_track: construction };
-  const out = { ...t };
-  delete out.existing_track;
-  return out;
-}
-
-/** Purpose: copy the properties given onto an object, leaving the others as they are. */
-function setProps<T extends object>(o: T, props: Partial<T>): T {
-  const out = { ...o };
-  for (const [k, v] of Object.entries(props)) if (v !== undefined) (out as Record<string, unknown>)[k] = v;
-  return out;
-}
-
-const TRACK_KEYS = [
-  "name",
-  "tracks",
-  "level",
-  "power",
-  "use",
-  "bed",
-  "tunnel",
-  "structure",
-  "existing",
-  "land",
-  "mode",
-  "note",
-  "radius_start_m",
-  "radius_end_m",
-  "lead_start_m",
-  "lead_end_m",
-  "directions",
-  "storage_role",
-  "renews_existing",
-  "single",
-  "structures",
-] as const satisfies readonly (keyof TrackProps)[];
-const STATION_KEYS = [
-  "name",
-  "rotation_deg",
-  "level",
-  "side_platforms",
-  "island_platforms",
-  "platform_length_m",
-  "mode",
-  "features",
-  "existing",
-  "note",
-  "curve_radius_m",
-  "ends",
-] as const satisfies readonly (keyof StationProps)[];
-const LINE_KEYS = [
-  "name",
-  "color",
-  "stations",
-  "vehicle",
-  "units",
-  "other_vehicles",
-  "first_min",
-  "last_min",
-  "peak_headway_min",
-  "offpeak_headway_min",
-  "dwell_s",
-  "turnback_min",
-  "reverse_at",
-  "recovery_share",
-  "bands",
-  "short_turns",
-] as const satisfies readonly (keyof LineProps)[];
-
-const pickKeys = <K extends string>(ask: Partial<Record<K, unknown>>, keys: readonly K[]) =>
-  Object.fromEntries(keys.filter((k) => ask[k] !== undefined).map((k) => [k, ask[k]]));
 
 /**
  * Purpose: a system changeover point with the name, systems and vehicles an agent gave; an empty list clears the
@@ -784,167 +599,60 @@ export async function railwayChange(
     // From the same build as the tool's findings (terrain heights, streets), as the editor builds it.
     if (needsPins(doc)) doc = pinSwitches(doc, (await buildIt(e, doc, heights)).view);
     const before = railway;
-    const local = (ll: LonLat): [number, number] => e.toLocal(doc.origin, ll);
-    const station = (id: number): Station => {
-      const s = doc.stations.find((x) => x.id === id);
-      if (!s)
-        throw new Error(
-          `the railway has no station ${id}; its stations are: ${doc.stations.map((x) => `${x.id} ${x.name}`).join(", ") || "none"}`,
-        );
-      return s;
-    };
-    const track = (id: number): Track => {
-      const t = doc.tracks.find((x) => x.id === id);
-      if (!t)
-        throw new Error(
-          `the railway has no track ${id}; its tracks are: ${doc.tracks.map((x) => `${x.id}${x.name ? ` ${x.name}` : ""}`).join(", ") || "none"}`,
-        );
-      return t;
-    };
-    const line = (key: string): ServiceLine => {
-      const lines = doc.lines ?? [];
-      const l =
-        lines.find((x) => x.id === key) ??
-        (lines.filter((x) => x.name.toLowerCase() === key.trim().toLowerCase()).length === 1
-          ? lines.find((x) => x.name.toLowerCase() === key.trim().toLowerCase())
-          : undefined);
-      if (!l)
-        throw new Error(
-          `the railway has no service line "${key}"; its lines are: ${lines.map((x) => `${x.name} (${x.id})`).join(", ") || "none"}`,
-        );
-      return l;
-    };
-    // A station needs a platform: refused rather than built with one the agent did not ask for.
-    const checkPlatforms = (id: number) => {
-      const s = station(id);
-      if (s.side_platforms + s.island_platforms === 0)
-        throw new Error(
-          "a station needs at least one platform: give it side_platforms (1 or 2) or island_platforms (1 or more)",
-        );
-    };
-    const checkLine = (l: ServiceLine) => {
-      if (l.stations.length < 2)
-        throw new Error("a service line needs at least two stations: give them in stations");
-      for (const id of l.stations) station(id);
-      if (l.vehicle && !trainById(l.vehicle))
-        throw new Error(
-          `no train "${l.vehicle}" in the catalogue; trains of this mode: ${trainsFor(doc.mode)
-            .map((t) => t.id)
-            .join(", ")}`,
-        );
-      for (const o of l.other_vehicles ?? []) {
-        if (!trainById(o.vehicle))
-          throw new Error(
-            `no train "${o.vehicle}" in the catalogue; trains of this mode: ${trainsFor(doc.mode)
-              .map((t) => t.id)
-              .join(", ")}`,
-          );
-        if (!(Number.isInteger(o.trains) && o.trains >= 1))
-          throw new Error("each other vehicle's trains is a whole number from 1");
-      }
-      if ((l.other_vehicles ?? []).length > MAX_LINE_TYPES - 1)
-        throw new Error(`a line runs at most ${MAX_LINE_TYPES} train types, the main one included`);
-      if (l.color && !/^#[0-9a-fA-F]{6}$/.test(l.color))
-        throw new Error("color is #rrggbb, for example #1d4ed8");
-      for (const b of l.bands ?? [])
-        if (!validNight(b))
-          throw new Error(
-            "a band needs a start and an end that differ, within the day, and a headway of at least a minute",
-          );
-      const turnAt = turnStations(l);
-      for (const s of l.short_turns ?? []) {
-        if (!turnAt.includes(s.at))
-          throw new Error(
-            `a short turn's station must be one of the line's stations after the first terminal and before the last one and the first reversal: ${turnAt.join(", ") || "the line has none"}`,
-          );
-        const t = s.trips;
-        const ok =
-          "every" in t
-            ? [2, 3, 4].includes(t.every)
-            : "share" in t
-              ? t.share > 0 && t.share <= 1
-              : Number.isFinite(t.fromMin) && Number.isFinite(t.toMin) && t.toMin > t.fromMin;
-        if (!ok)
-          throw new Error(
-            "a short turn takes every 2, 3 or 4, a share above 0 up to 1, or window_from_min and window_to_min with the end after the start",
-          );
-      }
-    };
-    // An empty list of bands or short turns removes them.
-    const tidy = (l: ServiceLine): ServiceLine => {
-      const out = { ...l };
-      if (out.bands && !out.bands.length) delete out.bands;
-      if (out.short_turns && !out.short_turns.length) delete out.short_turns;
-      if (out.other_vehicles && !out.other_vehicles.length) delete out.other_vehicles;
-      return out;
-    };
-    const points = (via: LonLat[] | undefined, level: Level): Pi[] =>
-      (via ?? []).map((ll) => {
-        const [x, y] = local(ll);
-        return { x, y, level };
-      });
     let made: number | string | null = null;
     let madeIds: number[] | undefined;
     let skipped: number[] = [];
     let joinMade: JoinMade | null = null;
+    // The change for the handlers in rail-edit/: it reads and sets the railway and what was made above.
+    const c: Change = {
+      e,
+      prefs,
+      osm,
+      get doc() {
+        return doc;
+      },
+      set doc(d) {
+        doc = d;
+      },
+      get made() {
+        return made;
+      },
+      set made(m) {
+        made = m;
+      },
+      get madeIds() {
+        return madeIds;
+      },
+      set madeIds(ids) {
+        madeIds = ids;
+      },
+      get skipped() {
+        return skipped;
+      },
+      set skipped(k) {
+        skipped = k;
+      },
+      get joinMade() {
+        return joinMade;
+      },
+      set joinMade(j) {
+        joinMade = j;
+      },
+    };
+    const local = (ll: LonLat) => localIn(c, ll);
+    const station = (id: number) => stationIn(c, id);
+    const track = (id: number) => trackIn(c, id);
+    const line = (key: string) => lineIn(c, key);
+    const checkLine = (l: ServiceLine) => checkLineIn(c, l);
+    const points = (via: LonLat[] | undefined, level: Level) => pointsIn(c, via, level);
 
     switch (ask.action) {
-      case "add_station": {
-        const view = e.build(doc, null);
-        const [d, id] = addStation(doc, local(ask.lonlat), {
-          level: ask.level ?? "street",
-          sides: ask.side_platforms ?? 0,
-          islands: ask.island_platforms ?? 1,
-          platformLength: ask.platform_length_m ?? view.params.platform_length_m ?? 120,
-          name: ask.name?.trim() || fallbackStationName(doc),
-        });
-        doc = update(d, "stations", id, (s) => setProps(s, pickKeys(ask, STATION_KEYS) as Partial<Station>));
-        made = id;
-        checkPlatforms(id);
-        // On a drawn track: on its line, turned along it, and the track runs through it, as a station dropped on a
-        // track in the editor (B059 / O53). Without this an agent's station stayed at 0° beside the track and took
-        // a second save to turn (Syria, 23 Dec 2026). Only a point on the track itself, and not with a rotation_deg
-        // across it: a station of another line beside the track or crossing it (an interchange, a parallel
-        // corridor) stays its own (review of PR 941). Near a track but not on it, or where it cannot go on it (near
-        // its end, in a switch), it is at least turned along the track, unless the agent gave rotation_deg.
-        const hit = e.nearestTrack(ask.lonlat, STATION_NEAR_TRACK_M);
-        if (hit && doc.tracks.some((t) => t.id === hit.track)) {
-          const ev = editViewOf(view);
-          const heading = trackHeadingDeg(ev, hit.track, hit.s, local);
-          const along =
-            ask.rotation_deg === undefined ||
-            (heading !== null && lineAngleDeg(ask.rotation_deg, heading) <= ALONG_TRACK_DEG);
-          let on = false;
-          if (hit.distance <= STATION_ON_TRACK_M && along) {
-            // The track gives the station its direction and curve: a radius asked for is the track's there.
-            const plain = update(doc, "stations", id, (s) => {
-              const out = { ...s };
-              delete out.curve_radius_m;
-              return out;
-            });
-            const r = stationOnTrack(plain, ev, id, hit.track, hit.s, local);
-            if ("doc" in r) {
-              doc = r.doc;
-              madeIds = r.ids;
-              on = true;
-            }
-          }
-          if (!on && ask.rotation_deg === undefined && heading !== null)
-            doc = update(doc, "stations", id, (s) => ({ ...s, rotation_deg: heading }));
-        }
+      case "add_station":
+        addStationChange(c, ask);
         break;
-      }
-      case "change_station": {
-        station(ask.station);
-        const at = ask.lonlat ? local(ask.lonlat) : null;
-        doc = update(doc, "stations", ask.station, (s) => ({
-          ...setProps(s, pickKeys(ask, STATION_KEYS) as Partial<Station>),
-          ...(at ? { x: at[0], y: at[1] } : {}),
-        }));
-        made = ask.station;
-        checkPlatforms(ask.station);
+      case "change_station":
+        changeStationChange(c, ask);
         break;
-      }
       case "add_track": {
         const view = e.build(doc, null);
         const tracks = ask.tracks ?? 2;
