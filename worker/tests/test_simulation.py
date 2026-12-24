@@ -3,7 +3,9 @@ import json
 from collections.abc import Callable
 from typing import Any
 
-from mobsim_worker.jobs.simulation import run_simulation, steps_of
+import pytest
+
+from mobsim_worker.jobs.simulation import StepFailed, run_simulation, steps_of
 
 
 class FakeKernel:
@@ -35,7 +37,13 @@ class FakeKernel:
     def sweep_headways(self, params_json: str, line: int, works: bool) -> str:
         return json.dumps([240])
 
-    def sweep_point(self, params_json: str, line: int, headway_s: float) -> str:
+    def sweep_point(
+        self,
+        params_json: str,
+        line: int,
+        headway_s: float,
+        should_stop: Callable[[], bool] | None = None,
+    ) -> str | None:
         self.calls.append(("point", line, headway_s))
         return json.dumps({"verdict": "works", "headway_s": headway_s})
 
@@ -239,6 +247,66 @@ def test_a_step_cut_short_is_not_marked_done() -> None:
     assert outcome == "stopped"
     assert "capacity:am" not in result["steps_done"]
     assert result["steps_done"][-1] == "movement:saturday"
+
+
+def test_a_failed_step_keeps_the_steps_done_before_it() -> None:
+    # Damascus run, 24 Dec 2026: the first street peak failed with a bare AssertionError from sumolib, and the
+    # run lost the calendar and every capacity result, about 9.5 hours of work.
+    def broken(road_settings: Any, scenario: Any, tiles: list[str], reporter: Any) -> Any:
+        raise AssertionError
+
+    with pytest.raises(StepFailed) as failed:
+        run_simulation(
+            Factory(), "{}", settings(), Reporter(), lambda n, d: None, broken, {"lines": []}, ["t"]
+        )
+    assert str(failed.value) == "Street peak am failed: an internal check failed (AssertionError)"
+    kept = failed.value.result
+    assert kept["failed_step"] == "road:am"
+    assert kept["steps_done"] == [
+        "calendar",
+        "movement:weekday",
+        "movement:saturday",
+        "capacity:am",
+        "capacity:pm",
+    ]
+    assert set(kept["capacity"]) == {"am", "pm"} and kept["calendar"] is not None
+
+    # Resumed after the fix, only the failed step runs, and the failure is gone from the result.
+    factory, road = Factory(), Road()
+    outcome, result = run_simulation(
+        factory, "{}", settings(), Reporter(), lambda n, d: None, road, {"lines": []}, ["t"], before=kept
+    )
+    assert outcome == "done" and len(road.calls) == 1
+    assert [c for k in factory.kernels for c in k.calls] == []
+    assert "failed_step" not in result
+
+
+def test_each_finished_step_keeps_how_long_it_took() -> None:
+    outcome, result = run_simulation(Factory(), "{}", settings(), Reporter(), lambda n, d: None)
+    assert outcome == "done"
+    assert set(result["timings"]) == set(result["steps_done"])
+    assert all(isinstance(t, float) and t >= 0 for t in result["timings"].values())
+
+
+def test_a_capacity_step_cut_short_goes_on_from_its_next_sweep_point() -> None:
+    # Stop inside capacity:am once its period run is done (the sweep has started).
+    def in_the_sweep(r: Reporter) -> bool:
+        return any(
+            s.get("key") == "capacity:am" and s.get("detail", {}).get("step") == "sweeping" for s in r.steps
+        )
+
+    outcome, paused = run_simulation(Factory(), "{}", settings(), Reporter(in_the_sweep), lambda n, d: None)
+    assert outcome == "stopped"
+    assert paused["partial"]["key"] == "capacity:am" and paused["partial"]["found"]["run"]
+
+    factory = Factory()
+    outcome, result = run_simulation(factory, "{}", settings(), Reporter(), lambda n, d: None, before=paused)
+    assert outcome == "done"
+    # The period run of the morning peak is not run again; the evening's is.
+    runs = [(c[1], c[2]) for k in factory.kernels for c in k.calls if c[0] == "run"]
+    assert (7 * 3600, 9 * 3600) not in runs and (16 * 3600, 18 * 3600) in runs
+    assert "partial" not in result
+    assert [p["headway_s"] for p in result["capacity"]["am"]["lines"][0]["sweep"]] == [240]
 
 
 def test_without_rail_only_the_road_runs() -> None:

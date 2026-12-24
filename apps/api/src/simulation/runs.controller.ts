@@ -492,7 +492,7 @@ export class RunsController {
     return { run: await this.runs.pause(this.actor(req), parse(uuid, id), parse(uuid, runId)) };
   }
 
-  /** Purpose: resume a paused simulation with the step after the last one it finished. */
+  /** Purpose: resume a paused or failed simulation with the step after the last one it finished. */
   @Post(":runId/resume")
   @ApiDoc({ summary: "Resume a paused simulation with its next step" })
   @HttpCode(200)

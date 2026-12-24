@@ -6,7 +6,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
-import { WORKER_STOPPED } from "../src/simulation/runs.service";
+import { SIMULATION_STOPPED, WORKER_STOPPED } from "../src/simulation/runs.service";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -401,6 +401,79 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     }
   });
 
+  it("resumes a simulation that failed in a step, and no other failed run", async () => {
+    const su = await db.superuser();
+    try {
+      const res = await as("alice").post(runs(), {
+        kind: "simulation",
+        network: null,
+        params: {},
+        plan: {
+          mode: "date",
+          day_types: Object.fromEntries(
+            ["weekday", "saturday", "sunday", "holiday"].map((d) => [
+              d,
+              {
+                from_s: 25200,
+                to_s: 32400,
+                per_day: {
+                  vehicle_km: 1,
+                  vehicle_hours: 1,
+                  passengers: null,
+                  energy_kwh: null,
+                  operating_cost: 1,
+                },
+              },
+            ]),
+          ),
+          periods: [{ label: "2027-05-01", counts: { holiday: 1 }, share_of_year: 1 / 365 }],
+          fixed_per_year: { operating_cost: null },
+          currency: null,
+        },
+        simulation: {
+          scope: { kind: "full" },
+          checks: { max_capacity: true, ridership: true, street_peaks: true, conflicts: true },
+          periods: [],
+          street_peaks: [],
+        },
+        scenario: null,
+      });
+      const id = res.body.run.id as string;
+      await waitFor(id);
+      // A simulation that failed after its first step, as the worker leaves one: it keeps that step.
+      await su.query(
+        `UPDATE simulation.run SET status = 'failed', error = 'Calendar failed: x',
+           result = jsonb_set(result, '{steps_done}', '[]'::jsonb) || '{"failed_step": "calendar"}'::jsonb
+         WHERE id = $1`,
+        [id],
+      );
+      const resumed = await as("alice").post(`${runs()}/${id}/resume`);
+      expect(resumed.status).toBe(200);
+      expect(resumed.body.run).toMatchObject({ status: "queued", error: null });
+      const r = (await waitFor(id)) as unknown as Run & {
+        result: { steps_done: string[]; failed_step?: string };
+      };
+      expect(r.status).toBe("done");
+      expect(r.result.steps_done).toEqual(["calendar"]);
+      expect(r.result.failed_step).toBeUndefined();
+      await as("alice").del(`${runs()}/${id}`);
+
+      // A failed run of another kind has nothing to go on with.
+      const cap = await as("alice").post(runs(), {
+        kind: "capacity",
+        network: { kind: "example" },
+        params: AM,
+        sweep: false,
+      });
+      await waitFor(cap.body.run.id);
+      await su.query("UPDATE simulation.run SET status = 'failed' WHERE id = $1", [cap.body.run.id]);
+      expect((await as("alice").post(`${runs()}/${cap.body.run.id}/resume`)).status).toBe(409);
+      await as("alice").del(`${runs()}/${cap.body.run.id}`);
+    } finally {
+      await su.end();
+    }
+  });
+
   it("stops a run that is cancelled, and keeps what it found", async () => {
     const res = await as("alice").post(runs(), {
       kind: "capacity",
@@ -729,10 +802,11 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
       ids.map(async (id) => (await as("alice").get(`${runs()}/${id}`)).body.run),
     );
     expect(c).toMatchObject({ status: "failed", error: WORKER_STOPPED });
-    expect(s).toMatchObject({ status: "paused", error: null });
+    // The paused simulation says why it stopped; Resume clears it.
+    expect(s).toMatchObject({ status: "paused", error: SIMULATION_STOPPED });
     startWorker();
     expect((await as("alice").post(`${runs()}/${ids[1]}/resume`)).status).toBe(200);
-    expect(await waitFor(ids[1]!)).toMatchObject({ status: "done" });
+    expect(await waitFor(ids[1]!)).toMatchObject({ status: "done", error: null });
     for (const id of ids) await as("alice").del(`${runs()}/${id}`);
   });
 });

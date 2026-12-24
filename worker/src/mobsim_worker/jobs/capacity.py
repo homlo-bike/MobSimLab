@@ -30,7 +30,13 @@ class CapacityKernel(Protocol):
 
     def sweep_headways(self, params_json: str, line: int, works: bool) -> str: ...  # noqa: D102
 
-    def sweep_point(self, params_json: str, line: int, headway_s: float) -> str: ...  # noqa: D102
+    def sweep_point(  # noqa: D102
+        self,
+        params_json: str,
+        line: int,
+        headway_s: float,
+        should_stop: Callable[[], bool] | None = None,
+    ) -> str | None: ...
 
     def replay(self, params_json: str, frame_s: float) -> str: ...  # noqa: D102
 
@@ -76,6 +82,7 @@ def run_capacity(
     params: dict[str, Any],
     sweep: bool,
     reporter: Reporter,
+    before: dict[str, Any] | None = None,
 ) -> tuple[Outcome, dict[str, Any]]:
     """Run the period and, if asked, the frequency sweep.
 
@@ -84,29 +91,40 @@ def run_capacity(
         params: ``CapacityParams``; missing fields take the kernel's defaults.
         sweep: Whether to try other frequencies for every line.
         reporter: Gets the progress after every step and says when to stop.
+        before: What a stopped run of the same period had found (its result): the period's run and the sweep
+            points it finished are kept, and the run goes on from the next point instead of starting over.
 
     Returns:
         ``"done"`` or ``"stopped"`` (stopped between steps), with the result:
-        ``{"notes", "run", "lines": [{"info", "planned", "sweep", "sweeping"}]}``.
+        ``{"notes", "run", "lines": [{"info", "planned", "sweep", "sweeping"}]}``. While the sweep runs, a
+        line whose sweep is finished has ``"swept": true`` (so a resumed run skips it); the done result has
+        none.
     """
     p = json.dumps(params)
     notes: list[Any] = json.loads(kernel.notes())
     infos: list[dict[str, Any]] = json.loads(kernel.lines())
     result: dict[str, Any] = {"notes": notes, "run": None, "lines": []}
-    reporter.report({"step": "planning"}, result)
-    # The kernel asks between its runs (the clean run and each stability run), so a cancel takes effect
-    # within one of them, not after the whole period has been run 1 + stability_runs times.
-    text = kernel.run(p, reporter.should_stop)
-    if text is None:
-        return "stopped", result
-    run = json.loads(text)
-    result["run"] = run
     index = {str(i["id"]): k for k, i in enumerate(infos)}
-    lines: list[dict[str, Any]] = []
-    for lr in run["lines"]:
-        k = index.get(str(lr["line"]))
-        info = infos[k] if k is not None else {"id": lr["line"], "name": lr["name"], "bands": []}
-        lines.append({"info": info, "planned": lr["planned"], "sweep": [], "sweeping": sweep})
+    kept = before if before and before.get("run") else None
+    if kept is not None:
+        result["run"] = kept["run"]
+        lines: list[dict[str, Any]] = [
+            {**line, "sweep": list(line.get("sweep") or []), "sweeping": sweep} for line in kept["lines"]
+        ]
+    else:
+        reporter.report({"step": "planning"}, result)
+        # The kernel asks between its runs (the clean run and each stability run), so a cancel takes effect
+        # within one of them, not after the whole period has been run 1 + stability_runs times.
+        text = kernel.run(p, reporter.should_stop)
+        if text is None:
+            return "stopped", result
+        run = json.loads(text)
+        result["run"] = run
+        lines = []
+        for lr in run["lines"]:
+            k = index.get(str(lr["line"]))
+            info = infos[k] if k is not None else {"id": lr["line"], "name": lr["name"], "bands": []}
+            lines.append({"info": info, "planned": lr["planned"], "sweep": [], "sweeping": sweep})
     result["lines"] = lines
     if not sweep:
         return "done", result
@@ -118,7 +136,7 @@ def run_capacity(
 
     for line in lines:
         li = index.get(str(line["info"]["id"]))
-        if li is None:
+        if li is None or line.get("swept"):
             line["sweeping"] = False
             continue
         works = line["planned"]["verdict"] in WORKING
@@ -127,6 +145,8 @@ def run_capacity(
             return stop_sweeping()
         headways: list[float] = json.loads(kernel.sweep_headways(p, li, works))
         for n, h in enumerate(headways, start=1):
+            if n <= len(line["sweep"]):
+                continue  # done before the run was stopped
             if reporter.should_stop():
                 return stop_sweeping()
             reporter.report(
@@ -139,12 +159,19 @@ def run_capacity(
                 },
                 result,
             )
-            line["sweep"].append(json.loads(kernel.sweep_point(p, li, h)))
+            # The kernel asks between its runs here too, so Pause and Stop take effect within one run.
+            point = kernel.sweep_point(p, li, h, reporter.should_stop)
+            if point is None:
+                return stop_sweeping()
+            line["sweep"].append(json.loads(point))
             # Shorter headways only get harder: stop after two in a row that do not fit.
             last = line["sweep"][-2:]
             if works and len(last) == 2 and all(x["verdict"] == "not_enough_capacity" for x in last):
                 break
         line["sweeping"] = False
+        line["swept"] = True
+    for line in lines:
+        line.pop("swept", None)
     return "done", result
 
 
