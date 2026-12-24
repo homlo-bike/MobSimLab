@@ -32,14 +32,20 @@ export function encodeBody(kind: ProjectSharedKind, body: string): Buffer {
 }
 
 /**
+ * Largest text a gzipped copy may unpack to, bytes: the largest answer Overpass is asked for (`maxsize`), and the
+ * largest body a .mslab file may carry. A copy that would unpack to more throws instead of filling the memory.
+ */
+export const BODY_MAX_BYTES = 67_108_864;
+
+/**
  * Purpose: the text of a stored copy: gunzipped when it starts with gzip's magic bytes, else read as UTF-8 (tiles
  * kept before they were gzipped, and heights). A text body never starts with 0x1f 0x8b: XML and JSON start with `<`,
- * `{`, `[` or white space.
+ * `{`, `[` or white space. Throws when a gzipped copy is corrupt or unpacks to more than BODY_MAX_BYTES.
  */
 export function decodeBody(body: Uint8Array): string {
   const b = Buffer.isBuffer(body) ? body : Buffer.from(body);
   return b.length >= 2 && b[0] === 0x1f && b[1] === 0x8b
-    ? gunzipSync(b).toString("utf8")
+    ? gunzipSync(b, { maxOutputLength: BODY_MAX_BYTES }).toString("utf8")
     : b.toString("utf8");
 }
 

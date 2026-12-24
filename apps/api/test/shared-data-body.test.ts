@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { decodeBody, encodeBody } from "../src/geodata/shared-data";
+import { BODY_MAX_BYTES, decodeBody, encodeBody } from "../src/geodata/shared-data";
 
 /** How the shared store keeps a copy's bytes: street tiles gzipped, heights as text, old copies still read. */
 describe("shared copy bodies", () => {
@@ -33,5 +33,12 @@ describe("shared copy bodies", () => {
     const named = '<osm><way id="1"><tag k="name" v="شارع بغداد"/></way></osm>';
     expect(decodeBody(encodeBody("osm", named))).toBe(named);
     expect(decodeBody(gzipSync(Buffer.from(named, "utf8")))).toBe(named);
+  });
+
+  it("refuses a gzipped copy that would unpack to more than the largest body, or is corrupt", () => {
+    const bomb = gzipSync(Buffer.alloc(BODY_MAX_BYTES + 1, 0x20));
+    expect(bomb.length).toBeLessThan(200_000);
+    expect(() => decodeBody(bomb)).toThrow();
+    expect(() => decodeBody(Buffer.from([0x1f, 0x8b, 0x08, 0x00, 0xff]))).toThrow();
   });
 });

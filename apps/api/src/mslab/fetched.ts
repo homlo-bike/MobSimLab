@@ -484,13 +484,20 @@ export class MslabFetchedService {
       after = rows[rows.length - 1]!.key;
       // The file holds each copy as text: street tiles are kept gzipped (shared-data.ts `encodeBody`), and a file
       // written before then, or read by an older app, carries them as text.
-      const texts = rows.map((r) => decodeBody(r.body));
+      // A copy that cannot be unpacked (corrupt, or over BODY_MAX_BYTES) is left out: the tool fetches it again.
+      const texts = rows.map((r) => {
+        try {
+          return decodeBody(r.body);
+        } catch {
+          return null;
+        }
+      });
       let pageBytes = 0;
-      rows.forEach((r, i) => (pageBytes += Buffer.byteLength(texts[i]!) + r.key.length));
+      rows.forEach((r, i) => (pageBytes += Buffer.byteLength(texts[i] ?? "") + r.key.length));
       limit = livePageRows(rows.length, pageBytes);
       rows.forEach((r, i) => {
-        if (r.key.length > 250) return;
-        const body = texts[i]!;
+        const body = texts[i];
+        if (r.key.length > 250 || body == null) return;
         const size = Buffer.byteLength(body);
         // At most LIVE_MAX_ENTRIES a file too: a project with many small height answers wrote one file of
         // more, which its own import then refused (Syria N1 copy 2 export, 2026-12-10).
