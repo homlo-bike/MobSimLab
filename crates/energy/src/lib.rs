@@ -170,7 +170,8 @@ pub fn line(l: &LineInput) -> LineEstimate {
         electric_share: share,
         kwh_per_vkm: per(totals.energy_kwh, vkm),
         g_per_vkm: per(totals.co2e_kg * 1000.0, vkm),
-        g_per_place_km: (totals.place_km > 0.0).then(|| totals.co2e_kg * 1000.0 / totals.place_km),
+        g_per_place_km: (totals.place_km > 0.0)
+            .then_some(totals.co2e_kg * 1000.0 / totals.place_km),
         per_place,
         missing,
         totals,

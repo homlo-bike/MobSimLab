@@ -1747,7 +1747,7 @@ impl StreetLine {
                     };
                     let directness = (straight_m > 0.0
                         && straight_m >= self.rules.directness_min_m)
-                        .then(|| length_m / straight_m);
+                        .then_some(length_m / straight_m);
                     DirectionView {
                         direction: d as u8,
                         stops: stop_ids,
