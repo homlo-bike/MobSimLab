@@ -116,6 +116,14 @@ export interface AppConfig {
    * unless `MOBSIMLAB_MAP_LAYER_DEFAULTS=false` (an instance without internet access, or tests).
    */
   mapLayerDefaultsOff?: boolean;
+  /**
+   * Where background jobs run (ADR-0054): `here`, in the process that starts them (development, tests, the
+   * desktop app), or `queue`, on pg-boss queues that the jobs process (`dist/jobs.js`) takes them from (the
+   * container). Absent: `here`.
+   */
+  jobs?: "here" | "queue";
+  /** Most database connections this process opens. Absent: 10 (the API); the jobs process sets 5. */
+  dbPoolMax?: number;
 }
 
 /** The OIDC provider used for the first login (more providers are added in the setup wizard later). */
@@ -145,6 +153,7 @@ const envSchema = z.object({
   MOBSIMLAB_OIDC_ALLOW_INSECURE_HTTP: z.enum(["true", "false"]).default("false"),
   MOBSIMLAB_TRUSTED_PROXIES: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
   MOBSIMLAB_DEVELOPMENT_MODE: z.enum(["true", "false"]).default("false"),
+  MOBSIMLAB_JOBS: z.enum(["here", "queue"]).default("here"),
   MOBSIMLAB_RATE_LIMIT_AUTH: z.coerce.number().int().min(1).max(10_000).default(10),
   MOBSIMLAB_RATE_LIMIT_WRITES: z.coerce.number().int().min(1).max(100_000).default(120),
   MOBSIMLAB_LOG_LEVEL: z.preprocess(
@@ -288,6 +297,7 @@ export function loadConfig(
         : undefined,
     trustedProxies: d.MOBSIMLAB_TRUSTED_PROXIES ? splitList(d.MOBSIMLAB_TRUSTED_PROXIES) : undefined,
     developmentMode: d.MOBSIMLAB_DEVELOPMENT_MODE === "true",
+    jobs: d.MOBSIMLAB_JOBS,
     logging: { level: d.MOBSIMLAB_LOG_LEVEL, dir: d.MOBSIMLAB_LOG_DIR },
     rateLimits: {
       authPerMinute: d.MOBSIMLAB_RATE_LIMIT_AUTH,

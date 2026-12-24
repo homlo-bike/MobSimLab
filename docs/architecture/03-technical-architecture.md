@@ -21,6 +21,7 @@ flowchart LR
   RP["TLS reverse proxy<br/>(operator-provided)"]
   subgraph mobsimlab["container: mobsimlab (s6-overlay)"]
     API["api<br/>NestJS :8080<br/>serves SPA + REST + WS"]
+    JOBS["jobs<br/>Node, no HTTP<br/>population imports (ADR-0054)"]
     W1["sim-worker #1<br/>Python + libsumo<br/>+ Rust rail kernel (PyO3)<br/>+ AequilibraE"]
     W2["sim-worker #n"]
     TR["tool-runner<br/>netconvert, osmium,<br/>osm2pgsql, GTFS Validator (JRE), LOOM"]
@@ -33,6 +34,7 @@ flowchart LR
 
   UI -- HTTPS/WSS --> RP --> API
   API <-->|SQL| DB
+  JOBS <-->|SQL + pg-boss| DB
   W1 <-->|SQL| DB
   W2 <-->|SQL| DB
   TR <-->|SQL| DB
@@ -198,6 +200,7 @@ Rules:
 flowchart TB
   S6["s6-overlay (PID 1)"] --> M["oneshot: migrate DB<br/>(migrator role)"]
   M --> API["longrun: api (node)"]
+  M --> JB["longrun: jobs (node, nice 5): background jobs from pg-boss queues (ADR-0054)"]
   M --> WK["longrun: sim-worker × N (python)"]
   S6 --> LOG["longrun: log collector"]
   API -. spawns on demand .-> TR["tool-runner jobs<br/>(sandboxed child processes)"]

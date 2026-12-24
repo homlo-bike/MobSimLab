@@ -8,6 +8,7 @@ function queue(progress: (id: string) => Promise<void>) {
     selectFrom: () => ({
       select: () => ({ where: () => ({ executeTakeFirst: async () => ({ status: "importing" }) }) }),
     }),
+    deleteFrom: () => ({ where: () => ({ execute: async () => [] }) }),
   };
   Object.assign(s, { db, importing: 0, waitingTurn: [], importsAtOnce: 1, progress });
   return (id: string, run: () => Promise<void>) =>
