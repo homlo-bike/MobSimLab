@@ -1,3 +1,4 @@
+import { keptSessions } from "./session.service";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { AuditService } from "../audit/audit.service";
 import { APP_CONFIG } from "../config/config.module";
@@ -48,6 +49,13 @@ export class AuthService {
    * both become Owner): creates or updates the user and identity, and writes audit records.
    */
   async signIn(id: OidcIdentity, meta: RequestMeta): Promise<LoginOutcome> {
+    const out = await this.signInNow(id, meta);
+    // Signing in may change the user's role, address or name: their other sessions kept in memory read them again.
+    if (out.ok) keptSessions.forgetUser(out.userId);
+    return out;
+  }
+
+  private async signInNow(id: OidcIdentity, meta: RequestMeta): Promise<LoginOutcome> {
     return this.db.transaction().execute(async (tx) => {
       const inst = await tx.selectFrom("iam.instance").selectAll().forUpdate().executeTakeFirstOrThrow();
       const existing = await tx
@@ -163,6 +171,12 @@ export class AuthService {
    * instance, and writes audit records.
    */
   async signInLocalOwner(meta: RequestMeta): Promise<string> {
+    const userId = await this.signInLocalOwnerNow(meta);
+    keptSessions.forgetUser(userId);
+    return userId;
+  }
+
+  private async signInLocalOwnerNow(meta: RequestMeta): Promise<string> {
     return this.db.transaction().execute(async (tx) => {
       const inst = await tx.selectFrom("iam.instance").selectAll().forUpdate().executeTakeFirstOrThrow();
       const auditBase = { actorIpHash: meta.ipHash, requestId: meta.requestId, objectType: "user" };

@@ -12,6 +12,54 @@ export const ABSOLUTE_MS = 7 * 24 * 3600 * 1000;
 /** Idle expiry is pushed forward at most this often, to avoid a write on every request. */
 const TOUCH_MS = 60 * 1000;
 
+/** How long a checked session is kept in memory, while the API hears every change that can end it (0059). */
+export const SESSION_KEEP_MS = 30 * 1000;
+/** Most sessions kept in memory; above it the oldest are let go. */
+const SESSIONS_KEPT = 20_000;
+
+interface KeptSession {
+  userId: string;
+  lastSeenAt: Date;
+  idleExpiresAt: Date;
+  absoluteExpiresAt: Date;
+  role: Actor["role"];
+  status: Actor["status"];
+  email: string | null;
+  displayName: string | null;
+  /** When it was read from the database (ms). */
+  readAt: number;
+}
+
+/**
+ * Sessions checked recently, shared by every SessionService (several modules provide one), so a request need not
+ * read iam.session. Kept only while the API listens for the database's announcements of changes that can end a
+ * session (channel msl_auth, apps/api/src/collab/live-changes.ts): a revoked session, a deleted user or a new role
+ * is forgotten at once, whoever made the change. While not listening nothing is kept, and each request reads the
+ * database as before.
+ */
+export const keptSessions = {
+  on: false,
+  /** Grows with each forgetting, so a session read before one is not kept after it. */
+  epoch: 0,
+  byToken: new Map<string, KeptSession>(),
+  /** Purpose: keep sessions from now on (listening) or stop and forget them all (not listening). */
+  listening(on: boolean): void {
+    this.on = on;
+    this.epoch++;
+    this.byToken.clear();
+  },
+  /** Purpose: forget the user's sessions (one was revoked, or the user changed). */
+  forgetUser(userId: string): void {
+    this.epoch++;
+    for (const [k, v] of this.byToken) if (v.userId === userId) this.byToken.delete(k);
+  },
+  /** Purpose: forget one session. */
+  forget(tokenHash: Buffer): void {
+    this.epoch++;
+    this.byToken.delete(tokenHash.toString("hex"));
+  },
+};
+
 /**
  * Request header the web app sets (value `1`) on requests it makes on its own while the person has not used the
  * page for a while: the session is checked as usual, but its idle expiry does not move forward.
@@ -84,27 +132,58 @@ export class SessionService {
    */
   async resolve(token: string, now = new Date(), touch = true): Promise<SessionContext | null> {
     const tokenHash = hashToken(token);
-    const row = await this.db
-      .selectFrom("iam.session as s")
-      .innerJoin("iam.user as u", "u.id", "s.user_id")
-      .select(["s.user_id", "s.last_seen_at", "s.idle_expires_at", "s.absolute_expires_at", "s.revoked_at"])
-      .select(["u.instance_role", "u.status", "u.email", "u.display_name"])
-      .where("s.token_hash", "=", tokenHash)
-      .executeTakeFirst();
-    if (!row || row.revoked_at || row.status === "deleted") return null;
-    if (row.idle_expires_at <= now || row.absolute_expires_at <= now) return null;
-    if (touch && now.getTime() - row.last_seen_at.getTime() > TOUCH_MS) {
+    const key = tokenHash.toString("hex");
+    let row = keptSessions.on ? keptSessions.byToken.get(key) : undefined;
+    if (row && now.getTime() - row.readAt > SESSION_KEEP_MS) {
+      keptSessions.byToken.delete(key);
+      row = undefined;
+    }
+    if (!row) {
+      const epoch = keptSessions.epoch;
+      const r = await this.db
+        .selectFrom("iam.session as s")
+        .innerJoin("iam.user as u", "u.id", "s.user_id")
+        .select(["s.user_id", "s.last_seen_at", "s.idle_expires_at", "s.absolute_expires_at", "s.revoked_at"])
+        .select(["u.instance_role", "u.status", "u.email", "u.display_name"])
+        .where("s.token_hash", "=", tokenHash)
+        .executeTakeFirst();
+      if (!r || r.revoked_at || r.status === "deleted") return null;
+      row = {
+        userId: r.user_id,
+        lastSeenAt: r.last_seen_at,
+        idleExpiresAt: r.idle_expires_at,
+        absoluteExpiresAt: r.absolute_expires_at,
+        role: r.instance_role,
+        status: r.status,
+        email: r.email,
+        displayName: r.display_name,
+        readAt: now.getTime(),
+      };
+      // Kept only when nothing was forgotten while it was read: a revocation committed meanwhile may be in it.
+      if (keptSessions.on && keptSessions.epoch === epoch) {
+        if (keptSessions.byToken.size >= SESSIONS_KEPT) {
+          const oldest = keptSessions.byToken.keys().next().value;
+          if (oldest !== undefined) keptSessions.byToken.delete(oldest);
+        }
+        keptSessions.byToken.set(key, row);
+      }
+    }
+    if (row.idleExpiresAt <= now || row.absoluteExpiresAt <= now) return null;
+    if (touch && now.getTime() - row.lastSeenAt.getTime() > TOUCH_MS) {
+      const idle = new Date(now.getTime() + IDLE_MS);
       await this.db
         .updateTable("iam.session")
-        .set({ last_seen_at: now, idle_expires_at: new Date(now.getTime() + IDLE_MS) })
+        .set({ last_seen_at: now, idle_expires_at: idle })
         .where("token_hash", "=", tokenHash)
         .execute();
+      row.lastSeenAt = now;
+      row.idleExpiresAt = idle;
     }
     return {
       tokenHash,
-      actor: { userId: row.user_id, role: row.instance_role, status: row.status },
+      actor: { userId: row.userId, role: row.role, status: row.status },
       email: row.email,
-      displayName: row.display_name,
+      displayName: row.displayName,
     };
   }
 
@@ -113,6 +192,7 @@ export class SessionService {
    * Output: the session's ID token, if one was kept (for the provider's end-session `id_token_hint`).
    */
   async revoke(tokenHash: Buffer, now = new Date()): Promise<string | null> {
+    keptSessions.forget(tokenHash);
     const row = await this.db
       .selectFrom("iam.session")
       .select("id_token")

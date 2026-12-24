@@ -8,10 +8,13 @@ import {
 import { Client } from "pg";
 import type { AppConfig } from "../config/env";
 import { APP_CONFIG } from "../config/config.module";
+import { keptSessions } from "../auth/session.service";
 import { LIVE_CHANGE_KINDS, LiveHub, type LiveChangeKind } from "./live.hub";
 
 /** The channel the database announces changes on (db/migrations/0049_live_changes.sql). */
 export const LIVE_CHANNEL = "msl_live";
+/** Channel on which the database announces changes that can end a user's sessions (0059): payload the user's id. */
+export const AUTH_CHANNEL = "msl_auth";
 /** Longest wait before listening again after the connection was lost, ms. */
 const MAX_RETRY_MS = 30_000;
 
@@ -57,6 +60,7 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
 
   async onApplicationShutdown(): Promise<void> {
     this.stopped = true;
+    keptSessions.listening(false);
     if (this.retry) clearTimeout(this.retry);
     const c = this.client;
     this.client = null;
@@ -76,12 +80,18 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
       if (this.client !== c) return;
       this.client = null;
       this.lostAt ??= new Date();
+      // Not hearing which sessions end: none is kept in memory until listening again.
+      keptSessions.listening(false);
       void c.end().catch(() => undefined);
       this.again(why);
     };
     c.on("error", (e) => lost(e.message));
     c.on("end", () => lost("the connection closed"));
     c.on("notification", (n) => {
+      if (n.channel === AUTH_CHANNEL) {
+        if (n.payload) keptSessions.forgetUser(n.payload);
+        return;
+      }
       if (n.channel !== LIVE_CHANNEL) return;
       const change = parseChange(n.payload);
       if (change) this.hub.changed(change.projectId, change.kind);
@@ -90,6 +100,8 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
       this.client = c;
       await c.connect();
       await c.query(`LISTEN ${LIVE_CHANNEL}`);
+      await c.query(`LISTEN ${AUTH_CHANNEL}`);
+      keptSessions.listening(true);
       this.retryMs = 1_000;
       // Changes announced while it was not listening are lost: those who keep data read it again.
       if (this.lostAt) {
