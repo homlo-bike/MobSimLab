@@ -975,49 +975,56 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
    */
   async cancel(actor: ProjectActor, projectId: string, runId: string, via?: AgentVia): Promise<RunDetail> {
     await this.projects.authorize(actor, projectId, "edit");
-    const r = await this.db
-      .selectFrom("simulation.run")
-      .select(["status", "job_id"])
-      .where("project_id", "=", projectId)
-      .where("id", "=", runId)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("run not found");
-    if (r.status === "queued" || r.status === "running" || r.status === "paused") {
-      await this.db.transaction().execute(async (tx) => {
-        await tx
-          .updateTable("simulation.run")
-          .set({ cancel_requested: true })
-          .where("id", "=", runId)
-          .execute();
-        // A queued or paused run is settled here; if a worker takes its job anyway, it finds the run settled and
-        // skips it. A paused simulation keeps what it found.
-        await tx
-          .updateTable("simulation.run")
-          .set({ status: "cancelled", finished_at: new Date() })
-          .where("id", "=", runId)
-          .where("status", "in", ["queued", "paused"])
-          .execute();
-        await this.audit.append(
-          {
-            chain: projectChain(projectId),
-            action: "simulation.run_cancelled",
-            objectType: "simulation_run",
-            objectId: runId,
-            projectId,
-            actorId: actor.userId,
-            actorIpHash: actor.ipHash,
-            requestId: actor.requestId,
-            before: { status: r.status },
-            ...(via ? { after: { agent: agentNote(via) } } : {}),
-          },
-          tx,
-        );
+    // The run is read and settled under its row lock, as `pause` does: a worker taking the run meanwhile waits
+    // for it, so the status here is the one the worker finds. Read without the lock, a run the worker had just
+    // taken still read "queued", its job was cancelled under the running worker, and the next read of the run
+    // marked it failed ("the worker stopped") instead of cancelled (CI, 24 Dec).
+    const jobId = await this.db.transaction().execute(async (tx) => {
+      const r = await tx
+        .selectFrom("simulation.run")
+        .select(["status", "job_id"])
+        .where("project_id", "=", projectId)
+        .where("id", "=", runId)
+        .forUpdate()
+        .executeTakeFirst();
+      if (!r) throw new NotFoundException("run not found");
+      if (r.status !== "queued" && r.status !== "running" && r.status !== "paused") return null;
+      await tx
+        .updateTable("simulation.run")
+        .set({ cancel_requested: true })
+        .where("id", "=", runId)
+        .execute();
+      // A queued or paused run is settled here; if a worker takes its job anyway, it finds the run settled and
+      // skips it. A paused simulation keeps what it found. A running one is left to its worker, which sees
+      // cancel_requested and settles it as cancelled.
+      await tx
+        .updateTable("simulation.run")
+        .set({ status: "cancelled", finished_at: new Date() })
+        .where("id", "=", runId)
+        .where("status", "in", ["queued", "paused"])
+        .execute();
+      await this.audit.append(
+        {
+          chain: projectChain(projectId),
+          action: "simulation.run_cancelled",
+          objectType: "simulation_run",
+          objectId: runId,
+          projectId,
+          actorId: actor.userId,
+          actorIpHash: actor.ipHash,
+          requestId: actor.requestId,
+          before: { status: r.status },
+          ...(via ? { after: { agent: agentNote(via) } } : {}),
+        },
+        tx,
+      );
+      // Only the job of a run that was still queued is taken back: a running worker's job stays its own.
+      return r.status === "queued" ? r.job_id : null;
+    });
+    if (jobId)
+      await this.queue.cancel(jobId).catch((e: unknown) => {
+        this.log.warn(`could not cancel job ${jobId}: ${e instanceof Error ? e.message : String(e)}`);
       });
-      if (r.status === "queued" && r.job_id)
-        await this.queue.cancel(r.job_id).catch((e: unknown) => {
-          this.log.warn(`could not cancel job ${r.job_id}: ${e instanceof Error ? e.message : String(e)}`);
-        });
-    }
     return this.get(actor, projectId, runId);
   }
 
