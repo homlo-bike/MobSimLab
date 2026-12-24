@@ -314,19 +314,27 @@ export class PopulationService {
 
   /**
    * Purpose: the countries (ISO 3166-1 alpha-3) at the corners and the centre of a box, from the borders shipped
-   * with the app, so a project works offline; from OpenStreetMap through Overpass only when those place none of
-   * the points in a country. `deadlineMs` takes the place of the Overpass client's deadline (an import in the
+   * with the app, so a project works offline; from OpenStreetMap through Overpass too when those place a point
+   * in no country, keeping the borders' codes when Overpass fails. `deadlineMs` takes the place of the Overpass client's deadline (an import in the
    * background waits longer).
    */
   countriesOf(b: Bbox, deadlineMs?: number): Promise<string[]> {
     const key = b.map((v) => v.toFixed(3)).join(",");
     let p = this.countryCache.get(key);
     if (!p) {
-      p = borderCodesAt(boxPoints(b)).then(async (codes) =>
-        codes.length
-          ? codes
-          : countries(await this.overpass.run(countryQuery(b), undefined, undefined, { deadlineMs })),
-      );
+      p = borderCodesAt(boxPoints(b)).then(async ({ codes, missed }) => {
+        if (!missed) return codes;
+        // A point the borders place in no country is asked of Overpass; without it, the borders' codes stand.
+        try {
+          const live = countries(
+            await this.overpass.run(countryQuery(b), undefined, undefined, { deadlineMs }),
+          );
+          return [...new Set([...codes, ...live])].sort();
+        } catch (e) {
+          if (codes.length) return codes;
+          throw e;
+        }
+      });
       p.catch(() => this.countryCache.delete(key));
       if (this.countryCache.size > 512) this.countryCache.delete(this.countryCache.keys().next().value!);
       this.countryCache.set(key, p);

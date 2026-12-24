@@ -24,7 +24,8 @@ vi.mock("../src/gateway/country-borders", async (load) => {
   const real = await load<typeof import("../src/gateway/country-borders")>();
   return {
     ...real,
-    borderCodesAt: async (pts: [number, number][]) => (shipped.none ? [] : real.borderCodesAt(pts)),
+    borderCodesAt: async (pts: [number, number][]) =>
+      shipped.none ? { codes: [], missed: true } : real.borderCodesAt(pts),
   };
 });
 

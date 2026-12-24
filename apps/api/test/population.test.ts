@@ -20,7 +20,8 @@ vi.mock("../src/gateway/country-borders", async (load) => {
   const real = await load<typeof import("../src/gateway/country-borders")>();
   return {
     ...real,
-    borderCodesAt: async (pts: [number, number][]) => shipped.codes ?? real.borderCodesAt(pts),
+    borderCodesAt: async (pts: [number, number][]) =>
+      shipped.codes ? { codes: shipped.codes, missed: !shipped.codes.length } : real.borderCodesAt(pts),
   };
 });
 import { buildingHomes, footprints } from "../src/street-network/street-network.service";
@@ -221,6 +222,33 @@ describe("countries of an area without Overpass", () => {
     expect(await svc.countriesOf([-66.2, 18.3, -66.0, 18.45])).toEqual(["PRI", "USA"]);
     expect(run).not.toHaveBeenCalled();
     run.mockRestore();
+  });
+
+  it("adds the country whose population grid holds a disputed area", async () => {
+    const svc = new PopulationService(offline(), {} as WorldPopClient);
+    // The Golan: Israel de facto, Syria in WorldPop's grids.
+    expect(await svc.countriesOf([35.7, 32.95, 35.8, 33.05])).toEqual(["ISR", "SYR"]);
+    // Crimea: Russia de facto, Ukraine in WorldPop's grids.
+    expect(await svc.countriesOf([34.0, 44.9, 34.2, 45.0])).toEqual(["RUS", "UKR"]);
+  });
+
+  it("asks Overpass for a point without a code and keeps the borders' codes if it fails", async () => {
+    const answer = vi.fn(
+      async () => new Response(JSON.stringify({ elements: [{ tags: { "ISO3166-1:alpha3": "CYP" } }] })),
+    );
+    const op = (fetchImpl: unknown) =>
+      new OverpassClient({
+        fetchImpl: fetchImpl as typeof fetch,
+        minIntervalMs: 0,
+        sleep: async () => undefined,
+      });
+    // Northern Cyprus has no code of its own in the borders.
+    const box: [number, number, number, number] = [33.3, 35.1, 33.4, 35.2];
+    expect(await new PopulationService(op(answer), {} as WorldPopClient).countriesOf(box)).toEqual(["CYP"]);
+    expect(answer).toHaveBeenCalled();
+    // Half at sea off Beirut: Lebanon from the borders, kept when Overpass cannot answer.
+    const sea: [number, number, number, number] = [34.0, 33.8, 35.6, 33.95];
+    expect(await new PopulationService(offline(), {} as WorldPopClient).countriesOf(sea)).toEqual(["LBN"]);
   });
 
   it("asks Overpass when the borders place no point in a country", async () => {

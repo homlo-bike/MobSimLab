@@ -60,10 +60,10 @@ export interface SavedDataRow {
 }
 
 const FACT_SOURCES: Record<string, string> = {
-  "country-at/": "OpenStreetMap",
+  "country-at/": "country-coder borders; OpenStreetMap",
   "holidays/": "Nager.Date",
   "climate/": "Open-Meteo",
-  "area-countries": "OpenStreetMap",
+  "area-countries": "country-coder borders; OpenStreetMap",
   economy: "World Bank",
   "benefit-indicators/": "World Bank",
   "osm-areas/": "OpenStreetMap",
