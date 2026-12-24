@@ -1,0 +1,123 @@
+hash 13ae4657e936d648
+  mode c426ee0aff4f6c40
+  params 560a6b4764c2b3ac
+  track_modes 10cb427bd2c5fa93
+  proj a617656c4e6c914b
+  stations ec17ebf107bdece7
+  tracks f1939496f8e97a0e
+  abandoned 09612b07b5ecb5a5
+  switches 1d1bab16ca7a1ab0
+  crossings 725b944e8ae45ce8
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 25756858c14d1aab
+  issues 6d5a0e87a5f4ee65
+  heights f859db779760b820
+  signals 61db493b9f055f6a
+  topology 5b5c98ef514dbfa5
+  network 0bf6216e19e901d5
+  switch_choice 5b1c566fcfd9bcea
+
+issues 87
+  Error rail.signal.inside_area ref 39 at -285.6,309.1 | Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 40 at -197.9,367.0 | Signal P stands inside switch 5. A train stopped at it blocks switch 5 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 41 at -287.0,308.1 | Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 42 at -199.4,366.0 | Signal P stands inside switch 5. A train stopped at it blocks switch 5 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 63 at -306.0,290.8 | Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 66 at -279.3,308.4 | Signal P stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 99 at -32.9,484.9 | Signal P stands inside the crossing x7-6-0. A train stopped at it blocks the crossing x7-6-0 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 102 at -25.5,473.7 | Signal P stands inside the crossing x3-7-0. A train stopped at it blocks the crossing x3-7-0 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 107 at -30.4,486.6 | Signal P stands inside the crossing x7-6-0. A train stopped at it blocks the crossing x7-6-0 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 110 at -22.9,475.3 | Signal P stands inside the crossing x3-7-0. A train stopped at it blocks the crossing x3-7-0 for every other train. Move it to the edge, before it.
+  Error rail.signal.inside_area ref 113 at -307.7,289.7 | Signal 113 stands inside switch 4. A train stopped at it blocks switch 4 for every other train. Move it to the edge, before it.
+  Warning rail.track.open_start ref 7 at 397.9,-164.7 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -450.7,1120.4 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.crossing.overhead_systems ref 7 at -26.4,477.8 | The overhead lines of Regional rail (Overhead contact line, 25 kV 50 Hz AC) and Tram (Overhead contact line, 750 V DC) cross: the crossing needs an insulated crossing of the contact wires with a neutral section.
+  Warning rail.crossing.overhead_systems ref 6 at -30.5,484.1 | The overhead lines of Tram (Overhead contact line, 750 V DC) and Regional rail (Overhead contact line, 25 kV 50 Hz AC) cross: the crossing needs an insulated crossing of the contact wires with a neutral section.
+  Warning rail.signal.off_track ref 33 at - | Signal P is no longer on a track (its track, station or switch changed). Delete it, or reset the signals.
+  Warning rail.signal.off_track ref 34 at - | Signal P is no longer on a track (its track, station or switch changed). Delete it, or reset the signals.
+  Warning rail.signal.off_track ref 85 at - | Signal P is no longer on a track (its track, station or switch changed). Delete it, or reset the signals.
+  Warning rail.signal.off_track ref 92 at - | Signal P is no longer on a track (its track, station or switch changed). Delete it, or reset the signals.
+  Warning rail.signal.off_track ref 96 at - | Signal P is no longer on a track (its track, station or switch changed). Delete it, or reset the signals.
+  Warning rail.signal.next_too_close ref 35 at -1603.7,4.7 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 36 at -1498.7,2.0 | The next signal is only 1.14 km beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 37 at -398.5,235.3 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 38 at -310.6,292.6 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 43 at -174.4,382.5 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 44 at -86.8,440.4 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 45 at -131.8,410.6 | A 165 m train stopped at signal P reaches back into switch 5, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 46 at -44.2,468.5 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 47 at -19.2,485.0 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 48 at 68.5,542.9 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 49 at -123.5,416.1 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 50 at -35.9,474.0 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 51 at -10.8,490.5 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 52 at 76.8,548.4 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 53 at 639.0,826.0 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 54 at 741.5,849.5 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 55 at 771.0,854.8 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.previous_too_close ref 56 at 875.2,869.0 | Signal P is only 105 m beyond the signal before it, less than the 1.23 km a train needs to stop from 160 km/h. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 57 at 639.0,826.0 | The next signal is only 630 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 58 at 741.5,849.5 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 59 at 771.0,854.8 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 60 at 875.2,869.0 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 61 at -419.5,217.5 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 62 at -331.1,274.3 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 64 at -218.4,348.6 | A 165 m train stopped at signal P reaches back into switch 4, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 65 at -367.0,250.7 | A 165 m train stopped at signal P reaches back into switch 4, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 67 at -254.3,325.0 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 68 at -166.7,382.8 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 69 at -129.6,407.3 | A 165 m train stopped at signal P reaches back into switch 4, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 70 at -42.0,465.2 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 71 at -17.0,481.7 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 72 at 70.7,539.5 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 73 at -121.3,412.8 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 74 at -33.6,470.7 | A 165 m train stopped at signal P reaches back into the crossing x3-7-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 75 at -8.6,487.2 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 76 at 79.0,545.1 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 77 at 640.0,822.1 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 78 at 742.2,845.5 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 79 at 771.7,850.9 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.previous_too_close ref 80 at 875.6,865.1 | Signal P is only 105 m beyond the signal before it, less than the 1.23 km a train needs to stop from 160 km/h. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 81 at 640.0,822.1 | The next signal is only 630 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 82 at 742.2,845.5 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 83 at 771.7,850.9 | The next signal is only 15 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.next_too_close ref 84 at 875.6,865.1 | The next signal is only 105 m beyond signal P, less than the 1.23 km a train needs to stop from 160 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 88 at -90.0,444.9 | A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 89 at -134.8,415.2 | A 165 m train stopped at signal P reaches back into switch 5, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 90 at -47.2,473.1 | The next signal is only 30 m beyond signal P, less than the 30 m a train needs to stop from 25 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Warning rail.signal.train_reaches_back ref 91 at -22.2,489.6 | A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 93 at -126.5,420.7 | A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.train_reaches_back ref 94 at -38.9,478.6 | A 165 m train stopped at signal P reaches back into the crossing x7-6-0, so it blocks it while it waits. Move the signal further on, or take it out.
+  Warning rail.signal.next_too_close ref 95 at -13.8,495.1 | The next signal is only 30 m beyond signal P, less than the 30 m a train needs to stop from 25 km/h. A train passing signal P cannot stop at the next one if it shows stop. Move them apart, or announce it with a distant signal.
+  Info rail.crossing.shared_diamond ref 7 at -26.4,477.8 | Regional rail and Tram cross at 90° on street level: one shared diamond with sleepers under both systems' rails. Only one train at a time may occupy it, from either line.
+  Info rail.crossing.shared_diamond ref 6 at -30.5,484.1 | Tram and Regional rail cross at 90° on street level: one shared diamond with sleepers under both systems' rails. Only one train at a time may occupy it, from either line.
+  Info rail.signal.splits_line ref 87 at -177.2,386.5 | Signal P splits the line, so trains can follow each other closer and more fit per hour.
+  Info rail.signal.line_of_sight ref 97 at 41.5,372.3 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 98 at -16.4,459.9 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 100 at -90.8,572.6 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 101 at 32.4,386.1 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 103 at -42.0,498.7 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 104 at -99.8,586.3 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 105 at 44.0,373.9 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 106 at -13.9,461.6 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 108 at -88.2,574.2 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 109 at 34.9,387.7 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 111 at -39.5,500.4 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.line_of_sight ref 112 at -97.3,588.0 | Trams drive on sight, so signal P does not let them follow each other closer. It is only needed in front of switches and crossings.
+  Info rail.signal.splits_line ref 114 at -1750.0,-5.2 | Signal S splits the line, so trains can follow each other closer and more fit per hour.
+switches 2
+  4 Crossover Crossover with DB EW 54/60-300-1:9, curved crossing at 4.00 m track centres on track 3 at 1374.7-1444.0 fits true
+  5 Turnout DB EW 54/60-300-1:9, curved crossing on track 3 at 1477.2-1510.3 fits true
+crossings 2
+  x3-7-0 Diamond [RegionalRail, Tram]
+  x7-6-0 Diamond [Tram, RegionalRail]
+tracks 3
+  3 x2 3460.9 m top 160.0 km/h
+  7 x2 1540.0 m top 60.0 km/h
+  6 x1 228.7 m top 25.0 km/h

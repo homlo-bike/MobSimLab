@@ -1,0 +1,38 @@
+hash fd10ad7d1b7bd5d2
+  mode eca92a7812cc2c18
+  params 8f8760e8400f2611
+  track_modes 1c7e65755991e20d
+  proj a617656c4e6c914b
+  stations a6224196e88aac96
+  tracks c5b59be8a6c5c5f6
+  abandoned 09612b07b5ecb5a5
+  switches 45964fe91bb28421
+  crossings 141fbaab73ac1419
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 09612b07b5ecb5a5
+  speed_caps 08f44b07b5901a25
+  speeds 95087b1196c61590
+  issues 21b18a61fe1a063e
+  heights f859db779760b820
+  signals e489c0e102a77ac6
+  topology 5b5c98ef514dbfa5
+  network 524be7a69b31cfaf
+  switch_choice 5b1c566fcfd9bcea
+
+issues 3
+  Warning rail.track.open_start ref 7 at 192.9,15.3 | Open track start. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Warning rail.track.open_end ref 7 at -75.9,363.6 | Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.
+  Info rail.crossing.diamond ref 7 at 58.5,189.5 | Diamond crossing at 90° on street level: the two tracks share one piece of trackwork.
+switches 2
+  4 Crossover Crossover with Tram grooved-rail turnout R 100 m (about 1:7) at 3.20 m track centres on track 3 at 301.6-339.2 fits true
+  5 Turnout Tram grooved-rail turnout R 100 m (about 1:7) on track 3 at 359.2-378.1 fits true
+crossings 1
+  x3-7-0 Diamond [LightRail, LightRail]
+tracks 3
+  3 x2 954.2 m top 73.2 km/h
+  7 x2 440.0 m top 79.2 km/h
+  6 x1 129.6 m top 25.0 km/h

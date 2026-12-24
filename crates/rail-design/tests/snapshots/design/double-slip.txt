@@ -1,0 +1,35 @@
+hash cda59d5e85de1ff5
+  mode c426ee0aff4f6c40
+  params e3a141469628a566
+  track_modes b627497f257f93a6
+  proj a617656c4e6c914b
+  stations 09612b07b5ecb5a5
+  tracks d7925e0b4e15d0d4
+  abandoned 09612b07b5ecb5a5
+  switches 09612b07b5ecb5a5
+  crossings 724f16968ceadeb9
+  level_crossings 09612b07b5ecb5a5
+  street_running 09612b07b5ecb5a5
+  existing 09612b07b5ecb5a5
+  joins 09612b07b5ecb5a5
+  ends_met 08f44b07b5901a25
+  slips 862d353b985295a9
+  speed_caps 38d6c3dee9cc63d8
+  speeds 2993c099984d375a
+  issues 037a0bbd5b1f8849
+  heights f859db779760b820
+  signals b395d410c31af403
+  topology 5b5c98ef514dbfa5
+  network a4bd6282e3d3832c
+  switch_choice 5b1c566fcfd9bcea
+
+issues 3
+  Ok rail.design.all_ok ref - at - | No sharp corners or impossible connections: every curve meets the minimum radius, every switch is a catalogue element on straight track, every level change has a ramp within the maximum gradient.
+  Info rail.crossing.diamond ref 2 at 0.0,0.0 | Diamond crossing at 6° on street level: the two tracks share one piece of trackwork.
+  Info rail.slip.turn_between_speed ref 1 at 0.0,0.0 | Double slip (DB DKW 54-190-1:9 (double slip)): trains can also turn between the two tracks here at up to 40 km/h.
+switches 0
+crossings 1
+  x1-2-0 Diamond [RegionalRail, RegionalRail]
+tracks 2
+  1 x1 600.0 m top 25.0 km/h
+  2 x1 600.0 m top 25.0 km/h
