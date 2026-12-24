@@ -14,7 +14,7 @@ import {
 import { AreaSection } from "../features/area/AreaSection";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
-import { calendarFrom, withCalendar } from "./calendar";
+import { calendarFrom, withCalendar, withCountryMoved } from "./calendar";
 import { DELAY_PREFS, MAX_DELAY_SHARE, type PreferencesDoc, prefValue, withPref } from "./preferences";
 import { can, type Project, type ProjectsApi } from "../projects/api";
 import { ModePicker } from "../projects/ProjectDialogs";
@@ -138,10 +138,13 @@ export function ProjectPreferences({
         }),
       );
       setCountryCode(null);
-      // The kept holidays were the old country's, unless Calendar and years names its own: fetched again.
+      // The kept holidays and usual weekend were the old country's, unless Calendar and years names its own:
+      // the new country's are fetched.
       const cal = calendarFrom(preferences);
-      if (countryChanged && !cal.country && cal.fetched && onPreferences)
-        onPreferences(withCalendar(preferences, { ...cal, fetched: undefined }));
+      const from = cal.fetchedFor ?? (savedCountry || country);
+      const moved = withCountryMoved(cal, from, countryCode.trim().toUpperCase() || null);
+      if (countryChanged && !cal.country && moved !== cal && onPreferences)
+        onPreferences(withCalendar(preferences, moved));
       setState("saved");
     } catch (err) {
       setState({ error: engineErrorText(err) });

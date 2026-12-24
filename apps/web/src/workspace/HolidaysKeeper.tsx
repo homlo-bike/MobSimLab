@@ -7,13 +7,22 @@ import {
   calendarFrom,
   simulationYearsFrom,
   withCalendar,
+  type ServiceCalendar,
   withCountryCustoms,
+  withCountryMoved,
   withFetched,
   yearList,
 } from "./calendar";
 import type { PreferencesDoc } from "./preferences";
 
 const DEFAULT_API = calendarApi();
+
+/**
+ * Purpose: the calendar for `code`: when its kept holidays are another country's (the project's country changed),
+ * without them and without that country's usual weekend.
+ */
+const forCountry = (cal: ServiceCalendar, code: string): ServiceCalendar =>
+  cal.fetchedFor ? withCountryMoved(cal, cal.fetchedFor, code) : cal;
 
 /**
  * Purpose: keep the public holidays and the weekend of the project's country (Project preferences → Calendar
@@ -43,21 +52,22 @@ export function HolidaysKeeper({
   usePublishJob(loading ? { label: t("cal.title"), step: t("cal.loading"), overall: null } : null);
   const latest = useRef({ preferences, onPreferences });
   latest.current = { preferences, onPreferences };
-  const cal = calendarFrom(preferences);
-  const code = (cal.country ?? country ?? "").toUpperCase();
+  const saved = calendarFrom(preferences);
+  const code = (saved.country ?? country ?? "").toUpperCase();
   const valid = /^[A-Z]{2}$/.test(code);
+  const cal = valid ? forCountry(saved, code) : saved;
   const years = yearList(simulationYearsFrom(preferences, today));
   const missing = valid && onPreferences ? years.filter((y) => !cal.fetched?.[String(y)]) : [];
   // The country's weekend and Eid days, where the project has not saved them yet.
   const customsDue =
-    valid && !!onPreferences && JSON.stringify(withCountryCustoms(cal, code)) !== JSON.stringify(cal);
+    valid && !!onPreferences && JSON.stringify(withCountryCustoms(cal, code)) !== JSON.stringify(saved);
 
   useEffect(() => {
     if (!customsDue || missing.length) return;
     const cur = latest.current;
     const now = calendarFrom(cur.preferences);
     if (cur.onPreferences && (now.country ?? country ?? "").toUpperCase() === code)
-      cur.onPreferences(withCalendar(cur.preferences, withCountryCustoms(now, code)));
+      cur.onPreferences(withCalendar(cur.preferences, withCountryCustoms(forCountry(now, code), code)));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the customs start to differ; the latest preferences come from a ref
   }, [customsDue, missing.length, code]);
 
@@ -73,8 +83,9 @@ export function HolidaysKeeper({
           const now = calendarFrom(cur.preferences);
           // The country changed while the holidays were fetched: the next run fetches the new one's.
           if ((now.country ?? country ?? "").toUpperCase() !== code) return;
-          let next = now;
+          let next = forCountry(now, code);
           for (const [y, days] of got) if (!next.fetched?.[String(y)]) next = withFetched(next, y, days);
+          next = { ...next, fetchedFor: code };
           cur.onPreferences(withCalendar(cur.preferences, withCountryCustoms(next, code)));
         },
         // Preferences → Calendar and years shows the error and a retry.

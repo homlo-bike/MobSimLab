@@ -1,7 +1,15 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Project, ProjectsApi } from "../src/projects/api";
-import { calendarFrom, type CalendarApi, weekendDays, weekendOf } from "../src/workspace/calendar";
+import {
+  calendarFrom,
+  type CalendarApi,
+  countryWeekend,
+  weekendDays,
+  weekendFromDays,
+  weekendOf,
+  withCountryMoved,
+} from "../src/workspace/calendar";
 import { HolidaysKeeper } from "../src/workspace/HolidaysKeeper";
 import { ProjectPreferences } from "../src/workspace/ProjectPreferences";
 import type { PreferencesDoc } from "../src/workspace/preferences";
@@ -77,6 +85,43 @@ describe("The project's country in Project preferences", () => {
     expect(calendarFrom(saved.at(-1)!).fetched).toBeUndefined();
   });
 
+  it("drops the old country's weekend when the country changes, from Syria to Germany", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 503 })),
+    );
+    const api = {
+      update: async () => ({ ...project, country: { code: "DE", source: "planner" } }),
+      valueHistory: async () => [],
+    } as unknown as ProjectsApi;
+    const saved: PreferencesDoc[] = [];
+    const prefs = {
+      values: {},
+      calendar: {
+        fetched: { "2027": [{ date: "2027-04-17", name: "Evacuation Day" }] },
+        fetchedFor: "SY",
+        weekend: countryWeekend("SY"),
+      },
+    } as PreferencesDoc;
+    render(
+      <ProjectPreferences
+        api={api}
+        project={project}
+        onSaved={() => {}}
+        preferences={prefs}
+        onPreferences={(d) => saved.push(d)}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Country"), { target: { value: "DE" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    });
+    const cal = calendarFrom(saved.at(-1)!);
+    expect(cal.fetched).toBeUndefined();
+    expect(cal.weekend).toBeUndefined();
+    expect(weekendDays(weekendOf({ ...cal, country: "DE" }))).toEqual([6, 0]);
+  });
+
   it("does not send the country when only the details change", async () => {
     vi.stubGlobal(
       "fetch",
@@ -105,6 +150,26 @@ describe("The project's country in Project preferences", () => {
     });
     expect(sent).toHaveLength(1);
     expect("country" in sent[0]!).toBe(false);
+  });
+});
+
+describe("withCountryMoved", () => {
+  it("keeps a weekend the planner chose, and the days added and removed", () => {
+    const own = weekendFromDays([0], "SY");
+    const cal = {
+      fetched: { "2027": [] },
+      fetchedFor: "SY",
+      weekend: own,
+      added: [{ date: "2027-05-01", name: "Depot day" }],
+      removed: ["2027-04-17"],
+    };
+    const moved = withCountryMoved(cal, "SY", "DE");
+    expect(moved.fetched).toBeUndefined();
+    expect(moved.fetchedFor).toBeUndefined();
+    expect(moved.weekend).toEqual(own);
+    expect(moved.added).toEqual(cal.added);
+    expect(moved.removed).toEqual(cal.removed);
+    expect(withCountryMoved(cal, "SY", "sy")).toBe(cal);
   });
 });
 
@@ -162,5 +227,33 @@ describe("HolidaysKeeper", () => {
     );
     await waitFor(() => expect(saved.length).toBeGreaterThan(0));
     expect(calls.every((c) => c.startsWith("DE/"))).toBe(true);
+  });
+
+  it("fetches the new country's holidays and weekend when the project's country changed", async () => {
+    const calls: string[] = [];
+    const saved: PreferencesDoc[] = [];
+    const prefs = {
+      values: {},
+      calendar: {
+        fetched: { "2026": [{ date: "2026-04-17", name: "Evacuation Day" }] },
+        fetchedFor: "SY",
+        weekend: countryWeekend("SY"),
+      },
+    } as PreferencesDoc;
+    render(
+      <HolidaysKeeper
+        country="DE"
+        preferences={prefs}
+        onPreferences={(d) => saved.push(d)}
+        api={holidaysApi(calls)}
+        today={today}
+      />,
+    );
+    await waitFor(() => expect(saved.length).toBeGreaterThan(0));
+    expect(calls.every((c) => c.startsWith("DE/"))).toBe(true);
+    const cal = calendarFrom(saved.at(-1)!);
+    expect(cal.fetchedFor).toBe("DE");
+    expect(cal.fetched?.["2026"]?.[0]?.name).toBe("Evacuation Day DE");
+    expect(weekendDays(weekendOf(cal))).toEqual([6, 0]);
   });
 });

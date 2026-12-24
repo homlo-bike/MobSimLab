@@ -43,6 +43,9 @@ const RETRY_MS = 10 * 60_000;
  */
 const listening = new WeakSet<ProjectsService>();
 
+/** How long a drawn point found at sea is not asked again, ms. */
+const SEA_MS = 6 * 3600_000;
+
 /** Sample points across the box per side (n × n points). */
 const GRID = 3;
 
@@ -132,11 +135,74 @@ export class AreaFactsService {
     if (projects && !listening.has(projects)) {
       listening.add(projects);
       projects.onDrawingSaved((id, kind, doc) => this.firstItem(id, kind, doc));
+      projects.onCountryChanged((id, code) => this.countryChanged(id, code));
     }
   }
 
   /** Projects known to have a country, so later saves skip the database read. */
   private readonly withCountry = new Set<string>();
+  /** Drawn points found at sea (rounded to about 100 m), with when, so saves do not ask Overpass again. */
+  private readonly sea = new Map<string, number>();
+
+  /**
+   * Purpose: after the planner set or cleared the project's country: a cleared one is found again (from the
+   * area, else from what is drawn), a chosen one gets its facts. In the background.
+   */
+  countryChanged(projectId: string, code: string | null): void {
+    this.withCountry.delete(projectId);
+    if (code) {
+      this.withCountry.add(projectId);
+      inBackground(`country facts ${projectId}`, () => this.countryFacts(projectId, code, null)).catch(
+        (e: unknown) => this.log.warn(`Project ${projectId}: ${(e as Error).message}`),
+      );
+      return;
+    }
+    inBackground(`country again ${projectId}`, () => this.findAgain(projectId)).catch((e: unknown) =>
+      this.log.warn(`Project ${projectId}: ${(e as Error).message}`),
+    );
+  }
+
+  /**
+   * Purpose: find a cleared country again: from the area when the project has one, else from the first point on
+   * land of the railway, then of the other parts drawn. Output: the country kept, or null.
+   */
+  async findAgain(projectId: string): Promise<string | null> {
+    if (await projectArea(this.db, projectId)) {
+      this.lookUp(projectId, true);
+      return null;
+    }
+    const rows = await this.db
+      .selectFrom("project.drawing")
+      .select(["kind", "doc"])
+      .where("project_id", "=", projectId)
+      .execute();
+    rows.sort((a, b) => Number(b.kind === "railway") - Number(a.kind === "railway"));
+    for (const r of rows) {
+      const found = await this.firstItemNow(projectId, r.kind as DrawingKind, r.doc);
+      if (found || this.withCountry.has(projectId)) return found;
+    }
+    return null;
+  }
+
+  /**
+   * Purpose: the area's main country, already looked up, is kept as the project's country when it has none
+   * (projects whose area was looked up before the project kept a country). In the background; the database is
+   * read once per project a run.
+   */
+  areaCountryKnown(projectId: string, countries: AreaCountries): void {
+    const main = countries.main;
+    if (!main || !this.projects || this.withCountry.has(projectId)) return;
+    const key = `area:${projectId}`;
+    if (this.running.has(key)) return;
+    this.running.add(key);
+    inBackground(`area country ${projectId}`, async () => {
+      if (await this.projects!.keepFoundCountry(projectId, main.iso2, "area"))
+        await this.countryFacts(projectId, main.iso2, main.iso3);
+      this.withCountry.add(projectId);
+    })
+      .catch((e: unknown) => this.log.warn(`Project ${projectId}: ${(e as Error).message}`))
+      .finally(() => this.running.delete(key));
+  }
 
   /**
    * Purpose: after a saved drawing, keep the country of the first thing drawn when the project has no country
@@ -160,9 +226,25 @@ export class AreaFactsService {
       this.withCountry.add(projectId);
       return null;
     }
+    // A project with an area takes the area's main country, not the first point of the part just saved, which
+    // can lie across a border.
+    const area = await projectArea(this.db, projectId);
+    if (area) {
+      const known = await this.countries(projectId, area.bbox);
+      if (known?.main && (await this.projects.keepFoundCountry(projectId, known.main.iso2, "area"))) {
+        this.withCountry.add(projectId);
+        await this.countryFacts(projectId, known.main.iso2, known.main.iso3);
+        return known.main.iso2.toUpperCase();
+      }
+      if (!known) this.lookUp(projectId);
+      return null;
+    }
     // The points of the part saved, in the order drawn: the first one on land names the country.
     const points = drawnPoints({ [kind]: doc }).slice(0, 5);
     for (const [lon, lat] of points) {
+      const at = `${lon.toFixed(3)},${lat.toFixed(3)}`;
+      const seaSince = this.sea.get(at);
+      if (seaSince !== undefined && Date.now() - seaSince < SEA_MS) continue;
       let place: PlaceCountry;
       try {
         const r = await this.kept.through(
@@ -176,7 +258,11 @@ export class AreaFactsService {
       } catch {
         continue;
       }
-      if (!place.iso2) continue;
+      if (!place.iso2) {
+        if (this.sea.size > 10_000) this.sea.clear();
+        this.sea.set(at, Date.now());
+        continue;
+      }
       if (await this.projects.keepFoundCountry(projectId, place.iso2, "first_item")) {
         this.withCountry.add(projectId);
         await this.countryFacts(projectId, place.iso2, place.iso3);
@@ -284,6 +370,17 @@ export class AreaFactsService {
             JSON.stringify(await this.nager!.holidays(iso2, y)),
           ),
         );
+    // The tables ask with the alpha-3 code: taken from the World Bank's list when the caller does not know it.
+    if (!iso3 && this.economy)
+      try {
+        const list = await this.kept.through(projectId, "facts", factKey.economyCountries, async () =>
+          JSON.stringify(await this.economy!.countries()),
+        );
+        const all = JSON.parse(list.body) as { iso2: string; iso3: string }[];
+        iso3 = all.find((c) => c.iso2?.toUpperCase() === iso2.toUpperCase())?.iso3 ?? null;
+      } catch {
+        // Kept under the alpha-2 code: the tables fetch it themselves if they ask otherwise.
+      }
     const code = iso3 ?? iso2;
     if (this.economy)
       tries.push(

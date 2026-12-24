@@ -295,6 +295,9 @@ export interface ProjectsCore {
 /** Called after a part of a project was saved with a change (projects.service.ts `onDrawingSaved`). */
 export type DrawingSavedListener = (projectId: string, kind: DrawingKind, doc: unknown) => void;
 
+/** Called after the planner set or cleared a project's country (projects.service.ts `onCountryChanged`). */
+export type CountryChangedListener = (projectId: string, code: string | null) => void;
+
 /** Projects, their memberships and the actions on the projects home (rename, share, duplicate, archive, delete). */
 @Injectable()
 export class ProjectsService {
@@ -304,6 +307,7 @@ export class ProjectsService {
   private readonly drawingService: ProjectDrawingsService;
   private readonly versionService: ProjectVersionsService;
   private readonly savedListeners: DrawingSavedListener[] = [];
+  private readonly countryListeners: CountryChangedListener[] = [];
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -374,6 +378,15 @@ export class ProjectsService {
    */
   onDrawingSaved(listener: DrawingSavedListener): void {
     this.savedListeners.push(listener);
+  }
+
+  /**
+   * Purpose: be told after the planner set (code) or cleared (null) a project's country, outside its transaction.
+   * The listener must not throw or wait (projects/area-facts.ts: finds a cleared country again, or fetches the
+   * facts of the chosen one).
+   */
+  onCountryChanged(listener: CountryChangedListener): void {
+    this.countryListeners.push(listener);
   }
 
   /**
@@ -502,8 +515,10 @@ export class ProjectsService {
       country?: string | null;
     },
   ): Promise<ProjectSummary> {
+    let countryChanged = false;
     await this.db.transaction().execute(async (tx) => {
       const { row } = await this.load(actor, id, "edit", tx, true);
+      countryChanged = patch.country !== undefined && (patch.country ?? null) !== (row.country ?? null);
       refuseWhenProposing(id);
       const before = {
         name: row.name,
@@ -529,6 +544,14 @@ export class ProjectsService {
         .execute();
       await this.log(actor, id, "project.updated", before, patch, tx);
     });
+    if (countryChanged)
+      for (const l of this.countryListeners) {
+        try {
+          l(id, patch.country ?? null);
+        } catch (e) {
+          this.logger.warn(`A listener of country changes failed: ${(e as Error).message}`);
+        }
+      }
     await this.listsChanged(id);
     return this.get(actor, id);
   }

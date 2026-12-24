@@ -101,6 +101,8 @@ export class ProjectAreaService {
     const countries = this.facts ? await this.facts.countries(projectId, area?.bbox ?? null) : null;
     // Not looked up yet for this area: look up once, in the background.
     if (this.facts && area && !countries) this.facts.lookUp(projectId);
+    // Looked up before the project kept a country: the area's main country becomes it.
+    else if (this.facts && countries) this.facts.areaCountryKnown(projectId, countries);
     const polygons = area?.polygons ?? [];
     const last = await sql<{ finished_at: Date | null }>`
       SELECT finished_at FROM geo.import
