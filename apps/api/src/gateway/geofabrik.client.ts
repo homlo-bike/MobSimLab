@@ -1,5 +1,5 @@
 import { createWriteStream } from "node:fs";
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -20,7 +20,8 @@ import { USER_AGENT } from "./user-agent";
 /**
  * Geofabrik extracts (06-gis §2.1, PBF path): the region index and the `.osm.pbf` downloads, through the outbound
  * gateway's rules (https only, identifying User-Agent, timeouts, size limits, redirects followed only on the same server).
- * Files are kept on the data volume and reused for `cacheDays`. Data © OpenStreetMap contributors, ODbL.
+ * Files are kept on the data volume and reused for `cacheDays`, within `maxCacheBytes` (`prune`). Data © OpenStreetMap
+ * contributors, ODbL.
  */
 
 const INDEX_MAX_BYTES = 64 * 1024 * 1024;
@@ -267,6 +268,11 @@ export interface GeofabrikOptions {
   mirrors?: string[];
   dir: string;
   cacheDays: number;
+  /**
+   * Disk the downloaded region files may keep between imports, bytes; a function when it may change while the server
+   * runs. Absent: no limit. Files older than `cacheDays` are removed whatever the limit (`prune`).
+   */
+  maxCacheBytes?: number | (() => number);
   /** Largest file, bytes; a function when an Admin may change it while the server runs (config/data-limits.ts). */
   maxBytes: number | (() => number);
   timeoutMs: number;
@@ -364,7 +370,20 @@ export function mirrorFolders(path: string): string[] {
   return out;
 }
 
+/** A partial download older than this, ms, is not continued but removed (`prune`), with `cacheDays` if longer. */
+const PART_MAX_AGE_MS = 24 * 3600 * 1000;
+
+/** What `prune` removed and what it left in the folder. */
+export interface PruneResult {
+  /** Region files removed, by file name. */
+  removed: string[];
+  /** Bytes the region files left in the folder take. */
+  keptBytes: number;
+}
+
 export class GeofabrikClient {
+  /** Region files an import is downloading or reading, by path, with how many hold each (`prune` leaves them). */
+  private readonly busy = new Map<string, number>();
   private index: Promise<{ features?: IndexFeature[] }> | null = null;
   private indexAt = 0;
   private readonly listings = new Map<string, { at: number; listing: Promise<MirrorListing | null> }>();
@@ -412,6 +431,78 @@ export class GeofabrikClient {
     if (!region.pbfUrl.startsWith(`${this.o.baseUrl}/`))
       throw new GeofabrikError("The region's download is not on the Geofabrik server", 400);
     const file = join(this.o.dir, `${region.id.replace(/[^a-z0-9_-]/gi, "_")}.osm.pbf`);
+    this.busy.set(file, (this.busy.get(file) ?? 0) + 1);
+    try {
+      return await this.fetchRegion(region, file, progress, signal);
+    } catch (e) {
+      this.release(file);
+      throw e;
+    }
+  }
+
+  /**
+   * Purpose: tell the client an import has finished reading a file `download` gave it, so `prune` may remove it.
+   * Every successful `download` is released once.
+   */
+  release(path: string): void {
+    const n = (this.busy.get(path) ?? 0) - 1;
+    if (n > 0) this.busy.set(path, n);
+    else this.busy.delete(path);
+  }
+
+  /**
+   * Purpose: keep the downloaded region files within their limits, so whole countries do not pile up on the data
+   * volume. Removes files older than `cacheDays` (an import would download them again anyway), then the oldest
+   * downloads until the rest fit `maxCacheBytes`, and partial downloads too old to continue. A file an import is
+   * downloading or reading is never removed.
+   * Output: the files removed and the bytes kept. Side effects: deletes files with their `.source` and `.md5` notes.
+   */
+  async prune(now = Date.now()): Promise<PruneResult> {
+    const names = await readdir(this.o.dir).catch(() => [] as string[]);
+    const files: { name: string; path: string; size: number; at: number }[] = [];
+    const parts: { path: string; at: number }[] = [];
+    for (const name of names) {
+      const path = join(this.o.dir, name);
+      if (name.endsWith(".osm.pbf") || name.endsWith(".osm.pbf.part")) {
+        const st = await stat(path).catch(() => null);
+        if (!st?.isFile()) continue;
+        if (name.endsWith(".part")) parts.push({ path, at: st.mtimeMs });
+        else files.push({ name, path, size: st.size, at: st.mtimeMs });
+      }
+    }
+    const maxAge = this.o.cacheDays * 86_400_000;
+    const limit =
+      typeof this.o.maxCacheBytes === "function"
+        ? this.o.maxCacheBytes()
+        : (this.o.maxCacheBytes ?? Infinity);
+    const removed: string[] = [];
+    let keptBytes = 0;
+    // Newest first: the oldest downloads go first once the folder is over its limit.
+    files.sort((a, b) => b.at - a.at);
+    for (const f of files) {
+      const busy = this.busy.has(f.path);
+      if (busy || (now - f.at < maxAge && keptBytes + f.size <= limit)) {
+        keptBytes += f.size;
+        continue;
+      }
+      await Promise.all([f.path, `${f.path}.source`, `${f.path}.md5`].map((p) => rm(p, { force: true })));
+      removed.push(f.name);
+    }
+    const partAge = Math.max(maxAge, PART_MAX_AGE_MS);
+    for (const p of parts) {
+      if (this.busy.has(p.path.slice(0, -".part".length)) || now - p.at < partAge) continue;
+      await Promise.all([p.path, `${p.path}.json`].map((x) => rm(x, { force: true })));
+    }
+    return { removed, keptBytes };
+  }
+
+  /** Purpose: `download`'s work once the file is marked busy. */
+  private async fetchRegion(
+    region: GeofabrikRegion,
+    file: string,
+    progress?: (bytes: number, total: number | null) => void,
+    signal?: AbortSignal,
+  ): Promise<DownloadedExtract> {
     const from = `${file}.source`;
     try {
       const st = await stat(file);

@@ -290,6 +290,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
       mirrors: this.settings.extractMirrors,
       dir: this.dirs.geofabrik,
       cacheDays: this.settings.geofabrikCacheDays,
+      maxCacheBytes: this.settings.geofabrikCacheMb * 1024 * 1024,
       maxBytes: () => dataLimits().osmPbfMaxMb * 1024 * 1024,
       timeoutMs: 60_000,
       fetchImpl: (...a) => fetch(...a),
@@ -308,6 +309,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   async onApplicationBootstrap(): Promise<void> {
     // Imports on the queue outlive an API restart; the jobs process settles the ones it lost (`workQueue`).
     if (this.jobs?.queued) return;
+    void this.pruneDownloads();
     try {
       await sql`UPDATE geo.import SET status = 'failed', finished_at = now(),
                 error = 'The server restarted during the import. Start it again.'
@@ -785,6 +787,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     const jobs = this.jobs;
     if (!jobs?.queued) throw new Error("map data imports are not on the queue (MOBSIMLAB_JOBS=queue)");
     await this.failLost(jobs);
+    void this.pruneDownloads();
     this.sweep = setInterval(
       () =>
         void this.failLost(jobs).catch((e: unknown) =>
@@ -992,6 +995,8 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
   ): Promise<void> {
     const work = join(this.dirs.work, run.id);
     await mkdir(work, { recursive: true });
+    // Region files this import downloaded or reused: given back at the end, so the folder can be kept in its limits.
+    const held: string[] = [];
     try {
       const area = join(work, "area.osm.pbf");
       // Only the project area's polygons are imported (osmium cuts to them, keeping whole ways at the edges).
@@ -1041,6 +1046,7 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
             fellBack = true;
             break;
           }
+          held.push(got.path);
           const source = got.path;
           from.push(got.url);
           this.check(run.id);
@@ -1115,6 +1121,27 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
         if (f.startsWith("area-") && f !== `area-${run.id}.osm.pbf`) await rm(join(dir, f), { force: true });
     } finally {
       await rm(work, { recursive: true, force: true });
+      if (held.length) {
+        for (const f of held) this.geofabrik.release(f);
+        await this.pruneDownloads();
+      }
+    }
+  }
+
+  /**
+   * Purpose: keep the downloaded Geofabrik region files within `MOBSIMLAB_GEOFABRIK_CACHE_MB` and
+   * `MOBSIMLAB_GEOFABRIK_CACHE_DAYS` (`GeofabrikClient.prune`), so whole countries are not kept for good once their
+   * areas are cut. Called after each Geofabrik import and when the process that runs imports starts. Never throws.
+   */
+  private async pruneDownloads(): Promise<void> {
+    try {
+      const { removed, keptBytes } = await this.geofabrik.prune();
+      if (removed.length)
+        this.log.log(
+          `Removed downloaded OpenStreetMap regions ${removed.join(", ")}; ${Math.round(keptBytes / 1_048_576)} MB kept`,
+        );
+    } catch (e) {
+      this.log.warn(`Could not tidy the downloaded OpenStreetMap regions: ${(e as Error).message}`);
     }
   }
 
