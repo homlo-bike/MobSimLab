@@ -27,19 +27,18 @@ Both paths end in the same normalised tables, so the rest of the system does not
 | Roads | `highway=*` (excluding `proposed`, `construction` unless enabled) | `geo.osm_way_road` |
 | Railways | `railway=rail|light_rail|subway|tram|narrow_gauge|monorail|funicular`, and lines not in use (`railway=construction|disused|abandoned|preserved`, tag mapping v2) with `usage`, `service`, `gauge`, `electrified`, `voltage`, `maxspeed` | `geo.osm_way_rail` |
 | Buildings | `building=*`, `building:levels`, `height` | `geo.osm_building` |
-| Waterways / water | `waterway=*`, `natural=water`, `water=*` | `geo.osm_water` |
-| Parking | `amenity=parking`, `parking=*`, `capacity` | `geo.osm_poi` (class=parking) |
-| Schools, universities, hospitals | `amenity=school|university|college|hospital|clinic` | `geo.osm_poi` |
-| Shops | `shop=*` | `geo.osm_poi` |
-| Employment areas | `landuse=commercial|industrial|retail`, `office=*` | `geo.osm_landuse`, `geo.osm_poi` |
-| Land use | `landuse=*`, `leisure=park` | `geo.osm_landuse` |
+| Waterways / water | `waterway=river|canal|riverbank`, `natural=water`, `water=*`, `natural=coastline` | `geo.osm_water` |
+| Schools, universities, hospitals, doctors | `amenity=school|kindergarten|university|college|hospital|clinic|doctors`, `healthcare=hospital|clinic|centre|doctor` | `geo.osm_poi` |
+| Reservoirs | `landuse=reservoir` | `geo.osm_landuse` |
 | Stops / stations | `public_transport=*`, `highway=bus_stop`, `railway=station|halt|tram_stop|platform` | `geo.osm_pt` |
-| Bridges / tunnels | `bridge=*`, `tunnel=*`, `layer` | attributes on ways + `geo.osm_structure` |
-| Barriers | `barrier=*` | `geo.osm_barrier` |
+| Bridges / tunnels | `bridge=*`, `tunnel=*`, `layer` | attributes on ways |
 | Cycleways | `highway=cycleway`, `cycleway*=*`, `bicycle=designated` | `geo.osm_way_road` flags |
 | Pedestrian | `highway=footway|pedestrian|steps|path`, `sidewalk=*`, `footway=crossing` | `geo.osm_way_road` flags |
 
 Tag mappings are data (a YAML file under source control), not code, so they can be reviewed and extended.
+Since tag mapping version 3 (2026-12-24) the import keeps only what the app reads: parking, shops, offices,
+landmarks, other land use, parks, other waterways, barriers, places and the `geo.osm_structure` records are left
+out (their tables stay, empty). Add a class back to the mapping when a tool comes to read it.
 
 - Built so far (ADR-0046): both paths, per project area (the box around everything drawn plus the project's
   buffer). The GIS tab's **Map data** view starts an import, shows its progress and the current one, and offers

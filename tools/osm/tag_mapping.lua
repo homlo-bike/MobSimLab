@@ -4,8 +4,11 @@
 -- doctors, healthcare=*), the coastline (sea for the Schematic tab), bridges and tunnels, and planned roads
 -- (proposed, construction) when an import asks for them. Version 2 keeps railways under construction, disused,
 -- abandoned and preserved, so the overview of existing railways shows the same lines as the railway tiles.
+-- Version 3 (2026-12-24) keeps only what the app reads: points of interest of the classes the tools ask for
+-- (schools and other education, hospitals and other health care), reservoirs of the land use, the rivers, canals
+-- and river areas of the waterways, and no barriers, places or bridge and tunnel records. The tables stay, empty.
 return {
-  version = 2,
+  version = 3,
   road = {
     key = 'highway',
     exclude = { proposed = true, construction = true, abandoned = true, platform = true, raceway = true },
@@ -27,22 +30,19 @@ return {
               { 'amenity', 'bus_station' } },
   },
   poi = {
-    -- (key, value or true, class); the first match wins.
+    -- (key, value or true, class); the first match wins. Only the classes the benefit tables read
+    -- (apps/api/src/geodata/geodata-reader.ts `places`).
     match = {
-      { 'amenity', 'parking', 'parking' }, { 'amenity', 'school', 'education' },
-      { 'amenity', 'kindergarten', 'education' },
+      { 'amenity', 'school', 'education' }, { 'amenity', 'kindergarten', 'education' },
       { 'amenity', 'university', 'education' }, { 'amenity', 'college', 'education' },
       { 'amenity', 'hospital', 'health' }, { 'amenity', 'clinic', 'health' },
       { 'amenity', 'doctors', 'health' }, { 'healthcare', 'hospital', 'health' },
       { 'healthcare', 'clinic', 'health' }, { 'healthcare', 'centre', 'health' },
       { 'healthcare', 'doctor', 'health' },
-      { 'shop', true, 'shop' }, { 'office', true, 'employment' },
-      { 'tourism', true, 'landmark' }, { 'historic', true, 'landmark' }, { 'amenity', 'townhall', 'landmark' },
     },
   },
-  landuse = { keys = { 'landuse' }, extra = { { 'leisure', 'park' } } },
-  water = { keys = { 'waterway', 'water' }, extra = { { 'natural', 'water' }, { 'natural', 'coastline' } } },
-  barrier = { key = 'barrier' },
-  place = { key = 'place', values = { city = true, town = true, village = true, suburb = true,
-                                      quarter = true, neighbourhood = true, hamlet = true } },
+  -- Land use the water reader takes as water (`water`).
+  landuse = { values = { reservoir = true } },
+  -- Waterways the water reader takes (`water`); water areas and the coastline are all kept.
+  waterway = { values = { river = true, canal = true, riverbank = true } },
 }
