@@ -75,15 +75,16 @@ const PROJECTS: Record<string, () => Promise<Project>> = {
  * Today there: Damascus builds in about 2.5 units, again after an edit in 0.9, and Tables takes about 345; N1
  * builds in about 2.6, again in 1.6, and Tables takes about 1,000 to 1,150. On CI, with the API's tests running
  * beside these, Tables measures about 1.3 times that (N1: 1,330 to 1,420). The limits are about 5 times today for a
- * build, and for Tables 2 times on Damascus and 3 times on N1, below the bugs they guard against: B014 was about 50
- * units a build, bug 21 about 750 for Tables and B067 about 3,900.
+ * build and below the bugs they guard against for Tables: B014 was about 50 units a build, bug 21 about 750 for
+ * Tables and B067 about 3,900.
  *
- * Tables took twice as long from 23 Dec (N1 from about 490 units, Damascus from about 175): to keep a line's trips
- * steady after small edits, the timetable planner's repair step now places the day up to 16 times instead of 3
- * (PR 881). That is by design, so the limits were raised to it.
+ * Tables grew after this check was added on 23 Dec. N1 nearly doubled (from about 490) with PR 881: to keep a
+ * line's trips steady after small edits, the timetable planner's repair step places the day up to 16 times
+ * instead of 3. That cost is by design, so the N1 limit was raised to it. Damascus grew from about 190 with PR 815,
+ * which keeps depot runs off the track the lines' trains run the other way; its limit stays, as it still passes.
  */
 const LIMITS: Record<string, { build: number; rebuild: number; tables: number }> = {
-  "Damascus example": { build: 12, rebuild: 12, tables: 700 },
+  "Damascus example": { build: 12, rebuild: 12, tables: 520 },
   "Syria N1": { build: 15, rebuild: 15, tables: 3000 },
 };
 
