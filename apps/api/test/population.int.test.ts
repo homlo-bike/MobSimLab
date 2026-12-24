@@ -26,6 +26,8 @@ vi.mock("../src/gateway/country-borders", async (load) => {
     ...real,
     borderCodesAt: async (pts: [number, number][]) =>
       shipped.none ? { codes: [], missed: true } : real.borderCodesAt(pts),
+    borderCountryAt: async (lon: number, lat: number) =>
+      shipped.none ? null : real.borderCountryAt(lon, lat),
   };
 });
 
@@ -528,9 +530,20 @@ describe("population layers", () => {
       // The borders shipped with the app find the countries without Overpass.
       const offline = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2025 });
       expect(await waitReady(offline.body.layer.id)).toMatchObject({ status: "ready", source: "worldpop" });
-      // Where they find none, Overpass is asked.
+      // Where they find none, and the project keeps no countries for its area (the area facts found them offline
+      // too, so they are put out of step with the area), Overpass is asked.
       shipped.none = true;
       app.get(PopulationService)["countryCache"].clear();
+      const lu = { iso2: "LU", iso3: "LUX", name: "Luxembourg", share: 1 };
+      const area = (await as("alice").get(base())).body.area.bbox as number[];
+      await app
+        .get(ProjectDataCache, { strict: false })
+        .put(
+          project,
+          "facts",
+          factKey.areaCountries,
+          JSON.stringify({ bbox: area.map((v) => v + 1), main: lu, countries: [lu] }),
+        );
       // Without the countries WorldPop cannot be read; GHSL needs none, so it fills the layer.
       const g = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2025 });
       expect(await waitReady(g.body.layer.id)).toMatchObject({ status: "ready", source: "ghsl" });
