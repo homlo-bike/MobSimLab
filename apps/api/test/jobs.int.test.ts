@@ -246,7 +246,11 @@ describe("jobs process", () => {
       project,
       id,
     );
-    for (let i = 0; i < 300 && !send.mock.calls.length; i++) await new Promise((r) => setTimeout(r, 100));
+    // Queued once the run has its job: `enqueue` writes job_id after `send` returns.
+    const jobOf = async () =>
+      (await su.query(`SELECT job_id FROM simulation.run WHERE id = $1`, [id])).rows[0].job_id as
+        string | null;
+    for (let i = 0; i < 300 && !(await jobOf()); i++) await new Promise((r) => setTimeout(r, 100));
 
     // Loaded in the jobs process alone, and queued once for the simulation worker.
     expect(here).not.toHaveBeenCalled();
