@@ -79,6 +79,13 @@ def load_kernel(network: str, lines: str) -> CapacityKernel:
     return kernel
 
 
+def deadlocks(point: dict[str, Any]) -> bool:
+    """Whether a point's run without delays ended in a deadlock (``rail.sim.deadlock``)."""
+    return any(
+        isinstance(m, dict) and m.get("key") == "rail.sim.deadlock" for m in point.get("problem_msgs") or []
+    )
+
+
 def run_capacity(
     kernel: CapacityKernel,
     params: dict[str, Any],
@@ -176,6 +183,11 @@ def run_capacity(
             # Shorter headways only get harder: stop after two in a row that do not fit.
             last = line["sweep"][-2:]
             if works and len(last) == 2 and all(x["verdict"] == "not_enough_capacity" for x in last):
+                break
+            # A line that does not work because its trains lock each other up (a deadlock in the run
+            # without delays) at the planned frequency and again at the first longer headway will not run at
+            # the next ones either: the deadlock is in the layout or the timetable, not in the frequency.
+            if not works and deadlocks(line["planned"]) and deadlocks(line["sweep"][-1]):
                 break
         with shared.lock:
             line["sweeping"] = False
