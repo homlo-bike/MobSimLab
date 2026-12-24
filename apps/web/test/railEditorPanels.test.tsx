@@ -237,7 +237,8 @@ describe("map clicks, one per tool", () => {
     await waitFor(() =>
       expect(consoleText()).toMatch(/The station is on the track, which now runs through it/),
     );
-    expect(doc().stations).toHaveLength(1);
+    // The drawing reaches the page a render after the note.
+    await waitFor(() => expect(doc().stations).toHaveLength(1));
     // The track is split at the station: one half ends at it, the other starts there.
     const st = doc().stations[0]!.id;
     expect(doc().tracks).toHaveLength(2);
@@ -255,7 +256,8 @@ describe("map clicks, one per tool", () => {
     tool(/^Station/);
     clickAt(0, 0);
     expect(await screen.findByDisplayValue("Riverside")).toBeTruthy();
-    expect(doc().stations).toHaveLength(1);
+    // The drawing reaches the page a render after the note.
+    await waitFor(() => expect(doc().stations).toHaveLength(1));
     expect(doc().tracks).toHaveLength(0);
   });
 
