@@ -830,7 +830,11 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
                 error = 'The import stopped before it ended. Start it again.'
                 WHERE id = ${id} AND status IN ('queued', 'running')`.execute(this.db);
     }
-    // Uploads whose import ended without removing them (a jobs process that stopped): none waits a day.
+    // Uploads whose import ended without removing them (a jobs process that stopped): none waits a day. Not while
+    // imports wait or run: one may wait longer than a day behind a busy queue.
+    const { rows: busy } = await sql<{ n: string }>`
+      SELECT count(*) AS n FROM geo.import WHERE status IN ('queued', 'running')`.execute(this.db);
+    if (Number(busy[0]?.n ?? 0) > 0) return;
     const old = Date.now() - 24 * 3600_000;
     for (const f of await readdir(this.dirs.uploads).catch(() => [] as string[])) {
       const file = join(this.dirs.uploads, f);
@@ -892,9 +896,10 @@ export class GeodataService implements OnApplicationBootstrap, OnModuleDestroy {
     const { rows } = await sql<{ status: ImportStatus }>`
       SELECT status FROM geo.import WHERE id = ${id}`.execute(this.db);
     if (rows[0]?.status !== "queued") return;
-    await this.mark(id, { status: "running", started: true });
+    // Set before it is marked running, so a Cancel that sees it running always finds it here.
     this.aborts.set(id, new AbortController());
     try {
+      await this.mark(id, { status: "running", started: true });
       await job();
     } catch (e) {
       await this.fail(id, e);
