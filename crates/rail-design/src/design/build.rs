@@ -401,10 +401,7 @@ pub(super) fn build_used(
             .filter(|sw| sw.track == g.id)
             .map(|sw| [sw.s0, sw.s1])
             .collect();
-        let Some(t) = continued
-            .get(&g.id)
-            .or_else(|| net.tracks.iter().find(|t| t.id == g.id))
-        else {
+        let Some(t) = continued.get(&g.id).or_else(|| net.track(g.id)) else {
             continue;
         };
         if clear.is_empty()
@@ -441,7 +438,7 @@ pub(super) fn build_used(
     // onto the left line to the one that leads it off again (B091). Noted after the refit above,
     // which builds a track's geometry anew.
     for g in tracks.iter_mut() {
-        let Some(t) = net.tracks.iter().find(|t| t.id == g.id) else {
+        let Some(t) = net.track(g.id) else {
             continue;
         };
         for k in 0..t.single.len() {
