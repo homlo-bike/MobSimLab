@@ -52,6 +52,10 @@ PREFIX = "tram:"
 ENTRY_CLEAR_M = 20.0
 #: How hard a tram brakes to stop before the end of its authority on the street, m/s² (service brake).
 BRAKE_MPS2 = 1.2
+#: A tram SUMO has not let in after this long is let in again where its whole length is on the street, s.
+#: SUMO can keep out for good a tram whose back would stick out behind the start of its way (Damascus: a
+#: 30 m tram 8 m into an empty lane waited an hour, and the trams behind it on the railway with it).
+REFIT_AFTER_S = 2.0
 #: The kernel's step, s: the road run must step the same.
 KERNEL_STEP_S = 0.5
 #: A matched path this much shorter or longer than the stretch is taken as a wrong match, share.
@@ -106,6 +110,23 @@ class Path:
                 return k, min(pos, length)
             pos -= length
         return len(self.lengths) - 1, self.lengths[-1]
+
+    def fitted(self, d: float, length: float) -> float:
+        """Return the first place from ``d`` metres on where a vehicle of ``length`` is wholly on one edge.
+
+        Its head is then at least ``length`` into the edge. ``d`` itself when it already is, or when no
+        edge before the end of the stretch is long enough.
+        """
+        k, pos = self.at(d)
+        if pos >= length:
+            return d
+        start = d - pos  # Where edge k starts, metres after the start of the stretch.
+        for j in range(k, len(self.lengths)):
+            if self.lengths[j] >= length:
+                there = start + length
+                return there if there <= self.length_m - 0.5 else d
+            start += self.lengths[j]
+        return d
 
 
 @dataclass
@@ -370,6 +391,11 @@ class _Out:
     counted: bool = False
     lost_signals_s: float = 0.0
     lost_traffic_s: float = 0.0
+    #: The kernel's view of it when it was handed out, and how long SUMO has not let it in, s.
+    view: Mapping[str, Any] = field(default_factory=dict)
+    pending_s: float = 0.0
+    #: Whether it was let in again where its whole length is on the street (``REFIT_AFTER_S``).
+    refitted: bool = False
     #: Replay: first frame and samples ``[lon·1e5, lat·1e5, heading °, speed km/h]`` per frame.
     f0: int = -1
     samples: list[int] = field(default_factory=list)
@@ -443,6 +469,9 @@ class Trams:
                     self.kernel.drive_on_street(train, 0.0, 0.0, False)
                     if counted:
                         o.street.portal_wait_s += step_s
+                    o.pending_s += step_s
+                    if not o.refitted and o.pending_s >= REFIT_AFTER_S - 1e-9:
+                        self._refit(libsumo, train, o)
                     continue
                 d = float(libsumo.vehicle.getDistance(o.vid))
             except libsumo.TraCIException:
@@ -606,8 +635,37 @@ class Trams:
             )
         return out
 
+    def _refit(self, libsumo: Any, train: int, o: _Out) -> None:
+        """Let in again a tram SUMO keeps out, where its whole length is on the street (``REFIT_AFTER_S``).
+
+        Its head is put ahead of where the kernel has it by at most its length; it keeps that lead on the
+        street, and the kernel drives the rest when SUMO has it arrive.
+        """
+        o.refitted = True
+        head = float(o.view["head_m"]) * o.ratio
+        at = o.path.fitted(head, float(o.view["length_train_m"]))
+        if at <= head + 1e-6:
+            return  # It fits already: it waits for room in the traffic.
+        _remove(libsumo, o.vid)
+        self.out.pop(train, None)
+        self.line_of.pop(o.vid, None)
+        self._insert(libsumo, train, o.street, o.path, o.view, o.line, at_m=at)
+        again = self.out.get(train)
+        if again is None:
+            self._done(o)
+            return
+        again.refitted, again.pending_s = True, o.pending_s
+        o.street.trams -= 1  # The same tram.
+
     def _insert(
-        self, libsumo: Any, train: int, st: Street, path: Path, view: Mapping[str, Any], line: int = 0
+        self,
+        libsumo: Any,
+        train: int,
+        st: Street,
+        path: Path,
+        view: Mapping[str, Any],
+        line: int = 0,
+        at_m: float | None = None,
     ) -> None:
         kernel_len = float(view["length_m"])
         ratio = path.length_m / kernel_len if kernel_len > 0 else 1.0
@@ -623,7 +681,9 @@ class Trams:
             if self.ssm:
                 libsumo.vehicletype.setParameter(vtype, "has.ssm.device", "true")
             self._types.add(vtype)
-        k, pos = path.at(float(view["head_m"]) * ratio)
+        # Where its head goes: where the kernel has it, or ``at_m`` metres into the stretch (``_refit``).
+        start = float(view["head_m"]) * ratio if at_m is None else at_m
+        k, pos = path.at(start)
         self._n += 1
         vid = f"{PREFIX}{train}:{self._n}"
         route = f"{vid}:route"
@@ -648,9 +708,8 @@ class Trams:
                 arrivalPos=f"{path.to_pos:.2f}",
             )
             libsumo.vehicle.setMaxSpeed(vid, speed)
-            head = float(view["head_m"])
             for d, dwell, until in view.get("stops", []):
-                if float(d) <= head:
+                if float(d) * ratio <= start:
                     continue  # Behind the portal or where it was handed out (SUMO would refuse it).
                 # A stop at the street's end (a run ending there) is just inside it in SUMO.
                 ek, ep = path.at(min(float(d) * ratio, path.length_m - 0.5))
@@ -669,7 +728,9 @@ class Trams:
             _remove(libsumo, vid)
             return
         st.trams += 1
-        self.out[train] = _Out(vid=vid, street=st, path=path, ratio=ratio, last_m=0.0, line=line)
+        self.out[train] = _Out(
+            vid=vid, street=st, path=path, ratio=ratio, last_m=0.0, line=line, view=dict(view)
+        )
         self.line_of[vid] = self._name(line)
 
     def crossing_states(self) -> dict[str, str] | None:

@@ -269,3 +269,31 @@ fn level_crossings_on_the_street_close_for_the_trams_the_road_simulation_drives(
     let counted = s.interlocking().closures.len();
     assert!(counted.abs_diff(closures) <= 1, "{counted} vs {closures}");
 }
+
+#[test]
+fn trams_queued_behind_one_stuck_in_traffic_wait_for_the_road_not_a_deadlock() {
+    let (m, p) = day();
+    let mut s = sim(&m, &p);
+    // A jam on the street for longer than the kernel's deadlock timeout: the trams in it stand,
+    // and those behind them queue up on the railway.
+    let (jam, clear) = (7.0 * 3600.0, 7.0 * 3600.0 + 2.0 * 900.0);
+    let mut back_after = 0;
+    while s.time() < 9.0 * 3600.0 {
+        if s.time() >= jam && s.time() < clear {
+            for st in s.street_trains() {
+                if st.out {
+                    assert!(s.drive_on_street(st.train, 0.0, 0.0, false));
+                }
+            }
+        } else {
+            road_step(&mut s, 6.0, 0.5);
+        }
+        s.step().unwrap();
+        back_after += s
+            .street_events()
+            .iter()
+            .filter(|e| matches!(e, StreetEvent::TakenBack { t, .. } if *t > clear))
+            .count();
+    }
+    assert!(back_after > 5, "{back_after} trams came back after the jam");
+}
