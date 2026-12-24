@@ -68,14 +68,20 @@ def map_until[T, R](items: Sequence[T], run: Callable[[T], R | None], workers: i
     """``run`` of each item, up to ``workers`` at once, in the items' order.
 
     ``run`` gives None when it was stopped; then no item that has not started yet starts, and the whole is
-    None. An error of one item is raised once the items running with it have ended.
+    None. An error of one item is raised once the items running with it have ended; no item that has not
+    started yet starts.
     """
     stopped = threading.Event()
 
     def one(item: T) -> R | None:
         if stopped.is_set():
             return None
-        out = run(item)
+        try:
+            out = run(item)
+        except BaseException:
+            # One after another, an error ends the whole at once: no item that has not started yet starts.
+            stopped.set()
+            raise
         if out is None:
             stopped.set()
         return out
