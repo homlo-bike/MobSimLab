@@ -895,13 +895,18 @@ impl<'m> NetworkSim<'m> {
     }
 
     /// Purpose: whether the standing train waits, through the trains ahead of it or that must pass
-    /// first, for one that gets on: one the road holds (co-simulation), one that runs, dwells or
-    /// waits for its departure. A train late through the road's traffic can keep the trains that
-    /// must let it pass first waiting long (Damascus: a tram an hour late from a jam, and the tram
-    /// waiting for its next run): they wait for it, not in a deadlock. Trains that wait for each
-    /// other, or for one that stands for good, do not get on.
+    /// first, for one that gets on, with a street tram on the way: one the road holds
+    /// (co-simulation), one that runs, dwells before its departure or at a stop on the street (the
+    /// road lets it go), or waits for its planned departure.
+    /// A tram late through the road's traffic can keep the trains that must let it pass first
+    /// waiting long (Damascus: a tram an hour late from a jam, and a tram waiting for its next run):
+    /// they wait for it, not in a deadlock. Trains that wait for each other, or for one that stands
+    /// for good (a dwell or departure long due), do not get on; nor do trains that only wait for
+    /// trains off the street.
     fn waits_on_progress(&self, ti: usize) -> bool {
+        let t = self.t;
         let mut at = ti;
+        let mut street = cosim::street_tram(&self.trains[ti]);
         for _ in 0..self.trains.len() {
             let Some(next) = self
                 .authority(at)
@@ -914,8 +919,16 @@ impl<'m> NetworkSim<'m> {
             if next == ti || tr.status == Status::Done {
                 return false;
             }
-            if cosim::road_holds(tr) || tr.status != Status::Running || tr.v > 0.0 {
-                return true;
+            street |= cosim::street_tram(tr);
+            let gets_on = cosim::road_holds(tr)
+                || match tr.status {
+                    Status::Running => tr.v > 0.0,
+                    Status::Dwelling { until } => t < until || cosim::on_street(tr),
+                    Status::Waiting => tr.runs.get(tr.k).is_some_and(|r| t < r.depart_s + r.hold_s),
+                    Status::Done => false,
+                };
+            if gets_on {
+                return street;
             }
             at = next;
         }

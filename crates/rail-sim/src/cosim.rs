@@ -409,7 +409,14 @@ impl NetworkSim<'_> {
             let on = |x: f64| x >= o.s0 - 1e-6 && x <= o.s1 + 1e-6;
             // From the stretch's end it enters through, whatever part of it the path covers: the
             // road simulation's way is the whole stretch.
-            let at = |x: f64| x - o.s0 + o.from;
+            // Before the stretch (a track that joins it partway), from where the path comes on.
+            let at = |x: f64| {
+                if x < o.s0 {
+                    x - o.s0
+                } else {
+                    x - o.s0 + o.from
+                }
+            };
             let mut stops: Vec<(f64, f64, f64)> = run.stops[tr.next_stop.min(run.stops.len())..]
                 .iter()
                 .filter(|x| on(x.0))
@@ -611,7 +618,7 @@ pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
     // before it, and the railway stopped on the overspeed).
     if let Some(o) = on_path.iter().find(|o| o.s0 >= tr.s - 1e-6).copied() {
         let reach = tr.params.braking_distance(tr.v) + tr.v * sim.p.step_s;
-        if tr.v == 0.0 && o.s0 > tr.s + 1e-6 {
+        if tr.v == 0.0 && o.s0 >= tr.s - 1e-6 {
             tr.street.committed = None; // It stopped short anyway: the portal asks again.
         } else if tr.street.committed != Some(o)
             && tr.v > 0.0
@@ -651,6 +658,16 @@ pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
 /// Purpose: whether the road simulation drives trams on some street stretches.
 pub(super) fn has_street(sim: &NetworkSim) -> bool {
     !sim.street.stretches.is_empty()
+}
+
+/// Purpose: whether the road simulation drives the train now.
+pub(super) fn on_street(tr: &Train) -> bool {
+    tr.street.out.is_some()
+}
+
+/// Purpose: whether the train's path runs on a street stretch.
+pub(super) fn street_tram(tr: &Train) -> bool {
+    tr.street.on_path.as_deref().is_some_and(|o| !o.is_empty())
 }
 
 /// Purpose: whether the train stands because of the road (at a portal with no room, or in the
@@ -761,6 +778,20 @@ mod tests {
             "it dwells"
         );
         assert!(!set(&mut s, Status::Done, 0.0), "it has gone");
+        // A dwell long over, off the street, that it cannot leave: it stands for good, and the walk
+        // goes on from it (review: a cycle through such a train was hidden).
+        let over = s.t - 1.0;
+        let after_over = set(&mut s, Status::Dwelling { until: over }, 0.0);
+        s.trains[ahead].street.out = None;
+        let after_over = after_over && s.waits_on_progress(ti);
+        let as_standing = {
+            s.trains[ahead].status = Status::Running;
+            s.waits_on_progress(ti)
+        };
+        assert_eq!(
+            after_over, as_standing,
+            "a dwell long over is like standing"
+        );
         let stands = set(&mut s, Status::Running, 0.0);
         let behind_it = s
             .authority(ahead)
@@ -772,5 +803,57 @@ mod tests {
         );
         s.trains[ahead].street.held = true;
         assert!(s.waits_on_progress(ti), "the road holds it");
+    }
+
+    /// Purpose: a tram before a stretch it joins partway reads as before its portal (head below
+    /// zero), and from the stretch's end once on it.
+    #[test]
+    fn a_tram_before_a_stretch_it_joins_partway_is_before_its_portal() {
+        let spec = examples::metro_line();
+        let m = Model::compile(&spec).unwrap();
+        let p = plan(
+            &m,
+            &[rail_plan::examples::metro_m1()],
+            &PlanParams::default(),
+        )
+        .unwrap();
+        let mut s = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+        s.set_street(vec![Stretch {
+            id: "sr-high-street".into(),
+            line: 0,
+            parts: vec![("e1".into(), 100.0, 800.0)],
+        }]);
+        while s.trains.iter().all(|tr| tr.status != Status::Running) {
+            s.step().unwrap();
+        }
+        let ti = s
+            .trains
+            .iter()
+            .position(|tr| tr.status == Status::Running)
+            .unwrap();
+        let (at, vehicle) = (s.trains[ti].s, s.trains[ti].vehicle);
+        let join = |s0: f64| OnPath {
+            s0,
+            s1: s0 + 100.0,
+            stretch: 0,
+            end: 0,
+            from: 300.0,
+        };
+        let head = |s: &mut NetworkSim, o: OnPath| {
+            s.trains[ti].street.on_path = Some(vec![o]);
+            s.street_trains()
+                .into_iter()
+                .find(|v| v.train == vehicle)
+                .unwrap()
+                .head_m
+        };
+        assert!(
+            (head(&mut s, join(at + 10.0)) + 10.0).abs() < 1e-6,
+            "10 m before the join"
+        );
+        assert!(
+            (head(&mut s, join(at - 10.0)) - 310.0).abs() < 1e-6,
+            "10 m past it, 300 m along"
+        );
     }
 }
