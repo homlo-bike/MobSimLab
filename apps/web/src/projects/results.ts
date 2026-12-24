@@ -216,9 +216,9 @@ export interface SavedResultHandle<T> {
 }
 
 /**
- * Purpose: a tool's saved result of one kind: loaded on opening, read again when someone else saves a different one
- * (the live connection's `results` ping), compared with the fingerprint of its inputs now, and replaced by the tool's
- * newly worked out results.
+ * Purpose: a tool's saved result of one kind: loaded on opening, read again when someone else saves one worked out
+ * from the same inputs (the live connection's `results` ping), compared with the fingerprint of its inputs now, and
+ * replaced by the tool's newly worked out results.
  * Inputs: the project's results (null: none to read, as in tests), the kind, the inputs' fingerprint now, and
  * whether the planner may save.
  */
@@ -250,28 +250,34 @@ export function useSavedResult<T>(
       live = false;
     };
   }, [api, kind]);
-  // Someone saved or removed a result of the project: only the list (no bodies) is read, and this kind's body only
-  // when its fingerprint differs from the one held, so a result this page saved itself is not read back.
-  const changes = useLiveChange("results").pings;
-  const firstChanges = useRef(changes);
-  const heldInputs = useRef<string | null>(null);
-  heldInputs.current = saved?.inputs ?? null;
+  // Someone saved a result of the project: only the list (no bodies) is read, and this kind's body only when it was
+  // worked out from this page's inputs now and the one held was not. A result for other inputs is left alone, so two
+  // editors with different choices do not take turns working out and saving theirs, and a ping that comes while this
+  // page's own save is on its way (the list still holding the one before, or none) changes nothing. A ping missed
+  // while the live connection was down is caught up when it comes back.
+  const live = useLiveChange("results");
+  const seen = useRef({ pings: live.pings, up: live.up });
+  const want = useRef({ inputs, held: saved?.inputs ?? null });
+  want.current = { inputs, held: saved?.inputs ?? null };
   useEffect(() => {
-    if (!api?.list || changes === firstChanges.current) return;
-    let live = true;
+    const before = seen.current;
+    seen.current = { pings: live.pings, up: live.up };
+    if (!api?.list || !live.up || (live.pings === before.pings && before.up)) return;
+    let on = true;
     api
       .list()
       .then(async (all) => {
         const now = all.find((r) => r.kind === kind);
-        if (!live || (now?.inputs ?? null) === heldInputs.current) return;
-        const r = now ? await api.load<T>(kind) : null;
-        if (live) setSaved(r);
+        const { inputs: wanted, held } = want.current;
+        if (!on || !now || wanted === null || now.inputs !== wanted || held === wanted) return;
+        const r = await api.load<T>(kind);
+        if (on && r && r.inputs === want.current.inputs && want.current.held !== r.inputs) setSaved(r);
       })
       .catch(() => undefined);
     return () => {
-      live = false;
+      on = false;
     };
-  }, [api, kind, changes]);
+  }, [api, kind, live.pings, live.up]);
   const save = useCallback(
     (value: T, keyNow: string) => {
       if (!api || !canSave) return;

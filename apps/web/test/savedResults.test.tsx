@@ -14,25 +14,26 @@ import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
-/** The live connection's `results` pings, driven by the tests (collab/live.ts). */
-const pings = vi.hoisted(() => ({ n: 0, listeners: new Set<(n: number) => void>() }));
+/** The live connection's `results` pings and whether it is up, driven by the tests (collab/live.ts). */
+const pings = vi.hoisted(() => ({ n: 0, up: true, listeners: new Set<() => void>() }));
 vi.mock("../src/collab/live", async (orig) => {
   const react = await import("react");
   return {
     ...(await orig<object>()),
     useLiveChange: () => {
-      const [n, setN] = react.useState(pings.n);
+      const [, redraw] = react.useReducer((x: number) => x + 1, 0);
       react.useEffect(() => {
-        pings.listeners.add(setN);
-        return () => void pings.listeners.delete(setN);
+        pings.listeners.add(redraw);
+        return () => void pings.listeners.delete(redraw);
       }, []);
-      return { pings: n, up: true };
+      return { pings: pings.n, up: pings.up };
     },
   };
 });
-function ping() {
-  pings.n++;
-  for (const l of pings.listeners) l(pings.n);
+function ping(change: Partial<{ up: boolean }> = {}) {
+  if (change.up === undefined) pings.n++;
+  else pings.up = change.up;
+  for (const l of pings.listeners) l();
 }
 
 /** A project's saved results in memory. */
@@ -79,25 +80,62 @@ describe("saved result format", () => {
 });
 
 describe("saved results someone else changed", () => {
-  it("reads a result again only when the live ping shows a different one", async () => {
+  it("reads one worked out from this page's inputs, and leaves others alone", async () => {
     const { api, store } = memoryResults({ noise: { value: { a: 1 }, inputs: "k1" } });
     api.list = vi.fn(async () => [...store].map(([kind, v]) => ({ kind, inputs: v.inputs })));
-    const { result } = renderHook(() => useSavedResult<{ a: number }>(api, "noise", "k1", true));
+    const { result, rerender } = renderHook(
+      ({ inputs }) => useSavedResult<{ a: number }>(api, "noise", inputs, true),
+      { initialProps: { inputs: "k1" } },
+    );
     await waitFor(() => expect(result.current.saved?.value).toEqual({ a: 1 }));
     expect(api.load).toHaveBeenCalledTimes(1);
     // A ping for a result that did not change: the list is read, the body is not.
     act(() => ping());
     await waitFor(() => expect(api.list).toHaveBeenCalledTimes(1));
     expect(api.load).toHaveBeenCalledTimes(1);
-    // Someone else saved a new one: it is read and shown, out of date against this page's inputs.
+    // Someone with other choices saved theirs: this page keeps its own, so neither works it out again for the other.
     store.set("noise", { value: { a: 2 }, inputs: "k2", computedAt: null });
     act(() => ping());
-    await waitFor(() => expect(result.current.saved?.value).toEqual({ a: 2 }));
+    await waitFor(() => expect(api.list).toHaveBeenCalledTimes(2));
+    expect(api.load).toHaveBeenCalledTimes(1);
+    expect(result.current.state).toBe("current");
+    // This page's inputs changed (its result is out of date) and someone saved one for them: it is read and shown.
+    rerender({ inputs: "k3" });
     expect(result.current.state).toBe("stale");
-    // Someone removed it.
+    store.set("noise", { value: { a: 3 }, inputs: "k3", computedAt: null });
+    act(() => ping());
+    await waitFor(() => expect(result.current.saved?.value).toEqual({ a: 3 }));
+    expect(result.current.state).toBe("current");
+    // Removed by someone: what is shown stays.
     store.delete("noise");
     act(() => ping());
-    await waitFor(() => expect(result.current.saved).toBeNull());
+    await waitFor(() => expect(api.list).toHaveBeenCalledTimes(4));
+    expect(result.current.saved?.value).toEqual({ a: 3 });
+  });
+
+  it("does not read back the one before while this page's own save is on its way", async () => {
+    const { api, store } = memoryResults({ noise: { value: { a: 1 }, inputs: "k1" } });
+    api.list = vi.fn(async () => [...store].map(([kind, v]) => ({ kind, inputs: v.inputs })));
+    api.save = vi.fn(() => new Promise<string | null>(() => undefined));
+    const { result } = renderHook(() => useSavedResult<{ a: number }>(api, "noise", "k2", true));
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    act(() => result.current.save({ a: 2 }, "k2"));
+    act(() => ping());
+    await waitFor(() => expect(api.list).toHaveBeenCalledTimes(1));
+    expect(api.load).toHaveBeenCalledTimes(1);
+    expect(result.current.saved?.value).toEqual({ a: 2 });
+  });
+
+  it("catches up on a ping missed while the live connection was down", async () => {
+    const { api, store } = memoryResults({ noise: { value: { a: 1 }, inputs: "k1" } });
+    api.list = vi.fn(async () => [...store].map(([kind, v]) => ({ kind, inputs: v.inputs })));
+    const { result } = renderHook(() => useSavedResult<{ a: number }>(api, "noise", "k2", true));
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    act(() => ping({ up: false }));
+    store.set("noise", { value: { a: 2 }, inputs: "k2", computedAt: null });
+    act(() => ping({ up: true }));
+    await waitFor(() => expect(result.current.saved?.value).toEqual({ a: 2 }));
+    expect(api.list).toHaveBeenCalledTimes(1);
   });
 });
 

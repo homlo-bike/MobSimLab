@@ -208,9 +208,9 @@ export class LiveHub {
   private readonly pending = new Map<string, ReturnType<typeof setTimeout>>();
 
   /**
-   * Purpose: tell everyone with a project open that its simulation runs, imports or population layers changed, so
-   * their pages read them at once instead of asking every few seconds (0049). The ping carries nothing: each page
-   * reads what it may. Several changes within CHANGE_EVERY_MS are one ping, sent at the end of that time.
+   * Purpose: tell everyone with a project open that its simulation runs, imports, population layers or saved results
+   * changed, so their pages read them at once instead of asking every few seconds (0049, 0058). The ping carries
+   * nothing: each page reads what it may. Several changes within CHANGE_EVERY_MS are one ping, sent at the end of that time.
    */
   changed(projectId: string, kind: LiveChangeKind): void {
     const key = `${projectId}\u0000${kind}`;
