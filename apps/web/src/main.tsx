@@ -10,6 +10,7 @@ import { STATIC_VIEWER } from "./static/mode";
 import { setTheme, storedTheme } from "./shell/theme";
 import { staticFetch } from "./static/shim";
 import { watchStaleToken } from "./session/staleToken";
+import { stopAutofill } from "./shell/noAutofill";
 
 // The static viewer has no server: its stand-in answers the app's API requests from the site's project files.
 if (STATIC_VIEWER) {
@@ -26,6 +27,8 @@ setTheme(storedTheme());
 
 const root = document.getElementById("root");
 if (!root) throw new Error("#root element missing");
+// Text fields name things in the project, not the person: no contact details or past entries offered.
+stopAutofill(document.body);
 // Fetch only the language the page opens in before the first render, so it never flashes in English.
 void preloadLanguage().then(() =>
   createRoot(root).render(
