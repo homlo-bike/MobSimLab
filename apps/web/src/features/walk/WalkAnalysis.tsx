@@ -651,7 +651,14 @@ export function WalkAnalysis({
                           name: coverage.people.name,
                           year: coverage.people.year ?? "–",
                           licence: coverage.people.licence,
-                        })
+                        }) +
+                        // People past the layer's edge come from WorldPop: credited too.
+                        (coverage.people.outside
+                          ? ` ${t("walk.popCredit", {
+                              year: coverage.people.outside.year ?? "",
+                              countries: coverage.people.outside.countries.join(", "),
+                            })}`
+                          : "")
                       : t("walk.popCredit", {
                           year: coverage.people.year ?? "",
                           countries: coverage.people.countries.join(", "),

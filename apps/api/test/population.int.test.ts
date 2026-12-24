@@ -224,6 +224,24 @@ describe("population layers", () => {
     expect((await as("alice").post(`${base()}/imports`, { source: "ghsl", epoch: 2026 })).status).toBe(400);
   });
 
+  it("counts people past the primary layer's area from WorldPop's live grid, not as nobody", async () => {
+    // The WorldPop layer was imported for the area (6.086 to 6.134 E); the box reaches 0.016° past its east edge,
+    // as the demand model's 2 km round the lines does.
+    await as("alice").put(`${base()}/primary`, { layerId: worldpop });
+    const g = await as("alice").post(`${base()}/grid`, { bbox: [6.12, 49.6, 6.15, 49.61] });
+    expect(g.body.status).toBe("ready");
+    const people = g.body.grid.people as number[];
+    // Half a person a cell inside the layer and, from the live grid, outside it: no empty cells.
+    expect(people.every((v) => Math.abs(v - 0.5) < 0.01)).toBe(true);
+    expect(g.body.source).toMatchObject({ id: `layer:${worldpop}` });
+    expect(g.body.source.outside).toMatchObject({ id: "worldpop_r2025a", countries: ["LUX"] });
+    expect(g.body.source.outside.people).toBeGreaterThan(100);
+    // Inside the area the layer stands alone.
+    const inside = await as("alice").post(`${base()}/grid`, { bbox: [6.1, 49.6, 6.12, 49.61] });
+    expect(inside.body.source.outside).toBeUndefined();
+    await as("alice").put(`${base()}/primary`, { layerId: null });
+  });
+
   let zones = "";
   it("stores the planner's own GeoJSON zones, CSV values per zone, CSV points and a GeoTIFF in UTM", async () => {
     const details = { name: "Census zones", licence: "Own data", confidence: "high", referenceYear: 2022 };

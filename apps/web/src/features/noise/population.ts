@@ -15,6 +15,8 @@ export interface PopulationSource {
   year: number | null;
   countries: string[];
   citation: string;
+  /** A layer's answer whose box reaches past the layer: the source of the people outside it, and how many. */
+  outside?: Omit<PopulationSource, "outside"> & { people: number };
 }
 
 /** The API's answer: the grid, or why there is none. */
@@ -124,9 +126,20 @@ export async function fetchPopulationOver(
   }
   const first = ready[0]!.source;
   const countries = [...new Set(ready.flatMap((a) => a.source.countries))];
+  // People past a project layer's edge, in any piece: their source and how many over all the pieces.
+  const outs = ready.flatMap((a) => (a.source.outside ? [a.source.outside] : []));
+  const outside = outs.length
+    ? {
+        ...outs[0]!,
+        countries: [...new Set(outs.flatMap((o) => o.countries))],
+        people: outs.reduce((sum, o) => sum + o.people, 0),
+      }
+    : undefined;
+  const { outside: _firstOutside, ...firstSource } = first;
+  void _firstOutside;
   return {
     status: "ready",
     grid: { x0: gx0, y0: gy0, dx, dy, nx, ny, people },
-    source: { ...first, countries },
+    source: { ...firstSource, countries, ...(outside ? { outside } : {}) },
   };
 }

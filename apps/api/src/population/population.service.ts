@@ -4,7 +4,9 @@ import { OverpassClient } from "../gateway/overpass.client";
 import { GHSL_SOURCE, GhslClient, nearestEpoch } from "../gateway/ghsl.client";
 import { HRSL_SOURCE, HrslClient } from "../gateway/hrsl.client";
 import { CELL_DEG, emptyGrid, WorldPopClient, type WorldPopEntry } from "../gateway/worldpop.client";
+import { sql } from "kysely";
 import { layerLattice } from "./lattice";
+import { cellsOutside, fillCells, layerCoverage } from "./outside-layer";
 
 /** Where the people counts come from, shown next to them (C-09). */
 export const POPULATION_SOURCE = {
@@ -34,6 +36,11 @@ export interface PopulationSourceInfo {
   year: number | null;
   countries: string[];
   citation: string;
+  /**
+   * A project layer's answer whose box reaches past what the layer covers: where the people of the cells outside
+   * it come from (the live grid's source), and how many they are. Absent when the layer covers the whole box.
+   */
+  outside?: Omit<PopulationSourceInfo, "outside"> & { people: number };
 }
 
 export type PopulationAnswer =
@@ -100,7 +107,11 @@ export class PopulationService {
 
   /**
    * Purpose: the people per cell over a box for a project: its primary population layer (06-gis §3) on
-   * WorldPop's 3-arc-second lattice when it has one, else WorldPop's live grid (`grid`).
+   * WorldPop's 3-arc-second lattice when it has one, else WorldPop's live grid (`grid`). Where the box reaches
+   * past what the layer covers (the polygons it was imported for, else its box), the cells the layer leaves
+   * empty take the live grid's people, so a demand zone or catchment past the layer's edge is not counted as
+   * empty; the answer's `source.outside` names that source. When the live grid cannot answer, the layer's
+   * cells stand alone, as before.
    * The caller checks that the person may read the project.
    */
   async gridFor(bbox: Bbox, projectId: string | null, waitMs = WAIT_MS): Promise<PopulationAnswer> {
@@ -111,24 +122,40 @@ export class PopulationService {
     const layer = await this.db
       .selectFrom("geo.population_layer")
       .select(["id", "name", "source", "source_url", "licence", "reference_year", "citation", "options"])
+      .select(
+        sql<
+          string | null
+        >`CASE WHEN coverage IS NULL THEN NULL ELSE ST_AsGeoJSON(ST_Envelope(coverage)) END`.as(
+          "coverage_box",
+        ),
+      )
       .where("project_id", "=", projectId)
       .where("is_primary", "=", true)
       .where("status", "=", "ready")
       .executeTakeFirst();
     if (!layer) return this.grid(bbox, waitMs);
     const l = await layerLattice(this.db, layer.id, bbox, CELL_DEG);
-    const countries = (layer.options as { countries?: unknown }).countries;
+    const options = layer.options as { countries?: unknown; polygons?: unknown };
+    const countries = options.countries;
+    const people: number[] = Array.from(l.people);
+    const grid = { x0: l.x0, y0: l.y0, dx: l.dx, dy: l.dy, nx: l.nx, ny: l.ny, people };
+    let outside: PopulationSourceInfo["outside"];
+    const holds = layerCoverage(options.polygons, boxOfEnvelope(layer.coverage_box));
+    const empty = holds ? cellsOutside(grid, holds) : [];
+    if (empty.length) {
+      try {
+        const live = await this.grid(bbox, waitMs);
+        if (live.status === "ready") {
+          const added = fillCells(grid, empty, live.grid);
+          if (added > 0) outside = { ...live.source, people: Math.round(added) };
+        }
+      } catch (e) {
+        this.log.warn(`People outside the layer ${layer.id} not read: ${(e as Error).message}`);
+      }
+    }
     return {
       status: "ready",
-      grid: {
-        x0: l.x0,
-        y0: l.y0,
-        dx: l.dx,
-        dy: l.dy,
-        nx: l.nx,
-        ny: l.ny,
-        people: Array.from(l.people, (v) => Math.round(v * 100) / 100),
-      },
+      grid: { ...grid, people: people.map((v) => Math.round(v * 100) / 100) },
       source: {
         id: `layer:${layer.id}`,
         name: layer.name,
@@ -140,6 +167,7 @@ export class PopulationService {
           ? countries.filter((c): c is string => typeof c === "string")
           : [],
         citation: layer.citation,
+        ...(outside ? { outside } : {}),
       },
     };
   }
@@ -342,4 +370,18 @@ function gridOut(grid: ReturnType<typeof emptyGrid>) {
     ny: grid.ny,
     people: Array.from(grid.people, (v) => Math.round(v * 100) / 100),
   };
+}
+
+/** Purpose: the box of a GeoJSON envelope polygon (`ST_AsGeoJSON(ST_Envelope(…))`), or null. */
+function boxOfEnvelope(json: string | null): Bbox | null {
+  if (!json) return null;
+  try {
+    const ring = (JSON.parse(json) as { coordinates: [number, number][][] }).coordinates[0] ?? [];
+    if (!ring.length) return null;
+    const xs = ring.map((p) => p[0]);
+    const ys = ring.map((p) => p[1]);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  } catch {
+    return null;
+  }
 }
