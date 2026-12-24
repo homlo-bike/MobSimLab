@@ -2,7 +2,7 @@ import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { EconomyModule } from "../src/economy/economy.module";
-import { countryQuery, namesCountry, parseCountry } from "../src/economy/economy.service";
+import { countryQuery, EconomyService, namesCountry, parseCountry } from "../src/economy/economy.service";
 import { ProjectDataCache } from "../src/projects/data-cache";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { WorldBankClient, WorldBankError, worldBankEndpoint } from "../src/gateway/worldbank.client";
@@ -85,7 +85,7 @@ function fakeWorldBank(fail: Set<number> = new Set()) {
 const overpass = {
   run: async (q: string) => {
     expect(q).toContain("is_in(");
-    if (q.includes("is_in(0.000000,-30.000000)")) return JSON.stringify({ elements: [] });
+    if (q.includes("is_in(-40.000000,-40.000000)")) return JSON.stringify({ elements: [] });
     return JSON.stringify({
       elements: [
         {
@@ -202,6 +202,32 @@ describe("country of a point", () => {
   });
 });
 
+describe("country at a point without Overpass", () => {
+  const svc = (run: (q: string) => Promise<string>) =>
+    new EconomyService({} as WorldBankClient, { run } as unknown as OverpassClient, {} as OwidClient);
+
+  it("answers from the shipped borders and leaves Overpass alone", async () => {
+    const run = vi.fn(async () => {
+      throw new Error("offline");
+    });
+    const s = svc(run);
+    expect(await s.countryAt(36.29, 33.51)).toMatchObject({ iso3: "SYR", iso2: "SY", name: "Syria" });
+    expect(await s.countryAt(35.5, 33.89)).toMatchObject({ iso3: "LBN", iso2: "LB" });
+    // Puerto Rico is the United States, as OpenStreetMap's admin level 2 has it.
+    expect(await s.countryAt(-66.1, 18.4)).toMatchObject({ iso3: "USA", iso2: "US" });
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it("asks Overpass where the borders place the point in no country", async () => {
+    const run = vi.fn(async (q: string) => {
+      expect(q).toContain("is_in(-40.000000,-40.000000)");
+      return JSON.stringify({ elements: [] });
+    });
+    expect(await svc(run).countryAt(-40, -40)).toEqual({ iso3: null, iso2: null, name: null });
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("economy routes", () => {
   it("serve the country at a point, the country list and the indicators", async () => {
     const { client } = fakeWorldBank();
@@ -220,7 +246,7 @@ describe("economy routes", () => {
     const at = await http().get("/api/economy/country-at?lon=13.4&lat=52.52").expect(200);
     expect(at.body).toMatchObject({ iso3: "DEU", name: "Germany" });
     expect(at.body.source.licence).toContain("OpenStreetMap");
-    const sea = await http().get("/api/economy/country-at?lon=-30&lat=0").expect(200);
+    const sea = await http().get("/api/economy/country-at?lon=-40&lat=-40").expect(200);
     expect(sea.body.iso3).toBeNull();
 
     const list = await http().get("/api/economy/countries").expect(200);

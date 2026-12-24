@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { GhslClient, GhslError } from "../src/gateway/ghsl.client";
 import { HrslClient } from "../src/gateway/hrsl.client";
@@ -17,6 +17,19 @@ import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
 import { buildTiff, buildZip } from "./support/tiff";
+
+/** While set, the borders shipped with the app place no point in a country, so the countries are asked of Overpass. */
+const shipped = vi.hoisted(() => ({ none: false }));
+vi.mock("../src/gateway/country-borders", async (load) => {
+  const real = await load<typeof import("../src/gateway/country-borders")>();
+  return {
+    ...real,
+    borderCodesAt: async (pts: [number, number][]) =>
+      shipped.none ? { codes: [], missed: true } : real.borderCodesAt(pts),
+    borderCountryAt: async (lon: number, lat: number) =>
+      shipped.none ? null : real.borderCountryAt(lon, lat),
+  };
+});
 
 /** Integration: population layers of a project (06-gis §3): imports, uploads, primary layer, difference. */
 describe("population layers", () => {
@@ -514,6 +527,23 @@ describe("population layers", () => {
     try {
       // (The countries looked up earlier are held in memory for the box: a server restarted since has none.)
       app.get(PopulationService)["countryCache"].clear();
+      // The borders shipped with the app find the countries without Overpass.
+      const offline = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2025 });
+      expect(await waitReady(offline.body.layer.id)).toMatchObject({ status: "ready", source: "worldpop" });
+      // Where they find none, and the project keeps no countries for its area (the area facts found them offline
+      // too, so they are put out of step with the area), Overpass is asked.
+      shipped.none = true;
+      app.get(PopulationService)["countryCache"].clear();
+      const lu = { iso2: "LU", iso3: "LUX", name: "Luxembourg", share: 1 };
+      const area = (await as("alice").get(base())).body.area.bbox as number[];
+      await app
+        .get(ProjectDataCache, { strict: false })
+        .put(
+          project,
+          "facts",
+          factKey.areaCountries,
+          JSON.stringify({ bbox: area.map((v) => v + 1), main: lu, countries: [lu] }),
+        );
       // Without the countries WorldPop cannot be read; GHSL needs none, so it fills the layer.
       const g = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2025 });
       expect(await waitReady(g.body.layer.id)).toMatchObject({ status: "ready", source: "ghsl" });
@@ -536,6 +566,7 @@ describe("population layers", () => {
       expect(wl).toMatchObject({ status: "ready", source: "worldpop" });
       expect(wl.options.countries).toEqual(["LUX"]);
     } finally {
+      shipped.none = false;
       overpassDown = false;
       ghslDown = false;
     }
@@ -620,6 +651,8 @@ describe("population layers", () => {
       }
       throw new Error(`the layer did not turn ${status}`);
     };
+    // Countries the shipped borders cannot place, so they are asked of Overpass.
+    shipped.none = true;
     overpassDown = true;
     ghslDown = true;
     try {
@@ -649,6 +682,7 @@ describe("population layers", () => {
       // Only a failed import is started again.
       expect((await as("alice").post(`${base()}/layers/${id}/retry`)).status).toBe(400);
     } finally {
+      shipped.none = false;
       overpassDown = false;
       ghslDown = false;
       Object.assign(layers, { retryAfterMs: RETRY_AFTER_MS });
