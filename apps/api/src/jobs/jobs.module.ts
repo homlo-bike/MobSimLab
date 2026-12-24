@@ -1,4 +1,5 @@
 import { type DynamicModule, Module } from "@nestjs/common";
+import { LiveModule } from "../collab/live.module";
 import { ConfigModule } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { LoggingModule } from "../logging/logging.module";
@@ -19,6 +20,8 @@ export class JobsModule {
       imports: [
         ConfigModule.forRoot(config),
         LoggingModule,
+        // The database's announcements: an import removed in the API drops what this process's readers kept of it.
+        LiveModule,
         JobQueueModule,
         GeodataModule,
         PopulationLayersModule,

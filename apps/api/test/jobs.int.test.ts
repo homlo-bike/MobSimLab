@@ -255,6 +255,18 @@ describe("jobs process", () => {
     const run = await su.query(`SELECT status, job_id, network FROM simulation.run WHERE id = $1`, [id]);
     expect(run.rows[0]).toMatchObject({ status: "queued", job_id: "00000000-0000-4000-8000-000000000002" });
     expect(JSON.parse(run.rows[0].network)).toMatchObject({ rail: null, tiles_gz: expect.any(String) });
+
+    // A job taken again (its process stopped) skips the run whose tiles are in, so it is not loaded or queued twice.
+    there.mockClear();
+    await (jobs!.get(RunsService) as unknown as { fromQueue(j: object): Promise<void> }).fromQueue({
+      runId: id,
+      projectId: project,
+      kind: "simulation",
+      tiles: [[1, 2]],
+      simulation: { roadTiles: 1 },
+    });
+    expect(there).not.toHaveBeenCalled();
+    expect(send).toHaveBeenCalledTimes(1);
     await su.end();
   }, 120_000);
 
@@ -277,5 +289,22 @@ describe("jobs process", () => {
     await sweep();
     expect(await status()).toMatchObject({ status: "failed", error: RESTARTED_WHILE_LOADING });
     await su.end();
+  }, 60_000);
+
+  it("drops what the jobs process kept of an import the API removes", async () => {
+    const project = (await get("/api/projects")).body.projects[0].id as string;
+    const su = await db.superuser();
+    const { rows } = await su.query(
+      `SELECT id FROM geo.import WHERE project_id = $1 AND status = 'done' LIMIT 1`,
+      [project],
+    );
+    await su.end();
+    const id = rows[0].id as string;
+    const changed = vi.spyOn(jobs!.get(GeodataService) as unknown as { changed(p: string): void }, "changed");
+    expect(
+      (await write(request(server()).delete(`/api/projects/${project}/geodata/imports/${id}`))).status,
+    ).toBe(204);
+    for (let i = 0; i < 100 && !changed.mock.calls.length; i++) await new Promise((r) => setTimeout(r, 100));
+    expect(changed).toHaveBeenCalledWith(project);
   }, 60_000);
 });

@@ -1456,7 +1456,7 @@ export class RunsService implements OnApplicationBootstrap, OnModuleDestroy {
       .execute();
     const lost = new Set<string>();
     for (const { id } of rows) {
-      if (await this.jobs.pending(STREET_TILES_QUEUE, { data: { runId: id } })) continue;
+      if (await this.jobs.pending(STREET_TILES_QUEUE, id)) continue;
       if (!this.lostOnce.has(id)) {
         lost.add(id);
         continue;

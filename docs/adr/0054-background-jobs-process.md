@@ -48,7 +48,9 @@ Python worker through pg-boss (ADR-0023). Background jobs are the part left on t
 3. **Per caller limits.** A person or agent connection may have at most 3 jobs queued or running on one queue.
    Beyond that, starting another is refused with a message saying how many are under way.
 4. **Its own share of the machine.** The jobs process has its own database pool (5 connections), so it never
-   takes the API's 10. It runs at nice 5 with a 2 GB heap. `MOBSIMLAB_JOB_WORKERS` (1 to 8, default 1) sets how
+   takes the API's 10. Beside it are the queue clients' own small pools, as in the API: the jobs queues' (2), and,
+   since street tiles moved, the simulation queue's (3) that queues a run once its tiles are in, plus one listening
+   connection for the database's announcements. It runs at nice 5 with a 2 GB heap. `MOBSIMLAB_JOB_WORKERS` (1 to 8, default 1) sets how
    many jobs processes run, like `MOBSIMLAB_SIM_WORKERS`.
 5. **Restarts.** A job left by a stopped jobs process is taken again once pg-boss sees it expired, instead of
    being marked failed. An API restart no longer touches running jobs.
