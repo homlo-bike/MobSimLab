@@ -83,7 +83,21 @@ describe("cancelling a run while a worker takes it", () => {
       await su.query("BEGIN");
       await su.query(`UPDATE simulation.run SET status = 'running', started_at = now() WHERE id = $1`, [id]);
       const cancelling = post(runs(`/${id}/cancel`)).then((r) => r);
-      await new Promise((r) => setTimeout(r, 300));
+      // Let the worker's take go only once the cancel is waiting for the row, however slow the machine.
+      const watch = await db.superuser();
+      try {
+        for (let i = 0; i < 200; i++) {
+          const w = await watch.query(
+            `SELECT count(*)::int AS n FROM pg_stat_activity
+             WHERE wait_event_type = 'Lock' AND query ILIKE '%simulation%run%' AND pid <> $1`,
+            [(await su.query("SELECT pg_backend_pid() AS pid")).rows[0].pid],
+          );
+          if (w.rows[0].n > 0) break;
+          await new Promise((r) => setTimeout(r, 50));
+        }
+      } finally {
+        await watch.end();
+      }
       await su.query("COMMIT");
       const res = await cancelling;
       expect(res.status).toBe(200);
