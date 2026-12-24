@@ -104,10 +104,13 @@ export function railLineFacts(
     { size: [number, number]; topKmh?: number; sections: LayoutSection[]; vehicle?: string }
   > = {};
   for (const l of lines) {
-    // A mixed fleet: drawn as its longest and widest train, at the slowest type's top speed.
-    const { longestM, topKmh } = engineTrains(l);
+    // A mixed fleet: drawn as its longest and widest train. Its top speed is the fastest type's: each train of the
+    // replay runs with its own type's figures, and the movement checks allow the fastest (`trainsOf`).
+    const { longestM } = engineTrains(l);
     if (!l.id || longestM === null) continue;
     const fleet = engineFleet(l);
+    const speeds = fleet.map((f) => f.vehicle.top_speed_kmh ?? 0).filter((x) => x > 0);
+    const topKmh = speeds.length ? Math.max(...speeds) : null;
     const widths = fleet.map((f) => (f.vehicle.id && trainById(f.vehicle.id)?.width_m) || TRAIN_WIDTH_M);
     const lengthOf = (f: (typeof fleet)[number]) => (f.vehicle.length_m ?? 0) * f.units;
     const longest = fleet.reduce((a, b) => (lengthOf(b) > lengthOf(a) ? b : a));

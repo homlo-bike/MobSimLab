@@ -2,33 +2,67 @@
  * The other train types of a service line (a mixed fleet), under its train in the line's settings: each with its
  * units coupled and its number of trains. The line's own train runs the rest of the trains its timetable needs.
  */
+import { useMemo } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { fmtM } from "./modes";
+import { accessRules } from "./platformAccess";
+import { Problems } from "./TrainPicker";
+import { checkOf, railInfra, trainFits } from "./trainFit";
 import { MAX_LINE_TYPES, trainsOf, unitsOf } from "./lineFleet";
 import { Num, Row } from "./panelControls";
 import { fleetCounts, trainById } from "./serviceLines";
-import type { CatalogueTrain, LineReport, OtherVehicle, ServiceLine } from "./types";
+import type { CatalogueTrain, LineReport, Network, OtherVehicle, RailView, ServiceLine } from "./types";
 
 const field = "rounded border border-slate-300 bg-slate-50 px-2 py-1";
 
 /**
  * Purpose: the line's other train types, to add, change and remove.
- * Inputs: the line, its change, the trains the line may run (the vehicle picker's list), and its report when
- * published (the trains of each type in service).
+ * Inputs: the railway and its build (for the gauge and power checks the line's train gets too), the line, its
+ * change, the trains the line may run (the vehicle picker's list), its report when published (the trains of each
+ * type in service) and the project's design values.
  */
 export function OtherTrains({
+  doc,
+  view,
   line: l,
   set,
   trains,
   report,
+  designValues,
 }: {
+  doc: Network;
+  view: RailView;
   line: ServiceLine;
   set: (f: (l: ServiceLine) => ServiceLine) => void;
   trains: readonly CatalogueTrain[];
   report: LineReport | null;
+  designValues: Readonly<Record<string, number>> | null;
 }) {
   const { t } = useI18n();
-  const others = l.other_vehicles ?? [];
+  const others = useMemo(() => l.other_vehicles ?? [], [l.other_vehicles]);
+  // The line's way along the tracks, as the train picker works it out: only again when the tracks or stops change.
+  const { tracks, switches, stations, mode: docMode } = doc;
+  const stops = l.stations;
+  const infra = useMemo(
+    () =>
+      railInfra(
+        { tracks, switches, stations, mode: docMode } as Network,
+        { stations: stops } as ServiceLine,
+        view,
+      ),
+    [tracks, switches, stations, docMode, stops, view],
+  );
+  // Each other type's gauge and power misfits (its platform length has its own check below the types).
+  const misfits = useMemo(() => {
+    const types = [...new Set(others.map((o) => o.vehicle))].flatMap((id) => {
+      const tr = trainById(id);
+      return tr ? [tr] : [];
+    });
+    const fits = trainFits(doc, l, types, infra, (m) => accessRules(designValues, m), view.stations);
+    return new Map(
+      fits.map((f) => [f.train.id, { ...f, reasons: f.reasons.filter((r) => checkOf(r) !== "length") }]),
+    );
+  }, [others, doc, l, infra, designValues, view.stations]);
   const change = (i: number, patch: Partial<OtherVehicle>) =>
     set((x) => ({
       ...x,
@@ -51,35 +85,40 @@ export function OtherTrains({
         other_vehicles: [...(x.other_vehicles ?? []), { vehicle: next.id, units: 1, trains: 1 }],
       };
     });
-  // In service after publishing: the report's count of each type, in the order of the line's fleet.
+  // In service after publishing: the report's count of each type, in the order of the line's fleet, while the type
+  // there is still this one (not after the types were changed since).
   const inService = (i: number): number | null => {
     const f = report?.fleet;
     if (!f) return null;
     const listed = others.filter((o) => trainsOf(o.trains) > 0);
     const k = listed.indexOf(others[i]!);
-    return k >= 0 ? (f[k + 1]?.trains ?? null) : null;
+    const got = k >= 0 ? f[k + 1] : undefined;
+    return got && got.vehicle === others[i]!.vehicle ? got.trains : null;
   };
   return (
     <div className="space-y-1" data-testid="other-trains">
-      {others.length > 0 && (
-        <>
-          <p className="text-xs font-medium text-slate-700">{t("rail.line.otherTrains")}</p>
-          <p className="text-xs text-slate-600">{t("rail.line.otherTrainsHint")}</p>
-        </>
-      )}
+      <h4 className="text-xs font-medium text-slate-700">{t("rail.line.otherTrains")}</h4>
+      <p className="text-xs text-slate-600">{t("rail.line.otherTrainsHint")}</p>
       <ul className="space-y-1">
         {others.map((o, i) => {
           const tr = trainById(o.vehicle);
           const name = tr?.name ?? o.vehicle;
           const running = inService(i);
+          const misfit = misfits.get(o.vehicle);
           return (
-            <li key={i} className="space-y-1 rounded border border-slate-200 p-1.5">
+            // Keyed by type and place: removing a row above does not hand its typed numbers to the next.
+            <li
+              key={`${o.vehicle}:${i}`}
+              role="group"
+              aria-label={name}
+              className="space-y-1 rounded border border-slate-200 p-1.5"
+            >
               <div className="flex items-center gap-1">
                 <select
                   aria-label={t("rail.line.otherTrain", { n: i + 1 })}
                   value={o.vehicle}
                   onChange={(e) => change(i, { vehicle: e.target.value })}
-                  className={`${field} min-w-0 flex-1`}
+                  className={`${field} min-w-0 flex-1 ${misfit?.reasons.length ? "border-red-400" : ""}`}
                 >
                   {/* A type not offered (turned off, of another mode or unknown) is still shown as chosen. */}
                   {!trains.some((x) => x.id === o.vehicle) && (
@@ -119,6 +158,11 @@ export function OtherTrains({
                   onChange={(v) => change(i, { units: Math.max(1, Math.min(4, Math.round(v))) })}
                 />
               </Row>
+              {misfit && misfit.reasons.length > 0 && (
+                <div className="text-xs" role="status">
+                  <Problems t={t} fit={misfit} only="bad" />
+                </div>
+              )}
               {tr && (
                 <p className="text-xs text-slate-600">
                   {t("rail.line.trainFacts", {

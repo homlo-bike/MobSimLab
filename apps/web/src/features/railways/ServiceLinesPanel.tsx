@@ -652,7 +652,15 @@ function LineEditor({
         />
       )}
 
-      <OtherTrains line={l} set={set} trains={trains} report={report} />
+      <OtherTrains
+        doc={doc}
+        view={view}
+        line={l}
+        set={set}
+        trains={trains}
+        report={report}
+        designValues={designValues}
+      />
 
       {l.stations.length > 0 &&
         // A mixed fleet: the check for each of its types, named.

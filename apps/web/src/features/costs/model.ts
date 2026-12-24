@@ -693,10 +693,10 @@ export function estimate(input: EstimateInput): Estimate {
       // A train that also runs other lines' trips is bought once, with the line it runs most (DAM-N3: the trams
       // shared by T1, T2 and T3 were in each line's fleet), as the Vehicle blocks table counts it.
       const own = r.fleet_trains ?? r.trains;
-      // A mixed fleet: each type its own trains, and its part of the train-km by its part of the trains. With trains
-      // shared with other lines, the line's own trains are given out over its types as the planner does.
+      // A mixed fleet: each type its own trains. With trains shared with other lines, the line's own trains are given
+      // out over its types as the planner does.
       const types = fleetCounts(l, own === r.trains ? r : { trains: own }).filter((f) => f.count > 0);
-      // A small tolerance keeps 20 × 1.15 at 23, not 24, as the Vehicle blocks table rounds.
+      // Spares rounded up per type, as the Vehicle blocks table rounds them; a small tolerance keeps 20 × 1.15 at 23.
       const fleetOf = (trains: number): Triple =>
         spare.map((s) => Math.ceil(trains * (1 + s) - 1e-9)) as Triple;
       // The trips' own time and distance: short trips count as short (older reports: whole trips).
@@ -759,8 +759,11 @@ export function estimate(input: EstimateInput): Estimate {
       const carKmRate = mul(v("cost.opex.car_km", mode), ppp);
       // The per car-km rate is for cars of `cost.opex.car_length_m`; the train's length sets how many.
       const carM = Math.max(1, v("cost.opex.car_length_m", mode)[1]);
-      const inTypes = types.reduce((a, f) => a + f.count, 0);
-      for (const f of types) {
+      // Car-km by the trains that run the line's trips, its own or not: a line whose trains all belong to another line
+      // still runs its train-km.
+      const runners = fleetCounts(l, r).filter((f) => f.count > 0);
+      const inTypes = runners.reduce((a, f) => a + f.count, 0);
+      for (const f of runners) {
         const cars = (f.train.length_m * f.units) / carM;
         const km = mul(trainKm, inTypes > 0 ? f.count / inTypes : 0);
         items.push({
