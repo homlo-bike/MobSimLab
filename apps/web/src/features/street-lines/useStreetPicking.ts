@@ -46,6 +46,7 @@ export function useStreetPicking({
   setDepotId,
   setDepotAuto,
   onPickLine,
+  toStop,
 }: {
   map: MapLibreMap | null;
   engine: RefObject<StreetEngine | null>;
@@ -69,6 +70,8 @@ export function useStreetPicking({
   setDepotId: Dispatch<SetStateAction<string | null>>;
   setDepotAuto: Dispatch<SetStateAction<boolean>>;
   onPickLine: ((id: string) => void) | undefined;
+  /** Makes a point a stop, named as a via point that becomes a stop is (Add stop). */
+  toStop: RefObject<((id: number) => void) | null>;
 }): void {
   // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
   const depotLookup = {
@@ -90,7 +93,7 @@ export function useStreetPicking({
       const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
       // A click on one of the project's depots (with the select or add tool) makes it the line's depot, when the
       // line's vehicle fits it.
-      if ((t === "select" || t === "add") && map.getLayer(DEPOT_HIT_LAYER)) {
+      if ((t === "select" || t === "add" || t === "stop") && map.getLayer(DEPOT_HIT_LAYER)) {
         const { x, y } = ev.point;
         const hit = map.queryRenderedFeatures(
           [
@@ -117,14 +120,23 @@ export function useStreetPicking({
         setDepotId(null);
         run((e) => e.setDepot(at));
         setTool("select");
-      } else if (t === "add") {
+      } else if (t === "add" || t === "stop") {
         const box = hitBox(ev, 6);
         const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
         const hit = hits[0]?.properties?.index;
         const seq = hit === undefined ? v.points.length : Number(hit) + 1;
         // Close to a stop or station of another project shown on the map: onto it.
         const placed = snappedOr(map, at);
-        run((e) => e.insertPoint(seq, placed, "via"));
+        let added: number | undefined;
+        run((e) => {
+          const nv = e.insertPoint(seq, placed, "via");
+          added = nv.points[seq]?.id;
+          return nv;
+        });
+        // Add stop: the point becomes a stop at once, joining a stop nearby or named after what is around it.
+        // After the render that shows it, as naming reads the line from the editor's latest view.
+        const id = added;
+        if (t === "stop" && id !== undefined) window.setTimeout(() => toStop.current?.(id), 0);
       } else if (t === "select") {
         // Another line under the click: edit that one.
         const box = hitBox(ev, 4);
@@ -182,15 +194,15 @@ export function useStreetPicking({
       map.off("mousemove", onHover);
       setMapCursor(map, hoverOwner, "hover", null);
     };
-  }, [map, run, setNote, hoverOwner, engine, latest, setDepotAuto, setDepotId, setSelected, setTool]);
+  }, [map, run, setNote, hoverOwner, engine, latest, setDepotAuto, setDepotId, setSelected, setTool, toStop]);
 
-  useMapCursor(map, "tool", tool === "add" || tool === "depot" ? MAP_CURSOR.pin : null);
+  useMapCursor(map, "tool", tool === "add" || tool === "stop" || tool === "depot" ? MAP_CURSOR.pin : null);
 
   // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
   const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
   useEffect(() => {
     if (!map) return;
-    const draggable = tool === "select" || tool === "add";
+    const draggable = tool === "select" || tool === "add" || tool === "stop";
     const markers: Marker[] = view.points.map((p) => {
       const el = pointElement(p, color, p.id === selected, !full && p.id !== selected);
       el.addEventListener("click", (ev) => {
@@ -221,7 +233,7 @@ export function useStreetPicking({
     return () => markers.forEach((m) => m.remove());
   }, [map, view, selected, color, tool, run, depotId, full, setSelected]);
 
-  // Keyboard: V, P and D pick tools; Delete removes the selected point; Escape stops what is going on.
+  // Keyboard: V, S, P and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (typingKey(ev)) return;
@@ -230,6 +242,7 @@ export function useStreetPicking({
       const key = ev.key.toLowerCase();
       if (key === "v") setTool("select");
       else if (key === "p") setTool("add");
+      else if (key === "s") setTool("stop");
       else if (key === "d") pickTool("depot");
       else if ((ev.key === "Delete" || ev.key === "Backspace") && sel !== null) {
         run((e) => e.deletePoint(sel));
