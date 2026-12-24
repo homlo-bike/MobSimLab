@@ -97,6 +97,9 @@ afterEach(() => {
  * Purpose: the CPU time this thread has used, ms. Other processes and test files running at the same time do not
  * add to it, as they add to the clock. Where Node cannot give it, the clock.
  */
+/** What `now` measures, for the failure message. */
+const MEASURED = typeof process.threadCpuUsage === "function" ? "thread CPU time" : "the clock";
+
 function now(): number {
   if (typeof process.threadCpuUsage !== "function") return performance.now();
   const u = process.threadCpuUsage();
@@ -149,6 +152,8 @@ describe("large drawings stay quick", () => {
   it.each(Object.keys(PROJECTS))(
     "%s",
     async (name) => {
+      // Work sent to a worker would not count in this thread's CPU time: the steps must run on it, as they do here.
+      expect(typeof Worker).toBe("undefined");
       const p = await PROJECTS[name]!();
       open(p);
       const u = unit();
@@ -200,7 +205,10 @@ describe("large drawings stay quick", () => {
       const slow = (Object.keys(limit) as (keyof typeof limit)[])
         .filter((k) => units[k]! > limit[k])
         .map((k) => `${k}: ${units[k]} units (${Math.round(took[k]!)} ms), limit ${limit[k]}`);
-      expect(slow, `one unit is ${u.toFixed(0)} ms; all steps: ${JSON.stringify(units)}`).toEqual([]);
+      expect(
+        slow,
+        `one unit is ${u.toFixed(0)} ms of ${MEASURED}; all steps: ${JSON.stringify(units)}`,
+      ).toEqual([]);
     },
     1_800_000,
   );
