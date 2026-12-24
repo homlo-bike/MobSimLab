@@ -181,7 +181,11 @@ describe("mslab project files", () => {
     ]);
     // Without the history and the fetched facts, the file is one that the first MobSimLab readers still open.
     const older = readZip(
-      (await as("alice").download(`/api/projects/${source}/mslab?history=false&facts=false&economy=false&otherFetched=false`)).body as Buffer,
+      (
+        await as("alice").download(
+          `/api/projects/${source}/mslab?history=false&facts=false&economy=false&otherFetched=false`,
+        )
+      ).body as Buffer,
       { zipBytes: 1e9, entries: 1000, fileBytes: 1e9, totalBytes: 1e9, maxRatio: 1e9 },
     );
     expect(JSON.parse(older.get("manifest.json")!.toString())).toMatchObject({ formatVersion: "1.0.0" });
