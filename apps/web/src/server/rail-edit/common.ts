@@ -22,10 +22,20 @@ import type {
   RailView,
   ServiceLine,
   Station,
+  TakeoverLine,
   Track,
 } from "../../features/railways/types";
 import type { PreferencesDoc } from "../../workspace/preferences";
-import type { LineProps, RailArea, RailEditDone, RailFinding, StationProps, TrackProps } from "../railEdit";
+import { TAKEOVER_KINDS, TAKEOVER_STATUSES, takenTest } from "../../features/railways/takeover";
+import type {
+  LineProps,
+  RailArea,
+  RailEditDone,
+  RailFinding,
+  StationProps,
+  TakeoverAsk,
+  TrackProps,
+} from "../railEdit";
 
 /** Most findings given back. */
 export const MAX_FINDINGS = 60;
@@ -270,6 +280,7 @@ export const line = (c: Change, key: string): ServiceLine => {
   return l;
 };
 // A station needs a platform: refused rather than built with one the agent did not ask for.
+/** Purpose: refuse a station with no platform: a station needs at least one. */
 export const checkPlatforms = (c: Change, id: number) => {
   const s = station(c, id);
   if (s.side_platforms + s.island_platforms === 0)
@@ -339,3 +350,24 @@ export const points = (c: Change, via: LonLat[] | undefined, level: Level): Pi[]
     const [x, y] = local(c, ll);
     return { x, y, level };
   });
+
+/**
+ * Purpose: the existing lines the take-over tool offers on a drawing: the railways of the import inside the
+ * project area that the filters keep, without those the drawing has taken over. Call with the import's railways
+ * added to the engine.
+ */
+export function linesOnOffer(
+  e: RailEngine,
+  doc: Network,
+  area: readonly (readonly LonLat[])[],
+  ask: TakeoverAsk,
+): TakeoverLine[] {
+  if (!e.takeoverLines) throw new Error("this engine cannot take existing railways over");
+  const taken = takenTest(doc);
+  return e
+    .takeoverLines(doc.origin, area, {
+      statuses: ask.statuses ?? [...TAKEOVER_STATUSES],
+      kinds: ask.kinds ?? [...TAKEOVER_KINDS],
+    })
+    .filter((l) => !taken(l));
+}
