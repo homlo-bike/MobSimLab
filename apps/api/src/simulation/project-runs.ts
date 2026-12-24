@@ -1,8 +1,3 @@
-import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
-import { Worker } from "node:worker_threads";
 import { gunzipSync, gzipSync } from "node:zlib";
 import {
   BadRequestException,
@@ -27,39 +22,17 @@ import { type ProjectActor, ProjectsService, savedSince } from "../projects/proj
 import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { sameJson } from "../agents/merge";
-import { wasmDir } from "../agents/wasm";
-import { CallerGoneError, callerGoneSignal } from "../agents/agent-call";
+import { CallerGoneError } from "../agents/agent-call";
 import { RunsService } from "./runs.service";
 import { ProjectResultsService } from "../projects/results";
 import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
-
-/**
- * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
- * (MCP `start_road_run`, `start_calendar_run`, `start_demand_run` and the Tables tab tools): the code is the web app's own (apps/web/src/server/projectRuns.ts),
- * bundled for Node with the depot layout, rail design, journey planner, energy and GTFS engines into `<wasm dir>/project-runs` by
- * `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
- * of its own, so the seconds a large network takes do not hold other requests. The data the page asks the API
- * for over HTTP (country figures, population, the buildings and places of a tile, terrain heights) the thread asks
- * this one for,
- * answered by the same services with the same project-kept figures, so an agent's run reads what the page reads.
- */
-
-const BUNDLE = "project-runs.mjs";
-const DEPOT = "depot_layout_wasm_bg.wasm";
-const RAIL = "rail_design_wasm_bg.wasm";
-const PLANNER = "journey_planner_wasm_bg.wasm";
-const ENERGY = "energy_wasm_bg.wasm";
-const GTFS = "gtfs_wasm_bg.wasm";
-const STREETS = "street_routing_wasm_bg.wasm";
-const GEOMETRY = "street_geometry_wasm_bg.wasm";
-const KITS = "mode_kits_wasm_bg.wasm";
-const NOISE = "noise_wasm_bg.wasm";
+import { type DataCall, buildInThread } from "./project-runs/thread";
+import { svgToPng } from "./project-runs/png";
+export { withoutOutsideImages, svgToPng } from "./project-runs/png";
+export { type DataCall, projectRunsDir, projectRunsBuilt, buildInThread } from "./project-runs/thread";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
-
-/** Longest one build may take, data included, before its thread is stopped. */
-const BUILD_TIMEOUT_MS = 5 * 60_000;
 
 /** What a road run asks for (apps/web/src/server/projectRuns.ts `RoadRunAsk`). */
 export interface RoadRunAsk {
@@ -241,146 +214,6 @@ export type RailwayPublished = Omit<RailwayPublishDone, "timetable"> & {
   updatedAt: string | null;
   trips: number;
 };
-
-/** The page's data calls a build makes, by name. */
-export type DataCall = (name: string, args: unknown[]) => Promise<unknown>;
-
-type FromThread = { call: number; name: string; args: unknown[] } | { done: unknown } | { error: string };
-
-/** The thread: loads the bundle and the engine, builds, and asks for data by message. */
-const THREAD = `
-const { parentPort, workerData } = require("node:worker_threads");
-const { readFileSync } = require("node:fs");
-let next = 1;
-const asked = new Map();
-parentPort.on("message", (m) => {
-  const w = asked.get(m.call);
-  if (!w) return;
-  asked.delete(m.call);
-  if (m.error !== undefined) w.reject(new Error(m.error));
-  else w.resolve(m.value);
-});
-const call = (name) => (...args) =>
-  new Promise((resolve, reject) => {
-    const id = next++;
-    asked.set(id, { resolve, reject });
-    parentPort.postMessage({ call: id, name, args });
-  });
-const api = {
-  indicators: call("indicators"),
-  population: call("population"),
-  buildingTile: call("buildingTile"),
-  placeTile: call("placeTile"),
-  osmAreas: call("osmAreas"),
-  countryAt: call("countryAt"),
-  economy: call("economy"),
-  heights: call("heights"),
-  terrainTiles: call("terrainTiles"),
-  appraisal: call("appraisal"),
-  water: call("water"),
-  waterCrossings: call("waterCrossings"),
-  profiles: call("profiles"),
-  depths: call("depths"),
-  populationGrid: call("populationGrid"),
-  streetTile: call("streetTile"),
-  railArea: call("railArea"),
-};
-(async () => {
-  try {
-    const m = await import(workerData.bundle);
-    m.initEngines(
-      readFileSync(workerData.depot),
-      readFileSync(workerData.rail),
-      readFileSync(workerData.planner),
-      readFileSync(workerData.energy),
-      readFileSync(workerData.gtfs),
-      readFileSync(workerData.streets),
-      readFileSync(workerData.geometry),
-      readFileSync(workerData.kits),
-      readFileSync(workerData.noise),
-    );
-    const done = await m[workerData.fn](...workerData.args, api);
-    parentPort.postMessage({ done });
-  } catch (e) {
-    parentPort.postMessage({ error: e instanceof Error ? e.message : String(e) });
-  }
-})();
-`;
-
-/** Purpose: the folder with the bundle: `MOBSIMLAB_WASM_DIR/project-runs`, else apps/api/wasm/project-runs. */
-export function projectRunsDir(): string {
-  return join(wasmDir(), "project-runs");
-}
-
-/** Purpose: whether the bundle and its engine are there (tests ask). */
-export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY, KITS, NOISE].every((f) =>
-    existsSync(join(projectRunsDir(), f)),
-  );
-}
-
-/**
- * Purpose: run one build function of the bundle in a thread of its own.
- * Inputs: the function's name, its arguments (structured-cloneable), and the data calls it may make.
- * Output: what it returns. Throws when the bundle is missing, the build failed or took too long, or
- * {@link CallerGoneError} when the agent the build is for hung up (the thread is stopped).
- */
-export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): Promise<T> {
-  const dir = projectRunsDir();
-  const bundle = join(dir, BUNDLE);
-  if (!existsSync(bundle))
-    throw new ServiceUnavailableException(
-      `the run build for agents is missing (${bundle}); build it with pnpm --filter @mobsimlab/web build:runs`,
-    );
-  // An agent that hung up waits for nothing: no build starts for it, and one running stops with its change.
-  const gone = callerGoneSignal();
-  if (gone?.aborted) return Promise.reject(new CallerGoneError());
-  const t = new Worker(THREAD, {
-    eval: true,
-    workerData: {
-      bundle: pathToFileURL(bundle).href,
-      depot: join(dir, DEPOT),
-      rail: join(dir, RAIL),
-      planner: join(dir, PLANNER),
-      energy: join(dir, ENERGY),
-      gtfs: join(dir, GTFS),
-      streets: join(dir, STREETS),
-      geometry: join(dir, GEOMETRY),
-      kits: join(dir, KITS),
-      noise: join(dir, NOISE),
-      fn,
-      args,
-    },
-  });
-  return new Promise<T>((resolve, reject) => {
-    let settled = false;
-    const finish = (f: () => void) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      gone?.removeEventListener("abort", hungUp);
-      void t.terminate();
-      f();
-    };
-    const timer = setTimeout(
-      () => finish(() => reject(new Error("building the run took too long and was stopped"))),
-      BUILD_TIMEOUT_MS,
-    );
-    const hungUp = () => finish(() => reject(new CallerGoneError()));
-    gone?.addEventListener("abort", hungUp);
-    t.on("message", (m: FromThread) => {
-      if ("call" in m)
-        data(m.name, m.args).then(
-          (value) => t.postMessage({ call: m.call, value }),
-          (e: unknown) => t.postMessage({ call: m.call, error: e instanceof Error ? e.message : String(e) }),
-        );
-      else if ("done" in m) finish(() => resolve(m.done as T));
-      else finish(() => reject(new Error(m.error)));
-    });
-    t.on("error", (e) => finish(() => reject(e)));
-    t.on("exit", () => finish(() => reject(new Error("the run build stopped"))));
-  });
-}
 
 /** Drawing kinds a road run reads. */
 const ROAD_DOCS = [
@@ -603,130 +436,6 @@ const PLUGIN_LINE_DOCS = ["plugin-lines", "preferences", "fleet"] as const;
 const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
 
 const MAP_DOCS = ["railway", "street-lines", "plugin-lines", "preferences", "fleet", "schematic"] as const;
-
-/** Font the PNG's text is drawn with where the map's own (the system's sans-serif) is not installed. */
-const PNG_FONT = "DejaVu Sans";
-
-/** How long one PNG may take to draw before it is stopped. */
-const PNG_TIMEOUT_MS = 60_000;
-
-/** The largest PNG a drawing may give back (a 1600 px map at 4x is about 40 MB raw; PNGs are far smaller). */
-const PNG_MAX_BYTES = 64 * 1024 * 1024;
-
-/**
- * The drawing process: reads the SVG from stdin and writes the PNG to stdout. resvg is native code, and a panic in it
- * aborts the whole process (it cannot be caught in JavaScript), so it never runs in the API's own process.
- */
-const PNG_PROCESS = `
-const { Resvg } = require(process.env.MOBSIMLAB_RESVG);
-const parts = [];
-process.stdin.on("data", (c) => parts.push(c));
-process.stdin.on("end", () => {
-  const r = new Resvg(Buffer.concat(parts).toString("utf8"), {
-    background: "#ffffff",
-    fitTo: { mode: "zoom", value: Number(process.env.MOBSIMLAB_PNG_SCALE) },
-    font: { loadSystemFonts: true, defaultFontFamily: process.env.MOBSIMLAB_PNG_FONT, sansSerifFamily: process.env.MOBSIMLAB_PNG_FONT },
-  });
-  process.stdout.write(r.render().asPng());
-});
-`;
-
-/** Purpose: the first line of what resvg said when it failed, without Rust's backtrace hint. */
-function pngFailure(stderr: string, code: number | null, signal: NodeJS.Signals | null): string {
-  const said = stderr
-    .split("\n")
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith("note:") && !/^at |^\^|^Node\.js v/.test(l));
-  const panic = said.find((l) => /panicked at|Error:/.test(l));
-  const i = panic ? said.indexOf(panic) : -1;
-  // A Rust panic says where on one line and what on the next.
-  const what = i >= 0 ? [said[i], said[i + 1]].filter(Boolean).join(" ") : said[0];
-  return what ?? (signal ? `the drawing stopped (${signal})` : `the drawing stopped (exit code ${code})`);
-}
-
-/** An `href` resvg may follow: a part of the drawing itself (`#id`) or a raster picture carried in the drawing. */
-const INSIDE_HREF = /^(?:#|data:image\/(?:png|jpeg|gif|webp);)/i;
-
-/**
- * Purpose: the SVG with every link to a picture outside it emptied. resvg reads an `<image href="/a/path">` from the
- * server's own disk, so a path saved in a project (a logo, say) would put a server file into the PNG. Only links to
- * the drawing's own parts and raster data URLs are kept; an SVG data URL is dropped too, as it could link further.
- * Inputs: the SVG text. Output: the same text with those `href` values (under any prefix) made empty.
- * Throws: when the SVG declares a document type.
- */
-export function withoutOutsideImages(svg: string): string {
-  // A document type could declare entities that spell a path only once resvg parses them; no drawing has one.
-  if (/<!(?:DOCTYPE|ENTITY)/i.test(svg))
-    throw new Error("the drawing holds a document type, which is not drawn");
-  return svg.replace(
-    // `href` under any namespace prefix (xlink:, or another bound to the xlink namespace).
-    /(\s(?:[^\s=:"'<>]+:)?href\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi,
-    (all: string, attr: string, dq: string | undefined, sq: string | undefined) =>
-      INSIDE_HREF.test((dq ?? sq ?? "").trim()) ? all : `${attr}""`,
-  );
-}
-
-/**
- * Purpose: an SVG drawn as a PNG on white, at `scale` times its size, as the page draws it on a canvas.
- * The drawing runs in a process of its own, so an SVG resvg cannot draw fails this one call and never the API.
- * Inputs: the SVG text and the scale. Output: the PNG's bytes.
- * Throws: when the drawing failed, crashed or took too long, with what resvg said.
- */
-export function svgToPng(svg: string, scale: number): Promise<Uint8Array> {
-  if (!Number.isFinite(scale) || scale <= 0)
-    return Promise.reject(new Error(`the PNG's scale must be a positive number, not ${scale}`));
-  try {
-    svg = withoutOutsideImages(svg);
-  } catch (e) {
-    return Promise.reject(e instanceof Error ? e : new Error(String(e)));
-  }
-  return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ["-e", PNG_PROCESS], {
-      env: {
-        ...process.env,
-        MOBSIMLAB_RESVG: require.resolve("@resvg/resvg-js"),
-        MOBSIMLAB_PNG_SCALE: String(scale),
-        MOBSIMLAB_PNG_FONT: PNG_FONT,
-        RUST_BACKTRACE: "0",
-      },
-      stdio: ["pipe", "pipe", "pipe"],
-    });
-    const out: Buffer[] = [];
-    let size = 0;
-    let stderr = "";
-    let settled = false;
-    const finish = (f: () => void) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
-      f();
-    };
-    const timer = setTimeout(
-      () => finish(() => reject(new Error(`drawing the PNG took longer than ${PNG_TIMEOUT_MS / 1000} s`))),
-      PNG_TIMEOUT_MS,
-    );
-    child.stdout.on("data", (c: Buffer) => {
-      size += c.length;
-      if (size > PNG_MAX_BYTES)
-        finish(() => reject(new Error("the PNG is too large; ask for a smaller image")));
-      else out.push(c);
-    });
-    child.stderr.on("data", (c: Buffer) => {
-      if (stderr.length < 8192) stderr += c.toString("utf8");
-    });
-    child.on("error", (e) => finish(() => reject(e)));
-    child.on("close", (code, signal) => {
-      const png = Buffer.concat(out);
-      if (code === 0 && png.length > 8 && png.subarray(1, 4).toString() === "PNG")
-        finish(() => resolve(new Uint8Array(png)));
-      else finish(() => reject(new Error(`resvg could not draw it: ${pngFailure(stderr, code, signal)}`)));
-    });
-    // The process may already have failed and closed its stdin; its exit says why.
-    child.stdin.on("error", () => undefined);
-    child.stdin.end(svg, "utf8");
-  });
-}
 
 /** A file the page would download, made on the server (apps/web/src/server/projectRuns.ts `ExportedFile`). */
 export interface ExportedFile {
