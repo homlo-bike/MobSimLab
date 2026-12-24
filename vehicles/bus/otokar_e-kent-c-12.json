@@ -88,6 +88,24 @@
       "sources": [
         "imhd-sk-otokar-e-kent-c-12-vehicle-type-descript"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.13,
+          "wheels": [
+            2.7,
+            8.6
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "otokar-otokar-kent-brochure"
+      ],
+      "rationale": "Axle and joint positions read off the reviewed side view, which was redrawn to a 2021 e-Kent C sheet giving a 2.7 m front overhang and 5.9 m wheelbase (the KENT brochure itself has only icons)."
     }
   },
   "turningCircle": {

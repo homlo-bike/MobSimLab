@@ -90,6 +90,24 @@
       "sources": [
         "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.66,
+          "wheels": [
+            2.84,
+            9.22
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "zhengzhou-yutong-bus-yutong-ic12e-brochure-february-2026-edit"
+      ],
+      "rationale": "Wheelbase 6 380 mm on a 12 660 mm body from the data sheet; the 2.84 m front overhang is read off the reviewed side view."
     }
   },
   "turningCircle": {

@@ -99,7 +99,7 @@
     "sections": {
       "value": [
         {
-          "length": 23.09,
+          "length": 22.94,
           "wheels": [
             4.8,
             19.8
@@ -107,68 +107,68 @@
           "joint": "coupler"
         },
         {
-          "length": 21.6,
+          "length": 21.3,
           "wheels": [
-            3.3,
-            18.3
+            3.15,
+            18.15
           ],
           "joint": "coupler"
         },
         {
-          "length": 21.6,
+          "length": 21.3,
           "wheels": [
-            3.3,
-            18.3
+            3.15,
+            18.15
           ],
           "joint": "coupler"
         },
         {
-          "length": 21.6,
+          "length": 21.3,
           "wheels": [
-            3.3,
-            18.3
+            3.15,
+            18.15
           ],
           "joint": "coupler"
         },
         {
-          "length": 21.6,
+          "length": 21.3,
           "wheels": [
-            3.3,
-            18.3
+            3.15,
+            18.15
           ],
           "joint": "coupler"
         },
         {
-          "length": 21.6,
+          "length": 21.3,
           "wheels": [
-            3.3,
-            18.3
+            3.15,
+            18.15
           ],
           "joint": "coupler"
         },
         {
-          "length": 21.6,
+          "length": 21.3,
           "wheels": [
-            3.3,
-            18.3
+            3.15,
+            18.15
           ],
           "joint": "coupler"
         },
         {
-          "length": 23.09,
+          "length": 22.94,
           "wheels": [
-            3.29,
-            18.29
+            3.14,
+            18.14
           ]
         }
       ],
       "unit": "m",
-      "assumed": true,
-      "basis": "educated-guess",
+      "assumed": false,
+      "basis": "documented",
       "sources": [
-        "wp-mtr-cnr-changchun-emu"
+        "railpictures-net-reference-for-the-crrc-mtr-cnr-changchun"
       ],
-      "rationale": "Car lengths of 23.09 m (A control cars) and 21.6 m (B and C motor cars) are cited and add up to the 175.78 m train, so the sections have no gaps between them. Bogie positions are an estimate, as no drawing was found - 15 m bogie centres on every car, placed 3.3 m from the car ends on the B and C cars and 4.8 m from the cab end on the A cars, whose cab end overhangs further."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
     }
   },
   "doorsPerSide": {

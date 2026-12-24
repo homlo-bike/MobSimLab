@@ -90,6 +90,25 @@
       "sources": [
         "zhengzhou-yutong-bus-yutong-u12dd"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 11.98,
+          "wheels": [
+            2.5,
+            8.0,
+            9.4
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "zhengzhou-yutong-bus-yutong-u12dd"
+      ],
+      "rationale": "No dimensioned drawing or data sheet with the axle positions was found (searched the manufacturer and operator sites and imhd.sk); the positions are read off the reviewed side view, which was drawn from side photos against the catalogue length."
     }
   },
   "turningCircle": {

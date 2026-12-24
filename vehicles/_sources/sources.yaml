@@ -42,6 +42,16 @@
   checked_via: search-snippet
   kind: primary
   note: Entrance height read from a search-result extract of the document, 2026-11-16.
+- id: alexander-dennis-enviro500ev
+  title: Enviro500EV
+  publisher: Alexander Dennis
+  url: https://www.alexander-dennis.com/buses-coaches/enviro500ev/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: Product page read through a search-result extract, 2026-12-22.
 - id: alexander-dennis-enviro500ev-asia-pacific
   title: Enviro500EV (Asia Pacific)
   publisher: Alexander Dennis
@@ -95,6 +105,26 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: alstom-com-reference-for-the-alstom-metropolis-amst
+  title: Reference for the Alstom Metropolis (Amsterdam M5 6-car) side view
+  publisher: alstom.com
+  url: https://www.alstom.com/press-releases-news/2013/7/metropolis-is-up-and-running-in-amsterdam
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: alstom-com-reference-for-the-alstom-mp-14-8-car-aut
+  title: Reference for the Alstom MP 14 (8-car automated set (Line 14)) side view
+  publisher: alstom.com
+  url: https://alstom.com/sites/alstom.com/files/2024/06/24/20240624_PR_Metro_Line_14_Extension_FR.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: alstom-environmental-product-declaration-sydney
   title: Environmental Product Declaration, Sydney Metro Metropolis train
   publisher: Alstom (EPD International)
@@ -137,6 +167,16 @@
   checked_via: direct
   kind: primary
   note: Bogie positions on the dimensioned side diagram of the 40 m version.
+- id: assets-new-siemens-c-reference-for-the-siemens-val-208-2-car
+  title: Reference for the Siemens VAL 208 (2-car trainset) side view
+  publisher: assets.new.siemens.com
+  url: https://assets.new.siemens.com/siemens/assets/api/uuid:d29eb250-9e67-4085-8d0a-ff3b982cbfe5/val-paris-datasheet.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: auto-che-com-king-long-xmq6180g-articulated-bus-186
   title: King Long XMQ6180G Articulated bus (#186)
   publisher: auto-che.com
@@ -171,6 +211,16 @@
   note: 'quote (snippet): ''Metz métropole devra débourser 855.000 euros hors taxe pour chaque véhicule''; Wikipedia
     FR snippet: ''Le prix unitaire de chaque véhicule est de 855 000 Euros HT''; 27 bus bi-articulés, option sur
     9 supplémentaires'
+- id: avg-info-reference-for-the-stadler-citylink-avg-v
+  title: Reference for the Stadler Citylink (AVG (VDV TramTrain, 3-car)) side view
+  publisher: avg.info
+  url: https://www.avg.info/fileadmin/user_upload/avg/Dateien/Geschaeftskunden/avg_vbk_vdv-tram-train.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: bahnbilder-de-zwei-db-218-in-lindau-hbf
   title: Zwei DB 218 in Lindau Hbf
   publisher: bahnbilder.de
@@ -182,6 +232,16 @@
   kind: secondary
   note: Class 218 height 4,275 mm and width 3,136 mm read from a search-result extract of the page (the page itself
     refused automated access), 2026-12-23.
+- id: berliner-zeitung-de-reference-for-the-ckd-tatra-kt4d-single
+  title: Reference for the ČKD Tatra KT4D (single-ended, standard gauge, second-hand (ex-GDR cities)) side view
+  publisher: berliner-zeitung.de
+  url: https://www.berliner-zeitung.de/mensch-metropole/abschied-fuer-immer-am-freitag-rollen-zum-letzten-mal-tatra-bahnen-durch-berlin-li.156711
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: blogto-com-toronto-transit-commission
   title: Toronto Transit Commission
   publisher: blogto.com
@@ -264,6 +324,26 @@
   checked_via: search-snippet
   kind: primary
   note: 'snippet: ''希望小売価格は 3,850 万円（税抜）に設定、2025 年までの 5 年間で 2,000 台の販売を計画しています。'' (byd.co.jp blocked by proxy)'
+- id: cdn-prgloo-com-reference-for-the-caf-class-331-1-4-car
+  title: Reference for the CAF Class 331/1 (4-car) side view
+  publisher: cdn.prgloo.com
+  url: https://cdn.prgloo.com/media/download/76be7533c8ff4e539af0e580e23c67d9
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: cdn-prgloo-com-reference-for-the-stadler-flirt-class-75
+  title: Reference for the Stadler FLIRT (Class 756/1 tri-mode (Transport for Wales 4-car)) side view
+  publisher: cdn.prgloo.com
+  url: https://cdn.prgloo.com/media/download/38508e444de84940ae913eb1d60dd3dc
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: china-emu-cn-cr400af-a-main-technical-parameters-chin
   title: CR400AF-A - main technical parameters (China EMU database)
   publisher: china-emu.cn (Huiyi Innovation Technology, enthusiast database)
@@ -324,6 +404,46 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: china-emu-cn-reference-for-the-crrc-cr400af-8-car-4m4
+  title: Reference for the CRRC CR400AF (8-car (4M4T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CR400AF-0/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: china-emu-cn-reference-for-the-crrc-cr400bf-8-car-4m4
+  title: Reference for the CRRC CR400BF (8-car (4M4T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CR400BF-0/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: china-emu-cn-reference-for-the-crrc-crh380a-8-car-6m2
+  title: Reference for the CRRC CRH380A (8-car (6M2T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CRH380A/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: china-emu-cn-reference-for-the-crrc-crh6a-8-car-4m4t
+  title: Reference for the CRRC CRH6A (8-car (4M4T)) side view
+  publisher: china-emu.cn
+  url: https://china-emu.cn/Trains/Model/CRH6A-A-2.0/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: chinabuses-com-xmq6127-to-be-launched-in-the-u-k-soon
   title: XMQ6127 to be launched in the U.K soon
   publisher: ChinaBuses.com
@@ -346,6 +466,16 @@
   kind: secondary
   note: 'Technical parameter table read directly, 2026-12-23: length 17,900 mm, width 2,550 mm, height 3,140 mm,
     Cummins ISLe+300 diesel 221 kW, GVW 27,500 kg.'
+- id: cifi-it-reference-for-the-hitachi-frecciarossa-1
+  title: Reference for the Hitachi Frecciarossa 1000 (ETR 1000) (8-car) side view
+  publisher: cifi.it
+  url: https://www.cifi.it/UplDocumenti/AV_Freccia1000/TRENITALIA%20ETR1000.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: city-bahn-chemnitz-citylink-dual-system-vehicle
   title: Citylink – dual-system vehicle
   publisher: City-Bahn Chemnitz
@@ -429,6 +559,16 @@
   note: 'Read directly, 2026-12-23: the train was pulling nine economy coaches (1,062 passengers, so 118 per coach)
     and two first-class coaches (138 passengers); each train can take up to 15 economy and 3 first-class coaches
     (1,260 passengers).'
+- id: daimler-buses-citaro-facts-and-figures-data-sheet
+  title: 'Citaro: facts and figures (data sheet)'
+  publisher: Daimler Buses (Mercedes-Benz)
+  url: https://www.mercedes-benz-bus.com/gb/en/models/citaro/facts-citaro.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: daimler-buses-merced-capacity-capacity-l-technische-daten
   title: CapaCity & CapaCity L – Technische Daten
   publisher: Daimler Buses / Mercedes-Benz Bus Österreich
@@ -440,6 +580,16 @@
   kind: primary
   note: 'quote: ''Wendekreis [mm] 22 926 (CapaCity) / 24 466 (CapaCity L); Wendekreis BOKraft [mm] 25 000''. Sibling
     variant (current generation).'
+- id: daimler-buses-topclass-s-531-dt-facts-and-figures-data
+  title: 'TopClass S 531 DT: facts and figures (data sheet)'
+  publisher: Daimler Buses (Setra)
+  url: https://www.setra-bus.com/int/en/models/tc-dt-models/facts-tc-dt-models.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: daimler-truck-ag-technical-data-and-equipment-of-the-setr
   title: Technical data and equipment of the Setra S 531 DT
   publisher: Daimler Truck AG
@@ -589,6 +739,16 @@
   kind: primary
   date: '2026-08-03'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: eversholtrail-co-uk-reference-for-the-siemens-class-185-3-ca
+  title: Reference for the Siemens Class 185 (3-car) side view
+  publisher: eversholtrail.co.uk
+  url: https://eversholtrail.co.uk/fleet/class-185/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: expats-cz-portland-streetcar
   title: Portland Streetcar
   publisher: expats.cz
@@ -599,6 +759,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: fdrive-cz-reference-for-the-skoda-15t-forcity-alfa
+  title: Reference for the Škoda 15T ForCity Alfa (Prague) side view
+  publisher: fdrive.cz
+  url: https://fdrive.cz/clanky/praha-se-po-16-letech-docka-novych-tramvaji-umeji-samy-brzdit-pred-prekazkou-11795
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: ferrocarrils-de-la-g-parque-movil-tram-serie-4100
   title: Parque móvil TRAM (Serie 4100)
   publisher: Ferrocarrils de la Generalitat Valenciana
@@ -609,16 +779,6 @@
   checked_via: direct
   kind: primary
   note: Read from the document, 2026-12-22.
-- id: foi-tfl-gov-uk-london-underground
-  title: London Underground
-  publisher: foi.tfl.gov.uk
-  url: https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
-  licence: Publisher's terms; facts cited only
-  access: free
-  retrieved: null
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
 - id: higer-ireland-azure-12
   title: Azure 12
   publisher: Higer Ireland (distributor)
@@ -659,6 +819,16 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: hitachihyoron-com-reference-for-the-hitachi-class-800-0-5
+  title: Reference for the Hitachi Class 800/0 (5-car bi-mode (GWR)) side view
+  publisher: hitachihyoron.com
+  url: https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_04.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: imhd-sk-iveco-crossway-le-12m-vehicle-type-descr
   title: Iveco Crossway LE 12M – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -699,6 +869,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-iveco-urbanway-18m-vehicle-type
+  title: Iveco Urbanway 18M (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/po/vehicle-type-description/1123/Iveco-Urbanway-18M
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-iveco-urbanway-18m-vehicle-type-descript
   title: Iveco Urbanway 18M – vehicle type description
   publisher: imhd.sk (Banská Bystrica public transport information site)
@@ -709,6 +889,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-karsan-atak-vehicle-type
+  title: Karsan Atak (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/tatry/vehicle-type-description/866/Karsan-Atak
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-karsan-atak-vehicle-type-description
   title: Karsan Atak – vehicle type description
   publisher: imhd.sk (Poprad-Tatry public transport information site)
@@ -842,6 +1032,26 @@
   kind: secondary
   note: 'quote: ''Weight of unloaded vehicle 18310 kg''; ''Gross vehicle weight 26130 kg''; ''Traction battery capacity
     51 kWh, dojazd 12 km''; Prešov fleet 805–810 (6 vehicles), sibling of the Bratislava batch'
+- id: imhd-sk-skoda-27-tr-solaris-vehicle-type
+  title: Škoda 27 Tr Solaris (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/ba/vehicle-type-description/1032/Skoda-27-Tr-Solaris
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: imhd-sk-skoda-30-tr-sor-vehicle-type
+  title: Škoda 30 Tr SOR (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/po/vehicle-type-description/842/Skoda-30-Tr-SOR
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-30-tr-sor-vehicle-type-description
   title: Škoda 30 Tr SOR – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -852,6 +1062,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: imhd-sk-skoda-solaris-trollino-24-vehicle-type
+  title: Škoda-Solaris Trollino 24 (vehicle type)
+  publisher: imhd.sk (Slovak public transport fleet database)
+  url: https://imhd.sk/za/vehicle-type-description/1107/Skoda-Solaris-Trollino-24
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: secondary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: imhd-sk-skoda-solaris-trollino-24-vehicle-type-d
   title: Škoda-Solaris Trollino 24 – vehicle type description
   publisher: imhd.sk (Bratislava public transport information site)
@@ -924,6 +1144,16 @@
   kind: primary
   note: 'Read directly, 2026-12-23: length over body 23,540 mm, max tare 40.287 t, 78 passengers (2nd AC chair car),
     56 (executive AC chair car), 4 body side doors, power car (WLRRM) 53 t and 0 passengers.'
+- id: irizar-e-mobility-ie-tram-12-m-technical-data-sheet
+  title: ie tram 12 m (technical data sheet)
+  publisher: Irizar e-mobility
+  url: https://irizar-emobility.com/images/01-vehiculos/fichas-tecnicas/Ie%20tram12%20m_EN.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: irizar-e-mobility-irizar-e-mobility-carries-on-reaping-suc
   title: Irizar e-mobility carries on reaping success in France. They have just signed a contract for 15 Irizar
     ie tram zero emissions buses for the city of Aix en Provence
@@ -1024,6 +1254,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: karsan-e-jest-catalogue-2026
+  title: e-JEST catalogue (2026)
+  publisher: Karsan
+  url: https://cdn.karsan.com/Delivery/Public/File/e-jest-catalog-01-20-26-en_hnwl54e66a.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: karsan-e-jest-catalogue-en-15-6-26
   title: e-JEST catalogue (EN, 15-6-26)
   publisher: Karsan
@@ -1202,6 +1442,27 @@
   kind: primary
   date: '2024'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: man-truck-bus-man-lion-s-city-12-data-sheet
+  title: MAN Lion's City 12 (data sheet)
+  publisher: MAN Truck & Bus
+  url: https://man.eu/ntg_media/media/si/content_medien/doc/bw_master/bus_1/datenblaetter/man_lions_city_12.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: Figures read from a search-result extract of the sheet, 2026-12-22; the host is not reachable from this
+    environment. imhd.sk gives the same 6 005 mm wheelbase for the Prešov buses.
+- id: man-truck-bus-man-lion-s-city-e-brochure
+  title: MAN Lion's City E brochure
+  publisher: MAN Truck & Bus
+  url: https://media.man.eu/is/content/MAN/Brochure-MAN-Lions-City-E-DEpdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
 - id: mav-csoport-technikai-adatok-es-egyeb-informaciok-sz
   title: Technikai adatok és egyéb információk (Szeged–Hódmezővásárhely tram-train, Stadler CityLink; text, vehicle-data
     panel and side-view drawing)
@@ -1223,6 +1484,16 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: media-jreast-co-jp-reference-for-the-hitachi-e657-series-10
+  title: Reference for the Hitachi E657 series (10-car limited express) side view
+  publisher: media.jreast.co.jp
+  url: https://media.jreast.co.jp/articles/4458
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: mercedes-benz-buses-the-citaro-technical-data-and-equipment
   title: THE CITARO. Technical data and equipment at a glance.
   publisher: Mercedes-Benz Buses (Daimler Buses)
@@ -1277,6 +1548,16 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: otokar-otokar-kent-brochure
+  title: Otokar KENT brochure
+  publisher: Otokar
+  url: https://commercial.otokar.com.tr/OtokarTicari/media/Otokar-Ticari/pdf/pdf-en/kent-en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
 - id: passengertrainjourna-san-diego-metropolitan-transit-system-tr
   title: San Diego Metropolitan Transit System (Trolley)
   publisher: passengertrainjournal.com
@@ -1339,6 +1620,26 @@
   kind: primary
   note: 'Search-result extract, 2026-12-23 (host refuses this environment): MEMU DMC/TC, length over body 21,337
     mm, over buffers 22,297 mm, maximum body width 3,245 mm. Length = 8 x 22.297 m.'
+- id: railpictures-net-reference-for-the-bombardier-art-mark-ii
+  title: Reference for the Bombardier ART Mark II (2nd generation, 2-car train) side view
+  publisher: railpictures.net
+  url: https://www.railpictures.net/photo/34493/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: railpictures-net-reference-for-the-crrc-mtr-cnr-changchun
+  title: Reference for the CRRC MTR CNR Changchun EMU (8-car (Kwun Tong line)) side view
+  publisher: railpictures.net
+  url: https://www.railpictures.net/photo/777089/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: railvolution-a-three-car-class-ra3-authorised
   title: A Three-Car Class RA3 Authorised
   publisher: Railvolution
@@ -1501,6 +1802,16 @@
   kind: secondary
   date: '2014-09-04'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: railway-jr-central-c-reference-for-the-hitachi-n700s-shinkans
+  title: Reference for the Hitachi N700S Shinkansen (16-car) side view
+  publisher: railway.jr-central.co.jp
+  url: https://railway.jr-central.co.jp/train/shinkansen/n700s/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: railway-news-com-honolulu-skyline-dts
   title: Honolulu Skyline (DTS)
   publisher: railway-news.com
@@ -1521,6 +1832,16 @@
   checked_via: search-snippet
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: railway-technology-c-reference-for-the-alstom-coradia-polyval
+  title: Reference for the Alstom Coradia Polyvalent (Régiolis) (B 85000 Intercités 6-car bi-mode) side view
+  publisher: railway-technology.com
+  url: https://www.railway-technology.com/projects/alstom-rgiolis-regional-trains/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: railway-technology-frecciarossa-1000-very-high-speed-train
   title: Frecciarossa 1000 Very High-Speed Train
   publisher: Railway Technology
@@ -1613,6 +1934,16 @@
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: scania-scania-citywide-lf-product-brochure
+  title: Scania Citywide LF product brochure
+  publisher: Scania
+  url: https://www.scania.com/content/dam/www/market/master/products/buses-and-coaches/pdfs/product-brochure-scania-citywide-lf.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Reference of the redrawn side view; positions read off that view, 2026-12-22.
 - id: setra-daimler-buses-topclass-s-531-dt-technische-daten
   title: TopClass S 531 DT – Technische Daten
   publisher: Setra / Daimler Buses (EvoBus GmbH)
@@ -1887,6 +2218,16 @@
   kind: primary
   note: 'quote: ''Vnější obrysový poloměr 22 800 mm; Vnitřní obrysový poloměr 8 000 mm''; also ''Jmenovitý výkon:
     250 kW'', ''Výška nástupní hrany u všech dveří 320 mm'''
+- id: skodagroup-com-reference-for-the-skoda-10-t-portland-st
+  title: Reference for the Škoda 10 T (Portland Streetcar / Tacoma Link) side view
+  publisher: skodagroup.com
+  url: https://www.skodagroup.com/reference/tramcar-elektra-portland
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: slideshare-honolulu-rail-transit-engineering-honolu
   title: 'Honolulu Rail Transit - Engineering (Honolulu Authority for Rapid Transportation: The Technical Aspects)'
   publisher: SlideShare (uploaded 2012-02-26)
@@ -1907,6 +2248,26 @@
   checked_via: direct
   kind: primary
   note: 'quote: ''Turning radius Min. 11,475 mm''; ''Entrance height 320 mm'''
+- id: solaris-bus-coach-technical-details-solaris-urbino-12-elec
+  title: 'Technical details: Solaris Urbino 12 electric (UITP 2023)'
+  publisher: Solaris Bus & Coach
+  url: https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_05_11_UITP_zapro/Technical_details_Solaris_Urbino_12_electric.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: solaris-bus-coach-technical-details-solaris-urbino-18-elec
+  title: 'Technical details: Solaris Urbino 18 electric (Busworld 2023)'
+  publisher: Solaris Bus & Coach
+  url: https://www.solarisbus.com/public/assets/Biuro_prasowe/2023_10_06_BUSWORLD/Technical_details_Solaris_Urbino_18_electric.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: sor-libchavy-sor-ns-12-electric-electric-city-bus-dat
   title: SOR NS 12 electric – Electric city bus (data sheet, 23.10.2019)
   publisher: SOR Libchavy
@@ -2151,6 +2512,36 @@
   kind: primary
   date: '2020'
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: stadlerrail-com-reference-for-the-stadler-citylink-regio
+  title: Reference for the Stadler Citylink (Regional-Stadtbahn Neckar-Alb (VDV TramTrain, 3-car)) side view
+  publisher: stadlerrail.com
+  url: https://stadlerrail.com/api/docs/x/0744d8e466/citylink-vdv-tram-train-das-projekt_de.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: stadlerrail-com-reference-for-the-stadler-flirt-akku-nah
+  title: Reference for the Stadler FLIRT Akku (NAH.SH 2-car) side view
+  publisher: stadlerrail.com
+  url: https://www.stadlerrail.com/api/docs/x/5aa4c05888/flirt-akku-nahsh_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: stadlerrail-com-reference-for-the-stadler-tramlink-blt-b
+  title: Reference for the Stadler Tramlink (BLT Basel 7-section) side view
+  publisher: stadlerrail.com
+  url: https://www.stadlerrail.com/api/docs/x/f6df7f1948/tramlink_blt_en.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: stoag-stadtwerke-obe-technical-data-electric-buses
   title: Technical data (electric buses)
   publisher: STOAG Stadtwerke Oberhausen GmbH
@@ -2171,6 +2562,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: sydneymetro-info-reference-for-the-alstom-metropolis-stoc
+  title: Reference for the Alstom Metropolis Stock (Sydney Metro 6-car set) side view
+  publisher: sydneymetro.info
+  url: https://www.sydneymetro.info/sites/default/files/2025-01/The%20Sydney%20Metro%20M1%20line%20train.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: thelocal-es-renfe
   title: Renfe
   publisher: thelocal.es
@@ -2191,6 +2592,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: tokyometro-jp-reference-for-the-kinki-sharyo-tokyo-met
+  title: Reference for the Kinki Sharyo Tokyo Metro 17000 series (8-car set) side view
+  publisher: tokyometro.jp
+  url: https://www.tokyometro.jp/corporate/enterprise/passenger_rail/cars/working/yur-fuk_17000/index.html
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: toronto-transit-comm-operating-statistics-2014-next-generatio
   title: Operating Statistics 2014 – Next generation streetcars
   publisher: Toronto Transit Commission
@@ -2222,6 +2633,26 @@
   checked_via: search-snippet
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: transphoto-org-reference-for-the-belkommunmash-aksm-321
+  title: Reference for the Belkommunmash AKSM-321 (12 m low-floor, 3 doors) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/city/62/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: transphoto-org-reference-for-the-bombardier-flexity-out
+  title: Reference for the Bombardier Flexity Outlook (Toronto (TTC LFLRV)) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/830861/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: transphoto-org-reference-for-the-pesa-swing-120na-warsa
   title: Reference for the PESA Swing (120Na Warsaw) side view
   publisher: transphoto.org
@@ -2232,6 +2663,36 @@
   checked_via: direct
   kind: secondary
   note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: transphoto-org-reference-for-the-siemens-combino-d1-cla
+  title: Reference for the Siemens Combino (D1 class) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/974095/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: transphoto-org-reference-for-the-siemens-combino-d2-cla
+  title: Reference for the Siemens Combino (D2 class) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/448917/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: transphoto-org-reference-for-the-siemens-combino-supra
+  title: Reference for the Siemens Combino Supra (NF12B Budapest) side view
+  publisher: transphoto.org
+  url: https://transphoto.org/photo/668463/
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: transport-for-london-rolling-stock-data-sheet-2009-tube-stock
   title: Rolling Stock Data Sheet - 2009 Tube Stock, Victoria line (information sheet January 2011)
   publisher: Transport for London / London Underground
@@ -2239,6 +2700,16 @@
   licence: Publisher's terms; facts cited only
   access: free
   retrieved: '2026-12-23'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
+- id: transport-for-london-s-stock-information-sheet-july-2010
+  title: S Stock information sheet (July 2010)
+  publisher: Transport for London
+  url: https://foi.tfl.gov.uk/FOI-0158-2021/S%20Stock%20information%20sheet%20July%202010.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
   checked_via: direct
   kind: primary
   note: Looked up for the catalogue import, 2026-10-27.
@@ -2262,6 +2733,16 @@
   checked_via: none
   kind: primary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: ttc-ca-reference-for-the-bombardier-toronto-roc
+  title: Reference for the Bombardier Toronto Rocket (4-car set (Line 4 Sheppard)) side view
+  publisher: ttc.ca
+  url: https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2016/toronto-rocket-subway-trains
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: urban-transport-maga-first-new-yutong-trolleybus-for-mexico-c
   title: First new Yutong trolleybus for Mexico City officially presented
   publisher: Urban Transport Magazine
@@ -2294,6 +2775,16 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: van-hool-exqui-city24-electric
+  title: Exqui.City24 Electric
+  publisher: Van Hool
+  url: https://www.vanhool.be/en/vehicles/public-transport/batteryelectric/exquicity24-electric
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: search-snippet
+  kind: primary
+  note: Product page read through a search-result extract, 2026-12-22; the host is not reachable from this environment.
 - id: van-hool-nv-exqui-city-folder-2022
   title: Exqui.City folder 2022
   publisher: Van Hool NV
@@ -2345,6 +2836,16 @@
   checked_via: direct
   kind: secondary
   note: Looked up for the catalogue import, 2026-10-27.
+- id: vialibre-ffe-com-reference-for-the-talgo-avril-renfe-clas
+  title: Reference for the Talgo AVRIL (Renfe class 106 (standard gauge)) side view
+  publisher: vialibre-ffe.com
+  url: https://vialibre-ffe.com/pdf/Informe613_NuevoTrenAV.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: volvo-buses-volvo-to-deliver-700-city-buses-to-bogot
   title: Volvo to deliver 700 city buses to Bogotá, Colombia
   publisher: Volvo Buses
@@ -2687,10 +3188,10 @@
   url: https://en.wikipedia.org/wiki/BYD_K_series
   licence: CC BY-SA 4.0 (text); facts cited only
   access: free
-  retrieved: '2026-10-26'
-  checked_via: none
-  kind: secondary
-  note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: wp-china-railway-cr400af
   title: China Railway CR400AF
   publisher: Wikipedia
@@ -3534,6 +4035,26 @@
   checked_via: none
   kind: secondary
   note: Imported with the 2026-10-26 catalogue; not re-read in this repository.
+- id: www1-deutschebahn-co-reference-for-the-alstom-coradia-lint-41
+  title: Reference for the Alstom Coradia LINT 41 (erixx (2-car)) side view
+  publisher: www1.deutschebahn.com
+  url: https://www1.deutschebahn.com/resource/blob/12724014/51c6bac7044817e5b8da12a76af0f95a/HEB-2648_09-2022-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
+- id: www1-deutschebahn-co-reference-for-the-siemens-railjet-1st-ge
+  title: Reference for the Siemens Railjet (1st generation, 7 coaches + Class 1116 Taurus) side view
+  publisher: www1.deutschebahn.com
+  url: https://www1.deutschebahn.com/resource/blob/12723924/f1a3bec686617cc9cf936d7c5e028236/OeBB-80-90_10-2016-data.pdf
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Listed as a reference of the reviewed side view; positions read off that view, 2026-12-22.
 - id: yutong-bus-co-ltd-yutong-zk6890hgq-brochure-january-2022-e
   title: Yutong ZK6890HGQ brochure (January 2022 edition)
   publisher: Yutong Bus Co., Ltd.
@@ -3649,6 +4170,16 @@
   checked_via: direct
   kind: primary
   note: Read from the product page, 2026-12-22.
+- id: yutong-zk6128bevg-europe
+  title: ZK6128BEVG (Europe)
+  publisher: Yutong
+  url: https://cdnsrc-men.yutong.com/products/ZK6128BEVG-europe.shtml
+  licence: Publisher's terms; facts cited only
+  access: free
+  retrieved: '2026-12-22'
+  checked_via: direct
+  kind: primary
+  note: Looked up for the catalogue import, 2026-10-27.
 - id: yutong-zk6186hg-premium-low-entry-brt
   title: ZK6186HG – Premium Low-Entry BRT
   publisher: Yutong

@@ -75,6 +75,32 @@
       "sources": [
         "stadler-flirt-akku-2-car-unit-nahverkehrsverbund"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 22.65,
+          "wheels": [
+            5.45,
+            21.5
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 22.65,
+          "wheels": [
+            1.15,
+            17.2
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadlerrail-com-reference-for-the-stadler-flirt-akku-nah"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.stadlerrail.com/solutions/references/flirt-akku-nah-sh."
     }
   },
   "doorsPerSide": {

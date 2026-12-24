@@ -79,6 +79,38 @@
         "wp-stadler-citylink-german-wikipedia-floor"
       ],
       "rationale": "No operator figure found; the article states that all Citylink versions share one layout: a centre body on two bogies with two end bodies resting on it (three body sections); Chemnitz axle arrangement Bo'(2'2')Bo'."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 13.106,
+          "wheels": [
+            4.556
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.255,
+          "wheels": [
+            2.144,
+            8.107
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 12.955,
+          "wheels": [
+            8.555
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "vossloh-kiepe-hybrid-tram-train-citylink-chemnitz-germ"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.city-bahn.de/en/ueber-uns/fahrzeuge/citylink-zweisystemfahrzeug/."
     }
   },
   "minRadiusHorizontal": {

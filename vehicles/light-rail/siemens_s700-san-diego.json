@@ -111,6 +111,37 @@
         "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
       ],
       "rationale": "Each of the three sections sits on its own truck (Bo'+2'+Bo')."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 10.02,
+          "wheels": [
+            3.407
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.478,
+          "wheels": [
+            1.739
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 10.02,
+          "wheels": [
+            6.613
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-s700-low-floor-light-rail-vehicle-san-di"
+      ],
+      "rationale": "Scaled from the side elevation to the 24 800 mm length over couplers; the end sections include the coupler overhang."
     }
   },
   "minRadiusHorizontal": {

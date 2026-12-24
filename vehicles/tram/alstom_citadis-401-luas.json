@@ -97,6 +97,49 @@
         "alstom-transport-citadis-in-dublin"
       ],
       "rationale": "Seven modules joined by six articulations."
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 12.049,
+          "wheels": [
+            4.935
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.898,
+          "wheels": [
+            1.939
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 5.586,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.898,
+          "wheels": [
+            1.943
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 12.049,
+          "wheels": [
+            7.114
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "cited",
+      "sources": [
+        "alstom-transport-citadis-in-dublin"
+      ],
+      "rationale": "From the dimensioned side diagram: end bodies 1 920 + 10 129 mm, 830 mm joints, 3 898 mm bogie modules, bogie centres 4 935.5 / 9 883 / 11 148 mm apart; the middle module hangs between the bogie modules."
     }
   },
   "doorsPerSide": {

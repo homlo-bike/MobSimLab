@@ -74,6 +74,32 @@
       "sources": [
         "wp-de-siemens-mireo"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 23.04,
+          "wheels": [
+            5.34,
+            21.97
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 23.04,
+          "wheels": [
+            1.05,
+            17.7
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-mobility-nie-mireo-plus-h-heidekrautbahn-datenblatt"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:4c3fe5f8-a500-44d9-ad0c-7f3fe792c71f/mors-b10040-00dbmireoplusplattformenus-72.pdf, https://assets.new.siemens.com/siemens/assets/api/uuid:288bc2d8-64c9-426d-bcd1-17ef0024d762/mors-b10022-01dbmireoplusbortenaudeo2eenus-144.pdf, https://www.flickr.com/search/?text=Mireo%20Plus%20H%20Heidekrautbahn."
     }
   },
   "doorsPerSide": {

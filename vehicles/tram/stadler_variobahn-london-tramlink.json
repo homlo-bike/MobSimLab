@@ -78,6 +78,47 @@
       "sources": [
         "stadler-pankow-low-floor-light-rail-vehicle-type-variob"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 6.26,
+          "wheels": [
+            4.383
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.887,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 3.019,
+          "wheels": [
+            1.509
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 7.071,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.15,
+          "wheels": [
+            1.805
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "stadler-pankow-low-floor-light-rail-vehicle-type-variob"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it."
     }
   },
   "minRadiusHorizontal": {

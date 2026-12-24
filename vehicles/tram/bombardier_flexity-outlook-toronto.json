@@ -106,6 +106,47 @@
       "sources": [
         "wp-flexity-outlook-toronto"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 7.31,
+          "wheels": [
+            4.55
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.49,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.72,
+          "wheels": [
+            2.3
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 4.79,
+          "wheels": [],
+          "joint": "articulation"
+        },
+        {
+          "length": 6.89,
+          "wheels": [
+            2.49
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "transphoto-org-reference-for-the-bombardier-flexity-out"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/830860/, https://transphoto.org/photo/1158639/, https://transphoto.org/model/4360/."
     }
   },
   "minRadiusHorizontal": {

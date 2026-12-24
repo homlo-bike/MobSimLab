@@ -102,7 +102,7 @@
     "sections": {
       "value": [
         {
-          "length": 17.35,
+          "length": 17.2,
           "wheels": [
             3.4,
             13.95
@@ -110,20 +110,20 @@
           "joint": "coupler"
         },
         {
-          "length": 17.35,
+          "length": 17.2,
           "wheels": [
-            3.4,
-            13.95
+            3.25,
+            13.8
           ]
         }
       ],
       "unit": "m",
-      "assumed": true,
-      "basis": "educated-guess",
+      "assumed": false,
+      "basis": "documented",
       "sources": [
-        "wp-skytrain-vancouver-rolling-stock"
+        "railpictures-net-reference-for-the-bombardier-art-mark-ii"
       ],
-      "rationale": "Two cars of 17.35 m (cited) forming a married pair. No dimensioned drawing was found; the two bogies of each car are placed 3.4 m from the cab end and 3.4 m from the coupled end (10.55 m apart), estimated from side photos of Mark II cars."
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it. The published car lengths are over couplers; here the gap between cars is left out of the sections, as drawn, so each section is the car length less that gap."
     }
   },
   "doorsPerSide": {

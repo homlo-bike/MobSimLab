@@ -88,6 +88,64 @@
       "sources": [
         "siemens-35-six-car-inspiro-metro-trains-metro-wa"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 19.95,
+          "wheels": [
+            3.384,
+            17.085
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.1,
+          "wheels": [
+            2.76,
+            16.34
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.1,
+          "wheels": [
+            2.76,
+            16.34
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.1,
+          "wheels": [
+            2.76,
+            16.34
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.1,
+          "wheels": [
+            2.76,
+            16.34
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 19.95,
+          "wheels": [
+            2.865,
+            16.566
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "siemens-35-six-car-inspiro-metro-trains-metro-wa"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://assets.new.siemens.com/siemens/assets/api/uuid:57a4da3e-f078-4ed4-a96d-3fd0d5f27583/metro-inspiro-en.pdf."
     }
   },
   "minRadiusHorizontal": {

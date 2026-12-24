@@ -80,6 +80,58 @@
       "sources": [
         "wp-siemens-combino"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 9.03,
+          "wheels": [
+            5.1
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.26,
+          "wheels": [
+            4.13
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.205,
+          "wheels": [
+            4.11
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.205,
+          "wheels": [
+            4.095
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 8.26,
+          "wheels": [
+            4.13
+          ],
+          "joint": "articulation"
+        },
+        {
+          "length": 9.03,
+          "wheels": [
+            3.93
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "transphoto-org-reference-for-the-siemens-combino-supra"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://transphoto.org/photo/846371/, https://transphoto.org/photo/984785/, https://transphoto.org/model/460/."
     }
   },
   "minRadiusHorizontal": {

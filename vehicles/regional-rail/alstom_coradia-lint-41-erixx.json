@@ -74,6 +74,32 @@
       "sources": [
         "wp-de-alstom-coradia-lint"
       ]
+    },
+    "sections": {
+      "value": [
+        {
+          "length": 20.625,
+          "wheels": [
+            4.64,
+            19.48
+          ],
+          "joint": "coupler"
+        },
+        {
+          "length": 20.625,
+          "wheels": [
+            1.145,
+            15.985
+          ]
+        }
+      ],
+      "unit": "m",
+      "assumed": false,
+      "basis": "documented",
+      "sources": [
+        "www1-deutschebahn-co-reference-for-the-alstom-coradia-lint-41"
+      ],
+      "rationale": "Section lengths and bogie centres read off the reviewed side view (vehicles/_schematics), which was drawn to the catalogue length from the references listed with it: https://www.alstom.com/de/press-releases-news/2007/11/2007-11-10_CL_SH_de, https://loco-info.com/view.aspx?id=9982&t=."
     }
   },
   "minRadiusHorizontal": {
