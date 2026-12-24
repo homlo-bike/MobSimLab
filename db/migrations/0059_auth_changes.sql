@@ -19,3 +19,13 @@ CREATE TRIGGER announce_session_end AFTER UPDATE OF revoked_at, absolute_expires
 CREATE TRIGGER announce_user_change
   AFTER UPDATE OF status, instance_role, email, display_name OR DELETE ON iam."user"
   FOR EACH ROW EXECUTE FUNCTION iam.announce_auth_change('id');
+-- Emptied at once (TRUNCATE fires no row trigger): every kept session is forgotten (payload *).
+CREATE FUNCTION iam.announce_auth_reset() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM pg_notify('msl_auth', '*');
+  RETURN NULL;
+END $$;
+CREATE TRIGGER announce_session_reset AFTER TRUNCATE ON iam.session
+  FOR EACH STATEMENT EXECUTE FUNCTION iam.announce_auth_reset();
+CREATE TRIGGER announce_user_reset AFTER TRUNCATE ON iam."user"
+  FOR EACH STATEMENT EXECUTE FUNCTION iam.announce_auth_reset();

@@ -203,6 +203,8 @@ export class SessionService {
       .set({ revoked_at: now, id_token: null })
       .where("token_hash", "=", tokenHash)
       .execute();
+    // Again once it is stored: a request that read the session between the first forgetting and now kept it.
+    keptSessions.forget(tokenHash);
     return row?.id_token ?? null;
   }
 

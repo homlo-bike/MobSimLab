@@ -15,6 +15,9 @@ import { LIVE_CHANGE_KINDS, LiveHub, type LiveChangeKind } from "./live.hub";
 export const LIVE_CHANNEL = "msl_live";
 /** Channel on which the database announces changes that can end a user's sessions (0059): payload the user's id. */
 export const AUTH_CHANNEL = "msl_auth";
+/** How often the listening connection is checked, ms, and how long it may take to answer. */
+const HEARTBEAT_MS = 10_000;
+const HEARTBEAT_WAIT_MS = 5_000;
 /** Longest wait before listening again after the connection was lost, ms. */
 const MAX_RETRY_MS = 30_000;
 
@@ -75,6 +78,8 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
       database: this.config.db.name,
       user: "mobsimlab_app",
       password: this.config.secrets.db_app_password,
+      // A connection dropped without a word (a lost route, a database failover) is noticed by the heartbeat below.
+      keepAlive: true,
     });
     const lost = (why: string) => {
       if (this.client !== c) return;
@@ -89,7 +94,8 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
     c.on("end", () => lost("the connection closed"));
     c.on("notification", (n) => {
       if (n.channel === AUTH_CHANNEL) {
-        if (n.payload) keptSessions.forgetUser(n.payload);
+        if (n.payload === "*") keptSessions.listening(true);
+        else if (n.payload) keptSessions.forgetUser(n.payload);
         return;
       }
       if (n.channel !== LIVE_CHANNEL) return;
@@ -102,6 +108,7 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
       await c.query(`LISTEN ${LIVE_CHANNEL}`);
       await c.query(`LISTEN ${AUTH_CHANNEL}`);
       keptSessions.listening(true);
+      this.beat(c, lost);
       this.retryMs = 1_000;
       // Changes announced while it was not listening are lost: those who keep data read it again.
       if (this.lostAt) {
@@ -112,6 +119,36 @@ export class LiveChanges implements OnApplicationBootstrap, OnApplicationShutdow
     } catch (e) {
       lost((e as Error).message);
     }
+  }
+
+  /**
+   * Purpose: check every HEARTBEAT_MS that the listening connection still answers; one that does not within
+   * HEARTBEAT_WAIT_MS counts as lost, so sessions are not kept in memory while changes could go unheard.
+   */
+  private beat(c: Client, lost: (why: string) => void): void {
+    const t = setInterval(() => {
+      if (this.client !== c) {
+        clearInterval(t);
+        return;
+      }
+      let answered = false;
+      const wait = setTimeout(() => {
+        if (!answered) lost("the connection stopped answering");
+      }, HEARTBEAT_WAIT_MS);
+      wait.unref?.();
+      c.query("SELECT 1").then(
+        () => {
+          answered = true;
+          clearTimeout(wait);
+        },
+        (e: Error) => {
+          answered = true;
+          clearTimeout(wait);
+          lost(e.message);
+        },
+      );
+    }, HEARTBEAT_MS);
+    t.unref?.();
   }
 
   private again(why: string): void {
