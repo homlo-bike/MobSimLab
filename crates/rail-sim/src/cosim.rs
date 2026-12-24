@@ -552,6 +552,10 @@ pub(super) fn path_changed(sim: &mut NetworkSim, ti: usize) {
     ensure_on_path(sim, ti);
 }
 
+/// Room to the end of its authority beyond which a tram that stands on the street stands because of
+/// the road, m: the road simulation stops it a metre or so short of that end.
+const ROAD_ROOM_M: f64 = 5.0;
+
 /// Purpose: after a train's step, hand it out at a portal or take it back at the far end.
 pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
     sim.trains[ti].street.driven = None;
@@ -564,10 +568,13 @@ pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
     let margin = sim.p.eoa_margin_m;
     let tr = &mut sim.trains[ti];
     let on_path = tr.street.on_path.as_deref().unwrap_or(&[]);
-    // Standing because of the road: at a portal with no room, or in the street's traffic.
+    // Standing because of the road: at a portal with no room, or in the street's traffic. A tram on
+    // the street that stands at the end of its authority waits for the railway, as any train: a
+    // deadlock through it is still found.
     let standing = tr.v == 0.0 && matches!(tr.status, Status::Running);
+    let room = tr.last_eoa - margin - tr.s > ROAD_ROOM_M;
     tr.street.held = standing
-        && (tr.street.out.is_some()
+        && ((tr.street.out.is_some() && room)
             || on_path.iter().any(|o| {
                 (o.s0 - tr.s).abs() <= margin + 1.0
                     && !sim.street.open[o.stretch][usize::from(o.end)]
@@ -607,4 +614,56 @@ pub(super) fn after_drive(sim: &mut NetworkSim, ti: usize) {
 /// street's traffic): it waits for the road, not for another train.
 pub(super) fn road_holds(tr: &Train) -> bool {
     tr.street.held
+}
+
+#[cfg(test)]
+mod tests {
+    use rail_model::{examples, Model, TrainProtection};
+    use rail_plan::{plan, PlanParams};
+
+    use super::*;
+    use crate::network::NetParams;
+
+    /// Purpose: a tram on the street that stands with room ahead stands because of the road; one
+    /// that stands at the end of its authority waits for the railway, so a deadlock through it is
+    /// still found (review of the deadlock fix: such a tram hid a real one).
+    #[test]
+    fn a_tram_at_the_end_of_its_authority_on_the_street_waits_for_the_railway() {
+        let mut spec = examples::metro_line();
+        spec.default_overlap_m = 0.0;
+        for t in &mut spec.tracks {
+            t.protection = TrainProtection::LineOfSight;
+        }
+        let m = Model::compile(&spec).unwrap();
+        let p = plan(
+            &m,
+            &[rail_plan::examples::metro_m1()],
+            &PlanParams::default(),
+        )
+        .unwrap();
+        let mut s = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+        s.set_street(vec![Stretch {
+            id: "sr-high-street".into(),
+            line: 0,
+            parts: vec![("e1".into(), 100.0, 800.0), ("ea2".into(), 0.0, 150.0)],
+        }]);
+        // Until a tram is on the street (the kernel drives it: no road reports).
+        let ti = loop {
+            s.step().unwrap();
+            if let Some(ti) = s.trains.iter().position(|tr| tr.street.out.is_some()) {
+                break ti;
+            }
+            assert!(s.time() < 12.0 * 3600.0, "no tram went on the street");
+        };
+        let held = |s: &mut NetworkSim, room: f64| {
+            let tr = &mut s.trains[ti];
+            tr.v = 0.0;
+            tr.status = Status::Running;
+            tr.last_eoa = tr.s + s.p.eoa_margin_m + room;
+            after_drive(s, ti);
+            road_holds(&s.trains[ti])
+        };
+        assert!(held(&mut s, 50.0), "in the street's traffic");
+        assert!(!held(&mut s, 1.0), "at the end of its authority");
+    }
 }

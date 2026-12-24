@@ -638,8 +638,10 @@ class Trams:
     def _refit(self, libsumo: Any, train: int, o: _Out) -> None:
         """Let in again a tram SUMO keeps out, where its whole length is on the street (``REFIT_AFTER_S``).
 
-        Its head is put ahead of where the kernel has it by at most its length; it keeps that lead on the
-        street, and the kernel drives the rest when SUMO has it arrive.
+        Its head is put on the first edge of its way long enough to hold all of it, its length into it:
+        ahead of where the kernel has it by its length or so, more past a run of short edges. It keeps that
+        lead on the street, and the kernel drives the rest when SUMO has it arrive. Stops it is put past are
+        left out: there the kernel follows SUMO and leaves at once. Kept out instead, it would never come.
         """
         o.refitted = True
         head = float(o.view["head_m"]) * o.ratio

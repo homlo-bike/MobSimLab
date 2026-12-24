@@ -1072,9 +1072,14 @@ impl<'m> NetworkSim<'m> {
             }
         }
         // Nor is a train queued behind one the road holds: it waits for the road too.
+        // (Checked only for trains that have stood a while: the walk scans the trains ahead.)
         if self.trains.iter().any(cosim::road_holds) {
             for ti in 0..self.trains.len() {
-                if self.trains[ti].status == Status::Running && self.waits_for_road(ti) {
+                let tr = &self.trains[ti];
+                if tr.status == Status::Running
+                    && t - tr.still_since > 0.5 * self.p.deadlock_timeout_s
+                    && self.waits_for_road(ti)
+                {
                     self.trains[ti].still_since = t;
                 }
             }
