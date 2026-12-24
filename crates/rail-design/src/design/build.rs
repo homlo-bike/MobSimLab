@@ -1,11 +1,11 @@
 //! The build itself: the document without its abandoned tracks, and the passes that fit its tracks, place its
 //! switches and the crossovers at the ends of single-track stretches, lay out its stations and check the result.
 
+use super::checks::switches::on_straight_parallel_track;
 use super::findings::finish_issues;
 use super::joins::join_levels;
 use super::{
-    continued_ends, ends_met, mode_of, on_straight_parallel_track, pinned_s, refers_to_missing,
-    resolve, validate, Design,
+    continued_ends, ends_met, mode_of, pinned_s, refers_to_missing, resolve, validate, Design,
 };
 use crate::alignment::{fit, FitInput, ResolvedAnchor, TrackGeo};
 use crate::geom::at_s;
