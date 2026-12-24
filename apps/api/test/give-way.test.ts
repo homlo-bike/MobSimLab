@@ -27,10 +27,12 @@ describe("giving way on the API's thread", () => {
       gaps.push(now - last);
       last = now;
     }, 1);
+    // The loop runs until the timer has run 6 times. Without giving way the timer never runs while the loop does, so
+    // the loop would go on until its 5 s limit. The count does not depend on how busy the machine is: a fixed 100 ms
+    // loop let the timer through only 5 times on a busy CI runner (main at ffa3aba, 24 Dec).
     const start = performance.now();
-    while (performance.now() - start < 100) await pause();
+    while (gaps.length <= 5 && performance.now() - start < 5_000) await pause();
     clearInterval(timer);
-    // Without giving way, the timer would not have run at all during the 100 ms.
     expect(gaps.length).toBeGreaterThan(5);
   });
 });
